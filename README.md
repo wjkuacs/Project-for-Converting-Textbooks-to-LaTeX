@@ -53,6 +53,23 @@ xelatex -interaction=nonstopmode -output-directory=build main.tex
 
 ---
 
+## Git 仓库与同步
+
+- **远端仓库**：`https://github.com/wjkuacs/Project-for-Converting-Textbooks-to-LaTeX`（私有仓库，主分支 `main`）
+- **日常提交与推送**：
+  ```powershell
+  git add .
+  git commit -m "docs: update notes"
+  git push origin main
+  ```
+- 若在 Windows 代理环境下出现 `schannel` SSL 握手失败，可切换为 OpenSSL 后端：
+  ```powershell
+  git -c http.sslBackend=openssl push origin main
+  ```
+- 编译中间文件与 `ocr/chunks/` 临时分章 PDF 已通过 `.gitignore` 自动忽略，仅保留源码与最终成稿 `build/main.pdf`。
+
+---
+
 ## 工作流与规范
 
 完整的目录铁律、Xiaomi-OCR 两阶段 CPU+GPU 流水线、ElegantBook 排版规范、TikZ 原生重绘与视觉 QA 门禁以及 Git 管理规范，请参阅 [AGENTS.md](AGENTS.md)。

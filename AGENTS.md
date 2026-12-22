@@ -110,8 +110,15 @@ Project-for-Converting-Textbooks-to-LaTeX/
 
 ## 6. Git 与仓库管理规范
 
-1. **忽略编译中间产物**：通过 `.gitignore` 排除 `**/build/` 下的辅助与日志文件（`.aux`、`.log`、`.toc`、`.out`、`.fls`、`.fdb_latexmk`、`.synctex.gz`、`.xdv` 等）及 `**/ocr/chunks/` 临时分章切片 PDF，保持仓库整洁。
-2. **保留最终成稿与源码**：`chapters/*.tex`、`figures/tikz/*.tex`、`figures/cover.jpg`、`main.tex`、`ocr/*.md` 以及根文档 `AGENTS.md`、`README.md`、`TASKS.md` 均应纳入版本控制。
-3. **只读源保护**：严禁在 Git 操作或清理脚本中删除、重命名或修改 `原书/` 中的原始文件。
-4. **文档同步**：每完成阶段性里程碑（新增书籍、完成章节重构、修复关键插图或编译验收通过）后，同步更新 `TASKS.md` 与 `README.md`。
-5. **提交说明规范**：提交信息简洁明确，推荐使用 `feat:`、`fix:`、`docs:`、`refactor:` 前缀描述变更内容。
+1. **远端仓库**：GitHub 私有仓库 `origin` 为 `https://github.com/wjkuacs/Project-for-Converting-Textbooks-to-LaTeX.git`，默认主分支为 `main`。
+2. **忽略编译中间产物**：通过 `.gitignore` 排除 `**/build/` 下的辅助与日志文件（`.aux`、`.log`、`.toc`、`.out`、`.fls`、`.fdb_latexmk`、`.synctex.gz`、`.xdv` 等）及 `**/ocr/chunks/` 临时分章切片 PDF，保留最终成稿 `**/build/main.pdf`。
+3. **保留最终成稿与源码**：`chapters/*.tex`、`figures/tikz/*.tex`、`figures/cover.jpg`、`main.tex`、`ocr/*.md`、`build/main.pdf` 以及根文档 `AGENTS.md`、`README.md`、`TASKS.md` 均应纳入版本控制。
+4. **只读源保护**：严禁在 Git 操作或清理脚本中删除、重命名或修改 `原书/` 中的原始文件。
+5. **文档同步**：每完成阶段性里程碑（新增书籍、完成章节重构、修复关键插图或编译验收通过）后，同步更新 `TASKS.md` 与 `README.md`。
+6. **提交与推送规范**：
+   - 提交信息简洁明确，推荐使用 `feat:`、`fix:`、`docs:`、`refactor:` 前缀描述变更内容。
+   - 完成里程碑或经用户确认后执行 `git add`、`git commit` 与 `git push`。
+   - 若在 Windows 代理环境下遇到 `schannel: failed to receive handshake, SSL/TLS connection failed`，改用 OpenSSL 后端推送：
+     ```powershell
+     git -c http.sslBackend=openssl push origin main
+     ```
