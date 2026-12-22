@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  \coordinate (O) at (0,0);
+  % Rigid body blob
+  \fill[gray!18, draw=gray!55, line width=0.6pt]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (-1.1,-0.5) (0.2,-1.0) (1.6,-0.5) (1.8,0.8) (0.9,1.7) (-0.6,1.6) (-1.3,0.6)
+    };
+  % Body frame axes
+  \draw[->, thick] (O) -- (-1.0,-0.65) node[below left] {$\bm{e}_1$};
+  \draw[->, thick] (O) -- (2.1,0) node[right] {$\bm{e}_2$};
+  \draw[->, thick] (O) -- (0,2.1) node[above] {$\bm{e}_3$};
+  \node[font=\footnotesize] at (-0.6,-0.95) {本体系};
+
+  % Angular velocity omega
+  \draw[->, very thick, blue!75!black] (O) -- (0.85,1.55) node[above right, font=\small] {$\bm{\omega}$};
+  % Position vector x to volume element
+  \coordinate (X) at (1.05,0.55);
+  \draw[->, thick, red!75!black] (O) -- (X) node[midway, below right=0pt, font=\small] {$\bm{x}$};
+  % Volume element d^3x
+  \fill[black!75] (X) circle (2.2pt);
+  \node[right=3pt, font=\footnotesize] at (X) {$\mathrm{d}^3 x$};
+  % Small rotation arc around omega
+  \draw[->, thin, blue!70!black] (0.55,1.18) arc[start angle=190, end angle=350, x radius=0.28, y radius=0.11];
+\end{tikzpicture}

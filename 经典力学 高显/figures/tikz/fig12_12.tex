@@ -1,0 +1,33 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.8cm, height=5.4cm,
+    axis lines=left,
+    xmin=0, xmax=3.28,
+    ymin=0, ymax=7.2,
+    xlabel={$\theta$},
+    ylabel={$V_{\mathrm{eff}}(\theta)$},
+    xtick={0, 0.6587, 1.7586, 2.3443, 3.14159},
+    xticklabels={$0$, $\theta_1$, $\theta_0$, $\theta_2$, $\pi$},
+    ytick=\empty,
+    domain=0.18:2.96,
+    samples=180,
+    clip=true
+  ]
+    % Effective potential: ((p_phi - p_psi cos x)^2)/(2 sin^2 x) + 1.4 cos x + 1.6
+    % Exact min at theta_0 = 1.7586 (V = 1.7230), exact E=3.05 roots at theta_1=0.6587, theta_2=2.3443
+    \addplot[thick, blue!75!black]
+      {(0.6 - 1.4*cos(deg(x)))^2 / (2*sin(deg(x))^2) + 1.4*cos(deg(x)) + 1.6};
+    % Energy level E = 3.05 dashed line
+    \addplot[dashed, red!75!black, thick, domain=0:3.14159] {3.05};
+    \node[red!75!black, font=\small, above right] at (axis cs:0.15,3.12) {$E$};
+    % Exact vertical drop lines at theta_1, theta_0, theta_2
+    \draw[dotted, black!65] (axis cs:0.6587,0) -- (axis cs:0.6587,3.05);
+    \draw[dotted, black!65] (axis cs:1.7586,0) -- (axis cs:1.7586,1.7230);
+    \draw[dotted, black!65] (axis cs:2.3443,0) -- (axis cs:2.3443,3.05);
+    \fill[red!75!black] (axis cs:0.6587,3.05) circle (1.5pt);
+    \fill[red!75!black] (axis cs:2.3443,3.05) circle (1.5pt);
+    \fill[blue!75!black] (axis cs:1.7586,1.7230) circle (1.5pt);
+    % Vertical asymptote at pi
+    \draw[dashed, gray!70] (axis cs:3.14159,0) -- (axis cs:3.14159,7.2);
+  \end{axis}
+\end{tikzpicture}

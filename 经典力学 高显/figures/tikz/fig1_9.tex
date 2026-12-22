@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \def\R{1.65}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (120:\R);
+  \coordinate (B) at (42:\R);
+  \draw[thick] (O) circle (\R);
+  \fill (O) circle (1.6pt);
+  % Tunnel curve (hypocycloid-like dip)
+  \draw[very thick] (A) .. controls (100:0.95) and (62:0.95) .. (B);
+  % Labels A, B
+  \fill (A) circle (1.6pt) node[above left=1pt] {$A$};
+  \fill (B) circle (1.6pt) node[above right=1pt] {$B$};
+  % Polar coordinates
+  \draw[dashed] (O) -- (\R,0);
+  \coordinate (P) at (65:1.10);
+  \draw[dashed] (O) -- (P);
+  \node[left=1pt] at (65:0.70) {$r$};
+  \draw (0:0.42) arc[start angle=0, end angle=65, radius=0.42];
+  \node at (30:0.60) {$\phi$};
+\end{tikzpicture}

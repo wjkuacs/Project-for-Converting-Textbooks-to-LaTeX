@@ -1,0 +1,337 @@
+\chapter{相对论时空观}
+
+力学研究物理系统的时间演化。物理系统的运动规律总是在某个时空背景上加以描述，所以力学的首要问题即是时空观（time and space），即对于时间和空间的基本观念。牛顿力学即建立在伽利略时空观基础上，而现代物理学对时空的认识则是爱因斯坦的相对论时空观。
+
+\section{时空的基本概念}
+
+\subsection{时空}
+
+所谓演化，是由一个个事件组成。生活中的“事件”是个非常直观的概念。物理学中的事件则是个模型化的概念，即认为每一个事件都发生在时间的某一瞬和空间的某一点。换句话说，时间的一瞬和空间的一点的联合就给定了一个时空点，记作 $p$。对于任何一个时空点 $p$，我们都可以用 4 个实数（$c$ 为光速）
+\begin{equation}
+  \{ct, x, y, z\} \equiv \{x^{0}, x^{1}, x^{2}, x^{3}\} \equiv \{x^{\mu}\}, \quad \mu = 0, 1, 2, 3. \label{eq:3.1}
+\end{equation}
+来对其参数化，通常其中一个为时间参数 $t$，三个为空间坐标 $x, y, z$。全体时空点的集合即时空（spacetime）。当然，这只是一个直观的图像。数学上对时空严格的表述是所谓 4 维流形。
+
+时空是第一性的、是绝对的，时间和空间只是一种导出概念，是依赖于具体的观测者的、对时空人为的分解，是相对的。这也是相对论时空观中“相对性”的含义。
+
+\subsection{粒子与场}
+
+时空就像是舞台，而演员就是时空中的物质，即粒子与场。粒子（或者质点）是力学中一个最重要也是最基本的模型化概念。简言之，粒子（particle）是在运动中忽略其自身内部结构的对象，即在空间中不延展的对象。还有一类对象，在空间中是延展的、连续的，自由度是不可数的，这类系统可统称为场（field）。其中，对于空间延展维度为 1 维的对象，被称为弦（string）；空间延展维度为 2 维的对象，被称作膜（brane）。
+
+经典力学的研究对象是点粒子和点粒子系统。研究场的一般理论被称作场论（field theory）。设场在空间中延展的维度为 $d$ 维，可将其称为“$d+1$ 维场论”。例如电磁场在整个空间中延展，于是通常的电磁场理论就是 $3+1$ 维场论。从这个意义上，粒子可以视为空间延展维度为 0 维的特殊的场，所以研究点粒子的经典力学也可以被视为 $0+1$ 维经典场论。著名的弦论（string theory）则可被视为 $1+1$ 维场论。
+
+\subsection{世界线}
+
+粒子在空间中不延展，是一个点。但是既然说时空是第一性的，那么一个问题是：粒子在时空中是什么样的？答案是显而易见的：粒子的位形空间就是空间本身，粒子在时空中运动，划出的轨迹即该粒子的世界线。粒子在空间中不延展，但是经历时间演化，即在时空中是延展的。换句话说，从时空的角度，粒子是一条 1 维的世界线。世界线是第一性的概念，通常所谈论的 3 维空间中的点粒子，其实是粒子的 1 维世界线和 3 维空间的交点（如图~\ref{fig:3.1} 所示），是个导出概念。因为时间和空间的概念都是相对的，所以 3 维空间点粒子的概念也是依赖于观测者的、相对的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_1.tex}
+  \caption{世界线、世界面与世界体。}
+  \label{fig:3.1}
+\end{figure}
+
+世界线的概念可以推广至空间延展的对象。例如 1 维弦在时空中对应的就是 2 维的世界面（world sheet），2 维膜在时空中对应的是 3 维的世界体（world volume），如图~\ref{fig:3.1} 所示。在 $3+1$ 维时空中，根据空间延展维度对各个对象的分类可以总结如下：
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lllll}
+    \toprule
+    空间延展维度 & 0 & 1 & 2 & 3 \\
+    \midrule
+    空间中的对象 & 粒子 & 弦 & 膜 & 场 \\
+    时空中的对象 & 世界线 & 世界面 & 世界体 & 场 \\
+    理论 & 经典力学 & 弦理论 & 膜理论 & 场论 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{度规}
+
+\subsection{从勾股定理谈起}
+
+有了位形空间和时空的几何概念，一个最基本的问题是：如何在其中测量距离？例如，如何计算粒子的空间轨迹或者世界线的长度？
+
+我们最熟悉、也是最简单的空间是欧几里得空间（Euclidean space），简称欧氏空间。在 2 维欧氏空间即 2 维平面上，若两点的直角坐标分别为 $\{x_{1}, y_{1}\}$ 和 $\{x_{2}, y_{2}\}$，则勾股定理“$\text{弦}^{2} = \text{勾}^{2} + \text{股}^{2}$”意味着两点之间的距离为 $s^{2} = (x_{2} - x_{1})^{2} + (y_{2} - y_{1})^{2}$。但是在更一般的空间（流形），“有限”距离的勾股定理并不成立。例如，若球面上两点坐标分别为 $\{\theta_{1}, \phi_{1}\}$ 和 $\{\theta_{2}, \phi_{2}\}$，显然两点之间的距离（例如过两点劣弧的长度）并不正比于 $(\theta_{2} - \theta_{1})^{2} + (\phi_{2} - \phi_{1})^{2}$。不过勾股定理的优良性质对于“无穷小”距离却得以保留。如图~\ref{fig:3.2} 所示，对于球面上相邻的两点，坐标分别为 $\{\theta, \phi\}$ 和 $\{\theta + \mathrm{d}\theta, \phi + \mathrm{d}\phi\}$，无穷小距离的平方为
+\begin{equation}
+  (\mathrm{d}s)^{2} = R^{2}(\mathrm{d}\theta)^{2} + R^{2}\sin^{2}\theta\,(\mathrm{d}\phi)^{2} =
+  \begin{pmatrix} \mathrm{d}\theta & \mathrm{d}\phi \end{pmatrix}
+  \begin{pmatrix} R^{2} & 0 \\ 0 & R^{2}\sin^{2}\theta \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}\theta \\ \mathrm{d}\phi \end{pmatrix}, \label{eq:3.2}
+\end{equation}
+其是无穷小坐标差 $\mathrm{d}\theta$ 和 $\mathrm{d}\phi$ 的平方和（二次型），只不过系数不再是 1。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_2.tex}
+  \caption{2 维球面上的无穷小距离。}
+  \label{fig:3.2}
+\end{figure}
+
+无穷小距离的这一特点并不是偶然的。对于一般的空间，在某点附近可以用平直的线性空间（即切空间）来近似，而线性空间中勾股定理总是成立的。记空间坐标为 $\{q^{a}\}$，则无穷小距离的平方总可以表示成坐标微分 $\{\mathrm{d}q^{a}\}$ 的二次型。这个“无穷小距离的平方”有一个专门的名字，被称作线元（line element），通常记作 $\mathrm{d}s^{2}$，写成矩阵形式即
+\begin{equation}
+  \mathrm{d}s^{2} =
+  \begin{pmatrix} \mathrm{d}q^{1} & \cdots & \mathrm{d}q^{s} \end{pmatrix}
+  \begin{pmatrix}
+    g_{11} & \cdots & g_{1s} \\
+    \vdots & \ddots & \vdots \\
+    g_{s1} & \cdots & g_{ss}
+  \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}q^{1} \\ \vdots \\ \mathrm{d}q^{s} \end{pmatrix}, \label{eq:3.3}
+\end{equation}
+这里由二次型的系数构成的对称矩阵 $g_{ab}$ 被称作度规（metric）。
+
+\subsection{一些典型空间的度规}
+
+下面介绍一些简单且典型空间的度规。为了求得某个空间的度规，一个常用的技巧是将该空间的坐标与直角坐标联系起来，因为欧氏空间在直角坐标下的度规已知，所以就很容易得到相应空间中的度规。
+
+对于 2 维欧氏空间，取直角坐标 $\{x, y\}$，线元 $\mathrm{d}s^{2}$ 为
+\begin{equation}
+  \mathrm{d}s^{2} = (\mathrm{d}x)^{2} + (\mathrm{d}y)^{2} \equiv
+  \begin{pmatrix} \mathrm{d}x & \mathrm{d}y \end{pmatrix}
+  \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}x \\ \mathrm{d}y \end{pmatrix}. \label{eq:3.4}
+\end{equation}
+于是 2 维欧氏空间的线元可以写成
+\begin{equation}
+  \mathrm{d}s^{2} = \sum_{i=1}^{2}\sum_{j=1}^{2}\delta_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j}, \quad
+  \boxed{\delta_{ij} \equiv \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}}, \quad i, j = 1, 2, \label{eq:3.5}
+\end{equation}
+其中 $\delta_{ij}$ 即 2 维欧氏空间的度规在直角坐标 $\{x^{1}, x^{2}\} \equiv \{x, y\}$ 下的形式，是一个 $2 \times 2$ 的单位矩阵。若取极坐标 $\{r, \phi\}$，与直角坐标关系为 $x = r\cos\phi$ 和 $y = r\sin\phi$，代入线元在直角坐标下的表达式 \eqref{eq:3.5}，
+\[
+  \mathrm{d}s^{2} = (\mathrm{d}x)^{2} + (\mathrm{d}y)^{2} = (\mathrm{d}r\cos\phi - r\sin\phi\,\mathrm{d}\phi)^{2} + (\mathrm{d}r\sin\phi + r\cos\phi\,\mathrm{d}\phi)^{2},
+\]
+化简得到
+\begin{equation}
+  \mathrm{d}s^{2} = (\mathrm{d}r)^{2} + r^{2}(\mathrm{d}\phi)^{2} =
+  \begin{pmatrix} \mathrm{d}r & \mathrm{d}\phi \end{pmatrix}
+  \begin{pmatrix} 1 & 0 \\ 0 & r^{2} \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}r \\ \mathrm{d}\phi \end{pmatrix}. \label{eq:3.6}
+\end{equation}
+仿照 \eqref{eq:3.5} 的形式，2 维欧氏空间的线元即可写成
+\begin{equation}
+  \mathrm{d}s^{2} = \sum_{i=1}^{2}\sum_{j=1}^{2}g_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j}, \quad
+  \boxed{g_{ij} = \begin{pmatrix} 1 & 0 \\ 0 & r^{2} \end{pmatrix}}, \quad i, j = r, \phi, \label{eq:3.7}
+\end{equation}
+其中 $g_{ij}$ 即 2 维欧氏空间的度规在极坐标 $\{x^{1}, x^{2}\} \equiv \{r, \phi\}$ 下的形式。
+
+考虑 3 维欧氏空间，取直角坐标 $\{x, y, z\}$，线元 $\mathrm{d}s^{2}$ 为
+\begin{equation}
+  \mathrm{d}s^{2} = (\mathrm{d}x^{1})^{2} + (\mathrm{d}x^{2})^{2} + (\mathrm{d}x^{3})^{2} \equiv
+  \begin{pmatrix} \mathrm{d}x^{1} & \mathrm{d}x^{2} & \mathrm{d}x^{3} \end{pmatrix}
+  \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}x^{1} \\ \mathrm{d}x^{2} \\ \mathrm{d}x^{3} \end{pmatrix}. \label{eq:3.8}
+\end{equation}
+于是 3 维欧氏空间的线元在直角坐标下即写成
+\begin{equation}
+  \mathrm{d}s^{2} = \sum_{i=1}^{3}\sum_{j=1}^{3}\delta_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j}, \quad
+  \boxed{\delta_{ij} \equiv \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}}, \quad i, j = 1, 2, 3. \label{eq:3.9}
+\end{equation}
+若取球坐标 $\{x^{1}, x^{2}, x^{3}\} \equiv \{r, \theta, \phi\}$，利用坐标变换关系
+\begin{equation}
+  x = r\sin\theta\cos\phi, \quad y = r\sin\theta\sin\phi, \quad z = r\cos\theta, \label{eq:3.10}
+\end{equation}
+可以验证（见习题~3.2），3 维欧氏空间的线元在球坐标下可写成
+\begin{equation}
+  \mathrm{d}s^{2} = (\mathrm{d}r)^{2} + r^{2}(\mathrm{d}\theta)^{2} + r^{2}\sin^{2}\theta\,(\mathrm{d}\phi)^{2} =
+  \begin{pmatrix} \mathrm{d}r & \mathrm{d}\theta & \mathrm{d}\phi \end{pmatrix}
+  \begin{pmatrix} 1 & 0 & 0 \\ 0 & r^{2} & 0 \\ 0 & 0 & r^{2}\sin^{2}\theta \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}r \\ \mathrm{d}\theta \\ \mathrm{d}\phi \end{pmatrix}, \label{eq:3.11}
+\end{equation}
+即
+\begin{equation}
+  \mathrm{d}s^{2} = \sum_{i=1}^{3}\sum_{j=1}^{3}g_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j}, \quad
+  g_{ij} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & r^{2} & 0 \\ 0 & 0 & r^{2}\sin^{2}\theta \end{pmatrix}, \quad i, j = r, \theta, \phi. \label{eq:3.12}
+\end{equation}
+
+考虑 3 维欧氏空间中的 2 维球面，半径为 $R$。取球坐标，将线元 \eqref{eq:3.12} 限制在球面（$r = R$）上，即有
+\begin{equation}
+  \mathrm{d}s^{2} = R^{2}(\mathrm{d}\theta)^{2} + R^{2}\sin^{2}\theta\,(\mathrm{d}\phi)^{2} =
+  \begin{pmatrix} \mathrm{d}\theta & \mathrm{d}\phi \end{pmatrix}
+  \begin{pmatrix} R^{2} & 0 \\ 0 & R^{2}\sin^{2}\theta \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}\theta \\ \mathrm{d}\phi \end{pmatrix}, \label{eq:3.13}
+\end{equation}
+所以 2 维球面上的线元为
+\begin{equation}
+  \mathrm{d}s^{2} = \sum_{i=1}^{2}\sum_{j=1}^{2}g_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j}, \quad
+  g_{ij} = \begin{pmatrix} R^{2} & 0 \\ 0 & R^{2}\sin^{2}\theta \end{pmatrix}, \quad i, j = \theta, \phi. \label{eq:3.14}
+\end{equation}
+
+\subsection{度规的一般定义}
+
+通过以上的例子可知，度规其实就是勾股定理在无穷小距离上的推广。当选择某个坐标 $\{q^{a}\}$，空间中的线元总是可以表达成坐标微分 $\{\mathrm{d}q^{a}\}$ 的“二次型”：
+\begin{equation}
+  \mathrm{d}s^{2} = \sum_{a=1}^{D}\sum_{b=1}^{D}g_{ab}\mathrm{d}q^{a}\mathrm{d}q^{b}, \label{eq:3.15}
+\end{equation}
+这里 $D$ 代表空间的维数，$g_{ab}$ 即度规，是非退化即 $\det g_{ab} \neq 0$，且对称的即 $g_{ab} = g_{ba}$。物理学中习惯采用所谓爱因斯坦求和约定（Einstein summation convention）：一对重复的上下指标默认求和，从而略去对重复指标的求和号。于是线元通常写成
+\begin{equation}
+  \boxed{\mathrm{d}s^{2} = g_{ab}\mathrm{d}q^{a}\mathrm{d}q^{b}.} \label{eq:3.16}
+\end{equation}
+给定了如 \eqref{eq:3.16} 形式的线元，即给定了度规。由以上的例子，度规一般可以是坐标的函数，即 $g_{ab} = g_{ab}(\bm{q})$。在指标运算中，使用爱因斯坦求和约定会简洁很多。因此从现在开始，我们默认采用爱因斯坦求和约定。
+
+给定度规 $g_{ab}$（一个非退化的对称矩阵），可以求其矩阵的逆，被称作逆度规（inverse metric），其也是一个对称矩阵。用矩阵符号来写，即有
+\[
+  \bm{g}^{-1}\bm{g} = \mathbf{1}, \quad \text{即} \quad \sum_{c}(\bm{g}^{-1})_{ac}g_{cb} = \delta_{ab}.
+\]
+习惯上定义上指标的 $g^{ab}$ 为
+\begin{equation}
+  \boxed{g^{ab} := (\bm{g}^{-1})_{ab}.} \label{eq:3.17}
+\end{equation}
+这时逆度规即满足
+\begin{equation}
+  \boxed{g^{ac}g_{cb} \equiv \delta^{a}{}_{b}}, \quad \text{等价地} \quad \boxed{g_{ac}g^{cb} \equiv \delta_{a}{}^{b}.} \label{eq:3.18}
+\end{equation}
+
+\begin{example}[逆度规]
+2 维欧氏空间的度规 \eqref{eq:3.5} 的逆也是单位矩阵，记作 $\delta^{ij} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$，其满足逆度规的定义 \eqref{eq:3.18}：
+\begin{equation}
+  \delta^{ik}\delta_{kj} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \equiv \delta^{i}{}_{j}. \label{eq:3.19}
+\end{equation}
+2 维球面的度规 \eqref{eq:3.14} 的逆为
+\begin{equation}
+  g^{ij} = \begin{pmatrix} \frac{1}{R^{2}} & 0 \\ 0 & \frac{1}{R^{2}\sin^{2}\theta} \end{pmatrix}. \label{eq:3.20}
+\end{equation}
+可以验证其满足 \eqref{eq:3.18}：
+\begin{equation}
+  g^{ik}g_{kj} = \begin{pmatrix} \frac{1}{R^{2}} & 0 \\ 0 & \frac{1}{R^{2}\sin^{2}\theta} \end{pmatrix}\begin{pmatrix} R^{2} & 0 \\ 0 & R^{2}\sin^{2}\theta \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \equiv \delta^{i}{}_{j}. \label{eq:3.21}
+\end{equation}
+\end{example}
+
+\subsection{时空的度规}
+
+爱因斯坦狭义相对论的时空背景是所谓闵可夫斯基时空（Minkowski spacetime），简称闵氏时空。取直角坐标
+\begin{equation}
+  \{x^{\mu}\} = \{x^{0}, x^{1}, x^{2}, x^{3}\} = \{ct, x, y, z\}, \label{eq:3.22}
+\end{equation}
+闵氏时空的线元为
+\begin{equation}
+  \mathrm{d}s^{2} = -c^{2}(\mathrm{d}t)^{2} + (\mathrm{d}x)^{2} + (\mathrm{d}y)^{2} + (\mathrm{d}z)^{2} = \eta_{\mu\nu}\mathrm{d}x^{\mu}\mathrm{d}x^{\nu}, \label{eq:3.23}
+\end{equation}
+因此闵氏时空的度规为
+\begin{equation}
+  \eta_{\mu\nu} = \begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}. \label{eq:3.24}
+\end{equation}
+根据逆度规的定义 \eqref{eq:3.18}，闵氏时空中的逆度规即
+\begin{equation}
+  \eta^{\mu\nu} = \begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}, \label{eq:3.25}
+\end{equation}
+与度规 $\eta_{\mu\nu}$ 形式上全等。对比上面欧氏空间度规的例子，可见在直角坐标下，闵氏时空的度规区别在于时间分量的符号从 $+1$ 变成了 $-1$。
+
+对于一个一般的时空背景，度规可以写成
+\begin{equation}
+  \mathrm{d}s^{2} = g_{\mu\nu}(\bm{x})\mathrm{d}x^{\mu}\mathrm{d}x^{\nu}, \label{eq:3.26}
+\end{equation}
+这里 $g_{\mu\nu}(\bm{x})$ 本身也是时空坐标的函数（例如弯曲时空）。需要强调，度规分量依赖坐标并不意味着时空一定是“弯曲”的；就像在极坐标或球坐标下的欧氏空间，度规分量显含坐标，但是空间仍然是平直的。
+
+\subsection{逆变与协变}
+
+以上我们规定度规 $g_{ab}$ 的指标写在下方，逆度规 $g^{ab}$ 的指标写在上方。这种“上/下”指标的区分即所谓逆变（contravariant）和协变（covariant）的概念。简言之，在矢量或张量上方的张量指标被称为逆变指标（contravariant index）或者上标（upper index），在下方的指标被称为协变指标（covariant index）或者下标（lower index）。以 2 维为例，广义速度
+\begin{equation}
+  \dot{q}^{a} = \begin{pmatrix} \dot{q}^{1} \\ \dot{q}^{2} \end{pmatrix} \label{eq:3.27}
+\end{equation}
+的指标是上标，因此被称为逆变矢量（contravariant vector），广义动量
+\begin{equation}
+  p_{a} = \begin{pmatrix} p_{1} \\ p_{2} \end{pmatrix} \label{eq:3.28}
+\end{equation}
+的指标是下标，则被称作协变矢量（covariant vector）。对于带 2 个指标的二阶张量，可以两个指标都是逆变，例如逆度规 $g^{ab}$；也可以两个指标都是协变，例如度规 $g_{ab}$；还可能有一个指标逆变、一个指标协变的混合情况：
+\begin{equation}
+  X^{a}{}_{b} = \begin{pmatrix} X^{1}{}_{1} & X^{1}{}_{2} \\ X^{2}{}_{1} & X^{2}{}_{2} \end{pmatrix}, \quad
+  Y_{a}{}^{b} = \begin{pmatrix} Y_{1}{}^{1} & Y_{1}{}^{2} \\ Y_{2}{}^{1} & Y_{2}{}^{2} \end{pmatrix}. \label{eq:3.31}
+\end{equation}
+
+有了逆变和协变的概念之后，我们将爱因斯坦求和约定进一步明确为：一个上标和一个下标重复，默认求和。这样的操作被称为指标缩并（contraction）。被缩并的一对指标被称为哑指标（dummy index）。例如，$g_{ab}A^{b} \equiv \sum_{b=1}^{3}g_{ab}A^{b} \equiv g_{ac}A^{c}$。
+
+逆变矢量 $A^{a}$ 与度规收缩后得到的 $g_{ab}A^{b}$ 相当于一个协变矢量，习惯上记作
+\begin{equation}
+  A_{a} := g_{ab}A^{b}. \label{eq:3.32}
+\end{equation}
+类似地，
+\begin{equation}
+  T^{ab} := g^{ac}g^{bd}T_{cd}, \quad T^{a}{}_{b} := g^{ac}T_{cb}, \quad T_{a}{}^{b} := T_{ac}g^{cb}, \label{eq:3.33}
+\end{equation}
+这种用度规将上下指标互换的操作也被称作指标升降。两个矢量的内积（inner product）定义为
+\begin{equation}
+  \bm{A} \cdot \bm{B} := g_{ab}A^{a}B^{b} = g^{ab}A_{a}B_{b} = A_{a}B^{a} = A^{a}B_{a}. \label{eq:3.34}
+\end{equation}
+
+\begin{example}[闵氏时空矢量的内积]
+考虑 2 维闵氏时空，度规为 $g_{\mu\nu} = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$。给定逆变矢量 $A^{\mu} = \begin{pmatrix} a \\ b \end{pmatrix}$ 和 $B^{\mu} = \begin{pmatrix} c \\ d \end{pmatrix}$，有
+\[
+  A_{\mu} = g_{\mu\nu}A^{\nu} = \begin{pmatrix} -a \\ b \end{pmatrix}, \quad
+  B_{\mu} = g_{\mu\nu}B^{\nu} = \begin{pmatrix} -c \\ d \end{pmatrix}.
+\]
+两矢量的内积为
+\[
+  \bm{A} \cdot \bm{B} = g_{\mu\nu}A^{\mu}B^{\nu} = \begin{pmatrix} a & b \end{pmatrix}\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} c \\ d \end{pmatrix} = -ac + bd.
+\]
+\end{example}
+
+对于平直的闵氏时空，即 $g_{\mu\nu} \equiv \eta_{\mu\nu}$。任意一个协变矢量 $A_{\mu}$ 和逆变矢量 $B^{\mu}$ 的内积 $A_{\mu}B^{\mu}$ 是洛伦兹变换下的不变量，即所谓洛伦兹标量。闵氏时空的线元可写成
+\begin{equation}
+  \mathrm{d}s^{2} = \eta_{\mu\nu}\mathrm{d}x^{\mu}\mathrm{d}x^{\nu} \equiv \eta^{\mu\nu}\mathrm{d}x_{\mu}\mathrm{d}x_{\nu} = \mathrm{d}x_{\mu}\mathrm{d}x^{\mu}, \label{eq:3.35}
+\end{equation}
+即（无穷小）矢量 $\mathrm{d}x^{\mu}$ 和自己的内积，故是洛伦兹标量。
+
+\section{参考系}
+
+\subsection{观测者}
+
+为了进行物理观测就需要观测者（observer）。一个观测者即是一条世界线。每个观测者自身时钟的读数被称为该观测者的固有时（proper time），其数值用 $\tau$ 表示。从数学上来说，固有时 $\tau$ 是用来对该观测者世界线做参数化的一个参数，即
+\begin{equation}
+  \tau \rightarrow x^{\mu} = x^{\mu}(\tau). \label{eq:3.36}
+\end{equation}
+固有时衡量的即是观测者世界线的长度（除以光速）：
+\begin{equation}
+  |\mathrm{d}s| = c\,\mathrm{d}\tau. \label{eq:3.37}
+\end{equation}
+4 维的概念——时空、世界线——都是绝对的。因此世界线的长度——固有时——也是绝对的，与具体的坐标无关。
+
+\subsection{参考系}
+
+为了对整个时空进行观测，需要在时空中处处设置观测者，且不同观测者之间的世界线不相交。这种时空中处处存在的、世界线不相交的观测者的集合就构成一个参考系（reference frame）。
+
+\subsection{惯性参考系}
+
+惯性参考系更本质的定义是从时空性质出发：惯性参考系即空间均匀且各向同性、时间均匀流逝的参考系。不是惯性参考系的参考系即非惯性参考系。
+
+\section{相对性原理}
+
+相对性原理是物理学最基本的原理之一：物理定律在所有允许的参考系中具有相同形式。
+
+\subsection{伽利略相对性原理}
+
+伽利略提出：物理定律在一切惯性参考系中具有相同的形式，任何力学实验都不能区分静止和匀速运动的惯性参考系。体现伽利略相对性原理的变换是伽利略变换（Galilean transformation）：
+\begin{equation}
+  t \rightarrow \tilde{t} = t, \quad \bm{x} \rightarrow \tilde{\bm{x}} = \bm{x} + \bm{v}t, \label{eq:3.38}
+\end{equation}
+写成 4 维形式为
+\begin{equation}
+  x^{\mu} \rightarrow \tilde{x}^{\mu} = \Gamma^{\mu}{}_{\nu}x^{\nu}, \quad
+  \Gamma^{\mu}{}_{\nu} = \begin{pmatrix} 1 & 0 & 0 & 0 \\ v^{1} & 1 & 0 & 0 \\ v^{2} & 0 & 1 & 0 \\ v^{3} & 0 & 0 & 1 \end{pmatrix}. \label{eq:3.40}
+\end{equation}
+在伽利略变换下，时空线元变换为
+\begin{equation}
+  \mathrm{d}\tilde{s}^{2} = -c^{2}\left(1 - \frac{v^{2}}{c^{2}}\right)\mathrm{d}t^{2} + 2\delta_{ij}v^{i}\mathrm{d}t\,\mathrm{d}x^{j} + \delta_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j} \neq \mathrm{d}s^{2}. \label{eq:3.41}
+\end{equation}
+当然，空间长度是不变的，即 $\mathrm{d}\tilde{s}^{2}|_{\mathrm{d}\tilde{t}=0} = \mathrm{d}s^{2}|_{\mathrm{d}t=0} = \delta_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j}$。
+
+\subsection{爱因斯坦狭义相对性原理}
+
+爱因斯坦把伽利略相对性原理推广到包括电磁学在内的整个物理学领域：物理定律在一切惯性参考系中具有相同形式。爱因斯坦狭义相对性原理与光速不变原理是狭义相对论的两个基本公设。体现爱因斯坦相对论时空观的是洛伦兹变换（Lorentz transformation），其是保证闵氏时空线元不变的线性坐标变换。将相对性原理从惯性系推广至非惯性系，就得到广义相对性原理：物理定律在一切参考系中具有相同形式。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[3.1] 考虑 2 维欧氏空间，取一般坐标 $\{u, v\}$，与直角坐标关系为 $x = x(u, v)$，$y = y(u, v)$。求 2 维欧氏空间度规在 $\{u, v\}$ 坐标下的形式。
+  \item[3.2] 考虑 3 维欧氏空间，已知球坐标与直角坐标的关系为 $x = r\sin\theta\cos\phi$，$y = r\sin\theta\sin\phi$，$z = r\cos\theta$。求 3 维欧氏空间度规在球坐标下的形式。
+  \item[3.3] 如图~\ref{fig:3.3} 所示，2 维环面参数方程为 $x = (R + r\cos\theta)\cos\phi$，$y = (R + r\cos\theta)\sin\phi$，$z = r\sin\theta$，其中 $R$ 和 $r$ 是常数，$\{\theta, \phi\}$ 为环面的坐标，取值为 $0$ 到 $2\pi$。求 2 维环面的度规。
+  \begin{center}
+    \input{figures/tikz/fig3_3.tex}
+    \captionof{figure}{}\label{fig:3.3}
+  \end{center}
+  \item[3.4] 某 2 维空间度规为 $g_{ab}$，考虑（协变）矢量 $V_{a}$、（逆变）矢量 $A^{a}$、2 阶张量 $T_{ab}$。默认爱因斯坦求和约定，则下列表达式中，哪些是有意义的，哪些是无意义的？对于有意义的表达式，写出其求和的具体展开式（例如：$V_{a}A^{a} = V_{1}A^{1} + V_{2}A^{2}$）。（1）$V_{a}T_{ab}$；（2）$g^{ab}V_{a}$；（3）$g^{aa}$；（4）$A^{a}T_{ab}$；（5）$g^{ab}V_{a}T_{ab}$；（6）$g^{ab}V_{b}A^{c}T_{ac}$。
+  \item[3.5] 已知闵氏时空中的洛伦兹变换为线性坐标变换 $x^{\mu} \rightarrow \tilde{x}^{\mu} = \Lambda^{\mu}{}_{\nu}x^{\nu}$，其中 $\Lambda^{\mu}{}_{\nu}$ 为常矩阵。（1）验证若在洛伦兹变换下度规形式不变，则 $\Lambda^{\mu}{}_{\nu}$ 满足 $\eta_{\mu\nu}\Lambda^{\mu}{}_{\rho}\Lambda^{\nu}{}_{\sigma} = \eta_{\rho\sigma}$；（2）考虑 2 维情形，度规为 $\eta_{\mu\nu} = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$，验证 $\Lambda^{\mu}{}_{\nu} = \begin{pmatrix} \cosh\beta & \sinh\beta \\ \sinh\beta & \cosh\beta \end{pmatrix}$（$\beta$ 为常数）满足（1）的条件。
+  \item[3.6] 考虑 4 维时空，已知闵氏度规 $\eta_{\mu\nu}$ 及其逆 $\eta^{\mu\nu}$ 满足 $\eta^{\mu\rho}\eta_{\rho\nu} = \delta^{\mu}{}_{\nu}$，这里 $\delta^{\mu}{}_{\nu}$ 为单位矩阵。（1）求 $\delta_{\mu}{}^{\nu}$ 的矩阵形式；（2）求 $\eta^{\mu}{}_{\nu}$ 的矩阵形式；（3）默认爱因斯坦求和约定，求 $\eta^{\mu}{}_{\mu}$ 和 $\eta_{\mu\nu}\eta^{\mu\nu}$；（4）给定某矢量 $A_{\mu}$，求 $\frac{\partial A^{\mu}}{\partial A^{\nu}}$、$\frac{\partial A^{\mu}}{\partial A_{\nu}}$、$\frac{\partial A_{\mu}}{\partial A^{\nu}}$ 和 $\frac{\partial A_{\mu}}{\partial A_{\nu}}$，用度规或单位矩阵表示出来（约定 $\nu$ 为行指标，$\mu$ 为列指标）；（5）定义 $A^{2} \equiv A_{\mu}A^{\mu}$，求 $\frac{\partial A^{2}}{\partial A^{\mu}}$；（6）求变分 $\delta A$，用 $\delta A_{\mu}$ 表示。
+  \item[3.7] 考虑某 2 维空间，度规为 $g_{ab} = \begin{pmatrix} g & 0 \\ 0 & h \end{pmatrix}$，给定某矢量 $V_{a} = \begin{pmatrix} u \\ v \end{pmatrix}$ 和某二阶张量 $T_{ab} \equiv \begin{pmatrix} a & b \\ c & d \end{pmatrix}$。（1）求逆度规 $g^{ab}$；（2）求 $V^{a}, T^{ab}, T^{b}{}_{a}, T_{a}{}^{b}$ 的矩阵形式；（3）利用上面的结果，写出 $T_{ab}V^{a}V^{b}$、$T^{ab}V_{a}V_{b}$、$T_{a}{}^{b}V^{a}V_{b}$ 和 $T^{b}{}_{a}V_{b}V^{a}$ 的具体矩阵表达式，并证明它们都相等。
+\end{enumerate}

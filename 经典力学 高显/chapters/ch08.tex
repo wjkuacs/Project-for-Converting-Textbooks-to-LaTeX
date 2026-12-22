@@ -1,0 +1,268 @@
+\chapter{两体问题}
+
+\section{两体系统}
+
+两个相互作用粒子组成的封闭体系即两体系统。研究两体系统的运动问题即所谓两体问题（two-body problem）。
+
+\subsection{两体系统的拉格朗日量}
+
+设两粒子质量分别为 $m_{1}, m_{2}$，位置为 $\bm{x}_{1}, \bm{x}_{2}$。在空间均匀和各向同性要求下，相互作用势能只依赖相对距离 $V(|\bm{x}_{1} - \bm{x}_{2}|)$，故两体系统的拉格朗日量为
+\begin{equation}
+  \boxed{L = \frac{1}{2}m_{1}\dot{\bm{x}}_{1}^{2} + \frac{1}{2}m_{2}\dot{\bm{x}}_{2}^{2} - V(|\bm{x}_{1} - \bm{x}_{2}|).} \label{eq:8.4}
+\end{equation}
+
+\subsection{两体系统的退耦}
+
+引入质心位置 $\bm{x}_{\mathrm{c}}$ 和相对位矢 $\bm{r}$（如图~\ref{fig:8.1} 所示）：
+\begin{equation}
+  \bm{x}_{\mathrm{c}} := \frac{m_{1}\bm{x}_{1} + m_{2}\bm{x}_{2}}{m_{1} + m_{2}}, \quad \bm{r} := \bm{x}_{1} - \bm{x}_{2}. \label{eq:8.10}
+\end{equation}
+定义总质量 $m_{\mathrm{t}} \equiv m_{1} + m_{2}$ 与约化质量（reduced mass）
+\begin{equation}
+  \boxed{m_{\mathrm{r}} \equiv \frac{m_{1}m_{2}}{m_{1} + m_{2}}.} \label{eq:8.13}
+\end{equation}
+两体系统完全退耦为自由质心运动和中心势场中的相对运动：
+\begin{equation}
+  L_{\mathrm{c}} = \frac{1}{2}m_{\mathrm{t}}\dot{\bm{x}}_{\mathrm{c}}^{2}, \quad \boxed{L_{\mathrm{r}} = \frac{1}{2}m_{\mathrm{r}}\dot{\bm{r}}^{2} - V(r).} \label{eq:8.15}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_1.tex}
+  \caption{两体系统的退耦。}
+  \label{fig:8.1}
+\end{figure}
+
+\section{中心势场}
+
+\subsection{中心势场中的运动}
+
+记 $m \equiv m_{\mathrm{r}}$，运动方程为
+\begin{equation}
+  \boxed{m\ddot{\bm{r}} = -V'(r)\frac{\bm{r}}{r}.} \label{eq:8.17}
+\end{equation}
+球坐标下拉格朗日量为
+\begin{equation}
+  \boxed{L = \frac{1}{2}m\bigl(\dot{r}^{2} + r^{2}\dot{\theta}^{2} + r^{2}\sin^{2}\theta\,\dot{\phi}^{2}\bigr) - V(r).} \label{eq:8.18}
+\end{equation}
+由空间各向同性，角动量矢量守恒：$\boxed{\bm{J} = \bm{r}\times\bm{p} = \text{常矢量}}$，因此粒子运动始终限制在与 $\bm{J}$ 垂直的平面内（如图~\ref{fig:8.2} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_2.tex}
+  \caption{中心势场中粒子做平面运动。}
+  \label{fig:8.2}
+\end{figure}
+
+在轨道平面内取极坐标 $\{r, \phi\}$，拉格朗日量为
+\begin{equation}
+  \boxed{L = \frac{1}{2}m(\dot{r}^{2} + r^{2}\dot{\phi}^{2}) - V(r).} \label{eq:8.22}
+\end{equation}
+对应的两个运动常数为角动量大小与总能量：
+\begin{align}
+  \boxed{p_{\phi} \equiv mr^{2}\dot{\phi} = J = \text{常数},} \label{eq:8.23} \\
+  \boxed{E \equiv \frac{1}{2}m(\dot{r}^{2} + r^{2}\dot{\phi}^{2}) + V(r) = \text{常数}.} \label{eq:8.24}
+\end{align}
+其中 \eqref{eq:8.23} 即开普勒第二定律（面积速度守恒，如图~\ref{fig:8.3} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_3.tex}
+  \caption{开普勒第二定律：经过相同时间，轨道与中心连线所围成的面积相等。}
+  \label{fig:8.3}
+\end{figure}
+
+消去 $\dot{\phi}$ 得到径向方程
+\begin{equation}
+  \boxed{E = \frac{1}{2}m\dot{r}^{2} + \frac{J^{2}}{2mr^{2}} + V(r) \equiv \frac{1}{2}m\dot{r}^{2} + V_{\mathrm{eff}}(r).} \label{eq:8.25}
+\end{equation}
+积分可得时间演化与轨道方程：
+\begin{align}
+  t &= \pm\int\frac{\mathrm{d}r}{\sqrt{\frac{2}{m}(E - V(r)) - \frac{J^{2}}{m^{2}r^{2}}}}, \label{eq:8.27} \\
+  \frac{mr^{2}}{J}\,\mathrm{d}\phi &= \pm\frac{\mathrm{d}r}{\sqrt{\frac{2}{m}(E - V(r)) - \frac{J^{2}}{m^{2}r^{2}}}}. \label{eq:8.29}
+\end{align}
+
+\subsection{有效势与贝特朗定理}
+
+定义有效势能 $\boxed{V_{\mathrm{eff}}(r) = V(r) + \frac{J^{2}}{2mr^{2}}}$。有界运动中粒子在转折点 $r_{1} \le r \le r_{2}$ 之间往复，一般情形下轨道进动而不闭合（如图~\ref{fig:8.4} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_4.tex}
+  \caption{中心势场中有界运动轨道的进动。}
+  \label{fig:8.4}
+\end{figure}
+
+贝特朗定理（Bertrand's theorem）指出：只有平方反比势与各向同性谐振子势
+\begin{equation}
+  \boxed{V \propto -\frac{1}{r} \quad \text{和} \quad V \propto r^{2}} \label{eq:8.36}
+\end{equation}
+中的一切有界轨道才是闭合的（如图~\ref{fig:8.5} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_5.tex}
+  \caption{贝特朗定理：(a) $V = -1/r$（粗实线）与小偏离轨道；(b) $V = r^{2}$（粗实线）与小偏离轨道。}
+  \label{fig:8.5}
+\end{figure}
+
+\section{开普勒问题}
+
+\subsection{开普勒问题的求解}
+
+考虑吸引势 $\boxed{V(r) = -\frac{\alpha}{r}}\,(\alpha > 0)$，有效势为
+\begin{equation}
+  \boxed{V_{\mathrm{eff}}(r) = -\frac{\alpha}{r} + \frac{J^{2}}{2mr^{2}},} \label{eq:8.38}
+\end{equation}
+极小值位于 $r_{\mathrm{m}} = \frac{J^{2}}{m\alpha}$，$V_{\mathrm{eff}}(r_{\mathrm{m}}) = -\frac{\alpha^{2}m}{2J^{2}}$，如图~\ref{fig:8.6}(a) 所示。定义半通径与偏心率
+\begin{equation}
+  p := \frac{J^{2}}{m\alpha}, \quad e := \sqrt{1 + \frac{2EJ^{2}}{m\alpha^{2}}}, \label{eq:8.41}
+\end{equation}
+积分轨道方程 \eqref{eq:8.29} 得到圆锥曲线方程（如图~\ref{fig:8.6}(b) 所示）：
+\begin{equation}
+  \boxed{r(\phi) = \frac{p}{1 + e\cos\phi}.} \label{eq:8.43}
+\end{equation}
+当 $E < 0\,(e < 1)$ 时为椭圆轨道，$E = 0\,(e = 1)$ 为抛物线，$E > 0\,(e > 1)$ 为双曲线。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_6.tex}
+  \caption{(a) 开普勒问题中径向运动的有效势能。(b) 给定 $p$、不同偏心率 $e$ 对应的轨道。}
+  \label{fig:8.6}
+\end{figure}
+
+椭圆轨道的半长轴、半短轴及周期（开普勒第三定律）分别为
+\begin{align}
+  a &= \frac{p}{1 - e^{2}} = \frac{\alpha}{2|E|}, \quad b = a\sqrt{1 - e^{2}} = \frac{J}{\sqrt{2m|E|}}, \label{eq:8.45} \\
+  T &= \pi\alpha\sqrt{\frac{m}{2|E|^{3}}} = 2\pi\sqrt{\frac{m}{\alpha}a^{3}}. \label{eq:8.46}
+\end{align}
+
+\subsection{拉普拉斯-龙格-楞次矢量}
+
+开普勒问题除能量与角动量外，还存在额外的守恒矢量——拉普拉斯-龙格-楞次（LRL）矢量：
+\begin{equation}
+  \boxed{\bm{A} = \bm{p}\times\bm{J} - \alpha m\frac{\bm{r}}{r}.} \label{eq:8.47}
+\end{equation}
+LRL 矢量满足 $\boxed{\bm{A}\cdot\bm{J} \equiv 0}$（位于轨道平面内，如图~\ref{fig:8.7} 所示）及
+\begin{equation}
+  \boxed{A^{2} = m^{2}\alpha^{2} + 2mEJ^{2}.} \label{eq:8.53}
+\end{equation}
+由 $\bm{A}\cdot\bm{r} = Ar\cos\phi = J^{2} - \alpha mr$ 可直接导出轨道方程 $r(\phi) = \frac{J^{2}}{\alpha m + A\cos\phi}$。矢量 $\bm{A}, \bm{p}\times\bm{J}, \alpha m\hat{\bm{r}}$ 的几何关系如图~\ref{fig:8.8} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_7.tex}
+  \caption{LRL 矢量位于轨道平面上。}
+  \label{fig:8.7}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_8.tex}
+  \caption{开普勒问题椭圆轨道情形 $\bm{A}$、$\bm{p}\times\bm{J}$ 和 $\alpha m\hat{\bm{r}}$ 的几何关系。}
+  \label{fig:8.8}
+\end{figure}
+
+在动量空间中，粒子轨迹恒为圆周（如图~\ref{fig:8.9} 所示）：
+\begin{equation}
+  \boxed{\left(\bm{p} - \frac{\bm{J}\times\bm{A}}{J^{2}}\right)^{2} = \left(\frac{\alpha m}{J}\right)^{2}.} \label{eq:8.54}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_9.tex}
+  \caption{开普勒问题的动量轨迹为圆。}
+  \label{fig:8.9}
+\end{figure}
+
+\subsection{开普勒问题的对称性}
+
+LRL 矢量守恒来源于势能 $-\frac{\alpha}{r}$ 特有的动力学对称性，其无穷小变换为
+\begin{equation}
+  \delta_{(j)}x_{i} = \epsilon\bigl[2\dot{x}_{i}x_{j} - x_{i}\dot{x}_{j} - (\bm{r}\cdot\dot{\bm{r}})\delta_{ij}\bigr], \quad i, j = 1, 2, 3. \label{eq:8.56}
+\end{equation}
+由诺特定理导出运动常数 $Q_{(j)} = \frac{1}{m}A_{j}$。从几何角度，这对应 4 维转动群 $SO(4)$ 对称性。
+
+\section{弹性碰撞}
+
+由总动量守恒 $\bm{p}_{1} + \bm{p}_{2} = \bm{p}_{1}' + \bm{p}_{2}' = \bm{P}$ 和总动能守恒 $\frac{p_{1}^{2}}{2m_{1}} + \frac{p_{2}^{2}}{2m_{2}} = \frac{p_{1}'^{2}}{2m_{1}} + \frac{p_{2}'^{2}}{2m_{2}} = E$，质心系中碰撞前后两粒子动量大小相等：
+\begin{equation}
+  |\tilde{\bm{p}}_{1}| = |\tilde{\bm{p}}_{2}| = |\tilde{\bm{p}}_{1}'| = |\tilde{\bm{p}}_{2}'| = P_{\mathrm{r}} \equiv \sqrt{2m_{\mathrm{r}}E_{\mathrm{r}}}. \label{eq:8.66}
+\end{equation}
+一般惯性系与质心系中的动量圆图如图~\ref{fig:8.10} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_10.tex}
+  \caption{弹性碰撞的动量关系：(a) 一般惯性系，(b) 质心系。}
+  \label{fig:8.10}
+\end{figure}
+
+在靶核静止系（$m_{2}$ 碰前静止）中，如图~\ref{fig:8.11} 所示，偏转角满足
+\begin{equation}
+  \tan\phi_{1} = \frac{m_{2}\sin\theta}{m_{1} + m_{2}\cos\theta}, \quad \phi_{2} = \frac{\pi - \theta}{2}. \label{eq:8.67}
+\end{equation}
+当 $m_{1} > m_{2}$ 时，$m_{1}$ 有最大偏转角 $\sin\phi_{1\max} = \frac{m_{2}}{m_{1}}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_11.tex}
+  \caption{靶核静止系中的动量关系：(a) $m_{1} < m_{2}$，(b) $m_{1} > m_{2}$。}
+  \label{fig:8.11}
+\end{figure}
+
+\section{散射}
+
+\subsection{散射角}
+
+如图~\ref{fig:8.12} 所示，散射角为 $\theta = \pi - 2\varphi_{0}$。引入无穷远速率 $v_{\infty}$ 与瞄准距离 $b$（$E = \frac{1}{2}m_{\mathrm{r}}v_{\infty}^{2}, J = m_{\mathrm{r}}bv_{\infty}$），得
+\begin{equation}
+  \varphi_{0} = \int_{r_{\min}}^{+\infty}\mathrm{d}r\,\frac{b}{r^{2}}\left(1 - \frac{b^{2}}{r^{2}} - \frac{2V(r)}{m_{\mathrm{r}}v_{\infty}^{2}}\right)^{-1/2}. \label{eq:8.71}
+\end{equation}
+排斥库仑势 $V(r) = 1/r$ 下的散射轨迹如图~\ref{fig:8.13} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_12.tex}
+  \caption{散射角。}
+  \label{fig:8.12}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_13.tex}
+  \caption{$V(r)=1/r$ 情形粒子的散射轨迹：(a) 给定 $b=2$，不同 $v_{\infty}$；(b) 给定 $v_{\infty}=1$，不同 $b$。}
+  \label{fig:8.13}
+\end{figure}
+
+\subsection{散射截面}
+
+如图~\ref{fig:8.14} 所示，微分散射截面定义为 $\mathrm{d}\sigma = \frac{\mathrm{d}N}{n}$。对于一一对应的 $\theta(b)$，有
+\begin{equation}
+  \mathrm{d}\sigma = 2\pi b(\theta)\left|\frac{\mathrm{d}b(\theta)}{\mathrm{d}\theta}\right|\mathrm{d}\theta = \frac{b(\theta)}{\sin\theta}\left|\frac{\mathrm{d}b(\theta)}{\mathrm{d}\theta}\right|\mathrm{d}\omega. \label{eq:8.75}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig8_14.tex}
+  \caption{微分散射截面。}
+  \label{fig:8.14}
+\end{figure}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[8.1] 根据习题~4.7 的结论，（1）求 $\{p_{x}, p_{y}, p_{z}\}$ 与 $\{p_{r}, p_{\theta}, p_{\phi}\}$ 的关系；（2）求 $p^{2}$ 在球坐标下的表达式。
+  \item[8.2] 两质量同为 $m$ 的小球用无质量弹簧（原长 $l$）连接，一端悬挂于固定点在竖直平面内摆动。若悬挂处突然脱落，求此后的运动情况。
+  \item[8.3] 粒子在中心势场 $V(r) = \frac{1}{2}kr^{2}\,(k > 0)$ 中运动：（1）证明轨道为椭圆并求轨道方程；（2）求圆周运动半径与周期。
+  \item[8.4] 粒子在中心势场 $V(r) = -\frac{\alpha}{r^{3}}\,(\alpha > 0)$ 中运动，定性讨论径向运动有界与无界的条件。
+  \item[8.5] 粒子在中心势场 $V(r) = -\frac{\alpha}{r} - \frac{\beta}{r^{2}}\,(\alpha, \beta > 0)$ 中运动，定性讨论径向运动有界与无界的条件。
+  \item[8.6] 对于开普勒问题，证明：（1）$\bm{A}\cdot\bm{J} = 0$；（2）$(\bm{J}\times\bm{A})^{2} = J^{2}A^{2}$；（3）\eqref{eq:8.54}。
+  \item[8.7] 证明 \eqref{eq:8.56} 下动能与势能变分均为时间全导数。
+  \item[8.8] 摆长为 $l$、质量为 $m$ 的球面摆，取球坐标 $\{\theta, \phi\}$：（1）写出拉格朗日量并分析运动常数；（2）求轨道方程与摆动周期的积分形式。
+  \item[8.9] 粒子在汤川势 $V(r) = -\alpha\frac{e^{-\lambda r}}{r}\,(\alpha, \lambda > 0)$ 中运动：（1）定性讨论有界与无界条件；（2）求圆周运动半径与周期。
+  \item[8.10] 已知轨道在极坐标下为螺旋线 $r(\phi) = a\phi^{2}$，求中心势场 $V(r)$。
+  \item[8.11] 半径为 $R$ 的球形势阱（$r > R$ 时 $V = 0$，$r \le R$ 时 $V = -V_{0}$），求微分散射截面。
+  \item[8.12] 求粒子在势场 $V(r) = \frac{\alpha}{r^{2}}\,(\alpha > 0)$ 中的微分散射截面。
+\end{enumerate}

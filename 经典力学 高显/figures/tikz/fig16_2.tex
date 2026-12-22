@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Left: curved time trajectories in (t, q, p)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-0.3,0) -- (3.0,0) node[right] {$\{q,p\}$};
+    \draw[->, thick] (0,-0.3) -- (0,2.8) node[above] {$t$};
+    \draw[thick, blue!75!black] (0.6,0.2) .. controls (1.3,1.0) and (0.5,1.8) .. (1.2,2.5);
+    \draw[thick, blue!75!black] (1.4,0.2) .. controls (2.1,1.0) and (1.3,1.8) .. (2.0,2.5);
+    \draw[thick, blue!75!black] (2.2,0.2) .. controls (2.7,1.0) and (2.0,1.8) .. (2.6,2.5);
+  \end{scope}
+
+  \draw[->, very thick, black!75] (3.3,1.3) -- (4.6,1.3) node[midway, above=2pt, font=\footnotesize] {正则变换};
+
+  % Right: straightened vertical lines in (t, Q, P)
+  \begin{scope}[shift={(5.1,0)}]
+    \draw[->, thick] (-0.3,0) -- (3.0,0) node[right] {$\{Q,P\}$};
+    \draw[->, thick] (0,-0.3) -- (0,2.8) node[above] {$t$};
+    \draw[thick, blue!75!black] (0.8,0.2) -- (0.8,2.5);
+    \draw[thick, blue!75!black] (1.6,0.2) -- (1.6,2.5);
+    \draw[thick, blue!75!black] (2.4,0.2) -- (2.4,2.5);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Axes top-left
+  \draw[->] (0.3,3.1) -- (1.4,3.1) node[below] {$x$};
+  \draw[->] (0.3,3.1) -- (0.3,4.0) node[left] {$y$};
+  % Turning center O
+  \coordinate (O) at (0.5,0.2);
+  \fill (O) circle (1.8pt) node[left=2pt] {$O$};
+  % Concentric dashed arcs
+  \draw[dashed] (O) ++(5:3.85) arc[start angle=5, end angle=82, radius=3.85];
+  \draw[dashed] (O) ++(2:3.35) arc[start angle=2, end angle=82, radius=3.35];
+  % Rear wheel B and front wheel A
+  \coordinate (B) at ($(O)+(12:3.35)$);
+  \coordinate (A) at ($(O)+(40:3.85)$);
+  \draw[dashed] (O) -- (B);
+  \draw[dashed] (O) -- (A);
+  \draw[dashed] (O) -- ($(O)+(3.5,0)$);
+  % Frame rod
+  \draw[thick] (B) -- (A) node[midway, right=3pt] {$l$};
+  % Wheels (short thick bars)
+  \draw[line width=2.2pt] ($(B)+(-82:0.28)$) -- ($(B)+(98:0.28)$);
+  \draw[line width=2.2pt] ($(A)+(-55:0.28)$) -- ($(A)+(125:0.28)$);
+  \node[right=4pt] at (B) {$B$};
+  \node[above right=2pt] at (A) {$A$};
+  % Angles
+  \draw (O) ++(0:1.5) arc[start angle=0, end angle=40, radius=1.5];
+  \node at ($(O)+(22:1.72)$) {$\theta$};
+  \draw (O) ++(0:2.2) arc[start angle=0, end angle=12, radius=2.2];
+  \node at ($(O)+(6:2.45)$) {$\phi$};
+\end{tikzpicture}

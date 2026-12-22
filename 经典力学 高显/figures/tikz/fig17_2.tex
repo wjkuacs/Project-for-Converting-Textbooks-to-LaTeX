@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Ellipses in (q,p)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-1.5,0) -- (1.7,0) node[right, font=\small] {$q$};
+    \draw[->, thick] (0,-1.4) -- (0,1.6) node[above, font=\small] {$p$};
+    \foreach \r/\c in {0.45/blue!90!black, 0.85/blue!70!black, 1.25/blue!50!black}{
+      \draw[thick, \c, postaction={decorate, decoration={markings, mark=at position 0.15 with {\arrow{Stealth}}}}] (0,0) ellipse ({\r} and {0.82*\r});
+    }
+    \node[font=\footnotesize] at (0,-1.8) {(a)};
+  \end{scope}
+
+  % (b) Horizontal lines in (\phi, J)
+  \begin{scope}[shift={(4.0,0)}]
+    \draw[->, thick] (-0.2,0) -- (2.7,0) node[right, font=\small] {$\phi$};
+    \draw[->, thick] (0,-0.2) -- (0,1.8) node[above, font=\small] {$J$};
+    \draw[dashed, gray!60] (2.1,0) -- (2.1,1.6);
+    \node[below, font=\tiny] at (0,0) {$0$};
+    \node[below, font=\tiny] at (2.1,0) {$2\pi$};
+    \foreach \y/\c in {0.45/blue!90!black, 0.9/blue!70!black, 1.35/blue!50!black}{
+      \draw[thick, \c, postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}}] (0,\y) -- (2.1,\y);
+    }
+    \node[font=\footnotesize] at (1.1,-1.8) {(b)};
+  \end{scope}
+
+  % (c) Half-cylinder (\phi mod 2\pi, J >= 0)
+  \begin{scope}[shift={(8.8,-0.8)}]
+    \draw[thick, black!60] (-1.0,0) -- (-1.0,2.2);
+    \draw[thick, black!60] (1.0,0) -- (1.0,2.2);
+    \draw[thick, black!60] (0,0) ellipse (1.0 and 0.28);
+    \draw[->, thin] (-1.0,0) -- (-1.0,2.55) node[above, font=\small] {$J$};
+    \foreach \y/\c in {0.6/blue!90!black, 1.2/blue!70!black, 1.8/blue!50!black}{
+      \draw[thick, \c, postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}}]
+        (-1.0,\y) arc[start angle=180, end angle=360, x radius=1.0, y radius=0.28];
+      \draw[dashed, \c] (-1.0,\y) arc[start angle=180, end angle=0, x radius=1.0, y radius=0.28];
+    }
+    \node[font=\footnotesize] at (0,-1.0) {(c)};
+  \end{scope}
+\end{tikzpicture}

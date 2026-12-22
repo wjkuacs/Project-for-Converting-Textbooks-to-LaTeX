@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small, >=Stealth, scale=0.88]
+  \draw[->] (0,0) -- (0,5.2) node[left] {$t$};
+  \foreach \y/\lbl in {0.6/$t_{1}$, 1.8/$t_{2}$, 3.0/$t_{3}$, 4.2/$t_{4}$} {
+    \node[left=2pt] at (0,\y) {\lbl};
+    \begin{scope}[yshift=\y cm]
+      \draw[thick, fill=white, fill opacity=0.72]
+        plot[smooth cycle, tension=0.7] coordinates {(0.35,-0.25) (2.35,-0.15) (2.75,0.35) (0.75,0.4)};
+      \node[right=4pt, font=\scriptsize] at (2.72,0.12) {相空间};
+    \end{scope}
+  }
+  % Non-intersecting phase flow lines
+  \draw[thick, smooth] plot coordinates {(0.7,0.1) (0.78,0.6) (0.95,1.8) (1.05,3.0) (1.0,4.2) (0.95,4.85)};
+  \draw[thick, smooth] plot coordinates {(1.3,0.1) (1.32,0.6) (1.38,1.8) (1.5,3.0) (1.58,4.2) (1.62,4.85)};
+  \draw[thick, smooth] plot coordinates {(1.85,0.1) (1.82,0.6) (1.78,1.8) (1.88,3.0) (2.0,4.2) (2.1,4.85)};
+  \draw[thick, smooth] plot coordinates {(2.3,0.1) (2.25,0.6) (2.22,1.8) (2.3,3.0) (2.4,4.2) (2.48,4.85)};
+  % Sample dots on slices
+  \foreach \x/\y in {0.78/0.6, 0.95/1.8, 1.05/3.0, 1.0/4.2,
+                     1.32/0.6, 1.38/1.8, 1.5/3.0, 1.58/4.2,
+                     1.82/0.6, 1.78/1.8, 1.88/3.0, 2.0/4.2,
+                     2.25/0.6, 2.22/1.8, 2.3/3.0, 2.4/4.2} {
+    \fill (\x,\y) circle (1.4pt);
+  }
+\end{tikzpicture}

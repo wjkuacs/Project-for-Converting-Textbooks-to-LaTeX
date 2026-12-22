@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Horizontal table plane
+  \draw[thick] (-1.6,-0.45) -- (1.4,-0.45) -- (2.2,0.55) -- (-0.8,0.55) -- cycle;
+  % Small hole at center
+  \draw[fill=white] (0.25,0.05) ellipse [x radius=0.14, y radius=0.06];
+  % String to m2 on table
+  \coordinate (M2) at (1.15,0.22);
+  \draw[thick] (0.25,0.05) -- (M2);
+  \fill (M2) circle (2.6pt) node[above right=2pt] {$m_{2}$};
+  % Vertical string down through hole to m1
+  \coordinate (M1) at (0.25,-1.25);
+  \draw[thick] (0.25,-0.45) -- (M1);
+  \draw[dashed] (0.25,0.05) -- (0.25,-0.45);
+  \fill (M1) circle (2.6pt) node[left=3pt] {$m_{1}$};
+\end{tikzpicture}

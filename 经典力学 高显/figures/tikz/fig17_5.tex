@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Libration area A(E)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-1.4,0) -- (1.7,0) node[right, font=\small] {$q$};
+    \draw[->, thick] (0,-1.2) -- (0,1.4) node[above, font=\small] {$p$};
+    \fill[blue!20, draw=blue!75!black, thick] (0,0) ellipse (1.1 and 0.8);
+    \node[font=\footnotesize] at (0,0) {$A(E)$};
+    \node[font=\footnotesize] at (0,-1.55) {(a)};
+  \end{scope}
+
+  % (b) Rotation area A(E)
+  \begin{scope}[shift={(4.4,0)}]
+    \draw[->, thick] (-0.3,0) -- (2.8,0) node[right, font=\small] {$q$};
+    \draw[->, thick] (0,-0.3) -- (0,1.5) node[above, font=\small] {$p$};
+    \fill[blue!20] (0.3,0) -- plot[domain=0.3:2.1, samples=50] (\x, {0.9 + 0.25*cos(deg(3.49*(\x-0.3)))}) -- (2.1,0) -- cycle;
+    \draw[thick, blue!75!black, domain=0.0:2.4, samples=60] plot (\x, {0.9 + 0.25*cos(deg(3.49*(\x-0.3)))});
+    \draw[dashed, black!60] (0.3,0) -- (0.3,1.15);
+    \draw[dashed, black!60] (2.1,0) -- (2.1,1.15);
+    \node[below, font=\tiny] at (2.1,0) {$q_0$};
+    \node[font=\footnotesize] at (1.2,0.45) {$A(E)$};
+    \node[font=\footnotesize] at (1.2,-1.55) {(b)};
+  \end{scope}
+
+  % (c) Rectangle in (\phi, J) of area 2\pi J
+  \begin{scope}[shift={(8.8,0)}]
+    \draw[->, thick] (-0.3,0) -- (2.8,0) node[right, font=\small] {$\phi$};
+    \draw[->, thick] (0,-0.3) -- (0,1.5) node[above, font=\small] {$J$};
+    \fill[blue!20] (0,0) rectangle (2.1,0.95);
+    \draw[very thick, blue!75!black] (0,0.95) -- (2.4,0.95);
+    \draw[dashed, black!60] (2.1,0) -- (2.1,0.95);
+    \node[below, font=\tiny] at (2.1,0) {$2\pi$};
+    \node[left, font=\tiny] at (0,0.95) {$J$};
+    \node[font=\footnotesize] at (1.05,0.47) {$2\pi J$};
+    \node[font=\footnotesize] at (1.2,-1.55) {(c)};
+  \end{scope}
+\end{tikzpicture}

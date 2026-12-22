@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Inclined plane
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (4.0,0);
+  \coordinate (A) at (0,2.0);
+  \fill[black!12] (O) -- (B) -- (A) -- cycle;
+  \draw[thick] (O) -- (B) -- (A) -- cycle;
+  \draw (3.25,0) arc[start angle=180, end angle=153.4, radius=0.75];
+  \node at (2.98,0.18) {$\theta$};
+  % Block m and local axes
+  \pgfmathsetmacro{\ang}{atan(0.5)}
+  \begin{scope}[shift={(1.75,1.125)}, rotate=-\ang]
+    \fill[black!30] (-0.38,0) rectangle (0.38,0.34);
+    \draw[thick] (-0.38,0) rectangle (0.38,0.34);
+    \node[above=2pt] at (0,0.34) {$m$};
+    \draw[->] (0,0) -- (1.25,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.05) node[above] {$y$};
+  \end{scope}
+\end{tikzpicture}

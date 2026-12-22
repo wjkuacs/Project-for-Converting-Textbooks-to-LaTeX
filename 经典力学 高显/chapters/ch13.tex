@@ -1,0 +1,677 @@
+\chapter{哈密顿正则方程}
+
+分析力学有两大理论体系，拉格朗日力学和哈密顿力学。前者以位形空间为出发点，后者则以相空间为出发点。哈密顿力学是分析力学之大成。分析力学的众多基本而美妙的结论都是在哈密顿力学框架下得到的。同时，分析力学方法在经典力学系统之外的扩展，也大都是从哈密顿力学出发的。
+
+\section{哈密顿量}
+
+哈密顿力学的基本量是哈密顿量。如第 5.2.2 节中的讨论，由拉格朗日量 $L = L(t, \bm{q}, \dot{\bm{q}})$ 出发，可以定义能量函数 \eqref{eq:5.18}，
+\begin{equation}
+  h(t, \bm{q}, \dot{\bm{q}}) := \frac{\partial L}{\partial \dot{q}^a}\dot{q}^a - L. \label{eq:13.1}
+\end{equation}
+注意到 $\frac{\partial L}{\partial \dot{q}^a}$ 其实就是广义动量
+\begin{equation}
+  p_a := \frac{\partial L}{\partial \dot{q}^a}, \quad a = 1, \dots, s, \label{eq:13.2}
+\end{equation}
+原则上从 \eqref{eq:13.2} 可将广义速度反解为广义坐标和广义动量的函数，
+\begin{equation}
+  \dot{q}^a = \dot{q}^a(t, \bm{q}, \bm{p}), \quad a = 1, \dots, s, \label{eq:13.3}
+\end{equation}
+于是定义哈密顿量（Hamiltonian）
+\begin{equation}
+  \boxed{H(t, \bm{q}, \bm{p}) := p_a\dot{q}^a - L,} \label{eq:13.4}
+\end{equation}
+其中的广义速度需要理解为广义坐标和广义动量的函数 \eqref{eq:13.3}。
+
+\subsection{哈密顿量是相空间中的函数}
+
+哈密顿力学以相空间为出发点，相应的哈密顿量 $H = H(t, \bm{q}, \bm{p})$ 应该是相空间中的函数。但是从哈密顿量的定义 \eqref{eq:13.4}，这一点并不是很明显。例如，$H$ 的定义明显包含广义速度 $\{\dot{\bm{q}}\}$，所以乍看上去 $H$ 应该是 $\{\bm{q}, \dot{\bm{q}}, \bm{p}\}$ 三者以及时间 $t$ 的函数。虽然用 \eqref{eq:13.3} 将广义速度反解后 $H = p_a\dot{q}^a(t, \bm{q}, \bm{p}) - L(t, \bm{q}, \dot{\bm{q}}(t, \bm{q}, \bm{p}))$ 确实明显写成了 $\{t, \bm{q}, \bm{p}\}$ 的函数，但是这种函数关系实际上并不依赖于反解广义速度与否。
+
+为了证明这一点，只需要注意函数即“输入”和“输出”的关系，因此要看是谁的函数，就看变化由谁引起。考虑 $H$ 的“变化”——即全微分，由 \eqref{eq:13.4} 的定义
+\begin{align}
+  \mathrm{d}H = \mathrm{d}(p_a\dot{q}^a - L) &= \mathrm{d}p_a\,\dot{q}^a + p_a\mathrm{d}\dot{q}^a - \left(\frac{\partial L}{\partial t}\mathrm{d}t + \frac{\partial L}{\partial q^a}\mathrm{d}q^a + \frac{\partial L}{\partial \dot{q}^a}\mathrm{d}\dot{q}^a\right) \nonumber \\
+  &= -\frac{\partial L}{\partial t}\mathrm{d}t - \frac{\partial L}{\partial q^a}\mathrm{d}q^a + \dot{q}^a\mathrm{d}p_a + \underbrace{\left(p_a - \frac{\partial L}{\partial \dot{q}^a}\right)}_{=0}\mathrm{d}\dot{q}^a \nonumber \\
+  &= -\frac{\partial L}{\partial t}\mathrm{d}t - \frac{\partial L}{\partial q^a}\mathrm{d}q^a + \dot{q}^a\mathrm{d}p_a. \label{eq:13.5}
+\end{align}
+最后一步用到了广义动量的定义 \eqref{eq:13.2}。可见，哈密顿量的变化 $\mathrm{d}H$ 只和时间参数的变化 $\mathrm{d}t$、广义坐标的变化 $\mathrm{d}q^a$ 和广义动量的变化 $\mathrm{d}p_a$ 有关，而与广义速度的变化 $\mathrm{d}\dot{q}^a$ 无关。所以哈密顿量只是时间参数、广义坐标与广义动量的函数，与广义速度无关。
+
+哈密顿量和能量函数在数值上相等，但是函数关系却不同。能量函数是速度相空间 $\{\bm{q}, \dot{\bm{q}}\}$ 中的函数，而哈密顿量是相空间 $\{\bm{q}, \bm{p}\}$ 中的函数。这也反映出拉格朗日力学与哈密顿力学的不同，如图~\ref{fig:13.1} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig13_1.tex}
+  \caption{由拉格朗日量到哈密顿量。}
+  \label{fig:13.1}
+\end{figure}
+
+\section{勒让德变换}
+
+\subsection{勒让德变换}
+
+从速度相空间的拉格朗日量出发，通过简单的定义 \eqref{eq:13.4}，可以得到相空间中的哈密顿量 $L(t, \bm{q}, \dot{\bm{q}}) \to H(t, \bm{q}, \bm{p})$。重点在于，变换后的函数依赖关系改变了，即对广义速度的函数依赖被替换成了对广义动量的函数依赖。从数学角度，这种操作手续即所谓勒让德变换（Legendre transformation）。
+
+简言之，勒让德变换就是希望换一个新的变量，用新的函数关系，来描述原来的对象。其中的新、旧变量构成所谓的共轭变量对（conjugate variable pair）。考虑 $s$ 个变量 $\{\bm{v}\} = \{v^1, \dots, v^s\}$ 的函数 $L(\bm{v})$，我们希望换一组新的变量 $\{\bm{p}\} = \{p_1, \dots, p_s\}$，这里 $p_a$ 定义为
+\begin{equation}
+  p_a \equiv \frac{\partial L}{\partial v^a} = p_a(\bm{v}), \quad a = 1, \dots, s, \label{eq:13.6}
+\end{equation}
+即是对应 $v^a$ 的共轭变量。这里 $L$ 除了 $\{\bm{v}\}$ 之外当然也可以依赖其他的变量，例如 $L = L(\bm{q}, \bm{v})$，但是我们不对 $\{\bm{q}\}$ 做替换，亦即 $\{\bm{q}\}$ 在勒让德变换中不起作用。在勒让德变换中，$\{\bm{v}\}$ 被称作主动变量，$\{\bm{q}\}$ 被称作被动变量。
+
+\eqref{eq:13.6} 给出了 $\{\bm{p}\}$ 作为 $\{\bm{v}\}$ 函数的 $s$ 个代数方程。根据隐函数定理，\eqref{eq:13.6} 的函数关系可逆，即可以从 \eqref{eq:13.6} 中反解出全部 $s$ 个 $\{\bm{v}\}$ 作为 $\{\bm{p}\}$ 的函数，即给出 $v^a = v^a(\bm{p})$ 的充要条件为矩阵
+\begin{equation}
+  \frac{\partial p_a}{\partial v^b} \equiv \frac{\partial^2 L}{\partial v^a \partial v^b}, \quad a, b = 1, \dots, s, \label{eq:13.7}
+\end{equation}
+非退化，这里的 $\frac{\partial^2 L}{\partial v^a \partial v^b}$ 被称为 $L$ 的黑塞矩阵（Hessian）。若非退化，即 $\det\left(\frac{\partial^2 L}{\partial v^a \partial v^b}\right) \neq 0$，这样的函数 $L$ 被称为正规（regular）或非奇异（non-singular）的，此时勒让德变换可逆，原则上可以从 \eqref{eq:13.6} 中反解出所有的 $\{\bm{v}\}$。若退化，即 $\det\left(\frac{\partial^2 L}{\partial v^a \partial v^b}\right) = 0$，这样的函数 $L$ 被称为奇异（singular）的，此时 \eqref{eq:13.6} 的关系不可逆，无法从其中解出所有的 $\{\bm{v}\}$，而只能解出一部分。如果黑塞矩阵的秩为 $r$，则可以解出
+\begin{equation}
+  v^a = v^a(\bm{p}; v^{r+1}, \dots, v^s), \quad a = 1, 2, \dots, r. \label{eq:13.8}
+\end{equation}
+剩余的 $(s - r)$ 个 $v^{r+1}, v^{r+2}, \dots, v^s$ 则无法解出。
+
+函数 $L = L(\bm{v})$ 的勒让德变换定义为
+\begin{equation}
+  H \equiv p_a v^a - L(\bm{v}). \label{eq:13.9}
+\end{equation}
+由 \eqref{eq:13.6}，新变量 $\{\bm{p}\}$ 是旧变量 $\{\bm{v}\}$ 的函数，于是变换后的新函数 $H$ 也可被视为旧变量 $\{\bm{v}\}$ 的函数。但是，勒让德变换的妙处在于——即便 $H$ 被视为 $\{\bm{v}\}$ 的函数，旧变量 $\{\bm{v}\}$ 进入 $H$ 的方式也是非常特殊的。形象点说，旧变量 $\{\bm{v}\}$ 总是通过新变量 $\{\bm{p}(\bm{v})\}$ 这样的特殊组合“打包”进入 $H$ 的，即 $H = H(\bm{p}(\bm{v}))$。这一点可以直接验证（类似 \eqref{eq:13.5} 的推导），
+\begin{align}
+  \mathrm{d}H = \mathrm{d}(p_a v^a - L(\bm{v})) &= \mathrm{d}p_a\,v^a + p_a\mathrm{d}v^a - \frac{\partial L}{\partial v^a}\mathrm{d}v^a \nonumber \\
+  &= v^a\mathrm{d}p_a + \underbrace{\left(p_a - \frac{\partial L}{\partial v^a}\right)}_{=0}\mathrm{d}v^a = v^a\mathrm{d}p_a. \label{eq:13.10}
+\end{align}
+于是，$H$ 的变化只和新变量 $\{\bm{p}\}$ 的变化有关，所以 $H$ 只是新变量 $\{\bm{p}\}$ 的函数。需要强调的是，整个推导过程我们只用到了 $p_a$ 的定义 \eqref{eq:13.6}，而并没有涉及 $L$ 是否是正规的、或者说勒让德变换是否可逆。换句话说，无论 $L$ 是否是正规的，勒让德变换得到的新函数 $H$ 都只是新变量 $\{\bm{p}\}$ 的函数。
+
+既然 $H$ 只是 $\{\bm{p}\}$ 的函数，必然有
+\begin{equation}
+  \mathrm{d}H(\bm{p}) = \frac{\partial H(\bm{p})}{\partial p_a}\mathrm{d}p_a, \label{eq:13.11}
+\end{equation}
+对比 \eqref{eq:13.10}，得到
+\begin{equation}
+  \left(v^a - \frac{\partial H(\bm{p})}{\partial p_a}\right)\mathrm{d}p_a = 0. \label{eq:13.12}
+\end{equation}
+接下来需要区分两种情况。对于正规的 $L$ 函数，勒让德变换可逆，因此 $s$ 个 $\{\bm{p}\}$ 是互相独立的，从 \eqref{eq:13.12} 可以得到 $s$ 个方程，
+\begin{equation}
+  v^a = \frac{\partial H(\bm{p})}{\partial p_a} \equiv v^a(\bm{p}), \quad a = 1, 2, \dots, s. \label{eq:13.13}
+\end{equation}
+从而可以完全解出 $s$ 个 $\{\bm{v}\}$，这也正是 \eqref{eq:13.6} 的反函数关系。对于奇异的 $L$ 函数，勒让德变换 \eqref{eq:13.9} 不可逆，这意味着 $s$ 个 $\{\bm{p}\}$ 并不是完全独立的，所以无法由 \eqref{eq:13.12} 得到 $s$ 个独立方程、从而解出全部 $s$ 个 $\{\bm{v}\}$。新变量 $\{\bm{p}\}$ 并不完全独立意味着它们（以及被动变量）之间存在约束。严格来说，\eqref{eq:13.9} 定义的勒让德变换只对正规系统才成立，而对于奇异系统，\eqref{eq:13.9} 的定义需要扩展，本书就不再展开了。
+
+\begin{example}[正规系统的勒让德变换]
+考虑两个变量 $\{v^1, v^2\}$ 的函数 $L = \frac{1}{2}m_1(v^1)^2 + \frac{1}{2}m_2(v^2)^2$。因为 $L$ 的黑塞矩阵非退化，
+\[
+  \det\left(\frac{\partial^2 L}{\partial v^a \partial v^b}\right) = \det\begin{pmatrix} \frac{\partial^2 L}{\partial v^1 \partial v^1} & \frac{\partial^2 L}{\partial v^1 \partial v^2} \\ \frac{\partial^2 L}{\partial v^2 \partial v^1} & \frac{\partial^2 L}{\partial v^2 \partial v^2} \end{pmatrix} = \det\begin{pmatrix} m_1 & 0 \\ 0 & m_2 \end{pmatrix} = m_1 m_2 \neq 0,
+\]
+因此这是个正规系统。定义新变量为
+\[
+  p_1 \equiv \frac{\partial L}{\partial v^1} = m_1 v^1, \quad p_2 \equiv \frac{\partial L}{\partial v^2} = m_2 v^2.
+\]
+这时可以完全解出 $v^1$ 和 $v^2$，得到 $v^1 = \frac{p_1}{m_1}$ 和 $v^2 = \frac{p_2}{m_2}$。于是由 \eqref{eq:13.9}，$L$ 的勒让德变换为
+\begin{align*}
+  H &= p_1 v^1 + p_2 v^2 - L = p_1 v^1 + p_2 v^2 - \frac{1}{2}m_1(v^1)^2 - \frac{1}{2}m_2(v^2)^2 \\
+  &= p_1\frac{p_1}{m_1} + p_2\frac{p_2}{m_2} - \frac{1}{2}m_1\left(\frac{p_1}{m_1}\right)^2 - \frac{1}{2}m_2\left(\frac{p_2}{m_2}\right)^2 = \frac{p_1^2}{2m_1} + \frac{p_2^2}{2m_2}.
+\end{align*}
+\end{example}
+
+\begin{example}[奇异系统的勒让德变换]
+考虑两个变量 $\{v^1, v^2\}$ 的函数 $L = \frac{1}{2}m(v^1 - v^2)^2$。因为 $L$ 的黑塞矩阵退化，
+\[
+  \det\left(\frac{\partial^2 L}{\partial v^a \partial v^b}\right) = \det\begin{pmatrix} m & -m \\ -m & m \end{pmatrix} = m^2 - m^2 = 0,
+\]
+因此这是个奇异系统。定义新变量为
+\[
+  p_1 = \frac{\partial L}{\partial v^1} = m(v^1 - v^2), \quad p_2 = \frac{\partial L}{\partial v^2} = m(v^2 - v^1).
+\]
+$L$ 的奇异性意味着 $p_1$ 和 $p_2$ 并不是完全独立的，而是存在约束。在这个简单的例子中，约束关系很明显，即 $p_1 + p_2 = 0$。同时，我们只能解出 $v^1$ 和 $v^2$ 中的一个，例如 $v^1 = \frac{p_1}{m} + v^2$。由 \eqref{eq:13.9}，勒让德变换为
+\begin{align*}
+  H &= p_1 v^1 + p_2 v^2 - L = p_1\left(\frac{p_1}{m} + v^2\right) + p_2 v^2 - \frac{1}{2}m(v^1 - v^2)^2 \\
+  &= p_1\left(\frac{p_1}{m} + v^2\right) - p_1 v^2 - \frac{1}{2}m\left(\frac{p_1}{m}\right)^2 = \frac{p_1^2}{2m}.
+\end{align*}
+得到的新函数 $H$ 与 $p_2$ 无关，因此 $\{v^2, p_2\}$ 这一对变量的信息被丢失了。这来源于对于奇异系统，\eqref{eq:13.9} 定义的勒让德变换不可逆。
+\end{example}
+
+\subsection{勒让德变换的几何意义}
+
+给一条曲线，通常的描述方式是建立坐标系，按照“横轴-纵轴”的方式给出曲线方程。如图~\ref{fig:13.2} 所示，横轴为 $v$，纵轴为 $L$，给出横轴-纵轴、亦即 $v$--$L$ 之间的函数关系，即给出了曲线方程 $L = L(v)$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig13_2.tex}
+  \caption{勒让德变换的几何意义。}
+  \label{fig:13.2}
+\end{figure}
+
+而勒让德变换则是换另一种思路描述同一条曲线。如图~\ref{fig:13.2} 所示，曲线 $L(v)$ 在 $v = v_*$ 处切线的斜率为
+\begin{equation}
+  \left.\frac{\mathrm{d}L(v)}{\mathrm{d}v}\right|_{v_*} = L'(v_*) \equiv p(v_*), \label{eq:13.14}
+\end{equation}
+假设函数 $L(v)$ 是严格凸（convex）的，于是 $p(v_*)$ 是单调增加的。于是，斜率 $p$ 和 $v_*$ 之间存在一一对应的映射，由 \eqref{eq:13.14} 给出。亦即，给定斜率 $p$ 的值，就能定出曲线上的一点 $(v, L) = (v_*, L(v_*))$，这里 $v_* = v_*(p)$ 由 \eqref{eq:13.14} 反解得到。而曲线通过这一点的切线方程为 $L - L(v_*) = p(v_*)(v - v_*)$，整理得到
+\begin{equation}
+  \underbrace{p(v_*)v_* - L(v_*)}_{\equiv H} = p(v_*)v - L, \label{eq:13.15}
+\end{equation}
+\eqref{eq:13.15} 的左边是斜率 $p$ 的函数，
+\begin{equation}
+  H(p) = pv_*(p) - L(v_*(p)), \label{eq:13.16}
+\end{equation}
+正是 $L(v)$ 的勒让德变换。切线在竖轴上的截距不是别的，正是 $L(v=0) = -H(p)$。可见，勒让德变换不再是“横轴-纵轴”式的描述，而是“切线-截距”式的描述。完整的曲线可以被视为所有切线的包络。
+
+\begin{example}[勒让德变换的几何意义]
+考虑函数 $L(v) = v^2$。其在 $v = v_*$ 的斜率为 $p = 2v_*$，于是给定斜率 $p$，就可以定出曲线 $L(v) = v^2$ 上的一点 $(v_*, L(v_*)) = \left(\frac{p}{2}, \frac{p^2}{4}\right)$。通过这一点的切线为
+\[
+  L - L(v_*) = p(v - v_*), \quad \Rightarrow \quad L = pv - \frac{p^2}{4}.
+\]
+切线在竖轴上的截距为 $L(v=0) = -\frac{p^2}{4}$。而 $L(v)$ 的勒让德变换即
+\[
+  H(p) = pv_*(p) - L(v_*(p)) = p\frac{p}{2} - \frac{p^2}{4} = \frac{p^2}{4}.
+\]
+可见 $-H(p)$ 确实是切线在竖轴上的截距，$L(v=0) = -\frac{p^2}{4} = -H(p)$。对于各种斜率 $p$ 的值，画出对应的切线，即得到如图~\ref{fig:13.3} 的包络，包络线就是 $L(v) = v^2$ 的曲线。
+
+\begin{center}
+  \input{figures/tikz/fig13_3.tex}
+  \captionof{figure}{$L(v)=v^2$（实线）作为切线（虚线）的包络。}
+  \label{fig:13.3}
+\end{center}
+\end{example}
+
+\section{哈密顿正则方程}
+
+\subsection{“正则”是什么意思}
+
+哈密顿力学中动力学规律有三种等价的表述，分别是哈密顿正则方程、泊松括号和哈密顿-雅可比方程。拉格朗日方程在哈密顿力学中的直接对应即哈密顿正则方程。这里可能是头一次碰到“正则”这个词。但是后面会遇到大量带“正则”的概念，例如正则坐标、正则动量、正则变换、正则对易子、正则量子化、正则系综，等等。“正则”一词在科学中的应用，最早是由雅可比于 1837 年引入的。正则的英文“canonical”是个形容词，词源来自希腊语的“kanon”，意为测量的直杆。“Canon”后来引申为规则、标准，有点像格律诗的“格律”的意思。“Canon”音译即“卡农”，所以有一种著名的古典音乐谱曲技法叫“卡农”。“卡农”的旋律确实是非常规则的，好像是按照某种数学公式生成的一样。中文的“正则”一词出现很早。例如屈原在《离骚》中开篇即写道：“皇览揆余初度兮，肇锡余以嘉名。名余曰正则兮，字余曰灵均。”
+
+一般来说，将物理概念冠以“正则”多是强调其标准性和唯一性。“正则”这一概念有着深刻的含义（回顾第 10.1.2 节对于“简正”的讨论），虽然自然界各种现象千变万化，但是归根结底都是一些基本模式的线性组合：
+\[
+  \text{大千世界} = \sum_{\text{对模式求和}} \text{系数} \times \text{模式}.
+\]
+“模式”才是规律，是有限且简单的。现象的复杂性和无穷性只是来源于模式组合的方式，即模式分解中的“系数”。因为模式而不是系数才是本质，所以将这些基本模式提取出来，标准化、规范化，唯一确定，谓之正则。
+
+\subsection{哈密顿正则方程}
+
+从现在开始，我们只考虑正规系统，即拉格朗日量 $L$ 对广义速度的黑塞矩阵非退化 $\det\left(\frac{\partial^2 L}{\partial \dot{q}^a \partial \dot{q}^b}\right) \neq 0$，系统不存在约束。第 13.1.1 节中已经证明，如 \eqref{eq:13.4} 定义的哈密顿量只是广义坐标和广义动量的函数，这是勒让德变换的必然结果。而既然 $H = H(t, \bm{q}, \bm{p})$，即有
+\begin{equation}
+  \mathrm{d}H = \frac{\partial H}{\partial t}\mathrm{d}t + \frac{\partial H}{\partial q^a}\mathrm{d}q^a + \frac{\partial H}{\partial p_a}\mathrm{d}p_a. \label{eq:13.17}
+\end{equation}
+另一方面，由 \eqref{eq:13.5}，再进一步利用拉格朗日方程（$\dot{p}_a - \frac{\partial L}{\partial q^a} = 0$），得到
+\begin{equation}
+  \mathrm{d}H = -\frac{\partial L}{\partial t}\mathrm{d}t - \underbrace{\frac{\partial L}{\partial q^a}}_{=\dot{p}_a}\mathrm{d}q^a + \dot{q}^a\mathrm{d}p_a = -\frac{\partial L}{\partial t}\mathrm{d}t - \dot{p}_a\mathrm{d}q^a + \dot{q}^a\mathrm{d}p_a. \label{eq:13.18}
+\end{equation}
+对比 \eqref{eq:13.17} 和 \eqref{eq:13.18}，即有
+\begin{equation}
+  \boxed{\dot{q}^a = \frac{\partial H}{\partial p_a}, \quad \dot{p}_a = -\frac{\partial H}{\partial q^a}, \quad a = 1, 2, \dots, s.} \label{eq:13.19}
+\end{equation}
+\eqref{eq:13.19} 就是著名的哈密顿正则方程（Hamilton's canonical equations）。\eqref{eq:13.17} 是勒让德变换的数学结果，而 \eqref{eq:13.18} 则用到了拉格朗日方程。因此哈密顿正则方程和拉格朗日方程完全等价。拉格朗日方程是关于广义坐标 $\{\bm{q}\}$ 的 $s$ 个二阶常微分方程，而哈密顿正则方程则是关于广义坐标和广义动量 $\{\bm{q}, \bm{p}\}$ 的 $2s$ 个一阶常微分方程。只要给定初始的广义坐标和广义动量，系统的演化就被哈密顿正则方程 \eqref{eq:13.19} 完全确定了。
+
+由 \eqref{eq:5.19}，当运动方程满足时，哈密顿量对时间的全导数满足 $\frac{\mathrm{d}H}{\mathrm{d}t} = -\frac{\partial L}{\partial t}$。由 \eqref{eq:13.18}，哈密顿量对时间的偏导数满足 $\frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}$，总之即有
+\begin{equation}
+  \boxed{\frac{\mathrm{d}H}{\mathrm{d}t} = \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}.} \label{eq:13.20}
+\end{equation}
+哈密顿量对时间的全导数等于其对时间的偏导数，初看上去很奇怪，但是可以直接验证。由 \eqref{eq:13.17}，
+\begin{equation}
+  \frac{\mathrm{d}H}{\mathrm{d}t} = \frac{\partial H}{\partial t} + \frac{\partial H}{\partial q^a}\underbrace{\dot{q}^a}_{=\frac{\partial H}{\partial p_a}} + \frac{\partial H}{\partial p_a}\underbrace{\dot{p}_a}_{=-\frac{\partial H}{\partial q^a}} = \frac{\partial H}{\partial t} + \underbrace{\frac{\partial H}{\partial q^a}\frac{\partial H}{\partial p_a} - \frac{\partial H}{\partial p_a}\frac{\partial H}{\partial q^a}}_{=0} = \frac{\partial H}{\partial t}. \label{eq:13.21}
+\end{equation}
+“全导数”衡量的是物理量随时间总的变化率，而“偏导数”衡量的是显含时间引起的变化率。由 \eqref{eq:13.20}，若系统不显含时间，则哈密顿量是运动常数，这正是第五章中已经知道的结论。在第十四章引入泊松括号后，这一点会进一步体现得非常明显。
+
+至此可以总结一下，由系统的拉格朗日量 $L = L(t, \bm{q}, \dot{\bm{q}})$ 出发，得到其哈密顿正则方程的步骤：
+\begin{enumerate}
+  \item 计算共轭动量 $p_a = \frac{\partial L}{\partial \dot{q}^a} \equiv p_a(t, \bm{q}, \dot{\bm{q}})$；
+  \item 从共轭动量的表达式 $p_a = p_a(t, \bm{q}, \dot{\bm{q}})$ 中反解出广义速度，作为广义坐标和广义动量的函数 $\dot{q}^a = \dot{q}^a(t, \bm{q}, \bm{p})$；
+  \item 将 $\dot{q}^a = \dot{q}^a(t, \bm{q}, \bm{p})$ 代入哈密顿量的定义 $H = p_a\dot{q}^a - L(t, \bm{q}, \dot{\bm{q}})$，将所有的广义速度换成广义坐标和广义动量的函数，得到哈密顿量 $H = H(t, \bm{q}, \bm{p})$；
+  \item 对哈密顿量求导，得到哈密顿正则方程 \eqref{eq:13.19}。
+\end{enumerate}
+需要特别强调的是，只有将所有的广义速度换成广义坐标和广义动量的函数后，才能将 $H = H(t, \bm{q}, \bm{p})$ 称为哈密顿量。
+
+\begin{example}[一维谐振子的哈密顿正则方程]
+一维谐振子的拉格朗日量为 $L = \frac{1}{2}m\dot{q}^2 - \frac{1}{2}m\omega^2 q^2$，广义动量为 $p \equiv \frac{\partial L}{\partial \dot{q}} = m\dot{q}$，解得 $\dot{q} = \frac{p}{m}$。于是
+\begin{equation}
+  H(q, p) = p\dot{q} - L = p\frac{p}{m} - \frac{1}{2}m\frac{p^2}{m^2} + \frac{1}{2}m\omega^2 q^2 = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2. \label{eq:13.22}
+\end{equation}
+\eqref{eq:13.22} 即一维谐振子的哈密顿量。哈密顿正则方程为
+\begin{equation}
+  \dot{q} = \frac{\partial H}{\partial p} = \frac{p}{m}, \quad \dot{p} = -\frac{\partial H}{\partial q} = -m\omega^2 q. \label{eq:13.23}
+\end{equation}
+\eqref{eq:13.23} 的两个一阶方程和拉格朗日方程是等价的。对第一个方程求导，再利用第二个方程，得到 $\ddot{q} = \frac{\dot{p}}{m} = -\frac{m\omega^2 q}{m}$，即 $\ddot{q} + \omega^2 q = 0$，这正是一维谐振子的拉格朗日方程。
+\end{example}
+
+\begin{example}[闵氏时空中的自由粒子]
+闵氏时空中自由粒子的拉格朗日量由 \eqref{eq:4.24} 给出，$L = -mc^2\sqrt{1 - \frac{\bm{v}^2}{c^2}}$，广义动量为 \eqref{eq:4.27}，即 $p_i = \frac{mv_i}{\sqrt{1 - \frac{\bm{v}^2}{c^2}}}$，$i = 1, 2, 3$。于是
+\begin{equation}
+  H = p_i v^i - L = \frac{m\bm{v}^2}{\sqrt{1 - \frac{\bm{v}^2}{c^2}}} + mc^2\sqrt{1 - \frac{\bm{v}^2}{c^2}}. \label{eq:13.24}
+\end{equation}
+我们希望将 $H$ 明显地写成 $p_i$ 的函数。由 $\bm{p}^2 \equiv \delta^{ij}p_i p_j = \frac{m^2\bm{v}^2}{1 - \frac{\bm{v}^2}{c^2}}$ 解得 $\bm{v}^2 = \frac{c^2\bm{p}^2}{m^2 c^2 + \bm{p}^2}$，代入 \eqref{eq:13.24}，化简得到
+\begin{equation}
+  H(\bm{x}, \bm{p}) = \sqrt{c^4 m^2 + c^2\bm{p}^2} \equiv E, \label{eq:13.25}
+\end{equation}
+这正是相对论能量-动量关系 \eqref{eq:4.31}。闵氏时空中自由粒子哈密顿正则方程为
+\begin{equation}
+  \dot{x}^i = \frac{\partial H}{\partial p_i} = \frac{c^2 p^i}{\sqrt{c^4 m^2 + c^2\bm{p}^2}}, \quad \dot{p}_i = -\frac{\partial H}{\partial x^i} = 0, \quad i = 1, 2, 3. \label{eq:13.26}
+\end{equation}
+第二个方程意味着动量守恒，因此第一个方程则意味着粒子在做匀速直线运动。
+\end{example}
+
+\begin{example}[中心势场中非相对论性粒子的哈密顿正则方程]
+非相对论性粒子在中心势场中的拉格朗日量为 \eqref{eq:8.18}，即 $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2) - V(r)$，广义动量为
+\begin{align*}
+  p_r &\equiv \frac{\partial L}{\partial \dot{r}} = m\dot{r}, \quad \Rightarrow \quad \dot{r} = \frac{p_r}{m}, \\
+  p_\theta &\equiv \frac{\partial L}{\partial \dot{\theta}} = mr^2\dot{\theta}, \quad \Rightarrow \quad \dot{\theta} = \frac{p_\theta}{mr^2}, \\
+  p_\phi &\equiv \frac{\partial L}{\partial \dot{\phi}} = mr^2\sin^2\theta\,\dot{\phi}, \quad \Rightarrow \quad \dot{\phi} = \frac{p_\phi}{mr^2\sin^2\theta}.
+\end{align*}
+于是哈密顿量为
+\begin{align}
+  H &= p_r\dot{r} + p_\theta\dot{\theta} + p_\phi\dot{\phi} - L \nonumber \\
+  &= \frac{p_r^2}{2m} + \frac{p_\theta^2}{2mr^2} + \frac{p_\phi^2}{2mr^2\sin^2\theta} + V(r). \label{eq:13.27}
+\end{align}
+哈密顿正则方程即
+\begin{align*}
+  \dot{r} &= \frac{\partial H}{\partial p_r} = \frac{p_r}{m}, \quad \dot{\theta} = \frac{\partial H}{\partial p_\theta} = \frac{p_\theta}{mr^2}, \quad \dot{\phi} = \frac{\partial H}{\partial p_\phi} = \frac{p_\phi}{mr^2\sin^2\theta}, \\
+  \dot{p}_r &= -\frac{\partial H}{\partial r} = \frac{p_\theta^2}{mr^3} + \frac{p_\phi^2}{mr^3\sin^2\theta} - \frac{\mathrm{d}V(r)}{\mathrm{d}r}, \\
+  \dot{p}_\theta &= -\frac{\partial H}{\partial \theta} = \frac{p_\phi^2\cos\theta}{mr^2\sin^3\theta}, \quad \dot{p}_\phi = -\frac{\partial H}{\partial \phi} = 0.
+\end{align*}
+\end{example}
+
+\begin{example}[阻尼谐振子的哈密顿正则方程]
+在第 10.2.3 节中，讨论过阻尼谐振子的两种有效拉格朗日量。从单自由度含时拉格朗日量（即第 10.2.3 节中，记 $\omega_0 \to \omega$）$L = e^{2\beta t}\frac{1}{2}m(\dot{q}^2 - \omega^2 q^2)$ 出发，广义动量为 $p \equiv \frac{\partial L}{\partial \dot{q}} = me^{2\beta t}\dot{q}$，解得 $\dot{q} = e^{-2\beta t}\frac{p}{m}$。于是得到含时的哈密顿量
+\[
+  H = p\dot{q} - L = pe^{-2\beta t}\frac{p}{m} - e^{2\beta t}\left(\frac{1}{2}me^{-4\beta t}\frac{p^2}{m^2} - \frac{1}{2}m\omega^2 q^2\right) = e^{-2\beta t}\frac{p^2}{2m} + e^{2\beta t}\frac{1}{2}m\omega^2 q^2.
+\]
+对应哈密顿正则方程为
+\[
+  \dot{q} = \frac{\partial H}{\partial p} = e^{-2\beta t}\frac{p}{m}, \quad \dot{p} = -\frac{\partial H}{\partial q} = -e^{2\beta t}m\omega^2 q.
+\]
+另一方面，从 2 自由度不含时拉格朗日量 $L = \frac{1}{2}m\dot{q}\dot{x} - \frac{1}{2}m\beta(\dot{q}x - q\dot{x}) - \frac{1}{2}m\omega^2 qx$ 出发，广义动量为
+\begin{align*}
+  p &= \frac{\partial L}{\partial \dot{q}} = \frac{1}{2}m\dot{x} - \frac{1}{2}m\beta x, \quad \Rightarrow \quad \dot{x} = \frac{2}{m}p + \beta x, \\
+  p_x &= \frac{\partial L}{\partial \dot{x}} = \frac{1}{2}m\dot{q} + \frac{1}{2}m\beta q, \quad \Rightarrow \quad \dot{q} = \frac{2}{m}p_x - \beta q.
+\end{align*}
+得到不含时的哈密顿量为
+\[
+  H = p\dot{q} + p_x\dot{x} - L = \frac{2pp_x}{m} - \beta(pq - p_x x) + \frac{1}{2}m(\omega^2 - \beta^2)qx.
+\]
+哈密顿正则方程为
+\begin{align*}
+  \dot{q} &= \frac{\partial H}{\partial p} = \frac{2p_x}{m} - \beta q, \quad \dot{p} = -\frac{\partial H}{\partial q} = \frac{1}{2}mx(\beta^2 - \omega^2) + \beta p, \\
+  \dot{x} &= \frac{\partial H}{\partial p_x} = \frac{2p}{m} + \beta x, \quad \dot{p}_x = -\frac{\partial H}{\partial x} = \frac{1}{2}mq(\beta^2 - \omega^2) - \beta p_x.
+\end{align*}
+\end{example}
+
+在位形空间中，并不是所有关于广义坐标的微分方程都是拉格朗日方程，即存在对应的拉格朗日量。同样，在相空间中，并不是所有关于广义坐标和广义动量的方程
+\begin{equation}
+  \dot{q}^a = u^a(t, \bm{q}, \bm{p}), \quad \dot{p}_a = v_a(t, \bm{q}, \bm{p}), \quad a = 1, \dots, s, \label{eq:13.28}
+\end{equation}
+都是哈密顿正则方程，即存在对应的哈密顿量。由 \eqref{eq:13.19}，若方程 \eqref{eq:13.28} 为哈密顿正则方程，则有
+\begin{align*}
+  \frac{\partial \dot{q}^a}{\partial q^b} &\equiv \frac{\partial u^a}{\partial q^b} = \frac{\partial^2 H}{\partial q^b \partial p_a}, & \frac{\partial \dot{q}^a}{\partial p_b} &\equiv \frac{\partial u^a}{\partial p_b} = \frac{\partial^2 H}{\partial p_b \partial p_a}, \\
+  \frac{\partial \dot{p}_a}{\partial p_b} &\equiv \frac{\partial v_a}{\partial p_b} = -\frac{\partial^2 H}{\partial p_b \partial q^a}, & \frac{\partial \dot{p}_a}{\partial q^b} &\equiv \frac{\partial v_a}{\partial q^b} = -\frac{\partial^2 H}{\partial q^b \partial q^a},
+\end{align*}
+因此函数 $u^a(t, \bm{q}, \bm{p})$ 和 $v_a(t, \bm{q}, \bm{p})$ 需要满足条件
+\begin{equation}
+  \boxed{\frac{\partial u^a}{\partial q^b} = -\frac{\partial v_b}{\partial p_a}, \quad \frac{\partial u^a}{\partial p_b} = \frac{\partial u^b}{\partial p_a}, \quad \frac{\partial v_a}{\partial q^b} = \frac{\partial v_b}{\partial q^a}, \quad a, b = 1, \dots, s.} \label{eq:13.29}
+\end{equation}
+满足 \eqref{eq:13.29} 条件的运动方程 \eqref{eq:13.28} 具有哈密顿正则方程的形式，存在对应的哈密顿量，此时系统也被称为哈密顿系统（Hamiltonian system）。反过来，无论是由勒让德变换得到还是直接给定，只要知道系统的哈密顿量，其运动方程即由哈密顿正则方程 \eqref{eq:13.19} 给出。
+
+\section{相空间的变分原理}
+
+哈密顿正则方程也可以从变分原理得到。作为对比，我们先回顾一下拉格朗日力学对演化的描述。首先，作为描述状态的速度相空间，其中的广义坐标和广义速度是完全独立的。直观上，粒子处于某个位置，和具有什么速度并没有关系。从这个意义上，用符号 $\bm{v}$ 来表示广义速度、$\{\bm{q}, \bm{v}\}$ 来表示速度相空间更为合适。此时拉格朗日量也被视为广义坐标和广义速度的函数，如图~\ref{fig:13.4}(a) 中实线箭头所示。但是，当描述时间演化时，广义坐标 $\bm{q}$ 和广义速度 $\bm{v}$ 随着时间 $t$ 而变化，速度相空间中的轨迹就是参数曲线 $\{\bm{q}(t), \bm{v}(t)\}$。问题在于，不是所有速度相空间中的轨迹都对应某个可能的运动，而只有那些满足 $\bm{v}(t) = \dot{\bm{q}}(t)$ 的轨迹才是可能的。简言之，位形空间轨迹必然“诱导”出速度相空间轨迹，即 $\{\bm{q}(t)\} \Rightarrow \{\bm{q}(t), \bm{v}(t)\} \equiv \{\bm{q}(t), \dot{\bm{q}}(t)\}$。因此，在时间演化的意义上，只有广义坐标随时间的变化 $\bm{q}(t)$——位形空间的轨迹、或者说世界线——是独立的。广义速度随时间的变化 $\bm{v}(t)$ 不是独立的，而是被限定为广义坐标的时间导数 $\bm{v}(t) \equiv \dot{\bm{q}}(t)$。这种由时间演化导致的关系如图~\ref{fig:13.4}(a) 中虚线箭头所示。拉格朗日量的时间演化只取决于 $\bm{q}(t)$，作用量也只是 $\bm{q}(t)$ 的泛函。这也是为什么在位形空间的最小作用量原理中，我们只需要考虑广义坐标的变分 $\delta\bm{q}$，而广义速度的变分总是被视为 $\delta\bm{v} = \delta\dot{\bm{q}} \equiv \frac{\mathrm{d}}{\mathrm{d}t}(\delta\bm{q})$——即只是前者的时间导数的原因。从这个意义上，拉格朗日力学描述系统在位形空间中的演化，广义速度并不处于和广义坐标平等的地位。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig13_4.tex}
+  \caption{拉格朗日量与哈密顿量的函数关系。其中实线箭头代表 $L$ 或 $H$ 的函数关系，虚线箭头代表时间演化关系。(a) 拉格朗日力学中只有 $\bm{q}(t)$ 是独立的。(b) 哈密顿力学中 $\bm{q}(t)$ 和 $\bm{p}(t)$ 都是独立的。}
+  \label{fig:13.4}
+\end{figure}
+
+在哈密顿力学中，情况则完全不同。虽然从拉格朗日量出发，根据 \eqref{eq:13.4} 可以得到对应的哈密顿量，但这并不意味着两者有先后顺序。通过勒让德变换直接给定相空间中的函数 $H(t, \bm{q}, \bm{p})$，其与给定拉格朗日量 $L(t, \bm{q}, \dot{\bm{q}})$ 并没有先后之分。特别是，广义动量 $\bm{p}$ 与广义坐标 $\bm{q}$、广义速度 $\dot{\bm{q}}$ 并没有如 \eqref{eq:13.2} 那样事先的联系。这意味着，不仅从描述状态的相空间的角度，广义坐标 $\bm{q}$ 与广义动量 $\bm{p}$ 是独立的；即便考虑时间演化，广义坐标和广义动量随时间的变化 $\bm{q}(t)$ 和 $\bm{p}(t)$ 互相也没有任何关系。这就导致与速度相空间不同，相空间中任何一条轨迹 $\{\bm{q}(t), \bm{p}(t)\}$ 都是可能的，即可能对应“某个”物理系统（未必是哈密顿系统）的运动。哈密顿量的函数关系与时间演化关系如图~\ref{fig:13.4}(b) 所示，其中 $\bm{q}(t)$ 和 $\bm{p}(t)$ 互相独立。这也导致广义坐标和广义动量的变分 $\delta\bm{q}$ 和 $\delta\bm{p}$ 是互相独立的。总之，哈密顿力学描述系统在相空间中的演化，广义坐标和广义动量始终是独立且平等的。
+
+根据勒让德变换关系，拉格朗日量可以反过来用哈密顿量表示为
+\begin{equation}
+  L(t, \bm{q}, \bm{p}, \dot{\bm{q}}, \dot{\bm{p}}) := p_a\dot{q}^a - H(t, \bm{q}, \bm{p}). \label{eq:13.30}
+\end{equation}
+\eqref{eq:13.30} 中的 $L(t, \bm{q}, \bm{p}, \dot{\bm{q}}, \dot{\bm{p}})$ 是广义坐标、广义动量及其时间导数的函数，可以视为相空间拉格朗日量（phase space Lagrangian）。特别是 $\dot{\bm{q}}$ 需要理解为广义坐标 $\bm{q}$ 的时间导数，因为相空间并没有广义速度的概念。回顾位形空间的最小作用量原理，其要求在满足
+\begin{equation}
+  \delta q^a(t_1) = \delta q^a(t_2) = 0, \quad a = 1, \dots, s, \label{eq:13.31}
+\end{equation}
+的边界条件时，对任意的广义坐标的变分都有 $\delta S[\bm{q}] = 0$。相应地，在相空间中，把作用量视为 $\{\bm{q}(t), \bm{p}(t)\}$ 共同的泛函，要求对任意广义坐标和广义动量的变分为零，即
+\begin{equation}
+  \delta S[\bm{q}, \bm{p}] \equiv \int_{t_1}^{t_2}\mathrm{d}t\,\delta\left[p_a\dot{q}^a - H(t, \bm{q}, \bm{p})\right] = 0, \label{eq:13.32}
+\end{equation}
+这也称为相空间变分原理（variational principle in phase space）。展开得到
+\begin{align}
+  \delta S[\bm{q}, \bm{p}] &= \int_{t_1}^{t_2}\mathrm{d}t\left[\delta p_a\,\dot{q}^a + p_a\delta\dot{q}^a - \delta H(t, \bm{q}, \bm{p})\right] \nonumber \\
+  &= \int_{t_1}^{t_2}\mathrm{d}t\left[\delta p_a\,\dot{q}^a + \frac{\mathrm{d}}{\mathrm{d}t}(p_a\delta q^a) - \dot{p}_a\delta q^a - \frac{\partial H}{\partial q^a}\delta q^a - \frac{\partial H}{\partial p_a}\delta p_a\right] \nonumber \\
+  &= \int_{t_1}^{t_2}\mathrm{d}t\left[\left(\dot{q}^a - \frac{\partial H}{\partial p_a}\right)\delta p_a - \left(\dot{p}_a + \frac{\partial H}{\partial q^a}\right)\delta q^a\right] + \underbrace{(p_a\delta q^a)\big|_{t_1}^{t_2}}_{=0}. \label{eq:13.33}
+\end{align}
+因为广义坐标满足边界条件 \eqref{eq:13.31}，最后一项为零。又因为广义坐标和广义动量的变分独立，因此 $\delta p_a$ 和 $\delta q^a$ 的系数必须分别等于零，这正是哈密顿正则方程 \eqref{eq:13.19}。实际上，哈密顿正则方程就是相空间拉格朗日量 \eqref{eq:13.30} 所对应的拉格朗日方程：
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{q}^a}\right) - \frac{\partial L}{\partial q^a} = 0, &\quad \Rightarrow \quad \dot{p}_a + \frac{\partial H}{\partial q^a} = 0, \label{eq:13.34} \\
+  \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{p}_a}\right) - \frac{\partial L}{\partial p_a} = 0, &\quad \Rightarrow \quad \dot{q}^a - \frac{\partial H}{\partial p_a} = 0, \quad a = 1, \dots, s. \label{eq:13.35}
+\end{align}
+这也是相空间变分原理的必然结果。
+
+由以上的推导，从 \eqref{eq:13.30} 形式的相空间拉格朗日量出发，单纯为了由变分原理得到哈密顿正则方程的正确形式，仅仅要求广义坐标的边界条件 \eqref{eq:13.31} 就够了，而不需要进一步要求
+\begin{equation}
+  \delta p_a(t_1) = \delta p_a(t_2) = 0, \quad a = 1, \dots, s. \label{eq:13.36}
+\end{equation}
+此时边界条件如图~\ref{fig:13.5}(a) 所示。但既然在相空间中广义坐标和广义动量完全独立且平等，只对坐标作出限制就显得很奇怪。从逻辑上来说，相空间和哈密顿量是完全先于勒让德变换和拉格朗日量的独立概念。因此在相空间中的变分原理中，我们同时要求 \eqref{eq:13.31} 和 \eqref{eq:13.36}，即同时固定初、末时刻的广义坐标和广义动量——即初、末状态，如图~\ref{fig:13.5}(b) 所示。这样做的好处之一是，相空间拉格朗日量也具有相差时间全导数的任意性，
+\begin{equation}
+  p_a\dot{q}^a - H(t, \bm{q}, \bm{p}) \simeq p_a\dot{q}^a - H(t, \bm{q}, \bm{p}) + \frac{\mathrm{d}F(t, \bm{q}, \bm{p})}{\mathrm{d}t}. \label{eq:13.37}
+\end{equation}
+这一点将在第 15.3 节关于正则变换的生成函数中起到作用。这也意味着，相空间的变分原理和位形空间的最小作用量原理并不完全等价，前者的变分受到更多的限制。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig13_5.tex}
+  \caption{相空间的变分原理。}
+  \label{fig:13.5}
+\end{figure}
+
+\section{相空间中的演化}
+
+相空间中坐标和动量是始终独立且平等的。将相空间坐标区分为“坐标”和“动量”完全是人为的，其中的“坐标”部分未必是系统位形的刻画，“动量”部分也未必是物理动量的衡量。正确的理解是将广义坐标和广义动量视为一个整体，共同描述系统的状态。哈密顿正则方程所描述的正是相空间坐标、即系统状态的演化。更一般地，系统的力学量或者说可观测量（observable）由状态决定，即相空间坐标的函数。可以总结如下：
+
+\begin{center}
+\begin{tabular}{ll}
+  \toprule
+  物理概念 & 数学对象 \\
+  \midrule
+  状态 & 相空间中的点 $\{\bm{q}, \bm{p}\}$ \\
+  力学量（可观测量） & 相空间坐标的函数 $f = f(t, \bm{q}, \bm{p})$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+物理系统在任意时刻的力学状态可以用其相空间中的一个点来表示，称为这个力学系统在其相空间中的代表点。随着时间的演化，系统的代表点也会在相空间中移动、从而划出一条条轨迹，称为系统的相轨迹（phase trajectory）或者相流（phase flow）。对于不含时系统，相空间中的点代表系统完整的状态。从相空间中一个给定的点出发，物理系统的相流完全由其哈密顿正则方程所唯一确定。换句话说，不含时系统的相流是永不相交的。这一点和位形空间中的演化不同，因为位形空间中的轨迹、包括世界线可以相交。相空间中相流的图示也被称作相图（phase diagram 或 phase portrait）。通过分析相图，可以不直接求解微分方程而得到系统演化的很多性质。
+
+对于不含时系统，哈密顿量 $H$ 是运动常数。而
+\begin{equation}
+  H(\bm{q}, \bm{p}) = \text{常数} \equiv E \label{eq:13.38}
+\end{equation}
+是 $2s$ 维相空间中 $2s - 1$ 维的超曲面。因此不含时系统的相轨迹在相空间中“$H =$ 常数”的超曲面上。对于单自由度系统，相流就是 2 维相平面上的曲线，亦即哈密顿量的等高线，如图~\ref{fig:13.6} 所示。由哈密顿正则方程 \eqref{eq:13.19}，相流的方向 $\bm{v} = (\dot{q}, \dot{p})$ 相当于哈密顿量的梯度 $\nabla H = \left(\frac{\partial H}{\partial q}, \frac{\partial H}{\partial p}\right)$ 方向（由能量低指向能量高）“顺时针”转 $\frac{\pi}{2}$ 角。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig13_6.tex}
+  \caption{单自由度系统的相图。}
+  \label{fig:13.6}
+\end{figure}
+
+\begin{example}[一维谐振子的相图]
+在例 13.4 中已得到一维谐振子的哈密顿量 \eqref{eq:13.22}，即 $H(q, p) = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$。一维谐振子的位形空间就是直线 $\mathbf{R}^1$。又因为动量 $p$ 也可以取任意实数，所以一维谐振子的相空间是 2 维欧氏平面 $\mathbf{R}^2$。给定能量 $E$，其在相平面的轨迹满足 $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2 = E$，即是椭圆，如图~\ref{fig:13.7} 所示。其中，靠近中心（图中 $C$ 点）对应能量低（例如图中 $E_1$），远离中心对应能量高（例如图中 $E_2$）。
+
+\begin{center}
+  \input{figures/tikz/fig13_7.tex}
+  \captionof{figure}{一维谐振子的相图。}
+  \label{fig:13.7}
+\end{center}
+\end{example}
+
+\begin{example}[一维线性排斥力场中运动的相图]
+考虑哈密顿量 $H(q, p) = \frac{p^2}{2m} - \frac{1}{2}\lambda q^2$，假设常数 $\lambda > 0$。因为 $V = -\frac{1}{2}\lambda q^2$，$V'(q) = -\lambda q$，所以代表线性排斥力。给定能量 $E$，其在相平面的轨迹满足 $\frac{p^2}{2m} - \frac{1}{2}\lambda q^2 = E$，是双曲线，如图~\ref{fig:13.8} 所示。其中两条渐近线（图中虚线）对应 $E = 0$，即 $p = \pm\sqrt{m\lambda}\,q$。两条渐近线将平面分为 4 个区域，其中“(I)”和“(II)”对应 $E > 0$，$q$ 的运动范围没有限制；“(III)”和“(IV)”对应 $E < 0$，$q$ 的运动范围满足 $|q| > \sqrt{2|E|/\lambda}$。
+
+\begin{center}
+  \input{figures/tikz/fig13_8.tex}
+  \captionof{figure}{一维线性排斥力场中运动的相图。}
+  \label{fig:13.8}
+\end{center}
+\end{example}
+
+在第 9.4 节中，我们讨论过平衡的概念，即系统的状态不再随时间变化。在相空间中，这对应 $\dot{\bm{q}} = 0$，$\dot{\bm{p}} = 0$。由哈密顿正则方程，这意味着
+\begin{equation}
+  \frac{\partial H}{\partial q^a} = 0, \quad \frac{\partial H}{\partial p_a} = 0, \quad a = 1, \dots, s, \label{eq:13.39}
+\end{equation}
+即相空间中哈密顿量梯度为零的点。如果系统一开始处于平衡点，那么就会一直保持不动，因此也被称作不动点（fixed point）。但是实际的状态总是很难精确地处于平衡点上，所以对平衡点的小偏离会如何演化，就是系统重要的性质。简言之，如果平衡状态小的偏离不会被无限放大，那么就称之是稳定的。表现在相流上，就是不动点附近的点，不会随着相流远离平衡点跑得越来越远。由以上两个例子可以看出，在平衡点附近的行为定性可分为两类。一类是如谐振子那样，绕平衡点沿着椭圆轨道做周期运动，相应的平衡点也被称作椭圆点（elliptic point），是稳定的，对应势能的极小值点。另一类是如线性排斥势那样，相流为双曲线，相应的平衡点也被称作双曲点（hyperbolic point），是不稳定的，对应势能的极大值点。其中过双曲不动点的相流也被称作分界线（separatrix）。顾名思义，分界线两边的相流对应不同的行为。
+
+\begin{example}[单摆的相图]
+单摆的拉格朗日量为 $L = \frac{1}{2}ml^2\dot{\theta}^2 + mgl\cos\theta$。单摆只有 1 个自由度，其位形空间是 1 维圆周 $\mathbf{S}^1$，广义坐标 $\theta \in [-\pi, \pi)$，具有 $2\pi$ 的周期性。$\theta$ 的共轭动量为 $p_\theta \equiv \frac{\partial L}{\partial \dot{\theta}} = ml^2\dot{\theta}$，于是哈密顿量为
+\[
+  H(\theta, p_\theta) = p_\theta\dot{\theta} - L = p_\theta\frac{p_\theta}{ml^2} - \frac{1}{2}ml^2\left(\frac{p_\theta}{ml^2}\right)^2 - mgl\cos\theta = \frac{p_\theta^2}{2ml^2} - mgl\cos\theta.
+\]
+单摆的相空间是 2 维的，$\theta$ 仍然以 $2\pi$ 为周期，而动量 $p_\theta$ 原则上可取任意实数 $p_\theta \in \mathbf{R}$，所以单摆的相空间是一个 2 维柱面 $\mathbf{R}^1 \times \mathbf{S}^1$。单摆的相图如图~\ref{fig:13.9}(a) 所示。其中深色代表能量低，对应往复摆动；浅色代表能量高，即可以越过最高点转圈。还可以将柱面弯曲成 U 形，如图~\ref{fig:13.9}(b) 所示，这样可以更形象地反映出能量的高低。可以看出，在低能级时做往复的周期摆动，在高能级时做单方向的周期转动，分别对应顺时针和逆时针转动。
+
+\begin{center}
+  \input{figures/tikz/fig13_9.tex}
+  \captionof{figure}{单摆的相图，参数取 $m=1$，$l=1$，$g=10$。(a) 柱面上的相流。(b) U 形管上的相流。}
+  \label{fig:13.9}
+\end{center}
+
+将图~\ref{fig:13.9}(a) 的柱面沿着 $\theta = \pi$ 的圆弧切开，摊平到平面上，并考虑到 $\theta$ 为周期，即得到如图~\ref{fig:13.10} 所示的平面相图。由图~\ref{fig:13.10} 可看出，$C$ 点为椭圆点（即稳定平衡点），$H$ 点为双曲点（即不稳定平衡点），分别对应单摆最低点和最高点。
+
+\begin{center}
+  \input{figures/tikz/fig13_10.tex}
+  \captionof{figure}{单摆的平面相图，参数同上。}
+  \label{fig:13.10}
+\end{center}
+\end{example}
+
+\begin{example}[开普勒问题的相图]
+考虑在中心势场 $V(r) = -\frac{Gm}{r}$ 中运动的粒子。由角动量守恒，粒子做平面运动，取平面极坐标，拉格朗日量为 $L = \frac{1}{2}m(\dot{r}^2 + r^2\dot{\phi}^2) + \frac{Gm}{r}$。仿照例 13.6，哈密顿量为
+\[
+  H = p_r\dot{r} + p_\phi\dot{\phi} - L = \frac{p_r^2}{2m} + \frac{p_\phi^2}{2mr^2} - \frac{Gm}{r}.
+\]
+由于 $\phi$ 是循环坐标，$p_\phi = \text{常数} \equiv J$，所以哈密顿量可以写成 $H = \frac{p_r^2}{2m} + \frac{J^2}{2mr^2} - \frac{Gm}{r} \equiv H(r, p_r)$，即等效为径向运动单自由度问题。$\{r, p_r\}$ 平面上的相图如图~\ref{fig:13.11} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig13_11.tex}
+  \captionof{figure}{开普勒问题径向运动的相图。}
+  \label{fig:13.11}
+\end{center}
+\end{example}
+
+\section{劳斯方法}
+
+\subsection{劳斯函数}
+
+从拉格朗日量 $L$ 到哈密顿量 $H$ 的勒让德变换，把全部的广义速度换成了广义动量。如果我们只将一部分广义速度换成广义动量，会发生什么？考虑 $s$ 个自由度的系统，我们将广义速度一分为二：
+\begin{equation}
+  \{\dot{q}^a\} = \{\underbrace{\dot{q}^1, \dot{q}^2, \dots, \dot{q}^m}_{m}; \underbrace{\dot{q}^{m+1}, \dot{q}^{m+2}, \dots, \dot{q}^s}_{s-m}\}, \label{eq:13.40}
+\end{equation}
+并只对后 $(s - m)$ 个广义速度做勒让德变换，定义
+\begin{equation}
+  \boxed{R := \sum_{a=m+1}^{s} p_a\dot{q}^a - L,} \label{eq:13.41}
+\end{equation}
+注意这里求和是对后 $(s - m)$ 个广义速度及其对应的广义动量求和。从这个意义上，\eqref{eq:13.41} 可以视为“部分”勒让德变换，而从拉格朗日量 $L$ 到哈密顿量 $H$ 的变换即可被视为“完全”勒让德变换。这样定义的 $R$ 被称为劳斯函数（Routhian）。劳斯函数 $R$ 介于拉格朗日量 $L$ 和哈密顿量 $H$ 之间，像是两者的“杂糅”，如图~\ref{fig:13.12} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig13_12.tex}
+  \caption{部分勒让德变换与劳斯函数。}
+  \label{fig:13.12}
+\end{figure}
+
+为了得到劳斯函数的函数关系，仿照第 13.1.1 节对哈密顿量的分析方法，计算劳斯函数的全微分：
+\begin{align}
+  \mathrm{d}R &= \sum_{a=m+1}^{s}\mathrm{d}p_a\,\dot{q}^a + \sum_{a=m+1}^{s} p_a\mathrm{d}\dot{q}^a - \left(\frac{\partial L}{\partial t}\mathrm{d}t + \sum_{a=1}^{s}\frac{\partial L}{\partial q^a}\mathrm{d}q^a + \sum_{a=1}^{s}\frac{\partial L}{\partial \dot{q}^a}\mathrm{d}\dot{q}^a\right) \nonumber \\
+  &= -\frac{\partial L}{\partial t}\mathrm{d}t - \sum_{a=1}^{s}\frac{\partial L}{\partial q^a}\mathrm{d}q^a - \sum_{a=1}^{m}\frac{\partial L}{\partial \dot{q}^a}\mathrm{d}\dot{q}^a + \sum_{a=m+1}^{s}\dot{q}^a\mathrm{d}p_a + \underbrace{\sum_{a=m+1}^{s}\left(p_a - \frac{\partial L}{\partial \dot{q}^a}\right)\mathrm{d}\dot{q}^a}_{=0} \nonumber \\
+  &= -\frac{\partial L}{\partial t}\mathrm{d}t - \sum_{a=1}^{s}\frac{\partial L}{\partial q^a}\mathrm{d}q^a - \sum_{a=1}^{m}\frac{\partial L}{\partial \dot{q}^a}\mathrm{d}\dot{q}^a + \sum_{a=m+1}^{s}\dot{q}^a\mathrm{d}p_a, \label{eq:13.42}
+\end{align}
+其中用到了广义动量的定义。可见，$R$ 是全部的广义坐标 $\{q^1, \dots, q^s\}$、前 $m$ 个广义速度 $\{\dot{q}^1, \dots, \dot{q}^m\}$ 和后 $(s - m)$ 个广义动量 $\{p_{m+1}, \dots, p_s\}$ 的函数。换句话说，部分勒让德变换把后 $(s - m)$ 个广义速度换成了相应的广义动量：
+\[
+  \{\dot{q}^{m+1}, \dots, \dot{q}^s\} \rightarrow \{p_{m+1}, \dots, p_s\}.
+\]
+因此劳斯函数可以写成
+\begin{equation}
+  R = R\bigl(t, q^1, \dots, q^s, \underbrace{\dot{q}^1, \dots, \dot{q}^m}_{m}; \underbrace{p_{m+1}, \dots, p_s}_{s-m}\bigr). \label{eq:13.43}
+\end{equation}
+同样，仿照哈密顿正则方程的推导，由 \eqref{eq:13.43}，得到
+\begin{equation}
+  \mathrm{d}R = \frac{\partial R}{\partial t}\mathrm{d}t + \sum_{a=1}^{s}\frac{\partial R}{\partial q^a}\mathrm{d}q^a + \sum_{a=1}^{m}\frac{\partial R}{\partial \dot{q}^a}\mathrm{d}\dot{q}^a + \sum_{a=m+1}^{s}\frac{\partial R}{\partial p_a}\mathrm{d}p_a. \label{eq:13.44}
+\end{equation}
+对比 \eqref{eq:13.44} 和 \eqref{eq:13.42}，要求微分项系数相等，即有
+\begin{equation}
+  \frac{\partial R}{\partial t} = -\frac{\partial L}{\partial t}, \label{eq:13.45}
+\end{equation}
+以及
+\begin{align}
+  \frac{\partial R}{\partial q^a} &= -\frac{\partial L}{\partial q^a}, \quad a = 1, \dots, s, \label{eq:13.46} \\
+  \frac{\partial R}{\partial \dot{q}^a} &= -\frac{\partial L}{\partial \dot{q}^a}, \quad a = 1, \dots, m, \label{eq:13.47} \\
+  \frac{\partial R}{\partial p_a} &= \dot{q}^a, \quad a = m + 1, \dots, s. \label{eq:13.48}
+\end{align}
+可见，劳斯函数 $R$ 确实是拉格朗日量 $L$ 和哈密顿量 $H$ 的杂糅，且将运动方程的形式也一分为二。对于前 $m$ 个广义坐标，由 \eqref{eq:13.46} 和 \eqref{eq:13.47}，运动方程和拉格朗日方程形式一样，只不过拉格朗日量 $L$ 被换成了劳斯函数 $R$，
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial R}{\partial \dot{q}^a} - \frac{\partial R}{\partial q^a} = 0, \quad a = 1, \dots, m. \label{eq:13.49}
+\end{equation}
+对于后 $s - m$ 个广义坐标及其共轭动量，由 \eqref{eq:13.46} 和 \eqref{eq:13.48} 并利用拉格朗日方程，运动方程与哈密顿正则方程形式一样，同样只不过哈密顿量 $H$ 被换成了劳斯函数 $R$，
+\begin{equation}
+  \dot{q}^a = \frac{\partial R}{\partial p_a}, \quad \dot{p}_a = -\frac{\partial R}{\partial q^a}, \quad a = m + 1, \dots, s. \label{eq:13.50}
+\end{equation}
+
+\subsection{劳斯函数在循环坐标问题中的应用}
+
+当存在循环坐标时，运用劳斯函数可以充分利用循环坐标使得哈密顿正则方程的求解得到化简。
+
+回顾在拉格朗日力学中，如果某个广义坐标不出现在拉格朗日量中，被称为循环坐标。以第 $s$ 个广义坐标 $q^s$ 为例，若其为循环坐标，则共轭动量为运动常数 $p_s \equiv \frac{\partial L}{\partial \dot{q}^s} =$ 常数。但是，循环坐标相应的广义速度仍然出现在拉格朗日量中，即有
+\begin{equation}
+  L = L\bigl(t, \underbrace{q^1, q^2, \dots, q^{s-1}}_{s-1}, \underbrace{\dot{q}^1, \dot{q}^2, \dots, \dot{q}^s}_{s}\bigr), \label{eq:13.51}
+\end{equation}
+因此仍然需要求解 $s$ 个拉格朗日方程。这里的关键正在于，循环坐标的共轭动量是常数，但是广义速度一般并不是常数。因此在拉格朗日力学中，循环坐标的求解并没有得到充分的化简。另一方面，由哈密顿量的定义 \eqref{eq:13.5}，有 $\frac{\partial H}{\partial q^s} = -\frac{\partial L}{\partial q^s} \equiv 0$（注意这里没有用到运动方程），因此循环坐标也不会出现在哈密顿量中。既然循环坐标的共轭动量是运动常数，记为 $p_s \equiv \alpha$，常数 $\alpha$ 的值由初始条件决定。于是哈密顿量可以写成
+\begin{equation}
+  H = H\bigl(t, \underbrace{q^1, q^2, \dots, q^{s-1}}_{s-1}, \underbrace{p_1, p_2, \dots, p_{s-1}}_{s-1}; \alpha\bigr), \label{eq:13.52}
+\end{equation}
+即以剩下的 $(s - 1)$ 个广义坐标及其共轭动量为变量，而循环坐标 $q^s$ 的共轭动量以常数 $\alpha$ 的形式出现在哈密顿量中。从求解哈密顿正则方程的角度，因为循环坐标的存在，问题约化成了 $(s - 1)$ 个自由度系统的求解。在求解了这 $(s - 1)$ 个自由度的演化后，可代入 $q^s$ 自身的哈密顿正则方程 $\dot{q}^s = \frac{\partial H}{\partial p_s} \equiv \frac{\partial H}{\partial \alpha}$ 中求解 $q^s$。可见在哈密顿力学中，循环坐标的求解得到了充分的简化。
+
+沿着这一思路，推广到多个循环坐标的情形。假设 $s$ 个广义坐标中，$\{q^1, q^2, \dots, q^m\}$ 是出现在拉格朗日量中的，而 $\{q^{m+1}, \dots, q^s\}$ 是循环坐标。只对循环坐标部分做勒让德变换，定义劳斯函数 \eqref{eq:13.41}。根据上面的讨论，这时劳斯函数是非循环坐标 $\{q^1, \dots, q^m\}$ 及其广义速度 $\{\dot{q}^1, \dots, \dot{q}^m\}$，以及循环坐标的共轭动量 $\{p_{m+1}, \dots, p_s\}$ 的函数，即 $R = R(t, q^1, \dots, q^m, \dot{q}^1, \dots, \dot{q}^m; p_{m+1}, \dots, p_s)$。因为循环坐标的广义动量是常数，记作 $\{\alpha_1, \dots, \alpha_{s-m}\}$，所以 $R$ 可被写成
+\begin{equation}
+  \boxed{R = R\bigl(t, \underbrace{q^1, q^2, \dots, q^m}_{m}, \underbrace{\dot{q}^1, \dot{q}^2, \dots, \dot{q}^m}_{m}; \alpha_1, \dots, \alpha_{s-m}\bigr).} \label{eq:13.53}
+\end{equation}
+这里常数 $\alpha_1, \dots, \alpha_{s-m}$ 的值由初始条件确定。因此当存在循环坐标时候，劳斯函数中的变量只是非循环坐标 $\{q^1, \dots, q^m\}$ 及其广义速度 $\{\dot{q}^1, \dots, \dot{q}^m\}$，而循环坐标的共轭动量以常数的形式出现在劳斯函数中。由 \eqref{eq:13.49}，非循环坐标 $\{q^1, \dots, q^m\}$ 的运动方程形同拉格朗日方程，只是拉格朗日量被换成了劳斯函数，即有
+\begin{equation}
+  \text{非循环坐标：} \quad \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial R}{\partial \dot{q}^a} - \frac{\partial R}{\partial q^a} = 0, \quad a = 1, 2, \dots, m, \label{eq:13.54}
+\end{equation}
+求解非循环坐标后，循环坐标部分可以由 \eqref{eq:13.50} 直接积出
+\begin{equation}
+  \text{循环坐标：} \quad q^a = \int \mathrm{d}t\,\frac{\partial R}{\partial \alpha_{a-m}}, \quad a = m + 1, \dots, s. \label{eq:13.55}
+\end{equation}
+总之，利用劳斯函数，系统等效的自由度就从 $s$ 降低到了 $m$，问题归结为求解这 $m$ 个非循环坐标的运动方程 \eqref{eq:13.54}。
+
+\begin{example}[劳斯方法求解顶端自由滑动的单摆]
+考虑顶端自由滑动的单摆（例 4.5），已求得拉格朗日量 \eqref{eq:4.78}，即 $L = \frac{1}{2}m(\dot{x}^2 + l^2\dot{\theta}^2 + 2l\dot{x}\dot{\theta}\cos\theta) + mgl\cos\theta$。已知 $x$ 为循环坐标，因此 $p_x = \frac{\partial L}{\partial \dot{x}} = m\dot{x} + ml\dot{\theta}\cos\theta \equiv \alpha$ 为运动常数，从中解出 $\dot{x} = \frac{\alpha}{m} - l\dot{\theta}\cos\theta$。对 $\dot{x}$ 做勒让德变换，根据劳斯函数定义 \eqref{eq:13.41}，
+\begin{align*}
+  R = p_x\dot{x} - L &= \alpha\left(\frac{\alpha}{m} - l\dot{\theta}\cos\theta\right) - \frac{1}{2}m\Bigl[\left(\frac{\alpha}{m} - l\dot{\theta}\cos\theta\right)^2 + l^2\dot{\theta}^2 \\
+  &\quad + 2l\left(\frac{\alpha}{m} - l\dot{\theta}\cos\theta\right)\dot{\theta}\cos\theta\Bigr] - mgl\cos\theta \\
+  &= -glm\cos\theta - \frac{1}{2}l^2 m\dot{\theta}^2\sin^2\theta - \alpha l\dot{\theta}\cos\theta + \frac{\alpha^2}{2m} \equiv R(\theta, \dot{\theta}; \alpha).
+\end{align*}
+问题成为了单自由度 $\theta$ 的问题，常数 $\alpha$ 成为了参数。非循环坐标 $\theta$ 的运动方程形同拉格朗日方程，即 $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial R}{\partial \dot{\theta}} - \frac{\partial R}{\partial \theta} = 0$，化简得到
+\[
+  \ddot{\theta} + \dot{\theta}^2\cot\theta + \frac{g}{l}\csc\theta = 0.
+\]
+这正是 \eqref{eq:4.81}。在求解 $\theta$ 的运动后，循环坐标 $x$ 可以由 $\dot{x} = \frac{\partial R}{\partial \alpha} = \frac{\alpha}{m} - l\dot{\theta}\cos\theta$ 直接积分求出。
+\end{example}
+
+\begin{example}[劳斯方法求解中心势场问题]
+考虑 2 维平面上的中心势场问题，取极坐标 $\{r, \phi\}$，设势能为 $V(r) = -\frac{\alpha}{r^n}$，$\alpha$ 为常数，则拉格朗日量为 $L = \frac{m}{2}(\dot{r}^2 + r^2\dot{\phi}^2) + \frac{\alpha}{r^n}$。这里 $\phi$ 是循环坐标，其共轭动量 $p_\phi = \frac{\partial L}{\partial \dot{\phi}} = mr^2\dot{\phi} \equiv J$ 为常数。对循环坐标 $\phi$ 做勒让德变换，根据劳斯函数的定义 \eqref{eq:13.41}，
+\[
+  R = p_\phi\dot{\phi} - L = p_\phi\frac{p_\phi}{mr^2} - \frac{m}{2}\left[\dot{r}^2 + r^2\left(\frac{p_\phi}{mr^2}\right)^2\right] - \frac{\alpha}{r^n} = \frac{J^2}{2mr^2} - \frac{1}{2}m\dot{r}^2 - \frac{\alpha}{r^n} = R(r, \dot{r}; J).
+\]
+问题变成了单自由度径向运动 $r$ 的问题，常数 $J$ 成为了一个参数。由 \eqref{eq:13.54}，非循环坐标 $r$ 的运动方程为 $\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial R}{\partial \dot{r}} - \frac{\partial R}{\partial r} = 0$，即
+\begin{equation}
+  m\ddot{r} - \frac{J^2}{mr^3} + \frac{n\alpha}{r^{n+1}} = 0. \label{eq:13.56}
+\end{equation}
+求解 $r$ 后，循环坐标 $\phi$ 可对 $\dot{\phi} = \frac{\partial R}{\partial J} = \frac{J}{mr^2}$ 积分得到。
+\end{example}
+
+\section{双重勒让德变换}
+
+从拉格朗日量出发，无论是哈密顿量还是劳斯函数，都是通过勒让德变换，把广义速度换成广义动量，而广义坐标并没有变化。一个自然的问题是，如果对广义坐标也做勒让德变换，会有什么效果？
+
+将广义坐标和广义速度同时换成新的变量，不妨记作 $\{\bm{q}, \dot{\bm{q}}\} \to \{\bm{f}, \bm{p}\}$，根据勒让德变换，定义
+\begin{equation}
+  \boxed{G := p_a\dot{q}^a + f_a q^a - L.} \label{eq:13.57}
+\end{equation}
+和第 13.1.1 节中的推导一样，有
+\begin{align}
+  \mathrm{d}G &= \mathrm{d}p_a\,\dot{q}^a + p_a\mathrm{d}\dot{q}^a + \mathrm{d}f_a\,q^a + f_a\mathrm{d}q^a - \left(\frac{\partial L}{\partial t}\mathrm{d}t + \frac{\partial L}{\partial q^a}\mathrm{d}q^a + \frac{\partial L}{\partial \dot{q}^a}\mathrm{d}\dot{q}^a\right) \nonumber \\
+  &= -\frac{\partial L}{\partial t}\mathrm{d}t + \left(p_a - \frac{\partial L}{\partial \dot{q}^a}\right)\mathrm{d}\dot{q}^a + \left(f_a - \frac{\partial L}{\partial q^a}\right)\mathrm{d}q^a + \dot{q}^a\mathrm{d}p_a + q^a\mathrm{d}f_a. \label{eq:13.58}
+\end{align}
+我们希望 $G$ 只是 $t$、$\{\bm{f}\}$ 和 $\{\bm{p}\}$ 的函数，这就要求
+\begin{equation}
+  p_a \equiv \frac{\partial L}{\partial \dot{q}^a}, \quad f_a \equiv \frac{\partial L}{\partial q^a}, \quad a = 1, \dots, s. \label{eq:13.59}
+\end{equation}
+即要求 $p_a$ 是广义动量，$f_a$ 即是所谓广义力。原则上由这两个关系可以反解出 $q^a = q^a(t, \bm{f}, \bm{p})$ 和 $\dot{q}^a = \dot{q}^a(t, \bm{f}, \bm{p})$。
+
+于是新的函数 $G = G(t, \bm{f}, \bm{p})$ 满足
+\begin{equation}
+  \mathrm{d}G = -\frac{\partial L}{\partial t}\mathrm{d}t + q^a\mathrm{d}f_a + \dot{q}^a\mathrm{d}p_a, \label{eq:13.60}
+\end{equation}
+这意味着
+\begin{equation}
+  \frac{\partial G}{\partial t} = -\frac{\partial L}{\partial t}, \quad \frac{\partial G}{\partial f_a} = q^a, \quad \frac{\partial G}{\partial p_a} = \dot{q}^a. \label{eq:13.61}
+\end{equation}
+后两个式子组合得到
+\begin{equation}
+  \boxed{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial G}{\partial f_a}\right) - \frac{\partial G}{\partial p_a} = 0, \quad a = 1, \dots, s.} \label{eq:13.62}
+\end{equation}
+注意，我们还有拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{q}^a}\right) - \frac{\partial L}{\partial q^a} = 0$，用 $f_a$ 和 $p_a$ 表示即
+\begin{equation}
+  \boxed{\dot{p}_a = f_a, \quad a = 1, \dots, s.} \label{eq:13.63}
+\end{equation}
+\eqref{eq:13.62} 和 \eqref{eq:13.63} 是关于 $\{\bm{f}, \bm{p}\}$ 这 $2s$ 个变量的 $2s$ 个一阶微分方程。从推导过程知，其与 $s$ 个二阶的拉格朗日方程或 $2s$ 个一阶的哈密顿正则方程等价。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+求二元函数 $L = ax^2 + 2bxy + cy^2 + dx + ey$（满足 $ac \neq b^2$）对 $x, y$ 的勒让德变换。
+\end{exercise}
+
+\begin{exercise}
+考虑函数 $L = \frac{1}{2}(q^1 v^2 - q^2 v^1) - V(q^1, q^2)$，其中 $\{q^1, q^2\}$ 为被动变量，$\{v^1, v^2\}$ 为主动变量，$V$ 是任意函数。（1）分析 $L$ 对 $\{v^1, v^2\}$ 的黑塞矩阵，并判断其是奇异还是正规系统；（2）定义新变量 $p_1 = \frac{\partial L}{\partial v^1}$ 和 $p_2 = \frac{\partial L}{\partial v^2}$，求 $\{q^1, q^2, p_1, p_2\}$ 之间的约束关系。
+\end{exercise}
+
+\begin{exercise}
+考虑例 4.4 中的双摆，求系统的哈密顿量和哈密顿正则方程。
+\end{exercise}
+
+\begin{exercise}
+考虑例 4.5 中顶端自由滑动的单摆，求系统的哈密顿量和哈密顿正则方程。
+\end{exercise}
+
+\begin{exercise}
+已知某系统广义坐标为 $x, y, z$，拉格朗日量为
+\[
+  L = a\dot{x}^2 + b\frac{\dot{y}^2}{x} + c\dot{x}\dot{y} + fy^2\dot{x}\dot{z} + g\dot{y}^2 - k\sqrt{x^2 + y^2},
+\]
+其中 $a, b, c, f, g, k$ 都是常数。（1）求该系统的哈密顿量和哈密顿正则方程；（2）求该系统的运动常数。
+\end{exercise}
+
+\begin{exercise}
+某单自由度系统运动方程为 $\dot{q} = q^2 + qp$ 和 $\dot{p} = p^2 - qp$，利用 \eqref{eq:13.29} 判断其是否为哈密顿系统。
+\end{exercise}
+
+\begin{exercise}
+某单自由度系统运动方程为 $\dot{q} = p$ 和 $\dot{p} = -\omega^2 q - 2\lambda p$，其中 $\omega$ 和 $\lambda$ 都是常数。（1）利用 \eqref{eq:13.29} 判断其是否为哈密顿系统；（2）引入新变量 $Q = q$ 和 $P = pe^{2\lambda t}$，求 $Q$ 和 $P$ 的运动方程，并判断其是否是哈密顿系统，并求相应的哈密顿量。
+\end{exercise}
+
+\begin{exercise}
+某单自由度系统运动方程为 $\dot{q} = aq + bp$ 和 $\dot{p} = cq + dp$。（1）利用 \eqref{eq:13.29}，求常数 $a, b, c, d$ 满足什么条件时，系统为哈密顿系统；（2）求对应的哈密顿量。
+\end{exercise}
+
+\begin{exercise}
+某相对论性粒子在标量势场 $V$ 中的拉格朗日量由 (4.40) 给出，其中 $\Phi(t, \bm{x}) = \frac{V(t, \bm{x})}{mc^2}$。（1）求粒子的哈密顿量和哈密顿正则方程；（2）求非相对论极限（即 $|V| \ll mc^2$ 和 $|\bm{p}| \ll mc$）下哈密顿量的领头阶近似。
+\end{exercise}
+
+\begin{exercise}
+已知质量为 $m$ 的带电荷 $e$ 的粒子在电磁场中拉格朗日量由 \eqref{eq:4.50} 给出。（1）求粒子的哈密顿量和哈密顿正则方程；（2）由哈密顿正则方程，得到等价的关于 $\bm{x}$ 的二阶微分方程；（3）求非相对论极限（即 $|\bm{p}| \ll mc$）下哈密顿量的领头阶近似。
+\end{exercise}
+
+\begin{exercise}
+某单自由度系统的哈密顿量为 $H = \frac{\bm{p}^2}{2m} + \bm{A}\cdot\bm{p} + V(\bm{x})$，其中 $\bm{x}$ 为坐标，$\bm{p}$ 为共轭动量，$\bm{A}(\bm{x})$ 为外矢量场。（1）求该系统的拉格朗日量；（2）求系统的哈密顿正则方程；（3）若 $\bm{A}(\bm{x}) \equiv \bm{a}$ 为常矢量，$V(\bm{x}) = -\bm{f}\cdot\bm{x}$ 且 $\bm{f}$ 也为常矢量，求哈密顿正则方程在初始条件 $\bm{x}(0) = 0$、$\bm{p}(0) = 0$ 下的解。
+\end{exercise}
+
+\begin{exercise}
+某单自由度系统的拉格朗日量为
+\[
+  L = \frac{1}{2}\cos^2(\omega t)\dot{q}^2 - \frac{1}{2}\omega\sin(2\omega t)q\dot{q} - \frac{1}{2}\omega^2\cos(2\omega t)q^2,
+\]
+（1）求该系统的哈密顿量 $H$ 和哈密顿正则方程；（2）哈密顿量 $H$ 是否是运动积分？（3）引入新变量 $\tilde{q} = \cos(\omega t)q$，求用新变量 $\tilde{q}$ 表达的拉格朗日量，记为 $\tilde{L}$；（4）求 $\tilde{L}$ 对应的哈密顿量 $\tilde{H}$，并说明其描述什么物理系统；（5）证明 $H$ 和 $\tilde{H}$ 的哈密顿正则方程等价，即可以互相导出。
+\end{exercise}
+
+\begin{exercise}
+已知某单自由度系统的哈密顿量为
+\[
+  H(t, q, p) = \frac{p^2}{2m} - be^{-\lambda t}pq + \frac{mb}{2}e^{-\lambda t}\left(\lambda + be^{-\lambda t}\right)q^2 + \frac{k}{2}q^2,
+\]
+其中 $m, b, \lambda, k$ 都是常数。（1）求该系统的拉格朗日量 $L$；（2）利用分部积分，将 $L$ 化为等价的不显含时间的形式，记为 $\tilde{L}$；（3）求 $\tilde{L}$ 对应的哈密顿量 $\tilde{H}$；（4）证明 $H$ 和 $\tilde{H}$ 也是等价的，即给出同样的哈密顿正则方程。
+\end{exercise}
+
+\begin{exercise}
+考虑某单自由度系统，拉格朗日量为 $L = \frac{1}{2}me^{\lambda t}(\dot{q}^2 - \omega^2 q^2)$，其中 $m, \lambda$ 都是正常数。（1）求该系统的哈密顿量和哈密顿正则方程；（2）求哈密顿正则方程在初始条件 $q(0) = 0$ 和 $p(0) = p_0$ 下的解；（3）根据（2）的解，在相平面 $(q, p)$ 上定性画出该系统随时间演化的相轨迹，并说明其物理意义。
+\end{exercise}
+
+\begin{exercise}
+一个质量为 $m$ 的粒子在重力作用下束缚在旋转抛物面 $z = x^2 + y^2$ 上无摩擦滑动，$z$ 轴竖直向上。选取柱坐标 $\{r, \phi, z\}$，不考虑摩擦。（1）写出粒子的劳斯函数；（2）写出用劳斯函数表达的运动方程。
+\end{exercise}
+
+\begin{exercise}
+对于一维谐振子，对拉格朗日量 $L(t, q, \dot{q})$ 中广义坐标和广义速度同时做勒让德变换 $\{q, \dot{q}\} \to \{f, p\}$，（1）求变换得到的 $G = G(t, f, p)$；（2）写出用 $\{f, p\}$ 表示的运动方程，并证明其与拉格朗日方程等价。
+\end{exercise}

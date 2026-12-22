@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-0.3,0) -- (4.2,0) node[right] {$\bm{q}$};
+  \draw[->, thick] (0,-0.3) -- (0,3.1) node[above] {$t$};
+  \coordinate (A) at (0.9,0.5);
+  \coordinate (B1) at (3.2,2.0);
+  \coordinate (B2) at (3.2,2.7);
+  \draw[dashed, gray!70] (3.2,0) -- (3.2,2.9);
+  \draw[dotted, black!60] (A) -- (0,0.5) node[left, font=\footnotesize] {$t_1$};
+  \draw[dotted, black!60] (B1) -- (0,2.0) node[left, font=\footnotesize] {$t_2$};
+  \draw[dotted, black!60] (B2) -- (0,2.7) node[left, font=\footnotesize] {$t'_2$};
+  \draw[very thick, blue!75!black] (A) .. controls (1.8,1.0) and (2.4,1.6) .. (B1);
+  \draw[thick, red!75!black, dashed] (A) .. controls (1.9,1.8) and (2.5,2.4) .. (B2);
+  \fill[black] (A) circle (1.8pt);
+  \fill[blue!75!black] (B1) circle (1.8pt);
+  \fill[red!75!black] (B2) circle (1.8pt);
+  \node[font=\footnotesize, right] at (3.25,1.5) {$H=E$};
+\end{tikzpicture}

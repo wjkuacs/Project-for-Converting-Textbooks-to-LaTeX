@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Circle S^1 with tangent space at point p
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, blue!75!black] (0,0) circle (1.05);
+    \coordinate (P) at (45:1.05);
+    \fill[red!80!black] (P) circle (2pt) node[below left=1pt, font=\footnotesize] {$p$};
+    \draw[thick, red!75!black] ($(P)+(-0.9,0.9)$) -- ($(P)+(0.9,-0.9)$);
+    \draw[->, very thick, teal!75!black] (P) -- ($(P)+(-0.6,0.6)$) node[above right, font=\tiny] {$\bm{v}$};
+    \node[font=\footnotesize] at (0,-1.65) {(a)};
+  \end{scope}
+
+  % (b) Multiple tangent lines intersecting in the plane
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[thick, blue!75!black] (0,0) circle (1.05);
+    \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315}{
+      \coordinate (Q) at (\ang:1.05);
+      \draw[thin, red!65!black] ($(Q)+({\ang+90}:1.1)$) -- ($(Q)+({\ang-90}:1.1)$);
+      \fill[red!80!black] (Q) circle (1.2pt);
+    }
+    \node[font=\footnotesize] at (0,-1.65) {(b)};
+  \end{scope}
+
+  % (c) Tangent bundle: cylinder S^1 x R
+  \begin{scope}[shift={(8.4,0)}]
+    \draw[thick, black!55] (-1.05,-1.1) -- (-1.05,1.1);
+    \draw[thick, black!55] (1.05,-1.1) -- (1.05,1.1);
+    \draw[thick, blue!75!black] (0,0) ellipse (1.05 and 0.35);
+    \foreach \ang in {200, 235, 270, 305, 340}{
+      \coordinate (R) at ({1.05*cos(\ang)}, {0.35*sin(\ang)});
+      \draw[thin, red!70!black] ($(R)+(0,-0.95)$) -- ($(R)+(0,0.95)$);
+      \fill[red!80!black] (R) circle (1.2pt);
+    }
+    \node[font=\footnotesize] at (0,-1.65) {(c)};
+  \end{scope}
+\end{tikzpicture}

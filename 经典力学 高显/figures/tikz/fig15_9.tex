@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-0.3,0) -- (4.4,0) node[right] {$q$};
+  \draw[->, thick] (0,-0.3) -- (0,2.9) node[above] {$p$};
+  \draw[thick, blue!75!black, postaction={decorate, decoration={markings, mark=at position 0.45 with {\arrow{Stealth}}}}]
+    (0.4,0.5) .. controls (1.6,1.4) and (2.8,1.5) .. (4.0,2.5);
+  \coordinate (P0) at (1.0,0.93);
+  \coordinate (P1) at (3.25,1.88);
+  \fill[black] (P0) circle (2pt) node[below right=1pt, font=\footnotesize] {$f(0)$};
+  \fill[red!80!black] (P1) circle (2pt) node[below right=1pt, font=\footnotesize] {$f(\lambda)$};
+  \draw[->, dashed, teal!75!black, thick] (P0) to[bend left=28] node[midway, above, font=\footnotesize] {$e^{\lambda\hat{G}}$} (P1);
+\end{tikzpicture}

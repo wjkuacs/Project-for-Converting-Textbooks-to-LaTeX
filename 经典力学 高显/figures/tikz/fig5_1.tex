@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[thick] (0,0) ellipse [x radius=0.95, y radius=1.2];
+  \draw[thick] (3.4,0) ellipse [x radius=0.95, y radius=1.2];
+  \node[below=6pt] at (0,-1.2) {运动方程集合};
+  \node[below=6pt] at (3.4,-1.2) {拉格朗日量集合};
+
+  \coordinate (e1) at (0.1,0.55);
+  \coordinate (e2) at (-0.1,-0.15);
+  \coordinate (e3) at (0.2,-0.75);
+
+  \coordinate (l1) at (3.1,0.85);
+  \coordinate (l2) at (3.3,0.25);
+  \coordinate (l3) at (3.2,-0.30);
+  \coordinate (l4) at (3.55,-0.75);
+
+  \foreach \p in {e1,e2,e3,l1,l2,l3,l4} \fill (\p) circle (1.8pt);
+
+  \draw[->, thick] (l1) .. controls (1.9,1.0) and (1.1,0.8) .. (e1);
+  \draw[->, thick] (l2) .. controls (1.9,0.5) and (1.1,0.4) .. (e1);
+  \draw[->, thick] (l3) .. controls (1.8,-0.15) and (1.1,-0.1) .. (e2);
+  \draw[->, thick] (l4) .. controls (2.1,-0.75) and (1.2,-0.65) .. (e3);
+\end{tikzpicture}

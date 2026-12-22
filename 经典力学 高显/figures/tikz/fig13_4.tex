@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % (a) Lagrangian mechanics: only q(t) is independent
+  \begin{scope}[shift={(0,0)}]
+    \node[draw, rounded corners=3pt, fill=blue!10, thick, minimum width=1.1cm, minimum height=0.65cm] (qt) at (0,1.6) {$\bm{q}(t)$};
+    \node[draw, rounded corners=3pt, fill=blue!10, thick, minimum width=1.1cm, minimum height=0.65cm] (vt) at (2.8,1.6) {$\bm{v}(t)$};
+    \node[draw, rounded corners=3pt, fill=gray!12, thick, minimum width=1.8cm, minimum height=0.65cm] (L) at (1.4,0) {$L(t,\bm{q},\bm{v})$};
+    \draw[->, dashed, red!75!black, thick] (qt) -- (vt) node[midway, above, font=\footnotesize] {$\frac{\mathrm{d}}{\mathrm{d}t}$};
+    \draw[->, thick] (qt) -- (L);
+    \draw[->, thick] (vt) -- (L);
+    \node[font=\small] at (1.4,-0.85) {(a)};
+  \end{scope}
+
+  % (b) Hamiltonian mechanics: q(t) and p(t) are independent
+  \begin{scope}[shift={(5.4,0)}]
+    \node[draw, rounded corners=3pt, fill=red!10, thick, minimum width=1.1cm, minimum height=0.65cm] (qth) at (0,1.6) {$\bm{q}(t)$};
+    \node[draw, rounded corners=3pt, fill=red!10, thick, minimum width=1.1cm, minimum height=0.65cm] (pth) at (2.8,1.6) {$\bm{p}(t)$};
+    \node[draw, rounded corners=3pt, fill=gray!12, thick, minimum width=1.8cm, minimum height=0.65cm] (H) at (1.4,0) {$H(t,\bm{q},\bm{p})$};
+    \draw[->, thick] (qth) -- (H);
+    \draw[->, thick] (pth) -- (H);
+    \node[font=\small] at (1.4,-0.85) {(b)};
+  \end{scope}
+\end{tikzpicture}

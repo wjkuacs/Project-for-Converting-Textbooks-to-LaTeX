@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Ceiling with hole
+  \draw[line width=1.4pt, black!75] (-1.8,0) -- (-0.12,0);
+  \draw[line width=1.4pt, black!75] (0.12,0) -- (1.8,0);
+  % Vertical string pulled upward
+  \draw[->, thick, red!75!black] (0,0) -- (0,1.05) node[right, font=\footnotesize] {牵拉};
+  % Dashed vertical reference
+  \draw[dashed, gray!65] (0,0) -- (0,-2.4);
+  % Pendulum string of length l(t)
+  \coordinate (M) at (1.15,-2.05);
+  \draw[thick, black] (0,0) -- (M) node[midway, above right, font=\small] {$l(t)$};
+  \fill[blue!75!black] (M) circle (4.5pt) node[right=4pt, font=\small] {$m$};
+  % Angle theta
+  \draw[->, thick, blue!75!black] (0,-0.85) arc[start angle=-90, end angle=-61, radius=0.85];
+  \node[font=\footnotesize, blue!75!black] at (0.28,-1.05) {$\theta$};
+  \node[left, font=\footnotesize] at (-0.12,0.18) {$O$};
+\end{tikzpicture}

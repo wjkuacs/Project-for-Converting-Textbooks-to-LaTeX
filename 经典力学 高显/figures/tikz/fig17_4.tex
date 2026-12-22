@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Exact Lissajous figures for 2D harmonic oscillator
+  % (a) omega1/omega2 = 2/5
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thin] (-1.3,0) -- (1.45,0) node[right, font=\tiny] {$q^1$};
+    \draw[->, thin] (0,-1.3) -- (0,1.45) node[above, font=\tiny] {$q^2$};
+    \draw[thick, blue!75!black, variable=\t, domain=0:360, samples=260, smooth]
+      plot ({1.05*sin(2*\t + 25)}, {1.05*sin(5*\t)});
+    \node[font=\footnotesize] at (0,-1.6) {(a)};
+  \end{scope}
+
+  % (b) omega1/omega2 = 5/12
+  \begin{scope}[shift={(3.8,0)}]
+    \draw[->, thin] (-1.3,0) -- (1.45,0) node[right, font=\tiny] {$q^1$};
+    \draw[->, thin] (0,-1.3) -- (0,1.45) node[above, font=\tiny] {$q^2$};
+    \draw[thick, blue!75!black, variable=\t, domain=0:360, samples=420, smooth]
+      plot ({1.05*sin(5*\t + 20)}, {1.05*sin(12*\t)});
+    \node[font=\footnotesize] at (0,-1.6) {(b)};
+  \end{scope}
+
+  % (c) omega1/omega2 = 1/sqrt(5) (incommensurate, dense fill)
+  \begin{scope}[shift={(7.6,0)}]
+    \draw[->, thin] (-1.3,0) -- (1.45,0) node[right, font=\tiny] {$q^1$};
+    \draw[->, thin] (0,-1.3) -- (0,1.45) node[above, font=\tiny] {$q^2$};
+    \draw[very thin, blue!60!black, variable=\t, domain=0:7200, samples=1400]
+      plot ({1.05*sin(\t)}, {1.05*sin(2.23607*\t + 30)});
+    \node[font=\footnotesize] at (0,-1.6) {(c)};
+  \end{scope}
+\end{tikzpicture}

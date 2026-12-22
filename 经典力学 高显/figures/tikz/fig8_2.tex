@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Orbital plane
+  \draw[thick, fill=black!10] (-2.1,-0.55) -- (1.6,-0.55) -- (2.3,0.65) -- (-1.4,0.65) -- cycle;
+  \coordinate (O) at (0,0.05);
+  \fill (O) circle (1.8pt) node[below left=1pt] {$O$};
+  % Angular momentum J perpendicular to plane
+  \draw[->, very thick] (O) -- (0,2.15) node[left=2pt] {$\bm{J}$};
+  \draw (0,0.32) -- (0.28,0.32) -- (0.28,0.05);
+  % Orbit curve
+  \draw[thick] (O) ellipse [x radius=1.35, y radius=0.42];
+  \coordinate (P) at (1.05,0.32);
+  \fill (P) circle (2.2pt);
+  \draw[->, thick] (O) -- (P) node[midway, below=1pt] {$\bm{r}$};
+  \draw[->, thick] (P) -- (1.65,0.12) node[right=1pt] {$\bm{p}$};
+\end{tikzpicture}

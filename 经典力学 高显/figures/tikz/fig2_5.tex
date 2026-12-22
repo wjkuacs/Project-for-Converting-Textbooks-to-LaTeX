@@ -1,0 +1,17 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (-0.3,0) -- (3.3,0) node[below] {$x$};
+  \draw[->] (0,-2.7) -- (0,0.4) node[left] {$y$};
+  \coordinate (O) at (0,0);
+  \coordinate (M1) at (1.05,-1.25);
+  \coordinate (M2) at (2.45,-2.15);
+  \draw[dashed] (M1) -- (1.05,-2.6);
+  \draw[very thick] (O) -- (M1) node[midway, above right=1pt] {$l_{1}$};
+  \draw[very thick] (M1) -- (M2) node[midway, above right=1pt] {$l_{2}$};
+  \fill (M1) circle (2.8pt) node[above right=2pt] {$m_{1}$};
+  \fill (M2) circle (2.8pt) node[right=3pt] {$m_{2}$};
+  \draw[dashed] (0,-0.65) arc[start angle=-90, end angle=-50, radius=0.65];
+  \node at (0.30,-0.80) {$\theta_{1}$};
+  \draw[dashed] ($(M1)+(0,-0.58)$) arc[start angle=-90, end angle=-33, radius=0.58];
+  \node at ($(M1)+(0.32,-0.74)$) {$\theta_{2}$};
+  \node[below left=1pt] at (O) {$O$};
+\end{tikzpicture}

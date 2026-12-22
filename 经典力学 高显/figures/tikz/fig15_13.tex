@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) t = 0: uniform rectangle of phase points
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-1.5,0) -- (1.6,0) node[right, font=\tiny] {$q$};
+    \draw[->, thick] (0,-1.2) -- (0,1.5) node[above, font=\tiny] {$p$};
+    \fill[blue!20, draw=blue!70!black, thin] (-0.5,0.3) rectangle (0.5,0.9);
+    \foreach \x in {-0.4,-0.2,0,0.2,0.4}{
+      \foreach \y in {0.4,0.6,0.8}{
+        \fill[blue!85!black] (\x,\y) circle (0.7pt);
+      }
+    }
+    \node[font=\footnotesize] at (0,-1.55) {(a) $t=0$};
+  \end{scope}
+
+  % (b) t = 1: slightly sheared/stretched
+  \begin{scope}[shift={(3.9,0)}]
+    \draw[->, thick] (-1.5,0) -- (1.6,0) node[right, font=\tiny] {$q$};
+    \draw[->, thick] (0,-1.2) -- (0,1.5) node[above, font=\tiny] {$p$};
+    \fill[blue!20, draw=blue!70!black, thin]
+      (-0.1,0.15) .. controls (0.5,0.5) and (0.95,0.45) .. (1.05,0.15)
+      .. controls (0.75,-0.2) and (0.2,-0.15) .. (-0.1,0.15) -- cycle;
+    \foreach \p in {(0.15,0.2),(0.35,0.3),(0.55,0.28),(0.75,0.22),(0.3,0.1),(0.5,0.08),(0.7,0.05),(0.45,-0.02),(0.65,-0.05)}{
+      \fill[blue!85!black] \p circle (0.7pt);
+    }
+    \node[font=\footnotesize] at (0,-1.55) {(b) $t=1$};
+  \end{scope}
+
+  % (c) t = 8: strongly stretched filament of same area
+  \begin{scope}[shift={(7.8,0)}]
+    \draw[->, thick] (-1.5,0) -- (1.6,0) node[right, font=\tiny] {$q$};
+    \draw[->, thick] (0,-1.2) -- (0,1.5) node[above, font=\tiny] {$p$};
+    \draw[blue!75!black, line width=2.2pt, line cap=round]
+      plot[smooth, tension=0.8] coordinates {
+        (-1.1,-0.6) (-0.6,-0.1) (-0.9,0.5) (-0.3,0.9) (0.4,0.7) (0.9,0.2) (0.5,-0.5) (1.1,-0.75) (1.25,-0.3)
+      };
+    \node[font=\footnotesize] at (0,-1.55) {(c) $t=8$};
+  \end{scope}
+\end{tikzpicture}

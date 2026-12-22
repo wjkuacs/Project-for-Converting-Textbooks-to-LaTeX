@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Circular track on horizontal plane
+  \draw[dashed] (0,0) ellipse [x radius=2.1, y radius=0.65];
+  \draw[->] (0,0) -- (0,2.2) node[above] {$\bar{\bm{e}}_{z}$};
+  \draw[->] (0,0) -- (2.7,0) node[right] {$\bar{\bm{e}}_{y}$};
+  \draw[->] (0,0) -- (-1.2,-0.85) node[left] {$\bar{\bm{e}}_{x}$};
+  % Disk at right edge of track
+  \coordinate (W) at (1.85,0.55);
+  \fill[black!18] (W) ellipse [x radius=0.28, y radius=0.72];
+  \draw[thick] (W) ellipse [x radius=0.28, y radius=0.72];
+  \draw[dashed] (0,0) -- (1.85,-0.17) node[midway, below=1pt, font=\scriptsize] {$L$};
+  \draw[dashed] (W) -- (1.85,-0.17) node[midway, right=1pt, font=\scriptsize] {$R$};
+  \draw[->, thick] (1.85,1.42) arc[start angle=30, end angle=200, x radius=0.32, y radius=0.12] node[midway, above=1pt, font=\scriptsize] {$\omega$};
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-0.4,0) -- (3.8,0) node[right] {$q$};
+  \draw[->, thick] (0,-0.4) -- (0,2.8) node[above] {$p$};
+  \coordinate (O) at (0,0);
+  \coordinate (X) at (2.6,0.7);
+  \coordinate (Y) at (0.85,1.95);
+  \coordinate (XY) at ($(X)+(Y)$);
+  \fill[red!12, draw=red!50!black, dashed] (O) -- (X) -- (XY) -- (Y) -- cycle;
+  \draw[->, very thick, blue!75!black] (O) -- (X) node[right, font=\small] {$\nabla f$};
+  \draw[->, very thick, red!75!black] (O) -- (Y) node[above left, font=\small] {$\nabla g$};
+  \node[font=\small] at (1.72,1.32) {$[f, g]$};
+\end{tikzpicture}

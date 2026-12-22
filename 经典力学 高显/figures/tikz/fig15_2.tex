@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Left: rectangular grid in (q,p), q in [0.5, 2.0], p in [0.5, 2.5]
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-0.2,0) -- (2.9,0) node[right] {$q$};
+    \draw[->, thick] (0,-0.2) -- (0,3.1) node[above] {$p$};
+    % Constant q (solid) and constant p (dashed)
+    \foreach \q in {0.5, 0.875, 1.25, 1.625, 2.0}{
+      \draw[blue!75!black, thin] (\q,0.5) -- (\q,2.5);
+    }
+    \foreach \p in {0.5, 1.0, 1.5, 2.0, 2.5}{
+      \draw[red!70!black, dashed, thin] (0.5,\p) -- (2.0,\p);
+    }
+    \fill[black] (0.5,0.5) circle (1.5pt) node[below left, font=\tiny] {$1$};
+    \fill[black] (2.0,0.5) circle (1.5pt) node[below right, font=\tiny] {$2$};
+    \fill[black] (2.0,2.5) circle (1.5pt) node[above right, font=\tiny] {$3$};
+    \fill[black] (0.5,2.5) circle (1.5pt) node[above left, font=\tiny] {$4$};
+  \end{scope}
+
+  \draw[->, very thick, black!75] (3.25,1.4) -- (4.55,1.4) node[midway, above=2pt, font=\footnotesize] {正则变换};
+
+  % Right: exact image under Q = ln(sin p / q), P = q cot p
+  \begin{scope}[shift={(6.6,1.25)}, xscale=0.95, yscale=0.45]
+    \draw[->, thick] (-1.9,0) -- (1.4,0) node[right] {$Q$};
+    \draw[->, thick] (0,-4.4) -- (0,4.5) node[above] {$P$};
+    % Constant q curves (solid blue)
+    \foreach \q in {0.5, 0.875, 1.25, 1.625, 2.0}{
+      \draw[blue!75!black, thin, domain=0.5:2.5, samples=50]
+        plot ({ln(sin(deg(\x))/\q)}, {\q*cos(deg(\x))/sin(deg(\x))});
+    }
+    % Constant p curves (dashed red)
+    \foreach \p in {0.5, 1.0, 1.5, 2.0, 2.5}{
+      \draw[red!70!black, dashed, thin, domain=0.5:2.0, samples=40]
+        plot ({ln(sin(deg(\p))/\x)}, {\x*cos(deg(\p))/sin(deg(\p))});
+    }
+    \node[font=\tiny, above right] at ({ln(sin(deg(0.5))/0.5)}, {0.5*cos(deg(0.5))/sin(deg(0.5))}) {$1'$};
+    \node[font=\tiny, above left] at ({ln(sin(deg(0.5))/2.0)}, {2.0*cos(deg(0.5))/sin(deg(0.5))}) {$2'$};
+    \node[font=\tiny, below left] at ({ln(sin(deg(2.5))/2.0)}, {2.0*cos(deg(2.5))/sin(deg(2.5))}) {$3'$};
+    \node[font=\tiny, below right] at ({ln(sin(deg(2.5))/0.5)}, {0.5*cos(deg(2.5))/sin(deg(2.5))}) {$4'$};
+  \end{scope}
+\end{tikzpicture}

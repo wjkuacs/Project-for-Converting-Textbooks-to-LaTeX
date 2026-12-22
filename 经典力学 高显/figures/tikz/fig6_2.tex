@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Inclined plane
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (4.2,0);
+  \coordinate (A) at (0,2.1);
+  \fill[black!12] (O) -- (B) -- (A) -- cycle;
+  \draw[thick] (O) -- (B) -- (A) -- cycle;
+  % Angle alpha
+  \draw (3.4,0) arc[start angle=180, end angle=153.4, radius=0.8];
+  \node at (3.12,0.20) {$\alpha$};
+  % Rolling disk
+  \pgfmathsetmacro{\ang}{atan(0.5)}
+  \coordinate (C) at (1.65,1.28);
+  \begin{scope}[shift={(C)}, rotate=-\ang]
+    \coordinate (center) at (0,0.62);
+    \fill[black!18] (center) circle (0.62);
+    \draw[thick] (center) circle (0.62);
+    \fill (center) circle (1.6pt);
+    \draw[dashed] (center) -- (0,0) node[midway, right=1pt] {$R$};
+    \draw[dashed] (center) -- (-0.42,-0.46);
+    \draw[->] (center) ++(-90:0.32) arc[start angle=-90, end angle=-132, radius=0.32];
+    \node[font=\scriptsize] at ($(center)+(-112:0.46)$) {$\phi$};
+    \draw[->, thick] (center) ++(35:0.78) arc[start angle=35, end angle=-15, radius=0.78];
+    \draw[->] (0.85,0.25) -- (1.65,0.25) node[midway, above=1pt] {$x$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Rigid body blob
+  \fill[gray!18, draw=gray!55, line width=0.6pt]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (-1.3,-0.6) (0.2,-1.1) (1.8,-0.5) (2.1,0.9) (1.0,1.9) (-0.8,1.7) (-1.6,0.6)
+    };
+  \coordinate (C) at (0.3,0.4);
+  \coordinate (P) at (-0.9,-0.2);
+  \coordinate (X) at (1.25,1.05);
+
+  % Parallel axis lines (optional subtle reference)
+  \draw[dashed, black!45] (C) -- ++(0,1.7);
+  \draw[dashed, black!45] (P) -- ++(0,1.7);
+
+  % Position vectors
+  \draw[->, thick, blue!75!black] (C) -- (P) node[midway, below right=-1pt, font=\small] {$\bm{r}$};
+  \draw[->, thick, red!75!black] (C) -- (X) node[midway, below right=-1pt, font=\small] {$\bm{x}_C$};
+  \draw[->, thick, teal!75!black] (P) -- (X) node[midway, above left=-1pt, font=\small] {$\bm{x}_P$};
+
+  % Points
+  \fill[black] (C) circle (1.8pt) node[below right=1pt, font=\small] {$C$};
+  \fill[black] (P) circle (1.8pt) node[below left=1pt, font=\small] {$P$};
+  \fill[black!75] (X) circle (2.0pt) node[right=2pt, font=\footnotesize] {$\mathrm{d}^3 x$};
+\end{tikzpicture}

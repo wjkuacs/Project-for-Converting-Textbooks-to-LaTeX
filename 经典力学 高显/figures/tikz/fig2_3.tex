@@ -1,0 +1,49 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % (a) Simple pendulum
+  \begin{scope}
+    \draw[->] (-0.2,0) -- (2.1,0) node[below] {$x$};
+    \draw[->] (0,-2.0) -- (0,0.4) node[left] {$y$};
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (1.05,-1.65);
+    \draw[very thick] (O) -- (P) node[midway, right=2pt] {$l$};
+    \fill (P) circle (2.6pt);
+    \draw[dashed] (0,-0.72) arc[start angle=-90, end angle=-57, radius=0.72];
+    \node[below left=1pt] at (0.35,-0.70) {$\theta$};
+    \node at (0.95,-2.35) {(a)};
+  \end{scope}
+
+  % (b) Sliding-pivot pendulum
+  \begin{scope}[xshift=3.4cm]
+    \draw[->] (-0.2,0) -- (2.4,0) node[below] {$x$};
+    \draw[->] (0,-2.0) -- (0,0.4) node[left] {$y$};
+    \coordinate (A) at (0.9,0);
+    \coordinate (P) at (1.85,-1.65);
+    \draw[dashed] (A) -- (0.9,-1.75);
+    \draw[very thick] (A) -- (P) node[midway, right=2pt] {$l$};
+    \fill (A) circle (1.8pt);
+    \fill (P) circle (2.6pt);
+    \draw[<->] (0,-0.32) -- (0.9,-0.32) node[midway, below=1pt] {$x$};
+    \draw[dashed] (0.9,-0.72) arc[start angle=-90, end angle=-60, radius=0.72];
+    \node at (1.18,-0.88) {$\theta$};
+    \node at (1.1,-2.35) {(b)};
+  \end{scope}
+
+  % (c) Spherical pendulum
+  \begin{scope}[xshift=7.3cm]
+    \draw[->] (-0.2,0) -- (2.4,0) node[below] {$x$};
+    \draw[->] (0,-2.1) -- (0,0.4) node[left] {$y$};
+    \draw[->] (0,0) -- (-0.75,-0.85);
+    \coordinate (O) at (0,0);
+    \coordinate (P) at (1.15,-1.65);
+    \draw[dashed] (0,-1.45) ellipse [x radius=1.28, y radius=0.32];
+    \draw[dashed] (0,-1.45) -- (P);
+    \draw[dashed] (O) -- (0,-1.45);
+    \draw[very thick] (O) -- (P) node[midway, right=2pt] {$l$};
+    \fill (P) circle (2.6pt);
+    \draw[dashed] (0,-0.72) arc[start angle=-90, end angle=-55, radius=0.72];
+    \node at (0.30,-0.88) {$\theta$};
+    \draw[dashed] (0,-1.68) arc[start angle=-90, end angle=-32, x radius=0.55, y radius=0.22];
+    \node at (0.48,-1.68) {$\phi$};
+    \node at (0.85,-2.35) {(c)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Invariant plane (tilted parallelogram below)
+  \fill[blue!8, draw=blue!55!black, thick]
+    (-2.8,-1.1) -- (1.8,-1.1) -- (2.9,0.2) -- (-1.7,0.2) -- cycle;
+  \node[font=\footnotesize, below left] at (-0.6,-0.75) {不变平面};
+
+  % Herpolhode curve on invariant plane
+  \draw[thick, red!75!black]
+    plot[smooth, tension=0.7] coordinates {
+      (-0.6,-0.4) (0.2,-0.7) (1.1,-0.55) (1.0,-0.15) (0.1,-0.1) (-0.5,-0.2) (-0.2,-0.55) (0.6,-0.55)
+    };
+  \node[font=\footnotesize, red!75!black, right] at (1.15,-0.35) {空间极迹};
+
+  % Center of ellipsoid O
+  \coordinate (O) at (0,1.15);
+  % Contact point A on invariant plane
+  \coordinate (A) at (0.35,-0.42);
+
+  % Inertia ellipsoid tilted and tangent to invariant plane at A
+  \begin{scope}[shift={(O)}, rotate=-22]
+    \shade[ball color=gray!20, opacity=0.55] (0,0) ellipse (1.65 and 1.15);
+    \draw[thick, black!80] (0,0) ellipse (1.65 and 1.15);
+    \draw[dashed, black!50] (-1.65,0) arc[start angle=180, end angle=360, x radius=1.65, y radius=0.38];
+    % Polhode curve on ellipsoid
+    \draw[thick, blue!75!black] (0.55,-0.98) ellipse (0.55 and 0.16);
+  \end{scope}
+  \node[font=\footnotesize, right] at (1.35,1.25) {惯量椭球};
+  \node[font=\footnotesize, blue!75!black, above left] at (-0.15,0.22) {本体极迹};
+
+  % Angular momentum J perpendicular to invariant plane
+  \draw[->, very thick, black] (O) -- (0,2.7) node[above, font=\small] {$\bm{J}$};
+  \draw[dashed, black!60] (O) -- (0,-0.42);
+  % Angular velocity omega from O to contact point A
+  \draw[->, very thick, teal!75!black] (O) -- (A) node[midway, right=1pt, font=\small] {$\bm{\omega}$};
+  \fill[black] (O) circle (1.5pt) node[left=2pt, font=\footnotesize] {$O$};
+  \fill[red!80!black] (A) circle (2.0pt) node[below=1pt, font=\footnotesize] {$A$};
+\end{tikzpicture}

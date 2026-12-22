@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-0.3,0) -- (4.4,0) node[right] {$t$};
+  \draw[->, thick] (0,-0.3) -- (0,2.9) node[above] {$\bm{q}$};
+  \coordinate (A) at (0.8,0.7);
+  \coordinate (B) at (3.6,2.1);
+  % Trial paths (dashed)
+  \draw[dashed, gray!70, thick] (A) .. controls (1.6,2.1) and (2.6,2.4) .. (B);
+  \draw[dashed, gray!70, thick] (A) .. controls (1.7,0.4) and (2.8,0.8) .. (B);
+  % Classical path (solid)
+  \draw[very thick, blue!75!black] (A) .. controls (1.8,1.3) and (2.6,1.5) .. (B)
+    node[midway, above left=0pt, font=\footnotesize] {$\bm{q}_{\mathrm{cl}}(t)$};
+  \fill[black] (A) circle (2pt) node[below left=1pt, font=\footnotesize] {$(t_0, \bm{q}(t_0))$};
+  \fill[black] (B) circle (2pt) node[above right=1pt, font=\footnotesize] {$(t_1, \bm{q}(t_1))$};
+\end{tikzpicture}

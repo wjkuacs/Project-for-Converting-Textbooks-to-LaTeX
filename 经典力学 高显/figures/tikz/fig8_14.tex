@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Axis
+  \draw[dashed] (-2.6,0) -- (3.0,0);
+  \coordinate (O) at (0,0);
+  \fill (O) circle (2pt);
+  % Annular beam ring (b to b+db)
+  \draw[thick] (-2.2,0) ellipse [x radius=0.22, y radius=0.65];
+  \draw[thick] (-2.2,0) ellipse [x radius=0.30, y radius=0.88];
+  \draw[<->] (-2.55,0) -- (-2.55,0.65) node[midway, left=1pt, font=\scriptsize] {$b$};
+  \draw[<->] (-1.92,0.65) -- (-1.92,0.88) node[midway, right=1pt, font=\scriptsize] {$\mathrm{d}b$};
+  % Scattered cone rays
+  \draw[->, thick] (-2.2,0.65) -- (-0.4,0.65) .. controls (0.3,0.65) and (0.9,0.85) .. (2.4,1.55);
+  \draw[->, thick] (-2.2,0.88) -- (-0.4,0.88) .. controls (0.3,0.88) and (0.8,1.15) .. (2.0,2.10);
+  % Angles theta and dtheta
+  \draw (0.95,0) arc[start angle=0, end angle=33, radius=0.95];
+  \node[font=\scriptsize] at (1.18,0.32) {$\theta$};
+  \draw (1.55,1.02) arc[start angle=33, end angle=47, radius=1.85];
+  \node[font=\scriptsize] at (1.72,1.42) {$\mathrm{d}\theta$};
+\end{tikzpicture}

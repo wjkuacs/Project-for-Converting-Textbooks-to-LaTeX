@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Left diagram: crossing anti-symmetric mapping with clean non-overlapping labels
+  \begin{scope}[shift={(0,0)}]
+    \node[font=\footnotesize, left] (L0) at (0, 0) {$\dot{q}^1$};
+    \node[font=\footnotesize, left] (L1) at (0, -0.75) {$\dot{q}^2$};
+    \node[font=\footnotesize, left] (L2) at (0, -1.50) {$\dot{p}_1$};
+    \node[font=\footnotesize, left] (L3) at (0, -2.25) {$\dot{p}_2$};
+    \node[font=\footnotesize, right] (R0) at (2.6, 0) {$\partial H/\partial q^1$};
+    \node[font=\footnotesize, right] (R1) at (2.6, -0.75) {$\partial H/\partial q^2$};
+    \node[font=\footnotesize, right] (R2) at (2.6, -1.50) {$\partial H/\partial p_1$};
+    \node[font=\footnotesize, right] (R3) at (2.6, -2.25) {$\partial H/\partial p_2$};
+    \draw[->, thick, blue!75!black] (L0) -- (R2) node[pos=0.18, above=1pt, font=\tiny, fill=white, inner sep=0.6pt] {$+1$};
+    \draw[->, thick, blue!75!black] (L1) -- (R3) node[pos=0.18, above=1pt, font=\tiny, fill=white, inner sep=0.6pt] {$+1$};
+    \draw[->, thick, red!75!black] (L2) -- (R0) node[pos=0.18, below=1pt, font=\tiny, fill=white, inner sep=0.6pt] {$-1$};
+    \draw[->, thick, red!75!black] (L3) -- (R1) node[pos=0.18, below=1pt, font=\tiny, fill=white, inner sep=0.6pt] {$-1$};
+  \end{scope}
+
+  % Right diagram: symplectic matrix box
+  \begin{scope}[shift={(5.8,0)}]
+    \node[font=\footnotesize, left] (BL0) at (0, 0) {$\dot{q}^1$};
+    \node[font=\footnotesize, left] (BL1) at (0, -0.75) {$\dot{q}^2$};
+    \node[font=\footnotesize, left] (BL2) at (0, -1.50) {$\dot{p}_1$};
+    \node[font=\footnotesize, left] (BL3) at (0, -2.25) {$\dot{p}_2$};
+    \node[font=\footnotesize, right] (BR0) at (2.4, 0) {$\partial H/\partial q^1$};
+    \node[font=\footnotesize, right] (BR1) at (2.4, -0.75) {$\partial H/\partial q^2$};
+    \node[font=\footnotesize, right] (BR2) at (2.4, -1.50) {$\partial H/\partial p_1$};
+    \node[font=\footnotesize, right] (BR3) at (2.4, -2.25) {$\partial H/\partial p_2$};
+    \fill[blue!10, draw=blue!65!black, thick, rounded corners=3pt] (0.55,0.3) rectangle (1.85,-2.55);
+    \node[font=\footnotesize, align=center] at (1.2,-1.12) {$\bm{\omega}$\\辛矩阵};
+    \foreach \i in {0,1,2,3}{
+      \draw[->, thick] (BL\i) -- (0.55, {-\i*0.75});
+      \draw[->, thick] (1.85, {-\i*0.75}) -- (BR\i);
+    }
+  \end{scope}
+\end{tikzpicture}

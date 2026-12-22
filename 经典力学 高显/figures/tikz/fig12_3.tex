@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+  \coordinate (O) at (0,0);
+  % Space frame
+  \draw[->, thick, black] (O) -- (-1.6,-0.9) node[below left] {$\bar{\bm{e}}_1$};
+  \draw[->, thick, black] (O) -- (2.3,0) node[right] {$\bar{\bm{e}}_2$};
+  \draw[->, thick, black] (O) -- (0,2.2) node[above] {$\bar{\bm{e}}_3 = \bm{e}'_3$};
+
+  % Line of nodes (e'_1 = e''_1) rotated by phi
+  \draw[->, thick, green!50!black] (O) -- (-0.4,-1.45) node[below] {$\bm{e}'_1 = \bm{e}''_1$};
+  \draw[->, thick, green!50!black] (O) -- (2.15,-0.55) node[right] {$\bm{e}'_2$};
+
+  % Body frame e_3 tilted by theta, and e_1, e_2 rotated by psi
+  \draw[->, thick, red!75!black] (O) -- (1.05,1.8) node[above right] {$\bm{e}''_3 = \bm{e}_3$};
+  \draw[->, thick, blue!75!black] (O) -- (0.65,-1.2) node[below right] {$\bm{e}_1$};
+  \draw[->, thick, blue!75!black] (O) -- (1.85,0.65) node[above right] {$\bm{e}_2$};
+
+  % Dashed e''_2 perpendicular to e''_3 and e''_1
+  \draw[->, dashed, orange!80!black] (O) -- (1.75,-0.15) node[above right=-1pt, font=\small] {$\bm{e}''_2$};
+
+  % Arcs for Euler angles
+  % phi between bar{e}_1 and e'_1
+  \draw[->, thick, green!50!black] (-0.95,-0.54) to[bend right=20] (-0.24,-0.87);
+  \node[font=\footnotesize, green!50!black] at (-0.62,-0.92) {$\phi$};
+  % theta between bar{e}_3 and e_3
+  \draw[->, thick, red!75!black] (0,1.05) to[bend left=20] (0.53,0.91);
+  \node[font=\footnotesize, red!75!black] at (0.33,1.18) {$\theta$};
+  % psi between e'_1 and e_1
+  \draw[->, thick, blue!75!black] (-0.28,-1.02) to[bend right=20] (0.43,-0.79);
+  \node[font=\footnotesize, blue!75!black] at (0.12,-1.1) {$\psi$};
+
+  % Small reference ellipse in xy plane
+  \draw[thin, gray!50, dashed] (O) ellipse (1.8 and 0.68);
+\end{tikzpicture}

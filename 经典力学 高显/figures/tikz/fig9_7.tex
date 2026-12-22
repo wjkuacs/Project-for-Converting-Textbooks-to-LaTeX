@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (-2.6,0) -- (2.6,0) node[right] {$x$};
+  \draw[->] (0,-2.0) -- (0,2.2) node[above] {$y$};
+  % Two symmetric potential minima at A=(2,0) and B=(-2,0)
+  \foreach \cx in {1.6,-1.6} {
+    \draw[thin] (\cx,0) ellipse [x radius=0.45, y radius=0.55];
+    \draw[thin] (\cx,0) ellipse [x radius=0.80, y radius=0.95];
+    \draw[thin] (\cx,0) ellipse [x radius=1.10, y radius=1.35];
+  }
+  \fill (1.6,0) circle (2pt) node[below=2pt] {$A$};
+  \fill (-1.6,0) circle (2pt) node[below=2pt] {$B$};
+  \draw[very thick] (0,-1.8) -- (0,1.9) node[above right=1pt, font=\scriptsize] {$C$};
+\end{tikzpicture}

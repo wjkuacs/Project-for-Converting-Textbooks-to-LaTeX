@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \coordinate (O) at (0,0);
+  % Uniform disk in xy-plane
+  \fill[blue!15, draw=blue!70!black, thick] (O) ellipse (1.65 and 0.65);
+  % Subtle thickness edge
+  \draw[blue!70!black, thick] (-1.65,0) -- (-1.65,-0.12) arc[start angle=180, end angle=360, x radius=1.65, y radius=0.65] -- (1.65,0);
+  % Axes
+  \draw[->, thick] (O) -- (-0.95,-0.75) node[below left] {$x$};
+  \draw[->, thick] (O) -- (2.15,0) node[right] {$y$};
+  \draw[->, thick] (O) -- (0,1.7) node[above] {$z$};
+  % Radius R
+  \draw[->, thick, red!75!black] (O) -- (1.15,0.46) node[midway, above left=-1pt, font=\small] {$R$};
+  \fill[black] (O) circle (1.5pt);
+\end{tikzpicture}

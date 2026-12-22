@@ -1,0 +1,413 @@
+\chapter{哈密顿-雅可比理论}
+
+“时间演化即是正则变换”这一事实，为具体求解系统的演化提供了全新的思路。一方面，给定系统的初始状态（相空间坐标），经过正则变换即可得到其在任意时刻的状态。反过来，系统在任意时刻的状态，必定可以通过正则变换（逆变换）变回到其初始状态，即一组常数。因此，求解演化即归结为寻找一个正则变换，将系统的状态和一组常数联系起来。如何得到这个正则变换的具体形式？特别是，时间演化作为正则变换的“生成函数”是什么？这正是哈密顿-雅可比理论所要回答的问题。
+
+\section{哈密顿-雅可比方程}
+
+\subsection{寻找最简单的正则变换}
+
+从运动方程的角度，拉格朗日方程是位形空间中 $s$ 个 2 阶微分方程，哈密顿正则方程是相空间中 $2s$ 个 1 阶微分方程。对于前者，并没有通用的求解方法。对于后者，因为相空间中存在正则变换这一强大工具，使得系统且通用的求解方法成为可能。哈密顿-雅可比理论最初正是为了求解哈密顿正则方程而提出的。
+
+我们说“求解方程”是什么意思？首先，有 $2s$ 个初始条件，即 $s$ 个初始坐标和 $s$ 个初始动量 $\{\bar{\bm{q}}, \bar{\bm{p}}\} \equiv \{\bar{q}^1, \bar{q}^2, \dots, \bar{q}^s, \bar{p}_1, \bar{p}_2, \dots, \bar{p}_s\}$，这里 $\bar{q}, \bar{p}$ 上的一横代表初始时刻的值，都是常数。当我们说方程被完全解出，即是说用这 $2s$ 个初始条件，即 $2s$ 个常数表达出了任意时刻的 $2s$ 个广义坐标和广义动量，即
+\begin{equation}
+  q^a(t) = q^a(t, \bar{\bm{q}}, \bar{\bm{p}}), \quad p_a(t) = p_a(t, \bar{\bm{q}}, \bar{\bm{p}}), \quad a = 1, \dots, s. \label{eq:16.1}
+\end{equation}
+而既然演化就是一种正则变换，那么这组“解”所给出的其实就是 $2s$ 个常数 $\{\bar{\bm{q}}, \bar{\bm{p}}\}$——初始时刻的相空间坐标，到 $\{\bm{q}(t), \bm{p}(t)\}$——任意 $t$ 时刻相空间坐标的正则变换：
+\begin{equation}
+  \{\bar{\bm{q}}, \bar{\bm{p}}\} \xrightarrow{\text{正则变换}} \{\bm{q}(t), \bm{p}(t)\}. \label{eq:16.2}
+\end{equation}
+反过来，既然正则变换是可逆的，就可以通过逆变换，把任意时刻的 $\{\bm{q}(t), \bm{p}(t)\}$ 变回到初始值 $\{\bar{\bm{q}}, \bar{\bm{p}}\}$，而后者是 $2s$ 个常数，即
+\begin{equation}
+  \{\bm{q}(t), \bm{p}(t)\} \xrightarrow{\text{正则变换}} \{\bar{\bm{q}}, \bar{\bm{p}}\}. \label{eq:16.3}
+\end{equation}
+于是，求解哈密顿正则方程就归结为寻找一个正则变换，把全部的相空间坐标变成常数。
+
+怎么才能把全部的相空间坐标变成常数？正则变换把 $\{\bm{q}, \bm{p}\}$ 变到 $\{\bm{Q}, \bm{P}\}$，新的哈密顿量 $K$ 满足
+\begin{equation}
+  K = H + \frac{\partial F}{\partial t}, \label{eq:16.4}
+\end{equation}
+这里 $F$ 为正则变换的生成函数。如果变换后 $2s$ 个相空间坐标 $\{\bm{Q}, \bm{P}\}$ 都是常数，即意味着新相空间坐标的哈密顿正则方程为
+\begin{equation}
+  \dot{Q}^a = \frac{\partial K}{\partial P_a} \equiv 0, \quad \dot{P}_a = -\frac{\partial K}{\partial Q^a} \equiv 0, \quad a = 1, \dots, s, \quad \Rightarrow \quad K = K(t), \label{eq:16.5}
+\end{equation}
+即变换后的哈密顿量与新的相空间坐标无关。因为 $K(t)$ 可以任意选取，最简单的当然就是令 $K(t) = 0$，于是 \eqref{eq:16.4} 成为
+\begin{equation}
+  H + \frac{\partial F}{\partial t} = 0, \label{eq:16.6}
+\end{equation}
+这就是正则变换的生成函数 $F$ 满足的微分方程。到这里，问题已经完全清楚：求解哈密顿正则方程，相当于寻找一个正则变换，把哈密顿量变为零。这就是哈密顿-雅可比理论的核心思想。
+
+哈密顿-雅可比理论具有非常直观的几何图像。如图~\ref{fig:16.1} 所示，相空间中每一条流线代表系统的某个可能的演化轨迹。哈密顿-雅可比理论所要寻找的正则变换，即将每一条流线在新的相空间中变换成一个静止不动的点。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig16_1.tex}
+  \caption{哈密顿-雅可比理论的几何图像：把相流变成点。}
+  \label{fig:16.1}
+\end{figure}
+
+如果加上时间轴，将 $2s$ 维相空间和 1 维时间轴合在一起构成 $2s + 1$ 维的空间，哈密顿-雅可比理论即相当于找一个正则变换，使得变换后的“时间轨迹”被拉成直线，如图~\ref{fig:16.2} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig16_2.tex}
+  \caption{哈密顿-雅可比理论的几何图像：将时间轨迹拉直。}
+  \label{fig:16.2}
+\end{figure}
+
+\subsection{哈密顿-雅可比方程}
+
+因为演化作为正则变换必然包括恒等变换，而由例 15.4 知，恒等变换对应第 2 型生成函数，因此通常取第 2 型生成函数 $F \to F_2(t, \bm{q}, \bm{P})$。根据我们的目的，做正则变换后，新的广义坐标和广义动量都是常数，即要求
+\begin{equation}
+  \boxed{\{\bm{Q}, \bm{P}\} \equiv \{\bm{\beta}, \bm{\alpha}\} = \{\beta^1, \dots, \beta^s, \alpha_1, \dots, \alpha_s\} = \text{常数}.} \label{eq:16.7}
+\end{equation}
+于是生成函数可以写成
+\begin{equation}
+  \boxed{F_2(t, \bm{q}, \bm{P}) = S(t, \bm{q}, \bm{\alpha}).} \label{eq:16.8}
+\end{equation}
+这里 $S(t, \bm{q}, \bm{\alpha})$ 被称作哈密顿主函数（Hamilton's principal function），其是 $t$ 和广义坐标 $\{\bm{q}\}$ 的函数，同时包含着 $s$ 个常数 $\{\alpha_1, \dots, \alpha_s\}$ 作为参数。由第 2 型生成函数的正则变换关系 \eqref{eq:15.53}，得到
+\begin{equation}
+  p_a = \frac{\partial S(t, \bm{q}, \bm{\alpha})}{\partial q^a}, \quad a = 1, \dots, s, \label{eq:16.9}
+\end{equation}
+又 $Q^a \equiv \beta^a$，因此
+\begin{equation}
+  \beta^a = \frac{\partial S(t, \bm{q}, \bm{\alpha})}{\partial \alpha_a} \equiv \text{常数}, \quad a = 1, \dots, s, \label{eq:16.10}
+\end{equation}
+变换后的哈密顿量为
+\begin{equation}
+  K = H(t, \bm{q}, \bm{p}) + \frac{\partial S(t, \bm{q}, \bm{\alpha})}{\partial t} \equiv 0. \label{eq:16.11}
+\end{equation}
+利用 \eqref{eq:16.9}，将 \eqref{eq:16.11} 的哈密顿量 $H$ 中广义动量 $p_a$ 换成 $\frac{\partial S}{\partial q^a}$，即得到
+\begin{equation}
+  \boxed{H\left(t, q^1, \dots, q^s, \frac{\partial S}{\partial q^1}, \dots, \frac{\partial S}{\partial q^s}\right) + \frac{\partial S}{\partial t} = 0.} \label{eq:16.12}
+\end{equation}
+这就是著名的哈密顿-雅可比方程（Hamilton-Jacobi equation），其是关于哈密顿主函数 $S(t, \bm{q})$ 的一阶非线性偏微分方程。
+
+假设已经求得满足 \eqref{eq:16.12}、包含 $s$ 个非可加常数 $\{\alpha_1, \dots, \alpha_s\}$ 的某个特解 $S(t, \bm{q}, \bm{\alpha})$。由隐函数定理，能从 \eqref{eq:16.10} 中反解出全部 $s$ 个广义坐标
+\begin{equation}
+  q^a = q^a(t, \bm{\beta}, \bm{\alpha}), \quad a = 1, \dots, s, \label{eq:16.13}
+\end{equation}
+的前提是非退化条件
+\begin{equation}
+  \boxed{\det\left(\frac{\partial^2 S(t, \bm{q}, \bm{\alpha})}{\partial q^a \partial \alpha_b}\right) \neq 0.} \label{eq:16.14}
+\end{equation}
+满足这一条件的特解 $S(t, \bm{q}, \bm{\alpha})$ 也被称为哈密顿-雅可比方程的完全积分（complete integral）。再将 \eqref{eq:16.13} 代入 \eqref{eq:16.9}，得到
+\begin{equation}
+  p_a = p_a(t, \bm{\beta}, \bm{\alpha}) = \left.\frac{\partial S(t, \bm{q}, \bm{\alpha})}{\partial q^a}\right|_{q^a = q^a(t, \bm{\beta}, \bm{\alpha})}, \quad a = 1, \dots, s, \label{eq:16.15}
+\end{equation}
+即给出旧广义动量 $\{\bm{p}\}$ 随时间的演化。
+
+\section{分离变量}
+
+对于偏微分方程，最常用的求特解方法即分离变量（separation of variables）法。典型的可分离变量系统包括含有循环坐标和哈密顿量不含时的情形。
+
+若 $s$ 自由度系统的哈密顿量含有 $s - k$ 个循环坐标 $\{q^{k+1}, \dots, q^s\}$，则其共轭动量为运动常数 $\{p_{k+1}, \dots, p_s\} \equiv \{\alpha_{k+1}, \dots, \alpha_s\}$，有
+\begin{equation}
+  S(t, \bm{q}) = \underbrace{\bar{S}(t, q^1, \dots, q^k)}_{\text{非循环坐标}} + \underbrace{\alpha_{k+1}q^{k+1} + \cdots + \alpha_s q^s}_{\text{循环坐标}}, \label{eq:16.16}
+\end{equation}
+其中 $\bar{S}(t, q^1, \dots, q^k)$ 满足约化的哈密顿-雅可比方程
+\begin{equation}
+  H\left(t, q^1, \dots, q^k, \frac{\partial \bar{S}}{\partial q^1}, \dots, \frac{\partial \bar{S}}{\partial q^k}, \alpha_{k+1}, \dots, \alpha_s\right) + \frac{\partial \bar{S}}{\partial t} = 0. \label{eq:16.17}
+\end{equation}
+
+对于哈密顿量不显含时间的情形，假设哈密顿主函数具有分离变量形式
+\begin{equation}
+  \boxed{S(t, \bm{q}) \equiv W(\bm{q}) - Et,} \label{eq:16.18}
+\end{equation}
+这里的 $W = W(\bm{q})$ 也被称为哈密顿特征函数（Hamilton's characteristic function），满足不含时的哈密顿-雅可比方程
+\begin{equation}
+  \boxed{H\left(q^1, \dots, q^s, \frac{\partial W}{\partial q^1}, \dots, \frac{\partial W}{\partial q^s}\right) = E = \text{常数}.} \label{eq:16.19}
+\end{equation}
+哈密顿特征函数总共含有 $s$ 个不可加积分常数，即 $W = W(\bm{q}, E, \alpha_2, \dots, \alpha_s)$。因为 $W$ 已经包含了 $s$ 个不可加常数，因此本身也可以作为正则变换的第 2 型生成函数，此时变换后的哈密顿量即 $K = H = \alpha_1 \equiv E$。
+
+\begin{example}[哈密顿-雅可比方程求解非相对论性自由粒子]
+非相对论性自由粒子的哈密顿量为 $H = \frac{p^2}{2m}$。由 \eqref{eq:16.19}，
+\begin{equation}
+  \frac{(W'(q))^2}{2m} = E, \label{eq:16.20}
+\end{equation}
+解得 $W(q) = \sqrt{2mE}\,q$，从而
+\begin{equation}
+  S(t, q, E) = \sqrt{2mE}\,q - Et. \label{eq:16.21}
+\end{equation}
+取 $\alpha = E$ 为新广义动量，由 \eqref{eq:16.10} 得
+\begin{equation}
+  \beta = \frac{\partial S}{\partial E} = \sqrt{\frac{m}{2E}}\,q - t = \text{常数}. \label{eq:16.22}
+\end{equation}
+令 $\beta \equiv -t_0$，则
+\begin{equation}
+  q(t) = \sqrt{\frac{2E}{m}}(t - t_0), \quad p(t) = \frac{\partial S}{\partial q} = \sqrt{2mE} \equiv p_0. \label{eq:16.23}
+\end{equation}
+同样也可以取 $\alpha = \sqrt{2mE} \equiv p_0$，则 $S(t, q, p_0) = p_0 q - \frac{p_0^2}{2m}t$，由 $\beta = \frac{\partial S}{\partial p_0} = q - \frac{p_0}{m}t \equiv q_0$ 得
+\begin{equation}
+  q(t) = q_0 + \frac{p_0}{m}t, \quad p(t) = p_0. \label{eq:16.24}
+\end{equation}
+\end{example}
+
+\begin{example}[哈密顿-雅可比方程求解一维谐振子]
+一维谐振子的哈密顿量为 $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$。由 \eqref{eq:16.19}，
+\begin{equation}
+  \frac{1}{2m}(W'(q))^2 + \frac{1}{2}m\omega^2 q^2 = E = \text{常数}, \label{eq:16.25}
+\end{equation}
+于是哈密顿主函数为
+\begin{equation}
+  S(t, q, E) = \int \mathrm{d}q\,\sqrt{2mE - m^2\omega^2 q^2} - Et. \label{eq:16.26}
+\end{equation}
+取 $\alpha = E$，由 \eqref{eq:16.10} 得
+\[
+  \beta = \frac{\partial S}{\partial E} = \int \mathrm{d}q\,\frac{m}{\sqrt{2mE - m^2\omega^2 q^2}} - t = \frac{1}{\omega}\arcsin\left(\sqrt{\frac{m}{2E}}\omega q\right) - t = -t_0,
+\]
+解得
+\begin{equation}
+  q(t) = \sqrt{\frac{2E}{m\omega^2}}\sin(\omega(t - t_0)), \quad p(t) = \sqrt{2mE}\cos(\omega(t - t_0)). \label{eq:16.27}
+\end{equation}
+\end{example}
+
+\begin{example}[哈密顿-雅可比方程求解单摆]
+单摆的哈密顿量为 $H(\theta, p_\theta) = \frac{p_\theta^2}{2ml^2} - mgl\cos\theta$。由 \eqref{eq:16.19}，
+\begin{equation}
+  \frac{1}{2ml^2}(W'(\theta))^2 - mgl\cos\theta = E = \text{常数}, \label{eq:16.28}
+\end{equation}
+于是哈密顿主函数为
+\begin{equation}
+  S(t, \theta, E) = \int \mathrm{d}\theta\,\sqrt{2ml^2(E + mgl\cos\theta)} - Et. \label{eq:16.29}
+\end{equation}
+取 $P \equiv \alpha = E$，则
+\begin{equation}
+  \beta = \frac{\partial S}{\partial E} = \int \mathrm{d}\theta\,\sqrt{\frac{ml^2}{2}}\frac{1}{\sqrt{E + mgl\cos\theta}} - t = \text{常数}, \quad p_\theta = \sqrt{2ml^2(E + mgl\cos\theta)}. \label{eq:16.30}
+\end{equation}
+\end{example}
+
+\begin{example}[哈密顿-雅可比方程求解中心势场问题]
+在球坐标下，中心势场的哈密顿量为 $H = \frac{1}{2m}\left(p_r^2 + \frac{p_\theta^2}{r^2} + \frac{p_\phi^2}{r^2\sin^2\theta}\right) + V(r)$。分离变量得
+\begin{equation}
+  S(t, r, \theta, \phi, E, J, p_\phi) = \int \mathrm{d}r\,\sqrt{2m(E - V(r)) - \frac{J^2}{r^2}} + \int \mathrm{d}\theta\,\sqrt{J^2 - \frac{p_\phi^2}{\sin^2\theta}} + p_\phi\phi - Et, \label{eq:16.31}
+\end{equation}
+其中含有 3 个积分常数 $\{\alpha_1, \alpha_2, \alpha_3\} \equiv \{E, J, p_\phi\}$。由正则变换关系 \eqref{eq:16.10}，
+\begin{align}
+  \beta_E &= \frac{\partial S}{\partial E} = \int \mathrm{d}r\,\frac{m}{\sqrt{2m(E - V(r)) - J^2/r^2}} - t = \text{常数}, \label{eq:16.32} \\
+  \beta_J &= \frac{\partial S}{\partial J} = -\int \mathrm{d}r\,\frac{J}{r^2\sqrt{2m(E - V(r)) - J^2/r^2}} + \int \mathrm{d}\theta\,\frac{J}{\sqrt{J^2 - p_\phi^2/\sin^2\theta}} = \text{常数}, \label{eq:16.33} \\
+  \beta_\phi &= \frac{\partial S}{\partial p_\phi} = -\int \mathrm{d}\theta\,\frac{p_\phi}{\sin^2\theta\sqrt{J^2 - p_\phi^2/\sin^2\theta}} + \phi = \text{常数}. \label{eq:16.34}
+\end{align}
+\end{example}
+
+\section{经典作用量}
+
+对于无穷小时间演化，$q^a \to q^a + \mathrm{d}q^a = q^a + \frac{\partial H}{\partial p_a}\mathrm{d}t$，$p_a \to p_a + \mathrm{d}p_a = p_a - \frac{\partial H}{\partial q^a}\mathrm{d}t$，可以验证（见习题 16.10）
+\begin{equation}
+  p_a\delta q^a - (p_a + \mathrm{d}p_a)\delta(q^a + \mathrm{d}q^a) = \delta(-L\mathrm{d}t), \label{eq:16.35}
+\end{equation}
+对比 \eqref{eq:15.42}，这意味着“无穷小”时间演化的生成函数是 $-L\mathrm{d}t$，因此“有限”时间演化的生成函数就是经典作用量 $-S_{\mathrm{cl}} = -\int L\mathrm{d}t$。
+
+\subsection{经典作用量}
+
+回顾最小作用量原理，使得作用量泛函取极值的真实路径被称为经典路径（classical path），记为 $\bm{q}_{\mathrm{cl}}(t)$，如图~\ref{fig:16.3} 所示。给定初始时刻与位形 $(t_0, \bm{q}(t_0))$ 和之后时刻与位形 $(t, \bm{q}(t))$（如图~\ref{fig:16.4} 所示），这条唯一的经典路径所对应的作用量即被称作经典作用量（classical action）：
+\begin{equation}
+  \boxed{S_{\mathrm{cl}} := \int_{t_0}^{t}\mathrm{d}t'\,L(t', \bm{q}_{\mathrm{cl}}(t'), \dot{\bm{q}}_{\mathrm{cl}}(t')).} \label{eq:16.36}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig16_3.tex}
+  \caption{最小作用量原理与经典路径。}
+  \label{fig:16.3}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig16_4.tex}
+  \caption{经典作用量作为路径端点的函数。}
+  \label{fig:16.4}
+\end{figure}
+
+\subsection{哈密顿主函数即经典作用量}
+
+固定起点 $(t_0, \bm{q}_0)$，考察终点的变化 $(t, \bm{q}) \to (t + \mathrm{d}t, \bm{q} + \mathrm{d}\bm{q})$ 所带来 $S_{\mathrm{cl}}$ 的变化，如图~\ref{fig:16.5} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig16_5.tex}
+  \caption{经典作用量对端点的函数关系。}
+  \label{fig:16.5}
+\end{figure}
+
+展开至一阶小量并利用欧拉-拉格朗日方程和 $\delta q^a = \mathrm{d}q^a - \dot{q}_{\mathrm{cl}}^a\mathrm{d}t$，得到
+\begin{equation}
+  \delta S_{\mathrm{cl}} = L\mathrm{d}t + \underbrace{\frac{\partial L}{\partial \dot{q}^a}}_{=p_a}(\mathrm{d}q^a - \dot{q}^a\mathrm{d}t) = p_a\mathrm{d}q^a - \underbrace{(p_a\dot{q}^a - L)}_{=H}\mathrm{d}t, \label{eq:16.37}
+\end{equation}
+最终得到
+\begin{equation}
+  \boxed{\mathrm{d}S_{\mathrm{cl}} = p_a\mathrm{d}q^a - H\mathrm{d}t \equiv L\mathrm{d}t.} \label{eq:16.38}
+\end{equation}
+由此即给出偏导数关系：
+\begin{equation}
+  \frac{\partial S_{\mathrm{cl}}(t, \bm{q})}{\partial t} = -H, \quad \frac{\partial S_{\mathrm{cl}}(t, \bm{q})}{\partial q^a} = p_a, \quad a = 1, \dots, s. \label{eq:16.39}
+\end{equation}
+这意味着经典作用量 $S_{\mathrm{cl}}(t, \bm{q})$ 也满足哈密顿-雅可比方程，其与哈密顿主函数 $S(t, \bm{q})$ 只差一个无关紧要的常数。
+
+\begin{example}[非相对论性自由粒子的经典作用量]
+一维非相对论性自由粒子的拉格朗日量为 $L = \frac{1}{2}m\dot{q}^2$，满足起点 $(t_0, q_0)$ 和终点 $(t, q)$ 的经典路径为 $q_{\mathrm{cl}}(\tau) = \frac{q - q_0}{t - t_0}\tau + \frac{q_0 t - qt_0}{t - t_0}$，于是经典作用量为
+\begin{equation}
+  S_{\mathrm{cl}}(t, q) = \int_{t_0}^{t}\mathrm{d}\tau\,\frac{1}{2}m(q'_{\mathrm{cl}}(\tau))^2 = \frac{1}{2}m\frac{(q - q_0)^2}{t - t_0}. \label{eq:16.40}
+\end{equation}
+\end{example}
+
+\begin{example}[一维谐振子的经典作用量]
+一维谐振子的拉格朗日量为 $L = \frac{1}{2}m\dot{q}^2 - \frac{1}{2}m\omega^2 q^2$，经典作用量为
+\begin{equation}
+  S_{\mathrm{cl}}(t, q) = \frac{m\omega}{2\sin(\omega(t - t_0))}\left[(q^2 + q_0^2)\cos(\omega(t - t_0)) - 2qq_0\right]. \label{eq:16.41}
+\end{equation}
+\end{example}
+
+对于不含时系统，定义简约作用量（abbreviated action）
+\begin{equation}
+  \boxed{W = \int_{t_1}^{t_2} p_a\mathrm{d}q^a = \int_{t_1}^{t_2} p_a\dot{q}^a\mathrm{d}t.} \label{eq:16.42}
+\end{equation}
+莫佩尔蒂原理（Principle of Maupertuis）指出：在所有初、末位形固定（初、末时刻任意）且哈密顿量为共同常数 $H = E$ 的路径中，真实路径使得简约作用量取极值（证明见习题 16.12），如图~\ref{fig:16.6} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig16_6.tex}
+  \caption{莫佩尔蒂原理。}
+  \label{fig:16.6}
+\end{figure}
+
+\section{从经典力学到量子力学}
+
+\subsection{泊松括号与正则量子化}
+
+在量子力学的位置表象（position representation）中，算符的具体形式为
+\begin{equation}
+  \hat{q} = q, \quad \hat{p} = -i\hbar\frac{\partial}{\partial q}, \quad \hat{H} = i\hbar\frac{\partial}{\partial t}. \label{eq:16.43}
+\end{equation}
+定义量子力学的对易子 $[\hat{f}, \hat{g}]_{\mathrm{QM}} := \hat{f}\hat{g} - \hat{g}\hat{f}$。正则量子化（canonical quantization）的对应规则为
+\begin{equation}
+  [\bullet, \bullet] \quad \Rightarrow \quad -\frac{i}{\hbar}[\hat{\bullet}, \hat{\bullet}]_{\mathrm{QM}}. \label{eq:16.44}
+\end{equation}
+基本泊松括号 $[q, p] = 1$ 的量子力学对应即正则对易关系（canonical commutation relation）：
+\begin{equation}
+  \boxed{[\hat{q}, \hat{p}]_{\mathrm{QM}} := \hat{q}\hat{p} - \hat{p}\hat{q} = i\hbar.} \label{eq:16.45}
+\end{equation}
+同样，角动量的泊松括号 \eqref{eq:14.60} 对应
+\begin{equation}
+  [\hat{J}_i, \hat{J}_j]_{\mathrm{QM}} = i\hbar\epsilon^k_{ij}\hat{J}_k. \label{eq:16.46}
+\end{equation}
+在海森堡绘景中，力学量 $\hat{\mathcal{O}}(t)$ 的演化方程为
+\begin{equation}
+  \frac{\mathrm{d}\hat{\mathcal{O}}}{\mathrm{d}t} = \frac{\partial \hat{\mathcal{O}}}{\partial t} - \frac{i}{\hbar}[\hat{\mathcal{O}}, \hat{H}]_{\mathrm{QM}}, \label{eq:16.47}
+\end{equation}
+其形式解为（$\Delta t = t - t_0$）
+\begin{equation}
+  \hat{\mathcal{O}}(t) = e^{\frac{i}{\hbar}\Delta t\hat{H}}\hat{\mathcal{O}}(t_0)e^{-\frac{i}{\hbar}\Delta t\hat{H}}. \label{eq:16.48}
+\end{equation}
+
+\begin{example}[一维谐振子的量子描述]
+引入产生、湮灭算符
+\begin{equation}
+  \hat{a} \equiv \sqrt{\frac{m\omega}{2\hbar}}\hat{q} + i\frac{1}{\sqrt{2\hbar m\omega}}\hat{p}, \quad \hat{a}^\dagger \equiv \sqrt{\frac{m\omega}{2\hbar}}\hat{q} - i\frac{1}{\sqrt{2\hbar m\omega}}\hat{p}, \label{eq:16.49}
+\end{equation}
+满足 $[\hat{a}, \hat{a}^\dagger]_{\mathrm{QM}} = 1$，量子化的哈密顿量为
+\begin{equation}
+  \hat{H} = \hbar\omega\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right). \label{eq:16.50}
+\end{equation}
+相对于经典结果，多出一项零点能 $\frac{1}{2}\hbar\omega$。
+\end{example}
+
+\subsection{哈密顿-雅可比方程与薛定谔方程}
+
+在直角坐标下，粒子的空间动量与经典作用量 $S$ 的关系为
+\begin{equation}
+  \bm{p} = \nabla S. \label{eq:16.51}
+\end{equation}
+这意味着粒子的空间轨迹垂直于“$S = C =$ 常数”的等 $S$ 面，如图~\ref{fig:16.7} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig16_7.tex}
+  \caption{等 $S$ 面与粒子的空间轨迹。}
+  \label{fig:16.7}
+\end{figure}
+
+其相速度为
+\begin{equation}
+  u = \frac{\mathrm{d}s}{\mathrm{d}t} = \frac{E}{\sqrt{2m(E - V)}}. \label{eq:16.52}
+\end{equation}
+设波函数 $\Psi(t, \bm{x}) = e^{\frac{i}{\hbar}S(t, \bm{x})} = e^{\frac{i}{\hbar}[W(\bm{x}) - Et]}$ 满足波动方程 $\frac{\partial^2\Psi}{\partial t^2} - u^2\nabla^2\Psi = 0$，即导出著名的薛定谔方程（Schrödinger equation）：
+\begin{equation}
+  -\frac{\hbar^2}{2m}\nabla^2\Psi + V\Psi = i\hbar\frac{\partial \Psi}{\partial t}. \label{eq:16.53}
+\end{equation}
+反过来，将 $\Psi = e^{\frac{i}{\hbar}S}$ 代入薛定谔方程，得到
+\begin{equation}
+  \frac{1}{2m}(\nabla S)^2 + V + \frac{\partial S}{\partial t} - \frac{i\hbar}{2m}\nabla^2 S = 0. \label{eq:16.54}
+\end{equation}
+在经典极限 $\hbar \to 0$ 下，\eqref{eq:16.54} 回到经典的哈密顿-雅可比方程。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+若 $S(t, \bm{q}, \bm{\alpha})$ 是哈密顿-雅可比方程的完全积分，用隐函数求导证明 \eqref{eq:16.9} 和 \eqref{eq:16.10} 所给出的 $\{q^a, p_a\}$ 满足哈密顿正则方程。
+\end{exercise}
+
+\begin{exercise}
+考虑不含时哈密顿量 $H(\bm{q}, \bm{p})$，$W(\bm{q}, E, \alpha_2, \dots, \alpha_s)$ 为其哈密顿特征函数。将 $W$ 作为正则变换的第 2 型生成函数，常数 $\{E, \alpha_2, \dots, \alpha_s\}$ 作为变换后的广义动量。（1）求变换后的哈密顿量 $K$ 及其哈密顿正则方程；（2）利用隐函数求导，证明正则变换所给出的 $\{\bm{q}, \bm{p}\}$ 满足原哈密顿量 $H$ 的哈密顿正则方程，并且是其含有 $2s$ 个积分常数的通解。
+\end{exercise}
+
+\begin{exercise}
+设粒子的势能在球坐标 $\{r, \theta, \phi\}$ 下为 $V(r, \theta) = a(r) + \frac{b(\theta)}{r^2}$，其中 $a(r)$ 和 $b(\theta)$ 是任意函数。（1）用分离变量法求解哈密顿-雅可比方程；（2）给出 $r, \theta, \phi, p_r, p_\theta, p_\phi$ 的通解，用积分表达。
+\end{exercise}
+
+\begin{exercise}
+某单自由度系统的势能是时间 $t$ 和广义坐标 $q$ 的线性函数，哈密顿量为 $H = \frac{p^2}{2m} - matq$，其中 $m, a$ 是常数。用哈密顿-雅可比方程求解该系统的运动。
+\end{exercise}
+
+\begin{exercise}
+某 2 自由度系统哈密顿量为 $H = p_1 p_2\cos(\omega t) + \frac{1}{2}(p_1^2 - p_2^2)\sin(\omega t)$，其中 $\omega$ 是常数。用哈密顿-雅可比方程求解该系统的运动。
+\end{exercise}
+
+\begin{exercise}
+质量为 $m$、带电荷 $e$ 的粒子在 $z$ 方向均匀磁场中运动。已知粒子的哈密顿量为 $H = \frac{1}{2m}\left(\bm{p} - \frac{e}{c}\bm{A}\right)^2$，其中 $c$ 为光速，取直角坐标 $\{x, y, z\}$，矢势可以取为 $\bm{A} = \{0, Bx, 0\}$。（1）验证 $\bm{B} \equiv \nabla\times\bm{A} = B\bm{e}_z$；（2）写出粒子的哈密顿量；（3）用分离变量法求解哈密顿-雅可比方程；（4）给出粒子运动的通解，并讨论其意义。
+\end{exercise}
+
+\begin{exercise}
+同习题 16.6，矢势依赖于规范，因此也可取 $\tilde{\bm{A}} = \bm{A} - \frac{B}{2}\nabla(xy)$。（1）求矢势 $\tilde{\bm{A}}$，并验证同样有 $\bm{B} \equiv \nabla\times\tilde{\bm{A}} = B\bm{e}_z$；（2）写出粒子的哈密顿量在柱坐标 $\{r, \phi, z\}$ 中的形式；（3）用分离变量法求解哈密顿-雅可比方程。
+\end{exercise}
+
+\begin{exercise}
+一维阻尼谐振子的有效拉格朗日量可以取为 $L = e^{2\lambda t}(\frac{1}{2}m\dot{q}^2 - \frac{1}{2}m\omega^2 q^2)$，其中 $\lambda, m, \omega$ 都是正的常数，假设 $\lambda < \omega$。（1）求系统的哈密顿量 $H$；（2）考虑第 2 型生成函数 $F_2(t, q, P) = e^{\lambda t}qP$，求变换后的哈密顿量 $K(t, Q, P)$；（3）利用分离变量法求解 $K(t, Q, P)$ 的哈密顿-雅可比方程；（4）求 $q, p$ 的通解。
+\end{exercise}
+
+\begin{exercise}
+某质量为 $m$ 的非相对论性粒子处于两个大质量天体的引力场中，假设粒子初始动量处于三者的共同平面内，因此一直在此平面内运动。如图~\ref{fig:16.8} 所示，设两个天体的直角坐标分别为 $\{\pm a, 0\}$，粒子的拉格朗日量为 $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) + \frac{\alpha_1}{r_1} + \frac{\alpha_2}{r_2}$，其中 $r_1$ 和 $r_2$ 分别是粒子到两个天体的距离。处理这类问题更方便的是选取椭圆坐标 $\{u, v\}$，与直角坐标关系为 $x = a\cosh u\cos v$，$y = a\sinh u\sin v$。（1）求哈密顿量在 $\{u, v\}$ 坐标中的形式；（2）用分离变量法求解哈密顿-雅可比方程，表达为积分形式。
+\begin{center}
+  \input{figures/tikz/fig16_8.tex}
+  \captionof{figure}{双中心引力场中的粒子。}
+  \label{fig:16.8}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+已知函数 $G$ 作为生成元所生成的无穷小正则变换由 \eqref{eq:15.77} 给出。（1）证明在无穷小参数的线性阶，$p_a\mathrm{d}q^a - (p_a + \delta p_a)\mathrm{d}(q^a + \delta q^a) = \mathrm{d}F$，即是全微分形式，并求 $F$ 的表达式；（2）若取 $G = H$ 为哈密顿量，无穷小参数为 $\mathrm{d}t$，证明 $F = -L\mathrm{d}t$，其中 $L$ 为拉格朗日量。
+\end{exercise}
+
+\begin{exercise}
+质量为 $m$ 的粒子在重力场中运动，取直角坐标为 $\{x, y, z\}$。（1）用分离变量法求解哈密顿-雅可比方程；（2）求粒子的经典作用量 $S_{\mathrm{cl}}(t, x, y, z)$，并验证其是哈密顿-雅可比方程的解；（3）证明哈密顿主函数与经典作用量相差常数。
+\end{exercise}
+
+\begin{exercise}
+若哈密顿量不含时间，考虑所有端点相同、哈密顿量为共同常数 $H = E$ 的路径。（1）证明简约作用量 $W = \int_{t_1}^{t_2} p_a\dot{q}^a\mathrm{d}t$ 可以写成 $W = \int_{t_1}^{t_2} L\mathrm{d}t + E(t_2 - t_1)$；（2）利用（1）的形式，证明真实路径使得简约作用量 $W$ 取极值。
+\end{exercise}
+
+\begin{exercise}
+对于非相对论性定常系统，拉格朗日量具有形式 $L = T - V$，其中 $T = \frac{1}{2}G_{ab}(\bm{q})\dot{q}^a\dot{q}^b$，$V = V(\bm{q})$。证明莫佩尔蒂原理可以写成如下等价形式：（1）积分 $\int_{t_0}^{t} T\mathrm{d}t$ 取极值；（2）积分 $\int_{t_0}^{t}\sqrt{E - V(\bm{q})}\,\mathrm{d}s$ 取极值，其中 $\mathrm{d}s \equiv \sqrt{G_{ab}(\bm{q})\mathrm{d}q^a\mathrm{d}q^b}$ 为位形空间中以 $G_{ab}(\bm{q})$ 为有效度规的线元长度，这一结论也称作雅可比原理（Jacobi's principle）。
+\end{exercise}
+
+\begin{exercise}
+由量子力学中力学量的演化方程 \eqref{eq:16.47}，（1）将 $\hat{\mathcal{O}}(t)$ 的泰勒展开 $\hat{\mathcal{O}}(t) = \hat{\mathcal{O}}(t_0) + \Delta t\,\hat{\mathcal{O}}'(t_0) + \frac{1}{2}(\Delta t)^2\hat{\mathcal{O}}''(t_0) + \cdots$ 写成量子对易子形式；（2）将 $e^{\frac{i}{\hbar}\hat{H}\Delta t}\hat{\mathcal{O}}(t_0)e^{-\frac{i}{\hbar}\hat{H}\Delta t}$ 展开至 $\Delta t$ 的 3 阶，验证其正是（1）中用对易子表示的级数的前 3 阶；（3）对 $\hat{\mathcal{O}}(t) = e^{\frac{i}{\hbar}\hat{H}\Delta t}\hat{\mathcal{O}}(t_0)e^{-\frac{i}{\hbar}\hat{H}\Delta t}$ 求时间导数，证明其满足方程 \eqref{eq:16.47}。
+\end{exercise}
+
+\begin{exercise}
+若波函数 $\Psi = e^{\frac{i}{\hbar}S}$ 满足薛定谔方程 \eqref{eq:16.53}，证明相位 $S$ 满足方程 \eqref{eq:16.54}。
+\end{exercise}
+
+\begin{exercise}
+非相对论性粒子的哈密顿量为 $H = \frac{\bm{p}^2}{2m} + V(\bm{x})$，若波函数 $\Psi = e^{\frac{i}{\hbar}S}$ 的相位 $S$ 满足其哈密顿-雅可比方程，（1）证明 $\Psi$ 满足方程 $\frac{\hbar^2}{2m}(\nabla\Psi)^2 + (V - E)\Psi^2 = 0$，其中 $E$ 为粒子的能量；（2）若将（1）中方程的左边作为拉格朗日密度，对作用量 $S = \iiint \mathrm{d}x\mathrm{d}y\mathrm{d}z\left[\frac{\hbar^2}{2m}(\nabla\Psi)^2 + (V - E)\Psi^2\right]$ 变分并保持积分边界处不变，证明 $\Psi$ 的运动方程为 $-\frac{\hbar^2}{2m}\nabla^2\Psi + V\Psi = E\Psi$，这即不含时系统的定态薛定谔方程。
+\end{exercise}

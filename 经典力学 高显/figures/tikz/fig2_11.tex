@@ -1,0 +1,31 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Axes
+  \draw[->] (0,0) -- (3.6,0) node[right] {$y$};
+  \draw[->] (0,0) -- (0,2.7) node[left] {$z$};
+  \draw[->] (0,0) -- (-1.35,-1.55) node[left] {$x$};
+  % Contact point on ground plane
+  \coordinate (C) at (2.15,-0.95);
+  \coordinate (W) at (2.15,0.45);
+  % Wheel (shaded tilted ellipse)
+  \fill[black!18, rotate around={14:(W)}] (W) ellipse [x radius=0.82, y radius=1.40];
+  \draw[thick, rotate around={14:(W)}] (W) ellipse [x radius=0.82, y radius=1.40];
+  % Center and radius
+  \fill (W) circle (1.8pt);
+  \draw[->] (W) -- (2.15,-0.95) node[midway, right=1pt] {$R$};
+  \draw[dashed] (W) -- (1.65,-0.45);
+  \draw[->] (1.92,-0.15) arc[start angle=-130, end angle=-90, radius=0.6];
+  \node[font=\scriptsize] at (1.76,-0.22) {$\phi$};
+  % Ground projections & velocity decomposition
+  \draw[dashed] (0,0) -- (C);
+  \draw[dashed] (C) -- (3.25,-0.95);
+  \draw[dashed] (C) -- (2.15,-1.65);
+  \draw[dashed] (3.25,-0.95) -- (3.25,-1.65) -- (2.15,-1.65);
+  \draw[->, thick] (C) -- (3.25,-1.65) node[right=2pt] {$v = R\dot{\phi}$};
+  \draw[->, thick] (C) -- (2.15,-1.65) node[left=2pt] {$\dot{x} = R\dot{\phi}\cos\theta$};
+  \draw[->, thick] (C) -- (3.25,-0.95) node[right=2pt] {$\dot{y} = R\dot{\phi}\sin\theta$};
+  % Angle theta
+  \draw (-0.25,-0.29) arc[start angle=-130, end angle=-24, radius=0.38];
+  \node at (0.05,-0.48) {$\theta$};
+  % Spin arrow
+  \draw[->] (2.82,1.55) arc[start angle=30, end angle=-25, x radius=0.42, y radius=0.85] node[midway, right=2pt] {$\dot{\phi}$};
+\end{tikzpicture}

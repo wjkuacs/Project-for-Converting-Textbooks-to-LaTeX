@@ -1,0 +1,188 @@
+\chapter{小振动}
+
+\section{自由振动}
+
+\subsection{单自由度}
+
+在稳定平衡位置附近，单自由度保守系统的二次作用量为
+\begin{equation}
+  S_{2}[q] = \int \mathrm{d}t\left(\frac{1}{2}G\dot{q}^{2} - \frac{1}{2}Wq^{2}\right), \label{eq:10.1}
+\end{equation}
+变分得谐振子方程
+\begin{equation}
+  \boxed{\ddot{q} + \omega^{2}q = 0}, \quad \boxed{\omega = \sqrt{\frac{W}{G}}.} \label{eq:10.3}
+\end{equation}
+通解用复指数形式写为
+\begin{equation}
+  \boxed{q(t) = Ae^{-\mathrm{i}\omega t} + A^{*}e^{+\mathrm{i}\omega t} \equiv Ae^{-\mathrm{i}\omega t} + \mathrm{c.c.}} \label{eq:10.5}
+\end{equation}
+
+\subsection{简正模式}
+
+多自由度系统二次拉格朗日量写为矩阵形式
+\begin{equation}
+  \boxed{L_{2} = \frac{1}{2}\dot{\bm{q}}^{\mathrm{T}}\bm{G}\dot{\bm{q}} - \frac{1}{2}\bm{q}^{\mathrm{T}}\bm{W}\bm{q}}, \label{eq:10.13}
+\end{equation}
+运动方程为 $\boxed{\bm{G}\ddot{\bm{q}} + \bm{W}\bm{q} = 0}$。代入谐振试解 $\bm{q}(t) = \bm{A}e^{-\mathrm{i}\omega t} + \mathrm{c.c.}$ 得到本征方程
+\begin{equation}
+  \boxed{(\bm{W} - \omega^{2}\bm{G})\bm{A} = 0,} \label{eq:10.19}
+\end{equation}
+特征频率 $\omega_{\alpha}\,(\alpha = 1, \dots, s)$ 由特征方程决定：
+\begin{equation}
+  \det(\bm{W} - \omega^{2}\bm{G}) = 0. \label{eq:10.20}
+\end{equation}
+通解为所有简正模式的线性叠加：
+\begin{equation}
+  \boxed{\bm{q}(t) = \sum_{\alpha=1}^{s}C_{\alpha}e^{-\mathrm{i}\phi_{\alpha}}\bm{A}_{\alpha}e^{-\mathrm{i}\omega_{\alpha}t} + \mathrm{c.c.}} \label{eq:10.26}
+\end{equation}
+
+\begin{example}[弹簧连接的两个单摆的简正模式]
+如图~\ref{fig:10.1} 所示，两全同单摆由自然长度为 $d$、劲度系数为 $k$ 的弹簧连接。矩阵为
+\begin{equation}
+  \bm{G} = ml^{2}\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \quad \bm{W} = \begin{pmatrix} glm + kl^{2} & -kl^{2} \\ -kl^{2} & glm + kl^{2} \end{pmatrix}. \label{eq:10.28}
+\end{equation}
+特征频率与特征矢量为
+\begin{equation}
+  \omega_{1}^{2} = \frac{g}{l}, \quad \omega_{2}^{2} = \frac{g}{l} + \frac{2k}{m}; \quad
+  \bm{A}_{1} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}, \quad \bm{A}_{2} = \begin{pmatrix} 1 \\ -1 \end{pmatrix}, \label{eq:10.30}
+\end{equation}
+分别对应同向摆动与反向摆动（如图~\ref{fig:10.2} 所示）。
+\begin{center}
+  \input{figures/tikz/fig10_1.tex}
+  \captionof{figure}{弹簧连接的两个单摆。}\label{fig:10.1}
+\end{center}
+\begin{center}
+  \input{figures/tikz/fig10_2.tex}
+  \captionof{figure}{弹簧连接的两个单摆的简正模式。}\label{fig:10.2}
+\end{center}
+\end{example}
+
+\begin{example}[平面双摆的简正模式]
+令 $\mu = m_{2}/m_{1}, \lambda = l_{2}/l_{1}$，在 $m_{1} = m_{2} = m, l_{1} = l_{2} = l$ 时，
+\[
+  \omega_{\pm}^{2} = (2 \pm \sqrt{2})\frac{g}{l}, \quad \bm{A}_{\pm} = \begin{pmatrix} \mp\frac{1}{\sqrt{2}} \\ 1 \end{pmatrix},
+\]
+两个简正模式如图~\ref{fig:10.3} 所示。
+\begin{center}
+  \input{figures/tikz/fig10_3.tex}
+  \captionof{figure}{平面双摆的简正模式。}\label{fig:10.3}
+\end{center}
+\end{example}
+
+\subsection{简正坐标}
+
+取在 $G$-内积下正交归一的特征矢量 $\bm{A}_{\alpha}^{\mathrm{T}}\bm{G}\bm{A}_{\beta} = \delta_{\alpha\beta}$ 构成模态矩阵 $\bm{M} = (\bm{A}_{1}\ \cdots\ \bm{A}_{s})$，作变换 $\bm{q} = \bm{M}\bm{\zeta}$，则 $\tilde{\bm{G}} = \bm{M}^{\mathrm{T}}\bm{G}\bm{M} = \mathbf{1}$、$\tilde{\bm{W}} = \bm{M}^{\mathrm{T}}\bm{W}\bm{M} = \mathrm{diag}(\omega_{1}^{2}, \dots, \omega_{s}^{2})$，运动方程完全退耦为
+\begin{equation}
+  \ddot{\zeta}_{\alpha} + \omega_{\alpha}^{2}\zeta_{\alpha} = 0, \quad \alpha = 1, \dots, s. \label{eq:10.42}
+\end{equation}
+逆变换为 $\bm{\zeta} = \bm{M}^{\mathrm{T}}\bm{G}\bm{q}$。
+
+\begin{example}[线性三原子分子的振动]
+如图~\ref{fig:10.4} 所示，三个质点（质量 $m, M, m$）由劲度系数为 $k$ 的弹簧连接。特征频率为 $\omega_{1}^{2} = 0$（整体平动），$\omega_{2}^{2} = \frac{k}{m}$（反对称伸缩），$\omega_{3}^{2} = \frac{k(2m+M)}{mM}$（对称伸缩），三种简正模式如图~\ref{fig:10.5} 所示。
+\begin{center}
+  \input{figures/tikz/fig10_4.tex}
+  \captionof{figure}{线性三原子分子的振动。}\label{fig:10.4}
+\end{center}
+\begin{center}
+  \input{figures/tikz/fig10_5.tex}
+  \captionof{figure}{线性三原子分子振动的简正模式。}\label{fig:10.5}
+\end{center}
+\end{example}
+
+\section{阻尼振动}
+
+\subsection{耗散函数}
+
+低速粘滞阻尼可由正定对称矩阵 $F_{ab}$ 定义的耗散函数（dissipation function）描述：
+\begin{equation}
+  \mathcal{F} \equiv \frac{1}{2}F_{ab}\dot{q}^{a}\dot{q}^{b}, \quad Q_{a} = -\frac{\partial\mathcal{F}}{\partial\dot{q}^{a}} = -F_{ab}\dot{q}^{b}. \label{eq:10.60}
+\end{equation}
+系统能量变化率为 $\frac{\mathrm{d}E}{\mathrm{d}t} = -2\mathcal{F} < 0$。
+
+\subsection{阻尼振动的求解}
+
+单自由度阻尼振动方程为
+\begin{equation}
+  \ddot{q} + 2\beta\dot{q} + \omega_{0}^{2}q = 0, \quad \beta \equiv \frac{F}{2G}. \label{eq:10.64}
+\end{equation}
+令 $q(t) = e^{-\beta t}x(t)$ 得 $\ddot{x} + (\omega_{0}^{2} - \beta^{2})x = 0$。欠阻尼（$\beta < \omega_{0}$）与过阻尼（$\beta > \omega_{0}$）行为如图~\ref{fig:10.6} 所示；临界阻尼（$\beta = \omega_{0}$）时 $q(t) = e^{-\beta t}(A_{1} + A_{2}t)$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_6.tex}
+  \caption{阻尼振动的行为（$\omega_{0}=10, q(0)=q_{0}, q'(0)=0$）：(a) 欠阻尼 $\beta/\omega_{0}=0.05$；(b) 过阻尼 $\beta/\omega_{0}=2$。}
+  \label{fig:10.6}
+\end{figure}
+
+\subsection{阻尼振动的有效拉格朗日量}
+
+方程 \eqref{eq:10.64} 可由含时有效拉格朗日量 $L_{\mathrm{eff}} = e^{2\beta t}\frac{1}{2}(m\dot{q}^{2} - m\omega_{0}^{2}q^{2})$ 或双自由度不含时有效拉格朗日量 $L_{\mathrm{eff}} = \frac{1}{2}m\dot{q}\dot{x} - \frac{1}{2}m\beta(\dot{q}x - q\dot{x}) - \frac{1}{2}m\omega_{0}^{2}qx$ 导出。
+
+\section{受迫振动}
+
+在谐波外源 $J(t) = J_{0}e^{\mathrm{i}\Omega t}$ 驱动下，受迫振动方程为
+\begin{equation}
+  \ddot{q} + 2\beta\dot{q} + \omega_{0}^{2}q = J_{0}e^{\mathrm{i}\Omega t}. \label{eq:10.75}
+\end{equation}
+稳态特解 $q_{*} = |A|e^{\mathrm{i}(\Omega t - \delta)}$ 的振幅与相位滞后分别为
+\begin{align}
+  |A| &= \frac{J_{0}}{\sqrt{(\omega_{0}^{2} - \Omega^{2})^{2} + 4\beta^{2}\Omega^{2}}}, \label{eq:10.78} \\
+  \tan\delta &= \frac{2\beta\Omega}{\omega_{0}^{2} - \Omega^{2}}. \label{eq:10.79}
+\end{align}
+共振频率为 $\Omega = \sqrt{\omega_{0}^{2} - 2\beta^{2}}$。振幅与相位曲线如图~\ref{fig:10.7} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_7.tex}
+  \caption{受迫振动的 (a) 振幅与 (b) 相位滞后随外源频率 $\Omega/\omega_{0}$ 与阻尼的关系（实线 $\beta/\omega_{0}=0.1$，虚线 $0.25$，点线 $0.5$）。}
+  \label{fig:10.7}
+\end{figure}
+
+\section{参数共振}
+
+参数随时间周期变化（$\omega(t + T) = \omega(t)$）的振子方程为
+\begin{equation}
+  \ddot{q} + \omega^{2}(t)q = 0. \label{eq:10.81}
+\end{equation}
+由朗斯基行列式守恒可得 $\mu_{1}\mu_{2} = 1$。当 $\mu_{1} = 1/\mu_{2} = \mu$ 为实数且 $|\mu| > 1$ 时，存在指数增长解 $q_{1}(t) = \mu^{t/T}u_{1}(t)$，即参数共振（parametric resonance）。
+
+\begin{example}[变频谐振子与参数共振]
+Mathieu 方程 $\ddot{q} + \omega_{0}^{2}\bigl(1 + h\cos(\gamma t)\bigr)q = 0\,(h \ll 1)$ 在驱动频率 $\gamma \approx 2\omega_{0}$ 时发生主参数共振。
+\end{example}
+
+\section{非线性振动}
+
+将单自由度定常系统在平衡位形 $\bar{x}$ 附近展开至四阶，运动方程包含二次与三次非线性耦合项。周期运动基频 $\omega = \omega_{0} + \omega_{1} + \omega_{2} + \cdots$ 与振幅相关，可采用逐阶微扰展开求解。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[10.1] 利用朗斯基行列式 $W(u_{1}, \dots, u_{n})$：（1）证明 $e^{-\mathrm{i}\omega t}$ 与 $e^{+\mathrm{i}\omega t}$ 线性无关；（2）证明 $W(u, u^{*})$ 为纯虚数并讨论其非零条件。
+  \item[10.2] 对 $L = \frac{1}{2}G(t)\dot{q}^{2} - \frac{1}{2}W(t)q^{2}$，证明两独立解的朗斯基行列式满足 $\dot{W} + f(t)W = 0$，给出 $f(t)$ 并分析 $W$ 为常数的条件。
+  \item[10.3] 证明 $Q(t) = Au(t) + A^{*}u^{*}(t)$ 满足 $[Q, \dot{Q}] = W(u, u^{*})[A, A^{*}]$。
+  \item[10.4] 求习题~9.5 中系统小振动的特征频率与简正模式。
+  \item[10.5] 求习题~9.6 中系统小振动的特征频率与简正模式。
+  \item[10.6] 求习题~9.7 中系统小振动的特征频率与简正模式。
+  \item[10.7] 如图~\ref{fig:10.8} 所示，半径 $R$、质量 $M$、转动惯量 $I$ 的匀质圆环悬挂于边缘一点，粒子 $m$ 沿环无摩擦滑动。求二次拉格朗日量、特征频率、简正模式与通解。
+  \begin{center}
+    \input{figures/tikz/fig10_8.tex}
+    \captionof{figure}{}\label{fig:10.8}
+  \end{center}
+  \item[10.8] 如图~\ref{fig:10.9} 所示，水平硬杆上滑块 $M$ 悬挂单摆（$m, l$）。求二次拉格朗日量、特征频率、简正模式与通解。
+  \begin{center}
+    \input{figures/tikz/fig10_9.tex}
+    \captionof{figure}{}\label{fig:10.9}
+  \end{center}
+  \item[10.9] 如图~\ref{fig:10.10} 所示，3 个质量为 $m$ 的小球穿在间距 $l$ 的平行硬杆上，由原长 $l$、劲度系数 $k$ 的弹簧连接。求二次拉格朗日量、特征频率、简正模式与通解。
+  \begin{center}
+    \input{figures/tikz/fig10_10.tex}
+    \captionof{figure}{}\label{fig:10.10}
+  \end{center}
+  \item[10.10] 带正电 $e$ 的单摆置于重力场及水平电场 $E = E_{0}\bigl(1 + a\sin(\omega t)\bigr)\,(|a| \ll 1)$ 中，分析其小振动与参数共振。
+  \item[10.11] 如图~\ref{fig:10.11} 所示，惠更斯等时摆（摆线屏障 $x = l(\theta - \sin\theta), y = l(1 - \cos\theta)$，绳长 $4l$），求振动频率并证明与振幅无关。
+  \begin{center}
+    \input{figures/tikz/fig10_11.tex}
+    \captionof{figure}{}\label{fig:10.11}
+  \end{center}
+\end{enumerate}

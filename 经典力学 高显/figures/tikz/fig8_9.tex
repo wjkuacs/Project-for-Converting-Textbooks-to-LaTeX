@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (-2.1,0) -- (2.2,0) node[right] {$p_{x}$};
+  \draw[->] (0,-1.0) -- (0,2.7) node[above] {$p_{y}$};
+  \coordinate (C) at (0,0.65);
+  \draw[very thick] (C) circle (1.35);
+  \fill (C) circle (1.8pt);
+  \node[left=2pt, font=\scriptsize] at (C) {$\frac{A}{J}$};
+  \draw[dashed] (C) -- (35:1.35) ++(0,0);
+  \draw[->] (C) -- ($(C)+(35:1.35)$) node[midway, below right=0pt, font=\scriptsize] {$\frac{\alpha m}{J}$};
+  \draw[->, thick] (0,0) -- ($(C)+(125:1.35)$) node[midway, left=1pt] {$\bm{p}$};
+\end{tikzpicture}

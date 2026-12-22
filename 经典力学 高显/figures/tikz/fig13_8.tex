@@ -1,0 +1,33 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.4cm, height=5.8cm,
+    axis lines=middle,
+    xmin=-3.2, xmax=3.2,
+    ymin=-2.8, ymax=2.8,
+    xlabel={$q$},
+    ylabel={$p$},
+    xtick=\empty, ytick=\empty,
+    clip=true
+  ]
+    % Separatrices p = +- 0.85 q
+    \addplot[dashed, red!75!black, thick, domain=-3:3] {0.85*x};
+    \addplot[dashed, red!75!black, thick, domain=-3:3] {-0.85*x};
+    % E > 0 branches (top and bottom: regions I and II)
+    \foreach \e in {0.45, 1.1, 2.0}{
+      \addplot[thick, blue!75!black, domain=-3:3, samples=80] {sqrt(\e + 0.7225*x^2)};
+      \addplot[thick, blue!75!black, domain=-3:3, samples=80] {-sqrt(\e + 0.7225*x^2)};
+    }
+    % E < 0 branches (left and right: regions III and IV)
+    \foreach \a in {0.75, 1.25, 1.75}{
+      \addplot[thick, teal!75!black, domain=\a:3, samples=80] {0.85*sqrt(x^2 - \a^2)};
+      \addplot[thick, teal!75!black, domain=\a:3, samples=80] {-0.85*sqrt(x^2 - \a^2)};
+      \addplot[thick, teal!75!black, domain=-3:-\a, samples=80] {0.85*sqrt(x^2 - \a^2)};
+      \addplot[thick, teal!75!black, domain=-3:-\a, samples=80] {-0.85*sqrt(x^2 - \a^2)};
+    }
+    % Region labels
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0,1.5) {(I)};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0,-1.5) {(II)};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:2.1,0) {(III)};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:-2.1,0) {(IV)};
+  \end{axis}
+\end{tikzpicture}

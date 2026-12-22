@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (0,0) -- (6.0,0) node[right] {$t, \tilde{t}$};
+  \draw[->] (0,0) -- (0,3.8) node[left] {$q, \tilde{q}$};
+  % q(t) curve
+  \draw[thick, smooth] plot coordinates {(0.4,0.45) (1.2,0.55) (2.1,1.15) (3.1,1.72) (4.2,2.05) (4.8,2.15)};
+  \node[below right=1pt, font=\scriptsize] at (2.15,1.10) {$q(t)$};
+  % \tilde{q}(t) curve
+  \draw[thick, smooth] plot coordinates {(0.9,1.35) (2.1,2.05) (3.1,2.62) (4.4,3.10) (5.2,3.25)};
+  \node[below right=1pt, font=\scriptsize] at (2.15,2.00) {$\tilde{q}(t)$};
+  \node[above=2pt, font=\scriptsize] at (3.1,2.65) {$\tilde{q}(\tilde{t})$};
+  % Markers on horizontal axis
+  \draw[dashed] (0.4,0) node[below, font=\scriptsize] {$t_{1}$} -- (0.4,0.45);
+  \draw[dashed] (0.9,0) node[below, font=\scriptsize] {$\tilde{t}_{1}$} -- (0.9,1.35);
+  \draw[dashed] (2.1,0) node[below, font=\scriptsize] {$t$} -- (2.1,2.05);
+  \draw[dashed] (3.1,0) node[below, font=\scriptsize] {$\tilde{t}$} -- (3.1,2.62);
+  \draw[dashed] (4.2,0) node[below, font=\scriptsize] {$t_{2}$} -- (4.2,2.05);
+  \draw[dashed] (4.8,0) node[below, font=\scriptsize] {$\tilde{t}_{2}$} -- (4.8,2.15);
+  % Key dots
+  \fill (2.1,1.15) circle (1.6pt);
+  \fill (2.1,2.05) circle (1.6pt);
+  \fill (3.1,1.72) circle (1.6pt);
+  \fill (3.1,2.62) circle (1.6pt);
+  % Difference brackets/arrows
+  \draw[<->, thick] (2.1,-0.45) -- (3.1,-0.45) node[midway, below=1pt, font=\scriptsize] {$\delta_{\mathrm{s}} t$};
+  \draw[<->, thick] (1.65,1.15) -- (1.65,2.05) node[midway, left=1pt, font=\scriptsize] {$\delta_{\mathrm{s}} q$};
+  \draw[<->, thick] (5.35,1.15) -- (5.35,2.62) node[midway, right=1pt, font=\scriptsize] {$\Delta q$};
+  \draw[dotted] (2.1,1.15) -- (5.45,1.15);
+  \draw[dotted] (3.1,2.62) -- (5.45,2.62);
+\end{tikzpicture}

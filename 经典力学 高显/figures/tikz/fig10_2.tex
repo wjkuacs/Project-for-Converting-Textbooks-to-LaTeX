@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % (a) In-phase normal mode
+  \begin{scope}
+    \draw[thick] (-0.5,0) -- (3.0,0);
+    \draw[dashed] (0,0) -- (0,-1.6); \draw[dashed] (2.2,0) -- (2.2,-1.6);
+    \coordinate (M1) at (0.45,-1.55); \coordinate (M2) at (2.65,-1.55);
+    \draw[very thick] (0,0) -- (M1); \draw[very thick] (2.2,0) -- (M2);
+    \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=3.5pt, amplitude=2.2pt}] (M1) -- (M2);
+    \fill (M1) circle (2.6pt); \fill (M2) circle (2.6pt);
+    \draw[<->, thin] (0.1,-1.85) -- (0.8,-1.85);
+    \draw[<->, thin] (2.3,-1.85) -- (3.0,-1.85);
+    \node at (1.25,-2.3) {(a)};
+  \end{scope}
+
+  % (b) Out-of-phase normal mode
+  \begin{scope}[xshift=4.8cm]
+    \draw[thick] (-0.5,0) -- (3.0,0);
+    \draw[dashed] (0,0) -- (0,-1.6); \draw[dashed] (2.2,0) -- (2.2,-1.6);
+    \coordinate (M1) at (-0.45,-1.55); \coordinate (M2) at (2.65,-1.55);
+    \draw[very thick] (0,0) -- (M1); \draw[very thick] (2.2,0) -- (M2);
+    \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=3.8pt, amplitude=2.2pt}] (M1) -- (M2);
+    \fill (M1) circle (2.6pt); \fill (M2) circle (2.6pt);
+    \draw[->, thin] (-0.1,-1.85) -- (-0.65,-1.85);
+    \draw[->, thin] (2.3,-1.85) -- (2.85,-1.85);
+    \node at (1.25,-2.3) {(b)};
+  \end{scope}
+\end{tikzpicture}

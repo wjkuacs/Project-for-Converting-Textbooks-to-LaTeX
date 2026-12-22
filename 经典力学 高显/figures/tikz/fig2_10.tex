@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Axes
+  \draw[->] (0,-1.8) -- (0,2.1) node[left] {$z$};
+  \draw[->] (0,0) -- (2.1,0) node[right] {$y$};
+  \draw[->] (0,0) -- (-1.35,-1.0) node[left] {$x$};
+  % Equatorial dashed circle
+  \draw[dashed] (0,0) ellipse [x radius=1.45, y radius=0.45];
+  % Rotating hoop (tilted ellipse)
+  \draw[very thick, rotate=-18] (0,0) ellipse [x radius=0.92, y radius=1.45];
+  % Bead on hoop
+  \coordinate (B) at (0.98,0.52);
+  \fill (B) circle (2.8pt);
+  \draw[dashed] (0,0) -- (B);
+  \draw[dashed] (B) -- (0.98,-0.25);
+  \draw[dashed] (0,0) -- (0.98,-0.25);
+  % Angles
+  \draw (0,0.55) arc[start angle=90, end angle=28, radius=0.55];
+  \node at (0.24,0.72) {$\theta$};
+  \draw (-0.36,-0.26) arc[start angle=-143, end angle=-15, x radius=0.55, y radius=0.22];
+  \node at (0.05,-0.52) {$\phi$};
+  % Rotation arrow
+  \draw[->] (0.35,1.88) arc[start angle=20, end angle=250, x radius=0.38, y radius=0.14];
+  \node[right=2pt] at (0.36,1.86) {$\omega$};
+\end{tikzpicture}

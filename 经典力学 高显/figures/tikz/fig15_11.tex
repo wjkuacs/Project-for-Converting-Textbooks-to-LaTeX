@@ -1,0 +1,29 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.4cm, height=5.8cm,
+    axis lines=middle,
+    xmin=-3.4, xmax=3.4,
+    ymin=-3.4, ymax=3.4,
+    xlabel={$q$},
+    ylabel={$p$},
+    xtick=\empty, ytick=\empty,
+    clip=true
+  ]
+    % Hyperbolas q*p = E
+    \pgfplotsinvokeforeach{0.6, 1.5, 2.8}{
+      \addplot[thick, blue!65!black, domain=0.15:3.4, samples=70] {#1/x};
+      \addplot[thick, blue!65!black, domain=-3.4:-0.15, samples=70] {#1/x};
+      \addplot[thick, blue!45!black, domain=0.15:3.4, samples=70] {-#1/x};
+      \addplot[thick, blue!45!black, domain=-3.4:-0.15, samples=70] {-#1/x};
+    }
+    % Exact curved equal-area regions between q*p = 0.6 and q*p = 1.5
+    % Region at t_0: q in [0.6, 1.2], upper 1.5/x, lower 0.6/x
+    \addplot[fill=red!25, draw=red!75!black, thick, domain=0.6:1.2, samples=40]
+      {1.5/x} -- plot[domain=1.2:0.6, samples=40] (\x, {0.6/\x}) -- cycle;
+    % Region at t_1: q in [1.5, 3.0], upper 1.5/x, lower 0.6/x (exact same area = (1.5-0.6)*ln(2))
+    \addplot[fill=red!25, draw=red!75!black, thick, domain=1.5:3.0, samples=40]
+      {1.5/x} -- plot[domain=3.0:1.5, samples=40] (\x, {0.6/\x}) -- cycle;
+    \node[font=\footnotesize, red!75!black, above right] at (axis cs:0.9,1.65) {$t_0$};
+    \node[font=\footnotesize, red!75!black, above right] at (axis cs:2.1,0.75) {$t_1$};
+  \end{axis}
+\end{tikzpicture}

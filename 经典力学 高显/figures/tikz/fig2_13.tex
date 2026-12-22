@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % 3D coordinate axes
+  \draw[->] (0,0) -- (3.5,0);
+  \draw[->] (0,0) -- (0,2.8);
+  \draw[->] (0,0) -- (-1.0,-0.8);
+  % Constraint surface \phi(t,q)=0
+  \draw[thick, fill=black!10, fill opacity=0.75]
+    (0.3,0.5) .. controls (1.2,0.8) and (2.2,0.5) .. (3.0,0.9)
+    -- (3.4,2.1) .. controls (2.5,1.8) and (1.5,2.1) .. (0.6,1.7) -- cycle;
+  \node[below right] at (2.1,0.55) {$\phi(t, \bm{q}) = 0$};
+  % Tangent plane patch
+  \coordinate (P) at (1.85,1.35);
+  \fill[black!22, fill opacity=0.82] (1.15,1.15) -- (2.35,1.02) -- (2.75,1.58) -- (1.55,1.72) -- cycle;
+  \draw[thin] (1.15,1.15) -- (2.35,1.02) -- (2.75,1.58) -- (1.55,1.72) -- cycle;
+  % Position vector q
+  \draw[->] (0,0) -- (P);
+  \fill (P) circle (1.8pt);
+  % Normal vector \nabla \phi
+  \draw[->, thick] (P) -- (1.55,2.55) node[left=2pt] {$\nabla\phi$};
+  % Variation vector \delta q in tangent plane
+  \draw[->, thick] (P) -- (2.52,1.25) node[below=2pt] {$\delta\bm{q}$};
+  % Right-angle mark
+  \draw[thin] ($(P)+(-0.04,0.16)$) -- ($(P)+(0.10,0.14)$) -- ($(P)+(0.14,-0.02)$);
+\end{tikzpicture}

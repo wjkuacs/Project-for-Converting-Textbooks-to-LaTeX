@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (-0.2,0) -- (4.2,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,3.2) node[left] {$y$};
+  % Contour ellipses of F(x,y) centered at A
+  \coordinate (A) at (2.4,1.9);
+  \fill (A) circle (1.8pt) node[above right=1pt] {$A$};
+  \foreach \r in {0.45, 0.85, 1.25} {
+    \draw[thin, rotate around={-25:(A)}] (A) ellipse [x radius=1.2*\r, y radius=0.78*\r];
+  }
+  % Constraint curve \phi(x,y)=0 tangent to middle contour
+  \draw[very thick] (0.5,0.4) .. controls (1.2,1.6) and (2.8,0.8) .. (3.8,2.2);
+  \node[right=2pt] at (3.7,2.15) {$\phi(x,y)=0$};
+  % Tangency point with collinear gradients
+  \coordinate (P) at (1.92,1.18);
+  \fill (P) circle (2pt);
+  \draw[->, thick] (P) -- (2.35,1.82) node[above left=0pt, font=\scriptsize] {$\nabla F$};
+  \draw[->, thick] (P) -- (1.48,0.52) node[below left=0pt, font=\scriptsize] {$\nabla \phi$};
+\end{tikzpicture}

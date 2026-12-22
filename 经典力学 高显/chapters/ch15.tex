@@ -1,0 +1,784 @@
+\chapter{正则变换}
+
+\section{相空间坐标变换}
+
+\subsection{运动方程的考虑}
+
+力学的基本目的是描述系统的时间演化。在运动方程的层次上，即归结为求解系统演化的微分方程。自由度 $s$ 的系统的拉格朗日方程是关于 $s$ 个广义坐标的 2 阶微分方程组。对于一般的二阶微分方程组，并没有通用的求解方法。这是因为拉格朗日量不仅是广义坐标的函数，而且还包括其时间导数（例如广义速度）。虽然在某些情况下，采用新的广义坐标（例如使得新坐标成为循环坐标），问题可能会变得容易求解。但是，新坐标的选择非常依赖于特定的问题以及偶然性。从根本上，在拉格朗日力学框架下，并没有通用的原则指导我们如何寻找更简单的广义坐标。
+
+在哈密顿力学框架下，哈密顿量直接依赖于广义坐标和广义动量，而不包含其任何导数。哈密顿正则方程是关于 $2s$ 个广义坐标和广义动量的 1 阶微分方程组，特别是时间导数都以非常简单的形式出现在方程的一侧。这就使得哈密顿正则方程的求解变得容易很多。在第 13.6 节关于劳斯函数的讨论中已经看到，如果通过变换将某个坐标变为循环坐标，则可以一次性降低一个自由度，从而简化了计算。更一般地，在哈密顿力学框架下，存在通用的选择新的相空间坐标的方法，可以系统求解哈密顿正则方程。
+
+\subsection{几何的考虑}
+
+但是，如果仅仅将哈密顿力学当作求解具体运动方程新的实用工具，则未免有牛刀杀鸡之嫌。哈密顿力学之所以如此重要，在于其为更一般的物理系统（不仅限于力学系统）的演化提供了更高观点的理解，同时其也是量子力学和统计力学的出发点。而这只有站在相空间的角度才能更深入地理解。
+
+哈密顿力学中广义坐标和广义动量被置于平等的地位，并统一作为相空间的坐标 $\{\xi^\alpha\}$。很自然地考虑相空间中的坐标变换：
+\begin{equation}
+  \xi^\alpha \rightarrow \Xi^\alpha(t, \bm{\xi}), \quad \alpha = 1, \dots, 2s. \label{eq:15.1}
+\end{equation}
+相较于对 $s$ 个广义坐标的变换，对 $2s$ 个相空间坐标的变换 \eqref{eq:15.1} 大大扩展了变换的形式。但是，并不是随便一个相空间的坐标变换都有物理上的重要性。在位形空间的广义坐标变换下，拉格朗日方程的形式是不变的（见第 5.3.2 节），相应地，哈密顿正则方程的形式也是不变的。因此，有很大的任意性选择位形空间坐标变换的形式。但是，在任意的相空间坐标变换 \eqref{eq:15.1} 下，哈密顿正则方程的形式是变化的（见习题 15.1）。这就给问题带来了额外的复杂性。但是，存在一类特殊的相空间坐标变换，使得变换下哈密顿正则方程形式不变。从几何的角度，哈密顿正则方程的形式来源于相空间的反对称几何结构——辛矩阵，因此问题归结为寻找保证这种几何结构不变、亦即辛矩阵形式不变的相空间坐标变换。
+
+\subsection{内积与转动}
+
+在具体引入正则变换之前，我们对第十一章讨论过的“转动”做一回顾。把欧氏、闵氏空间的转动研究清楚了，再讨论相空间的正则变换简直势如破竹。特别是，因为这种相似性，我们就理解很多概念——泊松括号、正则变换、刘维尔定理等，不是相空间的特例，因为它们在欧氏、闵氏空间中有着完全类似的对应。
+
+我们在第 14.2 节利用度规定义了所谓“内积括号” \eqref{eq:14.18}。考虑欧氏空间，度规为 $\delta_{ij}$，坐标记为 $\{x^i\}$，两个函数 $f$ 和 $g$ 的内积括号为
+\begin{equation}
+  \langle f, g \rangle_x = \delta^{ij}\frac{\partial f}{\partial x^i}\frac{\partial g}{\partial x^j}. \label{eq:15.2}
+\end{equation}
+这里下标“$x$”是为了强调内积括号是用坐标 $\{x^i\}$ 计算的。考虑坐标变换 $x^i \to X^i = X^i(t, \bm{x})$，则内积括号的变化为
+\begin{equation}
+  \langle f, g \rangle_x = \delta^{kl}\left(\frac{\partial f}{\partial X^i}\frac{\partial X^i}{\partial x^k}\right)\left(\frac{\partial g}{\partial X^j}\frac{\partial X^j}{\partial x^l}\right) = \underbrace{\left(\delta^{kl}\frac{\partial X^i}{\partial x^k}\frac{\partial X^j}{\partial x^l}\right)}_{\neq \delta^{ij}}\frac{\partial f}{\partial X^i}\frac{\partial g}{\partial X^j} \neq \delta^{ij}\frac{\partial f}{\partial X^i}\frac{\partial g}{\partial X^j} \equiv \langle f, g \rangle_X. \label{eq:15.3}
+\end{equation}
+可见，在任意的坐标变换下，因为度规的形式发生了变化 $\delta^{ij} \to \delta^{kl}\frac{\partial X^i}{\partial x^k}\frac{\partial X^j}{\partial x^l} \neq \delta^{ij}$，因此 $\langle f, g \rangle_x \neq \langle f, g \rangle_X$。但是，正如第 11.1 节的讨论，对于欧氏空间，总存在一类特殊的坐标变换即“转动”，使得变换前后欧氏度规的形式不变，满足条件 \eqref{eq:11.4}，即
+\begin{equation}
+  \delta^{kl}\frac{\partial X^i}{\partial x^k}\frac{\partial X^j}{\partial x^l} = \delta^{ij}, \quad \Leftrightarrow \quad \delta^{kl}\frac{\partial x^i}{\partial X^k}\frac{\partial x^j}{\partial X^l} = \delta^{ij}. \label{eq:15.4}
+\end{equation}
+注意 \eqref{eq:15.4} 中等号的左边其实就是我们定义的所谓内积括号，所以转动条件 \eqref{eq:15.4} 可以用内积括号写成简洁的形式：
+\begin{equation}
+  \boxed{\langle X^i, X^j \rangle_x = \delta^{ij}, \quad \Leftrightarrow \quad \langle x^i, x^j \rangle_X = \delta^{ij}.} \label{eq:15.5}
+\end{equation}
+
+将上述讨论完全照搬到闵氏空间中，闵氏空间中的内积括号为
+\begin{equation}
+  \langle f, g \rangle_x = \eta^{\mu\nu}\frac{\partial f}{\partial x^\mu}\frac{\partial g}{\partial x^\nu}, \label{eq:15.6}
+\end{equation}
+在一般的坐标变换 $x^\mu \to X^\mu(x)$ 下，
+\begin{equation}
+  \langle f, g \rangle_x = \eta^{\rho\sigma}\left(\frac{\partial f}{\partial X^\mu}\frac{\partial X^\mu}{\partial x^\rho}\right)\left(\frac{\partial g}{\partial X^\nu}\frac{\partial X^\nu}{\partial x^\sigma}\right) = \underbrace{\left(\eta^{\rho\sigma}\frac{\partial X^\mu}{\partial x^\rho}\frac{\partial X^\nu}{\partial x^\sigma}\right)}_{\neq \eta^{\mu\nu}}\frac{\partial f}{\partial X^\mu}\frac{\partial g}{\partial X^\nu} \neq \eta^{\mu\nu}\frac{\partial f}{\partial X^\mu}\frac{\partial g}{\partial X^\nu} \equiv \langle f, g \rangle_X. \label{eq:15.7}
+\end{equation}
+同样地，度规发生了变化 $\eta^{\mu\nu} \to \eta^{\rho\sigma}\frac{\partial X^\mu}{\partial x^\rho}\frac{\partial X^\nu}{\partial x^\sigma} \neq \eta^{\mu\nu}$，因此 $\langle f, g \rangle_x \neq \langle f, g \rangle_X$。但是闵氏时空存在一类特殊的坐标变换，即洛伦兹变换，使得变换前后闵氏度规形式不变，满足条件 \eqref{eq:11.19}，即
+\begin{equation}
+  \eta^{\rho\sigma}\frac{\partial X^\mu}{\partial x^\rho}\frac{\partial X^\nu}{\partial x^\sigma} = \eta^{\mu\nu}, \quad \text{等价地} \quad \eta^{\rho\sigma}\frac{\partial x^\mu}{\partial X^\rho}\frac{\partial x^\nu}{\partial X^\sigma} = \eta^{\mu\nu}. \label{eq:15.8}
+\end{equation}
+同样可以用内积括号写成简洁的形式
+\begin{equation}
+  \boxed{\langle X^\mu, X^\nu \rangle_x = \eta^{\mu\nu}, \quad \text{等价地} \quad \langle x^\mu, x^\nu \rangle_X = \eta^{\mu\nu}.} \label{eq:15.9}
+\end{equation}
+
+\section{正则变换}
+
+\subsection{正则变换是相空间的流动}
+
+将上面关于转动的讨论移植到相空间中，正则变换的概念就呼之欲出了。和欧氏、闵氏空间的不同在于，相空间中没有度规，只有辛矩阵。相应地，没有用度规定义的内积括号 $\langle f, g \rangle$，而只有用辛矩阵定义的泊松括号 $[f, g]$。
+
+考虑相空间中的任意坐标变换
+\begin{equation}
+  \xi^\alpha \rightarrow \Xi^\alpha = \Xi^\alpha(t, \bm{\xi}), \quad \alpha = 1, \dots, 2s. \label{eq:15.10}
+\end{equation}
+在变换 \eqref{eq:15.10} 下，泊松括号 \eqref{eq:14.21} 变为
+\begin{align}
+  [f, g]_\xi &= \omega^{\rho\sigma}\frac{\partial f}{\partial \xi^\rho}\frac{\partial g}{\partial \xi^\sigma} = \omega^{\rho\sigma}\left(\frac{\partial f}{\partial \Xi^\alpha}\frac{\partial \Xi^\alpha}{\partial \xi^\rho}\right)\left(\frac{\partial g}{\partial \Xi^\beta}\frac{\partial \Xi^\beta}{\partial \xi^\sigma}\right) \nonumber \\
+  &= \underbrace{\left(\omega^{\rho\sigma}\frac{\partial \Xi^\alpha}{\partial \xi^\rho}\frac{\partial \Xi^\beta}{\partial \xi^\sigma}\right)}_{\neq \omega^{\alpha\beta}}\frac{\partial f}{\partial \Xi^\alpha}\frac{\partial g}{\partial \Xi^\beta}. \label{eq:15.11}
+\end{align}
+可见，对于任意的相空间坐标变换，如果要求泊松括号的数值不变，就必须接受辛矩阵的变化：
+\begin{equation}
+  \omega^{\alpha\beta} \rightarrow \omega^{\rho\sigma}\frac{\partial \Xi^\alpha}{\partial \xi^\rho}\frac{\partial \Xi^\beta}{\partial \xi^\sigma} \neq \omega^{\alpha\beta}. \label{eq:15.12}
+\end{equation}
+反之，如果坚持用标准的辛矩阵计算泊松括号，则泊松括号的数值发生改变：
+\begin{equation}
+  [f, g]_\xi \neq [f, g]_\Xi \equiv \omega^{\rho\sigma}\frac{\partial f}{\partial \Xi^\rho}\frac{\partial g}{\partial \Xi^\sigma}. \label{eq:15.13}
+\end{equation}
+这一矛盾与第 11.1 节关于欧氏、闵氏空间一般坐标变换下“距离”与“度规”无法同时保持不变完全类似。
+
+在欧氏、闵氏空间中，矛盾的解决是发现存在一类特殊的坐标变换——转动，使得度规形式不变，从而自动保证了距离也不变。类似地，在相空间中，存在一类特殊的相空间坐标变换，使得变换前后辛矩阵形式不变，从而自动保证了泊松括号也不变。由 \eqref{eq:15.12}，这即要求
+\begin{equation}
+  \boxed{\omega^{\rho\sigma}\frac{\partial \Xi^\alpha}{\partial \xi^\rho}\frac{\partial \Xi^\beta}{\partial \xi^\sigma} = \omega^{\alpha\beta}, \quad \Leftrightarrow \quad \omega^{\rho\sigma}\frac{\partial \xi^\alpha}{\partial \Xi^\rho}\frac{\partial \xi^\beta}{\partial \Xi^\sigma} = \omega^{\alpha\beta}.} \label{eq:15.14}
+\end{equation}
+满足这样条件的相空间坐标变换即被称为正则变换（canonical transformation）。正则变换条件 \eqref{eq:15.14} 可以与转动条件 \eqref{eq:11.4} 比较，可见正则变换是欧氏、闵氏空间“转动”在相空间中的对应。变换下辛矩阵不变也被称作保辛（symplectic preserving）。因此可以说正则变换是“保辛”的相空间坐标变换，正如说转动是“保度规”的（位形空间）坐标变换。由上面的推导过程，\eqref{eq:15.14} 是“保辛”的充分必要条件。
+
+欧氏、闵氏空间中的转动保证了“距离”不变。相空间中的正则变换是否也有直观的几何意义？答案是肯定的。第 14.2 节曾指出，相空间中两矢量辛内积的几何意义是所围成平行四边形的面积（见图~\ref{fig:14.3}），因此正则变换“保辛”即意味着相空间中任意面积在正则变换下不变。如图~\ref{fig:15.1} 所示，在正则变换下相空间可以发生拉伸、扭曲，但是面积不变（例如图中区域面积 $A_1 = A'_1$，$A_2 = A'_2$，$A_3 = A'_3$）。从这个意义上，正则变换可以形象地视为相空间的“流动”。随着后面的学习，我们会不断加深对正则变换“流动”性质的理解。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_1.tex}
+  \caption{正则变换保辛矩阵不变，从而保面积不变。}
+  \label{fig:15.1}
+\end{figure}
+
+仿照 \eqref{eq:11.5}，相空间坐标变换的雅可比矩阵记为
+\begin{equation}
+  \frac{\partial \Xi^\alpha}{\partial \xi^\beta} = M^\alpha_\beta, \quad \Leftrightarrow \quad \frac{\partial \xi^\alpha}{\partial \Xi^\beta} = (\bm{M}^{-1})^\alpha_\beta, \label{eq:15.15}
+\end{equation}
+则正则变换条件 \eqref{eq:15.14} 可以写成（注意 \eqref{eq:15.14} 第二式等价于 $\omega_{\rho\sigma}\frac{\partial \Xi^\rho}{\partial \xi^\alpha}\frac{\partial \Xi^\sigma}{\partial \xi^\beta} = \omega_{\alpha\beta}$，见习题 15.3）
+\begin{equation}
+  \omega^{\rho\sigma}M^\alpha_\rho M^\beta_\sigma = \omega^{\alpha\beta}, \quad \Leftrightarrow \quad \omega_{\rho\sigma}M^\rho_\alpha M^\sigma_\beta = \omega_{\alpha\beta}. \label{eq:15.16}
+\end{equation}
+满足这样条件的矩阵 $\bm{M}$ 一般统称作辛矩阵（symplectic matrix）。\eqref{eq:15.16} 用矩阵形式可以写成（记 $M^\alpha_\beta \to \bm{M}$，$\omega^{\alpha\beta} \to \bm{\omega}^{-1}$，$\omega_{\alpha\beta} \to \bm{\omega}$）
+\begin{equation}
+  \boxed{\bm{M}\bm{\omega}^{-1}\bm{M}^{\mathrm{T}} = \bm{\omega}^{-1}, \quad \Leftrightarrow \quad \bm{M}^{\mathrm{T}}\bm{\omega}\bm{M} = \bm{\omega}.} \label{eq:15.17}
+\end{equation}
+\eqref{eq:15.16} 或 \eqref{eq:15.17} 亦即“正则变换下辛矩阵不变”的具体数学表示。很明显，标准形式的辛矩阵 $\omega_{\alpha\beta}$ 和 $\omega^{\alpha\beta}$ 是一般的辛矩阵的特例，正如欧氏空间的度规（单位矩阵）$\delta_{ab}$ 和 $\delta^{ab}$ 是正交矩阵的特例。
+
+从保证基本的几何结构——度规或辛矩阵——不变的角度，在数学形式上正则变换似乎和欧氏、闵氏空间中的转动没什么不同。但是，正则变换和转动有一个重要区别，欧氏、闵氏空间中的转动是线性变换，但是正则变换一般是非线性变换。换句话说，新坐标 $\Xi^\alpha(t, \bm{\xi})$ 一般是旧坐标 $\xi^\alpha$ 的非线性函数，反之亦然。数学上这是因为相较“对称”的度规，“反对称”的辛矩阵给了正则变换更大的自由。形象地说，这是因为正则变换并不保证“距离”不变（相空间并没有定义距离），而只是保证“面积”不变，因此作为“流动”的正则变换当然就可以是非线性的。
+
+观察 \eqref{eq:15.14} 中等式的左边其实就是泊松括号。因此正则变换条件可以用泊松括号写成简洁的形式
+\begin{equation}
+  \boxed{[\Xi^\alpha, \Xi^\beta]_\xi = \omega^{\alpha\beta}, \quad \Leftrightarrow \quad [\xi^\alpha, \xi^\beta]_\Xi = \omega^{\alpha\beta}.} \label{eq:15.18}
+\end{equation}
+这里下标“$\xi$”或“$\Xi$”是强调泊松括号是用相应的坐标计算的。\eqref{eq:15.18} 和欧氏空间的 \eqref{eq:15.5}、以及闵氏空间的 \eqref{eq:15.9} 有异曲同工之妙。注意到 $[\xi^\alpha, \xi^\beta]$ 和 $[\Xi^\alpha, \Xi^\beta]$ 是相空间坐标的基本泊松括号 \eqref{eq:14.37}，所以正则变换条件等价于要求基本泊松括号不变。又因为任意力学量的泊松括号最终都归结为基本泊松括号，因此任意力学量的泊松括号在正则变换下都是不变的，即有
+\begin{equation}
+  [f, g]_\xi \equiv \omega^{\alpha\beta}\frac{\partial f}{\partial \xi^\alpha}\frac{\partial g}{\partial \xi^\beta} \xlongequal{\text{正则变换}} \omega^{\alpha\beta}\frac{\partial f}{\partial \Xi^\alpha}\frac{\partial g}{\partial \Xi^\beta} \equiv [f, g]_\Xi. \label{eq:15.19}
+\end{equation}
+正则变换下的不变量被称作所谓正则不变量（canonical invariants）。相空间上任意力学量的泊松括号即是正则不变量，是“绝对”的，和具体采用什么相空间坐标计算无关。因此除非为了强调，我们默认略去泊松括号的下标。由第 14.3 节的讨论，哈密顿正则方程是泊松括号的必然结果，因此正则变换下哈密顿正则方程的形式也自然是不变的。
+
+总之，以下三种说法是等价的：
+\[
+  \text{正则变换：} \quad \text{保辛矩阵} = \text{保泊松括号} = \text{保哈密顿正则方程}.
+\]
+它们分别从几何、代数和方程的角度给出正则变换的条件，其中每一个都可以用来作为正则变换的定义。
+
+\begin{example}[正则变换]
+如果已知变换的具体形式，利用正则变换保泊松括号的条件，可以直接验证变换是否是正则变换。考虑变换
+\begin{equation}
+  Q = \ln\left(\frac{\sin p}{q}\right), \quad P = q\cot p, \label{eq:15.20}
+\end{equation}
+首先 $[Q, Q] = [P, P] \equiv 0$，又有
+\begin{align*}
+  [Q, P] &= \left[\ln\left(\frac{\sin p}{q}\right), q\cot p\right] \\
+  &= \frac{\partial}{\partial q}\left(\ln\left(\frac{\sin p}{q}\right)\right)\frac{\partial}{\partial p}(q\cot p) - \frac{\partial}{\partial p}\left(\ln\left(\frac{\sin p}{q}\right)\right)\frac{\partial}{\partial q}(q\cot p) \\
+  &= \csc^2 p - \cot^2 p = 1.
+\end{align*}
+即 $Q$ 和 $P$ 满足基本泊松括号，所以变换 \eqref{eq:15.20} 是正则变换。明确起见，令 $q > 0$ 以及 $0 < p < \pi$。如图~\ref{fig:15.2} 所示，变换 \eqref{eq:15.20} 将 $\{q, p\}$ 平面上的矩形区域（左图）变成 $\{Q, P\}$ 平面上的曲边区域（右图），其中点 $1, 2, 3, 4$ 变换至点 $1', 2', 3', 4'$。因为正则变换是非线性变换，因此相空间会发生拉伸和扭曲，但是每个小方块在变换后的面积都相等。这也是将正则变换形象地称为“流动”的直观体现。
+
+\begin{center}
+  \input{figures/tikz/fig15_2.tex}
+  \captionof{figure}{\eqref{eq:15.20} 的正则变换，其中实线为等 $q$ 线，虚线为等 $p$ 线。}
+  \label{fig:15.2}
+\end{center}
+\end{example}
+
+\begin{example}[正则变换]
+考虑变换
+\begin{equation}
+  Q = \frac{1}{2}(q^2 + p^2), \quad P = -\arctan\frac{q}{p}, \label{eq:15.21}
+\end{equation}
+首先 $[Q, Q] = [P, P] = 0$，又有
+\begin{align*}
+  [Q, P] &= \left[\frac{1}{2}(q^2 + p^2), -\arctan\frac{q}{p}\right] \\
+  &= \frac{\partial}{\partial q}\left(\frac{1}{2}(q^2 + p^2)\right)\frac{\partial}{\partial p}\left(-\arctan\frac{q}{p}\right) - \frac{\partial}{\partial p}\left(\frac{1}{2}(q^2 + p^2)\right)\frac{\partial}{\partial q}\left(-\arctan\frac{q}{p}\right) \\
+  &= \frac{q^2}{q^2 + p^2} - \left(-\frac{p^2}{q^2 + p^2}\right) = 1,
+\end{align*}
+即 $Q$ 和 $P$ 满足基本泊松括号，所以变换 \eqref{eq:15.21} 是正则变换。如图~\ref{fig:15.3} 所示，在 $\{q, p\}$ 平面上的小方块变换到 $\{Q, P\}$ 平面后面积相等。
+
+\begin{center}
+  \input{figures/tikz/fig15_3.tex}
+  \captionof{figure}{\eqref{eq:15.21} 的正则变换，其中实线为等 $q$ 线，虚线为等 $p$ 线。}
+  \label{fig:15.3}
+\end{center}
+\end{example}
+
+\begin{example}[正则变换求解一维谐振子]
+一维谐振子的哈密顿量为 $H = \frac{p^2}{2m} + \frac{m}{2}\omega^2 q^2$。哈密顿量的函数形式启发我们，如果作如下的变换
+\begin{equation}
+  q = f(P)\sin Q, \quad p = m\omega f(P)\cos Q, \label{eq:15.22}
+\end{equation}
+则哈密顿量变为
+\begin{equation}
+  H = \frac{m^2\omega^2 f^2(P)\cos^2 Q}{2m} + \frac{m}{2}\omega^2 f^2(P)\sin^2 Q = \frac{m}{2}\omega^2 f^2(P). \label{eq:15.23}
+\end{equation}
+于是 $Q$ 变成了循环坐标。现在的问题是，如何确定 $f(P)$ 的形式，使得变换 \eqref{eq:15.22} 是正则变换？由 \eqref{eq:15.18}，最简单的做法是验证 $[q, p]_{\{Q,P\}} = 1$：
+\begin{align*}
+  [q, p]_{\{Q,P\}} &= \frac{\partial(f(P)\sin Q)}{\partial Q}\frac{\partial(m\omega f(P)\cos Q)}{\partial P} - \frac{\partial(f(P)\sin Q)}{\partial P}\frac{\partial(m\omega f(P)\cos Q)}{\partial Q} \\
+  &= m\omega f(P)f'(P)\cos^2 Q + m\omega f(P)f'(P)\sin^2 Q = m\omega f(P)f'(P).
+\end{align*}
+于是 $[q, p]_{\{Q,P\}} = 1$ 即要求
+\begin{equation}
+  f(P)f'(P) = \frac{1}{m\omega}. \label{eq:15.24}
+\end{equation}
+\eqref{eq:15.24} 是关于 $f(P)$ 的一阶微分方程，解出
+\begin{equation}
+  f(P) = \pm\sqrt{\frac{2}{m\omega}}\sqrt{P + cm\omega}, \label{eq:15.25}
+\end{equation}
+这里 $c$ 是积分常数。简单起见不妨取正号并令 $c = 0$。于是 \eqref{eq:15.22} 形式的正则变换即为
+\begin{equation}
+  q = \sqrt{\frac{2P}{m\omega}}\sin Q, \quad p = \sqrt{2m\omega P}\cos Q. \label{eq:15.26}
+\end{equation}
+变换后的哈密顿量 \eqref{eq:15.23} 则是
+\begin{equation}
+  H = \frac{m}{2}\omega^2 f^2(P) = \omega P \equiv K(P), \label{eq:15.27}
+\end{equation}
+这里为了强调函数关系，记变换后的哈密顿量为 $K = K(Q, P)$。可见，经过正则变换，哈密顿量可以写成如此简单的形式。在新的 $\{Q, P\}$ 坐标下，变换后的哈密顿量 $K$ 与 $Q$ 无关，即 $Q$ 成了循环坐标，于是动量 $P$ 为运动常数。哈密顿量不含时间，也是运动常数 $H = E$，这里 $E$ 是体系的总能量。于是 \eqref{eq:15.27} 意味着
+\begin{equation}
+  P = \frac{E}{\omega}. \label{eq:15.28}
+\end{equation}
+$Q$ 的运动方程 $\dot{Q} = \frac{\partial K}{\partial P} = \omega$ 可以直接积出：
+\begin{equation}
+  Q = \omega t + \varphi, \label{eq:15.29}
+\end{equation}
+这里 $\varphi$ 是积分常数。于是在 $\{Q, P\}$ 坐标下，一维谐振子问题被完全解出。现在只需要再换回到 $\{q, p\}$ 坐标，将 \eqref{eq:15.29} 和 \eqref{eq:15.28} 代入 \eqref{eq:15.26}，得到
+\begin{equation}
+  q = \sqrt{\frac{2E}{m\omega^2}}\sin(\omega t + \varphi), \quad p = \sqrt{2mE}\cos(\omega t + \varphi). \label{eq:15.30}
+\end{equation}
+这正是熟悉的 $\{q, p\}$ 坐标下一维谐振子的解，常数 $E, \varphi$ 由初始条件确定。
+\end{example}
+
+\subsection{点变换是正则变换}
+
+此前我们熟悉的是位形空间的广义坐标变换
+\begin{equation}
+  q^a \rightarrow Q^a = Q^a(t, \bm{q}), \quad a = 1, \dots, s, \label{eq:15.31}
+\end{equation}
+也被称作点变换。一个问题是，正则变换与点变换有什么关系？这里的关键在于，广义坐标的点变换必然诱导出广义动量的变换。首先，变换 \eqref{eq:15.31} 可逆，即存在 $q^a = q^a(t, \bm{Q})$，对时间求导得到
+\begin{equation}
+  \dot{q}^a = \frac{\partial q^a}{\partial t} + \frac{\partial q^a}{\partial Q^b}\dot{Q}^b. \label{eq:15.32}
+\end{equation}
+由上式得到新、旧广义速度之间的偏导数关系（即 \eqref{eq:2.13}）
+\begin{equation}
+  \boxed{\frac{\partial \dot{q}^a}{\partial \dot{Q}^b} = \frac{\partial q^a}{\partial Q^b}.} \label{eq:15.33}
+\end{equation}
+由第 5.3.2 节的讨论，拉格朗日量在点变换下是不变的，即 $L(t, \bm{q}, \dot{\bm{q}}) \equiv \tilde{L}(t, \bm{Q}, \dot{\bm{Q}})$，因此新坐标 $Q^a$ 的共轭动量为
+\begin{equation}
+  P_a \equiv \frac{\partial \tilde{L}}{\partial \dot{Q}^a} = \frac{\partial L}{\partial \dot{Q}^a} = \frac{\partial L}{\partial q^b}\underbrace{\frac{\partial q^b}{\partial \dot{Q}^a}}_{=0} + \frac{\partial L}{\partial \dot{q}^b}\underbrace{\frac{\partial \dot{q}^b}{\partial \dot{Q}^a}}_{=\frac{\partial q^b}{\partial Q^a}} = p_b\frac{\partial q^b}{\partial Q^a}. \label{eq:15.34}
+\end{equation}
+因此，点变换 \eqref{eq:15.31} 诱导出的相空间坐标变换为
+\begin{equation}
+  \boxed{\{q^a, p_b\} \rightarrow \{Q^a, P_b\} = \left\{Q^a(t, \bm{q}),\; \frac{\partial q^a}{\partial Q^b}p_a\right\}.} \label{eq:15.35}
+\end{equation}
+为了验证变换 \eqref{eq:15.35} 是否是正则变换，只需要验证新的相空间坐标 $\{Q^a, P_b\}$ 是否满足基本泊松括号。因为点变换 \eqref{eq:15.31} 及 $\frac{\partial q^a}{\partial Q^b}$ 只涉及新旧坐标，因此 $[Q^a, Q^b] \equiv 0$，利用泊松括号的性质，
+\begin{align*}
+  [P_a, P_b] &= \left[\frac{\partial q^{a'}}{\partial Q^a}p_{a'},\; \frac{\partial q^{b'}}{\partial Q^b}p_{b'}\right] = p_{a'}\frac{\partial q^{b'}}{\partial Q^b}\left[\frac{\partial q^{a'}}{\partial Q^a}, p_{b'}\right] + p_{b'}\frac{\partial q^{a'}}{\partial Q^a}\left[p_{a'}, \frac{\partial q^{b'}}{\partial Q^b}\right] \\
+  &= p_{a'}\underbrace{\frac{\partial q^{b'}}{\partial Q^b}\frac{\partial}{\partial q^{b'}}}_{=\frac{\partial}{\partial Q^b}}\left(\frac{\partial q^{a'}}{\partial Q^a}\right) - \underbrace{\frac{\partial q^{a'}}{\partial Q^a}\frac{\partial}{\partial q^{a'}}}_{=\frac{\partial}{\partial Q^a}}\left(\frac{\partial q^{b'}}{\partial Q^b}\right)p_{b'} \\
+  &= \frac{\partial^2 q^{a'}}{\partial Q^a \partial Q^b}p_{a'} - \frac{\partial^2 q^{b'}}{\partial Q^a \partial Q^b}p_{b'} = 0,
+\end{align*}
+以及
+\[
+  [Q^a, P_b] = \left[Q^a, \frac{\partial q^c}{\partial Q^b}p_c\right] = [Q^a, p_c]\frac{\partial q^c}{\partial Q^b} = \frac{\partial Q^a}{\partial q^c}\frac{\partial q^c}{\partial Q^b} \equiv \delta^a_b.
+\]
+可见新的相空间坐标 $\{Q^a, P_b\}$ 确实满足基本泊松括号，因此点变换（所诱导的相空间坐标变换）都是正则变换。换句话说，位形空间中的点变换是相空间中正则变换的特例。反过来，因为正则变换的存在，大大拓展了在相空间中做“变换”的方式，得以从更多角度分析系统的演化。
+
+\section{生成函数}
+
+\subsection{生成函数}
+
+如果已知变换的具体形式，可以利用保泊松括号的性质验证其是否是正则变换。问题是，如何得到一个具体正则变换？为此，我们利用正则变换保哈密顿正则方程不变的性质。在相空间坐标 $\{\bm{q}, \bm{p}\}$ 下，系统的哈密顿量为 $H = H(t, \bm{q}, \bm{p})$，哈密顿正则方程为
+\begin{equation}
+  \dot{q}^a = \frac{\partial H}{\partial p_a}, \quad \dot{p}_a = -\frac{\partial H}{\partial q^a}, \quad a = 1, \dots, s. \label{eq:15.36}
+\end{equation}
+经过正则变换，新的相空间坐标为 $\{\bm{Q}, \bm{P}\}$，满足同样形式的哈密顿正则方程
+\begin{equation}
+  \dot{Q}^a = \frac{\partial K}{\partial P_a}, \quad \dot{P}_a = -\frac{\partial K}{\partial Q^a}, \quad a = 1, \dots, s, \label{eq:15.37}
+\end{equation}
+这里 $K = K(t, \bm{Q}, \bm{P})$ 是变换后的哈密顿量。一般来说，变换后的哈密顿量 $K(t, \bm{Q}, \bm{P})$ 无论数值还是函数形式都和变换前的哈密顿量 $H(t, \bm{q}, \bm{p})$ 不同。新旧坐标满足同样形式的哈密顿正则方程 \eqref{eq:15.36} 和 \eqref{eq:15.37}，两者必须同时成立。这意味着什么？回顾哈密顿正则方程可以从相空间的变分原理导出，即 \eqref{eq:15.36} 对应
+\begin{equation}
+  \delta S[\bm{q}, \bm{p}] = \int \mathrm{d}t\,\delta\left[p_a\dot{q}^a - H(t, \bm{q}, \bm{p})\right] = 0, \label{eq:15.38}
+\end{equation}
+而 \eqref{eq:15.37} 对应
+\begin{equation}
+  \delta \tilde{S}[\bm{Q}, \bm{P}] = \int \mathrm{d}t\,\delta\left[P_a\dot{Q}^a - K(t, \bm{Q}, \bm{P})\right] = 0. \label{eq:15.39}
+\end{equation}
+于是 \eqref{eq:15.36} 和 \eqref{eq:15.37} 同时成立，意味着作用量 $S$ 取极值，则作用量 $\tilde{S}$ 也取极值，反之亦然。这只能有一种情况，新旧作用量相等 $S = \tilde{S}$。在第 13.4 节中提到，对于相空间的变分原理，因为坐标和动量的端点都被固定，因此被积函数、即拉格朗日量也有相差时间全导数的任意性（见 \eqref{eq:13.37}）。对于我们的讨论，这意味着
+\begin{equation}
+  p_a\dot{q}^a - H(t, \bm{q}, \bm{p}) = P_a\dot{Q}^a - K(t, \bm{Q}, \bm{P}) + \frac{\mathrm{d}F}{\mathrm{d}t}. \label{eq:15.40}
+\end{equation}
+因此，如果新、旧坐标 $\{\bm{q}, \bm{p}\}$ 和 $\{\bm{Q}, \bm{P}\}$ 是正则变换关系，则满足 \eqref{eq:15.40}，其中包含一个函数 $F$，其函数形式取决于具体的正则变换关系。
+
+现在的问题是，$F$ 是谁的函数？为此，将 \eqref{eq:15.40} 改写成微分式，
+\begin{equation}
+  \boxed{\mathrm{d}F = p_a\mathrm{d}q^a - P_a\mathrm{d}Q^a + \left[K(t, \bm{Q}, \bm{P}) - H(t, \bm{q}, \bm{p})\right]\mathrm{d}t.} \label{eq:15.41}
+\end{equation}
+\eqref{eq:15.41} 的意义可以从两个方面理解。首先，其表明如果变换是正则变换，等式右边的微分组合必须是个“全微分”。特别是，对于固定时间 $t$，有
+\begin{equation}
+  p_a\delta q^a - P_a\delta Q^a = \delta F. \label{eq:15.42}
+\end{equation}
+这实际上也给出了判断正则变换的另一种方法。其次，$F$ 的函数关系由 \eqref{eq:15.41} 也一目了然。如果 $2s$ 个新、旧广义坐标 $\{\bm{q}, \bm{Q}\}$ 是独立的，则 \eqref{eq:15.41} 意味着 $F$ 是新、旧广义坐标 $\{\bm{q}, \bm{Q}\}$ 以及时间 $t$ 的函数，即有
+\begin{equation}
+  F = F(t, \bm{q}, \bm{Q}), \label{eq:15.43}
+\end{equation}
+且偏导数关系可以直接读出：
+\begin{align}
+  \frac{\partial F(t, \bm{q}, \bm{Q})}{\partial q^a} &= p_a, \quad \frac{\partial F(t, \bm{q}, \bm{Q})}{\partial Q^a} = -P_a, \quad a = 1, \dots, s, \label{eq:15.44} \\
+  \frac{\partial F(t, \bm{q}, \bm{Q})}{\partial t} &= K(t, \bm{Q}, \bm{P}) - H(t, \bm{q}, \bm{p}). \label{eq:15.45}
+\end{align}
+首先，\eqref{eq:15.44} 给出了新、旧相空间坐标 $\{\bm{q}, \bm{p}\}$ 和 $\{\bm{Q}, \bm{P}\}$ 之间的 $2s$ 个方程。由隐函数定理，当且仅当 $\det\left(\frac{\partial^2 F}{\partial q^a \partial Q^b}\right) \neq 0$，可以从 \eqref{eq:15.44} 的第一个方程中解出 $s$ 个 $Q^a = Q^a(t, \bm{q}, \bm{p})$；再代入第二个方程，则给出 $s$ 个新广义动量 $P_a = P_a(t, \bm{q}, \bm{p})$。因此 \eqref{eq:15.44} 即给出全部 $2s$ 个新相空间坐标作为旧相空间坐标的函数，
+\begin{equation}
+  Q^a = Q^a(t, \bm{q}, \bm{p}), \quad P_a = P_a(t, \bm{q}, \bm{p}), \quad a = 1, \dots, s, \label{eq:15.46}
+\end{equation}
+即给出了完整的正则变换。其次，\eqref{eq:15.45} 则给出了新、旧哈密顿量之间的关系
+\begin{equation}
+  K(t, \bm{Q}, \bm{P}) = H(t, \bm{q}, \bm{p}) + \frac{\partial F(t, \bm{q}, \bm{Q})}{\partial t}. \label{eq:15.47}
+\end{equation}
+从量纲的角度，因为拉格朗日量和哈密顿量具有能量量纲，因此 \eqref{eq:15.41} 表明生成函数 $F$ 也有固定的量纲，且就是作用量的量纲。同时，\eqref{eq:15.41} 也意味着，在正则变换下，广义坐标及其共轭动量本身未必具有“长度”和“动量”的量纲，但是作为共轭变量对，其量纲的乘积一定是作用量的量纲。总之，
+\[
+  [\text{正则坐标}]\cdot[\text{正则动量}] = [\text{生成函数}] = [\text{作用量}].
+\]
+
+\subsection{生成函数的 4 种基本类型}
+
+我们将由 \eqref{eq:15.41} 出发确定的生成函数 $F(t, \bm{q}, \bm{Q})$ 称作第 1 型生成函数：
+\begin{equation}
+  \boxed{F(t, \bm{q}, \bm{Q}) \equiv F_1(t, \bm{q}, \bm{Q}),} \label{eq:15.48}
+\end{equation}
+其是 $2s$ 个新、旧广义坐标 $\{\bm{q}, \bm{Q}\}$ 以及时间 $t$ 的函数。正则变换关系为
+\begin{equation}
+  \boxed{p_a = \frac{\partial F_1(t, \bm{q}, \bm{Q})}{\partial q^a}, \quad P_a = -\frac{\partial F_1(t, \bm{q}, \bm{Q})}{\partial Q^a}, \quad a = 1, \dots, s,} \label{eq:15.49}
+\end{equation}
+新、旧哈密顿量之间的关系为
+\begin{equation}
+  K(t, \bm{Q}, \bm{P}) = H(t, \bm{q}, \bm{p}) + \frac{\partial F_1(t, \bm{q}, \bm{Q})}{\partial t}. \label{eq:15.50}
+\end{equation}
+需要强调的是，正则变换 \eqref{eq:15.49} 可逆，要求生成函数的黑塞矩阵非退化，即 $\det\left(\frac{\partial^2 F_1}{\partial q^a \partial Q^b}\right) \neq 0$。
+
+由勒让德变换，可以得到其他类型的生成函数。将 \eqref{eq:15.41} 改写为
+\[
+  \mathrm{d}F_1 = p_a\mathrm{d}q^a - \underbrace{P_a\mathrm{d}Q^a}_{=\mathrm{d}(P_a Q^a) - Q^a\mathrm{d}P_a} + (K - H)\mathrm{d}t = p_a\mathrm{d}q^a - \mathrm{d}(P_a Q^a) + Q^a\mathrm{d}P_a + (K - H)\mathrm{d}t.
+\]
+将全微分 $\mathrm{d}(P_a Q^a)$ 移到左边，得到
+\begin{equation}
+  \mathrm{d}(F_1 + Q^a P_a) = p_a\mathrm{d}q^a + Q^a\mathrm{d}P_a + (K - H)\mathrm{d}t. \label{eq:15.51}
+\end{equation}
+因此，若以 $\{\bm{q}, \bm{P}\}$ 为 $2s$ 个独立变量，由 \eqref{eq:15.51} 定义第 2 型生成函数
+\begin{equation}
+  \boxed{F_2(t, \bm{q}, \bm{P}) = F_1(t, \bm{q}, \bm{Q}) + Q^a P_a,} \label{eq:15.52}
+\end{equation}
+正则变换关系为
+\begin{equation}
+  \boxed{p_a = \frac{\partial F_2(t, \bm{q}, \bm{P})}{\partial q^a}, \quad Q^a = \frac{\partial F_2(t, \bm{q}, \bm{P})}{\partial P_a}, \quad a = 1, \dots, s,} \label{eq:15.53}
+\end{equation}
+以及新、旧哈密顿量之间的关系
+\begin{equation}
+  K(t, \bm{Q}, \bm{P}) = H(t, \bm{q}, \bm{p}) + \frac{\partial F_2(t, \bm{q}, \bm{P})}{\partial t}. \label{eq:15.54}
+\end{equation}
+同样，正则变换 \eqref{eq:15.53} 可逆要求 $\det\left(\frac{\partial^2 F_2}{\partial q^a \partial P_b}\right) \neq 0$。
+
+类似地，将 \eqref{eq:15.41} 改写为
+\begin{equation}
+  \mathrm{d}(F_1 - p_a q^a) = -q^a\mathrm{d}p_a - P_a\mathrm{d}Q^a + (K - H)\mathrm{d}t. \label{eq:15.55}
+\end{equation}
+定义第 3 型生成函数
+\begin{equation}
+  \boxed{F_3(t, \bm{p}, \bm{Q}) = F_1(t, \bm{q}, \bm{Q}) - p_a q^a,} \label{eq:15.56}
+\end{equation}
+正则变换关系为
+\begin{equation}
+  \boxed{q^a = -\frac{\partial F_3(t, \bm{p}, \bm{Q})}{\partial p_a}, \quad P_a = -\frac{\partial F_3(t, \bm{p}, \bm{Q})}{\partial Q^a}, \quad a = 1, \dots, s,} \label{eq:15.57}
+\end{equation}
+以及
+\begin{equation}
+  K(t, \bm{Q}, \bm{P}) = H(t, \bm{q}, \bm{p}) + \frac{\partial F_3(t, \bm{p}, \bm{Q})}{\partial t}. \label{eq:15.58}
+\end{equation}
+同样，正则变换 \eqref{eq:15.57} 可逆要求 $\det\left(\frac{\partial^2 F_3}{\partial p_a \partial Q^b}\right) \neq 0$。
+
+再将 \eqref{eq:15.41} 改写为
+\begin{equation}
+  \mathrm{d}(F_1 - p_a q^a + P_a Q^a) = -q^a\mathrm{d}p_a + Q^a\mathrm{d}P_a + (K - H)\mathrm{d}t. \label{eq:15.59}
+\end{equation}
+定义第 4 型生成函数
+\begin{equation}
+  \boxed{F_4(t, \bm{p}, \bm{P}) = F_1(t, \bm{q}, \bm{Q}) - q^a p_a + Q^a P_a,} \label{eq:15.60}
+\end{equation}
+正则变换关系为
+\begin{equation}
+  \boxed{q^a = -\frac{\partial F_4(t, \bm{p}, \bm{P})}{\partial p_a}, \quad Q^a = \frac{\partial F_4(t, \bm{p}, \bm{P})}{\partial P_a}, \quad a = 1, \dots, s,} \label{eq:15.61}
+\end{equation}
+以及
+\begin{equation}
+  K(t, \bm{Q}, \bm{P}) = H(t, \bm{q}, \bm{p}) + \frac{\partial F_4(t, \bm{p}, \bm{P})}{\partial t}. \label{eq:15.62}
+\end{equation}
+正则变换 \eqref{eq:15.61} 可逆要求 $\det\left(\frac{\partial^2 F_4}{\partial p_a \partial P_b}\right) \neq 0$。
+
+特别需要强调的是，以上只是生成函数的 4 种基本类型，实际中当然可以有“混合”类型，即 $s$ 个旧或新变量中同时存在广义坐标和广义动量。例如，对于 2 自由度系统，$F = F(t, q^1, p_2, P_1, Q^2)$ 也是可行的生成函数：
+\[
+  \underbrace{p_1 = \frac{\partial F}{\partial q^1}, \quad Q^1 = \frac{\partial F}{\partial P_1}}_{\text{第 2 型}}, \quad \underbrace{q^2 = -\frac{\partial F}{\partial p_2}, \quad P_2 = -\frac{\partial F}{\partial Q^2}}_{\text{第 3 型}}.
+\]
+
+\begin{example}[恒等变换]
+考虑第 2 型生成函数
+\begin{equation}
+  F_2 = q^a P_a, \label{eq:15.63}
+\end{equation}
+由 \eqref{eq:15.53}，$p_a = \frac{\partial F_2}{\partial q^a} = P_a$，$Q^a = \frac{\partial F_2}{\partial P_a} = q^a$，$a = 1, \dots, s$，即生成“恒等变换”（identity transformation）。还可以考虑第 3 型生成函数
+\begin{equation}
+  F_3 = p_a Q^a, \label{eq:15.64}
+\end{equation}
+由 \eqref{eq:15.57}，$q^a = -Q^a$，$P_a = -p_a$，对应反演变换。
+\end{example}
+
+\begin{example}[平移变换]
+在 \eqref{eq:15.63} 的基础上，考虑第 2 型生成函数 $F_2 = q^a P_a + \lambda^a P_a + \mu_a q^a$，其中 $\lambda^a$ 和 $\mu_a$ 是 $2s$ 个常数。由 \eqref{eq:15.53}，$p_a = P_a + \mu_a$，$Q^a = q^a + \lambda^a$，对应坐标和动量的整体平移。
+\end{example}
+
+\begin{example}[点变换]
+考虑第 2 型生成函数
+\begin{equation}
+  F_2 = f^a(t, \bm{q})P_a, \label{eq:15.65}
+\end{equation}
+这里 $f^a(t, \bm{q})$ 是 $\{\bm{q}\}$ 的任意 $s$ 个独立且可逆函数。由 \eqref{eq:15.53}，
+\begin{equation}
+  p_a = \frac{\partial F_2}{\partial q^a} = \frac{\partial f^b(t, \bm{q})}{\partial q^a}P_b, \quad Q^a = \frac{\partial F_2}{\partial P_a} = f^a(t, \bm{q}), \quad a = 1, \dots, s, \label{eq:15.66}
+\end{equation}
+以及 $K(t, \bm{Q}, \bm{P}) = H(t, \bm{q}, \bm{p}) + \frac{\partial f^a(t, \bm{q})}{\partial t}P_a$。对比 \eqref{eq:15.35}，\eqref{eq:15.66} 正是位形空间中的点变换所诱导的正则变换。
+\end{example}
+
+\begin{example}[坐标-动量的互换]
+考虑第 1 型生成函数
+\begin{equation}
+  F_1 = q^a Q_a, \label{eq:15.67}
+\end{equation}
+由 \eqref{eq:15.49}，$p_a = Q_a$，$P_a = -q^a$，$a = 1, \dots, s$，其作用是将广义坐标和广义动量的角色互换。
+\end{example}
+
+\begin{example}[一维谐振子正则变换的生成函数]
+在例 15.3 中，由 \eqref{eq:15.22} 有
+\begin{equation}
+  p = m\omega q\cot Q, \label{eq:15.68}
+\end{equation}
+对比 \eqref{eq:15.49} 的第 1 式，对 $q$ 积分即可定出生成函数的形式
+\begin{equation}
+  F_1(q, Q) = \int \mathrm{d}q\,m\omega q\cot Q = \frac{m\omega}{2}q^2\cot Q. \label{eq:15.69}
+\end{equation}
+代入 \eqref{eq:15.49} 得到 $p = m\omega q\cot Q$，$P = \frac{m\omega}{2}\frac{q^2}{\sin^2 Q}$，反解即得 \eqref{eq:15.26}。
+\end{example}
+
+\section{单参数正则变换}
+
+类似第 2.2.1 节和第 11.1.3 节讨论过的坐标变换的主动与被动观点，正则变换也有这两种等价的观点，如图~\ref{fig:15.4} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_4.tex}
+  \caption{正则变换两种等价观点：(a) 被动观点，(b) 主动观点。}
+  \label{fig:15.4}
+\end{figure}
+
+\subsection{无穷小正则变换}
+
+正如连续转动两次还是一个转动，连续做两次正则变换的效果还是一个正则变换（见习题 15.5）。按照主动观点，连续不断地做无穷小正则变换，结果是在相空间中划出一条条连续的曲线——相空间的“流线”，由连续单调变化的参数 $\lambda$ 描述，如图~\ref{fig:15.5} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_5.tex}
+  \caption{单参数正则变换与“流线”。}
+  \label{fig:15.5}
+\end{figure}
+
+考虑相空间坐标的无穷小变换
+\begin{equation}
+  \xi^\alpha \rightarrow \xi^\alpha + \epsilon X^\alpha(\bm{\xi}), \quad \alpha = 1, \dots, 2s, \label{eq:15.70}
+\end{equation}
+这里 $\epsilon$ 为无穷小参数，$X^\alpha(\bm{\xi})$ 为相空间中的矢量场，如图~\ref{fig:15.6} 所示。要求变换前后的相空间坐标都满足基本泊松括号，保留到 $\epsilon$ 的线性阶，
+\begin{equation}
+  [\xi^\alpha + \epsilon X^\alpha, \xi^\beta + \epsilon X^\beta] = [\xi^\alpha, \xi^\beta] + \epsilon[\xi^\alpha, X^\beta] + \epsilon[X^\alpha, \xi^\beta] = \omega^{\alpha\beta} + \epsilon\left(\omega^{\alpha\rho}\frac{\partial X^\beta}{\partial \xi^\rho} - \omega^{\beta\rho}\frac{\partial X^\alpha}{\partial \xi^\rho}\right). \label{eq:15.71}
+\end{equation}
+因此，变换 \eqref{eq:15.70} 是正则变换当且仅当 $X^\alpha(\bm{\xi})$ 满足
+\begin{equation}
+  \boxed{\omega^{\alpha\rho}\frac{\partial X^\beta}{\partial \xi^\rho} = \omega^{\beta\rho}\frac{\partial X^\alpha}{\partial \xi^\rho}, \quad \alpha, \beta = 1, \dots, 2s.} \label{eq:15.72}
+\end{equation}
+若将广义坐标和广义动量分别写出，记 $q^a \to q^a + \epsilon u^a$ 和 $p_a \to p_a + \epsilon v_a$，则 \eqref{eq:15.72} 即为（见习题 15.15）
+\begin{equation}
+  \frac{\partial u^b}{\partial p_a} = \frac{\partial u^a}{\partial p_b}, \quad \frac{\partial v_b}{\partial q^a} = \frac{\partial v_a}{\partial q^b}, \quad \frac{\partial u^a}{\partial q^b} = -\frac{\partial v_b}{\partial p_a}, \quad a, b = 1, \dots, s, \label{eq:15.73}
+\end{equation}
+其与判断方程为哈密顿正则方程的条件 \eqref{eq:13.29} 形式完全一致。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_6.tex}
+  \caption{相空间的无穷小坐标变换。}
+  \label{fig:15.6}
+\end{figure}
+
+当 $X^\alpha$ 由相空间上函数 $G(t, \bm{\xi})$ 的梯度给出，
+\begin{equation}
+  X^\alpha \equiv \omega^{\alpha\beta}\frac{\partial G}{\partial \xi^\beta}, \label{eq:15.74}
+\end{equation}
+自动满足 \eqref{eq:15.72}。由 \eqref{eq:14.34}，\eqref{eq:15.74} 可以用泊松括号写成
+\begin{equation}
+  \boxed{X_G^\alpha := \omega^{\alpha\beta}\frac{\partial G}{\partial \xi^\beta} = [\xi^\alpha, G], \quad \alpha = 1, \dots, 2s,} \label{eq:15.75}
+\end{equation}
+被称作 $G$ 的哈密顿矢量场（Hamiltonian vector field）。总之，给定相空间上函数 $G(t, \bm{\xi})$，便得到一个无穷小正则变换（infinitesimal canonical transformation）：
+\begin{equation}
+  \boxed{\xi^\alpha \rightarrow \xi^\alpha + \delta\xi^\alpha, \quad \delta\xi^\alpha = \epsilon[\xi^\alpha, G] \equiv \epsilon X_G^\alpha, \quad \alpha = 1, \dots, 2s.} \label{eq:15.76}
+\end{equation}
+分开写成广义坐标和广义动量的形式即（见习题 15.16）
+\begin{equation}
+  \boxed{\delta q^a = \epsilon[q^a, G] = \epsilon\frac{\partial G}{\partial p_a}, \quad \delta p_a = \epsilon[p_a, G] = -\epsilon\frac{\partial G}{\partial q^a}, \quad a = 1, \dots, s.} \label{eq:15.77}
+\end{equation}
+$G$ 被称作无穷小正则变换的生成元（generator）。
+
+取变换的连续参数为 $\lambda$，无穷小参数即 $\mathrm{d}\lambda$，则
+\begin{equation}
+  \xi^\alpha(\lambda) \rightarrow \xi^\alpha(\lambda) + \mathrm{d}\lambda[\xi^\alpha, G] \equiv \xi^\alpha(\lambda + \mathrm{d}\lambda), \label{eq:15.78}
+\end{equation}
+即有
+\begin{equation}
+  \boxed{\frac{\mathrm{d}\xi^\alpha(\lambda)}{\mathrm{d}\lambda} = [\xi^\alpha, G] \equiv X_G^\alpha, \quad \alpha = 1, \dots, 2s.} \label{eq:15.79}
+\end{equation}
+其几何意义如图~\ref{fig:15.7} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_7.tex}
+  \caption{相流与哈密顿矢量场。}
+  \label{fig:15.7}
+\end{figure}
+
+无穷小正则变换对应的第 2 型生成函数具有形式
+\begin{equation}
+  F_2 = q^a P_a + \epsilon W(t, \bm{q}, \bm{P}), \label{eq:15.80}
+\end{equation}
+由 \eqref{eq:15.53}，保留到 $\epsilon$ 的线性阶即得到
+\begin{equation}
+  \delta q^a \equiv Q^a - q^a = \epsilon\frac{\partial G(t, \bm{q}, \bm{p})}{\partial p_a}, \quad \delta p_a \equiv P_a - p_a = -\epsilon\frac{\partial G(t, \bm{q}, \bm{p})}{\partial q^a}, \label{eq:15.81}
+\end{equation}
+其中 $G(t, \bm{q}, \bm{p}) = \lim_{\epsilon\to 0} W(t, \bm{q}, \bm{P})$ 正是无穷小正则变换的生成元。
+
+\subsection{演化即是正则变换}
+
+对比 \eqref{eq:15.79} 和哈密顿正则方程 \eqref{eq:14.8}（或者泊松括号表示的 \eqref{eq:14.41}），
+\begin{equation}
+  \frac{\mathrm{d}\xi^\alpha(t)}{\mathrm{d}t} = \omega^{\alpha\beta}\frac{\partial H}{\partial \xi^\beta} = [\xi^\alpha, H] \equiv X_H^\alpha, \label{eq:15.82}
+\end{equation}
+两者的形式全同，只是其中正则变换的生成元为 $G \to H$，连续参数为 $\lambda \to t$。于是我们得到重要结论：\textbf{时间演化即是一种正则变换}。如图~\ref{fig:15.8} 所示。对于力学量 $f = f(t, \bm{\xi})$，无穷小时间演化即
+\begin{equation}
+  \frac{\mathrm{d}f}{\mathrm{d}t} = \frac{\partial f}{\partial t} + \frac{\partial f}{\partial \xi^\alpha}[\xi^\alpha, H] = \frac{\partial f}{\partial t} + [f, H], \label{eq:15.83}
+\end{equation}
+正是 \eqref{eq:14.40}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_8.tex}
+  \caption{时间演化即哈密顿量生成的正则变换。}
+  \label{fig:15.8}
+\end{figure}
+
+\subsection{对称性与生成元}
+
+由 \eqref{eq:15.76}，在函数 $G$ 所生成的无穷小正则变换下，力学量 $f$ 的变换为
+\begin{equation}
+  \boxed{\delta f = \epsilon[f, G].} \label{eq:15.84}
+\end{equation}
+定义算符 $\hat{G}\bullet := [\bullet, G]$，则力学量 $f$ 的有限正则变换由指数算符给出（见习题 15.18）：
+\begin{equation}
+  \boxed{f(\lambda) = e^{\lambda\hat{G}}f(0),} \label{eq:15.85}
+\end{equation}
+如图~\ref{fig:15.9} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_9.tex}
+  \caption{有限正则变换与指数映射。}
+  \label{fig:15.9}
+\end{figure}
+
+考虑相空间上的函数 $G$，假设其不显含时间，并且与哈密顿量对易，即
+\begin{equation}
+  [G, H] = 0. \label{eq:15.86}
+\end{equation}
+按照 \eqref{eq:15.84}，这可以从两个角度解读：
+\begin{itemize}
+  \item $\delta_H G = 0$，即 $G$ 在时间演化下不变，是运动常数。
+  \item $\delta_G H = 0$，即 $H$ 在 $G$ 生成的无穷小正则变换下不变，意味着 $G$ 生成的无穷小正则变换是系统的对称变换。
+\end{itemize}
+因此我们得到重要结论：对于不显含时间的力学量 $G$，
+\begin{equation}
+  G \text{ 是运动常数} \quad \Leftrightarrow \quad G \text{ 是对称变换的生成元}. \label{eq:15.87}
+\end{equation}
+这可视为诺特定理在哈密顿力学中的表述。
+
+\section{正则不变量与刘维尔定理}
+
+在哈密顿力学框架下，在正则变换下不变的量被称作正则不变量（canonical invariants）。我们已经知道了两个重要的正则不变量：哈密顿正则方程和泊松括号。
+
+\subsection{刘维尔定理}
+
+相空间的体元（volume element）也是正则不变量。对于单自由度，面元 $\mathrm{d}A = \mathrm{d}q\mathrm{d}p$ 在正则变换下
+\begin{equation}
+  \mathrm{d}A \rightarrow \widetilde{\mathrm{d}A} \equiv \mathrm{d}Q\mathrm{d}P = \left|\det\left(\frac{\partial(Q, P)}{\partial(q, p)}\right)\right|\mathrm{d}A, \label{eq:15.88}
+\end{equation}
+而雅可比行列式正是 $[Q, P]_{\{q,p\}} = 1$，因此 $\widetilde{\mathrm{d}A} = \mathrm{d}A$。
+
+对于多自由度的一般情形，
+\begin{equation}
+  \mathrm{d}V \equiv \mathrm{d}\xi^1\cdots\mathrm{d}\xi^{2s} \rightarrow \widetilde{\mathrm{d}V} \equiv \mathrm{d}\Xi^1\cdots\mathrm{d}\Xi^{2s} = |\det\bm{M}|\mathrm{d}V, \label{eq:15.89}
+\end{equation}
+由 \eqref{eq:15.17} 两边取行列式，
+\begin{equation}
+  \det(\bm{M}^{\mathrm{T}}\bm{\omega}\bm{M}) = \det\bm{M}^{\mathrm{T}}\det\bm{\omega}\det\bm{M} = \det\bm{\omega} \quad \Rightarrow \quad |\det\bm{M}| = 1, \label{eq:15.90}
+\end{equation}
+所以必然有
+\begin{equation}
+  \boxed{\widetilde{\mathrm{d}V} = \mathrm{d}V.} \label{eq:15.91}
+\end{equation}
+
+由于相空间中的演化即是一种正则变换，于是相空间中的任意区域，随着时间演化，虽然形状可能发生拉伸和扭曲，但是体积保持不变，如图~\ref{fig:15.10} 所示。这就是著名的刘维尔定理（Liouville's theorem）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_10.tex}
+  \caption{刘维尔定理——相空间体元不变。}
+  \label{fig:15.10}
+\end{figure}
+
+\begin{example}[刘维尔定理]
+考虑哈密顿量 $H = qp$，其正则方程为 $\dot{q} = [q, H] = q$ 和 $\dot{p} = [p, H] = -p$。这意味着随着时间演化，$q$ 指数增长，而 $p$ 指数衰减，且速率相同。给定能量 $E$，系统的相流（等 $E$ 线）为双曲线 $qp = E$，如图~\ref{fig:15.11} 所示。图中区域在 $q$ 方向被拉长，而在 $p$ 方向被压缩，一增一减，面积始终不变。
+
+\begin{center}
+  \input{figures/tikz/fig15_11.tex}
+  \captionof{figure}{哈密顿量 $H = qp$ 的相流与相空间区域随时间的演化。}
+  \label{fig:15.11}
+\end{center}
+\end{example}
+
+\subsection{相空间密度}
+
+对于哈密顿矢量场 $\bm{X}_G$，由 \eqref{eq:15.75}，其在相空间中的散度为
+\begin{equation}
+  \nabla\cdot\bm{X}_G \equiv \frac{\partial X_G^\alpha}{\partial \xi^\alpha} = \frac{\partial}{\partial \xi^\alpha}\left(\omega^{\alpha\beta}\frac{\partial G}{\partial \xi^\beta}\right) = \underbrace{\omega^{\alpha\beta}}_{\text{反对称}}\underbrace{\frac{\partial^2 G}{\partial \xi^\alpha \partial \xi^\beta}}_{\text{对称}} \equiv 0, \label{eq:15.92}
+\end{equation}
+即哈密顿矢量场的散度恒为零。形象地说，相流像是不可压缩的流体——密度均匀，且始终不变，如图~\ref{fig:15.12} 和图~\ref{fig:15.13} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_12.tex}
+  \caption{刘维尔定理——相流像是不可压缩的流体。}
+  \label{fig:15.12}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_13.tex}
+  \caption{相空间中相点的演化。(a) $t = 0$ 时刻相点均匀分布于矩形区域。(b) $t = 1$ 时刻。(c) $t = 8$ 时刻。}
+  \label{fig:15.13}
+\end{figure}
+
+对于相空间概率密度 $\rho(t, \bm{\xi})$，如图~\ref{fig:15.14} 所示，由 $\widetilde{\mathrm{d}P} = \rho(\tilde{t}, \tilde{\bm{\xi}})\widetilde{\mathrm{d}V} = \rho(t, \bm{\xi})\mathrm{d}V$ 且 $\widetilde{\mathrm{d}V} = \mathrm{d}V$，得 $\rho(\tilde{t}, \tilde{\bm{\xi}}) = \rho(t, \bm{\xi})$，即刘维尔方程（Liouville's equation）：
+\begin{equation}
+  \boxed{\frac{\mathrm{d}\rho}{\mathrm{d}t} = \frac{\partial \rho}{\partial t} + [\rho, H] = 0.} \label{eq:15.93}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig15_14.tex}
+  \caption{刘维尔定理——相空间概率密度不变。}
+  \label{fig:15.14}
+\end{figure}
+
+\section{三种空间：对比与总结}
+
+作为哈密顿力学到目前为止的一个小结，将欧氏、闵氏和相空间中的相关概念和结论做一对比和总结。
+
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  & 欧氏空间 & 闵氏时空 & 相空间 \\
+  \midrule
+  基本结构 & $\delta_{ij}$（欧氏度规） & $\eta_{\mu\nu}$（闵氏度规） & $\omega_{\alpha\beta}$（辛矩阵） \\
+  标准坐标 & $\{x^i\}$（直角坐标） & $\{x^\mu\}=\{ct,x^i\}$（直角坐标） & $\{\xi^\alpha\}=\{q^a,p_a\}$（正则坐标） \\
+  内积括号 & $\langle f,g\rangle=\delta^{ij}\frac{\partial f}{\partial x^i}\frac{\partial g}{\partial x^j}$ & $\langle f,g\rangle=\eta^{\mu\nu}\frac{\partial f}{\partial x^\mu}\frac{\partial g}{\partial x^\nu}$ & $[f,g]=\omega^{\alpha\beta}\frac{\partial f}{\partial \xi^\alpha}\frac{\partial g}{\partial \xi^\beta}$ \\
+  坐标变换 & $x^i \to X^i(t,\bm{x})$ & $x^\mu \to X^\mu(x)$ & $\xi^\alpha \to \Xi^\alpha(t,\bm{\xi})$ \\
+  变换矩阵 & $R^i_j = \frac{\partial X^i}{\partial x^j}$ & $\Lambda^\mu_\nu = \frac{\partial X^\mu}{\partial x^\nu}$ & $M^\alpha_\beta = \frac{\partial \Xi^\alpha}{\partial \xi^\beta}$ \\
+  不变结构 & 保欧氏度规 & 保闵氏度规 & 保辛矩阵 \\
+  变换条件 & $\delta_{kl}R^k_i R^l_j = \delta_{ij}$（转动变换） & $\eta_{\rho\sigma}\Lambda^\rho_\mu\Lambda^\sigma_\nu = \eta_{\mu\nu}$（洛伦兹变换） & $\omega_{\rho\sigma}M^\rho_\alpha M^\sigma_\beta = \omega_{\alpha\beta}$（正则变换） \\
+  矩阵形式 & $\bm{R}^{\mathrm{T}}\mathbf{1}\bm{R} = \mathbf{1}$（正交矩阵） & $\bm{\Lambda}^{\mathrm{T}}\bm{\eta}\bm{\Lambda} = \bm{\eta}$（不定正交矩阵） & $\bm{M}^{\mathrm{T}}\bm{\omega}\bm{M} = \bm{\omega}$（辛矩阵） \\
+  括号形式 & $\langle X^i,X^j\rangle = \delta^{ij}$ & $\langle X^\mu,X^\nu\rangle = \eta^{\mu\nu}$ & $[\Xi^\alpha,\Xi^\beta] = \omega^{\alpha\beta}$（基本泊松括号） \\
+  不变体元 & $|\det\bm{R}|=1,\;\widetilde{\mathrm{d}V}=\mathrm{d}V$ & $|\det\bm{\Lambda}|=1,\;\widetilde{\mathrm{d}V}=\mathrm{d}V$ & $|\det\bm{M}|=1,\;\widetilde{\mathrm{d}V}=\mathrm{d}V$（刘维尔定理） \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+一维谐振子的哈密顿量为 $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$，考虑相空间坐标变换 $q = aQ + bP$，$p = cQ + dP$，其中 $a, b, c, d$ 都是常数。（1）求 $Q$ 和 $P$ 满足的运动方程；（2）根据 \eqref{eq:13.29}，证明 $Q$ 和 $P$ 的方程一般不是哈密顿正则方程；（3）若要求 $Q$ 和 $P$ 的方程为哈密顿正则方程（即变换是正则变换），求 $a, b, c, d$ 满足的条件。
+\end{exercise}
+
+\begin{exercise}
+接习题 15.1，（1）若变换是正则变换，求其第 1 型生成函数；（2）求 $a, b, c, d$ 进一步满足什么条件时，变换后的哈密顿量具有 $K = \lambda QP$ 的形式，并求常数 $\lambda$；（3）根据（2）的结果求解 $Q, P$，并根据逆变换求 $q, p$ 的解，以验证其正是谐振动。
+\end{exercise}
+
+\begin{exercise}
+证明 $\omega^{\rho\sigma}\frac{\partial \xi^\alpha}{\partial \Xi^\rho}\frac{\partial \xi^\beta}{\partial \Xi^\sigma} = \omega^{\alpha\beta}$（\eqref{eq:15.14} 第二式）等价于 $\omega_{\rho\sigma}\frac{\partial \Xi^\rho}{\partial \xi^\alpha}\frac{\partial \Xi^\sigma}{\partial \xi^\beta} = \omega_{\alpha\beta}$。
+\end{exercise}
+
+\begin{exercise}
+考虑变换 $q = f(P)\sin Q$，$p = m\omega f(P)\cos Q$，利用反函数关系，求 $[Q, P]_{\{q,p\}}$，并验证变换是正则变换的条件 \eqref{eq:15.24}。
+\end{exercise}
+
+\begin{exercise}
+利用正则变换保泊松括号的定义，证明若 $\{q, p\} \to \{Q, P\}$ 是正则变换，$\{Q, P\} \to \{Q', P'\}$ 是正则变换，则 $\{q, p\} \to \{Q', P'\}$ 也是正则变换。
+\end{exercise}
+
+\begin{exercise}
+若矩阵 $\bm{M}_1$ 和 $\bm{M}_2$ 都是辛矩阵（即满足 \eqref{eq:15.17}），证明其乘积 $\bm{M}_1\bm{M}_2$ 也是辛矩阵。
+\end{exercise}
+
+\begin{exercise}
+定义 $\{f, g\}_\xi = \omega_{\rho\sigma}\frac{\partial \xi^\rho}{\partial f}\frac{\partial \xi^\sigma}{\partial g}$，称作 $f$ 和 $g$ 的拉格朗日括号。证明拉格朗日括号在正则变换下也是不变的。
+\end{exercise}
+
+\begin{exercise}
+（1）对于单自由度系统，证明变换 $Q = \arctan\frac{\lambda q}{p}$ 和 $P = \frac{\lambda q^2}{2}\left(1 + \frac{p^2}{\lambda^2 q^2}\right)$ 是正则变换，其中 $\lambda$ 是任意常数；（2）对于 2 自由度系统，证明变换 $Q^1 = q^1 q^2$，$Q^2 = q^1 + q^2$，$P_1 = \frac{p_1 - p_2}{q^2 - q^1} + 1$ 和 $P_2 = \frac{q^2 p_2 - q^1 p_1}{q^2 - q^1} - q^1 - q^2$ 是正则变换。
+\end{exercise}
+
+\begin{exercise}
+给定函数 $F_1 = F_1(t, \bm{q}, \bm{Q})$，根据隐函数求导，证明按照第 1 型生成函数的偏导数关系 \eqref{eq:15.49} 是正则变换，即新坐标满足基本泊松括号 $[Q^a, Q^b] = 0$，$[P_a, P_b] = 0$ 和 $[Q^a, P_b] = \delta^a_b$。
+\end{exercise}
+
+\begin{exercise}
+对于 $s$ 自由度系统，考虑第 2 型生成函数 $F_2 = q^a P_a + f(t, \bm{q})$ 和 $F_2 = q^a P_a + g(t, \bm{P})$，分别求其正则变换关系，并指出其物理意义。
+\end{exercise}
+
+\begin{exercise}
+对于单自由度系统的变换（已证其为正则变换）$Q = \ln\left(\frac{\sin p}{q}\right)$，$P = q\cot p$，求其第 3 型生成函数 $F_3(p, Q)$。
+\end{exercise}
+
+\begin{exercise}
+对于单自由度系统，考虑第 1 型生成函数 $F_1(t, q, Q) = \frac{m(q - Q)^2}{2t}$。（1）求正则变换的具体形式；（2）求自由粒子哈密顿量 $H = \frac{p^2}{2m}$ 在此变换后的形式 $K(t, Q, P)$；（3）根据（2）的结果，求解 $Q, P$；（4）根据（3）的解及逆变换，求 $q, p$ 的解，并验证其正是匀速直线运动。
+\end{exercise}
+
+\begin{exercise}
+考虑 2 自由度系统，已知 $Q^1$ 和 $Q^2$ 的变换为 $Q^1 = (q^1)^2$ 和 $Q^2 = q^1 + q^2$。（1）为了使整个变换是正则变换，求 $P_1$ 和 $P_2$ 变换的一般形式；（2）若系统的哈密顿量为 $H = \left(\frac{p_1 - p_2}{2q^1}\right)^2 + p_2 + (q^1 + q^2)^2$，利用（1）的结果，选择合适的 $P_1$ 和 $P_2$ 的变换形式，使得变换后的哈密顿量具有 $K = (P_1)^2 + P_2$ 的简单形式；（3）利用（2）的结果，求解 $Q^1, Q^2, P_1, P_2$ 的演化，并最终给出 $q^1, q^2, p_1, p_2$ 的通解。
+\end{exercise}
+
+\begin{exercise}
+对于 2 自由度系统，考虑变换 $Q^1 = (q^1)^2$，$Q^2 = q^2\sec p_2$，$P_1 = \frac{p_1}{2q^1} - \frac{q^2}{q^1}\sec p_2$ 和 $P_2 = \sin p_2 - 2q^1$。（1）证明其是正则变换；（2）证明其可由生成函数 $F = (q^1)^2 P_1 + 2q^1 Q^2 - Q^2\sin p_2$ 生成。（提示：此生成函数为混合型）
+\end{exercise}
+
+\begin{exercise}
+考虑无穷小变换 $q^a \to q^a + \epsilon u^a$ 和 $p_a \to p_a + \epsilon v_a$，利用正则变换保泊松括号不变的定义，证明这一变换在无穷小参数 $\epsilon$ 的线性阶是正则变换的条件是 \eqref{eq:15.73}。
+\end{exercise}
+
+\begin{exercise}
+证明变换 \eqref{eq:15.77} 在 $\epsilon$ 的线性阶是正则变换。
+\end{exercise}
+
+\begin{exercise}
+利用无穷小正则变换，可以给出泊松括号的雅可比恒等式的简洁证明。（1）证明泊松括号的变换满足莱布尼茨规则，即 $\delta[f, g] = [\delta f, g] + [f, \delta g]$；（2）若无穷小变换由函数 $h$ 生成，利用 \eqref{eq:15.84} 和（1）的结果，证明泊松括号的雅可比恒等式。
+\end{exercise}
+
+\begin{exercise}
+利用泰勒展开，证明 \eqref{eq:15.85}。（提示：证明 $\frac{\mathrm{d}f}{\mathrm{d}\lambda}$ 与 $[f, G]$ 的等价性）
+\end{exercise}
+
+\begin{exercise}
+考虑平面上点粒子的角动量为 $J = xp_y - yp_x$。（1）求 $J$ 所生成的无穷小变换 $\delta x$ 和 $\delta y$；（2）证明角动量 $J$ 所生成的无穷小正则变换即平面上的无穷小转动。
+\end{exercise}
+
+\begin{exercise}
+考虑单自由度系统，哈密顿量为 $H = \frac{1}{2}\left(\frac{1}{q^2} + p^2 q^4\right)$。（1）求 $q, p$ 的运动方程；（2）猜想并确定合适的正则变换，使得变换后的哈密顿量具有一维简谐振子的形式，即 $K = \frac{1}{2}(Q^2 + P^2)$；（3）求（2）中所求的正则变换的第 1 型生成函数 $F_1(q, Q)$；（4）验证变换后 $Q, P$ 的运动方程等价于变换前 $q, p$ 的运动方程，即可以互相导出。
+\end{exercise}
+
+\begin{exercise}
+考虑 2 维相空间上的函数 $G(q, p) = qp$。（1）求其哈密顿矢量场；（2）求其生成的无穷小正则变换；（3）求该正则变换对应的第 2 型生成函数。
+\end{exercise}
+
+\begin{exercise}
+考虑自由粒子，对于 $t = 0$ 时刻相平面上矩形区域，（1）求演化至 $t$ 时刻的区域形状，并定性在相图上画出来；（2）证明任意时刻区域面积不变。
+\end{exercise}
+
+\begin{exercise}
+考虑哈密顿量 $H = qp$，对于 $t = 0$ 时刻相平面上的矩形区域，（1）求演化至 $t$ 时刻的区域形状，并定性在相图上画出来；（2）证明任意时刻区域面积不变。
+\end{exercise}
+
+\begin{exercise}
+证明刘维尔方程 \eqref{eq:15.93} 可以写成“连续性方程” $\frac{\partial \rho}{\partial t} + \nabla\cdot\bm{J} = 0$ 的形式，其中 $\bm{J} = \rho\bm{X}_H$ 为概率流密度矢量，$\bm{X}_H$ 为哈密顿矢量场，$\nabla\cdot\bm{J} \equiv \frac{\partial J^\alpha}{\partial \xi^\alpha}$ 为相空间散度。
+\end{exercise}
+
+\begin{exercise}
+在第 14.6 节中讨论过南部力学，其中力学量 $f$ 的无穷小变换由 2 个函数 $g, h$ 生成 $\delta f = \epsilon[f, g, h]$，其中 $[f, g, h]$ 为南部括号。仿照习题 15.17 的推导，证明南部括号的雅可比恒等式 \eqref{eq:14.102}。
+\end{exercise}
+
+\begin{exercise}
+考虑一组 3 个变量的变换 $\{q, p, r\} \to \{Q, P, R\}$，雅可比矩阵满足 $\left|\frac{\partial(Q, P, R)}{\partial(q, p, r)}\right| = 1$。证明南部括号在这个变换下不变，即 $[f, g, h]_{\{q,p,r\}} = [f, g, h]_{\{Q,P,R\}}$。
+\end{exercise}

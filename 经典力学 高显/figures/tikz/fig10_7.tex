@@ -1,0 +1,37 @@
+\begin{tikzpicture}[font=\small]
+  % (a) Resonance amplitude |A|/J0 vs Omega/omega0
+  \begin{scope}
+    \begin{axis}[
+      width=5.6cm, height=3.9cm,
+      xmin=0, xmax=2.5, ymin=0, ymax=5.2,
+      xlabel={$\Omega/\omega_{0}$}, ylabel={$|A|\omega_{0}^{2}/J_{0}$},
+      xtick={0,0.5,1,1.5,2,2.5}, ytick={0,1,2,3,4,5},
+      tick label style={font=\scriptsize},
+      label style={font=\scriptsize},
+    ]
+      \addplot[very thick, domain=0:2.5, samples=160] {1/sqrt((1-x*x)^2 + 4*0.1*0.1*x*x)};
+      \addplot[dashed, domain=0:2.5, samples=120] {1/sqrt((1-x*x)^2 + 4*0.25*0.25*x*x)};
+      \addplot[densely dotted, thick, domain=0:2.5, samples=120] {1/sqrt((1-x*x)^2 + 4*0.5*0.5*x*x)};
+    \end{axis}
+    \node at (2.1,-0.45) {(a)};
+  \end{scope}
+
+  % (b) Phase lag delta vs Omega/omega0
+  \begin{scope}[xshift=6.2cm]
+    \begin{axis}[
+      width=5.6cm, height=3.9cm,
+      xmin=0, xmax=2.5, ymin=0, ymax=3.2,
+      xlabel={$\Omega/\omega_{0}$}, ylabel={$\delta$},
+      xtick={0,0.5,1,1.5,2,2.5},
+      ytick={0, 1.57, 3.14},
+      yticklabels={$0$, $\frac{\pi}{2}$, $\pi$},
+      tick label style={font=\scriptsize},
+      label style={font=\scriptsize},
+    ]
+      \addplot[very thick, domain=0:2.5, samples=160] {(x < 1) ? rad(atan(2*0.1*x/(1-x*x))) : (3.14159 + rad(atan(2*0.1*x/(1-x*x))))};
+      \addplot[dashed, domain=0:2.5, samples=120] {(x < 1) ? rad(atan(2*0.25*x/(1-x*x))) : (3.14159 + rad(atan(2*0.25*x/(1-x*x))))};
+      \addplot[densely dotted, thick, domain=0:2.5, samples=120] {(x < 1) ? rad(atan(2*0.5*x/(1-x*x))) : (3.14159 + rad(atan(2*0.5*x/(1-x*x))))};
+    \end{axis}
+    \node at (2.1,-0.45) {(b)};
+  \end{scope}
+\end{tikzpicture}

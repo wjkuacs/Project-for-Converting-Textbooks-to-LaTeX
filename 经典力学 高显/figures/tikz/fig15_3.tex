@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Left: square grid in (q,p), q in [0.4, 1.8], p in [0.4, 1.8]
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-0.2,0) -- (2.6,0) node[right] {$q$};
+    \draw[->, thick] (0,-0.2) -- (0,2.6) node[above] {$p$};
+    \foreach \q in {0.4, 0.75, 1.1, 1.45, 1.8}{
+      \draw[blue!75!black, thin] (\q,0.4) -- (\q,1.8);
+    }
+    \foreach \p in {0.4, 0.75, 1.1, 1.45, 1.8}{
+      \draw[red!70!black, dashed, thin] (0.4,\p) -- (1.8,\p);
+    }
+    \fill[black] (0.4,0.4) circle (1.5pt) node[below left, font=\tiny] {$1$};
+    \fill[black] (1.8,0.4) circle (1.5pt) node[below right, font=\tiny] {$2$};
+    \fill[black] (1.8,1.8) circle (1.5pt) node[above right, font=\tiny] {$3$};
+    \fill[black] (0.4,1.8) circle (1.5pt) node[above left, font=\tiny] {$4$};
+  \end{scope}
+
+  \draw[->, very thick, black!75] (2.95,1.25) -- (4.25,1.25) node[midway, above=2pt, font=\footnotesize] {正则变换};
+
+  % Right: exact image under Q = (q^2+p^2)/2, P = -arctan(q/p)
+  \begin{scope}[shift={(4.9,2.7)}, xscale=0.95, yscale=1.65]
+    \draw[->, thick] (-0.2,0) -- (3.8,0) node[right] {$Q$};
+    \draw[->, thick] (0,-1.55) -- (0,0.25) node[above] {$P$};
+    % Constant q curves (solid blue)
+    \foreach \q in {0.4, 0.75, 1.1, 1.45, 1.8}{
+      \draw[blue!75!black, thin, domain=0.4:1.8, samples=45]
+        plot ({0.5*(\q*\q + \x*\x)}, {-rad(atan(\q/\x))});
+    }
+    % Constant p curves (dashed red)
+    \foreach \p in {0.4, 0.75, 1.1, 1.45, 1.8}{
+      \draw[red!70!black, dashed, thin, domain=0.4:1.8, samples=45]
+        plot ({0.5*(\x*\x + \p*\p)}, {-rad(atan(\x/\p))});
+    }
+    \node[font=\tiny, below] at ({0.5*(0.16+0.16)}, {-rad(atan(1))}) {$1'$};
+    \node[font=\tiny, below right] at ({0.5*(3.24+0.16)}, {-rad(atan(1.8/0.4))}) {$2'$};
+    \node[font=\tiny, right] at ({0.5*(3.24+3.24)}, {-rad(atan(1))}) {$3'$};
+    \node[font=\tiny, above] at ({0.5*(0.16+3.24)}, {-rad(atan(0.4/1.8))}) {$4'$};
+  \end{scope}
+\end{tikzpicture}

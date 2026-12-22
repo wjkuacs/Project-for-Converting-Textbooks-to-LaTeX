@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[dashed] (0,0) circle (1.45);
+  \coordinate (P0) at (0:1.45);
+  \foreach \a in {12,24,36,48,60,72} {
+    \fill (\a:1.45) circle (1.3pt);
+  }
+  \fill (P0) circle (1.8pt);
+  \draw[->, thick] (0:1.45) arc[start angle=0, end angle=72, radius=1.45];
+  \draw[dashed] (0,0) -- (0:1.45);
+  \draw[dashed] (0,0) -- (12:1.45);
+  \draw[dashed] (0,0) -- (72:1.45);
+  \node[font=\scriptsize] at (6:0.95) {$\frac{\phi}{n}$};
+  \node[font=\scriptsize] at (38:0.65) {$\phi$};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Passive view
+  \begin{scope}
+    \draw[->] (0,0) -- (2.4,0) node[right] {$\bm{e}_{1}$};
+    \draw[->] (0,0) -- (0,2.4) node[above] {$\bm{e}_{2}$};
+    \begin{scope}[rotate=-25]
+      \draw[->, dashed, thick] (0,0) -- (2.4,0) node[right] {$\tilde{\bm{e}}_{1}$};
+      \draw[->, dashed, thick] (0,0) -- (0,2.4) node[above] {$\tilde{\bm{e}}_{2}$};
+    \end{scope}
+    \draw[->, very thick] (0,0) -- (1.45,1.65) node[above right=1pt] {$\bm{v}$};
+    \node at (1.0,-0.65) {被动观点};
+  \end{scope}
+  % Active view
+  \begin{scope}[xshift=4.8cm]
+    \draw[->] (0,0) -- (2.4,0) node[right] {$\bm{e}_{1}$};
+    \draw[->] (0,0) -- (0,2.4) node[above] {$\bm{e}_{2}$};
+    \draw[->, thick] (0,0) -- (1.45,1.65) node[above right=1pt] {$\bm{v}$};
+    \draw[->, very thick, dashed] (0,0) -- (0.72,2.08) node[above left=1pt] {$\tilde{\bm{v}}$};
+    \draw[->] (1.15,1.32) arc[start angle=48, end angle=71, radius=1.75];
+    \node at (1.0,-0.65) {主动观点};
+  \end{scope}
+\end{tikzpicture}

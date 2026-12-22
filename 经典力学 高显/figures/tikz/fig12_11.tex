@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=1.1, >=Stealth]
+  \coordinate (O) at (0,0);
+  % Space frame
+  \draw[->, thick, black!75] (O) -- (-1.3,-0.8) node[below left] {$\bar{\bm{e}}_1$};
+  \draw[->, thick, black!75] (O) -- (2.1,0) node[right] {$\bar{\bm{e}}_2$};
+  \draw[->, thick, black!75] (O) -- (0,2.6) node[above] {$\bar{\bm{e}}_3$};
+
+  % Symmetric top tilted by theta = 28 deg from vertical
+  \begin{scope}[rotate=-28]
+    % Body symmetry axis e_3
+    \draw[->, thick, red!75!black] (0,0) -- (0,2.85) node[above right] {$\bm{e}_3$};
+    % Top cone
+    \fill[blue!14, draw=blue!70!black, thick] (0,0) -- (-0.95,1.8) -- (0.95,1.8) -- cycle;
+    % Top disk cap
+    \fill[blue!22, draw=blue!70!black, thick] (0,1.8) ellipse (0.95 and 0.28);
+    % Spin curved arrow around e_3
+    \draw[->, thick, red!75!black] (0.28,2.35) arc[start angle=20, end angle=310, x radius=0.3, y radius=0.11];
+    \node[font=\footnotesize, red!75!black, right] at (0.35,2.35) {$\dot{\psi}$\,自转};
+    % Center of mass
+    \fill[black] (0,1.35) circle (1.8pt) node[right=2pt, font=\footnotesize] {$C$};
+    \node[font=\footnotesize, left] at (-0.05,0.8) {$l$};
+    % Body frame e_1, e_2 near top center
+    \draw[->, thin, blue!80!black] (0,1.8) -- (-0.5,-0.2+1.8) node[left, font=\footnotesize] {$\bm{e}_1$};
+    \draw[->, thin, blue!80!black] (0,1.8) -- (0.75,1.8) node[right, font=\footnotesize] {$\bm{e}_2$};
+  \end{scope}
+
+  % Precession arc around bar{e}_3
+  \draw[->, thick, green!50!black] (-0.35,2.2) arc[start angle=160, end angle=380, x radius=0.45, y radius=0.15];
+  \node[font=\footnotesize, green!50!black, left] at (-0.42,2.2) {进动\,$\dot{\phi}$};
+
+  % Nutation angle theta
+  \draw[->, thick, orange!80!black] (0,1.0) arc[start angle=90, end angle=62, radius=1.0];
+  \node[font=\footnotesize, orange!80!black] at (0.28,1.18) {$\theta$};
+  \node[font=\footnotesize, right] at (0.48,0.85) {章动};
+
+  \fill[black] (O) circle (1.8pt) node[below left=1pt, font=\footnotesize] {$O$};
+\end{tikzpicture}

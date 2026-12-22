@@ -1,0 +1,486 @@
+\chapter{变分法}
+
+\section{泛函}
+
+物理学的发展常伴随着新的数学形式的产生。对于经典力学来说，新的数学工具之一即变分法。为此，先来回顾一下函数的概念。什么是函数？形象点说，函数就像如图~\ref{fig:1.1}(a) 所示的机器，输入一个数，输出另一个数。当然，这里的“数”未必就是指实数，也可以是复数、数组、矢量、矩阵，等等。例如，线性代数中的行列式，就是方阵的函数。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_1.tex}
+  \caption{函数与泛函。}
+  \label{fig:1.1}
+\end{figure}
+
+换成稍微数学点的说法，函数就是具体的映射关系。给两个集合 $X$ 和 $Y$，在两个集合的元素 $t \in X$ 和 $y \in Y$ 之间建立一个对应关系即映射，而这个映射关系的具体形式就是函数。
+\begin{equation}
+  f: \quad t \mapsto y = f(t). \label{eq:1.1}
+\end{equation}
+集合和映射可以说是整个数学中最基本的概念。随着后续的学习，我们会发现大量的概念——无论他们看上去千差万别，其实都是某种映射。
+
+\subsection{泛函的概念}
+
+从映射——或者说“输入/输出”——的角度，很多时候普通函数的概念显得不太够用。例如，空间（平面、球面等）中两点用任一曲线连接，给定曲线的形状（输入），就可以计算出曲线的长度（输出）。又比如，平面上的封闭曲线和空间中的封闭曲面，给定曲线和曲面的形状（输入），就可以计算出所包围的面积和体积（输出）。如图~\ref{fig:1.2} 所示，热力学中的准静态循环过程（输入），$p$-$V$ 图（压强-体积图）上所围的面积是系统/外界做的功（输出），$T$-$S$ 图（温度-熵图）上所围的面积是系统吸收/放出的热量（输出）。如图~\ref{fig:1.3} 所示，小球从两端固定的光滑轨道滚下，不同的轨道形状（输入），所需的下落时间（输出）不同。而这产生了一个自然的问题，什么形状的轨道，小球下落时间最短？历史上，变分法的提出就是为了解决最速下降曲线（Brachistochrone curve）问题。我们将在例~\ref{ex:1.4} 中详细讨论这个问题。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_2.tex}
+  \caption{准静态循环过程。}
+  \label{fig:1.2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_3.tex}
+  \caption{最速下降曲线。}
+  \label{fig:1.3}
+\end{figure}
+
+上面的例子有个共同的特点，“输出”是“数”，但是“输入”——曲线、曲面、轨道的形状、准静态过程等，并不是普通意义上的“数”。由此可见，为了描述并解决这些问题，普通函数的概念需要被推广，需要引入新的数学概念来描述这种“不是数的输入”。这些例子还有个共同点，输入虽然不是“数”，但都可以用“函数”描述。至此，泛函（functional）的概念已经呼之欲出。形象点说，泛函也像一台机器，输入一个函数，输出一个数，如图~\ref{fig:1.1}(b) 所示。用数学语言来说，所谓泛函，即函数到数的映射。两个集合 $X$ 和 $Y$ 之间的映射可以有很多种，换句话说可以有很多种函数 $y = f_{1}(t), y = f_{2}(t), y = f_{3}(t), \cdots$，所有这些函数自然也构成一个集合 $\mathcal{F} = \{f_{1}, f_{2}, f_{3}, \cdots\}$，其中的元素就是某个具体的函数 $f \in \mathcal{F}$。因此函数 $f$ 的泛函记作 $S[f]$，即
+\begin{equation}
+  f \mapsto S = S[f], \quad \mathcal{F} \to \mathbf{C}, \label{eq:1.2}
+\end{equation}
+这里 $\mathbf{C}$ 代表复数集合（自然也包括实数）。泛函既然也是一种映射，那么如果把泛函所“输入”的函数也当成某种“广义的数”，则泛函也可被视为一种函数。只不过普通函数是“数的函数”，而泛函则是“函数的函数”。这也解释了“泛函”这个名词的由来。
+
+\subsection{泛函的具体形式}
+
+根据泛函的定义——输入函数、输出数，就可以写出很多泛函的具体例子来。例如，平面上曲线方程记为 $y = f(x)$，则两点之间的曲线长度 $S$ 为曲线方程 $f(x)$ 的泛函
+\[
+  S = S[f] = \int_{\text{曲线}} \mathrm{d}x \sqrt{1 + (f'(x))^{2}}.
+\]
+理想气体准静态过程对外做功 $W$ 即是过程方程 $p = p(V)$ 的泛函
+\[
+  W = W[p] = \int_{\text{过程}} p(V)\,\mathrm{d}V.
+\]
+三维空间中曲面方程 $z = \phi(x,y)$，则曲面的面积 $A$ 为二元函数 $\phi(x,y)$ 的泛函
+\[
+  A = A[\phi] = \iint_{\text{区域}} \mathrm{d}x\,\mathrm{d}y \sqrt{1 + \left(\frac{\partial \phi}{\partial x}\right)^{2} + \left(\frac{\partial \phi}{\partial y}\right)^{2}}.
+\]
+由这些简单的例子可见，“泛函”的概念并不抽象，实际上我们已经在不知不觉中接触了大量的泛函。有趣的是，根据泛函的定义，函数 $f(x)$ 在某一点 $x_{0}$ 的值 $f(x_{0})$，当然也是函数自身的泛函，这就是所谓“$\delta$-函数”（见附录）。
+
+经典力学中所遇到的泛函通常可以写成积分形式：
+\begin{equation}
+  \boxed{S[f] = \int_{t_{1}}^{t_{2}} \mathrm{d}t\, L\bigl(t, f(t), f'(t), f''(t), \dots\bigr),} \label{eq:1.3}
+\end{equation}
+这里被积函数 $L = L(t, f(t), f'(t), f''(t), \cdots)$ 是函数 $f(t)$ 及其导数的一般函数。
+
+\section{变分}
+
+\subsection{变分的概念}
+
+函数和泛函同为映射，“输入/输出”的无穷小变化，对函数而言即微分，对泛函而言即变分（variation）。简言之，泛函为函数到数的映射，函数本身的无穷小变化、以及由之引起的泛函的变化即变分。若函数 $f(t)$ 变成了另外一个函数 $f(t) \to \tilde{f}(t)$，且假设两者相差无穷小，则函数 $f(t)$ 的变分 $\delta f$ 定义为
+\begin{equation}
+  \boxed{\delta f(t) := \tilde{f}(t) - f(t).} \label{eq:1.4}
+\end{equation}
+\eqref{eq:1.4} 中的符号“$\delta$”代表变分运算（一种操作），即对函数本身进行无穷小的变化。变分运算的结果，亦即 \eqref{eq:1.4} 的右边，也是一个函数（只不过是无穷小的）。变分 $\delta f(t)$ 作为另一个函数，和 $f(t)$ 并没有什么关系。
+
+函数的变分 $\delta f(t)$ 和微分 $\mathrm{d}f(t)$ 同为无穷小变化，但有本质的区别，如图~\ref{fig:1.4} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_4.tex}
+  \caption{函数的变分与微分的区别。}
+  \label{fig:1.4}
+\end{figure}
+
+函数的微分 $\mathrm{d}f(t)$ 是由自变量 $t$ 的变化引起的，函数本身固定不变，
+\begin{equation}
+  f(t) \xrightarrow{t \to \tilde{t} = t + \mathrm{d}t} f(t + \mathrm{d}t) = f(t) + \mathrm{d}f(t) + \dots. \label{eq:1.5}
+\end{equation}
+而函数的变分 $\delta f(t)$ 是因为函数本身发生了变化，而与自变量 $t$ 无关，
+\begin{equation}
+  f(t) \rightarrow \tilde{f}(t) \equiv (f + \delta f)(t) = f(t) + \delta f(t). \label{eq:1.6}
+\end{equation}
+
+\subsection{变分的运算规则}
+
+函数的变分和微分同为无穷小变化，形式上的运算规则基本相同。例如，$\delta(f^{n}) = nf^{n-1}\delta f$，对于函数 $f_{1}$ 和 $f_{2}$ 和常数 $a, b$，有
+\begin{equation}
+  \delta(a f_{1} + b f_{2}) = a\delta f_{1} + b\delta f_{2}, \quad \delta(f_{1} f_{2}) = (\delta f_{1}) f_{2} + f_{1} (\delta f_{2}), \label{eq:1.7}
+\end{equation}
+等等。
+
+另一个重要且非常有用的性质是，变分和微分可以交换顺序，即“微分的变分 $=$ 变分的微分”，
+\begin{equation}
+  \boxed{\delta(\mathrm{d}f) = \mathrm{d}(\delta f).} \label{eq:1.8}
+\end{equation}
+\eqref{eq:1.8} 可做直观证明，如图~\ref{fig:1.5} 所示，考察 $f$ 的值在 $A$ 点和 $B'$ 点的差，即 $\tilde{f}(t + \mathrm{d}t) - f(t)$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_5.tex}
+  \caption{变分与微分运算可交换顺序。}
+  \label{fig:1.5}
+\end{figure}
+
+若先微分后变分（路径 $A \to B \to B'$），精确到一阶小量，有
+\begin{align*}
+  C'B\text{ 长度} &\equiv f(t + \mathrm{d}t) - f(t) = \mathrm{d}f(t), \\
+  BB'\text{ 长度} &\equiv \tilde{f}(t + \mathrm{d}t) - f(t + \mathrm{d}t) \\
+  &= \delta(f(t + \mathrm{d}t)) = \delta(f(t) + \mathrm{d}f(t)) = \delta f(t) + \delta(\mathrm{d}f(t)),
+\end{align*}
+于是
+\begin{equation}
+  \tilde{f}(t + \mathrm{d}t) - f(t) = \mathrm{d}f(t) + \delta f(t) + \delta(\mathrm{d}f)(t). \label{eq:1.9}
+\end{equation}
+若先变分后微分（路径 $A \to A' \to B'$），精确到一阶小量，有
+\begin{align*}
+  AA'\text{ 长度} &\equiv \tilde{f}(t) - f(t) = \delta f(t), \\
+  A'C\text{ 长度} &\equiv \tilde{f}(t + \mathrm{d}t) - \tilde{f}(t) = \mathrm{d}\tilde{f}(t) = \mathrm{d}((f + \delta f)(t)) = \mathrm{d}f(t) + \mathrm{d}(\delta f(t)),
+\end{align*}
+于是
+\begin{equation}
+  \tilde{f}(t + \mathrm{d}t) - f(t) = \delta f(t) + \mathrm{d}f(t) + \mathrm{d}((\delta f)(t)). \label{eq:1.10}
+\end{equation}
+比较 \eqref{eq:1.9} 和 \eqref{eq:1.10}，即得到 \eqref{eq:1.8}。\eqref{eq:1.8} 的直接推论即变分和求导运算也可以交换顺序，即“导数的变分 $=$ 变分的导数”：
+\begin{equation}
+  \boxed{\delta\left(\frac{\mathrm{d}f(t)}{\mathrm{d}t}\right) = \frac{\mathrm{d}}{\mathrm{d}t}(\delta f(t)).} \label{eq:1.11}
+\end{equation}
+这里的关键在于，变分所变化的是函数 $f$ 本身，和函数的自变量 $t$ 无关。\eqref{eq:1.8} 和 \eqref{eq:1.11} 在变分法的运算中经常用到。
+
+\section{泛函导数}
+
+\subsection{泛函导数的概念}
+
+首先回顾一下普通函数的导数。函数 $f = f(t)$ 的微分是由自变量 $t$ 的微分引起的：
+\begin{align*}
+  f(t) &\xrightarrow{t \to \tilde{t} = t + \epsilon\,\mathrm{d}t} f(\tilde{t}) \equiv f(t + \epsilon\,\mathrm{d}t) \\
+  &= f(t) + \epsilon\,\mathrm{d}f(t) + \frac{\epsilon^{2}}{2}\mathrm{d}^{2}f(t) + \frac{\epsilon^{3}}{3!}\mathrm{d}^{3}f(t) + \dots,
+\end{align*}
+其中 $\epsilon^{n}$ 项即函数的 $n$ 阶微分。函数的 $n$ 阶导数则由函数的 $n$ 阶微分与 $\mathrm{d}t$ 之间的关系给出，对于一阶导数，
+\begin{equation}
+  \mathrm{d}f(t) = \frac{\mathrm{d}f(t)}{\mathrm{d}t}\,\mathrm{d}t, \label{eq:1.12}
+\end{equation}
+高阶导数即 $\mathrm{d}^{n}f(t) = \frac{\mathrm{d}^{n}f(t)}{\mathrm{d}t^{n}}(\mathrm{d}t)^{n}$。只要计算出函数的各阶微分，即可以读出相应的各阶导数。
+
+泛函导数从形式上完全是对普通函数导数的类比。对于泛函 $S = S[f]$，其变分是由函数的变分引起的：
+\begin{align}
+  S[f] &\xrightarrow{f \to \tilde{f} = f + \epsilon\,\delta f} S[\tilde{f}] \equiv S[f + \epsilon\,\delta f] \nonumber \\
+  &= S[f] + \epsilon\,\delta S[f] + \frac{\epsilon^{2}}{2}\delta^{2}S[f] + \frac{\epsilon^{3}}{3!}\delta^{3}S[f] + \dots. \label{eq:1.13}
+\end{align}
+这里 $\epsilon^{n}$ 项即被称为泛函的 $n$ 阶变分 $\delta^{n}S[f]$。仿照函数的 $n$ 阶导数即可定义 $n$ 阶泛函导数。例如仿照 \eqref{eq:1.12}，
+\begin{equation}
+  \boxed{\delta S[f] := \int \mathrm{d}t\,\frac{\delta S}{\delta f(t)}\,\delta f(t).} \label{eq:1.14}
+\end{equation}
+这里 $\delta S$ 是泛函的一阶变分，$\frac{\delta S}{\delta f(t)}$ 即一阶泛函导数（the first order functional derivative）。可以看出，一阶泛函导数的作用，是将函数的变分 $\delta f(t)$（无穷小的函数）映射到泛函的一阶变分 $\delta S$（无穷小的数）。这也解释了 \eqref{eq:1.14} 中对 $t$ 积分的必要性。为了更好地理解 \eqref{eq:1.14} 的形式，可将泛函与多元函数类比。例如，\eqref{eq:1.14} 可以和多元函数 $F = F(x_{1}, \cdots, x_{n})$ 的一阶微分 $\mathrm{d}F = \sum_{n} \frac{\partial F}{\partial x_{n}}\,\mathrm{d}x_{n}$ 相类比，如图~\ref{fig:1.6} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_6.tex}
+  \caption{泛函导数与多元函数偏导数的类比。}
+  \label{fig:1.6}
+\end{figure}
+
+类比函数的高阶导数，高阶泛函导数定义为
+\begin{align}
+  \delta^{2}S[f] &:= \int \mathrm{d}t_{1} \int \mathrm{d}t_{2}\,\frac{\delta^{2}S}{\delta f(t_{1})\,\delta f(t_{2})}\,\delta f(t_{1})\,\delta f(t_{2}), \label{eq:1.15} \\
+  \delta^{3}S[f] &:= \int \mathrm{d}t_{1} \int \mathrm{d}t_{2} \int \mathrm{d}t_{3}\,\frac{\delta^{3}S}{\delta f(t_{1})\,\delta f(t_{2})\,\delta f(t_{3})}\,\delta f(t_{1})\,\delta f(t_{2})\,\delta f(t_{3}). \label{eq:1.16}
+\end{align}
+这里 $\frac{\delta^{2}S}{\delta f(t_{1})\delta f(t_{2})}$ 和 $\frac{\delta^{3}S}{\delta f(t_{1})\delta f(t_{2})\delta f(t_{3})}$ 即表示 $S[f]$ 对 $f$ 的二阶和三阶泛函导数。例如，其中二阶泛函导数的作用是，将函数的变分 $\delta f(t)$ 映射为泛函的二阶变分 $\delta^{2}S$（二阶无穷小的数）。更高阶的情形依此类推。在经典力学中，大多数情况下我们只关心一阶泛函导数。
+
+\subsection{泛函导数的操作定义}
+
+根据上面的讨论，泛函导数归结于计算泛函的变分，而困难也在于此。换一个角度，在泛函 $S[f + \epsilon\,\delta f]$ 中，$\epsilon$ 是个参数，而泛函 $S$ 也是一个数，其值依赖于 $\epsilon$。所以 $S[f + \epsilon\,\delta f]$ 可视为 $\epsilon$ 的普通函数。于是 \eqref{eq:1.13} 可以视为 $S[f + \epsilon\,\delta f]$ 相对于 $\epsilon$ 的普通泰勒展开：
+\begin{equation}
+  S[f + \epsilon\,\delta f] = S[f] + \epsilon\left.\frac{\mathrm{d}}{\mathrm{d}\epsilon}S[f + \epsilon\,\delta f]\right|_{\epsilon=0} + \frac{\epsilon^{2}}{2!}\left.\frac{\mathrm{d}^{2}}{\mathrm{d}\epsilon^{2}}S[f + \epsilon\,\delta f]\right|_{\epsilon=0} + \dots. \label{eq:1.17}
+\end{equation}
+而泰勒展开和普通导数我们再熟悉不过。比较 \eqref{eq:1.13} 和 \eqref{eq:1.17}，对于一阶泛函导数，
+\begin{equation}
+  \boxed{\delta S \equiv \left.\frac{\mathrm{d}}{\mathrm{d}\epsilon}S[f + \epsilon\,\delta f]\right|_{\epsilon=0} = \int \mathrm{d}t\,\frac{\delta S}{\delta f(t)}\,\delta f(t).} \label{eq:1.18}
+\end{equation}
+高阶泛函导数可以类似写出。
+
+对于 \eqref{eq:1.3} 形式的泛函，
+\[
+  S[f + \epsilon\,\delta f] = \int_{t_{1}}^{t_{2}} \mathrm{d}t\, L\bigl(t, f + \epsilon\,\delta f, f' + \epsilon\,\delta f', f'' + \epsilon\,\delta f'', \dots\bigr),
+\]
+于是由 \eqref{eq:1.18} 得到
+\begin{align}
+  \delta S &= \int_{t_{1}}^{t_{2}} \mathrm{d}t \left.\frac{\mathrm{d}}{\mathrm{d}\epsilon}L\bigl(t, f + \epsilon\,\delta f, f' + \epsilon\,\delta f', f'' + \epsilon\,\delta f'', \dots\bigr)\right|_{\epsilon=0} \nonumber \\
+  &= \int_{t_{1}}^{t_{2}} \mathrm{d}t \underbrace{\left(\frac{\partial L}{\partial f}\delta f + \frac{\partial L}{\partial f'}\delta f' + \frac{\partial L}{\partial f''}\delta f'' + \cdots\right)}_{=:\,\delta L}. \label{eq:1.19}
+\end{align}
+上式中的被积函数不是别的，正是 $L$ 的一阶变分 $\delta L$，其与微分 $\mathrm{d}L$ 的形式全同，只是微分被换成了变分。这意味着，
+\begin{equation}
+  \delta S \equiv \delta\left(\int_{t_{1}}^{t_{2}} \mathrm{d}t\,L\right) = \int_{t_{1}}^{t_{2}} \mathrm{d}t\,\delta L, \label{eq:1.20}
+\end{equation}
+即变分符号可以移到积分号内。
+
+观察 \eqref{eq:1.14} 的形式，右边只出现函数的变分 $\delta f$。但是 \eqref{eq:1.19} 中出现了函数导数的变分 $\delta f', \delta f'', \cdots$，这时该如何处理？这就需要用到变分法中非常重要的技巧——分部积分（integration by parts）。其基本思路是，利用变分与求导可以交换顺序的性质，将作用于 $\delta f$ 的导数移除，代价是产生额外的“全导数”项。例如，对于正比于 $\delta f'$ 的项，
+\begin{equation}
+  \frac{\partial L}{\partial f'}\delta f' \xlongequal{\text{变分与求导交换顺序}} \frac{\partial L}{\partial f'}\frac{\mathrm{d}}{\mathrm{d}t}\delta f = \underbrace{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\delta f\right)}_{\text{全导数}} - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right)\delta f. \label{eq:1.21}
+\end{equation}
+类似地，
+\begin{align}
+  \frac{\partial L}{\partial f''}\delta f'' &= \frac{\partial L}{\partial f''}\frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\delta f = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f''}\frac{\mathrm{d}}{\mathrm{d}t}\delta f\right) - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f''}\right)\frac{\mathrm{d}}{\mathrm{d}t}\delta f \nonumber \\
+  &= \underbrace{\frac{\mathrm{d}}{\mathrm{d}t}\left[\frac{\partial L}{\partial f''}\delta f' - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f''}\right)\delta f\right]}_{\text{全导数}} + \frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left(\frac{\partial L}{\partial f''}\right)\delta f. \label{eq:1.22}
+\end{align}
+因此
+\begin{align}
+  \delta S &= \int_{t_{1}}^{t_{2}} \mathrm{d}t\left[\frac{\partial L}{\partial f}\delta f - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right)\delta f + \frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left(\frac{\partial L}{\partial f''}\right)\delta f + \dots + \frac{\mathrm{d}\mathcal{B}}{\mathrm{d}t}\right] \nonumber \\
+  &= \int_{t_{1}}^{t_{2}} \mathrm{d}t\left[\frac{\partial L}{\partial f} - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right) + \frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left(\frac{\partial L}{\partial f''}\right) + \dots\right]\delta f + \mathcal{B}\big|_{t_{1}}^{t_{2}}, \label{eq:1.23}
+\end{align}
+这里 $\frac{\mathrm{d}\mathcal{B}}{\mathrm{d}t}$ 代表全导数项，积分后得到的 $\mathcal{B}|_{t_{1}}^{t_{2}}$ 被称作边界项（boundary term），其在积分的端点（边界）处取值。对比 \eqref{eq:1.14}，\eqref{eq:1.23} 中的第一项已经具有 \eqref{eq:1.14} 的形式，障碍来自边界项。由上面的推导知，若泛函的被积函数 $L$ 包含 $f(t)$ 的最高 $n$ 阶导数，则边界项 $\mathcal{B}$ 包含 $\delta f(t)$ 的最高 $(n-1)$ 阶导数。因此变分法中的一个基本假设是，如果泛函的被积函数包含最高 $n$ 阶导数，则在积分端点（边界）处，函数及其直至 $(n-1)$ 阶导数的变分为零，即
+\begin{align}
+  \delta f|_{t_{1}} &= \delta f|_{t_{2}} = 0, \label{eq:1.24} \\
+  \delta f'|_{t_{1}} &= \delta f'|_{t_{2}} = 0, \label{eq:1.25} \\
+  &\;\;\vdots \nonumber \\
+  \delta f^{(n-1)}|_{t_{1}} &= \delta f^{(n-1)}|_{t_{2}} = 0. \label{eq:1.26}
+\end{align}
+在这样的假设下，边界项恒为零 $\mathcal{B}|_{t_{1}} = \mathcal{B}|_{t_{2}} = 0$。两个式子“差一个全导数”、或者两个积分“差一个边界项”这件事在变分法中非常重要，因此通常用一个专门的符号“$\simeq$”来表示，即
+\begin{equation}
+  \boxed{L_{1} \simeq L_{2} \quad \Leftrightarrow \quad L_{1} = L_{2} + \text{全导数},} \label{eq:1.27}
+\end{equation}
+以及
+\begin{equation}
+  \boxed{S_{1} \simeq S_{2} \quad \Leftrightarrow \quad S_{1} = S_{2} + \text{边界项}.} \label{eq:1.28}
+\end{equation}
+基于上面的假设，对于泛函导数的计算来说，边界项无关紧要。在实际计算中，都是默认直接丢掉边界项，而不用写出其具体形式。例如，\eqref{eq:1.21} 和 \eqref{eq:1.22} 可以直接写成
+\begin{equation}
+  \frac{\partial L}{\partial f'}\delta f' \simeq -\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right)\delta f, \quad \frac{\partial L}{\partial f''}\delta f'' \simeq \frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left(\frac{\partial L}{\partial f''}\right)\delta f. \label{eq:1.29}
+\end{equation}
+基于同样的理由，泛函的积分上下限也经常被省略，即写成 $S = \int \mathrm{d}t\,L$。
+
+\subsection{计算一阶泛函导数的标准手续}
+
+变分原理是整个分析力学（甚至整个物理学）的第一原理，而变分法的核心就是计算一阶泛函导数，或者说，如何计算泛函的一阶变分，并将其写成 \eqref{eq:1.14} 的形式。根据以上的讨论，对于 \eqref{eq:1.3} 形式的泛函，可以总结一下计算一阶泛函导数的手续。
+
+\begin{enumerate}
+  \item 将变分符号“$\delta$”移到积分号内：
+  \begin{equation}
+    \delta S[f] = \int \mathrm{d}t\,\delta L\bigl(t, f(t), f'(t), f''(t), \dots\bigr). \label{eq:1.30}
+  \end{equation}
+  \item 按照类似复合函数求导的规则，计算 $\delta L$：
+  \begin{equation}
+    \delta S[f] = \int \mathrm{d}t\left(\frac{\partial L}{\partial f}\delta f + \frac{\partial L}{\partial f'}\delta f' + \frac{\partial L}{\partial f''}\delta f'' + \dots\right). \label{eq:1.31}
+  \end{equation}
+  这里变分 $\delta L$ 和微分 $\mathrm{d}L$ 的形式全同，只是微分被换成了变分。
+  \item 做分部积分，将 $\delta f$ 的导数移除。这是计算一阶泛函导数最关键的一步。在实际操作中，只需要不断地将 $\delta f$ 的导数移除，并不需要关注全导数项的具体形式。
+  \item 提取 $\delta f$ 前的系数，即一阶泛函导数。
+\end{enumerate}
+
+根据以上手续，经过分部积分，\eqref{eq:1.31} 成为
+\begin{equation}
+  \delta S \simeq \int \mathrm{d}t\left[\frac{\partial L}{\partial f} - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right) + \frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left(\frac{\partial L}{\partial f''}\right) + \dots\right]\delta f, \label{eq:1.32}
+\end{equation}
+从中读出一阶泛函导数即
+\begin{equation}
+  \boxed{\frac{\delta S}{\delta f} = \frac{\partial L}{\partial f} - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right) + \frac{\mathrm{d}^{2}}{\mathrm{d}t^{2}}\left(\frac{\partial L}{\partial f''}\right) + \dots.} \label{eq:1.33}
+\end{equation}
+需要强调的是，\eqref{eq:1.33} 虽然形式绝对正确，但是最好不要把偏导数 $\frac{\partial L}{\partial f}, \frac{\partial L}{\partial f'}, \frac{\partial L}{\partial f''}, \cdots$ 等等先计算出来再套入 \eqref{eq:1.33}，而应该按照上面的“变分-分部积分”操作步骤，这也是实际工作中计算泛函导数的方法。
+
+\begin{example}[一阶泛函导数]
+考虑泛函
+\[
+  S[f] = \int \mathrm{d}t\,\frac{1}{2}\left[(f'(t))^{2} - (f(t))^{2}\right].
+\]
+有
+\begin{align*}
+  \delta S[f] &= \int \mathrm{d}t\,\frac{1}{2}\delta(f'^{2} - f^{2}) = \int \mathrm{d}t\,(f'\delta f' - f\delta f) \\
+  &\simeq \int \mathrm{d}t\,(-f''\delta f - f\delta f) = -\int \mathrm{d}t\,(f'' + f)\delta f(t),
+\end{align*}
+因此一阶泛函导数为
+\[
+  \frac{\delta S}{\delta f(t)} = -f''(t) - f(t).
+\]
+\end{example}
+
+\begin{example}[一阶泛函导数]
+考虑泛函
+\[
+  S[f] = \int \mathrm{d}t\,f(t)f'(t).
+\]
+有
+\[
+  \delta S[f] = \int \mathrm{d}t\,\delta(ff') = \int \mathrm{d}t\,(\delta f f' + f\delta f') \simeq \int \mathrm{d}t\,(\delta f f' - f'\delta f) \equiv 0,
+\]
+因此一阶泛函导数为零。在这个例子中，出现了泛函导数为零的情况。实际上，观察泛函中的被积函数，$ff' = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{1}{2}f^{2}\right)$，其自身就是个全导数。而根据上面的讨论，被积函数中的全导数可以自然舍去，所以 $ff' \simeq 0$，难怪其对应的泛函导数为零了。
+\end{example}
+
+\section{泛函极值}
+
+\subsection{泛函极值的必要条件}
+
+现在我们可以尝试回答第~1.1 节中泛函例子中的问题：为何两点之间直线距离最短？如何使得固定长度曲线所围区域面积最大？什么循环过程效率最高？轨道形状如何小球下落时间最短？等等。有了泛函的概念，这些问题可以归结为当函数（输入）取什么形式时，泛函的值（输出）取极值。在变分法中，这被称作泛函极值问题。实际问题中，我们关心的并不是泛函的全部信息，而往往是泛函的极值。
+
+假设泛函 $S[f]$ 在 $f = \bar{f}(t)$ 时取极小（大）值，意味着任何对 $\bar{f}$ 的小偏离 $\bar{f} + \epsilon\,\delta f$ 都会使得 $S[\bar{f} + \epsilon\,\delta f]$ 的值比 $S[\bar{f}]$ 大（小），只有当不发生偏离、即 $\delta f = 0$ 时取极值。从另一角度，这等价于 $S[\bar{f} + \epsilon\,\delta f]$ 作为参数 $\epsilon$ 的普通函数，在 $\epsilon = 0$ 处取极值。这样就将泛函极值问题转化为普通函数的极值问题。而我们已经知道，普通函数极值即要求其一阶导数为零。结合泛函导数的定义，即有
+\begin{equation}
+  \delta S[\bar{f}] = \int \mathrm{d}t \left.\frac{\delta S[f]}{\delta f}\right|_{\bar{f}} \delta f(t) = \left.\frac{\mathrm{d}S[\bar{f} + \epsilon\,\delta f]}{\mathrm{d}\epsilon}\right|_{\epsilon=0} = 0. \label{eq:1.34}
+\end{equation}
+由此得到泛函在 $f = \bar{f}(t)$ 时取极值的必要条件是其一阶变分为零：
+\begin{equation}
+  \boxed{\delta S[\bar{f}] = 0,} \label{eq:1.35}
+\end{equation}
+其意义是在函数（输入）发生小变化时，泛函的值（输出）不变。等价地，这意味着泛函在 $\bar{f}(t)$ 处的一阶泛函导数为零：
+\begin{equation}
+  \boxed{\left.\frac{\delta S[f]}{\delta f}\right|_{\bar{f}} = 0.} \label{eq:1.36}
+\end{equation}
+需要说明的是，正如一阶导数为零只是函数取极值的必要而非充分条件，同样，一阶泛函导数为零只是泛函取极值的必要而非充分条件。严格来说，$\delta S = 0$ 未必对应泛函一定取极值，但是一定是稳恒（stationary）的。
+
+作为变分法到目前的小结，可将多元函数与泛函做一对比：
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{llllcl}
+    \toprule
+    & 输入 & 输出 & \multicolumn{3}{c}{极值} \\
+    \midrule
+    函数 & $x_{n}$ & $F(x_{n})$ & $\mathrm{d}F = 0$ & $\Leftrightarrow$ & $\left.\dfrac{\partial F}{\partial x_{n}}\right|_{\bar{x}_{n}} = 0$ \\[1em]
+    泛函 & $f(t)$ & $S[f]$ & $\delta S = 0$ & $\Leftrightarrow$ & $\left.\dfrac{\delta S}{\delta f}\right|_{\bar{f}} = 0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{欧拉-拉格朗日方程}
+
+一类常见的泛函具有如下形式（即 \eqref{eq:1.3} 的特殊情况）
+\begin{equation}
+  S[f] = \int \mathrm{d}t\,L\bigl(t, f(t), f'(t)\bigr). \label{eq:1.37}
+\end{equation}
+其特点是，泛函的被积函数 $L$ 最高包含 $f$ 的一阶导数。物理中大部分感兴趣的系统都是这种情形。根据 \eqref{eq:1.33}，泛函取极值的必要条件是
+\begin{equation}
+  -\frac{\delta S}{\delta f} \equiv \boxed{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right) - \frac{\partial L}{\partial f} = 0.} \label{eq:1.38}
+\end{equation}
+\eqref{eq:1.38} 是关于 $f(t)$ 的二阶微分方程，被称为变分问题的欧拉-拉格朗日方程（Euler-Lagrange equation）。其意义是，泛函 \eqref{eq:1.37} 在 $f = \bar{f}(t)$ 处取得极值的必要条件是 $f(t)$ 满足二阶微分方程 \eqref{eq:1.38}。值得一提的是，并不是所有的微分方程都是欧拉-拉格朗日方程，即都对应某个泛函的极值（见习题~1.9）。
+
+对 $L$ 直接求全导数，
+\begin{align*}
+  \frac{\mathrm{d}L}{\mathrm{d}t} &= \frac{\partial L}{\partial t} + \frac{\partial L}{\partial f}f' + \frac{\partial L}{\partial f'}f'' = \frac{\partial L}{\partial t} + \frac{\partial L}{\partial f}f' + \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}f'\right) - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right)f' \\
+  &= \frac{\partial L}{\partial t} - \underbrace{\left[\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right) - \frac{\partial L}{\partial f}\right]}_{=\,0}f' + \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}f'\right),
+\end{align*}
+因此当欧拉-拉格朗日方程 \eqref{eq:1.38} 满足时，下式也成立
+\begin{equation}
+  \boxed{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}f' - L\right) + \frac{\partial L}{\partial t} = 0,} \label{eq:1.39}
+\end{equation}
+其可视为欧拉-拉格朗日方程的等价形式。一个立即的推论是，若 $L$ 不显含积分变量 $t$，
+\begin{equation}
+  \frac{\partial L}{\partial t} = 0 \implies \frac{\partial L}{\partial f'}f' - L = \text{常数}. \label{eq:1.40}
+\end{equation}
+
+对于更一般的泛函 \eqref{eq:1.3}，取极值的必要条件是
+\begin{equation}
+  \frac{\delta S}{\delta f} \equiv \sum_{n=0}(-1)^{n}\frac{\mathrm{d}^{n}}{\mathrm{d}t^{n}}\left(\frac{\partial L}{\partial f^{(n)}}\right) = 0. \label{eq:1.41}
+\end{equation}
+如果泛函 \eqref{eq:1.3} 中被积函数 $L$ 包含 $f(t)$ 的最高到 $N$ 阶导数，即 $L = L(t, f, f', \cdots, f^{(N)})$，则上面的求和展开为
+\[
+  \frac{\delta S}{\delta f} = \frac{\partial L}{\partial f} - \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial f'}\right) + \dots + (-1)^{N}\frac{\mathrm{d}^{N}}{\mathrm{d}t^{N}}\left(\frac{\partial L}{\partial f^{(N)}}\right),
+\]
+$\frac{\delta S}{\delta f}$ 中 $f(t)$ 的最高阶导数来自最后一项，如果 $\frac{\partial L}{\partial f^{(N)}}$ 仍然包含 $f^{(N)}$，即
+\begin{equation}
+  \frac{\partial}{\partial f^{(N)}}\left(\frac{\partial L}{\partial f^{(N)}}\right) \equiv \frac{\partial^{2}L}{\partial f^{(N)}\partial f^{(N)}} \neq 0, \label{eq:1.42}
+\end{equation}
+则 $\frac{\mathrm{d}^{N}}{\mathrm{d}t^{N}}\left(\frac{\partial L}{\partial f^{(N)}}\right)$ 包含最高至 $f(t)$ 的 $2N$ 阶导数。满足 \eqref{eq:1.42} 的 $L$ 也被称作是非退化（non-degenerate）的。总之，如果泛函 $S[f]$ 的被积函数 $L$ 含有最高至 $f(t)$ 的 $N$ 阶导数且非退化，则泛函导数 $\frac{\delta S}{\delta f}$ 包含最高至 $f(t)$ 的 $2N$ 阶导数，相应泛函极值的欧拉-拉格朗日方程为 $2N$ 阶微分方程。
+
+\begin{example}[平面上两点之间直线距离最短]
+平面上两固定点之间由任意光滑曲线连接，曲线方程记作 $y = f(x)$，曲线长度为 $S = \int \mathrm{d}x \sqrt{1 + (f'(x))^{2}}$。变分得到
+\[
+  \delta S = \int \mathrm{d}x\,\delta\sqrt{1 + f'^{2}} = \int \mathrm{d}x\,\frac{f'}{\sqrt{1 + f'^{2}}}\delta f' \simeq -\int \mathrm{d}x\,\frac{f''}{(1 + f'^{2})^{3/2}}\delta f.
+\]
+于是曲线长度取极值的必要条件即 $f(x)$ 满足 $\frac{f''}{(1+f'^{2})^{3/2}} = 0$，其等价于 $f'' = 0$，通解为 $y = f(x) = ax + b$，其中 $a, b$ 为常数，即是直线方程。利用变分法，我们就证明了平面上两点之间直线距离最短。
+\end{example}
+
+\begin{example}[最速下降曲线]\label{ex:1.4}
+回到本章一开始提到的最速下降曲线问题。如图~\ref{fig:1.7} 所示，两端固定的光滑轨道，处于有重力场的竖直平面内。一个质量为 $m$ 的小球限制在轨道上运动。初始时刻，小球从轨道顶端由静止开始滑落。我们的问题是当轨道为何种形状时，小球从轨道顶端下降到底端用时最短。
+
+\begin{center}
+  \input{figures/tikz/fig1_7.tex}
+  \captionof{figure}{最速下降曲线。}\label{fig:1.7}
+\end{center}
+
+取水平方向坐标为 $x$，竖直向下为 $y$，顶端为坐标原点。设重力加速度为 $g$。根据能量守恒，当小球下降至 $y$ 处时，满足 $\frac{1}{2}mv^{2} = mgy$，因此速度大小 $v = \sqrt{2gy}$。又 $v \equiv \frac{\mathrm{d}s}{\mathrm{d}t} = \frac{\sqrt{(\mathrm{d}x)^{2}+(\mathrm{d}y)^{2}}}{\mathrm{d}t} = \frac{\mathrm{d}x\sqrt{1+y'^{2}}}{\mathrm{d}t}$，得到下落到 $A$ 点用时
+\begin{equation}
+  T[y] = \int_{0}^{x_{A}} \mathrm{d}x\,\frac{\sqrt{1 + y'^{2}}}{\sqrt{2gy}}, \label{eq:1.43}
+\end{equation}
+其是轨道形状 $y(x)$ 的泛函。接下来当然可以直接变分得到对应的欧拉-拉格朗日方程。不过更方便的方法是观察 \eqref{eq:1.43} 的被积函数 $L = \frac{\sqrt{1+y'^{2}}}{\sqrt{2gy}}$，其与积分变量 $x$ 无关，这正是 \eqref{eq:1.40} 的情况。因此得到
+\[
+  \frac{\partial L}{\partial y'}y' - L = -\frac{1}{\sqrt{2gy}\sqrt{1 + y'^{2}}} = \text{常数},
+\]
+即 $y(x)$ 满足
+\begin{equation}
+  y(1 + y'^{2}) = \text{常数}. \label{eq:1.44}
+\end{equation}
+可以验证 \eqref{eq:1.44} 有参数方程解（有 $y'(x) \equiv y'(\theta)/x'(\theta)$），$y(\theta) = a(1 - \cos\theta)$ 和 $x(\theta) = a(\theta - \sin\theta)$，其所描述的曲线即摆线（cycloid），也被称作悬链线（catenary）。这里常数 $a$ 的值由底端（$A$ 点）的位置决定。因此最速下降曲线是摆线的一部分，如图~\ref{fig:1.8} 所示。有趣的是，最速下降曲线与小球质量和重力加速度都没有关系。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_8.tex}
+  \caption{最速下降曲线（实线部分）与摆线。从上到下 3 条曲线分别对应底端坐标 $\{x_{A}, y_{A}\} = \{1, 0.5\}$、$\{2, 1\}$ 和 $\{4, 1.5\}$。}
+  \label{fig:1.8}
+\end{figure}
+
+\subsection{多个变量与多元函数}
+
+到目前为止，我们只讨论了只依赖单个函数 $f(t)$ 的泛函，即 $S = S[f]$。以上所有讨论对于多个独立函数 $f_{1}(t), f_{2}(t), \cdots$ 的泛函的推广是直接的。考虑泛函
+\begin{equation}
+  S = S[f_{1}, f_{2}, \dots] = \int \mathrm{d}t\,L(t, f_{1}, f_{2}, \dots, f_{1}', f_{2}', \dots). \label{eq:1.45}
+\end{equation}
+其极值同样要求
+\begin{equation}
+  \delta S \simeq \int \mathrm{d}t\left(\frac{\delta S}{\delta f_{1}}\delta f_{1} + \frac{\delta S}{\delta f_{2}}\delta f_{2} + \dots\right) = 0. \label{eq:1.46}
+\end{equation}
+因为函数 $f_{1}, f_{2}, \cdots$ 是独立的，其变分 $\delta f_{1}, \delta f_{2}, \cdots$ 也是互相独立的，因此上式成立必然要求每一项的系数都为零，于是泛函取极值即要求
+\begin{equation}
+  \frac{\delta S}{\delta f_{1}} = 0, \quad \frac{\delta S}{\delta f_{2}} = 0, \quad \dots. \label{eq:1.47}
+\end{equation}
+
+\begin{example}[多个函数的泛函]
+考虑依赖于两个函数 $f(t)$ 和 $n(t)$ 的泛函
+\[
+  S[f, n] = \int \mathrm{d}t\,\frac{1}{2}\left[\frac{1}{n(t)}(f'(t))^{2} - n(t)(f(t))^{2}\right].
+\]
+因为 $f(t)$ 和 $n(t)$ 是两个独立的函数，我们可以对其分别做变分。首先对 $f(t)$ 做变分，得到
+\[
+  \delta S = \int \mathrm{d}t\,\frac{1}{2}\left(\frac{1}{n}2f'\delta f' - n 2f\delta f\right) \simeq \int \mathrm{d}t\left[-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{f'}{n}\right) - nf\right]\delta f,
+\]
+因此 $\delta S = 0$ 要求
+\begin{equation}
+  -\frac{\delta S}{\delta f} = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{f'}{n}\right) + nf = 0. \label{eq:1.48}
+\end{equation}
+对 $n(t)$ 做变分，得到
+\[
+  \delta S = \int \mathrm{d}t\,\frac{1}{2}\left(-\frac{1}{n^{2}}\delta n f'^{2} - \delta n f^{2}\right),
+\]
+因此 $\delta S = 0$ 要求
+\begin{equation}
+  -\frac{\delta S}{\delta n} = \frac{1}{2}\left[\left(\frac{f'}{n}\right)^{2} + f^{2}\right] = 0. \label{eq:1.49}
+\end{equation}
+泛函 $S[f,n]$ 取极值的必要条件即 $f(t)$ 和 $n(t)$ 满足微分方程 \eqref{eq:1.48} 和 \eqref{eq:1.49}。
+\end{example}
+
+泛函中的函数也可以是多元函数。以单个函数 $f$ 的泛函 $S[f]$ 为例，设 $f$ 是 $t$ 和 $x$ 的二元函数 $f = f(t,x)$。简单起见，我们只考虑 $L$ 含有 $f$ 的一阶导数，泛函具有形式
+\begin{equation}
+  S[f] = \iint \mathrm{d}t\,\mathrm{d}x\,L\left(t, x, f, \frac{\partial f}{\partial t}, \frac{\partial f}{\partial x}\right). \label{eq:1.50}
+\end{equation}
+同样按照第~1.3.3 节中的步骤，泛函的一阶变分为
+\begin{align*}
+  \delta S &= \iint \mathrm{d}t\,\mathrm{d}x\,\delta L\left(t, x, f, \frac{\partial f}{\partial t}, \frac{\partial f}{\partial x}\right) \\
+  &= \iint \mathrm{d}t\,\mathrm{d}x\left[\frac{\partial L}{\partial f}\delta f + \frac{\partial L}{\partial\left(\frac{\partial f}{\partial t}\right)}\delta\left(\frac{\partial f}{\partial t}\right) + \frac{\partial L}{\partial\left(\frac{\partial f}{\partial x}\right)}\delta\left(\frac{\partial f}{\partial x}\right)\right] \\
+  &\simeq \iint \mathrm{d}t\,\mathrm{d}x\left[\frac{\partial L}{\partial f} - \frac{\partial}{\partial t}\left(\frac{\partial L}{\partial\left(\frac{\partial f}{\partial t}\right)}\right) - \frac{\partial}{\partial x}\left(\frac{\partial L}{\partial\left(\frac{\partial f}{\partial x}\right)}\right)\right]\delta f,
+\end{align*}
+所以泛函取极值的必要条件即
+\begin{equation}
+  \frac{\delta S}{\delta f} = \frac{\partial L}{\partial f} - \frac{\partial}{\partial t}\left(\frac{\partial L}{\partial\left(\frac{\partial f}{\partial t}\right)}\right) - \frac{\partial}{\partial x}\left(\frac{\partial L}{\partial\left(\frac{\partial f}{\partial x}\right)}\right) = 0, \label{eq:1.51}
+\end{equation}
+其是 $f(t,x)$ 的偏微分方程。以上讨论对多个多元函数的泛函的推广是直接的。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[1.1] 给定 $f(t)$ 的泛函 $S[f] = -\int \mathrm{d}t\,e^{-V(f(t))}\sqrt{1 - (f'(t))^{2}}$，其中 $V$ 是 $f$ 的任意函数。求 $S[f]$ 取极值时，$f(t)$ 的欧拉-拉格朗日方程。
+  \item[1.2] 给定 $f(t)$ 的泛函 $S[f] = \int \mathrm{d}t\,L$，其中 $L = (f'(t))^{2} + f(t)f'(t) + \frac{1}{2}f(t)f''(t)$。（1）求一阶泛函导数 $\frac{\delta S}{\delta f}$；（2）将 $L$ 改写成 $L = \tilde{L} + \frac{\mathrm{d}F}{\mathrm{d}t}$ 的形式，要求 $\tilde{L}$ 中不包含 $f''(t)$，求 $\tilde{L}$ 和 $F$；（3）求泛函 $\tilde{S}[f] = \int \mathrm{d}t\,\tilde{L}$ 的一阶泛函导数 $\frac{\delta \tilde{S}}{\delta f}$，并比较其和 $\frac{\delta S}{\delta f}$ 的异同。
+  \item[1.3] 给定两个函数 $n(t)$ 和 $a(t)$ 的泛函 $S[n, a] = \int_{t_{1}}^{t_{2}} \mathrm{d}t\,na^{3}\left(A(n) + 3B(n)\frac{a'^{2}}{n^{2}a^{2}}\right)$，其中 $A, B$ 是 $n(t)$ 的任意函数。求泛函 $S[n, a]$ 取极值时，$n(t)$ 和 $a(t)$ 的欧拉-拉格朗日方程。
+  \item[1.4] 给定二元函数 $f(t,x)$ 的泛函 $S[f] = \iint \mathrm{d}t\,\mathrm{d}x\,\frac{1}{2}\left[\left(\frac{\partial f(t,x)}{\partial t}\right)^{2} - \left(\frac{\partial f(t,x)}{\partial x}\right)^{2} - m^{2}f^{2}(t,x)\right]$，其中 $m$ 是常数。求泛函 $S[f]$ 取极值时 $f(t,x)$ 的欧拉-拉格朗日方程。
+  \item[1.5] 考虑一条不可拉伸、质量均匀的柔软细绳，长为 $l$，质量为 $m$。细绳两端点悬挂于相同高度，水平距离为 $a\,(a < l)$。（1）选择合适的坐标，求细绳总的重力势能 $V$ 作为细绳形状的泛函；（2）求细绳重力势能取极值时，细绳形状所满足的欧拉-拉格朗日方程。
+  \item[1.6] 考虑 3 维欧氏空间中的任意 2 维曲面，取直角坐标，曲面方程为 $z = z(x, y)$。曲面上任意两固定点，由曲面上的任一曲线连接。曲线方程为 $x = x(\lambda), y = y(\lambda)$，这里 $\lambda$ 是曲线的参数。（1）求曲线的长度 $S$ 作为 $x(\lambda)$ 和 $y(\lambda)$ 的泛函 $S[x, y]$；（2）求曲线长度 $S$ 取极值时，$x(\lambda)$ 和 $y(\lambda)$ 的欧拉-拉格朗日方程；（3）当曲面为以下情况时，求解 $x(\lambda)$ 和 $y(\lambda)$：（3.1）平面 $z = ax + by + c$（$a, b, c$ 为常数）；（3.2）球面 $z = \sqrt{R^{2} - x^{2} - y^{2}}$（$R$ 为常数）；（3.3）锥面 $z = H\left(1 - \frac{1}{R}\sqrt{x^{2} + y^{2}}\right)$（$H, R$ 为常数）。
+  \item[1.7] 假设地球质量均匀分布，密度为 $\rho$，半径为 $R$。如图~\ref{fig:1.9} 所示，在地球内部钻一个光滑隧道，隧道处于过球心的大圆平面内。一个物体从 $A$ 点静止滑入，则最终将由 $B$ 点滑出。在轨道平面取极坐标 $\{r, \phi\}$，求轨道形状 $r(\phi)$ 满足什么方程时物体穿过隧道的时间最短。（提示：地球内部距离中心 $r$ 处质量为 $m$ 的粒子的牛顿引力势能为 $U(r) = \frac{2}{3}\pi G m \rho r^{2}$，其中 $G$ 为牛顿引力常数。）
+  \begin{center}
+    \input{figures/tikz/fig1_9.tex}
+    \captionof{figure}{}\label{fig:1.9}
+  \end{center}
+  \item[1.8] 数学上将面积取极值的曲面称作极小曲面。如图~\ref{fig:1.10} 所示，$\{x, y\}$-平面上给定的 $A$ 点和 $B$ 点之间有曲线 $y(x)$，此曲线绕 $x$ 轴旋转而成旋转曲面。（1）求此旋转曲面面积取极小值时 $y(x)$ 满足的微分方程；（2）求 $y(x)$ 的解。
+  \begin{center}
+    \input{figures/tikz/fig1_10.tex}
+    \captionof{figure}{}\label{fig:1.10}
+  \end{center}
+  \item[1.9] 并不是所有的微分方程都是欧拉-拉格朗日方程。（1）证明 $f''(t) + 2\lambda f'(t) + \omega^{2}f(t) = 0$（$\lambda, \omega$ 为常数）在 $\lambda \neq 0$ 时不是欧拉-拉格朗日方程，即不存在泛函 $S[f]$，使得 $\frac{\delta S}{\delta f}$ 等于方程左边；（2）引入新变量 $q = e^{\lambda t}f$，求 $q$ 所满足的方程；（3）求 $q$ 的方程作为欧拉-拉格朗日方程所对应的泛函 $\widetilde{S}[q]$。
+\end{enumerate}

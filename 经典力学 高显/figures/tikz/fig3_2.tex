@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \def\R{1.75}
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (\R);
+  \draw[dashed] (O) ellipse [x radius=\R, y radius=0.45];
+  % Axes
+  \draw[->] (O) -- (0,2.25) node[above] {$z$};
+  \draw[->] (O) -- (2.25,0) node[right] {$y$};
+  \draw[->] (O) -- (-1.15,-0.95) node[below left] {$x$};
+  % Latitude ring & meridian
+  \coordinate (P) at (0.72,1.02);
+  \coordinate (Q) at (1.05,0.88);
+  \draw[dashed] (O) -- (P);
+  \draw[dashed] (O) -- (0.72,-0.25);
+  \draw[dashed] (P) -- (0.72,-0.25);
+  \draw[very thick] (P) -- (Q) node[midway, above right=0pt, font=\scriptsize] {$\mathrm{d}s$};
+  \fill (P) circle (1.6pt);
+  \fill (Q) circle (1.6pt);
+  % Angles
+  \draw (0,0.55) arc[start angle=90, end angle=55, radius=0.55];
+  \node[font=\scriptsize] at (0.18,0.72) {$\theta$};
+  \draw (-0.30,-0.25) arc[start angle=-140, end angle=-20, x radius=0.48, y radius=0.22];
+  \node[font=\scriptsize] at (0.10,-0.45) {$\phi$};
+  \node[left=2pt, font=\scriptsize] at (0.38,0.55) {$R$};
+\end{tikzpicture}

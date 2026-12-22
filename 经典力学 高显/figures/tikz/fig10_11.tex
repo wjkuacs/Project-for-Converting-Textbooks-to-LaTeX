@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small]
+  % Cycloidal jaws (Huygens isochronous pendulum)
+  \draw[very thick, domain=0:2.6, samples=60] plot ({0.55*(\x - sin(deg(\x)))}, {-0.55*(1 - cos(deg(\x)))});
+  \draw[very thick, domain=0:2.6, samples=60] plot ({-0.55*(\x - sin(deg(\x)))}, {-0.55*(1 - cos(deg(\x)))});
+  % String wrapping around left jaw
+  \draw[thick] (0,0) -- (0.35,-0.55) -- (0.95,-1.55);
+  \fill (0,0) circle (1.8pt) node[above=2pt] {$O$};
+  \fill (0.35,-0.55) circle (1.5pt) node[above right=0pt, font=\scriptsize] {$A$};
+  \fill (0.95,-1.55) circle (2.8pt) node[right=2pt] {$m$};
+\end{tikzpicture}

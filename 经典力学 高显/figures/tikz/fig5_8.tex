@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small]
+  \def\R{1.45}
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (\R);
+  \draw[dashed] (O) ellipse [x radius=\R, y radius=0.42];
+  \fill (O) circle (1.6pt);
+  \coordinate (M1) at (-0.52,0.88);
+  \coordinate (M2) at (0.68,0.66);
+  \draw[dashed] (O) -- (M1);
+  \draw[dashed] (O) -- (M2) node[midway, below right=0pt, font=\scriptsize] {$R$};
+  \draw[thick, dashed] (M1) .. controls (0.05,1.02) and (0.35,0.88) .. (M2);
+  \fill (M1) circle (2.6pt) node[above left=1pt] {$m_{1}$};
+  \fill (M2) circle (2.6pt) node[above right=1pt] {$m_{2}$};
+  \draw (M1) ++(-118:0.42) arc[start angle=-118, end angle=-44, radius=0.42];
+  \node[font=\scriptsize] at (0.04,0.60) {$\alpha$};
+\end{tikzpicture}

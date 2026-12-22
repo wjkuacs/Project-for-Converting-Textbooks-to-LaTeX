@@ -1,0 +1,48 @@
+\begin{tikzpicture}[font=\small]
+  % (a) Kepler effective potential V_eff(r) = -1/r + 1/(2 r^2)
+  \begin{scope}
+    \begin{axis}[
+      width=5.2cm, height=4.0cm,
+      xmin=0.35, xmax=5.5, ymin=-0.75, ymax=0.75,
+      axis lines=middle,
+      xlabel={$r$}, ylabel={$V_{\mathrm{eff}}(r)$},
+      xtick=\empty, ytick=\empty,
+      clip=true,
+    ]
+      \addplot[very thick, domain=0.38:5.4, samples=120] {-1/x + 0.5/(x*x)};
+      % Energy levels
+      \draw[dashed] (axis cs:0.4,0.3) -- (axis cs:5.4,0.3) node[left, font=\scriptsize] {$E > 0$};
+      \draw[dashed] (axis cs:0.4,-0.25) -- (axis cs:5.4,-0.25);
+      \fill (axis cs:1.0,-0.5) circle (1.6pt);
+      \node[below=2pt, font=\scriptsize] at (axis cs:1.0,-0.5) {$r_{\mathrm{m}}$};
+      \fill (axis cs:0.5,0) circle (1.4pt);
+      \node[above right=0pt, font=\scriptsize] at (axis cs:0.5,0) {$r_{0}$};
+    \end{axis}
+    \node at (2.0,-0.45) {(a)};
+  \end{scope}
+
+  % (b) Conic sections r(phi) = p / (1 + e cos phi), p = 1
+  \begin{scope}[xshift=5.6cm]
+    \begin{axis}[
+      width=5.2cm, height=4.0cm,
+      axis equal image,
+      xmin=-2.6, xmax=2.0, ymin=-2.0, ymax=2.0,
+      axis lines=none,
+    ]
+      % e = 0 circle
+      \addplot[thick, domain=0:360, samples=100] ({cos(x)}, {sin(x)});
+      % e = 0.5 ellipse
+      \addplot[very thick, domain=0:360, samples=120] ({(1/(1+0.5*cos(x)))*cos(x)}, {(1/(1+0.5*cos(x)))*sin(x)});
+      % e = 1 parabola
+      \addplot[dashed, domain=-122:122, samples=100] ({(1/(1+cos(x)))*cos(x)}, {(1/(1+cos(x)))*sin(x)});
+      % e = 1.5 hyperbola
+      \addplot[densely dotted, thick, domain=-115:115, samples=100] ({(1/(1+1.5*cos(x)))*cos(x)}, {(1/(1+1.5*cos(x)))*sin(x)});
+      \fill (axis cs:0,0) circle (1.8pt);
+      \node[right=1pt, font=\scriptsize] at (axis cs:0.95,0.2) {$e=0$};
+      \node[left=1pt, font=\scriptsize] at (axis cs:-1.9,0.2) {$e=0.5$};
+      \node[above left=0pt, font=\scriptsize] at (axis cs:-1.5,1.4) {$e=1$};
+      \node[right=1pt, font=\scriptsize] at (axis cs:-0.25,1.6) {$e=1.5$};
+    \end{axis}
+    \node at (2.0,-0.45) {(b)};
+  \end{scope}
+\end{tikzpicture}

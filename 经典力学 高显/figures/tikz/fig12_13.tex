@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % (a) Regular precession (no loops)
+  \begin{scope}[shift={(0,0)}]
+    \draw[dashed, gray!70] (-1.45,0.65) -- (1.45,0.65);
+    \draw[dashed, gray!70] (-1.45,-0.55) -- (1.45,-0.55);
+    \node[left=2pt, font=\footnotesize] at (-1.45,0.65) {$\theta_1$};
+    \node[left=2pt, font=\footnotesize] at (-1.45,-0.55) {$\theta_2$};
+    \draw[thick, blue!75!black, domain=-1.35:1.35, samples=120, smooth]
+      plot (\x, {0.05 + 0.6*sin(deg(5.5*\x))});
+    \node[below, font=\small] at (0,-0.85) {(a)};
+  \end{scope}
+
+  % (b) Reverse precession (with loops)
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[dashed, gray!70] (-1.55,0.65) -- (1.55,0.65);
+    \draw[dashed, gray!70] (-1.55,-0.55) -- (1.55,-0.55);
+    \node[left=2pt, font=\footnotesize] at (-1.55,0.65) {$\theta_1$};
+    \node[left=2pt, font=\footnotesize] at (-1.55,-0.55) {$\theta_2$};
+    \draw[thick, blue!75!black, domain=0.25:4.4*pi, samples=200, smooth]
+      plot ({-1.30 + 0.19*\x - 0.34*sin(deg(\x))}, {0.05 + 0.6*cos(deg(\x))});
+    \node[below, font=\small] at (0,-0.85) {(b)};
+  \end{scope}
+
+  % (c) Critical precession (with cusps)
+  \begin{scope}[shift={(8.4,0)}]
+    \draw[dashed, gray!70] (-1.55,0.65) -- (1.55,0.65);
+    \draw[dashed, gray!70] (-1.55,-0.55) -- (1.55,-0.55);
+    \node[left=2pt, font=\footnotesize] at (-1.55,0.65) {$\theta_1$};
+    \node[left=2pt, font=\footnotesize] at (-1.55,-0.55) {$\theta_2$};
+    \draw[thick, blue!75!black, domain=0.15:4.35*pi, samples=200, smooth]
+      plot ({-1.30 + 0.19*\x - 0.19*sin(deg(\x))}, {0.05 + 0.6*cos(deg(\x))});
+    \node[below, font=\small] at (0,-0.85) {(c)};
+  \end{scope}
+\end{tikzpicture}

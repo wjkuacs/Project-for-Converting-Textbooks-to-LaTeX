@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-4.2,0) -- (4.4,0) node[right, font=\footnotesize] {$\mathrm{Re}(r)$};
+  \draw[->, thick] (0,-1.8) -- (0,1.9) node[above, font=\footnotesize] {$\mathrm{Im}(r)$};
+
+  % Symmetric branch cuts [-r_2, -r_1] and [r_1, r_2]
+  \draw[decorate, decoration={zigzag, segment length=4pt, amplitude=1.4pt}, thick] (-3.0,0) -- (-1.3,0);
+  \draw[decorate, decoration={zigzag, segment length=4pt, amplitude=1.4pt}, thick] (1.3,0) -- (3.0,0);
+  \fill[black] (-3.0,0) circle (1.6pt) node[below=4pt, font=\footnotesize] {$-r_2$};
+  \fill[black] (-1.3,0) circle (1.6pt) node[below=4pt, font=\footnotesize] {$-r_1$};
+  \fill[black] (1.3,0) circle (1.6pt) node[below=4pt, font=\footnotesize] {$r_1$};
+  \fill[black] (3.0,0) circle (1.6pt) node[below=4pt, font=\footnotesize] {$r_2$};
+
+  % Contours C_*' and C_*
+  \draw[thick, blue!75!black, postaction={decorate, decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}}}]
+    (-2.15,0) ellipse (1.18 and 0.42);
+  \node[above, font=\footnotesize, blue!75!black] at (-2.15,0.42) {$\mathcal{C}'_*$};
+  \draw[thick, blue!75!black, postaction={decorate, decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}}}]
+    (2.15,0) ellipse (1.18 and 0.42);
+  \node[above, font=\footnotesize, blue!75!black] at (2.15,0.42) {$\mathcal{C}_*$};
+
+  % Origin contour C_0
+  \fill[red!80!black] (0,0) circle (1.6pt);
+  \draw[thick, red!75!black, postaction={decorate, decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}}}]
+    (0,0) circle (0.45);
+  \node[above, font=\footnotesize, red!75!black] at (0,0.45) {$\mathcal{C}_0$};
+
+  % Outer contour C_\infty
+  \draw[thick, teal!75!black, postaction={decorate, decoration={markings, mark=at position 0.15 with {\arrow{Stealth}}}}]
+    (0,0) ellipse (3.9 and 1.48);
+  \node[above right, font=\footnotesize, teal!75!black] at (2.7,1.05) {$\mathcal{C}_\infty$};
+\end{tikzpicture}

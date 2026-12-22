@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=8.2cm, height=4.2cm,
+    xmin=0, xmax=3.14, ymin=-1.1, ymax=1.4,
+    xlabel={$\theta$}, ylabel={$V_{\mathrm{eff}}(\theta)$},
+    xtick={0, 0.785, 1.57, 2.356, 3.14},
+    xticklabels={$0$, $\frac{\pi}{4}$, $\frac{\pi}{2}$, $\frac{3\pi}{4}$, $\pi$},
+    ytick={-1,0,1},
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    clip=true,
+  ]
+    \addplot[very thick, domain=0.05:3.09, samples=160] {-cos(deg(x)) + 0.005/(sin(deg(x))^2)};
+  \end{axis}
+\end{tikzpicture}

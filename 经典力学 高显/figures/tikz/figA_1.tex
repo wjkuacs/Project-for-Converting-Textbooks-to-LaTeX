@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Cyclic order circle for Levi-Civita symbol epsilon_{ijk}
+  \def\R{1.05}
+  \node[draw, circle, fill=blue!10, thick, minimum size=0.65cm] (n1) at (90:\R) {$1$};
+  \node[draw, circle, fill=blue!10, thick, minimum size=0.65cm] (n2) at (330:\R) {$2$};
+  \node[draw, circle, fill=blue!10, thick, minimum size=0.65cm] (n3) at (210:\R) {$3$};
+  \draw[->, thick, blue!75!black] (n1) to[bend left=22] (n2);
+  \draw[->, thick, blue!75!black] (n2) to[bend left=22] (n3);
+  \draw[->, thick, blue!75!black] (n3) to[bend left=22] (n1);
+  \node[font=\footnotesize, blue!75!black] at (0,0) {$+1$};
+  % Counter-clockwise -1 note
+  \draw[->, dashed, red!75!black] (120:1.5) arc[start angle=120, end angle=175, radius=1.5];
+  \node[font=\footnotesize, red!75!black, left] at (155:1.5) {$-1$};
+\end{tikzpicture}

@@ -1,0 +1,382 @@
+\chapter{可积系统}
+
+\section{寻找最简单的正则变量}
+
+\subsection{将相流“拉直”}
+
+从正则变换和哈密顿-雅可比理论的讨论，我们已经看到选择合适的正则变量（即相空间坐标）的重要性。哈密顿-雅可比理论的核心思想是寻找一个正则变换，将哈密顿量变成零。那么能否找到既能体现演化，又足够简单的正则坐标？这个问题相当于问：能否找一个正则变换，把相流变成“匀速流动的水平直线”？如图~\ref{fig:17.1} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig17_1.tex}
+  \caption{作用-角变量——将相流“拉直”。}
+  \label{fig:17.1}
+\end{figure}
+
+我们只考虑哈密顿量不含时的系统。在新坐标下相流变成平行于坐标轴的直线，这意味着新的动量 $J$ 是常数，哈密顿量只是新动量的函数 $H = H(J)$（即新坐标 $\phi$ 是循环坐标），且 $\dot{\phi} = \frac{\partial H(J)}{\partial J} =$ 常数。这样的一对正则变量即被称作作用-角变量（action-angle variables），通常记作 $\{\phi, J\}$。其中 $J$ 被称作作用变量（action variable），$\phi$ 被称作角变量（angle variable）。
+
+\begin{example}[一维谐振子的作用-角变量]
+在例 15.3 中，令 $Q \to \phi, P \to J$，正则变换 \eqref{eq:15.26} 即
+\begin{equation}
+  q = \sqrt{\frac{2J}{m\omega}}\sin\phi, \quad p = \sqrt{2Jm\omega}\cos\phi. \label{eq:17.1}
+\end{equation}
+哈密顿量 $H = \frac{p^2}{2m} + \frac{1}{2}m\omega^2 q^2$ 变换为
+\begin{equation}
+  H \equiv E = \omega J, \quad \Rightarrow \quad J(E) = \frac{E}{\omega}. \label{eq:17.2}
+\end{equation}
+在新的正则坐标 $\{\phi, J\}$ 下，$\phi$ 成为循环坐标，满足 $\dot{\phi} = \frac{\partial H}{\partial J} = \omega$，即 $\phi = \omega t + \phi_0$。如图~\ref{fig:17.2} 所示，相流由椭圆变为水平直线，并等价于半无限圆柱面上的圆周。
+
+\begin{center}
+  \input{figures/tikz/fig17_2.tex}
+  \captionof{figure}{一维谐振子的作用-角变量。}
+  \label{fig:17.2}
+\end{center}
+\end{example}
+
+\subsection{可积系统}
+
+考虑自由度 $s$ 的不含时哈密顿系统，若能找到正则变换 $\{\bm{q}, \bm{p}\} \to \{\bm{\phi}, \bm{J}\}$，使得新的哈密顿量只是新广义动量的函数
+\begin{equation}
+  K = K(J_1, \dots, J_s), \label{eq:17.3}
+\end{equation}
+则新广义动量为运动常数，新广义坐标满足
+\begin{equation}
+  J_a = \text{常数}, \quad \dot{\phi}^a = \frac{\partial K(\bm{J})}{\partial J_a} = \text{常数} \equiv \omega^a, \quad \Rightarrow \quad \phi^a = \omega^a t + \phi^a(0), \quad a = 1, \dots, s. \label{eq:17.4}
+\end{equation}
+此时系统即被称为可积（integrable）系统，相应的变量 $\{\bm{\phi}, \bm{J}\}$ 即作用-角变量，满足基本泊松括号：
+\begin{equation}
+  [\phi^a, \phi^b] = 0, \quad [J_a, J_b] = 0, \quad [\phi^a, J_b] = \delta^a_b, \quad a, b = 1, \dots, s. \label{eq:17.5}
+\end{equation}
+\textbf{可积系统的刘维尔定理}（Liouville's theorem on integrable systems）指出：如果能找到 $s$ 个独立的运动常数 $\{C_1, \dots, C_s\}$，且互相泊松对易，即满足
+\begin{equation}
+  C_a = C_a(\bm{q}, \bm{p}) = \text{常数}, \quad [C_a, C_b] = 0, \quad a, b = 1, \dots, s, \label{eq:17.6}
+\end{equation}
+则系统必然是可积的。在有界情形下，完全可积系统的轨迹位于拓扑为 $\mathbf{S}^1 \times \mathbf{S}^1 \times \cdots \times \mathbf{S}^1$ 的超曲面上，被称作不变环面（invariant tori）。
+
+\begin{example}[可积系统]
+中心势场中的粒子有 3 个自由度。虽然角动量和 LRL 矢量的各个分量互相不完全对易，但 $\{H, J_3, \bm{J}^2\}$ 是 3 个互相独立且泊松对易的运动常数，因此中心势场中粒子的运动是可积的。自由粒子 $\{H, p_x, p_y\}$（或 $\{p_x, p_y, p_z\}$）同样构成 3 个独立且对易的运动常数，因此也是可积系统。
+\end{example}
+
+\subsection{周期运动}
+
+周期运动可以分为两类（如图~\ref{fig:17.3} 所示）：
+\begin{itemize}
+  \item \textbf{摆动}（libration）：坐标 $q$ 在有限区间 $[q_{\min}, q_{\max}]$ 内往复运动，相流为闭合曲线；
+  \item \textbf{转动}（rotation）：坐标 $q$ 随时间单调变化，但动量 $p$ 是 $q$ 的周期函数。
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig17_3.tex}
+  \caption{周期运动的相图。(a) 摆动。(b) 转动。}
+  \label{fig:17.3}
+\end{figure}
+
+对于不含时多自由度系统，若存在一组广义坐标使哈密顿特征函数具有完全分离变量形式
+\begin{equation}
+  W(q^1, \dots, q^s, \alpha_1, \dots, \alpha_s) = W_1(q^1, \bm{\alpha}) + \cdots + W_s(q^s, \bm{\alpha}), \label{eq:17.7}
+\end{equation}
+则称系统为可分离变量（separable）系统，此时 $p_a = \frac{\partial W_a(q^a, \bm{\alpha})}{\partial q^a}$（$a$ 不求和）。若每个自由度都做周期运动，则称系统做多周期（multiply periodic）运动。当且仅当所有自由度的频率之比都是有理数（公度，commensurate）时，系统整体才做周期运动。
+
+\begin{example}[二维谐振子的周期运动]
+考虑 2 维谐振子 $H = \frac{1}{2m}(p_1^2 + p_2^2) + \frac{1}{2}m\omega_1^2(q^1)^2 + \frac{1}{2}m\omega_2^2(q^2)^2$，其哈密顿特征函数可分离变量，两个自由度分别以频率 $\omega_1, \omega_2$ 做周期运动。只有当 $\omega_1/\omega_2$ 为有理数时，整体轨迹才是闭合周期曲线，如图~\ref{fig:17.4} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig17_4.tex}
+  \captionof{figure}{2 维谐振子在 $\{q^1, q^2\}$ 平面上的相图。其中频率比值 $\omega_1/\omega_2$ 分别为：(a) $2/5$，(b) $5/12$，(c) $1/\sqrt{5}$。}
+  \label{fig:17.4}
+\end{center}
+\end{example}
+
+\section{作用-角变量}
+
+\subsection{单自由度}
+
+如图~\ref{fig:17.5} 所示，由正则变换保相平面面积不变的性质，无论是摆动还是转动，在一个周期内相流围成或扫过的面积 $A(E) = \oint p\,\mathrm{d}q$ 等于 $\{\phi, J\}$ 平面上矩形的面积 $2\pi J$，从而定义作用变量
+\begin{equation}
+  \boxed{J = J(E) := \frac{A(E)}{2\pi} = \frac{1}{2\pi}\oint p\,\mathrm{d}q.} \label{eq:17.8}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig17_5.tex}
+  \caption{单自由度系统周期运动的作用-角变量。(a) 摆动情形，(b) 转动情形，(c) 作用-角变量。}
+  \label{fig:17.5}
+\end{figure}
+
+由 \eqref{eq:17.8} 反解出 $E = H(J)$，角变量的基本频率为
+\begin{equation}
+  \boxed{\dot{\phi} = \frac{\partial H(J)}{\partial J} = \text{常数} \equiv \omega(J).} \label{eq:17.9}
+\end{equation}
+对于 $H = \frac{p^2}{2m} + V(q)$ 的摆动情形，
+\begin{equation}
+  J(E) = \frac{1}{\pi}\int_{q_{\min}}^{q_{\max}}\mathrm{d}q\,\sqrt{2m(E - V(q))}. \label{eq:17.10}
+\end{equation}
+
+\begin{example}[一维势阱中粒子的作用-角变量]
+考虑 $V(q) = V_0\tan^2\left(\frac{\pi}{2}\frac{q}{q_0}\right)$（$V_0, q_0 > 0$），如图~\ref{fig:17.6} 所示。由 \eqref{eq:17.10} 解析积出：
+\begin{equation}
+  J(E) = \frac{2}{\pi}q_0\sqrt{2m}\left(\sqrt{E + V_0} - \sqrt{V_0}\right). \label{eq:17.11}
+\end{equation}
+反解得 $E = \frac{\pi^2 J^2}{8mq_0^2} + \frac{\pi J\sqrt{V_0}}{\sqrt{2m}\,q_0}$，从而角频率为
+\begin{equation}
+  \omega = \frac{\partial H(J)}{\partial J} = \frac{\pi\sqrt{E + V_0}}{\sqrt{2m}\,q_0}. \label{eq:17.12}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig17_6.tex}
+  \captionof{figure}{一维势阱中粒子的作用-角变量。(a) 势能 $V(q)$ 及相流。(b) $V_0 \ll E$ 时的 $V(q)$ 及相流。}
+  \label{fig:17.6}
+\end{center}
+\end{example}
+
+如图~\ref{fig:17.7} 所示，由两条相近相流之间的面积关系可得变换 $\{q, p\} \to \{\phi, J\}$ 的第 2 型和第 1 型生成函数：
+\begin{align}
+  \boxed{F_2(q, J) := \int_0^q p(q', J)\,\mathrm{d}q' \equiv W(q, J),} \label{eq:17.13} \\
+  \boxed{F_1(q, \phi) = W(q, J) - \phi J = \int_0^q p(q', J)\,\mathrm{d}q' - \phi J.} \label{eq:17.14}
+\end{align}
+经过一个周期，$\Delta F_2 = \Delta W = 2\pi J$，而 $\Delta F_1 = 2\pi J - 2\pi J = 0$，即 $F_1(q, \phi)$ 是 $\phi$ 的周期为 $2\pi$ 的周期函数。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig17_7.tex}
+  \caption{作用-角变量的生成函数。}
+  \label{fig:17.7}
+\end{figure}
+
+哈密顿-雅可比理论与作用-角变量方法的对比总结如下：
+\begin{center}
+\begin{tabular}{lll}
+  \toprule
+  & 哈密顿-雅可比理论 & 作用-角变量方法 \\
+  \midrule
+  正则变换的效果 & 将相流压成一点 & 将相流拉直 \\
+  生成函数 & 经典作用量 & 简约作用量 \\
+  变换后的哈密顿量 & $K = 0$ & $H = H(J)$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}[一维谐振子作用-角变量的生成函数]
+由 \eqref{eq:17.10} 得 $J(E) = \frac{E}{\omega}$，即 $H(J) = \omega J$。第 2 型生成函数为
+\begin{equation}
+  F_2(q, J) \equiv W(q, J) = \frac{1}{2}q\sqrt{2m\omega J - m^2\omega^2 q^2} + J\arcsin\left(q\sqrt{\frac{m\omega}{2J}}\right), \label{eq:17.15}
+\end{equation}
+由此得 $q = \sqrt{\frac{2J}{m\omega}}\sin\phi$，$p = \sqrt{2m\omega J}\cos\phi$，第 1 型生成函数为 $F_1(q, \phi) = \frac{1}{2}m\omega q^2\cot\phi$。
+\end{example}
+
+\begin{example}[单摆的作用-角变量]
+单摆的哈密顿量为 $H = \frac{p_\theta^2}{2ml^2} - mgl\cos\theta$。对于摆动（$-mgl < E < mgl$），
+\begin{equation}
+  J(E) = \frac{4}{\pi}l\sqrt{2m(E + mgl)}\,E\left(\frac{1}{2}\arccos\left(-\frac{E}{mgl}\right)\Big|\frac{2mgl}{E + mgl}\right), \label{eq:17.16}
+\end{equation}
+对于转动（$E > mgl$），
+\begin{equation}
+  J(E) = \frac{2}{\pi}l\sqrt{2m(E + mgl)}\,E\left(\frac{2mgl}{E + mgl}\right). \label{eq:17.17}
+\end{equation}
+其频率随能量的变化 $\omega = (\partial J/\partial E)^{-1}$ 如图~\ref{fig:17.8} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig17_8.tex}
+  \captionof{figure}{单摆的频率随能量的变化，其中 $\omega_0 \equiv \sqrt{\frac{g}{l}}$。}
+  \label{fig:17.8}
+\end{center}
+\end{example}
+
+\subsection{多自由度}
+
+对于可完全分离变量的多周期系统，每个自由度都可以定义作用变量（指标 $a$ 不求和）：
+\begin{equation}
+  \boxed{J_a := \frac{1}{2\pi}\oint p_a\,\mathrm{d}q^a = \frac{1}{2\pi}\oint \frac{\partial W_a(q^a, \bm{\alpha})}{\partial q^a}\,\mathrm{d}q^a, \quad a = 1, \dots, s.} \label{eq:17.18}
+\end{equation}
+将 $\bm{\alpha}$ 反解为 $\bm{J}$ 的函数后，变换后的哈密顿量为 $K = H(J_1, \dots, J_s)$，角变量 $\phi^a = \frac{\partial W(\bm{q}, \bm{J})}{\partial J_a}$ 的运动方程为
+\begin{equation}
+  \dot{\phi}^a = \frac{\partial H}{\partial J_a} = \text{常数} \equiv \omega^a = \frac{2\pi}{\tau_a}, \quad a = 1, \dots, s. \label{eq:17.19}
+\end{equation}
+
+\begin{example}[二维谐振子的作用-角变量]
+由 \eqref{eq:17.18} 得 $J_1 = \frac{\alpha_1}{\omega_1}$，$J_2 = \frac{\alpha_2}{\omega_2}$，于是 $K = H = \omega_1 J_1 + \omega_2 J_2$。
+\end{example}
+
+\begin{example}[开普勒问题的作用-角变量]
+对于开普勒问题（$E < 0$），三个作用变量分别为
+\begin{align}
+  J_r &= \frac{1}{2\pi}\oint \mathrm{d}r\,\sqrt{2mE + 2m\frac{\alpha}{r} - \frac{J^2}{r^2}}, \label{eq:17.20} \\
+  J_\theta &= \frac{1}{2\pi}\oint \mathrm{d}\theta\,\sqrt{J^2 - \frac{p_\phi^2}{\sin^2\theta}}, \label{eq:17.21} \\
+  J_\phi &= \frac{1}{2\pi}\oint p_\phi\,\mathrm{d}\phi = p_\phi. \label{eq:17.22}
+\end{align}
+利用如图~\ref{fig:17.9} 和图~\ref{fig:17.10} 所示的复平面围道积分与留数定理，分别求得
+\begin{equation}
+  J_r = \alpha\sqrt{\frac{m}{2|E|}} - J, \quad J_\theta = J - p_\phi. \label{eq:17.23}
+\end{equation}
+反解得能量与基本频率：
+\begin{equation}
+  E = -\frac{m\alpha^2}{2(J_r + J_\theta + J_\phi)^2}, \quad \omega_r = \omega_\theta = \omega_\phi = \frac{(2|E|)^{3/2}}{\alpha\sqrt{m}}. \label{eq:17.24}
+\end{equation}
+三个自由度频率完全相等（完全简并），因此束缚轨道必定闭合。
+
+\begin{center}
+  \input{figures/tikz/fig17_9.tex}
+  \captionof{figure}{开普勒问题作用变量 $J_r$ 的积分围道。}
+  \label{fig:17.9}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig17_10.tex}
+  \captionof{figure}{开普勒问题作用变量 $J_\theta$ 的积分围道。}
+  \label{fig:17.10}
+\end{center}
+\end{example}
+
+\section{绝热不变量}
+
+\subsection{绝热不变量}
+
+考虑系统依赖于某个随时间缓慢变化的参数 $\lambda(t)$。设系统快速周期运动的周期为 $T$，参数缓慢变化的特征时间为 $\tau := |\lambda / \dot{\lambda}|$。绝热条件（adiabatic condition）即要求
+\begin{equation}
+  \boxed{T\left|\frac{\dot{\lambda}}{\lambda}\right| \ll 1.} \label{eq:17.25}
+\end{equation}
+
+\begin{example}[频率缓变的谐振子]
+对频率缓变的谐振子 $\omega(t) = \bar{\omega} + \epsilon t$，沿用第 1 型生成函数 $F_1(t, q, \phi) = \frac{1}{2}m\omega(t)q^2\cot\phi$，得新哈密顿量
+\begin{equation}
+  K(t, \phi, J) = \omega(t)J + \frac{\dot{\omega}(t)}{2\omega(t)}J\sin(2\phi). \label{eq:17.26}
+\end{equation}
+运动方程为
+\begin{equation}
+  \dot{\phi} = \omega(t) + \frac{\dot{\omega}(t)}{2\omega(t)}\sin(2\phi), \quad \dot{J} = -\frac{\dot{\omega}(t)}{\omega(t)}J\cos(2\phi). \label{eq:17.27}
+\end{equation}
+数值演化如图~\ref{fig:17.11}--\ref{fig:17.13} 所示：振幅与频率均明显变化，能量满足 $\langle E \rangle \propto \omega$，但作用变量 $J$（每个近似周期围成的相平面面积）近似保持不变。
+
+\begin{center}
+  \input{figures/tikz/fig17_11.tex}
+  \captionof{figure}{频率缓变谐振子 $\{q, p\}$ 的演化（参数取 $m = \bar{\omega} = 1, \epsilon = 0.1$）。}
+  \label{fig:17.11}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig17_12.tex}
+  \captionof{figure}{频率缓变谐振子的角频率 $\omega$ 与能量 $E$ 的演化。}
+  \label{fig:17.12}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig17_13.tex}
+  \captionof{figure}{频率缓变谐振子的作用-角变量 $\{\phi, J\}$ 的演化。}
+  \label{fig:17.13}
+\end{center}
+\end{example}
+
+在绝热变化过程中近似不变的量被称作绝热不变量（adiabatic invariant）。对于做周期运动的系统，作用变量 $J$ 就是绝热不变量。
+
+\begin{example}[摆长缓慢变化的单摆]
+图~\ref{fig:17.14} 所示为摆长缓慢变化的索尔维单摆，哈密顿量为 $H = \frac{p_\theta^2}{2ml^2(t)} - mgl(t)\cos\theta$。小摆角近似与大摆角情形的演化分别如图~\ref{fig:17.15} 和图~\ref{fig:17.16} 所示。大摆角时 $\tilde{E}/\omega$ 不再守恒，但作用变量 $J$ 依然保持近似不变。
+
+\begin{center}
+  \input{figures/tikz/fig17_14.tex}
+  \captionof{figure}{摆长缓慢变化的单摆（索尔维单摆）。}
+  \label{fig:17.14}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig17_15.tex}
+  \captionof{figure}{索尔维单摆的演化。参数取 $m=1$，$g=10$，$l_0=1$，$v=0.016$，$\theta(0)=0.1$，$p_\theta(0)=0$。}
+  \label{fig:17.15}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig17_16.tex}
+  \captionof{figure}{索尔维单摆在摆角很大时的演化。参数取 $m=1$，$g=10$，$l_0=1$，$v=0.01$，$\theta(0)=2$，$p_\theta(0)=0$。}
+  \label{fig:17.16}
+\end{center}
+\end{example}
+
+早期量子论的玻尔-索末菲量子化条件正是将绝热不变量 $J$ 量子化：
+\begin{equation}
+  J_a = \frac{1}{2\pi}\oint p_a\,\mathrm{d}q^a = n_a\hbar, \quad n_a = 1, 2, 3, \dots. \label{eq:17.28}
+\end{equation}
+代入开普勒问题 \eqref{eq:17.24} 并令 $\alpha = e^2$ 即得玻尔氢原子能级公式 $E_n = -\frac{me^4}{2\hbar^2 n^2}$（$n = n_r + n_\theta + n_\phi$）。
+
+\subsection{绝热不变量的一般证明}
+
+对于单自由度系统 $H = H(q, p, \lambda(t))$，取含时第 2 型生成函数 $W(q, J, \lambda(t))$，变换后的哈密顿量为
+\begin{equation}
+  K(\phi, J, t) = H(J, \lambda(t)) + \Lambda(\phi, J, \lambda(t))\dot{\lambda}(t), \label{eq:17.29}
+\end{equation}
+其中
+\begin{equation}
+  \Lambda(\phi, J, \lambda) := \left.\frac{\partial W(q, J, \lambda)}{\partial \lambda}\right|_{q=q(\phi,J,\lambda)} \equiv \left.\frac{\partial F_1(q, \phi, \lambda)}{\partial \lambda}\right|_{q=q(\phi,J,\lambda)}. \label{eq:17.30}
+\end{equation}
+作用变量的运动方程为 $\dot{J} = -\dot{\lambda}\frac{\partial \Lambda}{\partial \phi}$。对一个周期取平均（利用 $\Lambda$ 是 $\phi$ 的周期为 $2\pi$ 的周期函数）：
+\begin{equation}
+  \langle \dot{J} \rangle \approx -\frac{\dot{\lambda}}{2\pi}\int_0^{2\pi}\mathrm{d}\phi\,\frac{\partial \Lambda(\phi, J, \lambda)}{\partial \phi} = -\frac{\dot{\lambda}}{2\pi}\left(\Lambda\big|_{\phi=2\pi} - \Lambda\big|_{\phi=0}\right) = 0. \label{eq:17.31}
+\end{equation}
+即在一个周期内，作用变量 $J$ 的平均变化率为零，因此 $J$ 是绝热不变量。
+
+\subsection{哈内角}
+
+由 \eqref{eq:17.29}，角变量的平均变化率为
+\begin{equation}
+  \langle \dot{\phi} \rangle = \omega(J, \lambda) + A(J, \lambda)\dot{\lambda}, \quad A(J, \lambda) := \left\langle \frac{\partial \Lambda(\phi, J, \lambda)}{\partial J} \right\rangle. \label{eq:17.32}
+\end{equation}
+当参数 $\lambda$ 经历一个闭合循环 $\mathcal{C}_\lambda$ 回到初值时，除了动力学相位 $\int_0^\tau \omega(J, \lambda)\,\mathrm{d}t$ 之外，角变量还多出一项纯几何的附加变化——哈内角（Hannay angle）：
+\begin{equation}
+  \boxed{\Delta_{\mathrm{H}}\phi = \oint_{\mathcal{C}_\lambda} A(J, \lambda)\,\mathrm{d}\lambda = -\frac{\partial}{\partial J}\oint_{\mathcal{C}_\lambda}\langle p\,\mathrm{d}q(\phi, J, \lambda)\rangle = \oint_{\mathcal{C}_\lambda}\left\langle\frac{\partial \phi(q, p, \lambda)}{\partial \lambda}\right\rangle\mathrm{d}\lambda.} \label{eq:17.33}
+\end{equation}
+
+\begin{example}[傅科摆与哈内角]
+考虑角速度为 $\Omega$ 的转动参考系中频率为 $\omega$ 的 2 维各向同性谐振子，哈密顿量为
+\begin{equation}
+  H = \frac{p_r^2}{2m} + \frac{p_\phi^2}{2mr^2} + \Omega p_\phi + \frac{1}{2}m\omega^2 r^2. \label{eq:17.34}
+\end{equation}
+利用图~\ref{fig:17.17} 所示的围道积分求得 $J_r = \frac{1}{2}\left(\frac{E - \Omega J}{\omega} - |J|\right)$，反解得
+\begin{equation}
+  K \equiv H = \omega(2J_r + |J|) + \Omega J. \label{eq:17.35}
+\end{equation}
+于是 $\dot{\phi}_r = 2\omega$，$\dot{\phi}_\phi = \pm\omega + \Omega$。完成一个转动周期后，第二项贡献 $\Delta\phi_\phi = \Omega T$，正是哈内角。
+
+\begin{center}
+  \input{figures/tikz/fig17_17.tex}
+  \captionof{figure}{傅科摆作用变量 $J_r$ 的积分围道。}
+  \label{fig:17.17}
+\end{center}
+\end{example}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+某 2 自由度系统哈密顿量为 $H = \frac{1}{2}p_1^2 + \frac{1}{2}p_2^2 + \frac{1}{4}(q^1)^4 + \frac{1}{4}(q^2)^4 + \frac{\lambda}{2}(q^1)^2(q^2)^2$。验证 $\lambda$ 取下列常数时，存在运动常数 $f$，从而系统是可积的。（1）$\lambda = 0$，$f = \frac{1}{2}p_1^2 - \frac{1}{2}p_2^2 + \frac{1}{4}(q^1)^4 - \frac{1}{4}(q^2)^4$；（2）$\lambda = 1$，$f = p_1 q^2 - p_2 q^1$；（3）$\lambda = 3$，$f = p_1 p_2 + (q^1)^3 q^2 + q^1(q^2)^3$。
+\end{exercise}
+
+\begin{exercise}
+质量为 $m$ 的粒子在势场 $V = \lambda|x|$ 中做一维运动，其中 $\lambda$ 为正的常数。（1）求粒子的作用-角变量；（2）求粒子做周期运动的频率。
+\end{exercise}
+
+\begin{exercise}
+质量为 $m$ 的粒子在势能场 $V = -\lambda/|x|$ 中做一维运动，其中 $\lambda$ 为正的常数，粒子能量为负。（1）求粒子的作用-角变量；（2）求粒子做周期运动的频率。
+\end{exercise}
+
+\begin{exercise}
+粒子在中心势场 $V(r) = -\frac{\alpha}{r} - \frac{\beta}{r^2}$ 中运动，其中 $\alpha, \beta$ 是正的常数。取平面极坐标 $\{r, \phi\}$，（1）若粒子径向做周期运动，则能量 $E$ 和相对中心的角动量 $J$ 需满足什么条件？（2）求粒子的作用-角变量；（3）分别求粒子径向和角向周期运动的频率；（4）若 $\beta$ 很小，粒子轨道近似为椭圆，求近心点的进动速率，近似到 $\beta$ 的一阶。
+\end{exercise}
+
+\begin{exercise}
+一小球在两块弹性板之间来回反弹，设左板固定，右板以匀速 $v$ 缓慢向右移动。小球初始速度远大于 $v$，小球与板的碰撞是完全弹性、且瞬间完成。（1）在相图上定性画出小球的相流；（2）求每次碰撞前后的动量和往返距离的变化，并证明经过每个反弹周期，相流所围成的面积近似不变。
+\end{exercise}
+
+\begin{exercise}
+某质量为 $m$ 的粒子在势场 $V = -V_0/\cosh^2(\lambda x)$ 中做一维运动，其中 $\lambda$ 为正的常数，$V_0 > 0$，粒子能量为负。若 $V_0(t)$ 随时间缓慢变化，证明 $\sqrt{V_0} - \sqrt{-E}$ 是绝热不变量。
+\end{exercise}
+
+\begin{exercise}
+考虑例 17.10 中摆长缓慢变化的单摆。在摆角很小的近似下，求频率和振幅与摆长的关系。
+\end{exercise}
+
+\begin{exercise}
+考虑习题 16.7 中处于均匀磁场中的带电粒子。（1）求粒子的作用-角变量；（2）求粒子做周期运动的频率；（3）若磁感应强度 $B(t)$ 缓慢变化，讨论粒子的运动变化。
+\end{exercise}
+
+\begin{exercise}
+若恒星的质量缓慢减少，分析行星运动的变化。
+\end{exercise}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (0,-0.4) -- (0,2.7);
+  \draw[->] (0,0) -- (2.1,0);
+  \draw[->] (0,0) -- (-1.1,-0.7);
+  % Rotation circle at height y=1.8
+  \draw[dashed] (0,1.8) ellipse [x radius=1.25, y radius=0.35];
+  \coordinate (X) at (0.65,1.52);
+  \coordinate (Xp) at (1.12,1.72);
+  \draw[->, thick] (0,0) -- (X) node[midway, left=1pt] {$\bm{x}$};
+  \draw[->, thick] (0,0) -- (Xp) node[midway, right=1pt] {$\bm{x}'$};
+  \draw[->, thick] (X) -- (Xp) node[midway, above right=0pt, font=\scriptsize] {$\delta\bm{x}$};
+  \draw[dashed] (0,1.8) -- (X);
+  \draw[dashed] (0,1.8) -- (Xp);
+  \node[font=\scriptsize] at (0.48,1.76) {$\phi$};
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \begin{axis}[
+    hide axis,
+    view={28}{32},
+    axis equal image,
+    width=6.2cm,
+    height=4.4cm,
+    clip=false,
+  ]
+    \addplot3[
+      surf,
+      shader=flat,
+      fill=white,
+      draw=black!65,
+      line width=0.25pt,
+      domain=0:360,
+      y domain=0:360,
+      samples=28,
+      samples y=16,
+      z buffer=sort,
+    ]
+    ({(2 + 0.72*cos(y))*cos(x)}, {(2 + 0.72*cos(y))*sin(x)}, {0.72*sin(y)});
+  \end{axis}
+  % Poloidal and toroidal angle arrows
+  \draw[->, thick] (4.35,2.75) arc[start angle=-25, end angle=110, x radius=0.45, y radius=0.35] node[midway, above right=0pt] {$\theta_{2}$};
+  \draw[->, thick] (4.35,0.65) arc[start angle=-65, end angle=-5, x radius=1.35, y radius=0.85] node[midway, right=2pt] {$\theta_{1}$};
+\end{tikzpicture}

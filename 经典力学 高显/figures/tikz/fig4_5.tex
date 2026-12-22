@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small]
+  \coordinate (O) at (0,0);
+  \def\R{1.05}
+  \draw[very thick] (O) circle (\R);
+  \draw[dashed] (O) -- (215:\R) node[midway, above left=0pt] {$R$};
+  % Spring arc between two masses
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=2.2pt}]
+    (82:\R) arc[start angle=82, end angle=12, radius=\R];
+  \fill (82:\R) circle (2.8pt) node[above=2pt] {$m$};
+  \fill (12:\R) circle (2.8pt) node[right=2pt] {$m$};
+\end{tikzpicture}

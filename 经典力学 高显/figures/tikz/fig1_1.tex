@@ -1,0 +1,18 @@
+\begin{tikzpicture}[
+  font=\small,
+  >=Stealth,
+  box/.style={draw, rounded corners=4pt, fill=black!18, minimum width=1.15cm, minimum height=0.95cm, align=center},
+  inarr/.style={draw, single arrow, single arrow head extend=3pt, minimum height=0.75cm, inner sep=2pt, fill=white},
+]
+  % (a) Function
+  \node[box] (fn) at (0,0) {函数};
+  \node[inarr, anchor=east] (fn_in) at ([xshift=3pt]fn.west) {数};
+  \node[inarr, anchor=west] (fn_out) at ([xshift=-3pt]fn.east) {数};
+  \node[below=0.35cm of fn] {(a)};
+
+  % (b) Functional
+  \node[box] (fl) at (4.4,0) {泛函};
+  \node[inarr, anchor=east] (fl_in) at ([xshift=3pt]fl.west) {函数};
+  \node[inarr, anchor=west] (fl_out) at ([xshift=-3pt]fl.east) {数};
+  \node[below=0.35cm of fl] {(b)};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-0.3,0) -- (4.6,0) node[right] {位形空间};
+  \draw[->, thick] (0,-0.3) -- (0,3.2) node[above] {$t$};
+  \coordinate (A) at (1.5,0.5);
+  \coordinate (B1) at (0.7,2.4);
+  \coordinate (B2) at (2.1,2.7);
+  \coordinate (B3) at (3.6,2.2);
+  \draw[thick, blue!75!black] (A) .. controls (0.9,1.2) and (0.6,1.8) .. (B1);
+  \draw[thick, red!75!black] (A) .. controls (1.8,1.3) and (1.9,2.0) .. (B2);
+  \draw[thick, teal!75!black] (A) .. controls (2.5,1.0) and (3.2,1.5) .. (B3);
+  \fill[black] (A) circle (2pt) node[below=2pt, font=\footnotesize] {$(t_0, \bm{q}(t_0))$};
+  \fill[blue!75!black] (B1) circle (2pt) node[above, font=\footnotesize] {$(t_1, \bm{q}(t_1))$};
+  \fill[red!75!black] (B2) circle (2pt) node[above, font=\footnotesize] {$(t_2, \bm{q}(t_2))$};
+  \fill[teal!75!black] (B3) circle (2pt) node[above right, font=\footnotesize] {$(t_3, \bm{q}(t_3))$};
+  \node[font=\tiny, left, blue!75!black] at (0.78,1.55) {$S_{\mathrm{cl}}(t_1,\bm{q}(t_1))$};
+  \node[font=\tiny, right, teal!75!black] at (2.75,1.25) {$S_{\mathrm{cl}}(t_3,\bm{q}(t_3))$};
+\end{tikzpicture}

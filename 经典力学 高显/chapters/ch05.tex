@@ -1,0 +1,368 @@
+\chapter{对称性与守恒律}
+
+\section{运动常数}
+
+考虑自由度为 $s$ 的完整系统，由广义坐标 $\bm{q}$ 描述，拉格朗日量为 $L = L(t, \bm{q}, \dot{\bm{q}})$。系统运动方程的解记为 $\{\bm{q}_{\mathrm{cl}}(t)\}$，即对应真实的运动。若存在由 $\{t, \bm{q}, \dot{\bm{q}}\}$ 组成的函数 $C = C(t, \bm{q}, \dot{\bm{q}})$，其值只取决于初始条件，在真实的运动过程中保持不变，即有
+\begin{equation}
+  \left.\frac{\mathrm{d}C(t, \bm{q}(t), \dot{\bm{q}}(t))}{\mathrm{d}t}\right|_{\bm{q}_{\mathrm{cl}}} = 0, \label{eq:5.1}
+\end{equation}
+这样的函数被称为运动常数（constant of motion）。运动常数是牛顿力学中能量、动量等守恒概念的推广。
+
+\begin{example}[一维谐振子的运动常数]
+考虑一维谐振子，$L = \frac{1}{2}m\dot{q}^{2} - \frac{1}{2}m\omega^{2}q^{2}$，运动方程为 $\ddot{q} + \omega^{2}q = 0$。对应初始条件 $q(0) = q_{0}, \dot{q}(0) = v_{0}$ 的解为
+\begin{align}
+  q_{\mathrm{cl}}(t) &= q_{0}\cos(\omega t) + \frac{v_{0}}{\omega}\sin(\omega t), \label{eq:5.2} \\
+  \dot{q}_{\mathrm{cl}}(t) &= -q_{0}\omega\sin(\omega t) + v_{0}\cos(\omega t). \label{eq:5.3}
+\end{align}
+反解得运动常数 $q_{0} = q_{\mathrm{cl}}\cos(\omega t) - \frac{\dot{q}_{\mathrm{cl}}}{\omega}\sin(\omega t)$ 和 $v_{0} = q_{\mathrm{cl}}\omega\sin(\omega t) + \dot{q}_{\mathrm{cl}}\cos(\omega t)$。它们的组合
+\begin{equation}
+  \frac{1}{2}m(\omega^{2}q_{0}^{2} + v_{0}^{2}) = \frac{1}{2}m\dot{q}^{2} + \frac{1}{2}m\omega^{2}q^{2} \equiv E(q, \dot{q}) \label{eq:5.4}
+\end{equation}
+也是运动常数，且不显含时间，其物理意义为谐振子的总能量。
+\end{example}
+
+不显含时间 $t$ 的运动常数称为整体运动常数。自由度为 $s$ 的系统，运动方程有 $2s$ 个积分常数，从中消去时间参数 $t$ 可得 $2s - 1$ 个独立的整体运动常数。
+
+\subsection{守恒量}
+
+若系统由两个无相互作用的子系统 $A$ 和 $B$ 组成，则
+\begin{equation}
+  T = T_{A} + T_{B}, \quad V = V_{A} + V_{B} \implies L = L_{A} + L_{B}. \label{eq:5.8}
+\end{equation}
+拉格朗日量具有可加性，此时各子系统方程解耦。具有可加性的运动常数称为守恒量。
+
+\section{广义动量、能量守恒}
+
+\subsection{广义动量守恒}
+
+若拉格朗日量不显含某个广义坐标 $q^{a}$，即
+\begin{equation}
+  \frac{\partial L}{\partial q^{a}} = 0, \label{eq:5.9}
+\end{equation}
+则称 $q^{a}$ 为循环坐标（cyclic coordinate）。其对应的拉格朗日方程给出
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{q}^{a}}\right) = 0 \implies p_{a} \equiv \frac{\partial L}{\partial \dot{q}^{a}} = \text{常数}. \label{eq:5.11}
+\end{equation}
+因此，循环坐标的共轭动量是运动常数。
+
+\begin{example}[重力场中粒子水平方向动量守恒]
+重力场中粒子的拉格朗日量为 $L = \frac{1}{2}m(\dot{x}^{2} + \dot{y}^{2} + \dot{z}^{2}) - mgz$。$x, y$ 为循环坐标，故 $p_{x} = m\dot{x} = \text{常数}$，$p_{y} = m\dot{y} = \text{常数}$。
+\end{example}
+
+\begin{example}[平面谐振子的角动量守恒]
+平面谐振子在极坐标下的拉格朗日量为
+\begin{equation}
+  L = \frac{1}{2}m(\dot{r}^{2} + r^{2}\dot{\phi}^{2}) - \frac{1}{2}m\omega^{2}r^{2}. \label{eq:5.13}
+\end{equation}
+$\phi$ 是循环坐标，故角动量守恒：
+\begin{equation}
+  p_{\phi} = \frac{\partial L}{\partial \dot{\phi}} = mr^{2}\dot{\phi} = \text{常数}. \label{eq:5.14}
+\end{equation}
+将 \eqref{eq:5.14} 代入径向运动方程得到
+\begin{equation}
+  \ddot{r} - \frac{p_{\phi}^{2}}{m^{2}r^{3}} + \omega^{2}r = 0. \label{eq:5.15}
+\end{equation}
+\end{example}
+
+\begin{example}[不能将运动常数代回拉格朗日量]
+若将 $\dot{\phi} = \frac{p_{\phi}}{mr^{2}}$ 直接代回 \eqref{eq:5.13}，得到
+\begin{equation}
+  L\big|_{\dot{\phi} = p_{\phi}/(mr^{2})} = \frac{1}{2}m\dot{r}^{2} + \frac{1}{2}\frac{p_{\phi}^{2}}{mr^{2}} - \frac{1}{2}m\omega^{2}r^{2}. \label{eq:5.16}
+\end{equation}
+若误将 $p_{\phi}$ 当作常数对 $r$ 变分，会得到错误的离心项符号。根本原因在于 $p_{\phi} \equiv mr^{2}\dot{\phi}$ 是运动方程的积分而非恒等式，变分时不能在保持 $p_{\phi}$ 不变的前提下把 $\dot{\phi}$ 消去。
+\end{example}
+
+\subsection{广义能量守恒}
+
+对拉格朗日量 $L(t, \bm{q}, \dot{\bm{q}})$ 求时间全导数，当运动方程满足时有
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{q}^{a}}\dot{q}^{a} - L\right) + \frac{\partial L}{\partial t} = 0. \label{eq:5.17}
+\end{equation}
+定义能量函数（energy function）
+\begin{equation}
+  \boxed{h(t, \bm{q}, \dot{\bm{q}}) := \frac{\partial L}{\partial \dot{q}^{a}}\dot{q}^{a} - L(t, \bm{q}, \dot{\bm{q}}),} \label{eq:5.18}
+\end{equation}
+于是
+\begin{equation}
+  \boxed{\frac{\mathrm{d}h}{\mathrm{d}t} = -\frac{\partial L}{\partial t}.} \label{eq:5.19}
+\end{equation}
+若拉格朗日量不显含时间，则能量函数是运动常数：
+\begin{equation}
+  \boxed{\frac{\partial L}{\partial t} = 0 \implies h = h(\bm{q}, \dot{\bm{q}}) = \text{常数}.} \label{eq:5.20}
+\end{equation}
+
+\begin{example}[一维谐振子的能量函数]
+$L = \frac{1}{2}m\dot{q}^{2} - \frac{1}{2}m\omega^{2}q^{2}$，其能量函数 $h = \frac{\partial L}{\partial \dot{q}}\dot{q} - L = \frac{1}{2}m\dot{q}^{2} + \frac{1}{2}m\omega^{2}q^{2} = T + V$，等于系统总能量。
+\end{example}
+
+对于一般非相对论拉格朗日量 \eqref{eq:4.65}，
+\begin{align}
+  h &= \frac{1}{2}G_{ab}\dot{q}^{a}\dot{q}^{b} - Y + V, \label{eq:5.22} \\
+  E &\equiv T + V = \frac{1}{2}G_{ab}\dot{q}^{a}\dot{q}^{b} + X_{a}\dot{q}^{a} + Y + V. \label{eq:5.23}
+\end{align}
+可见当且仅当系统为定常约束系统（$X_{a} = 0, Y = 0$）时，能量函数等于总能量 $h = E$。
+
+\begin{example}[非定常约束的能量函数]
+如图~\ref{fig:2.10} 所示，绕竖直轴以恒定角速度 $\omega$ 旋转的圆环上质量为 $m$ 的粒子，动能与势能为
+\[
+  T = \frac{1}{2}mR^{2}(\dot{\theta}^{2} + \omega^{2}\sin^{2}\theta), \quad V = mgR\cos\theta.
+\]
+总能量 $E = \frac{1}{2}mR^{2}(\dot{\theta}^{2} + \omega^{2}\sin^{2}\theta) + mgR\cos\theta$，而能量函数为
+\[
+  h = \frac{1}{2}mR^{2}(\dot{\theta}^{2} - \omega^{2}\sin^{2}\theta) + mgR\cos\theta \neq E.
+\]
+由于 $L$ 不显含时间，$h$ 守恒，但因外界维持匀速转动做功，总能量 $E$ 不守恒。
+\end{example}
+
+\section{作用量的形式变换}
+
+\subsection{拉格朗日量与全导数}
+
+如图~\ref{fig:5.1} 所示，同一组运动方程可以对应多个不同的拉格朗日量。如果两个拉格朗日量相差一个时间的全导数，即
+\begin{equation}
+  \boxed{\tilde{L}(t, \bm{q}, \dot{\bm{q}}) = L(t, \bm{q}, \dot{\bm{q}}) + \frac{\mathrm{d}F(t, \bm{q})}{\mathrm{d}t},} \label{eq:5.24}
+\end{equation}
+则对应的作用量仅相差固定端点处的常数边界项 $F(t, \bm{q})|_{t_{1}}^{t_{2}}$，故 $\delta\tilde{S} = \delta S$，两者等价：
+\begin{equation}
+  \boxed{\tilde{L} \simeq L \iff \tilde{L} = L + \frac{\mathrm{d}F}{\mathrm{d}t}.} \label{eq:5.26}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_1.tex}
+  \caption{运动方程所对应的拉格朗日量不是唯一的。}
+  \label{fig:5.1}
+\end{figure}
+
+在全导数变换 \eqref{eq:5.24} 下，共轭动量与能量函数变换为
+\begin{equation}
+  \tilde{p}_{a} = p_{a} + \frac{\partial F}{\partial q^{a}}, \quad \tilde{h} = h - \frac{\partial F}{\partial t}. \label{eq:5.31}
+\end{equation}
+
+\subsection{广义坐标的变换}
+
+如图~\ref{fig:5.2} 所示，在时间参数不变的广义坐标变换 $q^{a} \to \tilde{q}^{a}(t, \bm{q})$ 下，拉格朗日量与作用量是标量：$\tilde{L}(t, \tilde{\bm{q}}, \dot{\tilde{\bm{q}}}) \equiv L(t, \bm{q}, \dot{\bm{q}})$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_2.tex}
+  \caption{位形空间与时间的重参数化。}
+  \label{fig:5.2}
+\end{figure}
+
+泛函导数的变换关系为
+\begin{equation}
+  \frac{\delta\tilde{S}}{\delta\tilde{q}^{a}} \equiv \frac{\partial q^{b}}{\partial\tilde{q}^{a}}\frac{\delta S}{\delta q^{b}} = 0, \quad a = 1, \dots, s, \label{eq:5.38}
+\end{equation}
+其变换如同协变矢量。
+
+\section{时空对称性与守恒量}
+
+\subsection{空间的均匀性与各向同性}
+
+考虑 $N$ 粒子系统在无穷小空间坐标变换 $\tilde{\bm{x}}_{(\alpha)} = \bm{x}_{(\alpha)} + \delta\bm{x}_{(\alpha)}$ 下，若 $\delta S = 0$ 且运动方程满足，则
+\begin{equation}
+  \sum_{\alpha=1}^{N}\bm{p}_{(\alpha)}\cdot\delta\bm{x}_{(\alpha)} = \text{常数}. \label{eq:5.41}
+\end{equation}
+对于整体平移 $\delta\bm{x}_{(\alpha)} = a\hat{\bm{\xi}}$（空间均匀性），得到总动量在 $\hat{\bm{\xi}}$ 方向的分量守恒：
+\begin{equation}
+  \boxed{\bm{p}_{\text{总}}\cdot\hat{\bm{\xi}} = \text{常数}, \quad \bm{p}_{\text{总}} \equiv \sum_{\alpha=1}^{N}\bm{p}_{(\alpha)}.} \label{eq:5.44}
+\end{equation}
+对于绕常单位矢量 $\bm{n}$ 的无穷小整体转动（如图~\ref{fig:5.3} 所示），
+\begin{equation}
+  \boxed{\delta\bm{x}_{(\alpha)} = \phi\,\bm{n}\times\bm{x}_{(\alpha)}, \quad \alpha = 1, \dots, N,} \label{eq:5.46}
+\end{equation}
+若系统具有空间各向同性，则总角动量在 $\bm{n}$ 方向的分量守恒：
+\begin{equation}
+  \bm{J}_{\text{总}}\cdot\bm{n} = \text{常数}, \quad \bm{J}_{\text{总}} \equiv \sum_{\alpha=1}^{N}\bm{x}_{(\alpha)}\times\bm{p}_{(\alpha)}. \label{eq:5.49}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_3.tex}
+  \caption{3 维空间的无穷小转动。}
+  \label{fig:5.3}
+\end{figure}
+
+\subsection{时间的均匀性}
+
+时空对称性与守恒律的对应关系总结如下：
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lll}
+    \toprule
+    对称性 & 不变性 & 守恒律 \\
+    \midrule
+    空间均匀性 & 空间平移不变性 & 线动量守恒 \\
+    空间各向同性 & 空间转动不变性 & 角动量守恒 \\
+    时间均匀性 & 时间平移不变性 & 能量守恒 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{对称性}
+
+\subsection{普通函数的对称性}
+
+多元函数 $F(x^{1}, \dots, x^{n})$ 在无穷小变化下的变化为 $\delta F = \frac{\partial F}{\partial x^{i}}\delta x^{i}$。极值点要求对任意 $\delta x^{i}$ 有 $\frac{\partial F}{\partial x^{i}} = 0$；对称变换则要求存在非零方向 $\delta_{\mathrm{s}}x^{i}$ 与梯度处处正交：$\frac{\partial F}{\partial x^{i}}\delta_{\mathrm{s}}x^{i} = 0$。
+
+\begin{example}[函数的对称性]
+对于 $F(x, y) = x^{2} + y^{2}$，极值点为原点 $(0, 0)$，如图~\ref{fig:5.4} 所示。对称方向 $\delta_{\mathrm{s}}\bm{x} \propto \{-y, x\}$ 处处与梯度 $\nabla F = \{2x, 2y\}$ 正交，对应 2 维平面整体转动不变性。
+\begin{center}
+  \input{figures/tikz/fig5_4.tex}
+  \captionof{figure}{(a) 函数 $F(x,y)=x^{2}+y^{2}$ 的极值点与对称性。(b) 箭头代表梯度方向，圆周为对称性方向，与梯度方向正交。}\label{fig:5.4}
+\end{center}
+\end{example}
+
+\subsection{时间与广义坐标的变换}
+
+对称变换采用主动观点（如图~\ref{fig:5.5} 所示）。定义无穷小变换
+\begin{align}
+  \boxed{\delta_{\mathrm{s}}t := \tilde{t} - t,} \label{eq:5.57} \\
+  \boxed{\delta_{\mathrm{s}}q^{a}(t) := \tilde{q}^{a}(t) - q^{a}(t),} \label{eq:5.58} \\
+  \boxed{\Delta q^{a}(t) := \tilde{q}^{a}(\tilde{t}) - q^{a}(t).} \label{eq:5.59}
+\end{align}
+如图~\ref{fig:5.6} 所示，三者满足关系
+\begin{equation}
+  \boxed{\Delta q^{a} = \delta_{\mathrm{s}}q^{a} + \delta_{\mathrm{s}}t\,\dot{q}^{a},} \label{eq:5.60}
+\end{equation}
+且速度的变化为
+\begin{equation}
+  \boxed{\Delta\dot{q}^{a} = \frac{\mathrm{d}}{\mathrm{d}t}(\delta_{\mathrm{s}}q^{a}) + \delta_{\mathrm{s}}t\,\ddot{q}^{a}.} \label{eq:5.62}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_5.tex}
+  \caption{对称变换作为主动变换。}
+  \label{fig:5.5}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_6.tex}
+  \caption{时间与广义坐标的变换。}
+  \label{fig:5.6}
+\end{figure}
+
+\subsection{作用量的对称性}
+
+若在无穷小变换下作用量的变化仅为一个边界项，即
+\begin{equation}
+  \boxed{\Delta S = \int_{t_{1}}^{t_{2}} \mathrm{d}t\,\frac{\mathrm{d}F}{\mathrm{d}t},} \label{eq:5.64}
+\end{equation}
+则称该变换为对称变换。展开 $\Delta S$ 得到诺特条件（Noether condition）：
+\begin{equation}
+  \boxed{-\frac{\delta S}{\delta q^{a}}\delta_{\mathrm{s}}q^{a} = \frac{\mathrm{d}\mathcal{Q}}{\mathrm{d}t},} \label{eq:5.68}
+\end{equation}
+其中
+\begin{equation}
+  \boxed{\mathcal{Q} := p_{a}\delta_{\mathrm{s}}q^{a} + L\delta_{\mathrm{s}}t - F = p_{a}\Delta q^{a} - h\delta_{\mathrm{s}}t - F.} \label{eq:5.71}
+\end{equation}
+诺特条件的几何意义如图~\ref{fig:5.7} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_7.tex}
+  \caption{对称变换作为位形空间中的特殊方向。}
+  \label{fig:5.7}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{llll}
+    \toprule
+    运动方程 & $\frac{\delta S}{\delta q^{a}} = 0$ & 限制 $q^{a}$ & 变分 $\delta q^{a}$ 任意 \\
+    对称变换 & $-\frac{\delta S}{\delta q^{a}}\delta_{\mathrm{s}}q^{a} = \frac{\mathrm{d}\mathcal{Q}}{\mathrm{d}t}$ & 限制 $\delta_{\mathrm{s}}q^{a}$ & 位形 $q^{a}$ 任意 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{诺特定理}
+
+\subsection{诺特定理}
+
+当运动方程满足时，$\frac{\delta S}{\delta q^{a}} = 0$，由 \eqref{eq:5.68} 得
+\begin{equation}
+  \boxed{\frac{\mathrm{d}\mathcal{Q}}{\mathrm{d}t} = 0 \implies \mathcal{Q} = \frac{\partial L}{\partial \dot{q}^{a}}\delta_{\mathrm{s}}q^{a} + L\delta_{\mathrm{s}}t - F = \text{常数}.} \label{eq:5.74}
+\end{equation}
+对于参数 $\epsilon$ 与时间无关的整体连续变换 $\delta_{\mathrm{s}}t = \epsilon\eta, \delta_{\mathrm{s}}q^{a} = \epsilon\xi^{a}, F = \epsilon\varphi$，提取 $\epsilon$ 得到运动常数：
+\begin{equation}
+  \boxed{Q \equiv \frac{\partial L}{\partial \dot{q}^{a}}\xi^{a} + L\eta - \varphi = \text{常数}.} \label{eq:5.79}
+\end{equation}
+这就是著名的诺特定理（Noether's theorem）：若系统的作用量具有连续整体对称性，则当运动方程满足时，存在相应的运动常数。
+
+\subsection{时空对称性}
+
+空间平移（$\delta_{\mathrm{s}}\bm{x}_{(\alpha)} = \epsilon\hat{\bm{\xi}}, \delta_{\mathrm{s}}t = 0, F = 0$）、空间转动（$\delta_{\mathrm{s}}\bm{x}_{(\alpha)} = \phi\bm{n}\times\bm{x}_{(\alpha)}, \delta_{\mathrm{s}}t = 0, F = 0$）和时间平移（$\delta_{\mathrm{s}}t = \eta, \Delta q^{a} = 0, F = 0$）分别给出线动量守恒、角动量守恒和能量守恒。
+
+\begin{example}[一维阻尼谐振子的运动常数]
+$L = e^{\lambda t}\left(\frac{1}{2}m\dot{q}^{2} - \frac{1}{2}m\omega^{2}q^{2}\right)$ 在变换 $\tilde{t} = t + \alpha, \tilde{q}(\tilde{t}) = e^{-\lambda\alpha/2}q(t)$ 下作用量严格不变。由诺特定理得运动常数
+\[
+  Q = -e^{\lambda t}\left(\frac{1}{2}m\dot{q}^{2} + \frac{1}{2}m\omega^{2}q^{2} + \frac{m\lambda}{2}\dot{q}q\right) = \text{常数}.
+\]
+\end{example}
+
+\begin{example}[整体 $U(1)$ 对称性]
+平面各向同性谐振子令 $\phi = x + \mathrm{i}y$，则 $L = \frac{1}{2}m|\dot{\phi}|^{2} - \frac{\lambda}{2}|\phi|^{2}$。在相位变换 $\phi \to e^{\mathrm{i}\alpha}\phi$ 下不变，由诺特定理得运动常数 $Q = \mathrm{i}m(\dot{\phi}^{*}\phi - \dot{\phi}\phi^{*}) = 2m(x\dot{y} - y\dot{x})$，即角动量守恒。
+\end{example}
+
+\begin{example}[动力学对称性]
+$D$ 维各向同性谐振子 $L = \frac{1}{2}m\dot{\bm{x}}^{2} - \frac{1}{2}m\omega^{2}\bm{x}^{2}$ 在无穷小变换
+\begin{equation}
+  \delta_{(kl)}x^{i} = \frac{\epsilon}{2}(\dot{x}_{k}\delta^{i}{}_{l} + \dot{x}_{l}\delta^{i}{}_{k}) \label{eq:5.90}
+\end{equation}
+下具有边界项 $F_{(kl)} = \epsilon\left(\frac{1}{2}m\dot{x}_{k}\dot{x}_{l} - \frac{1}{2}m\omega^{2}x_{k}x_{l}\right)$，对应对称张量运动常数（Fradkin 张量）
+\begin{equation}
+  Q_{(kl)} = \frac{1}{2}m\dot{x}_{k}\dot{x}_{l} + \frac{1}{2}m\omega^{2}x_{k}x_{l}. \label{eq:5.92}
+\end{equation}
+\end{example}
+
+\subsection{标度对称性}
+
+在标度变换 $t \to \tilde{t} = e^{\beta}t, q^{a}(t) \to \tilde{q}^{a}(\tilde{t}) = e^{\alpha}q^{a}(t)$ 下，若 $G_{ab}(\lambda\bm{q}) = \lambda^{k}G_{ab}(\bm{q}), V(\lambda\bm{q}) = \lambda^{p}V(\bm{q})$，则作用量不变要求
+\begin{equation}
+  \boxed{2 + k + p = 0,} \label{eq:5.98}
+\end{equation}
+对应的变换为 $\tilde{t} = e^{-p\alpha}t, \tilde{q}^{a}(\tilde{t}) = e^{\alpha}q^{a}(t)$。
+
+\begin{example}[标度与共形对称性及其运动常数]
+对于逆平方势系统 $S = \int \mathrm{d}t\left(\frac{1}{2}m\dot{q}^{2} - \frac{\lambda}{q^{2}}\right)$，在射影变换
+\begin{equation}
+  \tilde{t} = \frac{\alpha t + \beta}{\gamma t + \delta}, \quad \tilde{q}(\tilde{t}) = \frac{q(t)}{\gamma t + \delta}, \quad \alpha\delta - \beta\gamma = 1 \label{eq:5.103}
+\end{equation}
+下作用量变化仅差边界项 $F = -\frac{\gamma mq^{2}}{2(\gamma t + \delta)}$，对应三个运动常数：
+\begin{align}
+  H &= \frac{1}{2}m\dot{q}^{2} + \frac{\lambda}{q^{2}}, \label{eq:5.109} \\
+  D &= -mt\dot{q}^{2} + m\dot{q}q - 2t\frac{\lambda}{q^{2}}, \label{eq:5.110} \\
+  K &= \frac{1}{2}mt^{2}\dot{q}^{2} - mt\dot{q}q + \frac{1}{2}mq^{2} + \lambda\frac{t^{2}}{q^{2}}. \label{eq:5.111}
+\end{align}
+\end{example}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[5.1] 证明对于时间和广义坐标的任意函数 $F(t, q)$，将 $L = \frac{\mathrm{d}F(t, q)}{\mathrm{d}t}$ 代入欧拉-拉格朗日方程恒为零。
+  \item[5.2] 单自由度系统 $L = L(t, q, \dot{q})$：（1）展开证明其运动方程为 $\frac{\partial^{2}L}{\partial\dot{q}^{2}}\ddot{q} + \frac{\partial^{2}L}{\partial q\partial\dot{q}}\dot{q} + \frac{\partial^{2}L}{\partial t\partial\dot{q}} - \frac{\partial L}{\partial q} = 0$；（2）将 $L$ 换为全导数 $\frac{\mathrm{d}F(t,q)}{\mathrm{d}t}$ 验证恒等满足。
+  \item[5.3] 对 $L = a\dot{q}^{2} + bq^{3}\ddot{q} + c\ddot{q}\dot{q}^{3} + d\ddot{q}\dot{q}q^{2}$，求不含 $\ddot{q}$ 的等价拉格朗日量 $\tilde{L}$。
+  \item[5.4] 对一维谐振子 $L = \frac{1}{2}\dot{q}^{2} - \frac{1}{2}\omega^{2}q^{2}$ 及 $\tilde{L} = \frac{1}{12}\dot{q}^{4} + \frac{\omega^{2}}{2}q^{2}\dot{q}^{2} - \frac{\omega^{4}}{4}q^{4}$：（1）证明 $L$ 的解也是 $\tilde{L}$ 的解；（2）证明两者不相差时间全导数。
+  \item[5.5] 利用广义坐标和广义速度的变换关系，证明 \eqref{eq:5.38}。
+  \item[5.6] 利用运动方程证明一维谐振子的 $C(t, q, \dot{q}) = \arctan\left(\frac{\omega q}{\dot{q}}\right) - \omega t$ 是运动常数。
+  \item[5.7] 对在水平面内绕一端匀速旋转（角速度 $\omega$）光滑细杆上的小球，写出拉格朗日量、运动方程、能量函数 $h$ 与总能量 $E$，并分析各自是否守恒及是否相等。
+  \item[5.8] 如图~\ref{fig:5.8} 所示，两个质量分别为 $m_{1}$ 和 $m_{2}$ 的粒子限制在半径为 $R$ 的光滑球面上运动，相互作用势能 $V = V_{0}(1 - \cos\alpha)$。选择合适的广义坐标，写出拉格朗日量并分析其运动常数。
+  \begin{center}
+    \input{figures/tikz/fig5_8.tex}
+    \captionof{figure}{}\label{fig:5.8}
+  \end{center}
+  \item[5.9] 若 $q^{a}$ 为 $L$ 的循环坐标，且 $\tilde{L} = L + \frac{\mathrm{d}F(t, q)}{\mathrm{d}t}$：（1）对于 $\tilde{L}$，$q^{a}$ 的共轭动量是否仍是运动常数？（2）解释表面上的矛盾。
+  \item[5.10] 从对称性出发分析带电粒子在下列静电荷分布下哪些动量和角动量分量守恒：（1）无限大水平面 $z=0$；（2）半无限大水平面 $z=0, y>0$；（3）无限长 $z$ 轴；（4）半无限长 $z$ 轴 $z>0$；（5）两根平行于 $z$ 轴的无限长直线；（6）水平圆环。
+  \item[5.11] 质量为 $m$ 的粒子在中心势场 $V(r)$ 中运动，用球坐标写出拉格朗日量并求运动常数。
+  \item[5.12] 均匀磁场 $\bm{B} = B\bm{e}_{z}$（矢势 $\bm{A} = \frac{1}{2}\bm{B}\times\bm{x}$）中带电粒子的 $L = \frac{1}{2}m\bm{v}^{2} + \frac{e}{c}\bm{v}\cdot\bm{A}$：（1）证明 $\dot{\bm{v}} = \bm{v}\times\bm{\omega}$ 并求 $\bm{\omega}$；（2）用柱坐标说明为何 $\phi$ 是循环坐标但 $J_{z} = mr^{2}\dot{\phi}$ 不守恒。
+  \item[5.13] 对阻尼谐振子 $L = e^{2\lambda t}\left(\frac{1}{2}m\dot{q}^{2} - \frac{1}{2}m\omega^{2}q^{2}\right)$：（1）求 $h$；（2）换用 $\tilde{q} = e^{\lambda t}q$ 求等价拉格朗日量 $\tilde{L}$；（3）求 $\tilde{h}$ 并分析其与 $h$ 的关系。
+  \item[5.14] 对时变频率谐振子 $L = \frac{1}{2}m\dot{q}^{2} - \frac{1}{2}m\omega^{2}(t)q^{2}$，证明若 $\ddot{\rho} - \rho^{-3} + \omega^{2}(t)\rho = 0$，则 $C = (\rho\dot{q} - \dot{\rho}q)^{2} + q^{2}/\rho^{2}$ 是运动常数。
+  \item[5.15] 证明诺特条件可等价写成含 $\Delta q^{a}, h, \delta_{\mathrm{s}}t$ 或 $\Delta\dot{q}^{a}$ 的形式。
+  \item[5.16] 对 $L = \frac{1}{2}e^{2\gamma q}\dot{q}^{2}$：（1）求运动方程；（2）求 $h$ 并与 $C_{1} = \dot{q}e^{\gamma q}$ 关联；（3）确定 $\beta$ 使作用量在 $\tilde{t} = e^{\beta\lambda}t, \tilde{q}(\tilde{t}) = q(t) + \lambda$ 下不变；（4）用诺特定理导得 $C_{2} = (\gamma t\dot{q} - 1)\dot{q}e^{2\gamma q}$；（5）消去 $\dot{q}$ 求解 $q(t)$。
+  \item[5.17] 对 $L = \frac{1}{2}m(\dot{x}^{2} + \dot{y}^{2}) - \alpha x - \beta y$：（1）验证 $\tilde{x} = x + \epsilon\beta, \tilde{y} = y - \epsilon\alpha$ 是对称变换；（2）导得运动常数 $C = \beta\dot{x} - \alpha\dot{y}$；（3）换用 $X = \alpha x + \beta y, Y = \beta x - \alpha y$ 分析循环坐标并比较。
+\end{enumerate}

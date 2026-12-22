@@ -1,0 +1,172 @@
+\chapter{辅助变量}
+
+\section{拉格朗日乘子法}
+
+当作用量 $S[\bm{q}]$ 中的广义坐标或广义速度不独立，满足某些约束（完整或非完整）时，由于 $\delta q^{a}$ 不独立，无法直接由 $\delta S = 0$ 定出全部运动方程。此时可采用拉格朗日乘子法（method of Lagrange multipliers）。
+
+\subsection{函数的条件极值}
+
+以二元函数 $F(x, y)$ 在约束 $\phi(x, y) = 0$ 下取极值为例。如图~\ref{fig:6.1} 所示，沿约束曲线达到极值时，函数的等高线与约束曲线相切，即梯度平行：
+\begin{equation}
+  \nabla F = -\lambda\nabla\phi \implies \frac{\partial F}{\partial x} + \lambda\frac{\partial\phi}{\partial x} = 0, \quad \frac{\partial F}{\partial y} + \lambda\frac{\partial\phi}{\partial y} = 0. \label{eq:6.4}
+\end{equation}
+这等价于将扩展函数
+\begin{equation}
+  \tilde{F}(x, y, \lambda) \equiv F(x, y) + \lambda\phi(x, y) \label{eq:6.5}
+\end{equation}
+中的 $x, y, \lambda$ 全部视为独立变量求无条件极值。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_1.tex}
+  \caption{拉格朗日乘子法的几何意义。}
+  \label{fig:6.1}
+\end{figure}
+
+\subsection{完整约束}
+
+对于带单个完整约束 $\phi(t, \bm{q}) = 0$ 的作用量 $S[\bm{q}] = \int \mathrm{d}t\,L(t, \bm{q}, \dot{\bm{q}})$，引入拉格朗日乘子 $\lambda(t)$ 构造扩展作用量
+\begin{equation}
+  \boxed{\tilde{S}[\bm{q}, \lambda] \equiv \int \mathrm{d}t\,\tilde{L} = \int \mathrm{d}t\bigl[L(t, \bm{q}, \dot{\bm{q}}) + \lambda(t)\phi(t, \bm{q})\bigr].} \label{eq:6.11}
+\end{equation}
+将 $\bm{q}$ 与 $\lambda$ 视为独立变量变分，得到
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}^{a}} - \frac{\partial L}{\partial q^{a}} - \lambda\frac{\partial\phi}{\partial q^{a}} &= 0, \quad a = 1, \dots, s, \label{eq:6.12} \\
+  -\phi(t, \bm{q}) &= 0. \label{eq:6.13}
+\end{align}
+
+\begin{example}[用拉格朗日乘子法求解单摆]
+取直角坐标，约束为 $\phi(x, y) \equiv x^{2} + y^{2} - l^{2} = 0$。扩展作用量
+\[
+  S[x, y, \lambda] = \int \mathrm{d}t\left[\frac{1}{2}m(\dot{x}^{2} + \dot{y}^{2}) - mgy + \lambda(x^{2} + y^{2} - l^{2})\right],
+\]
+变分得 $-m\ddot{x} + 2\lambda x = 0$，$-m\ddot{y} - mg + 2\lambda y = 0$ 及约束 $x^{2} + y^{2} - l^{2} = 0$。
+\end{example}
+
+\begin{example}[用拉格朗日乘子法求解二维球面上自由粒子]
+约束 $\phi = x^{2} + y^{2} + z^{2} - R^{2} = 0$。扩展作用量变分给出
+\begin{equation}
+  m\ddot{x} - 2\lambda x = 0, \quad m\ddot{y} - 2\lambda y = 0, \quad m\ddot{z} - 2\lambda z = 0. \label{eq:6.15}
+\end{equation}
+对约束两次求导并代入 \eqref{eq:6.15} 得 $\dot{\bm{x}}^{2} = -\frac{2\lambda}{m}R^{2}$，故 $\lambda = -\frac{E}{R^{2}} < 0$ 为常数，粒子在球面上做大圆匀速运动。
+\end{example}
+
+\subsection{非完整约束}
+
+对于一般的非线性微分约束 $\phi(t, \bm{q}, \dot{\bm{q}}) = 0$，拉格朗日乘子法一般不适用。但当非完整约束只含广义速度的线性项时，
+\begin{equation}
+  \phi(t, \bm{q}, \dot{\bm{q}}) = A_{a}(t, \bm{q})\dot{q}^{a} + B(t, \bm{q}) = 0, \label{eq:6.19}
+\end{equation}
+变分满足 $A_{a}\delta q^{a} = 0$，故
+\begin{equation}
+  \boxed{\int \mathrm{d}t\,(\delta L + \lambda A_{a}\delta q^{a}) = 0 \implies \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}^{a}} - \frac{\partial L}{\partial q^{a}} = \lambda A_{a}.} \label{eq:6.23}
+\end{equation}
+
+\begin{example}[斜面上无滑滚动的圆盘]
+如图~\ref{fig:6.2} 所示，圆盘质量为 $m$、半径为 $R$，斜面倾角为 $\alpha$，无滑动约束为 $\dot{x} - R\dot{\phi} = 0$，即 $\delta x - R\delta\phi = 0$。拉格朗日量 $L = \frac{1}{2}m\dot{x}^{2} + \frac{1}{4}mR^{2}\dot{\phi}^{2} + mgx\sin\alpha$。由 \eqref{eq:6.23} 得 $m\ddot{x} - mg\sin\alpha - \lambda = 0$ 与 $\frac{1}{2}mR\ddot{\phi} + \lambda = 0$。
+\begin{center}
+  \input{figures/tikz/fig6_2.tex}
+  \captionof{figure}{斜面上滚动的圆盘。}\label{fig:6.2}
+\end{center}
+\end{example}
+
+\begin{example}[水平面上纯滚动的轮子]
+对独轮车（图~\ref{fig:2.11}），$L = \frac{1}{2}m(\dot{x}^{2} + \dot{y}^{2}) + \frac{1}{8}mR^{2}\dot{\theta}^{2} + \frac{1}{4}mR^{2}\dot{\phi}^{2}$，约束 $\dot{x} - R\dot{\phi}\cos\theta = 0, \dot{y} - R\dot{\phi}\sin\theta = 0$。由 \eqref{eq:6.23} 得
+\[
+  m\ddot{x} = \lambda_{1}, \quad m\ddot{y} = \lambda_{2}, \quad \ddot{\theta} = 0, \quad \frac{1}{2}mR\ddot{\phi} = -\lambda_{1}\cos\theta - \lambda_{2}\sin\theta.
+\]
+\end{example}
+
+对于积分形式的等周约束（isoperimetric constraint）
+\begin{equation}
+  \int \mathrm{d}t\,\phi(t, \bm{q}, \dot{\bm{q}}) = C = \text{常数}, \label{eq:6.25}
+\end{equation}
+拉格朗日乘子 $\lambda$ 为常数，只需对扩展作用量
+\begin{equation}
+  \boxed{\tilde{S}[\bm{q}] = \int \mathrm{d}t\,(L + \lambda\phi)} \label{eq:6.27}
+\end{equation}
+将 $\bm{q}$ 全部视为独立变量求极值。
+
+\begin{example}[包围最大面积的定长封闭曲线为圆周]
+面积 $A = \frac{1}{2}\oint_{C}\mathrm{d}s\,(x\dot{y} - y\dot{x})$，周长约束 $\oint_{C}\mathrm{d}s\,\sqrt{\dot{x}^{2} + \dot{y}^{2}} = C$。变分 $A + \lambda C$ 积分得 $y - \lambda\frac{\dot{x}}{\sqrt{\dot{x}^{2}+\dot{y}^{2}}} = y_{0}$，$x + \lambda\frac{\dot{y}}{\sqrt{\dot{x}^{2}+\dot{y}^{2}}} = x_{0}$，故 $(x - x_{0})^{2} + (y - y_{0})^{2} = \lambda^{2}$，为圆周。
+\end{example}
+
+\begin{example}[最大熵概率分布]
+在总能量 $\int \mathrm{d}E\,\rho E = \text{常数}$ 与归一化 $\int \mathrm{d}E\,\rho = 1$ 约束下，对 $\int \mathrm{d}E\,(\rho\ln\rho + \beta\rho E + \lambda\rho)$ 变分，得玻尔兹曼分布 $\rho(E) = e^{-\lambda-1}e^{-\beta E}$。
+\end{example}
+
+\section{辅助变量}
+
+拉格朗日量中广义速度不出现（非动力学）的变量称为辅助变量（auxiliary variable），一般形式为
+\begin{equation}
+  L = L(t, \bm{q}, \dot{\bm{q}}; \bm{\chi}), \label{eq:6.31}
+\end{equation}
+其中 $\bm{q}$ 为动力学变量，$\bm{\chi}$ 为辅助变量。辅助变量的运动方程为代数方程 $\frac{\partial L}{\partial\chi} = 0$。若从中解出 $\chi = \chi(t, q, \dot{q})$ 并代回原作用量，得到只含动力学变量的有效作用量：
+\begin{equation}
+  S_{\mathrm{eff}}[q] := \int \mathrm{d}t\,L\bigl(t, q, \dot{q}; \chi(t, q, \dot{q})\bigr) \equiv \int \mathrm{d}t\,L_{\mathrm{eff}}(t, q, \dot{q}). \label{eq:6.39}
+\end{equation}
+
+\begin{example}[辅助变量与有效拉格朗日量]
+$L(q, \dot{q}; \chi) = \frac{1}{2}m\dot{q}^{2} - \frac{1}{2}kq^{2} + a\dot{q}\chi + b\chi^{2}$。由 $\frac{\partial L}{\partial\chi} = a\dot{q} + 2b\chi = 0$ 解得 $\chi = -\frac{a}{2b}\dot{q}$，代回得 $L_{\mathrm{eff}} = \frac{1}{2}\left(m - \frac{a^{2}}{2b}\right)\dot{q}^{2} - \frac{1}{2}kq^{2}$。
+\end{example}
+
+\begin{example}[宇宙的膨胀与时间重参数化对称性]
+宇宙学作用量
+\begin{equation}
+  S[n, a, \phi] = \int \mathrm{d}t\left(-3a\frac{\dot{a}^{2}}{n} + \frac{1}{2}a^{3}\frac{\dot{\phi}^{2}}{n} - na^{3}V(\phi)\right) \label{eq:6.44}
+\end{equation}
+中，时移函数 $n(t)$ 是辅助变量。变分得弗里德曼方程，且能量函数 $h = 0$，这反映了作用量在时间重参数化 $t \to \tilde{t}(t)$ 下的规范对称性。
+\end{example}
+
+\section{拉格朗日乘子与辅助变量的其他技巧}
+
+\subsection{广义速度的线性化}
+
+作用量 $S[q] = \int \mathrm{d}t\,L(t, q, \dot{q})$ 可引入辅助变量 $\chi$ 与乘子 $\lambda$ 改写为等价形式：
+\begin{equation}
+  S[q, \lambda, \chi] = \int \mathrm{d}t\,\bigl[L(t, q, \chi) + \lambda(\chi - \dot{q})\bigr], \label{eq:6.51}
+\end{equation}
+消去 $\lambda$ 后得
+\begin{equation}
+  S[q, \chi] = \int \mathrm{d}t\left[L(t, q, \chi) - \frac{\partial L(t, q, \chi)}{\partial\chi}(\chi - \dot{q})\right]. \label{eq:6.53}
+\end{equation}
+两式中广义速度 $\dot{q}$ 均线性出现。
+
+\begin{example}[一维谐振子拉格朗日量的等价形式]
+对 $L = \frac{1}{2}m\dot{q}^{2} - \frac{1}{2}kq^{2}$，等价形式为 $L' = \frac{1}{2}m\chi^{2} - \frac{1}{2}kq^{2} + \lambda(\chi - \dot{q})$ 与 $L'' = -\frac{1}{2}m\chi^{2} - \frac{1}{2}kq^{2} + m\chi\dot{q}$。
+\end{example}
+
+\subsection{高阶导数的降阶}
+
+含高阶导数的作用量 $S[q] = \int \mathrm{d}t\,L(t, q, \dot{q}, \ddot{q})$ 可通过引入 $\xi$ 与 $\lambda$ 降阶为只含一阶导数的等价作用量：
+\begin{equation}
+  S[q, \xi, \lambda] = \int \mathrm{d}t\,\bigl[L(t, q, \dot{q}, \dot{\xi}) + \lambda(\xi - \dot{q})\bigr]. \label{eq:6.55}
+\end{equation}
+
+\begin{example}[高阶导数拉格朗日量的降阶]
+$L = \frac{1}{2}\ddot{q}^{2} - V(q)$ 引入辅助变量后可化为 $L_{(3)} \simeq -\dot{\chi}\dot{q} - \frac{1}{2}\chi^{2} - V(q)$。再令 $x = \frac{1}{\sqrt{2}}(q + \chi), y = \frac{1}{\sqrt{2}}(q - \chi)$，得
+\[
+  L_{(4)} \simeq -\frac{1}{2}\dot{x}^{2} + \frac{1}{2}\dot{y}^{2} - U(x, y),
+\]
+其中动能出现错误符号（奥斯特罗格拉德斯基鬼自由度）。
+\end{example}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[6.1] 置于长宽高为 $a, b, c$ 方盒子中的粒子能量 $E = \frac{h^{2}}{8m}\left(\frac{1}{a^{2}} + \frac{1}{b^{2}} + \frac{1}{c^{2}}\right)$，在体积 $V = abc$ 固定时证明 $a = b = c$ 使能量取极值。
+  \item[6.2] 将习题~1.5 中定长细绳作为等周约束问题，用拉格朗日乘子法求方程并证明形状为悬链线。
+  \item[6.3] 竖直平面内弹性单摆（劲度系数 $k$、原长 $l$），写出作用量 $S[r, \theta]$ 并说明 $k \to \infty$ 极限下退化为刚性单摆，此时 $k$ 起到拉格朗日乘子的作用。
+  \item[6.4] 证明有效作用量 \eqref{eq:6.39} 变分给出与原作用量相同的运动方程。
+  \item[6.5] 证明作用量 \eqref{eq:6.44} 在时间重参数化 $n(t)\mathrm{d}t = \tilde{n}(\tilde{t})\mathrm{d}\tilde{t}$ 下形式不变。
+  \item[6.6] 平面粒子受非完整约束 $\dot{x} - \alpha y = 0$，用拉格朗日乘子法求运动方程及通解。
+  \item[6.7] 对冰刀模型（习题~2.7），设质量 $M$、转动惯量 $I$，用拉格朗日乘子法求运动方程与通解。
+  \item[6.8] 如图~\ref{fig:6.3} 所示，小球从半径 $R$ 的固定光滑圆环顶点静止滑落，取极坐标 $\{r, \phi\}$ 并将圆环作为约束 $r - R = 0$：（1）求运动方程；（2）求约束力；（3）求约束力消失时的角度。
+  \begin{center}
+    \input{figures/tikz/fig6_3.tex}
+    \captionof{figure}{}\label{fig:6.3}
+  \end{center}
+  \item[6.9] 对习题~2.2 系统，将软绳作为完整约束，用拉格朗日乘子法求运动方程及细绳拉力。
+  \item[6.10] 对习题~4.4 中靠墙滑动的硬杆，用拉格朗日乘子法求运动方程及墙壁、地面的约束力。
+\end{enumerate}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Ground line
+  \draw[thick] (-0.3,0) -- (4.2,0);
+  % Wedge M
+  \coordinate (A) at (0.2,0);
+  \coordinate (B) at (3.6,0);
+  \coordinate (C) at (1.35,1.85);
+  \fill[black!18] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  % Rope over apex
+  \coordinate (M1) at (0.72,1.02);
+  \coordinate (M2) at (2.42,1.08);
+  \draw[thick] (M1) -- ($(C)+(-0.08,0.12)$) -- ($(C)+(0.08,0.12)$) -- (M2);
+  \node[above right=1pt] at (C) {$l$};
+  \fill (M1) circle (2.8pt) node[left=4pt] {$m_{1}$};
+  \fill (M2) circle (2.8pt) node[right=4pt] {$m_{2}$};
+  % Angles and base length
+  \draw (0.75,0) arc[start angle=0, end angle=58, radius=0.55];
+  \node[font=\scriptsize] at (0.98,0.28) {$\theta_{1}$};
+  \draw (3.0,0) arc[start angle=180, end angle=140, radius=0.6];
+  \node[font=\scriptsize] at (2.78,0.22) {$\theta_{2}$};
+  \node[above=1pt] at (1.9,0) {$L$};
+\end{tikzpicture}

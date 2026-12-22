@@ -1,0 +1,84 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \begin{axis}[
+    hide axis,
+    view={112}{28},
+    axis equal image,
+    xmin=-3.2, xmax=3.3,
+    ymin=-3.2, ymax=3.4,
+    zmin=-1.2, zmax=2.15,
+    width=9.2cm,
+    height=6.8cm,
+    clip=false,
+  ]
+    % 1. Cutaway torus body (phi from 64 to 386 deg, leaving front-right cross-section at phi=64 clearly visible)
+    \addplot3[
+      surf,
+      shader=flat,
+      fill=black!4,
+      draw=black!36,
+      line width=0.22pt,
+      fill opacity=0.68,
+      domain=64:386,
+      y domain=0:360,
+      samples=28,
+      samples y=16,
+      z buffer=sort,
+    ]
+    ({(2.0 + 0.78*cos(y))*cos(x)}, {(2.0 + 0.78*cos(y))*sin(x)}, {0.78*sin(y)});
+
+    % Center circle of the torus tube (radius R)
+    \addplot3[black!40, densely dotted, line width=0.45pt, domain=0:360, samples=72, variable=\t]
+    ({2.0*cos(\t)}, {2.0*sin(\t)}, {0});
+
+    % 2. Coordinate axes (right-handed: +x front-left, +y right, +z up)
+    \draw[->, line width=0.65pt, black!85] (axis cs:0,0,0) -- (axis cs:3.45,0,0) node[below left=1pt] {$x$};
+    \draw[->, line width=0.65pt, black!85] (axis cs:0,0,0) -- (axis cs:0,3.35,0) node[right=2pt] {$y$};
+    \draw[->, line width=0.65pt, black!85] (axis cs:0,0,0) -- (axis cs:0,0,2.10) node[left=2pt] {$z$};
+
+    % 3. Highlighted cross-section circle at phi0 = 64 deg (R = 2.0, r = 0.78)
+    % cos(64)=0.4384, sin(64)=0.8988
+    \addplot3[blue!75!black, thick, domain=0:360, samples=60, variable=\t]
+    ({(2.0 + 0.78*cos(\t))*cos(64)}, {(2.0 + 0.78*cos(\t))*sin(64)}, {0.78*sin(\t)});
+
+    % Key points at phi0 = 64 deg, theta0 = 50 deg:
+    % C  = (2.0*0.4384, 2.0*0.8988, 0) = (0.8767, 1.7976, 0)
+    % Q  = (2.78*0.4384, 2.78*0.8988, 0) = (1.2187, 2.4986, 0)
+    % R + r*cos(50) = 2.0 + 0.78*0.6428 = 2.5014; r*sin(50) = 0.78*0.7660 = 0.5975
+    % P  = (2.5014*0.4384, 2.5014*0.8988, 0.5975) = (1.0965, 2.2482, 0.5975)
+    % P' = (1.0965, 2.2482, 0)
+
+    % Major radius R: O -> C
+    \draw[thick, black!90] (axis cs:0,0,0) -- (axis cs:0.8767,1.7976,0);
+    \node[font=\footnotesize, above=3pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.6pt]
+      at (axis cs:0.35, 0.72, 0.08) {$R$};
+
+    % Horizontal outward radial reference line C -> Q (theta = 0)
+    \draw[dashed, black!70, line width=0.55pt] (axis cs:0.8767,1.7976,0) -- (axis cs:1.2187,2.4986,0);
+
+    % Minor radius r: C -> P
+    \draw[thick, red!75!black] (axis cs:0.8767,1.7976,0) -- (axis cs:1.0965,2.2482,0.5975);
+    \node[font=\footnotesize, red!75!black, left=2pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.6pt]
+      at (axis cs:0.98, 2.01, 0.34) {$r$};
+
+    % Dotted vertical projection P -> P'
+    \draw[densely dotted, black!70, line width=0.55pt] (axis cs:1.0965,2.2482,0.5975) -- (axis cs:1.0965,2.2482,0);
+
+    % Angle phi arc in xy-plane (from +x axis to phi0 = 64 deg, radius = 0.95)
+    \addplot3[-{Stealth[length=3.5pt,width=2.5pt]}, blue!70!black, line width=0.65pt, domain=0:64, samples=24, variable=\t]
+    ({0.95*cos(\t)}, {0.95*sin(\t)}, {0});
+    \node[font=\footnotesize, blue!70!black, below=2pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.5pt]
+      at (axis cs:0.92, 0.56, -0.05) {$\phi$};
+
+    % Angle theta arc in vertical plane at phi0 = 64 deg (from 0 to 50 deg, radius = 0.44)
+    \addplot3[-{Stealth[length=3.2pt,width=2.2pt]}, red!75!black, line width=0.65pt, domain=0:50, samples=20, variable=\t]
+    ({(2.0 + 0.44*cos(\t))*cos(64)}, {(2.0 + 0.44*cos(\t))*sin(64)}, {0.44*sin(\t)});
+    \node[font=\footnotesize, red!75!black, right=2pt, fill=white, fill opacity=0.82, text opacity=1, inner sep=0.5pt]
+      at (axis cs:1.09, 2.24, 0.20) {$\theta$};
+
+    % Key points
+    \fill[black] (axis cs:0,0,0) circle (1.1pt);
+    \fill[blue!75!black] (axis cs:0.8767,1.7976,0) circle (1.2pt);
+    \fill[red!75!black] (axis cs:1.0965,2.2482,0.5975) circle (1.3pt);
+    \fill[black!60] (axis cs:1.0965,2.2482,0) circle (0.9pt);
+  \end{axis}
+\end{tikzpicture}

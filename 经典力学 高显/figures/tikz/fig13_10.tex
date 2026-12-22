@@ -1,0 +1,39 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=10.8cm, height=5.0cm,
+    axis lines=middle,
+    xmin=-3.4*pi, xmax=3.4*pi,
+    ymin=-3.8, ymax=3.8,
+    xlabel={$\theta$},
+    ylabel={$p_\theta$},
+    xtick={-9.4248, -6.2832, -3.1416, 0, 3.1416, 6.2832, 9.4248},
+    xticklabels={$-3\pi$, $-2\pi$, $-\pi$, $0$, $\pi$, $2\pi$, $3\pi$},
+    ytick={-2,0,2},
+    samples=180,
+    clip=true
+  ]
+    % Separatrix (E = 1): p = +- 2 cos(x/2)
+    \addplot[thick, red!75!black, domain=-3.3*pi:3.3*pi] {2.0*cos(deg(x/2))};
+    \addplot[thick, red!75!black, domain=-3.3*pi:3.3*pi] {-2.0*cos(deg(x/2))};
+    % High-energy open orbits (E > 1)
+    \pgfplotsinvokeforeach{1.5, 2.5, 3.8}{
+      \addplot[thick, blue!50!white, domain=-3.3*pi:3.3*pi] {sqrt(2*(#1 + cos(deg(x))))};
+      \addplot[thick, blue!50!white, domain=-3.3*pi:3.3*pi] {-sqrt(2*(#1 + cos(deg(x))))};
+    }
+    % Exact low-energy closed librating contours (-1 < E < 1): p = +- sqrt(2*(E + cos x))
+    \pgfplotsinvokeforeach{-0.7, -0.2, 0.4}{
+      \addplot[thick, blue!85!black, domain=-3.3*pi:3.3*pi, unbounded coords=discard]
+        {sqrt(2*(#1 + cos(deg(x))))};
+      \addplot[thick, blue!85!black, domain=-3.3*pi:3.3*pi, unbounded coords=discard]
+        {-sqrt(2*(#1 + cos(deg(x))))};
+    }
+    % Elliptic fixed points C at 0, +-2pi
+    \pgfplotsinvokeforeach{-6.2832, 0, 6.2832}{
+      \fill[blue!95!black] (axis cs:#1,0) circle (1.8pt);
+    }
+    % Labels C (elliptic) and H (hyperbolic)
+    \node[font=\footnotesize, below=2pt, fill=white, inner sep=0.5pt] at (axis cs:0,-0.15) {$C$};
+    \node[font=\footnotesize, above=3pt, fill=white, inner sep=0.5pt] at (axis cs:3.1416,0.12) {$H$};
+    \node[font=\footnotesize, above=3pt, fill=white, inner sep=0.5pt] at (axis cs:-3.1416,0.12) {$H$};
+  \end{axis}
+\end{tikzpicture}

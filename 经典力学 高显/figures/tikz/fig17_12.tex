@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) omega(t) = 1 + 0.1 t
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (0,0) -- (3.0,0) node[right, font=\tiny] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.9) node[above, font=\tiny] {$\omega$};
+    \draw[thick, blue!75!black] (0,0.5) -- (2.7,1.65);
+    \node[font=\footnotesize] at (1.4,-0.45) {(a)};
+  \end{scope}
+
+  % (b) E(t) oscillating around linear <E>
+  \begin{scope}[shift={(3.9,0)}]
+    \draw[->, thick] (0,0) -- (3.0,0) node[right, font=\tiny] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.9) node[above, font=\tiny] {$E$};
+    \draw[dashed, red!75!black] (0,0.5) -- (2.7,1.65);
+    \draw[thick, blue!75!black, domain=0:2.7, samples=120]
+      plot (\x, {0.5 + 0.426*\x + 0.06*sin(deg(14*\x))});
+    \node[font=\footnotesize] at (1.4,-0.45) {(b)};
+  \end{scope}
+
+  % (c) E/omega oscillating around constant
+  \begin{scope}[shift={(7.8,0)}]
+    \draw[->, thick] (0,0) -- (3.0,0) node[right, font=\tiny] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.9) node[above, font=\tiny] {$E/\omega$};
+    \draw[dashed, red!75!black] (0,0.95) -- (2.7,0.95);
+    \draw[thick, blue!75!black, domain=0:2.7, samples=120]
+      plot (\x, {0.95 + 0.07*sin(deg(14*\x))/(1 + 0.35*\x)});
+    \node[font=\footnotesize] at (1.4,-0.45) {(c)};
+  \end{scope}
+\end{tikzpicture}

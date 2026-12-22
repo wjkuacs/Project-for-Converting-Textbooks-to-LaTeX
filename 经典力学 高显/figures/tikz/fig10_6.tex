@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\small]
+  % (a) Underdamped: omega0 = 10, beta = 0.5
+  \begin{scope}
+    \begin{axis}[
+      width=5.6cm, height=3.8cm,
+      xmin=0, xmax=5.0, ymin=-1.1, ymax=1.1,
+      xlabel={$t$}, ylabel={$q(t)/q_{0}$},
+      xtick={0,1,2,3,4,5}, ytick={-1,0,1},
+      tick label style={font=\scriptsize},
+      label style={font=\scriptsize},
+    ]
+      \addplot[very thick, domain=0:5, samples=200] {exp(-0.5*x)*cos(deg(9.9875*x))};
+      \addplot[dashed, domain=0:5, samples=60] {exp(-0.5*x)};
+      \addplot[dashed, domain=0:5, samples=60] {-exp(-0.5*x)};
+    \end{axis}
+    \node at (2.1,-0.45) {(a)};
+  \end{scope}
+
+  % (b) Overdamped: omega0 = 10, beta = 20
+  \begin{scope}[xshift=6.2cm]
+    \begin{axis}[
+      width=5.6cm, height=3.8cm,
+      xmin=0, xmax=1.2, ymin=-0.05, ymax=1.1,
+      xlabel={$t$}, ylabel={$q(t)/q_{0}$},
+      xtick={0,0.4,0.8,1.2}, ytick={0,0.5,1},
+      tick label style={font=\scriptsize},
+      label style={font=\scriptsize},
+    ]
+      \addplot[very thick, domain=0:1.2, samples=120] {exp(-20*x)*(cosh(17.32*x) + (20/17.32)*sinh(17.32*x))};
+    \end{axis}
+    \node at (2.1,-0.45) {(b)};
+  \end{scope}
+\end{tikzpicture}

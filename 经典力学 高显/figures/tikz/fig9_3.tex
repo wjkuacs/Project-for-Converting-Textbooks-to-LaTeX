@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=9.2cm, height=4.2cm,
+    xmin=-0.2, xmax=10.2, ymin=-1.5, ymax=2.2,
+    axis lines=left,
+    xlabel={$q$}, ylabel={$V(q)$},
+    xtick=\empty, ytick=\empty,
+    clip=false,
+  ]
+    \addplot[very thick, smooth] coordinates {
+      (0.2,1.6) (1.2,0.9) (2.3,-0.6) (3.6,0.9) (5.0,0.2) (6.2,-0.8) (7.6,0.8) (8.8,0.8) (9.8,1.5)
+    };
+    \fill (axis cs:1.2,0.9) circle (1.8pt) node[above=2pt] {$A$};
+    \fill (axis cs:2.3,-0.6) circle (1.8pt) node[below=2pt] {$B$};
+    \fill (axis cs:3.6,0.9) circle (1.8pt) node[above=2pt] {$C$};
+    \fill (axis cs:6.2,-0.8) circle (1.8pt) node[below=2pt] {$D$};
+    \fill (axis cs:8.2,0.8) circle (1.8pt) node[above=2pt] {$E$};
+  \end{axis}
+\end{tikzpicture}

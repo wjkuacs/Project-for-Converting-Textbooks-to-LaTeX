@@ -1,0 +1,41 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Axes top-left
+  \draw[->] (0,3.2) -- (1.3,3.2) node[below] {$x$};
+  \draw[->] (0,3.2) -- (0,4.1) node[left] {$y$};
+  % Center O
+  \coordinate (O) at (0.3,0.2);
+  \fill (O) circle (1.6pt) node[left=2pt] {$O$};
+  % Car body (tilted rounded rectangle)
+  \begin{scope}[shift={(2.9,1.7)}, rotate=15]
+    \fill[black!16, rounded corners=4pt] (-0.65,-1.15) rectangle (0.65,1.15);
+    \draw[thick, rounded corners=4pt] (-0.65,-1.15) rectangle (0.65,1.15);
+    \coordinate (A) at (-0.52,0.72);
+    \coordinate (B) at (0.52,0.72);
+    \coordinate (C) at (-0.52,-0.72);
+    \coordinate (D) at (0.52,-0.72);
+    % Rear wheels (fixed)
+    \draw[line width=2.2pt] ($(C)+(0,-0.24)$) -- ($(C)+(0,0.24)$);
+    \draw[line width=2.2pt] ($(D)+(0,-0.24)$) -- ($(D)+(0,0.24)$);
+    % Front wheels (steered)
+    \draw[line width=2.2pt, rotate around={24:(A)}] ($(A)+(0,-0.24)$) -- ($(A)+(0,0.24)$);
+    \draw[line width=2.2pt, rotate around={18:(B)}] ($(B)+(0,-0.24)$) -- ($(B)+(0,0.24)$);
+    % Dimensions w and b
+    \draw[dotted] (A) -- (B) node[midway, above=1pt, font=\scriptsize] {$w$};
+    \draw[dotted] (B) -- (D) node[midway, right=1pt, font=\scriptsize] {$b$};
+  \end{scope}
+  % Labels
+  \node[left=2pt, font=\scriptsize] at (A) {$A$};
+  \node[right=2pt, font=\scriptsize] at (B) {$B$};
+  \node[below left=1pt, font=\scriptsize] at (C) {$C$};
+  \node[below right=1pt, font=\scriptsize] at (D) {$D$};
+  % Dashed radial lines from O
+  \draw[dashed] (O) -- (A);
+  \draw[dashed] (O) -- (B);
+  \draw[dashed] (O) -- (C);
+  \draw[dashed] (O) -- ($(O)+(3.6,0)$);
+  % Angles
+  \draw (O) ++(0:1.6) arc[start angle=0, end angle=15, radius=1.6];
+  \node[font=\scriptsize] at ($(O)+(7:1.82)$) {$\phi$};
+  \draw (O) ++(0:1.15) arc[start angle=0, end angle=42, radius=1.15];
+  \node[font=\scriptsize] at ($(O)+(22:1.35)$) {$\theta$};
+\end{tikzpicture}

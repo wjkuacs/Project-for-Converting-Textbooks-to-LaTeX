@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (0,0) -- (3.8,0) node[right] {$x$};
+  \draw[->] (0,0) -- (0,2.5) node[left] {$y$};
+  \coordinate (P1) at (0.95,0.85);
+  \coordinate (P2) at (3.05,1.95);
+  \draw[dashed] (P1) -- (0.95,0) node[below] {$x_{1}$};
+  \draw[dashed] (P1) -- (0,0.85) node[left] {$y_{1}$};
+  \draw[dashed] (P1) -- (3.1,0.85);
+  \draw[very thick] (P1) -- (P2) node[midway, above left=1pt] {$l$};
+  \fill (P1) circle (2.6pt);
+  \fill (P2) circle (2.6pt);
+  \draw[dashed] ($(P1)+(0.65,0)$) arc[start angle=0, end angle=27.6, radius=0.65];
+  \node at ($(P1)+(0.86,0.21)$) {$\theta$};
+\end{tikzpicture}

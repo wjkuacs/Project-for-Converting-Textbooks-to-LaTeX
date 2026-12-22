@@ -1,0 +1,43 @@
+\begin{tikzpicture}[font=\small]
+  % (a) Kepler: closed ellipse vs slight precession
+  \begin{scope}
+    \begin{axis}[
+      width=4.6cm, height=4.2cm,
+      axis equal image,
+      xmin=-1.3, xmax=1.3, ymin=-1.3, ymax=1.3,
+      axis lines=none,
+    ]
+      % Closed ellipse V = -1/r (r(phi) = 0.25/(1+0.6*cos(phi))) scaled
+      \addplot[very thick, domain=0:360, samples=120]
+        ({(0.42/(1+0.55*cos(x)))*cos(x)}, {(0.42/(1+0.55*cos(x)))*sin(x)});
+      % Precessing orbit (dashed, k < 1)
+      \addplot[dashed, domain=0:560, samples=180]
+        ({(0.42/(1+0.55*cos(0.92*x)))*cos(x)}, {(0.42/(1+0.55*cos(0.92*x)))*sin(x)});
+      % Precessing orbit (thin, k > 1)
+      \addplot[thin, domain=0:520, samples=180]
+        ({(0.42/(1+0.55*cos(1.08*x)))*cos(x)}, {(0.42/(1+0.55*cos(1.08*x)))*sin(x)});
+      \fill (axis cs:0,0) circle (1.5pt);
+    \end{axis}
+    \node at (1.6,-0.25) {(a)};
+  \end{scope}
+
+  % (b) Harmonic oscillator: closed ellipse centered at origin vs precession
+  \begin{scope}[xshift=4.8cm]
+    \begin{axis}[
+      width=4.6cm, height=4.2cm,
+      axis equal image,
+      xmin=-1.3, xmax=1.3, ymin=-1.3, ymax=1.3,
+      axis lines=none,
+    ]
+      % Closed ellipse V = r^2
+      \addplot[very thick, domain=0:360, samples=120] ({1.0*cos(x)}, {0.58*sin(x)});
+      % Precessing orbits
+      \addplot[dashed, domain=0:540, samples=180]
+        ({(0.76 + 0.26*cos(1.88*x))*cos(x)}, {(0.76 + 0.26*cos(1.88*x))*sin(x)});
+      \addplot[thin, domain=0:540, samples=180]
+        ({(0.76 + 0.26*cos(2.14*x))*cos(x)}, {(0.76 + 0.26*cos(2.14*x))*sin(x)});
+      \fill (axis cs:0,0) circle (1.5pt);
+    \end{axis}
+    \node at (1.6,-0.25) {(b)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-0.3,0) -- (5.4,0) node[right] {$(q,p)$};
+  \draw[->, thick] (0,-0.3) -- (0,2.8) node[above] {};
+  % Initial volume V(0)
+  \fill[blue!22, draw=blue!70!black, thick] (0.7,0.7) ellipse (0.55 and 0.42);
+  \node[font=\footnotesize] at (0.7,0.7) {$V(0)$};
+  % Intermediate deformed volume V(t_1)
+  \fill[blue!22, draw=blue!70!black, thick]
+    (2.1,1.1) .. controls (2.5,1.9) and (3.1,1.8) .. (3.2,1.2)
+    .. controls (2.9,0.7) and (2.3,0.6) .. (2.1,1.1) -- cycle;
+  \node[font=\footnotesize] at (2.65,1.25) {$V(t_1)$};
+  % Later stretched volume V(t_2)
+  \fill[blue!22, draw=blue!70!black, thick]
+    (3.8,0.8) .. controls (4.1,2.3) and (4.7,2.4) .. (4.9,1.8)
+    .. controls (4.5,1.5) and (4.4,0.8) .. (4.9,0.5)
+    .. controls (4.5,0.3) and (3.9,0.5) .. (3.8,0.8) -- cycle;
+  \node[font=\footnotesize] at (4.35,1.55) {$V(t_2)$};
+  % Flow arrows
+  \draw[->, dashed, black!60, thick] (1.28,0.85) to[bend left=18] (2.05,1.18);
+  \draw[->, dashed, black!60, thick] (3.22,1.35) to[bend left=18] (3.85,1.52);
+\end{tikzpicture}

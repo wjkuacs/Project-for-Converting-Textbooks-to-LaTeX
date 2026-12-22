@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Axes
+  \draw[->] (-0.3,0) -- (4.3,0) node[below] {$x$};
+  \draw[->] (0,-1.2) -- (0,1.6) node[left] {$y$};
+  \node[below left=1pt] at (0,0) {$0$};
+  % Upper catenary profile y(x) = 0.65 cosh((x - 1.7)/1.8)
+  \draw[thick, domain=0.65:3.55, samples=60] plot (\x, {0.62*cosh((\x-1.65)/1.75)});
+  \draw[thick, domain=0.65:3.55, samples=60] plot (\x, {-0.62*cosh((\x-1.65)/1.75)});
+  % Left ellipse (A)
+  \pgfmathsetmacro{\ya}{0.62*cosh((0.65-1.65)/1.75)}
+  \draw[thick] (0.65,\ya) arc[start angle=90, end angle=-90, x radius=0.22, y radius=\ya];
+  \draw[densely dotted, thick] (0.65,\ya) arc[start angle=90, end angle=270, x radius=0.22, y radius=\ya];
+  % Right ellipse (B)
+  \pgfmathsetmacro{\yb}{0.62*cosh((3.55-1.65)/1.75)}
+  \draw[thick] (3.55,0) ellipse [x radius=0.32, y radius=\yb];
+  % Points A and B
+  \fill (0.65,\ya) circle (1.6pt) node[above=2pt] {$A$};
+  \fill (3.55,\yb) circle (1.6pt) node[above=2pt] {$B$};
+  \node[above=4pt] at (2.1,0.68) {$y(x)$};
+\end{tikzpicture}

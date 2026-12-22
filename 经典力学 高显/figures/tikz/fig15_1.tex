@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Left: original phase space (q,p)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-0.3,0) -- (3.0,0) node[right] {$q$};
+    \draw[->, thick] (0,-0.3) -- (0,2.7) node[above] {$p$};
+    \fill[blue!22, draw=blue!65!black, thick] (0.5,0.5) rectangle (1.3,1.3);
+    \node[font=\footnotesize] at (0.9,0.9) {$A_1$};
+    \fill[red!20, draw=red!65!black, thick] (1.3,0.5) rectangle (2.1,1.3);
+    \node[font=\footnotesize] at (1.7,0.9) {$A_2$};
+    \fill[teal!20, draw=teal!65!black, thick] (0.9,1.3) rectangle (1.7,2.1);
+    \node[font=\footnotesize] at (1.3,1.7) {$A_3$};
+  \end{scope}
+
+  % Arrow labeled canonical transformation
+  \draw[->, very thick, black!75] (3.3,1.25) -- (4.7,1.25) node[midway, above=2pt, font=\footnotesize] {正则变换};
+
+  % Right: transformed phase space (Q,P) with deformed regions of equal area
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[->, thick] (-0.3,0) -- (3.3,0) node[right] {$Q$};
+    \draw[->, thick] (0,-0.3) -- (0,2.7) node[above] {$P$};
+    \fill[blue!22, draw=blue!65!black, thick] (0.5,0.4) to[bend left=18] (1.7,0.7) to[bend left=12] (1.5,1.2) to[bend right=15] (0.4,1.0) -- cycle;
+    \node[font=\footnotesize] at (1.05,0.82) {$A'_1$};
+    \fill[red!20, draw=red!65!black, thick] (1.7,0.7) to[bend left=10] (2.7,1.1) to[bend right=15] (2.3,1.7) to[bend right=12] (1.5,1.2) -- cycle;
+    \node[font=\footnotesize] at (2.05,1.2) {$A'_2$};
+    \fill[teal!20, draw=teal!65!black, thick] (0.7,1.25) to[bend left=12] (1.9,1.5) to[bend right=10] (1.6,2.15) to[bend right=14] (0.5,1.9) -- cycle;
+    \node[font=\footnotesize] at (1.2,1.72) {$A'_3$};
+  \end{scope}
+\end{tikzpicture}

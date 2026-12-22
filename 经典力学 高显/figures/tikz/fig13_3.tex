@@ -1,0 +1,20 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.4cm, height=5.2cm,
+    axis lines=middle,
+    xmin=-2.6, xmax=2.6,
+    ymin=-2.6, ymax=4.5,
+    xlabel={$v$},
+    ylabel={$L$},
+    xtick=\empty, ytick=\empty,
+    clip=true
+  ]
+    % Family of tangent lines L = p v - p^2 / 4 for various slopes p
+    \foreach \p in {-3.5,-3,-2.5,-2,-1.5,-1,-0.5,0,0.5,1,1.5,2,2.5,3,3.5}{
+      \addplot[dashed, gray!65, thin, domain=-2.5:2.5] {\p*x - \p*\p/4};
+    }
+    % Envelope L(v) = v^2
+    \addplot[very thick, blue!75!black, domain=-2.1:2.1, samples=100] {x^2};
+    \node[blue!75!black, font=\small, right] at (axis cs:1.5,3.2) {$L(v)=v^2$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.6cm, height=5.4cm,
+    axis lines=left,
+    xmin=0, xmax=9.2,
+    ymin=-2.4, ymax=2.4,
+    xlabel={$r$},
+    ylabel={$p_r$},
+    xtick=\empty, ytick={0},
+    axis x line=middle,
+    clip=true
+  ]
+    % Effective potential V_eff = 1/r^2 - 1.5/r, min = -0.5625 at r = 1.333
+    % Bound orbits (E < 0): E = -0.45, -0.25
+    \addplot[thick, blue!90!black, domain=0.6:8.8, samples=220] {sqrt(max(0, 2*(-0.45 - 1/x^2 + 1.5/x)))};
+    \addplot[thick, blue!90!black, domain=0.6:8.8, samples=220] {-sqrt(max(0, 2*(-0.45 - 1/x^2 + 1.5/x)))};
+    \addplot[thick, blue!70!black, domain=0.6:8.8, samples=220] {sqrt(max(0, 2*(-0.25 - 1/x^2 + 1.5/x)))};
+    \addplot[thick, blue!70!black, domain=0.6:8.8, samples=220] {-sqrt(max(0, 2*(-0.25 - 1/x^2 + 1.5/x)))};
+    % Parabolic separatrix (E = 0)
+    \addplot[thick, red!75!black, dashed, domain=0.66:9.0, samples=200] {sqrt(max(0, 2*(0 - 1/x^2 + 1.5/x)))};
+    \addplot[thick, red!75!black, dashed, domain=0.66:9.0, samples=200] {-sqrt(max(0, 2*(0 - 1/x^2 + 1.5/x)))};
+    % Unbound hyperbolic orbits (E > 0): E = 0.4, 1.0
+    \addplot[thick, teal!75!black, domain=0.55:9.0, samples=200] {sqrt(max(0, 2*(0.4 - 1/x^2 + 1.5/x)))};
+    \addplot[thick, teal!75!black, domain=0.55:9.0, samples=200] {-sqrt(max(0, 2*(0.4 - 1/x^2 + 1.5/x)))};
+    \addplot[thick, teal!55!black, domain=0.55:9.0, samples=200] {sqrt(max(0, 2*(1.0 - 1/x^2 + 1.5/x)))};
+    \addplot[thick, teal!55!black, domain=0.55:9.0, samples=200] {-sqrt(max(0, 2*(1.0 - 1/x^2 + 1.5/x)))};
+    \node[font=\footnotesize, right, blue!90!black] at (axis cs:2.65,0.45) {$E_1$};
+    \node[font=\footnotesize, right, blue!70!black] at (axis cs:5.25,0.52) {$E_2$};
+    \node[font=\footnotesize, right, red!75!black] at (axis cs:8.1,0.68) {$E=0$};
+    \node[font=\footnotesize, right, teal!75!black] at (axis cs:8.1,1.25) {$E_3$};
+    \fill[blue!90!black] (axis cs:1.33,0) circle (1.6pt);
+  \end{axis}
+\end{tikzpicture}

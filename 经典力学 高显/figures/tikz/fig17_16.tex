@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Large-angle phase spiral
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (-1.6,0) -- (1.7,0) node[right, font=\tiny] {$\theta$};
+    \draw[->, thick] (0,-1.2) -- (0,1.4) node[above, font=\tiny] {$p_\theta$};
+    \draw[thick, blue!75!black, domain=0:20, samples=220]
+      plot ({0.85*sin(deg(\x))*(1+0.032*\x)}, {1.05*cos(deg(\x))/(1+0.03*\x)});
+    \node[font=\footnotesize] at (0,-1.55) {(a)};
+  \end{scope}
+
+  % (b) E_tilde / omega varying noticeably at large angle
+  \begin{scope}[shift={(4.0,0)}]
+    \draw[->, thick] (0,0) -- (3.0,0) node[right, font=\tiny] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.8) node[above, font=\tiny] {$\tilde{E}/\omega$};
+    \draw[thick, red!75!black, domain=0:2.7, samples=120]
+      plot (\x, {0.75 + 0.25*\x + 0.08*sin(deg(10*\x))});
+    \node[font=\footnotesize] at (1.4,-0.45) {(b)};
+  \end{scope}
+
+  % (c) Action J stays nearly constant
+  \begin{scope}[shift={(7.9,0)}]
+    \draw[->, thick] (0,0) -- (3.0,0) node[right, font=\tiny] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.8) node[above, font=\tiny] {$J$};
+    \draw[dashed, red!75!black] (0,0.95) -- (2.7,0.95);
+    \draw[thick, blue!75!black, domain=0:2.7, samples=120]
+      plot (\x, {0.95 + 0.05*sin(deg(10*\x))});
+    \node[font=\footnotesize] at (1.4,-0.45) {(c)};
+  \end{scope}
+\end{tikzpicture}

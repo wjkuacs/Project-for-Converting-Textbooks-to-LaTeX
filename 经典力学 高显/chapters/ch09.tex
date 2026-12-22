@@ -1,0 +1,203 @@
+\chapter{微扰展开}
+
+\section{线性化与微扰论}
+
+现实物理系统大多高度非线性，缺乏普适解析解；但线性系统有一套系统而通用的求解方法。如图~\ref{fig:9.1} 所示，从某个已知特解（背景）$q_{0}$ 出发，在其附近作线性化近似即可逐阶求得邻近解 $q_{1}$。这就是微扰论（perturbation theory）的核心思想。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_1.tex}
+  \caption{线性化与微扰论。}
+  \label{fig:9.1}
+\end{figure}
+
+\section{函数的微扰展开}
+
+一元函数 $F(x)$ 在背景点 $\bar{x}$ 附近作扰动 $x = \bar{x} + \delta x$ 时的泰勒展开为
+\begin{equation}
+  F(\bar{x} + \delta x) - F(\bar{x}) = F'(\bar{x})\delta x + \frac{1}{2}F''(\bar{x})(\delta x)^{2} + \cdots. \label{eq:9.2}
+\end{equation}
+若 $\bar{x}$ 为极值点（$F'(\bar{x}) = 0$），则线性项恒为零，领头阶近似为二次项 $\frac{1}{2}F''(\bar{x})(\delta x)^{2}$。
+
+\begin{example}[开普勒问题径向有效势能的微扰展开]
+对于 $V_{\mathrm{eff}}(r) = -\frac{\alpha}{r} + \frac{J^{2}}{2mr^{2}}$，极小值位于 $r_{\mathrm{m}} = \frac{J^{2}}{m\alpha}$。令 $r = r_{\mathrm{m}} + \rho$ 展开得到
+\begin{equation}
+  V_{\mathrm{eff}}(r_{\mathrm{m}} + \rho) = -\frac{\alpha^{2}m}{2J^{2}} + \frac{\alpha^{4}m^{3}}{2J^{6}}\rho^{2} - \frac{\alpha^{6}m^{4}}{J^{8}}\rho^{3} + \cdots. \label{eq:9.3}
+\end{equation}
+\begin{center}
+  \input{figures/tikz/fig9_2.tex}
+  \captionof{figure}{开普勒问题 $V_{\mathrm{eff}}(r)$ 在极值点处的微扰展开前几阶（$\alpha=1, J=1, m=10$）：(a) 整体；(b) 极值点附近。}\label{fig:9.2}
+\end{center}
+\end{example}
+
+\section{作用量的微扰展开}
+
+\subsection{单自由度}
+
+设 $\bar{q}(t)$ 满足运动方程 $\left.\frac{\delta S}{\delta q}\right|_{\bar{q}} = 0$，考虑小偏离
+\begin{equation}
+  \boxed{q(t) = \bar{q}(t) + \epsilon\,\delta q(t).} \label{eq:9.5}
+\end{equation}
+展开作用量得 $S[\bar{q} + \epsilon\,\delta q] = S_{0} + \epsilon S_{1} + \epsilon^{2}S_{2} + \cdots$。因背景满足运动方程，一阶作用量恒为零：
+\begin{equation}
+  \boxed{S_{1}[\delta q] \equiv 0.} \label{eq:9.9}
+\end{equation}
+经分部积分后，扰动的二次作用量（领头阶）化为
+\begin{equation}
+  \boxed{S_{2}[\delta q] \simeq \int \mathrm{d}t\,\frac{1}{2}\bigl[G(\delta\dot{q})^{2} - W(\delta q)^{2}\bigr],} \label{eq:9.12}
+\end{equation}
+其中 $G = \left.\frac{\partial^{2}L}{\partial\dot{q}^{2}}\right|_{\bar{q}}$，$N = \left.\frac{\partial^{2}L}{\partial\dot{q}\partial q}\right|_{\bar{q}}$，$M = \left.\frac{\partial^{2}L}{\partial q^{2}}\right|_{\bar{q}}$，$W = -M + \dot{N}$。
+
+\begin{example}[单摆的扰动]
+对单摆拉格朗日量 $L = \frac{1}{2}ml^{2}\dot{\theta}^{2} + mgl\cos\theta$ 围绕背景解 $\bar{\theta}(t)$ 展开 $\theta = \bar{\theta} + \epsilon\,\delta\theta$，一阶项因背景运动方程而消失，二次拉格朗日量为
+\begin{equation}
+  L_{2} = \frac{1}{2}\bigl(ml^{2}(\delta\dot{\theta})^{2} - mgl\cos\bar{\theta}\,(\delta\theta)^{2}\bigr). \label{eq:9.14}
+\end{equation}
+\end{example}
+
+\subsection{多自由度}
+
+对 $s$ 自由度系统 $q^{a}(t) = \bar{q}^{a}(t) + \epsilon\,\delta q^{a}(t)$，同样有 $S_{1}[\delta\bm{q}] \equiv 0$，经分部积分后二次作用量为
+\begin{equation}
+  \boxed{S_{2}[\delta\bm{q}] = \int \mathrm{d}t\left(\frac{1}{2}G_{ab}\delta\dot{q}^{a}\delta\dot{q}^{b} + \frac{1}{2}F_{ab}\delta\dot{q}^{a}\delta q^{b} - \frac{1}{2}W_{ab}\delta q^{a}\delta q^{b}\right),} \label{eq:9.19}
+\end{equation}
+其中 $G_{ab} = \left.\frac{\partial^{2}L}{\partial\dot{q}^{a}\partial\dot{q}^{b}}\right|_{\bar{q}}$，$N_{ab} = \left.\frac{\partial^{2}L}{\partial\dot{q}^{a}\partial q^{b}}\right|_{\bar{q}}$，$M_{ab} = \left.\frac{\partial^{2}L}{\partial q^{a}\partial q^{b}}\right|_{\bar{q}}$，$F_{ab} = N_{ab} - N_{ba}$（反对称），$W_{ab} = -M_{ab} + \dot{N}_{ba}$（对称）。
+
+\begin{example}[中心势场中的扰动]
+对 $r = \bar{r} + \rho, \phi = \bar{\phi} + \varphi$ 展开中心势场拉格朗日量 \eqref{eq:8.22}，二次拉格朗日量为
+\begin{equation}
+  L_{2} = \frac{1}{2}m\dot{\rho}^{2} + \frac{1}{2}\bigl(m\dot{\bar{\phi}}^{2} - V''(\bar{r})\bigr)\rho^{2} + \frac{1}{2}m\bar{r}^{2}\dot{\varphi}^{2} + 2m\bar{r}\dot{\bar{\phi}}\rho\dot{\varphi}. \label{eq:9.22}
+\end{equation}
+\end{example}
+
+\section{稳定平衡位形附近的微扰展开}
+
+\subsection{单自由度}
+
+平衡位形满足 $\bar{q} = \text{常数}$。对非相对论定常系统 $L = \frac{1}{2}G(q)\dot{q}^{2} - V(q)$，平衡条件为 $\boxed{\left.\frac{\mathrm{d}V}{\mathrm{d}q}\right|_{\bar{q}} = 0}$，稳定性充分条件为 $\boxed{\left.\frac{\mathrm{d}^{2}V}{\mathrm{d}q^{2}}\right|_{\bar{q}} > 0}$（如图~\ref{fig:9.3} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_3.tex}
+  \caption{单自由度系统的势能与平衡位置。$A, B, C, D, E$ 均为平衡位置，仅 $B, D$ 稳定。}
+  \label{fig:9.3}
+\end{figure}
+
+\begin{example}[旋转圆环上的粒子与自发对称性破缺]
+如图~\ref{fig:9.4} 所示，绕竖直轴以角速度 $\omega$ 匀速旋转圆环上的粒子，有效势能为
+\begin{equation}
+  V_{\mathrm{eff}}(\theta) = -mR^{2}\left(\frac{1}{2}\omega^{2}\sin^{2}\theta + \frac{g}{R}\cos\theta\right). \label{eq:9.30}
+\end{equation}
+当 $\omega < \sqrt{g/R}$ 时，仅 $\theta = 0$ 为稳定平衡位置；当 $\omega \ge \sqrt{g/R}$ 时，出现两个对称的稳定平衡位置 $\theta_{\pm} = \pm\arccos\left(\frac{g}{R\omega^{2}}\right)$，发生自发对称性破缺（如图~\ref{fig:9.5} 所示）。基态能量函数 $h_{0}(\omega)$ 及其一、二阶导数如图~\ref{fig:9.6} 所示，二阶导数在临界点处不连续。
+\begin{center}
+  \input{figures/tikz/fig9_4.tex}
+  \captionof{figure}{旋转圆环上的小球。}\label{fig:9.4}
+\end{center}
+\begin{center}
+  \input{figures/tikz/fig9_5.tex}
+  \captionof{figure}{(a) 旋转圆环上粒子的有效势能 $V_{\mathrm{eff}}(\theta)$。(b) 平衡位置随 $\omega$ 的变化（$m=R=g=1$）。}\label{fig:9.5}
+\end{center}
+\begin{center}
+  \input{figures/tikz/fig9_6.tex}
+  \captionof{figure}{基态能量函数 $h_{0}(\omega)$ 及其一、二阶导数随 $\omega$ 的变化。}\label{fig:9.6}
+\end{center}
+\end{example}
+
+\subsection{多自由度}
+
+对于多自由度定常系统，平衡条件为 $\boxed{\left.\frac{\partial V}{\partial q^{a}}\right|_{\bar{q}} = 0}$，二次拉格朗日量为
+\begin{equation}
+  \boxed{L_{2} = \frac{1}{2}G_{ab}\delta\dot{q}^{a}\delta\dot{q}^{b} - \frac{1}{2}W_{ab}\delta q^{a}\delta q^{b},} \label{eq:9.33}
+\end{equation}
+其中 $\boxed{G_{ab} = \left.\frac{\partial^{2}T}{\partial\dot{q}^{a}\partial\dot{q}^{b}}\right|_{\bar{q}}}$、$\boxed{W_{ab} = \left.\frac{\partial^{2}V}{\partial q^{a}\partial q^{b}}\right|_{\bar{q}}}$ 均为常矩阵。稳定要求 $W_{ab}$ 正定。
+
+\begin{example}[平面双摆的扰动]
+围绕 $\bar{\theta}_{1} = \bar{\theta}_{2} = 0$ 展开双摆拉格朗日量 \eqref{eq:4.77} 得
+\begin{equation}
+  L_{2} = \frac{1}{2}\begin{pmatrix} \dot{\varphi}_{1} & \dot{\varphi}_{2} \end{pmatrix}
+  \begin{pmatrix} (m_{1}+m_{2})l_{1}^{2} & m_{2}l_{1}l_{2} \\ m_{2}l_{1}l_{2} & m_{2}l_{2}^{2} \end{pmatrix}
+  \begin{pmatrix} \dot{\varphi}_{1} \\ \dot{\varphi}_{2} \end{pmatrix}
+  - \frac{1}{2}\begin{pmatrix} \varphi_{1} & \varphi_{2} \end{pmatrix}
+  \begin{pmatrix} (m_{1}+m_{2})gl_{1} & 0 \\ 0 & m_{2}gl_{2} \end{pmatrix}
+  \begin{pmatrix} \varphi_{1} \\ \varphi_{2} \end{pmatrix}. \label{eq:9.36}
+\end{equation}
+\end{example}
+
+\begin{example}[二维平面势场中粒子的扰动]
+对于势场 $V(r, \phi) = \left(-\frac{\mu^{2}}{2}r^{2} + \frac{\lambda^{2}}{4}r^{4}\right)\cos^{2}\phi$（等高线如图~\ref{fig:9.7} 所示），稳定平衡位置位于 $A, B$ 两点 $\{r, \phi\} = \{\mu/\lambda, 0\}$ 或 $\{\mu/\lambda, \pi\}$，其二次拉格朗日量自动退耦：
+\begin{equation}
+  L_{2} = \frac{1}{2}m\dot{\rho}^{2} - \mu^{2}\rho^{2} + \frac{1}{2}m\frac{\mu^{2}}{\lambda^{2}}\dot{\varphi}^{2} - \frac{\mu^{4}}{4\lambda^{2}}\varphi^{2}. \label{eq:9.37}
+\end{equation}
+\begin{center}
+  \input{figures/tikz/fig9_7.tex}
+  \captionof{figure}{势能 $V(r, \phi)$ 的等高线图（$\mu = 2, \lambda = 1$）。}\label{fig:9.7}
+\end{center}
+\end{example}
+
+\section{一般位形附近的微扰展开}
+
+\begin{example}[开普勒问题圆轨道的扰动]
+围绕匀速圆轨道 $\bar{r} = \frac{J^{2}}{m\alpha}, \bar{\phi} = \frac{J}{m\bar{r}^{2}}t$ 展开，径向扰动的有效势能为
+\begin{equation}
+  V_{\mathrm{eff}}(\rho) = \frac{1}{2}m\left(\frac{\alpha^{2}m}{J^{3}}\rho - \frac{2\alpha M}{J^{2}}\right)^{2} - \frac{3\alpha^{2}mM^{2}}{2J^{4}}. \label{eq:9.41}
+\end{equation}
+径向扰动频率 $\omega = \frac{\alpha^{2}m}{J^{3}} = \dot{\bar{\phi}}$ 恰好等于轨道角频率，表明小扰动将圆轨道变为微偏心椭圆轨道。
+\end{example}
+
+\begin{example}[球面摆的扰动]
+球面摆 $\theta$ 的有效势能为
+\begin{equation}
+  V_{\mathrm{eff}}(\theta) \equiv -mgl\cos\theta + \frac{J^{2}}{2ml^{2}\sin^{2}\theta}, \label{eq:9.43}
+\end{equation}
+如图~\ref{fig:9.8} 所示。围绕匀速圆周运动 $\bar{\theta}$ 展开即可分析其稳定性。
+\begin{center}
+  \input{figures/tikz/fig9_8.tex}
+  \captionof{figure}{球面摆 $\theta$ 的有效势能（$m=g=l=1, J=0.1$）。}\label{fig:9.8}
+\end{center}
+\end{example}
+
+\begin{example}[二维平面势场中圆周运动粒子的扰动]
+对于墨西哥帽势 $V(r) = -\frac{\mu^{2}}{2}r^{2} + \frac{\lambda^{2}}{4}r^{4}$（如图~\ref{fig:9.9} 所示），在一般轨道附近可作类似微扰展开。
+\begin{center}
+  \input{figures/tikz/fig9_9.tex}
+  \captionof{figure}{(a) $V(r)$ 的 3 维图；(b) 等高线图；(c) 径向有效势能。}\label{fig:9.9}
+\end{center}
+\end{example}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[9.1] 将单自由度运动方程在 $\bar{q}(t)$ 附近展开至线性阶，证明与 \eqref{eq:9.12} 变分所得方程相同。
+  \item[9.2] 对一般非相对论拉格朗日量 $L = \frac{1}{2}G_{ab}\dot{q}^{a}\dot{q}^{b} + X_{a}\dot{q}^{a} + Y - V(\bm{q})$，求扰动 $\delta q^{a}$ 的二次拉格朗日量。
+  \item[9.3] 证明 $X_{ab}\dot{q}^{a}q^{b} \simeq X_{[ab]}\dot{q}^{a}q^{b} - \frac{1}{2}\dot{X}_{(ab)}q^{a}q^{b}$，并由此将二次作用量一般形式化为 \eqref{eq:9.19}。
+  \item[9.4] 如图~\ref{fig:9.10} 所示，长为 $l$ 的杆一端靠墙、一端置于光滑轨道 $y = y(x)$ 上。若杆在任何倾角下均可保持平衡，求轨道形状。
+  \begin{center}
+    \input{figures/tikz/fig9_10.tex}
+    \captionof{figure}{}\label{fig:9.10}
+  \end{center}
+  \item[9.5] 如图~\ref{fig:9.11} 所示，带正电荷 $e_{1}, e_{2}$ 的两摆球处于重力场与水平均匀电场中：（1）求稳定平衡位形；（2）求二次拉格朗日量。
+  \begin{center}
+    \input{figures/tikz/fig9_11.tex}
+    \captionof{figure}{}\label{fig:9.11}
+  \end{center}
+  \item[9.6] 对平面极坐标势能 $V(r, \phi) = -\frac{\mu^{2}}{2}r^{2} + \frac{\lambda^{2}}{4}r^{4} - a^{2}\cos\phi$，求稳定平衡位置及二次拉格朗日量。
+  \item[9.7] 如图~\ref{fig:9.12} 所示，半圆环上滑块 $m_{1}$ 通过弹簧（$k, l$）与 $m_{2}$ 相连：（1）求稳定平衡位形；（2）求二次拉格朗日量。
+  \begin{center}
+    \input{figures/tikz/fig9_12.tex}
+    \captionof{figure}{}\label{fig:9.12}
+  \end{center}
+  \item[9.8] 如图~\ref{fig:9.13} 所示，两单摆（$m, l$）相距 $d$，相互排斥势能 $V = \frac{\alpha}{r}\,(\alpha > 0)$：（1）求平衡方程；（2）求二次拉格朗日量。
+  \begin{center}
+    \input{figures/tikz/fig9_13.tex}
+    \captionof{figure}{}\label{fig:9.13}
+  \end{center}
+  \item[9.9] 如图~\ref{fig:9.14} 所示，水平硬杆上滑块 $m$ 连弹簧（$k, l$），另一端距杆垂直距离为 $d$：（1）按 $d, l$ 关系分析稳定平衡位置；（2）求二次拉格朗日量。
+  \begin{center}
+    \input{figures/tikz/fig9_14.tex}
+    \captionof{figure}{}\label{fig:9.14}
+  \end{center}
+  \item[9.10] 对习题~8.3 的谐振子中心势场，求圆轨道与椭圆轨道小扰动的二次拉格朗日量并分析稳定性。
+  \item[9.11] 对习题~8.9 的汤川势，求圆轨道小扰动的二次拉格朗日量并分析稳定性。
+  \item[9.12] 对中心势场 $V(r) = -\alpha/r^{n}\,(\alpha > 0)$，求圆轨道稳定性对 $n$ 的要求。
+\end{enumerate}

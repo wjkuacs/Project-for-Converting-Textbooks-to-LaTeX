@@ -1,0 +1,384 @@
+\chapter{最小作用量原理}
+
+\section{新的力学原理}
+
+作为牛顿力学的继承和超越，分析力学首先要回答两个问题。第一，为什么我们要舍弃牛顿力学、特别是牛顿第二定律？或者说，为什么需要一个新的力学原理？第二，这个新的力学原理应该是什么样子？
+
+\subsection{“力”是一个不必要的概念}
+
+为了回答第一个问题，我们来重新思考，所谓“力学规律”到底是什么？牛顿第二定律 $m\ddot{\bm{x}} = \bm{F}$，或者
+\begin{equation}
+  \frac{\mathrm{d}\bm{p}}{\mathrm{d}t} = \bm{F}, \label{eq:4.1}
+\end{equation}
+将系统运动状态的改变归结为“力”。我们真正关心的是系统的“状态”，及决定状态演化的规律。“力”只是我们为了解释系统运动状态的改变而引入的概念。例如，对于重力场中的粒子，牛顿第二定律与“重力规律”结合得到 $m\ddot{z} = -mg$；粒子连接在弹簧上的振动，牛顿第二定律加上“胡克定律”得到 $m\ddot{x} = -kx$。真正的、完整的物理规律是
+\begin{equation}
+  m\ddot{z} = -mg, \quad \text{和} \quad m\ddot{x} = -kx, \label{eq:4.2}
+\end{equation}
+这其中完全没有“力”的位置。所谓牛顿第二定律只是把方程 \eqref{eq:4.1} 右边的东西称为“力”而已。在这个意义上，牛顿第二定律与其说是一条物理规律，不如说只是“力”这个概念的定义。
+
+对于一般的物理系统，其运动方程无法简单地写成牛顿第二定律的形式。如果我们从某些新的原理出发，直接得到力学规律（例如运动方程 \eqref{eq:4.2}），那么“力”的媒介地位也完全不必要了。幸运的是，确实存在更加基本的原理，使得我们以一种更为统一的方式得到力学规律，而不引入任何“力”的概念。
+
+\subsection{从牛顿到哈密顿}
+
+考虑一个简单的例子，从某个固定高度、每次以不同的速度竖直向上或向下抛小球。在牛顿力学中，给定初始条件 $z(0) = 0$ 和 $z'(0) = v_{0}$，求解微分方程得到 $z(t) = \frac{1}{2}gt^{2} + v_{0}t$。因此，牛顿力学的思维方式是局域、微分的。
+
+现在换一种思维方式。如图~\ref{fig:4.1}(a) 所示，若 $t_{1}$ 时刻从高度 $z = 0$ 抛出，在 $t_{2}$ 时刻小球到达某个高度（图中 $z_{1}, z_{2}$ 等），则小球的运动轨迹是“唯一”确定的（实线轨迹）。从 $\{z, t\}$-平面的任意一点 $O$ 出发，其与周围任一点（如图~\ref{fig:4.1}(b) 中 $A, B, C$ 点）之间有且仅有“唯一”的一条真实轨迹相连。物理上，这意味着给定初、末时刻小球的位置，小球的时空轨迹——世界线——就唯一确定了。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_1.tex}
+  \caption{(a) 连接给定初始位置和落地位置，有唯一一条真实轨迹；(b) 通过给定初始位置（$O$ 点）的所有真实轨迹。}
+  \label{fig:4.1}
+\end{figure}
+
+小球选择某个轨迹，并不是小球解微分方程的结果，而是这个轨迹相比其他轨迹更“特殊”。
+
+\section{最小作用量原理}
+
+\subsection{最小作用量原理}
+
+给定一个完整力学系统，自由度为 $s$，广义坐标为
+\begin{equation}
+  \{q^{a}\}, \quad a = 1, \cdots, s. \label{eq:4.3}
+\end{equation}
+如图~\ref{fig:4.2} 所示，如果物理系统在给定时刻 $t_{1}$ 和 $t_{2}$ 的位形 $\bm{q}(t_{1})$ 和 $\bm{q}(t_{2})$ 确定，则联结这两个时刻位形之间的每条“可能”的轨迹 $\bm{q}(t)$ 都对应一个数，通常记作 $S$，被称为该系统的作用量（action）。作用量 $S$ 是轨迹 $\bm{q}(t)$ 的泛函：
+\begin{equation}
+  \boxed{S[\bm{q}] = \int_{t_{1}}^{t_{2}} \mathrm{d}t\, L(t, \bm{q}, \dot{\bm{q}}),} \label{eq:4.4}
+\end{equation}
+这里被积函数 $L(t, \bm{q}, \dot{\bm{q}})$ 称为系统的拉格朗日量（Lagrangian）。著名的最小作用量原理（principle of least action，亦称稳恒作用量原理）指出：经典力学体系在两个时刻之间的真实运动轨迹使得该体系的作用量取极值，即 $\delta S = 0$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_2.tex}
+  \caption{最小作用量原理。}
+  \label{fig:4.2}
+\end{figure}
+
+关于最小作用量原理，需要注意以下几点：
+\begin{itemize}
+  \item 最小作用量原理中的“轨迹”，指的是位形空间和时间参数共同构成的 $s + 1$ 维空间中的轨迹。
+  \item 最小作用量原理在所有运动学上满足约束、并满足端点条件的连续轨迹之间进行比较。
+  \item 在 \eqref{eq:4.4} 中，假设拉格朗日量 $L$ 仅依赖于广义坐标和广义速度（不含高阶时间导数）；含高阶导数的理论被称作“高阶导数理论”。
+  \item 上述讨论只适用于“完整”系统。除了某些特殊情形外，非完整系统一般不能直接纳入最小作用量原理的框架内。
+\end{itemize}
+
+对作用量 $S$ 做变分，得到
+\begin{equation}
+  \delta S \simeq -\int_{t_{1}}^{t_{2}} \mathrm{d}t\left[\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{q}^{a}}\right) - \frac{\partial L}{\partial q^{a}}\right]\delta q^{a}, \label{eq:4.5}
+\end{equation}
+因此作用量 $S$ 取极值要求广义坐标 $\bm{q}(t)$ 满足欧拉-拉格朗日方程（运动方程）：
+\begin{equation}
+  \boxed{\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{q}^{a}}\right) - \frac{\partial L}{\partial q^{a}} = 0, \quad a = 1, \dots, s.} \label{eq:4.6}
+\end{equation}
+
+作用量必须是不依赖于具体的广义坐标和时间参数选取的标量。在现代理论物理的研究中，作用量是几乎所有分析的出发点；从这个意义上，最小作用量原理甚至可视为整个物理学的第一原理（first principle）。
+
+\subsection{广义动量}
+
+物理系统某个广义坐标 $q^{a}$ 对应的广义动量（generalized momentum，又称共轭动量或正则动量）定义为
+\begin{equation}
+  \boxed{p_{a} := \frac{\partial L}{\partial \dot{q}^{a}} \equiv \frac{\partial L}{\partial v^{a}}, \quad a = 1, \dots, s.} \label{eq:4.7}
+\end{equation}
+利用广义动量，运动方程 \eqref{eq:4.6} 可以写为
+\begin{equation}
+  \boxed{\frac{\mathrm{d}p_{a}}{\mathrm{d}t} = \frac{\partial L}{\partial q^{a}}, \quad a = 1, \dots, s.} \label{eq:4.8}
+\end{equation}
+约定所有系统的拉格朗日量都具有“能量”的量纲，于是作用量 $S$ 的量纲为
+\begin{align}
+  [\text{作用量}] &= [\text{时间}] \cdot [\text{能量}] \nonumber \\
+  &= [\text{空间}] \cdot [\text{动量}] \nonumber \\
+  &= [\text{角度}] \cdot [\text{角动量}] \nonumber \\
+  &= [\text{普朗克常数 } h]. \label{eq:4.9}
+\end{align}
+
+\section{自由粒子}
+
+\subsection{4 维形式}
+
+对于不受约束的点粒子，广义坐标和时间参数合在一起即时空坐标
+\begin{equation}
+  \{x^{\mu}\} = \{x^{0}, x^{1}, x^{2}, x^{3}\} \equiv \{ct, x, y, z\}, \quad \mu = 0, 1, 2, 3. \label{eq:4.10}
+\end{equation}
+在一般的时空坐标变换（广义坐标变换）
+\begin{equation}
+  x^{\mu} \rightarrow \tilde{x}^{\mu} = \tilde{x}^{\mu}(x^{\rho}) \label{eq:4.11}
+\end{equation}
+下，作用量必须不变。在闵氏时空中，世界线上的线元（洛伦兹标量）为
+\begin{equation}
+  \mathrm{d}s^{2} = \eta_{\mu\nu}\mathrm{d}x^{\mu}\mathrm{d}x^{\nu}. \label{eq:4.12}
+\end{equation}
+对于有质量粒子，线元恒为负，$\mathrm{d}s^{2} < 0$，因此线元的长度为 $|\mathrm{d}s| \equiv \sqrt{-\mathrm{d}s^{2}}$。自由粒子的作用量正比于其世界线的长度：
+\begin{equation}
+  \boxed{S = -mc \int |\mathrm{d}s| = -mc \int \sqrt{-\eta_{\mu\nu}\mathrm{d}x^{\mu}\mathrm{d}x^{\nu}}.} \label{eq:4.13}
+\end{equation}
+引入固有时 $\tau$ 满足
+\begin{equation}
+  \boxed{\mathrm{d}s^{2} = \eta_{\mu\nu}\mathrm{d}x^{\mu}\mathrm{d}x^{\nu} =: -c^{2}\mathrm{d}\tau^{2},} \label{eq:4.14}
+\end{equation}
+则自由粒子的作用量可写成
+\begin{equation}
+  \boxed{S = -mc \int \mathrm{d}\tau \sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^{\mu}}{\mathrm{d}\tau}\frac{\mathrm{d}x^{\nu}}{\mathrm{d}\tau}}.} \label{eq:4.15}
+\end{equation}
+定义 4-速度（4-velocity）为
+\begin{equation}
+  \boxed{u^{\mu} := \frac{\mathrm{d}x^{\mu}(\tau)}{\mathrm{d}\tau}, \quad \mu = 0, 1, 2, 3,} \label{eq:4.16}
+\end{equation}
+由 \eqref{eq:4.14} 有
+\begin{equation}
+  u_{\mu}u^{\mu} \equiv \eta_{\mu\nu}\frac{\mathrm{d}x^{\mu}}{\mathrm{d}\tau}\frac{\mathrm{d}x^{\nu}}{\mathrm{d}\tau} = -c^{2}. \label{eq:4.17}
+\end{equation}
+将 \eqref{eq:4.15} 对 $x^{\mu}$ 变分并利用 \eqref{eq:4.17}，得到
+\begin{equation}
+  \delta S = m \int \mathrm{d}\tau\,\eta_{\mu\nu}\delta\left(\frac{\mathrm{d}x^{\mu}}{\mathrm{d}\tau}\right)\frac{\mathrm{d}x^{\nu}}{\mathrm{d}\tau} \simeq -m \int \mathrm{d}\tau\,\eta_{\mu\nu}\frac{\mathrm{d}^{2}x^{\nu}}{\mathrm{d}\tau^{2}}\delta x^{\mu}, \label{eq:4.18}
+\end{equation}
+所以自由粒子的运动方程即
+\begin{equation}
+  \boxed{\frac{\mathrm{d}^{2}x^{\mu}}{\mathrm{d}\tau^{2}} = 0, \quad \mu = 0, 1, 2, 3.} \label{eq:4.19}
+\end{equation}
+方程 \eqref{eq:4.19} 的解为 $x^{\mu} = a^{\mu}\tau + b^{\mu}$，即自由粒子的世界线是时空中的直线（如图~\ref{fig:4.3} 所示）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_3.tex}
+  \caption{自由粒子的世界线。}
+  \label{fig:4.3}
+\end{figure}
+
+粒子的 4-动量为
+\begin{equation}
+  p_{\mu} := \frac{\partial L}{\partial u^{\mu}} = \frac{\partial}{\partial u^{\mu}}\left(-mc\sqrt{-\eta_{\rho\sigma}u^{\rho}u^{\sigma}}\right) = mu_{\mu}, \quad \mu = 0, 1, 2, 3, \label{eq:4.20}
+\end{equation}
+运动方程 \eqref{eq:4.19} 即为
+\begin{equation}
+  \frac{\mathrm{d}p^{\mu}}{\mathrm{d}\tau} = 0. \label{eq:4.21}
+\end{equation}
+
+\subsection{3 维形式}
+
+将作用量 \eqref{eq:4.13} 中的时间与空间部分分离，
+\begin{equation}
+  S = -mc \int \sqrt{c^{2}(\mathrm{d}t)^{2} - \delta_{ij}\mathrm{d}x^{i}\mathrm{d}x^{j}} = -mc^{2} \int \mathrm{d}t \sqrt{1 - \frac{1}{c^{2}}\delta_{ij}\frac{\mathrm{d}x^{i}}{\mathrm{d}t}\frac{\mathrm{d}x^{j}}{\mathrm{d}t}}. \label{eq:4.22}
+\end{equation}
+定义 3-速度 $v^{i} := \frac{\mathrm{d}x^{i}}{\mathrm{d}t}$，于是
+\begin{equation}
+  S = \int \mathrm{d}t\,L, \quad \boxed{L = -mc^{2}\sqrt{1 - \frac{v^{2}}{c^{2}}}.} \label{eq:4.24}
+\end{equation}
+定义洛伦兹因子（Lorentz factor）
+\begin{equation}
+  \boxed{\frac{\mathrm{d}t}{\mathrm{d}\tau} = \frac{1}{\sqrt{1 - \frac{v^{2}}{c^{2}}}} =: \gamma.} \label{eq:4.25}
+\end{equation}
+粒子的 3-动量为
+\begin{equation}
+  \boxed{p_{i} = \frac{\partial L}{\partial v^{i}} = \frac{mv_{i}}{\sqrt{1 - \frac{v^{2}}{c^{2}}}}, \quad i = 1, 2, 3.} \label{eq:4.27}
+\end{equation}
+能量定义为
+\begin{equation}
+  \boxed{E := cp^{0} = mcu^{0} = mc^{2}\frac{\mathrm{d}t}{\mathrm{d}\tau} = \frac{mc^{2}}{\sqrt{1 - \frac{v^{2}}{c^{2}}}}.} \label{eq:4.29}
+\end{equation}
+由 $p_{\mu}p^{\mu} = -\frac{E^{2}}{c^{2}} + \bm{p}^{2} = -m^{2}c^{2}$ 得到著名的爱因斯坦能量-动量关系：
+\begin{equation}
+  \boxed{E^{2} = p^{2}c^{2} + m^{2}c^{4}.} \label{eq:4.31}
+\end{equation}
+
+\subsection{非相对论极限}
+
+在非相对论极限 $\frac{v}{c} \ll 1$ 下，能量 \eqref{eq:4.29} 展开为
+\begin{equation}
+  E = \frac{mc^{2}}{\sqrt{1 - \frac{v^{2}}{c^{2}}}} = mc^{2} + \frac{1}{2}mv^{2} + \frac{3}{8}m\frac{v^{4}}{c^{2}} + \cdots, \label{eq:4.33}
+\end{equation}
+其中静止能量 $E_{0} = mc^{2}$，领头速度项为牛顿动能 $E_{1} = \frac{1}{2}mv^{2} \equiv T$。作用量 \eqref{eq:4.24} 展开为
+\begin{equation}
+  S = -mc^{2}\int \mathrm{d}t + \int \mathrm{d}t\left(\frac{1}{2}mv^{2} + \frac{1}{8}m\frac{v^{4}}{c^{2}} + \dots\right). \label{eq:4.36}
+\end{equation}
+除去常数项，领头项即非相对论自由粒子的作用量：
+\begin{equation}
+  \boxed{S = \int \mathrm{d}t\,\frac{1}{2}mv^{2} \equiv \int \mathrm{d}t\,T.} \label{eq:4.37}
+\end{equation}
+
+\section{外场中的粒子}
+
+\subsection{标量场}
+
+考虑闵氏时空标量场中的粒子，作用量为
+\begin{equation}
+  S = -mc \int e^{\Phi}|\mathrm{d}s|, \label{eq:4.38}
+\end{equation}
+其 4 维运动方程为
+\begin{equation}
+  \frac{\mathrm{d}^{2}x_{\mu}}{\mathrm{d}\tau^{2}} + \frac{\partial\Phi}{\partial x^{\nu}}\frac{\mathrm{d}x^{\nu}}{\mathrm{d}\tau}\frac{\mathrm{d}x_{\mu}}{\mathrm{d}\tau} + c^{2}\frac{\partial\Phi}{\partial x^{\mu}} = 0, \quad \mu = 0, 1, 2, 3. \label{eq:4.39}
+\end{equation}
+其 3 维形式为 $S = -mc^{2}\int \mathrm{d}t\,e^{\Phi}\sqrt{1 - \frac{v^{2}}{c^{2}}}$。在低速、弱场极限 $\frac{v^{2}}{c^{2}} \ll 1, \Phi \equiv \frac{V}{mc^{2}} \ll 1$ 下展开，除去常数项得到
+\begin{equation}
+  L = \frac{1}{2}mv^{2} - V \equiv T - V, \label{eq:4.44}
+\end{equation}
+运动方程为 $m\ddot{x}_{i} = -\frac{\partial V}{\partial x^{i}}$。这里的“减号”正来自闵氏度规中时间与空间分量的符号差异。
+
+\subsection{电磁场}
+
+对于与 4-矢量场 $A^{\mu}$ 相互作用的粒子，完整作用量为
+\begin{equation}
+  \boxed{S = -mc \int |\mathrm{d}s| + \frac{e}{c} \int A_{\mu}(x)\,\mathrm{d}x^{\mu}.} \label{eq:4.46}
+\end{equation}
+定义反对称电磁张量（electromagnetic tensor）
+\begin{equation}
+  \boxed{F_{\mu\nu} := \frac{\partial A_{\nu}}{\partial x^{\mu}} - \frac{\partial A_{\mu}}{\partial x^{\nu}}, \quad \mu, \nu = 0, 1, 2, 3,} \label{eq:4.47}
+\end{equation}
+变分得到 4 维运动方程
+\begin{equation}
+  \frac{\mathrm{d}p_{\mu}}{\mathrm{d}\tau} = \frac{e}{c}F_{\mu\nu}u^{\nu}, \quad \mu = 0, 1, 2, 3. \label{eq:4.48}
+\end{equation}
+将 $A^{\mu} = (\Phi, \bm{A})$ 分解后，作用量的 3 维形式为
+\begin{equation}
+  \boxed{S = \int \mathrm{d}t\,L, \quad L = -mc^{2}\sqrt{1 - \frac{v^{2}}{c^{2}}} - e\Phi + \frac{e}{c}\bm{v}\cdot\bm{A}.} \label{eq:4.50}
+\end{equation}
+对应的 3 维运动方程为
+\begin{equation}
+  \frac{\mathrm{d}E}{\mathrm{d}t} = e\bm{v}\cdot\bm{E}, \quad \frac{\mathrm{d}\bm{p}}{\mathrm{d}t} = e\left(\bm{E} + \frac{1}{c}\bm{v}\times\bm{B}\right), \label{eq:4.51}
+\end{equation}
+其中 $\bm{E} = -\nabla\Phi - \frac{1}{c}\frac{\partial\bm{A}}{\partial t}$，$\bm{B} = \nabla\times\bm{A}$。
+
+\subsection{引力场}
+
+引力场中粒子的作用量为
+\begin{equation}
+  S = -mc \int |\mathrm{d}s| = -mc \int \sqrt{-g_{\mu\nu}\mathrm{d}x^{\mu}\mathrm{d}x^{\nu}}, \label{eq:4.53}
+\end{equation}
+其运动方程称为测地线（geodesic）方程。在质量为 $M$ 的天体外部，史瓦西度规为
+\begin{equation}
+  \boxed{\mathrm{d}s^{2} = -c^{2}\left(1 - \frac{2GM}{c^{2}r}\right)\mathrm{d}t^{2} + \left(1 - \frac{2GM}{c^{2}r}\right)^{-1}\mathrm{d}r^{2} + r^{2}\mathrm{d}\theta^{2} + r^{2}\sin^{2}\theta\,\mathrm{d}\phi^{2}.} \label{eq:4.54}
+\end{equation}
+在低速弱场极限 $\frac{|\dot{r}|}{c}, \frac{r|\dot{\theta}|}{c}, \frac{r|\dot{\phi}|}{c} \ll 1, \frac{GM}{c^{2}r} \ll 1$ 下展开，除去常数项得到
+\begin{equation}
+  S = \int \mathrm{d}t\,(T - V), \quad T = \frac{1}{2}m\left(\dot{r}^{2} + r^{2}\dot{\theta}^{2} + r^{2}\sin^{2}\theta\,\dot{\phi}^{2}\right), \quad V(r) = -G\frac{Mm}{r}. \label{eq:4.58}
+\end{equation}
+
+\section{非相对论极限下作用量的基本形式}
+
+在非相对论极限下，作用量具有形式
+\begin{equation}
+  \boxed{S = \int \mathrm{d}t\,L = \int \mathrm{d}t\,(T - V).} \label{eq:4.61}
+\end{equation}
+对于 $N$ 个粒子组成的系统，$T = \sum_{\alpha=1}^{N}\frac{1}{2}m_{(\alpha)}\dot{\bm{x}}_{(\alpha)}^{2}$。换用广义坐标 $\bm{x}_{(\alpha)} = \bm{x}_{(\alpha)}(t, \bm{q})$ 后，动能可整理为
+\begin{equation}
+  \boxed{T = \frac{1}{2}G_{ab}\dot{q}^{a}\dot{q}^{b} + X_{a}\dot{q}^{a} + Y,} \label{eq:4.65}
+\end{equation}
+其中
+\begin{align}
+  G_{ab} &= \sum_{\alpha=1}^{N}m_{(\alpha)}\frac{\partial\bm{x}_{(\alpha)}}{\partial q^{a}}\cdot\frac{\partial\bm{x}_{(\alpha)}}{\partial q^{b}}, \label{eq:4.66} \\
+  X_{a} &= \sum_{\alpha=1}^{N}m_{(\alpha)}\frac{\partial\bm{x}_{(\alpha)}}{\partial q^{a}}\cdot\frac{\partial\bm{x}_{(\alpha)}}{\partial t}, \label{eq:4.67} \\
+  Y &= \frac{1}{2}\sum_{\alpha=1}^{N}m_{(\alpha)}\frac{\partial\bm{x}_{(\alpha)}}{\partial t}\cdot\frac{\partial\bm{x}_{(\alpha)}}{\partial t}. \label{eq:4.68}
+\end{align}
+对于定常约束系统，$X_{a} = 0, Y = 0$，拉格朗日量的一般形式为
+\begin{equation}
+  \boxed{L = T - V = \frac{1}{2}G_{ab}(\bm{q})\dot{q}^{a}\dot{q}^{b} - V(\bm{q}).} \label{eq:4.72}
+\end{equation}
+
+\begin{example}[单摆的拉格朗日量]
+如图~\ref{fig:2.3}(a) 所示，单摆拉格朗日量为
+\begin{equation}
+  L = T - V = \frac{1}{2}ml^{2}\dot{\theta}^{2} + mgl\cos\theta. \label{eq:4.73}
+\end{equation}
+$\theta$ 的共轭动量为 $p_{\theta} = ml^{2}\dot{\theta}$，运动方程为
+\begin{equation}
+  \ddot{\theta} + \frac{g}{l}\sin\theta = 0. \label{eq:4.74}
+\end{equation}
+\end{example}
+
+\begin{example}[一维谐振子的拉格朗日量]
+拉格朗日量为
+\begin{equation}
+  L = T - V = \frac{1}{2}m\dot{x}^{2} - \frac{1}{2}kx^{2}. \label{eq:4.75}
+\end{equation}
+$x$ 的共轭动量为 $p = m\dot{x}$，运动方程为
+\begin{equation}
+  \ddot{x} + \frac{k}{m}x = 0. \label{eq:4.76}
+\end{equation}
+\end{example}
+
+\begin{example}[竖直平面内轨道上粒子的拉格朗日量]
+抛物线轨道 $y = ax^{2}$，取 $x$ 为广义坐标，拉格朗日量为
+\[
+  L = \frac{1}{2}m(1 + 4a^{2}x^{2})\dot{x}^{2} - mgax^{2},
+\]
+共轭动量为 $p = m(1 + 4a^{2}x^{2})\dot{x}$。
+\end{example}
+
+\begin{example}[双摆的拉格朗日量]
+如图~\ref{fig:2.5} 所示，双摆拉格朗日量为
+\begin{align}
+  L &= \frac{1}{2}(m_{1}+m_{2})l_{1}^{2}\dot{\theta}_{1}^{2} + \frac{1}{2}m_{2}l_{2}^{2}\dot{\theta}_{2}^{2} + m_{2}l_{1}l_{2}\dot{\theta}_{1}\dot{\theta}_{2}\cos(\theta_{1}-\theta_{2}) \nonumber \\
+  &\quad + m_{1}gl_{1}\cos\theta_{1} + m_{2}g(l_{1}\cos\theta_{1} + l_{2}\cos\theta_{2}). \label{eq:4.77}
+\end{align}
+运动方程为
+\begin{align*}
+  (m_{1}+m_{2})l_{1}^{2}\ddot{\theta}_{1} + m_{2}l_{1}l_{2}\ddot{\theta}_{2}\cos(\theta_{1}-\theta_{2}) + m_{2}l_{1}l_{2}\dot{\theta}_{2}^{2}\sin(\theta_{1}-\theta_{2}) + (m_{1}+m_{2})gl_{1}\sin\theta_{1} &= 0, \\
+  m_{2}l_{2}^{2}\ddot{\theta}_{2} + m_{2}l_{1}l_{2}\ddot{\theta}_{1}\cos(\theta_{1}-\theta_{2}) - m_{2}l_{1}l_{2}\dot{\theta}_{1}^{2}\sin(\theta_{1}-\theta_{2}) + m_{2}gl_{2}\sin\theta_{2} &= 0.
+\end{align*}
+\end{example}
+
+\begin{example}[顶端自由滑动单摆的拉格朗日量]
+如图~\ref{fig:2.3}(b) 所示，拉格朗日量为
+\begin{equation}
+  L = \frac{1}{2}m(\dot{x}^{2} + l^{2}\dot{\theta}^{2} + 2l\dot{x}\dot{\theta}\cos\theta) + mgl\cos\theta. \label{eq:4.78}
+\end{equation}
+共轭动量分别为 $p_{x} = m\dot{x} + ml\dot{\theta}\cos\theta$，$p_{\theta} = ml^{2}\dot{\theta} + ml\dot{x}\cos\theta$。运动方程为
+\begin{align}
+  m\ddot{x} + ml\ddot{\theta}\cos\theta - ml\dot{\theta}^{2}\sin\theta &= 0, \label{eq:4.79} \\
+  ml^{2}\ddot{\theta} + ml\ddot{x}\cos\theta + mgl\sin\theta &= 0. \label{eq:4.80}
+\end{align}
+消去 $\ddot{x}$ 得到
+\begin{equation}
+  \ddot{\theta} + \dot{\theta}^{2}\cot\theta + \frac{g}{l}\csc\theta = 0. \label{eq:4.81}
+\end{equation}
+\end{example}
+
+\begin{example}[有效度规与列维-契维塔联络]
+对于 $L = \frac{1}{2}g_{ab}(\bm{q})\dot{q}^{a}\dot{q}^{b} - V(\bm{q})$，变分得到运动方程
+\begin{equation}
+  \ddot{q}^{a} + \Gamma^{a}{}_{bc}\dot{q}^{b}\dot{q}^{c} + g^{ad}\frac{\partial V}{\partial q^{d}} = 0, \label{eq:4.82}
+\end{equation}
+其中
+\begin{equation}
+  \Gamma^{a}{}_{bc} \equiv \frac{1}{2}g^{ad}\left(\frac{\partial g_{db}}{\partial q^{c}} + \frac{\partial g_{dc}}{\partial q^{b}} - \frac{\partial g_{bc}}{\partial q^{d}}\right) \label{eq:4.83}
+\end{equation}
+即度规 $g_{ab}$ 对应的列维-契维塔联络（Levi-Civita connection）。当 $V = 0$ 时，\eqref{eq:4.82} 即为弯曲空间中的测地线方程。
+\end{example}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[4.1] 选取合适的广义坐标，求习题~2.2 中系统的拉格朗日量和运动方程。
+  \item[4.2] 选取合适的广义坐标，求习题~2.3 中系统的拉格朗日量和运动方程。
+  \item[4.3] 选取合适的广义坐标，求习题~2.4 中小球的拉格朗日量和运动方程。
+  \item[4.4] 如图~\ref{fig:4.4} 所示，长为 $l$ 质量为 $m$ 的匀质硬杆，一端置于地面，一端靠在墙角，杆始终处于竖直平面内。忽略摩擦，已知杆相对质心的转动惯量为 $I = \frac{1}{12}ml^{2}$。选择合适的广义坐标，写出系统的拉格朗日量并求系统的运动方程。
+  \begin{center}
+    \input{figures/tikz/fig4_4.tex}
+    \captionof{figure}{}\label{fig:4.4}
+  \end{center}
+  \item[4.5] 如图~\ref{fig:4.5} 所示，半径为 $R$ 的圆环固定于竖直平面内，两个质量为 $m$ 的小球由自由长度为 $l$ 的无质量弹簧连接，小球可沿圆环无摩擦滑动。选择合适的广义坐标，写出系统的拉格朗日量并求系统的运动方程。
+  \begin{center}
+    \input{figures/tikz/fig4_5.tex}
+    \captionof{figure}{}\label{fig:4.5}
+  \end{center}
+  \item[4.6] 如图~\ref{fig:4.6} 所示，半径为 $R$ 的圆环处于竖直平面内，中心轴固定，圆环可绕中心轴自由转动，设转动惯量为 $I$。质量为 $m$ 的粒子可以沿圆环无摩擦滑动。选择合适的广义坐标，写出系统的拉格朗日量并求系统的运动方程。
+  \begin{center}
+    \input{figures/tikz/fig4_6.tex}
+    \captionof{figure}{}\label{fig:4.6}
+  \end{center}
+  \item[4.7] 已知拉格朗日量在广义坐标的变换 $q^{a} \to \tilde{q}^{a}$ 下不变，即有 $\tilde{L}(t, \tilde{\bm{q}}, \dot{\tilde{\bm{q}}}) \equiv L(t, \bm{q}, \dot{\bm{q}})$。（1）利用广义速度的变换 \eqref{eq:2.13}，证明广义动量的变换为 $\tilde{p}_{a} = \frac{\partial q^{b}}{\partial \tilde{q}^{a}}p_{b}$；（2）在平面极坐标下写出非相对论性自由粒子的拉格朗日量，并求 $\{p_{x}, p_{y}\}$ 和 $\{p_{r}, p_{\phi}\}$ 的关系，以验证（1）的结论。
+  \item[4.8] 若对自由粒子的世界线取其他参数化，记 $x^{\mu} = x^{\mu}(\lambda)$，参数 $\lambda$ 与固有时 $\tau$ 的关系为 $\lambda = \lambda(\tau)$。写出用 $\lambda$ 表达的自由粒子的作用量，并证明其等价于 \eqref{eq:4.15}。
+  \item[4.9] 若自由粒子的作用量取为 $S = -mc \int \mathrm{d}\tau\,F\left(-\eta_{\mu\nu}\frac{\mathrm{d}x^{\mu}}{\mathrm{d}\tau}\frac{\mathrm{d}x^{\nu}}{\mathrm{d}\tau}\right)$，求其运动方程，证明其等价于 \eqref{eq:4.19}。
+  \item[4.10] 考虑作用量 $S[n, x^{\mu}] = \frac{1}{2}c \int \mathrm{d}\tau\left(\frac{1}{n}\eta_{\mu\nu}\frac{\mathrm{d}x^{\mu}}{\mathrm{d}\tau}\frac{\mathrm{d}x^{\nu}}{\mathrm{d}\tau} - nm^{2}\right)$，其中 $n = n(\tau)$ 为独立变量。（1）求 $n$ 的运动方程并解出 $n$；（2）代回原作用量证明等价于 \eqref{eq:4.15}。
+  \item[4.11] 考虑与标量场相互作用的粒子的作用量 \eqref{eq:4.38}，分别求其运动方程的 4 维和 3 维形式。
+  \item[4.12] 推导电磁场中带电粒子的运动方程 \eqref{eq:4.48}。
+  \item[4.13] 由引力场中粒子的作用量 \eqref{eq:4.53} 出发，证明粒子的运动方程为 $\frac{\mathrm{d}u^{\sigma}}{\mathrm{d}\tau} + \Gamma^{\sigma}{}_{\mu\nu}u^{\mu}u^{\nu} = 0$，其中 $\Gamma^{\sigma}{}_{\mu\nu} \equiv \frac{1}{2}g^{\rho\sigma}\left(\frac{\partial g_{\nu\rho}}{\partial x^{\mu}} + \frac{\partial g_{\mu\rho}}{\partial x^{\nu}} - \frac{\partial g_{\mu\nu}}{\partial x^{\rho}}\right)$。
+  \item[4.14] 观察到某非相对论性自由粒子 $t = 0$ 时刻处于 $x = 0$ 处，$t_{*}$ 时刻处于 $x_{*}$ 处。（1）比较匀速直线、匀加速与谐振动三种轨迹的作用量；（2）对 $x(t) = x_{*}\left(\frac{t}{t_{*}}\right)^{n}$，证明 $n = 1$ 时作用量取最小值。
+  \item[4.15] 取竖直向上为 $z$，自由落体小球的拉格朗日量为 $L = \frac{1}{2}m\dot{z}^{2} - mgz$，在 $t_{1}, t_{2}$ 时刻分别位于 $z_{1}, z_{2}$。（1）求定解 $z_{\mathrm{cl}}(t)$；（2）求 $S_{\mathrm{cl}}$；（3）验证二阶变分 $\delta^{2}S$ 的正负。
+  \item[4.16] 已知地球外部的时空度规近似为 \eqref{eq:4.54}，在地球表面附近建立局部直角坐标 $r = R + z$，$\theta = \theta_{0} + \frac{x}{R}$，$\phi = \phi_{0} + \frac{y}{R\sin\theta_{0}}$。（1）求非相对论极限下度规的近似形式；（2）验证作用量为 $S = \int \mathrm{d}t\left[\frac{1}{2}m(\dot{x}^{2} + \dot{y}^{2} + \dot{z}^{2}) - mgz\right]$，并给出 $g$ 的表达式。
+  \item[4.17] 自转天体外部时空度规为
+  \[
+    \mathrm{d}s^{2} = -e^{2A(r,\theta)}c^{2}\mathrm{d}t^{2} + e^{2B(r,\theta)}\mathrm{d}r^{2} + e^{2C(r,\theta)}r^{2}\mathrm{d}\theta^{2} + e^{2D(r,\theta)}r^{2}\sin^{2}\theta\bigl(\mathrm{d}\phi - \omega(r,\theta)\mathrm{d}t\bigr)^{2}.
+  \]
+  在低速弱场极限下：（1）求粒子作用量；（2）求 $r, \theta, \phi$ 对应的广义动量与运动方程。
+\end{enumerate}

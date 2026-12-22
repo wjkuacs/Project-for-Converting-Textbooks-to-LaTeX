@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (0,0) -- (0,4.0);
+  \node[left=2pt, font=\scriptsize] at (0,0.35) {$t_{1}$};
+  \node[left=2pt, font=\scriptsize] at (0,0.72) {$\tilde{t}_{1}$};
+  \node[left=2pt, font=\scriptsize] at (0,2.95) {$t_{2}$};
+  \node[left=2pt, font=\scriptsize] at (0,3.32) {$\tilde{t}_{2}$};
+  % Lower slices
+  \draw[thick, fill=black!16] (0.3,0.25) -- (2.6,0.25) -- (3.1,0.68) -- (0.8,0.68) -- cycle;
+  \draw[thick, fill=black!8, fill opacity=0.7] (0.3,0.65) -- (2.6,0.65) -- (3.1,1.08) -- (0.8,1.08) -- cycle;
+  % Upper slices
+  \draw[thick, fill=black!16] (0.3,2.85) -- (2.6,2.85) -- (3.1,3.28) -- (0.8,3.28) -- cycle;
+  \draw[thick, fill=black!8, fill opacity=0.7] (0.3,3.25) -- (2.6,3.25) -- (3.1,3.68) -- (0.8,3.68) -- cycle;
+  \node[right=2pt, font=\scriptsize] at (3.05,1.05) {位形空间};
+  % Two distinct worldlines
+  \coordinate (A) at (1.35,0.48);
+  \coordinate (B) at (1.35,3.05);
+  \coordinate (Ap) at (2.15,0.86);
+  \coordinate (Bp) at (2.15,3.45);
+  \draw[very thick] (A) .. controls (1.1,1.4) and (1.6,2.2) .. (B);
+  \draw[very thick, dashed] (Ap) .. controls (1.9,1.8) and (2.4,2.6) .. (Bp);
+  \fill (A) circle (1.8pt); \fill (B) circle (1.8pt);
+  \fill (Ap) circle (1.8pt); \fill (Bp) circle (1.8pt);
+  \node[left=2pt, align=center, font=\scriptsize] at (1.25,1.95) {世界线\\$\bm{q}(t)$};
+  \node[right=2pt, align=center, font=\scriptsize] at (2.22,1.95) {另一条世界线\\$\tilde{\bm{q}}(\tilde{t})$};
+\end{tikzpicture}

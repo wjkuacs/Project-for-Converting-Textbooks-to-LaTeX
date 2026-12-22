@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+  % Angular momentum sphere in (J^1, J^2, J^3) space
+  \def\R{1.8}
+  % Shaded sphere
+  \shade[ball color=blue!10, opacity=0.35] (0,0) circle (\R);
+  \draw[thick, black!60] (0,0) circle (\R);
+
+  % Axes
+  \draw[->, thick] (0,0) -- (-1.65,-1.05) node[below left] {$J^1$};
+  \draw[->, thick] (0,0) -- (2.35,0) node[right] {$J^2$};
+  \draw[->, thick] (0,0) -- (0,2.35) node[above] {$J^3$};
+
+  % Equator & meridian
+  \draw[dashed, gray!60] (0,0) ellipse (\R cm and 0.55cm);
+  \draw[dashed, gray!60] (0,-\R) arc[start angle=-90, end angle=90, x radius=0.6cm, y radius=\R cm];
+
+  % Polhode-like curves around J^3 (minimum energy C, stable)
+  \draw[thick, blue!75!black] (0,1.58) ellipse (0.55 and 0.17);
+  \draw[thick, blue!75!black] (0,1.32) ellipse (1.02 and 0.31);
+  % Polhode-like curves around J^1 (maximum energy A, stable)
+  \begin{scope}[shift={(-0.98,-0.62)}, rotate=32]
+    \draw[thick, red!75!black] (0,0) ellipse (0.35 and 0.22);
+    \draw[thick, red!75!black] (0,0) ellipse (0.68 and 0.42);
+  \end{scope}
+
+  % Separatrix crossing through B (unstable saddle on J^2 axis)
+  \draw[very thick, green!50!black]
+    (1.8,0) .. controls (1.2,0.95) and (0.2,1.15) .. (-1.15,0.45)
+    .. controls (-1.65,0.15) and (-1.65,-0.5) .. (-1.15,-0.8)
+    .. controls (-0.2,-1.15) and (1.1,-0.95) .. (1.8,0);
+  \draw[very thick, green!50!black]
+    (1.8,0) .. controls (1.0,-0.45) and (-0.1,-0.4) .. (-0.95,0.15);
+
+  % Equilibrium points A (max E), B (saddle), C (min E)
+  \fill[red!80!black] (-0.98,-0.62) circle (2.0pt) node[below=2pt, font=\footnotesize] {$A\,(E_{\max})$};
+  \fill[green!50!black] (1.8,0) circle (2.0pt) node[above right=1pt, font=\footnotesize] {$B$};
+  \fill[blue!80!black] (0,1.8) circle (2.0pt) node[above right=1pt, font=\footnotesize] {$C\,(E_{\min})$};
+\end{tikzpicture}

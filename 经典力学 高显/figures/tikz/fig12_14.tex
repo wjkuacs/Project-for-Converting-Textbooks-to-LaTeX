@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  \coordinate (O) at (0,0);
+  % Thin door rectangle in e_2-e_3 plane (width l along e_2, height h along e_3)
+  \fill[blue!14, draw=blue!70!black, thick] (0,0) rectangle (2.1,2.5);
+  % Hinge line along z-axis
+  \draw[line width=1.6pt, black!70] (0,-0.3) -- (0,2.9);
+
+  % Body frame axes at bottom-left corner O
+  \draw[->, thick] (O) -- (-0.95,-0.6) node[below left] {$\bm{e}_1$};
+  \draw[->, thick] (O) -- (2.7,0) node[right] {$\bm{e}_2$};
+  \draw[->, thick] (O) -- (0,3.15) node[above] {$\bm{e}_3$};
+  \fill[black] (O) circle (1.6pt) node[above left=1pt, font=\footnotesize] {$O$};
+
+  % Dimensions l and h
+  \draw[<->, thin] (0,-0.32) -- (2.1,-0.32) node[midway, below, font=\small] {$l$};
+  \draw[<->, thin] (2.35,0) -- (2.35,2.5) node[midway, right, font=\small] {$h$};
+
+  % Rotation arrow omega around e_3
+  \draw[->, thick, red!75!black] (-0.28,2.65) arc[start angle=160, end angle=380, x radius=0.35, y radius=0.12];
+  \node[font=\small, red!75!black, left] at (-0.35,2.65) {$\omega$};
+\end{tikzpicture}

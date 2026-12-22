@@ -1,0 +1,115 @@
+\chapter{达朗贝尔原理}
+
+从变分法的角度，作用量是对拉格朗日量的积分，所以最小作用量原理是积分形式的变分原理。历史上还引入过一些微分形式的变分原理，包括达朗贝尔原理、约尔当原理和高斯最小约束原理等，可以统称为微分变分原理（differential variational principle）。
+
+\section{达朗贝尔原理}
+
+\subsection{虚位移与虚功}
+
+按照牛顿力学的观念，运动受约束限制归结为约束力（constraint force）$\bm{N}_{(\alpha)}$，与约束无关的力称为主动力（applied force）$\bm{F}_{(\alpha)}$。将广义坐标的变分称作虚位移（virtual displacement）$\delta\bm{x}_{(\alpha)}$。若系统所有粒子所受约束力的虚功之和为零，即
+\begin{equation}
+  \sum_{\alpha=1}^{N}\bm{N}_{(\alpha)}\cdot\delta\bm{x}_{(\alpha)} = 0, \label{eq:7.1}
+\end{equation}
+则称该系统的约束为理想约束（ideal constraint）。
+
+\subsection{达朗贝尔原理}
+
+对每个粒子写牛顿第二定律 $\bm{F}_{(\alpha)} + \bm{N}_{(\alpha)} - m_{(\alpha)}\ddot{\bm{x}}_{(\alpha)} = 0$，与虚位移 $\delta\bm{x}_{(\alpha)}$ 点乘并对所有粒子求和，利用理想约束条件 \eqref{eq:7.1} 即得达朗贝尔原理（d'Alembert's principle）：
+\begin{equation}
+  \boxed{\sum_{\alpha=1}^{N}\bigl(\bm{F}_{(\alpha)} - m_{(\alpha)}\ddot{\bm{x}}_{(\alpha)}\bigr)\cdot\delta\bm{x}_{(\alpha)} = 0.} \label{eq:7.5}
+\end{equation}
+当系统处于平衡状态（$\ddot{\bm{x}}_{(\alpha)} = 0$）时，达朗贝尔原理退化为虚功原理（principle of virtual work）：
+\begin{equation}
+  \sum_{\alpha=1}^{N}\bm{F}_{(\alpha)}\cdot\delta\bm{x}_{(\alpha)} = 0. \label{eq:7.6}
+\end{equation}
+
+\begin{example}[用虚功原理求解平衡问题]
+如图~\ref{fig:7.1} 所示，四根长度同为 $l$ 的硬杆用无摩擦铰链连接，受水平力 $F_{1}$ 与竖直力 $F_{2}$ 挤压。由 $x_{A} = -l\cos\theta, x_{B} = l\cos\theta, y_{C} = -l\sin\theta, y_{D} = l\sin\theta$，虚功原理要求
+\[
+  0 = F_{1}\delta x_{A} - F_{1}\delta x_{B} + F_{2}\delta y_{C} - F_{2}\delta y_{D} = 2l(F_{1}\sin\theta - F_{2}\cos\theta)\delta\theta,
+\]
+故平衡角满足 $\theta = \arctan\frac{F_{2}}{F_{1}}$。
+\begin{center}
+  \input{figures/tikz/fig7_1.tex}
+  \captionof{figure}{用虚功原理求解平衡问题。}\label{fig:7.1}
+\end{center}
+\end{example}
+
+\section{由达朗贝尔原理导出拉格朗日方程}
+
+对含 $s$ 个独立广义坐标 $\{q^{a}\}$ 的完整系统，虚位移为 $\delta\bm{x}_{(\alpha)} = \sum_{a=1}^{s}\frac{\partial\bm{x}_{(\alpha)}}{\partial q^{a}}\delta q^{a}$。代入 \eqref{eq:7.5} 并利用 $\delta q^{a}$ 的独立性，得
+\begin{equation}
+  \sum_{\alpha=1}^{N}m_{(\alpha)}\ddot{\bm{x}}_{(\alpha)}\cdot\frac{\partial\bm{x}_{(\alpha)}}{\partial q^{a}} = \sum_{\alpha=1}^{N}\bm{F}_{(\alpha)}\cdot\frac{\partial\bm{x}_{(\alpha)}}{\partial q^{a}}, \quad a = 1, \dots, s. \label{eq:7.8}
+\end{equation}
+利用 $\frac{\partial\dot{\bm{x}}_{(\alpha)}}{\partial\dot{q}^{a}} = \frac{\partial\bm{x}_{(\alpha)}}{\partial q^{a}}$，定义总动能 $T = \frac{1}{2}\sum_{\alpha=1}^{N}m_{(\alpha)}\dot{\bm{x}}_{(\alpha)}^{2}$ 与广义力
+\begin{equation}
+  Q_{a} := \sum_{\alpha=1}^{N}\bm{F}_{(\alpha)}\cdot\frac{\partial\bm{x}_{(\alpha)}}{\partial q^{a}}, \quad a = 1, \dots, s, \label{eq:7.12}
+\end{equation}
+则 \eqref{eq:7.8} 化为拉格朗日方程：
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial T}{\partial\dot{q}^{a}}\right) - \frac{\partial T}{\partial q^{a}} = Q_{a}, \quad a = 1, \dots, s. \label{eq:7.13}
+\end{equation}
+
+\subsection{保守体系}
+
+当主动力均为保守力 $\bm{F}_{(\alpha)} = -\frac{\partial V}{\partial\bm{x}_{(\alpha)}}$ 时，广义力为 $Q_{a} = -\frac{\partial V}{\partial q^{a}}$。定义 $L \equiv T - V$，得
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^{a}}\right) - \frac{\partial L}{\partial q^{a}} = 0, \quad a = 1, \dots, s. \label{eq:7.17}
+\end{equation}
+
+\subsection{非保守体系}
+
+当主动力同时包含保守力与非保守力时，
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^{a}}\right) - \frac{\partial L}{\partial q^{a}} = Q_{a}, \quad a = 1, \dots, s. \label{eq:7.18}
+\end{equation}
+
+\section{约尔当原理和高斯最小约束原理}
+
+\subsection{约尔当原理}
+
+以虚速度 $\delta\dot{\bm{x}}_{(\alpha)}$ 为基础的约尔当原理（Jourdain's principle，又称虚功率原理）表述为：
+\begin{equation}
+  \sum_{\alpha=1}^{N}\bigl(\bm{F}_{(\alpha)} - m_{(\alpha)}\ddot{\bm{x}}_{(\alpha)}\bigr)\cdot\delta\dot{\bm{x}}_{(\alpha)} = 0. \label{eq:7.19}
+\end{equation}
+
+\begin{example}[用约尔当原理求解力学问题]
+如图~\ref{fig:7.2} 所示，质量为 $m$ 的滑块沿倾角为 $\theta$ 的固定斜面下滑。由约尔当原理，
+\[
+  (mg\sin\theta - m\ddot{x})\delta\dot{x} + (-mg\cos\theta - m\ddot{y})\delta\dot{y} = 0.
+\]
+因 $\delta\dot{y} \equiv 0$ 且 $\delta\dot{x}$ 任意，得 $\ddot{x} = g\sin\theta$。
+\begin{center}
+  \input{figures/tikz/fig7_2.tex}
+  \captionof{figure}{用约尔当原理求解力学问题。}\label{fig:7.2}
+\end{center}
+\end{example}
+
+\subsection{高斯最小约束原理}
+
+定义约束量
+\begin{equation}
+  Z := \sum_{\alpha=1}^{N}\frac{1}{2m_{(\alpha)}}\bigl(\bm{F}_{(\alpha)} - m_{(\alpha)}\ddot{\bm{x}}_{(\alpha)}\bigr)^{2}, \label{eq:7.20}
+\end{equation}
+真实运动使得 $Z$ 取极小值，即
+\begin{equation}
+  \delta Z = -\sum_{\alpha=1}^{N}\bigl(\bm{F}_{(\alpha)} - m_{(\alpha)}\ddot{\bm{x}}_{(\alpha)}\bigr)\cdot\delta\ddot{\bm{x}}_{(\alpha)} = 0. \label{eq:7.21}
+\end{equation}
+
+\begin{example}[用高斯最小约束原理求解力学问题]
+对重力场中的自由落体粒子，$Z = \frac{m}{2}\bigl((g + \ddot{z})^{2} + \ddot{x}^{2}\bigr)$。由 $\delta Z = m(g + \ddot{z})\delta\ddot{z} + m\ddot{x}\delta\ddot{x} = 0$ 得 $\ddot{x} = 0, \ddot{z} = -g$。
+\end{example}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[7.1] 如图~\ref{fig:7.3} 所示，半径为 $R$ 的光滑半球形碗固定于桌面上，长为 $l\,(2R < l < 4R)$ 的筷子放在碗中，一端在碗外。用虚功原理求筷子静止时位于碗内部分的长度 $a$。
+  \begin{center}
+    \input{figures/tikz/fig7_3.tex}
+    \captionof{figure}{}\label{fig:7.3}
+  \end{center}
+  \item[7.2] 用达朗贝尔原理导出图~\ref{fig:2.5} 中双摆的运动方程。
+  \item[7.3] 用达朗贝尔原理导出习题~4.5 中系统的运动方程。
+  \item[7.4] 选取合适的坐标，用高斯最小约束原理导出平面单摆的运动方程。
+\end{enumerate}

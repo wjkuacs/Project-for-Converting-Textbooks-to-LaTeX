@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \draw[->, thick] (-0.3,0) -- (4.2,0) node[right] {$q$};
+  \draw[->, thick] (0,-0.3) -- (0,3.0) node[above] {$p$};
+  % Vector field arrows X_G (divergence-free flow)
+  \foreach \x in {0.5, 1.2, 1.9, 2.6, 3.3}{
+    \foreach \y in {0.5, 1.2, 1.9, 2.5}{
+      \draw[->, thin, blue!65!black] (\x,\y) -- ++({0.28 + 0.08*\y}, {0.18 - 0.07*\x});
+    }
+  }
+  % Fixed shaded region
+  \fill[red!18, draw=red!75!black, thick, opacity=0.7] (1.35,0.95) rectangle (2.65,2.05);
+  \node[font=\footnotesize, red!80!black] at (2.0,1.5) {$\Omega$};
+\end{tikzpicture}

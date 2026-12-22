@@ -1,0 +1,16 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \def\a{2.2}
+  \def\b{1.45}
+  \coordinate (F) at (-1.3,0);
+  \draw[thick] (0,0) ellipse [x radius=\a, y radius=\b];
+  \fill (F) circle (2pt) node[below left=1pt] {$O$};
+  % LRL vector A pointing along major axis to perihelion
+  \draw[->, very thick] (F) -- (0.35,0) node[midway, below=2pt] {$\bm{A}$};
+  % Planet P on ellipse
+  \coordinate (P) at (1.1,1.25);
+  \fill (P) circle (2.4pt);
+  \draw[->, thick] (F) -- (P) node[midway, above left=1pt] {$\bm{r}$};
+  % Closed triangle: A + alpha m \hat{r} = p x J
+  \draw[->, thick] (0.35,0) -- (1.28,0.48) node[midway, below right=0pt, font=\scriptsize] {$\alpha m\hat{\bm{r}}$};
+  \draw[->, thick] (F) -- (1.28,0.48) node[midway, above=1pt, font=\scriptsize] {$\bm{p}\times\bm{J}$};
+\end{tikzpicture}

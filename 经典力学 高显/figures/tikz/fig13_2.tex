@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Axes
+  \draw[->, thick] (-0.8,0) -- (4.3,0) node[right] {$v$};
+  \draw[->, thick] (0,-1.8) -- (0,3.6) node[above] {$L$};
+
+  % Convex curve L(v) = 0.25 v^2 + 0.3
+  \draw[very thick, blue!75!black, domain=-0.6:3.8, samples=80]
+    plot (\x, {0.25*\x*\x + 0.3}) node[right, font=\small] {$L(v)$};
+
+  % Tangent point at v_* = 2.4 -> L = 1.74, slope p = 1.2
+  \coordinate (T) at (2.4, 1.74);
+  % Tangent line: y = 1.2 x - 1.14
+  \draw[thick, red!75!black] (0,-1.14) -- (3.8,3.42);
+  \node[red!75!black, font=\footnotesize, above left] at (3.7,3.3) {$L = p(v_*)v - H(p)$};
+
+  % Drop lines to axes
+  \draw[dashed, black!60] (T) -- (2.4,0) node[below, font=\small] {$v_*$};
+  \draw[dashed, black!60] (T) -- (0,1.74) node[left, font=\small] {$L(v_*)$};
+  % Slope triangle
+  \draw[thin, black!60] (2.4,1.74) -- (3.1,1.74) -- (3.1,2.58);
+  \node[font=\footnotesize, right] at (3.1,2.16) {$p = L'(v_*)$};
+
+  % Intercept point
+  \fill[red!75!black] (0,-1.14) circle (2pt);
+  \node[left=3pt, font=\footnotesize, red!75!black] at (0,-1.14) {$-H(p)$};
+  \fill[blue!75!black] (T) circle (2pt);
+\end{tikzpicture}

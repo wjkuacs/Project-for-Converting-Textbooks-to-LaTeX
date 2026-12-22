@@ -1,0 +1,46 @@
+\begin{tikzpicture}[font=\small]
+  % (a) 3D Mexican-hat potential V(r) = -2 r^2 + 0.25 r^4
+  \begin{scope}
+    \begin{axis}[
+      width=4.5cm, height=3.8cm,
+      view={35}{28},
+      hide axis,
+      clip=false,
+    ]
+      \addplot3[
+        surf, shader=flat, fill=white, draw=black!55, line width=0.2pt,
+        domain=0:2.8, y domain=0:360, samples=16, samples y=24, z buffer=sort,
+      ]
+      ({x*cos(y)}, {x*sin(y)}, {-2*x*x + 0.25*x^4});
+    \end{axis}
+    \node at (1.5,-0.35) {(a)};
+  \end{scope}
+
+  % (b) Top-down contour + minimum circle + radial oscillation
+  \begin{scope}[xshift=4.8cm, yshift=1.4cm]
+    \draw[dashed, thick] (0,0) circle (1.05);
+    \draw[thin] (0,0) circle (0.62);
+    \draw[thin] (0,0) circle (1.35);
+    \draw[very thick, domain=0:360, samples=120]
+      plot ({(1.05 + 0.22*cos(3*\x))*cos(\x)}, {(1.05 + 0.22*cos(3*\x))*sin(\x)});
+    \fill (0,0) circle (1.5pt);
+    \node at (0,-1.75) {(b)};
+  \end{scope}
+
+  % (c) Radial effective potential
+  \begin{scope}[xshift=7.8cm]
+    \begin{axis}[
+      width=4.4cm, height=3.6cm,
+      xmin=0.1, xmax=3.2, ymin=-4.5, ymax=2.0,
+      axis lines=middle,
+      xlabel={$r$}, ylabel={$V_{\mathrm{eff}}(r)$},
+      xtick={1,2,3}, ytick={-4,-2,0},
+      tick label style={font=\scriptsize},
+      label style={font=\scriptsize},
+      clip=true,
+    ]
+      \addplot[very thick, domain=0.25:3.1, samples=120] {-2*x*x + 0.25*x^4 + 0.5/(x*x)};
+    \end{axis}
+    \node at (1.5,-0.35) {(c)};
+  \end{scope}
+\end{tikzpicture}

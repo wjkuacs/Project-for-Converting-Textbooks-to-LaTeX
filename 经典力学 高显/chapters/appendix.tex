@@ -1,0 +1,160 @@
+\chapter{数学附录}
+
+\section{$\epsilon$-符号}
+
+\subsection{$\epsilon$-符号}
+
+所谓“$\epsilon$-符号”即 $\epsilon_{ijk}$，定义为
+\begin{equation}
+  \epsilon_{ijk} = \begin{cases}
+    +1, & \{i, j, k\} = \{1, 2, 3\} \text{ 或 } \{2, 3, 1\} \text{ 或 } \{3, 1, 2\}, \\
+    -1, & \{i, j, k\} = \{1, 3, 2\} \text{ 或 } \{2, 1, 3\} \text{ 或 } \{3, 2, 1\}, \\
+    0, & \text{其他情况}.
+  \end{cases} \label{eq:A.1}
+\end{equation}
+$\epsilon_{ijk}$ 的取值规律如图~\ref{fig:A.1} 所示，顺时针顺序转一圈为 $+1$，逆时针顺序转一圈为 $-1$，其他情况为 $0$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/figA_1.tex}
+  \caption{$\epsilon$-符号的取值。}
+  \label{fig:A.1}
+\end{figure}
+
+$\epsilon_{ijk}$ 对所有指标全反对称（completely antisymmetric）：
+\begin{equation}
+  \epsilon_{ijk} = -\epsilon_{jik} = -\epsilon_{ikj}. \label{eq:A.2}
+\end{equation}
+涉及 $\epsilon_{ijk}$ 的常用缩并关系为：
+\begin{align}
+  \epsilon_{ijm}\epsilon^{kln} &= \delta^k_i\delta^l_j\delta^n_m + \delta^l_i\delta^n_j\delta^k_m + \delta^n_i\delta^k_j\delta^l_m - \delta^k_i\delta^n_j\delta^l_m - \delta^l_i\delta^k_j\delta^n_m - \delta^n_i\delta^l_j\delta^k_m, \label{eq:A.3} \\
+  \epsilon_{ijm}\epsilon^{klm} &= \delta^k_i\delta^l_j - \delta^l_i\delta^k_j \equiv \delta^k_i\delta^l_j - \delta^k_j\delta^l_i, \label{eq:A.4} \\
+  \epsilon_{ikl}\epsilon^{jkl} &= 2\delta^j_i. \label{eq:A.5}
+\end{align}
+
+\subsection{叉乘}
+
+对于正交归一基矢 $\{\bm{e}_1, \bm{e}_2, \bm{e}_3\}$，叉乘满足：
+\begin{align}
+  \bm{e}_1\times\bm{e}_2 &= -\bm{e}_2\times\bm{e}_1 = \bm{e}_3, \quad \bm{e}_2\times\bm{e}_3 = -\bm{e}_3\times\bm{e}_2 = \bm{e}_1, \label{eq:A.6} \\
+  \bm{e}_3\times\bm{e}_1 &= -\bm{e}_1\times\bm{e}_3 = \bm{e}_2, \quad \bm{e}_1\times\bm{e}_1 = \bm{e}_2\times\bm{e}_2 = \bm{e}_3\times\bm{e}_3 = 0, \label{eq:A.7}
+\end{align}
+统一写成
+\begin{equation}
+  \bm{e}_i\times\bm{e}_j = \epsilon^k_{ij}\bm{e}_k, \quad i, j = 1, 2, 3. \label{eq:A.8}
+\end{equation}
+任意两矢量叉乘的分量形式为
+\begin{equation}
+  (\bm{A}\times\bm{B})^i = \epsilon^i_{jk}A^j B^k, \quad i = 1, 2, 3. \label{eq:A.9}
+\end{equation}
+常用矢量恒等式：
+\begin{align}
+  \bm{A}\cdot(\bm{B}\times\bm{C}) &= \epsilon_{ijk}A^i B^j C^k, \label{eq:A.10} \\
+  (\bm{A}\times\bm{B})\cdot(\bm{C}\times\bm{D}) &= (\bm{A}\cdot\bm{C})(\bm{B}\cdot\bm{D}) - (\bm{A}\cdot\bm{D})(\bm{B}\cdot\bm{C}), \label{eq:A.11} \\
+  (\bm{A}\times\bm{B})^2 &= \bm{A}^2\bm{B}^2 - (\bm{A}\cdot\bm{B})^2, \label{eq:A.12} \\
+  \bm{A}\times(\bm{B}\times\bm{C}) &= \bm{B}(\bm{A}\cdot\bm{C}) - (\bm{A}\cdot\bm{B})\bm{C}. \label{eq:A.13}
+\end{align}
+
+\subsection{对偶}
+
+在 3 维，一个 $3\times 3$ 的反对称矩阵 $\bm{X}$ 与 3 维赝矢量 $\bm{x} = (x^1, x^2, x^3)^{\mathrm{T}}$ 之间存在一一对应（对偶）：
+\begin{equation}
+  \bm{X} \equiv \begin{pmatrix} 0 & -x^3 & x^2 \\ x^3 & 0 & -x^1 \\ -x^2 & x^1 & 0 \end{pmatrix}, \quad X_{ij} = -\epsilon_{ijk}x^k, \quad x^i = -\frac{1}{2}\epsilon^{ijk}X_{jk}. \label{eq:A.14}
+\end{equation}
+并且矢量叉乘与对偶反对称矩阵的矩阵对易子之间也有对偶关系：
+\begin{equation}
+  -\epsilon_{ijk}(\bm{x}\times\bm{y})^k = [\bm{X}, \bm{Y}]_{ij}. \label{eq:A.15}
+\end{equation}
+\begin{center}
+\begin{tabular}{llll}
+  \toprule
+  反对称矩阵 & $\bm{X}$ & $\bm{Y}$ & $[\bm{X}, \bm{Y}]$ \\
+  \midrule
+  赝矢量 & $\bm{x}$ & $\bm{y}$ & $\bm{x}\times\bm{y}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{矢量与矩阵的求导}
+
+\subsection{矢量的求导}
+
+记 $\delta_{ij}$ 为欧氏度规，$\bm{A} = A^i\bm{e}_i$ 为矢量，则
+\begin{equation}
+  \frac{\partial A^i}{\partial A^j} = \delta^i_j, \quad \frac{\partial \bm{A}^2}{\partial A^i} = 2A_i, \quad \nabla\bm{x}^2 = 2\bm{x}. \label{eq:A.16}
+\end{equation}
+
+\subsection{矩阵的求导}
+
+由 $\mathrm{tr}(\bm{A}\bm{B}) = A_{ij}B^{ji}$，对于方阵 $\bm{A}$ 的函数 $f(\bm{A})$，有
+\begin{equation}
+  \delta f = \frac{\partial f}{\partial A_{ij}}\delta A_{ij} = \mathrm{tr}\left(\frac{\partial f}{\partial \bm{A}}\delta\bm{A}^{\mathrm{T}}\right) = \mathrm{tr}\left(\frac{\partial f}{\partial \bm{A}^{\mathrm{T}}}\delta\bm{A}\right). \label{eq:A.17}
+\end{equation}
+特别地：
+\begin{align}
+  \frac{\partial \mathrm{tr}(\bm{A}\bm{B})}{\partial \bm{A}} &= \bm{B}^{\mathrm{T}} \quad (\text{一般矩阵}), \label{eq:A.18} \\
+  \frac{\partial \mathrm{tr}(\bm{A}\bm{B})}{\partial \bm{A}} &= \bm{B} + \bm{B}^{\mathrm{T}} \quad (\bm{A} \text{ 对称}), \label{eq:A.19} \\
+  \frac{\partial \mathrm{tr}(\bm{A}\bm{B})}{\partial \bm{A}} &= \bm{B}^{\mathrm{T}} - \bm{B} \quad (\bm{A} \text{ 反对称}). \label{eq:A.20}
+\end{align}
+
+\section{$\delta$-函数作为泛函}
+
+给定函数 $f(t)$，将其在某点 $t_0$ 的值视为泛函，形式地定义为 $\delta$-函数：
+\begin{equation}
+  f(t_0) \equiv \delta(t - t_0)[f] = \int_{t_1}^{t_2}\mathrm{d}t\,\delta(t - t_0)f(t), \quad t_0 \in (t_1, t_2). \label{eq:A.21}
+\end{equation}
+$\delta$-函数是线性泛函（分布），其一阶泛函导数性质为 $\frac{\delta f(t_0)}{\delta f(t)} = \delta(t - t_0)$。它常用于表示低维对象在高维空间中的密度分布，如点粒子 $\rho(\bm{x}) = m\delta(x)\delta(y)\delta(z)$、细杆 $\rho(\bm{x}) = \frac{m}{l}\delta(x)\delta(y)$（$0 \le z \le l$）。
+
+\section{空间与流形}
+
+位形空间在数学上对应光滑流形，广义速度 $v^a \equiv \dot{q}^a$ 是切空间中的切矢量（逆变矢量），速度相空间即切丛（tangent bundle）；广义动量 $p_a = \frac{\partial L}{\partial \dot{q}^a}$ 是余切空间中的余切矢量（协变矢量），相空间即余切丛（cotangent bundle）。图~\ref{fig:A.2} 以圆周上运动的粒子为例展示了切空间与切丛的几何图像。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/figA_2.tex}
+  \caption{圆周上运动粒子的切空间与切丛。}
+  \label{fig:A.2}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{lll}
+  \toprule
+  物理概念 & 数学对象 & 符号 \\
+  \midrule
+  位形 & 点 & $q^a$ \\
+  位形空间 & 光滑流形 & $\{q^a\}$ \\
+  广义速度 & 切矢量（逆变矢量） & $v^a \equiv \dot{q}^a$ \\
+  速度空间 & 切空间 & $\{v^a\}$ \\
+  速度相空间 & 切丛 & $\{q^a, v^a\}$ \\
+  广义动量 & 余切矢量（协变矢量） & $p_a = \frac{\partial L}{\partial \dot{q}^a}$ \\
+  动量空间 & 余切空间 & $\{p_a\}$ \\
+  相空间 & 余切丛 & $\{q^a, p_a\}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{lll}
+  \toprule
+  & 拉格朗日力学 & 哈密顿力学 \\
+  \midrule
+  物理空间 & 位形空间 & 相空间 \\
+  数学对象 & 位形流形 & 位形流形的余切丛 \\
+  流形类型 & 黎曼流形 & 辛流形 \\
+  几何结构 & 度规（对称） & 辛形式（反对称） \\
+  标准坐标 & 直角坐标 & 正则坐标 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{角速度矩阵与联络}
+
+在微分几何中，时空中每一点都可以建立正交归一基（标架，vielbein）$\bm{e}_a = \{\bm{e}_0, \bm{e}_i\}$，其协变导数定义为
+\begin{equation}
+  \nabla_\mu \bm{e}_a = \omega^b_{a\mu}\bm{e}_b, \label{eq:A.22}
+\end{equation}
+其中 $\omega^b_{a\mu}$ 称为联络（connection）。在非相对论极限下，纯空间部分 $\omega^j_{it} \to \Omega^j_i$ 正对应角速度矩阵 \eqref{eq:11.64}。
+
+\section{雅可比恒等式的代数意义}
+
+泊松括号 $f \times g \equiv [f, g]$ 可视为一种反对称、双线性但不满足结合律的二元运算。事实上，泊松括号、3 维矢量叉乘、矩阵对易子都满足反对称性、双线性与雅可比恒等式，因此都构成李代数（Lie algebra）。

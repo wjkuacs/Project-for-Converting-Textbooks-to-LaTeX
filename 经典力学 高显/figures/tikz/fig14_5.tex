@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Cyclic permutation circle for f -> g -> h -> f
+  \def\R{1.05}
+  \node[draw, circle, fill=blue!10, thick, minimum size=0.65cm] (f) at (90:\R) {$f$};
+  \node[draw, circle, fill=blue!10, thick, minimum size=0.65cm] (g) at (330:\R) {$g$};
+  \node[draw, circle, fill=blue!10, thick, minimum size=0.65cm] (h) at (210:\R) {$h$};
+  \draw[->, thick, black!75] (f) to[bend left=22] (g);
+  \draw[->, thick, black!75] (g) to[bend left=22] (h);
+  \draw[->, thick, black!75] (h) to[bend left=22] (f);
+\end{tikzpicture}

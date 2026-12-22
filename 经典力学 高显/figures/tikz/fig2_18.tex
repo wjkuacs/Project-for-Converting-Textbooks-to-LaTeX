@@ -1,0 +1,11 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (-0.6,0) -- (2.2,0) node[below] {$x$};
+  \draw[->] (0,-0.4) -- (0,1.9) node[left] {$y$};
+  % Skate blade rotated at angle \phi
+  \coordinate (S) at (0.55,0.65);
+  \fill[black, rotate around={55:(S)}] (S) ellipse [x radius=0.72, y radius=0.09];
+  \draw[->, thick] (S) -- ($(S)+(55:1.55)$) node[above right=1pt] {$\bm{v}$};
+  \draw[dashed] (S) -- (1.45,0.65);
+  \draw ($(S)+(0.55,0)$) arc[start angle=0, end angle=55, radius=0.55];
+  \node at ($(S)+(27:0.75)$) {$\phi$};
+\end{tikzpicture}

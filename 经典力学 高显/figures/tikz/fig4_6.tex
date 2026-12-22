@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \coordinate (O) at (0,0);
+  \def\R{0.95}
+  \draw[very thick] (O) circle (\R);
+  % Vertical rotation axis & bearings
+  \draw[thin] (0,-1.25) -- (0,1.45);
+  \draw[line width=2.8pt] (-0.32,1.25) -- (0.32,1.25);
+  \draw[line width=2.8pt] (-0.32,-1.25) -- (0.32,-1.25);
+  \draw[->] (0.28,1.42) arc[start angle=15, end angle=250, x radius=0.32, y radius=0.10];
+  % Radius and bead m
+  \draw[dashed] (O) -- (215:\R) node[midway, above=1pt] {$R$};
+  \fill (40:\R) circle (2.8pt) node[above right=2pt] {$m$};
+\end{tikzpicture}

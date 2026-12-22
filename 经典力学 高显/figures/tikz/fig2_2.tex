@@ -1,0 +1,13 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->] (-0.3,0) -- (2.9,0) node[right] {$x$};
+  \draw[->] (0,-0.3) -- (0,2.9) node[left] {$y$};
+  \coordinate (C) at (1.45,1.45);
+  \draw[very thick] (C) circle (1.05);
+  \fill (C) circle (1.5pt);
+  \draw[dashed] (C) -- (2.5,1.45);
+  \coordinate (P) at ($(C) + (55:1.05)$);
+  \draw[dashed] (C) -- (P);
+  \fill (P) circle (2.4pt);
+  \draw (C) ++(0:0.4) arc[start angle=0, end angle=55, radius=0.4];
+  \node at ($(C) + (26:0.62)$) {$\theta$};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Variables row (top)
+  \node[draw, rounded corners=3pt, fill=blue!8, thick, minimum width=1.6cm, minimum height=0.65cm] (q1) at (0,1.6) {$q^1,\dots,q^m$};
+  \node[draw, rounded corners=3pt, fill=blue!8, thick, minimum width=1.8cm, minimum height=0.65cm] (q2) at (2.4,1.6) {$q^{m+1},\dots,q^s$};
+  \node[draw, rounded corners=3pt, fill=green!10, thick, minimum width=1.6cm, minimum height=0.65cm] (qd1) at (4.8,1.6) {$\dot{q}^1,\dots,\dot{q}^m$};
+  \node[draw, rounded corners=3pt, fill=red!10, thick, minimum width=1.8cm, minimum height=0.65cm] (qd2) at (7.4,1.6) {$\dot{q}^{m+1},\dots,\dot{q}^s$};
+
+  % Lower Routhian box
+  \node[draw, rounded corners=4pt, fill=orange!10, draw=orange!70!black, thick, minimum width=3.4cm, minimum height=0.75cm] (R) at (3.7,0) {劳斯函数 $R$};
+  % Side boxes L and H
+  \node[draw, rounded corners=3pt, fill=gray!10, thick, minimum width=1.4cm, minimum height=0.7cm] (L) at (0.3,0) {$L$};
+  \node[draw, rounded corners=3pt, fill=gray!10, thick, minimum width=1.4cm, minimum height=0.7cm] (H) at (7.2,0) {$H$};
+
+  \draw[->, thick] (L) -- (R) node[midway, above, font=\tiny] {部分};
+  \draw[->, thick] (R) -- (H) node[midway, above, font=\tiny] {继续};
+
+  % Arrow showing Legendre transform on last (s-m) coordinates
+  \draw[->, thick, red!75!black] (qd2) -- ++(0,-0.85) node[right, font=\footnotesize] {$\to p_{m+1},\dots,p_s$};
+  \draw[thin, black!60] (q1) -- (R);
+  \draw[thin, black!60] (q2) -- (R);
+  \draw[thin, black!60] (qd1) -- (R);
+\end{tikzpicture}

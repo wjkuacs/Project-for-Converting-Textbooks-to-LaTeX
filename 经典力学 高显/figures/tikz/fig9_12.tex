@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small]
+  \def\R{1.25}
+  \coordinate (O) at (0,0);
+  \draw[very thick] (-\R,0) arc[start angle=180, end angle=360, radius=\R];
+  \draw[dashed] (-\R,0) -- (\R,0);
+  \coordinate (M1) at (-42:\R);
+  \coordinate (M2) at (0.35,-0.52);
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=2.2pt}] (M1) -- (M2);
+  \fill (M1) circle (2.6pt) node[below right=2pt] {$m_{1}$};
+  \fill (M2) circle (2.6pt) node[above right=2pt] {$m_{2}$};
+  \draw[dashed] (O) -- (-145:\R) node[midway, above=1pt, font=\scriptsize] {$R$};
+\end{tikzpicture}

@@ -1,0 +1,611 @@
+\chapter{刚体}
+
+到目前为止，我们的研究对象主要是少数几个点粒子构成的动力学系统。有一类系统在空间中占据一定体积、具有固定的形状，被称作刚体（rigid body）。具体而言，刚体可视为包含无穷多粒子的系统，这些粒子在空间中连续分布，其任意两粒子之间的空间距离都不随时间变化。这种空间距离的绝对不变即所谓“刚性”（rigidity）。需要强调的是，从狭义相对论的角度，只有时空的间隔才是洛伦兹标量，并不存在绝对不变的空间距离。另一方面，刚体的刚性意味着运动状态的改变可以瞬时传递，而这也与相对论中光速是所有物体运动的传播速度的极限相矛盾。总之，刚体的概念从定义上就是非相对论性的，对于刚体的所有讨论也只在非相对论情形才有意义。
+
+\section{刚体}
+
+刚体的位形可以由其上任意不共线的三个固定点的空间位置唯一确定。从这个意义上，刚体的位形可以抽象为刚性杆构成的三角形，如图~\ref{fig:12.1} 所示。因此，3 维空间中的刚体具有 $9 - 3 = 6$ 个自由度。因为刚体上任意两点间空间距离不变，因此这 6 个自由度又可以分为刚体上某固定点的平动自由度（3 个），以及刚体相对于这个固定点的运动——即绕该点的定点转动自由度（3 个）。刚体整体的平动可以抽象为单个粒子，因此刚体的运动重点在于研究其定点转动。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_1.tex}
+  \caption{刚体的自由度。}
+  \label{fig:12.1}
+\end{figure}
+
+刚体转动的欧拉定理（Euler's theorem）指出，刚体的定点转动等价于绕通过该点某轴的定轴转动。证明如下：定点转动在数学上即对应正常转动，即 $\det\bm{R} = +1$ 的正交矩阵。另一方面，在定轴转动下平行于转动轴 $\bm{n}$ 的矢量是不变的，即有
+\begin{equation}
+  \bm{R}\bm{n} = \bm{n}, \quad \Leftrightarrow \quad (\bm{R} - \mathbf{1})\bm{n} = 0. \label{eq:12.1}
+\end{equation}
+因此要证明定点转动等价于定轴转动，我们只需要证明对于任意正常转动矩阵 $\bm{R}$，都存在非零矢量 $\bm{n}$ 使得 \eqref{eq:12.1} 满足。等价地，这要求证明矩阵 $\bm{R} - \mathbf{1}$ 是退化的，即 $\det(\bm{R} - \mathbf{1}) = 0$。有
+\begin{equation}
+  \bm{R} - \mathbf{1} = \bm{R} - \bm{R}^{\mathrm{T}}\bm{R} = \bm{R}(\mathbf{1} - \bm{R}^{\mathrm{T}}) = \bm{R}(\mathbf{1} - \bm{R})^{\mathrm{T}} = (-\mathbf{1})\bm{R}(\bm{R} - \mathbf{1})^{\mathrm{T}}, \label{eq:12.2}
+\end{equation}
+两边取行列式，得到
+\begin{equation}
+  \det(\bm{R} - \mathbf{1}) = \underbrace{\det(-\mathbf{1})}_{\text{3 维空间}} \underbrace{\det\bm{R}}_{\text{正常转动}} \det(\bm{R} - \mathbf{1})^{\mathrm{T}} = (-1)^3 \det(\bm{R} - \mathbf{1}) = -\det(\bm{R} - \mathbf{1}), \label{eq:12.3}
+\end{equation}
+因此必然有 $\det(\bm{R} - \mathbf{1}) = 0$，即 \eqref{eq:12.1} 满足。由证明过程可以看出，欧拉定理只在奇数维空间才成立\footnote{对于偶数维（例如 $2n$ 维）空间，对 \eqref{eq:12.2} 取行列式得到 $\det(\bm{R}-\mathbf{1}) = (-1)^{2n}\det(\bm{R}-\mathbf{1}) = \det(\bm{R}-\mathbf{1})$，是个恒等式，因此无法证明 $\det(\bm{R}-\mathbf{1}) = 0$。欧拉定理在一般维度空间中的推广为 Chasles 定理。}。欧拉定理的几何意义十分直观，（奇数维空间中）任意正常转动下，一定存在一个方向是不变的。这个方向即等价的定轴转动的转动轴，对应正常转动矩阵本征值为 $+1$ 的本征矢量。
+
+如图~\ref{fig:12.2} 所示，在描述刚体时，通常选择一个固定在刚体上、随着刚体一起运动的基，称作刚体的本体系（body frame），基矢记作 $\{\bm{e}_i(t)\}$。相应地，固定不动的基被称作空间系（space frame），基矢记作 $\{\bar{\bm{e}}_i\}$。我们默认基矢都是正交归一的。假定空间系和本体系原点重合，刚体上任一点的位矢可以写成
+\begin{equation}
+  \bm{x}(t) = \underbrace{x^i \bm{e}_i(t)}_{\text{本体系}} = \underbrace{\bar{x}^i(t) \bar{\bm{e}}_i}_{\text{空间系}}. \label{eq:12.4}
+\end{equation}
+可见本体系基矢随时间变化，而位矢的分量固定不变。空间系中基矢固定不变，而位矢的分量随时间变化\footnote{这也反映出动力学过程中时间演化的被动表示和主动表示之间的联系。}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_2.tex}
+  \caption{刚体的本体系与空间系。}
+  \label{fig:12.2}
+\end{figure}
+
+\section{欧拉角}
+
+空间系的基矢 $\{\bar{\bm{e}}_i\}$ 和刚体本体系的基矢 $\{\bm{e}_i\}$ 之间由转动变换联系，
+\begin{equation}
+  \bm{e}_i(t) = R^j_i(t)\bar{\bm{e}}_j. \label{eq:12.5}
+\end{equation}
+根据欧拉定理，3 维空间中的一个任意正常转动总是可以表示成绕 3 个不同方向轴转动的叠加。因此这个转动可以通过以下 3 步实现：
+\begin{equation}
+  \{\bar{\bm{e}}_i\} \xrightarrow{\bm{R}^{(1)}(\phi_1)} \{\bm{e}'_i\} \xrightarrow{\bm{R}^{(2)}(\phi_2)} \{\bm{e}''_i\} \xrightarrow{\bm{R}^{(3)}(\phi_3)} \{\bm{e}_i\}, \label{eq:12.6}
+\end{equation}
+这里 $\bm{R}^{(1)}, \bm{R}^{(2)}, \bm{R}^{(3)}$ 代表 3 次转动，是 3 种基本转动 \eqref{eq:11.45}--\eqref{eq:11.47} 的一种，亦即
+\begin{equation}
+  \bm{R} = \bm{R}^{(3)}(\phi_3)\bm{R}^{(2)}(\phi_2)\bm{R}^{(1)}(\phi_1). \label{eq:12.7}
+\end{equation}
+$\bm{R}^{(1)}, \bm{R}^{(2)}, \bm{R}^{(3)}$ 的选取有 $3\times 3\times 3 = 27$ 种，但是其中只有 12 种能够完整描述一个任意的转动，其又可以分成两类。一类是 3 次涉及 3 个不同的基本转动，即
+\begin{equation}
+  \bm{R}_i \bm{R}_j \bm{R}_k, \quad i \neq j \neq k, \label{eq:12.8}
+\end{equation}
+具体即 6 种，$\bm{R}_1\bm{R}_2\bm{R}_3$、$\bm{R}_2\bm{R}_3\bm{R}_1$、$\bm{R}_3\bm{R}_1\bm{R}_2$、$\bm{R}_1\bm{R}_3\bm{R}_2$、$\bm{R}_2\bm{R}_1\bm{R}_3$ 和 $\bm{R}_3\bm{R}_2\bm{R}_1$，其中的参数被统称作 Tait-Bryan 角（Tait-Bryan angles）。比如，航空中常用的滚动-俯仰-偏航角（Roll-Pitch-Yaw angles）即对应 $\bm{R}_3\bm{R}_2\bm{R}_1$。另一类是 3 次涉及 2 个不同的基本转动，即
+\begin{equation}
+  \bm{R}_i \bm{R}_j \bm{R}_i, \quad i \neq j, \label{eq:12.9}
+\end{equation}
+具体即 6 种，$\bm{R}_1\bm{R}_2\bm{R}_1$、$\bm{R}_2\bm{R}_1\bm{R}_2$、$\bm{R}_1\bm{R}_3\bm{R}_1$、$\bm{R}_3\bm{R}_1\bm{R}_3$、$\bm{R}_2\bm{R}_3\bm{R}_2$ 和 $\bm{R}_3\bm{R}_2\bm{R}_3$，其中的参数被统称作欧拉角（Euler angles）。
+
+常见的一种选择是
+\begin{equation}
+  \boxed{\bm{R}(\phi, \theta, \psi) = \bm{R}_3(-\psi)\bm{R}_1(-\theta)\bm{R}_3(-\phi),} \label{eq:12.10}
+\end{equation}
+对应如下的 3 步
+\begin{equation}
+  \{\bar{\bm{e}}_i\} \xrightarrow{\bm{R}_3(-\phi)} \{\bm{e}'_i\} \xrightarrow{\bm{R}_1(-\theta)} \{\bm{e}''_i\} \xrightarrow{\bm{R}_3(-\psi)} \{\bm{e}_i\}, \label{eq:12.11}
+\end{equation}
+注意我们约定基矢（被动观点）的逆时针转动为“正”，因此对应 \eqref{eq:11.45}--\eqref{eq:11.47} 中参数反号。以上 3 次转动的参数 $\phi, \theta, \psi$ 即欧拉角，取值范围为
+\begin{equation}
+  0 \leq \phi \leq 2\pi, \quad 0 \leq \theta \leq \pi, \quad 0 \leq \psi \leq 2\pi. \label{eq:12.12}
+\end{equation}
+这 3 次转动如图~\ref{fig:12.3} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_3.tex}
+  \caption{刚体的欧拉角。}
+  \label{fig:12.3}
+\end{figure}
+
+第 1 步，绕 $\bar{\bm{e}}_3$ 轴逆时针转 $\phi$ 角。由 \eqref{eq:11.47}，
+\begin{equation}
+  \bar{\bm{e}}_i \rightarrow \bm{e}'_i = [\bm{R}_3(-\phi)]^j_i \bar{\bm{e}}_j, \quad \bm{R}_3(-\phi) = \begin{pmatrix} \cos\phi & \sin\phi & 0 \\ -\sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix}. \label{eq:12.13}
+\end{equation}
+第 2 步，绕新的 $\bm{e}'_1$ 轴逆时针转 $\theta$ 角。由 \eqref{eq:11.45}，
+\begin{equation}
+  \bm{e}'_i \rightarrow \bm{e}''_i = [\bm{R}_1(-\theta)]^j_i \bm{e}'_j, \quad \bm{R}_1(-\theta) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \cos\theta & \sin\theta \\ 0 & -\sin\theta & \cos\theta \end{pmatrix}. \label{eq:12.14}
+\end{equation}
+第 3 步，绕新的 $\bm{e}''_3$ 轴逆时针转 $\psi$ 角。由 \eqref{eq:11.47}，
+\begin{equation}
+  \bm{e}''_i \rightarrow \bm{e}_i = [\bm{R}_3(-\psi)]^j_i \bm{e}''_j, \quad \bm{R}_3(-\psi) = \begin{pmatrix} \cos\psi & \sin\psi & 0 \\ -\sin\psi & \cos\psi & 0 \\ 0 & 0 & 1 \end{pmatrix}. \label{eq:12.15}
+\end{equation}
+将以上矩阵的具体表达式代入 \eqref{eq:12.10}，得到
+\begin{equation}
+  \bm{R}(\phi, \theta, \psi) = \begin{pmatrix}
+    \cos\phi\cos\psi - \cos\theta\sin\phi\sin\psi & \cos\psi\sin\phi + \cos\theta\cos\phi\sin\psi & \sin\theta\sin\psi \\
+    -\cos\theta\cos\psi\sin\phi - \cos\phi\sin\psi & \cos\theta\cos\phi\cos\psi - \sin\phi\sin\psi & \cos\psi\sin\theta \\
+    \sin\theta\sin\phi & -\cos\phi\sin\theta & \cos\theta
+  \end{pmatrix}. \label{eq:12.16}
+\end{equation}
+\eqref{eq:12.16} 即是用欧拉角表示的 3 维转动矩阵的一般形式。
+
+看上去欧拉角所描述的转动矩阵 \eqref{eq:12.10} 和绕 $y$ 轴的转动 $\bm{R}_2$ 没有关系。实际上，将 3 个矩阵指数的乘积 $\bm{R}(\phi, \theta, \psi) = e^{-\psi\bm{J}_3}e^{-\theta\bm{J}_1}e^{-\phi\bm{J}_3}$ 展开，并利用生成元 $\{\bm{J}_1, \bm{J}_2, \bm{J}_3\}$ 之间的对易关系 \eqref{eq:11.37}，总是将其写成单个矩阵指数 $e^{\phi^1\bm{J}_1 + \phi^2\bm{J}_2 + \phi^3\bm{J}_3}$ 的形式，其中 $\phi^1, \phi^2, \phi^3$ 是 $\phi, \theta, \psi$ 的函数，自然涉及 3 个方向的转动（见习题 12.1）。
+
+\subsection{用欧拉角表示的角速度}
+
+将转动矩阵 \eqref{eq:12.16} 代入角速度矩阵的定义 \eqref{eq:11.67}，得到（见 \eqref{eq:11.82}）
+\begin{equation}
+  \bm{\Omega} = -\frac{\mathrm{d}\bm{R}}{\mathrm{d}t}\bm{R}^{\mathrm{T}} = \begin{pmatrix} 0 & -\omega^3 & \omega^2 \\ \omega^3 & 0 & -\omega^1 \\ -\omega^2 & \omega^1 & 0 \end{pmatrix}, \label{eq:12.17}
+\end{equation}
+其中
+\begin{align}
+  \omega^1 &= \sin\theta\sin\psi\,\dot{\phi} + \cos\psi\,\dot{\theta}, \label{eq:12.18} \\
+  \omega^2 &= \sin\theta\cos\psi\,\dot{\phi} - \sin\psi\,\dot{\theta}, \label{eq:12.19} \\
+  \omega^3 &= \cos\theta\,\dot{\phi} + \dot{\psi}. \label{eq:12.20}
+\end{align}
+如第 11.5.3 节中的讨论，3 维空间中，我们可以将 $\{\omega^1, \omega^2, \omega^3\}$ 解释为角速度矢量的分量，即 $\bm{\omega} = \omega^i\bm{e}_i$。注意这里 $\{\bm{e}_i\}$ 是刚体的本体系基矢。由 \eqref{eq:12.18}--\eqref{eq:12.20}，角速度与欧拉角的关系非常复杂，特别是并没有诸如 $\{\omega^1, \omega^2, \omega^3\} \propto \{\dot{\phi}, \dot{\theta}, \dot{\psi}\}$ 这样的关系。
+
+\section{惯量张量}
+
+\subsection{惯量张量}
+
+如图~\ref{fig:12.4} 所示，刚体内部某点的位矢在本体系中表示为 $\bm{x} = x^i\bm{e}_i$，设刚体的质量分布为 $\rho(\bm{x})$。由 \eqref{eq:11.87}，$\bm{x}$ 处体元的定点转动（$\bm{v}_0 = 0$）的动能为
+\begin{equation}
+  \frac{1}{2}\mathrm{d}^3 x\,\rho(\bm{x})\bm{v}^2 = \frac{1}{2}\mathrm{d}^3 x\,\rho(\bm{x})(\bm{\omega}\times\bm{x})^2. \label{eq:12.21}
+\end{equation}
+利用叉乘的运算（见附录 A.1 中 (A.12)），刚体的定点转动动能即
+\begin{equation}
+  T = \frac{1}{2}\int \mathrm{d}^3 x\,\rho(\bm{x})\left[\bm{\omega}^2\bm{x}^2 - (\bm{\omega}\cdot\bm{x})^2\right] = \frac{1}{2}\underbrace{\int \mathrm{d}^3 x\,\rho(\bm{x})\left(\bm{x}^2\delta_{ij} - x_i x_j\right)}_{\equiv I_{ij}} \omega^i\omega^j. \label{eq:12.22}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_4.tex}
+  \caption{惯量张量的计算。}
+  \label{fig:12.4}
+\end{figure}
+
+转动动能 \eqref{eq:12.22} 的形式可以和粒子线运动的动能 $\frac{1}{2}mv^2 \equiv \frac{1}{2}m\delta_{ij}v^i v^j$ 类比。两者都是各自“运动速度”的二次型。线运动动能是线速度的二次型，系数为对角元为质量的对角矩阵，是线运动惯性的衡量。转动动能为角速度的二次型，这启发我们将其系数
+\begin{equation}
+  \boxed{I_{ij} = \int \mathrm{d}^3 x\,\rho(\bm{x})\left(\bm{x}^2\delta_{ij} - x_i x_j\right),} \label{eq:12.23}
+\end{equation}
+作为衡量转动惯性的特征量，称为惯量张量（inertia tensor）。由定义，惯量张量是对称的，即有 $I_{ij} = I_{ji}$。注意到 $x_i$ 是刚体某点相对于定点的位矢，是固定的，所以惯量张量与时间无关，而由刚体的几何形状、质量分布唯一决定。利用惯量张量，转动动能 \eqref{eq:12.22} 可以写成非常简洁的形式
+\begin{equation}
+  \boxed{T = \frac{1}{2}I_{ij}\omega^i\omega^j.} \label{eq:12.24}
+\end{equation}
+因为转动动能总是正的，因此 $I_{ij}\omega^i\omega^j > 0$，这意味着惯量张量作为矩阵是非退化且正定的。可以将惯量张量的矩阵形式具体写出：
+\begin{equation}
+  \bm{I} = \int \mathrm{d}^3 x\,\rho(\bm{x}) \begin{pmatrix}
+    y^2 + z^2 & -xy & -xz \\
+    -xy & x^2 + z^2 & -yz \\
+    -xz & -yz & x^2 + y^2
+  \end{pmatrix}. \label{eq:12.25}
+\end{equation}
+惯量张量的具体形式取决于具体的基矢。在基矢变换下 $\bm{e}_i \to \tilde{\bm{e}}_i = R^j_i\bm{e}_j$，类似速度的变换 \eqref{eq:11.14}，角速度矢量的变换为 $\tilde{\omega}^i = R^i_j\omega^j$ 和 $\omega^i = R^j_i\tilde{\omega}^j$。因为转动动能不依赖于基矢的选择，因此
+\begin{equation}
+  \frac{1}{2}\tilde{I}_{ij}\tilde{\omega}^i\tilde{\omega}^j = \frac{1}{2}I_{ij}\omega^i\omega^j \equiv \frac{1}{2}I_{ij}R^k_i\tilde{\omega}^k R^l_j\tilde{\omega}^l, \label{eq:12.26}
+\end{equation}
+得到在新基矢 $\{\tilde{\bm{e}}_i\}$ 下惯量张量为 $\tilde{I}_{ij} = R^k_i I_{kl} R^l_j$，用矩阵表示即
+\begin{equation}
+  \tilde{\bm{I}} = \bm{R}\bm{I}\bm{R}^{\mathrm{T}}. \label{eq:12.27}
+\end{equation}
+\eqref{eq:12.27} 表明惯量张量在基矢变化下确实按照张量规则变换，是个名副其实的“张量”。
+
+\begin{example}[杆的惯量张量]
+如图~\ref{fig:12.5} 所示，考虑长为 $l$，质量为 $m$ 的匀质杆，忽略杆的粗细。取 $z$ 轴沿杆方向，原点在杆中心。杆的线密度为 $\frac{m}{l}$，因此空间密度即为 $\rho(\bm{x}) = \frac{m}{l}\delta(x)\delta(y)$，这里 $\delta(x)$ 和 $\delta(y)$ 为 $\delta$-函数（见附录 A.3）。杆相对于中心点的惯量张量为
+\begin{align*}
+  \bm{I} &= \int \mathrm{d}x \int \mathrm{d}y \int_{-l/2}^{l/2} \mathrm{d}z\,\frac{m}{l}\delta(x)\delta(y) \begin{pmatrix} y^2 + z^2 & -xy & -xz \\ -xy & x^2 + z^2 & -yz \\ -xz & -yz & x^2 + y^2 \end{pmatrix} \\
+  &= \int_{-l/2}^{l/2} \mathrm{d}z\,\frac{m}{l} \begin{pmatrix} z^2 & 0 & 0 \\ 0 & z^2 & 0 \\ 0 & 0 & 0 \end{pmatrix} = \frac{1}{12}ml^2 \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}.
+\end{align*}
+
+\begin{center}
+  \input{figures/tikz/fig12_5.tex}
+  \captionof{figure}{杆的惯量张量。}
+  \label{fig:12.5}
+\end{center}
+\end{example}
+
+\begin{example}[圆盘的惯量张量]
+如图~\ref{fig:12.6} 所示，考虑半径为 $R$、质量为 $m$ 的匀质圆盘，忽略盘的厚度。取 $z$ 轴为垂直于盘面，原点为盘心。圆盘的面密度为 $\frac{m}{\pi R^2}$，因此空间密度即为 $\rho(\bm{x}) = \frac{m}{\pi R^2}\delta(z)$。取柱坐标，圆盘相对于盘心的惯量张量为
+\begin{align*}
+  \bm{I} &= \int_0^{2\pi}\mathrm{d}\theta \int_0^R r\,\mathrm{d}r \int \mathrm{d}z\,\frac{m}{\pi R^2}\delta(z) \begin{pmatrix}
+    r^2\sin^2\theta + z^2 & -\frac{1}{2}r^2\sin(2\theta) & -r\cos\theta\,z \\
+    -\frac{1}{2}r^2\sin(2\theta) & r^2\cos^2\theta + z^2 & -r\sin\theta\,z \\
+    -r\cos\theta\,z & -r\sin\theta\,z & r^2
+  \end{pmatrix} \\
+  &= \int_0^{2\pi}\mathrm{d}\theta \int_0^R r\,\mathrm{d}r\,\frac{m}{\pi R^2} \begin{pmatrix}
+    r^2\sin^2\theta & -\frac{1}{2}r^2\sin(2\theta) & 0 \\
+    -\frac{1}{2}r^2\sin(2\theta) & r^2\cos^2\theta & 0 \\
+    0 & 0 & r^2
+  \end{pmatrix} = \frac{1}{4}mR^2 \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}.
+\end{align*}
+
+\begin{center}
+  \input{figures/tikz/fig12_6.tex}
+  \captionof{figure}{圆盘的惯量张量。}
+  \label{fig:12.6}
+\end{center}
+\end{example}
+
+\begin{example}[球的惯量张量]
+考虑半径为 $R$，质量为 $m$ 的匀质球体。取原点为球心，球的密度为 $\rho = \frac{3m}{4\pi R^3}$。取球坐标，球体相对于球心的惯量张量为
+\begin{align*}
+  \bm{I} &= \int_0^{2\pi}\mathrm{d}\phi \int_0^\pi \sin\theta\,\mathrm{d}\theta \int_0^R r^2\,\mathrm{d}r\,\frac{3m}{4\pi R^3} \\
+  &\quad \times \begin{pmatrix}
+    r^2(\sin^2\theta\sin^2\phi + \cos^2\theta) & -\frac{1}{2}r^2\sin^2\theta\sin(2\phi) & -\frac{1}{2}r^2\sin(2\theta)\cos\phi \\
+    -\frac{1}{2}r^2\sin^2\theta\sin(2\phi) & r^2(\sin^2\theta\cos^2\phi + \cos^2\theta) & -\frac{1}{2}r^2\sin(2\theta)\sin\phi \\
+    -\frac{1}{2}r^2\sin(2\theta)\cos\phi & -\frac{1}{2}r^2\sin(2\theta)\sin\phi & r^2\sin^2\theta
+  \end{pmatrix} \\
+  &= \frac{2}{5}mR^2 \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\end{align*}
+\end{example}
+
+既然转动惯量是实对称矩阵，就可以对角化。换句话说，我们总可以重新选择合适的本体系 $\bm{e}_i \to \tilde{\bm{e}}_i = R^j_i\bm{e}_j$，使得 3 个正交归一的基矢 $\{\tilde{\bm{e}}_i\}$ 是惯量张量的本征矢量，即
+\begin{equation}
+  \bm{I}\tilde{\bm{e}}_i = I_i\tilde{\bm{e}}_i, \quad i = 1, 2, 3, \label{eq:12.28}
+\end{equation}
+于是在 $\{\tilde{\bm{e}}_i\}$ 基中的惯量张量为对角形式（见 \eqref{eq:12.27}）
+\begin{equation}
+  \tilde{\bm{I}} = \bm{R}\bm{I}\bm{R}^{\mathrm{T}} = \begin{pmatrix} I_1 & 0 & 0 \\ 0 & I_2 & 0 \\ 0 & 0 & I_3 \end{pmatrix}. \label{eq:12.29}
+\end{equation}
+由 $\tilde{\bm{e}}_i = R^j_i\bm{e}_j$，转动矩阵元 $R^j_i$ 即第 $i$ 个基矢 $\tilde{\bm{e}}_i$ 的第 $j$ 分量，因此矩阵形式即 $\bm{R}^{\mathrm{T}} = (\tilde{\bm{e}}_1, \tilde{\bm{e}}_2, \tilde{\bm{e}}_3)$。这样的本体系 $\{\tilde{\bm{e}}_i\}$ 被称作惯量主轴（principal axes of inertia），其中本征值 $I_1, I_2, I_3$ 被称作主轴转动惯量（principal moments of inertia）。在上面的例子中，已经根据对称性确定了主轴。可以证明，主轴转动惯量总是正实数。刚体的运动学性质由其质量、主轴和主轴转动惯量完全决定。
+
+\begin{example}[立方体的惯量张量与惯量主轴]
+如图~\ref{fig:12.7} 所示，质量为 $m$，边长为 $l$ 的匀质立方体。取某一顶点 $O$ 点为原点，沿边长建立坐标系。立方体的密度为 $\rho = \frac{m}{l^3}$，因此相对于 $O$ 点的惯量张量为
+\[
+  \bm{I} = \int_0^l\mathrm{d}x \int_0^l\mathrm{d}y \int_0^l\mathrm{d}z\,\frac{m}{l^3} \begin{pmatrix}
+    y^2 + z^2 & -xy & -xz \\
+    -xy & x^2 + z^2 & -yz \\
+    -xz & -yz & x^2 + y^2
+  \end{pmatrix} = ml^2 \begin{pmatrix}
+    \frac{2}{3} & -\frac{1}{4} & -\frac{1}{4} \\
+    -\frac{1}{4} & \frac{2}{3} & -\frac{1}{4} \\
+    -\frac{1}{4} & -\frac{1}{4} & \frac{2}{3}
+  \end{pmatrix}.
+\]
+惯量张量不是对角矩阵，这也意味着沿边长的坐标系并不是惯量主轴。寻找惯量主轴的方法与第 10.1 节求简正模式和简正坐标的方法类似。首先可以求出 $\bm{I}$ 的 3 个正交归一的本征矢，分别为 $\tilde{\bm{e}}_1 = \frac{1}{\sqrt{3}}(1,1,1)^{\mathrm{T}}$，$\tilde{\bm{e}}_2 = \frac{1}{\sqrt{2}}(-1,1,0)^{\mathrm{T}}$ 和 $\tilde{\bm{e}}_3 = \frac{1}{\sqrt{6}}(1,1,-2)^{\mathrm{T}}$。根据 \eqref{eq:12.28}，这 3 个正交归一的本征矢 $\{\tilde{\bm{e}}_1, \tilde{\bm{e}}_2, \tilde{\bm{e}}_3\}$ 正是惯量主轴。相应的转动矩阵为 $\bm{R}^{\mathrm{T}} = (\tilde{\bm{e}}_1, \tilde{\bm{e}}_2, \tilde{\bm{e}}_3)$，于是在惯量主轴中，
+\begin{align*}
+  \tilde{\bm{I}} &= \bm{R}\bm{I}\bm{R}^{\mathrm{T}} = \begin{pmatrix}
+    \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} \\
+    -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0 \\
+    \frac{1}{\sqrt{6}} & \frac{1}{\sqrt{6}} & -\sqrt{\frac{2}{3}}
+  \end{pmatrix} ml^2 \begin{pmatrix}
+    \frac{2}{3} & -\frac{1}{4} & -\frac{1}{4} \\
+    -\frac{1}{4} & \frac{2}{3} & -\frac{1}{4} \\
+    -\frac{1}{4} & -\frac{1}{4} & \frac{2}{3}
+  \end{pmatrix} \begin{pmatrix}
+    \frac{1}{\sqrt{3}} & -\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\
+    \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{6}} \\
+    \frac{1}{\sqrt{3}} & 0 & -\sqrt{\frac{2}{3}}
+  \end{pmatrix} \\
+  &= ml^2 \begin{pmatrix} \frac{1}{6} & 0 & 0 \\ 0 & \frac{11}{12} & 0 \\ 0 & 0 & \frac{11}{12} \end{pmatrix},
+\end{align*}
+具有对角形式。注意 $\tilde{\bm{e}}_1$ 是立方体对角线的方向（图中 $OA$ 连线）。
+
+\begin{center}
+  \input{figures/tikz/fig12_7.tex}
+  \captionof{figure}{立方体的惯量张量。}
+  \label{fig:12.7}
+\end{center}
+\end{example}
+
+\subsection{平行轴定理}
+
+刚体相对于不同两点的惯量张量之间的关系通常比较复杂。一个特例是其中一点是刚体的质心 $C$。如图~\ref{fig:12.8} 所示，点 $P$ 相对于质心的位矢为 $\bm{r}$，则刚体相对 $P$ 点的惯量张量 $I^{(P)}_{ij}$ 与相对质心的惯量张量 $I^{(C)}_{ij}$ 之间满足简单关系
+\begin{equation}
+  I^{(P)}_{ij} = I^{(C)}_{ij} + M\left(\bm{r}^2\delta_{ij} - r_i r_j\right). \label{eq:12.30}
+\end{equation}
+这一关系被称作平行轴定理（parallel axis theorem）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_8.tex}
+  \caption{平行轴定理。}
+  \label{fig:12.8}
+\end{figure}
+
+证明如下：记体元相对于质心的位矢为 $\bm{x}_C$，于是体元相对 $P$ 点的位矢即 $\bm{x}_P = \bm{x}_C - \bm{r}$。由惯量张量的定义 \eqref{eq:12.23}，刚体相对于 $P$ 点的惯量张量为
+\begin{align*}
+  I^{(P)}_{ij} &= \int \mathrm{d}^3 x_P\,\rho(\bm{x}_P)\left[(\bm{x}_C - \bm{r})^2\delta_{ij} - (x_{Ci} - r_i)(x_{Cj} - r_j)\right] \\
+  &= \underbrace{\int \mathrm{d}^3 x_C\,\rho(\bm{x}_C)\left(\bm{x}_C^2\delta_{ij} - x_{Ci} x_{Cj}\right)}_{=I^{(C)}_{ij}} + \underbrace{\int \mathrm{d}^3 x_C\,\rho(\bm{x}_C)}_{=M}\left(\bm{r}^2\delta_{ij} - r_i r_j\right) \\
+  &\quad + \int \mathrm{d}^3 x_C\,\rho(\bm{x}_C)\left[-2\bm{x}_C\cdot\bm{r}\,\delta_{ij} + x_{Ci} r_j + x_{Cj} r_i\right],
+\end{align*}
+其中 $M$ 是刚体的总质量，上式最后一行为零是因为质心满足 $\int \mathrm{d}^3 x_C\,\rho(\bm{x}_C)\bm{x}_C = 0$。
+
+\subsection{刚体的角动量}
+
+与刚体转动动能的计算类似，如图~\ref{fig:12.4}，刚体内某点处体元相对于定点的角动量为
+\begin{equation}
+  \bm{x}\times\bm{v}\,\rho(\bm{x})\mathrm{d}^3 x = \bm{x}\times(\bm{\omega}\times\bm{x})\rho(\bm{x})\mathrm{d}^3 x. \label{eq:12.31}
+\end{equation}
+由叉乘的运算，刚体相对于定点转动的角动量即
+\begin{equation}
+  \bm{J} = \int \mathrm{d}^3 x\,\rho(\bm{x})\left[\bm{\omega}\bm{x}^2 - (\bm{x}\cdot\bm{\omega})\bm{x}\right], \label{eq:12.32}
+\end{equation}
+分量形式即
+\begin{equation}
+  J_i = \underbrace{\int \mathrm{d}^3 x\,\rho(\bm{x})\left(\bm{x}^2\delta_{ij} - x_i x_j\right)}_{\equiv I_{ij}}\omega^j, \label{eq:12.33}
+\end{equation}
+其中积分正是惯量张量 \eqref{eq:12.23}，因此即有
+\begin{equation}
+  \boxed{J_i = I_{ij}\omega^j.} \label{eq:12.34}
+\end{equation}
+\eqref{eq:12.34} 可以与线动量与线速度的关系 $p_i = m\delta_{ij}v^j$ 类比。从 \eqref{eq:12.34} 可以看出，除非 $\omega^j$ 是 $I_{ij}$ 的本征矢量，否则角动量 $\bm{J}$ 和角速度 $\bm{\omega}$ 一般并不同向。这一点和线动量非常不同，由 $\bm{p} = m\bm{v}$，线动量和线速度总是同向的。这一特性也是刚体转动很多奇特行为方式的起源。
+
+利用 \eqref{eq:12.34}，可将角速度反解为 $\omega_i = (\bm{I}^{-1})_{ij}J^j$，代入 \eqref{eq:12.24} 中得到用角动量表示的定点转动动能
+\begin{equation}
+  T = \frac{1}{2}I_{ij}\omega^i\omega^j = \frac{1}{2}\underbrace{I_{ij}(\bm{I}^{-1})^i_k}_{=\delta_{jk}} J^k (\bm{I}^{-1})^j_l J^l = \frac{1}{2}(\bm{I}^{-1})_{ij}J^i J^j. \label{eq:12.35}
+\end{equation}
+
+\section{欧拉方程}
+
+假设刚体整体做惯性运动，在空间系（惯性系）中，刚体相对于质心或其他做惯性运动的点的角动量的变化率等于相对于该点所受的扭矩（torque），即有
+\begin{equation}
+  \frac{\mathrm{d}J_i^{\text{(空)}}}{\mathrm{d}t} = N_i^{\text{(空)}}, \quad i = 1, 2, 3, \label{eq:12.36}
+\end{equation}
+其中上标“（空）”代表空间系中的分量。由 \eqref{eq:11.87}，在随刚体一起转动的本体系中即有
+\begin{equation}
+  \mathrm{D}_t J_i^{\text{(本)}} \equiv \frac{\mathrm{d}J_i^{\text{(本)}}}{\mathrm{d}t} + (\bm{\omega}\times\bm{J})_i^{\text{(本)}} = N_i^{\text{(本)}}, \quad i = 1, 2, 3, \label{eq:12.37}
+\end{equation}
+这里上标“（本）”代表本体系中的分量。因为刚体的惯量张量在本体系中与时间无关，因此在描述刚体的转动时，选择本体系会更为简单。以下所有的讨论都在本体系中进行，并略去上标。进一步选择惯量主轴 $I_{ij} = I_i\delta_{ij}$，$J_i = I_i\omega_i$（指标不求和），\eqref{eq:12.37} 可以写成
+\begin{align}
+  I_1\dot{\omega}_1 - \omega_2\omega_3(I_2 - I_3) &= N_1, \label{eq:12.38} \\
+  I_2\dot{\omega}_2 - \omega_3\omega_1(I_3 - I_1) &= N_2, \label{eq:12.39} \\
+  I_3\dot{\omega}_3 - \omega_1\omega_2(I_1 - I_2) &= N_3. \label{eq:12.40}
+\end{align}
+\eqref{eq:12.38}--\eqref{eq:12.40} 就是 3 维空间中刚体定点转动的欧拉方程（Euler's Equations）。三个分量方程形式完全一样，具有指标轮换对称性。等价地，欧拉方程用角动量分量可以写成
+\begin{align}
+  \dot{J}_1 + J_2 J_3\left(\frac{1}{I_2} - \frac{1}{I_3}\right) &= N_1, \label{eq:12.41} \\
+  \dot{J}_2 + J_3 J_1\left(\frac{1}{I_3} - \frac{1}{I_1}\right) &= N_2, \label{eq:12.42} \\
+  \dot{J}_3 + J_1 J_2\left(\frac{1}{I_1} - \frac{1}{I_2}\right) &= N_3. \label{eq:12.43}
+\end{align}
+由此可见，欧拉方程是惯性系中的动量矩定理 \eqref{eq:12.36} 在转动的本体系中表示的直接结果。
+
+以下我们从刚体的拉格朗日量出发，导出一般形式的欧拉方程，且在任意空间维度都成立。
+
+\subsection{刚体的拉格朗日量}
+
+作为非相对论性的粒子系统，刚体的拉格朗日量为 $L = T - V$。忽略刚体的整体平动，刚体的定点转动动能由 \eqref{eq:12.24} 给出，即有 $L = \frac{1}{2}I_{ij}\omega^i\omega^j - V$，其中势能 $V$ 与刚体转动的广义坐标有关，即取决于刚体相对于外场的方向。在具体的问题中，可以选取惯量主轴，并将广义坐标取为 3 个欧拉角 $\phi, \theta, \psi$，代入用欧拉角表示的角速度 \eqref{eq:12.18}--\eqref{eq:12.20}，从而刚体的定点转动动能即
+\begin{equation}
+  T = \frac{1}{2}I_1\left(\sin\theta\sin\psi\,\dot{\phi} + \cos\psi\,\dot{\theta}\right)^2 + \frac{1}{2}I_2\left(\sin\theta\cos\psi\,\dot{\phi} - \sin\psi\,\dot{\theta}\right)^2 + \frac{1}{2}I_3\left(\cos\theta\,\dot{\phi} + \dot{\psi}\right)^2, \label{eq:12.44}
+\end{equation}
+其中 $I_1, I_2, I_3$ 为主轴转动惯量。
+
+我们希望得到用角速度表达的一般形式的运动方程。一个问题是，无论是欧拉角还是更一般的转动参数（例如 \eqref{eq:11.44} 中的 $\theta^1, \theta^2, \theta^3$），“角速度”与“转动参数的时间导数”之间并没有诸如 $\{\omega^1, \omega^2, \omega^3\} \propto \{\dot{\theta}^1, \dot{\theta}^2, \dot{\theta}^3\}$ 的简单关系。这一点在用欧拉角表示的角速度 \eqref{eq:12.18}--\eqref{eq:12.20} 中也可以明显看出。因此如果将角速度 $\{\omega^1, \omega^2, \omega^3\}$ 作为广义速度，其对应的广义坐标是什么？况且一般角速度 $\{\omega^1, \omega^2, \omega^3\}$ 并不能写成全导数的形式。换句话说，形式上的拉格朗日方程 $\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \omega^i}\right) - \frac{\partial L}{\partial q^i} = 0$ 中“广义坐标” $q^i$ 是什么并不明确。这使得由 $L = \frac{1}{2}I_{ij}\omega^i\omega^j - V$ 形式的拉格朗日量出发，无论是套用拉格朗日方程，还是应用变分法，都遇到了困难。这个困难的根源在于角速度 $\{\omega^1, \omega^2, \omega^3\} \equiv \{\omega^i\}$ 是矢量，但是有限转动参数 $\{\theta^1, \theta^2, \theta^3\}$ 及其时间导数 $\{\dot{\theta}^1, \dot{\theta}^2, \dot{\theta}^3\}$ 并不能 3 个一组构成矢量，因此互相之间难以匹配。
+
+为了解决这一问题，我们需要回到对转动的矩阵描述，并首先明确刚体转动的广义坐标。刚体的转动自由度由转动矩阵 $\bm{R}$ 描述（这里 $\bm{R}$ 是对基矢的转动 \eqref{eq:12.5}），因此我们将转动矩阵 $\bm{R}$ 视为刚体定点转动的广义坐标。由 \eqref{eq:11.76}，定点转动刚体中某点的位矢在本体系中的分量 $x^i$ 是常量，因此转动动能为
+\begin{equation}
+  T = \frac{1}{2}\int \mathrm{d}^3 x\,\rho(\bm{x}) v_k v^k = \frac{1}{2}\int \mathrm{d}^3 x\,\rho(\bm{x})\Omega_{ki}x^i\Omega^k_j x^j = \frac{1}{2}K_{ij}\Omega^i_k\Omega^{kj}, \label{eq:12.45}
+\end{equation}
+这里（$I = \delta^{ij}I_{ij} = \mathrm{tr}\bm{I}$）
+\begin{equation}
+  K_{ij} = \int \mathrm{d}^3 x\,\rho(\bm{x}) x_i x_j \equiv \frac{1}{2}I\delta_{ij} - I_{ij}, \label{eq:12.46}
+\end{equation}
+是刚体质量分布的二阶矩（second moments），是对称常矩阵。用矩阵形式，\eqref{eq:12.45} 可以写成
+\begin{equation}
+  T = \frac{1}{2}\mathrm{tr}\left(\bm{\Omega}\bm{K}\bm{\Omega}^{\mathrm{T}}\right). \label{eq:12.47}
+\end{equation}
+代入角速度与转动矩阵的关系 \eqref{eq:11.67} 即 $\bm{\Omega} = \bm{R}\dot{\bm{R}}^{\mathrm{T}}$，化简得到
+\begin{equation}
+  T = \frac{1}{2}\mathrm{tr}\left((\bm{R}\dot{\bm{R}}^{\mathrm{T}})\bm{K}(\dot{\bm{R}}\bm{R}^{\mathrm{T}})\right) = \frac{1}{2}\mathrm{tr}\Bigl(\dot{\bm{R}}^{\mathrm{T}}\bm{K}\dot{\bm{R}}\underbrace{\bm{R}^{\mathrm{T}}\bm{R}}_{=\mathbf{1}}\Bigr), \label{eq:12.48}
+\end{equation}
+即
+\begin{equation}
+  T = \frac{1}{2}\mathrm{tr}\left(\dot{\bm{R}}^{\mathrm{T}}\bm{K}\dot{\bm{R}}\right). \label{eq:12.49}
+\end{equation}
+\eqref{eq:12.49} 即是任意维空间中转动动能的一般表达式。这里 $\dot{\bm{R}}$ 相当于广义速度，“二阶矩” $\bm{K}$ 则扮演了二次型动能中系数的角色。需要注意的是，作为广义坐标的转动矩阵 $\bm{R}$ 需要满足正交矩阵的条件 \eqref{eq:11.7}，这可以通过拉格朗日乘子实现，即在拉格朗日量中加入 $\lambda^{ij}(R^k_i R_{kj} - \delta_{ij}) \equiv \mathrm{tr}(\bm{\lambda}(\bm{R}^{\mathrm{T}}\bm{R} - \mathbf{1}))$，其中 $\bm{\lambda}$ 为对称矩阵。于是刚体定点转动完整的拉格朗日量用矩阵形式即
+\begin{equation}
+  \boxed{L = \frac{1}{2}\mathrm{tr}\left(\dot{\bm{R}}^{\mathrm{T}}\bm{K}\dot{\bm{R}}\right) - V(\bm{R}) + \mathrm{tr}\left(\bm{\lambda}\left(\bm{R}^{\mathrm{T}}\bm{R} - \mathbf{1}\right)\right).} \label{eq:12.50}
+\end{equation}
+由拉格朗日量 \eqref{eq:12.50} 知，按照广义动量的定义（对矩阵的求导可参见附录 A.2），
+\begin{equation}
+  \bm{P} \equiv \frac{\partial L}{\partial \dot{\bm{R}}} = \bm{K}\dot{\bm{R}} = -\bm{K}\bm{\Omega}\bm{R}. \label{eq:12.51}
+\end{equation}
+注意到 $\bm{\Omega}$ 是反对称的，利用 (A.27)，定义
+\begin{equation}
+  \boxed{\bm{J} := 2\frac{\partial L}{\partial \bm{\Omega}} = \bm{K}\bm{\Omega} + \bm{\Omega}\bm{K},} \label{eq:12.52}
+\end{equation}
+不妨称之为角动量矩阵，是个反对称的矩阵。可以验证，在 3 维 $J_{ij}$ 对应的赝矢量为
+\begin{equation}
+  -\frac{1}{2}\epsilon_{ijk}J^{jk} = I_{ij}\omega^j \equiv J_i, \label{eq:12.53}
+\end{equation}
+正是角动量矢量 \eqref{eq:12.34}。
+
+由 \eqref{eq:12.51}，刚体定点转动的能量函数为
+\begin{align}
+  h &= \mathrm{tr}\left(\frac{\partial L}{\partial \dot{\bm{R}}}\dot{\bm{R}}^{\mathrm{T}}\right) - L = \mathrm{tr}\left(\bm{K}\dot{\bm{R}}\dot{\bm{R}}^{\mathrm{T}}\right) - \frac{1}{2}\mathrm{tr}\left(\dot{\bm{R}}^{\mathrm{T}}\bm{K}\dot{\bm{R}}\right) + V(\bm{R}) - \mathrm{tr}\left(\bm{\lambda}(\bm{R}^{\mathrm{T}}\bm{R} - \mathbf{1})\right) \nonumber \\
+  &= \frac{1}{2}\mathrm{tr}\left(\dot{\bm{R}}^{\mathrm{T}}\bm{K}\dot{\bm{R}}\right) + V(\bm{R}) \equiv T + V. \label{eq:12.54}
+\end{align}
+
+\subsection{定点转动的欧拉方程}
+
+从刚体的拉格朗日量 \eqref{eq:12.50} 出发，对转动矩阵 $\bm{R}$ 变分，
+\begin{equation}
+  \delta L \simeq -\mathrm{tr}\left(\delta\bm{R}^{\mathrm{T}}\bm{K}\ddot{\bm{R}}\right) - \mathrm{tr}\left(\frac{\partial V}{\partial \bm{R}}\delta\bm{R}^{\mathrm{T}}\right) + 2\mathrm{tr}\left(\delta\bm{R}^{\mathrm{T}}\bm{R}\bm{\lambda}\right), \label{eq:12.55}
+\end{equation}
+于是得到运动方程
+\begin{equation}
+  \bm{K}\ddot{\bm{R}} + \frac{\partial V}{\partial \bm{R}} - 2\bm{R}\bm{\lambda} = 0. \label{eq:12.56}
+\end{equation}
+\eqref{eq:12.56} 中含有拉格朗日乘子 $\bm{\lambda}$，可用如下技巧消除。\eqref{eq:12.56} 两边同时右乘 $\bm{R}^{\mathrm{T}}$，得到
+\begin{equation}
+  \bm{K}\ddot{\bm{R}}\bm{R}^{\mathrm{T}} + \frac{\partial V}{\partial \bm{R}}\bm{R}^{\mathrm{T}} = 2\bm{R}\bm{\lambda}\bm{R}^{\mathrm{T}}. \label{eq:12.57}
+\end{equation}
+注意 $\bm{R}\bm{\lambda}\bm{R}^{\mathrm{T}}$ 是对称矩阵，这意味着上式左边的“反对称”部分为零，即有
+\[
+  \bm{K}\ddot{\bm{R}}\bm{R}^{\mathrm{T}} + \frac{\partial V}{\partial \bm{R}}\bm{R}^{\mathrm{T}} - \left(\bm{K}\ddot{\bm{R}}\bm{R}^{\mathrm{T}} + \frac{\partial V}{\partial \bm{R}}\bm{R}^{\mathrm{T}}\right)^{\mathrm{T}} = 0,
+\]
+整理得到
+\begin{equation}
+  \bm{R}\ddot{\bm{R}}^{\mathrm{T}}\bm{K} - \bm{K}\ddot{\bm{R}}\bm{R}^{\mathrm{T}} = \bm{N}, \label{eq:12.58}
+\end{equation}
+这里
+\begin{equation}
+  \bm{N} := \frac{\partial V}{\partial \bm{R}}\bm{R}^{\mathrm{T}} - \bm{R}\frac{\partial V}{\partial \bm{R}^{\mathrm{T}}}, \label{eq:12.59}
+\end{equation}
+是反对称矩阵。\eqref{eq:12.58} 即刚体定点转动的运动方程，是关于转动矩阵 $\bm{R}$ 的二阶微分方程。从推导过程知，其在任意空间维都成立。且因为是反对称的，在 $D$ 维有 $\frac{1}{2}D(D-1)$ 个独立分量，与转动的自由度数相等。
+
+利用角速度矩阵的定义 \eqref{eq:11.67}，有 $\dot{\bm{R}}^{\mathrm{T}} = \bm{R}^{\mathrm{T}}\bm{\Omega}$，再求导得到
+\[
+  \ddot{\bm{R}}^{\mathrm{T}} = \dot{\bm{R}}^{\mathrm{T}}\bm{\Omega} + \bm{R}^{\mathrm{T}}\dot{\bm{\Omega}} = (\bm{R}^{\mathrm{T}}\bm{\Omega})\bm{\Omega} + \bm{R}^{\mathrm{T}}\dot{\bm{\Omega}} = \bm{R}^{\mathrm{T}}(\dot{\bm{\Omega}} + \bm{\Omega}^2),
+\]
+因此
+\begin{equation}
+  \bm{R}\ddot{\bm{R}}^{\mathrm{T}} = \dot{\bm{\Omega}} + \bm{\Omega}^2. \label{eq:12.60}
+\end{equation}
+于是 \eqref{eq:12.58} 可以写成
+\begin{equation}
+  \boxed{\bm{K}\dot{\bm{\Omega}} + \dot{\bm{\Omega}}\bm{K} + \bm{\Omega}^2\bm{K} - \bm{K}\bm{\Omega}^2 = \bm{N}.} \label{eq:12.61}
+\end{equation}
+\eqref{eq:12.61} 即 $D$ 维刚体转动用角速度矩阵表达的运动方程。由 \eqref{eq:12.52}，并利用
+\[
+  \bm{\Omega}^2\bm{K} - \bm{K}\bm{\Omega}^2 = \bm{\Omega}\bigl(\underbrace{\bm{\Omega}\bm{K} + \bm{K}\bm{\Omega}}_{\bm{J}} - \bm{K}\bm{\Omega}\bigr) - \bigl(\underbrace{\bm{K}\bm{\Omega} + \bm{\Omega}\bm{K}}_{\bm{J}} - \bm{\Omega}\bm{K}\bigr)\bm{\Omega} = \bm{\Omega}\bm{J} - \bm{J}\bm{\Omega},
+\]
+\eqref{eq:12.61} 可以写成非常简洁的形式\footnote{\eqref{eq:12.62} 的左边实际是第 11.5.2 节中协变时间导数应用在反对称矩阵的结果，即有 $\mathrm{D}_t\bm{J} = \dot{\bm{J}} + [\bm{\Omega}, \bm{J}]$（见习题 11.9）。}
+\begin{equation}
+  \boxed{\dot{\bm{J}} + [\bm{\Omega}, \bm{J}] = \bm{N}.} \label{eq:12.62}
+\end{equation}
+\eqref{eq:12.62} 即 $D$ 维刚体转动用角动量矩阵表达的运动方程。
+
+在 3 维，反对称矩阵可以和赝矢量有对应关系。由 \eqref{eq:11.84} 和 \eqref{eq:12.53}，$\bm{\Omega} \to \omega^i$，$\bm{J} \to J^i$，于是由附录的 (A.19)，\eqref{eq:12.62} 对应的赝矢量方程即\footnote{用 3 维矢量的叉乘写即 $\dot{\bm{J}} + \bm{\omega}\times\bm{J} = \bm{N}$。}
+\begin{equation}
+  \boxed{\dot{J}_i + \epsilon_{ijk}\omega^j J^k = N_i, \quad i = 1, 2, 3,} \label{eq:12.63}
+\end{equation}
+其中 $\bm{N}$ 对应的赝矢量为
+\begin{equation}
+  N_i = -\frac{1}{2}\epsilon_{ijk}N^{jk} = -\frac{1}{2}\epsilon_{ijk}\left(\frac{\partial V}{\partial R_{jl}}R^k_l - R^j_l\frac{\partial V}{\partial R_{kl}}\right) = -\epsilon_{ijk}\frac{\partial V}{\partial R_{jl}}R^k_l, \label{eq:12.64}
+\end{equation}
+为刚体受外场作用相对于定点的扭矩。利用角动量矢量与角速度矢量的关系 \eqref{eq:12.34}，\eqref{eq:12.63} 还可以写成
+\begin{equation}
+  I^j_i\frac{\mathrm{d}\omega_j}{\mathrm{d}t} + \epsilon_{ijk}\omega^j I^k_l\omega^l = N_i, \quad i = 1, 2, 3, \label{eq:12.65}
+\end{equation}
+需要特别强调的是，以上所有的推导都是在刚体的本体系中进行的。当选取惯量主轴，\eqref{eq:12.65} 正是欧拉方程 \eqref{eq:12.38}--\eqref{eq:12.40}。
+
+\section{自由陀螺}
+
+本节中我们对不受外部作用、自由运动的刚体——即自由陀螺的运动做定性讨论。此时刚体整体做惯性运动，因此我们只关注纯转动。不失一般性，假设刚体的主轴转动惯量为 $I_1 < I_2 < I_3$。在本体系中，刚体的角动量记作 $\bm{J} = J^i\bm{e}_i$。因为刚体不受外部作用，角动量矢量守恒，因此 $J \equiv |\bm{J}|$ 是常数，即有
+\begin{equation}
+  (J^1)^2 + (J^2)^2 + (J^3)^2 = J^2, \label{eq:12.66}
+\end{equation}
+其代表 $\{J^1, J^2, J^3\}$ 空间中半径为 $J$ 的球面。另一方面，自由刚体的总能量（即转动动能）守恒，由 \eqref{eq:12.35} 即有
+\begin{equation}
+  \frac{(J^1)^2}{2I_1} + \frac{(J^2)^2}{2I_2} + \frac{(J^3)^2}{2I_3} = E. \label{eq:12.67}
+\end{equation}
+其描述 $\{J^1, J^2, J^3\}$ 空间中半轴长分别为 $\sqrt{2EI_1}$、$\sqrt{2EI_2}$ 和 $\sqrt{2EI_3}$ 的椭球面。于是给定 $J$ 和 $E$，$\{J^1, J^2, J^3\}$ 随时间的演化轨迹必然在球面 \eqref{eq:12.66} 与椭球面 \eqref{eq:12.67} 相交的曲线上。当 $J$ 给定，在球面 \eqref{eq:12.66} 上对于不同的能量 $E$，轨迹如图~\ref{fig:12.9} 所示。因为 $I_1 < I_2 < I_3$，有
+\begin{equation}
+  \frac{J^2}{2I_3} < E < \frac{J^2}{2I_1}. \label{eq:12.68}
+\end{equation}
+图中 $A$ 点（及对侧的 $A'$ 点）对应最高的能量，$C$ 点（及对侧的 $C'$ 点）对应最低的能量。从图中可以看出，轨迹围绕 $\bm{e}_1$ 和 $\bm{e}_3$ 轴——亦即最小和最大转动惯量对应的主轴——形成闭合曲线，此时转动是稳定的，即对轨迹小的偏离不会随时间无限增大。相应的 $A$ 点和 $C$ 点（及对侧的 $A'$ 点和 $C'$ 点）是稳定平衡点。图中 $B$ 点（及对侧的 $B'$ 点）——中间转动惯量对应的主轴与球面的交点——也是平衡点，但却是不稳定的，因为对其小的偏离会随时间发散。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_9.tex}
+  \caption{自由陀螺角动量的端点轨迹。}
+  \label{fig:12.9}
+\end{figure}
+
+即便对于自由陀螺，因为欧拉方程是角动量或角速度的非线性方程，且因为角动量与角速度一般并不平行，其一般的运动十分复杂，原则上可以用雅可比椭圆函数求解。下面我们从几何的角度对其做定性分析，这一方法也称作潘索构造（Poinsot's construction）。在惯量主轴本体系中，利用 $J_i = I_i\omega_i$，角动量守恒 \eqref{eq:12.66} 和能量守恒 \eqref{eq:12.67} 分别可以写成
+\begin{equation}
+  I_1^2\omega_1^2 + I_2^2\omega_2^2 + I_3^2\omega_3^2 = J^2, \label{eq:12.69}
+\end{equation}
+和
+\begin{equation}
+  I_1\frac{\omega_1^2}{2E} + I_2\frac{\omega_2^2}{2E} + I_3\frac{\omega_3^2}{2E} = 1. \label{eq:12.70}
+\end{equation}
+在 $\{\omega_1, \omega_2, \omega_3\}$ 空间中，这两个等式各自对应一个椭球，其中 \eqref{eq:12.70} 被称为惯量椭球（inertia ellipsoid）。和前面对角动量轨迹的分析一样，角速度的轨迹即是这两个椭球的交线，在惯量椭球上的轨迹被称作所谓本体极迹（polhode），且一定是闭合的曲线。
+
+在固定的空间系看来，角动量 $\bm{J}$ 守恒，因此在空间中给出固定的方向，以及垂直于此方向的平面。角速度 $\bm{\omega}$ 在惯量椭球上对应点的法向
+\begin{equation}
+  \nabla_{\bm{\omega}}\left(I_1\frac{\omega_1^2}{2E} + I_2\frac{\omega_2^2}{2E} + I_3\frac{\omega_3^2}{2E}\right) = \frac{1}{2E}\{I_1\omega_1, I_2\omega_2, I_3\omega_3\} = \frac{1}{2E}\bm{J}, \label{eq:12.71}
+\end{equation}
+即与角动量平行。同时，动能 $T = \frac{1}{2}I_{ij}\omega^i\omega^j = \frac{1}{2}J_i\omega^i = \frac{1}{2}\bm{J}\cdot\bm{\omega}$ 也守恒，即 $\bm{\omega}$ 在 $\bm{J}$ 方向的投影也是固定的。这意味着，角速度 $\bm{\omega}$ 在惯量椭球上对应点的切平面在空间中不但方向固定，而且到惯量椭球的中心的距离也是固定的，即切平面在空间中的位置完全固定，因此把这个平面叫做不变平面（invariant plane），如图~\ref{fig:12.10} 所示。任意时刻惯量椭球都切于不变平面，切点（图中 $A$ 点）即对应瞬时角速度矢量的方向。形象地说，自由刚体在空间中的运动，就像惯量椭球在不变平面上做无摩擦的纯滚动。滚动轨迹——本体极迹在不变平面上的对应——即所谓空间极迹（herpolhode）。与本体极迹不同，空间极迹不一定是闭合曲线。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_10.tex}
+  \caption{惯量椭球与不变平面。}
+  \label{fig:12.10}
+\end{figure}
+
+\section{刚体的进动与章动}
+
+当有外部作用时，刚体的运动呈现出更奇特的性质，其中就包括进动和章动。我们以重力场中的对称陀螺为例对此做简单讨论。所谓对称陀螺即有两个主轴转动惯量相等（例如 $I_1 = I_2$）的刚体。假设对称陀螺以对称轴上某点（简单起见，取做其底端）做定点转动，定点距离质心 $l$，如图~\ref{fig:12.11} 所示。对称陀螺的位形由 3 个欧拉角描述。其中 $\phi$ 描述陀螺整体（例如对称轴）绕着竖轴 $\bar{\bm{e}}_3$ 的转动，被称作进动（precession）。$\theta$ 描述对称轴相对竖轴的倾角，也被称作章动（nutation）。$\psi$ 描述陀螺绕自身对称轴的自转（spin）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_11.tex}
+  \caption{重力场中的对称陀螺。}
+  \label{fig:12.11}
+\end{figure}
+
+利用欧拉角表示的角速度 \eqref{eq:12.18}--\eqref{eq:12.20}，假定对称陀螺相对定点的主轴转动惯量为 $I_1, I_1, I_3$，则拉格朗日量为
+\begin{align}
+  L = T - V &= \frac{1}{2}I_1\left(\omega_1^2 + \omega_2^2\right) + \frac{1}{2}I_3\omega_3^2 - mgl\cos\theta \nonumber \\
+  &= \frac{1}{2}I_1\left(\dot{\theta}^2 + \dot{\phi}^2\sin^2\theta\right) + \frac{1}{2}I_3\left(\dot{\psi} + \dot{\phi}\cos\theta\right)^2 - mgl\cos\theta. \label{eq:12.72}
+\end{align}
+因为 $\phi$ 和 $\psi$ 都是循环坐标，因此共轭动量为运动常数，
+\begin{align}
+  p_\phi &= \frac{\partial L}{\partial \dot{\phi}} = I_3\cos\theta\left(\dot{\psi} + \dot{\phi}\cos\theta\right) + \dot{\phi}I_1\sin^2\theta = \text{常数}, \label{eq:12.73} \\
+  p_\psi &= \frac{\partial L}{\partial \dot{\psi}} = I_3\left(\dot{\psi} + \dot{\phi}\cos\theta\right) = \text{常数}. \label{eq:12.74}
+\end{align}
+因为 $\phi$ 代表陀螺整体绕竖轴的转动，因此 $p_\phi$ 即陀螺角动量在竖直方向的分量\footnote{因为重力沿着竖直方向，因此不可能产生竖直方向的扭矩，所以角动量在竖直方向的分量必然是守恒的。}。另外拉格朗日量不显含时间，于是能量函数也是运动常数，
+\begin{equation}
+  E = \frac{1}{2}I_1\left(\dot{\theta}^2 + \dot{\phi}^2\sin^2\theta\right) + \frac{1}{2}I_3\left(\dot{\psi} + \dot{\phi}\cos\theta\right)^2 + mgl\cos\theta = \text{常数}. \label{eq:12.75}
+\end{equation}
+从 \eqref{eq:12.73}--\eqref{eq:12.74} 中解出
+\begin{equation}
+  \dot{\phi} = \frac{p_\phi - p_\psi\cos\theta}{I_1\sin^2\theta}, \quad \dot{\psi} + \dot{\phi}\cos\theta = \frac{p_\psi}{I_3}, \label{eq:12.76}
+\end{equation}
+代入 \eqref{eq:12.75}，化简得到
+\begin{equation}
+  E = \frac{1}{2}I_1\dot{\theta}^2 + V_{\mathrm{eff}}(\theta), \label{eq:12.77}
+\end{equation}
+其中
+\begin{equation}
+  V_{\mathrm{eff}}(\theta) = \frac{(p_\phi - p_\psi\cos\theta)^2}{2I_1\sin^2\theta} + mgl\cos\theta + \frac{p_\psi^2}{2I_3}. \label{eq:12.78}
+\end{equation}
+于是问题就变成单变量 $\theta$（章动角）在有效势 $V_{\mathrm{eff}}(\theta)$ 中的运动问题。对 $\theta$ 的定量求解需要用到椭圆函数。
+
+下面我们对陀螺的进动与章动做简单的定性讨论。假定 $|p_\phi| \neq |p_\psi|$，有效势 $V_{\mathrm{eff}}(\theta)$ 如图~\ref{fig:12.12} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_12.tex}
+  \caption{对称陀螺的有效势。}
+  \label{fig:12.12}
+\end{figure}
+
+给定总能量 $E$，$V_{\mathrm{eff}}(\theta)$ 与 $E$（图~\ref{fig:12.12} 中水平虚线）有两个交点，分别对应章动角 $\theta$ 运动范围的最小值 $\theta_1$ 和最大值 $\theta_2$，即 $\theta$ 在 $\theta_1$ 和 $\theta_2$ 之间做往复的周期运动。$V_{\mathrm{eff}}(\theta)$ 的极小值 $\theta_0$ 满足
+\begin{equation}
+  V'_{\mathrm{eff}}(\theta_0) = \frac{(p_\phi\cos\theta_0 - p_\psi)(p_\psi\cos\theta_0 - p_\phi)}{I_1\sin^3\theta_0} - mgl\sin\theta_0 = 0. \label{eq:12.79}
+\end{equation}
+由 \eqref{eq:12.76}，瞬时的进动角速度 $\dot{\phi}$ 的符号取决于 $p_\phi/p_\psi$ 和 $\cos\theta_1$ 的相对大小。如果 $|p_\phi| > |p_\psi|$，此时在运动的过程中，$\dot{\phi}$ 的正负号保持不变，即进动角 $\phi$ 单调变化。如果 $|p_\phi| < |p_\psi|$，定义 $\cos\theta_* = p_\phi/p_\psi$，可以证明 $\theta_* < \theta_0$，若 $\theta_* < \theta_1$（即 $p_\phi/p_\psi > \cos\theta_1$）则 $\dot{\phi}$ 同样单调变化。以上两种情况称作正常进动（regular precession），此时陀螺的对称轴与以定点为中心的单位球面的交点轨迹如图~\ref{fig:12.13}(a) 所示。如果 $\theta_* > \theta_1$，在章动角 $\theta$ 完成一次往复周期运动中，$\dot{\phi}$ 也周期性地反号，即反向进动，此时轨迹如图~\ref{fig:12.13}(b) 所示。如果 $\theta_* = \theta_1$，则对应临界情况，轨迹如图~\ref{fig:12.13}(c) 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig12_13.tex}
+  \caption{对称陀螺的进动与章动。}
+  \label{fig:12.13}
+\end{figure}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+已知方阵的矩阵对数由 $\ln(\mathbf{1} + \bm{M}) = \bm{M} - \frac{1}{2}\bm{M}^2 + \frac{1}{3}\bm{M}^3 - \cdots$ 定义。（1）给定同阶方阵 $\bm{X}$ 和 $\bm{Y}$，证明矩阵指数 $e^{\bm{X}}e^{\bm{Y}} = e^{\bm{Z}}$ 中 $\bm{Z}$ 由所谓 Baker-Campbell-Hausdorff 公式给出，即
+\[
+  \bm{Z} = \ln\left(e^{\bm{X}}e^{\bm{Y}}\right) = \bm{X} + \bm{Y} + \frac{1}{2}[\bm{X}, \bm{Y}] + \frac{1}{12}[\bm{X}, [\bm{X}, \bm{Y}]] - \frac{1}{12}[\bm{Y}, [\bm{X}, \bm{Y}]] + \cdots,
+\]
+其中 $[\bm{X}, \bm{Y}]$ 代表矩阵对易子；（2）仿照（1）的推导，利用 3 维转动生成元 $\{\bm{J}_1, \bm{J}_2, \bm{J}_3\}$ 之间的对易关系 \eqref{eq:11.38}，求 $e^{-\psi\bm{J}_3}e^{-\theta\bm{J}_1}e^{-\phi\bm{J}_3} = e^{\phi^1\bm{J}_1 + \phi^2\bm{J}_2 + \phi^3\bm{J}_3}$ 中的 $\phi^1, \phi^2, \phi^3$，用 $\phi, \theta, \psi$ 的级数表示出来（截至二阶）。
+\end{exercise}
+
+\begin{exercise}
+求质量为 $m$ 的匀质椭球体 $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$ 相对于质心的惯量张量。
+\end{exercise}
+
+\begin{exercise}
+惯量张量的对角元被称作转动惯量。证明刚体的三个转动惯量中，任一一个不会大于另外两个之和。
+\end{exercise}
+
+\begin{exercise}
+考虑例 12.4 中的立方体。（1）在基矢垂直于立方体表面的本体系中，求其相对于质心的惯量张量；（2）证明其以质心为原点的任意本体系都是其惯量主轴，并由此说明当绕质心做定点转动时，匀质立方体与匀质球体不可分辨。
+\end{exercise}
+
+\begin{exercise}
+求例 11.5 中圆盘相对于质心的角动量在本体系中的分量形式。
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:12.14} 所示，一个宽为 $l$、高为 $h$、质量为 $m$ 的均质薄门板，以恒定角速度 $\omega$ 绕门旋转。建立如图的坐标系，（1）求门板相对于 $O$ 点的角动量在本体系 $\{\bm{e}_i\}$ 中的分量；（2）求为了维持门的旋转，需要施加的相对于 $O$ 点的扭矩。
+\begin{center}
+  \input{figures/tikz/fig12_14.tex}
+  \captionof{figure}{均质薄门板绕门轴旋转。}
+  \label{fig:12.14}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+若自由刚体定点转动的角速度沿着某个主轴方向，则被称作匀速转动。（1）证明任一自由刚体的欧拉方程都存在匀速转动的解，即沿此主轴方向角速度为常数，其他两个方向角速度为零；（2）设初始时角速度沿 $\bm{e}_1$ 方向，刚体受到小扰动，角速度变为 $\omega_i \to \omega_i + \delta\omega_i$，将欧拉方程展开到扰动 $\delta\omega_i$ 的一阶，求 $\delta\omega_i$ 所满足的微分方程，并写成小振动方程的形式；（3）设刚体的三个主轴转动惯量 $I_1 < I_2 < I_3$，利用（2）的结果，证明刚体沿着最小和最大转动惯量对应的主轴（即 $\bm{e}_1$ 和 $\bm{e}_3$）的匀速转动是稳定的，而沿着中间转动惯量对应主轴（即 $\bm{e}_2$）的匀速转动是不稳定的。
+\end{exercise}
+
+\begin{exercise}
+设对称陀螺相对质心的主轴转动惯量为 $I_1 = I_2 = \lambda I_3$，其中 $\lambda$ 为常数。若陀螺绕质心自由转动，初始时章动角为 $\theta_0$。证明进动角速度 $\dot{\psi}$ 与自转角速度 $\dot{\phi}$ 满足 $\dot{\psi} = (\lambda - 1)\dot{\phi}\cos\theta_0$。
+\end{exercise}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \def\a{2.6}
+  \def\b{1.6}
+  \coordinate (F) at (-1.55,0);
+  \draw[thick] (0,0) ellipse [x radius=\a, y radius=\b];
+  % Shaded equal-area sectors
+  \fill[black!22] (F) -- (162:{\a} and {\b}) arc[start angle=162, end angle=198, x radius=\a, y radius=\b] -- cycle;
+  \fill[black!22] (F) -- (-32:{\a} and {\b}) arc[start angle=-32, end angle=12, x radius=\a, y radius=\b] -- cycle;
+  \draw[thick] (F) -- (162:{\a} and {\b});
+  \draw[thick] (F) -- (198:{\a} and {\b});
+  \draw[thick] (F) -- (-32:{\a} and {\b});
+  \draw[thick] (F) -- (12:{\a} and {\b});
+  \fill (F) circle (2.4pt);
+  \node[above left=1pt] at (162:{\a} and {\b}) {$A$};
+  \node[below left=1pt] at (198:{\a} and {\b}) {$A'$};
+  \node[below right=1pt] at (-32:{\a} and {\b}) {$B$};
+  \node[above right=1pt] at (12:{\a} and {\b}) {$B'$};
+\end{tikzpicture}

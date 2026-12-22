@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % (a) theta(t) growing amplitude, decreasing frequency (slowly lengthening l)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick] (0,0) -- (4.2,0) node[right, font=\small] {$t$};
+    \draw[->, thick] (0,-1.2) -- (0,1.3) node[above, font=\small] {$\theta(t)$};
+    \draw[thick, blue!75!black, domain=0:3.9, samples=180]
+      plot (\x, {0.42*(1+0.4*\x)^0.65*sin(deg(10*\x/(1+0.2*\x)))});
+    \node[font=\footnotesize] at (2.0,-1.55) {(a)};
+  \end{scope}
+
+  % (b) Phase spiral (theta, p_theta)
+  \begin{scope}[shift={(6.4,0)}]
+    \draw[->, thick] (-1.6,0) -- (1.8,0) node[right, font=\small] {$\theta$};
+    \draw[->, thick] (0,-1.2) -- (0,1.4) node[above, font=\small] {$p_\theta$};
+    \draw[thick, red!75!black, domain=0:22, samples=260]
+      plot ({0.65*sin(deg(\x))*(1+0.05*\x)}, {0.95*cos(deg(\x))/(1+0.035*\x)});
+    \node[font=\footnotesize] at (0,-1.55) {(b)};
+  \end{scope}
+\end{tikzpicture}

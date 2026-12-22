@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % Before Lorentz boost
+  \begin{scope}
+    \draw[->] (-0.3,0) -- (2.2,0) node[right] {$x$};
+    \draw[->] (0,-0.3) -- (0,2.2) node[above] {$ct$};
+    \fill[black!20] (0,0) rectangle (1.1,1.1);
+    \draw[thick] (0,0) rectangle (1.1,1.1);
+    \fill (1.1,0) circle (1.6pt) node[below=1pt, font=\scriptsize] {$A$};
+    \fill (0,1.1) circle (1.6pt) node[left=1pt, font=\scriptsize] {$B$};
+  \end{scope}
+  \draw[->, very thick] (2.6,0.9) -- (3.6,0.9) node[midway, above=2pt, font=\scriptsize] {$\Lambda(\beta)$};
+  % After boost (beta = 0.5: cosh=1.128, sinh=0.521)
+  \begin{scope}[xshift=4.3cm]
+    \draw[->] (-0.3,0) -- (2.2,0) node[right] {$\tilde{x}$};
+    \draw[->] (0,-0.3) -- (0,2.2) node[above] {$c\tilde{t}$};
+    \fill[black!20] (0,0) -- (1.24,0.57) -- (1.81,1.81) -- (0.57,1.24) -- cycle;
+    \draw[thick] (0,0) -- (1.24,0.57) -- (1.81,1.81) -- (0.57,1.24) -- cycle;
+    \fill (1.24,0.57) circle (1.6pt) node[below right=0pt, font=\scriptsize] {$A'$};
+    \fill (0.57,1.24) circle (1.6pt) node[above left=0pt, font=\scriptsize] {$B'$};
+  \end{scope}
+\end{tikzpicture}

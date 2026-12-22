@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  % (a) General inertial frame
+  \begin{scope}
+    \coordinate (O) at (0,0);
+    \def\R{1.25}
+    \draw[thick] (O) circle (\R);
+    \fill (O) circle (1.8pt) node[below=2pt] {$O$};
+    \coordinate (A) at (-2.1,0);
+    \coordinate (B) at (2.1,0);
+    \coordinate (D) at (150:\R);
+    \coordinate (C) at (35:\R);
+    \fill (A) circle (1.6pt) node[left=1pt] {$A$};
+    \fill (B) circle (1.6pt) node[right=1pt] {$B$};
+    \fill (D) circle (1.6pt) node[above left=1pt] {$D$};
+    \fill (C) circle (1.6pt) node[above right=1pt] {$C$};
+    \draw[->, thick] (A) -- (O) node[midway, below=1pt] {$\bm{P}_{1}$};
+    \draw[->, thick] (O) -- (B) node[midway, below=1pt] {$\bm{P}_{2}$};
+    \draw[->, thick] (O) -- (D) node[midway, above right=0pt, font=\scriptsize] {$\tilde{\bm{p}}_{1}$};
+    \draw[->, thick] (O) -- (C) node[midway, above left=0pt, font=\scriptsize] {$\tilde{\bm{p}}_{1}'$};
+    \draw[->, thin] (A) -- (D) node[midway, above left=0pt, font=\scriptsize] {$\bm{p}_{1}$};
+    \draw[->, thin] (D) -- (B);
+    \draw[->, thin] (A) -- (C) node[midway, above=2pt, font=\scriptsize] {$\bm{p}_{1}'$};
+    \draw[->, thin] (C) -- (B) node[midway, above right=0pt, font=\scriptsize] {$\bm{p}_{2}'$};
+    \node at (0,-1.75) {(a)};
+  \end{scope}
+
+  % (b) CM frame
+  \begin{scope}[xshift=5.2cm]
+    \coordinate (O) at (0,0);
+    \def\R{1.25}
+    \draw[thick] (O) circle (\R);
+    \fill (O) circle (1.8pt) node[below=2pt] {$O$};
+    \draw[->, very thick] (150:\R) -- (O) node[midway, above=1pt, font=\scriptsize] {$\tilde{\bm{p}}_{2}$};
+    \draw[->, very thick] (O) -- (150:\R);
+    \draw[->, very thick] (O) -- (35:\R) node[midway, above=1pt, font=\scriptsize] {$\tilde{\bm{p}}_{1}'$};
+    \draw[->, very thick] (O) -- (-145:\R) node[midway, below=1pt, font=\scriptsize] {$\tilde{\bm{p}}_{2}'$};
+    \node at (0,-1.75) {(b)};
+  \end{scope}
+\end{tikzpicture}
