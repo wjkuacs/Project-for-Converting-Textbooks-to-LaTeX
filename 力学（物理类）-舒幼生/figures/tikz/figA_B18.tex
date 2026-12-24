@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Plane sigma (parallelogram)
+  \coordinate (P1) at (-1.75,-0.55);
+  \coordinate (P2) at (1.55,-0.55);
+  \coordinate (P3) at (2.75,0.85);
+  \coordinate (P4) at (-0.55,0.85);
+  \fill[blue!5] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+  \draw[thin] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+  \node[below left=1pt] at (P4) {$\sigma$};
+  % Origin O and axes x, y, z
+  \coordinate (O) at (0.55,0.12);
+  \draw[->, thin] (O) -- (0.15,-1.05) node[right] {$x$};
+  \draw[->, thin] (O) -- (2.95,0.12) node[above] {$y$};
+  \draw[->, thin] (O) -- (0.55,2.55) node[right] {$z$};
+  % Vectors B, C, A, D = B x C, A x D
+  \draw[->, thick] (O) -- (0.28,-0.68) node[midway, right=2pt] {$\bm{B}$};
+  \draw[->, thick] (O) -- (2.05,0.42) node[above=1pt] {$\bm{C}$};
+  \draw[->, thick] (O) -- (1.18,1.82) node[right=1pt] {$\bm{A}$};
+  \draw[->, thick] (O) -- (0.55,1.92) node[left=2pt, fill=white, inner sep=0.8pt] {$\bm{D}=\bm{B}\times\bm{C}$};
+  \draw[->, thick] (O) -- (-0.95,-0.12) node[below=2pt, fill=white, inner sep=0.8pt] {$\bm{A}\times\bm{D}$};
+  \fill (O) circle (1.5pt);
+\end{tikzpicture}

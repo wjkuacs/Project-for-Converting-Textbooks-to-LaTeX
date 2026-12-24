@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Source S
+  \node[left] at (-1.55,0) {$S$};
+  \fill (-1.5,0) circle (1pt);
+  \draw[->,thick] (-1.45,0) -- (-0.85,0);
+  \draw[thick] (-0.85,0) -- (0,0);
+  % Initial beam splitter G
+  \draw[thick] (-0.38,-0.38) -- (0.38,0.38);
+  \node[below left=-1pt] at (-0.15,-0.22) {$G$};
+  % Shifted beam splitter G'
+  \draw[thick] (0.58,-0.38) -- (1.34,0.38);
+  \node[below left=-1pt] at (0.78,-0.22) {$G'$};
+  % Mirror M2 (at midpoint x = 0.48)
+  \draw[thick] (0.05,1.6) -- (0.91,1.6);
+  \foreach \x in {0.1,0.25,0.4,0.55,0.7,0.85} {
+    \draw[thin] (\x,1.6) -- (\x+0.1,1.75);
+  }
+  \node[right] at (0.95,1.62) {$\mathrm{M}_2$};
+  % Up-and-down ray G -> M2 -> G' -> T
+  \draw[thick] (0,0) -- (0.48,1.6) -- (0.96,0);
+  \draw[->,thick] (0.96,0) -- (0.96,-0.7);
+  \draw[thick] (0.96,-0.7) -- (0.96,-1.15);
+  \node[below] at (0.96,-1.15) {$T$};
+  % Horizontal ray G -> M1' -> G'
+  \draw[thick] (0,0) -- (2.35,0);
+  % Mirror M1 (at x=1.6, reference) and M1' (at x=2.35)
+  \draw[thick] (1.6,-0.45) -- (1.6,0.45);
+  \foreach \y in {-0.4,-0.25,-0.1,0.05,0.2,0.35} {
+    \draw[thin] (1.6,\y) -- (1.75,\y+0.1);
+  }
+  \node[below] at (1.6,-0.48) {$\mathrm{M}_1$};
+  \draw[thick] (2.35,-0.45) -- (2.35,0.45);
+  \foreach \y in {-0.4,-0.25,-0.1,0.05,0.2,0.35} {
+    \draw[thin] (2.35,\y) -- (2.5,\y+0.1);
+  }
+  \node[below] at (2.35,-0.48) {$\mathrm{M}_1'$};
+  % Velocity v arrow
+  \draw[->,thick] (1.0,1.15) -- (1.95,1.15) node[right] {$\bm{v}$};
+\end{tikzpicture}

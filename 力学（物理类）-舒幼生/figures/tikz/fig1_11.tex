@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[dashed] (-0.4,0) -- (4.8,0) node[below] {水平线};
+  \fill (0,0) circle (2pt) node[below left] {$O$};
+  % Tilted x-y axes (phi_1 ~ 12 deg exaggerated for clarity)
+  \begin{scope}[rotate=12]
+    \draw[->,thick] (-0.3,0) -- (4.4,0) node[right] {$x$};
+    \draw[->,thick] (0,-0.3) -- (0,2.7) node[left] {$y$};
+    % Point A on x axis
+    \fill (3.6,0) circle (2pt) node[above] {$A$} node[below] {$x_A$};
+    % Trajectory arc from O to A
+    \draw[thick,blue!75!black,domain=0:3.6,samples=50,smooth] plot (\x, {0.42*\x*(3.6-\x)/1.2});
+    % Velocity vector v at angle phi_2 above x axis
+    \draw[->,very thick,red!75!black] (0,0) -- (1.0,1.45) node[above right] {$\bm{v}$};
+    \draw (0.7,0) arc[start angle=0,end angle=55.4,radius=0.7];
+    \node at (0.95,0.36) {$\phi_2$};
+  \end{scope}
+  % Angle phi_1 between horizontal and tilted x-axis
+  \draw (1.5,0) arc[start angle=0,end angle=12,radius=1.5];
+  \node at (1.85,0.18) {$\phi_1$};
+\end{tikzpicture}

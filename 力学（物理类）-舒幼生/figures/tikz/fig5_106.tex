@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Circular orbit on table (ellipse)
+  \draw[thick] (0,0) ellipse (1.65 and 0.55);
+  \draw[dashed] (0,0) -- (1.65,0) node[midway, below] {$R$};
+  \fill (0,0) circle (1.4pt);
+  % Tilted coin at left side of orbit (-1.45, 0.25)
+  \coordinate (C) at (-1.42,0.52);
+  \begin{scope}[shift={(C)}, rotate=-18]
+    \draw[thick, fill=white] (0,0) ellipse (0.18 and 0.52);
+    \draw[dashed, thick] (0,0) -- (1.35,0);
+    \draw[->] (0,0) -- (0,0.42) node[above] {$r$};
+  \end{scope}
+  % Horizontal reference line & angle phi
+  \draw[dashed] (C) -- (-0.2,0.52) node[right] {水平线};
+  \draw (-0.72,0.52) arc[start angle=0, end angle=-18, radius=0.7];
+  \node[below right] at (-0.62,0.48) {$\phi$};
+  % Velocity v arrow
+  \draw[->, thick] (-1.62,0.12) -- (-1.92,-0.35) node[below] {$v$};
+\end{tikzpicture}

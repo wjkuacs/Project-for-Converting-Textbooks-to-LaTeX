@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Ground
+  \draw[thick] (-0.5,0) -- (2.6,0);
+  \foreach \x in {-0.4,-0.1,...,2.5} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  % Rod AB at angle theta from vertical (say 40 deg from vertical, so 50 deg from horizontal)
+  \coordinate (A) at (0,0);
+  \coordinate (D) at (0.75,0.65);
+  \coordinate (C) at (1.52,1.32);
+  \coordinate (B) at (2.28,1.98);
+  % Lower part AD dashed
+  \draw[dashed, thick] (A) -- (D);
+  % Upper part DB solid thick rectangle-like rod
+  \draw[thick, rotate around={41:(D)}] (D) ++(0,-0.08) rectangle ++(2.0,0.16);
+  \fill (A) circle (1.8pt) node[below] {$A$};
+  \node[right=2pt] at (0.85,0.52) {$D$};
+  \fill (C) circle (1.5pt) node[above left] {$C$};
+  \node[above right] at (B) {$B$};
+  % Angle theta
+  \draw[dashed] (0,0) -- (0,1.0);
+  \draw (0,0.55) arc[start angle=90, end angle=41, radius=0.55];
+  \node[above] at (0.2,0.52) {$\theta$};
+  % Forces on DB
+  \draw[->, thick] (C) -- (1.52,0.58) node[below] {重力$_{DB}$};
+  \draw[->, thick] (C) -- (1.98,0.82) node[right] {$a_{C\text{切}}$};
+  \draw[->, thick] (D) -- (1.2,0.15) node[below] {$T_\tau$};
+  % beta arrow
+  \draw[->] (2.25,2.2) arc[start angle=60, end angle=20, radius=0.6];
+  \node[right] at (2.52,2.05) {$\beta$};
+  % Dimension l and L
+  \draw[<->] (-0.18,0.16) -- (0.57,0.81) node[midway, above left] {$l$};
+  \draw[<->] (-0.42,0.38) -- (1.86,2.36) node[midway, fill=white, inner sep=1pt] {$L$};
+\end{tikzpicture}

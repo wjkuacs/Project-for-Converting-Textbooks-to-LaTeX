@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.35,0) -- (4.35,0) node[right] {$x$};
+  \draw[->,thick] (0,-1.05) -- (0,1.25) node[left] {$\xi$};
+  \node[below left] at (0,0) {$O$};
+  % Cosine wave: lambda = 2.2
+  \draw[thick,smooth,domain=-0.25:3.85,samples=120] plot (\x,{0.75*cos(deg(\x*2*pi/2.2))});
+  % Wavelength lambda indicator
+  \draw[dashed] (2.2,0) -- (2.2,0.95);
+  \draw[<->] (0,0.92) -- (2.2,0.92) node[midway,fill=white,inner sep=1.5pt] {$\lambda$};
+  % Point P
+  \fill (2.45,{0.75*cos(deg(2.45*2*pi/2.2))}) circle (1.5pt) node[above right] {$P$};
+  \draw[dashed] (2.45,0) -- (2.45,{0.75*cos(deg(2.45*2*pi/2.2))});
+  \node[below] at (2.45,0) {$x$};
+  % Velocity u
+  \draw[->,thick] (2.9,0.55) -- (3.6,0.55) node[right] {$u$};
+\end{tikzpicture}

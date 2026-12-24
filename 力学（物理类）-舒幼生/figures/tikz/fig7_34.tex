@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Left wall, floor, right wall
+  \draw[thick] (0,2.35) -- (0,0) -- (3.1,0) -- (3.1,2.35);
+  \foreach \y in {0.15,0.4,...,2.25} {
+    \draw (0,\y) -- (-0.18,\y-0.14);
+    \draw (3.1,\y) -- (3.28,\y-0.14);
+  }
+  \foreach \x in {0.15,0.45,...,3.0} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  % Rods AB and BC
+  \coordinate (A) at (0,1.95);
+  \coordinate (B) at (1.95,0);
+  \coordinate (C) at (3.1,0.95);
+  \draw[very thick] (A) -- (B) node[midway,above right=-1pt] {$l_1$};
+  \draw[very thick] (B) -- (C) node[midway,above left=-1pt] {$l_2$};
+  \node[left=2pt] at (A) {$A$};
+  \node[below=4pt] at (B) {$B$};
+  \node[right=2pt] at (C) {$C$};
+  % Angles phi1, phi2
+  \draw (1.5,0) arc (180:135:0.45);
+  \node[above left=-1pt,font=\scriptsize] at (1.52,0.06) {$\phi_1$};
+  \draw (2.4,0) arc (0:40:0.45);
+  \node[above right=-1pt,font=\scriptsize] at (2.36,0.04) {$\phi_2$};
+  % Distance L
+  \draw[<->] (0,1.95) -- (3.1,1.95) node[midway,fill=white,inner sep=1.5pt] {$L$};
+\end{tikzpicture}

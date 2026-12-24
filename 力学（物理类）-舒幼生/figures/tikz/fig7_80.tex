@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.25,0) -- (3.6,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.25) -- (0,2.35) node[left] {$\xi$};
+  \node[below left] at (0,0) {$O$};
+  % Curved string element from x to x+dx
+  \coordinate (P) at (1.1,0.72);
+  \coordinate (Q) at (2.15,1.42);
+  \draw[very thick] (P) .. controls (1.5,0.92) and (1.85,1.15) .. (Q);
+  % Tension vectors T
+  \draw[->,thick] (P) -- ($(P)+(-0.65,-0.28)$) node[below] {$T$};
+  \draw[->,thick] (Q) -- ($(Q)+(0.65,0.48)$) node[right] {$T$};
+  % Horizontal reference lines & angles
+  \draw[dashed] (P) -- (1.9,0.72);
+  \draw[dashed] (Q) -- (2.9,1.42);
+  \draw (1.52,0.72) arc (0:23:0.42) node[right=1pt,font=\scriptsize] {$\theta$};
+  \draw (2.52,1.42) arc (0:36:0.38) node[right=1pt,font=\scriptsize] {$\theta+\mathrm{d}\theta$};
+  % Projections
+  \draw[dashed] (P) -- (1.1,0) node[below] {$x$};
+  \draw[dashed] (Q) -- (2.15,0) node[below] {$x+\mathrm{d}x$};
+  \draw[dashed] (P) -- (0,0.72) node[left] {$\xi$};
+  \draw[dashed] (Q) -- (0,1.42) node[left] {$\xi+\mathrm{d}\xi$};
+\end{tikzpicture}

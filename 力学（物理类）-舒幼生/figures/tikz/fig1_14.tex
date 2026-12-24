@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Ellipse representing horizontal circle in perspective
+  \draw[thick] (0,0) ellipse (2.1 and 0.95);
+  \fill (0,0) circle (1.8pt) node[below left] {$O$};
+  % Vertical z axis with vectors k, omega, beta
+  \draw[->,thick] (0,0) -- (0,2.2) node[right] {$\bm{\beta}$};
+  \draw[->,thick,blue!75!black] (0,0) -- (0,1.65) node[left] {$\bm{\omega}$};
+  \draw[->,thick,red!75!black] (0,0) -- (0,0.85) node[left] {$\bm{k}$};
+  \draw[->,very thick,green!50!black] (0,0) -- (0,0.5) node[right=1pt] {$\mathrm{d}\bm{\theta}$};
+  % Radii R(t) and R(t+dt)
+  \coordinate (P) at (1.92,-0.38);
+  \coordinate (Pp) at (1.92,0.38);
+  \draw[->,thick] (0,0) -- (P) node[midway,below=1pt] {$\bm{R}(t)$};
+  \draw[->,thick] (0,0) -- (Pp) node[midway,above=1pt] {$\bm{R}(t+\mathrm{d}t)$};
+  \draw[->,thick,red!75!black] (P) -- (Pp) node[right=1pt] {$\mathrm{d}\bm{R}$};
+  % Angle dtheta
+  \draw (0.75,-0.15) arc[start angle=-11,end angle=11,radius=0.76];
+  \node at (1.0,0) {$\mathrm{d}\theta$};
+\end{tikzpicture}

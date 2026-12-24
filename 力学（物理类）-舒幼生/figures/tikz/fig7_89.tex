@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.3,0) -- (3.8,0) node[below] {$x$};
+  \draw[->,thick] (0,-1.1) -- (0,1.25) node[left] {$\xi$};
+  \node[below left] at (0,0) {$O$};
+  % Sine wave: lambda = 3.2
+  \draw[thick,smooth,domain=0:3.45,samples=120] plot (\x,{0.82*sin(deg(\x*2*pi/3.2))});
+  % P1 (crest), Q (zero crossing), P2 (trough)
+  \fill (0.8,0.82) circle (1.4pt) node[above] {$P_1$};
+  \fill (1.6,0.0) circle (1.4pt) node[above right] {$Q$};
+  \fill (2.4,-0.82) circle (1.4pt) node[below] {$P_2$};
+  % Velocity u
+  \draw[->,thick] (1.6,0.72) -- (2.25,0.72) node[right] {$u$};
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Center of road C at (0,0) (bottom), truck center O at (0,3.2), box m at (-1.3,3.2)
+  \coordinate (C) at (0,0);
+  \coordinate (O) at (0,3.2);
+  \coordinate (m) at (-1.3,3.2);
+  % Dashed lines
+  \draw[dashed,gray!80!black] (C) -- (O);
+  \draw[dashed,gray!80!black] (O) -- (m) node[midway,below=1pt] {$2d$};
+  \draw[dashed,gray!80!black] (C) -- (m);
+  % Label R and d along CO
+  \draw[|<->|,thin] (0.28,0) -- (0.28,2.4) node[midway,right=1pt] {$R$};
+  \draw[|<->|,thin] (0.28,2.4) -- (0.28,3.2) node[midway,right=1pt] {$d$};
+  % O point and a0 downward
+  \fill (O) circle (1.8pt) node[above=2pt] {$O$};
+  \draw[->,thick,blue!75!black] (O) -- (0,2.55) node[midway,left=1pt] {$\bm{a}_0$};
+  % Box m
+  \fill (m) circle (2.2pt) node[below left=1pt] {$m$};
+  % Inertial forces Fi (up) and Fc (left)
+  \draw[->,thick,blue!75!black] (m) -- (-1.3,4.25) node[right=1pt] {$\bm{F}_{\mathrm{i}}$};
+  \draw[->,thick,blue!75!black] (m) -- (-1.85,3.2) node[below=1pt] {$\bm{F}_{\mathrm{c}}$};
+  \draw[dashed,gray] (-1.85,3.2) -- (-1.85,4.25) -- (-1.3,4.25);
+  % Resultant F'
+  \draw[->,very thick,black] (m) -- (-1.85,4.25) node[left=1pt] {$\bm{F}'$};
+  % Angle phi
+  \draw (-1.3,3.62) arc[start angle=90,end angle=117.6,radius=0.42];
+  \node at (-1.42,3.82) {$\phi$};
+  % Angle phi' at bottom C
+  \draw (0,0.55) arc[start angle=90,end angle=112,radius=0.55];
+  \node at (-0.12,0.74) {$\phi'$};
+  % Centripetal force F_cen / friction f from m toward C
+  \draw[->,very thick,red!75!black] (m) -- ($(m)!0.38!(C)$) node[midway,left=2pt] {$\bm{F}_{\text{心}}$};
+  \draw[->,thick,red!75!black] (m) -- ($(m)!0.28!(C)$) node[right=3pt,pos=0.9] {$\bm{f}$};
+\end{tikzpicture}

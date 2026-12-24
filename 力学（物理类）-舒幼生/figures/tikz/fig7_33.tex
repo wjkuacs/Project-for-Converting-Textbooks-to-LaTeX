@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-1.8,0) -- (2.6,0) node[below] {$\xi$};
+  \draw[->,thick] (0,-0.25) -- (0,2.15) node[right] {$E_{\mathrm{p}}$};
+  \node[below left] at (0,0) {$O$};
+  % Asymmetric potential well
+  \draw[thick,smooth,domain=-1.3:2.15,samples=100] plot (\x,{0.6*\x*\x*(1 - 0.25*\x)});
+  % Energy level E
+  \draw[dashed] (-1.2,0.95) -- (1.85,0.95);
+  \node[above right,inner sep=1pt] at (0,0.95) {$E$};
+  \draw[dashed] (-1.05,0) -- (-1.05,0.95);
+  \draw[dashed] (1.62,0) -- (1.62,0.95);
+  \node[below] at (-1.05,0) {$-A_{\text{左}}$};
+  \node[below] at (1.62,0) {$A_{\text{右}}$};
+  \node[below] at (0.7,0) {$\xi$};
+\end{tikzpicture}

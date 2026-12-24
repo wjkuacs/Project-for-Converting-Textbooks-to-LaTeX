@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Hemisphere sector outline (viewed from above north pole)
+  \draw[thick] (0,2.1) .. controls (-1.4,0.8) and (-1.65,-0.5) .. (-1.65,-1.1);
+  \draw[thick] (0,2.1) .. controls (1.4,0.8) and (1.65,-0.5) .. (1.65,-1.1);
+  \draw[thick] (-1.65,-1.1) .. controls (-0.8,-1.55) and (0.8,-1.55) .. (1.65,-1.1);
+  % Polar axis and rotation
+  \draw[thick] (0,2.1) -- (0,2.55);
+  \node[right=1pt] at (0,2.2) {北极};
+  \draw[->,thick] (-0.28,2.35) arc[start angle=160,end angle=380,x radius=0.28,y radius=0.09];
+  \node[right=2pt] at (0.28,2.38) {$\omega$};
+  % Low pressure center circle
+  \draw[thick] (0,-0.2) circle (0.48);
+  \node[align=center,font=\footnotesize] at (0,-0.2) {低压\\中心};
+  % Curved spiraling-inward arrows (counter-clockwise)
+  \draw[->,thick,blue!75!black] (-1.05,-0.35) .. controls (-0.75,-0.2) and (-0.4,-0.35) .. (-0.25,-0.75);
+  \node[above=1pt] at (-0.82,-0.22) {$\bm{v}'$};
+  \node[below=2pt] at (-1.05,-0.35) {$P$};
+  \draw[->,thick,blue!75!black] (0.95,-0.05) .. controls (0.7,-0.25) and (0.35,-0.1) .. (0.28,0.38);
+  \draw[->,thick,blue!75!black] (0.15,0.95) .. controls (0.05,0.65) and (-0.15,0.45) .. (-0.52,0.28);
+  \draw[->,thick,blue!75!black] (0.0,-1.15) .. controls (0.3,-0.9) and (0.55,-0.65) .. (0.62,-0.25);
+\end{tikzpicture}

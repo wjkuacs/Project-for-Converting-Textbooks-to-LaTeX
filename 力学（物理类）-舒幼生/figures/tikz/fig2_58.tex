@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (3.2,0);
+  \coordinate (B) at (1.6,-0.88);
+  \coordinate (D) at (1.6,0.88);
+  % Horizontal dashed diagonal AC
+  \draw[dashed,gray!80!black] (A) -- (C);
+  % Rhombus strings
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  % Four masses
+  \fill (A) circle (2.6pt) node[left=2pt] {$A$};
+  \fill (B) circle (2.6pt) node[below=2pt] {$B$};
+  \fill (C) circle (2.6pt) node[right=2pt] {$C$};
+  \fill (D) circle (2.6pt) node[above=2pt] {$D$};
+  % Angles alpha at A
+  \draw (0.58,0) arc[start angle=0,end angle=28.8,radius=0.58];
+  \node[font=\footnotesize] at (0.72,0.16) {$\alpha$};
+  \draw (0.58,0) arc[start angle=0,end angle=-28.8,radius=0.58];
+  \node[font=\footnotesize] at (0.72,-0.16) {$\alpha$};
+\end{tikzpicture}

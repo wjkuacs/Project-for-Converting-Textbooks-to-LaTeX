@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Disk 1 (radius 0.85) and Disk 2 (radius 0.58)
+  \coordinate (O1) at (-1.35,0);
+  \coordinate (O2) at (1.15,0);
+  \draw[thick] (O1) circle (0.85);
+  \draw[thick] (O2) circle (0.58);
+  \fill (O1) circle (1.5pt);
+  \fill (O2) circle (1.5pt);
+  \draw[->] (O1) -- ++(-40:0.85) node[midway, above right=-2pt] {$R_1$};
+  \draw[->] (O2) -- ++(140:0.58) node[midway, below left=-2pt] {$R_2$};
+  \node[above] at (-1.35,0.42) {$m_1$};
+  \node[below] at (1.15,-0.22) {$m_2$};
+  % External belt tangents (approx)
+  \draw[thick] ($(O1)+(83.8:0.85)$) -- ($(O2)+(83.8:0.58)$);
+  \draw[thick] ($(O1)+(-83.8:0.85)$) -- ($(O2)+(-83.8:0.58)$);
+  % Torque M and beta1, beta2
+  \draw[->, thick] ($(O1)+(155:1.08)$) arc[start angle=155, end angle=205, radius=1.08];
+  \node[left] at (-2.45,0) {$M$};
+  \draw[->] ($(O1)+(145:0.52)$) arc[start angle=145, end angle=215, radius=0.52];
+  \node[right] at (-1.85,-0.22) {$\beta_1$};
+  \draw[->] ($(O2)+(145:0.35)$) arc[start angle=145, end angle=215, radius=0.35];
+  \node[above right] at (1.05,0.18) {$\beta_2$};
+\end{tikzpicture}

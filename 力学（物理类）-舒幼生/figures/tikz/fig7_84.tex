@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Circles of water particles (radius R = 0.42)
+  \def\R{0.42}
+  \foreach \xc in {0, 0.84, 1.68, 2.52, 3.36} {
+    \draw[thick] (\xc,0) circle (\R);
+  }
+  % Wave profile (trochoid-like sinusoid connecting tops)
+  \draw[thick,smooth,domain=-0.4:3.8,samples=120] plot (\x,{0.42*cos(deg(\x*2*pi/3.36))});
+  % Wavelength lambda
+  \draw[dashed] (0,0.42) -- (0,0.85);
+  \draw[dashed] (3.36,0.42) -- (3.36,0.85);
+  \draw[<->] (0,0.75) -- (3.36,0.75) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$\lambda$};
+  % Wave velocity u
+  \draw[->,thick] (1.35,1.08) -- (2.15,1.08) node[midway,above=1pt,font=\scriptsize] {$u$};
+  % Radius R on middle circle
+  \draw[->] (1.68,0) -- (1.68,-0.42) node[midway,left=1pt,font=\scriptsize] {$R$};
+\end{tikzpicture}

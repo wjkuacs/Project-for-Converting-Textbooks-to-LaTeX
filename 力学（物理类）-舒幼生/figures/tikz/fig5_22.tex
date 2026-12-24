@@ -1,0 +1,51 @@
+\begin{tikzpicture}[>=Stealth, scale=0.85]
+  % Left: arms extended (large I_z, small omega_i)
+  \begin{scope}[xshift=-2.0cm]
+    % Axis
+    \draw[dashed, thick] (0,-1.8) -- (0,2.2);
+    \draw[->, thick] (-0.25,1.85) arc[start angle=160, end angle=380, x radius=0.25, y radius=0.09];
+    \node[right] at (0.28,1.85) {$\omega_{\mathrm{i}}$};
+    \node[above] at (0,2.18) {$L_z$};
+    % Head
+    \draw[thick] (0,1.28) circle (0.22);
+    % Torso
+    \draw[thick] (-0.25,0.22) rectangle (0.25,0.98);
+    % Extended arms with dumbbells
+    \draw[thick] (-0.25,0.88) -- (-1.05,0.88);
+    \draw[thick] (0.25,0.88) -- (1.05,0.88);
+    \fill (-1.08,0.88) circle (0.11);
+    \fill (1.08,0.88) circle (0.11);
+    % Legs
+    \draw[thick] (-0.14,0.22) -- (-0.14,-0.88);
+    \draw[thick] (0.14,0.22) -- (0.14,-0.88);
+    % Rotating stool
+    \draw[thick] (0,-0.98) ellipse (0.52 and 0.14);
+    \draw[thick] (-0.12,-1.12) -- (-0.12,-1.52);
+    \draw[thick] (0.12,-1.12) -- (0.12,-1.52);
+    \draw[thick] (0,-1.60) ellipse (0.48 and 0.12);
+  \end{scope}
+  % Right: arms pulled in (small I_z', large omega_f)
+  \begin{scope}[xshift=2.0cm]
+    \draw[dashed, thick] (0,-1.8) -- (0,2.2);
+    \draw[->, thick] (-0.32,1.85) arc[start angle=160, end angle=380, x radius=0.32, y radius=0.11];
+    \node[right] at (0.35,1.85) {$\omega_{\mathrm{f}}$};
+    \node[above] at (0,2.18) {$L_z$};
+    % Head
+    \draw[thick] (0,1.28) circle (0.22);
+    % Torso
+    \draw[thick] (-0.25,0.22) rectangle (0.25,0.98);
+    % Arms folded in with dumbbells
+    \draw[thick] (-0.25,0.88) -- (-0.42,0.62) -- (-0.18,0.58);
+    \draw[thick] (0.25,0.88) -- (0.42,0.62) -- (0.18,0.58);
+    \fill (-0.15,0.58) circle (0.10);
+    \fill (0.15,0.58) circle (0.10);
+    % Legs
+    \draw[thick] (-0.14,0.22) -- (-0.14,-0.88);
+    \draw[thick] (0.14,0.22) -- (0.14,-0.88);
+    % Rotating stool
+    \draw[thick] (0,-0.98) ellipse (0.52 and 0.14);
+    \draw[thick] (-0.12,-1.12) -- (-0.12,-1.52);
+    \draw[thick] (0.12,-1.12) -- (0.12,-1.52);
+    \draw[thick] (0,-1.60) ellipse (0.48 and 0.12);
+  \end{scope}
+\end{tikzpicture}

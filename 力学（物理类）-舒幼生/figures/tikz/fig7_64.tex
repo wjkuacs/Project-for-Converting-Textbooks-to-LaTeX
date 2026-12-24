@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Wavefront AB and A'B'
+  \draw[thick] (0,-1.1) -- (0,1.1);
+  \draw[thick] (0.95,-1.1) -- (0.95,1.1);
+  \node[above] at (0,1.1) {$A$};
+  \node[below] at (0,-1.1) {$B$};
+  \node[above] at (0.95,1.1) {$A'$};
+  \node[below] at (0.95,-1.1) {$B'$};
+  % Incident rays
+  \draw[->,thick] (-1.2,0.55) -- (-0.05,0.55);
+  \draw[->,thick] (-1.2,-0.55) -- (-0.05,-0.55);
+  \node[below] at (-0.65,0.55) {\scriptsize 波线};
+  \node[below] at (-0.65,-0.55) {\scriptsize 波线};
+  % Huygens wavelets (semicircles)
+  \foreach \yc in {0.85,0.28,-0.28,-0.85} {
+    \draw[thin] (0,\yc) arc (90:-90:0.95);
+  }
+  % Radius R
+  \draw[->] (0,0.85) -- (0.78,1.38) node[midway,above left=-2pt,font=\scriptsize] {$R$};
+\end{tikzpicture}

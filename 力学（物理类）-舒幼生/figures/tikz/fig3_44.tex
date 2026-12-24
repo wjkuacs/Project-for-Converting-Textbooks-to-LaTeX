@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Floor
+  \draw[thick] (-1.6,0) -- (2.1,0);
+  \foreach \x in {-1.4,-1.1,...,1.9} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.16);
+  }
+  % Semicylinder of radius R
+  \draw[thick,fill=white] (1.05,0) arc (0:180:1.05) -- cycle;
+  % Vertical dashed radius R
+  \draw[dashed,thin] (0,0) -- (0,1.05) node[midway,right=2pt] {$R$};
+  % Small ball m at top
+  \fill (0,1.13) circle (0.08);
+  \node[above=2pt] at (0,1.21) {$m$};
+  % Cart velocity v0
+  \draw[thick,->,blue!70!black] (1.25,0.68) -- (2.05,0.68) node[midway,above=1pt] {$\bm{v}_0$};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Streamtube curving down-right
+  \fill[blue!6]
+    (-0.2,2.0) .. controls (0.65,1.2) and (1.15,0.5) .. (2.2,0.35)
+    -- (2.2,-0.15) .. controls (0.95,0.0) and (0.25,0.65) .. (-0.65,1.6) -- cycle;
+  \draw[thick] (-0.2,2.0) .. controls (0.65,1.2) and (1.15,0.5) .. (2.2,0.35);
+  \draw[thick] (-0.65,1.6) .. controls (0.25,0.65) and (0.95,0.0) .. (2.2,-0.15);
+  % Sections 1, 1', 2, 2'
+  \draw[thick] (-0.65,1.6) -- (-0.2,2.0);
+  \draw[dashed] (-0.28,1.18) -- (0.14,1.62);
+  \draw[dashed] (1.65,-0.1) -- (1.65,0.42);
+  \draw[thick] (2.2,-0.15) -- (2.2,0.35);
+  % Labels
+  \node[above left=-1pt] at (-0.42,1.98) {$S_1$};
+  \node[left] at (-0.65,1.6) {$1$};
+  \node[left] at (-0.28,1.18) {$1'$};
+  \node[below] at (1.65,-0.1) {$2$};
+  \node[below] at (2.2,-0.15) {$2'$};
+  \node[above] at (1.92,0.4) {$S_2$};
+  % Displacements & velocities
+  \draw[thick,->,red!75!black] (-0.42,1.8) -- (-0.07,1.4) node[right=2pt,font=\footnotesize] {$\bm{v}_1\mathrm{d}t$};
+  \draw[thick,->,red!75!black] (-0.07,1.4) -- (0.38,0.92) node[below left=-2pt,font=\footnotesize] {$\bm{v}_1$};
+  \draw[thick,->,red!75!black] (1.65,0.12) -- (2.2,0.12) node[above=2pt,pos=0.5,font=\footnotesize] {$\bm{v}_2\mathrm{d}t$};
+  \draw[thick,->,red!75!black] (2.2,0.12) -- (2.75,0.12) node[below=1pt,font=\footnotesize] {$\bm{v}_2$};
+\end{tikzpicture}

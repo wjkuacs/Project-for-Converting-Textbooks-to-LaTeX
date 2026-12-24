@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick] (-0.3,0) -- (3.8,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.3) -- (0,3.6) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \coordinate (P) at (36:1.95);
+  \fill (P) circle (2pt);
+  \draw[->,thick] (0,0) -- (P) node[midway,above left,inner sep=1pt] {$\bm{r}(t)$};
+  \draw (0.55,0) arc[start angle=0,end angle=36,radius=0.55];
+  \node at (0.76,0.24) {$\theta$};
+  % Velocity components
+  \coordinate (Vr) at ($(P)+(36:1.05)$);
+  \coordinate (Vt) at ($(P)+(126:1.15)$);
+  \coordinate (V) at ($(P)+(36:1.05)+(126:1.15)$);
+  \draw[->,thick,blue!75!black] (P) -- (Vr) node[below right,inner sep=1pt] {$\bm{v}_r$};
+  \draw[->,thick,blue!75!black] (P) -- (Vt) node[left] {$\bm{v}_\theta$};
+  \draw[->,very thick,blue!75!black] (P) -- (V) node[above right] {$\bm{v}$};
+  \draw[dashed,gray] (Vr) -- (V) -- (Vt);
+  % Acceleration components
+  \coordinate (Ar) at ($(P)+(36:0.55)$);
+  \coordinate (At) at ($(P)+(126:1.55)$);
+  \coordinate (A) at ($(P)+(36:0.55)+(126:1.55)$);
+  \draw[->,thick,red!75!black] (P) -- (Ar) node[below,inner sep=1pt] {$\bm{a}_r$};
+  \draw[->,thick,red!75!black] (P) -- (At) node[above left,inner sep=1pt] {$\bm{a}_\theta$};
+  \draw[->,very thick,red!75!black] (P) -- (A) node[above] {$\bm{a}$};
+  \draw[dashed,gray] (Ar) -- (A) -- (At);
+\end{tikzpicture}

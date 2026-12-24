@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % S' axis
+  \draw[->,thick] (-0.3,1.85) -- (3.6,1.85) node[right] {$x'$};
+  \node[left] at (-0.25,1.85) {$S'$ 系};
+  \draw[->,thick] (2.5,2.2) -- (3.35,2.2) node[midway,above=1pt] {$\bm{v}$};
+
+  % S axis
+  \draw[->,thick] (-0.3,0) -- (3.6,0) node[right] {$x$};
+  \node[left] at (-0.25,0.22) {$S$ 系};
+
+  % Killer (left)
+  \draw[thick] (0.25,0.48) circle (0.1);
+  \draw[thick] (0.25,0.38) -- (0.25,0.12);
+  \draw[thick] (0.25,0.32) -- (0.48,0.32);
+  \draw[thick] (0.15,0) -- (0.25,0.12) -- (0.35,0);
+  \node[below=2pt] at (0.25,0) {$x_1, t_1$};
+  \node[below=14pt] at (0.25,0) {凶手};
+
+  % Bullet
+  \draw[thick,fill=white] (0.8,0.42) -- (0.98,0.42) arc (90:-90:0.06) -- (0.8,0.30) -- cycle;
+  \draw[->,thick] (1.05,0.36) -- (1.42,0.36);
+  \node[above=2pt] at (0.9,0.45) {子弹};
+  \node[above=2pt] at (1.28,0.38) {$\bm{u}$};
+
+  % Victim (middle)
+  \draw[thick] (1.75,0.48) circle (0.1);
+  \draw[thick] (1.75,0.38) -- (1.75,0.12);
+  \draw[thick] (1.62,0.3) -- (1.88,0.3);
+  \draw[thick] (1.65,0) -- (1.75,0.12) -- (1.85,0);
+  \node[below=2pt] at (1.75,0) {$x_2, t_2$};
+  \node[below=14pt] at (1.75,0) {受害者};
+
+  % Police (right)
+  \draw[thick] (2.75,0.48) circle (0.1);
+  \draw[thick] (2.63,0.55) -- (2.87,0.55);
+  \draw[thick] (2.75,0.38) -- (2.75,0.12);
+  \draw[thick] (2.62,0.3) -- (2.88,0.3);
+  \draw[thick] (2.65,0) -- (2.75,0.12) -- (2.85,0);
+  \node[below=14pt] at (2.75,0) {警察};
+\end{tikzpicture}

@@ -13,12 +13,13 @@ Project-for-Converting-Textbooks-to-LaTeX/
 ├── TASKS.md                  # 任务清单与进度跟踪
 ├── .gitignore                # Git 忽略规则（排除编译中间产物与临时切片）
 ├── 原书/                     # 原始教材 PDF（只读源目录）
-└── 经典力学 高显/            # 已完成重构的教材工程
+├── 经典力学 高显/            # 已完成重构的教材工程（197 页，173 幅 TikZ）
+└── 力学（物理类）-舒幼生/    # 已完成重构的教材工程（398 页，600 幅 TikZ）
     ├── main.tex              # ElegantBook 主控文件
-    ├── chapters/             # 按章节拆分的 20 个 .tex 源文件
+    ├── chapters/             # 按章节拆分的 11 个 .tex 源文件
     ├── figures/
     │   ├── cover.jpg         # 教材封面图
-    │   └── tikz/             # 173 幅原生 TikZ / PGFPlots 插图源码
+    │   └── tikz/             # 600 幅原生 TikZ / PGFPlots 插图源码
     ├── ocr/                  # xiaomi-ocr 转录的原始 Markdown 输出
     └── build/                # 编译输出（main.pdf）
 ```
@@ -27,7 +28,7 @@ Project-for-Converting-Textbooks-to-LaTeX/
 
 ## 已完成教材
 
-### 《经典力学》（高显，中山大学理论力学讲义）
+### 1. 《经典力学》（高显，中山大学理论力学讲义）
 - **原书信息**：373 页，中文原生电子版 PDF
 - **重构成果**：
   - 全部 **20 个部分**（前言、绪论、第 1–17 章、数学附录）均已模块化写入 `chapters/`
@@ -35,6 +36,15 @@ Project-for-Converting-Textbooks-to-LaTeX/
   - 已配备定制经典力学主题封面图（`figures/cover.jpg`）
   - 经两遍 `xelatex` 编译通过：**197 页，0 错误，0 未定义引用**
   - 输出成稿：`经典力学 高显/build/main.pdf`
+
+### 2. 《力学（物理类）》（舒幼生，北京大学出版社 2005 年第 1 版）
+- **原书信息**：408 页，中文扫描版 PDF（ISBN 7-301-09401-9）
+- **重构成果**：
+  - 两阶段 CPU+GPU OCR 流水线转录 **401 页、9,110 个区域，0 错误**（稳态 **0.86 s/区域**）
+  - 全部 **11 个部分**（前言、第 1–8 章、附录数学补充知识、习题答案）均已模块化写入 `chapters/`
+  - 全部 **600 幅插图**均采用原生 **TikZ / PGFPlots** 重绘，无 PDF 局部截图嵌入
+  - 经两遍 `xelatex` 编译通过：**398 页，0 错误，0 未定义引用，0 Missing chars**
+  - 输出成稿：`力学（物理类）-舒幼生/build/main.pdf`
 
 ---
 

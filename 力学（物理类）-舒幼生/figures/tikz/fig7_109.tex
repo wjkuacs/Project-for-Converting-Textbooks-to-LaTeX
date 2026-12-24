@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ground and cliff
+  \draw[thick] (-0.3,0) -- (3.0,0) -- (3.0,1.5);
+  \foreach \x in {-0.15,0.15,...,2.9} {
+    \draw (\x,0) -- (\x-0.14,-0.15);
+  }
+  \foreach \y in {0.15,0.38,...,1.45} {
+    \draw (3.0,\y) -- (3.16,\y+0.12);
+  }
+  \node[right=6pt,align=center,font=\scriptsize] at (3.0,0.8) {峭\\壁};
+  % Cyclist B moving left
+  \fill (0.65,0.12) circle (2pt) node[above=4pt] {$B$};
+  \draw[->,thick] (0.55,0.22) -- (0.0,0.22) node[midway,above=1pt,font=\scriptsize] {$v_B$};
+  % Police car S moving right
+  \fill (1.75,0.12) circle (2pt) node[above=4pt] {$S$};
+  \draw[->,thick] (1.85,0.22) -- (2.4,0.22) node[midway,above=1pt,font=\scriptsize] {$v_S$};
+\end{tikzpicture}

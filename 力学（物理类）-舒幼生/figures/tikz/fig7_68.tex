@@ -1,0 +1,42 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Mirror MN at x=0 and M'N' at x=0.6
+  \draw[very thick] (0,-1.5) -- (0,1.75);
+  \node[above] at (0,1.75) {$N$};
+  \node[below] at (0,-1.5) {$M$};
+  \draw[very thick] (0.6,-1.5) -- (0.6,1.75);
+  \node[above] at (0.6,1.75) {$N'$};
+  \node[below] at (0.6,-1.5) {$M'$};
+  % Horizontal normal dashed line
+  \draw[dashed] (-0.9,0) -- (1.45,0);
+  \draw[->,thick] (0.6,0) -- (1.25,0) node[right] {$v$};
+  % Origin O on MN, H on M'N'
+  \coordinate (O) at (0,0);
+  \coordinate (H) at (0.6,0);
+  \fill (O) circle (1.4pt) node[above right=-1pt] {$O$};
+  \fill (H) circle (1.4pt) node[above right=-1pt] {$H$};
+  % Point C on M'N'
+  \coordinate (C) at (0.6,1.35);
+  \coordinate (F) at (0,1.35);
+  \fill (C) circle (1.3pt) node[right] {$C$};
+  \fill (F) circle (1.3pt) node[left] {$F$};
+  \draw[dashed] (F) -- (C);
+  % Huygens circle around O of radius R = 0.85
+  \def\R{0.85}
+  \draw[thick] (0,\R) arc (90:270:\R);
+  % Reflected ray 1 tangent to circle at E
+  \coordinate (E) at (-0.52,0.67);
+  \draw[->,thick] (O) -- ($(O)+(-1.15,1.48)$);
+  \draw[thick] (C) -- (E);
+  \fill (E) circle (1.3pt) node[left] {$E$};
+  % Incident ray 1 and ray 2
+  \draw[->,thick] (-1.35,-0.9) -- (O);
+  \draw[->,thick] (-1.0,0.28) -- (C);
+  \node[left] at (-0.58,0.5) {$A$};
+  \node[above] at (-0.15,1.02) {$D$};
+  \node[below] at (0.72,-0.52) {$G$};
+  % v Delta t arrow
+  \draw[<->] (0,-1.35) -- (0.6,-1.35) node[midway,below=1pt,font=\scriptsize] {$v\Delta t$};
+  % Angles
+  \draw (-0.42,0) arc (180:128:0.42) node[left=1pt,font=\scriptsize] {$\theta_{\mathrm{r}}$};
+  \draw (-0.42,0) arc (180:214:0.42) node[left=1pt,font=\scriptsize] {$\theta_{\mathrm{i}}$};
+\end{tikzpicture}

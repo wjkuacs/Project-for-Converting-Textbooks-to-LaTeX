@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Disk (side view)
+  \draw[thick] (-1.9,0) -- (1.9,0);
+  \draw[thick] (-1.9,0) .. controls (-1.1,0.18) and (-0.45,0.22) .. (-0.35,0.38);
+  \draw[thick] (1.9,0) .. controls (1.1,0.18) and (0.45,0.22) .. (0.35,0.38);
+  \draw[thick] (-1.9,0) .. controls (-1.1,-0.18) and (-0.45,-0.22) .. (-0.35,-0.38);
+  \draw[thick] (1.9,0) .. controls (1.1,-0.18) and (0.45,-0.22) .. (0.35,-0.38);
+  % Bulge
+  \draw[thick,fill=white] (0,0) ellipse (0.52 and 0.42);
+  % Axis
+  \draw[dashed] (0,-0.8) -- (0,0.9);
+  % Labels
+  \node[above=2pt] at (-0.15,0.75) {银核};
+  \node[above=2pt] at (1.05,0.55) {银盘};
+  \node[below=2pt] at (-0.95,-0.55) {太阳};
+  \draw[->] (-0.95,-0.52) -- (-0.95,-0.04);
+  \fill (-0.95,0) circle (1.5pt);
+  \node[below=2pt] at (0.35,-0.62) {核球};
+  \draw[->] (0.28,-0.60) -- (0.12,-0.34);
+  % Rotation arrow
+  \draw[->] (-0.28,0.68) arc (140:40:0.35 and 0.12);
+\end{tikzpicture}

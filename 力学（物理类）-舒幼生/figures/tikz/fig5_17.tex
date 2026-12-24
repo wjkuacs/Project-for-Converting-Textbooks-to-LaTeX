@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  \draw[thick] (0,0) ellipse (1.05 and 1.55);
+  % MN axis
+  \draw[thick] (-0.42,-1.95) -- (-0.42,1.95);
+  \node[left] at (-0.42,1.85) {$M$};
+  \node[left] at (-0.42,-1.85) {$N$};
+  % PQ axis through C
+  \draw[thick] (0.28,-1.95) -- (0.28,1.95);
+  \node[right] at (0.28,1.85) {$P$};
+  \node[right] at (0.28,-1.85) {$Q$};
+  \fill (0.28,-0.25) circle (1.5pt) node[right=1pt] {$C$};
+  % d vector
+  \draw[->] (-0.42,-0.15) -- (0.26,-0.15) node[midway, below] {$\bm{d}$};
+  % m_i point
+  \coordinate (Mi) at (0.78,0.68);
+  \fill (Mi) circle (1.5pt) node[above] {$m_i$};
+  \draw[->] (-0.42,0.68) -- (Mi) node[midway, above] {$\bm{R}_i$};
+  \draw[->] (0.28,0.28) -- (Mi) node[midway, right=2pt] {$\bm{R}_i(C)$};
+\end{tikzpicture}

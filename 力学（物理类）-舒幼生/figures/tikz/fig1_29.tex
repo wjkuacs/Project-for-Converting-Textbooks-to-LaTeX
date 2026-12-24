@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Frame S (Oxyz)
+  \draw[->,thick] (0,0) -- (3.0,0) node[below] {$x$};
+  \draw[->,thick] (0,0) -- (0,2.8) node[left] {$y$};
+  \draw[->,thick] (0,0) -- (-1.0,-1.05) node[left] {$z$};
+  \node[above left] at (0,0) {$O$};
+  \node[left] at (-0.15,1.35) {$S$ 系};
+  % Frame S' (O'x'y'z')
+  \coordinate (Op) at (2.0,1.05);
+  \draw[->,thick,blue!75!black] (Op) -- ($(Op)+(2.0,0)$) node[below] {$x'$};
+  \draw[->,thick,blue!75!black] (Op) -- ($(Op)+(0,2.0)$) node[left] {$y'$};
+  \draw[->,thick,blue!75!black] (Op) -- ($(Op)+(-0.85,-0.9)$) node[left] {$z'$};
+  \node[below right] at (Op) {$O'$};
+  \node[right] at ($(Op)+(0.65,0.65)$) {$S'$ 系};
+  % Point P
+  \coordinate (P) at (2.75,2.55);
+  \fill (P) circle (1.8pt) node[above right] {$P$};
+  % Position vectors
+  \draw[->,thick] (0,0) -- (Op) node[midway,below right,inner sep=1pt] {$\bm{r}_{O'}$};
+  \draw[->,thick] (0,0) -- (P) node[midway,above left,inner sep=1pt] {$\bm{r}$};
+  \draw[->,thick,red!75!black] (Op) -- (P) node[midway,right,inner sep=1pt] {$\bm{r}'$};
+\end{tikzpicture}

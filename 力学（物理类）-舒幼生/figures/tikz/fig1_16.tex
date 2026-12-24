@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[thick] (0,0.9) .. controls (1.1,1.95) and (2.7,1.95) .. (4.2,0.9);
+  \coordinate (P) at (2.0,1.68);
+  \coordinate (O) at (2.0,0.0);
+  \fill (P) circle (2pt) node[above left] {$P$};
+  \fill (O) circle (1.6pt) node[below] {$O$};
+  % Dashed radius of curvature
+  \draw[dashed] (O) -- (P) node[pos=0.45,left] {$\rho$};
+  % Tangent unit vector tau and velocity v
+  \draw[->,thick] (P) -- (2.95,1.68) node[below] {$\bm{\tau}$};
+  \draw[->,very thick,blue!75!black] (P) -- (3.85,1.68) node[above] {$\bm{v}$};
+  % Normal unit vector n
+  \draw[->,thick] (P) -- (2.0,0.85) node[left] {$\bm{n}$};
+  % Acceleration components a_tau, a_n, a
+  \draw[->,thick,red!75!black] (P) -- (3.1,1.68) node[above] {$\bm{a}_\tau$};
+  \draw[->,thick,red!75!black] (P) -- (2.0,0.55) node[left] {$\bm{a}_n$};
+  \draw[->,very thick,red!75!black] (P) -- (3.1,0.55) node[right] {$\bm{a}$};
+  \draw[dashed,gray] (3.1,1.68) -- (3.1,0.55) -- (2.0,0.55);
+\end{tikzpicture}

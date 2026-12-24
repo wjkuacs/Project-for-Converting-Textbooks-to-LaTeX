@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\a{1.366}
+  \def\b{0.366}
+  \draw[->,thick] (-1.8,0) -- (2.0,0) node[below] {$x$};
+  \draw[->,thick] (0,-1.6) -- (0,1.9) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  % Rotated axes x', y'
+  \draw[->,thick] (-1.5,-1.5) -- (1.65,1.65) node[above right] {$x'$};
+  \draw[->,thick] (0.9,-0.9) -- (-1.2,1.2) node[above left] {$y'$};
+  % xi1 (30 deg), xi2 (60 deg)
+  \draw[->,thin] (-1.1,-0.635) -- (1.85,1.07) node[right] {$\xi_1$};
+  \draw[->,thin] (-0.6,-1.04) -- (0.98,1.70) node[above left=-1pt] {$\xi_2$};
+  % Ellipse in rotated frame
+  \begin{scope}[rotate=45]
+    \draw[thick] (0,0) ellipse [x radius=\a, y radius=\b];
+    \node[below right,inner sep=1pt,font=\scriptsize] at (\a,0) {$a$};
+    \node[above left,inner sep=1pt,font=\scriptsize] at (-\a,0) {$-a$};
+    \node[left,inner sep=1.5pt,font=\scriptsize] at (0,\b) {$b$};
+    \node[right,inner sep=1.5pt,font=\scriptsize] at (0,-\b) {$-b$};
+  \end{scope}
+  % P1 (t=0): x=cos30, y=sin30 = (0.866, 0.5)
+  \fill (0.866,0.5) circle (1.4pt) node[below right,inner sep=1pt,font=\scriptsize] {$P_1$};
+  % P2 (wt=pi/4): xi1=0.707, xi2=0.707 -> x=0.966, y=0.966
+  \fill (0.966,0.966) circle (1.4pt) node[above left,inner sep=1pt,font=\scriptsize] {$P_2$};
+\end{tikzpicture}

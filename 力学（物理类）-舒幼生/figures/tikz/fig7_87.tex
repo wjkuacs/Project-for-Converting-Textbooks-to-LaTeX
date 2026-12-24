@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.2,0) -- (6.2,0) node[right] {$x$};
+  \draw[->,thick] (0,-1.2) -- (0,1.45) node[left] {$\xi$};
+  % Wave packet (beat in space)
+  \draw[thick,smooth,domain=0:5.8,samples=400]
+    plot (\x,{0.95*cos(deg(\x*1.2))*cos(deg(\x*15.5))});
+  % Envelopes
+  \draw[dashed,thin,domain=0:5.8,samples=120] plot (\x,{0.95*cos(deg(\x*1.2))});
+  \draw[dashed,thin,domain=0:5.8,samples=120] plot (\x,{-0.95*cos(deg(\x*1.2))});
+  % Group velocity ug arrow
+  \draw[->,thick] (1.6,1.08) -- (2.4,1.08) node[right] {$u_{\mathrm{g}}$};
+\end{tikzpicture}

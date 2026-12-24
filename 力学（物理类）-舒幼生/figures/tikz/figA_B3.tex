@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Orthographic-like 3D box
+  \coordinate (O) at (0,0);
+  \coordinate (Ax) at (2.5,0);
+  \coordinate (Ay) at (1.25,0.95);
+  \coordinate (Az) at (0,1.45);
+  \coordinate (Axy) at ($(Ax)+(Ay)$);
+  \coordinate (Axz) at ($(Ax)+(Az)$);
+  \coordinate (Ayz) at ($(Ay)+(Az)$);
+  \coordinate (A) at ($(Ax)+(Ay)+(Az)$);
+  % Back/bottom dashed or thin edges
+  \draw[thin] (O) -- (Ax) -- (Axy) -- (Ay) -- cycle;
+  \draw[thin] (Az) -- (Axz) -- (A) -- (Ayz) -- cycle;
+  \draw[thin] (O) -- (Az) (Ax) -- (Axz) (Axy) -- (A) (Ay) -- (Ayz);
+  % Component vectors and resultant
+  \draw[->, thick] (O) -- (Ax) node[midway, below=2pt] {$\bm{A}_x$};
+  \draw[->, thick] (O) -- (Ay) node[midway, below right=-2pt, fill=white, inner sep=0.8pt] {$\bm{A}_y$};
+  \draw[->, thick] (O) -- (Az) node[midway, left=2pt] {$\bm{A}_z$};
+  \draw[->, very thick] (O) -- (A) node[right=2pt] {$\bm{A}$};
+\end{tikzpicture}

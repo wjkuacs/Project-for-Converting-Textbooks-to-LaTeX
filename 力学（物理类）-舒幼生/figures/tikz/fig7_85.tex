@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Stream tube in moving frame S'
+  \draw[thick,smooth,domain=-0.5:3.8,samples=120] plot (\x,{0.45*cos(deg(\x*1.55)) + 0.14});
+  \draw[thick,smooth,domain=-0.5:3.8,samples=120] plot (\x,{0.45*cos(deg(\x*1.55)) - 0.14});
+  % Labels 1 (crest) and 2 (trough)
+  \fill (0.0,0.45) circle (1.4pt) node[above=4pt] {$1$};
+  \fill (2.02,-0.45) circle (1.4pt) node[below=4pt] {$2$};
+  % Velocities v1, v2
+  \draw[->,thick] (-0.55,0.42) -- (-0.05,0.42) node[above=1pt,font=\scriptsize] {$v_1$};
+  \draw[->,thick] (1.6,-0.75) -- (2.25,-0.75) node[midway,below=1pt,font=\scriptsize] {$v_2$};
+  % Height difference 2R
+  \draw[dashed] (0.0,0.45) -- (2.7,0.45);
+  \draw[dashed] (2.02,-0.45) -- (2.7,-0.45);
+  \draw[<->] (2.55,-0.45) -- (2.55,0.45) node[midway,right=2pt,font=\scriptsize] {$2R$};
+  \node[above=4pt,font=\scriptsize] at (1.85,0.45) {$p_0$};
+\end{tikzpicture}

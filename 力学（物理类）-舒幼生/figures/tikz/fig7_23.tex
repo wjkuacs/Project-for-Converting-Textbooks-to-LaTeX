@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ground
+  \draw[thick] (-0.2,0) -- (4.2,0);
+  \foreach \x in {0.0,0.3,...,4.0} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  % Ball A
+  \filldraw[fill=white,thick] (0.55,0.18) circle (0.16);
+  \node[above=4pt] at (0.55,0.22) {$A$};
+  \draw[->,thick] (0.76,0.22) -- (1.25,0.22) node[midway,above=1pt] {$v_0$};
+  % Ball B
+  \filldraw[fill=white,thick] (1.95,0.18) circle (0.16);
+  \node[above=4pt] at (1.95,0.22) {$B$};
+  % Spring between B and B'
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}]
+    (2.11,0.18) -- (3.34,0.18);
+  % Ball B'
+  \filldraw[fill=white,thick] (3.5,0.18) circle (0.16);
+  \node[above=4pt] at (3.5,0.22) {$B'$};
+  % x axis
+  \draw[->,thick] (0,-0.45) -- (4.15,-0.45) node[right] {$x$};
+  \draw[dashed,thin] (1.95,-0.45) -- (1.95,0.02);
+  \node[below] at (1.95,-0.45) {$O$};
+\end{tikzpicture}

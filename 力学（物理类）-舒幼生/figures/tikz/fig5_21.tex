@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  \draw[thick] (0,0) circle (1.35);
+  % Axes
+  \draw[->, thick] (0,0) -- (0,1.95) node[left] {$z$};
+  \draw[->, thick] (0,0) -- (1.95,0) node[right] {$y$};
+  \draw[->, thick] (0,0) -- (-1.25,-1.15) node[below left] {$x$};
+  \fill (0,0) circle (1.3pt) node[left] {$O$};
+  % m_i point inside/on sphere
+  \coordinate (Mi) at (0.55,0.68);
+  \fill (Mi) circle (1.6pt) node[right=2pt] {$m_i$};
+  \draw[->, thick] (0,0) -- (Mi) node[midway, right=-1pt] {$R$};
+  % Coordinate dashed box
+  \draw[dashed] (Mi) -- (0,0.68) node[left] {$z_i$};
+  \draw[dashed] (Mi) -- (0.55,-0.25);
+  \draw[dashed] (0.55,-0.25) -- (0.92,0) node[above] {$y_i$};
+  \draw[dashed] (0.55,-0.25) -- (-0.37,-0.25) node[left] {$x_i$};
+\end{tikzpicture}

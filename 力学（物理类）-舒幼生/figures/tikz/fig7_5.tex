@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % x1(t)
+  \begin{scope}[yshift=2.2cm]
+    \draw[->,thick] (-0.2,0) -- (7.6,0) node[right] {$t$};
+    \node[left] at (-0.1,0) {$x_1$};
+    \draw[semithick,domain=0:7.2,samples=360] plot (\x,{0.35*cos(deg(\x*18.0))});
+  \end{scope}
+  % x2(t)
+  \begin{scope}[yshift=1.15cm]
+    \draw[->,thick] (-0.2,0) -- (7.6,0) node[right] {$t$};
+    \node[left] at (-0.1,0) {$x_2$};
+    \draw[semithick,domain=0:7.2,samples=360] plot (\x,{0.35*cos(deg(\x*16.25))});
+  \end{scope}
+  % x1 + x2 (beat)
+  \begin{scope}[yshift=-0.25cm]
+    \draw[->,thick] (-0.2,0) -- (7.6,0) node[right] {$t$};
+    \node[left] at (-0.1,0) {$x_1+x_2$};
+    % Beat period: |w1 - w2| = 1.75 rad/u -> T_beat = 2*pi/1.75 = 3.59
+    \draw[thick,domain=0:7.2,samples=450]
+      plot (\x,{0.70*cos(deg(\x*0.875))*cos(deg(\x*17.125))});
+    % Envelope
+    \draw[dashed,thin,domain=0:7.2,samples=120] plot (\x,{0.70*cos(deg(\x*0.875))});
+    \draw[dashed,thin,domain=0:7.2,samples=120] plot (\x,{-0.70*cos(deg(\x*0.875))});
+    % T_beat annotation
+    \draw (0,-0.75) -- (0,-1.15);
+    \draw (3.59,-0.75) -- (3.59,-1.15);
+    \draw[<->] (0,-1.02) -- (3.59,-1.02) node[midway,fill=white,inner sep=1.5pt] {$T_{\text{拍}}$};
+  \end{scope}
+\end{tikzpicture}

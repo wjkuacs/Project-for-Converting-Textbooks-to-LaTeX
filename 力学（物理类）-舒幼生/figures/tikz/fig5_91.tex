@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Inclined plane at phi = 30 deg
+  \draw[thick] (-0.8,0) -- (2.8,0);
+  \draw[thick] (-0.8,0) -- (2.5,1.9);
+  \draw (0.1,0) arc[start angle=0, end angle=30, radius=0.9];
+  \node[right] at (0.12,0.18) {$\phi$};
+  % Sled A and block B on slope
+  \begin{scope}[rotate=30, shift={(0.75,0)}]
+    % Sled A (U-shape with front baffle on left)
+    \draw[thick] (0,0) -- (1.8,0);
+    \draw[thick] (0,0) -- (0,0.48);
+    \draw[thick] (1.8,0) -- (1.8,0.48);
+    \node[above left] at (0.0,0.08) {$A$};
+    % Block B in center
+    \draw[thick] (0.68,0) rectangle (1.12,0.32);
+    \node[above] at (0.9,0.32) {$B$};
+    % Length L above
+    \draw[<->] (0,0.62) -- (1.8,0.62) node[midway, fill=white, inner sep=1pt] {$L$};
+  \end{scope}
+\end{tikzpicture}

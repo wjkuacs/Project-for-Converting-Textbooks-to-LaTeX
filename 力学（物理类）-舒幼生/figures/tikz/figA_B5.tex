@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3.6,0);
+  \coordinate (B) at (1.95,1.85);
+  \coordinate (PB) at (1.95,0);
+  % Projection of A onto B: t = (A.B)/(B.B) = (3.6*1.95)/(1.95^2+1.85^2)
+  \coordinate (PA) at (3.495,3.316);
+  \draw[->, thick] (O) -- (A) node[below=2pt] {$\bm{A}$};
+  \draw[->, thick] (O) -- (B) node[above left=0pt] {$\bm{B}$};
+  % Right-angle projections
+  \draw[thin] (B) -- (PB);
+  \draw[thin] (PB) rectangle ++(0.18,0.18);
+  \draw[dashed, thin] (B) -- (PA);
+  \draw[thin] (A) -- (PA);
+  % Angle phi
+  \draw[thin] (0.65,0) arc (0:43.5:0.65);
+  \node at (0.88,0.28) {$\phi$};
+  % Dimension labels
+  \node[below=2pt] at (1.05,0) {$B_{\parallel}$};
+  \node[above left=1pt] at (1.75,1.65) {$A_{\parallel}$};
+  \draw[thin, shorten <=2pt, shorten >=2pt] (O) -- (PA);
+\end{tikzpicture}

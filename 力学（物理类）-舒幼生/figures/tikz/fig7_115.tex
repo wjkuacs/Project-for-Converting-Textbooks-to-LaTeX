@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Table parallelogram
+  \draw[thick] (-1.4,-0.3) -- (1.4,-0.3) -- (1.95,1.05) -- (-0.85,1.05) -- cycle;
+  % Center hole O
+  \fill (0.25,0.35) circle (1.8pt) node[left=2pt] {$O$};
+  % Fixed anchor A below O
+  \draw[thick] (-0.6,-1.15) -- (1.1,-1.15);
+  \foreach \x in {-0.45,-0.25,...,1.0} {
+    \draw (\x,-1.15) -- (\x-0.12,-1.28);
+  }
+  \fill (0.25,-1.15) circle (1.6pt) node[left=2pt] {$A$};
+  % Elastic cord O -> A and O -> B
+  \draw[thick] (0.25,0.35) -- (0.25,-1.15);
+  \coordinate (B) at (1.15,0.35);
+  \draw[thick] (0.25,0.35) -- (B) node[midway,below=1pt] {$l$};
+  \fill (B) circle (2.2pt) node[right=2pt] {$B$};
+  % Initial velocity v0 arrow
+  \draw[->,thick] (B) -- (1.38,0.85) node[above=1pt,font=\scriptsize] {$v_0$};
+  % Dashed point C
+  \coordinate (C) at (0.48,0.92);
+  \draw[dashed] (0.25,0.35) -- (C);
+  \node[left=1pt] at (C) {$C$};
+\end{tikzpicture}

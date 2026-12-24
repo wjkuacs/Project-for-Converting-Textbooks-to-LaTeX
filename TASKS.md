@@ -28,3 +28,48 @@
 - [x] 清零全部编译错误与未定义引用（**0 errors, 0 undefined references**）
 - [x] 核查 `% TODO: OCR待核对` 标记（无遗留）
 - [x] 抽检新重构章节（`ch11`–`ch17`、`appendix`）关键 TikZ 插图渲染效果
+
+---
+
+## 第二本书：《力学（物理类）》（舒幼生）
+
+### 阶段 1：建档复制与环境勘察
+- [x] 确认 `原书/力学（物理类）-舒幼生.pdf` 存在（只读源，未修改）
+- [x] 创建 `力学（物理类）-舒幼生/` 及子目录（`ocr/`、`chapters/`、`figures/tikz/`、`build/chapters/`）
+- [x] 将原 PDF 复制至工作目录，并提取封面 `figures/cover.jpg`
+- [x] 记录该书基本信息（408 页扫描版 PDF，北京大学出版社 2005 年 9 月第 1 版，ISBN 7-301-09401-9；偏移量 `PDF页码 = 书页码 + 10`；共 11 个部分 401 页：前言 p.5–7、第 1–8 章 p.11–366、数学附录 p.367–396、习题答案 p.397–408）
+
+### 阶段 2：Xiaomi-OCR 两阶段流水线转录
+- [x] `preface`（p.5–7，15 个区域，0 错误，30.2 s）-> `ocr/preface.md`
+- [x] `ch01` 第1章 质点运动学（p.11–45，35 页，0 错误）-> `ocr/ch01.md`
+- [x] `ch02` 第2章 牛顿定律 动量定理（p.46–86，41 页，0 错误）-> `ocr/ch02.md`
+- [x] `ch03` 第3章 机械能定理（p.87–120，34 页，0 错误）-> `ocr/ch03.md`
+- [x] `ch04` 第4章 角动量定理 天体运动（p.121–158，38 页，0 错误）-> `ocr/ch04.md`
+- [x] `ch05` 第5章 质心 刚体（p.159–210，52 页，0 错误）-> `ocr/ch05.md`
+- [x] `ch06` 第6章 流体（p.211–239，29 页，0 错误）-> `ocr/ch06.md`
+- [x] `ch07` 第7章 振动和波（p.240–315，76 页，0 错误）-> `ocr/ch07.md`
+- [x] `ch08` 第8章 狭义相对论（p.316–366，51 页，0 错误）-> `ocr/ch08.md`
+- [x] `appendix` 附录 数学补充知识（p.367–396，30 页，0 错误）-> `ocr/appendix.md`
+- [x] `answers` 习题答案（p.397–408，12 页，0 错误）-> `ocr/answers.md`
+  - **OCR 汇总**：401 页，共 **9,110 个区域，0 错误**，稳态 **0.86 s/区域**
+
+### 阶段 3：ElegantBook 重构与原生 TikZ 绘图
+- [x] 初始化 `力学（物理类）-舒幼生/main.tex`
+- [x] `chapters/preface.tex`（已核对原书 p.6 修正扫描形近字）
+- [x] `chapters/ch01.tex` 第1章 质点运动学（52 幅原生 TikZ 图，独立 `xelatex` 双遍编译 0 errors / 0 undefined / 0 Overfull hbox，36 页）
+- [x] `chapters/ch02.tex` 第2章 牛顿定律 动量定理（59 幅原生 TikZ 图，独立 `xelatex` 双遍编译 0 errors / 0 undefined / 0 Overfull hbox / 0 Missing chars，42 页）
+- [x] `chapters/ch03.tex` 第3章 机械能定理（63 幅原生 TikZ 图，独立 `xelatex` 多轮编译 0 errors / 0 warnings，35 页）
+- [x] `chapters/ch04.tex` 第4章 角动量定理 天体运动（59 幅原生 TikZ 图，独立 `xelatex` 双遍编译 0 errors / 0 undefined / 0 Overfull hbox）
+- [x] `chapters/ch05.tex` 第5章 质心 刚体（106 幅原生 TikZ 图，独立 `xelatex` 双遍编译 0 errors / 0 undefined）
+- [x] `chapters/ch06.tex` 第6章 流体（55 幅原生 TikZ 图，独立 `xelatex` 双遍编译 0 errors / 0 undefined / 0 Missing chars，30 页）
+- [x] `chapters/ch07.tex` 第7章 振动和波（123 幅原生 TikZ 图，独立 `xelatex` 双遍编译 0 errors / 0 undefined / 0 Overfull hbox / 0 Missing chars，3488 行）
+- [x] `chapters/ch08.tex` 第8章 狭义相对论（48 幅原生 TikZ 图，独立 `xelatex` 双遍编译 0 errors / 0 undefined / 0 Overfull hbox，47 页）
+- [x] `chapters/appendix.tex` 附录 数学补充知识（35 幅原生 TikZ 图，独立 `xelatex` 编译 0 errors / 0 Overfull hbox，31 页）
+- [x] `chapters/answers.tex` 习题答案（全 1–8 章 + 附录，共 372 题，独立 `xelatex` 编译 0 errors / 0 Overfull hbox / 0 Missing chars，11 页）
+
+### 阶段 4：编译校验与质量验收
+- [x] 全书双遍 `xelatex -interaction=nonstopmode -output-directory=build main.tex` 编译通过，输出 [main.pdf](file:///d:/Work/Project-for-Converting-Textbooks-to-LaTeX/力学（物理类）-舒幼生/build/main.pdf)（**398 页，0 errors，0 undefined references，0 Missing chars**）
+- [x] 统计全书原生 TikZ / PGFPlots 插图共 **600 幅**（零 PDF 截图嵌入）
+- [x] 扫描 `% TODO` 标记（共 12 处：11 处为原书印刷勘误注记，1 处为 `answers.tex:614` 附-25 待核对字样）
+- [x] 抽检生成的 `build/main.pdf` 封面、目录及正文渲染效果
+- [x] 同步更新 `README.md` 与 `TASKS.md`，提交并推送

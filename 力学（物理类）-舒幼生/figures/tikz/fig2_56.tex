@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Origin O and radial x-axis
+  \fill (0,0) circle (1.8pt) node[left=2pt] {$O$};
+  \draw[->,thick] (0,0) -- (3.9,0) node[below=2pt] {$x$};
+  % Liquid column element between x1=1.4 and x2=2.8
+  \draw[thick,fill=blue!12] (1.4,-0.16) rectangle (2.8,0.16);
+  \draw[thick] (1.4,0) ellipse (0.06 and 0.16);
+  \draw[thick] (2.8,0) ellipse (0.06 and 0.16);
+  % Labels
+  \node[below=5pt] at (1.4,0) {$x_1$};
+  \node[below=5pt] at (2.8,0) {$x_2$};
+  \node[above=4pt] at (1.4,0.16) {$S$};
+  \node[above=4pt] at (2.8,0.16) {$S$};
+  \node[above=8pt] at (2.1,0.16) {$\rho_0$};
+  % Rotation arrow omega at right end
+  \draw[->,thick] (4.05,-0.28) arc[start angle=-70,end angle=70,x radius=0.14,y radius=0.28];
+  \node[right=2pt] at (4.18,0) {$\omega$};
+\end{tikzpicture}

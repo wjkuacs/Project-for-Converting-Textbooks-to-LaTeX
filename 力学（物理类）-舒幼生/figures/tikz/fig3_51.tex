@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Floor
+  \draw[thick] (-0.3,0) -- (3.9,0);
+  \foreach \x in {-0.1,0.2,...,3.8} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.16);
+  }
+  % Blocks A1 and A2 connected by overhead rod of length L
+  \draw[thick,fill=white] (0.2,0.02) rectangle (0.52,1.15);
+  \node[right=-1pt] at (0.19,0.95) {$A_1$};
+  \draw[thick,fill=white] (3.08,0.02) rectangle (3.40,1.15);
+  \node[left=-1pt] at (3.41,0.95) {$A_2$};
+  % Rod L
+  \draw[thick] (0.36,1.15) -- (0.36,1.55) -- (3.24,1.55) -- (3.24,1.15);
+  \node[fill=white,inner sep=1pt] at (1.8,1.55) {$L$};
+  % Block B of length L/2 with recessed spring
+  \draw[thick,fill=white] (0.54,0.02) rectangle (1.80,0.72);
+  \node[right=2pt] at (1.80,0.42) {$B$};
+  % Spring inside left groove of B
+  \draw[thick,decorate,decoration={coil,aspect=0.4,segment length=1.6mm,amplitude=1.8mm,pre length=1mm,post length=1mm}] (0.54,0.37) -- (1.12,0.37);
+  % Dimension L/2 below B
+  \draw[thin] (0.54,0.0) -- (0.54,-0.45);
+  \draw[thin] (1.80,0.0) -- (1.80,-0.45);
+  \draw[thin,<->] (0.54,-0.32) -- (1.80,-0.32) node[midway,fill=white,inner sep=1pt] {$\dfrac{L}{2}$};
+\end{tikzpicture}

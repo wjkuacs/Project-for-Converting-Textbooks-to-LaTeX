@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  \draw[->, thin] (-0.4,0) -- (4.8,0) node[right] {$x$};
+  \draw[->, thin] (0,-0.4) -- (0,3.8) node[above] {$y$};
+  \node[below left=1pt] at (0,0) {$O$};
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.8,1.25);
+  \coordinate (B) at (1.05,1.85);
+  \coordinate (C) at ($(A)+(B)$);
+  % Vectors
+  \draw[->, thick] (O) -- (A) node[midway, right=2pt] {$\bm{A}$};
+  \draw[->, thick] (O) -- (B) node[midway, left=2pt] {$\bm{B}$};
+  \draw[->, very thick] (O) -- (C) node[right=2pt] {$\bm{A}+\bm{B}$};
+  \draw[dashed, thin] (B) -- (C) -- (A);
+  % Projection lines
+  \draw[dashed, thin] (A) -- (2.8,0);
+  \draw[dashed, thin] (C) -- (3.85,0);
+  \draw[dashed, thin] (B) -- (0,1.85);
+  \draw[dashed, thin] (C) -- (0,3.10);
+  % x dimension bars
+  \draw[thin] (2.8,0) -- (2.8,-0.32);
+  \draw[thin] (3.85,0) -- (3.85,-0.80);
+  \draw[<->, thin] (0,-0.25) -- (2.8,-0.25) node[midway, fill=white, inner sep=1pt] {$A_x$};
+  \draw[<->, thin] (2.8,-0.25) -- (3.85,-0.25) node[midway, above=1pt, fill=white, inner sep=0.5pt] {$B_x$};
+  \draw[<->, thin] (0,-0.72) -- (3.85,-0.72) node[midway, fill=white, inner sep=1pt] {$A_x+B_x$};
+  % y dimension bars
+  \draw[thin] (0,1.85) -- (-0.42,1.85);
+  \draw[thin] (0,3.10) -- (-1.05,3.10);
+  \draw[<->, thin] (-0.35,0) -- (-0.35,1.85) node[midway, fill=white, inner sep=1pt] {$B_y$};
+  \draw[<->, thin] (-0.35,1.85) -- (-0.35,3.10) node[midway, left=1pt, fill=white, inner sep=0.5pt] {$A_y$};
+  \draw[<->, thin] (-0.98,0) -- (-0.98,3.10) node[midway, fill=white, inner sep=1pt] {$A_y+B_y$};
+\end{tikzpicture}

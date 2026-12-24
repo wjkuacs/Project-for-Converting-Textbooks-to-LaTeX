@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % x axis with ticks 0, 1, 2, 3
+  \draw[->, thick] (-0.35,0) -- (5.2,0) node[above=2pt] {$x$};
+  \foreach \x/\lbl in {0/$O$, 1.4/$1$, 2.8/$2$, 4.2/$3$} {
+    \draw[thick] (\x,0) -- (\x,0.16);
+    \node[below=3pt] at (\x,0) {\lbl};
+  }
+  % Schematic toy mouse at O (x=0)
+  \draw[thick, fill=gray!15] (0,0.28) ellipse (0.24 and 0.14);
+  \fill (-0.14,0.32) circle (1pt);
+  \draw[thick] (0.24,0.28) to[out=20,in=180] (0.50,0.38);
+  \node[above=5pt, font=\footnotesize] at (0,0.42) {玩具鼠};
+  % Schematic robot cat at x=1
+  \draw[thick, fill=blue!10] (1.4,0.52) circle (0.26);
+  \draw[thick] (1.20,0.72) -- (1.26,0.92) -- (1.36,0.76);
+  \draw[thick] (1.60,0.72) -- (1.54,0.92) -- (1.44,0.76);
+  \fill (1.31,0.57) circle (1.2pt);
+  \fill (1.49,0.57) circle (1.2pt);
+  \draw[thin] (1.34,0.43) -- (1.46,0.43);
+  \node[above=2pt, font=\footnotesize] at (1.4,0.92) {机器猫};
+\end{tikzpicture}

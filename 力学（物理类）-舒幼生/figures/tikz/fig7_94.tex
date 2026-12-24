@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.85,2.2) -- (0.85,2.2);
+  \foreach \x in {-0.7,-0.45,...,0.8} {
+    \draw (\x,2.2) -- (\x+0.14,2.36);
+  }
+  % Springs k1, k2
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4.5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}]
+    (-0.4,2.2) -- (-0.4,0.95) node[midway,left=4pt] {$k_1$};
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4.5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}]
+    (0.4,2.2) -- (0.4,0.95) node[midway,right=4pt] {$k_2$};
+  % Movable pulley
+  \draw[thick,fill=white] (0,0.95) circle (0.4);
+  \fill (0,0.95) circle (1.2pt);
+  \draw[thick] (0,0.95) -- (0,0.35);
+  % Hanging mass m
+  \draw[thick,fill=white] (-0.25,0.0) rectangle (0.25,0.35) node[midway] {$m$};
+\end{tikzpicture}

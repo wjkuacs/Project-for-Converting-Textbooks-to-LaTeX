@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Axes Oxyz
+  \draw[->,thick] (0,0) -- (2.8,0) node[below] {$x$};
+  \draw[->,thick] (0,0) -- (0,2.15) node[left] {$y$};
+  \draw[->,thick] (0,0) -- (-1.35,-1.05) node[below left] {$z$};
+  \node[below left] at (0,0) {$O$};
+  % Propagation axis x'
+  \draw[->,thick] (0,0) -- (2.45,1.25) node[above right] {$x'$};
+  \draw[->,very thick] (0,0) -- (0.78,0.4) node[below right=-1pt] {$\bm{i}'$};
+  % Wavefront plane perpendicular to x'
+  \coordinate (A) at (0.8,0.2);
+  \coordinate (B) at (1.35,1.55);
+  \coordinate (C) at (2.0,0.85);
+  \coordinate (D) at (1.45,-0.5);
+  \draw[thick,fill=white,fill opacity=0.4] (A) -- (B) -- (C) -- (D) -- cycle;
+  % Point P and vector r
+  \coordinate (P) at (1.42,1.15);
+  \fill (P) circle (1.5pt) node[above right] {$P$};
+  \draw[->,thick] (0,0) -- (P) node[midway,above left=-1pt] {$\bm{r}$};
+  \draw[dashed] (P) -- (1.4,0.72) node[below right=-1pt,font=\scriptsize] {$x'$};
+\end{tikzpicture}

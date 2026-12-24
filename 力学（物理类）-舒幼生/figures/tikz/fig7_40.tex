@@ -1,0 +1,45 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % (a) anti-phase mode
+  \begin{scope}
+    \draw[thick] (-0.4,1.9) -- (2.3,1.9);
+    \foreach \x in {-0.25,0.0,...,2.2} {
+      \draw (\x,1.9) -- (\x+0.15,2.08);
+    }
+    \draw[dashed] (0.2,1.9) -- (0.2,0.1);
+    \draw[dashed] (1.7,1.9) -- (1.7,0.1);
+    \coordinate (M1) at (-0.25,0.15);
+    \coordinate (M2) at (2.15,0.15);
+    \draw[thick] (0.2,1.9) -- (M1);
+    \draw[thick] (1.7,1.9) -- (M2);
+    \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=6pt,amplitude=3.5pt,pre length=4pt,post length=4pt}] (M1) -- (M2);
+    \fill (M1) circle (2.8pt);
+    \fill (M2) circle (2.8pt);
+    \draw[->] (-0.25,0.0) arc (-100:-80:0.4);
+    \draw[<-] (0.2,1.25) arc (-90:-104:0.65) node[above=1pt,font=\scriptsize] {$\theta_1$};
+    \draw[->] (1.7,1.25) arc (-90:-76:0.65) node[above=1pt,font=\scriptsize] {$\theta_2$};
+    \draw[->] (M1) ++(-0.15,-0.18) -- ++(-0.35,0);
+    \draw[->] (M2) ++(0.15,-0.18) -- ++(0.35,0);
+    \node at (0.95,-0.5) {(a)};
+  \end{scope}
+  % (b) in-phase mode
+  \begin{scope}[xshift=3.8cm]
+    \draw[thick] (-0.2,1.9) -- (2.5,1.9);
+    \foreach \x in {-0.05,0.2,...,2.4} {
+      \draw (\x,1.9) -- (\x+0.15,2.08);
+    }
+    \draw[dashed] (0.2,1.9) -- (0.2,0.1);
+    \draw[dashed] (1.7,1.9) -- (1.7,0.1);
+    \coordinate (M1) at (0.65,0.15);
+    \coordinate (M2) at (2.15,0.15);
+    \draw[thick] (0.2,1.9) -- (M1);
+    \draw[thick] (1.7,1.9) -- (M2);
+    \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4.5pt,amplitude=3.5pt,pre length=4pt,post length=4pt}] (M1) -- (M2);
+    \fill (M1) circle (2.8pt);
+    \fill (M2) circle (2.8pt);
+    \draw[->] (0.2,1.25) arc (-90:-76:0.65) node[above=1pt,font=\scriptsize] {$\theta_1$};
+    \draw[->] (1.7,1.25) arc (-90:-76:0.65) node[above=1pt,font=\scriptsize] {$\theta_2$};
+    \draw[->] (M1) ++(0.1,-0.18) -- ++(0.35,0);
+    \draw[->] (M2) ++(0.1,-0.18) -- ++(0.35,0);
+    \node at (1.15,-0.5) {(b)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[thick] (0,0) circle (2.0);
+  \draw[->,thick] (-0.3,0) -- (2.6,0) node[below] {$r$};
+  \fill (0,0) circle (1.8pt) node[below left] {$O$};
+  % Semicircle path of hound: r = R sin(theta), center (0,1), radius 1
+  \draw[thick,dashed,blue!75!black] (0,0) arc[start angle=-90,end angle=90,radius=1.0];
+  % Meeting point P
+  \fill (0,2.0) circle (2pt) node[above left] {$P$};
+  % Angle theta = 40 deg: Fox F on outer circle, Hound D on inner circle
+  \coordinate (F) at (40:2.0);
+  \coordinate (D) at (40:{2.0*sin(40)});
+  \draw[thick] (0,0) -- (F);
+  \fill (F) circle (2pt) node[right] {$F$};
+  \fill (D) circle (2pt) node[below right,inner sep=1pt] {$D$};
+  \draw (0.55,0) arc[start angle=0,end angle=40,radius=0.55];
+  \node at (0.76,0.24) {$\theta$};
+  \node[above left,inner sep=1pt] at (40:0.75) {$r$};
+  % Velocity arrows at P
+  \draw[->,thick,red!75!black] (0,2.0) -- (-0.85,2.0) node[left] {$v$};
+  \draw[->,thick,red!75!black] (F) -- ($(F)+(130:0.85)$) node[right] {$v$};
+  \draw[->,thick,blue!75!black] (D) -- ($(D)+(40:0.65)$) node[above right,inner sep=1pt] {$v_r$};
+  \draw[->,thick,blue!75!black] (D) -- ($(D)+(130:0.65)$) node[above left,inner sep=1pt] {$v_\theta$};
+\end{tikzpicture}

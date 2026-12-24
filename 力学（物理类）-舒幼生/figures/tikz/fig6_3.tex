@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Axes
+  \draw[thick,->] (0,0) -- (3.0,0) node[right] {$x$};
+  \draw[thick,->] (0,0) -- (0,2.8) node[above] {$y$};
+  % Right triangle prism cross section
+  \fill[blue!8] (0.5,0.5) -- (2.3,0.5) -- (0.5,2.3) -- cycle;
+  \draw[thick] (0.5,0.5) -- (2.3,0.5) node[midway,below=1pt] {$\mathrm{d}x$}
+               -- (0.5,2.3) node[midway,above right=1pt] {$\mathrm{d}l$}
+               -- cycle;
+  \node[right=1pt,fill=blue!8,inner sep=0.6pt] at (0.5,1.4) {$\mathrm{d}y$};
+  % Point Q
+  \fill (1.05,1.05) circle (1.5pt) node[below=2pt] {$Q$};
+  % Angle phi
+  \draw (0.5,1.85) arc (-90:-45:0.45);
+  \node at (0.72,1.62) {$\phi$};
+  % Pressures
+  \draw[thick,->] (-0.3,1.4) -- (0.48,1.4) node[midway,above=1pt] {$p_x$};
+  \draw[thick,->] (1.4,-0.45) -- (1.4,0.48) node[midway,right=2pt] {$p_y$};
+  \draw[thick,->] (1.92,1.92) -- (1.42,1.42) node[pos=0.2,right=2pt] {$p_l$};
+\end{tikzpicture}

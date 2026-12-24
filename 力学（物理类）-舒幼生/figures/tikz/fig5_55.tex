@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Symmetric top along vertical z-axis
+  \draw[->, thick] (0,0) -- (0,2.2) node[left] {$z$};
+  \draw[->, thick] (0,0) -- (1.45,0) node[right] {$y$};
+  \draw[->, thick] (0,0) -- (-0.95,-0.85) node[below left] {$x$};
+  \fill (0,0) circle (1.4pt) node[below right] {$O$};
+  % Top body
+  \draw[thick] (0,0) -- (-0.52,1.15);
+  \draw[thick] (0,0) -- (0.52,1.15);
+  \draw[thick] (0,1.15) ellipse (0.52 and 0.16);
+  \draw[thick] (0,1.15) .. controls (0,1.52) and (0.52,1.35) .. (0.52,1.15);
+  \draw[thick] (0,1.15) .. controls (0,1.52) and (-0.52,1.35) .. (-0.52,1.15);
+  \draw[->, thick] (0,0.4) -- (0,1.15) node[right] {$\bm{\omega}=\omega\bm{k}$};
+  \draw[->] (-0.25,1.88) arc[start angle=160, end angle=380, x radius=0.25, y radius=0.08];
+\end{tikzpicture}

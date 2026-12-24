@@ -1,0 +1,1423 @@
+\chapter{流体}
+
+\section{流体静力学}
+
+\subsection{流体}
+
+物体由大量分子组成，宏观形态上有固体、液体、气体之分。固体中分子间作用力很强，各个分子可在自己的平衡位置附近作微小的振动。在外力作用下，分子间距通常仅有微小的变化，累积的固体宏观形变量不大，当形变小到可以忽略时，便可模型化为刚体。液体中相邻分子间的作用力较强，可形成分子团，分子团之间的作用力较弱，彼此容易发生相对滑动，液体因此具有了流动性，形状也容易随外界条件发生变化。由于邻近分子间作用力较强，液体不易被压缩或拉伸，它的宏观形变主要表现在流动性上。气体分子间作用力很弱，间距较大，气体体积易变，流动性更强。
+
+液体、气体合称为\textbf{流体}。与刚体相似，流体在宏观上也可处理成连续的质点系，其中每一个质点是一个宏观足够小而微观足够大的质元。液体质元包含着大量的分子团，成分相对稳定些。气体质元包含了大量的分子，质元间分子交换频繁。宏观处理时并不在意各个分子处在哪一个质元中，但会关注分子置换产生的宏观效果。例如气体流动时，质元间分子的置换在不同速度气体层之间形成的内摩擦力，便属于宏观研究中极为关注的流体黏力。
+
+流体在宏观上或处于静止状态，或处于流动状态，对这两种状态的力学讨论，构成了流体静力学和流体动力学内容。
+
+\subsection{静止流体中的压强}
+
+流体中相互接触的部位，彼此互施作用力，此力来源于质元间的作用力。
+
+考察静止流体。如图~\ref{fig:6-1} 所示，在流体中取一小面元 $\mathrm{d}S$，两侧流体互施作用力。以左下方流体作为受力对象时，面元法向矢量 $\bm{n}$ 的方向规定从左下方到右上方。若面元左下方流体受右上方流体的作用力 $\mathrm{d}\bm{F}^*$ 与 $\bm{n}$ 斜交，则必有沿面元的切向分量。流体质元间极易发生相对滑动，$\mathrm{d}\bm{F}^*$ 的切向分量将会使流体处于运动状态，因此静止流体中真实的作用力 $\mathrm{d}\bm{F}$ 必与 $\bm{n}$ 平行。引入
+\begin{equation}
+  \bm{T} = \frac{\mathrm{d}\bm{F}}{\mathrm{d}S}, \tag{6.1}
+\end{equation}
+称为\textbf{法向应力}。$\mathrm{d}\bm{F}$ 与 $\bm{n}$ 方向一致时，$\bm{T}$ 称为\textbf{张应力}，如图~\ref{fig:6-1} 所示；$\mathrm{d}\bm{F}$ 与 $\bm{n}$ 方向相反时，$\bm{T}$ 称为\textbf{压应力}，如图~\ref{fig:6-2} 所示。通常情况下，流体质元互相挤压，$\bm{T}$ 为压应力，取其大小，改记成
+\begin{equation}
+  p = \frac{\mathrm{d}F}{\mathrm{d}S}, \tag{6.2}
+\end{equation}
+称为\textbf{压强}。特殊情况中，流体质元互相拉伸，$\bm{T}$ 为张应力，可令 $p$ 取负值表示，称为负压强。用一根很长的细管缓慢地将深井中的水向上提升到足够的高度，例如在 $1$ 个标准大气压环境下达到 $10.4\,\mathrm{m}$ 以上的高度，细管中水的内部便会出现这种现象。
+
+\begin{center}
+  \begin{minipage}{0.44\textwidth}\centering
+    \input{figures/tikz/fig6_1.tex}
+    \captionof{figure}{}\label{fig:6-1}
+  \end{minipage}\hfill
+  \begin{minipage}{0.44\textwidth}\centering
+    \input{figures/tikz/fig6_2.tex}
+    \captionof{figure}{}\label{fig:6-2}
+  \end{minipage}
+\end{center}
+
+在 SI 单位制中，压强单位称为 $\mathrm{Pa}$（帕［斯卡］），即有
+\[
+  1\,\mathrm{Pa} = 1\,\mathrm{N/m^2}.
+\]
+其他常用的压强的非法定单位还有
+\begin{align*}
+  \text{巴(bar):}\quad & 1\,\mathrm{bar} = 10^5\,\mathrm{Pa}, \\
+  \text{汞高(Hg):}\quad & 1\,\mathrm{cmHg} = 1333.2\,\mathrm{Pa}, \\
+                        & 1\,\mathrm{mmHg} = 133.32\,\mathrm{Pa}, \\
+  \text{托(Tor):}\quad & 1\,\mathrm{Tor} = 1\,\mathrm{mmHg}, \\
+  \text{大气压(atm):}\quad & 1\,\mathrm{atm} = 76\,\mathrm{cmHg} = 1.01325 \times 10^5\,\mathrm{Pa}.
+\end{align*}
+
+流体内任何一个点部位的压强与面元 $\mathrm{d}S$ 取向无关。为予以证明，在点部位 $Q$ 邻域内取无穷小直角三棱柱，它的三角形正截面线度如图~\ref{fig:6-3} 所示，长度 $\mathrm{d}z$ 未在图中示出。若小棱柱流体仅受由图示的压强 $p_x, p_y, p_l$ 对应的力处于平衡状态，则有
+\begin{align*}
+  p_x\,\mathrm{d}y\,\mathrm{d}z &= p_l\,\mathrm{d}l\,\mathrm{d}z\cos\phi = p_l\,\mathrm{d}y\,\mathrm{d}z, \\
+  p_y\,\mathrm{d}x\,\mathrm{d}z &= p_l\,\mathrm{d}l\,\mathrm{d}z\sin\phi = p_l\,\mathrm{d}x\,\mathrm{d}z,
+\end{align*}
+即
+\[
+  p_l = p_x = p_y.
+\]
+由于 $Q$ 处三个面元 $\mathrm{d}y\,\mathrm{d}z, \mathrm{d}x\,\mathrm{d}z, \mathrm{d}l\,\mathrm{d}z$ 方向可以任选，上述结果表明压强大小与面元取向无关。如果流体还受到诸如重力这样的体分布力，只要体分布力与流体体积正比，那么因 $\mathrm{d}V = \frac{1}{2}\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$ 与 $\mathrm{d}y\,\mathrm{d}z, \mathrm{d}x\,\mathrm{d}z, \mathrm{d}l\,\mathrm{d}z$ 相比为高阶小量，体分布力在力平衡方程中可以略去，上述结论仍然成立。
+
+\begin{center}
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_3.tex}
+    \captionof{figure}{}\label{fig:6-3}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_4.tex}
+    \captionof{figure}{}\label{fig:6-4}
+  \end{minipage}\hfill
+  \begin{minipage}{0.30\textwidth}\centering
+    \input{figures/tikz/fig6_5.tex}
+    \captionof{figure}{}\label{fig:6-5}
+  \end{minipage}
+\end{center}
+
+重力场中流体压强与深度有关，设置竖直向下的 $z$ 坐标，在流体中取一块宽 $\mathrm{d}x$、长 $\mathrm{d}y$、高 $\mathrm{d}z$ 的小方体，如图~\ref{fig:6-4} 所示。此流体块在左右方向和竖直方向的力平衡方程分别为
+\begin{align*}
+  p_{\text{左}}\,\mathrm{d}x\,\mathrm{d}z &= p_{\text{右}}\,\mathrm{d}x\,\mathrm{d}z, \\
+  p_{\text{上}}\,\mathrm{d}x\,\mathrm{d}y + (\rho\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z)g &= p_{\text{下}}\,\mathrm{d}x\,\mathrm{d}y,
+\end{align*}
+式中 $\rho$ 是流体的密度。左右方向所得
+\[
+  p_{\text{左}} = p_{\text{右}},
+\]
+表明流体中等高处的压强相同。竖直方向所得
+\[
+  p_{\text{下}} = p_{\text{上}} + \rho g\,\mathrm{d}z,
+\]
+这是重力场中流体压强随深度变化的关系式。将压强随深度 $z$ 变化的关系表述为
+\[
+  p = p(z).
+\]
+考虑到流体密度 $\rho$ 也可能随 $z$ 而变，$p$ 随 $z$ 变化的微分式可表述成
+\[
+  \mathrm{d}p = \rho g\,\mathrm{d}z.
+\]
+参考图~\ref{fig:6-5}，在连通的流体区域内任意两点 $1$ 与 $2$ 间的压强差为
+\begin{equation}
+  p_2 - p_1 = \int_L \rho g\,\mathrm{d}z. \tag{6.3}
+\end{equation}
+
+\subsection{浮力}
+
+地面附近，在静止的流体区域中取一块体积为 $V$ 的流体，它的一部分表面可能就是流体区域的表面，另一部分表面必在流体区域内，后者记为 $S$。通过界面 $S$，体积 $V$ 内的流体因压强所受合力为
+\[
+  \iint_S -p\,\mathrm{d}\bm{S},
+\]
+其中面元矢量 $\mathrm{d}\bm{S}$ 如图~\ref{fig:6-6} 所示。此力须与重力平衡，方向竖直向上，称为\textbf{浮力}，记为 $\bm{F}_{\text{浮}}$，有
+\begin{equation}
+  \bm{F}_{\text{浮}} = \iint_S -p\,\mathrm{d}\bm{S} = -\iiint_V \rho\bm{g}\,\mathrm{d}V, \tag{6.4}
+\end{equation}
+可见这一块流体所受浮力的方向竖直向上，大小等于这一块流体所受重力的大小。一个物体各部位所受重力的力学效果，可等效为合重力作用于物体某个特殊点部位的力学效果，这一点部位即为物体的重心。既然 $V$ 内流体处于平衡状态，可以理解，$\bm{F}_{\text{浮}}$ 对流体块作用的力学效果，可等效为 $\bm{F}_{\text{浮}}$ 作用于流体块重心处的力学效果，于是流体块的重心又成为浮力的\textbf{浮心}。
+
+\begin{center}
+  \begin{minipage}{0.44\textwidth}\centering
+    \input{figures/tikz/fig6_6.tex}
+    \captionof{figure}{}\label{fig:6-6}
+  \end{minipage}\hfill
+  \begin{minipage}{0.44\textwidth}\centering
+    \input{figures/tikz/fig6_7.tex}
+    \captionof{figure}{}\label{fig:6-7}
+  \end{minipage}
+\end{center}
+
+在静止的流体区域中放一块其他物体，平衡时部分或全部处在流体区域内。在流体区域内的那部分体积记为 $V$，与流体交界面记为 $S$，参照图~\ref{fig:6-7}，此物块因流体压强所受力还是 $\iint_S -p\,\mathrm{d}\bm{S}$，方向竖直向上，仍是浮力。式~(6.4) 依然成立，这可表述为：一个物体在流体中所受浮力，方向竖直向上，大小等于该物体所排开的流体所受的重力。历史上，这一结论首先由古希腊学者阿基米德（Archimedes）于公元前 $3$ 世纪给出，因此称为\textbf{阿基米德原理}。略去流体密度随深度的变化，式~(6.4) 可简化为
+\[
+  \bm{F}_{\text{浮}} = -\rho V\bm{g}.
+\]
+
+物体在流体中处于运动状态时，若流体压强分布与静态压强分布相差不大，物体因流体压强所受浮力仍可用式~(6.4) 表述。除了浮力外，运动物体还会受到流体的其他作用力，如黏性阻力。
+
+浮力对物体的力学效果自然还是可以等效为浮力作用于浮心的效果，浮心仍在所排开的流体块的重心位置。浮在流体中的物体处于平衡位置时，重心 $G$ 与浮心 $B$ 在同一竖直线上，如图~\ref{fig:6-8} 所示。当物体朝某一侧倾斜时，重心 $G$ 位置不变，新的浮心 $B'$ 与重心 $G$ 一般不在同一竖直线上。$G$ 的位置也是物体质心位置，若此时浮力相对 $G$ 的力矩方向与原倾斜的偏转方向相反，如图~\ref{fig:6-9} 所示，物体便有恢复原平衡位置倾向，原平衡便是稳定的。如果浮力相对 $G$ 的力矩方向与原偏转方向相同，如图~\ref{fig:6-10} 所示，物体便会继续扩大偏转，原平衡便是不稳定的。船舶设计时，需考虑到这一因素。
+
+\begin{center}
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_8.tex}
+    \captionof{figure}{}\label{fig:6-8}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_9.tex}
+    \captionof{figure}{}\label{fig:6-9}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_10.tex}
+    \captionof{figure}{}\label{fig:6-10}
+  \end{minipage}
+\end{center}
+
+\begin{example}
+  设大气温度 $T$ 处处相同，海平面处大气压强记为 $p_0$，从海平面竖直向上设置 $z$ 轴，试导出大气压强 $p$ 随高度 $z$ 的分布。
+\end{example}
+
+\begin{proof}[解]
+  由状态方程
+  \[
+    pV = \frac{M}{\mu}RT, \qquad \mu\text{: 摩尔质量;}
+  \]
+  得大气密度
+  \[
+    \rho = \frac{M}{V} = \frac{\mu p}{RT},
+  \]
+  与重力压强差公式
+  \[
+    \mathrm{d}p = -\rho g\,\mathrm{d}z,
+  \]
+  联立后，可得
+  \[
+    \int_{p_0}^{p} \frac{\mathrm{d}p}{p} = -\int_{0}^{z} \frac{\mu g}{RT}\,\mathrm{d}z,
+  \]
+  积分后，即有
+  \[
+    p = p_0\,\mathrm{e}^{-(\mu g/RT)z}.
+  \]
+\end{proof}
+
+\begin{example}
+  在某参考系（惯性系或非惯性系）中处于静止状态的流体，密度处处相同，且仅受保守性的体分布力，试导出 $\bm{r}$ 处压强 $p(\bm{r})$ 与势能密度（单位体积内含的势能）$\varepsilon_{\mathrm{p}}(\bm{r})$ 间的关系，并给出一个算例。
+\end{example}
+
+\begin{proof}[解]
+  流体内取图~\ref{fig:6-11} 所示 $\mathrm{d}V = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$ 小体元，所受体分布力 $\mathrm{d}\bm{F}$ 需与压强形成的压力平衡，即有
+  \begin{align*}
+    \mathrm{d}\bm{F} &= (p_{x+\mathrm{d}x} - p_x)\,\mathrm{d}y\,\mathrm{d}z\,\bm{i}
+      + (p_{y+\mathrm{d}y} - p_y)\,\mathrm{d}x\,\mathrm{d}z\,\bm{j}
+      + (p_{z+\mathrm{d}z} - p_z)\,\mathrm{d}x\,\mathrm{d}y\,\bm{k} \\
+    &= \frac{\partial p}{\partial x}\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z\,\bm{i}
+      + \frac{\partial p}{\partial y}\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z\,\bm{j}
+      + \frac{\partial p}{\partial z}\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z\,\bm{k} \\
+    &= \left(\frac{\partial p}{\partial x}\bm{i} + \frac{\partial p}{\partial y}\bm{j} + \frac{\partial p}{\partial z}\bm{k}\right)\mathrm{d}V.
+  \end{align*}
+  体分布力的力密度即为
+  \begin{equation}
+    \bm{f} = \frac{\mathrm{d}\bm{F}}{\mathrm{d}V}
+           = \frac{\partial p}{\partial x}\bm{i} + \frac{\partial p}{\partial y}\bm{j} + \frac{\partial p}{\partial z}\bm{k}
+           = \nabla p(\bm{r}), \tag{\textcircled{1}}
+  \end{equation}
+  式中 $\nabla$ 是矢量微分算子，已在式~(3.33) 中引入。
+
+  \begin{center}
+    \input{figures/tikz/fig6_11.tex}
+    \captionof{figure}{}\label{fig:6-11}
+  \end{center}
+
+  将流体密度记为 $\rho$，在 $\bm{r}$ 处的 $\Delta V$ 小体元内的流体质量为 $\Delta m = \rho\Delta V$，所受保守性体分布力 $\Delta\bm{F} = \bm{f}\Delta V$ 与势能 $\Delta E_{\mathrm{p}}(\bm{r})$ 间的关系为
+  \[
+    \bm{f}\Delta V = -\nabla[\Delta E_{\mathrm{p}}(\bm{r})].
+  \]
+  引入势能密度
+  \[
+    \varepsilon_{\mathrm{p}}(\bm{r}) = \frac{\Delta E_{\mathrm{p}}(\bm{r})}{\Delta V},
+  \]
+  可得
+  \begin{align}
+    \bm{f}\Delta V &= -\nabla[\varepsilon_{\mathrm{p}}(\bm{r})\Delta V] = [-\nabla\varepsilon_{\mathrm{p}}(\bm{r})]\Delta V, \notag \\
+    \bm{f} &= -\nabla\varepsilon_{\mathrm{p}}(\bm{r}). \tag{\textcircled{2}}
+  \end{align}
+  \textcircled{1}\textcircled{2} 式联立，即得
+  \[
+    \nabla p(\bm{r}) = -\nabla\varepsilon_{\mathrm{p}}(\bm{r}).
+  \]
+  考虑到算符 $\nabla$ 内含的微商运算会丢失可能有的常量差，宜将 $p(\bm{r})$ 与 $\varepsilon_{\mathrm{p}}(\bm{r})$ 之间的关系表述为
+  \[
+    p(\bm{r}) = p_0 - \varepsilon_{\mathrm{p}}(\bm{r}),
+  \]
+  式中 $p_0$ 为待定常量。
+
+  \textbf{算例}\quad 盛放在桶内的液体随桶绕着中央竖直轴以恒定的角速度 $\omega$ 旋转，以桶为参考系，设置图~\ref{fig:6-12} 所示的 $Oxyz$ 坐标系。以 $z = 0$ 为重力势能零点，$(x, y, z)$ 处液体的势能密度为
+  \[
+    \varepsilon_{\mathrm{p}}(x, y, z) = \rho gz - \frac{1}{2}\rho\omega^2(x^2 + y^2),
+  \]
+  其中 $\rho$ 是液体密度。$(x, y, z)$ 处液体的压强便是
+  \[
+    p(x, y, z) = p_0 - \rho gz + \frac{1}{2}\rho\omega^2(x^2 + y^2),
+  \]
+  其中 $p_0$ 为 $z = 0$ 处液体压强。在 $x = 0, y = 0, z = z_0$ 处，液体压强等于大气压强 $p_{\mathrm{a}}$，便有
+  \begin{align*}
+    p_{\mathrm{a}} &= p_0 - \rho gz_0, \\
+    p_0 &= p_{\mathrm{a}} + \rho gz_0,
+  \end{align*}
+  则
+  \[
+    p(x, y, z) = p_{\mathrm{a}} - \rho g(z - z_0) + \frac{1}{2}\rho\omega^2(x^2 + y^2).
+  \]
+  液体表面压强均为 $p_{\mathrm{a}}$，液体表面方程为
+  \[
+    p_{\mathrm{a}} = p_{\mathrm{a}} - \rho g(z - z_0) + \frac{1}{2}\rho\omega^2(x^2 + y^2),
+  \]
+  即
+  \[
+    z - z_0 = \frac{\omega^2}{2g}(x^2 + y^2).
+  \]
+
+  \begin{center}
+    \input{figures/tikz/fig6_12.tex}
+    \captionof{figure}{}\label{fig:6-12}
+  \end{center}
+\end{proof}
+
+\begin{example}
+  密度为 $\rho_0$ 的液体在容器的下部，密度为 $\rho_0/3$ 的液体在容器的上部，两种流体互不溶合。高 $H$、密度为 $\rho_0/2$ 的长方固体静止在液体中，如图~\ref{fig:6-13} 所示，试求图中两个高度量 $h_1$ 与 $h_2$。
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig6_13.tex}
+  \captionof{figure}{}\label{fig:6-13}
+\end{center}
+
+\begin{proof}[解]
+  图中长方体水平方位的面积设为 $S$，长方体所受浮力需与重力平衡，即有
+  \[
+    \rho_0 h_1 S g + \frac{1}{3}\rho_0 h_2 S g = \frac{1}{2}\rho_0 H S g,
+  \]
+  与
+  \[
+    h_1 + h_2 = H,
+  \]
+  两式联立，解得
+  \[
+    h_1 = \frac{1}{4}H, \qquad h_2 = \frac{3}{4}H.
+  \]
+\end{proof}
+
+\section{流体运动学和质量守恒}
+
+\subsection{流体流动的两种表述}
+
+流动的流体作为质点系，各个质元的位置、速度和加速度都会随时间变化，运动学上这可表述为 $\bm{r}_i\text{-}t$、$\bm{v}_i\text{-}t$ 和 $\bm{a}_i\text{-}t$ 关系。流体中第 $i$ 个质元，可用某个特定时刻，例如 $t = 0$ 时刻所处的空间位置 $(x_0, y_0, z_0)$ 表记。于是它的运动方程，即空间位置 $(x, y, z)$ 随 $t$ 的变化关系，可表述为
+\begin{equation}
+  \begin{cases}
+    x = x(x_0, y_0, z_0, t), \\
+    y = y(x_0, y_0, z_0, t), \\
+    z = z(x_0, y_0, z_0, t).
+  \end{cases} \tag{6.5}
+\end{equation}
+速度 $\bm{v}$、加速度 $\bm{a}$ 随 $t$ 的变化关系分别为
+\begin{equation}
+  \begin{cases}
+    v_x = \left.\dfrac{\partial x}{\partial t}\right|_{x_0,y_0,z_0} = v_x(x_0, y_0, z_0, t), \\[8pt]
+    v_y = \left.\dfrac{\partial y}{\partial t}\right|_{x_0,y_0,z_0} = v_y(x_0, y_0, z_0, t), \\[8pt]
+    v_z = \left.\dfrac{\partial z}{\partial t}\right|_{x_0,y_0,z_0} = v_z(x_0, y_0, z_0, t).
+  \end{cases} \tag{6.6}
+\end{equation}
+\begin{equation}
+  \begin{cases}
+    a_x = \left.\dfrac{\partial v_x}{\partial t}\right|_{x_0,y_0,z_0} = a_x(x_0, y_0, z_0, t), \\[8pt]
+    a_y = \left.\dfrac{\partial v_y}{\partial t}\right|_{x_0,y_0,z_0} = a_y(x_0, y_0, z_0, t), \\[8pt]
+    a_z = \left.\dfrac{\partial v_z}{\partial t}\right|_{x_0,y_0,z_0} = a_z(x_0, y_0, z_0, t).
+  \end{cases} \tag{6.7}
+\end{equation}
+流体流动的这种描述方式，称为\textbf{拉格朗日表述}。
+
+拉格朗日表述中每一质元运动轨道称为该质元的\textbf{迹线}，迹线是不同时刻累积而成的曲线。同一质元的迹线可以有交叉点，不同质元的迹线相互间也可以有交叉点。
+
+按照拉格朗日表述法追踪每一质元的运动，对于物质连续分布且质元间滑动性很强的流体，实际上是很困难的。考察流体流动时，经常关注的是流体区域内各处速度分布以及这一分布随时间的变化，于是又有了\textbf{欧拉表述}。欧拉表述是将流体区域内速度的空间分布以及这一分布随时间的变化作为讨论的基本对象，即为
+\begin{equation}
+  \begin{cases}
+    v_x = v_x(x, y, z, t), \\
+    v_y = v_y(x, y, z, t), \\
+    v_z = v_z(x, y, z, t).
+  \end{cases} \tag{6.8}
+\end{equation}
+这一表述中，不再去追溯某个 $t$ 时刻究竟是由过去的哪一个质元占据了现在的 $(x, y, z)$ 位置并具有了速度 $(v_x, v_y, v_z)$。将空间区域看作是“场地”，这一“场地”中有了速度分布，便称之为\textbf{速度场}。与此相仿，空间区域若有了加速度分布、密度分布或者压强分布，分别称之为\textbf{加速度场}、\textbf{密度场}或者\textbf{压强场}。速度、加速度都是矢量，对应的场属于矢量场；密度、压强都是标量，对应的场属于标量场。
+
+欧拉表述中，每一时刻设想在流体区域内沿各处速度方向画出一系列曲线，称之为\textbf{流线}。流线是这样的一些假想曲线：每一条曲线都有自己的指向，曲线上每一处 $P$ 沿曲线指向的切线方向即为速度 $\bm{v}_P$ 的方向。图~\ref{fig:6-14} 所示的中间一根流线，其指向为 $a$ 到 $b$ 的方向，$P_1, P_2$ 两处沿 $a$ 到 $b$ 的切线方向分别为 $\bm{v}_1, \bm{v}_2$ 的方向。流体在各处速度唯一，流线不会相交。由流线围成的管称为\textbf{流管}。一般情况下，流速 $\bm{v}$ 的分布随时间变化，流线与流管的几何结构也随时间变化。
+
+\begin{center}
+  \input{figures/tikz/fig6_14.tex}
+  \captionof{figure}{}\label{fig:6-14}
+\end{center}
+
+欧拉表述可从拉格朗日表述导出。拉格朗日表述中，式~(6.6) 给出了 $t = 0$ 时刻位于 $(x_0, y_0, z_0)$ 的质元在 $t$ 时刻的速度，$t$ 时刻此质元的位置 $(x, y, z)$ 由式~(6.5) 给出，两式联立，消去 $(x_0, y_0, z_0)$，便得 $t$ 时刻位于 $(x, y, z)$ 质元的速度 $\bm{v}$，即为
+\[
+  \bm{v} = \bm{v}(x, y, z, t),
+\]
+这正是欧拉表述中的速度场分布式~(6.8)。同样，将拉格朗日表述中的式~(6.7) 与式~(6.5) 联立，消去 $(x_0, y_0, z_0)$，可得 $t$ 时刻位于 $(x, y, z)$ 质元的加速度 $\bm{a}$，即为
+\[
+  \bm{a} = \bm{a}(x, y, z, t),
+\]
+或分解地表述成
+\begin{equation}
+  \begin{cases}
+    a_x = a_x(x, y, z, t), \\
+    a_y = a_y(x, y, z, t), \\
+    a_z = a_z(x, y, z, t).
+  \end{cases} \tag{6.9}
+\end{equation}
+这便是欧拉表述中的加速度场分布式。
+
+欧拉表述中的加速度场分布式也可直接由速度场分布式导出。借用拉格朗日表述中的式~(6.5)，将其代入欧拉表述中的速度场分布式~(6.8)，可得
+\begin{align*}
+  v_x &= v_x\bigl(x(x_0, y_0, z_0, t),\, y(x_0, y_0, z_0, t),\, z(x_0, y_0, z_0, t),\, t\bigr), \\
+  v_y &= \dots, \\
+  v_z &= \dots.
+\end{align*}
+这些表述式可解读为：$t$ 时刻位于 $(x, y, z)$ 处质元的速度，经过追溯，其实是 $t = 0$ 时刻某个位于 $(x_0, y_0, z_0)$ 处的质元在 $t$ 时刻到达 $(x, y, z)$ 处时所具有的速度。于是，$t$ 时刻此质元的加速度便是
+\begin{align*}
+  a_x &= \left.\frac{\mathrm{d}v_x}{\mathrm{d}t}\right|_{x_0,y_0,z_0}
+       = \frac{\partial v_x}{\partial x}\cdot\left.\frac{\partial x}{\partial t}\right|_{x_0,y_0,z_0}
+       + \frac{\partial v_x}{\partial y}\cdot\left.\frac{\partial y}{\partial t}\right|_{x_0,y_0,z_0}
+       + \frac{\partial v_x}{\partial z}\cdot\left.\frac{\partial z}{\partial t}\right|_{x_0,y_0,z_0}
+       + \frac{\partial v_x}{\partial t}, \\
+  &\;\;\vdots
+\end{align*}
+即得加速度场分布式与速度场分布式的下述关系：
+\begin{equation}
+  \begin{cases}
+    a_x(x, y, z, t) = \dfrac{\partial v_x}{\partial t} + \dfrac{\partial v_x}{\partial x}v_x + \dfrac{\partial v_x}{\partial y}v_y + \dfrac{\partial v_x}{\partial z}v_z, \\[8pt]
+    a_y(x, y, z, t) = \dfrac{\partial v_y}{\partial t} + \dfrac{\partial v_y}{\partial x}v_x + \dfrac{\partial v_y}{\partial y}v_y + \dfrac{\partial v_y}{\partial z}v_z, \\[8pt]
+    a_z(x, y, z, t) = \dfrac{\partial v_z}{\partial t} + \dfrac{\partial v_z}{\partial x}v_x + \dfrac{\partial v_z}{\partial y}v_y + \dfrac{\partial v_z}{\partial z}v_z,
+  \end{cases} \tag{6.10}
+\end{equation}
+其中 $v_x, v_y, v_z$ 均由式~(6.8) 给出。
+
+\begin{example}
+  某流体的拉格朗日表述中的二维运动方程为
+  \begin{equation}
+    x = \frac{x_0}{\sqrt{x_0^2 + y_0^2}}\sqrt{2kt}, \qquad
+    y = \frac{y_0}{\sqrt{x_0^2 + y_0^2}}\sqrt{2kt}. \tag{\textcircled{1}}
+  \end{equation}
+  \begin{enumerate}
+    \item[(1)] 导出拉格朗日表述中质元的二维速度公式和加速度公式；
+    \item[(2)] 导出欧拉表述中的二维速度场分布和加速度场分布；
+    \item[(3)] 画出速度场中的流线。
+  \end{enumerate}
+\end{example}
+
+\begin{proof}[解]
+  (1) 据式~(6.6) 和式~(6.7)，分别可得质元的二维速度公式和加速度公式：
+  \begin{align}
+    v_x &= \frac{x_0}{\sqrt{x_0^2 + y_0^2}}\frac{k}{\sqrt{2kt}}, &
+    v_y &= \frac{y_0}{\sqrt{x_0^2 + y_0^2}}\frac{k}{\sqrt{2kt}}, \tag{\textcircled{2}} \\
+    a_x &= \frac{-x_0}{\sqrt{x_0^2 + y_0^2}}\frac{k^2}{(2kt)^{3/2}}, &
+    a_y &= \frac{-y_0}{\sqrt{x_0^2 + y_0^2}}\frac{k^2}{(2kt)^{3/2}}. \tag{\textcircled{3}}
+  \end{align}
+
+  (2) 为联合式~\textcircled{1} 消去式~\textcircled{2} 中的 $x_0, y_0$，先由式~\textcircled{1} 得
+  \begin{equation}
+    \frac{x_0}{\sqrt{x_0^2 + y_0^2}} = \frac{x}{\sqrt{2kt}}, \qquad
+    \frac{y_0}{\sqrt{x_0^2 + y_0^2}} = \frac{y}{\sqrt{2kt}}, \qquad
+    2kt = x^2 + y^2. \tag{\textcircled{4}}
+  \end{equation}
+  再代入式~\textcircled{2}，得二维速度场分布：
+  \begin{equation}
+    v_x = \frac{kx}{x^2 + y^2}, \qquad v_y = \frac{ky}{x^2 + y^2}, \tag{\textcircled{5}}
+  \end{equation}
+  这是一个不随时间变化的速度场。将式~\textcircled{4} 代入式~\textcircled{3}，又可得二维加速度场分布：
+  \begin{equation}
+    a_x = \frac{-k^2 x}{(x^2 + y^2)^2}, \qquad a_y = \frac{-k^2 y}{(x^2 + y^2)^2}, \tag{\textcircled{6}}
+  \end{equation}
+  是一个不随时间变化的加速度场。
+
+  利用正文式~(6.10)，也可直接由式~\textcircled{5} 导得式~\textcircled{6}。例如：
+  \begin{align*}
+    a_x &= \frac{\partial v_x}{\partial t} + \frac{\partial v_x}{\partial x}v_x + \frac{\partial v_x}{\partial y}v_y \\
+        &= \frac{k(y^2 - x^2)}{(x^2 + y^2)^2}\frac{kx}{(x^2 + y^2)} + \frac{-2kxy}{(x^2 + y^2)^2}\frac{ky}{(x^2 + y^2)}
+         = \frac{-k^2 x}{(x^2 + y^2)^2}.
+  \end{align*}
+
+  (3) 将二维速度场中的流线方程记为 $y = y(x)$，图~\ref{fig:6-15} 中 $(x, y)$ 处切线的斜率一方面等于 $\mathrm{d}y/\mathrm{d}x$，另一方面又等于 $v_y/v_x$，即有
+  \[
+    \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{v_y}{v_x} = \frac{y}{x}.
+  \]
+  积分得
+  \[
+    y = \alpha x, \qquad \alpha\text{: 不定常量.}
+  \]
+  对应的流线如图~\ref{fig:6-16} 所示。
+
+  \begin{center}
+    \begin{minipage}{0.44\textwidth}\centering
+      \input{figures/tikz/fig6_15.tex}
+      \captionof{figure}{}\label{fig:6-15}
+    \end{minipage}\hfill
+    \begin{minipage}{0.44\textwidth}\centering
+      \input{figures/tikz/fig6_16.tex}
+      \captionof{figure}{}\label{fig:6-16}
+    \end{minipage}
+  \end{center}
+\end{proof}
+
+\subsection{质量守恒和连续性方程}
+
+流动中流体的总质量应保持不变。在空间中取一区域，流体质量的守恒性表现为经由区域界面流出的流体质量等于区域内流体质量的减少量，这就是\textbf{连续性方程}。
+
+将所讨论的流体区域体积记为 $V$，表面积记为 $S$，表面上取一小面元，它的面元矢量记作 $\mathrm{d}\bm{S}$，该面元处流速记作 $\bm{v}$，流体密度记作 $\rho$。参照图~\ref{fig:6-17}，$\mathrm{d}t$ 时间内经此面元流出的流体均在图中小平行六面体内，体积等于 $(\bm{v}\mathrm{d}t)\cdot\mathrm{d}\bm{S}$，故流出的流体质量为
+\[
+  \rho(\bm{v}\mathrm{d}t)\cdot\mathrm{d}\bm{S},
+\]
+$\mathrm{d}t$ 时间内经表面 $S$ 流出的流体质量便是
+\[
+  \left[\oint_S \rho\bm{v}\cdot\mathrm{d}\bm{S}\right]\mathrm{d}t.
+\]
+经 $\mathrm{d}t$ 时间，区域内因密度发生变化造成的质量减少量为
+\[
+  -\left[\frac{\mathrm{d}}{\mathrm{d}t}\iiint_V \rho\,\mathrm{d}V\right]\mathrm{d}t
+  = -\left[\iiint_V \frac{\partial\rho}{\partial t}\,\mathrm{d}V\right]\mathrm{d}t.
+\]
+
+\begin{center}
+  \input{figures/tikz/fig6_17.tex}
+  \captionof{figure}{}\label{fig:6-17}
+\end{center}
+
+据质量守恒，得
+\[
+  \left[\oint_S \rho\bm{v}\cdot\mathrm{d}\bm{S}\right]\mathrm{d}t
+  = -\left[\iiint_V \frac{\partial\rho}{\partial t}\,\mathrm{d}V\right]\mathrm{d}t,
+\]
+即有
+\begin{equation}
+  \oint_S \rho\bm{v}\cdot\mathrm{d}\bm{S} + \iiint_V \frac{\partial\rho}{\partial t}\,\mathrm{d}V = 0, \tag{6.11}
+\end{equation}
+这就是连续性方程。
+
+密度不随空间位置和时间变化的流体，称为\textbf{不可压缩流体}。这样的流体，因
+\[
+  \rho(x, y, z, t) = \rho\text{（常量）},
+\]
+连续性方程简化成
+\begin{equation}
+  \oint_S \bm{v}\cdot\mathrm{d}\bm{S} = 0. \tag{6.12}
+\end{equation}
+
+\subsection{定常流动}
+
+速度场不随时间变化的流动，即
+\begin{equation}
+  \bm{v} = \bm{v}(x, y, z) \tag{6.13}
+\end{equation}
+的流动，称为\textbf{定常流动}。流体作定常流动时，据式~(6.10)，流体的加速度场也不随时间变化，即有
+\begin{equation}
+  \bm{a} = \bm{a}(x, y, z). \tag{6.14}
+\end{equation}
+
+定常流动时，空间的流线分布不随时间变化。流线是每一时刻在空间画出的假想曲线，迹线是经过时间累积，在空间画出的假想曲线。流体流动时，在 $t$ 到 $t + \mathrm{d}t$ 极短时间内，质元沿某条相应的流线运动。如果不是定常流动，到了 $t + \mathrm{d}t$ 时刻，该质元进入 $t + \mathrm{d}t$ 时刻的一条新流线运动，因此经过时间累积所得的质元迹线与各时刻的流线通常都是不同的。定常流动时，所有时刻的流线一致，质元将沿着一条不随时间变化的流线运动，迹线分布自然与流线分布重合。此时，质元沿流线运动，速度仍然可以变化，加速度可以不为零，但是如式~(6.14) 所述，任一时刻质元的加速度仅由它所在空间位置 $(x, y, z)$ 确定。
+
+定常流动中的流管结构稳定。取图~\ref{fig:6-18} 所示流管，流体不会经侧面流出或流入，式~(6.11) 中的第一项积分式简化为
+\[
+  \oint_S \rho\bm{v}\cdot\mathrm{d}\bm{S}
+  = \iint_{S_1} \rho_1\bm{v}_1\cdot\mathrm{d}\bm{S}_1
+  + \iint_{S_2} \rho_2\bm{v}_2\cdot\mathrm{d}\bm{S}_2.
+\]
+定常流动时流体密度不会随时间变化，式~(6.11) 中的第二项积分得零，即
+\[
+  \iiint_V \frac{\partial\rho}{\partial t}\,\mathrm{d}V = 0,
+\]
+连续性方程便简化成
+\begin{equation}
+  \iint_{S_1} \rho_1\bm{v}_1\cdot\mathrm{d}\bm{S}_1
+  + \iint_{S_2} \rho_2\bm{v}_2\cdot\mathrm{d}\bm{S}_2 = 0. \tag{6.15}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig6_18.tex}
+  \captionof{figure}{}\label{fig:6-18}
+\end{center}
+
+若称单位时间通过流管截面的流体质量为\textbf{质量流量}，记作 $Q_m$，那么经截面 $S_1, S_2$ 的质量流量分别为
+\[
+  Q_{m1} = \left|\iint_{S_1} \rho_1\bm{v}_1\cdot\mathrm{d}\bm{S}_1\right|, \qquad
+  Q_{m2} = \left|\iint_{S_2} \rho_2\bm{v}_2\cdot\mathrm{d}\bm{S}_2\right|.
+\]
+$Q_{m1}, Q_{m2}$ 都取正，面积分值有正有负，加绝对号后便一律取正。式~(6.15) 表明，
+\[
+  Q_{m1} = Q_{m2}.
+\]
+这可引申为：定常流动时，流管任一截面的质量流量相同。
+
+如果流体是不可压缩的，$\rho_1 = \rho_2$，式~(6.15) 进一步简化成
+\begin{equation}
+  \iint_{S_1} \bm{v}_1\cdot\mathrm{d}\bm{S}_1
+  + \iint_{S_2} \bm{v}_2\cdot\mathrm{d}\bm{S}_2 = 0. \tag{6.16}
+\end{equation}
+若称单位时间通过流管截面的流体体积为\textbf{体积流量}，记作 $Q_V$，那么式~(6.16) 表明，不可压缩的流体作定常流动时，流管任一截面的体积流量相同。再设图~\ref{fig:6-18} 中流管 $S_1$ 截面上 $\bm{v}_1$ 处处垂直于 $\mathrm{d}\bm{S}_1$，且 $v_1$ 处处相同；$S_2$ 截面上 $\bm{v}_2$ 处处垂直于 $\mathrm{d}\bm{S}_2$，且 $v_2$ 处处相同，式~(6.16) 便简化成
+\begin{equation}
+  v_1 S_1 = v_2 S_2. \tag{6.17}
+\end{equation}
+质量流量、体积流量又常泛称为\textbf{流量}，简单地都用 $Q$ 表示。
+
+流体的流动与参考系有关。例如相对地面静止的湖水，相对行驶在湖岸上的汽车便是流动的。流体相对某个参考系作定常流动，相对另一个参考系未必作定常流动。
+
+\begin{example}
+  图~\ref{fig:6-19} 所示的参考系 $S'$ 相对参考系 $S$ 沿 $x$ 轴运动，速度大小为 $u$ 常量，$t = 0$ 时 $O$ 与 $O'$ 重合。某流体在 $S$ 系中作定常流动，二维速度场分布如例~4 中式~\textcircled{5} 所示，试求流体在 $S'$ 系中的二维速度场分布。
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig6_19.tex}
+  \captionof{figure}{}\label{fig:6-19}
+\end{center}
+
+\begin{proof}[解]
+  $S, S'$ 系之间的平面坐标变换和速度变换分别为
+  \begin{align*}
+    x &= x' + ut, & y &= y', \\
+    v_x &= v_x' + u, & v_y &= v_y',
+  \end{align*}
+  代入例~4 中的式~\textcircled{5}，得 $S'$ 系中的二维速度场分布为
+  \[
+    v_x' = \frac{k(x' + ut)}{(x' + ut)^2 + y'^2} - u, \qquad
+    v_y' = \frac{ky'}{(x' + ut)^2 + y'^2}.
+  \]
+  可见不再是定常流动。
+\end{proof}
+
+\section{理想流体的定常流动}
+
+\subsection{理想流体的定常流动}
+
+流体流动时通过面接触彼此施加的力，仍可分解成法向力和切向力。法向力还是采用压强描述，切向力表现为流层间有阻动和拉动效应，这样的力其实是内摩擦力，流体力学中称为\textbf{黏力}。各种流体的黏力强弱不同，气体黏性弱于液体，有些液体（例如水）的黏性也很小，常可略去。
+
+流体流动时，质元所到之处动力学环境不同，密度会有变化。气体密度变化较为显著，液体密度变化很小，又常可略去。
+
+流体力学中称没有黏性（无黏力）且不可压缩（密度处处相同）的流体为\textbf{理想流体}，也有些书籍中将没有黏性的流体都称为理想流体。理想流体是一种模型化的流体，其中的动力学结构得到了简化。
+
+定常流动时，流体沿稳定的流管运动，容易分析它的动量、能量变化，下面将讨论理想流体作定常流动时的冲量-动量关系和功-能关系。
+
+\subsection{动量定理}
+
+取图~\ref{fig:6-20} 所示流管中的流体作为考察对象，为简化，设端面 $S_1$ 各处 $\bm{v}_1$ 相同且均与面元垂直，端面 $S_2$ 各处 $\bm{v}_2$ 也相同且与面元垂直。经 $\mathrm{d}t$ 时间，该段流体两端面分别经位移 $\bm{v}_1\mathrm{d}t, \bm{v}_2\mathrm{d}t$ 从初位置 $1$ 和 $2$ 到达新位置 $1'$ 和 $2'$，系统动量增量 $\mathrm{d}\bm{p}$ 等于 $t + \mathrm{d}t$ 时刻流体 $1'22'$ 的动量减去 $t$ 时刻流体 $11'2$ 的动量。不可压缩流体作定常流动时，无论由哪部分流体占据 $1'\sim 2$ 区域，动量都是相同的，故 $\mathrm{d}\bm{p}$ 就等于 $t + \mathrm{d}t$ 时刻在 $2\sim 2'$ 部位的流体与 $t$ 时刻在 $1\sim 1'$ 部位的流体之间的动量差，即有
+\[
+  \mathrm{d}\bm{p} = \rho S_2 v_2\mathrm{d}t\,\bm{v}_2 - \rho S_1 v_1\mathrm{d}t\,\bm{v}_1.
+\]
+参考式~(6.17)，流管的质量流量为
+\[
+  Q_m = \rho S_2 v_2 = \rho S_1 v_1,
+\]
+得
+\[
+  \mathrm{d}\bm{p} = Q_m(\bm{v}_2 - \bm{v}_1)\mathrm{d}t.
+\]
+据质点系动量定理，此项增量由流管流体所受合外力 $\bm{F}_{\text{合}}$ 提供的冲量引起，即有
+\[
+  \bm{F}_{\text{合}}\mathrm{d}t = Q_m(\bm{v}_2 - \bm{v}_1)\mathrm{d}t,
+\]
+得
+\begin{equation}
+  \bm{F}_{\text{合}} = Q_m(\bm{v}_2 - \bm{v}_1), \tag{6.18}
+\end{equation}
+这就是理想流体定常流动时动量定理的表现形式。
+
+\begin{center}
+  \input{figures/tikz/fig6_20.tex}
+  \captionof{figure}{}\label{fig:6-20}
+\end{center}
+
+合外力 $\bm{F}_{\text{合}}$ 中包括流管两端面 $1, 2$ 处的流体施加的压力之和 $\bm{F}_{12}$、流管侧面外的流体施加的压力之和 $\bm{F}_{\text{侧}}$ 以及流管内流体所受的重力 $\bm{G}$。
+
+高压水枪喷出的细水束经一段自由运动路程，遇前方固定的被喷射物体后，速度从 $v_1 = v$ 锐降到 $v_2 = 0$。自由段流管端面 $1$ 处的流体压力、$\bm{F}_{\text{侧}}$、$\bm{G}$ 等均可略去，端面 $2$ 处的流体压力被物体阻挡力代替。物体受喷面积 $S$ 处水束冲力形成的压强为
+\[
+  p = \frac{Q_m v}{S} = \rho v^2.
+\]
+若取 $v = 500\,\mathrm{m/s}$，将 $\rho = 1.0 \times 10^3\,\mathrm{kg/m^3}$ 代入，得
+\[
+  p = 2500 \times 10^5\,\mathrm{Pa},
+\]
+相当于 $2500$ 个大气压，这样的高速细水束能用于切割金属材料。
+
+流体在弯曲的实物管道中作定常流动时，$\bm{F}_{\text{侧}}$ 由管道施加的力代替。流体流速较大时，$\bm{G}$ 常可略去，得
+\[
+  \bm{F}_{\text{侧}} = Q_m(\bm{v}_2 - \bm{v}_1) - \bm{F}_{12},
+\]
+流体对管道的反作用力 $\bm{F} = -\bm{F}_{\text{侧}}$，便是
+\begin{equation}
+  \bm{F} = \bm{F}_{12} + Q_m(\bm{v}_1 - \bm{v}_2). \tag{6.19}
+\end{equation}
+
+\begin{example}
+  不计重力，略去端面外流体压力，试求密度为 $\rho$、流速为 $v$ 的流体在图~\ref{fig:6-21} 中截面 $S$ 均匀的 $90^\circ$ 弯管处给管的作用力 $\bm{F}$ 的大小。
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig6_21.tex}
+  \captionof{figure}{}\label{fig:6-21}
+\end{center}
+
+\begin{proof}[解]
+  略去 $\bm{F}_{12}$，有
+  \begin{align*}
+    \bm{F} &= Q_m(\bm{v}_1 - \bm{v}_2), \\
+    Q_m &= \rho v S, \qquad v_1 = v_2 = v,
+  \end{align*}
+  即得
+  \[
+    F = \sqrt{2}\rho v^2 S.
+  \]
+\end{proof}
+
+\subsection{伯努利方程}
+
+考虑重力作用，理想流体作定常流动时的功能关系即为\textbf{伯努利方程}。
+
+设置竖直向上的坐标 $h$，取图~\ref{fig:6-22} 所示细流管中 $1\sim 2$ 段流体，端面 $1, 2$ 都是与该处速度 $\bm{v}_1, \bm{v}_2$ 垂直的小面元，面积分别记为 $\Delta S_1, \Delta S_2$，$1, 2$ 处流体压强各为 $p_1, p_2$，高度各为 $h_1, h_2$。经 $\mathrm{d}t$ 时间，$1\sim 2$ 区域内的流体到达 $1'\sim 2'$ 区域，内力不作功，流管侧面的外力与侧面垂直，也不作功，两端面的外力作功之和为
+\[
+  \mathrm{d}w = p_1\Delta S_1 v_1\mathrm{d}t - p_2\Delta S_2 v_2\mathrm{d}t.
+\]
+将细管体积流量
+\[
+  \Delta Q_V = \Delta S_1\cdot v_1 = \Delta S_2\cdot v_2
+\]
+代入，得
+\[
+  \mathrm{d}w = (p_1 - p_2)\Delta Q_V\mathrm{d}t.
+\]
+$\mathrm{d}t$ 期间该段流体动能增量 $\mathrm{d}E_{\mathrm{k}}$ 等效为 $1\sim 1'$ 部位流体移到 $2\sim 2'$ 部位后的动能增量，即有
+\[
+  \mathrm{d}E_{\mathrm{k}} = \frac{1}{2}\rho(\Delta S_2\cdot v_2\mathrm{d}t)v_2^2 - \frac{1}{2}\rho(\Delta S_1\cdot v_1\mathrm{d}t)v_1^2
+  = \frac{1}{2}\rho(v_2^2 - v_1^2)\Delta Q_V\mathrm{d}t.
+\]
+$\mathrm{d}t$ 期间该段流体重力势能增量 $\mathrm{d}E_{\mathrm{p}}$ 等效为 $1\sim 1'$ 部位流体移到 $2\sim 2'$ 部位后的重力势能增量，即有
+\[
+  \mathrm{d}E_{\mathrm{p}} = \rho\Delta S_2 v_2\mathrm{d}t\,gh_2 - \rho\Delta S_1 v_1\mathrm{d}t\,gh_1
+  = \rho g(h_2 - h_1)\Delta Q_V\mathrm{d}t.
+\]
+由质点系功能关系 $\mathrm{d}w = \mathrm{d}E_{\mathrm{k}} + \mathrm{d}E_{\mathrm{p}}$，得
+\begin{equation}
+  p_2 + \frac{1}{2}\rho v_2^2 + \rho gh_2 = p_1 + \frac{1}{2}\rho v_1^2 + \rho gh_1. \tag{6.20}
+\end{equation}
+由于细管中 $1, 2$ 位置是任取的，因此可以一般地表述成
+\begin{equation}
+  p + \frac{1}{2}\rho v^2 + \rho gh = \text{常量}. \tag{6.21}
+\end{equation}
+这就是伯努利方程，由伯努利（D.~Bernoulli，1700—1782）于 $1738$ 年首先给出。
+
+\begin{center}
+  \input{figures/tikz/fig6_22.tex}
+  \captionof{figure}{}\label{fig:6-22}
+\end{center}
+
+需要注意，一是对于不同的细流管，方程中的常量一般不相同。二是对于大流管，如果端面 $1$ 各处 $h_1, p_1$（严格或近似）相同，各处 $\bm{v}_1$（严格或近似）相同且与面元垂直，端面 $2$ 各处 $h_2, p_2$（严格或近似）相同，各处 $\bm{v}_2$（严格或近似）相同且与面元垂直，那么以式~(6.20) 表述的伯努利方程仍然成立。
+
+伯努利方程可解释流动中出现的若干现象，具有指导意义。
+
+流管内高度差的影响可以略去时，式~(6.21) 中的 $\rho gh$ 项可以删去，简化成
+\begin{equation}
+  p + \frac{1}{2}\rho v^2 = \text{常量}. \tag{6.22}
+\end{equation}
+此式表明，流速大处压强小，流速小处压强大。结合连续性方程，可得这样的结论：流管截面积小处流速大，压强小；截面积大处流速小，压强大。
+
+两船平行航行时以船为参考系（近似处理成惯性系），俯视的水流如图~\ref{fig:6-23} 所示。在图的中间部位水面下方取一流管，两船内侧 $A$ 处截面积小、流速大、压强 $p_A$ 小，船前方 $B$ 处截面积大、流速小、压强 $p_B$ 大。图中在两船外侧 $C$ 处附近的流线几乎平行，流管远近截面积变化可略，$C$ 处压强 $p_C$ 与左侧远处压强相同。同理，$B$ 处左侧流线几乎平行，$p_B$ 与左侧远处压强相同，便有
+\[
+  p_C = p_B > p_A,
+\]
+两船外侧水压大于内侧水压，会使两船相碰，这种现象造成的事故在航海史上屡有记载，因此规定船舶不可平行航行。
+
+\begin{center}
+  \input{figures/tikz/fig6_23.tex}
+  \captionof{figure}{}\label{fig:6-23}
+\end{center}
+
+图~\ref{fig:6-24} 所示的喷雾器，其工作原理也可据式~(6.22) 得到阐述。喷嘴处气流速度大、压强小，容器中的药液便被吸上，与高速气流混合成雾状物射出。图~\ref{fig:6-25} 所示的水流抽气机，也是根据相同的原理设计制成的。
+
+\begin{center}
+  \begin{minipage}{0.33\textwidth}\centering
+    \input{figures/tikz/fig6_24.tex}
+    \captionof{figure}{}\label{fig:6-24}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_25.tex}
+    \captionof{figure}{}\label{fig:6-25}
+  \end{minipage}\hfill
+  \begin{minipage}{0.31\textwidth}\centering
+    \input{figures/tikz/fig6_26.tex}
+    \captionof{figure}{}\label{fig:6-26}
+  \end{minipage}
+\end{center}
+
+有些现象中流管内流体高度差起着主要的作用。图~\ref{fig:6-26} 中，桶下侧小孔 $B$ 处液体流出的速度 $v$ 显然与桶内液面相对小孔的高度 $h$ 有关。严格而言，图中液体的流速分布随时间变化，小孔截面 $S$ 远小于桶的截面 $S_0$ 时，变化缓慢，在一小段时间内可近似处理成定常流动。取包含全部液体的大流管，据式~(6.20) 可得
+\[
+  p_B + \frac{1}{2}\rho v^2 = p_A + \frac{1}{2}\rho v_A^2 + \rho gh.
+\]
+$A$ 处液面下降加速度几乎为零，压强 $p_A = p_0$，其中 $p_0$ 是大气压。$B$ 处流体质元若都沿水平方向流出，竖直方向无加速度，又有 $p_B = p_0$。据连续性方程，$v_A, v$ 间的关系为
+\[
+  v_A = \frac{S}{S_0}v \ll v,
+\]
+将 $v_A$ 略去，便得小孔流速
+\[
+  v = \sqrt{2gh}.
+\]
+
+如果 $B$ 处出口呈喇叭形，如图~\ref{fig:6-27}(a) 所示。出口处流线已成水平，$p_B = p_0$ 成立。一般小孔，出口处流线如图~\ref{fig:6-27}(b) 所示，开始时流管收缩，流体质元有竖直方向加速度，$p_B \neq p_0$，到 $B'$ 处，流线水平，$p_{B'} = p_0$，小孔流速实为 $B'$ 处流速。$B'$ 处流管截面积比值 $S'/S = \alpha$ 称为\textbf{收缩系数}，$\alpha$ 约为 $61\% \sim 64\%$。
+
+\begin{center}
+  \begin{minipage}{0.54\textwidth}\centering
+    \input{figures/tikz/fig6_27.tex}
+    \captionof{figure}{}\label{fig:6-27}
+  \end{minipage}\hfill
+  \begin{minipage}{0.42\textwidth}\centering
+    \input{figures/tikz/fig6_28.tex}
+    \captionof{figure}{}\label{fig:6-28}
+  \end{minipage}
+\end{center}
+
+将一根 L 型开口空管，如图~\ref{fig:6-28} 所示，插入流速为 $v$ 的液体内，部分液体进入管内，稳定后管内静止液体的液面高度记为 $h$。在流动的流体中沿流线 $AB$ 取一极细的流管，$B$ 处流速为零，便有
+\[
+  p_A + \frac{1}{2}\rho v^2 = p_B, \qquad \text{且}\quad p_A \approx p_0,
+\]
+其中 $p_0$ 为大气压。管内 $B$ 处液体静止，压强必与管外 $B$ 处压强相同，即内外有相同的 $p_B$。据静止流体压强随高度的变化，又有
+\[
+  p_B = p_0 + \rho gh,
+\]
+得
+\[
+  v = \sqrt{2gh}.
+\]
+于是，通过 $h$ 可测出流速 $v$，这样的管子称为\textbf{皮托管}。
+
+用于测量流体体积流量的文丘里流量计如图~\ref{fig:6-29} 所示，它由变截面管与连通的下方 U 形管组成，U 形管内装有水银。将变截面管串联在被测流体的主管道（图中未画出）中，U 形管内将浸入部分流体，稳定后管内水银处于静止状态，两侧水银面形成高度差 $h$。据伯努利方程，截面 $1, 2$ 处流动流体参量间的关系为
+\[
+  p_1 + \frac{1}{2}\rho v_1^2 = p_2 + \frac{1}{2}\rho v_2^2,
+\]
+式中 $\rho$ 是流体密度，$p_1, p_2$ 分别与 U 形管左、右侧静止流体上端面压强相同，即有
+\[
+  p_1 - p_2 = (\rho_{\mathrm{Hg}} - \rho)gh.
+\]
+截面 $1, 2$ 处体积流量为
+\[
+  Q_V = v_1 S_1 = v_2 S_2,
+\]
+联立上述三式，可解得
+\[
+  Q_V = \sqrt{\frac{2(\rho_{\mathrm{Hg}} - \rho)gh\,S_1^2 S_2^2}{\rho(S_1^2 - S_2^2)}}.
+\]
+
+\begin{center}
+  \begin{minipage}{0.46\textwidth}\centering
+    \input{figures/tikz/fig6_29.tex}
+    \captionof{figure}{}\label{fig:6-29}
+  \end{minipage}\hfill
+  \begin{minipage}{0.46\textwidth}\centering
+    \input{figures/tikz/fig6_30.tex}
+    \captionof{figure}{}\label{fig:6-30}
+  \end{minipage}
+\end{center}
+
+图~\ref{fig:6-30} 所示为另一种文丘里流量计，向下的 U 形管被两根向上的开口空直管代替。被测流体进入两直管静止后，若液面高度差为 $h$，则流量为
+\[
+  Q_V = \sqrt{\frac{2gh\,S_1^2 S_2^2}{S_1^2 - S_2^2}}.
+\]
+
+\begin{example}
+  当水塔中水面不够高时，会出现这样的现象：楼下用户不放水时，楼上用户可以放出水来，楼下用户放水时，楼上用户就放不出水来，试给以解释。
+\end{example}
+
+\begin{proof}[解]
+  水塔、用户 $1$、用户 $2$ 如图~\ref{fig:6-31} 所示，高度参量间显然已设定
+  \[
+    h_0 > h_1 + h_2,
+  \]
+  确保楼下用户 $1$ 不放水时，楼上用户 $2$ 可以放出水来。还可以合理地假设水塔截面积远大于主管道截面积 $S_0$，$S_0$ 大于用户水龙头截面积 $S$。
+
+  \begin{center}
+    \input{figures/tikz/fig6_31.tex}
+    \captionof{figure}{}\label{fig:6-31}
+  \end{center}
+
+  用户 $1$ 放水时，水速记为 $v_1$，则有
+  \[
+    p_0 + \rho gh_0 = p_0 + \frac{1}{2}\rho v_1^2 + \rho gh_1,
+  \]
+  得
+  \[
+    \frac{1}{2}\rho v_1^2 = \rho g(h_0 - h_1).
+  \]
+  图中拐点 $R$ 处参量均加下标 $R$，有
+  \begin{align*}
+    p_R + \frac{1}{2}\rho v_R^2 + \rho gh_1 &= p_0 + \frac{1}{2}\rho v_1^2 + \rho gh_1, \\
+    v_R S_0 &= v_1 S,
+  \end{align*}
+  得
+  \[
+    p_R = p_0 + \frac{1}{2}\rho v_1^2\frac{S_0^2 - S^2}{S_0^2}
+        = p_0 + \rho g(h_0 - h_1)\frac{S_0^2 - S^2}{S_0^2}.
+  \]
+  若用户 $2$ 未放水，$R$ 上方有静止的水，高度记为 $h_2'$，又有
+  \[
+    p_R = p_0 + \rho gh_2',
+  \]
+  得
+  \[
+    h_2' = \frac{S_0^2 - S^2}{S_0^2}(h_0 - h_1).
+  \]
+  用户 $2$ 可放水的条件是 $h_2' > h_2$，因此
+  \begin{align*}
+    h_2' \leqslant h_2 \text{ 时，即 } h_0 &\leqslant h_1 + \frac{S_0^2}{S_0^2 - S^2}h_2 \text{ 时，用户 $2$ 放不出水来；} \\
+    h_2' > h_2 \text{ 时，即 } h_0 &> h_1 + \frac{S_0^2}{S_0^2 - S^2}h_2 \text{ 时，用户 $2$ 可放出水来。}
+  \end{align*}
+\end{proof}
+
+\begin{example}
+  半径 $R$ 的圆柱形水桶，以恒定的角速度 $\omega$ 绕中央轴转动，稳定时桶的侧壁小孔在桶中水面最低处的下方 $h$ 处，如图~\ref{fig:6-32} 所示，试求小孔流速 $v$。
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig6_32.tex}
+  \captionof{figure}{}\label{fig:6-32}
+\end{center}
+
+\begin{proof}[解]
+  在水桶参考系中，水除了有重力势能外还有离心势能。沿图示流线取细流管，伯努利方程修正为
+  \[
+    p_0 + \rho gh + \frac{1}{2}\rho v_0^2 = p_0 - \frac{1}{2}\rho\omega^2 R^2 + \frac{1}{2}\rho v^2, \qquad p_0\text{: 大气压.}
+  \]
+  对于小孔，仍因 $v \gg v_0$，可略去式中 $v_0^2$ 项，即得
+  \[
+    v = \sqrt{2gh + \omega^2 R^2}.
+  \]
+\end{proof}
+
+\section{黏性流体的流动}
+
+\subsection{黏滞定律}
+
+真实流体在流动时，相互接触的部位之间若存在相对滑动，就会出现阻碍相对滑动的内摩擦力，即\textbf{黏力}。宏观上黏力表现为流动慢的流体对流动快的流体有阻力作用，流动快的流体对流动慢的流体有拉力作用。微观方面考察，气态流体中的分子既有随气流的宏观运动，又有不规则的热运动，不同流速层气体分子很容易因热运动而互相换位或彼此碰撞，形成流速层之间宏观动量的交换，即出现黏滞现象。液态流体中各个分子热运动的空间范围很小，不同流速层之间的动量交换主要是通过分子团在相对滑动中因形变互相施力来实现的。
+
+\begin{center}
+  \input{figures/tikz/fig6_33.tex}
+  \captionof{figure}{}\label{fig:6-33}
+\end{center}
+
+为定量分析黏力，可设置流体沿图~\ref{fig:6-33} 的 $z$ 轴分层流动，即有 $v = v(z)$ 的流速分布。流体中取垂直于 $z$ 轴的小面元 $\mathrm{d}S$，面元上、下方流体互施黏力，这是一对作用力、反作用力。考察下方流体对上方流体施加的黏力 $\mathrm{d}f$，实验中发现，对大多数流体都有
+\[
+  \mathrm{d}f \propto \mathrm{d}S, \qquad \mathrm{d}f \propto \frac{\mathrm{d}v}{\mathrm{d}z},
+\]
+其中 $\mathrm{d}v/\mathrm{d}z$ 称为流速 $v$ 沿 $z$ 轴方向的\textbf{速度梯度}，引入比例系数 $\eta$，可将 $\mathrm{d}f$ 表述成
+\begin{equation}
+  \mathrm{d}f = \eta\frac{\mathrm{d}v}{\mathrm{d}z}\,\mathrm{d}S. \tag{6.23}
+\end{equation}
+若 $v$ 随 $z$ 增大，$\mathrm{d}v/\mathrm{d}z > 0, \mathrm{d}f > 0$，表明沿 $z$ 轴的下方流体对上方流体的黏力是阻碍性的；若 $v$ 随 $z$ 减小，$\mathrm{d}v/\mathrm{d}z < 0, \mathrm{d}f < 0$，表明下方流体对上方流体的黏力是拉动性的。
+
+式~(6.23) 称为\textbf{黏滞定律}，$\eta$ 称为流体的\textbf{黏度}。在 SI 中，$\eta$ 的单位是 $\mathrm{kg/(m\cdot s)}$，称为 $\mathrm{Pa\cdot s}$（帕$\cdot$秒），即有
+\begin{equation}
+  1\,\mathrm{Pa\cdot s} = 1\,\mathrm{kg/(m\cdot s)}. \tag{6.24}
+\end{equation}
+
+$\eta$ 随流体而异，气体的黏度较小，液体的黏度较大，见表~\ref{tab:6-1}。黏度随温度而变，对于气体，$\eta$ 随温度升高而增大，对于液体，$\eta$ 随温度升高而减小，见表~\ref{tab:6-2}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{流体黏度(1)}\label{tab:6-1}
+  \begin{tabular}{lcllcl}
+    \toprule
+    液体 & 温度/$^\circ\mathrm{C}$ & $\eta/(\mathrm{Pa\cdot s})$ & 气体 & 温度/$^\circ\mathrm{C}$ & $\eta/(\mathrm{Pa\cdot s})$ \\
+    \midrule
+    甘油 & 20 & $830 \times 10^{-3}$ & 氮 & 20 & $19.6 \times 10^{-6}$ \\
+    乙醇 & 20 & $16 \times 10^{-3}$ & 空气 & 20 & $18.1 \times 10^{-6}$ \\
+    酒精 & 20 & $1.20 \times 10^{-3}$ & 二氧化碳 & 20 & $14.8 \times 10^{-6}$ \\
+    水   & 20 & $1.00 \times 10^{-3}$ & 甲烷 & 20 & $11.0 \times 10^{-6}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{流体黏度(2)}\label{tab:6-2}
+  \begin{tabular}{lcllcl}
+    \toprule
+    液体 & 温度/$^\circ\mathrm{C}$ & $\eta/(\mathrm{Pa\cdot s})$ & 气体 & 温度/$^\circ\mathrm{C}$ & $\eta/(\mathrm{Pa\cdot s})$ \\
+    \midrule
+    酒精 & 0  & $1.84 \times 10^{-3}$ & 二氧化碳 & 20  & $14.8 \times 10^{-6}$ \\
+         & 20 & $1.20 \times 10^{-3}$ &          & 302 & $27.0 \times 10^{-6}$ \\
+    水   & 0  & $1.79 \times 10^{-3}$ & 氢气     & 20  & $8.9 \times 10^{-6}$ \\
+         & 20 & $1.00 \times 10^{-3}$ &          & 251 & $13.0 \times 10^{-6}$ \\
+    水银 & 0  & $1.69 \times 10^{-3}$ & 水蒸气   & 0   & $9.0 \times 10^{-6}$ \\
+         & 20 & $1.55 \times 10^{-3}$ &          & 100 & $12.7 \times 10^{-6}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{层流与湍流}
+
+流体在不太粗的流管中较慢流动时，流速方向与管的轴线平行，黏性使速度分层变化，中间流速最大，与管壁接触处的流体因粘附在管壁处流速降为零，这样的流动称为\textbf{层流}。图~\ref{fig:6-34}(a) 中从杯内流入水平试管的墨水，随水流沿试管轴线流动，显示管内水的流动是层流。若流管转粗或流速较快，流体的速度便会出现与管的轴线垂直的分量，形成混乱的流动，如图~\ref{fig:6-34}(b) 所示，称为\textbf{湍流}。许多人都有这样的经验：在宽阔的河床中，水流急处尽是翻滚的湍流；点燃的烟头处刚冒出来的烟，开始时以层流方式竖直向上流动，速度增大到一定值时突然转变成湍流，如图~\ref{fig:6-35} 所示。
+
+\begin{center}
+  \begin{minipage}{0.48\textwidth}\centering
+    \input{figures/tikz/fig6_34.tex}
+    \captionof{figure}{}\label{fig:6-34}
+  \end{minipage}\hfill
+  \begin{minipage}{0.44\textwidth}\centering
+    \input{figures/tikz/fig6_35.tex}
+    \captionof{figure}{}\label{fig:6-35}
+  \end{minipage}
+\end{center}
+
+湍流是流体力学重点研究的对象，英国流体力学家雷诺（O.~Reynolds，1842—1912），早在 $1883$ 年便已通过大量实验总结出一个标志从层流向湍流转变的参数
+\begin{equation}
+  Re = \frac{\rho v r}{\eta}, \tag{6.25}
+\end{equation}
+这是一个量纲一的量，称之为\textbf{雷诺数}。式中 $v$ 是流体速度特征量（例如平均速度），$r$ 是管道半径。式~(6.25) 显示 $Re$ 与 $\eta/\rho$ 成反比，常称 $\eta/\rho$ 为流体的\textbf{运动黏度}。一般而言，$Re$ 越大越是容易形成湍流。从层流到湍流是有过渡区域的，对应的一段 $Re$ 值泛称为临界值，其实是一个数值范围。例如水平流管中的流体，$Re$ 的临界值为 $1000 \sim 2000$。
+
+同一种流体的两种流动，如果雷诺数相同，那么，或者同为层流，或者同为湍流。不仅如此，实验还发现这两种流动的形态和流线分布以及动力学性质也都是相似的，这就是\textbf{雷诺相似准则}。依据这一准则，可将大范围流体系统的动力学测试缩小为可在室内进行的实验。例如新设计的飞机在试飞前，为安全起见，需要“掌握”飞机升空后将会受到的气流作用力分布，航空研究部门为此建立了风洞实验室，对缩小的飞机模型进行测试。只要试验中的气流雷诺数与实际情况中的大气雷诺数相同，测得的数据即为需要“掌握”的真实数据。
+
+\begin{example}
+  抽水机通过半径 $r = 5 \times 10^{-2}\,\mathrm{m}$ 的水平光滑管子，将 $20^\circ\mathrm{C}$ 的水从一容器中抽出。若测得抽出水的体积流量 $Q_V = 4.1 \times 10^{-3}\,\mathrm{m^3/s}$，试问管中水的流动是层流还是湍流？
+\end{example}
+
+\begin{proof}[解]
+  由 $v = Q_V/\pi r^2$ 和式~(6.25)，得
+  \[
+    Re = \frac{\rho Q_V}{\pi r \eta}.
+  \]
+  将表~\ref{tab:6-2} 所给 $20^\circ\mathrm{C}$ 水的黏度值及其他已知数据代入后，可算得
+  \[
+    Re = 2.6 \times 10^4,
+  \]
+  远大于 $Re$ 的临界值，故为湍流。
+\end{proof}
+
+\subsection{泊肃叶公式}
+
+理想流体流动时，各部位间通过接触面实施的相互作用力都是法向的，而且法向应力或压强的大小只与空间位置有关而与接触面取向无关。黏性流体流动时，相互接触部位间存在着沿相对滑动方向的黏力，任一面元的法向应力即压强中既有与面元取向无关的非黏性成分，也有与面元取向有关的黏性成分。对黏力较小的流体，压强中与面元取向有关的成分可以略去，压强仍然是空间位置的函数。
+
+\begin{center}
+  \input{figures/tikz/fig6_36.tex}
+  \captionof{figure}{}\label{fig:6-36}
+\end{center}
+
+雷诺数较小时，黏性流体在水平管道内作层流。如果流动是定常的，从中央轴到管壁，流速有一稳定的法向分布 $v = v(r)$。取长 $L$ 的一段管道，两端压强差 $p_1 - p_2$ 显然会影响流速大小。如图~\ref{fig:6-36} 所示，取一半径为 $r$，与管道同轴的一段圆柱形流体，质心加速度为零，水平方向朝右的压力差应与 $r$ 柱面外流体通过 $r$ 柱面施加的朝左黏力平衡，即有
+\[
+  (p_1 - p_2)\pi r^2 = -\eta\frac{\mathrm{d}v}{\mathrm{d}r}\,2\pi r L.
+\]
+因考虑到 $\mathrm{d}v/\mathrm{d}r$ 取负，故等号右边添负号。整理上式，并将边条件 $v(R) = 0$ 代入，得
+\[
+  \int_0^v \mathrm{d}v = -\frac{p_1 - p_2}{2\eta L}\int_R^r r\,\mathrm{d}r,
+\]
+即有
+\begin{equation}
+  v = \frac{p_1 - p_2}{4\eta L}(R^2 - r^2). \tag{6.26}
+\end{equation}
+管道的体积流量便是
+\[
+  Q_V = \int_0^R v(r)\,2\pi r\,\mathrm{d}r,
+\]
+即
+\begin{equation}
+  Q_V = \frac{p_1 - p_2}{8\eta L}\pi R^4. \tag{6.27}
+\end{equation}
+利用这一结果，实验上可较方便地测定流体的黏度 $\eta$。法国科学家泊肃叶（J.~L.~Poiseuille，1799—1869）根据实验于 $1842$ 年给出这一结果，故称为\textbf{泊肃叶公式}。
+
+泊肃叶公式显示，该量 $Q_V$ 与管道半径 $R$ 的四次方成正比，也许这就是兽医为大动物注射用的针管较粗的原因。
+
+\begin{example}
+  犬的一根大动脉的内半径为 $4\,\mathrm{mm}$，血液的体积流量为 $1\,\mathrm{cm^3/s}$。已知血液黏度为 $2.084 \times 10^{-3}\,\mathrm{Pa\cdot s}$，取一段长为 $0.1\,\mathrm{m}$ 的大动脉。试求：(1) 两端压强差 $\Delta p$，(2) 维持此段血管中血液流动所需要的功率 $P$。
+\end{example}
+
+\begin{proof}[解]
+  (1) 由式~(6.27)，代入已给数据，可算得
+  \[
+    \Delta p = p_1 - p_2 = \frac{8\eta L Q_V}{\pi R^4} = 2.07\,\mathrm{Pa}.
+  \]
+
+  (2) 设管道内截面积为 $\mathrm{d}S$ 的面元上流速为 $v$，压强差 $\Delta p$ 提供的合力为
+  \[
+    \mathrm{d}F = \Delta p\cdot\mathrm{d}S,
+  \]
+  经 $\Delta t$ 时间作功
+  \[
+    \mathrm{d}W = \mathrm{d}F\cdot v\Delta t = \Delta p\cdot v\,\mathrm{d}S\cdot\Delta t.
+  \]
+  压强差在 $\Delta t$ 时间内对流体所作总功为
+  \[
+    \Delta W = \iint_S \mathrm{d}W = \Delta p\left[\iint_S v\,\mathrm{d}S\right]\Delta t,
+  \]
+  其中 $S$ 为管道截面积，显然有
+  \[
+    \iint_S v\,\mathrm{d}S = Q_V,
+  \]
+  即得
+  \[
+    \Delta W = \Delta p\cdot Q_V\Delta t.
+  \]
+  压强差 $\Delta p$ 提供的功率便是
+  \[
+    P = \frac{\Delta W}{\Delta t} = \Delta p\cdot Q_V.
+  \]
+  维持血管中血液流动所需功率 $P$ 等于压强差 $\Delta p$ 提供的功率，代入有关数据，可算得
+  \[
+    P = 2.07 \times 10^{-6}\,\mathrm{W}.
+  \]
+\end{proof}
+
+\subsection{类伯努利方程}
+
+理想流体定常流动时的功能关系表现为伯努利方程，不可压缩黏性流体定常流动时的功能关系中需补充黏力的作功因素，所得方程不妨称为\textbf{类伯努利方程}。
+
+仍取图~\ref{fig:6-22} 所示的流管，外部通过侧面施加的黏力在 $\mathrm{d}t$ 时间内作功记为 $\mathrm{d}W_{\text{黏外}}$，流管中流体内部黏力在 $\mathrm{d}t$ 时间内作功记为 $\mathrm{d}W_{\text{黏内}}$，黏力总的作功
+\begin{equation}
+  \mathrm{d}W_{\text{黏}} = \mathrm{d}W_{\text{黏外}} + \mathrm{d}W_{\text{黏内}}. \tag{6.28}
+\end{equation}
+$\mathrm{d}W_{\text{黏外}}$ 可能是负功，也可能是正功，$\mathrm{d}W_{\text{黏内}}$ 则必定是负功。作此补充后，流管中流体经 $\mathrm{d}t$ 时间的功能关系便是
+\begin{align*}
+  \mathrm{d}W_{\text{黏}} + \mathrm{d}W &= \mathrm{d}E_{\mathrm{k}} + \mathrm{d}E_{\mathrm{p}}, \\
+  \mathrm{d}W &= (p_1 - p_2)\Delta Q_V\mathrm{d}t, \\
+  \mathrm{d}E_{\mathrm{k}} &= \frac{1}{2}\rho(v_2^2 - v_1^2)\Delta Q_V\mathrm{d}t, \\
+  \mathrm{d}E_{\mathrm{p}} &= \rho g(h_2 - h_1)\Delta Q_V\mathrm{d}t,
+\end{align*}
+以上诸式可简化成
+\[
+  p_2 + \frac{1}{2}\rho v_2^2 + \rho gh_2
+  = \left(p_1 + \frac{1}{2}\rho v_1^2 + \rho gh_1\right) + \frac{\mathrm{d}W_{\text{黏}}}{\Delta Q_V\mathrm{d}t},
+\]
+引入
+\begin{equation}
+  w = -\frac{\mathrm{d}W_{\text{黏}}}{\Delta Q_V\mathrm{d}t}, \tag{6.29}
+\end{equation}
+得
+\begin{equation}
+  p_2 + \frac{1}{2}\rho v_2^2 + \rho gh_2
+  = \left(p_1 + \frac{1}{2}\rho v_1^2 + \rho gh_1\right) - w, \tag{6.30}
+\end{equation}
+这就是不可压缩黏性流体作定常流动时的类伯努利方程。方程中 $w$ 量可解释为端面 $1, 2$ 之间的流管中，单位体积流体在单位时间内为克服黏力作功而损耗的机械能。$\mathrm{d}W_{\text{黏}} < 0$ 时，$w > 0$，黏力作功使流体机械能减少，个别情况下，流管外的黏力是较大的拉力，不仅有 $\mathrm{d}W_{\text{黏外}} > 0$，且能使 $\mathrm{d}W_{\text{黏}} > 0$，则 $w < 0$，意味着内、外黏力作功的总效果是使流管内流体的机械能增加。
+
+石油在大的水平输油管道中的定常流动如图~\ref{fig:6-36} 所示，为讨论黏力对石油流动的影响，可在式~(6.30) 两边取平均，得
+\[
+  \bar{p}_2 + \frac{1}{2}\rho\overline{v_2^2} + \rho g\bar{h}_2
+  = \left(\bar{p}_1 + \frac{1}{2}\rho\overline{v_1^2} + \rho g\bar{h}_1\right) - \bar{w}.
+\]
+管壁黏力和石油内黏力均作负功，必有 $\bar{w} > 0$，上式中 $\overline{v_2^2} = \overline{v_1^2}$，$\bar{h}_2 = \bar{h}_1$，得
+\begin{equation}
+  \bar{p}_1 - \bar{p}_2 = \bar{w} > 0. \tag{6.31}
+\end{equation}
+可见管道两侧必须有正的压力差来对石油流体作正功以抵消黏力所作负功，维持石油的定常流动。
+
+小水渠中的流水如图~\ref{fig:6-37} 所示，水面与大气接触，$p_1, p_2$ 均为大气压，为使 $v_2 = v_1$，应有
+\[
+  h_1 - h_2 = \frac{w}{\rho g} > 0,
+\]
+这就是水往低处流的力学解释。
+
+\begin{center}
+  \begin{minipage}{0.38\textwidth}\centering
+    \input{figures/tikz/fig6_37.tex}
+    \captionof{figure}{}\label{fig:6-37}
+  \end{minipage}\hfill
+  \begin{minipage}{0.56\textwidth}\centering
+    \input{figures/tikz/fig6_38.tex}
+    \captionof{figure}{}\label{fig:6-38}
+  \end{minipage}
+\end{center}
+
+\begin{example}
+  黏性流体类伯努利方程演示装置如图~\ref{fig:6-38} 所示，其中参量 $h_1, h_4, l_1, l_2, l_3, l_4$ 均为已测得的量。略去大容器内流体机械能损耗，且设 $h_1$ 足够高。
+  \begin{enumerate}
+    \item[(1)] 试证三个竖直细管内静止液体的液面与水平细管开口端在同一直线上；
+    \item[(2)] 计算水平细管开口端流速 $v$。
+  \end{enumerate}
+\end{example}
+
+\begin{proof}[解]
+  (1) 大容器液面下降速度很慢，可略，水平细管 $1, 2, 3, 4$ 处流速与开口端流速同为 $v$。将大气压强记作 $p_0$，可建立下述方程：
+  \begin{align}
+    p_0 + \rho gh_1 &= p_1 + \frac{1}{2}\rho v^2, \tag{\textcircled{1}} \\
+    p_1 + \frac{1}{2}\rho v^2 &= p_2 + \frac{1}{2}\rho v^2 + w_1, \qquad w_1 \propto l_1, \notag \\
+    p_2 + \frac{1}{2}\rho v^2 &= p_3 + \frac{1}{2}\rho v^2 + w_2, \qquad w_2 \propto l_2, \notag \\
+    p_3 + \frac{1}{2}\rho v^2 &= p_4 + \frac{1}{2}\rho v^2 + w_3, \qquad w_3 \propto l_3, \notag \\
+    p_4 + \frac{1}{2}\rho v^2 &= p_0 + \frac{1}{2}\rho v^2 + w_4, \qquad w_4 \propto l_4, \notag
+  \end{align}
+  将 $w$ 与 $l$ 的比例系数记作 $a$，上面四个方程可简化为
+  \begin{align}
+    p_1 - p_2 &= al_1, \tag{\textcircled{2}} \\
+    p_2 - p_3 &= al_2, \tag{\textcircled{3}} \\
+    p_3 - p_4 &= al_3, \tag{\textcircled{4}} \\
+    p_4 - p_0 &= al_4. \tag{\textcircled{5}}
+  \end{align}
+  三个竖直细管中静止流体压强差关系为
+  \[
+    p_2 - p_0 = \rho gh_2, \qquad p_3 - p_0 = \rho gh_3, \qquad p_4 - p_0 = \rho gh_4,
+  \]
+  继而可得
+  \begin{equation}
+    p_2 - p_3 = \rho g(h_2 - h_3), \qquad p_3 - p_4 = \rho g(h_3 - h_4), \qquad p_4 - p_0 = \rho gh_4. \tag{\textcircled{6}}
+  \end{equation}
+  \textcircled{6} 式与 \textcircled{3}$\sim$\textcircled{5} 式联立，可得
+  \[
+    (h_2 - h_3) : (h_3 - h_4) : h_4 = l_2 : l_3 : l_4,
+  \]
+  这表明三个竖直管内静止流体液面与水平细管开口端在同一直线上。
+
+  (2) 将 \textcircled{1}$\sim$\textcircled{5} 式联立后，可得
+  \begin{equation}
+    p_0 + \rho gh_1 = p_0 + a(l_1 + l_2 + l_3 + l_4) + \frac{1}{2}\rho v^2, \tag{\textcircled{7}}
+  \end{equation}
+  \textcircled{5}\textcircled{6} 式联立后可得
+  \begin{equation}
+    a = \frac{\rho gh_4}{l_4}, \tag{\textcircled{8}}
+  \end{equation}
+  \textcircled{8} 式代入 \textcircled{7} 式得
+  \[
+    v = \sqrt{2g\left[h_1 - \frac{h_4}{l_4}(l_1 + l_2 + l_3 + l_4)\right]}.
+  \]
+\end{proof}
+
+\subsection{黏性流体中运动物体的受力}
+
+流体中静止的物体只受到浮力的作用，运动的物体还将受到其他力的作用，下面谈论的力均不涉及浮力。
+
+可以普遍地证明，物体在理想流体中作匀速平动时，所受合力必为零。均匀球体的情况最为简单，在原本静止的理想流体中令球体作匀速平动，稳定后取球体为参考系，流体相对球体形成定常流动，流线具有图~\ref{fig:6-39} 所示的对称分布。不计高度等因素，因无黏力，据伯努利方程可知，图中具有代表性的四个对称点 $C_1, C_2, C_3, C_4$ 处压强相同，流体对球体压力之和为零，压力相对球体质心的力矩之和也为零。引申后可以理解，质量分布和几何形状具有相同轴对称的物体，沿着对称轴方向在原本静止的理想流体中匀速平动，当流体相对物体达到稳定的流动状态时，流体对物体作用力之和为零，作用力相对物体质心的力矩之和也为零。对于其他物体，匀速运动情况下，稳定后理想流体作用力之和为零，但相对物体质心的力矩之和未必为零。顺便一提，为使理想流体相对物体能达到定常流动状态，流体所占据的空间应足够大，物体线度则须为有限。
+
+\begin{center}
+  \input{figures/tikz/fig6_39.tex}
+  \captionof{figure}{}\label{fig:6-39}
+\end{center}
+
+物体变速平动时，理想流体不可能相对物体达到定常流动状态。从原流体参考系观察，物体周围激起的流体运动情况不断变化，物体不停地向流体传输动量，物体所受合力不再为零。
+
+一般物体在理想流体中转动的情况较为复杂，球体的转动则相对简单。理想流体与球体间无黏性作用，球体的旋转不会带动流体。旋转的球体若无平动，周围的理想流体仍处于静止状态；旋转的球体兼有匀速平动时，稳定后理想流体在球心参考系中还是图~\ref{fig:6-39} 所示的对称定常流动，球体受力仍然为零。圆柱体绕中央轴旋转的情况与球体相同。
+
+物体在黏性流体中运动时，黏性会影响物体的受力。首先，粘附在物体表面的部分流体与外层流体间的黏性作用，会使物体直接受到黏性阻力作用。再者，黏性作用还会影响外围流体的流速分布、压强分布，从而使物体受到附加的压差力，其中包括纵向压差阻力和横向压差推力。
+
+\medskip\noindent\textbf{黏性阻力}\quad
+以平动为例，物体表面各部位所受黏力沿平动方向的合力不为零，使物体平动受阻。半径 $r$、平动速度为 $v$ 的球体，理论上可导得沿运动方向所受的合成黏性阻力大小为
+\begin{equation}
+  f_v = 4\pi r\eta v, \tag{6.32}
+\end{equation}
+式中 $\eta$ 是流体黏度。从成因上分析，球体表面各部位所受黏力与各部位面积成正比，与各部位附近流速梯度成正比。在球体参考系中黏附层流速为零，黏附层外流速最大可达 $v$，流速梯度的平均值可近似取为 $v/r$。作为估算，第一个因素使 $f_v$ 正比于 $4\pi r^2$，第二个因素使 $f_v$ 正比于 $\eta v/r$，联合后即得式~(6.32)。
+
+\medskip\noindent\textbf{纵向压差阻力与斯托克斯公式}\quad
+球体在理想流体中作平动时，在球体参考系中流线对称分布，如图~\ref{fig:6-40} 所示。流体有黏性时，如果球体平动速度 $v$ 较小，那么流线分布与图~\ref{fig:6-40} 相仿，但图中 $A$ 处周围流体会因黏性拉力作用而使流速减小；$B$ 处周围流体会因黏性拉力作用而使流速增大。$A$ 处附近与左侧远处间可近似建立伯努利方程关联，不计高度差影响，有
+\[
+  p_A + \frac{1}{2}\rho v_A^2 = p_0 + \frac{1}{2}\rho v^2,
+\]
+其中 $p_0$ 为远处流体压强。$v_A$ 很小，可略，得
+\[
+  p_A = p_0 + \frac{1}{2}\rho v^2.
+\]
+$B$ 处附近与右侧远处间的关联式为
+\[
+  p_B = \left(p_0 + \frac{1}{2}\rho v^2\right) - \frac{1}{2}\rho v_B^2 = p_A - \frac{1}{2}\rho v_B^2.
+\]
+$v_B$ 较大，不可略，得
+\[
+  p_A > p_B,
+\]
+沿球体运动方向便形成纵向压差阻力 $f_p$。当 $v$ 较小时，计算可得
+\begin{equation}
+  f_p = 2\pi r\eta v, \tag{6.33}
+\end{equation}
+与黏性阻力叠加，合成的阻力为
+\begin{equation}
+  f = f_v + f_p = 6\pi r\eta v, \tag{6.34}
+\end{equation}
+这就是\textbf{斯托克斯公式}。
+
+\begin{center}
+  \input{figures/tikz/fig6_40.tex}
+  \captionof{figure}{}\label{fig:6-40}
+\end{center}
+
+球体相对流体速度 $v$ 较大时，$v_B$ 增大，近似与 $v$ 相同，便有
+\[
+  p_A - p_B = \frac{1}{2}\rho v^2,
+\]
+纵向压差阻力与速度平方成正比，可以远大于黏性阻力。随着 $v_B$ 的增大，$B$ 处附近流管也会变粗，雷诺数 $Re$ 增大，容易形成湍流，即会出现图~\ref{fig:6-41} 所示的涡旋。
+
+\begin{center}
+  \begin{minipage}{0.46\textwidth}\centering
+    \input{figures/tikz/fig6_41.tex}
+    \captionof{figure}{}\label{fig:6-41}
+  \end{minipage}\hfill
+  \begin{minipage}{0.50\textwidth}\centering
+    \input{figures/tikz/fig6_42.tex}
+    \captionof{figure}{}\label{fig:6-42}
+  \end{minipage}
+\end{center}
+
+物体形状会影响流线分布，继而影响压差阻力。表面走向与流线走向最能吻合的流线型物体，所受压差阻力最小；表面走向越是要切断流线走向的物体所受压差阻力越大，它们分别如图~\ref{fig:6-42}(a) 和 (b) 所示。鸟的飞翔速度较大，为减小压差阻力，体形多取流线型，天鹅、燕子等都是如此。飞虫速度较小，压差阻力小于黏性阻力，若取流线型体形，黏性阻力会因受阻面积扩大而增大，反而不利于飞行。
+
+\medskip\noindent\textbf{横向压差推力}\quad
+球体在理想流体中平动时，流体相对球体的流线如图~\ref{fig:6-43} 中实线所示对称地分布。球体若是还有转动，理想流体因无黏力其流线不会受影响。如果是黏性流体，就会有少量流体粘附在球体表面随球体旋转，继而使邻近的流体也随之旋转，在球心系中围绕球体形成环流，如图~\ref{fig:6-43} 中虚线所示。两种流速的叠加，构成图~\ref{fig:6-44} 所示的流线分布。图中下方流速大，上方流速小，近似取伯努利方程作定性分析，下方压强大，上方压强小，使球体受到自下向上的横向压差推力 $\bm{F}$。% TODO: 原书勘误注记 (p.225): 顺时针旋转与自左向右来流叠加时，上方流速大、压强小，下方流速小、压强大，故受向上推力；原书文字此处将上下流速大小写反。
+乒乓球运动员出球时，利用球拍施加的摩擦力使球旋转地反弹后，球因受到空气的横向压差推力而沿着弧圈形的轨道运动。利用同样的机理，足球运动员能在绿茵场中踢出漂亮的“香蕉球”。其他类型的物体在黏性流体中既有平动又有转动时，都会引起类似的现象发生，使物体受到流体的横向压差推力。马格努斯（Gustav Magnus）首先研究了此种现象，故称为\textbf{马格努斯效应}。
+
+\begin{center}
+  \begin{minipage}{0.46\textwidth}\centering
+    \input{figures/tikz/fig6_43.tex}
+    \captionof{figure}{}\label{fig:6-43}
+  \end{minipage}\hfill
+  \begin{minipage}{0.46\textwidth}\centering
+    \input{figures/tikz/fig6_44.tex}
+    \captionof{figure}{}\label{fig:6-44}
+  \end{minipage}
+\end{center}
+
+不对称的物体在黏性流体中的平动也会形成绕体环流，受到流体的横向压差推力。飞机航行时绕机翼的初始气流如图~\ref{fig:6-45} 所示，大气的黏性和机翼形状的不对称性，使得上方气体流速小于下方气体流速，在尾部汇合处形成图~\ref{fig:6-46} 所示环流。环流角动量不为零，系统角动量守恒使得机翼周围产生图示的反方向绕体环流。尾部小环流很快被主气流带走，绕体环流与主气流叠加后对机翼施加的横向压差推力 $\bm{F}$ 便是\textbf{机翼升力}。
+
+\begin{center}
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_45.tex}
+    \captionof{figure}{}\label{fig:6-45}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_46.tex}
+    \captionof{figure}{}\label{fig:6-46}
+  \end{minipage}\hfill
+  \begin{minipage}{0.32\textwidth}\centering
+    \input{figures/tikz/fig6_47.tex}
+    \captionof{figure}{}\label{fig:6-47}
+  \end{minipage}
+\end{center}
+
+为计算机翼升力，将绕体环流速度大小记为 $u$，机翼宽度记为 $d$，机翼周长近似为 $2d$，将
+\begin{equation}
+  \Gamma = u \cdot 2d \tag{6.35}
+\end{equation}
+称为\textbf{环量}。将图~\ref{fig:6-47} 中的左、右远处气流压强记为 $p_0$，速度记为 $v_0$，机翼上方和下方气体流速分别可近似为 $v_0 + u$ 和 $v_0 - u$。略去高度差影响，有
+\begin{align*}
+  p_{\text{下}} + \frac{1}{2}\rho(v_0 - u)^2 &= p_0 + \frac{1}{2}\rho v_0^2, \\
+  p_{\text{上}} + \frac{1}{2}\rho(v_0 + u)^2 &= p_0 + \frac{1}{2}\rho v_0^2, \\
+  p_{\text{下}} - p_{\text{上}} &= 2\rho v_0 u.
+\end{align*}
+将机翼长度记为 $l$，单个机翼升力便为
+\[
+  F = (p_{\text{下}} - p_{\text{上}})ld = 2\rho v_0 uld,
+\]
+或
+\begin{equation}
+  F = \rho v_0 l\Gamma. \tag{6.36}
+\end{equation}
+此式由俄国物理学家茹可夫斯基（N.~E.~Zhukovsky，1847—1921）% 原书作 Н. Е. Жуковский，因英文字体无西里尔字母改用拉丁转写提出，称为\textbf{茹可夫斯基公式}。飞机的航行速度 $v_0$ 和环流速度 $u$ 都会影响升力大小，环流速度与机翼的形状以及机翼和主气流方向的夹角（即冲角）有关。冲角不能过小，也不能太大，冲角若是接近 $90^\circ$，显然升力几乎会消失，而且纵向压差阻力也将使飞机难以航行。
+
+\section*{习\quad 题}
+\addcontentsline{toc}{section}{习题}
+
+\subsection*{A\quad 组}
+
+\begin{enumerate}
+  \item[6-1] 两端开口、向上直立的 U 型试管内盛有水银。今从试管右端缓慢注入 $13.6\,\mathrm{cm}$ 高的水柱，左管水银未外溢，试求左管水银面上升的高度 $h$。
+
+  \item[6-2] 西藏布达拉宫的海拔高度为 $3756.5\,\mathrm{m}$，不计大气温度随高度的变化，试求该处大气压强 $p$。
+
+  \item[6-3] 长和宽同为 $L$ 的长方容器中盛有密度为 $\rho$、高也为 $L$ 的液体，开始时静止在水平地面上。今使容器以恒定的加速度 $a = g/\sqrt{3}$ 水平朝右运动，如图~\ref{fig:6-48} 所示。大气压强记作 $p_0$，容器中液体稳定静止后，试求液体中压强的最大值 $p_{\max}$。
+
+  \begin{center}
+    \input{figures/tikz/fig6_48.tex}
+    \captionof{figure}{题 6-3}\label{fig:6-48}
+  \end{center}
+
+  \item[6-4] 将两个半径同为 $R = 20\,\mathrm{cm}$ 的半球壳，并合成“马德堡球”，估算两侧各需施加多大的力方可将球拉成两半？
+
+  \item[6-5] 一根横截面积 $S_1 = 5.00\,\mathrm{cm^2}$ 的细管连接在一个容器上，容器的横截面积 $S_2 = 100\,\mathrm{cm^2}$，高度 $h_2 = 5.00\,\mathrm{cm}$。今将水注入，使水相对容器底部的高度 $h_1 + h_2 = 100\,\mathrm{cm}$，如图~\ref{fig:6-49} 所示。
+  \begin{enumerate}
+    \item[(1)] 计算水对容器底部的压力值和容器内水的重量；
+    \item[(2)] 解释这两个值为何不同。
+  \end{enumerate}
+
+  \begin{center}
+    \input{figures/tikz/fig6_49.tex}
+    \captionof{figure}{题 6-5}\label{fig:6-49}
+  \end{center}
+
+  \item[6-6] 冰的密度记为 $\rho_1$，海水密度记为 $\rho_2$，有 $\rho_1 < \rho_2$。金字塔形（正四棱锥）的冰山漂浮在海水中，平衡时塔顶离水面高度为 $h$，试求冰山自身高度 $H$。
+
+  \item[6-7] 一根长为 $l$、密度为 $\rho$ 的匀质细杆，浮在密度为 $\rho_0$ 的液体里。杆的一端由一竖直细绳悬挂着，使该端高出液面的距离为 $d$，如图~\ref{fig:6-50} 所示。
+  \begin{enumerate}
+    \item[(1)] 计算杆与液面的夹角 $\theta$；
+    \item[(2)] 设杆的截面积为 $S$，计算绳中的张力 $T$。
+  \end{enumerate}
+
+  \begin{center}
+    \input{figures/tikz/fig6_50.tex}
+    \captionof{figure}{题 6-7}\label{fig:6-50}
+  \end{center}
+
+  \item[6-8] 在一截面积为 $50\,\mathrm{cm^2}$ 的水管上接有一段弯管，使管轴偏转 $75^\circ$，如图~\ref{fig:6-51} 所示。设管中水的流速为 $3.0\,\mathrm{m/s}$，试求水流作用在弯管上力的方向和大小 $F$。
+
+  \begin{center}
+    \input{figures/tikz/fig6_51.tex}
+    \captionof{figure}{题 6-8}\label{fig:6-51}
+  \end{center}
+
+  \item[6-9] 图~\ref{fig:6-52} 所示的直立容器盛水高度 $H$，图中 $A, B$ 两处容器截面积分别为 $S_A, S_B$。将下端 $C$ 处活塞打开后，水的流动近似处理成定常流动。试问各在什么样的条件下，$A, B$ 两处压强 $p_A, p_B$ 间分别满足
+  \[
+    p_A = p_B, \qquad p_A < p_B, \qquad p_A > p_B.
+  \]
+
+  \begin{center}
+    \input{figures/tikz/fig6_52.tex}
+    \captionof{figure}{题 6-9}\label{fig:6-52}
+  \end{center}
+
+  \item[6-10] 圆桶形油箱内盛有水和石油，水的厚度为 $1\,\mathrm{m}$，油的厚度为 $4\,\mathrm{m}$，石油密度为 $0.9 \times 10^3\,\mathrm{kg/m^3}$，试求水从箱底小孔流出时的速度 $v$。
+
+  \item[6-11] 桶的底部有一洞，水面距桶底 $30\,\mathrm{cm}$。当桶以 $120\,\mathrm{m/s^2}$ 的加速度上升时，水从洞漏出的速度多大？
+
+  \item[6-12] 为了避免火车停下来加水，可在铁轨旁设置长水槽，从火车上垂挂一根弯水管于水槽中，使水沿管上升流入火车的水箱，如图~\ref{fig:6-53} 所示。如果水箱与水槽的高度差为 $h = 3.5\,\mathrm{m}$，那么火车的速度至少达多大才能使水流入箱中？若火车走了 $L = 1.00\,\mathrm{km}$ 的路程要使水箱得到体积为 $V = 3.00\,\mathrm{m^3}$ 的水，已知水管直径 $d = 10\,\mathrm{cm}$，试问火车速度为多大？
+
+  \begin{center}
+    \input{figures/tikz/fig6_53.tex}
+    \captionof{figure}{题 6-12}\label{fig:6-53}
+  \end{center}
+
+  \item[6-13] 匀速地将水注入大水盆内，注入的流量 $Q_V = 150\,\mathrm{cm^3/s}$，盆底有一小孔，面积为 $0.50\,\mathrm{cm^2}$，求稳定时水面将在盆中保持的高度 $h$。
+
+  \item[6-14] 在一直径很大的圆柱形水桶壁的近底部处有一直径为 $0.04\,\mathrm{m}$ 的小孔，桶内水的深度为 $1.60\,\mathrm{m}$。求：
+  \begin{enumerate}
+    \item[(1)] 此时从小孔中流出的体积流量 $Q_1$；
+    \item[(2)] 若小孔为薄壁圆孔，收缩系数为 $61\%$，实际的体积流量 $Q_2$。
+  \end{enumerate}
+
+  \item[6-15] 一倒立的圆锥形容器，高为 $H$，底面半径为 $R$。容器内装满水，下方锥顶角处有一面积为 $S$ 的小孔，水从小孔中流出，试求水面下降到 $H/2$ 高度时所需的时间 $t$。
+
+  \item[6-16] 图~\ref{fig:6-54} 中的水平圆柱形桶内盛水高度 $h_1 = 50\,\mathrm{cm}$，插入的细弯管称为虹吸管，下端 $C$ 在桶底下方 $h_2 = 40\,\mathrm{cm}$ 处，虹吸管侧面与另一开口的细弯管连通，开始时虹吸管内已充满水，而后将 $C$ 处小活塞打开，设很短时间内右侧弯管水面 $Q_0$ 降落到某一个近似稳定的位置 $Q$。先求 $C$ 处水流速度 $v_C$，并确定 $Q$ 与 $C$ 之间的高度差 $h_C$。
+
+  \begin{center}
+    \input{figures/tikz/fig6_54.tex}
+    \captionof{figure}{题 6-16}\label{fig:6-54}
+  \end{center}
+
+  \item[6-17] 将犬的一根大动脉中流动的血液接到一支两直管型文丘里流量计上。流量计宽段面积 $S_1 = 0.08\,\mathrm{cm^2}$，它等于这根动脉的横截面积，细段面积 $S_2 = 0.04\,\mathrm{cm^2}$，流量计中显示的压强差为 $25\,\mathrm{Pa}$。已知血液密度 $\rho = 1060\,\mathrm{kg/m^3}$，试求动脉血液体积流量 $Q_V$。
+
+  \item[6-18] 一喷泉竖直喷出高 $H$ 的水流，喷泉的喷嘴具有上细下粗的截锥形状，上截面的直径为 $d$，下截面的直径为 $D$，喷嘴高为 $h$。设大气压强为 $p_0$，试求：
+  \begin{enumerate}
+    \item[(1)] 水的体积流量 $Q_V$；
+    \item[(2)] 喷嘴下截面处水的压强 $p_D$。
+  \end{enumerate}
+
+  \item[6-19] 在直径为 $305\,\mathrm{mm}$ 的输油管内，安装了一个开口面积为原面积 $1/5$ 的隔片，管中的石油体积流量为 $70 \times 10^{-3}\,\mathrm{m^3/s}$，其运动黏度 $\eta/\rho = 1.0 \times 10^{-4}\,\mathrm{m^2/s}$。试问石油经过隔片时，是否变为湍流？
+
+  \item[6-20] 血液密度与水的密度相近，黏度 $\eta = 4.0 \times 10^{-3}\,\mathrm{Pa\cdot s}$。犬的一根大动脉内半径 $r = 4\,\mathrm{mm}$，平均血液流速 $\bar{v} = 40\,\mathrm{m/s}$% TODO: 原书勘误注记 (p.228): 印作 40 m/s，物理上疑为 40 cm/s 之误。
+  ，试问其内的血液流动是层流还是湍流？
+
+  \item[6-21] 油泵将黏度 $\eta = 0.30\,\mathrm{Pa\cdot s}$ 的油，经过半径 $R = 0.10\,\mathrm{m}$ 的水平钢管运送到 $l = 100\,\mathrm{m}$ 的远处。已知体积流量 $Q_V = 0.05\,\mathrm{m^3/s}$，试求油泵显示的管道两端间压强差 $\Delta p$ 和油泵消耗的功率 $P$。
+
+  \item[6-22] 密度为 $\rho$ 的黏性液体，因重力作用在半径为 $R$ 的竖直圆管道内向下作定常流动。已测得管道的体积流量为 $Q_V$，试求液体的黏度 $\eta$。
+
+  \item[6-23] 已知空气的密度 $\rho_A = 1.3\,\mathrm{kg/m^3}$，黏度 $\eta = 1.81 \times 10^{-5}\,\mathrm{Pa\cdot s}$，试分别计算半径 $r_1 = 1.0 \times 10^{-3}\,\mathrm{mm}$ 和 $r_2 = 5.0 \times 10^{-2}\,\mathrm{mm}$ 的雨滴下落的终极速度 $v_{e1}$ 和 $v_{e2}$。
+
+  \item[6-24] 密度为 $2.56\,\mathrm{g/cm^3}$、半径为 $3.0\,\mathrm{mm}$ 的玻璃球，在一盛甘油的筒中从静止下落。已知甘油密度为 $1.26\,\mathrm{g/cm^3}$，测得玻璃球最终恒定的速度为 $3.1\,\mathrm{cm/s}$，试求甘油黏度 $\eta$ 和小球下落过程中加速度恰为 $g/2$ 时的速度 $v$。
+
+  \item[6-25] 半径为 $0.10\,\mathrm{cm}$ 的小空气泡在密度为 $0.72 \times 10^3\,\mathrm{kg/m^3}$、黏度为 $0.11\,\mathrm{Pa\cdot s}$ 的液体中上升，求其上升的终极速度。
+
+  \item[6-26] 半径 $r = 0.01\,\mathrm{mm}$ 的水滴，在速度为 $v_0 = 2\,\mathrm{cm/s}$ 的上升气流中是否会朝地面回落？已知空气的黏度 $\eta = 1.8 \times 10^{-5}\,\mathrm{Pa\cdot s}$。
+\end{enumerate}
+
+\subsection*{B\quad 组}
+
+\begin{enumerate}
+  \item[6-27] 已知流体的二维速度场分布为
+  \[
+    v_x = \frac{-cy}{x^2 + y^2}, \qquad v_y = \frac{cx}{x^2 + y^2}.
+  \]
+  \begin{enumerate}
+    \item[(1)] 导出流体的二维加速度场分布；
+    \item[(2)] 画出二维流线；
+    \item[(3)] 画出流体质元的二维迹线，据此导出质元在 $(x, y)$ 处的加速度分量 $a_x, a_y$。
+  \end{enumerate}
+
+  \item[6-28] 灭火器唧筒向上喷水，喷口截面 $1.5\,\mathrm{cm^2}$，喷水的体积流量为 $1\,\mathrm{dm^3/s}$。有同学估算水柱在 $2\,\mathrm{m}$ 高处的截面积为 $4.35\,\mathrm{cm^2}$，你认为他是怎样得到这一结果的？你对他的估算方法有何评论？
+
+  \item[6-29] 一个有旋转对称表面的水壶，其对称轴沿竖直方向，在壶底的正中间开一个半径为 $r_0$ 的小孔，为使液体从底部小孔流出的过程中壶中液面下降的速率保持不变，试求壶的表面形状。（古代用此漏壶计时。）
+
+  \item[6-30] 宽度同为 $L$ 的两块无穷大平行平板相距 $2H$，黏度为 $\eta$ 的流体在板间从左端 $1$ 向右端 $2$ 作定常流动，两端的外加压强分别为 $p_1$、$p_2$。设流体与板接触处流速为零，以两板间的中央位置为原点设置图~\ref{fig:6-55} 所示的 $x$ 轴，略去流体重力影响，试求流速分布 $v = v(x)$。
+
+  \begin{center}
+    \input{figures/tikz/fig6_55.tex}
+    \captionof{figure}{题 6-30}\label{fig:6-55}
+  \end{center}
+
+  \item[6-31] 半径分别为 $R_1, R_2 > R_1$ 的长圆柱形薄筒竖直同轴放置，两筒间充满密度为 $\rho$ 常量的液体。今使内筒以恒定的角速度 $\omega_0$ 绕轴旋转，外筒静止，因液体的黏性，与内筒接触的液体部位均随内筒一起旋转，与外筒接触的液体部位均随外筒一起静止。设液体黏度处处相同，流体已形成稳定的层流结构，密度 $\rho$ 不变，不计重力影响。
+  \begin{enumerate}
+    \item[(1)] 试求流体绕轴旋转角速度 $\omega$ 随径矢 $r$ 的分布函数；
+    \item[(2)] 已知流体中 $r = R_1$ 处的压强为 $p_0$，试求液体压强 $p$ 随 $r$ 的分布函数。
+  \end{enumerate}
+\end{enumerate}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.82,>=Stealth]
+  % Horizontal line MN
+  \draw[thick] (-0.4,0) node[left] {$M$} -- (4.8,0) node[right] {$N$};
+  % Upper cycloid: x = R(t - sin t), y = R(1 - cos t) with R=0.7
+  \draw[thick,blue!75!black,domain=0:6.2832,samples=80,smooth]
+    plot ({0.7*(\x - sin(deg(\x)))}, {0.7*(1 - cos(deg(\x)))});
+  % Lower cycloid (reflected)
+  \draw[thick,blue!75!black,domain=0:6.2832,samples=80,smooth]
+    plot ({0.7*(\x - sin(deg(\x)))}, {-0.7*(1 - cos(deg(\x)))});
+  % Upper wheel tangent at M (center (0.7, 0.7), R=0.7)
+  \draw[thick] (0.7,0.7) circle (0.7);
+  \fill (0.7,0.7) circle (1.2pt);
+  \draw[->,thick] (0.7,0.7) -- (0.2,1.2) node[midway,below left,inner sep=1pt] {$R$};
+  \fill (0.7,0) circle (1.8pt) node[above left] {$P$};
+  % Lower wheel tangent at M (center (0.7, -0.7), R=0.7)
+  \draw[thick] (0.7,-0.7) circle (0.7);
+  \fill (0.7,-0.7) circle (1.2pt);
+  \draw[->,thick] (0.7,-0.7) -- (0.2,-1.2) node[midway,above left,inner sep=1pt] {$R$};
+  \fill (0.7,0) circle (1.8pt) node[below left] {$P$};
+\end{tikzpicture}

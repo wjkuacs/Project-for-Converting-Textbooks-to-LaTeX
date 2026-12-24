@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Container
+  \fill[blue!8] (0,0) rectangle (2.6,1.1);
+  \fill[cyan!12] (0,1.1) rectangle (2.6,2.0);
+  \draw[thick] (0,2.4) -- (0,0) -- (2.6,0) -- (2.6,2.4);
+  % Ground hatching
+  \foreach \x in {0.1,0.35,...,2.55} {
+    \draw[thin] (\x,0) -- (\x-0.18,-0.2);
+  }
+  % Liquid interface & surface
+  \draw[thick] (0,2.0) -- (2.6,2.0);
+  \draw[thick] (0,1.1) -- (2.6,1.1);
+  % Block
+  \fill[gray!22] (0.75,0.7) rectangle (1.65,2.0);
+  \draw[thick] (0.75,0.7) rectangle (1.65,2.0);
+  \node at (1.2,1.35) {$\rho_0/2$};
+  % Density labels
+  \node at (2.15,1.65) {$\rho_0/3$};
+  \node at (2.15,0.6) {$\rho_0$};
+  % Height labels h1, h2
+  \draw[<->] (0.52,0.7) -- (0.52,1.1) node[midway,left] {$h_1$};
+  \draw[<->] (0.52,1.1) -- (0.52,2.0) node[midway,left] {$h_2$};
+\end{tikzpicture}

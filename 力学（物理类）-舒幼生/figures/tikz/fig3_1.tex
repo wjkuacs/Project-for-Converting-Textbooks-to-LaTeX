@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Path from a to b
+  \draw[thick] (0,0) .. controls (0.3,1.1) and (0.9,2.1) .. (1.4,3.1);
+  \fill (0,0) circle (1.8pt) node[left] {$a$};
+  \fill (1.4,3.1) circle (1.8pt) node[left] {$b$};
+  % Point P
+  \coordinate (P) at (0.62,1.52);
+  \fill (P) circle (2pt) node[left=2pt] {$P$};
+  % Tangent direction ~ angle 63 deg
+  \coordinate (dl) at ($(P)+(63:0.9)$);
+  \draw[very thick,->,blue!70!black] (P) -- (dl) node[pos=0.72,left=2pt] {$\mathrm{d}\bm{l}$};
+  % Force F at angle 32 deg from horizontal (31 deg from tangent)
+  \coordinate (Fend) at ($(P)+(30:1.55)$);
+  \coordinate (Fpar) at ($(P)+(63:{1.55*cos(33)})$);
+  \coordinate (Fperp) at ($(P)+(-27:{1.55*sin(33)})$);
+  \draw[thick,->] (P) -- (Fend) node[right=2pt] {$\bm{F}$};
+  \draw[thick,->,red!75!black] (P) -- (Fpar) node[above left=1pt] {$\bm{F}_{\parallel}$};
+  \draw[thick,->,green!50!black] (P) -- (Fperp) node[below right=1pt] {$\bm{F}_{\perp}$};
+  \draw[dashed,thin] (Fpar) -- (Fend) -- (Fperp);
+  % Angle phi
+  \draw ($(P)+(63:0.42)$) arc (63:30:0.42);
+  \node at ($(P)+(46:0.6)$) {$\phi$};
+\end{tikzpicture}

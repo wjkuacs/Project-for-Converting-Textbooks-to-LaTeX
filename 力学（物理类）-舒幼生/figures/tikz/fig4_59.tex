@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  % Moon
+  \draw[thick] (O) circle (1.0);
+  % Circular orbit around moon
+  \draw[thick] (O) circle (1.55);
+  % Axes
+  \draw[dashed] (-1.55,0) -- (1.55,0);
+  \draw[dashed] (0,0) -- (0,1.0);
+  \draw (0,0.22) -- (0.22,0.22) -- (0.22,0);
+  \node at (0.38,0.28) {$90^\circ$};
+  % Transfer 1: A -> B (Hohmann)
+  \draw[thick,blue!75!black] (1.55,0) arc (0:180:1.275 and 1.15);
+  % Transfer 2: A -> C (radial burn)
+  \draw[thick,red!75!black] (1.55,0) .. controls (1.55,0.95) and (0.65,1.05) .. (0,1.0);
+  % Labels
+  \fill (O) circle (1.6pt) node[below left] {$O$};
+  \fill (1.55,0) circle (1.8pt) node[right=2pt] {$A$};
+  \fill (-1.0,0) circle (1.8pt) node[left=2pt] {$B$};
+  \fill (0,1.0) circle (1.8pt) node[above left=1pt] {$C$};
+  \node[below=1pt] at (0.52,0) {$R$};
+  \node[below=1pt] at (1.28,0) {$h$};
+\end{tikzpicture}

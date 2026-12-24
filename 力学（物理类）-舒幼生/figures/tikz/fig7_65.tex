@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Interface
+  \draw[thick] (-0.6,0) -- (3.5,0) node[right] {\scriptsize 界面};
+  \node[above right,font=\scriptsize] at (3.0,0.2) {介质1, $u_1$};
+  \node[below right,font=\scriptsize] at (3.0,-0.2) {介质2, $u_2$};
+  % Normal at A
+  \draw[dashed] (0.5,0) -- (0.5,1.4);
+  % Points A, A1, A2, A'
+  \coordinate (A) at (0.5,0);
+  \coordinate (Ap) at (2.4,0);
+  \fill (A) circle (1.4pt) node[below] {$A$};
+  \fill (1.13,0) circle (1.1pt) node[below] {$A_1$};
+  \fill (1.76,0) circle (1.1pt) node[below] {$A_2$};
+  \fill (Ap) circle (1.4pt) node[below] {$A'$};
+  % Incident rays (angle theta_i = 38 deg from vertical)
+  \def\th{38}
+  \draw[->,thick] ($(A)+({-1.6*sin(\th)},{1.6*cos(\th)})$) -- (A);
+  \draw[->,thick] ($(Ap)+({-2.2*sin(\th)},{2.2*cos(\th)})$) -- (Ap);
+  % Wavefront perpendicular to rays from A to second ray
+  \pgfmathsetmacro{\d}{1.9*sin(\th)}
+  \coordinate (Q) at ($(Ap)+({-\d*sin(\th)},{\d*cos(\th)})$);
+  \draw[thick] (A) -- (Q);
+  % Label u1 Delta t
+  \node[above right=-1pt,font=\scriptsize] at ($(Ap)+({-0.5*\d*sin(\th)},{0.5*\d*cos(\th)})$) {$u_1\Delta t$};
+  % Angles theta_i
+  \draw (0.5,0.55) arc (90:{90+\th}:0.55) node[above left=-2pt,font=\scriptsize] {$\theta_{\mathrm{i}}$};
+  \draw (0.98,0) arc (0:\th:0.48) node[right=1pt,font=\scriptsize] {$\theta_{\mathrm{i}}$};
+  \node[above right,font=\scriptsize] at (-0.35,1.35) {入射波};
+\end{tikzpicture}

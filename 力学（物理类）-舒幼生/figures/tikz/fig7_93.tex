@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Left wall, floor, right wall
+  \draw[thick] (0,0.75) -- (0,0) -- (4.0,0) -- (4.0,0.75);
+  \foreach \y in {0.1,0.3,0.5,0.7} {
+    \draw (0,\y) -- (-0.15,\y-0.12);
+    \draw (4.0,\y) -- (4.15,\y-0.12);
+  }
+  \foreach \x in {0.15,0.45,...,3.9} {
+    \draw (\x,0) -- (\x-0.14,-0.15);
+  }
+  % Left spring k1
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4.5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}]
+    (0,0.22) -- (1.65,0.22) node[midway,above=4pt] {$k_1$};
+  % Block m
+  \draw[thick,fill=white] (1.65,0.0) rectangle (2.15,0.44);
+  \node[above=1pt] at (1.9,0.44) {$m$};
+  % Right spring k2
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4.5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}]
+    (2.15,0.22) -- (4.0,0.22) node[midway,above=4pt] {$k_2$};
+  % x axis
+  \draw[->,thick] (1.35,-0.38) -- (4.2,-0.38) node[below] {$x$};
+  \node[below] at (1.9,0.0) {$O$};
+\end{tikzpicture}

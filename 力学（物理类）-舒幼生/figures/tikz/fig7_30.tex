@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Two pegs
+  \fill (0,1.2) circle (2.2pt);
+  \fill (0,-1.2) circle (2.2pt);
+  % Left side: top segment light (lambda), lower segment heavy (2lambda)
+  \draw[thin] (-0.08,1.2) -- (-0.08,0.45);
+  \draw[very thick] (-0.08,0.45) -- (-0.08,-1.2);
+  \fill (-0.08,0.45) circle (1.5pt) node[left=2pt] {$P$};
+  \node[left=2pt] at (-0.08,-0.4) {$2\lambda$};
+  % Right side: upper segment light (lambda), bottom segment heavy (2lambda)
+  \draw[thin] (0.08,1.2) -- (0.08,-0.45);
+  \draw[very thick] (0.08,-0.45) -- (0.08,-1.2);
+  \node[right=2pt] at (0.08,0.4) {$\lambda$};
+  % Loops
+  \draw[thin] (-0.08,1.2) arc (180:0:0.08);
+  \draw[very thick] (-0.08,-1.2) arc (180:360:0.08);
+  % x brackets
+  \draw[<->] (-0.35,1.2) -- (-0.35,0.45) node[midway,left=1pt,font=\scriptsize] {$x$};
+  \draw[<->] (0.35,-0.45) -- (0.35,-1.2) node[midway,right=1pt,font=\scriptsize] {$x$};
+\end{tikzpicture}

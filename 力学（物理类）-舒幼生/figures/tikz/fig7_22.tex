@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.8,2.6) -- (0.8,2.6);
+  \foreach \x in {-0.65,-0.45,...,0.75} {
+    \draw (\x,2.6) -- (\x+0.15,2.78);
+  }
+  % Vertical spring
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=5pt,amplitude=4.5pt,pre length=3pt,post length=3pt}]
+    (0,2.6) -- (0,1.35) node[midway,right=5pt] {$k$};
+  % Upper small block M
+  \fill[black] (-0.12,1.18) rectangle (0.12,1.38);
+  \node[left=3pt] at (-0.1,1.28) {$M$};
+  % V-shaped strings to plate
+  \draw[thick] (0,1.18) -- (-0.82,0.0);
+  \draw[thick] (0,1.18) -- (0.82,0.0);
+  % Plate M
+  \draw[very thick] (-0.95,0.0) -- (0.95,0.0);
+  \node[above] at (0,0.0) {$M$};
+  % Height h dimension
+  \draw (0.98,0.0) -- (1.35,0.0);
+  \draw (0.25,1.28) -- (1.35,1.28);
+  \draw[<->] (1.2,0.0) -- (1.2,1.28) node[midway,fill=white,inner sep=1pt] {$h$};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Hemisphere bowl
+  \draw[thick] (-1.8,0) -- (1.8,0);
+  \draw[thick] (-1.8,0) arc (180:360:1.8);
+  \node[above] at (0,0) {$O$};
+  \node[above right] at (0.35,0) {\scriptsize 水平直径};
+  % Vertical dashed line
+  \draw[dashed] (0,0) -- (0,-1.8);
+  % Small sphere C at angle theta=28 deg
+  \def\R{1.8}
+  \def\r{0.32}
+  \def\th{28}
+  \coordinate (C) at ({(\R-\r)*sin(\th)},{-(\R-\r)*cos(\th)});
+  \draw[dashed] (0,0) -- (C) node[midway,left=1pt] {$R$};
+  \draw[thick,fill=white] (C) circle (\r);
+  \fill (C) circle (1.2pt) node[left=2pt] {$C$};
+  % Angle theta
+  \draw[->] (0,-0.55) arc (-90:{-90+\th}:0.55) node[midway,below=1pt,font=\scriptsize] {$\theta$};
+  % Velocity & acceleration arrows
+  \draw[->,thick] (C) -- ++({0.75*cos(\th)},{0.75*sin(\th)}) node[above right=-1pt,font=\scriptsize] {$v_{C\text{切}}$};
+  \draw[->,thick] (C) -- ++({-0.65*cos(\th)},{-0.65*sin(\th)}) node[below left=-2pt,font=\scriptsize] {$a_{C\text{切}}$};
+  \draw[->,thin] ($(C)+(0,-0.16)$) arc (-90:20:0.16) node[right=1pt,font=\scriptsize] {$\phi$};
+\end{tikzpicture}

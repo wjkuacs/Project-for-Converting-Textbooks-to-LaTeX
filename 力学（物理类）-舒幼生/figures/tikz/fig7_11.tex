@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.3,0) -- (4.8,0) node[right] {$\omega_n$};
+  \draw[->,thick] (0,-0.25) -- (0,2.2) node[left] {$A_n$};
+  \node[below left] at (0,0) {$O$};
+  \def\dx{0.62}
+  \def\h{1.7}
+  % Spectrum bars: A_n = (2 A_0 / pi) / n
+  \foreach \n in {1,2,3,4,5,6} {
+    \draw[very thick] ({\n*\dx},0) -- ({\n*\dx},{\h/\n});
+  }
+  \draw[dashed,thin] (0,\h) -- (\dx,\h);
+  \node[left] at (0,\h) {$\frac{2}{\pi}A_0$};
+  \node[right] at (1.9,1.75) {\scriptsize $\omega_0 = 2\pi/T$};
+  \node[below] at (\dx,0) {\scriptsize $\omega_0$};
+  \node[below] at (2*\dx,0) {\scriptsize $2\omega_0$};
+  \node[below] at (3*\dx,0) {\scriptsize $3\omega_0$};
+  \node[below] at (4*\dx,0) {\scriptsize $4\omega_0$};
+  \node[below] at (5*\dx,0) {\scriptsize $5\omega_0$};
+  \node[below] at (6*\dx,0) {\scriptsize $6\omega_0$};
+\end{tikzpicture}

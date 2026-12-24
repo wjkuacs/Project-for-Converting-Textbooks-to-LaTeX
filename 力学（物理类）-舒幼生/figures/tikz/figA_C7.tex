@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=1.18, >=Stealth]
+  % Equilateral triangle A (top), B (bottom-left), C (bottom-right)
+  \coordinate (A) at (0,2.65);
+  \coordinate (B) at (-1.75,-0.38);
+  \coordinate (C) at (1.75,-0.38);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \node[above=2pt] at (A) {$A$};
+  \node[below left=1pt] at (B) {$B$};
+  \node[below right=1pt] at (C) {$C$};
+  % Displaced points A', B', C'
+  \def\t{0.23}
+  \coordinate (Ap) at ($(A)!\t!(B)$);
+  \coordinate (Bp) at ($(B)!\t!(C)$);
+  \coordinate (Cp) at ($(C)!\t!(A)$);
+  \draw[dashed, thick] (Ap) -- (Bp) -- (Cp) -- cycle;
+  \node[left=2pt, font=\footnotesize] at (Ap) {$A'$};
+  \node[above=2pt, font=\footnotesize] at (Bp) {$B'$};
+  \node[right=2pt, font=\footnotesize] at (Cp) {$C'$};
+  % Edge length labels
+  \node[right=3pt] at ($(A)!0.55!(C)$) {$l$};
+  \node[below=2pt] at ($(B)!0.5!(C)$) {$l$};
+  \node[right=2pt, font=\scriptsize] at ($(A)!0.13!(B)$) {$u\mathrm{d}t$};
+  \node[below=2pt, font=\scriptsize] at ($(B)!0.12!(C)$) {$u\mathrm{d}t$};
+  \node[right=2pt, font=\scriptsize] at ($(C)!0.12!(A)$) {$u\mathrm{d}t$};
+  % Auxiliary perpendicular from B' to line AB extended to D
+  \coordinate (D) at ($(B) + (-0.21,-0.36)$);
+  \draw[thin] (Bp) -- (D) -- (B);
+  \node[below=1pt, font=\footnotesize] at (D) {$D$};
+  % Small angle d phi near A'
+  \draw[thin] ($(Ap)!0.65!(B)$) arc (240:255:0.65);
+  \node[right=2pt, font=\scriptsize, fill=white, inner sep=0.4pt] at ($(Ap)!0.34!(B)$) {$\mathrm{d}\phi$};
+  % Velocity vector u(t) along AB, and u(t+dt) shifted to Ap
+  \draw[->, thick] (A) -- ($(A)!0.42!(B)$) node[midway, left=2pt, font=\footnotesize] {$\bm{u}(t)$};
+  \draw[->, thick] (Ap) -- ($(Ap)!0.48!(Bp)$) node[midway, right=2pt, font=\scriptsize, fill=white, inner sep=0.4pt] {$\bm{u}(t+\mathrm{d}t)$};
+  \draw[->, thick, blue!70!black] ($(A)!0.42!(B)$) -- ($(Ap)!0.48!(Bp)$) node[below=2pt, font=\scriptsize, fill=white, inner sep=0.4pt] {$\mathrm{d}\bm{u}$};
+\end{tikzpicture}

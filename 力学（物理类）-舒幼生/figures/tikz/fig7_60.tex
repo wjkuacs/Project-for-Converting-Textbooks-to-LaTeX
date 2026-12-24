@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  \draw[->,thick] (-0.85,0) -- (3.1,0) node[right] {$x$};
+  \draw[->,thick] (0,-1.05) -- (0,1.25) node[left] {$\xi$};
+  \node[below left] at (0,0) {$O$};
+  \node[above left,inner sep=1pt] at (0,0.78) {$A$};
+  \draw[thick,smooth,domain=-0.65:2.55,samples=120] plot (\x,{0.78*sin(deg(\x*pi))});
+  \draw[dashed,smooth,domain=-0.65:2.55,samples=120] plot (\x,{0.78*sin(deg((\x+0.18)*pi))});
+  \node[above right,inner sep=1pt] at (2.0,0) {$\lambda$};
+  \coordinate (Q) at (2.15,{0.78*sin(deg(2.15*pi))});
+  \coordinate (Qp) at (2.15,{0.78*sin(deg((2.15+0.18)*pi))});
+  \fill (Q) circle (1.4pt) node[below=2pt] {$Q$};
+  \fill (Qp) circle (1.4pt) node[above left=1pt] {$Q'$};
+  \draw[->,thick] (Q) -- ++(0,0.48) node[right=1pt,font=\scriptsize] {$\bm{v}_Q$};
+  \draw[->,thick] (2.6,0.55) -- (2.0,0.55);
+\end{tikzpicture}

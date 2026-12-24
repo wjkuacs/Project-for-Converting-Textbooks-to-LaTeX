@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.88,>=Stealth,font=\small]
+  % (a) Streamlined body
+  \begin{scope}
+    \draw[thick,fill=gray!18] (-0.95,0) .. controls (-0.95,0.38) and (-0.35,0.4) .. (0.2,0.22)
+      .. controls (0.65,0.08) and (0.95,0.02) .. (1.25,0)
+      .. controls (0.95,-0.02) and (0.65,-0.08) .. (0.2,-0.22)
+      .. controls (-0.35,-0.4) and (-0.95,-0.38) .. (-0.95,0);
+    \draw[thick,blue!70!black,->] (-1.65,0.35) .. controls (-1.1,0.35) and (-0.75,0.6) .. (0,0.48)
+      .. controls (0.75,0.36) and (1.15,0.18) .. (1.85,0.18);
+    \draw[thick,blue!70!black,->] (-1.65,-0.35) .. controls (-1.1,-0.35) and (-0.75,-0.6) .. (0,-0.48)
+      .. controls (0.75,-0.36) and (1.15,-0.18) .. (1.85,-0.18);
+    \draw[thick,blue!70!black,->] (-1.65,0.75) -- (1.85,0.75);
+    \draw[thick,blue!70!black,->] (-1.65,-0.75) -- (1.85,-0.75);
+    \node[below] at (0,-0.9) {(a)};
+  \end{scope}
+  % (b) Flat plate perpendicular to flow
+  \begin{scope}[xshift=4.2cm]
+    \draw[thick,fill=gray!25] (-0.12,-0.55) rectangle (0.04,0.55);
+    \draw[thick,blue!70!black,->] (-1.2,0.35) .. controls (-0.4,0.35) and (-0.25,0.72) .. (0.15,0.72)
+      .. controls (0.65,0.72) and (1.0,0.65) .. (1.55,0.65);
+    \draw[thick,blue!70!black,->] (-1.2,-0.35) .. controls (-0.4,-0.35) and (-0.25,-0.72) .. (0.15,-0.72)
+      .. controls (0.65,-0.72) and (1.0,-0.65) .. (1.55,-0.65);
+    \draw[thick,blue!70!black,->] (-1.2,0) -- (-0.12,0);
+    % Turbulent eddies behind plate
+    \draw[thick,blue!70!black,->] (0.28,0.28) .. controls (0.6,0.45) and (0.7,0.12) .. (0.48,0.08)
+      .. controls (0.3,0.04) and (0.32,0.22) .. (0.45,0.25);
+    \draw[thick,blue!70!black,->] (0.28,-0.28) .. controls (0.6,-0.45) and (0.7,-0.12) .. (0.48,-0.08)
+      .. controls (0.3,-0.04) and (0.32,-0.22) .. (0.45,-0.25);
+    \draw[thick,blue!70!black,->] (0.95,0.2) .. controls (1.25,0.38) and (1.35,0.05) .. (1.12,0.02);
+    \draw[thick,blue!70!black,->] (0.95,-0.2) .. controls (1.25,-0.38) and (1.35,-0.05) .. (1.12,-0.02);
+    \node[below] at (0,-0.9) {(b)};
+  \end{scope}
+\end{tikzpicture}

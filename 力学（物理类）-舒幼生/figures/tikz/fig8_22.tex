@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % S frame
+  \draw[->,thick] (-0.3,0) -- (3.6,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.25) -- (0,2.5) node[left] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+  \node[left] at (0,1.25) {$S$ 系};
+  % S' frame
+  \draw[->,thick] (0.9,-0.25) -- (0.9,2.5) node[left] {$y'$};
+  \node[below=2pt] at (0.9,0) {$O'$};
+  \node[below=1pt] at (3.6,0) {$x'$};
+  \node[right] at (0.95,1.25) {$S'$ 系};
+  % Velocity v arrow
+  \draw[->,thick] (1.65,2.15) -- (2.55,2.15) node[right] {$\bm{v}$};
+  % Rod AB at 45 degrees
+  \coordinate (A) at (1.85,0.45);
+  \coordinate (B) at (3.1,1.7);
+  \draw[thick] (A) -- (B);
+  \node[below=2pt] at (A) {$A$};
+  \node[above right=-1pt] at (B) {$B$};
+  % Dashed horizontal for 45 deg
+  \draw[dashed] (A) -- (2.8,0.45);
+  \draw (2.25,0.45) arc (0:45:0.4);
+  \node at (2.52,0.62) {$45^\circ$};
+  % Particle P moving along rod
+  \fill (2.2,0.8) circle (1.6pt) node[above left=-1pt] {$P$};
+  \draw[->,thick] (2.28,0.88) -- (2.68,1.28) node[midway,above left=-1pt] {$\bm{u}$};
+\end{tikzpicture}

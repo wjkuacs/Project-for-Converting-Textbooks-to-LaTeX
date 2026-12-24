@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground
+  \draw[thick] (-0.5,0) -- (3.3,0);
+  \foreach \x in {-0.4,-0.1,...,3.2} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Wedge M
+  \draw[thick] (0,0) -- (2.6,0) -- (2.6,1.5) -- cycle;
+  \node at (1.95,0.52) {$M$};
+  \node[right=2pt] at (2.6,0.75) {$H$};
+  % Angle phi
+  \draw (0.58,0) arc[start angle=0,end angle=30,radius=0.58];
+  \node[font=\small] at (0.78,0.19) {$\phi$};
+  % Block m at top
+  \begin{scope}[shift={(1.95,1.126)},rotate=30]
+    \draw[thick,fill=white] (0,0) rectangle (0.52,0.34);
+    \node[font=\footnotesize] at (0.26,0.17) {$m$};
+  \end{scope}
+\end{tikzpicture}

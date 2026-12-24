@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Ground
+  \draw[thick] (-0.5,0) -- (3.3,0);
+  \foreach \x in {-0.3,0.0,...,3.2} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.16);
+  }
+  % Wedge M
+  \coordinate (L) at (0.65,0);
+  \coordinate (R) at (2.85,0);
+  \coordinate (T) at (2.85,1.25);
+  \draw[thick,fill=white] (L) -- (R) -- (T) -- cycle;
+  \node at (2.35,0.42) {$M$};
+  % Angle phi
+  \draw (L) ++(0:0.48) arc (0:29.6:0.48);
+  \node at ($(L)+(15:0.68)$) {$\phi$};
+  % Incoming ball m with horizontal v0
+  \fill (0.05,0.72) circle (2.4pt) node[above=2pt] {$m$};
+  \draw[thick,->,blue!70!black] (0.12,0.72) -- (0.95,0.72) node[midway,above=1pt] {$\bm{v}_0$};
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+  % Mirror line
+  \draw[thick] (0,1.2) -- (0,3.2);
+  \node[above=1pt] at (0,3.2) {镜面对称};
+  % Disk 1 (left)
+  \coordinate (D1) at (-1.3,2.2);
+  \draw[thick] (D1) circle (0.65);
+  \fill (D1) circle (1.3pt);
+  \draw[->,blue!75!black] ($(D1)+(130:0.65)$) arc (130:220:0.65);
+  \draw[thick,->,red!75!black] (D1) -- ($(D1)+(-0.95,0)$) node[left=-1pt,above=1pt] {$\bm{F}_\parallel$};
+  \draw[thick,->,red!75!black] (D1) -- ($(D1)+(0,0.85)$) node[above=0pt] {$\bm{F}_\perp$};
+  \node[below left=1pt] at ($(D1)+(-0.1,-0.05)$) {$1$};
+  % Disk 2 (right)
+  \coordinate (D2) at (1.3,2.2);
+  \draw[thick] (D2) circle (0.65);
+  \fill (D2) circle (1.3pt);
+  \draw[->,blue!75!black] ($(D2)+(50:0.65)$) arc (50:-40:0.65);
+  \draw[thick,->,red!75!black] (D2) -- ($(D2)+(0.95,0)$) node[right=-1pt,below=1pt] {$\bm{F}_\parallel$};
+  \draw[thick,->,red!75!black] (D2) -- ($(D2)+(0,0.85)$) node[above=0pt] {$\bm{F}_\perp$};
+  \node[below right=1pt] at ($(D2)+(0.1,-0.05)$) {$2$};
+  % Time reversal arrow
+  \draw[double,->] (1.3,1.35) -- (1.3,0.75) node[midway,left=3pt] {时间} node[midway,right=3pt] {反演};
+  % Disk 3 (bottom right)
+  \coordinate (D3) at (1.3,-0.15);
+  \draw[thick] (D3) circle (0.65);
+  \fill (D3) circle (1.3pt);
+  \draw[->,blue!75!black] ($(D3)+(-40:0.65)$) arc (-40:50:0.65);
+  \draw[thick,->,red!75!black] (D3) -- ($(D3)+(-0.95,0)$) node[left=-1pt,above=1pt] {$\bm{F}_\parallel$};
+  \draw[thick,->,red!75!black] (D3) -- ($(D3)+(0,-0.85)$) node[below=0pt] {$\bm{F}_\perp$};
+  \node[above=1pt] at ($(D3)+(0,0.1)$) {$3$};
+\end{tikzpicture}

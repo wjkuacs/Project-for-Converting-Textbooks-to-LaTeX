@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->, thin] (-0.3,0) -- (3.8,0) node[below] {$x$};
+  \draw[->, thin] (0,-0.3) -- (0,3.2) node[left] {$y$};
+  \node[below left=1pt] at (0,0) {$O$};
+  % Curve y = y(x)
+  \draw[thick, domain=0.35:3.25, samples=60] plot (\x, {0.35 + 0.55*(\x)^1.25});
+  \node[above=1pt] at (2.6,2.35) {$y=y(x)$};
+  % Points x and x+dx
+  \def\xa{1.25}
+  \def\ya{1.077}
+  \def\xb{2.15}
+  \def\yb{1.781}
+  \draw[dashed, thin] (\xa,0) -- (\xa,\ya) -- (0,\ya);
+  \draw[dashed, thin] (\xb,0) -- (\xb,\yb) -- (0,\yb);
+  \draw[thin] (\xa,\ya) -- (\xb,\ya);
+  \fill (\xa,\ya) circle (1.5pt);
+  \fill (\xb,\yb) circle (1.5pt);
+  % Labels
+  \node[below=2pt] at (\xa,0) {$x$};
+  \node[below=2pt] at (\xb,0) {$x+\Delta x$};
+  \node[left=2pt] at (0,\ya) {$y$};
+  \node[left=2pt] at (0,\yb) {$y+\Delta y$};
+  \node[below=1pt, font=\footnotesize] at (1.7,\ya) {$\Delta x$};
+  \node[right=1pt, font=\footnotesize] at (\xb,1.43) {$\Delta y$};
+\end{tikzpicture}

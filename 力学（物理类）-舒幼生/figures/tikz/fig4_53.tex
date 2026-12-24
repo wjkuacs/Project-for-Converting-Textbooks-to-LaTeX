@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (O) at (2.3,0);
+  \draw[thick] (O) circle (0.62);
+  \draw[dashed] (-0.4,0) -- (O);
+  \draw[thick,->] (O) -- ($(O)+(-45:0.62)$) node[midway,below left=-1pt] {$R$};
+  \node[above=2pt] at ($(O)+(-0.18,0.12)$) {$M$};
+  \node[below=1pt] at ($(O)+(0.12,-0.02)$) {$O$};
+  % Trajectory curving to graze planet
+  \draw[thick] (-0.35,0.68) .. controls (1.1,0.68) and (1.85,0.66) .. ($(O)+(55:0.62)$);
+  \draw[thick,->,blue!75!black] (0.0,0.68) -- (0.75,0.68) node[above=1pt] {$\bm{v}_0$};
+  \fill (-0.35,0.68) circle (1.8pt);
+  \draw[<->] (-0.15,0) -- (-0.15,0.68) node[midway,left=1pt] {$b$};
+\end{tikzpicture}

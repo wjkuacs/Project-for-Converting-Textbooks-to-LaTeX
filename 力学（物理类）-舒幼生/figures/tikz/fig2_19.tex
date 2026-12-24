@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \coordinate (m) at (1.6,1.8);
+  \fill (m) circle (2.2pt) node[right=2pt] {$m$};
+  % Gravity mg
+  \draw[->,thick,red!75!black] (m) -- (1.6,0.2) node[right=2pt] {$m\bm{g}$};
+  % Inertial force m(-a0)
+  \draw[->,thick,blue!75!black] (m) -- (0.35,1.8) node[above=2pt] {$m(-\bm{a}_0)$};
+  % Dashed parallelogram
+  \draw[dashed,gray] (0.35,1.8) -- (0.35,0.2) -- (1.6,0.2);
+  % Resultant F' = mg'
+  \draw[->,very thick,black] (m) -- (0.35,0.2) node[below=2pt] {$\bm{F}'=m\bm{g}'$};
+\end{tikzpicture}

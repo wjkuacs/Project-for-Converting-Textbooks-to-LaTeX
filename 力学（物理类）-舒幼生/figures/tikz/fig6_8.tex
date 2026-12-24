@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % Fluid surface
+  \draw[thick] (-1.6,0) -- (1.6,0);
+  % Hull cross section (upright)
+  \fill[gray!12] (-1.1,0) .. controls (-0.95,-1.15) and (0.95,-1.15) .. (1.1,0)
+    .. controls (0.65,0.65) and (-0.65,0.65) .. (-1.1,0);
+  \draw[thick] (-1.1,0) .. controls (-0.95,-1.15) and (0.95,-1.15) .. (1.1,0)
+    .. controls (0.65,0.65) and (-0.65,0.65) .. (-1.1,0);
+  % Centerline
+  \draw[dashed] (0,0.85) -- (0,-1.25);
+  % Center of gravity G and buoyancy B
+  \fill (0,0.18) circle (1.6pt) node[left=1pt] {$G$};
+  \fill (0,-0.45) circle (1.6pt) node[left=1pt] {$B$};
+\end{tikzpicture}

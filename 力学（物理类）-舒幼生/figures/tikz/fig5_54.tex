@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Sphere
+  \draw[thick] (0,0) circle (1.55);
+  \draw[thick] (0,0) ellipse (1.55 and 0.42);
+  % Axes
+  \draw[->, thick] (0,0) -- (0,2.25) node[left] {$z$};
+  \draw[->, thick] (0,0) -- (2.25,0) node[right] {$x$};
+  \draw[->, thick] (0,0) -- (1.45,1.25) node[above right] {$y$};
+  \fill (0,0) circle (1.4pt) node[below left] {$O$};
+  % Tangent plane sigma at P(0,1.55)
+  \draw[dashed, thick] (-1.2,1.22) -- (0.75,1.22) -- (1.55,1.88) -- (-0.4,1.88) -- cycle;
+  \node[right] at (1.45,1.72) {$\sigma$};
+  % Infinitesimal parallelogram on tangent plane
+  \coordinate (P) at (0,1.55);
+  \coordinate (A) at (-0.35,1.38);
+  \coordinate (B) at (0.35,1.62);
+  \coordinate (C) at (0,1.45);
+  \draw[->, thick] (P) -- (A) node[midway, above left] {$\mathrm{d}\bm{r}_1$};
+  \draw[->, thick] (P) -- (B) node[midway, above] {$\mathrm{d}\bm{r}_2$};
+  \draw[->, thick] (A) -- (C) node[midway, below] {$\mathrm{d}\bm{r}_{12}$};
+  \draw[->, thick] (B) -- (C) node[midway, below right] {$\mathrm{d}\bm{r}_{21}$};
+  \draw[->, thick] (P) -- (C) node[right] {$\mathrm{d}\bm{r}$};
+  \draw[dashed] (0,0) -- (P) node[midway, left] {$\bm{r}_0$};
+  \draw[dashed] (0,0) -- (A) node[midway, left] {$\bm{r}_1$};
+  \draw[dashed] (0,0) -- (B) node[midway, right] {$\bm{r}_2$};
+  % Infinitesimal angle vectors at O
+  \draw[->, thick] (0,0) -- (0.55,0) node[below] {$\mathrm{d}\bm{\theta}_x$};
+  \draw[->, thick] (0,0) -- (0.35,0.3) node[above] {$\mathrm{d}\bm{\theta}_y$};
+  \draw[->, thick] (0,0) -- (0.9,0.3) node[right] {$\mathrm{d}\bm{\theta}$};
+  \draw[dashed] (0.55,0) -- (0.9,0.3) -- (0.35,0.3);
+  \node[above left] at (P) {$P$};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Left: stationary 45-45-90 triangle in S
+  \coordinate (B1) at (0,0);
+  \coordinate (C1) at (1.5,0);
+  \coordinate (A1) at (0,1.5);
+  \draw[thick] (A1) -- (B1) -- (C1) -- cycle;
+  \draw (0.18,0) -- (0.18,0.18) -- (0,0.18);
+  \node[above=1pt] at (A1) {$A$};
+  \node[below left=-1pt] at (B1) {$B$};
+  \node[below right=-1pt] at (C1) {$C$};
+  \draw (1.15,0) arc (180:135:0.35);
+  \node at (0.98,0.18) {$45^\circ$};
+  \node[below=10pt] at (0.75,0) {$S$ 系};
+  % Double arrow
+  \draw[double,double distance=2pt,->,thick] (1.95,0.75) -- (2.6,0.75);
+  % Right: contracted 60-30-90 triangle moving at v
+  \coordinate (B2) at (3.0,0);
+  \coordinate (C2) at (3.87,0);
+  \coordinate (A2) at (3.0,1.5);
+  \draw[thick] (A2) -- (B2) -- (C2) -- cycle;
+  \draw (3.18,0) -- (3.18,0.18) -- (3.0,0.18);
+  \node[above=1pt] at (A2) {$A$};
+  \node[below left=-1pt] at (B2) {$B$};
+  \node[below right=-1pt] at (C2) {$C$};
+  \draw (3.55,0) arc (180:120:0.32);
+  \node[fill=white,inner sep=0.5pt] at (3.44,0.22) {$60^\circ$};
+  \draw[->,thick] (3.65,0.95) -- (4.35,0.95) node[midway,above=1pt] {$\bm{v}$};
+  \node[below=10pt] at (3.45,0) {$S$ 系};
+\end{tikzpicture}

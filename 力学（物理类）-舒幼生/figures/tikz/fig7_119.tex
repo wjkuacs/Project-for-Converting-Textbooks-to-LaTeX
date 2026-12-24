@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Line MN
+  \draw[dashed] (-2.0,0) node[left] {$M$} -- (2.0,0) node[right] {$N$};
+  % Fixed charges Q at -a and +a
+  \fill (-1.55,0) circle (2pt) node[above=2pt] {$Q$} node[below=2pt,font=\scriptsize] {$a$};
+  \fill (1.55,0) circle (2pt) node[above=2pt] {$Q$} node[below=2pt,font=\scriptsize] {$a$};
+  % Origin O and particle m, q
+  \fill (0,0) circle (2.2pt) node[below=3pt] {$O$} node[above=5pt] {$m,q$};
+  % Thin smooth insulating tube at angle phi = 28 deg
+  \begin{scope}[rotate=28]
+    \draw[thick] (-1.55,0.11) -- (1.55,0.11);
+    \draw[thick] (-1.55,-0.11) -- (1.55,-0.11);
+  \end{scope}
+  \draw (0.62,0) arc (0:28:0.62) node[right=1pt,font=\scriptsize] {$\phi$};
+\end{tikzpicture}

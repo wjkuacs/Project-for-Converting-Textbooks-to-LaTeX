@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Fixed axes S: x, y
+  \draw[->,thick] (0,0) -- (2.9,0) node[right=1pt] {$x$};
+  \draw[->,thick] (0,0) -- (0,2.85) node[above=1pt] {$y$};
+  \node[below=1pt] at (0,0) {$O$};
+  % Rotated axes S': x', y' by angle wt=26 deg
+  \def\wt{26}
+  \def\th{58}
+  \draw[->,thick,blue!75!black] (0,0) -- ({2.75*cos(\wt)},{2.75*sin(\wt)}) node[right=1pt] {$x'$};
+  \draw[->,thick,blue!75!black] (0,0) -- ({-2.65*sin(\wt)},{2.65*cos(\wt)}) node[above=1pt] {$y'$};
+  \node[below left=-1pt] at (0,0) {$O'$};
+  % Position vector r, r'
+  \coordinate (P) at ({2.65*cos(\th)},{2.65*sin(\th)});
+  \draw[->,thick] (0,0) -- (P) node[midway,right=1pt] {$\bm{r},\bm{r}'$};
+  % Unit vectors er, e'r and etheta, e'theta at P
+  \draw[->,thick,red!75!black] (P) -- ($(P)+({0.78*cos(\th)},{0.78*sin(\th)})$) node[right=1pt] {$\bm{e}'_r,\bm{e}_r$};
+  \draw[->,thick,red!75!black] (P) -- ($(P)+({-0.78*sin(\th)},{0.78*cos(\th)})$) node[left=1pt] {$\bm{e}'_\theta,\bm{e}_\theta$};
+  % Angles
+  \draw (0.75,0) arc[start angle=0,end angle=\wt,radius=0.75];
+  \node[font=\footnotesize] at (0.98,0.22) {$\omega t$};
+  \draw (1.28,0) arc[start angle=0,end angle=\th,radius=1.28];
+  \node[font=\footnotesize] at (1.36,0.58) {$\theta$};
+  \draw ({0.95*cos(\wt)},{0.95*sin(\wt)}) arc[start angle=\wt,end angle=\th,radius=0.95];
+  \node[font=\footnotesize] at ({0.82*cos((\wt+\th)/2)},{0.82*sin((\wt+\th)/2)}) {$\theta'$};
+  \draw (0,1.05) arc[start angle=90,end angle=90+\wt,radius=1.05];
+  \node[font=\footnotesize] at (-0.25,1.22) {$\omega t$};
+  % Rotation arrows omega
+  \draw[->,thick] (-0.98,1.5) arc[start angle=125,end angle=155,radius=1.8];
+  \node[left=1pt] at (-1.35,1.45) {$\omega$};
+  \draw[->,thick] ({1.65*cos(35)},{1.65*sin(35)}) arc[start angle=35,end angle=52,radius=1.65];
+  \node[right=1pt] at ({1.65*cos(43)},{1.65*sin(43)}) {$\omega$};
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Axes
+  \draw[->,thick] (-0.2,0) -- (4.5,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.25) -- (0,2.55) node[left] {$z$};
+  \node[below left] at (0,0) {$O$};
+  % Undisturbed water surface dashed at z=h=1.45
+  \draw[dashed] (0,1.45) -- (4.2,1.45);
+  \node[left] at (0,1.45) {$h$};
+  % Original column [x, x+dx]
+  \draw[dashed] (1.3,0) -- (1.3,1.45);
+  \draw[dashed] (2.05,0) -- (2.05,1.45);
+  \node[below] at (1.3,0) {$x$};
+  \node[below] at (2.05,0) {$x+\mathrm{d}x$};
+  % Displaced column [A0, B0] with heights h+eta(x) and h+eta(x+dx)
+  \coordinate (A0) at (1.75,0);
+  \coordinate (A) at (1.75,1.72);
+  \coordinate (B0) at (2.65,0);
+  \coordinate (B) at (2.65,2.22);
+  \coordinate (Bp) at (2.65,0.5);
+  \draw[thick] (A0) -- (A) -- (B) -- (B0);
+  \fill (A) circle (1.3pt) node[above left] {$A$};
+  \fill (B) circle (1.3pt) node[above left] {$B$};
+  \fill (Bp) circle (1.3pt) node[right=2pt] {$B'$};
+  \node[below] at (A0) {$A_0$};
+  \node[below] at (B0) {$B_0$};
+  % Water surface curve
+  \draw[thick,smooth] (0.5,1.4) .. controls (1.2,1.5) and (1.5,1.6) .. (A) .. controls (2.1,1.9) and (2.4,2.1) .. (B) .. controls (3.0,2.2) and (3.5,1.7) .. (4.2,1.5);
+  % Annotations
+  \draw[<->] (1.3,-0.48) -- (1.75,-0.48) node[midway,below=1pt,font=\scriptsize] {$\xi(x)$};
+  \draw[<->] (2.05,-0.78) -- (2.65,-0.78) node[midway,below=1pt,font=\scriptsize] {$\xi(x+\mathrm{d}x)$};
+  \draw[<->] (1.55,1.45) -- (1.55,1.72) node[midway,left=1pt,font=\scriptsize] {$\eta(x)$};
+  \draw[<->] (2.82,1.45) -- (2.82,2.22) node[midway,right=1pt,font=\scriptsize] {$\eta(x+\mathrm{d}x)$};
+  \draw[<->] (2.82,0) -- (2.82,0.5) node[midway,right=1pt,font=\scriptsize] {$\eta(x+\mathrm{d}x)-\eta(x)$};
+\end{tikzpicture}

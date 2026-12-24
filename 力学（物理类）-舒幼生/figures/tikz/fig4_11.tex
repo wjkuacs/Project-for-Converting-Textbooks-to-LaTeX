@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[thick] (-2.2,0) -- (2.2,0);
+  \foreach \x in {-2.0,-1.6,-1.2,-0.8,-0.4,0,0.4,0.8,1.2,1.6,2.0} {
+    \draw (\x,0) -- (\x-0.18,-0.22);
+  }
+  \coordinate (O) at (0,0.75);
+  \draw[thick] (O) -- (-0.25,0) -- (0.25,0) -- cycle;
+  \node[right=1pt] at (0.04,0.36) {$h$};
+  \draw[dashed] (-1.9,0.75) -- (1.9,0.75);
+  \coordinate (L) at (-1.65,1.28);
+  \coordinate (R) at (1.65,0.22);
+  \draw[very thick] (L) -- (R);
+  \node[above right=1pt] at (O) {$O$};
+  \draw (-0.85,0.75) arc (180:162.2:0.85);
+  \node at (-1.08,0.90) {$\theta$};
+  \draw (0.85,0.75) arc (0:-17.8:0.85);
+  \node at (1.08,0.60) {$\theta$};
+  \fill (L) circle (2.6pt) node[left=2pt] {$m_1$};
+  \fill (R) circle (2.6pt) node[right=2pt] {$m_2$};
+  \draw[->,blue!75!black] ($(L)+(0.32,0.18)$) arc (155:95:0.45) node[right=1pt] {$\omega$};
+  \draw[->,blue!75!black] ($(R)+(-0.32,-0.18)$) arc (-25:-85:0.45) node[left=1pt] {$\omega$};
+  \draw[thick] (0,1.65) circle (4.5pt);
+  \draw[thick] ($(0,1.65)+(45:4.5pt)$) -- ($(0,1.65)+(-135:4.5pt)$);
+  \draw[thick] ($(0,1.65)+(135:4.5pt)$) -- ($(0,1.65)+(-45:4.5pt)$);
+  \node[right=4pt] at (0,1.65) {$z$};
+  \fill[white] (O) circle (2pt);
+  \draw (O) circle (2pt);
+\end{tikzpicture}

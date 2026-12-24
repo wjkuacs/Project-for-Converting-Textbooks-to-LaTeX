@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Half-cut cube prism in oblique projection
+  \coordinate (C) at (0,0);
+  \coordinate (BR) at (1.55,0);
+  \coordinate (TR) at (2.45,1.25); % A is back-top-right
+  \coordinate (BL) at (0.9,1.25); % back-bottom-left
+  \coordinate (A) at (2.45,2.65); % top-back-right corner
+  \coordinate (FL) at (0.9,2.65); % top-back-left corner (actually back-left-top)
+  % Ground outline
+  \draw[thin] (-0.55,-0.25) -- (2.0,-0.25) -- (2.95,1.35);
+  % Front bottom edge C-BR, right vertical face, back hidden edges
+  \draw[thick] (C) -- (BR) -- (TR);
+  \draw[dashed,thin] (C) -- (BL) -- (TR);
+  \draw[dashed,thin] (BL) -- (FL);
+  \draw[thick] (TR) -- (A);
+  % Sloped top rectangle A - FL - C - BR
+  \draw[thick] (C) -- (FL) -- (A) -- (BR) -- cycle;
+  % Wait: match p119 drawing: C is front-bottom-left, front-right bottom is on right, A is back-top-right
+  % Midpoints B1 (on BR-A edge? actually midpoints of front-right and back-left sloped edges)
+  \coordinate (B1) at ($(BR)!0.5!(A)$);
+  \coordinate (B2) at ($(C)!0.5!(FL)$);
+  % Wait: re-verify: AB1CB2 is the inclined plane!
+  \draw[dashed,thick,blue!70!black] (A) -- (B1) -- (C) -- (B2) -- cycle;
+  % Labels
+  \node[above right=0pt] at (A) {$A$};
+  \node[below left=0pt] at (C) {$C$};
+  \node[fill=white,inner sep=1pt,right=1pt] at (B1) {$B_1$};
+  \node[fill=white,inner sep=1pt,left=1pt] at (B2) {$B_2$};
+  % Side length labels l
+  \node[above=1pt] at ($(FL)!0.5!(A)$) {$l$};
+  \node[left=1pt] at ($(C)!0.5!(FL)$) {$l$};
+  \node[right=1pt] at ($(BR)!0.5!(A)$) {$l$};
+\end{tikzpicture}

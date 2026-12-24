@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.92,>=Stealth,font=\small]
+  % Stepped vertical tank with piston at C
+  \fill[blue!8] (0,0.4) rectangle (2.1,2.1);
+  \fill[blue!8] (0.4,0) rectangle (1.4,0.4);
+  \draw[thick] (0,2.45) -- (0,0.4) -- (0.4,0.4) -- (0.4,0) -- (1.4,0) -- (1.4,0.4) -- (2.1,0.4) -- (2.1,2.45);
+  \draw[thick] (0,2.1) -- (2.1,2.1);
+  % Section A (upper wide)
+  \draw[dashed] (0,1.45) -- (2.1,1.45);
+  \node[fill=blue!8,inner sep=1pt] at (1.05,1.45) {$A$};
+  % Internal baffle / constriction B
+  \draw[dashed] (0.4,0.65) -- (1.4,0.65);
+  \node[fill=blue!8,inner sep=1pt] at (0.9,0.65) {$B$};
+  % Orifice C
+  \node[below] at (0.9,-0.02) {$C$};
+  % Heights H, hA, hB
+  \draw[<->] (2.35,0) -- (2.35,2.1) node[midway,right] {$H$};
+  \draw[<->] (1.65,0) -- (1.65,1.45) node[midway,right,font=\footnotesize] {$h_A$};
+  \draw[<->] (1.15,0) -- (1.15,0.65) node[midway,right,font=\footnotesize] {$h_B$};
+\end{tikzpicture}

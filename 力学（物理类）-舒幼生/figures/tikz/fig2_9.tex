@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Horizontal ground with hatches
+  \draw[thick] (-0.5,0) -- (3.3,0);
+  \foreach \x in {-0.4,-0.1,...,3.2} {
+    \draw[thin] (\x,0) -- (\x-0.18,-0.2);
+  }
+  % Wedge
+  \draw[thick] (0,0) -- (2.6,0) -- (2.6,1.75) -- cycle;
+  % Small block on inclined plane (angle atan(1.75/2.6) = 33.94 deg)
+  \begin{scope}[shift={(1.55,1.043)},rotate=33.94]
+    \draw[thick,fill=white] (0,0) rectangle (0.65,0.42);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\a{1.7}
+  \def\b{1.15}
+  \def\c{1.25}
+  \draw[thick] (0,0) ellipse ({\a} and {\b});
+  \draw[dashed] (-\a,0) -- (\a,0);
+  \draw[dashed] (0,-\b) -- (0,\b);
+  \coordinate (M) at (\c,0);
+  \coordinate (m) at (1.18,0.82);
+  \draw[thick] (M) -- (m) node[midway,left=1pt] {$r$};
+  \draw (M) ++(0.32,0) arc (0:96:0.32);
+  \node at ($(M)+(0.38,0.28)$) {$\theta$};
+  \fill (M) circle (2.2pt) node[below=2pt] {$M$};
+  \fill (m) circle (1.8pt) node[above right=1pt] {$m$};
+  \node[below=1pt] at (-0.85,0) {$A$};
+  \node[below=1pt] at (0.62,0) {$C$};
+  \node[left=1pt] at (0,0.58) {$B$};
+\end{tikzpicture}

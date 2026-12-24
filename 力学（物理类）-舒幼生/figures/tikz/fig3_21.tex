@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Guides
+  \draw[very thick] (0,-0.2) -- (0,2.5);
+  \draw[very thick] (-0.5,2.2) -- (2.1,2.2);
+  % Rod AB
+  \coordinate (A) at (0,0.15);
+  \coordinate (B) at (1.15,2.2);
+  \coordinate (C) at ($(A)!0.5!(B)$);
+  \draw[thick] (A) -- (B);
+  \fill (A) circle (2.4pt) node[left=2pt] {$A$};
+  \fill (B) circle (2.4pt) node[above=2pt] {$B$};
+  \fill (C) circle (2pt) node[below right=1pt] {$C$};
+  % Label l on CB
+  \node[above left=-1pt] at ($(C)!0.55!(B)$) {$l$};
+  % Angle theta at top intersection
+  \coordinate (O) at (0,2.2);
+  \draw[dashed,thin] (O) -- (C);
+  \draw (O) ++(-90:0.48) arc (-90:-29.3:0.48);
+  \node at ($(O)+(-60:0.66)$) {$\theta$};
+  % Velocities vA, vB
+  \draw[thick,->,blue!70!black] (A) -- (0,0.95) node[left=1pt] {$\bm{v}_A$};
+  \draw[thick,->,blue!70!black] (B) -- (1.95,2.2) node[right=1pt] {$\bm{v}_B$};
+  % Velocity vC and components at C
+  \draw[thick,->,red!75!black] (C) -- ($(C)+(0.48,0.44)$) node[right=1pt] {$\bm{v}_C$};
+  \draw[thick,->,green!50!black] (C) -- ($(C)+(0.48,0)$) node[below=1pt] {$\bm{v}_{C\parallel}$};
+  \draw[thick,->,green!50!black] (C) -- ($(C)+(0,0.44)$) node[left=1pt] {$\bm{v}_{C\perp}$};
+  \draw[dashed,thin] ($(C)+(0.48,0)$) -- ($(C)+(0.48,0.44)$) -- ($(C)+(0,0.44)$);
+\end{tikzpicture}

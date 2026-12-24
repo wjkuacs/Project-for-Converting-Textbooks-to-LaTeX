@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Ceiling
+  \draw[thick] (-0.6,2.2) -- (0.6,2.2);
+  \foreach \x in {-0.5,-0.3,...,0.5} {
+    \draw (\x,2.2) -- (\x+0.12,2.38);
+  }
+  \draw[thick] (0,2.2) -- (0,1.45);
+  % Upper pulley
+  \draw[thick] (0,1.45) circle (0.5);
+  \fill (0,1.45) circle (1.4pt);
+  \node[right] at (0.52,1.55) {$m,\,R$};
+  \draw[->] (0.28,1.15) arc[start angle=-35, end angle=35, radius=0.4];
+  \node[below right] at (0.42,1.2) {$(\beta_1)$};
+  % Rope tangent left-to-right connecting outer edges
+  \draw[thick] (-0.5,1.45) -- (-0.5,-0.15);
+  \draw[->, thick] (-0.5,0.65) -- (-0.5,0.88);
+  \node[left] at (-0.52,0.75) {$(T)$};
+  % Lower pulley
+  \draw[thick] (0,-0.15) circle (0.5);
+  \fill (0,-0.15) circle (1.4pt);
+  \node[right] at (0.52,-0.15) {$m,\,R$};
+  \draw[->] (-0.28,0.15) arc[start angle=145, end angle=215, radius=0.4];
+  \node[above right] at (0.0,0.35) {$(\beta_2)$};
+  \draw[->, thick] (0,-0.15) -- (0,-0.98) node[right] {$a$};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Rotating cylinder bucket
+  \draw[thick] (-1.2,0.2) -- (-1.2,2.85);
+  \draw[thick] (1.2,0.2) -- (1.2,2.85);
+  % Bottom ellipse
+  \draw[thick] (-1.2,0.2) arc (180:360:1.2 and 0.35);
+  \draw[dashed] (-1.2,0.2) arc (180:0:1.2 and 0.35);
+  % Top ellipse
+  \draw[thick] (0,2.85) ellipse (1.2 and 0.32);
+  % Parabolic liquid surface
+  \fill[blue!10] (-1.2,2.1) parabola bend (0,1.25) (1.2,2.1)
+    -- (1.2,0.2) arc (360:180:1.2 and 0.35) -- cycle;
+  \draw[thick,blue!70!black] (-1.2,2.1) parabola bend (0,1.25) (1.2,2.1);
+  \draw[dashed,blue!70!black] (-1.2,2.1) arc (180:0:1.2 and 0.25);
+  \draw[thick,blue!70!black] (-1.2,2.1) arc (180:360:1.2 and 0.25);
+  % Axes Oxyz
+  \draw[thick,->] (0,0.2) -- (0,3.6) node[left] {$z$};
+  \draw[thick,->] (0,0.2) -- (1.75,0.65) node[right] {$y$};
+  \draw[thick,->] (0,0.2) -- (0.85,-0.5) node[right] {$x$};
+  \fill (0,0.2) circle (1.4pt) node[below left=-1pt] {$O$};
+  % Angular velocity omega arrow
+  \draw[thick,->] (-0.32,3.3) arc (180:360:0.32 and 0.11);
+  \node[right] at (0.32,3.3) {$\omega$};
+  % Label z_0 and (x,y,z)
+  \node[left=1pt] at (0,1.25) {$z_0$};
+  \fill (0,1.25) circle (1.2pt);
+  \fill (0.35,0.9) circle (1.2pt) node[left=1pt,font=\footnotesize] {$(x,y,z)$};
+  \node[font=\footnotesize] at (-0.55,0.75) {$\rho$};
+\end{tikzpicture}

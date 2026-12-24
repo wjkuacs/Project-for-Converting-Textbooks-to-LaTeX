@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Ground and step of height h
+  \draw[thick] (-1.2,0) -- (0.85,0) -- (0.85,0.52) -- (1.75,0.52);
+  \foreach \x in {-1.0,-0.7,...,0.7} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  \node[above left] at (0.85,0.52) {$A$};
+  % Height h dimension
+  \draw[<->] (1.35,0) -- (1.35,0.52) node[midway, right] {$h$};
+  \draw[dashed] (0.85,0) -- (1.5,0);
+  % Cylinder of radius R rolling toward step
+  \coordinate (O) at (0,0.88);
+  \draw[thick] (O) circle (0.88);
+  \fill (O) circle (1.5pt) node[left] {$O$};
+  \draw[->, thick] (O) -- (0.58,0.88) node[above] {$v_0$};
+  \draw[->] (O) -- (-0.42,0.12) node[midway, left] {$R$};
+\end{tikzpicture}

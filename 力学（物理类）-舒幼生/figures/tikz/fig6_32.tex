@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.92,>=Stealth,font=\small]
+  % Rotating cylindrical bucket with side hole
+  \fill[blue!8] (-1.2,0) -- (-1.2,2.2) parabola bend (0,1.25) (1.2,2.2) -- (1.2,0) -- cycle;
+  \draw[thick] (-1.2,2.65) -- (-1.2,0) -- (1.2,0) -- (1.2,0.32);
+  \draw[thick] (1.2,0.52) -- (1.2,2.65);
+  \draw[thick] (-1.2,2.2) parabola bend (0,1.25) (1.2,2.2);
+  % Central axis & omega
+  \draw[dashed] (0,-0.25) -- (0,3.15);
+  \draw[thick,->] (-0.32,2.85) arc (180:360:0.32 and 0.1);
+  \node[right] at (0.32,2.85) {$\omega$};
+  % Streamline from lowest surface point to hole
+  \draw[thick,blue!75!black,->] (0,1.25) .. controls (0.25,0.65) and (0.65,0.42) .. (1.85,0.42);
+  \node[below] at (1.75,0.42) {$v$};
+  % Radius R and height h
+  \draw[dashed] (0,0.42) -- (1.2,0.42);
+  \node[above,fill=blue!8,inner sep=1pt] at (-0.6,0.42) {$R$};
+  \draw[<->] (1.42,0.42) -- (1.42,1.25) node[midway,right] {$h$};
+  \draw[dashed] (0,1.25) -- (1.48,1.25);
+  \draw[<->] (-1.2,0.42) -- (0,0.42);
+\end{tikzpicture}

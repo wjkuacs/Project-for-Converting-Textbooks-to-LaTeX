@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % M fixed
+  \coordinate (M) at (0,0);
+  \fill (M) circle (2.8pt) node[left=2pt] {$M$};
+  \node[below=6pt] at (M) {（不动）};
+  % Curved path from a to b
+  \coordinate (a) at (1.55,-0.55);
+  \coordinate (m) at (2.45,0.22);
+  \coordinate (b) at (3.65,1.75);
+  \draw[thick] (a) .. controls (2.25,-0.1) and (2.75,0.85) .. (b);
+  \fill (a) circle (1.6pt) node[below=2pt] {$a$};
+  \fill (b) circle (1.6pt) node[right=2pt] {$b$};
+  \fill (m) circle (2.2pt) node[below=3pt] {$m$};
+  % Vectors r_a, r, r_b
+  \draw[dashed,thin] (M) -- (a) node[midway,below left=-1pt] {$r_a$};
+  \draw[thick,->] (M) -- (m) node[midway,below=1pt] {$\bm{r}$};
+  \draw[dashed,thin] (M) -- (b) node[midway,above left=-1pt] {$r_b$};
+  % Force F_m attractive toward M
+  \draw[thick,->,red!75!black] (m) -- ($(M)!0.55!(m)$) node[above=2pt,pos=0.55] {$\bm{F}_m$};
+  % Displacement dr and projection dr_par
+  \coordinate (dr) at ($(m)+(58:0.95)$);
+  \draw[very thick,->,blue!70!black] (m) -- (dr) node[midway,left=2pt] {$\mathrm{d}\bm{r}$};
+  % Extend r line
+  \coordinate (rline) at ($(m)+(5.1:1.25)$);
+  \draw[dashed,thin] (m) -- (rline);
+  % Perpendicular from dr to rline
+  \coordinate (proj) at ($(m)!(dr)!(rline)$);
+  \draw[dashed,thin] (dr) -- (proj);
+  \draw[thick,->,green!50!black] (m) -- (proj) node[right=2pt] {$\mathrm{d}r_{\parallel}=\mathrm{d}r$};
+  \node[below=10pt] at (2.85,-0.35) {$M$ 系};
+\end{tikzpicture}

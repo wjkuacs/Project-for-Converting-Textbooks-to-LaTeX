@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % Fluid surface
+  \draw[thick] (-1.6,0) -- (1.6,0);
+  % Tilted ship hull (stable: B' shifts further left than G)
+  \begin{scope}[rotate=22]
+    \fill[gray!12] (-1.05,0) .. controls (-0.9,-1.1) and (0.9,-1.1) .. (1.05,0)
+      .. controls (0.6,0.7) and (-0.6,0.7) .. (-1.05,0);
+    \draw[thick] (-1.05,0) .. controls (-0.9,-1.1) and (0.9,-1.1) .. (1.05,0)
+      .. controls (0.6,0.7) and (-0.6,0.7) .. (-1.05,0);
+    \draw[dashed] (0,0.95) -- (0,-1.15);
+    \coordinate (G) at (0,0.12);
+    \fill (G) circle (1.6pt) node[right=1pt] {$G$};
+  \end{scope}
+  % Tilt direction arrow
+  \draw[thick,->] (0.15,1.05) arc (65:115:0.95);
+  \node[above left,font=\footnotesize] at (-0.15,1.12) {偏转方向};
+  % Weight W at G
+  \draw[thick,->,red!75!black] (G) -- ++(0,-0.95) node[right] {$W$};
+  % Buoyancy F_b at B' (left of G)
+  \coordinate (Bp) at (-0.42,-0.45);
+  \fill (Bp) circle (1.6pt) node[below left=-1pt] {$B'$};
+  \draw[thick,->,blue!75!black] (Bp) -- ++(0,1.05) node[left] {$F_{\text{浮}}$};
+\end{tikzpicture}

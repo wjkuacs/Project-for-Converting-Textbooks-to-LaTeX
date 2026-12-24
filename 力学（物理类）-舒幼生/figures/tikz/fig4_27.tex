@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+  \def\R{0.48}
+  \coordinate (C2) at (0,0);
+  \coordinate (C3) at ({2*\R*cos(30)},{2*\R*sin(30)});
+  \coordinate (C4) at ({2*\R*cos(30)},{-2*\R*sin(30)});
+  \draw[thick] (C2) circle (\R);
+  \draw[thick] (C3) circle (\R);
+  \draw[thick] (C4) circle (\R);
+  \fill (C2) circle (1.3pt) node[below=2pt] {$2$};
+  \fill (C3) circle (1.3pt) node[above=14pt] {$3$};
+  \fill (C4) circle (1.3pt) node[below=14pt] {$4$};
+  \draw[dashed] (-0.95,0) -- (1.85,0);
+  \draw[thick,->,blue!75!black] (-0.95,0) -- (-0.48,0) node[midway,above=1pt] {$\bm{v}_0$};
+  \draw[thick,->,red!75!black] (C2) -- (0.65,0) node[above=1pt] {$\bm{v}_2$};
+  \draw[thick,->,blue!75!black] (C3) -- ($(C3)+(30:0.95)$) node[right=1pt] {$\bm{v}_3$};
+  \draw[thick,->,blue!75!black] (C4) -- ($(C4)+(-30:0.95)$) node[right=1pt] {$\bm{v}_4=\bm{v}_3$};
+\end{tikzpicture}

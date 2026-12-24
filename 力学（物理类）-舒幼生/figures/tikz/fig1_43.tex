@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.2,-0.55);
+  \coordinate (B) at (-0.6,1.1);
+  \coordinate (C) at (-1.15,-0.9);
+  % Wait: make true equilateral centered at O
+  \coordinate (A) at (-12:1.45);
+  \coordinate (B) at (108:1.45);
+  \coordinate (C) at (228:1.45);
+  \draw[dashed,thick] (A) -- (B) -- (C) -- cycle;
+  \draw[->,thick] (O) -- (2.1,-0.45) node[above] {极轴};
+  \fill (O) circle (1.6pt) node[left] {$O$};
+  \fill (A) circle (2pt) node[below right] {$A$};
+  \fill (B) circle (2pt) node[left] {$B$};
+  \fill (C) circle (2pt) node[left] {$C$};
+  % Velocity arrows along sides
+  \draw[->,very thick,red!75!black] (A) -- ($(A)!0.38!(B)$) node[midway,above right,inner sep=1pt] {$u$};
+  \draw[->,very thick,red!75!black] (B) -- ($(B)!0.38!(C)$) node[midway,left,inner sep=1pt] {$u$};
+  \draw[->,very thick,red!75!black] (C) -- ($(C)!0.38!(A)$) node[midway,below,inner sep=1pt] {$u$};
+  % Side length l labels
+  \node[above right] at ($(A)!0.65!(B)$) {$l$};
+  \node[left] at ($(B)!0.65!(C)$) {$l$};
+  \node[below] at ($(C)!0.65!(A)$) {$l$};
+\end{tikzpicture}

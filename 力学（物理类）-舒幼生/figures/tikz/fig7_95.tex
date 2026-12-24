@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[thick] (0,0.75) -- (0,0) -- (2.9,0);
+  \foreach \y in {0.1,0.3,0.5,0.7} {
+    \draw (0,\y) -- (-0.15,\y-0.12);
+  }
+  \foreach \x in {0.15,0.45,...,2.8} {
+    \draw (\x,0) -- (\x-0.14,-0.15);
+  }
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4.5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}]
+    (0,0.25) -- (1.65,0.25) node[midway,above=4pt] {$k$};
+  \draw[thick,fill=white] (1.65,0.0) rectangle (2.35,0.5) node[midway] {$M$};
+  % Clay m above M
+  \fill (2.0,1.05) circle (2.2pt) node[above=2pt] {$m$};
+\end{tikzpicture}

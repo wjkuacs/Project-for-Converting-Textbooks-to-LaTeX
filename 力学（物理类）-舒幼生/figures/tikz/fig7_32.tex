@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.25,0) -- (4.8,0) node[below] {$\xi$};
+  \draw[->,thick] (0,-0.25) -- (0,2.7) node[left] {$E_{\mathrm{p}}$};
+  \node[below left] at (0,0) {$O$};
+  % Potential curve passing through P1, P2, P3, P4, P5
+  \draw[thick,smooth,tension=0.7] plot coordinates {
+    (0.15,0.6) (0.7,2.05) (1.35,0.65) (1.95,1.45) (2.5,0.85) (3.1,1.95) (4.45,1.95)
+  };
+  % Horizontal energy levels
+  \draw[dashed] (0,1.1) -- (2.95,1.1);
+  \node[left] at (0,1.1) {$E$};
+  \draw[dashed] (0,1.52) -- (3.0,1.52);
+  \node[left] at (0,1.52) {$E'$};
+  \draw[dashed] (0,1.95) -- (3.25,1.95);
+  \node[left] at (0,1.95) {$E''$};
+  % Labels P1..P5
+  \node[above] at (0.7,2.05) {$P_1$};
+  \node[below] at (1.35,0.65) {$P_2$};
+  \node[above] at (1.95,1.45) {$P_3$};
+  \node[below] at (2.5,0.85) {$P_4$};
+  \node[above] at (3.75,1.95) {$P_5$};
+\end{tikzpicture}

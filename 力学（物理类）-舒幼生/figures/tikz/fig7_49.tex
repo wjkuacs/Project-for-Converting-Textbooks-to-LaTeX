@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.2,0) -- (4.0,0) node[below] {$\omega$};
+  \draw[->,thick] (0,-0.2) -- (0,2.8) node[left] {$A$};
+  \node[below left] at (0,0) {$O$};
+  % Sharp resonance peak around u=1 (x=1.8): beta/w0 = 0.12
+  \def\Am{2.2}
+  \def\xs{1.8}
+  \def\g{0.12}
+  \draw[thick,smooth,domain=0:2.0,samples=160]
+    plot ({\x*\xs},{\Am*2*\g/sqrt((1-\x*\x)^2 + 4*\g*\g*\x*\x)});
+  % Horizontal reference lines
+  \draw[dashed] (0,\Am) -- (\xs,\Am);
+  \node[left] at (0,\Am) {$A_{\mathrm{M}}$};
+  \draw[dashed] (0,{\Am/1.414}) -- ({1.12*\xs},{\Am/1.414});
+  \node[left] at (0,{\Am/1.414}) {$\frac{A_{\mathrm{M}}}{\sqrt{2}}$};
+  % Vertical reference lines
+  \draw[dashed] ({0.88*\xs},0) -- ({0.88*\xs},{\Am/1.414});
+  \draw[dashed] (\xs,0) -- (\xs,\Am);
+  \draw[dashed] ({1.12*\xs},0) -- ({1.12*\xs},{\Am/1.414});
+  \node[below,font=\scriptsize] at ({0.82*\xs},0) {$\omega_0\!-\!\Delta\omega_1$};
+  \node[below,font=\scriptsize] at (\xs,0) {$\omega_0$};
+  \node[below,font=\scriptsize] at ({1.2*\xs},0) {$\omega_0\!+\!\Delta\omega_2$};
+  \node[left,font=\scriptsize] at (0,0.52) {$A_0$};
+  \node[right,align=left,font=\scriptsize] at (2.4,2.05) {$\beta\ll\omega_0$\\$\omega_{\mathrm{r}}\approx\omega_0$};
+\end{tikzpicture}

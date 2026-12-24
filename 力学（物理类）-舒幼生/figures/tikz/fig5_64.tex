@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Sun on left
+  \draw[thick] (-1.85,0) circle (0.22);
+  \node[left] at (-2.1,0) {太阳};
+  % Ecliptic plane ellipse
+  \draw[thick] (0.2,0) ellipse (2.6 and 0.95);
+  % Earth (oblate spheroid tilted 23.5 deg)
+  \coordinate (O) at (0.3,0);
+  \begin{scope}[shift={(O)}, rotate=-23.5]
+    \draw[thick, fill=white] (0,0) ellipse (0.62 and 0.52);
+    % Spin axis N-S
+    \draw[thick] (0,-0.85) -- (0,1.45);
+    \node[right] at (0.04,0.45) {N(北极)};
+    \node[below] at (0,-0.62) {S(南极)};
+    % Equator ellipse
+    \draw[dashed] (0,0) ellipse (0.62 and 0.14);
+    % A and B on equator
+    \fill (-0.62,0) circle (1.4pt) node[above left] {$A$};
+    \fill (0.62,0) circle (1.4pt) node[below right] {$B$};
+    \draw[->, thick] (-0.62,0) -- (-1.35,-0.25) node[left] {$F_A$};
+    \draw[->, thick] (0.62,0) -- (0.18,-0.15) node[below] {$F_B$};
+  \end{scope}
+  \fill (O) circle (1.4pt) node[below left] {$O$};
+  % Ecliptic normal
+  \draw[dashed, thick] (O) -- (0.3,1.55);
+  \draw (0.3,0.95) arc[start angle=90, end angle=66.5, radius=0.95];
+  \node[above] at (0.5,0.95) {$\theta$};
+  % Labels: precession, nutation, spin
+  \node[left] at (0.12,1.58) {进动};
+  \draw[->, thin] (0.1,1.62) arc[start angle=160, end angle=380, x radius=0.22, y radius=0.07];
+  \node[right] at (1.15,1.52) {章动};
+  \node[right] at (0.95,1.02) {自转};
+\end{tikzpicture}

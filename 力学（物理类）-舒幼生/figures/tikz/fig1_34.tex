@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground with hatching
+  \draw[thick] (-1.8,-1.35) -- (2.5,-1.35);
+  \foreach \x in {-1.6,-1.35,...,2.4} {
+    \draw (\x,-1.35) -- (\x-0.16,-1.52);
+  }
+  % Hoop
+  \draw[thick] (0,0) circle (1.35);
+  \fill (0,0) circle (1.8pt);
+  \draw[->,thick] (0,0) -- (-1.12,0.75) node[midway,below left,inner sep=1pt] {$R$};
+  % Fixed axes x, y
+  \draw[->,thick] (0,0) -- (2.1,0) node[below] {$x$};
+  \draw[->,thick] (0,0) -- (0,2.2) node[left] {$y$};
+  % Rotated axes x', y' (slight clockwise tilt)
+  \begin{scope}[rotate=-12]
+    \draw[->,thick,blue!75!black] (0,0) -- (2.05,0) node[above] {$x'$};
+    \draw[->,thick,blue!75!black] (0,0) -- (0,2.15) node[right] {$y'$};
+  \end{scope}
+  % Rotation arrows omega_0
+  \draw[->,thick,red!75!black] (2.05,-0.1) arc[start angle=-3,end angle=-24,radius=2.05];
+  \node[right] at (2.0,-0.65) {$\omega_0$};
+  \draw[->,thick,red!75!black] (0.05,2.0) arc[start angle=88,end angle=68,radius=2.0];
+  \node[right] at (0.55,2.0) {$\omega_0$};
+  \draw[->,thick,red!75!black] (-0.95,-0.6) arc[start angle=210,end angle=250,radius=1.1];
+  \node[left] at (-0.92,-0.88) {$\omega_0$};
+\end{tikzpicture}

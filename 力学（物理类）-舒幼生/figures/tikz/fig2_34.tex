@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ring centered at O(0,0), radius R=1.25
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.25,0);
+  \def\R{1.25}
+  \draw[thick] (O) circle (\R);
+  \fill (O) circle (1.5pt) node[below=1pt] {$O$};
+  \fill (A) circle (2pt) node[left=2pt] {$A$};
+  \node[below left=1pt,font=\footnotesize] at (-1.25,-0.08) {转轴};
+  % Horizontal diameter
+  \draw[dashed,gray] (A) -- (1.25,0);
+  \node[below=1pt] at (0.55,0) {$R$};
+  % Bead m at theta=58 deg from positive x-axis
+  \def\th{58}
+  \coordinate (m) at ({\R*cos(\th)},{\R*sin(\th)});
+  \draw[dashed,gray] (O) -- (m);
+  \draw[thick] (A) -- (m) node[midway,above left=-1pt] {$r$};
+  % Angles phi=th/2 at A and theta at O
+  \draw (-0.75,0) arc[start angle=0,end angle=\th/2,radius=0.5];
+  \node[font=\small] at (-0.56,0.16) {$\phi$};
+  \draw (0.38,0) arc[start angle=0,end angle=\th,radius=0.38];
+  \node[font=\small] at (0.52,0.22) {$\theta$};
+  % Draw bead m
+  \fill (m) circle (2.8pt) node[above=2pt] {$m$};
+  % Velocity v tangent counter-clockwise
+  \draw[->,thick,blue!75!black] (m) -- ($(m)+({-0.85*sin(\th)},{0.85*cos(\th)})$) node[left=1pt] {$\bm{v}$};
+  % Centrifugal force Fc along Am direction outward
+  \pgfmathsetmacro{\ux}{cos(\th/2)}
+  \pgfmathsetmacro{\uy}{sin(\th/2)}
+  \draw[->,thick,red!75!black] (m) -- ($(m)+({1.0*\ux},{1.0*\uy})$) node[above=1pt] {$\bm{F}_{\mathrm{c}}$};
+  % Tangential component F_t opposing v
+  \pgfmathsetmacro{\ft}{1.0*sin(\th/2)}
+  \draw[->,thick,red!75!black] (m) -- ($(m)+({\ft*sin(\th)},{-\ft*cos(\th)})$) node[right=2pt] {$\bm{F}_{\text{切}}$};
+  \draw[dashed,gray] ($(m)+({1.0*\ux},{1.0*\uy})$) -- ($(m)+({\ft*sin(\th)},{-\ft*cos(\th)})$);
+  % Rotation arrow omega on right
+  \draw[->,thick] (1.6,-0.55) arc[start angle=-20,end angle=20,radius=1.65];
+  \node[right=1pt] at (1.65,0) {$\omega$};
+\end{tikzpicture}

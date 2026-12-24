@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.2,0) -- (4.8,0) node[right] {$x'$};
+  \draw[->,thick] (0,-1.4) -- (0,1.6) node[left] {$\xi$};
+  % Standing wave: 5 instants from t'=0 (1) to t'=T/2 (5)
+  % Two full half-wavelengths: x from 0 to 4.2 (lambda = 4.2)
+  \def\L{2.1}
+  \draw[thick,smooth,domain=0:4.2,samples=120] plot (\x,{1.15*cos(deg(\x*pi/\L))});
+  \draw[thick,smooth,domain=0:4.2,samples=120] plot (\x,{0.75*cos(deg(\x*pi/\L))});
+  \draw[thick,smooth,domain=0:4.2,samples=120] plot (\x,{0.0});
+  \draw[thick,smooth,domain=0:4.2,samples=120] plot (\x,{-0.75*cos(deg(\x*pi/\L))});
+  \draw[thick,smooth,domain=0:4.2,samples=120] plot (\x,{-1.15*cos(deg(\x*pi/\L))});
+  % Labels 1..5 at x=0.18, x=2.1, x=4.02
+  \foreach \y/\num in {1.15/1, 0.72/2, 0.2/3, -0.72/4, -1.15/5} {
+    \node[fill=white,inner sep=0.8pt,font=\scriptsize] at (0.12,\y) {\num};
+  }
+  \foreach \y/\num in {1.15/5, 0.72/4, 0.2/3, -0.72/2, -1.15/1} {
+    \node[fill=white,inner sep=0.8pt,font=\scriptsize] at (2.1,\y) {\num};
+  }
+  \foreach \y/\num in {1.15/1, 0.72/2, 0.2/3, -0.72/4, -1.15/5} {
+    \node[fill=white,inner sep=0.8pt,font=\scriptsize] at (4.08,\y) {\num};
+  }
+\end{tikzpicture}

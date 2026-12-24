@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  \def\Ro{1.15}
+  \def\Ri{0.93}
+  \def\Rm{1.04}
+  \draw[thick] (0,0) circle (\Ro);
+  \draw[thick] (0,0) circle (\Ri);
+  % Balls A (top) and B (bottom)
+  \draw[thick,fill=white] (0,\Rm) circle (0.10);
+  \node[above left=2pt] at (0,\Ro) {$A$};
+  \draw[thick,fill=white] (0,-\Rm) circle (0.10);
+  \node[below left=2pt] at (0,-\Ro) {$B$};
+  % Velocities v0 (both right)
+  \draw[thick,->,blue!70!black] (0.10,\Rm) -- (0.85,\Rm) node[above=2pt] {$\bm{v}_0$};
+  \draw[thick,->,blue!70!black] (0.10,-\Rm) -- (0.85,-\Rm) node[below=2pt] {$\bm{v}_0$};
+\end{tikzpicture}

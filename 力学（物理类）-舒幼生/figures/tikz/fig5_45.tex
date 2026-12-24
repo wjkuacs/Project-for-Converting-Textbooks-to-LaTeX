@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Horizontal ground
+  \draw[thick] (-1.2,0) -- (2.2,0);
+  \foreach \x in {-1.0,-0.7,...,2.1} {
+    \draw (\x,0) -- (\x-0.16,-0.18);
+  }
+  \node[above left] at (2.15,0.02) {水平地面};
+  % Horizontal dashed tangent line
+  \draw[dashed] (-0.9,0.55) -- (1.9,0.55);
+  % Smooth tilted oval body
+  \draw[thick, rotate around={-28:(0.35,1.45)}] (0.35,1.45) ellipse (0.72 and 1.15);
+  % Lowest point P1 and vertical line P1P2
+  \coordinate (P1) at (0,0.55);
+  \coordinate (P2) at (0,2.52);
+  \draw[dashed] (P1) -- (P2);
+  \fill (P1) circle (1.5pt) node[below] {$P_1$};
+  \node[right] at (P2) {$P_2$};
+  % Center of mass C at distance d from P1P2
+  \coordinate (C) at (0.65,1.62);
+  \fill (C) circle (1.6pt) node[right] {$C$};
+  \draw[dashed] (0,1.62) -- (C) node[midway, above] {$d$};
+\end{tikzpicture}

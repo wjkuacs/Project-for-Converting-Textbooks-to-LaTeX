@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  \def\R{1.75}
+  \def\ang{38}
+  \def\phiang{12}
+  % Axes
+  \draw[->,thick] (-2.25,0) -- (2.35,0) node[below] {$x$};
+  \draw[->,thick] (0,-2.15) -- (0,2.25) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  % Circle
+  \draw[thick] (0,0) circle (\R);
+  % Initial phase line
+  \draw[dashed] (0,0) -- ({\R*cos(\phiang)},{\R*sin(\phiang)});
+  % Position vector A
+  \coordinate (P) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \draw[->,very thick] (0,0) -- (P) node[midway,below right,inner sep=1.5pt] {$\bm{A}$};
+  \fill (P) circle (1.5pt) node[right=2pt] {$m$};
+  % Projection line
+  \draw[dashed] (P) -- ({\R*cos(\ang)},0);
+  % Angles
+  \draw[->] (0.55,0) arc (0:\phiang:0.55) node[midway,right=1pt,font=\scriptsize] {$\phi$};
+  \draw[->] (0.42,0) ++(\phiang:0.0) arc (\phiang:\ang:0.42) node[midway,right=2pt,font=\scriptsize] {$\omega t$};
+  % Angular velocity arrow
+  \draw[->] ({\R+0.25},0.1) arc (4:42:{\R+0.25}) node[midway,right=1pt] {$\omega$};
+  % Velocity v and vx
+  \coordinate (V) at ($(P)+({-1.05*sin(\ang)},{1.05*cos(\ang)})$);
+  \draw[->,thick] (P) -- (V) node[above=1pt] {$\bm{v}$};
+  \draw[->,thick] (P) -- ($(P)+({-1.05*sin(\ang)},0)$) node[midway,below=1pt] {$v_x$};
+  \draw[dashed] (V) -- ($(P)+({-1.05*sin(\ang)},0)$);
+  % Acceleration a and ax
+  \coordinate (Acc) at ($(P)+({-0.85*cos(\ang)},{-0.85*sin(\ang)})$);
+  \draw[->,thick] (P) -- (Acc) node[left=1pt] {$\bm{a}$};
+  \draw[->,thick] (P) -- ($(P)+({-0.85*cos(\ang)},0)$) node[midway,below=1pt] {$a_x$};
+  \draw[dashed] (Acc) -- ($(P)+({-0.85*cos(\ang)},0)$);
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  \coordinate (C) at (1.85,0);
+  % Reference horizontal line
+  \draw[dashed,thin] (C) -- (3.35,0);
+  % Incoming m1
+  \coordinate (P1) at (0,0.68);
+  \fill (P1) circle (2pt) node[left=2pt] {$m_1$};
+  \draw[thick,->,blue!70!black] (P1) -- (C) node[midway,above right=-1pt] {$\bm{v}_{10}$};
+  % Incoming m2
+  \coordinate (P2) at (0,-0.62);
+  \fill (P2) circle (2pt) node[left=2pt] {$m_2$};
+  \draw[thick,->,blue!70!black] (P2) -- (C) node[midway,below right=-1pt] {$\bm{v}_{20}$};
+  % Outgoing v1, v2
+  \draw[thick,->,red!75!black] (C) -- ($(C)+(28:1.35)$) node[above=1pt,pos=0.75] {$\bm{v}_1$};
+  \draw[thick,->,red!75!black] (C) -- ($(C)+(-32:1.35)$) node[below=1pt,pos=0.75] {$\bm{v}_2$};
+  % Angle phi
+  \draw (C) ++(0:0.55) arc (0:28:0.55);
+  \node at ($(C)+(14:0.76)$) {$\phi$};
+\end{tikzpicture}

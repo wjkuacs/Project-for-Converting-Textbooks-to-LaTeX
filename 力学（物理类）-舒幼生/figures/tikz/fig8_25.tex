@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % S frame
+  \draw[->,thick] (-0.3,0) -- (3.0,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.25) -- (0,2.5) node[left] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+  \node[left] at (0,1.25) {$S$ 系};
+  % S' frame
+  \draw[->,thick] (1.15,-0.25) -- (1.15,2.5) node[left] {$y'$};
+  \node[below=2pt] at (1.15,0) {$O'$};
+  \node[below=1pt] at (3.0,0) {$x'$};
+  \node[right] at (1.22,1.25) {$S'$ 系};
+  % Mirror M on y' axis
+  \draw[line width=1.4pt] (1.15,1.35) -- (1.15,2.15);
+  \foreach \y in {1.4,1.55,1.7,1.85,2.0} {
+    \draw[thin] (1.15,\y) -- (1.3,\y+0.1);
+  }
+  \node[left=1pt] at (1.12,2.05) {$M$};
+  % Normal dashed
+  \draw[dashed] (0.25,1.55) -- (1.15,1.55);
+  % Incident ray (bottom-left to mirror)
+  \draw[->,thick] (0.45,1.0) -- (0.85,1.31);
+  \draw[thick] (0.85,1.31) -- (1.15,1.55);
+  \draw (0.75,1.55) arc (180:218:0.4);
+  \node at (0.66,1.40) {$\theta_i'$};
+  % Reflected ray (mirror to top-left)
+  \draw[->,thick] (1.15,1.55) -- (0.78,1.85);
+  \draw[thick] (0.78,1.85) -- (0.45,2.1);
+  \draw (0.75,1.55) arc (180:142:0.4);
+  \node at (0.66,1.70) {$\theta_r'$};
+  % Velocity v arrow
+  \draw[->,thick] (1.95,2.05) -- (2.75,2.05) node[midway,above=1pt] {$\bm{v}$};
+\end{tikzpicture}

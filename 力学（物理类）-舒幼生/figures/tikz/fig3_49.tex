@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Ground
+  \draw[thick] (-0.3,0) -- (2.9,0);
+  \foreach \x in {-0.1,0.2,...,2.8} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.16);
+  }
+  % Triangle formed by two rods of length l
+  \coordinate (L) at (0.35,0.08);
+  \coordinate (R) at (2.15,0.08);
+  \coordinate (T) at (1.25,1.85);
+  \draw[thick] (L) -- (T) node[midway,left=2pt] {$l$};
+  \draw[thick] (R) -- (T) node[midway,right=2pt] {$l$};
+  % Balls m (top), m (left), 2m (right)
+  \draw[thick,fill=white] (T) circle (0.09);
+  \node[above=2pt] at (T) {$m$};
+  \draw[thick,fill=white] (L) circle (0.09);
+  \node[above left=0pt] at (L) {$m$};
+  \draw[thick,fill=white] (R) circle (0.11);
+  \node[above right=0pt] at (R) {$2m$};
+\end{tikzpicture}

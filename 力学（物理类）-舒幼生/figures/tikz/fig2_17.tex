@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  % Ground
+  \draw[thick] (-1.9,0) -- (1.9,0);
+  \foreach \x in {-1.8,-1.5,...,1.8} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Support A-frame
+  \draw[thick] (-0.95,0) -- (0,2.1) -- (0.95,0);
+  % Wheel centered at (0,2.1), radius 1.45
+  \coordinate (C) at (0,2.1);
+  \draw[thick] (C) circle (1.45);
+  \draw[thick] (C) circle (1.32);
+  % Spokes and cabins
+  \foreach \ang in {0,45,90,135,180,225,270,315} {
+    \draw[thin] (C) -- ($(C)+({\ang}:1.45)$);
+  }
+  \foreach \ang in {0,90,180,270} {
+    \coordinate (G) at ($(C)+({\ang}:1.45)$);
+    \draw[thick] (G) -- ($(G)+(0,-0.25)$);
+    \draw[thick,fill=white] ($(G)+(-0.16,-0.25)$) rectangle ($(G)+(0.16,-0.48)$);
+  }
+  \fill (C) circle (2pt);
+\end{tikzpicture}

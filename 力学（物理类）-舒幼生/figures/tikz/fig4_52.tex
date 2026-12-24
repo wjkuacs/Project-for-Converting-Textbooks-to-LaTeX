@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  \def\R{1.15}
+  \draw[thick] (O) circle (\R);
+  % Horizontal diameter
+  \draw[dashed] (-\R,0) -- (\R,0);
+  % Triangle with hypotenuse 2R, tilted by theta=22 deg
+  \coordinate (A) at (202:\R);
+  \coordinate (B) at (22:\R);
+  \coordinate (C) at (-68:\R);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \node[above=2pt] at (0.15,0.18) {$2R$};
+  \node[above left=-1pt] at (-0.28,-0.55) {$R$};
+  \node[right=1pt] at (0.8,-0.45) {$\sqrt{3}R$};
+  % Angle theta
+  \draw (-0.52,0) arc (180:202:0.52);
+  \node at (-0.68,-0.16) {$\theta$};
+  \fill (O) circle (1.4pt);
+\end{tikzpicture}

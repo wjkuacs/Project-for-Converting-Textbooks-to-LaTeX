@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Square billiard table 2.4 x 2.4
+  \def\S{2.4}
+  \coordinate (H1) at (\S,\S);
+  \coordinate (H2) at (0,\S);
+  \coordinate (H3) at (0,0);
+  \coordinate (H4) at (\S,0);
+  % Shaded region for A (below semicircle of diameter H1-H2)
+  \begin{scope}
+    \clip (0,0) rectangle (\S,\S);
+    \fill[gray!18] (0,\S) -- (0,0) -- (\S,0) -- (\S,\S) arc (0:-180:{\S/2}) -- cycle;
+    % Hatching inside shaded region
+    \foreach \y in {-2.2,-1.95,...,1.5} {
+      \draw[thin,gray!60] (0,\y) -- (\S,\y+1.2);
+    }
+  \end{scope}
+  % Re-stroke semicircle and erase hatch inside semicircle
+  \fill[white] (\S,\S) arc (0:-180:{\S/2}) -- cycle;
+  \draw[thick] (0,0) rectangle (\S,\S);
+  \draw[thick] (\S,\S) arc (0:-180:{\S/2});
+  % Labels 1, 2
+  \node[above right=0pt] at (H1) {$1$};
+  \node[above left=0pt] at (H2) {$2$};
+  % Point B on semicircle at angle -120 deg from center (S/2, S)
+  \coordinate (B) at ({\S/2 + \S/2*cos(-120)}, {\S + \S/2*sin(-120)});
+  \draw[thick,fill=white] (B) circle (0.08);
+  \node[above=4pt,fill=white,inner sep=0.8pt] at (B) {$B$};
+  \draw[dashed,thin] (B) -- (H1);
+  \draw[dashed,thin] (B) -- (H2);
+  % Right angle mark at B
+  \coordinate (B1) at ($(B)!0.18!(H1)$);
+  \coordinate (B2) at ($(B)!0.18!(H2)$);
+  \draw (B1) -- ($(B1)+(B2)-(B)$) -- (B2);
+  % Ball A in shaded region
+  \coordinate (A) at (1.05,0.55);
+  \draw[thick,fill=white] (A) circle (0.08);
+  \node[below=3pt] at (A) {$A$};
+  \draw[thick,->,blue!70!black] (A) -- ($(A)!0.88!(B)$);
+\end{tikzpicture}

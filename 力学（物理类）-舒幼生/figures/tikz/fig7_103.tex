@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\R{1.2}
+  % Disk centered at O
+  \draw[thick] (0,0) circle (\R);
+  \fill (0,0) circle (1.3pt) node[below=2pt] {$O$};
+  % Horizontal diameter AB dashed
+  \draw[dashed] (-\R,0) -- (\R,0);
+  \fill (-\R,0) circle (1.5pt) node[left=2pt] {$A$};
+  \fill (\R,0) circle (1.5pt) node[right=2pt] {$B$};
+  % Point P at 120 deg (60 deg from A)
+  \coordinate (P) at ({-\R*cos(60)},{\R*sin(60)});
+  \draw[dashed] (0,0) -- (P);
+  \fill (P) circle (2.2pt) node[above left=1pt] {$P$};
+  % Angle 60 deg
+  \draw (-0.42,0) arc (180:120:0.42) node[left=1pt,font=\scriptsize] {$60^\circ$};
+  % Radius R label
+  \draw[->] (0,0) -- ({\R*cos(25)},{-\R*sin(25)}) node[midway,below=1pt,font=\scriptsize] {$R$};
+  % Small spring beads along upper arc from A to B
+  \foreach \ang in {170,158,146,134,108,96,84,72,60,48,36,24,12} {
+    \draw[thick] ({(\R+0.06)*cos(\ang)},{(\R+0.06)*sin(\ang)}) circle (0.045);
+  }
+\end{tikzpicture}

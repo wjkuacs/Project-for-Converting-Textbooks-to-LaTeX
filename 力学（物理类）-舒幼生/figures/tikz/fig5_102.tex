@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Top beam
+  \draw[thick] (-1.2,1.65) -- (1.4,1.65);
+  \foreach \x in {-1.0,-0.7,...,1.2} {
+    \draw (\x,1.65) -- (\x+0.12,1.82);
+  }
+  % Bottom horizontal reference line
+  \draw[thick] (-1.2,0) -- (1.4,0);
+  \foreach \x in {-1.0,-0.7,...,1.2} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  % Vertical dashed reference
+  \draw[dashed] (0,1.65) -- (0,0.2);
+  % Hanging/sliding rod from A(0,1.65)
+  \draw[very thick] (0,1.65) -- (-0.95,0.18);
+  \fill (0,1.65) circle (1.6pt) node[above] {$A$};
+  \draw (0,1.08) arc[start angle=-90, end angle=-123, radius=0.57];
+  \node[below left] at (0.04,1.12) {$\theta$};
+\end{tikzpicture}

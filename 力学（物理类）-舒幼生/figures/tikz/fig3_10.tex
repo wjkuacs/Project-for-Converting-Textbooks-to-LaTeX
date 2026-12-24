@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.75,2.6) -- (0.75,2.6);
+  \foreach \x in {-0.6,-0.4,-0.2,0.0,0.2,0.4,0.6} {
+    \draw[thin] (\x,2.6) -- (\x+0.15,2.78);
+  }
+  % Spring
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=2.8mm,amplitude=2.2mm,pre length=3mm,post length=3mm}] (0,2.6) -- (0,1.25);
+  \node[right=4pt] at (0.12,2.05) {$k$};
+  % Block at y (dashed equilibrium at O)
+  \draw[thick,fill=white] (-0.24,0.75) rectangle (0.24,1.25);
+  \node[right=4pt] at (0.24,1.0) {$m$};
+  % Axis y pointing down
+  \draw[thick,->] (-0.65,2.45) -- (-0.65,-0.2) node[left=1pt] {$y$};
+  % Unstretched position -\Delta l
+  \draw[dashed,thin] (-0.65,1.72) -- (0.35,1.72);
+  \node[left=2pt] at (-0.65,1.72) {$-\Delta l$};
+  % Equilibrium position O
+  \draw[dashed,thin] (-0.65,1.0) -- (0.35,1.0);
+  \node[left=2pt] at (-0.65,1.0) {$O$};
+\end{tikzpicture}

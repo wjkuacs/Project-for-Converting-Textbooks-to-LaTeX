@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Two identical circles colliding
+  \coordinate (B) at (0,0.9); % 乙
+  \coordinate (A) at (-0.42,0.16); % 甲
+  \draw[thick,fill=white] (B) circle (0.42);
+  \draw[thick,fill=white] (A) circle (0.42);
+  \node[right=12pt] at (B) {乙};
+  \node[below=13pt] at (A) {甲};
+  % Line of centers (normal)
+  \draw[dashed,thin] ($(A)!-0.4!(B)$) -- ($(A)!1.4!(B)$);
+  % Initial velocity v0 of 甲 (horizontal right)
+  \draw[thick,->,blue!70!black] (A) -- ($(A)+(1.15,0)$) node[right=1pt] {$\bm{v}_0$};
+  % Components v_par (tangent, perpendicular to AB) and v_perp (normal, along AB)
+  \draw[thick,->,red!75!black] (A) -- ($(A)+(60.5:0.56)$) node[midway,left=2pt,fill=white,inner sep=0.5pt] {$v_\perp$};
+  \draw[thick,->,green!50!black] (A) -- ($(A)+(-29.5:0.99)$) node[below=1pt] {$v_\parallel$};
+  \draw[dashed,thin] ($(A)+(60.5:0.56)$) -- ($(A)+(1.15,0)$) -- ($(A)+(-29.5:0.99)$);
+  % Outgoing dashed velocities
+  \draw[thick,dashed,->,red!75!black] (B) -- ($(B)+(60.5:0.85)$);
+  \draw[thick,dashed,->,green!50!black] (A) -- ($(A)+(-29.5:1.35)$);
+\end{tikzpicture}

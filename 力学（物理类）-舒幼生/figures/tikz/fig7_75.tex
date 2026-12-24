@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Source at O (0,0) moved to O' (2.4,0), wave radius ut = 1.2 -> sin(theta)=0.5, theta=30 deg
+  \coordinate (O) at (0,0);
+  \coordinate (Op) at (2.4,0);
+  \def\ut{1.2}
+  % Circles at t1, t2, t3, t
+  \draw[thick] (O) circle (\ut);
+  \draw[thick] (0.6,0) circle (0.9);
+  \draw[thick] (1.2,0) circle (0.6);
+  \draw[thick] (1.8,0) circle (0.3);
+  % Tangent cone lines from O'
+  \draw[thick] (Op) -- (0.6,-1.04) -- (-0.4,-1.62);
+  \draw[thick] (Op) -- (0.6,1.04) -- (-0.4,1.62);
+  % Axis O -> O'
+  \draw[dashed] (-1.35,0) -- (2.75,0);
+  \fill (O) circle (1.5pt) node[left=2pt] {$O$};
+  \fill (Op) circle (1.5pt) node[above=2pt] {$O'$};
+  % Tangent point A and vertical point B
+  \coordinate (A) at (0.6,-1.04);
+  \coordinate (B) at (0.6,0);
+  \draw[thick] (O) -- (A) node[midway,below left=-1pt,font=\scriptsize] {};
+  \draw[dashed] (B) -- (A);
+  \draw[->] (O) -- (-0.5,1.09) node[midway,left=1pt,font=\scriptsize] {$ut$};
+  \fill (A) circle (1.3pt) node[below left=-1pt] {$A$};
+  \fill (B) circle (1.3pt) node[above right=-1pt] {$B$};
+  % Mach angle theta
+  \draw (1.95,0) arc (180:210:0.45) node[left=1pt,font=\scriptsize] {$\theta$};
+  \draw (0.18,-0.32) arc (-60:-90:0.35);
+  % Label vt
+  \draw[<->] (0,-1.45) -- (2.4,-1.45) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$vt$};
+  \node[above right,font=\scriptsize] at (0.4,1.15) {波前};
+\end{tikzpicture}

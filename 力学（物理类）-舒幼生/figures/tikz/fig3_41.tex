@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Ground
+  \draw[thick] (-0.4,0) -- (3.8,0);
+  \foreach \x in {-0.2,0.1,...,3.7} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.16);
+  }
+  % Wedge
+  \coordinate (L) at (0.3,0);
+  \coordinate (R) at (2.8,0);
+  \coordinate (T) at (2.8,1.55);
+  \draw[thick,fill=white] (L) -- (R) -- (T) -- cycle;
+  % Angle phi
+  \draw (L) ++(0:0.48) arc (0:31.8:0.48);
+  \node at ($(L)+(16:0.68)$) {$\phi$};
+  % Height h
+  \draw[dashed,thin] (R) -- (T) node[midway,right=1pt] {$h$};
+  % Small block m near top of incline
+  \begin{scope}[shift={(2.45,1.33)},rotate=31.8]
+    \draw[thick,fill=white] (-0.22,0) rectangle (0.22,0.28);
+    \node[above=1pt] at (0,0.28) {$m$};
+  \end{scope}
+  % Velocity u
+  \draw[thick,->,blue!70!black] (2.8,0.82) -- (3.55,0.82) node[above=1pt,midway] {$\bm{u}$};
+\end{tikzpicture}

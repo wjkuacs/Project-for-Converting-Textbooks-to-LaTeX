@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.55,1.9) -- (0.65,1.9);
+  \foreach \x in {-0.4,-0.2,0.0,0.2,0.4,0.6} {
+    \draw[thin] (\x,1.9) -- (\x+0.14,2.06);
+  }
+  \coordinate (O) at (0,1.9);
+  \draw[dashed,thin] (O) -- (0,0.1);
+  \coordinate (m) at ($(O)+(-62:1.95)$);
+  \draw[thick] (O) -- (m) node[midway,above right=0pt] {$l$};
+  \fill (m) circle (2.6pt) node[right=3pt] {$m$};
+  \draw (O) ++(-90:0.45) arc (-90:-62:0.45);
+  \node at ($(O)+(-76:0.65)$) {$\theta$};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Inclined plane at angle theta = 26 deg
+  \draw[thick] (-0.8,0) -- (3.8,0);
+  \draw[thick] (-0.8,0) -- (3.6,2.15);
+  \draw (0.1,0) arc[start angle=0, end angle=26, radius=0.9];
+  \node[right] at (0.12,0.18) {$\theta$};
+  % Tank rotated 26 deg
+  \begin{scope}[rotate=26, shift={(0.4,0.42)}]
+    % Two wheels (radius 0.42) separated by 6R -> draw scaled 2.0
+    \draw[thick] (0,0) circle (0.42);
+    \fill (0,0) circle (1.3pt);
+    \draw[thick] (2.0,0) circle (0.42);
+    \fill (2.0,0) circle (1.3pt);
+    % Belt around both wheels
+    \draw[thick] (0,-0.42) -- (2.0,-0.42);
+    \draw[thick] (0,0.42) -- (2.0,0.42);
+    % Connecting rod 6R
+    \draw[thick] (0,0) -- (2.0,0) node[midway, fill=white, inner sep=1pt] {$6R$};
+    % Body M on top
+    \draw[thick] (0.2,0.42) rectangle (1.8,1.02) node[midway] {$M$};
+    \node[left] at (-0.42,0.15) {$m,\,R$};
+    \node[right] at (2.42,0.15) {$m,\,R$};
+    % Acceleration arrow down slope
+    \draw[->, thick] (-0.52,-0.15) -- (-1.15,-0.15) node[midway, above] {$a$};
+  \end{scope}
+\end{tikzpicture}

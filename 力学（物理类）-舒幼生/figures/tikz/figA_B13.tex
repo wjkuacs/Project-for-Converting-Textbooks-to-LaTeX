@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Left-hand screw rule: curl from A toward B through phi, thumb down along C
+  \coordinate (O) at (0,0);
+  \draw[->, very thick] (O) -- (2.2,0) node[right] {$\bm{A}$};
+  \draw[->, very thick] (O) -- (1.35,1.25) node[above right=-1pt] {$\bm{B}$};
+  \draw[->, very thick] (O) -- (0,-2.05) node[below] {$\bm{C}$ (拇指)};
+  % Curved arrow sweeping A -> B
+  \draw[->, thick, blue!70!black] (1.15,0.03) arc (2:42:1.15) node[midway, right=2pt] {$\phi$};
+  % Helical curl indicator around -C axis
+  \draw[->, thick, dashed, blue!70!black] (-0.38,-0.95) arc (160:380:0.42 and 0.16);
+  \fill (O) circle (2pt);
+\end{tikzpicture}

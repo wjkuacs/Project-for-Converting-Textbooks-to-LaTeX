@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Inclined plane at theta = 25 deg
+  \draw[thick] (-0.8,0) -- (3.2,0);
+  \draw[thick] (-0.8,0) -- (2.9,1.72);
+  \foreach \x in {-0.6,-0.3,...,3.0} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  \draw (0.1,0) arc[start angle=0, end angle=25, radius=0.9];
+  \node[right] at (0.12,0.18) {$\theta$};
+  % Pulley M, r at top
+  \coordinate (P) at (2.82,2.15);
+  \draw[thick] (2.9,1.72) -- (P);
+  \draw[thick, fill=white] (P) circle (0.35);
+  \fill (P) circle (1.2pt);
+  \node[right] at (3.2,2.2) {$M,\,r$};
+  % Cylinder m, r on slope
+  \begin{scope}[rotate=25, shift={(1.1,0.42)}]
+    \draw[thick] (0,0) circle (0.42);
+    \fill (0,0) circle (1.3pt);
+    \node[left] at (-0.44,0.2) {$m,\,r$};
+    % Rope tangent from top of cylinder to top of pulley
+    \draw[thick] (0,0.42) -- (2.45,0.42);
+  \end{scope}
+\end{tikzpicture}

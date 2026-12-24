@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Floor
+  \draw[thick] (-1.2,0) -- (1.2,0);
+  \foreach \x in {-1.1,-0.8,...,1.1} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Table surface with small hole at x=0
+  \draw[thick] (-1.2,1.65) -- (-0.16,1.65);
+  \draw[thick] (0.16,1.65) -- (1.2,1.65);
+  \draw[thick] (-1.05,1.65) -- (-1.05,0);
+  \draw[thick] (1.05,1.65) -- (1.05,0);
+  % Vertical uniform rod passing through hole (L/2 above, L/2 below)
+  \draw[thick,fill=white] (-0.06,0.72) rectangle (0.06,2.58);
+  \node[left=2pt] at (-0.06,2.12) {$M$};
+  % Dimension labels L/2
+  \draw[|<->|,thin] (0.35,1.65) -- (0.35,2.58) node[midway,right=1pt] {$\frac{L}{2}$};
+  \draw[|<->|,thin] (0.35,0.72) -- (0.35,1.65) node[midway,right=1pt] {$\frac{L}{2}$};
+  % Bug m at bottom of rod
+  \fill[black] (0,0.72) circle (2.8pt) node[left=3pt] {$m$};
+  % Candle on floor directly below bug
+  \draw[thick,fill=white] (-0.12,0) rectangle (0.12,0.34);
+  \draw[thick] (0,0.34) -- (0,0.42);
+  \draw[thick,fill=orange!80!yellow] (0,0.42) .. controls (0.08,0.5) and (0.05,0.58) .. (0,0.62) .. controls (-0.05,0.58) and (-0.08,0.5) .. cycle;
+\end{tikzpicture}

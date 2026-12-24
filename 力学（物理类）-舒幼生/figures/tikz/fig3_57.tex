@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  \def\Ro{1.15}
+  \def\Ri{0.97}
+  \def\Rm{1.06}
+  % Circular tube with gap at top
+  \draw[thick] (98:\Ro) arc (98:442:\Ro);
+  \draw[thick] (98:\Ri) arc (98:442:\Ri);
+  \draw[thick] (98:\Ri) -- (98:\Ro);
+  \draw[thick] (82:\Ri) -- (82:\Ro);
+  % Ball m at bottom
+  \fill (0,-\Rm) circle (0.09);
+  \node[below=4pt] at (0,-\Ro) {$m$};
+  \draw[thick,->,blue!70!black] (-0.12,-\Rm) -- (-0.82,-\Rm) node[above=2pt,midway] {$v_0$};
+  % String inside right half up through gap and pulled with F
+  \draw[thin] (0,-\Rm) arc (-90:88:\Rm) -- (0.1,1.38) -- (1.05,1.38);
+  \draw[thick,->,red!75!black] (0.5,1.38) -- (1.28,1.38) node[above=1pt,midway] {$\bm{F}$};
+  % Radius R
+  \draw[dashed,thin,->] (0,0) -- (-42:\Ri) node[midway,above right=-2pt] {$R$};
+  \fill (0,0) circle (1.2pt);
+\end{tikzpicture}

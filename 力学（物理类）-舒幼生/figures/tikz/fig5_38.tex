@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Ring B arc
+  \draw[thick] (65:1.5) arc[start angle=65, end angle=115, radius=1.5];
+  \node[left] at (114:1.45) {$B$};
+  % Ring A on top
+  \coordinate (O) at (0,2.05);
+  \coordinate (M) at (0,1.5);
+  \draw[thick] (O) circle (0.55);
+  \fill (O) circle (1.5pt) node[left] {$O$};
+  \node[above left] at (-0.42,2.45) {$A$};
+  \fill (M) circle (1.4pt) node[below right] {$M$};
+  % Radii dashed
+  \draw[dashed] (0,0) -- (M);
+  \node[left] at (0,0.75) {$R$};
+  \draw[dashed] (M) -- (O);
+  \node[left] at (-0.02,1.75) {$r$};
+  % Velocities / angular velocities
+  \draw[->, thick] (O) -- (0.72,2.05) node[above right] {$\bm{v}_O$};
+  \draw[->] (-0.28,2.22) arc[start angle=150, end angle=60, radius=0.32];
+  \node[above] at (-0.08,2.34) {$\omega_\phi$};
+  \draw[->] (0.78,1.9) arc[start angle=65, end angle=40, radius=2.1];
+  \node[right] at (1.02,1.62) {$\omega_\theta$};
+\end{tikzpicture}

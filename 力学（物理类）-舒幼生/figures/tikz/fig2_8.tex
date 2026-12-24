@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Bucket outline
+  \draw[thick] (-1.2,2.6) -- (-1.2,0) -- (1.2,0) -- (1.2,2.6);
+  % Parabolic water surface: z = 0.8 + 0.9*x^2 (at x=+-1.2, z=2.096)
+  \draw[thick,blue!75!black,domain=-1.2:1.2,samples=40] plot (\x, {0.8 + 0.9*\x*\x});
+  % Water dashes inside
+  \foreach \y in {0.25,0.55,0.85,1.15,1.45,1.75} {
+    \pgfmathsetmacro{\xmax}{min(1.1, \y > 0.85 ? 1.1 : 1.1)}
+    \ifdim \y pt < 0.8pt
+      \draw[dashed,blue!50] (-1.05,\y) -- (1.05,\y);
+    \else
+      \pgfmathsetmacro{\xl}{sqrt((\y-0.8)/0.9)}
+      \draw[dashed,blue!50] (-1.1,\y) -- (-\xl-0.05,\y);
+      \draw[dashed,blue!50] (\xl+0.05,\y) -- (1.1,\y);
+    \fi
+  }
+  % Coordinate axes
+  \draw[->,thick] (0,0) -- (0,3.2) node[left=1pt] {$z$};
+  \draw[->,thick] (-1.5,0) -- (1.9,0) node[below=1pt] {$x$};
+  \node[below=1pt] at (0,0) {$O$};
+  % Angular velocity arrow
+  \draw[->,thick] (-0.25,2.85) arc[start angle=160,end angle=380,x radius=0.25,y radius=0.09];
+  \node[left=2pt] at (-0.25,2.85) {$\omega$};
+  % Height h label
+  \node[left=1pt,fill=white,inner sep=1pt] at (0,0.4) {$h$};
+  % Fluid element dm at x=0.85, z=0.8+0.9*0.7225 = 1.45
+  \coordinate (dm) at (0.85,1.45);
+  \fill[black] (dm) circle (2pt);
+  % Tangent line at x=0.85: slope = 1.8*0.85 = 1.53 (angle = 56.8 deg)
+  \draw[thin,gray!80!black] (0.5,0.914) -- (1.35,2.215);
+  % Horizontal line at dm
+  \draw[dashed,gray] (dm) -- (1.6,1.45);
+  \draw (1.2,1.45) arc[start angle=0,end angle=56.8,radius=0.35];
+  \node at (1.34,1.67) {$\theta$};
+  % Normal force dN (direction (-1.53, 1) normalized -> (-0.837, 0.547))
+  \draw[->,thick,red!75!black] (dm) -- ($(dm)+(-0.75,0.49)$) node[above=1pt,fill=white,inner sep=1pt] {$\mathrm{d}\bm{N}$};
+  % Weight dm*g
+  \draw[->,thick,red!75!black] (dm) -- ($(dm)+(0,-0.85)$) node[below=1pt,fill=white,inner sep=1pt] {$\mathrm{d}m\cdot\bm{g}$};
+\end{tikzpicture}

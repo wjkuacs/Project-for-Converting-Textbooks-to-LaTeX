@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\R{1.2}
+  % Ring with gap at P0 (angle 0)
+  \draw[thick] (10:\R) arc (10:350:\R);
+  \coordinate (P0) at (\R,0);
+  \node[right=3pt] at (P0) {$P_0$};
+  \fill (0,0) circle (1.2pt);
+  \draw[dashed,thin] (0,0) -- (P0);
+  % Ball shot from P0 into the ring at angle phi from inward radial
+  \draw[thick,->,blue!70!black] (P0) -- ($(P0)+(132:0.95)$);
+  \draw (P0) ++(180:0.42) arc (180:132:0.42);
+  \node at ($(P0)+(156:0.62)$) {$\phi$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[thick] (0,0) circle (1.35);
+  % omega out of page
+  \draw[thick] (0,1.75) circle (0.11);
+  \fill (0,1.75) circle (1.4pt);
+  \node[above=2pt] at (0,1.86) {$\bm{\omega}$};
+  \draw[->,thick] (0.55,1.42) arc[start angle=68,end angle=112,radius=1.5];
+  % Labels
+  \node[left=1pt] at (-0.65,-0.5) {$S'$ 系};
+  \node[right=1pt] at (1.1,-0.9) {$S$ 系};
+  % Center O' and particle m
+  \coordinate (O) at (0,0);
+  \coordinate (m) at (0.35,0);
+  \fill (O) circle (1.5pt) node[below left=-1pt] {$O'$};
+  \fill (m) circle (2pt) node[below left=-1pt] {$m$};
+  \draw[->,thick,blue!75!black] (m) -- (1.0,0) node[above=1pt] {$\bm{v}'_r$};
+  \draw[->,thick,red!75!black] (m) -- (0.35,0.72) node[left=1pt] {$\bm{F}_\theta$};
+  \draw[->,thick,black] (m) -- (0.35,-0.72) node[below=1pt] {$\bm{F}_{\mathrm{Cor}}(r)$};
+\end{tikzpicture}

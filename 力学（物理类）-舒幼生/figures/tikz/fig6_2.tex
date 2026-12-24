@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (C) at (0,0);
+  % Surface element dS
+  \fill[blue!10] (-0.95,0.65) -- (0.35,-0.95) -- (1.05,-0.4) -- (-0.25,1.2) -- cycle;
+  \draw[thick] (-0.95,0.65) -- (0.35,-0.95) -- (1.05,-0.4) -- (-0.25,1.2) -- cycle;
+  \node[above] at (-0.2,1.18) {$\mathrm{d}S$};
+  % Normal vector n (upper right)
+  \draw[thick,->] (C) -- (1.25,0.72) node[right] {$\bm{n}$};
+  % Compressive force dF and stress T (lower left)
+  \draw[thick,->] (C) -- (-0.95,-0.55) node[above left=0pt,pos=0.7] {$\mathrm{d}\bm{F}$};
+  \draw[very thick,->,red!75!black] (-0.65,-0.38) -- (-1.35,-0.78) node[left] {$\bm{T}$};
+  \node[below=10pt,font=\footnotesize] at (-1.0,-0.55) {(压应力)};
+  \fill (C) circle (1.4pt);
+\end{tikzpicture}

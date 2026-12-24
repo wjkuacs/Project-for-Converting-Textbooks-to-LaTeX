@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.7,1.2) -- (0.7,1.2);
+  \foreach \x in {-0.55,-0.35,...,0.65} {
+    \draw (\x,1.2) -- (\x+0.15,1.38);
+  }
+  % Vertical dashed line
+  \draw[dashed] (0,1.2) -- (0,-1.1);
+  % String
+  \coordinate (B) at (0.62,-0.82);
+  \draw[thick] (0,1.2) -- (B) node[midway,right=1pt] {$l$};
+  \fill (B) circle (3pt) node[right=3pt] {$m$};
+  % Angle theta
+  \draw[->] (0,0.5) arc (-90:-73:0.7) node[midway,below=1pt,font=\scriptsize] {$\theta$};
+\end{tikzpicture}

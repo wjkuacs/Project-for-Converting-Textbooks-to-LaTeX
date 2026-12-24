@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  \draw[->] (0,-0.15) -- (0,3.2) node[left] {$E$};
+  \draw[->] (-0.15,0) -- (3.2,0) node[below] {$r$};
+  \node[below left] at (0,0) {$O$};
+  % V_c(r) = 0.5/r^2
+  \draw[dashed,domain=0.42:2.9,samples=60] plot (\x,{0.5/(\x*\x)}) node[right] {$V_{\mathrm{c}}(r)$};
+  % V(r) = 0.35 r^2
+  \draw[dashed,domain=0:2.65,samples=60] plot (\x,{0.35*\x*\x}) node[right] {$V(r)$};
+  % V_equ(r) = 0.5/r^2 + 0.35 r^2
+  \draw[thick,blue!75!black,domain=0.45:2.55,samples=80] plot (\x,{0.5/(\x*\x)+0.35*\x*\x}) node[above] {$V_{\mathrm{equ}}(r)$};
+  % Min at r0 = (0.5/0.35)^0.25 = 1.093, E_min = 0.837
+  \draw[dashed] (0,0.837) -- (1.093,0.837) -- (1.093,0);
+  \node[left] at (0,0.837) {$E_{\min}$};
+  \node[below] at (1.093,0) {$r_0$};
+  % Energy level E = 1.45
+  \draw[dashed] (0,1.45) -- (2.15,1.45);
+  \node[left] at (0,1.45) {$E$};
+  \draw[dashed] (0.62,1.45) -- (0.62,0) node[below] {$r_1$};
+  \draw[dashed] (1.92,1.45) -- (1.92,0) node[below] {$r_2$};
+  \node[right] at (0.55,2.75) {$f=-Ar$};
+\end{tikzpicture}

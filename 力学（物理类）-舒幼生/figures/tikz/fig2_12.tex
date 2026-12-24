@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Pulley arc center at O(0,0), radius R=2.4
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt) node[left=2pt] {$O$};
+  \draw[dashed,gray] (O) -- (2.9,0);
+  % Angle theta=26 deg, dtheta=24 deg
+  \def\R{2.4}
+  \def\th{26}
+  \def\dth{24}
+  \def\mid{\th+\dth/2}
+  \coordinate (P1) at ({\R*cos(\th)},{\R*sin(\th)});
+  \coordinate (P2) at ({\R*cos(\th+\dth)},{\R*sin(\th+\dth)});
+  \coordinate (Pm) at ({\R*cos(\mid)},{\R*sin(\mid)});
+  \draw[thick] ({2.4*cos(12)},{2.4*sin(12)}) arc[start angle=12,end angle=64,radius=\R];
+  \draw[very thick,blue!75!black] (P1) arc[start angle=\th,end angle=\th+\dth,radius=\R];
+  % Radii
+  \draw[dashed,gray] (O) -- (P1);
+  \draw[dashed,gray] (O) -- (P2);
+  \draw[dashed,gray] (O) -- (Pm) node[midway,above left=0pt] {$R$};
+  % Angles theta and dtheta
+  \draw (0.7,0) arc[start angle=0,end angle=\th,radius=0.7];
+  \node at (0.9,0.2) {$\theta$};
+  \draw ({0.95*cos(\th)},{0.95*sin(\th)}) arc[start angle=\th,end angle=\th+\dth,radius=0.95];
+  \node at ({1.2*cos(\mid)},{1.2*sin(\mid)}) {$\mathrm{d}\theta$};
+  % Tension T at P1 (tangent down-right)
+  \draw[->,thick,red!75!black] (P1) -- ($(P1)+({1.0*sin(\th)},{-1.0*cos(\th)})$) node[right=2pt] {$\bm{T}=\bm{T}(\theta)$};
+  % Tension T+dT at P2 (tangent up-left)
+  \draw[->,thick,red!75!black] (P2) -- ($(P2)+({-1.05*sin(\th+\dth)},{1.05*cos(\th+\dth)})$) node[left=2pt] {$\bm{T}+\mathrm{d}\bm{T}$};
+  % Normal force dN at Pm (radially outward)
+  \draw[->,thick,blue!75!black] (Pm) -- ($(Pm)+({0.95*cos(\mid)},{0.95*sin(\mid)})$) node[right=2pt] {$\mathrm{d}\bm{N}$};
+  % Friction force df at Pm (tangent down-right, opposing motion)
+  \draw[->,thick,red!75!black] (Pm) -- ($(Pm)+({0.85*sin(\mid)},{-0.85*cos(\mid)})$) node[right=2pt] {$\mathrm{d}\bm{f}=\mu\mathrm{d}N$};
+  % Tangent dashed line at Pm
+  \draw[dashed,gray] ($(Pm)+({-0.65*sin(\mid)},{0.65*cos(\mid)})$) -- ($(Pm)+({0.65*sin(\mid)},{-0.65*cos(\mid)})$);
+\end{tikzpicture}

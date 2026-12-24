@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Rotating frame circle S'
+  \draw[thick] (0,0) circle (1.35);
+  % Rotation arrow omega at top
+  \draw[->,thick] (0.5,1.5) arc[start angle=70,end angle=110,radius=1.5];
+  \node[above=1pt] at (0,1.6) {$\omega$};
+  % Labels S' and S
+  \node[below left=1pt] at (-0.6,-0.55) {$S'$ 系};
+  \node[below right=1pt] at (1.1,-0.95) {$S$ 系};
+  % Center O' and particle m
+  \coordinate (O) at (0,0);
+  \coordinate (m) at (0.62,0);
+  \fill (O) circle (1.5pt) node[left=1pt] {$O'$};
+  \fill (m) circle (2pt) node[below=2pt] {$m$};
+  \draw[->,thick] (O) -- (m) node[midway,below=1pt] {$\bm{r}'$};
+  % Forces F and Fc
+  \draw[->,thick,red!75!black] (m) -- (0.12,0) node[above=2pt] {$\bm{F}$};
+  \draw[->,thick,blue!75!black] (m) -- (1.18,0) node[above=2pt] {$\bm{F}_{\mathrm{c}}$};
+\end{tikzpicture}

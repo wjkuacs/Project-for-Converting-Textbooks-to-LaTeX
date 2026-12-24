@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Axes: z up, y right (spin axis), x down-left
+  \draw[->, thick] (0,0) -- (0,2.15) node[left] {$z$};
+  \draw[->, thick] (0,0) -- (2.95,0) node[right] {$y$};
+  \draw[->, thick] (0,0) -- (-0.85,-0.85) node[below left] {$x$};
+  \fill (0,0) circle (1.5pt) node[below left] {$O$};
+  % Horizontal gyro along y axis
+  \draw[thick] (0,0) -- (1.15,0.42);
+  \draw[thick] (0,0) -- (1.15,-0.42);
+  \draw[thick] (1.15,0) ellipse (0.15 and 0.42);
+  \fill (0.95,0) circle (1.4pt) node[below] {$C$};
+  % Vectors L_s, L_Omega, L
+  \draw[->, very thick] (0,0) -- (2.15,0) node[below] {$\bm{L}_{\mathrm{s}}$};
+  \draw[->, very thick] (0,0) -- (0,1.25) node[right] {$\bm{L}_\Omega$};
+  \draw[->, very thick] (0,0) -- (2.15,1.25) node[above right] {$\bm{L}$};
+  \draw[dashed] (0,1.25) -- (2.15,1.25) -- (2.15,0);
+  % omega_s and Omega
+  \draw[->] (0.75,-0.12) arc[start angle=-60, end angle=60, x radius=0.08, y radius=0.22];
+  \node[below] at (0.65,-0.12) {$\omega_{\mathrm{s}}$};
+  \draw[->, thin] (-0.18,1.72) arc[start angle=160, end angle=380, x radius=0.18, y radius=0.06];
+  \node[right] at (0.16,1.72) {$\Omega$};
+  \node[below] at (1.35,-0.55) {水平面};
+\end{tikzpicture}

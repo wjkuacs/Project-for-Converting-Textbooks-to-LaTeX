@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % S frame
+  \draw[->,thick] (-0.3,0) -- (3.0,0) node[right] {$x$};
+  \draw[->,thick] (0,-0.2) -- (0,1.9) node[left] {$y$};
+  \node[left] at (0,0.25) {$S$ 系};
+  % Ship A moving right
+  \fill (0.35,0.32) circle (1.5pt) node[left=2pt] {$A$};
+  \draw[->,thick] (0.35,0.32) -- (1.15,0.32) node[above=2pt,pos=0.65] {$\beta c$};
+  % Ship B moving left
+  \fill (2.5,1.25) circle (1.5pt) node[right=2pt] {$B$};
+  \draw[->,thick] (2.5,1.25) -- (1.7,1.25) node[above=2pt,pos=0.65] {$\beta c$};
+  % Dashed trajectories
+  \draw[dashed] (1.15,0.32) -- (2.5,0.32);
+  \draw[dashed] (0.35,1.25) -- (1.7,1.25);
+  % Distance d
+  \draw[<->] (1.42,0.32) -- (1.42,1.25) node[midway,fill=white,inner sep=1pt] {$d$};
+\end{tikzpicture}

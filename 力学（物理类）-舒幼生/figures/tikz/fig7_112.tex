@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Horizontal bar at top
+  \draw[very thick] (-0.9,2.5) -- (0.9,2.5);
+  % Vertical string to ball A
+  \draw[thick] (0,2.5) -- (0,1.95);
+  \fill (0,1.95) circle (2.8pt) node[right=3pt] {$A$};
+  % Spring between A and B
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4.2pt,amplitude=3.2pt,pre length=2pt,post length=2pt}]
+    (0,1.95) -- (0,1.15);
+  \fill (0,1.15) circle (2.8pt) node[right=3pt] {$B$};
+  % Ground with modeling clay (橡皮泥)
+  \draw[thick] (-1.0,0) -- (1.0,0);
+  \foreach \x in {-0.85,-0.6,...,0.9} {
+    \draw (\x,0) -- (\x-0.14,-0.15);
+  }
+  \draw[thick,fill=gray!30] (-0.35,0) arc (180:0:0.35 and 0.14);
+  \node[below=6pt,font=\scriptsize] at (0,-0.08) {橡皮泥};
+\end{tikzpicture}

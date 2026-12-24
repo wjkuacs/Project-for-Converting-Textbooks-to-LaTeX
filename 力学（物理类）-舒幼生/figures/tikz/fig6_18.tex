@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Streamtube curving down-right
+  \fill[blue!6]
+    (-0.15,1.55) .. controls (0.85,1.15) and (1.45,0.45) .. (2.55,0.28)
+    -- (2.55,-0.32) .. controls (1.2,-0.18) and (0.4,0.45) .. (-0.55,1.15) -- cycle;
+  \draw[thick] (-0.15,1.55) .. controls (0.85,1.15) and (1.45,0.45) .. (2.55,0.28);
+  \draw[thick] (-0.55,1.15) .. controls (0.4,0.45) and (1.2,-0.18) .. (2.55,-0.32);
+  % Intermediate streamlines
+  \draw[thin,blue!55!black] (-0.35,1.35) .. controls (0.62,0.8) and (1.32,0.14) .. (2.55,-0.02);
+  % End cap S1
+  \fill[blue!16] (-0.35,1.35) ellipse [x radius=0.14,y radius=0.28,rotate=45];
+  \draw[thick] (-0.35,1.35) ellipse [x radius=0.14,y radius=0.28,rotate=45];
+  \node[left=3pt] at (-0.42,1.48) {$S_1$};
+  % End cap S2
+  \fill[blue!16] (2.55,-0.02) ellipse (0.12 and 0.30);
+  \draw[thick] (2.55,-0.02) ellipse (0.12 and 0.30);
+  \node[below=2pt] at (2.55,-0.32) {$S_2$};
+  % Velocity vectors
+  \draw[thick,->,red!75!black] (-0.35,1.35) -- (0.35,0.85) node[above right=-2pt] {$\bm{v}_1$};
+  \draw[thick,->,red!75!black] (2.55,-0.02) -- (3.3,-0.02) node[below=1pt] {$\bm{v}_2$};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Stand base
+  \draw[thick] (0,-1.0) ellipse (0.55 and 0.16);
+  \draw[thick] (0,-0.84) -- (0,0.45);
+  % Pivot O
+  \fill (0,0.45) circle (2.0pt) node[below left] {$O$};
+  % Tilted lever AB
+  \draw[very thick] (-1.65,0.92) -- (1.65,-0.05);
+  \node[above left] at (-1.65,0.92) {$A$};
+  \node[below right] at (1.65,-0.05) {$B$};
+  % Counterweight W
+  \draw[thick, fill=white] (-1.15,0.77) circle (0.18);
+  \node[above] at (-1.15,0.98) {$W$};
+  % Gyro disk G inside gimbal
+  \draw[thick, rotate around={-16:(1.05,0.12)}] (1.05,0.12) ellipse (0.28 and 0.62);
+  \draw[thick, rotate around={-16:(1.05,0.12)}] (1.05,0.12) ellipse (0.12 and 0.28);
+  \node[above right] at (1.15,0.65) {$G$};
+  % Labels
+  \draw[->, thick] (-1.55,0.55) arc[start angle=200, end angle=260, radius=0.6];
+  \node[left] at (-1.75,0.35) {进动};
+  \draw[->] (0.65,0.65) arc[start angle=120, end angle=60, radius=0.5];
+  \node[above] at (0.85,0.78) {自转};
+  \draw[->, thick] (1.92,0.15) -- (1.92,-0.35) node[below] {章动};
+\end{tikzpicture}

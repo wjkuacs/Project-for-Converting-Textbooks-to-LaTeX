@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.95,2.35) -- (0.95,2.35);
+  \foreach \x in {-0.8,-0.55,...,0.85} {
+    \draw[thin] (\x,2.35) -- (\x+0.12,2.5);
+  }
+  % Ring in perspective (circle)
+  \draw[thick] (0,0.85) circle (0.95);
+  % Three symmetric suspension strings
+  \draw[thin] (-0.65,2.35) -- (-0.82,1.33);
+  \draw[thin] (0.65,2.35) -- (0.82,1.33);
+  \draw[thin] (0,2.35) -- (0,1.80);
+  % Three light spokes and center mass
+  \draw[thin] (0,0.85) -- (0,1.80);
+  \draw[thin] (0,0.85) -- (-0.82,0.38);
+  \draw[thin] (0,0.85) -- (0.82,0.38);
+  \fill (0,0.85) circle (2.8pt);
+\end{tikzpicture}

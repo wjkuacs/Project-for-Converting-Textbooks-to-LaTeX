@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Floor
+  \draw[thick] (-0.5,0) -- (4.0,0);
+  \foreach \x in {-0.4,-0.1,...,3.9} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Car frame
+  \draw[thick] (0,0) rectangle (3.5,2.25);
+  % Table inside car
+  \draw[thick] (0,1.4) -- (2.15,1.4) -- (2.15,0);
+  % Fixed pulley at corner of table
+  \draw[thick] (2.15,1.4) -- (2.42,1.67);
+  \draw[thick,fill=white] (2.42,1.67) circle (0.24);
+  \fill (2.42,1.67) circle (1.4pt);
+  % Block A on table
+  \draw[thick,fill=white] (0.55,1.4) rectangle (1.28,1.88);
+  \node at (0.915,1.64) {$A$};
+  % Horizontal rope from A to pulley
+  \draw[thick] (1.28,1.91) -- (2.42,1.91);
+  % Vertical rope and hanging block B
+  \draw[thick] (2.66,1.67) -- (2.66,0.92);
+  \draw[thick,fill=white] (2.38,0.42) rectangle (2.94,0.92);
+  \node at (2.66,0.67) {$B$};
+  % Car acceleration a0 to the left
+  \draw[->,thick,blue!75!black] (0,1.12) -- (-0.85,1.12) node[midway,above=1pt] {$\bm{a}_0$};
+\end{tikzpicture}

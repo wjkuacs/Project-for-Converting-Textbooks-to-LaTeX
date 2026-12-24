@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Axes
+  \draw[thick,->] (-0.2,0) -- (2.8,0) node[below] {$x$};
+  \draw[thick,->] (0,-0.2) -- (0,2.5) node[left] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+  % Streamline y = y(x)
+  \draw[thick,blue!75!black] (0.25,0.25) .. controls (0.85,1.05) and (1.45,1.65) .. (2.35,2.05);
+  \coordinate (P) at (1.2,1.35);
+  \fill (P) circle (1.5pt);
+  \node[right=3pt] at (1.42,1.42) {$y=y(x)$};
+  % Dashed coordinates
+  \draw[dashed] (P) -- (1.2,0) node[below] {$x$};
+  \draw[dashed] (P) -- (0,1.35) node[left] {$y$};
+  % Velocity vector v and components
+  \draw[thick,->,red!75!black] (P) -- (2.15,1.95) node[above=1pt] {$\bm{v}$};
+  \draw[thick,->] (P) -- (2.15,1.35) node[midway,below=1pt] {$v_x$};
+  \draw[thick,->] (P) -- (1.2,1.95) node[midway,left=1pt] {$v_y$};
+  \draw[dotted] (2.15,1.35) -- (2.15,1.95) -- (1.2,1.95);
+\end{tikzpicture}

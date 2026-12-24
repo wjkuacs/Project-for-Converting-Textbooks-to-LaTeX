@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Horizontal ground
+  \draw[thick] (-0.8,0) -- (3.6,0);
+  \foreach \x in {-0.6,-0.3,...,3.4} {
+    \draw (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Blocks 1, 2, 3
+  \draw[thick] (0,0) rectangle (0.48,0.42) node[midway] {$1$};
+  \node[above] at (0.24,0.44) {$m$};
+  \draw[thick] (1.35,0) rectangle (1.83,0.42) node[midway] {$2$};
+  \node[above] at (1.59,0.44) {$m$};
+  \draw[thick] (2.7,0) rectangle (3.18,0.42) node[midway] {$3$};
+  \node[above] at (2.94,0.44) {$m$};
+  % Force F
+  \draw[->, thick] (-0.55,0.21) -- (0,0.21);
+  \node[above] at (-0.32,0.22) {$\bm{F}$};
+  % Distances d
+  \draw[<->] (0.48,-0.26) -- (1.35,-0.26) node[midway, below] {$d$};
+  \draw[<->] (1.83,-0.26) -- (2.7,-0.26) node[midway, below] {$d$};
+\end{tikzpicture}

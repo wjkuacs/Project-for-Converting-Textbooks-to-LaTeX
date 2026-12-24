@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Ceiling support
+  \draw[thick] (-0.6,2.0) -- (0.6,2.0);
+  \foreach \x in {-0.5,-0.3,...,0.5} {
+    \draw (\x,2.0) -- (\x+0.12,2.18);
+  }
+  \draw[thick] (0,2.0) -- (0,0.9);
+  % Pulley
+  \draw[thick] (0,0.9) circle (0.65);
+  \fill (0,0.9) circle (1.5pt);
+  \node[right] at (0.68,1.25) {$M,\,R$};
+  % beta arrow
+  \draw[->] (0.32,0.9) arc[start angle=0, end angle=110, radius=0.32];
+  \node[below] at (0,0.62) {$\beta$};
+  % Ropes and forces
+  \draw[thick] (-0.65,0.9) -- (-0.65,-0.6);
+  \draw[->, thick] (-0.65,0.35) -- (-0.65,-0.15) node[midway, right] {$T_1$};
+  \draw[thick] (-0.92,-1.15) rectangle (-0.38,-0.6) node[midway] {$m_1$};
+  \draw[->, thick] (-1.15,-0.6) -- (-1.15,-1.15) node[midway, left] {$a$};
+  \draw[thick] (0.65,0.9) -- (0.65,-0.2);
+  \draw[->, thick] (0.65,0.35) -- (0.65,-0.08) node[midway, right] {$T_2$};
+  \draw[thick] (0.38,-0.75) rectangle (0.92,-0.2) node[midway] {$m_2$};
+  \draw[->, thick] (1.15,-0.75) -- (1.15,-0.2) node[midway, right] {$a$};
+\end{tikzpicture}

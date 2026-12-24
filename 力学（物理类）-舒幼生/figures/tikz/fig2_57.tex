@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Dashed circular orbit arc
+  \draw[dashed,thick,gray!80!black] (-1.35,2.2) arc[start angle=120,end angle=55,radius=2.7];
+  % Vertical dashed line to Earth center
+  \draw[dashed,gray!80!black] (0,2.55) -- (0,-0.45);
+  \node[below=2pt] at (0,-0.45) {至地心};
+  \node[left=2pt] at (0,0.85) {$R$};
+  % Shuttle A (m1)
+  \coordinate (A) at (0,2.55);
+  \draw[thick,fill=white] (A) circle (0.14);
+  \node[right=4pt] at (A) {$m_1$};
+  \node[above left=2pt] at (A) {$A$};
+  % Velocity v left
+  \draw[->,thick,blue!75!black] (-0.14,2.55) -- (-1.05,2.55) node[left=1pt] {$\bm{v}$};
+  % Rigid rod of length L at angle alpha right of vertical
+  \coordinate (S) at (0.52,1.18);
+  \draw[thick] (A) -- (S) node[midway,right=2pt] {$L$};
+  \fill (S) circle (2.2pt) node[right=2pt] {$m_2$};
+  \node[below=2pt] at (S) {$S$};
+  % Angle alpha
+  \draw (0,1.95) arc[start angle=-90,end angle=-69.2,radius=0.6];
+  \node[font=\small] at (0.15,1.76) {$\alpha$};
+\end{tikzpicture}

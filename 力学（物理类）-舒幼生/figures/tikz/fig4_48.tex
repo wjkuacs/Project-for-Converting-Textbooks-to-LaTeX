@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Inverted cone
+  \coordinate (V) at (0,0);
+  \draw[thick] (-1.15,2.3) -- (V) -- (1.15,2.3);
+  \draw[thick] (0,2.3) ellipse (1.15 and 0.25);
+  % Vertical axis
+  \draw[dashed] (V) -- (0,2.55);
+  % Ball orbit at height h0
+  \draw[dashed] (0,1.35) ellipse (0.675 and 0.16);
+  \fill (-0.675,1.35) circle (2.2pt);
+  % Angle phi
+  \draw (0,0.68) arc (90:63.4:0.68);
+  \node at (0.20,0.82) {$\phi$};
+  % Height h0
+  \draw[thin] (0,0) -- (1.35,0);
+  \draw[thin] (0.675,1.35) -- (1.35,1.35);
+  \draw[<->] (1.2,0) -- (1.2,1.35) node[midway,fill=white,inner sep=1pt] {$h_0$};
+\end{tikzpicture}

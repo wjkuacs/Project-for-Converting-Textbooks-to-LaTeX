@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Three identical cubes in top view, rotated 45 deg:
+  % Let square 3 have top-right edge touching square 1 and bottom-right edge touching square 2.
+  \def\s{0.68}
+  \begin{scope}[rotate=45]
+    % Square 3 (left vertex)
+    \draw[thick,fill=white] (-\s,-\s) rectangle (0,0);
+    \node at ({-\s/2},{-\s/2}) {$3$};
+    % Square 1 (top-right, sharing x=0 edge with 3? After +45 deg rotation, (0, +y) is up-left, (+x, 0) is up-right)
+    \draw[thick,fill=white] (-\s,0) rectangle (0,\s);
+    \node at ({-\s/2},{\s/2}) {$1$};
+    % Square 2 (bottom-right)
+    \draw[thick,fill=white] (0,-\s) rectangle (\s,0);
+    \node at ({\s/2},{-\s/2}) {$2$};
+  \end{scope}
+  % Horizontal symmetry line and incoming cylinder of diameter s
+  \draw[dashed,thin] (0,0) -- (2.15,0);
+  \draw[thick,->,blue!70!black] (1.65,0) -- (0.95,0) node[midway,above=2pt] {$\bm{u}_0$};
+  \draw[thick,fill=white] (2.0,0) circle ({\s/2});
+\end{tikzpicture}

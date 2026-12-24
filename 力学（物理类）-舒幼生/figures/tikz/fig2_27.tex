@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Fixed axes S: x, y, z
+  \draw[->,thick] (0,0) -- (2.5,0) node[right=1pt] {$y$};
+  \draw[->,thick] (0,0) -- (0,2.5) node[left=1pt] {$z$};
+  \draw[->,thick] (0,0) -- (-1.4,-1.25) node[left=1pt] {$x$};
+  \node[left=4pt] at (-0.25,2.2) {$S$ 系};
+  % Rotated axes S': x', y', z'
+  \draw[->,thick,blue!75!black] (0,0) -- (2.2,0.85) node[right=1pt] {$y'$};
+  \draw[->,thick,blue!75!black] (0,0) -- (0.2,2.5) node[right=1pt] {$z'$};
+  \draw[->,thick,blue!75!black] (0,0) -- (-1.0,-1.5) node[right=1pt] {$x'$};
+  \node[right=4pt] at (0.35,2.2) {$S'$ 系};
+  % Circular ring in horizontal plane (ellipse)
+  \draw[thick] (0,0) ellipse (1.65 and 0.65);
+  % Rotation arrows around z-axis
+  \draw[->,thick] (0.95,1.55) arc[start angle=20,end angle=70,x radius=1.0,y radius=0.4];
+  \node[above=1pt] at (0.95,1.72) {$\omega$};
+  \draw[->,thick] (-0.2,1.65) arc[start angle=120,end angle=400,x radius=0.32,y radius=0.12];
+  \node[left=1pt] at (-0.25,1.55) {$\bm{\omega}$};
+  % Particle m on ellipse front-right
+  \coordinate (m) at (1.0,-0.51);
+  \fill (m) circle (2pt) node[below=2pt] {$m$};
+  \draw[->,thick] (0,0) -- (m) node[midway,left=1pt] {$\bm{r}'$};
+  % Velocity components at m
+  \draw[->,thick,red!75!black] (m) -- (1.68,-0.88) node[right=1pt] {$\bm{v}'_r$};
+  \draw[->,thick,red!75!black] (m) -- (1.62,-0.12) node[right=1pt] {$\bm{v}'_\theta$};
+  \draw[->,thick,red!75!black] (m) -- (1.0,0.48) node[left=1pt] {$\bm{v}'_z$};
+\end{tikzpicture}

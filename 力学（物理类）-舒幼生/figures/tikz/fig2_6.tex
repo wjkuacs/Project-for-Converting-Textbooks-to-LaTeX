@@ -1,0 +1,54 @@
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  % Two equal positive charges at (-1.2,0) and (1.2,0)
+  \coordinate (Q1) at (-1.2,0);
+  \coordinate (Q2) at (1.2,0);
+  % Vertical symmetry line (asymptote)
+  \draw[dashed,gray!60] (0,-2.1) -- (0,2.1);
+  % Field lines for left charge Q1
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-0.5,0.4) and (-0.25,1.2) .. (-0.2,2.0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-0.5,-0.4) and (-0.25,-1.2) .. (-0.2,-2.0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-1.1,0.9) and (-1.0,1.5) .. (-0.9,2.05);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-1.1,-0.9) and (-1.0,-1.5) .. (-0.9,-2.05);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-1.7,0.8) and (-1.9,1.4) .. (-2.1,1.9);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-1.7,-0.8) and (-1.9,-1.4) .. (-2.1,-1.9);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) -- (-2.8,0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-2.0,0.4) and (-2.4,0.8) .. (-2.7,1.0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q1) .. controls (-2.0,-0.4) and (-2.4,-0.8) .. (-2.7,-1.0);
+  % Field lines for right charge Q2 (mirror)
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (0.5,0.4) and (0.25,1.2) .. (0.2,2.0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (0.5,-0.4) and (0.25,-1.2) .. (0.2,-2.0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (1.1,0.9) and (1.0,1.5) .. (0.9,2.05);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (1.1,-0.9) and (1.0,-1.5) .. (0.9,-2.05);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (1.7,0.8) and (1.9,1.4) .. (2.1,1.9);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (1.7,-0.8) and (1.9,-1.4) .. (2.1,-1.9);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) -- (2.8,0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (2.0,0.4) and (2.4,0.8) .. (2.7,1.0);
+  \draw[blue!75!black,thick,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}}]
+    (Q2) .. controls (2.0,-0.4) and (2.4,-0.8) .. (2.7,-1.0);
+  % Draw charges on top
+  \fill[white] (Q1) circle (0.2);
+  \draw[thick] (Q1) circle (0.2);
+  \node at (Q1) {$+$};
+  \node[left=4pt,fill=white,inner sep=1pt] at (-1.4,0) {$Q$};
+  \fill[white] (Q2) circle (0.2);
+  \draw[thick] (Q2) circle (0.2);
+  \node at (Q2) {$+$};
+  \node[right=4pt,fill=white,inner sep=1pt] at (1.4,0) {$Q$};
+\end{tikzpicture}

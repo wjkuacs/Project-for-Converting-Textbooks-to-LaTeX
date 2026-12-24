@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=1.08, >=Stealth]
+  \def\R{1.65}
+  \def\ang{42}
+  \draw[->, thin] (-2.25,0) -- (2.4,0) node[below] {$x$};
+  \draw[->, thin] (0,-2.15) -- (0,2.28) node[left] {$y$};
+  \node[below left=1pt] at (0,0) {$O$};
+  \node[above left=1pt] at (0,\R) {$R$};
+  \node[below left=1pt] at (0,-\R) {$-R$};
+  \node[below right=1pt] at (\R,0) {$R$};
+  \node[below left=1pt] at (-\R,0) {$-R$};
+  \draw[thick] (0,0) circle (\R);
+  % Position P
+  \coordinate (P) at ({\R*cos(\ang)}, {\R*sin(\ang)});
+  \draw[->, thick] (0,0) -- (P) node[midway, left=2pt, fill=white, inner sep=0.6pt] {$\bm{r}$};
+  \draw[dashed, thin] (P) -- ({\R*cos(\ang)}, 0) node[below=1pt] {$x$};
+  \draw[dashed, thin] (P) -- (0, {\R*sin(\ang)}) node[left=1pt] {$y$};
+  % Angle omega t + phi
+  \draw[thin] (0.52,0) arc (0:\ang:0.52);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (0.82,0.23) {$\omega t+\phi$};
+  % Velocity vector v and components
+  \pgfmathsetmacro{\px}{\R*cos(\ang)}
+  \pgfmathsetmacro{\py}{\R*sin(\ang)}
+  \coordinate (V) at ({\px - 0.88*sin(\ang)}, {\py + 0.88*cos(\ang)});
+  \draw[->, very thick] (P) -- (V) node[above left=-1pt] {$\bm{v}$};
+  \draw[dashed, thin] (P) -- ({\px - 0.88*sin(\ang)}, \py) -- (V);
+  \draw[->, thin] (P) -- (\px, {\py + 0.88*cos(\ang)}) node[right=1pt, font=\footnotesize] {$v_y$};
+  \draw[dashed, thin] (\px, {\py + 0.88*cos(\ang)}) -- (V);
+  \draw[thin] ({\px - 0.30}, \py) arc (180:132:0.30);
+  \node[font=\scriptsize, fill=white, inner sep=0.4pt] at ({\px-0.46}, {\py+0.18}) {$\theta$};
+  \fill (P) circle (1.8pt) node[right=2pt] {$P$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Points P0, P, B
+  \coordinate (P0) at (0,0);
+  \coordinate (P) at (1.1,0);
+  \coordinate (B) at (2.8,1.9);
+  \fill (P0) circle (1.5pt) node[left=2pt] {$S$};
+  \node[below=2pt] at (P0) {$P_0$};
+  \fill (P) circle (1.5pt) node[below=2pt] {$P$};
+  \fill (B) circle (1.6pt) node[right=2pt] {$B$};
+  % Baseline
+  \draw[thick] (P0) -- (P);
+  \node[below=2pt] at (0.55,0) {$v_S \mathrm{d}t$};
+  % Rays P0->B and P->B
+  \draw[->,thick] (P0) -- (B);
+  \node[above left=-1pt] at (1.25,1.0) {$r_0 = ct$};
+  \draw[->,thick] (P) -- (B);
+  \node[below right=-1pt] at (1.95,0.92) {$r = r_0 - v_S\cos\phi\,\mathrm{d}t$};
+  % Angle phi
+  \draw (0.42,0) arc (0:34.1:0.42);
+  \node at (0.62,0.18) {$\phi$};
+\end{tikzpicture}

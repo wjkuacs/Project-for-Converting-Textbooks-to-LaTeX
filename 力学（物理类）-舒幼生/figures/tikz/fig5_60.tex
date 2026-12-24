@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Fixed z, horizontal plane
+  \draw[->, thick] (0,0) -- (0,2.2);
+  \draw[->, thick] (0,0) -- (2.0,0);
+  \draw[->, thick] (0,0) -- (-1.0,-0.85);
+  \fill (0,0) circle (1.4pt);
+  \node[below] at (0.75,-0.55) {水平面};
+  % Precession & nutation wavy curve around ellipse
+  \draw[thick, domain=0:360, samples=120, smooth] plot ({0.88*cos(\x)}, {1.65 + 0.22*sin(\x) + 0.08*sin(12*\x)});
+  % Tilted top along axis
+  \draw[thick] (0,0) -- (0.75,1.65);
+  \draw[thick] (0,0) -- (0.28,1.25);
+  \draw[thick] (0,0) -- (0.85,1.02);
+  \draw[thick, rotate around={-26:(0.56,1.15)}] (0.56,1.15) ellipse (0.35 and 0.12);
+  \node[above] at (0,2.18) {进动};
+  \draw[->, thin] (-0.22,2.0) arc[start angle=160, end angle=380, x radius=0.22, y radius=0.07];
+  \node[right] at (0.95,1.72) {自转};
+  \node[right] at (0.92,1.28) {章动};
+  \draw[->, thin] (0.98,1.05) -- (0.98,1.42);
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,thick] (-0.8,0) -- (2.6,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.8) -- (0,2.7) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  % Equilateral triangle with side 0.72, top vertex at (0.9,1.85)
+  \coordinate (Ttop) at (0.9,1.85);
+  \draw[thick,blue!75!black] (Ttop) -- (0.54,1.22) -- (1.26,1.22) -- cycle;
+  % Moving frame O'x'y' at top vertex
+  \draw[->,thick,red!75!black] (Ttop) -- ($(Ttop)+(0.8,0)$) node[right] {$x'$};
+  \draw[->,thick,red!75!black] (Ttop) -- ($(Ttop)+(0,0.8)$) node[above] {$y'$};
+  \node[left] at (Ttop) {$O'$};
+  % Square of same side length 0.72 in 3rd quadrant (tilted? PDF shows rotated 25 deg approx)
+  \draw[thick,blue!75!black] (-0.5,-0.15) -- (-0.95,-0.72) -- (-0.38,-1.17) -- (0.07,-0.6) -- cycle;
+\end{tikzpicture}

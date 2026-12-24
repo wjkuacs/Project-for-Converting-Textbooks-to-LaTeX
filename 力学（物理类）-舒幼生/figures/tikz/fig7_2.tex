@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Axes: omega*t vs x, phi = pi/6 (30 deg)
+  \def\ph{0.5236}
+  \def\Amp{1.05}
+  \draw[->,thick] (-1.9,0) -- (5.5,0) node[right] {$\omega t$};
+  \draw[->,thick] (0,-1.55) -- (0,1.65) node[left] {$x$};
+  \node[below left] at (0,0) {$O$};
+  % Cosine curve x = A cos(omega*t + phi), scaled x-axis: 1 unit = pi/2
+  \draw[thick,smooth,domain=-1.7:5.15,samples=160]
+    plot (\x, {\Amp*cos(deg(\x*1.5708 + \ph))});
+  % Envelope lines
+  \draw[dashed] (-1.7,\Amp) -- (5.15,\Amp);
+  \draw[dashed] (-1.7,-\Amp) -- (5.15,-\Amp);
+  \node[above left,inner sep=1pt] at (0,\Amp) {$A$};
+  \node[below left,inner sep=1pt] at (0,-\Amp) {$-A$};
+  % Key ticks on omega*t axis
+  \pgfmathsetmacro{\pzero}{-\ph/1.5708}
+  \draw[dashed] (\pzero,0) -- (\pzero,\Amp);
+  \node[below] at (-1.33,0) {\scriptsize $-\frac{\pi}{2}\!-\!\phi$};
+  \node[below] at (\pzero-0.08,0) {\scriptsize $-\phi$};
+  \node[above right,inner sep=1pt] at (0.67,0) {\scriptsize $\frac{\pi}{2}\!-\!\phi$};
+  \node[below] at (1.67,0) {\scriptsize $\pi\!-\!\phi$};
+  \node[below right,inner sep=1pt] at (2.67,0) {\scriptsize $\frac{3}{2}\pi\!-\!\phi$};
+  \node[below] at (3.67,0) {\scriptsize $2\pi\!-\!\phi$};
+  \node[below] at (4.67,0) {\scriptsize $\frac{5}{2}\pi\!-\!\phi$};
+  \foreach \tx in {-1.333,-0.333,0.667,1.667,2.667,3.667,4.667} {
+    \fill (\tx,0) circle (1pt);
+  }
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Left-handed coordinate system Oxyz (x down-left, y right, z up)
+  % Wait: in the book Fig B-14, let's check: y right, x down-left, z up -> wait that's right-handed!
+  % Looking at p.374 Fig B-14: z is up, y is right-back, x is down-left? No, B-14 has z up, x down-left, y down-right (front) -> Wait: actually in B-11 z is up, y right, x front-left (x cross y = z is right-handed).
+  % In B-14, x and y are swapped or y is left! Let's draw a genuine left-handed triad: x down-left, y down-right, z up? No: (down-left) x (right) = up (right-hand). So (down-right) x (left) = up, OR (right) x (down-left) = up (left-hand!).
+  % In the book B-14, they drew x pointing up-right-back or y pointing left? Let's make it clearly left-handed: z up, x right, y down-left!
+  \coordinate (O) at (0,0);
+  \draw[->, thick] (O) -- (-1.15,-1.05) node[below left=-1pt] {$y$};
+  \draw[->, thick] (O) -- (1.9,0) node[right] {$x$};
+  \draw[->, thick] (O) -- (0,1.9) node[above] {$z$};
+  \node[below right=0pt] at (O) {$O$};
+\end{tikzpicture}

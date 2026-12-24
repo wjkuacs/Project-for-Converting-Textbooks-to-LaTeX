@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.25,0) -- (5.5,0) node[below] {$t$};
+  \draw[->,thick] (0,-1.55) -- (0,1.75) node[left] {$x$};
+  \node[below left] at (0,0) {$O$};
+  % Underdamped: A=1.3, beta=0.35, w=5.2 (period T = 1.208)
+  \draw[thick,smooth,domain=0:5.2,samples=240] plot (\x,{1.3*exp(-0.35*\x)*cos(deg(5.2*\x))});
+  % Envelopes
+  \draw[dashed,thin,domain=0:5.2,samples=80] plot (\x,{1.3*exp(-0.35*\x)});
+  \draw[dashed,thin,domain=0:5.2,samples=80] plot (\x,{-1.3*exp(-0.35*\x)});
+  \node[left] at (0,1.3) {$x_0$};
+  \node[above right,font=\scriptsize] at (2.8,0.52) {$A\mathrm{e}^{-\beta t}$};
+  % Period T indicator
+  \draw[thin] (0.0,1.35) -- (0.0,1.62);
+  \draw[thin] (1.208,0.92) -- (1.208,1.62);
+  \draw[<->] (0.0,1.48) -- (1.208,1.48) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$T=\frac{2\pi}{\omega}$};
+\end{tikzpicture}

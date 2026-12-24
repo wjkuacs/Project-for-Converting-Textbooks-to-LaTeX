@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Plate in xy plane (parallelogram perspective)
+  \draw[thick] (-1.6,-0.65) -- (1.1,-0.65) -- (1.9,0.65) -- (-0.8,0.65) -- cycle;
+  % Axes
+  \draw[->, thick] (0,0) -- (0,1.75) node[left] {$z$};
+  \draw[->, thick] (0,0) -- (1.75,0) node[right] {$y$};
+  \draw[->, thick] (0,0) -- (-0.95,-0.95) node[below left] {$x$};
+  \fill (0,0) circle (1.3pt) node[left] {$O$};
+  % Mass element m_i
+  \coordinate (Mi) at (0.68,-0.32);
+  \fill (Mi) circle (1.6pt) node[right=1pt] {$m_i$};
+  \draw[->, thick] (0,0) -- (Mi) node[midway, above right=-2pt] {$r_i$};
+  \draw[dashed] (Mi) -- (0.98,0);
+  \draw[dashed] (Mi) -- (-0.32,-0.32);
+  \node[above] at (0.55,0.0) {$y_i$};
+  \node[below] at (-0.18,-0.25) {$x_i$};
+\end{tikzpicture}

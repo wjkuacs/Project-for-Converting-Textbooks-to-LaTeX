@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Grid shaped like 日 (two adjacent rectangles stacked vertically, tilted slightly as in book or clean orthogonal)
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (2.8,0);
+  \coordinate (c) at (0,1.1);
+  \coordinate (e) at (2.8,1.1);
+  \coordinate (f) at (0,2.2);
+  \coordinate (d) at (2.8,2.2);
+  \draw[thick] (a) -- (b) -- (d) -- (f) -- cycle;
+  \draw[thick] (c) -- (e);
+  % Input current I at a
+  \draw[->, very thick] (-0.95,-0.32) -- (a) node[midway, below=1pt] {$I$};
+  \fill (a) circle (1.8pt) node[below=2pt] {$a$};
+  % Output current I at d
+  \draw[->, very thick] (d) -- (3.75,2.52) node[midway, below=1pt] {$I$};
+  \fill (d) circle (1.8pt) node[above=2pt] {$d$};
+\end{tikzpicture}

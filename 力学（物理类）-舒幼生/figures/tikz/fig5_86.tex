@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Wall and floor
+  \draw[thick] (0,2.1) -- (0,0) -- (1.8,0);
+  \foreach \y in {0.2,0.5,...,1.9} {
+    \draw (0,\y) -- (-0.16,\y-0.14);
+  }
+  \foreach \x in {0.2,0.5,...,1.6} {
+    \draw (\x,0) -- (\x-0.16,-0.16);
+  }
+  % Leaning rod AB
+  \draw[very thick] (0,1.72) -- (0.88,0);
+  \node[right] at (0.04,1.75) {$A$};
+  \node[above right] at (0.88,0.02) {$B$};
+  \draw (0,1.15) arc[start angle=-90, end angle=-63, radius=0.57];
+  \node[below right] at (0.04,1.22) {$\phi$};
+\end{tikzpicture}

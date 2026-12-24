@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  % (a) Local maximum
+  \begin{scope}
+    \draw[->, thin] (-0.25,0) -- (3.0,0) node[below] {$x$};
+    \draw[->, thin] (0,-0.25) -- (0,2.5) node[left] {$y$};
+    \node[below left=1pt] at (0,0) {$O$};
+    \draw[thick, domain=0.3:2.5, samples=60] plot (\x, {1.95 - 0.85*(\x-1.4)^2});
+    \draw[dashed, thin] (1.4,0) -- (1.4,1.95);
+    \fill (1.4,1.95) circle (1.6pt);
+    \node[below=2pt] at (1.4,0) {$x_0$};
+    \node at (1.4,-0.75) {(a)};
+  \end{scope}
+  % (b) Local minimum
+  \begin{scope}[xshift=4.2cm]
+    \draw[->, thin] (-0.25,0) -- (3.0,0) node[below] {$x$};
+    \draw[->, thin] (0,-0.25) -- (0,2.5) node[left] {$y$};
+    \node[below left=1pt] at (0,0) {$O$};
+    \draw[thick, domain=0.3:2.5, samples=60] plot (\x, {0.65 + 0.95*(\x-1.4)^2});
+    \draw[dashed, thin] (1.4,0) -- (1.4,0.65);
+    \fill (1.4,0.65) circle (1.6pt);
+    \node[below=2pt] at (1.4,0) {$x_0$};
+    \node at (1.4,-0.75) {(b)};
+  \end{scope}
+\end{tikzpicture}

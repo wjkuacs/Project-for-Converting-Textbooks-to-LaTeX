@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.35,1.35);
+  \coordinate (C) at (2.7,0);
+  \coordinate (D) at (1.35,-1.35);
+  \draw[thick,blue!75!black] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[dashed,gray] (A) -- (C);
+  \draw[dashed,gray] (B) -- (D);
+  \node[left] at (A) {$A$};
+  \node[above] at (B) {$B$};
+  \node[right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[above left] at (0.68,0.68) {$l$};
+  \node[above right] at (2.02,0.68) {$l$};
+  \node[below left] at (0.68,-0.68) {$l$};
+  \node[below right] at (2.02,-0.68) {$l$};
+  % Velocity and acceleration arrows at C
+  \draw[->,very thick,red!75!black] (C) -- (3.7,0.12) node[midway,above] {$\bm{v}$};
+  \draw[->,very thick,green!50!black] (C) -- (3.7,-0.12) node[midway,below] {$\bm{a}$};
+\end{tikzpicture}

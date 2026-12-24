@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Reflecting surface S'
+  \draw[thick] (0,-0.45) -- (0,0.85);
+  \foreach \y in {-0.4,-0.25,-0.1,0.05,0.2,0.35,0.5,0.65} {
+    \draw[thin] (0,\y) -- (-0.16,\y-0.1);
+  }
+  \node[below=2pt] at (0,-0.45) {$S'$};
+  % Velocity v arrow
+  \draw[->,thick] (0.25,0.22) -- (1.05,0.22) node[midway,above=1pt] {$\bm{v}$};
+  % Light beam and source S
+  \draw[->,thick] (2.6,0.22) -- (1.75,0.22);
+  \draw[thick] (1.75,0.22) -- (1.25,0.22);
+  \node[above=1pt] at (2.15,0.22) {光束};
+  \fill (2.65,0.22) circle (1.5pt) node[below=2pt] {$S$};
+\end{tikzpicture}

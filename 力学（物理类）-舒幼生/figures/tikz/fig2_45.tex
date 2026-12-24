@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Rollers
+  \draw[thick] (0,0) circle (0.48);
+  \fill (0,0) circle (1.5pt);
+  \draw[thick] (3.0,0) circle (0.48);
+  \fill (3.0,0) circle (1.5pt);
+  % Belt top and bottom
+  \draw[thick] (0,0.48) -- (3.0,0.48);
+  \draw[thick] (0,-0.48) -- (3.0,-0.48);
+  % Rotation arrows on rollers
+  \draw[->,thick] (-0.28,0.12) arc[start angle=160,end angle=210,radius=0.3];
+  \draw[->,thick] (3.28,-0.12) arc[start angle=-20,end angle=30,radius=0.3];
+  % Velocity arrow v0
+  \draw[->,thick,blue!75!black] (1.1,0) -- (1.9,0) node[midway,above=1pt] {$v_0$};
+  % Block at left end
+  \draw[thick,fill=white] (-0.18,0.48) rectangle (0.32,0.88);
+  % Length dimension l
+  \draw[|<->|,thin] (0,-0.78) -- (3.0,-0.78) node[midway,fill=white,inner sep=2pt] {$l$};
+\end{tikzpicture}

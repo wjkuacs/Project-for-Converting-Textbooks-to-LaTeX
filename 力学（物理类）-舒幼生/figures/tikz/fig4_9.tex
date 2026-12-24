@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (P1) at (2.25,1.45);
+  \coordinate (P2) at (1.52,1.92);
+  \draw[thick,->] (O) -- (P1) node[pos=0.62,below right=-1pt] {$\bm{r}(t)$};
+  \draw[thick,->] (O) -- (P2) node[pos=0.62,above left=-1pt] {$\bm{r}(t+\mathrm{d}t)$};
+  \draw[dashed] (29:2.45) arc (29:56:2.45);
+  \draw[thick,->,red!75!black] (P1) -- (P2) node[midway,above right=-1pt] {$\mathrm{d}\bm{r}$};
+  \draw[thick,->,blue!75!black] (P1) -- ($(P1)!0.38!(O)$) node[pos=0.75,below right=-1pt] {$\bm{T}$};
+  \node[above=2pt] at (1.92,1.25) {$\mathrm{d}r$};
+  \fill (O) circle (1.6pt) node[below left] {$O$};
+  \fill (P1) circle (2pt) node[right=2pt] {$m$};
+\end{tikzpicture}

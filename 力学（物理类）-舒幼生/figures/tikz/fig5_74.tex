@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Two tangent semicircles of radius R=0.8
+  \draw[thick] (0,0) arc[start angle=0, end angle=180, radius=0.8];
+  \draw[thick] (0,0) arc[start angle=180, end angle=360, radius=0.8];
+  \coordinate (A) at (-0.8,0.8);
+  \fill (A) circle (1.6pt) node[above] {$A$};
+  % Dashed line to center of right semicircle
+  \draw[dashed] (A) -- (0,0) node[midway, below left=-2pt] {$\sqrt{2}R$};
+  \draw[dashed] (0,0) -- (1.6,0) node[midway, above] {$2R$};
+  \draw[dashed] (-1.6,0) -- (0,0) node[midway, below] {$2R$};
+\end{tikzpicture}

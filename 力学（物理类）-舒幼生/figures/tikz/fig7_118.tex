@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\R{1.25}
+  % Ring M (double circle for tube look)
+  \draw[thick] (0,0) circle (\R);
+  \draw[thick] (0,0) circle ({\R-0.1});
+  \node[below right] at ({\R*0.72},{-\R*0.72}) {$M$};
+  % Center pivot O
+  \fill (0,0) circle (1.8pt) node[below=2pt] {$O$};
+  % Three spokes at 90, 210, 330 deg
+  \draw[thick] (0,0) -- (0,{\R-0.1});
+  \draw[thick] (0,0) -- ({(\R-0.1)*cos(210)},{(\R-0.1)*sin(210)}) node[midway,above left=-1pt,font=\scriptsize] {$R$};
+  \draw[thick] (0,0) -- ({(\R-0.1)*cos(330)},{(\R-0.1)*sin(330)}) node[midway,above right=-1pt,font=\scriptsize] {$R$};
+  % Small spring along vertical spoke
+  \draw[thin,decorate,decoration={coil,aspect=0.35,segment length=3.2pt,amplitude=2.2pt,pre length=2pt,post length=2pt}]
+    (0,0.08) -- (0,1.12);
+  \node[left=3pt,font=\scriptsize] at (0,0.55) {$k$};
+  % Ball m at angle theta0 = 52 deg clockwise from top (38 deg polar)
+  \fill ({(\R-0.05)*cos(38)},{(\R-0.05)*sin(38)}) circle (2.6pt) node[above right=1pt] {$m$};
+  \draw[dashed] (0,0) -- ({(\R-0.05)*cos(38)},{(\R-0.05)*sin(38)});
+  % Angle theta0
+  \draw (0,0.48) arc (90:38:0.48) node[midway,above right=-2pt,font=\scriptsize] {$\theta_0$};
+\end{tikzpicture}

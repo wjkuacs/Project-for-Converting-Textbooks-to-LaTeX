@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[dashed,thick] (0,0) circle (1.75);
+  % Earth
+  \draw[thick,fill=white] (0,0) circle (0.55);
+  \node at (0,0) {地球};
+  % Moon at 4 positions (N, E, S, W); shaded far half faces away from Earth
+  \foreach \ang in {90,0,-90,180} {
+    \begin{scope}[shift={(\ang:1.75)},rotate=\ang]
+      \fill[gray!45] (0,-0.28) arc[start angle=-90,end angle=90,radius=0.28] -- cycle;
+      \draw[thick] (0,0) circle (0.28);
+      \draw[thin] (0,-0.28) -- (0,0.28);
+      \node[font=\tiny] at (-0.02,0) {$C$};
+    \end{scope}
+  }
+  \node[right] at (0.35,1.95) {月球};
+\end{tikzpicture}

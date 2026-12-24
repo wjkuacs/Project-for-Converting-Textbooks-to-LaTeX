@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Disk 1 (left, larger) and Disk 2 (right, smaller) touching
+  \coordinate (O1) at (-0.82,0);
+  \coordinate (O2) at (0.58,0);
+  \draw[thick] (O1) circle (0.82);
+  \draw[thick] (O2) circle (0.58);
+  \fill (O1) circle (1.3pt);
+  \fill (O2) circle (1.3pt);
+  \node[above] at (-0.82,0.18) {$m_1$};
+  \node[above] at (0.58,0.12) {$m_2$};
+  \draw[->] (O1) -- ++(-55:0.82) node[midway, right] {$R_1$};
+  \draw[->] (O2) -- ++(-55:0.58) node[midway, left] {$R_2$};
+  % CW rotation arrows
+  \draw[->, thick] ($(O1)+(160:1.0)$) arc[start angle=160, end angle=110, radius=1.0];
+  \node[above left] at ($(O1)+(135:1.0)$) {$\omega_1$};
+  \draw[->, thick] ($(O2)+(70:0.75)$) arc[start angle=70, end angle=20, radius=0.75];
+  \node[above right] at ($(O2)+(45:0.75)$) {$\omega_2$};
+\end{tikzpicture}

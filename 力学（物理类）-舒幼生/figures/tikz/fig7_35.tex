@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Vertical ellipse: a=1.05, b=1.65, c = sqrt(b^2-a^2) = 1.27
+  \draw[thick] (0,0) ellipse (1.05 and 1.65);
+  \coordinate (F) at (0,0.85);
+  \fill (F) circle (2pt) node[above right=1pt] {$F$};
+  % Horizontal dashed line through F
+  \draw[dashed] (-1.2,0.85) -- (1.6,0.85) node[right] {\scriptsize 水平线};
+  % Vertical major axis
+  \draw[dashed,thin] (0,-1.75) -- (0,1.75);
+  % Small rings on ellipse below F
+  \coordinate (M1) at (-0.98,0.58);
+  \coordinate (M2) at (0.88,-0.88);
+  \draw[thick] (M1) -- (F) -- (M2);
+  \filldraw[fill=white,thick] (M1) circle (2.8pt);
+  \filldraw[fill=white,thick] (M2) circle (2.8pt);
+  \node[below left=-1pt,font=\scriptsize] at (-0.52,0.72) {$r_1$};
+  \node[right=1pt,font=\scriptsize] at (0.45,-0.05) {$r_2$};
+  % Angles theta1, theta2
+  \draw (0,0.45) arc (-90:-164:0.4);
+  \node[left=1pt,font=\scriptsize] at (-0.36,0.55) {$\theta_1$};
+  \draw (0,0.35) arc (-90:-63:0.5);
+  \node[below right=-2pt,font=\scriptsize] at (0.04,0.38) {$\theta_2$};
+\end{tikzpicture}

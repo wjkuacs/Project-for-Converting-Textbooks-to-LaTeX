@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \coordinate (P) at (0,0);
+  \fill (P) circle (2pt);
+  % Velocity v in 2nd quadrant
+  \draw[->,very thick,blue!75!black] (P) -- (-1.15,0.65) node[left] {$\bm{v}$};
+  \draw[dashed,gray] (-1.15,0.65) -- (-1.15,0);
+  \draw[dashed,gray] (-1.15,0.65) -- (0,0.65);
+  \draw[->,thick,blue!75!black] (P) -- (-1.15,0) node[above left,inner sep=1pt] {$\bm{v}_x$};
+  \draw[->,thick,blue!75!black] (P) -- (0,0.65) node[right] {$\bm{v}_y$};
+  % Acceleration a in 3rd quadrant
+  \draw[->,very thick,red!75!black] (P) -- (-0.75,-1.25) node[below] {$\bm{a}$};
+  \draw[dashed,gray] (-0.75,-1.25) -- (-0.75,0);
+  \draw[dashed,gray] (-0.75,-1.25) -- (0,-1.25);
+  \draw[->,thick,red!75!black] (P) -- (-0.75,0) node[below left,inner sep=1pt] {$\bm{a}_x$};
+  \draw[->,thick,red!75!black] (P) -- (0,-1.25) node[right] {$\bm{a}_y$};
+  % Perpendicular line for a_center
+  \draw[->,thick,green!50!black] (P) -- (-0.65,-1.15) node[left] {$\bm{a}_{\text{心}}$};
+  % Angle phi marks
+  \draw (0,0.32) arc[start angle=90,end angle=150,radius=0.32];
+  \node at (-0.18,0.44) {$\phi$};
+  \draw (-0.35,0) arc[start angle=180,end angle=239,radius=0.35];
+  \node at (-0.36,-0.25) {$\phi$};
+\end{tikzpicture}

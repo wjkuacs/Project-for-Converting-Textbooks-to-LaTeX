@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Closed path L = L1 + L2'
+  \coordinate (a) at (0,0);
+  \coordinate (b) at (2.1,1.9);
+  % L1 upper curve
+  \draw[thick,decoration={markings,mark=at position 0.5 with {\arrow{Stealth}}},postaction={decorate}]
+    (a) .. controls (0.15,1.6) and (1.1,2.2) .. (b);
+  \node[above left=1pt] at (0.65,1.55) {$L_1$};
+  % L2 lower curve (two arrows to show L2 and L2')
+  \draw[thick,decoration={markings,mark=at position 0.45 with {\arrow{Stealth}}},postaction={decorate}]
+    (a) .. controls (1.2,-0.1) and (2.2,0.5) .. (b);
+  \node[below right=1pt] at (1.55,0.22) {$L_2$};
+  % L2' inner dashed curve back
+  \draw[thick,dashed,decoration={markings,mark=at position 0.55 with {\arrow{Stealth}}},postaction={decorate}]
+    (b) .. controls (1.85,0.75) and (1.1,0.18) .. (a);
+  \node[above left=-2pt] at (1.42,0.65) {$L_2'$};
+  % Points a, b and loop label L
+  \fill (a) circle (2pt) node[below left] {$a$};
+  \fill (b) circle (2pt) node[above right] {$b$};
+  \node at (0.95,0.95) {$L$};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % Tank
+  \fill[blue!8] (0,0.95) rectangle (1.35,2.35);
+  \draw[thick] (0,2.7) -- (0,0.95) -- (1.35,0.95) -- (1.35,2.7);
+  \draw[thick] (0,2.35) -- (1.35,2.35);
+  % Siphon tube + side open manometer tube
+  \draw[thick] (0.75,1.2) -- (0.75,2.75) arc (180:0:0.42) -- (1.59,0.2);
+  \draw[thick] (0.87,1.2) -- (0.87,2.75) arc (180:0:0.3) -- (1.47,0.2);
+  % Side tube branching off at B
+  \draw[thick] (1.59,1.2) -- (2.25,1.2) -- (2.25,2.6);
+  \draw[thick] (1.59,1.08) -- (2.37,1.08) -- (2.37,2.6);
+  \fill[blue!15] (2.26,1.09) rectangle (2.36,1.55);
+  \draw[thick] (2.25,1.55) -- (2.37,1.55);
+  \node[above right=-1pt] at (2.35,2.35) {$Q_0$};
+  \node[right] at (2.37,1.55) {$Q$};
+  \node[left] at (1.55,1.35) {$B$};
+  \node[below] at (1.53,0.18) {$C$};
+  % Heights h1, h2
+  \draw[<->] (0.35,0.95) -- (0.35,2.35) node[midway,right,fill=blue!8,inner sep=1pt,font=\footnotesize] {$h_1$};
+  \draw[<->] (1.2,0.2) -- (1.2,0.95) node[midway,left=-1pt,font=\footnotesize] {$h_2$};
+  \draw[dashed] (1.15,0.2) -- (1.65,0.2);
+\end{tikzpicture}

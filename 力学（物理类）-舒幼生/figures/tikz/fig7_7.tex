@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % (a) counterclockwise
+  \begin{scope}
+    \draw[->,thick] (-1.75,0) -- (1.85,0) node[below] {$x$};
+    \draw[->,thick] (0,-1.2) -- (0,1.35) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
+    \draw[thick] (0,0) ellipse (1.35 and 0.85);
+    % Arrows CCW
+    \draw[->,thick] (1.18,0.42) -- (1.12,0.48);
+    \draw[->,thick] (-1.18,0.42) -- (-1.22,0.34);
+    \draw[->,thick] (-0.3,-0.83) -- (-0.2,-0.84);
+    \fill (1.35,0) circle (1.4pt) node[above left,inner sep=1pt] {$P_1$} node[below right,inner sep=1pt] {$A_x$};
+    \fill (0,0.85) circle (1.4pt) node[below left,inner sep=1pt] {$P_2$} node[above left,inner sep=1pt] {$A_y$};
+    \node at (0,-1.55) {(a)};
+  \end{scope}
+  % (b) clockwise
+  \begin{scope}[xshift=4.4cm]
+    \draw[->,thick] (-1.75,0) -- (1.85,0) node[below] {$x$};
+    \draw[->,thick] (0,-1.2) -- (0,1.35) node[right] {$y$};
+    \node[below left] at (0,0) {$O$};
+    \draw[thick] (0,0) ellipse (1.35 and 0.85);
+    % Arrows CW
+    \draw[->,thick] (1.12,0.48) -- (1.18,0.42);
+    \draw[->,thick] (-1.22,0.34) -- (-1.18,0.42);
+    \draw[->,thick] (-0.2,-0.84) -- (-0.3,-0.83);
+    \node[below right,inner sep=1pt] at (1.35,0) {$A_x$};
+    \node[above left,inner sep=1pt] at (0,0.85) {$A_y$};
+    \node at (0,-1.55) {(b)};
+  \end{scope}
+\end{tikzpicture}

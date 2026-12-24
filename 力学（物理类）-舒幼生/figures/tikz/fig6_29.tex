@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % Venturi pipe
+  \draw[thick] (-1.6,1.1) -- (-0.8,1.1) .. controls (-0.3,1.1) and (-0.1,0.78) .. (0.4,0.78)
+    .. controls (0.9,0.78) and (1.1,1.1) .. (1.6,1.1);
+  \draw[thick] (-1.6,0.2) -- (-0.95,0.2);
+  \draw[thick] (-0.75,0.2) .. controls (-0.3,0.2) and (-0.1,0.48) .. (0.3,0.48);
+  \draw[thick] (0.5,0.48) .. controls (0.9,0.48) and (1.1,0.2) .. (1.6,0.2);
+  % Streamlines
+  \draw[thin,blue!65!black,->] (-1.5,0.88) -- (-0.75,0.88) .. controls (-0.3,0.88) and (-0.1,0.7) .. (0.4,0.7)
+    .. controls (0.9,0.7) and (1.1,0.88) .. (1.5,0.88);
+  \draw[thin,blue!65!black,->] (-1.5,0.65) -- (1.5,0.65);
+  \draw[thin,blue!65!black,->] (-1.5,0.42) -- (-0.75,0.42) .. controls (-0.3,0.42) and (-0.1,0.56) .. (0.4,0.56)
+    .. controls (0.9,0.56) and (1.1,0.42) .. (1.5,0.42);
+  % U-tube with mercury
+  \draw[thick] (-0.95,0.2) -- (-0.95,-1.1) arc (180:360:0.725 and 0.65) -- (0.5,0.48);
+  \draw[thick] (-0.75,0.2) -- (-0.75,-1.1) arc (180:360:0.525 and 0.45) -- (0.3,0.48);
+  % Mercury fill
+  \fill[gray!55] (-0.95,-1.05) rectangle (-0.75,-1.12);
+  \fill[gray!55] (-0.95,-1.1) arc (180:360:0.725 and 0.65) -- (0.5,-0.55) -- (0.3,-0.55)
+    -- (0.3,-1.1) arc (360:180:0.525 and 0.45) -- cycle;
+  \draw[thick] (-0.95,-1.05) -- (-0.75,-1.05);
+  \draw[thick] (0.3,-0.55) -- (0.5,-0.55);
+  % Height difference h
+  \draw[dashed] (-0.75,-1.05) -- (0.15,-1.05);
+  \draw[dashed] (0.3,-0.55) -- (-0.25,-0.55);
+  \draw[<->] (-0.18,-1.05) -- (-0.18,-0.55) node[midway,left=1pt,fill=white,inner sep=0.5pt] {$h$};
+  % Labels
+  \node[above] at (-0.85,1.12) {$S_1$};
+  \node[below left=-1pt] at (-0.95,0.18) {$1$};
+  \node[above] at (0.4,0.82) {$S_2$};
+  \node[right] at (0.52,0.22) {$2$};
+\end{tikzpicture}

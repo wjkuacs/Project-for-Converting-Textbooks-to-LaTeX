@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Pulley center
+  \coordinate (O) at (0,1.75);
+  \coordinate (A) at (2.15,0.5);
+  \coordinate (H) at (0,0.5);
+  % Vertical h and string l
+  \draw[dashed,thin] (O) -- (H) node[midway,left=2pt] {$h$};
+  \draw[dashed,thin] (H) -- (A);
+  \draw[thick] (O) -- (A) node[midway,above right=-1pt] {$l$};
+  \fill (O) circle (1.5pt);
+  \fill (A) circle (1.8pt) node[below=2pt] {$A$};
+  % Angle theta at O
+  \draw (O) ++(-90:0.42) arc (-90:{-30.2}:0.42);
+  \node at ($(O)+(-60:0.6)$) {$\theta$};
+  % Angle phi at A
+  \draw (A) ++(180:0.45) arc (180:149.8:0.45);
+  \node at ($(A)+(165:0.64)$) {$\phi$};
+  % Velocity v0 and components
+  \coordinate (V) at ($(A)+(1.25,0)$);
+  \draw[thick,->,blue!70!black] (A) -- (V) node[right=1pt] {$\bm{v}_0$};
+  % Along string direction (149.8 deg, so outward is -30.2 deg)
+  \coordinate (Vpar) at ($(A)+(-30.2:{1.25*cos(30.2)})$);
+  \coordinate (Vperp) at ($(A)+(59.8:{1.25*sin(30.2)})$);
+  \draw[thick,->,green!50!black] (A) -- (Vperp) node[above=1pt] {$v_0\sin\phi$};
+  \draw[thick,->,red!75!black] (A) -- (Vpar) node[below=2pt] {$\bm{F}$};
+  \draw[dashed,thin] (Vperp) -- (V) -- (Vpar);
+  % Right angle mark at H
+  \draw (0.14,0.5) -- (0.14,0.64) -- (0,0.64);
+\end{tikzpicture}

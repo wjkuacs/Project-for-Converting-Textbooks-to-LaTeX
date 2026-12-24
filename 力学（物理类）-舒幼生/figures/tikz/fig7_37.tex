@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-1.75,0) -- (1.85,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.25) -- (0,2.2) node[right] {$E_{\mathrm{p}}$};
+  \node[below left] at (0,0) {$O$};
+  % Quartic curve E_p = 0.75 * x^4
+  \draw[thick,smooth,domain=-1.26:1.26,samples=100] plot (\x,{0.72*\x*\x*\x*\x});
+  % Energy level E
+  \draw[dashed] (-1.35,1.15) -- (1.35,1.15);
+  \node[above right,inner sep=1pt] at (0,1.15) {$E$};
+  \draw[dashed] (-1.12,0) -- (-1.12,1.15);
+  \draw[dashed] (1.12,0) -- (1.12,1.15);
+  \node[below] at (-1.12,0) {$-A$};
+  \node[below] at (1.12,0) {$A$};
+\end{tikzpicture}

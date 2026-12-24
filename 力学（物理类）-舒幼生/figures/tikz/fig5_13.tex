@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Rigid body blob
+  \draw[thick] (0,0.2) ellipse (1.15 and 1.65);
+  % Axes
+  \draw[->, thick] (0,-1.8) -- (0,2.45) node[above] {$z$};
+  \draw[->, thin] (0,0) -- (1.85,0) node[right] {$y$};
+  \draw[->, thin] (0,0) -- (-1.15,-1.05) node[below left] {$x$};
+  \fill (0,0) circle (1.4pt) node[below right] {$O$};
+  % Circular orbit plane at z_i
+  \draw[dashed] (0,0.95) ellipse (0.78 and 0.22);
+  % omega and beta along z axis
+  \draw[->, thick] (-0.18,1.75) -- (-0.18,2.28) node[midway, left] {$\omega$};
+  \draw[->, thick] (0.18,1.75) -- (0.18,2.28) node[midway, right] {$\beta$};
+  % Vectors R_i, z_i, r_i, v_i
+  \coordinate (P) at (0.68,0.85);
+  \fill (P) circle (1.5pt);
+  \draw[->, thick] (0,0.95) -- (P) node[midway, above] {$\bm{R}_i$};
+  \draw[->, thick] (0,0) -- (0,0.95) node[midway, left] {$\bm{z}_i$};
+  \draw[->, thick] (0,0) -- (P) node[midway, right=1pt] {$\bm{r}_i$};
+  \draw[->, thick] (P) -- (1.28,0.72) node[right] {$\bm{v}_i$};
+\end{tikzpicture}

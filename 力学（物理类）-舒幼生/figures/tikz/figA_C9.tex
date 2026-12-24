@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->, thin] (-0.3,0) -- (3.8,0) node[below] {$x$};
+  \draw[->, thin] (0,-0.3) -- (0,3.2) node[left] {$y$};
+  \node[below left=1pt] at (0,0) {$O$};
+  % Curve y = f(x)
+  \draw[thick, domain=0.35:3.3, samples=60] plot (\x, {0.95 + 0.72*sqrt(\x-0.1)});
+  \node[above=2pt] at (2.8,2.25) {$y=f(x)$};
+  % Boundaries x1, x2
+  \def\xa{0.65}
+  \def\xb{2.75}
+  \draw[thin] (\xa,0) -- (\xa,{0.95+0.72*sqrt(\xa-0.1)});
+  \draw[thin] (\xb,0) -- (\xb,{0.95+0.72*sqrt(\xb-0.1)});
+  \node[below=2pt] at (\xa,0) {$x_1$};
+  \node[below=2pt] at (\xb,0) {$x_2$};
+  % Infinitesimal strip [x, x+dx]
+  \def\xm{1.45}
+  \def\xmn{1.82}
+  \pgfmathsetmacro{\ym}{0.95+0.72*sqrt(\xm-0.1)}
+  \pgfmathsetmacro{\ymn}{0.95+0.72*sqrt(\xmn-0.1)}
+  \fill[blue!15] (\xm,0) -- (\xm,\ym) -- (\xmn,\ymn) -- (\xmn,0) -- cycle;
+  \draw[thin] (\xm,0) -- (\xm,\ym);
+  \draw[thin] (\xmn,0) -- (\xmn,\ymn);
+  \draw[dashed, thin] (0,\ym) -- (\xm,\ym) -- (\xmn,\ym);
+  \draw[dashed, thin] (0,\ymn) -- (\xmn,\ymn);
+  \node[below=2pt, font=\footnotesize] at (\xm,0) {$x$};
+  \node[below=2pt, font=\footnotesize] at (\xmn+0.12,0) {$x+\mathrm{d}x$};
+  \node[left=2pt, font=\footnotesize] at (0,\ym) {$y$};
+  \node[left=2pt, font=\footnotesize] at (0,\ymn) {$y+\mathrm{d}y$};
+\end{tikzpicture}

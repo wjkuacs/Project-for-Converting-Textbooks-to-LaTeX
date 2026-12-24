@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Axes (axonometric)
+  \draw[->,thick] (0,0) -- (-1.6,-1.1) node[below] {$x$};
+  \draw[->,thick] (0,0) -- (3.5,0) node[below] {$y$};
+  \draw[->,thick] (0,0) -- (0,3.1) node[left] {$z$};
+  \node[above left] at (0,0) {$O$};
+  % Space curve
+  \draw[thick,blue!75!black] (-0.3,1.2) .. controls (0.4,1.9) and (1.2,2.4) .. (2.9,2.8);
+  % Two points P1, P2
+  \coordinate (P1) at (0.45,1.88);
+  \coordinate (P2) at (1.55,2.38);
+  \draw[->,thick] (0,0) -- (P1) node[midway,left=1pt,inner sep=1pt] {$\bm{r}(t)$};
+  \draw[->,thick] (0,0) -- (P2) node[midway,right=2pt,inner sep=1pt] {$\bm{r}(t+\Delta t)$};
+  \draw[->,thick,red!75!black] (P1) -- (P2) node[midway,above] {$\Delta\bm{r}$};
+  % Projection of P2 to xy plane
+  \coordinate (P2xy) at (1.55,-0.55);
+  \draw[dashed,gray] (P2) -- (P2xy);
+  \draw[dashed,gray] (P2xy) -- (-0.82,-0.55) node[above left,black] {$x$};
+  \draw[dashed,gray] (P2xy) -- (2.37,0) node[below,black] {$y$};
+  \draw[dashed,gray] (P2) -- (0,2.38) node[left,black] {$z$};
+\end{tikzpicture}

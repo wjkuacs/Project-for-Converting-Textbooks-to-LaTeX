@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  \def\R{1.32}
+  \def\ph{28} % angle from vertical in degrees
+  % Circle (ring centerline)
+  \draw[thick] (O) circle (\R);
+  \fill (O) circle (1.5pt) node[left=1pt] {$O$};
+  % Tangent points P1 and P2 at angles 90-ph and -90+ph
+  \coordinate (P1) at ({90-\ph}:\R);
+  \coordinate (P2) at ({-90+\ph}:\R);
+  % Meeting point Q on horizontal axis at x = R/sin(ph)
+  \coordinate (Q) at ({\R/sin(\ph)},0);
+  \fill (P1) circle (1.8pt) node[above=2pt] {$P_1$};
+  \fill (P2) circle (1.8pt) node[below=2pt] {$P_2$};
+  \fill (Q) circle (2pt) node[right=2pt] {$Q$};
+  % Lines
+  \draw[dashed,thin] (O) -- (P1);
+  \draw[dashed,thin] (O) -- (P2) node[midway,right=1pt] {$R$};
+  \draw[dashed,thin] (0,-\R) -- (0,\R);
+  \draw[dashed,thin] (O) -- (Q) node[midway,below=1pt] {$l$};
+  \draw[thick,dashed,->,blue!70!black] (P1) -- (Q);
+  \draw[thick,dashed,->,blue!70!black] (P2) -- (Q);
+  % Velocity arrows at P1
+  \draw[thick,->,red!75!black] (P1) -- ($(P1)+(-\ph:0.85)$) node[above right=1pt,pos=0.55,fill=white,inner sep=0.6pt] {$\bm{v}$};
+  \draw[thick,->,green!50!black] (O) -- (0.75,0) node[above=1pt,pos=0.7] {$\bm{u}$};
+  % Angles phi
+  \draw (0,0.42) arc (90:{90-\ph}:0.42);
+  \node at ({90-\ph/2}:0.62) {$\phi$};
+  \draw (0,-0.42) arc (-90:{-90+\ph}:0.42);
+  \node at ({-90+\ph/2}:0.62) {$\phi$};
+  \draw (Q) ++(180:0.55) arc (180:{180-\ph}:0.55);
+  \node at ($(Q)+(180-\ph/2:0.75)$) {$\phi$};
+\end{tikzpicture}

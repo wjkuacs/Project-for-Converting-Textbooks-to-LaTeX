@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Vertical h axis
+  \draw[thick,->] (-1.1,-0.3) -- (-1.1,2.6) node[left] {$h$};
+  % Streamtube curving down-right
+  \fill[blue!8]
+    (-0.25,2.2) .. controls (0.45,1.25) and (1.15,0.45) .. (2.15,0.25)
+    -- (2.15,-0.15) .. controls (0.95,0.05) and (0.15,0.85) .. (-0.65,1.95) -- cycle;
+  \draw[thick] (-0.25,2.2) .. controls (0.45,1.25) and (1.15,0.45) .. (2.15,0.25);
+  \draw[thick] (-0.65,1.95) .. controls (0.15,0.85) and (0.95,0.05) .. (2.15,-0.15);
+  % Sections 1, 1', 2, 2'
+  \draw[thick] (-0.65,1.95) -- (-0.25,2.2);
+  \draw[dashed] (-0.35,1.55) -- (0.04,1.82);
+  \draw[dashed] (1.62,-0.08) -- (1.62,0.34);
+  \draw[thick] (2.15,-0.15) -- (2.15,0.25);
+  % Dashed horizontal height references
+  \draw[dashed] (-1.1,2.08) -- (-0.45,2.08);
+  \draw[dashed] (-1.1,0.12) -- (1.62,0.12);
+  \node[left] at (-1.1,2.08) {$h_1$};
+  \node[left] at (-1.1,0.12) {$h_2$};
+  % Labels
+  \node[left=2pt] at (-0.65,1.95) {$1$};
+  \node[left=2pt] at (-0.35,1.55) {$1'$};
+  \node[above right=-1pt,font=\footnotesize] at (-0.3,1.85) {$\Delta S_1$};
+  \node[below=1pt] at (1.62,-0.08) {$2$};
+  \node[below=1pt] at (2.15,-0.15) {$2'$};
+  \node[above,font=\footnotesize] at (1.62,0.34) {$\Delta S_2$};
+  % Pressures & displacements
+  \draw[thick,->,red!75!black] (-0.7,2.45) -- (-0.4,2.08) node[pos=0.1,right=2pt] {$p_1$};
+  \draw[thick,->,red!75!black] (2.65,0.05) -- (2.15,0.05) node[pos=0.2,below=1pt] {$p_2$};
+  \draw[thick,->,blue!75!black] (-0.32,1.95) -- (0.02,1.52) node[right=2pt,font=\footnotesize] {$\bm{v}_1\mathrm{d}t$};
+  \draw[thick,->,blue!75!black] (1.62,0.12) -- (2.15,0.12) node[above=2pt,font=\footnotesize] {$\bm{v}_2\mathrm{d}t$};
+\end{tikzpicture}

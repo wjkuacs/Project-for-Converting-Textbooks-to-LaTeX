@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\R{1.65}
+  \def\ang{42}
+  \def\phiang{14}
+  \draw[->,thick] (-2.05,0) -- (2.15,0) node[below] {$x$};
+  \draw[->,thick] (0,-1.95) -- (0,2.05) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \draw[thick] (0,0) circle (\R);
+  \coordinate (P) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \draw[dashed] (0,0) -- ({\R*cos(\phiang)},{\R*sin(\phiang)});
+  \draw[->,thick] (0,0) -- (P) node[midway,right=1pt] {$\bm{A}$};
+  \fill (P) circle (1.5pt) node[right=2pt] {$m$};
+  % Centripetal force F_心
+  \coordinate (Fc) at ({0.5*\R*cos(\ang)},{0.5*\R*sin(\ang)});
+  \draw[->,very thick] (P) -- (Fc) node[midway,above left=-1pt] {$\bm{F}_{\text{心}}$};
+  % Projection
+  \draw[dashed] (P) -- ({\R*cos(\ang)},0);
+  \node[below] at ({\R*cos(\ang)},0) {$x$};
+  \draw[->] (0.55,0) arc (0:\phiang:0.55) node[midway,right=1pt,font=\scriptsize] {$\phi$};
+  \draw[->] (0.4,0) ++(\phiang:0) arc (\phiang:\ang:0.4) node[midway,above right=-2pt,font=\scriptsize] {$\omega t$};
+  \draw[->] ({\R+0.22},0.1) arc (4:42:{\R+0.22}) node[midway,right=1pt] {$\omega$};
+\end{tikzpicture}

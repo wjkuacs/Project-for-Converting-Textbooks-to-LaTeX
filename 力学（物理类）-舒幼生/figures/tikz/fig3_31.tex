@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\R{1.25}
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (\R);
+  \fill (O) circle (1.2pt);
+  % Regular pentagon (n=4, n+1=5) inscribed starting at P0 (angle 0)
+  \coordinate (P0) at (0:\R);
+  \coordinate (P1) at (72:\R);
+  \coordinate (P2) at (144:\R);
+  \coordinate (P3) at (216:\R);
+  \coordinate (P4) at (288:\R);
+  \node[right=2pt] at (P0) {$P_0$};
+  \node[above=2pt] at (P1) {$P_1$};
+  \node[above left=1pt] at (P2) {$P_2$};
+  % Dashed radii to P0, P1, P2
+  \draw[dashed,thin] (O) -- (P0);
+  \draw[dashed,thin] (O) -- (P1);
+  \draw[dashed,thin] (O) -- (P2);
+  % Inscribed polygon path
+  \draw[thick,blue!70!black,->] (P0) -- (P1);
+  \draw[thick,blue!70!black,->] (P1) -- (P2);
+  \draw[thick,blue!70!black] (P2) -- (P3) -- (P4) -- (P0);
+  % Angles phi at P0 and P1
+  \draw (P0) ++(180:0.32) arc (180:126:0.32);
+  \node at ($(P0)+(154:0.48)$) {$\phi$};
+  \draw (P1) ++(-108:0.32) arc (-108:-162:0.32);
+  \node at ($(P1)+(-135:0.48)$) {$\phi$};
+  % Central angle \pi - 2\phi
+  \draw (O) ++(72:0.38) arc (72:144:0.38);
+  \node[fill=white,inner sep=0.5pt] at (108:0.56) {\scriptsize $\pi\!-\!2\phi$};
+\end{tikzpicture}

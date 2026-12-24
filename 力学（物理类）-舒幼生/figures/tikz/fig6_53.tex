@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % Ground / rail trough with water
+  \fill[blue!10] (-0.2,-0.15) rectangle (2.7,0.22);
+  \draw[thick] (-0.2,0.22) -- (2.7,0.22);
+  \draw[thick] (-0.5,-0.15) -- (3.0,-0.15);
+  \foreach \x in {-0.4,-0.15,...,2.9} {
+    \draw[thin] (\x,-0.15) -- (\x-0.14,-0.32);
+  }
+  % Train tank on wheels above
+  \draw[thick,fill=gray!12] (0.15,1.25) rectangle (2.15,2.25);
+  \fill[blue!10] (0.17,1.27) rectangle (2.13,1.72);
+  \draw[thick] (0.17,1.72) -- (2.13,1.72);
+  % Bent scoop pipe dipping into trough
+  \draw[thick,fill=white] (1.65,0.0) -- (1.1,0.0) .. controls (0.95,0.0) and (0.95,0.15) .. (0.95,0.3)
+    -- (0.95,1.88) -- (1.12,1.88) -- (1.12,0.3) .. controls (1.12,0.18) and (1.2,0.18) .. (1.65,0.18) -- cycle;
+  % Height h
+  \draw[<->] (0.55,0.22) -- (0.55,1.88) node[midway,left] {$h$};
+  % Direction of train motion arrow
+  \draw[thick,->,red!75!black] (1.95,1.88) -- (2.65,1.88);
+\end{tikzpicture}

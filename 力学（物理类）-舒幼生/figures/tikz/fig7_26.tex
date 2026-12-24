@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.85,>=Stealth,font=\scriptsize]
+  % (a) normal hanger
+  \begin{scope}
+    \coordinate (T) at (0,0.9);
+    \coordinate (L) at (-1.5,0);
+    \coordinate (R) at (1.5,0);
+    \draw[thick] (L) -- (R) -- (T) -- cycle;
+    % Hook at top
+    \draw[thick] (0,0.9) -- (0,1.2) arc (-90:150:0.18);
+    \fill (0,0.9) circle (1.8pt) node[below=2pt] {转轴};
+    % Dimensions
+    \draw (-1.5,-0.1) -- (-1.5,-0.55);
+    \draw (1.5,-0.1) -- (1.5,-0.55);
+    \draw[<->] (-1.5,-0.4) -- (1.5,-0.4) node[midway,fill=white,inner sep=1pt] {$42\,\mathrm{cm}$};
+    \draw (1.6,0) -- (2.05,0);
+    \draw (0.15,0.9) -- (2.05,0.9);
+    \draw[<->] (1.9,0) -- (1.9,0.9) node[midway,fill=white,inner sep=1pt] {$10\,\mathrm{cm}$};
+    \node at (0,-0.95) {(a)};
+  \end{scope}
+  % (b) inverted hanger
+  \begin{scope}[xshift=4.2cm,yshift=0.9cm]
+    \coordinate (L) at (-1.5,0);
+    \coordinate (R) at (1.5,0);
+    \coordinate (B) at (0,-0.9);
+    \draw[thick] (L) -- (R) -- (B) -- cycle;
+    \draw[thick] (0,-0.9) -- (0,-1.2) arc (90:-150:0.18);
+    \fill (0,0) circle (1.8pt) node[above=2pt] {转轴};
+    \node at (0,-1.85) {(b)};
+  \end{scope}
+  % (c) hanging from side vertex
+  \begin{scope}[xshift=7.8cm]
+    \coordinate (A) at (0,1.35);
+    \coordinate (B) at (-0.65,-1.05);
+    \coordinate (C) at (0.65,-0.25);
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \fill (A) circle (1.8pt) node[right=2pt] {转轴};
+    \draw[thick] (0.65,-0.25) -- (0.95,-0.15) arc (120:-120:0.18);
+    \node at (0,-1.35) {(c)};
+  \end{scope}
+\end{tikzpicture}

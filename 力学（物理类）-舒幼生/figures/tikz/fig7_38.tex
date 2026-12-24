@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Fixed endpoints A1, A2
+  \fill (-2.1,0) circle (2pt) node[left=2pt] {$A_1$};
+  \fill (2.1,0) circle (2pt) node[right=2pt] {$A_2$};
+  % Baseline (original springs)
+  \draw[dashed] (-2.1,0) -- (2.1,0);
+  \draw[thin,decorate,decoration={coil,aspect=0.4,segment length=4.5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}] (-2.1,0) -- (-0.15,0);
+  \draw[thin,decorate,decoration={coil,aspect=0.4,segment length=4.5pt,amplitude=3.5pt,pre length=2pt,post length=2pt}] (0.15,0) -- (2.1,0);
+  \node[below=4pt] at (-1.05,0) {$l_0$};
+  \node[below=4pt] at (1.05,0) {$l_0$};
+  % y axis
+  \draw[->,thick] (0,-0.25) -- (0,1.65) node[right] {$y$};
+  % Displaced mass at (0, 1.05)
+  \coordinate (M) at (0,1.05);
+  \draw[thick] (-2.1,0) -- (M) node[midway,above left=-1pt] {$l$};
+  \draw[thick] (2.1,0) -- (M) node[midway,above right=-1pt] {$l$};
+  \filldraw[fill=white,thick] (M) circle (3.2pt);
+  \node[left=3pt] at (M) {$y$};
+  % Angles phi
+  \draw (-1.65,0) arc (0:26.5:0.45) node[midway,right=1pt,font=\scriptsize] {$\phi$};
+  \draw (1.65,0) arc (180:153.5:0.45) node[midway,left=1pt,font=\scriptsize] {$\phi$};
+\end{tikzpicture}

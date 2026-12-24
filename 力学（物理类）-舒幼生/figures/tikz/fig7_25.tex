@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[thick] plot [smooth cycle,tension=0.8] coordinates {
+    (-0.25,1.4) (0.65,1.1) (1.05,0.0) (0.82,-1.25) (0.1,-1.45) (-0.45,-0.6) (-0.5,0.5)
+  };
+  % Tilted axis through O', O, C, O_rev, O'_rev
+  \coordinate (Orevp) at (-0.15,1.15);
+  \coordinate (O) at (0.0,0.78);
+  \coordinate (C) at (0.27,0.10);
+  \coordinate (Op) at (0.54,-0.58);
+  \coordinate (Orev) at (0.69,-0.95);
+  \draw[dashed] (Orevp) -- (Orev);
+  \foreach \pt/\lbl/\pos in {Orevp/{$O'_{\text{逆}}$}/above right, O/{$O$}/left, C/{$C$}/left, Op/{$O'$}/left, Orev/{$O_{\text{逆}}$}/below} {
+    \fill (\pt) circle (1.6pt);
+    \node[\pos=1pt,font=\scriptsize] at (\pt) {\lbl};
+  }
+  % L bracket on left
+  \draw[<->] ($(O)+(-0.28,-0.11)$) -- ($(Orev)+(-0.28,-0.11)$) node[midway,left=1pt,font=\scriptsize] {$L$};
+  % L bracket on right
+  \draw[<->] ($(Orevp)+(0.32,0.12)$) -- ($(Op)+(0.32,0.12)$) node[midway,right=1pt,font=\scriptsize] {$L$};
+\end{tikzpicture}

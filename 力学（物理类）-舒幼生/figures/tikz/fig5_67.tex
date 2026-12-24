@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  \coordinate (A) at (0,2.25);
+  \coordinate (B) at (-1.35,0);
+  \coordinate (C) at (1.35,0);
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[left] at (-0.68,1.12) {$a$};
+  \node[right] at (0.68,1.12) {$a$};
+  \node[below] at (0,0) {$a$};
+  % First inscribed triangle
+  \coordinate (M1) at ($ (A)!0.5!(B) $);
+  \coordinate (M2) at ($ (A)!0.5!(C) $);
+  \coordinate (M3) at ($ (B)!0.5!(C) $);
+  \draw[thick] (M1) -- (M2) -- (M3) -- cycle;
+  \node[below] at (0,1.10) {$a/2$};
+  % Second inscribed triangle (top half)
+  \coordinate (N1) at ($ (A)!0.5!(M1) $);
+  \coordinate (N2) at ($ (A)!0.5!(M2) $);
+  \coordinate (N3) at ($ (M1)!0.5!(M2) $);
+  \draw[thick] (N1) -- (N2) -- (N3) -- cycle;
+  % Third inscribed triangle (top quarter)
+  \coordinate (Q1) at ($ (A)!0.5!(N1) $);
+  \coordinate (Q2) at ($ (A)!0.5!(N2) $);
+  \coordinate (Q3) at ($ (N1)!0.5!(N2) $);
+  \draw[thick] (Q1) -- (Q2) -- (Q3) -- cycle;
+\end{tikzpicture}

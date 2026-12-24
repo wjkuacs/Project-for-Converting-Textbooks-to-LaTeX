@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->, thin] (-0.3,0) -- (3.6,0) node[below] {$x$};
+  \draw[->, thin] (0,-0.3) -- (0,2.8) node[left] {$y$};
+  \node[below left=1pt] at (0,0) {$O$};
+  % Curve y = f(x)
+  \draw[thick, domain=0.45:2.95, samples=60] plot (\x, {0.45 + 0.58*(\x)^1.2});
+  \node[above=2pt] at (2.45,2.28) {$y=f(x)$};
+  \def\xa{0.9}
+  \def\xb{2.45}
+  \draw[dashed, thin] (\xa,0) -- (\xa,{0.45+0.58*(\xa)^1.2});
+  \draw[dashed, thin] (\xb,0) -- (\xb,{0.45+0.58*(\xb)^1.2});
+  \node[below=2pt] at (\xa,0) {$x_1$};
+  \node[below=2pt] at (\xb,0) {$x_2$};
+  % Arc length triangle dl, dx, dy
+  \def\xm{1.45}
+  \def\xmn{1.95}
+  \pgfmathsetmacro{\ym}{0.45+0.58*(\xm)^1.2}
+  \pgfmathsetmacro{\ymn}{0.45+0.58*(\xmn)^1.2}
+  \draw[thin] (\xm,\ym) -- (\xmn,\ym) -- (\xmn,\ymn);
+  \node[below=1pt, font=\footnotesize] at (1.7,\ym) {$\mathrm{d}x$};
+  \node[right=1pt, font=\footnotesize] at (\xmn,{(\ym+\ymn)/2}) {$\mathrm{d}y$};
+  \node[above left=-1pt, font=\footnotesize] at (1.68,{(\ym+\ymn)/2+0.02}) {$\mathrm{d}l$};
+\end{tikzpicture}

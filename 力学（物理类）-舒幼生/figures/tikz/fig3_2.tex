@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Wall
+  \fill[gray!15] (-0.25,0) rectangle (0,1.1);
+  \draw[thick] (0,0) -- (0,1.1);
+  \foreach \y in {0.1,0.3,0.5,0.7,0.9,1.1} {
+    \draw[thin] (0,\y) -- (-0.22,\y-0.18);
+  }
+  % Floor
+  \draw[thick] (-0.25,0) -- (5.8,0);
+  \foreach \x in {0.0,0.3,...,5.7} {
+    \draw[thin] (\x,0) -- (\x-0.18,-0.18);
+  }
+  % Block at x
+  \draw[thick,fill=white] (3.25,0.02) rectangle (3.95,0.68);
+  % Spring
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=3.2mm,amplitude=2.6mm,pre length=3mm,post length=3mm}] (0,0.35) -- (3.25,0.35);
+  \node[above=6pt] at (1.35,0.35) {$k$};
+  % Force arrow F_x
+  \draw[thick,->] (3.6,0.92) -- (2.95,0.92);
+  \node[above=1pt] at (3.28,0.92) {$\bm{F}_x$};
+  % Dashed line at O
+  \draw[dashed,thin] (2.25,0.85) -- (2.25,-0.15);
+  % Ticks on axis
+  \draw[thick,->] (2.25,0) -- (5.9,0) node[below] {$x$};
+  \foreach \xp/\lab in {2.25/$O$,2.95/$x_a$,3.60/$x$,4.25/$x+\mathrm{d}x$,5.10/$x_b$} {
+    \draw[thin] (\xp,0.07) -- (\xp,-0.07);
+    \node[below=6pt] at (\xp,0) {\lab};
+  }
+\end{tikzpicture}

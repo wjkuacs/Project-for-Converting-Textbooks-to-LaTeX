@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.88,>=Stealth]
+  % Axes
+  \draw[->,thick] (-1.85,0) -- (2.15,0) node[right=1pt] {$x$};
+  \draw[->,thick] (0,-2.6) -- (0,1.95) node[above=1pt] {$y$};
+  \node[below right=-1pt] at (0,0) {$O$};
+  % Disk circle radius R=1.25
+  \draw[thick] (0,0) circle (1.25);
+  \node[below left=-1pt] at (-1.25,0) {$-R$};
+  \node[above left=-1pt] at (-1.25,0) {$A$};
+  \node[below right=-1pt] at (1.25,0) {$R$};
+  \node[above right=-1pt] at (1.25,0) {$B$};
+  % Trajectory circle center C(0,-1.55), radius r=sqrt(1.25^2+1.55^2)=1.991
+  \coordinate (C) at (0,-1.55);
+  \def\rc{1.991}
+  \fill (C) circle (1.8pt);
+  \node[left=2pt,fill=white,inner sep=1pt] at (-0.05,-1.65) {$-\sqrt{\left(\frac{v_0}{2\omega}\right)^2-R^2}$};
+  % Draw arc of trajectory from A to B (thick blue) and dashed rest?
+  \draw[very thick,blue!75!black] (1.25,0) arc[start angle=51.1,end angle=128.9,radius=\rc];
+  \draw[dashed,gray!80!black] (C) -- (-1.25,0);
+  \draw[dashed,gray!80!black] (C) -- (1.25,0) node[midway,right=1pt] {$r$};
+  % Launch velocity v0 tangent at A (perpendicular to CA: CA=(-1.25,1.55), tangent=(1.55,1.25))
+  \draw[->,thick,red!75!black] (-1.25,0) -- (-0.42,0.67) node[above=1pt] {$\bm{v}_0$};
+  % Angles theta
+  \draw (-0.82,0) arc[start angle=0,end angle=38.9,radius=0.43];
+  \node[font=\footnotesize] at (-0.67,0.16) {$\theta$};
+  \draw (0,-1.08) arc[start angle=90,end angle=51.1,radius=0.47];
+  \node[font=\footnotesize] at (0.16,-0.92) {$\theta$};
+\end{tikzpicture}

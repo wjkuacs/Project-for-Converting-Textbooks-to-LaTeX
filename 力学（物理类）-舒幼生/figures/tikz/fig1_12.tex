@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[thick] (0,0) circle (1.9);
+  \fill (0,0) circle (1.8pt) node[below left] {$O$};
+  \draw[thick] (0,0) -- (2.9,0) node[right] {$M$};
+  % Position P at 40 deg, P' at 55 deg
+  \coordinate (P) at (40:1.9);
+  \coordinate (Pp) at (55:1.9);
+  \draw[->,thick] (0,0) -- (P) node[pos=0.6,below right,inner sep=1pt] {$\bm{r}(t)$};
+  \draw[->,thick] (0,0) -- (Pp) node[pos=0.62,left=2pt,inner sep=1pt] {$\bm{r}(t+\mathrm{d}t)$};
+  \fill (P) circle (1.8pt) node[right=2pt] {$P$};
+  \draw[->,thick,red!75!black] (P) -- (Pp) node[midway,above right,inner sep=1pt] {$\mathrm{d}\bm{l}=\mathrm{d}\bm{r}$};
+  % Tangent line Q- P Q+
+  \draw[->,thin] ($(P)+(-50:0.9)$) node[below right] {$Q_-$} -- ($(P)+(130:1.2)$) node[above] {$Q_+$};
+  % Angles
+  \draw (0.55,0) arc[start angle=0,end angle=40,radius=0.55];
+  \node at (0.72,0.26) {$\theta$};
+  \draw (40:0.95) arc[start angle=40,end angle=55,radius=0.95];
+  \node at (48:1.18) {$\mathrm{d}\theta$};
+\end{tikzpicture}

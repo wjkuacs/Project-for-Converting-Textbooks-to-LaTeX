@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Two colliding disks A and B
+  \coordinate (CA) at (-0.52,0.52);
+  \coordinate (CB) at (0.52,-0.52);
+  \draw[thick] (CA) circle (0.735);
+  \draw[thick] (CB) circle (0.735);
+  \fill (CA) circle (1.3pt);
+  \fill (CB) circle (1.3pt);
+  \node[below left] at (-0.95,-0.02) {$A$};
+  \node[below right] at (0.85,-1.05) {$B$};
+  % Axes centered at contact point (0,0)
+  \draw[->, thick] (-1.2,0) -- (1.45,0) node[below] {$x$};
+  \draw[->, thick] (0,-1.1) -- (0,1.45) node[left] {$y$};
+  % z axis out of page
+  \draw[thick] (-0.35,-0.35) circle (0.11);
+  \fill (-0.35,-0.35) circle (1.4pt);
+  \node[left] at (-0.48,-0.35) {$z$};
+  % v vector at 45 deg
+  \draw[->, very thick] (0,0) -- (0.75,0.75) node[above right] {$\bm{v}$};
+  \draw[dashed] (CA) -- (CB);
+  \draw (0,0.42) arc[start angle=90, end angle=135, radius=0.42];
+  \node[above] at (-0.15,0.42) {$45^\circ$};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Closed current loop
+  \draw[thick, postaction={decorate, decoration={markings, mark=at position 0.48 with {\arrow{Stealth}}}}]
+    (0,0) .. controls (-0.8,0.8) and (-0.6,2.1) .. (0.4,2.35)
+          .. controls (1.35,2.55) and (1.75,1.5) .. (1.55,0.65)
+          .. controls (1.35,-0.1) and (0.55,-0.55) .. (0,0);
+  \node[left=2pt] at (-0.52,1.65) {$I$};
+  % Current element Idl on right side
+  \coordinate (M) at (1.54,1.0);
+  \draw[->, very thick] (1.60,0.75) -- (1.44,1.35) node[midway, left=1pt] {$I\Delta\bm{l}$};
+  % Field point P and position vector r
+  \coordinate (P) at (3.6,1.65);
+  \fill (P) circle (1.8pt) node[right=2pt] {$P$};
+  \draw[->, thick] (M) -- (P) node[midway, below right=-1pt] {$\bm{r}$};
+\end{tikzpicture}

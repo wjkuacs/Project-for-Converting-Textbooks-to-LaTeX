@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground
+  \draw[thick] (-0.5,0) -- (3.8,0);
+  \foreach \x in {-0.4,-0.1,...,3.7} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Car box
+  \draw[thick] (0,0) rectangle (2.9,1.45);
+  \node[above=1pt] at (1.45,1.45) {$l$};
+  \node[left=1pt] at (0,0.725) {$h$};
+  % Ball A top right
+  \fill[black] (2.78,1.33) circle (2.2pt) node[below left=1pt] {$A$};
+  % Ball B bottom left
+  \fill[black] (0.12,0.12) circle (2.2pt) node[above=2pt] {$B$};
+  % Aiming dashed line from B to A
+  \draw[dashed,gray] (0.12,0.12) -- (2.78,1.33);
+  % Initial velocity v0 arrow
+  \draw[->,thick,blue!75!black] (0.12,0.12) -- (1.15,0.59) node[midway,above left=-1pt] {$\bm{v}_0$};
+  % Car acceleration a0
+  \draw[->,thick,red!75!black] (3.0,0.75) -- (3.8,0.75) node[midway,above=1pt] {$\bm{a}_0$};
+\end{tikzpicture}

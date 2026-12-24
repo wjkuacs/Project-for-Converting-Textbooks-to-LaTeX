@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (S) at (0,0);
+  \coordinate (P0) at (2.1,0);
+  \coordinate (P) at (2.8,0.85);
+  \coordinate (Q) at (3.25,1.02);
+  \fill (S) circle (1.6pt) node[below=2pt] {$S$};
+  \fill (P0) circle (1.6pt) node[below right=1pt] {$P_0$};
+  \fill (P) circle (1.6pt) node[above=2pt] {$P$};
+  \fill (Q) circle (1.4pt) node[above=2pt] {$Q$};
+  % Wavefronts Sigma0 and Sigma
+  \draw[thick] (1.9,-1.05) arc (-26.5:38:2.35) node[above,pos=0.0] {$\Sigma_0$};
+  \draw[thick] (2.85,-1.25) arc (-22:32:3.35) node[above,pos=0.0] {$\Sigma$};
+  % Rays r0 and r
+  \draw[dashed] (S) -- (P0) node[midway,below=1pt,font=\scriptsize] {$r_0$};
+  \draw[thick] (S) -- (Q) node[midway,above left=-1pt,font=\scriptsize] {$r$};
+  \draw[->,thick] (P0) -- (P) node[midway,right=1pt,font=\scriptsize] {$v_B\mathrm{d}t$};
+  \draw[<->] (1.62,0.55) -- (2.52,1.35) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$u\mathrm{d}t$};
+  % Angles
+  \draw (0.7,0) arc (0:21:0.7) node[right=1pt,font=\scriptsize] {$\mathrm{d}\theta$};
+  \draw (2.52,0) arc (0:50:0.42) node[above=1pt,font=\scriptsize] {$\phi_B$};
+\end{tikzpicture}

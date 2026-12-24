@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground parallelogram
+  \draw[thick] (-1.6,-0.5) -- (1.0,-0.5) -- (2.1,0.5) -- (-0.5,0.5) -- cycle;
+  \node at (0.2,-0.25) {地面};
+  % Vertical z axis
+  \draw[->,thick] (0,0) -- (0,2.5) node[left] {$z$};
+  \node[left] at (0,0.05) {$O$};
+  % Tilted top axis
+  \draw[thick,dashed] (0,0) -- (1.15,2.2);
+  % Top body (cone + ellipse disk)
+  \draw[thick] (0,0) -- (0.38,1.55);
+  \draw[thick] (0,0) -- (1.15,1.15);
+  \draw[thick,fill=white] (0.76,1.35) ellipse [x radius=0.45,y radius=0.18,rotate=-26];
+  % Precession arrow around z axis
+  \draw[->,thick,blue!75!black] (0.38,1.88) arc[start angle=10,end angle=160,x radius=0.38,y radius=0.13];
+  \node[left] at (-0.32,1.92) {进动};
+  % Nutation arrow
+  \draw[<->,thick,red!75!black] (0.45,1.72) .. controls (0.68,1.88) and (0.95,1.88) .. (1.08,1.72);
+  \node[above] at (0.8,1.9) {章动};
+  % Spin arrow around top axis
+  \draw[->,thick,green!50!black] (1.12,1.78) arc[start angle=-30,end angle=210,x radius=0.22,y radius=0.09];
+  \node[right] at (1.28,1.75) {自转};
+\end{tikzpicture}

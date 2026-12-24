@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.65,>=Stealth,font=\scriptsize]
+  \def\dx{2.9}
+  % Header
+  \node[left] at (-1.2, 6.9) {$\omega_x:\omega_y$};
+  % Row 1: 2:1
+  \node[left] at (-1.2, 5.5) {$2:1$};
+  \node[left] at (-1.1, 4.1) {$(\phi_x,\phi_y)$};
+  \foreach \k/\ph/\lbl in {0/0/{(0,0)}, 1/22.5/{(0,\frac{\pi}{8})}, 2/45/{(0,\frac{\pi}{4})}, 3/67.5/{(0,\frac{3}{8}\pi)}, 4/90/{(0,\frac{\pi}{2})}} {
+    \begin{scope}[xshift={\k*\dx cm}, yshift=5.5cm]
+      \draw[thick,smooth,domain=0:360,samples=160] plot ({1.05*cos(2*\x)}, {0.82*cos(\x+\ph)});
+      \node at (0,-1.4) {$\lbl$};
+    \end{scope}
+  }
+  % Row 2: 3:2
+  \node[left] at (-1.2, 2.3) {$3:2$};
+  \node[left] at (-1.1, 0.9) {$(\phi_x,\phi_y)$};
+  \foreach \k/\ph/\lbl in {0/0/{(0,0)}, 1/15/{(0,\frac{\pi}{12})}, 2/30/{(0,\frac{\pi}{6})}, 3/45/{(0,\frac{\pi}{4})}, 4/60/{(0,\frac{\pi}{3})}} {
+    \begin{scope}[xshift={\k*\dx cm}, yshift=2.3cm]
+      \draw[thick,smooth,domain=0:360,samples=200] plot ({1.05*cos(3*\x)}, {0.82*cos(2*\x+\ph)});
+      \node at (0,-1.4) {$\lbl$};
+    \end{scope}
+  }
+  % Row 3: 4:3
+  \node[left] at (-1.2, -0.9) {$4:3$};
+  \node[left] at (-1.1, -2.3) {$(\phi_x,\phi_y)$};
+  \foreach \k/\ph/\lbl in {0/0/{(0,0)}, 1/11.25/{(0,\frac{\pi}{16})}, 2/22.5/{(0,\frac{\pi}{8})}, 3/33.75/{(0,\frac{3}{16}\pi)}, 4/45/{(0,\frac{\pi}{4})}} {
+    \begin{scope}[xshift={\k*\dx cm}, yshift=-0.9cm]
+      \draw[thick,smooth,domain=0:360,samples=240] plot ({1.05*cos(4*\x)}, {0.82*cos(3*\x+\ph)});
+      \node at (0,-1.4) {$\lbl$};
+    \end{scope}
+  }
+\end{tikzpicture}

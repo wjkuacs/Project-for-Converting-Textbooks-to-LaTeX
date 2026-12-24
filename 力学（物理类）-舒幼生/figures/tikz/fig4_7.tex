@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[thick] (-0.7,2.6) -- (0.7,2.6);
+  \foreach \x in {-0.6,-0.4,-0.2,0,0.2,0.4,0.6} {
+    \draw (\x,2.6) -- (\x+0.15,2.78);
+  }
+  \coordinate (O) at (0,2.6);
+  \coordinate (m) at (0.85,0.45);
+  \draw[dashed] (O) -- (0,0.25);
+  \draw[thick] (O) -- (m) node[midway,above right=-1pt] {$l$};
+  \draw (0,2.05) arc (-90:-68.5:0.55);
+  \node at (0.18,1.88) {$\theta$};
+  \draw[thick,->,red!75!black] (m) -- ($(m)!0.42!(O)$) node[midway,left=1pt] {$\bm{T}$};
+  \draw[thick,->] (m) -- ($(m)+(0,-1.0)$) node[right=1pt] {$m\bm{g}$};
+  \draw[thick,->,blue!75!black] (m) -- ($(m)+(0.85,0.34)$) node[above=1pt] {$m\bm{v}$};
+  \fill (O) circle (1.5pt) node[below left=1pt] {$O$};
+  \fill (m) circle (2.2pt);
+  \draw[thick] (-0.95,1.75) circle (4.5pt);
+  \fill (-0.95,1.75) circle (1.3pt);
+  \node[right=4pt] at (-0.95,1.75) {$z$};
+\end{tikzpicture}

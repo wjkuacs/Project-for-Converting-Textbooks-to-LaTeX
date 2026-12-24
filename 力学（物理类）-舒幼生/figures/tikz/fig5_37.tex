@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Axes
+  \draw[->, thick] (0,0) -- (2.5,0) node[right] {$x$};
+  \draw[->, thick] (0,0) -- (0,2.2) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  % Rod P1P2
+  \coordinate (P1) at (0,1.45);
+  \coordinate (P2) at (1.35,0);
+  \coordinate (M) at (1.35,1.45);
+  \draw[very thick] (P1) -- (P2);
+  \fill (P1) circle (1.6pt) node[left] {$P_1$};
+  \fill (P2) circle (1.6pt) node[below] {$P_2$};
+  \fill (M) circle (1.6pt) node[right] {$M$};
+  \draw[dashed] (P1) -- (M) -- (P2);
+  % Velocities
+  \draw[->, thick] (P1) -- (0,0.75) node[left] {$\bm{v}_{P_1}$};
+  \draw[->, thick] (P2) -- (2.05,0) node[above] {$\bm{v}_{P_2}$};
+\end{tikzpicture}

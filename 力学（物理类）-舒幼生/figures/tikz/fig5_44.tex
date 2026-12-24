@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Ground
+  \draw[thick] (-0.9,0) -- (1.8,0);
+  \foreach \x in {-0.8,-0.5,...,1.7} {
+    \draw (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Vertical reference line through C
+  \coordinate (C) at (0,0.95);
+  \draw[dashed] (0,0) -- (0,2.1);
+  % Rod at angle theta from vertical: lower end at (0.65,0), upper at (-0.65,1.9)
+  \coordinate (B) at (0.65,0);
+  \coordinate (A) at (-0.65,1.9);
+  \draw[very thick] (A) -- (B);
+  \fill (C) circle (1.5pt) node[right=2pt] {$C$};
+  \node[above right] at (A) {$m,\,l$};
+  % Instantaneous center M
+  \coordinate (M) at (0.65,0.95);
+  \fill (M) circle (1.5pt) node[right=2pt] {$M$};
+  \draw[dashed] (C) -- (M) -- (B);
+  % Angle theta
+  \draw (0,1.45) arc[start angle=90, end angle=124, radius=0.5];
+  \node[above] at (-0.14,1.42) {$\theta$};
+  \draw (0,0.48) arc[start angle=-90, end angle=-56, radius=0.48];
+  \node[below right] at (0.04,0.65) {$\theta$};
+  % Arrows
+  \draw[->, thick] (C) -- (0,0.22) node[left] {$a_C,\,v_C$};
+  \draw[->, thick] (B) -- (0.65,0.58) node[right] {$N$};
+  \draw[->] (-0.82,1.62) arc[start angle=145, end angle=185, radius=0.7];
+  \node[left] at (-0.85,1.5) {$\omega$};
+\end{tikzpicture}

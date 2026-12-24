@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Spherical wavefront centered at O (radius = 1.45)
+  \draw[thick] (0,0) circle (1.45);
+  \fill (0,0) circle (1.4pt);
+  % Source S moved right to (0.62, 0)
+  \fill (0.62,0) circle (1.8pt) node[above=2pt] {$S$};
+  % Horizontal line from B_left to B_right
+  \draw[dashed] (-2.25,0) -- (2.25,0);
+  \fill (-2.25,0) circle (1.6pt) node[below=2pt] {$B_{\text{左}}$};
+  \fill (2.25,0) circle (1.6pt) node[below=2pt] {$B_{\text{右}}$};
+  % Wavelength arrows
+  \draw[<->] (-1.45,0.22) -- (0.62,0.22) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$\lambda_{\text{左}}$};
+  \draw[<->] (0.62,0.22) -- (1.45,0.22) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$\lambda_{\text{右}}$};
+  % v_S T_0 arrow
+  \draw[->,thick] (0,-0.22) -- (0.62,-0.22) node[midway,below=1pt,font=\scriptsize] {$v_S T_0$};
+  % lambda = u T_0 radius arrow
+  \draw[->,thick] (0,0) -- (0.45,-1.38) node[midway,right=1pt,font=\scriptsize] {$\lambda=uT_0$};
+\end{tikzpicture}

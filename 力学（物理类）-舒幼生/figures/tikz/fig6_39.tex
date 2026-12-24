@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % Potential flow around a sphere (symmetric)
+  \draw[thick,fill=gray!18] (0,0) circle (0.65);
+  % Streamlines
+  \draw[thick,blue!70!black,->] (-2.2,1.15) .. controls (-0.8,1.15) and (-0.4,1.35) .. (0,1.35)
+    .. controls (0.4,1.35) and (0.8,1.15) .. (2.2,1.15);
+  \draw[thick,blue!70!black,->] (-2.2,0.7) .. controls (-0.95,0.7) and (-0.55,1.02) .. (0,1.02)
+    .. controls (0.55,1.02) and (0.95,0.7) .. (2.2,0.7);
+  \draw[thick,blue!70!black,->] (-2.2,0.28) .. controls (-1.1,0.28) and (-0.8,0.78) .. (0,0.78)
+    .. controls (0.8,0.78) and (1.1,0.28) .. (2.2,0.28);
+  \draw[thick,blue!70!black,->] (-2.2,0) -- (-0.65,0);
+  \draw[thick,blue!70!black,->] (0.65,0) -- (2.2,0);
+  \draw[thick,blue!70!black,->] (-2.2,-0.28) .. controls (-1.1,-0.28) and (-0.8,-0.78) .. (0,-0.78)
+    .. controls (0.8,-0.78) and (1.1,-0.28) .. (2.2,-0.28);
+  \draw[thick,blue!70!black,->] (-2.2,-0.7) .. controls (-0.95,-0.7) and (-0.55,-1.02) .. (0,-1.02)
+    .. controls (0.55,-1.02) and (0.95,-0.7) .. (2.2,-0.7);
+  \draw[thick,blue!70!black,->] (-2.2,-1.15) .. controls (-0.8,-1.15) and (-0.4,-1.35) .. (0,-1.35)
+    .. controls (0.4,-1.35) and (0.8,-1.15) .. (2.2,-1.15);
+  % Symmetric points C1, C2, C3, C4
+  \fill (135:0.65) circle (1.3pt) node[above left=2pt,fill=white,inner sep=0.5pt,font=\footnotesize] {$C_1$};
+  \fill (45:0.65) circle (1.3pt) node[above right=2pt,fill=white,inner sep=0.5pt,font=\footnotesize] {$C_2$};
+  \fill (-135:0.65) circle (1.3pt) node[below left=2pt,fill=white,inner sep=0.5pt,font=\footnotesize] {$C_3$};
+  \fill (-45:0.65) circle (1.3pt) node[below right=2pt,fill=white,inner sep=0.5pt,font=\footnotesize] {$C_4$};
+\end{tikzpicture}

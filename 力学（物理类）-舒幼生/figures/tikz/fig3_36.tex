@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  \coordinate (B) at (0,0);
+  \coordinate (A0) at (0,1.35);
+  \coordinate (A) at (1.35,1.35);
+  \draw[dashed,thin] (B) -- (A0) node[midway,left=1pt] {$\dfrac{\sqrt{2}}{2}L$};
+  \draw[dashed,thin] (A0) -- (A) node[midway,above=1pt] {$\dfrac{\sqrt{2}}{2}L$};
+  \draw[thick] (B) -- (A) node[midway,below right=-1pt] {$L$};
+  \fill (B) circle (2.2pt) node[left=2pt] {$B$};
+  \fill (A) circle (2.2pt) node[above left=-1pt] {$A$};
+  % v0 and components v_par (45 deg), v_perp (-45 deg)
+  \draw[thick,->,blue!70!black] (A) -- ($(A)+(1.05,0)$) node[right=1pt] {$\bm{v}_0$};
+  \draw[thick,->,red!75!black] (A) -- ($(A)+(45:0.74)$) node[above=1pt] {$v_\parallel$};
+  \draw[thick,->,green!50!black] (A) -- ($(A)+(-45:0.74)$) node[below=1pt] {$v_\perp$};
+  \draw[dashed,thin] ($(A)+(45:0.74)$) -- ($(A)+(1.05,0)$) -- ($(A)+(-45:0.74)$);
+  \draw (A) ++(0:0.32) arc (0:-45:0.32);
+  \node at ($(A)+(-22:0.52)$) {\scriptsize $45^\circ$};
+\end{tikzpicture}

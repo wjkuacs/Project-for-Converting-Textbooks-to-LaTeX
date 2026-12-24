@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  % Magnetic field crosses B \otimes
+  \foreach \x/\y in {-1.25/0.85, 1.35/0.85, -1.25/-0.55, 1.35/-0.55} {
+    \draw[thick] (\x,\y) circle (0.11);
+    \draw[thin] (\x-0.075,\y-0.075) -- (\x+0.075,\y+0.075);
+    \draw[thin] (\x-0.075,\y+0.075) -- (\x+0.075,\y-0.075);
+  }
+  \node[left=2pt] at (-1.38,0.85) {$\bm{B}$};
+  \node[right=2pt] at (1.48,0.85) {$\bm{B}$};
+  % Incoming K^- from top
+  \draw[->,thick] (0,1.0) -- (0,0.45);
+  \node[right=2pt] at (0.04,0.88) {$\mathrm{K}^-$};
+  % Target proton p
+  \fill (0,0.35) circle (1.5pt) node[below=2pt] {$\mathrm{p}$};
+  % Outgoing pi^+ curved left-down
+  \draw[thick] (0,0.35) to[out=-170,in=25] (-1.2,0.02);
+  \node[below=2pt] at (-0.85,0.12) {$\pi^+$};
+  % Outgoing X curved right-down
+  \draw[thick] (0,0.35) to[out=-10,in=155] (1.2,0.02);
+  \node[below=2pt] at (0.85,0.12) {$\mathrm{X}$};
+\end{tikzpicture}

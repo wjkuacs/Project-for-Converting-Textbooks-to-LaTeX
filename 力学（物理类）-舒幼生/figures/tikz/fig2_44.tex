@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ceiling
+  \draw[thick] (-1.2,2.6) -- (1.2,2.6);
+  \foreach \x in {-1.1,-0.8,...,1.1} {
+    \draw[thin] (\x,2.6) -- (\x+0.16,2.78);
+  }
+  % Vertical axis
+  \draw[dashed,gray!80!black] (0,2.6) -- (0,-0.4);
+  % Small ring P
+  \draw[thick,fill=white] (0,2.15) circle (0.09);
+  \node[left=3pt] at (0,2.15) {$P$};
+  % Strings to m1 (right, shorter/steeper) and m2 (left, longer/wider)
+  \coordinate (P) at (0,2.15);
+  \coordinate (m1) at (0.68,0.12);
+  \coordinate (m2) at (-1.05,0.12);
+  \draw[thick] (P) -- (m1) node[midway,right=1pt] {$l_1$};
+  \draw[thick] (P) -- (m2) node[midway,left=1pt] {$l_2$};
+  % Horizontal orbit ellipse
+  \draw[dashed,thick,blue!75!black] (0,0.12) ellipse (1.05 and 0.34);
+  \draw[dashed,gray] (m2) -- (m1);
+  % Masses
+  \fill (m1) circle (2.8pt) node[right=2pt] {$m_1$};
+  \fill (m2) circle (2.8pt) node[left=2pt] {$m_2$};
+  % Angles phi1 and phi2
+  \draw (0,1.45) arc[start angle=-90,end angle=-71.5,radius=0.7];
+  \node[font=\footnotesize] at (0.14,1.32) {$\phi_1$};
+  \draw (0,1.58) arc[start angle=-90,end angle=-117.3,radius=0.57];
+  \node[font=\footnotesize] at (-0.18,1.42) {$\phi_2$};
+\end{tikzpicture}

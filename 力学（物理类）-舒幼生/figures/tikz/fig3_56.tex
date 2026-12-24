@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Two parallel fixed rails M1N1 and M2N2
+  \draw[thick] (-0.3,1.2) -- (2.7,1.2);
+  \node[left=2pt] at (-0.3,1.2) {$M_1$};
+  \node[right=2pt] at (2.7,1.2) {$N_1$};
+  \draw[thick] (-0.3,0) -- (2.7,0);
+  \node[left=2pt] at (-0.3,0) {$M_2$};
+  \node[right=2pt] at (2.7,0) {$N_2$};
+  % Blocks P1 (m1) and P2 (m2)
+  \draw[thick,fill=white] (0.55,1.08) rectangle (0.95,1.32);
+  \node[above=2pt] at (0.75,1.32) {$P_1\quad m_1$};
+  \draw[thick,fill=white] (0.55,-0.12) rectangle (0.95,0.12);
+  \node[below=2pt] at (0.75,-0.12) {$P_2\quad m_2$};
+  % Velocity v0 on P1
+  \draw[thick,->,blue!70!black] (0.95,1.12) -- (1.7,1.12) node[midway,below=1pt] {$\bm{v}_0$};
+  % Slack light string between P1 and P2
+  \draw[thick] (0.75,1.08) .. controls (0.55,0.75) and (0.98,0.45) .. (0.75,0.12);
+  \node[left=4pt] at (0.62,0.58) {轻绳};
+\end{tikzpicture}

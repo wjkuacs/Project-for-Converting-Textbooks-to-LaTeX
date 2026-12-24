@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  \draw[->] (0,-1.55) -- (0,2.3) node[left] {$E$};
+  \draw[->] (-0.15,0) -- (3.7,0) node[right] {$r$};
+  \node[below left] at (0,0) {$O$};
+  % V_c(r) = 0.45/r^2
+  \draw[dashed,domain=0.46:3.4,samples=60] plot (\x,{0.45/(\x*\x)}) node[above] {$V_{\mathrm{c}}(r)$};
+  % V(r) = -1.2/r
+  \draw[dashed,domain=0.80:3.4,samples=60] plot (\x,{-1.2/\x}) node[below] {$V(r)$};
+  % V_equ(r) = 0.45/r^2 - 1.2/r
+  \draw[thick,blue!75!black,domain=0.32:3.4,samples=100] plot (\x,{0.45/(\x*\x)-1.2/\x}) node[right] {$V_{\mathrm{equ}}(r)$};
+  % Min at r0 = 0.75, E_min = -0.80
+  \draw[dashed] (0,-0.80) -- (0.75,-0.80) -- (0.75,0);
+  \node[left] at (0,-0.80) {$E_{\min}$};
+  \node[above] at (0.75,0) {$r_0$};
+  % E_- = -0.52
+  \draw[dashed] (0,-0.52) -- (1.95,-0.52);
+  \node[left] at (0,-0.52) {$E_-$};
+  \draw[dashed] (0.50,-0.52) -- (0.50,0);
+  \draw[dashed] (1.81,-0.52) -- (1.81,0);
+  \node[above,fill=white,inner sep=0.5pt] at (0.48,0.03) {$r_1$};
+  \node[above,fill=white,inner sep=0.5pt] at (1.81,0.03) {$r_2$};
+  % E_+ = 0.95
+  \draw[dashed] (0,0.95) -- (1.2,0.95);
+  \node[left] at (0,0.95) {$E_+$};
+  \node[left] at (0,0.06) {$E_0$};
+  \node[below,fill=white,inner sep=0.5pt] at (0.37,-0.02) {$r_3$};
+  \node[below,fill=white,inner sep=0.5pt] at (0.20,-0.02) {$r_4$};
+  \node[right] at (0.65,1.8) {$f=-Ar^{-2}$};
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Ground plane
+  \draw[thick] (-1.5,-0.35) -- (1.6,-0.35) -- (2.15,0.35) -- (-0.95,0.35) -- cycle;
+  \node[below] at (0.45,-0.38) {水平地面};
+  % Vertical z axis through O
+  \coordinate (O) at (0,0);
+  \draw[->, thick] (O) -- (0,2.75) node[left] {$z$};
+  \fill (O) circle (1.5pt) node[below left] {$O$};
+  % Horizontal rod of length R from O to disk center (1.15,0)
+  \draw[very thick] (O) -- (1.15,0);
+  \node[above] at (0.58,0.02) {$R$};
+  % Upright thin circular disk seen at an angle
+  \draw[thick] (1.15,0) ellipse (0.28 and 0.92);
+  \fill (1.15,-0.92) circle (1.3pt) node[below right] {$P$};
+  \fill (1.15,0) circle (1.3pt);
+  % Angular velocity vectors
+  \draw[->, very thick] (O) -- (-0.95,0) node[below] {$\bm{\omega}_{\mathrm{s}}$};
+  \draw[->, very thick] (O) -- (0,1.05) node[right] {$\bm{\Omega}$};
+  \draw[->, very thick] (O) -- (-0.95,1.05) node[left] {$\bm{\omega}$};
+  \draw[dashed] (-0.95,0) -- (-0.95,1.05) -- (0,1.05);
+  % Angular momentum vectors
+  \draw[->, very thick] (O) -- (-1.35,0) node[below left] {$\bm{L}_{\mathrm{s}}$};
+  \draw[->, very thick] (O) -- (0,2.15) node[right] {$\bm{L}_\Omega$};
+  \draw[->, very thick] (O) -- (-1.35,2.15) node[left] {$\bm{L}$};
+  \draw[dashed] (-1.35,0) -- (-1.35,2.15) -- (0,2.15);
+  % Forces at P
+  \draw[->, thick] (1.15,-0.92) -- (0.65,-0.92) node[left] {$N_\parallel$};
+  \draw[->, thick] (1.15,-0.92) -- (1.15,-0.45) node[right] {$N_\perp$};
+\end{tikzpicture}

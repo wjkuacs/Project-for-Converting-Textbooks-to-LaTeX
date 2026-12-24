@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,thick] (-2.2,0) -- (2.7,0);
+  \draw[->,thick] (0,-1.4) -- (0,1.5);
+  \draw[thick,blue!75!black] (0,0) ellipse (1.9 and 1.15);
+  \node[below left] at (0,0) {$O$};
+  % Focus F on right
+  \coordinate (F) at (1.5,0);
+  \fill (F) circle (1.8pt) node[below] {$F$};
+  \draw[<->,thin] (0,0.22) -- (1.5,0.22) node[midway,fill=white,inner sep=1pt] {$C$};
+  % Point on ellipse
+  \coordinate (P) at (1.65,0.57);
+  \draw[thick] (F) -- (P) node[midway,left=1pt] {$r$};
+  \draw (1.85,0) arc[start angle=0,end angle=66,radius=0.35];
+  \node[right] at (1.82,0.22) {$\theta$};
+  % Semi-major A and semi-minor B indicators
+  \draw[<->,thin] (0,-0.55) -- (1.9,-0.55) node[midway,fill=white,inner sep=1pt] {$A$};
+  \draw[<->,thin] (-2.05,0) -- (-2.05,1.15) node[midway,fill=white,inner sep=1pt] {$B$};
+  \draw[dashed,gray] (0,1.15) -- (-2.15,1.15);
+\end{tikzpicture}

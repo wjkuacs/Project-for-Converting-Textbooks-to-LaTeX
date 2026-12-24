@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+  \draw[->,thick] (-0.3,0) -- (4.1,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.3) -- (0,3.9) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \coordinate (P) at (28:2.1);
+  \coordinate (Pp) at (48:2.55);
+  \draw[->,thick] (0,0) -- (P) node[midway,below right,inner sep=1pt] {$\bm{r}(t)$};
+  \draw[->,thick] (0,0) -- (Pp) node[midway,above left,inner sep=1pt] {$\bm{r}(t+\mathrm{d}t)$};
+  \draw[->,thick,red!75!black] (P) -- (Pp) node[midway,right=2pt,inner sep=1pt] {$\mathrm{d}\bm{r}$};
+  % Angles
+  \draw (0.6,0) arc[start angle=0,end angle=28,radius=0.6];
+  \node at (0.82,0.22) {$\theta$};
+  \draw (28:0.95) arc[start angle=28,end angle=48,radius=0.95];
+  \node[fill=white,inner sep=0.5pt] at (38:1.25) {$\mathrm{d}\theta$};
+  % Unit vectors shifted to common origin Q=Pp
+  \coordinate (Q) at (Pp);
+  \draw[->,thick,blue!75!black] (Q) -- ($(Q)+(28:1.15)$) node[below right,inner sep=1pt] {$\bm{e}_r(t)$};
+  \draw[->,thick,blue!75!black] (Q) -- ($(Q)+(48:1.15)$) node[above right,inner sep=1pt] {$\bm{e}_r(t+\mathrm{d}t)$};
+  \draw[->,thick,green!50!black] ($(Q)+(28:1.15)$) -- ($(Q)+(48:1.15)$) node[midway,right=3pt,inner sep=1pt] {$\mathrm{d}\bm{e}_r$};
+  \draw[->,thick,blue!75!black] (Q) -- ($(Q)+(118:1.15)$) node[above right,inner sep=1pt] {$\bm{e}_\theta(t)$};
+  \draw[->,thick,blue!75!black] (Q) -- ($(Q)+(138:1.15)$) node[left=2pt,inner sep=1pt] {$\bm{e}_\theta(t+\mathrm{d}t)$};
+  \draw[->,thick,green!50!black] ($(Q)+(118:1.15)$) -- ($(Q)+(138:1.15)$) node[midway,above left,inner sep=1pt] {$\mathrm{d}\bm{e}_\theta$};
+\end{tikzpicture}

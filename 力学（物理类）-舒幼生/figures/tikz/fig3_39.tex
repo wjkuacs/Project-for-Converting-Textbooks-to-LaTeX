@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Track A3-B-C-D3
+  \draw[thick] (0.0,2.2) -- (1.45,0.35) arc (218:270:0.45) -- (4.7,0.0);
+  \foreach \x in {0.2,0.5,...,4.6} {
+    \draw[thin] (\x,0) -- (\x-0.15,-0.15);
+  }
+  \draw[thin] (-0.1,0) -- (4.7,0);
+  % Points A3, A2, A1, B, C, D1, D2, D3
+  \coordinate (A3) at (0.15,2.01);
+  \coordinate (A2) at (0.58,1.46);
+  \coordinate (A1) at (1.02,0.90);
+  \fill (A3) circle (1.8pt) node[above right=0pt] {$A_3$};
+  \fill (A2) circle (1.8pt) node[above right=0pt] {$A_2$};
+  \fill (A1) circle (1.8pt) node[above right=0pt] {$A_1$};
+  % Height dashed lines
+  \draw[dashed,thin] (A3) -- (0.15,0) node[midway,left=1pt] {$h_3$};
+  \draw[dashed,thin] (A2) -- (0.58,0) node[midway,left=1pt] {$h_2$};
+  \draw[dashed,thin] (A1) -- (1.02,0) node[midway,left=1pt] {$h_1$};
+  \node[above right=1pt] at (1.45,0.22) {$B$};
+  \node[above=2pt] at (2.15,0) {$C$};
+  \foreach \x/\lab in {3.05/$D_1$, 3.72/$D_2$, 4.42/$D_3$} {
+    \fill (\x,0) circle (1.6pt) node[above=2pt] {\lab};
+  }
+\end{tikzpicture}

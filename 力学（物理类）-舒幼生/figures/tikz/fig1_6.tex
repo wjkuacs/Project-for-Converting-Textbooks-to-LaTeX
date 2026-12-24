@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  \draw[->,thick] (-0.4,0) -- (4.2,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.4) -- (0,3.9) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  % Curve
+  \draw[thick,blue!70!black] (0.5,0.6) .. controls (1.1,1.6) and (2.0,2.4) .. (3.6,3.2);
+  % Points a and b
+  \coordinate (a) at (1.25,1.65);
+  \coordinate (b) at (3.0,2.92);
+  \fill (a) circle (1.8pt) node[above left] {$a$};
+  \fill (b) circle (1.8pt) node[above left] {$b$};
+  % Dashed projections
+  \draw[dashed,gray] (a) -- (1.25,0) node[below,black] {$x_a$};
+  \draw[dashed,gray] (a) -- (0,1.65) node[left,black] {$y_a$};
+  \draw[dashed,gray] (b) -- (3.0,0) node[below,black] {$x_b$};
+  \draw[dashed,gray] (b) -- (0,2.92) node[left,black] {$y_b$};
+  % Position vector r to b
+  \draw[->,thick] (0,0) -- (b) node[pos=0.58,below right] {$\bm{r}$};
+  % Component arrows along axes
+  \draw[->,very thick,red!75!black] (0,0) -- (3.0,0) node[midway,above=1pt] {$x\bm{i}$};
+  \draw[->,very thick,red!75!black] (0,0) -- (0,2.92) node[midway,left=1pt] {$y\bm{j}$};
+\end{tikzpicture}

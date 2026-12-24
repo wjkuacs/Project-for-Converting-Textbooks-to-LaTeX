@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Parallelepiped spanned by B, C (base) and A (up)
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (1.85,0.18);
+  \coordinate (C) at (1.05,1.05);
+  \coordinate (A) at (0.35,1.95);
+  \coordinate (BC) at ($(B)+(C)$);
+  \coordinate (AB) at ($(A)+(B)$);
+  \coordinate (AC) at ($(A)+(C)$);
+  \coordinate (ABC) at ($(A)+(B)+(C)$);
+  % Back edges dashed
+  \draw[dashed, thin] (O) -- (C) (C) -- (BC) (C) -- (AC);
+  % Front/visible edges
+  \draw[thin] (B) -- (BC) -- (ABC) -- (AB) -- cycle;
+  \draw[thin] (A) -- (AB) (A) -- (AC) -- (ABC);
+  % Spanning vectors
+  \draw[->, thick] (O) -- (B) node[midway, below=2pt] {$\bm{B}$};
+  \draw[->, thick] (O) -- (C) node[midway, below right=-2pt, fill=white, inner sep=0.6pt] {$\bm{C}$};
+  \draw[->, thick] (O) -- (A) node[midway, left=2pt] {$\bm{A}$};
+\end{tikzpicture}

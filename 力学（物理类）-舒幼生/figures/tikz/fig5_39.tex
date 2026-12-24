@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  \coordinate (C) at (0,0);
+  % Ring B arc
+  \draw[thick] (52:2.1) arc[start angle=52, end angle=118, radius=2.1];
+  \node[left] at (117:2.12) {$B$};
+  % Dashed radii to two positions
+  \draw[dashed] (C) -- (90:2.1);
+  \draw[dashed] (C) -- (68:2.1);
+  \draw (90:0.65) arc[start angle=90, end angle=68, radius=0.65];
+  \node[above] at (79:0.68) {$\Delta\theta$};
+  \node[left] at (90:1.25) {$R$};
+  % First circle A at 90 deg
+  \coordinate (O1) at (90:2.65);
+  \draw[thick] (O1) circle (0.55);
+  \fill (O1) circle (1.3pt) node[left] {$O$};
+  \node[above left] at (-0.45,3.0) {$A$};
+  \draw[->, thick] (O1) -- ++(0.55,0);
+  \draw[->, thick] (O1) -- ++(0.389,-0.389);
+  \draw[->] (O1) ++(0:0.30) arc[start angle=0, end angle=-45, radius=0.30];
+  \node[right] at (0.31,2.62) {$\Delta\phi_0$};
+  \node[right] at (0.45,2.30) {$r\Delta\phi_0$};
+  % Second circle A at 68 deg
+  \coordinate (O2) at (68:2.65);
+  \draw[thick] (O2) circle (0.55);
+  \fill (O2) circle (1.3pt);
+  % Dashed translated vectors
+  \draw[->, dashed] (O2) -- ++(0.55,0);
+  \draw[->, dashed] (O2) -- ++(0.389,-0.389);
+  % Actual rotated vectors (rotated by -Delta theta = -22 deg more)
+  \draw[->, thick] (O2) -- ++(-22:0.55);
+  \draw[->, thick] (O2) -- ++(-67:0.55);
+  \node[right] at ($(O2)+(0.52,-0.12)$) {$\Delta\phi_0$};
+  \node[below] at ($(O2)+(0.08,-0.58)$) {$\Delta\theta$};
+  % Arc label R Delta theta
+  \node[below right] at (78:2.1) {$R\Delta\theta$};
+\end{tikzpicture}

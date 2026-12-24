@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick] (-0.3,0) -- (4.3,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.3) -- (0,4.2) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  % Curve
+  \draw[thick,blue!70!black] (0.6,1.1) .. controls (1.1,2.0) and (2.1,2.9) .. (3.7,3.4);
+  \coordinate (P) at (1.55,2.22);
+  \coordinate (Q) at (2.85,3.05);
+  \fill (P) circle (1.8pt) node[left=2pt] {$P$};
+  \fill (Q) circle (1.8pt) node[above=2pt] {$Q$};
+  % Position vectors
+  \draw[->,thick] (0,0) -- (P) node[pos=0.62,below right,inner sep=1pt] {$\bm{r}(t)$};
+  \draw[->,thick] (0,0) -- (Q) node[pos=0.58,below right,inner sep=1pt] {$\bm{r}(t+\Delta t)$};
+  % Displacement vector
+  \draw[->,thick,red!75!black] (P) -- (Q) node[midway,below right,inner sep=1pt] {$\Delta\bm{r}$};
+  % Components of dr
+  \draw[dashed] (P) -- (2.85,2.22) node[midway,below] {$\Delta x\bm{i}$};
+  \draw[dashed] (2.85,2.22) -- (Q) node[midway,right] {$\Delta y\bm{j}$};
+  % Tangent line PM and velocity v(t)
+  \draw[thin] (1.15,1.88) -- (2.65,3.45) node[above] {$M$};
+  \draw[->,very thick,green!50!black] (P) -- (2.25,2.98) node[midway,above left,inner sep=1pt] {$\bm{v}(t)$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Inclined plane at theta = 22 deg
+  \draw[thick] (-0.9,0) -- (2.4,0);
+  \draw[thick] (-0.9,0) -- (2.1,1.22);
+  \foreach \x in {-0.7,-0.4,...,2.2} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  \draw (-0.1,0) arc[start angle=0, end angle=22, radius=0.8];
+  \node[right] at (-0.08,0.16) {$\theta$};
+  % Spinning sphere at bottom
+  \begin{scope}[rotate=22, shift={(0.45,0.52)}]
+    \draw[thick] (0,0) circle (0.52);
+    \fill (0,0) circle (1.3pt);
+    \draw[->] (0,0) -- (-0.36,-0.36) node[midway, above left=-2pt] {$r$};
+    \node[below right] at (0.05,-0.18) {$m$};
+    \draw[->, thick] (0.18,0.68) arc[start angle=70, end angle=150, radius=0.55];
+    \node[above right] at (0.2,0.62) {$\omega_0$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Cone vertex at (0,0), top ellipse at y=2.2
+  \draw[thick] (-1.05,2.2) -- (0,0) -- (1.05,2.2);
+  \draw[thick] (0,2.2) ellipse (1.05 and 0.24);
+  % Central vertical axis
+  \draw[dashed,gray!80!black] (0,0) -- (0,2.75);
+  % Rotation arrow omega at top
+  \draw[->,thick] (-0.25,2.58) arc[start angle=160,end angle=380,x radius=0.25,y radius=0.08];
+  \node[right=2pt] at (0.25,2.6) {$\omega$};
+  % Angles theta on both sides of axis
+  \draw (0,0.58) arc[start angle=90,end angle=115.5,radius=0.58];
+  \node[font=\footnotesize] at (-0.15,0.72) {$\theta$};
+  \draw (0,0.58) arc[start angle=90,end angle=64.5,radius=0.58];
+  \node[font=\footnotesize] at (0.15,0.72) {$\theta$};
+  % Small block inside wall at distance l from apex
+  \begin{scope}[shift={(0.52,1.09)},rotate=64.5]
+    \draw[thick,fill=white] (0,0) rectangle (0.32,0.22);
+  \end{scope}
+  \node[right=4pt] at (0.68,1.15) {$l$};
+\end{tikzpicture}

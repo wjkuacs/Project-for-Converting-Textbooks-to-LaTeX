@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.8,0) -- (4.7,0) node[right] {$t$};
+  \draw[->,thick] (0,-1.35) -- (0,1.45) node[left] {$x$};
+  \node[below left] at (0,0) {$O$};
+  % Dashed envelope lines
+  \draw[dashed,thin] (-0.6,0.95) -- (4.4,0.95);
+  \draw[dashed,thin] (-0.6,-0.95) -- (4.4,-0.95);
+  \node[left] at (0,0.95) {$A_0$};
+  \node[left] at (0,-0.95) {$-A_0$};
+  % Sawtooth wave with period T=1.4
+  \draw[thick] (-0.6,0.136) -- (0,-0.95) -- (0,0.95) -- (1.4,-0.95) -- (1.4,0.95)
+               -- (2.8,-0.95) -- (2.8,0.95) -- (4.2,-0.95) -- (4.2,0.95) -- (4.45,0.61);
+  \node[above right,inner sep=1pt] at (1.4,0) {$T$};
+  \node[above right,inner sep=1pt] at (2.8,0) {$2T$};
+  \node[above right,inner sep=1pt] at (4.2,0) {$3T$};
+\end{tikzpicture}

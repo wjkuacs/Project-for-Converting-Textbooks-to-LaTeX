@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground
+  \draw[thick] (-1.2,0) -- (1.2,0);
+  \foreach \x in {-1.1,-0.8,...,1.1} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Water nozzle at ground
+  \draw[thick] (-0.1,0) -- (-0.1,0.15);
+  \draw[thick] (0.1,0) -- (0.1,0.15);
+  % Water jet going up
+  \draw[thick,blue!75!black] (-0.08,0.15) -- (-0.08,2.35);
+  \draw[thick,blue!75!black] (0.08,0.15) -- (0.08,2.35);
+  \draw[->,thick,blue!75!black] (0.28,0.15) -- (0.28,0.72) node[right=1pt] {$v_0$};
+  % Inverted cylinder at height H
+  \draw[thick] (-0.52,1.65) -- (-0.52,2.45) -- (0.52,2.45) -- (0.52,1.65);
+  % Splashing water curves
+  \draw[dashed,blue!75!black] (-0.08,2.4) .. controls (-0.32,2.38) and (-0.42,2.15) .. (-0.45,1.5);
+  \draw[dashed,blue!75!black] (0.08,2.4) .. controls (0.32,2.38) and (0.42,2.15) .. (0.45,1.5);
+  % Height dimension H
+  \draw[|<->|,thin] (-0.85,0) -- (-0.85,2.45) node[midway,left=1pt] {$H$};
+\end{tikzpicture}

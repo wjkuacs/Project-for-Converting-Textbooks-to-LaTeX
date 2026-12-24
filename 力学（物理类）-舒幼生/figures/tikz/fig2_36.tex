@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+  % (a) Bucket and water rotating together
+  \begin{scope}[xshift=0cm]
+    % Hanging cords
+    \draw[thick] (-0.95,1.7) -- (0,2.35) -- (0.95,1.7);
+    \draw[very thick] (0,2.35) -- (0,2.85);
+    % Bucket body
+    \draw[thick] (-0.95,1.7) -- (-0.82,0) -- (0.82,0) -- (0.95,1.7);
+    % Concave parabolic water surface
+    \draw[thick,blue!75!black,domain=-0.92:0.92,samples=30] plot (\x, {0.95 + 0.65*\x*\x});
+    % Rotation arrows around outside
+    \draw[->,thick] (-1.2,0.85) arc[start angle=195,end angle=345,x radius=1.22,y radius=0.22];
+    \node[below=10pt] at (0,0) {(a)};
+  \end{scope}
+  % (b) Bucket stopped, water still rotating
+  \begin{scope}[xshift=3.8cm]
+    \draw[thick] (-0.95,1.7) -- (0,2.35) -- (0.95,1.7);
+    \draw[very thick] (0,2.35) -- (0,2.85);
+    \draw[thick] (-0.95,1.7) -- (-0.82,0) -- (0.82,0) -- (0.95,1.7);
+    \draw[thick,blue!75!black,domain=-0.92:0.92,samples=30] plot (\x, {0.95 + 0.65*\x*\x});
+    % Rotation arrows inside water
+    \draw[->,thick,blue!75!black] (-0.55,0.6) arc[start angle=195,end angle=345,x radius=0.55,y radius=0.14];
+    \node[below=10pt] at (0,0) {(b)};
+  \end{scope}
+\end{tikzpicture}

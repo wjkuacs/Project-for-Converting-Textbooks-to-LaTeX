@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (0.95,1.25);
+  \draw[dashed] (-0.3,0) -- (1.25,0);
+  \draw[dashed] (0.95,0) -- (0.95,2.05);
+  \node[below=1pt] at (0.48,0) {$a$};
+  \node[right=1pt] at (0.95,0.62) {$vt$};
+  \draw[thick] ($(O)!-0.55!(P)$) -- ($(O)!1.45!(P)$);
+  \node[above left=-1pt] at (0.48,0.62) {$r$};
+  \draw (0.38,0) arc (0:52.8:0.38);
+  \node at (0.52,0.22) {$\theta$};
+  \draw[thick,->,blue!75!black] (P) -- ($(P)+(0,0.95)$) node[above=1pt] {$\bm{v}$};
+  \coordinate (Tdir) at (142.8:0.57);
+  \draw[thick,->,red!75!black] (P) -- ($(P)+(Tdir)$) node[left=1pt] {$\omega r$};
+  \draw[dashed,thin] ($(P)+(0,0.95)$) -- ($(P)+(Tdir)$);
+  \draw ($(P)+(90:0.42)$) arc (90:142.8:0.42);
+  \node at ($(P)+(116:0.62)$) {$\theta$};
+  \draw[->] ($(O)+(1.35,1.72)$) arc (52:12:0.55) node[right=1pt] {$\omega$};
+  \draw[->] ($(O)+(-0.65,-0.82)$) arc (232:192:0.55) node[left=1pt] {$\omega$};
+  \fill (O) circle (1.6pt) node[above left=1pt] {$O$};
+  \fill (P) circle (2.2pt);
+\end{tikzpicture}

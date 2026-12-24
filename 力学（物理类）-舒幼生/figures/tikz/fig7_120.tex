@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \def\R{1.25}
+  % Vertical rotation axis
+  \draw[thick] (0,-1.6) -- (0,1.75);
+  % Rotation arrow omega
+  \draw[->] (-0.25,1.62) arc (180:360:0.25 and 0.08) node[right=1pt,font=\scriptsize] {$\omega$};
+  % Ring
+  \draw[thick] (0,0) circle (\R);
+  \fill (0,0) circle (1.4pt) node[left=2pt] {$O$};
+  % Rod of length L = sqrt(2)*R inside ring (endpoints at 90 deg apart: -10 deg and -100 deg)
+  \coordinate (A) at ({\R*cos(-10)},{\R*sin(-10)});
+  \coordinate (B) at ({\R*cos(-100)},{\R*sin(-100)});
+  \draw[very thick] (A) -- (B) node[midway,below right=-1pt,font=\scriptsize] {$L=\sqrt{2}R$};
+  \coordinate (C) at ($(A)!0.5!(B)$);
+  \fill (C) circle (1.6pt) node[below left=-2pt] {$C$};
+  % Dashed line OC and radius R
+  \draw[dashed] (0,0) -- (C);
+  \draw[->] (0,0) -- ({\R*cos(38)},{\R*sin(38)}) node[midway,above left=-2pt,font=\scriptsize] {$R$};
+  % Angle theta between vertical and OC
+  \draw (0,-0.42) arc (-90:-55:0.42) node[below=1pt,font=\scriptsize] {$\theta$};
+\end{tikzpicture}

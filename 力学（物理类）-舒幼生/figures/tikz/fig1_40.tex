@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground hatching
+  \draw[thick] (-0.2,0) -- (2.8,0);
+  \foreach \x in {0.0,0.22,...,2.65} {
+    \draw (\x,0) -- (\x-0.14,-0.14);
+  }
+  % Vertical wall on left
+  \draw[thick] (0,0) -- (0,2.85);
+  % Multiple inclined planes to base point (2.2,0)
+  \coordinate (B) at (2.2,0);
+  \foreach \h in {0.55,1.15,1.8,2.5} {
+    \draw[thick] (0,\h) -- (B);
+  }
+  % Angle phi label
+  \draw (1.65,0) arc[start angle=180,end angle=152,radius=0.55];
+  \node at (1.55,0.22) {$\phi$};
+  % Horizontal distance l
+  \draw[<->,thin] (0,-0.45) -- (2.2,-0.45) node[midway,fill=white,inner sep=1.5pt] {$l$};
+\end{tikzpicture}

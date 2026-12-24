@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Cuboid
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (1.3,0);
+  \coordinate (C) at (1.3,1.4);
+  \coordinate (D) at (0,1.4);
+  \coordinate (E) at (0.55,0.45);
+  \coordinate (F) at (1.85,0.45);
+  \coordinate (G) at (1.85,1.85);
+  \coordinate (H) at (0.55,1.85);
+  \fill[blue!8] (D) -- (C) -- (G) -- (H) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (D) -- (H) -- (G) -- (C);
+  \draw[thick] (B) -- (F) -- (G);
+  \draw[dashed] (A) -- (E) -- (F) (E) -- (H);
+  % Labels of dimensions
+  \node[above left=-1pt] at (0.28,1.63) {$\mathrm{d}x$};
+  \node[above=1pt] at (1.35,1.85) {$\mathrm{d}y$};
+  \node[right=1pt] at (0,0.6) {$\mathrm{d}z$};
+  % Pressure arrows
+  \draw[thick,->] (0.92,2.58) -- (0.92,1.65) node[above=0pt,at start] {$p_{\text{上}}$};
+  \draw[thick,->] (0.92,-0.65) -- (0.92,0.0) node[pos=0.25,right=2pt] {$p_{\text{下}}$};
+  \draw[thick,->] (-0.82,0.92) -- (0.0,0.92) node[pos=0.15,above=1pt] {$p_{\text{左}}$};
+  \draw[thick,->] (2.68,0.92) -- (1.85,0.92) node[pos=0.15,above=1pt] {$p_{\text{右}}$};
+\end{tikzpicture}

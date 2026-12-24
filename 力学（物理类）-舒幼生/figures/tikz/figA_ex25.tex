@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \def\R{0.85}
+  \coordinate (O) at (0,0);
+  \draw[thick] (O) circle (\R);
+  % Tangent point T on upper-left side of circle, angle 135 deg
+  \def\ang{130}
+  \coordinate (T) at ({\R*cos(\ang)}, {\R*sin(\ang)});
+  % Tangent line going down-left (unwinding string of length l)
+  \coordinate (P) at ($(T) + ({-2.0*sin(\ang)}, {2.0*cos(\ang)})$);
+  \draw[thick] (T) -- (P) node[midway, above left=-1pt] {$l$};
+  \fill (P) circle (2.2pt) node[left=2pt] {$P$};
+  % Velocity v perpendicular to TP, pointing down-right
+  \draw[->, very thick] (P) -- ($(P) + ({-0.95*cos(\ang)}, {-0.95*sin(\ang)})$) node[midway, below right=1pt] {$\bm{v}$};
+  % Right-angle mark at P
+  \coordinate (p1) at ($(P)!0.18!(T)$);
+  \coordinate (p2) at ($(p1) + ({-0.18*cos(\ang)}, {-0.18*sin(\ang)})$);
+  \coordinate (p3) at ($(P) + ({-0.18*cos(\ang)}, {-0.18*sin(\ang)})$);
+  \draw[thin] (p1) -- (p2) -- (p3);
+\end{tikzpicture}

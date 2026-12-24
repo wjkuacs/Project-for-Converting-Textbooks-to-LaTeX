@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Horizontal ground
+  \draw[thick] (-1.2,0) -- (2.2,0);
+  \foreach \x in {-1.0,-0.7,...,2.1} {
+    \draw (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Oval body touching ground at P1
+  \draw[thick, rotate around={-28:(0.35,1.02)}] (0.35,1.02) ellipse (0.72 and 1.15);
+  % P1 and P2 vertical line
+  \coordinate (P1) at (0,0);
+  \coordinate (P2) at (0,2.15);
+  \draw[dashed] (P1) -- (P2);
+  \fill (P1) circle (1.5pt) node[above left] {$P_1$};
+  \node[above] at (P2) {$P_2$};
+  % C and P0
+  \coordinate (C) at (0.65,1.15);
+  \coordinate (P0) at (0,1.15);
+  \fill (C) circle (1.6pt) node[right] {$C$};
+  \fill (P0) circle (1.6pt) node[left] {$P_0$};
+  \draw[dashed] (P0) -- (C) node[midway, above] {$d$};
+  % Arrows
+  \draw[->, thick] (P1) -- (0,0.68) node[right] {$N$};
+  \draw[->, thick] (C) -- (0.65,1.72) node[right] {$v_C$};
+  \draw[->, thick] (1.65,1.12) -- (1.65,0.45) node[right] {$v_0$};
+  \draw[->] (-0.65,0.55) arc[start angle=195, end angle=145, radius=0.8];
+  \node[left] at (-0.65,0.92) {$\omega$};
+\end{tikzpicture}

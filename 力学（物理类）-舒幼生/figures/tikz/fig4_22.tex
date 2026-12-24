@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (O) at (1.9,0.75);
+  \coordinate (P) at (0,0.75);
+  \coordinate (i) at (2.25,1.55);
+  \coordinate (ip) at (2.25,-0.05);
+  \draw[thick] (O) circle (1.0);
+  \draw[dashed] (P) -- (i);
+  \draw[dashed] (P) -- (ip);
+  \draw[thick,->] (O) -- (i) node[midway,right=1pt] {$\bm{r}_i$};
+  \draw[thick,->] (O) -- (ip) node[midway,right=1pt] {$\bm{r}_i'$};
+  \draw[thick,->,blue!75!black] (i) -- ($(i)!0.38!(P)$) node[above=1pt] {$\bm{F}_i$};
+  \draw[thick,->,blue!75!black] (ip) -- ($(ip)!0.38!(P)$) node[below=1pt] {$\bm{F}_i'$};
+  \fill (O) circle (1.6pt) node[right=1pt] {$O$};
+  \fill (P) circle (1.8pt) node[left=2pt] {$P$};
+  \fill (i) circle (1.6pt) node[above=1pt] {$i$};
+  \fill (ip) circle (1.6pt) node[below=1pt] {$i'$};
+\end{tikzpicture}

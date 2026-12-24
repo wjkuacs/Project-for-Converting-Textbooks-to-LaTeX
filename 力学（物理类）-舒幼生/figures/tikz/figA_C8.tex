@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->, thin] (-0.3,0) -- (3.8,0) node[below] {$x$};
+  \draw[->, thin] (0,-0.3) -- (0,3.6) node[left] {$y$};
+  \node[below left=1pt] at (0,0) {$O$};
+  % Curve y = F(x) = 0.55 + 0.28*x^2
+  \draw[thick, domain=0.2:3.1, samples=60] plot (\x, {0.55 + 0.28*\x*\x});
+  \node[above=2pt] at (2.85,2.95) {$F(x)$};
+  % Interval [x1, x2]
+  \def\xa{1.0}
+  \def\xb{2.75}
+  \draw[dashed, thin] (\xa,0) -- (\xa,{0.55+0.28*\xa*\xa}) -- (0,{0.55+0.28*\xa*\xa});
+  \draw[dashed, thin] (\xb,0) -- (\xb,{0.55+0.28*\xb*\xb}) -- (0,{0.55+0.28*\xb*\xb});
+  \node[below=2pt] at (\xa,0) {$x_1$};
+  \node[below=2pt] at (\xb,0) {$x_2$};
+  \node[left=2pt] at (0,{0.55+0.28*\xa*\xa}) {$y_1$};
+  \node[left=2pt] at (0,{0.55+0.28*\xb*\xb}) {$y_2$};
+  % Staircase steps
+  \foreach \i in {0,...,6} {
+    \pgfmathsetmacro{\xi}{\xa + \i*0.25}
+    \pgfmathsetmacro{\xnext}{\xi + 0.25}
+    \pgfmathsetmacro{\yi}{0.55 + 0.28*\xi*\xi}
+    \pgfmathsetmacro{\ynext}{0.55 + 0.28*\xnext*\xnext}
+    \draw[thin] (\xi,\yi) -- (\xnext,\yi) -- (\xnext,\ynext);
+  }
+  % Highlight x and x+dx
+  \def\xm{2.0}
+  \def\xmn{2.25}
+  \pgfmathsetmacro{\ym}{0.55 + 0.28*\xm*\xm}
+  \pgfmathsetmacro{\ymn}{0.55 + 0.28*\xmn*\xmn}
+  \draw[dashed, thin] (\xm,0) -- (\xm,\ym) -- (0,\ym);
+  \draw[dashed, thin] (\xmn,0) -- (\xmn,\ymn) -- (0,\ymn);
+  \node[below=2pt, font=\footnotesize] at (\xm,0) {$x$};
+  \node[below=10pt, font=\footnotesize] at (\xmn,0) {$x+\mathrm{d}x$};
+  \node[left=2pt, font=\scriptsize] at (0,\ym-0.06) {$y$};
+  \node[left=2pt, font=\scriptsize] at (0,\ymn+0.06) {$y+\mathrm{d}y$};
+\end{tikzpicture}

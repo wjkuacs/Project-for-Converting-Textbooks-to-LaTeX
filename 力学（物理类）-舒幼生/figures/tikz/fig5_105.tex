@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Fixed cylinder arc
+  \coordinate (O) at (0,0);
+  \draw[thick] (25:1.65) arc[start angle=25, end angle=130, radius=1.65];
+  \draw[dashed] (O) -- (0,1.65);
+  \draw[dashed] (O) -- (62:1.65);
+  \fill (O) circle (1.5pt) node[below] {$O$};
+  \node[left] at (0,0.85) {$R$};
+  \draw (90:0.65) arc[start angle=90, end angle=62, radius=0.65];
+  \node[above] at (76:0.68) {$\phi$};
+  % Small ball at top (dashed)
+  \draw[dashed] (0,1.88) circle (0.23);
+  \node[above] at (0,2.14) {$m$};
+  % Small ball at angle phi (solid)
+  \coordinate (C) at (62:1.88);
+  \draw[thick] (C) circle (0.23);
+  \fill (C) circle (1.3pt);
+  \node[above left] at ($(C)+(-0.18,0.12)$) {$r$};
+  \node[below left] at ($(62:1.65)+(0.0,-0.05)$) {$M$};
+  % Forces at C / M
+  \draw[->, thick] (C) -- ++(62:0.68) node[above right] {$N$};
+  \draw[->, thick] (C) -- ++(0,-0.82) node[right] {$mg$};
+  \draw[->, thick] (C) -- ++(-28:0.75) node[below right] {$v_C$};
+  \draw[->, thick] (62:1.65) -- ++(152:0.65) node[above] {$f$};
+  \draw[->] ($(C)+(30:0.35)$) arc[start angle=30, end angle=-30, radius=0.35];
+  \node[right] at ($(C)+(0.36,0.02)$) {$\omega$};
+\end{tikzpicture}

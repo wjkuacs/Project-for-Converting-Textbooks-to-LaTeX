@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Plane sigma
+  \draw[thick] (-1.8,-1.8) rectangle (1.8,1.8);
+  \node[above left] at (1.75,-1.75) {$\sigma$};
+  % Rigid body blob
+  \draw[thick] (0,0.05) ellipse (1.1 and 1.55);
+  \node at (0.72,-0.15) {刚体};
+  % Point A and B
+  \coordinate (A) at (-0.6,-0.75);
+  \coordinate (B) at (0.25,0.55);
+  \fill (A) circle (1.6pt) node[below left] {$A$};
+  \fill (B) circle (1.6pt) node[below right] {$B$};
+  % R_BA and R_AB
+  \draw[->, thick] (A) -- (B) node[midway, left=1pt] {$\bm{R}_{BA}$};
+  \draw[->, thick] (B) -- (A) node[midway, right=1pt] {$\bm{R}_{AB}$};
+  % Velocity vectors at B
+  \draw[->, thick] (B) -- ++(0.65,-0.25) node[right] {$\bm{v}_A$};
+  \draw[->, thick] (B) -- ++(-0.55,0.58) node[left] {$\bm{\omega}_A\times\bm{R}_{BA}$};
+  \draw[->, thick] (B) -- ++(0.10,0.33) node[above] {$\bm{v}_B$};
+  \draw[dashed] ($(B)+(0.65,-0.25)$) -- ($(B)+(0.10,0.33)$) -- ($(B)+(-0.55,0.58)$);
+  % Velocity vectors at A
+  \draw[->, thick] (A) -- ++(0.55,-0.15) node[right] {$\bm{v}_A$};
+  \draw[->, thick] (A) -- ++(-0.45,-0.48) node[below] {$\bm{\omega}_B\times\bm{R}_{AB}$};
+  \draw[->, thick] (A) -- ++(-0.08,0.52) node[left] {$\bm{v}_B$};
+  % omega out of page
+  \draw[thick] (0.55,0.18) circle (0.11);
+  \fill (0.55,0.18) circle (1.5pt);
+  \node[right] at (0.68,0.18) {$\bm{\omega}$};
+\end{tikzpicture}

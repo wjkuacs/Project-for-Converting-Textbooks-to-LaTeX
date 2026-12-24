@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Earth sphere
+  \draw[thick] (0,0) circle (1.45);
+  % Equator
+  \draw[dashed,gray!80!black] (-1.45,0) -- (1.45,0);
+  \node[below=2pt] at (-0.45,-0.02) {赤};
+  \node[below=2pt] at (0.45,-0.02) {道};
+  % Polar axis
+  \draw[thick] (0,-1.65) -- (0,1.95);
+  \draw[->,thick] (-0.28,1.72) arc[start angle=160,end angle=380,x radius=0.28,y radius=0.09];
+  \node[right=2pt] at (0.28,1.72) {$\omega$};
+  % Point m at latitude psi=36 deg
+  \def\R{1.45}
+  \def\psiang{36}
+  \coordinate (O) at (0,0);
+  \coordinate (m) at ({\R*cos(\psiang)},{\R*sin(\psiang)});
+  \draw[thick] (O) -- (m) node[midway,below right=-2pt] {$R$};
+  % Angle psi
+  \draw (0.45,0) arc[start angle=0,end angle=\psiang,radius=0.45];
+  \node at (0.62,0.19) {$\psi$};
+  % Draw m
+  \fill (m) circle (2pt) node[above=2pt] {$m$};
+  % Centrifugal force Fc (horizontal right)
+  \draw[->,thick,blue!75!black] (m) -- ($(m)+(0.75,0)$) node[right=1pt] {$\bm{F}_{\mathrm{c}}$};
+  % True gravity mg (toward center)
+  \draw[->,thick,red!75!black] (m) -- ($(m)+({-0.88*cos(\psiang)},{-0.88*sin(\psiang)})$) node[above left=-1pt] {$m\bm{g}$};
+  % Parallelogram & apparent weight w
+  \coordinate (Pmg) at ($(m)+({-0.88*cos(\psiang)},{-0.88*sin(\psiang)})$);
+  \coordinate (Pfc) at ($(m)+(0.75,0)$);
+  \coordinate (Pw) at ($(m)+({0.75-0.88*cos(\psiang)},{-0.88*sin(\psiang)})$);
+  \draw[dashed,gray] (Pmg) -- (Pw) -- (Pfc);
+  \draw[->,very thick,black] (m) -- (Pw) node[below=2pt] {$\bm{w}$};
+  % Deflection angle phi (small)
+  \node[font=\scriptsize] at ($(m)+(-0.18,-0.34)$) {$\phi$};
+\end{tikzpicture}

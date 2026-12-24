@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground
+  \draw[thick] (-1.0,0) -- (1.0,0);
+  \foreach \x in {-0.9,-0.6,...,0.9} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.18);
+  }
+  % Coil of rope on ground
+  \draw[thick] (-0.28,0.06) ellipse (0.28 and 0.06);
+  \draw[thick] (-0.2,0.12) ellipse (0.22 and 0.05);
+  % Vertical lifted rope segment
+  \draw[thick] (-0.28,0.12) -- (-0.28,1.85);
+  \node[left=2pt] at (-0.28,0.95) {$\lambda x$};
+  % Ball m at top
+  \fill (-0.28,1.85) circle (3.2pt) node[left=3pt] {$m$};
+  \draw[->,thick,blue!75!black] (-0.28,2.0) -- (-0.28,2.65) node[left=1pt] {$\bm{v}$};
+  % Vertical x-axis
+  \draw[->,thick] (0.55,0) -- (0.55,2.75) node[right=1pt] {$x$};
+  \node[below=1pt] at (0.55,0) {$O$};
+  \draw[dashed,gray] (-0.28,1.85) -- (0.55,1.85);
+  \fill (0.55,1.85) circle (1.5pt) node[right=2pt] {$x$};
+\end{tikzpicture}

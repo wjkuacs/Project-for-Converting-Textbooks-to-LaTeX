@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Outer circle and slightly offset perspective circles
+  \draw[thick] (0,0) circle (1.25);
+  \draw[thin,gray!80!black] (0,0) circle (1.05);
+  % Initial oscillation chord and deflected curve
+  \draw[dashed,gray] (-1.25,0.22) -- (1.18,-0.4);
+  \draw[thick,blue!75!black] (-1.25,0.22) .. controls (-0.3,0.2) and (0.4,0.05) .. (1.05,-0.68);
+  % Point P and velocity vector v'
+  \coordinate (P) at (-1.25,0.22);
+  \fill (P) circle (2pt) node[left=2pt] {$P$};
+  \draw[->,thick,red!75!black] (P) -- (-0.42,0.22) node[midway,below=1pt] {$\bm{v}'$};
+  % Center dot
+  \fill (0,0) circle (1.5pt);
+\end{tikzpicture}

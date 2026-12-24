@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \def\R{1.45}
+  \def\ang{38}
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (\R,0);
+  \coordinate (A) at ({\R*cos(\ang)}, {\R*sin(\ang)});
+  \coordinate (Ap) at ({\R*cos(\ang)}, 0);
+  \coordinate (Bp) at (\R, {\R*tan(\ang)});
+  \draw[thick] (O) circle (\R);
+  \draw[thin] (O) -- (B) node[right=2pt] {$B$};
+  \draw[thin] (O) -- (Bp) node[above right=0pt] {$B'$};
+  \draw[thin] (A) -- (Ap) node[below=2pt] {$A'$};
+  \draw[thin] (B) -- (Bp);
+  \fill (O) circle (1.5pt) node[left=2pt] {$O$};
+  \fill (A) circle (1.3pt) node[above=2pt] {$A$};
+  \draw[thin] (0.38,0) arc (0:\ang:0.38);
+  \node[font=\footnotesize] at (0.56,0.20) {$\theta$};
+  \node[above left=-1pt, font=\footnotesize] at ({\R*0.48*cos(\ang)}, {\R*0.48*sin(\ang)}) {$R$};
+\end{tikzpicture}

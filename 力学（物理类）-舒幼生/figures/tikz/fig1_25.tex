@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Axes
+  \draw[->,thick] (-1.9,0) -- (2.2,0) node[below] {$y$};
+  \draw[->,thick] (0,-0.2) -- (0,3.9) node[left] {$z$};
+  \draw[->,thick] (0,0) -- (-1.0,-1.05) node[left] {$x$};
+  \node[below left] at (0,0) {$O$};
+  % Cylinder base ellipse
+  \draw[thick] (0,0) ellipse (1.35 and 0.48);
+  \node[left] at (-1.35,0) {$-R$};
+  \node[right] at (1.35,0) {$R$};
+  % Cylinder side lines
+  \draw[dashed] (-1.35,0) -- (-1.35,3.2);
+  \draw[dashed] (1.35,0) -- (1.35,3.2);
+  % Helix (front solid, back dashed approx using smooth curve)
+  \draw[thick,blue!75!black,domain=0:3.1416,samples=40] plot ({1.35*sin(deg(\x))}, {0.35*\x - 0.48*cos(deg(\x))});
+  \draw[thick,blue!75!black,dashed,domain=3.1416:6.2832,samples=40] plot ({1.35*sin(deg(\x))}, {0.35*\x - 0.48*cos(deg(\x))});
+  \draw[thick,blue!75!black,domain=6.2832:9.4248,samples=40] plot ({1.35*sin(deg(\x))}, {0.35*\x - 0.48*cos(deg(\x))});
+  \fill (0,-0.48) circle (1.8pt) node[below right] {$Q$};
+  % Pitch H indicator
+  \draw[<->,thin] (1.55,0.48) -- (1.55,2.68) node[midway,right] {$H$};
+  % Velocity and acceleration arrows at top front
+  \coordinate (Pt) at (0.35,2.85);
+  \fill (Pt) circle (1.8pt);
+  \draw[->,thick,red!75!black] (Pt) -- (-0.45,2.85) node[above] {$\bm{a}$};
+  \draw[->,thick,green!50!black] (Pt) -- (1.05,3.35) node[right] {$\bm{v}$};
+\end{tikzpicture}

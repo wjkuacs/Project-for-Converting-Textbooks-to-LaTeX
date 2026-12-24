@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.3,2.0) -- (2.1,2.0);
+  \foreach \x in {-0.15,0.1,...,2.0} {
+    \draw (\x,2.0) -- (\x+0.14,2.16);
+  }
+  % Two vertical strings l
+  \draw[thick] (0,2.0) -- (0,0.4) node[midway,left=2pt] {$l$};
+  \draw[thick] (1.8,2.0) -- (1.8,0.4) node[midway,right=2pt] {$l$};
+  % Plate M
+  \draw[very thick] (0,0.4) -- (1.8,0.4) node[midway,below=2pt] {$M$};
+  % Small ball m at center
+  \filldraw[fill=white,thick] (0.9,0.52) circle (0.12);
+  \node[above=2pt] at (0.9,0.62) {$m$};
+  % Velocity v0
+  \draw[->,thick] (1.85,0.32) -- (2.45,0.32) node[right] {$v_0$};
+\end{tikzpicture}

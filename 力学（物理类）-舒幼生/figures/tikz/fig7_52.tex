@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.75,2.0) -- (0.75,2.0);
+  \foreach \x in {-0.6,-0.4,...,0.7} {
+    \draw (\x,2.0) -- (\x+0.15,2.18);
+  }
+  % Vertical dashed line
+  \draw[dashed] (0,2.0) -- (0,-0.2);
+  % Pendulum string and bob
+  \coordinate (M) at (0.68,0.18);
+  \draw[thick] (0,2.0) -- (M) node[midway,above right=-1pt] {$l$};
+  \fill (M) circle (2.8pt) node[above right=1pt] {$m$} node[below right=1pt,font=\scriptsize] {$q>0$};
+  % Angle theta
+  \draw[->] (0,1.3) arc (-90:-69:0.7);
+  \node[right=1pt,font=\scriptsize] at (0.04,1.15) {$\theta$};
+  % Forces and velocity
+  \draw[->,thick] (M) -- ++(0,-0.75) node[right] {$mg$};
+  \draw[->,thick] (M) -- ++(0.95,0) node[right] {$E=E_0\cos\omega t$};
+  \draw[->,thick] (M) -- ++(0.65,0.25) node[above right=-1pt,font=\scriptsize] {$v=l\dot{\theta}$};
+  \draw[->,thick] (M) -- ++(-0.65,-0.25) node[below left=-2pt,font=\scriptsize] {$-\gamma v=-\gamma l\dot{\theta}$};
+\end{tikzpicture}

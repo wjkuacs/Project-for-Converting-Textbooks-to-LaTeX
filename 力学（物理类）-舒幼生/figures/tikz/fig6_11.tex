@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % 3D axes
+  \draw[thick,->] (0,0) -- (0,2.5) node[left] {$z$};
+  \draw[thick,->] (0,0) -- (2.7,0) node[right] {$y$};
+  \draw[thick,->] (0,0) -- (-1.0,-0.85) node[left] {$x$};
+  % Volume element dV
+  \coordinate (A) at (0.45,0.45);
+  \coordinate (B) at (1.55,0.45);
+  \coordinate (C) at (1.55,1.55);
+  \coordinate (D) at (0.45,1.55);
+  \coordinate (E) at (0.85,0.8);
+  \coordinate (F) at (1.95,0.8);
+  \coordinate (G) at (1.95,1.9);
+  \coordinate (H) at (0.85,1.9);
+  \fill[blue!8] (D) -- (C) -- (G) -- (H) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (D) -- (H) -- (G) -- (C);
+  \draw[thick] (B) -- (F) -- (G);
+  \draw[dashed] (A) -- (E) -- (F) (E) -- (H);
+  % Labels
+  \node[above left=-1pt] at (0.58,1.72) {$\mathrm{d}x$};
+  \node[below=1pt] at (1.5,1.9) {$\mathrm{d}y$};
+  \node[right=1pt] at (0.45,0.92) {$\mathrm{d}z$};
+  % Forces / pressures
+  \draw[thick,->] (1.3,2.52) -- (1.3,1.72) node[above=0pt,at start] {$p_{z+\mathrm{d}z}$};
+  \draw[thick,->] (1.2,-0.15) -- (1.2,0.45) node[below=0pt,at start] {$p_z$};
+  \draw[thick,->] (-0.25,1.0) -- (0.45,1.0) node[left=0pt,at start] {$p_y$};
+  \draw[thick,->] (2.65,1.15) -- (1.95,1.15) node[right=0pt,at start] {$p_{y+\mathrm{d}y}$};
+  \draw[thick,->] (0.3,-0.2) -- (0.85,0.45) node[below=0pt,at start] {$p_{x+\mathrm{d}x}$};
+  \draw[thick,->] (1.95,2.22) -- (1.45,1.65) node[right=0pt,at start] {$p_x$};
+  % Body force components dF_z, dF_y
+  \draw[thick,->,red!75!black] (0.92,1.75) -- (0.92,2.28) node[left=1pt] {$\mathrm{d}F_z$};
+  \draw[thick,->,red!75!black] (1.75,1.42) -- (2.35,1.42) node[above=1pt] {$\mathrm{d}F_y$};
+\end{tikzpicture}

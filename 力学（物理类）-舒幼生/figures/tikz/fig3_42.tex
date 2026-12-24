@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Wall
+  \draw[thick] (0,0) -- (0,1.55);
+  \foreach \y in {0.15,0.4,...,1.5} {
+    \draw[thin] (0,\y) -- (-0.18,\y-0.16);
+  }
+  % Ground & x-axis
+  \draw[thick,->] (0,0) -- (3.85,0) node[below] {$x$};
+  \foreach \x in {0.1,0.4,...,3.5} {
+    \draw[thin] (\x,0) -- (\x-0.16,-0.16);
+  }
+  % Spring 1 (longer, free end at l)
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=2.8mm,amplitude=2.2mm,pre length=2mm,post length=2mm}] (0,1.05) -- (2.55,1.05);
+  \node[above=5pt] at (1.25,1.05) {$1$};
+  % Spring 2 (shorter, free end at O)
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=2.4mm,amplitude=2.0mm,pre length=2mm,post length=2mm}] (0,0.52) -- (1.75,0.52);
+  \node[below=5pt] at (0.9,0.52) {$2$};
+  % Long baffle at x = l
+  \draw[very thick] (2.55,0.22) -- (2.55,1.42);
+  % Ticks O and l
+  \draw[dashed,thin] (1.75,0.52) -- (1.75,-0.08);
+  \node[below=2pt] at (1.75,0) {$O$};
+  \draw[dashed,thin] (2.55,0.22) -- (2.55,-0.08);
+  \node[below=2pt] at (2.55,0) {$l$};
+\end{tikzpicture}

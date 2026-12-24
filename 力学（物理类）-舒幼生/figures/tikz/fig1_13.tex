@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.8pt) node[below left] {$O$};
+  % Circular arc
+  \draw[thick] (25:2.5) arc[start angle=25,end angle=70,radius=2.5];
+  % Radii
+  \coordinate (P) at (38:2.5);
+  \coordinate (Pp) at (56:2.5);
+  \draw[thick] (O) -- (P) node[midway,below right] {$\bm{r}(t)$};
+  \draw[thick] (O) -- (Pp) node[midway,left=1pt] {$\bm{r}(t+\mathrm{d}t)$};
+  \draw (38:0.7) arc[start angle=38,end angle=56,radius=0.7];
+  \node at (47:0.92) {$\mathrm{d}\theta$};
+  % Velocity v(t) at P
+  \draw[->,thick,blue!75!black] (P) -- ($(P)+(128:1.1)$) node[right] {$\bm{v}(t)$};
+  % Velocity vector triangle at Pp
+  \coordinate (V1) at ($(Pp)+(128:1.1)$);
+  \coordinate (V2) at ($(Pp)+(146:1.45)$);
+  \coordinate (Vrot) at ($(Pp)+(146:1.1)$);
+  \draw[->,thick,blue!75!black] (Pp) -- (V1) node[right] {$\bm{v}(t)$};
+  \draw[->,thick,blue!75!black] (Pp) -- (V2) node[left] {$\bm{v}(t+\mathrm{d}t)$};
+  \draw[->,thick,green!50!black] (V1) -- (Vrot) node[midway,below left,inner sep=1pt] {$\mathrm{d}\bm{v}_\perp$};
+  \draw[->,thick,green!50!black] (Vrot) -- (V2) node[midway,above left,inner sep=1pt] {$\mathrm{d}\bm{v}_\parallel$};
+  \draw[->,thick,red!75!black] (V1) -- (V2) node[midway,above right,inner sep=1pt] {$\mathrm{d}\bm{v}$};
+  \draw ($(Pp)+(128:0.45)$) arc[start angle=128,end angle=146,radius=0.45];
+  \node at ($(Pp)+(137:0.68)$) {$\mathrm{d}\theta$};
+\end{tikzpicture}

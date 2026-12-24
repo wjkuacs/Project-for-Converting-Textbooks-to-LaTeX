@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % Ceiling support
+  \draw[thick] (-0.8,2.75) -- (0.8,2.75);
+  \foreach \x in {-0.65,-0.4,...,0.75} {
+    \draw[thin] (\x,2.75) -- (\x+0.12,2.9);
+  }
+  \draw[thick] (0,2.75) -- (0,2.05);
+  % Pulley of radius R
+  \def\R{0.62}
+  \draw[thick,fill=white] (0,2.05) circle (\R);
+  \fill (0,2.05) circle (1.2pt);
+  \draw[dashed,thin] (0,2.05) -- (40:\R) node[midway,above left=-2pt] {$R$};
+  % Rope over pulley
+  \draw[very thick] (-\R,2.05) -- (-\R,0);
+  \draw[very thick] (\R,2.05) -- (\R,1.05);
+  % Hanging mass m = (1/2) \lambda H on right
+  \draw[thick,fill=black] (\R,1.05) circle (0.09);
+  % Ground
+  \draw[thick] (-1.2,0) -- (1.2,0);
+  \foreach \x in {-1.0,-0.75,...,1.1} {
+    \draw[thin] (\x,0) -- (\x-0.14,-0.14);
+  }
+  % Labels
+  \node[left=3pt] at (-\R,0.55) {$\lambda,\,H$};
+  \draw[thick,->,blue!70!black] (-0.38,0.45) -- (-0.38,1.05) node[midway,right=1pt] {$v_0$};
+  \draw[thick,->,blue!70!black] (0.90,1.55) -- (0.90,0.95) node[midway,right=1pt] {$v_0$};
+\end{tikzpicture}

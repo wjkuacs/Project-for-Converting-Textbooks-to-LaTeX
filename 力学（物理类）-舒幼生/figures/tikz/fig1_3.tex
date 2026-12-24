@@ -1,0 +1,56 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % (a) v-t
+  \begin{scope}[xshift=0cm]
+    \draw[->,thick] (-0.3,0) -- (2.7,0) node[right] {$t/\mathrm{s}$};
+    \draw[->,thick] (0,-1.35) -- (0,1.45) node[above] {$v/(\mathrm{m/s})$};
+    \draw[thick,blue!75!black] (0,1.0) -- (2.0,-1.0);
+    \draw[dashed,gray] (2.0,0) -- (2.0,-1.0) -- (0,-1.0);
+    \node[left] at (0,1.0) {$9.8$};
+    \node[left] at (0,-1.0) {$-9.8$};
+    \node[below left] at (0,0) {$O$};
+    \node[above right] at (1.0,0) {$1$};
+    \node[above] at (2.0,0) {$2$};
+  \end{scope}
+  % (a) a-t
+  \begin{scope}[xshift=3.4cm]
+    \draw[->,thick] (-0.3,0) -- (2.7,0) node[right] {$t/\mathrm{s}$};
+    \draw[->,thick] (0,-1.35) -- (0,1.45) node[above] {$a/(\mathrm{m/s^2})$};
+    \draw[thick,red!75!black] (0,-1.0) -- (2.0,-1.0);
+    \draw[dashed,gray] (2.0,0) -- (2.0,-1.0);
+    \node[left] at (0,-1.0) {$-9.8$};
+    \node[below left] at (0,0) {$O$};
+    \node[above] at (1.0,0) {$1$};
+    \node[above] at (2.0,0) {$2$};
+  \end{scope}
+  \node at (2.8,-1.75) {(a)};
+
+  % (b) v-t (SHM: v = -v_m sin(2pi t/T))
+  \begin{scope}[xshift=7.3cm]
+    \draw[->,thick] (-1.25,0) -- (2.3,0) node[below] {$t$};
+    \draw[->,thick] (0,-1.25) -- (0,1.4) node[left] {$v$};
+    \draw[thick,blue!75!black,domain=-1.0:2.0,samples=80,smooth] plot (\x, {-0.85*sin(deg(pi*\x))});
+    \draw[dashed,gray] (-0.5,0.85) -- (0,0.85);
+    \draw[dashed,gray] (0.5,-0.85) -- (0,-0.85);
+    \node[left,fill=white,inner sep=1pt] at (0,0.85) {$v_m$};
+    \node[left,fill=white,inner sep=1pt] at (0,-0.85) {$-v_m$};
+    \node[below left] at (0,0) {$O$};
+    \node[below] at (-1.0,0) {$-T/2$};
+    \node[above] at (1.0,0) {$T/2$};
+    \node[below] at (2.0,0) {$T$};
+  \end{scope}
+  % (b) a-t (SHM: a = -a_m cos(2pi t/T))
+  \begin{scope}[xshift=11.1cm]
+    \draw[->,thick] (-1.25,0) -- (2.3,0) node[below] {$t$};
+    \draw[->,thick] (0,-1.25) -- (0,1.4) node[left] {$a$};
+    \draw[thick,red!75!black,domain=-1.0:2.0,samples=80,smooth] plot (\x, {-0.85*cos(deg(pi*\x))});
+    \draw[dashed,gray] (1.0,0.85) -- (0,0.85);
+    \draw[dashed,gray] (0,-0.85) -- (0.1,-0.85);
+    \node[right,fill=white,inner sep=1pt] at (0,0.85) {$a_m$};
+    \node[below right,fill=white,inner sep=1pt] at (0,-0.85) {$-a_m$};
+    \node[below left] at (0,0) {$O$};
+    \node[below] at (-1.0,0) {$-T/2$};
+    \node[above] at (1.0,0) {$T/2$};
+    \node[below] at (2.0,0) {$T$};
+  \end{scope}
+  \node at (9.6,-1.75) {(b)};
+\end{tikzpicture}

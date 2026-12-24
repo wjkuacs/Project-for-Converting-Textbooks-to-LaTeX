@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Before dt: mass m moving right with v under F
+  \coordinate (M1) at (0,0.6);
+  \fill (M1) circle (3.5pt) node[left=3pt] {$m$};
+  \draw[->,thick,blue!75!black] (M1) -- (0.95,0.6) node[below=1pt] {$\bm{v}$};
+  \draw[->,thick,red!75!black] (M1) -- (0.68,1.35) node[right=1pt] {$\bm{F}$};
+  % Dashed arrow indicating dt
+  \draw[->,dashed,gray!80!black] (1.15,0.6) -- (2.15,0.6) node[midway,above=1pt] {$\mathrm{d}t$};
+  % After dt: remaining mass m+dm
+  \coordinate (M2) at (2.45,0.72);
+  \fill (M2) circle (3.0pt) node[above=3pt] {$m+\mathrm{d}m$};
+  \draw[->,thick,blue!75!black] (M2) -- (3.65,0.72) node[above=1pt] {$\bm{v}+\mathrm{d}\bm{v}$};
+  % Ejected mass -dm > 0
+  \coordinate (dm) at (2.45,0.2);
+  \fill (dm) circle (1.6pt) node[below=2pt] {$-\mathrm{d}m>0$};
+  \draw[->,thick,blue!75!black] (dm) -- (3.25,-0.02) node[right=1pt] {$\bm{v}'$};
+\end{tikzpicture}

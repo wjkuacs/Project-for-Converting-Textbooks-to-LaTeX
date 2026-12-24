@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Resonance curves A(w) = A0 / sqrt((1 - u^2)^2 + 4*g^2*u^2), u = w/w0
+  \def\A0{0.78}
+  \def\xs{1.9}
+  \draw[->,thick] (-0.2,0) -- (4.3,0) node[below] {$\omega$};
+  \draw[->,thick] (0,-0.2) -- (0,3.15) node[left] {$A$};
+  \node[below left] at (0,0) {$O$};
+  % beta = 0 (two branches)
+  \draw[thick,smooth,domain=0:0.84,samples=80] plot ({\x*\xs},{\A0/(1-\x*\x)});
+  \draw[thick,smooth,domain=1.15:2.1,samples=80] plot ({\x*\xs},{\A0/(\x*\x-1)});
+  % beta = w0/6
+  \draw[thick,smooth,domain=0:2.1,samples=140] plot ({\x*\xs},{\A0/sqrt((1-\x*\x)^2 + 4*(1/6)^2*\x*\x)});
+  % beta = w0/4
+  \draw[thick,smooth,domain=0:2.1,samples=140] plot ({\x*\xs},{\A0/sqrt((1-\x*\x)^2 + 4*(1/4)^2*\x*\x)});
+  % beta = w0/2
+  \draw[thick,smooth,domain=0:2.1,samples=140] plot ({\x*\xs},{\A0/sqrt((1-\x*\x)^2 + 4*(1/2)^2*\x*\x)});
+  % beta = w0/sqrt(2)
+  \draw[thick,smooth,domain=0:2.1,samples=140] plot ({\x*\xs},{\A0/sqrt((1-\x*\x)^2 + 2*\x*\x)});
+  % Reference lines
+  \draw[dashed,thin] (\xs,0) -- (\xs,2.9);
+  \node[below] at (\xs,0) {$\omega_0$};
+  \draw[dashed,thin] ({0.707*\xs},0) -- ({0.707*\xs},{\A0/sqrt(0.5^2+0.5)});
+  \node[below] at ({0.707*\xs},0) {$\omega_{\mathrm{r}}$};
+  % y ticks
+  \node[left] at (0,\A0) {$A_0$};
+  \node[left] at (0,{2*\A0}) {$2A_0$};
+  \node[left] at (0,{3*\A0}) {$3A_0$};
+  % Labels
+  \node[right,font=\scriptsize] at (2.22,2.6) {$\beta=0$};
+  \node[right,font=\scriptsize] at (2.35,1.95) {$\beta=\frac{1}{6}\omega_0$};
+  \node[right,font=\scriptsize] at (2.45,1.28) {$\beta=\frac{1}{4}\omega_0$};
+  \node[right,font=\scriptsize] at (2.5,0.82) {$\beta=\frac{1}{2}\omega_0$};
+  \node[below left,font=\scriptsize] at (0.95,0.68) {$\beta=\omega_0/\sqrt{2}$};
+  \node[above left,font=\scriptsize] at (1.85,2.55) {$A_0=f_0/\omega_0^2$};
+\end{tikzpicture}

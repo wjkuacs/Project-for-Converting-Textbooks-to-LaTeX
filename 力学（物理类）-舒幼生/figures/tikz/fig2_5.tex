@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Dashed connecting line
+  \draw[dashed,gray!80!black] (0,0) -- (2.8,0);
+  % Loop 1 (left, horizontal plane seen slightly tilted / circle)
+  \draw[thick] (0,0) circle (0.35);
+  \fill (0,0) circle (1.2pt);
+  \draw[->,thick] (0,-0.35) arc[start angle=-90,end angle=-30,radius=0.35];
+  \node[below left=2pt] at (-0.15,-0.25) {$I_1$};
+  \draw[->,thick,red!75!black] (0,0.35) -- (0,1.05) node[right=2pt] {$\bm{F}_1$};
+  % Loop 2 (right, vertical circle facing left)
+  \draw[thick] (2.8,0) circle (0.35);
+  \fill (2.8,0) circle (1.2pt);
+  \draw[->,thick] (2.8,0.35) arc[start angle=90,end angle=30,radius=0.35];
+  \node[right=2pt] at (3.15,0.05) {$I_2$};
+  \draw[->,thick,red!75!black] (2.8,-0.35) -- (2.8,-1.05) node[right=2pt] {$\bm{F}_2$};
+\end{tikzpicture}

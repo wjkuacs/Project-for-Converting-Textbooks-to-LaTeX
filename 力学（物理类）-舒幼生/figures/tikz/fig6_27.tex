@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+  % (a) Bell-mouth nozzle
+  \begin{scope}
+    \draw[thick] (0,1.5) -- (0,0.42) .. controls (0.25,0.42) and (0.35,0.28) .. (0.55,0.28);
+    \draw[thick] (0,-1.1) -- (0,-0.42) .. controls (0.25,-0.42) and (0.35,-0.28) .. (0.55,-0.28);
+    % Streamlines converging smoothly to parallel
+    \draw[thin,blue!70!black,->] (-0.85,0.85) .. controls (-0.2,0.45) and (0.15,0.2) .. (1.25,0.2);
+    \draw[thin,blue!70!black,->] (-0.85,0.42) .. controls (-0.2,0.22) and (0.15,0.1) .. (1.25,0.1);
+    \draw[thin,blue!70!black,->] (-0.85,0.0) -- (1.25,0.0);
+    \draw[thin,blue!70!black,->] (-0.85,-0.42) .. controls (-0.2,-0.22) and (0.15,-0.1) .. (1.25,-0.1);
+    \draw[thin,blue!70!black,->] (-0.85,-0.85) .. controls (-0.2,-0.45) and (0.15,-0.2) .. (1.25,-0.2);
+    \node[above] at (0.65,0.3) {$B$};
+    \node[below] at (0.62,-0.28) {$S$};
+    \node[below] at (0.2,-1.2) {(a)};
+  \end{scope}
+  % (b) Sharp-edged orifice (vena contracta)
+  \begin{scope}[xshift=3.8cm]
+    \draw[thick] (0,1.5) -- (0,0.38);
+    \draw[thick] (0,-1.1) -- (0,-0.38);
+    % Streamlines contracting past orifice to B'
+    \draw[thin,blue!70!black,->] (-0.85,0.85) .. controls (-0.1,0.5) and (0.25,0.22) .. (0.85,0.22) -- (1.45,0.22);
+    \draw[thin,blue!70!black,->] (-0.85,0.42) .. controls (-0.1,0.25) and (0.25,0.11) .. (0.85,0.11) -- (1.45,0.11);
+    \draw[thin,blue!70!black,->] (-0.85,0.0) -- (1.45,0.0);
+    \draw[thin,blue!70!black,->] (-0.85,-0.42) .. controls (-0.1,-0.25) and (0.25,-0.11) .. (0.85,-0.11) -- (1.45,-0.11);
+    \draw[thin,blue!70!black,->] (-0.85,-0.85) .. controls (-0.1,-0.5) and (0.25,-0.22) .. (0.85,-0.22) -- (1.45,-0.22);
+    \draw[dashed] (0.85,0.22) -- (0.85,-0.22);
+    \node[above] at (0.15,0.4) {$B$};
+    \node[below] at (0.15,-0.38) {$S$};
+    \node[above] at (0.85,0.25) {$B'$};
+    \node[below] at (0.85,-0.24) {$S'$};
+    \node[below] at (0.2,-1.2) {(b)};
+  \end{scope}
+\end{tikzpicture}

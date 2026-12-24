@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  \coordinate (A) at (0.3,2.2);
+  \coordinate (B) at (-1.5,0);
+  \coordinate (C) at (1.5,0);
+  \coordinate (D) at ($ (B)!0.5!(C) $);
+  \coordinate (E) at ($ (A)!0.5!(C) $);
+  \coordinate (F) at ($ (A)!0.5!(B) $);
+  \coordinate (C0) at ($ (A)!0.6667!(D) $);
+  % Narrow strips parallel to BC
+  \foreach \t in {0.06,0.12,0.18,0.24,0.30,0.36} {
+    \draw[thin, black!60] ($ (B)!\t!(A) $) -- ($ (C)!\t!(A) $);
+  }
+  % Triangle
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+  % Medians
+  \draw (A) -- (D);
+  \draw (B) -- (E);
+  \draw (C) -- (F);
+  \fill (C0) circle (1.5pt);
+  \node[above] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[below right] at (C) {$C$};
+  \node[below] at (D) {$D$};
+  \node[above right] at (E) {$E$};
+  \node[above left] at (F) {$F$};
+  \node[right=1pt, fill=white, inner sep=0.8pt] at (0.05,0.68) {$C_0$};
+\end{tikzpicture}

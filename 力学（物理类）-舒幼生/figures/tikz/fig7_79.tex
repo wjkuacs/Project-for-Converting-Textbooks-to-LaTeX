@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.2,-0.55) -- (4.3,-0.55) node[right] {$x$};
+  % Equilibrium positions dashed
+  \foreach \x/\lbl in {0.65/{x_{n-1}}, 2.0/{x_n}, 3.35/{x_{n+1}}} {
+    \draw[dashed] (\x,-0.55) -- (\x,0.65);
+    \node[below,font=\scriptsize] at (\x,-0.55) {$\lbl$};
+  }
+  % Displaced masses (n-1, n, n+1)
+  \draw[dashed] (0.65,0) circle (0.22);
+  \draw[thick] (0.95,0) circle (0.22);
+  \draw[<->] (0.65,0.45) -- (0.95,0.45) node[midway,above=1pt,font=\scriptsize] {$\xi_{n-1}$};
+
+  \draw[dashed] (2.0,0) circle (0.22);
+  \draw[thick] (2.22,0) circle (0.22);
+  \draw[<->] (2.0,0.45) -- (2.22,0.45) node[midway,above=1pt,font=\scriptsize] {$\xi_n$};
+
+  \draw[dashed] (3.35,0) circle (0.22);
+  \draw[thick] (3.65,0) circle (0.22);
+  \draw[<->] (3.35,0.45) -- (3.65,0.45) node[midway,above=1pt,font=\scriptsize] {$\xi_{n+1}$};
+\end{tikzpicture}

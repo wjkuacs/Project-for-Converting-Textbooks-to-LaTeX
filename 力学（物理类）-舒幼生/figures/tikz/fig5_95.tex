@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Horizontal cylinder
+  \draw[thick] (0,0) ellipse (0.35 and 0.85);
+  \draw[thick] (0,0.85) -- (1.75,0.85);
+  \draw[thick] (0,-0.85) -- (1.75,-0.85);
+  \draw[thick] (1.75,-0.85) arc[start angle=-90, end angle=90, x radius=0.35, y radius=0.85];
+  \draw[dashed] (1.75,0.85) arc[start angle=90, end angle=270, x radius=0.35, y radius=0.85];
+  % Axis through center and both edge points
+  \draw[dashed, thick] (-0.35,-1.05) -- (2.1,1.05);
+  % Labels 2R and R
+  \node[above] at (0.88,0.88) {$2R$};
+  \draw[->] (0,0) -- (-0.28,-0.52) node[midway, right] {$R$};
+\end{tikzpicture}

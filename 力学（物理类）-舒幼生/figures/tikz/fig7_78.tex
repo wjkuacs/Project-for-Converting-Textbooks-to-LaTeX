@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.2,-0.52) -- (5.5,-0.52) node[right] {$x$};
+  % 5 masses connected by 4 springs (using simple fill=gray!25 instead of patterns library)
+  \foreach \i in {0,1,2,3,4} {
+    \pgfmathsetmacro{\xc}{0.45 + \i*1.1}
+    \filldraw[thick,fill=gray!25] (\xc,0) circle (0.18);
+    \node[above=4pt,font=\scriptsize] at (\xc,0.18) {$\mathrm{d}m$};
+  }
+  \foreach \i in {0,1,2,3} {
+    \pgfmathsetmacro{\xL}{0.63 + \i*1.1}
+    \pgfmathsetmacro{\xR}{1.37 + \i*1.1}
+    \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=3.8pt,amplitude=3pt,pre length=2pt,post length=2pt}]
+      (\xL,0) -- (\xR,0);
+    \node[above=4pt,font=\scriptsize] at ({0.5*(\xL+\xR)},0.12) {$k_{\mathrm{d}x}$};
+    \draw[dashed,thin] ({0.45+\i*1.1},-0.52) -- ({0.45+\i*1.1},-0.18);
+    \node[above,font=\scriptsize] at ({0.5*(\xL+\xR)},-0.52) {$\mathrm{d}x$};
+  }
+  \draw[dashed,thin] (4.85,-0.52) -- (4.85,-0.18);
+  \node[below,font=\scriptsize] at (1.55,-0.52) {$x_{n-1}$};
+  \node[below,font=\scriptsize] at (2.65,-0.52) {$x_n$};
+  \node[below,font=\scriptsize] at (3.75,-0.52) {$x_{n+1}$};
+\end{tikzpicture}

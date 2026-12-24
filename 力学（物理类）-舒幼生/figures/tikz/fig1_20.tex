@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+  \draw[->,thick] (-0.3,0) -- (3.8,0) node[below] {$x$};
+  \draw[->,thick] (0,-0.3) -- (0,3.2) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+  \coordinate (P) at (38:2.1);
+  \fill (P) circle (2pt) node[below right] {$P$};
+  \draw[->,thick] (0,0) -- (P) node[midway,above left,inner sep=1pt] {$\bm{r}$};
+  % Projections
+  \draw[dashed,gray] (P) -- (P |- 0,0) node[below,black] {$x$};
+  \draw[dashed,gray] (P) -- (0,0 |- P) node[left,black] {$y$};
+  \draw (0.55,0) arc[start angle=0,end angle=38,radius=0.55];
+  \node at (0.76,0.25) {$\theta$};
+  % Unit vectors e_r and e_theta at P
+  \draw[->,very thick,red!75!black] (P) -- ($(P)+(38:0.75)$) node[below right,inner sep=1pt] {$\bm{e}_r$};
+  \draw[->,very thick,red!75!black] (P) -- ($(P)+(128:0.75)$) node[below left,inner sep=1pt] {$\bm{e}_\theta$};
+  % General vector A
+  \coordinate (Ar) at ($(P)+(38:1.35)$);
+  \coordinate (At) at ($(P)+(128:1.05)$);
+  \coordinate (A) at ($(P)+(38:1.35)+(128:1.05)$);
+  \draw[->,very thick,blue!75!black] (P) -- (A) node[above] {$\bm{A}$};
+  \draw[dashed,gray] (A) -- (Ar) node[below right,black,inner sep=1pt] {$A_r$};
+  \draw[dashed,gray] (A) -- (At) node[above left,black,inner sep=1pt] {$A_\theta$};
+\end{tikzpicture}

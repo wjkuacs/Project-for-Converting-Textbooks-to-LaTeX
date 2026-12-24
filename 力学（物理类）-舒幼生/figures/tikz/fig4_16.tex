@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  \draw[dashed] (O) ellipse (1.65 and 1.15);
+  \draw[thick,rotate=18] (O) ellipse (1.65 and 1.15);
+  \fill[gray!12] (O) circle (1.05);
+  \draw[thick] (O) circle (1.05);
+  \fill (O) circle (1.5pt);
+  \node[below=4pt] at (0,-0.02) {北极};
+  \draw[->,blue!75!black] (40:0.65) arc (40:155:0.65);
+  \node[above] at (95:0.68) {$\omega_{\mathrm{E}}$};
+  \coordinate (B1) at (18:1.58);
+  \coordinate (B2) at (198:1.58);
+  \fill (B1) circle (1.8pt);
+  \fill (B2) circle (1.8pt);
+  \coordinate (M) at (4.15,0);
+  \draw[thick,->,red!75!black] (B1) -- ($(B1)!0.42!(M)$) node[above=1pt] {$\bm{F}_1$};
+  \draw[thick,->,red!75!black] (B2) -- ($(B2)!0.18!(M)$) node[below=1pt] {$\bm{F}_2$};
+  \fill[gray!25] (M) circle (0.28);
+  \draw[thick] (M) circle (0.28);
+  \node[below=8pt] at (M) {月};
+  \draw[thick,->,red!75!black] (M) -- ($(M)+(-0.95,0.22)$) node[above=1pt] {$\bm{F}_1'$};
+  \draw[thick,->,red!75!black] (M) -- ($(M)+(-0.72,-0.15)$) node[below=1pt] {$\bm{F}_2'$};
+  \draw[->,blue!75!black] ($(M)+(0.5,-0.55)$) arc (-35:35:0.95);
+  \node[right=1pt] at ($(M)+(0.68,0.1)$) {$\omega_{\mathrm{M}}$};
+\end{tikzpicture}

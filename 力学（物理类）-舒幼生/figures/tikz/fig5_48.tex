@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Star
+  \fill (0,0) circle (3.0pt);
+  \node[left] at (-0.1,0) {恒星};
+  % Circular orbit R1
+  \draw[thick] (0,0) circle (1.15);
+  \draw[dashed] (0,0) -- (1.15,0);
+  % Parabola orbit passing through R2 = 1.63
+  \draw[thick, domain=-1.95:1.95, samples=60] plot ({1.63 - 0.35*\x*\x}, {\x});
+  % Asteroid A and B
+  \draw[thick, fill=white] (1.15,0) circle (0.16);
+  \node[above left] at (1.08,0.12) {$A$};
+  \draw[->, thick] (1.15,0.16) -- (1.15,0.78) node[right] {$v_1$};
+  \draw[->] (1.36,0.12) arc[start angle=30, end angle=-30, radius=0.22];
+  \node[above right] at (1.28,0.18) {$\omega_0$};
+  \draw[thick, fill=white] (1.63,0) circle (0.16);
+  \node[above right] at (1.68,0.10) {$B$};
+  \draw[->, thick] (1.63,0.16) -- (1.63,0.88) node[right] {$v_2$};
+  \draw[->] (1.84,0.12) arc[start angle=30, end angle=-30, radius=0.22];
+  \node[right] at (1.88,0) {$\omega_0$};
+  % R1, R2 labels
+  \draw[->] (0,0) -- (0.75,-0.88) node[midway, below left] {$R_1$};
+  \node[below] at (1.39,-0.15) {$R_2$};
+\end{tikzpicture}

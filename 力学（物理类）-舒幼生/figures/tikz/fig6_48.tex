@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.92,>=Stealth,font=\small]
+  % Accelerating tank with liquid
+  \fill[blue!10] (0,0) rectangle (2.1,1.65);
+  \draw[thick] (0,2.2) -- (0,0) -- (2.1,0) -- (2.1,2.2);
+  \draw[thick] (0,1.65) -- (2.1,1.65);
+  % Ground
+  \draw[thick] (-0.35,0) -- (2.95,0);
+  \foreach \x in {-0.25,0.0,...,2.8} {
+    \draw[thin] (\x,0) -- (\x-0.14,-0.16);
+  }
+  % Density label
+  \node[fill=blue!10,inner sep=1pt] at (1.05,0.82) {$\rho$};
+  % Dimensions L, L
+  \draw[<->] (0,2.38) -- (2.1,2.38) node[midway,fill=white,inner sep=1pt] {$L$};
+  \draw[<->] (-0.25,0) -- (-0.25,1.65) node[midway,left] {$L$};
+  % Acceleration a
+  \draw[thick,->,red!75!black] (2.25,1.15) -- (3.05,1.15) node[right] {$a=\dfrac{g}{\sqrt{3}}$};
+\end{tikzpicture}

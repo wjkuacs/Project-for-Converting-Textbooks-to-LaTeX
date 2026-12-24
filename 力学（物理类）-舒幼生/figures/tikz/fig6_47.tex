@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.88,>=Stealth,font=\small]
+  % Airfoil lift diagram: denser streamlines above, width d, p_up, p_down > p_up
+  \fill[gray!22] (-1.0,0.05) .. controls (-0.9,0.42) and (-0.2,0.45) .. (0.45,0.15)
+    .. controls (0.95,-0.08) and (1.25,-0.25) .. (1.45,-0.35)
+    .. controls (0.9,-0.25) and (0.2,-0.15) .. (-0.5,-0.12)
+    .. controls (-0.88,-0.1) and (-1.02,-0.05) .. (-1.0,0.05);
+  \draw[thick] (-1.0,0.05) .. controls (-0.9,0.42) and (-0.2,0.45) .. (0.45,0.15)
+    .. controls (0.95,-0.08) and (1.25,-0.25) .. (1.45,-0.35)
+    .. controls (0.9,-0.25) and (0.2,-0.15) .. (-0.5,-0.12)
+    .. controls (-0.88,-0.1) and (-1.02,-0.05) .. (-1.0,0.05);
+  % Streamlines denser above
+  \draw[thick,blue!70!black,->] (-1.9,0.9) .. controls (-0.8,1.02) and (0.2,0.88) .. (2.1,0.58);
+  \draw[thick,blue!70!black,->] (-1.9,0.62) .. controls (-0.8,0.82) and (0.2,0.66) .. (2.1,0.34);
+  \draw[thick,blue!70!black,->] (-1.9,0.36) .. controls (-0.8,0.62) and (0.2,0.44) .. (2.1,0.1);
+  \draw[thick,blue!70!black,->] (-1.9,-0.05) .. controls (-1.1,-0.25) and (0.2,-0.32) .. (2.1,-0.22);
+  \draw[thick,blue!70!black,->] (-1.9,-0.55) .. controls (-0.8,-0.75) and (0.4,-0.72) .. (2.1,-0.52);
+  % Chord width d
+  \draw[dashed] (-1.0,-0.45) -- (-1.0,0.05);
+  \draw[dashed] (1.45,-0.45) -- (1.45,-0.35);
+  \draw[<->] (-1.0,-0.42) -- (1.45,-0.42) node[midway,fill=white,inner sep=1pt,font=\footnotesize] {$d$};
+  % Pressure labels
+  \node[above,fill=white,inner sep=0.6pt,font=\footnotesize] at (0.0,0.65) {$p_{\text{上}}$};
+  \node[below,fill=white,inner sep=0.6pt,font=\footnotesize] at (0.15,-0.52) {$p_{\text{下}} > p_{\text{上}}$};
+\end{tikzpicture}

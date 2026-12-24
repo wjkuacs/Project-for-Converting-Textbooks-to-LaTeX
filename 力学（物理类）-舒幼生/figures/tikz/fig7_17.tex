@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  \draw[->,thick] (-0.4,0) -- (2.9,0) node[below] {$x$};
+  \coordinate (O) at (0,0);
+  \coordinate (A2) at (1.225,0);
+  \coordinate (A3) at (0,-1.225);
+  \coordinate (A23) at (1.225,-1.225);
+  \coordinate (A1) at (0.707,0.707);
+  \coordinate (A) at ($(A1)+(A23)$);
+  \draw[->,thick] (O) -- (A1) node[above left,inner sep=1pt] {$\bm{A}_1$};
+  \draw[->,thick] (O) -- (A2) node[above,inner sep=1.5pt] {$\bm{A}_2$};
+  \draw[->,thick] (O) -- (A3) node[left,inner sep=1.5pt] {$\bm{A}_3$};
+  \draw[->,thick] (O) -- (A23) node[below right,inner sep=1pt] {$\bm{A}_{23}$};
+  \draw[->,very thick] (O) -- (A) node[right=2pt] {$\bm{A}$};
+  \draw[dashed] (A2) -- (A23) -- (A3);
+  \draw[dashed] (A1) -- (A) -- (A23);
+  % Angle arcs
+  \draw[->] (0.45,0) arc (0:45:0.45) node[midway,right=1pt,font=\scriptsize] {$45^\circ$};
+  \draw[->] (0.42,0) arc (0:-45:0.42) node[midway,below left=-2pt,font=\scriptsize] {$45^\circ$};
+  \draw[->] (0.72,0) arc (0:-15:0.72) node[right=1pt,font=\scriptsize] {$\alpha$};
+\end{tikzpicture}

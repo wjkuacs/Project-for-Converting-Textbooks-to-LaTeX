@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+  % Ground hatching
+  \draw[thick] (-0.5,0) -- (3.8,0);
+  \foreach \x in {-0.4,-0.15,...,3.65} { \draw (\x,0) -- (\x-0.14,-0.14); }
+  % Bomber A
+  \fill (0,2.5) circle (2pt) node[above left] {$A$};
+  \draw[->,very thick,blue!75!black] (0,2.5) -- (0.95,2.5) node[above] {$v_1$};
+  % Target B and cannon C on ground
+  \fill (3.0,0) circle (2pt) node[above left] {$B$};
+  \fill (1.85,0) circle (2pt) node[above] {$C$};
+  % Distance D
+  \draw[<->,thin] (1.85,-0.45) -- (3.0,-0.45) node[midway,fill=white,inner sep=1pt] {$D$};
+  \draw[thin] (1.85,-0.32) -- (1.85,-0.58);
+  \draw[thin] (3.0,-0.32) -- (3.0,-0.58);
+  % Altitude H
+  \draw[<->,thin] (3.25,0) -- (3.25,2.5) node[midway,fill=white,inner sep=1pt] {$H$};
+  \draw[dashed,gray] (0.95,2.5) -- (3.35,2.5);
+\end{tikzpicture}

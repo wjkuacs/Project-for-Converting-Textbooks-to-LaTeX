@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Axes
+  \draw[->, thick] (-2.1,0) -- (2.3,0) node[right] {$x$};
+  \draw[->, thick] (0,-1.5) -- (0,1.55) node[above] {$y$};
+  \fill (0,0) circle (1.5pt) node[below left] {$O$};
+  % Undisturbed Earth circle (dashed)
+  \draw[dashed, thick] (0,0) circle (1.05);
+  % Tidal bulge ellipse (solid)
+  \draw[thick] (0,0) ellipse (1.42 and 0.85);
+  % Points A and B
+  \node[below right] at (1.42,0) {$A$};
+  \node[below left] at (0,-0.85) {$B$};
+  \draw[->] (0,0) -- (0.65,-0.78) node[midway, right] {$R_{\mathrm{E}}$};
+  % Water element at (x,y)
+  \coordinate (P) at (0.98,0.62);
+  \fill (P) circle (1.6pt) node[above right] {$(x,y)$};
+  \draw[->, thick] (P) -- (1.62,0.52) node[right] {$\bm{f}_{\text{引}}$};
+  \draw[->, thick] (P) -- (0.38,0.62) node[left] {$\bm{f}_{\text{惯}}$};
+  \draw[->, thick] (0,0) -- (0.85,0) node[above] {$\bm{a}_0$};
+\end{tikzpicture}

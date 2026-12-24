@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.85,2.2) -- (0.85,2.2);
+  \foreach \x in {-0.7,-0.45,...,0.8} {
+    \draw (\x,2.2) -- (\x+0.14,2.36);
+  }
+  % Support and solid pulley M, radius R
+  \draw[thick] (0,2.2) -- (0,1.5);
+  \draw[thick,fill=white] (0,1.5) circle (0.42);
+  \fill (0,1.5) circle (1.3pt);
+  \draw[->] (0,1.5) -- (-0.3,1.2) node[midway,below right=-2pt,font=\scriptsize] {$R$};
+  \node[above right=2pt] at (0.35,1.6) {$M$};
+  % Left string + spring k fixed to floor
+  \draw[thick] (-0.42,1.5) -- (-0.42,0.95);
+  \draw[thick,decorate,decoration={coil,aspect=0.45,segment length=4pt,amplitude=3pt,pre length=2pt,post length=2pt}]
+    (-0.42,0.95) -- (-0.42,0.0) node[midway,left=3pt] {$k$};
+  \draw[thick] (-0.85,0.0) -- (0.05,0.0);
+  \foreach \x in {-0.75,-0.55,...,0.0} {
+    \draw (\x,0.0) -- (\x-0.12,-0.14);
+  }
+  % Right string + hanging mass m
+  \draw[thick] (0.42,1.5) -- (0.42,0.55);
+  \draw[thick,fill=white] (0.18,0.18) rectangle (0.66,0.55) node[midway] {$m$};
+\end{tikzpicture}

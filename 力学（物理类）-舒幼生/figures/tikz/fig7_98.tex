@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % Ceiling
+  \draw[thick] (-0.6,2.0) -- (0.6,2.0);
+  \foreach \x in {-0.45,-0.25,...,0.55} {
+    \draw (\x,2.0) -- (\x+0.14,2.16);
+  }
+  \draw[dashed] (0,2.0) -- (0,0.0);
+  % Pivot O
+  \fill (0,1.95) circle (1.8pt) node[left=2pt] {$O$};
+  % Tilted rod of length l
+  \coordinate (C) at (0.62,0.45);
+  \draw[very thick] (0,1.95) -- (C) node[midway,left=2pt] {$m$} node[midway,right=2pt] {$l$};
+  % Disk of radius R, mass m0 centered at C
+  \draw[thick,fill=white] (C) circle (0.48);
+  \fill (C) circle (1.4pt);
+  \draw[->] (C) -- ($(C)+(0.34,-0.34)$) node[midway,below left=-2pt,font=\scriptsize] {$R$};
+  \node[above right=2pt,font=\scriptsize] at (C) {$m_0$};
+\end{tikzpicture}

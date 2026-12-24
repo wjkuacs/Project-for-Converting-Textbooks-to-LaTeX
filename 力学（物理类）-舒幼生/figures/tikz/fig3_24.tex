@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  \coordinate (O) at (0,0);
+  \def\Ro{1.32}
+  \def\Ri{1.12}
+  \def\Rm{1.22}
+  % Circular trough
+  \draw[thick] (O) circle (\Ro);
+  \draw[thick] (O) circle (\Ri);
+  % Rotation axis A on left
+  \coordinate (A) at (-\Rm,0);
+  \coordinate (B) at (\Rm,0);
+  \coordinate (C2) at (0,\Rm);
+  \coordinate (C1) at (0,-\Rm);
+  \fill (O) circle (1.5pt) node[below=2pt] {$O$};
+  \fill (A) circle (2.2pt) node[left=6pt] {$A$};
+  \fill (B) circle (2.6pt) node[right=6pt] {$B$};
+  % Diameters and radii
+  \draw[dashed,thin] (A) -- (B);
+  \draw[dashed,thin] (C1) -- (C2);
+  \node[above=4pt] at (0,\Ro) {$C_2$};
+  \node[below=4pt] at (0,-\Ro) {$C_1$};
+  \node[above=1pt] at (-0.6,0) {$R$};
+  % Right angle mark at O
+  \draw (0.18,0) -- (0.18,0.18) -- (0,0.18);
+  \node[above right=2pt] at (0.14,0.14) {$90^\circ$};
+  % Velocity v0 at B
+  \draw[thick,->,blue!70!black] (B) -- ($(B)+(0,0.75)$) node[right=1pt] {$\bm{v}_0$};
+\end{tikzpicture}

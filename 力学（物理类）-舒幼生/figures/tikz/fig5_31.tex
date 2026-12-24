@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Ground
+  \draw[thick] (-0.9,0) -- (1.6,0);
+  \foreach \x in {-0.8,-0.5,...,1.5} {
+    \draw (\x,0) -- (\x-0.15,-0.16);
+  }
+  % Vertical dashed reference
+  \draw[dashed] (0,0) -- (0,2.2);
+  % Tilted rod
+  \draw[very thick] (0,0) -- (1.25,1.85);
+  \fill (0,0) circle (2.0pt) node[below] {$A$};
+  \draw (0,0.65) arc[start angle=90, end angle=56, radius=0.65];
+  \node[above] at (0.22,0.66) {$\theta$};
+  \node[right] at (0.65,0.92) {$m,\,L$};
+\end{tikzpicture}
