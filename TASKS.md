@@ -68,8 +68,9 @@
 - [x] `chapters/answers.tex` 习题答案（全 1–8 章 + 附录，共 372 题，独立 `xelatex` 编译 0 errors / 0 Overfull hbox / 0 Missing chars，11 页）
 
 ### 阶段 4：编译校验与质量验收
-- [x] 全书双遍 `xelatex -interaction=nonstopmode -output-directory=build main.tex` 编译通过，输出 [main.pdf](file:///d:/Work/Project-for-Converting-Textbooks-to-LaTeX/力学（物理类）-舒幼生/build/main.pdf)（**398 页，0 errors，0 undefined references，0 Missing chars**）
-- [x] 统计全书原生 TikZ / PGFPlots 插图共 **600 幅**（零 PDF 截图嵌入）
+- [x] 全书双遍 `xelatex -interaction=nonstopmode -output-directory=build main.tex` 编译通过，输出 [main.pdf](file:///d:/Work/Project-for-Converting-Textbooks-to-LaTeX/力学（物理类）-舒幼生/build/main.pdf)（**397 页，0 errors，0 undefined references，0 Missing chars**）
+- [x] 使用原生 TikZ 重绘专属 16:9 矢量封面 `figures/tikz/cover_art.tex` → `figures/cover.jpg`，替换原书扫描封面
+- [x] 统计全书正文与附录原生 TikZ / PGFPlots 插图共 **600 幅**（加封面共 601 个 TikZ 源码，零 PDF 截图嵌入）
 - [x] 扫描 `% TODO` 标记（共 12 处：11 处为原书印刷勘误注记，1 处为 `answers.tex:614` 附-25 待核对字样）
 - [x] 抽检生成的 `build/main.pdf` 封面、目录及正文渲染效果
 - [x] 同步更新 `README.md` 与 `TASKS.md`，提交并推送

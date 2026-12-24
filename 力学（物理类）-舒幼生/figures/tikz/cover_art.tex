@@ -1,0 +1,183 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta,shadings}
+\usepackage{xcolor}
+
+% Deep Prussian / midnight blue palette
+\definecolor{bgDark}{HTML}{071832}
+\definecolor{bgMid}{HTML}{0E2C56}
+\definecolor{bgLight}{HTML}{1C4D82}
+\definecolor{lineIce}{HTML}{DCE9F8}
+\definecolor{lineSoft}{HTML}{7FA6CC}
+\definecolor{lineGold}{HTML}{E9CA8A}
+\definecolor{lineGoldDim}{HTML}{B9985A}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % 16:9 canvas (16cm x 9cm)
+  \clip (0,0) rectangle (16,9);
+
+  % Smooth diagonal gradient background (no hard circular banding)
+  \shade[left color=bgDark, right color=bgMid] (0,0) rectangle (16,9);
+  \shade[top color=bgDark, bottom color=bgLight, opacity=0.22] (0,0) rectangle (16,9);
+  \shade[left color=bgDark, right color=bgLight, opacity=0.16] (0,0) rectangle (16,9);
+
+  % Faint polar coordinate background grid centered at (11.2, 4.1)
+  \begin{scope}[shift={(11.2,4.1)}, opacity=0.14]
+    \foreach \r in {1.2, 2.1, 3.0, 3.9, 4.8, 5.7} {
+      \draw[lineSoft, thin] (0,0) circle (\r);
+    }
+    \draw[lineSoft, thin, dashed] (0,0) circle (3.45);
+    \foreach \a in {0, 22.5, ..., 337.5} {
+      \draw[lineSoft, very thin] (\a:0.6) -- (\a:5.9);
+    }
+  \end{scope}
+
+  % Subtle Cartesian guide grid (bottom-left fading)
+  \begin{scope}[opacity=0.05]
+    \foreach \x in {0.8, 1.6, ..., 16} {
+      \draw[lineIce, very thin] (\x,0) -- (\x,9);
+    }
+    \foreach \y in {0.8, 1.6, ..., 9} {
+      \draw[lineIce, very thin] (0,\y) -- (16,\y);
+    }
+  \end{scope}
+
+  % -----------------------------------------------------------
+  % Motif 1: Minkowski Light Cone (Special Relativity, top-right)
+  % -----------------------------------------------------------
+  \begin{scope}[shift={(12.75, 5.85)}, scale=0.92]
+    % Soft cone fill
+    \fill[lineIce, opacity=0.045] (0,0) -- (-1.65, 2.05) arc[start angle=180,end angle=360,x radius=1.65,y radius=0.42] -- cycle;
+    \fill[lineIce, opacity=0.035] (0,0) -- (-1.45, -1.80) arc[start angle=180,end angle=0,x radius=1.45,y radius=0.38] -- cycle;
+
+    % Upper light cone
+    \draw[lineIce, opacity=0.65, line width=0.7pt] (0,0) -- (-1.65, 2.05);
+    \draw[lineIce, opacity=0.65, line width=0.7pt] (0,0) -- (1.65, 2.05);
+    \draw[lineIce, opacity=0.58, line width=0.6pt] (0, 2.05) ellipse [x radius=1.65, y radius=0.42];
+    \draw[lineIce, opacity=0.25, line width=0.45pt, dashed] (0, 1.05) ellipse [x radius=0.84, y radius=0.22];
+
+    % Lower light cone
+    \draw[lineIce, opacity=0.50, line width=0.6pt] (0,0) -- (-1.45, -1.80);
+    \draw[lineIce, opacity=0.50, line width=0.6pt] (0,0) -- (1.45, -1.80);
+    \draw[lineIce, opacity=0.40, line width=0.55pt] (0, -1.80) ellipse [x radius=1.45, y radius=0.38];
+
+    % Spacetime axes (ct, x, y)
+    \draw[lineIce, opacity=0.45, line width=0.5pt, -{Stealth[length=4pt]}] (0, -2.35) -- (0, 2.75);
+    \draw[lineIce, opacity=0.32, line width=0.45pt, dashed] (-2.2, 0) -- (2.2, 0);
+    \draw[lineIce, opacity=0.25, line width=0.45pt, dashed] (-1.35, -0.58) -- (1.35, 0.58);
+
+    % Hyperbolic worldline (gold)
+    \draw[lineGold, opacity=0.88, line width=0.85pt, smooth, samples=80, domain=-1.28:1.28]
+      plot ({0.45*cosh(\x) - 0.15}, {1.25*sinh(\x)});
+    \draw[lineGoldDim, opacity=0.50, line width=0.55pt, smooth, samples=60, domain=-1.15:1.15]
+      plot ({-0.55*cosh(\x) + 0.05}, {1.15*sinh(\x)});
+
+    % Origin luminous dot
+    \fill[lineGold, opacity=0.28] (0,0) circle (0.14);
+    \fill[lineGold, opacity=0.95] (0,0) circle (0.045);
+    \fill[lineIce, opacity=0.9] (0.30, 0) circle (0.032);
+    \fill[lineIce, opacity=0.75] (1.65, 2.05) circle (0.028);
+    \fill[lineIce, opacity=0.75] (-1.65, 2.05) circle (0.028);
+  \end{scope}
+
+  % -----------------------------------------------------------
+  % Motif 2: Rigid-body Precession / Gyroscope Rings (mid-left-right)
+  % -----------------------------------------------------------
+  \begin{scope}[shift={(9.35, 5.15)}, rotate=-18, scale=0.88]
+    \draw[lineIce, opacity=0.52, line width=0.65pt] (0,0) ellipse [x radius=1.55, y radius=0.46];
+    \draw[lineGold, opacity=0.65, line width=0.6pt] (0,0) ellipse [x radius=1.12, y radius=0.33];
+    \draw[lineIce, opacity=0.34, line width=0.5pt, dashed] (0,0) ellipse [x radius=1.95, y radius=0.58];
+    % Tilted spin axis & precession cone
+    \draw[lineIce, opacity=0.62, line width=0.6pt, -{Stealth[length=4pt]}] (0,-1.05) -- (0, 1.55);
+    \draw[lineGold, opacity=0.55, line width=0.5pt] (0,1.25) ellipse [x radius=0.58, y radius=0.16];
+    \draw[lineIce, opacity=0.32, line width=0.45pt] (0,-0.85) -- (-0.58, 1.25);
+    \draw[lineIce, opacity=0.32, line width=0.45pt] (0,-0.85) -- (0.58, 1.25);
+    % Small orbiting dots
+    \fill[lineIce, opacity=0.9] (1.55, 0) circle (0.036);
+    \fill[lineGold, opacity=0.95] (-0.75, 0.25) circle (0.042);
+    \fill[lineIce, opacity=0.85] (0.58, 1.25) circle (0.032);
+  \end{scope}
+
+  % -----------------------------------------------------------
+  % Motif 3: Laminar Fluid Streamlines around a Sphere (lower-left-center)
+  % -----------------------------------------------------------
+  \begin{scope}[shift={(8.05, 2.05)}, scale=0.92]
+    % Sphere body
+    \fill[bgDark, opacity=0.65] (0,0) circle (0.56);
+    \draw[lineIce, opacity=0.65, line width=0.7pt] (0,0) circle (0.56);
+    \draw[lineIce, opacity=0.22, line width=0.45pt] (0,0) ellipse [x radius=0.56, y radius=0.16];
+
+    % Potential flow streamlines psi = U*y*(1 - R^2/(x^2+y^2))
+    \foreach \c in {0.22, 0.45, 0.72, 1.02, 1.34} {
+      % Upper streamline (analytic contour)
+      \draw[lineIce, opacity={0.18 + 0.34*(1 - \c/1.6)}, line width=0.55pt, smooth, samples=100, domain=-2.8:2.1]
+        plot (\x, {
+          0.5*\c
+          + 0.34*0.56*0.56*(\c / ((\x*\x) + \c*\c + 0.20))
+        });
+      % Lower streamline
+      \draw[lineIce, opacity={0.18 + 0.34*(1 - \c/1.6)}, line width=0.55pt, smooth, samples=100, domain=-2.8:2.1]
+        plot (\x, {
+          -0.5*\c
+          - 0.34*0.56*0.56*(\c / ((\x*\x) + \c*\c + 0.20))
+        });
+    }
+    % Highlighted gold streamline
+    \draw[lineGold, opacity=0.75, line width=0.7pt, -{Stealth[length=4pt]}, smooth, samples=100, domain=-2.8:2.0]
+      plot (\x, {0.48 + 0.56*0.56*(0.58 / (\x*\x + 0.38))});
+    % Stagnation points
+    \fill[lineGold, opacity=0.9] (-0.56, 0) circle (0.032);
+    \fill[lineGold, opacity=0.9] (0.56, 0) circle (0.032);
+  \end{scope}
+
+  % -----------------------------------------------------------
+  % Motif 4: Damped Harmonic Oscillation & Wave Packet (bottom-right)
+  % -----------------------------------------------------------
+  \begin{scope}[shift={(10.35, 1.85)}, scale=1.0]
+    % Reference axis
+    \draw[lineIce, opacity=0.28, line width=0.45pt] (-0.2, 0) -- (5.3, 0);
+
+    % Wave packet envelope (upper & lower, gold dashed)
+    \draw[lineGold, opacity=0.45, line width=0.5pt, dashed, smooth, samples=100, domain=0:5.1]
+      plot (\x, {1.15*exp(-0.28*(\x-2.15)*(\x-2.15))});
+    \draw[lineGold, opacity=0.45, line width=0.5pt, dashed, smooth, samples=100, domain=0:5.1]
+      plot (\x, {-1.15*exp(-0.28*(\x-2.15)*(\x-2.15))});
+
+    % Carrier wave packet (bright silver-white)
+    \draw[lineIce, opacity=0.86, line width=0.85pt, smooth, samples=220, domain=0:5.1]
+      plot (\x, {1.15*exp(-0.28*(\x-2.15)*(\x-2.15))*cos(6.8*(\x-2.15) r)});
+
+    % Secondary phase-shifted damped wave (gold)
+    \draw[lineGold, opacity=0.72, line width=0.65pt, smooth, samples=180, domain=0:5.1]
+      plot (\x, {0.95*exp(-0.34*\x)*sin(4.4*\x r)});
+
+    % Key peak glow dots (exact on curve)
+    \fill[lineGold, opacity=0.25] (2.15, 1.15) circle (0.12);
+    \fill[lineGold, opacity=0.95] (2.15, 1.15) circle (0.04);
+    \fill[lineIce, opacity=0.9] (2.15, 0) circle (0.028);
+    \fill[lineIce, opacity=0.9] (3.074, {1.15*exp(-0.28*(3.074-2.15)*(3.074-2.15))*cos(6.8*(3.074-2.15) r)}) circle (0.034);
+  \end{scope}
+
+  % -----------------------------------------------------------
+  % Motif 5: Keplerian Elliptical Orbit & Sweeping Arc (sweeping across right)
+  % -----------------------------------------------------------
+  \begin{scope}[shift={(11.35, 3.85)}, rotate=16]
+    \draw[lineIce, opacity=0.38, line width=0.55pt] (0,0) ellipse [x radius=3.95, y radius=1.52];
+    \draw[lineGold, opacity=0.62, line width=0.65pt] (1.45, 0) -- (3.08, 0.96);
+    \draw[lineGold, opacity=0.45, line width=0.5pt] (1.45, 0) -- (2.15, 1.28);
+    \fill[lineGold, opacity=0.14] (1.45, 0) -- (3.08, 0.96) arc[start angle=39, end angle=57, x radius=3.95, y radius=1.52] -- cycle;
+    % Focus (Sun) & orbiting body
+    \fill[lineGold, opacity=0.26] (1.45, 0) circle (0.14);
+    \fill[lineGold, opacity=0.95] (1.45, 0) circle (0.048);
+    \fill[lineIce, opacity=0.95] (3.08, 0.96) circle (0.042);
+  \end{scope}
+
+  % Subtle left-side calm ambient arcs (keeps left clean and balanced)
+  \draw[lineIce, opacity=0.10, line width=0.5pt]
+    (-0.5, 1.2) .. controls (2.8, 3.8) and (5.8, 4.9) .. (9.2, 5.2);
+  \draw[lineGold, opacity=0.12, line width=0.45pt, dashed]
+    (0.6, 0.4) .. controls (3.4, 2.8) and (6.2, 3.6) .. (10.1, 3.4);
+
+\end{tikzpicture}
+\end{document}

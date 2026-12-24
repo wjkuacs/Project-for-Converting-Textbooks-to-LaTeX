@@ -14,7 +14,7 @@ Project-for-Converting-Textbooks-to-LaTeX/
 ├── .gitignore                # Git 忽略规则（排除编译中间产物与临时切片）
 ├── 原书/                     # 原始教材 PDF（只读源目录）
 ├── 经典力学 高显/            # 已完成重构的教材工程（197 页，173 幅 TikZ）
-└── 力学（物理类）-舒幼生/    # 已完成重构的教材工程（398 页，600 幅 TikZ）
+└── 力学（物理类）-舒幼生/    # 已完成重构的教材工程（397 页，600 幅插图 + 原生 TikZ 封面）
     ├── main.tex              # ElegantBook 主控文件
     ├── chapters/             # 按章节拆分的 11 个 .tex 源文件
     ├── figures/
@@ -43,7 +43,8 @@ Project-for-Converting-Textbooks-to-LaTeX/
   - 两阶段 CPU+GPU OCR 流水线转录 **401 页、9,110 个区域，0 错误**（稳态 **0.86 s/区域**）
   - 全部 **11 个部分**（前言、第 1–8 章、附录数学补充知识、习题答案）均已模块化写入 `chapters/`
   - 全部 **600 幅插图**均采用原生 **TikZ / PGFPlots** 重绘，无 PDF 局部截图嵌入
-  - 经两遍 `xelatex` 编译通过：**398 页，0 错误，0 未定义引用，0 Missing chars**
+  - 已配备原生 TikZ 绘制的专属主题封面图（`figures/tikz/cover_art.tex` → `figures/cover.jpg`）
+  - 经 `xelatex` 编译通过：**397 页，0 错误，0 未定义引用，0 Missing chars**
   - 输出成稿：`力学（物理类）-舒幼生/build/main.pdf`
 
 ---
