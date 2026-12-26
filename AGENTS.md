@@ -110,7 +110,7 @@ Project-for-Converting-Textbooks-to-LaTeX/
 
 ## 6. Git 与仓库管理规范
 
-1. **远端仓库**：GitHub 私有仓库 `origin` 为 `https://github.com/wjkuacs/Project-for-Converting-Textbooks-to-LaTeX.git`，默认主分支为 `main`。
+1. **远端仓库**：GitHub 公开仓库 `origin` 为 `https://github.com/wjkuacs/Project-for-Converting-Textbooks-to-LaTeX.git`，默认主分支为 `main`。
 2. **忽略编译中间产物**：通过 `.gitignore` 排除 `**/build/` 下的辅助与日志文件（`.aux`、`.log`、`.toc`、`.out`、`.fls`、`.fdb_latexmk`、`.synctex.gz`、`.xdv` 等）及 `**/ocr/chunks/` 临时分章切片 PDF，保留最终成稿 `**/build/main.pdf`。
 3. **保留最终成稿与源码**：`chapters/*.tex`、`figures/tikz/*.tex`、`figures/cover.jpg`、`main.tex`、`ocr/*.md`、`build/main.pdf` 以及根文档 `AGENTS.md`、`README.md`、`TASKS.md` 均应纳入版本控制。
 4. **只读源保护**：严禁在 Git 操作或清理脚本中删除、重命名或修改 `原书/` 中的原始文件。

@@ -66,7 +66,7 @@ xelatex -interaction=nonstopmode -output-directory=build main.tex
 
 ## Git 仓库与同步
 
-- **远端仓库**：`https://github.com/wjkuacs/Project-for-Converting-Textbooks-to-LaTeX`（私有仓库，主分支 `main`）
+- **远端仓库**：`https://github.com/wjkuacs/Project-for-Converting-Textbooks-to-LaTeX`（公开仓库，主分支 `main`）
 - **日常提交与推送**：
   ```powershell
   git add .
