@@ -96,7 +96,8 @@ Project-for-Converting-Textbooks-to-LaTeX/
 5. **模板初始化**：基于 `ElegantBook` 创建 `<书名>/main.tex` 及基本元数据。
 6. **逐章增量重构与提交**：每完成一章的 `<书名>/chapters/chXX.tex` 与对应 `figures/tikz/figX_Y.tex`，立即写入工程并更新 `main.tex` 与 `TASKS.md`，避免积压在上下文或临时输出中。
 7. **编译与校验**：使用 `xelatex` 编译生成 PDF，排查报错、警告、公式渲染、目录引用与版面溢出问题。
-8. **人工抽检收尾**：核对 `TODO: OCR待核对` 标记项，抽检关键章节公式与图表，更新 `TASKS.md`。
+8. **人工抽检收尾**：核对 `TODO: OCR待核对` 标记项，抽检关键章节公式与图表，同步更新 `TASKS.md` 与 `README.md`。
+9. **提交并推送 GitHub**：验收通过后，按第 6 节规范清理/忽略临时日志与中间产物，执行 `git add`、`git commit` 与 `git push` 推送至 `origin/main`。
 
 ---
 
@@ -111,14 +112,16 @@ Project-for-Converting-Textbooks-to-LaTeX/
 ## 6. Git 与仓库管理规范
 
 1. **远端仓库**：GitHub 公开仓库 `origin` 为 `https://github.com/wjkuacs/Project-for-Converting-Textbooks-to-LaTeX.git`，默认主分支为 `main`。
-2. **忽略编译中间产物**：通过 `.gitignore` 排除 `**/build/` 下的辅助与日志文件（`.aux`、`.log`、`.toc`、`.out`、`.fls`、`.fdb_latexmk`、`.synctex.gz`、`.xdv` 等）及 `**/ocr/chunks/` 临时分章切片 PDF，保留最终成稿 `**/build/main.pdf`。
+2. **忽略编译中间产物与临时日志**：通过 `.gitignore` 排除 `**/build/` 下的辅助与日志文件（`.aux`、`.log`、`.toc`、`.out`、`.fls`、`.fdb_latexmk`、`.synctex.gz`、`.xdv` 等）、`**/ocr/chunks/`、`**/ocr/_page_cache/` 临时切片与缓存，以及 `**/ocr/*.log` 流水线日志，保留最终成稿 `**/build/main.pdf`。
 3. **保留最终成稿与源码**：`chapters/*.tex`、`figures/tikz/*.tex`、`figures/cover.jpg`、`main.tex`、`ocr/*.md`、`build/main.pdf` 以及根文档 `AGENTS.md`、`README.md`、`TASKS.md` 均应纳入版本控制。
 4. **只读源保护**：严禁在 Git 操作或清理脚本中删除、重命名或修改 `原书/` 中的原始文件。
 5. **文档同步**：每完成阶段性里程碑（新增书籍、完成章节重构、修复关键插图或编译验收通过）后，同步更新 `TASKS.md` 与 `README.md`。
 6. **提交与推送规范**：
+   - 提交前先用 `git status` 检查待提交文件与扩展名，避免误提交临时日志或无关产物；同时留意单文件体积（GitHub 建议 ≤ 50 MB，硬限制 100 MB；如后续新增超大 PDF，建议评估启用 Git LFS）。
    - 提交信息简洁明确，推荐使用 `feat:`、`fix:`、`docs:`、`refactor:` 前缀描述变更内容。
-   - 完成里程碑或经用户确认后执行 `git add`、`git commit` 与 `git push`。
-   - 若在 Windows 代理环境下遇到 `schannel: failed to receive handshake, SSL/TLS connection failed`，改用 OpenSSL 后端推送：
+   - **每完成一本书的重构验收或阶段性里程碑（以及经用户确认）后**，主动执行 `git add`、`git commit` 与 `git push` 提交到 GitHub `origin/main`。
+   - 若在 Windows 代理环境下遇到 `schannel: failed to receive handshake, SSL/TLS connection failed`，改用 OpenSSL 后端推送；推送大体积 PDF 时可同时增大 `http.postBuffer`（如 500 MB）：
      ```powershell
-     git -c http.sslBackend=openssl push origin main
+     git -c http.sslBackend=openssl -c http.postBuffer=524288000 push origin main
      ```
+   - 推送完成后核对远端分支引用更新（如 `<old>..<new>  main -> main`）及是否有阻塞报错。
