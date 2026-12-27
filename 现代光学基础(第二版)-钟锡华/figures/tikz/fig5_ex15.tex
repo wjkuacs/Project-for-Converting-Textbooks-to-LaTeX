@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% Incident parallel rays
+\foreach \y in {-0.9,-0.45,0,0.45,0.9} {
+  \draw[->,red!70!black,thick] (-1.5,\y) -- (-0.2,\y);
+}
+% Grooved thin film
+\draw[thick,fill=blue!15] (0,-1.1) rectangle (0.45,-0.6);
+\draw[thick,fill=blue!15] (0,0.6) rectangle (0.45,1.1);
+\draw[dashed,gray] (0.45,-1.25) -- (0.45,1.25);
+% Dimensions
+\draw[<->] (-0.15,-0.6) -- (-0.15,0.6) node[midway,fill=white,inner sep=1pt] {$3a$};
+\draw[<->] (-0.15,0.6) -- (-0.15,1.1) node[midway,fill=white,inner sep=1pt] {$a$};
+\draw[<->] (-0.15,-1.1) -- (-0.15,-0.6) node[midway,fill=white,inner sep=1pt] {$a$};
+\draw[<->] (0,-1.35) -- (0.45,-1.35) node[midway,below] {$h$};
+% Lens
+\draw[thick,blue!70!black] (1.6,-1.15) to[bend right=14] (1.6,1.15);
+\draw[thick,blue!70!black] (1.6,-1.15) to[bend left=14] (1.6,1.15);
+\draw[->,blue!75!black] (0.45,0.0) -- (1.6,0.45);
+\draw[thin] (0.95,0) arc (0:21:0.5);
+\node[font=\footnotesize] at (1.12,0.14) {$\theta$};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % (a) Stationary wave
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thin] (-0.3,0) -- (6.2,0) node[right, font=\footnotesize] {$z$};
+    \draw[->, thin] (0,-1.1) -- (0,1.2) node[above, font=\footnotesize] {$U$};
+    \draw[blue!75!black, thick, domain=0.1:5.7, samples=200]
+      plot (\x, {0.75*sin(deg(\x*2*pi/0.8))});
+    \draw[dashed, gray] (0.1,0.75) -- (5.7,0.75);
+    \draw[dashed, gray] (0.1,-0.75) -- (5.7,-0.75);
+    \draw[->, thick] (4.8,1.02) -- (5.5,1.02) node[midway, above, font=\scriptsize] {$c$};
+    \node[font=\footnotesize] at (2.9,-1.35) {(a) 定态波};
+  \end{scope}
+  % (b) Pulsed wave (wave packet)
+  \begin{scope}[shift={(0,-3.1)}]
+    \draw[->, thin] (-0.3,0) -- (6.2,0) node[right, font=\footnotesize] {$z$};
+    \draw[->, thin] (0,-1.1) -- (0,1.2) node[above, font=\footnotesize] {$U$};
+    \draw[blue!75!black, thick, domain=0.1:5.7, samples=300]
+      plot (\x, {0.85*exp(-(\x-1.7)^2/0.16)*cos(deg((\x-1.7)*2*pi/0.35)) + 0.85*exp(-(\x-4.2)^2/0.16)*cos(deg((\x-4.2)*2*pi/0.35))});
+    \draw[dashed, red!75!black, domain=0.7:2.7, samples=60]
+      plot (\x, {0.85*exp(-(\x-1.7)^2/0.16)});
+    \draw[dashed, red!75!black, domain=3.2:5.2, samples=60]
+      plot (\x, {0.85*exp(-(\x-4.2)^2/0.16)});
+    \draw[<->, thin] (1.7,1.05) -- (4.2,1.05) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {脉冲重复周期};
+    \node[font=\footnotesize] at (2.9,-1.35) {(b) 脉冲波};
+  \end{scope}
+\end{tikzpicture}

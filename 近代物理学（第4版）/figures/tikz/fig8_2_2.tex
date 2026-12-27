@@ -1,0 +1,26 @@
+% 图 8.2.2  发现正电子的云室照片（矢量示意图）
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % 云室圆形边界与暗背景示意
+  \fill[black!82] (0,0) circle (2.6);
+  \draw[very thick, black!90] (0,0) circle (2.6);
+
+  % 6 mm 铅板
+  \fill[gray!50] (-2.52,-0.16) rectangle (2.52,0.16);
+  \draw[thick, black] (-2.52,-0.16) rectangle (2.52,0.16);
+  \node[font=\scriptsize, black, fill=gray!50, inner sep=1pt] at (1.55,0) {铅板 $6\text{ mm}$};
+
+  % 下半部径迹（入射，曲率半径大，E=63 MeV）
+  \draw[very thick, white] (-0.88,-2.40) arc (-16:-4:9.0);
+  % 上半部径迹（穿过铅板后，曲率半径小，E=23 MeV）
+  \draw[very thick, white] (-0.83,0.16) arc (-6:37:3.4);
+
+  % 运动方向箭头与标注
+  \draw[->, thick, yellow!90!white] (-0.95,-1.6) -- (-0.91,-1.1);
+  \node[right, font=\scriptsize, white] at (-0.65,-1.25) {入射 $63\text{ MeV}$};
+  \draw[->, thick, yellow!90!white] (-0.70,0.85) -- (-0.49,1.35);
+  \node[right, font=\scriptsize, white] at (-0.30,1.25) {出射 $23\text{ MeV}$};
+
+  % 磁场符号（垂直纸面向里）
+  \node[font=\scriptsize, white] at (1.45,1.55) {$\bm{B}\;\otimes$};
+  \node[font=\scriptsize, white] at (1.2,-1.5) {（正电子径迹示意）};
+\end{tikzpicture}

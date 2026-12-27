@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Optical axis
+  \draw[dashed, gray] (-2.2,0) -- (3.8,0);
+
+  % Cosine grating
+  \draw[thick, fill=gray!20] (-0.8,-1.1) rectangle (-0.65,1.1);
+  \node[below] at (-0.72,-1.15) {余弦光栅};
+
+  % Incident plane wave
+  \foreach \y in {-0.75,-0.25,0.25,0.75} {
+    \draw[->, blue!70!black] (-2.0,\y) -- (-0.82,\y);
+  }
+
+  % Lens
+  \draw[thick, fill=cyan!10] (1.0,-1.35) .. controls (1.3,-0.45) and (1.3,0.45) .. (1.0,1.35)
+    .. controls (0.7,0.45) and (0.7,-0.45) .. (1.0,-1.35);
+
+  % Back focal plane
+  \draw[thick] (3.1,-1.35) -- (3.1,1.35);
+  \node[above] at (3.1,1.35) {$\mathscr{F}'$};
+
+  % 0 order
+  \draw[->, blue!70!black] (-0.65,0.5) -- (1.0,0.5) -- (3.1,0);
+  \draw[->, blue!70!black] (-0.65,-0.5) -- (1.0,-0.5) -- (3.1,0);
+  \fill[blue!70!black] (3.1,0) circle (2pt) node[right] {$0$};
+
+  % +1 order
+  \draw[->, red!70!black] (-0.65,0.4) -- (1.0,0.95) -- (3.1,0.8);
+  \draw[->, red!70!black] (-0.65,-0.4) -- (1.0,0.15) -- (3.1,0.8);
+  \fill[red!70!black] (3.1,0.8) circle (2pt) node[right] {$+1$};
+
+  % -1 order
+  \draw[->, green!55!black] (-0.65,0.4) -- (1.0,-0.15) -- (3.1,-0.8);
+  \draw[->, green!55!black] (-0.65,-0.4) -- (1.0,-0.95) -- (3.1,-0.8);
+  \fill[green!55!black] (3.1,-0.8) circle (2pt) node[right] {$-1$};
+
+  \draw[<->] (1.0,-1.5) -- (3.1,-1.5) node[midway, below] {$F$};
+\end{tikzpicture}

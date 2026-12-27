@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % 旋转曲面（花瓶状）左右轮廓
+  \draw[thick, blue!75!black]
+    (-0.42, 2.35) .. controls (-0.38, 1.80) and (-0.42, 1.55) .. (-0.65, 1.25)
+    .. controls (-1.30, 0.55) and (-1.35, -0.35) .. (-0.62, -1.05)
+    .. controls (-0.38, -1.32) and (-0.36, -1.58) .. (-0.45, -1.95);
+  \draw[thick, blue!75!black]
+    (0.42, 2.35) .. controls (0.38, 1.80) and (0.42, 1.55) .. (0.65, 1.25)
+    .. controls (1.30, 0.55) and (1.35, -0.35) .. (0.62, -1.05)
+    .. controls (0.38, -1.32) and (0.36, -1.58) .. (0.45, -1.95);
+
+  % 顶部与底部圆口
+  \draw[thick, blue!75!black] (0, 2.35) ellipse (0.42 and 0.13);
+  \draw[thick, blue!75!black] (-0.45, -1.95) arc (180:360:0.45 and 0.14);
+  \draw[densely dashed, blue!60!black] (0.45, -1.95) arc (0:180:0.45 and 0.14);
+
+  % 纬圆（半径 r）
+  \draw[thick] (-1.15, 0.08) arc (180:360:1.15 and 0.34);
+  \draw[densely dashed, gray!80] (1.15, 0.08) arc (0:180:1.15 and 0.34);
+
+  % 坐标轴 x, y, z
+  \draw[->, thick] (0, 0.08) -- (0, 3.15) node[above=1pt] {$z$};
+  \draw[->, thick] (0, 0.08) -- (2.15, 0.08) node[right=2pt] {$y$};
+  \draw[->, thick] (0, 0.08) -- (-1.65, -0.95) node[below left=0pt] {$x$};
+
+  % 纬圆内的半径 r 与方位角 \varphi
+  \coordinate (P) at (0.86, -0.14);
+  \draw[thick] (0, 0.08) -- (P);
+  \node[fill=white, inner sep=0.6pt] at (0.50, -0.16) {$r$};
+  \draw[->] (-0.36, -0.13) .. controls (-0.12, -0.26) and (0.18, -0.22) .. (0.36, -0.01);
+  \node at (-0.02, -0.36) {$\varphi$};
+
+  % 子午线
+  \draw[thick, blue!70!black]
+    (0.18, 2.23) .. controls (0.20, 1.55) and (0.88, 0.72) .. (P)
+    .. controls (0.82, -0.68) and (0.28, -1.35) .. (0.20, -2.07);
+
+  % 测地线与子午线交角 \alpha
+  \draw[very thick, red!75!black]
+    (-0.55, 0.85) .. controls (0.05, 0.65) and (0.58, 0.32) .. (1.02, -0.02);
+  % 在交点处标注 \alpha
+  \node[fill=white, inner sep=0.8pt] at (0.72, 0.56) {$\alpha$};
+\end{tikzpicture}

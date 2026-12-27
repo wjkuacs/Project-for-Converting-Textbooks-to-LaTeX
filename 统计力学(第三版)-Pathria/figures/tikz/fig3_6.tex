@@ -1,0 +1,27 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.2cm,
+    height=5.4cm,
+    xmin=0, xmax=12,
+    ymin=0, ymax=1.18,
+    axis lines=left,
+    axis line style={-},
+    tick style={black, thin},
+    xtick={0,4,8,12},
+    ytick={0,0.5,1.0},
+    yticklabels={0,0.5,1.0},
+    xlabel={$x$},
+    ylabel={$L(x) \longrightarrow$},
+    ylabel style={at={(-0.14,0.5)}, anchor=south},
+    clip=true,
+    samples=160,
+  ]
+    % 朗之万函数 L(x) = coth(x) - 1/x
+    \addplot[smooth, line width=0.95pt, black, domain=0.05:12]
+      {(exp(x)+exp(-x))/(exp(x)-exp(-x)) - 1/x};
+    % 渐近线 y = 1
+    \draw[dashed, line width=0.6pt] (axis cs:0,1) -- (axis cs:12,1);
+    % 原点切线 y = x/3
+    \draw[dashed, line width=0.6pt] (axis cs:0,0) -- (axis cs:3,1);
+  \end{axis}
+\end{tikzpicture}

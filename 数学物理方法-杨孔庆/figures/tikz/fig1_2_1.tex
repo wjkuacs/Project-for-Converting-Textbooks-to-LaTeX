@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 坐标轴（右手笛卡尔坐标系）
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-1.65, -1.35) node[left] {$x$};
+  \draw[->] (O) -- (2.85, 0) node[above] {$y$};
+  \draw[->] (O) -- (0, 2.95) node[left] {$z$};
+
+  % 点 r(x,y,z) 及投影
+  \coordinate (P) at (1.35, 1.75);
+  \coordinate (Pxy) at (1.35, -0.55);
+  \coordinate (Px) at (-0.67, -0.55);
+  \coordinate (Py) at (2.02, 0);
+  \coordinate (Pz) at (0, 2.30);
+
+  \draw[densely dashed, thin] (P) -- (Pxy);
+  \draw[densely dashed, thin] (Pxy) -- (Px);
+  \draw[densely dashed, thin] (Pxy) -- (Py);
+  \draw[densely dashed, thin] (P) -- (Pz);
+
+  % 位置向量 r
+  \draw[->, line width=1.0pt] (O) -- (P) node[above right, inner sep=1.5pt] {$\bm{r}(x,y,z)$};
+
+  % 单位基向量 e_x, e_y, e_z
+  \draw[->, line width=1.0pt] (O) -- (-0.42, -0.34) node[above left, inner sep=1pt] {$\bm{e}_x$};
+  \draw[->, line width=1.0pt] (O) -- (0.68, 0) node[below, inner sep=1.5pt] {$\bm{e}_y$};
+  \draw[->, line width=1.0pt] (O) -- (0, 0.72) node[left, inner sep=1.5pt] {$\bm{e}_z$};
+
+  % 坐标标签
+  \node[below right, inner sep=1.5pt] at (O) {$O$};
+  \node[below right, inner sep=1pt] at (Px) {$x$};
+  \node[above, inner sep=1.5pt] at (Py) {$y$};
+  \node[left, inner sep=1.5pt] at (Pz) {$z$};
+\end{tikzpicture}

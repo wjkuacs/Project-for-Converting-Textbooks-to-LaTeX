@@ -1,0 +1,45 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % Invariable plane pi in perspective
+  \coordinate (A) at (-3.1,-1.55);
+  \coordinate (B) at (2.2,-1.55);
+  \coordinate (C) at (3.2,-0.35);
+  \coordinate (D) at (-2.1,-0.35);
+  \fill[gray!10] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \node[above left] at (2.9,-1.45) {$\pi$};
+
+  % Herpolhode curve on plane pi
+  \draw[thick, red!75!black]
+    (-1.45,-1.12) .. controls (-0.8,-0.68) and (-0.25,-1.35) .. (0.45,-1.05)
+    .. controls (1.05,-0.78) and (1.5,-1.18) .. (1.85,-0.88);
+
+  % Fixed point O above plane pi and foot O' on pi
+  \coordinate (O) at (-0.15,1.05);
+  \coordinate (Op) at (-0.15,-1.05);
+
+  % Inertia ellipsoid B_t E tilted around O, tangent to plane pi at xi
+  % Let's place contact point xi = (0.45, -1.05)
+  \coordinate (Xi) at (0.45,-1.05);
+  \begin{scope}[shift={(O)}, rotate=26]
+    \draw[thick, fill=blue!8, fill opacity=0.85] (0,0) ellipse [x radius=2.15, y radius=1.25];
+    % Polhode curve on ellipsoid
+    \draw[thick, blue!75!black] (-0.95,-0.82) .. controls (-0.35,-0.55) and (0.25,-0.72) .. (0.85,-0.96);
+    \draw[dashed, blue!55] (-0.95,-0.82) .. controls (-0.3,-1.15) and (0.45,-1.15) .. (0.85,-0.96);
+  \end{scope}
+
+  % Center O and foot O'
+  \fill (O) circle (1.7pt) node[above left, inner sep=1.5pt] {$O$};
+  \fill (Op) circle (1.5pt) node[below, inner sep=2pt] {$O'$};
+
+  % Vertical angular momentum vector m from O downward (perpendicular to pi)
+  \draw[->, thick, green!50!black] (O) -- (Op) node[midway, left, fill=white, inner sep=1pt] {$\bm{m}$};
+  \draw[gray] (-0.15,-0.85) -- (0.05,-0.85) -- (0.05,-1.05);
+
+  % Instantaneous angular velocity vector \omega from O to contact point \xi
+  \draw[->, thick, red!75!black] (O) -- (Xi);
+  \fill[red!75!black] (Xi) circle (1.8pt);
+  \node[below right, red!75!black, inner sep=2pt] at (Xi) {$\bm{\xi} = \dfrac{\bm{\omega}}{\sqrt{2T}}$};
+
+  % Label B_t E
+  \node[blue!75!black] at (1.55,1.85) {$B_t E$};
+\end{tikzpicture}

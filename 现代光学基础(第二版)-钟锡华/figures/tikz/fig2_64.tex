@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Grid representing photosensitive pixels / emulsion grains
+  \draw[step=0.5, gray!55, thin] (0,0) grid (3.0,2.0);
+  \draw[thick] (0,0) rectangle (3.0,2.0);
+  \foreach \x in {0.25,0.75,1.25,1.75,2.25,2.75} {
+    \foreach \y in {0.25,0.75,1.25,1.75} {
+      \fill[blue!35] (\x,\y) circle (0.14);
+    }
+  }
+  \draw[<->, thin] (0,-0.25) -- (0.5,-0.25) node[midway, below, font=\scriptsize] {$1/N$};
+  \node[font=\footnotesize] at (1.5,2.3) {像记录介质感光单元阵列};
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 顶部支承梁
+  \fill[pattern=north east lines, pattern color=gray!60] (-1.6,0) rectangle (2.2,0.22);
+  \draw[thick] (-1.6,0) -- (2.2,0);
+
+  \coordinate (O1) at (-0.8,0);
+  \coordinate (O2) at (0.9,0);
+  \fill (O1) circle (1.8pt) (O2) circle (1.8pt);
+
+  % 竖直参考虚线
+  \draw[dashed, gray] (O1) -- ++(0,-2.0);
+  \draw[dashed, gray] (O2) -- ++(0,-2.9);
+
+  % 两根不同长度的摆杆
+  \coordinate (M1) at ($(O1)+(-72:1.9)$);
+  \coordinate (M2) at ($(O2)+(-64:2.85)$);
+  \draw[thick] (O1) -- node[left] {$l_1$} (M1);
+  \draw[thick] (O2) -- node[right=2pt] {$l_2$} (M2);
+
+  % 连接点（离支点等距处的弹簧）
+  \coordinate (S1) at ($(O1)+(-72:1.15)$);
+  \coordinate (S2) at ($(O2)+(-64:1.15)$);
+  \draw[thick, blue!70!black, decorate, decoration={coil, aspect=0.45, segment length=4pt, amplitude=2.8pt}]
+    (S1) -- (S2);
+
+  % 摆球
+  \filldraw[fill=blue!75!black, draw=black] (M1) circle (3.3pt) node[below=2pt] {$m_1$};
+  \filldraw[fill=blue!75!black, draw=black] (M2) circle (4.0pt) node[below=2pt] {$m_2$};
+
+  % 角度标注
+  \draw[->] ($(O1)+(0,-0.72)$) arc[start angle=-90, end angle=-72, radius=0.72];
+  \node at ($(O1)+(-81:0.96)$) {$q_1$};
+  \draw[->] ($(O2)+(0,-0.72)$) arc[start angle=-90, end angle=-64, radius=0.72];
+  \node at ($(O2)+(-77:0.98)$) {$q_2$};
+\end{tikzpicture}

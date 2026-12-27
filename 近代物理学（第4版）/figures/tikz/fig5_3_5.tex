@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  % Vibrational levels v = 0..6 (harmonic, equally spaced)
+  \node[above] at (0, 3.85) {$v$};
+  \foreach \v in {0,1,2,3,4,5,6} {
+    \pgfmathsetmacro{\y}{0.58*\v}
+    \draw[thick] (0.1, \y) -- (4.6, \y);
+    \node[anchor=east, font=\footnotesize] at (0.05, \y) {\v};
+  }
+
+  % Transitions v' <- 0 for v'=1..5
+  \foreach \v/\x in {1/0.8, 2/1.6, 3/2.4, 4/3.2, 5/4.0} {
+    \pgfmathsetmacro{\yt}{0.58*\v}
+    \draw[-Latex, thick, blue!75!black] (\x, 0) -- (\x, \yt);
+    \draw[dashed, gray] (\x, 0) -- (\x, -0.5);
+  }
+
+  % Vibrational band spectrum (decreasing intensity)
+  \draw[thick] (0.1, -2.55) -- (4.6, -2.55);
+  \foreach \v/\x/\h in {1/0.8/1.65, 2/1.6/0.55, 3/2.4/0.18, 4/3.2/0.09, 5/4.0/0.06} {
+    \fill[black!75] ({\x-0.06}, -2.55) rectangle ({\x+0.06}, {-2.55+\h});
+    \node[above, font=\scriptsize] at (\x, {-2.55+\h+0.03}) {$\v\leftarrow 0$};
+  }
+  \draw[-Latex, thin] (2.0, -2.85) -- (3.5, -2.85) node[right] {$\tilde{\nu}$};
+\end{tikzpicture}

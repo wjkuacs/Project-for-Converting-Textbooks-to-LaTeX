@@ -1,0 +1,64 @@
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.58\textwidth,
+    height=6.6cm,
+    xmin=2.45, xmax=3.55,
+    ymin=0, ymax=82,
+    xlabel={$M_{\mathrm{e}^+\mathrm{e}^-}$ (GeV)},
+    ylabel={事例数 / $25\,\mathrm{MeV}$},
+    xtick={2.5, 2.75, 3.0, 3.25, 3.5},
+    ytick={0, 10, 20, 30, 40, 50, 60, 70, 80},
+    tick label style={font=\small},
+    label style={font=\small},
+    axis lines=left,
+    clip=false,
+    ybar interval,
+    bar width=1,
+]
+% 正常磁场电流（斜线阴影）
+\addplot[
+    fill=blue!20,
+    postaction={pattern=north east lines, pattern color=blue!55},
+    draw=black!75,
+    line width=0.45pt,
+] coordinates {
+    (2.50, 4) (2.525, 11) (2.55, 6) (2.575, 4)
+    (2.60, 3) (2.625, 5) (2.65, 2) (2.675, 4)
+    (2.70, 5) (2.725, 3) (2.75, 6) (2.775, 4)
+    (2.80, 5) (2.825, 4) (2.85, 7) (2.875, 3)
+    (2.90, 5) (2.925, 4) (2.95, 7) (2.975, 8)
+    (3.00, 12) (3.025, 14) (3.05, 18) (3.075, 28)
+    (3.10, 80) (3.125, 36) (3.15, 24) (3.175, 10)
+    (3.20, 5) (3.225, 2) (3.25, 1) (3.275, 0)
+    (3.30, 1) (3.325, 0) (3.35, 1) (3.375, 0)
+    (3.40, 1) (3.425, 1) (3.45, 2) (3.475, 1)
+    (3.50, 0)
+};
+
+% 电流减小10%（空心台阶线）
+\addplot[
+    draw=red!75!black,
+    line width=0.8pt,
+    fill=none,
+    const plot,
+    ybar interval=false,
+] coordinates {
+    (2.50, 2) (2.55, 3) (2.60, 2) (2.65, 3) (2.70, 2)
+    (2.75, 3) (2.80, 4) (2.85, 3) (2.90, 4) (2.95, 5)
+    (3.00, 7) (3.05, 11) (3.075, 19) (3.10, 79)
+    (3.125, 21) (3.15, 9) (3.175, 4) (3.20, 2) (3.25, 0)
+    (3.35, 1) (3.40, 0) (3.475, 1) (3.50, 0)
+};
+
+% 峰值标注
+\node[font=\footnotesize, anchor=east] at (axis cs:3.04, 75) {242 个事例};
+\draw[->, >=Stealth, line width=0.5pt] (axis cs:3.045, 75) -- (axis cs:3.098, 75);
+\draw[<-, >=Stealth, line width=0.5pt] (axis cs:3.127, 75) -- (axis cs:3.22, 75);
+
+% 图例（手动放置以避免遮挡）
+\draw[fill=blue!20, postaction={pattern=north east lines, pattern color=blue!55}, draw=black!75, line width=0.4pt] (axis cs:2.52, 62) rectangle (axis cs:2.57, 65.5);
+\node[font=\footnotesize, anchor=west] at (axis cs:2.58, 63.75) {正常磁场电流};
+\draw[draw=red!75!black, line width=0.8pt] (axis cs:2.52, 55.5) rectangle (axis cs:2.57, 59);
+\node[font=\footnotesize, anchor=west] at (axis cs:2.58, 57.25) {电流减小 10\%};
+\end{axis}
+\end{tikzpicture}

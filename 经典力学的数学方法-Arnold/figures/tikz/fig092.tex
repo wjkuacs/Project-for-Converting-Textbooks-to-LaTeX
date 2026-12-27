@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 频率轴
+  \draw[->] (0,0) -- (8.8,0) node[right] {$\omega$};
+
+  % 原系统本征频率 \omega_1, ..., \omega_n（蓝实心点，标在下方）
+  \foreach \x/\lbl in {0.8/\omega_1, 2.3/\omega_2, 3.8/\omega_3, 6.2/\omega_{n-1}, 7.8/\omega_n} {
+    \fill[blue!75!black] (\x,0) circle (2.2pt);
+    \node[below=4pt, blue!75!black] at (\x,0) {$\lbl$};
+  }
+
+  % 约束系统本征频率 \omega_1', ..., \omega_{n-1}'（红空心圆，标在上方）
+  \foreach \x/\lbl in {1.55/\omega_1', 3.05/\omega_2', 7.0/\omega_{n-1}'} {
+    \filldraw[fill=white, draw=red!75!black, thick] (\x,0) circle (2.3pt);
+    \node[above=4pt, red!75!black] at (\x,0) {$\lbl$};
+  }
+
+  % 省略号
+  \node at (5.0,0.38) {$\cdots$};
+  \node at (5.0,-0.38) {$\cdots$};
+\end{tikzpicture}

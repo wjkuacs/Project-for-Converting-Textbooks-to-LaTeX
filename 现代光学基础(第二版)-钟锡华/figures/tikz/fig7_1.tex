@@ -1,0 +1,79 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % (a) 物光波前
+  \begin{scope}[xshift=0cm]
+    % 简单几何化的天鹅/鹅形物体轮廓（清晰矢量）
+    \draw[thick, fill=blue!8]
+      (-1.55,-0.15) .. controls (-1.75,0.2) and (-1.65,0.75) .. (-1.45,1.05)
+      .. controls (-1.35,1.2) and (-1.2,1.25) .. (-1.1,1.15)
+      .. controls (-1.15,1.08) and (-1.25,1.05) .. (-1.22,0.95)
+      .. controls (-1.18,0.85) and (-1.35,0.5) .. (-1.25,0.15)
+      .. controls (-1.15,-0.1) and (-0.85,-0.15) .. (-0.65,-0.1)
+      .. controls (-0.75,-0.35) and (-1.05,-0.52) .. (-1.35,-0.48)
+      .. controls (-1.52,-0.45) and (-1.62,-0.3) .. (-1.55,-0.15) -- cycle;
+    \draw[thick] (-1.45,1.05) -- (-1.68,1.12) -- (-1.48,0.98);
+    \draw[->] (-1.12,0.12) -- (-0.42,0.38);
+
+    % 坐标轴
+    \draw[->] (0.0,-0.8) -- (0.0,1.45) node[above] {$x$};
+    \draw[->] (0.0,0.0) -- (1.6,0.0) node[right] {$z$};
+    \draw[->] (0.0,0.0) -- (-0.65,-0.65) node[below left] {$y$};
+
+    % 记录平面示意
+    \draw[thick, dashed, blue!60!black] (0.0,-0.6) -- (0.0,1.2);
+    % 波前弧线
+    \foreach \r in {-0.85,-0.55,-0.25} {
+      \draw[blue!70!black, thin] (\r,0.9) .. controls (\r+0.15,0.45) and (\r+0.15,-0.05) .. (\r,-0.45);
+    }
+    % 透射/传播波前与观察眼
+    \draw[thick, blue!70!black] (0.35,0.9) .. controls (0.55,0.4) and (0.55,-0.1) .. (0.35,-0.5);
+    \draw[thick, blue!70!black] (0.65,0.8) .. controls (0.85,0.35) and (0.85,-0.05) .. (0.65,-0.4);
+    \node[above right] at (0.15,0.15) {$\tilde{O}$};
+    \node[below] at (0.55,-0.48) {$\tilde{O}$ 波};
+
+    % 眼睛
+    \begin{scope}[shift={(1.45,0.75)}, rotate=20]
+      \draw[thick] (-0.35,0.18) -- (0,0) -- (-0.35,-0.18);
+      \draw[thick] (-0.25,0.13) arc[start angle=150, end angle=210, radius=0.26];
+      \fill (-0.18,0) circle (0.04);
+    \end{scope}
+    \node[below] at (-0.2,-1.15) {(a)};
+  \end{scope}
+
+  % (b) 若再现物光波前必将再现物体
+  \begin{scope}[xshift=5.2cm]
+    % 虚像轮廓
+    \draw[thick, dashed, gray!80!black]
+      (-1.55,-0.15) .. controls (-1.75,0.2) and (-1.65,0.75) .. (-1.45,1.05)
+      .. controls (-1.35,1.2) and (-1.2,1.25) .. (-1.1,1.15)
+      .. controls (-1.15,1.08) and (-1.25,1.05) .. (-1.22,0.95)
+      .. controls (-1.18,0.85) and (-1.35,0.5) .. (-1.25,0.15)
+      .. controls (-1.15,-0.1) and (-0.85,-0.15) .. (-0.65,-0.1)
+      .. controls (-0.75,-0.35) and (-1.05,-0.52) .. (-1.35,-0.48)
+      .. controls (-1.52,-0.45) and (-1.62,-0.3) .. (-1.55,-0.15) -- cycle;
+    \draw[dashed, gray!80!black] (-1.45,1.05) -- (-1.68,1.12) -- (-1.48,0.98);
+
+    % 坐标轴
+    \draw[->] (0.0,-0.8) -- (0.0,1.45) node[above] {$x$};
+    \draw[->] (0.0,0.0) -- (1.6,0.0) node[right] {$z$};
+    \draw[->] (0.0,0.0) -- (-0.65,-0.65) node[below left] {$y$};
+
+    % 全息面
+    \draw[very thick, blue!50!black] (0.0,-0.65) -- (0.0,1.25);
+
+    % 再现波前（实线在右侧，虚线反延到左侧）
+    \draw[thick, blue!70!black] (0.35,0.9) .. controls (0.55,0.4) and (0.55,-0.1) .. (0.35,-0.5);
+    \draw[thick, blue!70!black] (0.65,0.8) .. controls (0.85,0.35) and (0.85,-0.05) .. (0.65,-0.4);
+    \draw[dashed, blue!50!black] (-0.55,0.85) -- (0.0,0.65);
+    \draw[dashed, blue!50!black] (-0.55,-0.35) -- (0.0,-0.15);
+    \node[above right] at (0.15,0.15) {$\tilde{O}$};
+    \node[below] at (0.55,-0.48) {$\tilde{O}$ 波};
+
+    % 眼睛
+    \begin{scope}[shift={(1.45,0.75)}, rotate=20]
+      \draw[thick] (-0.35,0.18) -- (0,0) -- (-0.35,-0.18);
+      \draw[thick] (-0.25,0.13) arc[start angle=150, end angle=210, radius=0.26];
+      \fill (-0.18,0) circle (0.04);
+    \end{scope}
+    \node[below] at (-0.2,-1.15) {(b)};
+  \end{scope}
+\end{tikzpicture}

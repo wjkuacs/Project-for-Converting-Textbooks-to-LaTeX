@@ -1,0 +1,931 @@
+\chapter{*Green（格林）函数法}
+
+在物理学中我们常遇到的是带有源项的问题，用非齐次偏微分方程来描述，这里我们仍限制在讨论线性方程的范围。
+
+大家所熟悉的点电荷产生的场，当空间中有一定的电荷分布时，由于电荷产生的电势场具有线性叠加性，因此我们可以把点电荷的场对电荷的分布进行叠加或用积分的方法，把这一分布的场进行积分，得到这一电荷分布产生的场。这种思想方法广泛地出现在非齐次线性微分方程解法中。
+
+对于满足一定边界条件的非齐次线性微分方程的解，当其源项即非齐次项具有一定的分布时，我们首先研究在这一边界条件下，这一非齐次方程的非齐次项为点源时的解。这一点源解，就称为方程左边的微分算子的 Green 函数，通常我们称 Green 函数为点源的函数。而同一个非齐次方程，在不同的边界条件下，其点源函数即 Green 函数是不同的。对于无边界点源的非齐次方程的解，就称为这一方程的基本解，或称为方程左边的微分算子的基本解。
+
+在物理学中，把微分算子的基本解和 Green 函数，习惯上统称为 Green 函数。但在本章中我们把它们区分开。这里我们仅介绍常用的三类方程，即三类算子的基本解与 Green 函数。
+
+\section{微分算子的基本解和 Green 函数的定义}
+
+我们所研究的二阶偏微分方程的普遍形式为
+\begin{equation}
+  Lu(x_0, x_1, x_2, x_3) = f(x_0, x_1, x_2, x_3)
+\end{equation}
+其中 $L$ 为二阶微分算子，其形式为
+\begin{equation}
+  L = a_{ij}\frac{\partial^2}{\partial x_i\partial x_j} + b_i\frac{\partial}{\partial x_i} + c, \quad i, j = 0, 1, 2, 3
+\end{equation}
+$a_{ij}, b_i, c$ 都为 $(x_0, x_1, x_2, x_3)$ 的函数。为了书写方便我们把时间参数 $t$ 记为 $x_0$，上式采用 Einstein 求和规则。
+
+当 $a_{ij}, b_i, c$ 为常数时，即算子 $L$ 中的系数皆为常数时，方程 (18.1.1) 式为常系数二阶偏微分方程。我们目前所研究的三类方程，即波动方程、输运方程和 Laplace 方程，都是常系数二阶偏微分方程。对于这三类方程的定解问题，我们将采用 Green 函数法来求解，即利用算子 $L$ 的 Green 函数来求解，而算子 $L$ 的 Green 函数又与定解条件中的边界条件（B.C.）联系在一起。
+
+首先我们考虑无边界条件（B.C.）的情况，也就是在无穷空间中求解微分方程：
+\begin{equation}
+  Lu(x) = f(x), \quad x \in \mathbb{R}^{n+1},\ n \leqslant 3
+\end{equation}
+这里我们对自变量 $(x_0, x_1, x_2, x_3)$ 采用压缩简记法，即上述自变量统一记为 $x$，空间变量 $(x_1, x_2, x_3) \in \mathbb{R}^3$，而时间变量 $t = x_0 \in \mathbb{R}^1$。当我们讨论的物理问题空间为三维时，加上时间变量即 $x \in \mathbb{R}^{3+1}$；当空间为二维时，加上时间变量即 $x \in \mathbb{R}^{2+1}$；当空间为一维时，加上时间变量即 $x \in \mathbb{R}^{1+1}$。若物理问题不随时间变化则对应三维、二维和一维空间，$x \in \mathbb{R}^3$，$x \in \mathbb{R}^2$ 和 $x \in \mathbb{R}^1$。这种压缩简记法，在我们抽象的讨论中显得方便，而对具体问题讨论时，我们将把具体的空间坐标写出。
+
+注意：符号 $\mathbb{R}^{3+1} = \mathbb{R}^3 \times \mathbb{R}^1$，表示 $\mathbb{R}^3$ 空间与 $\mathbb{R}^1$ 的 Descartes（笛卡儿）积，读者只需了解其表示的时空坐标的维数关系即可。
+
+\begin{definition}[算子 $L$ 的基本解]
+对方程 (18.1.3) 式求解，我们首先定义函数 $G_0(x, x')$，它满足方程
+\begin{equation}
+  LG_0(x, x') = \delta(x - x'), \quad x, x' \in \mathbb{R}^{n+1},\ n \leqslant 3
+\end{equation}
+其中 $\delta(x - x')$ 表示在 $x' = (x_0', x_1', x_2', x_3')$ 的点源。我们称 $G_0(x, x')$ 为算子 $L$ 的基本解（在物理学中通常称 $G_0(x, x')$ 为算子 $L$ 的无界空间的 Green 函数，亦简称为 Green 函数）。
+\end{definition}
+
+当 $x \in \mathbb{R}^{1+1}$ 时：
+\begin{align}
+  G_0(x, x') &= G_0(x, x'; t, t') \\
+  \delta(x - x') &= \delta(x - x')\delta(t - t')
+\end{align}
+当 $x \in \mathbb{R}^{2+1}$ 时：
+\begin{align}
+  G_0(x, x') &= G_0(x, x', y, y'; t, t') \\
+  \delta(x - x') &= \delta(x - x')\delta(y - y')\delta(t - t')
+\end{align}
+当 $x \in \mathbb{R}^{3+1}$ 时：
+\begin{align}
+  G_0(x, x') &= G_0(\boldsymbol{r}, \boldsymbol{r}'; t, t') \\
+  \delta(x - x') &= \delta(\boldsymbol{r} - \boldsymbol{r}')\delta(t - t')
+\end{align}
+以上给出了 $G_0$ 在不同维数空时中的表现形式。如果算子和点源都与时间无关，则把上面式子中的时间坐标及含时间的项去掉即可。
+
+算子 $L$ 的基本解 $G_0$ 可以写成
+\begin{equation}
+  G_0(x, x') = L^{-1}\delta(x - x') + u_0(x)
+\end{equation}
+其中 $u_0(x)$ 是相应的齐次方程的解，即
+\begin{equation}
+  Lu_0(x) = 0
+\end{equation}
+而 $L^{-1}$ 是算子 $L$ 的逆算子，其满足
+\begin{equation}
+  L^{-1}\cdot L = I
+\end{equation}
+$I$ 为恒等算子，而 $L^{-1}\delta(x - x')$ 是方程 (18.1.4) 式的特解。
+
+在通常情况下，我们主要是求出特解：
+\begin{equation}
+  G_0(x, x') = L^{-1}\delta(x - x')
+\end{equation}
+下面我们在特解的意义下，看 $G_0$ 所具有的形式。由 $\delta$ 函数的 Fourier 变换式
+\begin{equation}
+  \delta(x - x') = \frac{1}{(2\pi)^{n+1}}\int \mathrm{e}^{\mathrm{i}k_\alpha(x_\alpha - x_\alpha')}\,\mathrm{d}k, \quad n \leqslant 3
+\end{equation}
+其中 $\mathrm{d}k = \mathrm{d}k_0\cdots\mathrm{d}k_n$，而 $\alpha$ 为重复指标求和：$\alpha = 0, 1, \dots, n$。由 $L$ 算子的具体形式 (18.1.2) 式及算子 $L$ 对指数函数上 $x_\alpha$ 的作用及其逆算子的形式可得
+\begin{align}
+  G_0(x, x') &= L^{-1}\delta(x - x') \nonumber \\
+             &= \frac{1}{(2\pi)^{n+1}}\int L^{-1}\mathrm{e}^{\mathrm{i}k_\alpha(x_\alpha - x_\alpha')}\,\mathrm{d}k \nonumber \\
+             &= \frac{1}{(2\pi)^{n+1}}\int \frac{\mathrm{e}^{\mathrm{i}k_\alpha(x_\alpha - x_\alpha')}\,\mathrm{d}k}{c + \mathrm{i}k_0 b_0 + \dots + \mathrm{i}k_n b_n + (\mathrm{i}k_0)^2 a_{00} + (\mathrm{i}k_0)(\mathrm{i}k_1)a_{01} + \dots + (\mathrm{i}k_n)^2 a_{nn}}
+\end{align}
+具体 $G_0$ 的计算应由 $L$ 的具体形式，即其系数 $a, b, c$ 的具体值代入上式，最后利用复变函数的积分，在无穷的 $k$ 空间中把积分算出，后面我们将会对某些具体的算子给出此积分算法的例子。
+
+为什么我们称 $G_0$ 为算子 $L$ 的基本解呢？我们观察方程 (18.1.1) 式，即
+\begin{equation}
+  Lu(x) = f(x)
+\end{equation}
+由于 $G_0(x, x')$ 为在 $x'$ 点的点源函数解，则全空间的解 $u(x)$ 就可由对源的分布 $f(x)$ 的积分给出，即可写成解的形式：
+\begin{equation}
+  u(x) = u_0(x) + \int f(x')G_0(x, x')\,\mathrm{d}x'
+\end{equation}
+其中 $u_0(x)$ 为相应齐次方程的解即 $Lu_0(x) = 0$。
+
+我们很容易验证由基本解 $G_0$ 所构成的解 (18.1.18) 式是满足方程 (18.1.17) 式的：以算子 $L$ 作用于解 (18.1.18) 式的两边，由于 $L$ 只对变量 $x$ 作用，我们有
+\begin{align*}
+  Lu(x) &= Lu_0(x) + L\int f(x')G_0(x, x')\,\mathrm{d}x' \\
+        &= \int f(x')LG_0(x, x')\,\mathrm{d}x' \\
+        &= \int f(x')\delta(x - x')\,\mathrm{d}x' = f(x)
+\end{align*}
+因此只要知道 $G_0(x, x')$ 的具体形式，则非齐次方程 (18.1.17) 式的解立即可以由 (18.1.18) 式得到。当然 (18.1.18) 式的积分要算出可能是比较困难的，但 (18.1.18) 式就是解的形式，因此称 $G_0$ 为方程 (18.1.1) 式的基本解。如果在一些物理问题中，积分不能解析地求出，起码可由数值计算得到。
+
+下面我们对 Green 函数给出具体的定义。
+
+\begin{definition}[Green 函数]
+函数 $G(x, x')$ 满足如下在一定边界条件（B.C.）下的点源方程：
+\begin{equation}
+  \begin{cases}
+    LG(x, x') = \delta(x - x'), \\
+    \text{B.C.}
+  \end{cases}
+\end{equation}
+则称 $G(x, x')$ 为在边界条件 B.C. 下算子 $L$ 的 Green 函数。一般情况下 B.C. 为第一、二、三类边界条件。
+\end{definition}
+
+注意：当 B.C. 为第二类齐次边界条件时，Laplace 算子的 Green 函数是不存在的。从物理上看我们很容易理解这一结果：
+
+例如 $G(\boldsymbol{r}, \boldsymbol{r}')$ 代表区域 $\Omega$ 内稳定分布的温度场，而在 $\Omega$ 内的 $\boldsymbol{r}'$ 处有一个点热源 $\delta(\boldsymbol{r} - \boldsymbol{r}')$ 其功率不随时间变化。如果边界条件是第二类齐次边界条件，即 $\left.\dfrac{\partial}{\partial n}G(\boldsymbol{r}, \boldsymbol{r}')\right|_{\partial\Omega} = 0$（$\boldsymbol{n}$ 为边界 $\partial\Omega$ 的外法向），它表示边界是绝热的，此时 $\Omega$ 内的温度就会不断上升，它不可能是个稳定分布，因此这样的 Green 函数 $G(\boldsymbol{r}, \boldsymbol{r}')$ 不可能存在。
+
+又例如 $G(\boldsymbol{r}, \boldsymbol{r}')$ 表示区域 $\Omega$ 内 $\boldsymbol{r}'$ 处有一个负的点电荷产生的电势，其满足
+\begin{equation}
+  \nabla^2 G(\boldsymbol{r}, \boldsymbol{r}') = -\frac{1}{\varepsilon}\delta(\boldsymbol{r} - \boldsymbol{r}')
+\end{equation}
+则必定是有很多电力线终止于该 $\boldsymbol{r}'$ 点，电力线应该由边界 $\partial\Omega$ 上发出。但如果是第二类边界条件 $\left.\dfrac{\partial}{\partial n}G(\boldsymbol{r}, \boldsymbol{r}')\right|_{\partial\Omega} = 0$，它表示 $\partial\Omega$ 上没有电荷，不可能有电力线从边界上出发的，因此这样的势场在 $\Omega$ 内是不可能存在的，即这样的 Green 函数是不存在的。
+
+\section{Laplace 算子的基本解}
+
+\subsection{三维 Laplace 算子的基本解}
+
+三维 Laplace 算子的基本解 $G_0(\boldsymbol{r}, \boldsymbol{r}')$ 满足方程
+\begin{equation}
+  \nabla^2 G_0(\boldsymbol{r}, \boldsymbol{r}') = \delta(\boldsymbol{r} - \boldsymbol{r}')
+\end{equation}
+我们在第十一章中曾介绍了三维 $\delta$ 函数的一个重要表达式：
+\begin{equation}
+  \delta(\boldsymbol{r}) = -\frac{1}{4\pi}\nabla^2\frac{1}{r}
+\end{equation}
+对比方程 (18.2.1) 式，立即可以得到 $G_0(\boldsymbol{r}, \boldsymbol{r}')$ 的表达式：
+\begin{equation}
+  G_0(\boldsymbol{r}, \boldsymbol{r}') = -\frac{1}{4\pi}\cdot\frac{1}{|\boldsymbol{r} - \boldsymbol{r}'|}
+\end{equation}
+这一基本解当然可由上一节所介绍的，对 $\delta$ 函数进行 Fourier 变换，再按求解方程的程序解得。由于这一方程的解法后面我们会详细给出，这里不再重复。
+
+方程 (18.2.3) 式中的 $G_0(\boldsymbol{r}, \boldsymbol{r}')$ 是在三维无界空间中，在 $\boldsymbol{r}'$ 处有一单位强度的点源所产生的场。
+
+\begin{example}
+在三维无界真空中电荷密度分布为 $\rho(\boldsymbol{r})$，求在此空间中的电势分布 $u(\boldsymbol{r})$。
+\end{example}
+
+解：在此空间中静电势 $u(\boldsymbol{r})$ 满足 Poisson 方程
+\begin{equation}
+  \nabla^2 u(\boldsymbol{r}) = -\frac{1}{\varepsilon_0}\rho(\boldsymbol{r})
+\end{equation}
+要解此方程，首先解在此空间中单位点电荷满足的方程
+\begin{equation}
+  \nabla^2 G_0(\boldsymbol{r}, \boldsymbol{r}') = -\frac{1}{\varepsilon_0}\delta(\boldsymbol{r} - \boldsymbol{r}')
+\end{equation}
+这一方程的解为
+\begin{equation}
+  G_0(\boldsymbol{r}, \boldsymbol{r}') = \frac{1}{4\pi\varepsilon_0}\cdot\frac{1}{|\boldsymbol{r} - \boldsymbol{r}'|}
+\end{equation}
+这是单位源在 $\boldsymbol{r}'$ 处而在 $\boldsymbol{r}$ 处观测到的电势分布，因此对源 $\rho(\boldsymbol{r}')$ 所在的区域进行积分，即把每个点源产生的场进行总的叠加，我们可得方程 (18.2.4) 式的解为
+\begin{equation}
+  u(\boldsymbol{r}) = u_0 + \frac{1}{4\pi\varepsilon_0}\int \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,\mathrm{d}\boldsymbol{r}'
+\end{equation}
+这就得到在整个空间中任一观测点 $\boldsymbol{r}$ 的电势，即在整个空间中电势场的分布，其中 $u_0$ 为我们对电势零点的选择。
+
+\subsection{二维 Laplace 算子的基本解}
+
+二维 Laplace 算子的基本解满足方程
+\begin{equation}
+  \left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right)G_0(x, y; x', y') = \delta(x - x')\delta(y - y')
+\end{equation}
+则
+\begin{equation}
+  G_0(x, y; x', y') = -\frac{1}{2\pi}\ln\frac{1}{\rho} = \frac{1}{2\pi}\ln\rho
+\end{equation}
+其中 $\rho = \sqrt{(x - x')^2 + (y - y')^2}$。
+
+这一基本解的求得，用前面介绍的 $\delta$ 函数的 Fourier 变换的方程的求解程序是较为复杂的，因此我们采取验证的方法，即验证 (18.2.9) 式的 $G_0(x, y; x', y')$ 的形式满足方程 (18.2.8) 式。
+
+\textbf{验证：}由于 $G_0$ 在 $\rho = 0$ 点有奇异性，故考虑不包含 $\rho = 0$ 即 $(x', y')$ 点的环形区域：以 $(x', y')$ 点为圆心以 $\varepsilon$ 为半径（$\varepsilon$ 很小）的圆周 $C_\varepsilon$ 为内边界，以 $\dfrac{1}{\varepsilon}$ 为半径的大圆周 $C_{1/\varepsilon}$ 为外边界所围成的环形 $S$。则由方程 (18.2.8) 式可知 $G_0$ 在区域 $S$ 中为调和函数，即满足 $\left(\dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}\right)G_0(x, y; x', y') = 0$。考虑定义在 $\mathbb{R}^2$ 上的无穷可微的（即光滑的）函数 $u(x, y)$，则当 $\rho \to \infty$ 时，$u(x, y) \to 0$。
+
+由 Green 公式
+\begin{equation}
+  \int_S (u\nabla^2 v - v\nabla^2 u)\,\mathrm{d}x\,\mathrm{d}y = \int_{\partial S}\left(u\frac{\partial v}{\partial n} - v\frac{\partial u}{\partial n}\right)\mathrm{d}l
+\end{equation}
+其中 $\nabla^2$ 为二维 Laplace 算子，$\partial S$ 为 $S$ 的边界，由 $C_\varepsilon$ 与 $C_{1/\varepsilon}$ 组成，边界的走向即 $\mathrm{d}l$ 的正方向按通常约定使积分区域在自己的左边为正方向，即 $C_{1/\varepsilon}$ 的正方向为逆时针方向，而 $C_\varepsilon$ 的正方向为顺时针方向，式中的 $\boldsymbol{n}$ 为 $S$ 区域的外法向，对 $C_{1/\varepsilon}$ 是 $\rho$ 的正向，对 $C_\varepsilon$ 是 $-\rho$ 方向。
+
+对上式取 $v = G_0$，并考虑到在 $S$ 中 $\nabla^2 G_0 = 0$，有
+\begin{equation}
+  \int_S -G_0\nabla^2 u\,\mathrm{d}x\,\mathrm{d}y = \oint_{C_\varepsilon}\left(u\frac{\partial G_0}{\partial\rho} - G_0\frac{\partial u}{\partial\rho}\right)\mathrm{d}l + \oint_{C_{1/\varepsilon}}\left(u\frac{\partial G_0}{\partial\rho} - G_0\frac{\partial u}{\partial\rho}\right)\mathrm{d}l
+\end{equation}
+其中等式右边第一项积分中 $\dfrac{\partial}{\partial n}$ 和 $\dfrac{\partial}{\partial\rho}$ 差一负号，故把对 $C_\varepsilon$ 的环路积分由顺时针方向变为逆时针方向。第二项积分，当 $\varepsilon \to 0$ 时，$\rho \to \infty$，即 $u \to 0$，且 $u$ 为无穷可微，即有 $\rho \to \infty$ 时，$\dfrac{\partial u}{\partial\rho} \to 0$，故第二项积分为零。上式变为
+\begin{equation}
+  -\int_S G_0\nabla^2 u\,\mathrm{d}x\,\mathrm{d}y = \oint_{C_\varepsilon}\left(u\frac{\partial G_0}{\partial\rho} - G_0\frac{\partial u}{\partial\rho}\right)\mathrm{d}l
+\end{equation}
+上式等式右边为两积分项，先看其中一项：由 $G_0(x, y; x', y') = \dfrac{1}{2\pi}\ln\rho$，且在 $C_\varepsilon$ 上积分即为 $\rho = \varepsilon$，当 $\varepsilon \to 0$ 即 $\rho \to 0$ 时有
+\begin{align}
+  \left|\oint_{C_\varepsilon}\left(G_0\frac{\partial u}{\partial\rho}\right)\mathrm{d}l\right|
+  &\leqslant \oint_{C_\varepsilon} |G_0|\left|\frac{\partial u}{\partial\rho}\right|\mathrm{d}l
+   = \oint_{C_\varepsilon} \frac{1}{2\pi}\ln\frac{1}{\rho}\left|\frac{\partial u}{\partial\rho}\right|\mathrm{d}l \nonumber \\
+  &\leqslant \max|\nabla u|\,\varepsilon\ln\frac{1}{\varepsilon} \to 0
+\end{align}
+而当 $\varepsilon \to 0$ 时另一项积分为
+\begin{equation}
+  \oint_{C_\varepsilon} u\frac{\partial G_0}{\partial\rho}\,\mathrm{d}l = \frac{1}{2\pi}\oint_{C_\varepsilon} \frac{1}{\rho}u(x, y)\,\mathrm{d}l = \frac{1}{2\pi\varepsilon}\oint_{C_\varepsilon} u(x, y)\,\mathrm{d}l \to u(x', y')
+\end{equation}
+故方程 (18.2.12) 式为
+\begin{equation}
+  -\int_S G_0(x, y; x', y')\nabla^2 u(x, y)\,\mathrm{d}x\,\mathrm{d}y = -u(x', y')
+\end{equation}
+% TODO: 原书 (18.2.12)–(18.2.15) 符号略有颠倒，按 (18.2.10) 令 v=G_0，C_\varepsilon 顺时针变逆时针得 +\oint (G_0 \partial_\rho u - u \partial_\rho G_0)dl = -u(x',y')，即 \int G_0 \nabla^2 u = u(x',y')
+此关系式与 $G_0$ 所满足的方程 (18.2.8) 式是等价的。因为我们用 $\nabla'^2$（$\nabla'$ 表示对 $(x', y')$ 变量作用）作用上式两边，即可得
+\begin{equation}
+  \int_S \nabla'^2 G_0(x, y; x', y')\nabla^2 u(x, y)\,\mathrm{d}x\,\mathrm{d}y = \nabla'^2 u(x', y')
+\end{equation}
+此等式说明了 $\nabla^2 G_0$ 的作用为二维 $\delta$ 函数，即
+\begin{equation}
+  \nabla^2 G_0(x, y; x', y') = \delta(x - x')\delta(y - y')
+\end{equation}
+这就验证了二维 Laplace 算子基本解的形式 (18.2.9) 式的正确性。
+
+\subsection{一维 Laplace 算子的基本解}
+
+一维 Laplace 算子的基本解满足方程
+\begin{equation}
+  \frac{\partial^2}{\partial x^2}G_0(x; x') = \delta(x - x')
+\end{equation}
+则基本解 $G_0$ 的表达式为
+\begin{equation}
+  G_0(x; x') = \frac{1}{2}|x - x'|
+\end{equation}
+
+\begin{proof}
+由 $G_0(x; x')$ 的形式容易得
+\[
+  \frac{\partial}{\partial x}G_0(x; x') = \begin{cases} \dfrac{1}{2}, & x \geqslant x', \\[6pt] -\dfrac{1}{2}, & x < x', \end{cases}
+\]
+即可得 $\dfrac{\partial^2}{\partial x^2}G_0(x; x') = \delta(x - x')$。
+\end{proof}
+
+\subsection{基本解的对称性}
+
+首先介绍高维 Laplace 算子基本解的表达式。当 $n \geqslant 3$ 时，$\mathbb{R}^n$ 中的 Laplace 算子的基本解为
+\begin{equation}
+  G_0(x, x') = -\frac{1}{(n - 2)S_n}\cdot\frac{1}{|x - x'|^{n-2}}, \quad x, x' \in \mathbb{R}^n
+\end{equation}
+其中 $S_n = \dfrac{2\pi^{\frac{n}{2}}}{\Gamma\!\left(\frac{n}{2}\right)}$ 是 $n$ 维单位球面的面积。
+
+由一、二、三维及高维 Laplace 算子基本解的表达式可看出，$x$ 和 $x'$ 是对称的，即
+\begin{equation}
+  G_0(x, x') = G_0(x', x), \quad x, x' \in \mathbb{R}^n,\ n = 1, 2, 3, \dots
+\end{equation}
+
+\section{Laplace 算子的 Green 函数}
+
+下面我们讨论 $\mathbb{R}^n$（$n \leqslant 3$）中某一区域 $\Omega$ 上的 Laplace 算子的 Green 函数。定义在 $\Omega$ 上满足齐次边界条件的 Laplace 算子的 Green 函数 $G(x, x')$ 为
+\begin{align}
+  \nabla^2 G(x, x') &= \delta(x - x'), \quad x, x' \in \Omega \\
+  \left.\left(G + \beta\frac{\partial G}{\partial n}\right)\right|_{\partial\Omega} &= 0
+\end{align}
+其中 $n$ 为边界 $\partial\Omega$ 的外法向，而边界条件 (18.3.2) 式只表示一、三类齐次边界条件，因为我们知道第二类齐次边界条件下 $G$ 是不存在的。
+
+我们感兴趣的是如何由 Green 函数给出如下 Poisson 方程定解问题的解：
+\begin{align}
+  \nabla^2 u(x) &= f(x), \quad x \in \Omega \subset \mathbb{R}^n \\
+  \left.\left(u + \beta\frac{\partial u}{\partial n}\right)\right|_{\partial\Omega} &= \varphi(x_0), \quad x_0 \in \partial\Omega
+\end{align}
+注意：Green 函数定义中的 $\Omega$ 与 $\partial\Omega$ 均与定解问题一致。
+
+下面我们以二维 Poisson 方程定解问题为例，给出用 Green 函数表示解的具体方法。
+
+\begin{example}
+考虑二维 Poisson 方程的定解问题：
+\begin{align}
+  \nabla^2 u(x, y) &= f(x, y), \quad (x, y) \in \Omega \subset \mathbb{R}^2 \\
+  u(x, y)\big|_{\partial\Omega} &= \varphi(x_0, y_0), \quad (x_0, y_0) \in \partial\Omega
+\end{align}
+\end{example}
+
+解：设在 $\Omega$ 内的 $(x', y')$ 点有一点源，则点源函数即基本解 $G_0(x, y; x', y')$ 满足
+\[
+  \nabla^2 G_0(x, y; x', y') = \delta(x - x')\delta(y - y')
+\]
+取一个小正数 $\varepsilon$，以 $(x', y')$ 为圆心，$\varepsilon$ 为半径作圆 $C_\varepsilon$，则在 $\partial\Omega$ 和 $C_\varepsilon$ 围成的区域 $S$ 中（如图 18.3.1），应用 Green 公式：
+
+\begin{center}
+  \input{figures/tikz/fig18_3_1.tex}
+  \captionof{figure}{区域 $\Omega$ 与排除小圆 $C_\varepsilon$}
+\end{center}
+
+\begin{equation}
+  \int_S (u\nabla^2 G_0 - G_0\nabla^2 u)\,\mathrm{d}x\,\mathrm{d}y = \oint_{\partial\Omega}\left(u\frac{\partial G_0}{\partial n} - G_0\frac{\partial u}{\partial n}\right)\mathrm{d}l + \oint_{C_\varepsilon}\left(u\frac{\partial G_0}{\partial n} - G_0\frac{\partial u}{\partial n}\right)\mathrm{d}l
+\end{equation}
+注意到 $(x', y')$ 不在区域 $S$ 中，故有
+\[
+  \int_S u(x, y)\nabla^2 G_0(x, y; x', y')\,\mathrm{d}x\,\mathrm{d}y = \int_S u(x, y)\delta(x - x')\delta(y - y')\,\mathrm{d}x\,\mathrm{d}y = 0
+\]
+且在 $C_\varepsilon$ 上，$\dfrac{\partial}{\partial n} = -\dfrac{\partial}{\partial\rho}$，则 (18.3.7) 式变为
+\begin{equation}
+  -\int_S G_0\nabla^2 u\,\mathrm{d}x\,\mathrm{d}y = \oint_{\partial\Omega}\left(u\frac{\partial G_0}{\partial n} - G_0\frac{\partial u}{\partial n}\right)\mathrm{d}l + \oint_{C_\varepsilon}\left(u\frac{\partial G_0}{\partial\rho} - G_0\frac{\partial u}{\partial\rho}\right)\mathrm{d}l
+\end{equation}
+（此处 $C_\varepsilon$ 积分按逆时针方向）。用上一节 (18.2.13) 式和 (18.2.14) 式的分析方法，可得上式中右边的第二项积分为
+\[
+  \lim_{\varepsilon\to 0}\oint_{C_\varepsilon}\left(u\frac{\partial G_0}{\partial\rho} - G_0\frac{\partial u}{\partial\rho}\right)\mathrm{d}l = u(x', y')
+\]
+并注意到 $\nabla^2 u = f$ 这一关系，我们可得到解 $u$ 用基本解 $G_0$ 的表达式：
+\begin{equation}
+  u(x', y') = -\int_S G_0 f\,\mathrm{d}x\,\mathrm{d}y - \oint_{\partial\Omega}\left(u\frac{\partial G_0}{\partial n} - G_0\frac{\partial u}{\partial n}\right)\mathrm{d}l
+\end{equation}
+但这一表达式中的右边仍有 $\dfrac{\partial u}{\partial n}$ 这一未知项，因此我们仍未得到真正的解。为解决这一问题我们必须构造一个 Green 函数 $G(x, y; x', y')$，使之可以用来表示 Poisson 方程的解 $u$。
+
+我们先取一光滑函数 $g(x, y; x', y')$，它在 $\Omega$ 内关于变量 $(x, y)$ 满足 Laplace 方程：
+\begin{equation}
+  \nabla^2 g(x, y; x', y') = 0, \quad (x, y) \in \Omega
+\end{equation}
+再次利用 Green 公式：
+\begin{equation}
+  \int_\Omega (u\nabla^2 g - g\nabla^2 u)\,\mathrm{d}x\,\mathrm{d}y = \oint_{\partial\Omega}\left(u\frac{\partial g}{\partial n} - g\frac{\partial u}{\partial n}\right)\mathrm{d}l
+\end{equation}
+则可得
+\begin{equation}
+  \int_\Omega g(x, y; x', y')f(x, y)\,\mathrm{d}x\,\mathrm{d}y + \oint_{\partial\Omega}\left(u\frac{\partial g}{\partial n} - g\frac{\partial u}{\partial n}\right)\mathrm{d}l = 0
+\end{equation}
+注意到当 $\varepsilon \to 0$ 时，$\Omega$ 与 $S$ 为同一个区域，故把 (18.3.9) 式与 (18.3.12) 式相加，可得
+\begin{equation}
+  u(x', y') = -\int_\Omega (G_0 - g)f\,\mathrm{d}x\,\mathrm{d}y - \oint_{\partial\Omega}\left[u\frac{\partial(G_0 - g)}{\partial n} - (G_0 - g)\frac{\partial u}{\partial n}\right]\mathrm{d}l
+\end{equation}
+定义
+\begin{equation}
+  G(x, y; x', y') \equiv G_0(x, y; x', y') - g(x, y; x', y')
+\end{equation}
+若选择 $g(x, y; x', y')$ 使之满足定解条件
+\begin{equation}
+  \begin{cases}
+    \nabla^2 g = 0, \\
+    g\big|_{\partial\Omega} = G_0\big|_{\partial\Omega},
+  \end{cases}
+\end{equation}
+由于 $G_0$ 为已知可求的，即这一定解问题的解 $g$ 是可求的，这样由 (18.3.14) 式定义的 $G$ 也是可求出的，而且这样的 $G(x, y; x', y')$ 满足
+\begin{equation}
+  \begin{cases}
+    \nabla^2 G(x, y; x', y') = \delta(x - x')\delta(y - y'), \\
+    G\big|_{\partial\Omega} = 0.
+  \end{cases}
+\end{equation}
+这正是我们要求得的 Green 函数 $G(x, y; x', y')$。因此 (18.3.13) 式变为
+\begin{equation}
+  u(x', y') = -\int_\Omega G(x, y; x', y')f(x, y)\,\mathrm{d}x\,\mathrm{d}y - \oint_{\partial\Omega}\left(u\frac{\partial G}{\partial n} - G\frac{\partial u}{\partial n}\right)\mathrm{d}l
+\end{equation}
+考虑到 $u(x, y)$ 和 $G(x, y; x', y')$ 在边界 $\partial\Omega$ 上的值，同时把变量记号变换，即 $(x', y') \leftrightarrow (x, y)$，即可得 Poisson 方程定解问题的解的表达式：
+\begin{equation}
+  u(x, y) = -\int_\Omega G(x', y'; x, y)f(x', y')\,\mathrm{d}x'\,\mathrm{d}y' - \oint_{\partial\Omega}\varphi(x', y')\frac{\partial G(x', y'; x, y)}{\partial n'}\,\mathrm{d}l'
+\end{equation}
+这正是用 Green 函数表示 Poisson 方程定解问题的结果。
+
+同样对三维 Poisson 方程的定解问题，仍考虑第一类边界条件：
+\begin{align}
+  \nabla^2 u(\boldsymbol{r}) &= f(\boldsymbol{r}), \quad \boldsymbol{r} \in \Omega \subset \mathbb{R}^3 \\
+  u(\boldsymbol{r})\big|_{\partial\Omega} &= \varphi(\boldsymbol{r}_0), \quad \boldsymbol{r}_0 \in \partial\Omega
+\end{align}
+同二维问题的方法相同，我们可以通过基本解 $G_0(\boldsymbol{r}, \boldsymbol{r}')$，构造光滑函数 $g(\boldsymbol{r}, \boldsymbol{r}')$ 满足
+\begin{align}
+  \nabla^2 g(\boldsymbol{r}, \boldsymbol{r}') &= 0 \\
+  g\big|_{\partial\Omega} &= G_0\big|_{\partial\Omega}
+\end{align}
+求解这一方程后，再构造 Green 函数 $G(\boldsymbol{r}, \boldsymbol{r}')$：
+\begin{equation}
+  G(\boldsymbol{r}, \boldsymbol{r}') = G_0(\boldsymbol{r}, \boldsymbol{r}') - g(\boldsymbol{r}, \boldsymbol{r}')
+\end{equation}
+Green 函数 $G(\boldsymbol{r}, \boldsymbol{r}')$ 满足
+\begin{align}
+  \nabla^2 G(\boldsymbol{r}, \boldsymbol{r}') &= \delta(\boldsymbol{r} - \boldsymbol{r}') \\
+  G(\boldsymbol{r}, \boldsymbol{r}')\big|_{\partial\Omega} &= 0
+\end{align}
+即可得定解问题解的表达式：
+\begin{equation}
+  u(\boldsymbol{r}) = -\int_\Omega G(\boldsymbol{r}', \boldsymbol{r})f(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' - \int_{\partial\Omega}\varphi(\boldsymbol{r}')\frac{\partial G(\boldsymbol{r}', \boldsymbol{r})}{\partial n'}\,\mathrm{d}\sigma'
+\end{equation}
+对于三维第三类边界条件下 Poisson 方程的定解问题：
+\begin{align}
+  \nabla^2 u(\boldsymbol{r}) &= f(\boldsymbol{r}), \quad \boldsymbol{r} \in \Omega \\
+  \left.\left(u + \beta\frac{\partial u}{\partial n}\right)\right|_{\partial\Omega} &= \varphi(\boldsymbol{r}_0)
+\end{align}
+此问题比第一类边界条件要复杂。由于 $u\big|_{\partial\Omega}$ 和 $\left.\dfrac{\partial u}{\partial n}\right|_{\partial\Omega}$ 都不能单独确定，只是给出它们的线性组合，因此我们要构造的 Green 函数 $G(\boldsymbol{r}, \boldsymbol{r}')$ 满足
+\begin{align}
+  \nabla^2 G(\boldsymbol{r}, \boldsymbol{r}') &= \delta(\boldsymbol{r} - \boldsymbol{r}') \\
+  \left.\left(G + \beta\frac{\partial G}{\partial n}\right)\right|_{\partial\Omega} &= 0
+\end{align}
+得到表达式：
+\begin{equation}
+  u(\boldsymbol{r}') = -\int_\Omega Gf\,\mathrm{d}\boldsymbol{r} - \int_{\partial\Omega}\left(u\frac{\partial G}{\partial n} - G\frac{\partial u}{\partial n}\right)\mathrm{d}\sigma
+\end{equation}
+再利用 $G$ 和 $u$ 满足的边界条件，得到
+\begin{equation}
+  \left.\left(u\frac{\partial G}{\partial n} - G\frac{\partial u}{\partial n}\right)\right|_{\partial\Omega} = -\frac{1}{\beta}G\varphi
+\end{equation}
+代入得到第三类边界条件下 Poisson 方程的定解问题的解的表达式：
+\begin{equation}
+  u(\boldsymbol{r}) = -\int_\Omega G(\boldsymbol{r}', \boldsymbol{r})f(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' + \frac{1}{\beta}\int_{\partial\Omega}\varphi(\boldsymbol{r}')G(\boldsymbol{r}', \boldsymbol{r})\,\mathrm{d}\sigma'
+\end{equation}
+
+\section{Laplace 算子的镜像 Green 函数法}
+
+在许多物理问题中，由于 Green 函数具有很明确的物理意义，即它是许多已知的物理点源产生的场，且这些场在物理上是已知的。如果这些场的边界形状是具有特殊几何对称性的且满足一定的边界条件，则这类场可由物理上的考虑，利用边界的对称性直接写出 Green 函数。最典型的方法就是镜像 Green 函数法，简称镜像法。下面我们用例子直接介绍这种方法。
+
+\begin{example}
+在半空间 $z > 0$ 内求解 Poisson 方程的第一类边值问题：
+\begin{equation}
+  \begin{cases}
+    \nabla^2 u(x, y, z) = f(x, y, z), & z > 0, \\
+    u(x, y, z)\big|_{z=0} = \varphi(x, y), & z = 0.
+  \end{cases}
+\end{equation}
+\end{example}
+
+解：要求解此问题，我们要先求解满足
+\begin{equation}
+  \begin{cases}
+    \nabla^2 G(x, y, z; x', y', z') = \delta(x - x')\delta(y - y')\delta(z - z'), & z > 0, \\
+    G\big|_{z=0} = 0
+  \end{cases}
+\end{equation}
+的 Green 函数 $G$。
+
+这个满足在 $z = 0$ 的平面上场为零的点源函数，我们不妨拿单位点电荷的电势场来模拟，相当于在 $P'(x', y', z')$ 点放置一个单位负电荷，而 $z = 0$ 的平面是接地的导体，故电势场在 $z = 0$ 平面为零。由于导体表面有感应的正电荷，由对称性可知，被感应产生的正电荷所产生的场和在以 $z = 0$ 的平面为镜面，$P'$ 点的镜像 $P''(x', y', -z')$ 点上放一单位正电荷产生的电势场等效。而在上半空间内任一观察点 $P(x, y, z)$ 的电势场就是 $P'$ 和 $P''$ 点的点电荷产生的电势之和，而且由于对称性，这两个点电荷在 $z = 0$ 平面上的电势之和一定为零。因此满足上述方程和边界条件的 Green 函数就是这两个点电荷产生的势之和，即
+\begin{equation}
+  G(x, y, z; x', y', z') = -\frac{1}{4\pi}\frac{1}{\sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2}} + \frac{1}{4\pi}\frac{1}{\sqrt{(x - x')^2 + (y - y')^2 + (z + z')^2}}
+\end{equation}
+这就是我们所要求出的、在 $z > 0$ 的区域中的 Green 函数。
+
+由三维 Poisson 方程第一类边界条件的解：
+\[
+  u(\boldsymbol{r}) = -\int_\Omega G(\boldsymbol{r}', \boldsymbol{r})f(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' - \int_{\partial\Omega}\varphi(\boldsymbol{r}')\frac{\partial G(\boldsymbol{r}', \boldsymbol{r})}{\partial n'}\,\mathrm{d}\sigma'
+\]
+由于在 $z' = 0$ 的平面上的外法向 $\boldsymbol{n}'$ 就是 $-z$ 的方向，
+\begin{equation}
+  \left.\frac{\partial G}{\partial n'}\right|_{z'=0} = -\left.\frac{\partial G}{\partial z'}\right|_{z'=0} = \frac{1}{2\pi}\frac{z}{\bigl[(x - x')^2 + (y - y')^2 + z^2\bigr]^{3/2}}
+\end{equation}
+则可得
+\begin{align}
+  u(x, y, z) &= \int_{-\infty}^{\infty}\mathrm{d}x'\int_{-\infty}^{\infty}\mathrm{d}y'\int_0^{\infty}\mathrm{d}z'\,\frac{f(x', y', z')}{4\pi} \nonumber \\
+             &\quad \times \left[\frac{1}{\sqrt{(x - x')^2 + (y - y')^2 + (z - z')^2}} - \frac{1}{\sqrt{(x - x')^2 + (y - y')^2 + (z + z')^2}}\right] \nonumber \\
+             &\quad - \int_{-\infty}^{\infty}\mathrm{d}x'\int_{-\infty}^{\infty}\mathrm{d}y'\,\frac{z\,\varphi(x', y')}{2\pi}\frac{1}{\bigl[(x - x')^2 + (y - y')^2 + z^2\bigr]^{3/2}}
+\end{align}
+% TODO: 按边界条件 u|_{z=0} = \varphi(x,y) 及 (18.4.6) 符号核对，上式末项应为正号 +\int \frac{z\varphi}{2\pi R^3}dx'dy'，且体源项前应带负号
+这就是我们得到的定解问题的解。
+
+\begin{example}[圆上的 Poisson 公式]
+这也是用镜像法构造 Green 函数的典型例子，其镜面不是平面，而是二维空间中的一维圆周。从物理上讲，就是在我们可求解的区域外，利用边界的对称性，虚设一个点源，使得虚点源产生的场和我们可考虑的区域内的点源产生的场在区域边界面上叠加起来为零，用这样的思想来构造圆上的 Green 函数。这一问题往往用在柱对称的问题上，即求柱内的场分布，要求这一物理问题对于 $z$ 轴是对称的，$z$ 轴无穷长，问题是与 $z$ 轴无关，此时在 $z$ 为常数的任一面上截得的圆形区域的二维问题。（注意，这一方法也同样可以用来求解柱外场的分布问题。）
+\end{example}
+
+考虑二维 Poisson 方程的定解问题：
+\begin{equation}
+  \begin{cases}
+    \nabla^2 u(x, y) = f(x, y), & x^2 + y^2 \leqslant a^2, \\
+    u(x, y)\big|_C = \varphi(x_0, y_0), & (x_0, y_0) \in C,\quad C:\ x^2 + y^2 = a^2.
+  \end{cases}
+\end{equation}
+此问题的求解化为求解圆上的 Green 函数问题，即
+\begin{equation}
+  \begin{cases}
+    \nabla^2 G(x, y; x', y') = \delta(x - x')\delta(y - y'), \\
+    G\big|_C = 0.
+  \end{cases}
+\end{equation}
+如图 18.4.1 所示，$P'(x', y')$ 点为我们在圆 $C$ 内的源点，我们假设在圆 $C$ 外有一虚设源点为 $P''(x'', y'')$，且 $P', P''$ 和圆心 $O$ 点在一直线上。
+
+\begin{center}
+  \input{figures/tikz/fig18_4_1.tex}
+  \captionof{figure}{圆内源点 $P'$ 与反演镜像点 $P''$}
+\end{center}
+
+由二维算子 Laplace 基本解的形式，我们可以直接写出 $G(x, y; x', y')$ 的形式：
+\begin{equation}
+  G(x, y; x', y') = -\frac{1}{2\pi}\ln\frac{1}{\sqrt{(x - x')^2 + (y - y')^2}} + \frac{1}{2\pi}\ln\frac{b}{\sqrt{(x - x'')^2 + (y - y'')^2}}
+\end{equation}
+其中等式右边第二项虚设点源 $P''$ 的位置由几何式确定，但虚源的荷与 $P'$ 的源反号，其荷的大小即参数 $b$ 的数值将由边界条件确定。
+
+设 $P(x, y)$ 点为圆周 $C$ 上的任一点，并设 $|OP'| = \rho'$，$|OP''| = \rho''$，而 $|OP| = a$ 为圆周 $C$ 的半径。由于 $P''$ 为 $P'$ 的镜像点（即 $P''$ 和 $P'$ 为圆周 $C$ 内外的共轭点或统称为反演点），在几何上它要满足
+\begin{equation}
+  \rho'\cdot\rho'' = a^2
+\end{equation}
+由几何上可知 $\triangle OPP' \sim \triangle OP''P$，可得
+\[
+  \frac{|PP'|}{|PP''|} = \frac{|OP'|}{|OP|} = \frac{\rho'}{a}
+\]
+即
+\begin{equation}
+  |PP''| = |PP'|\frac{a}{\rho'}
+\end{equation}
+则有
+\begin{align*}
+  G(x, y; x', y')\big|_{P\in C}
+  &= -\frac{1}{2\pi}\ln\frac{1}{|PP'|} + \frac{1}{2\pi}\ln\frac{b}{|PP''|} \\
+  &= -\frac{1}{2\pi}\ln\frac{1}{|PP'|} + \frac{1}{2\pi}\ln\left(\frac{b}{|PP'|}\cdot\frac{\rho'}{a}\right)
+\end{align*}
+要满足 $G\big|_C = 0$，则可得 $b = \dfrac{a}{\rho'}$。这样 Green 函数 $G(x, y; x', y')$ 可表成
+\begin{equation}
+  G(x, y; x', y') = -\frac{1}{2\pi}\ln\frac{1}{|PP'|} + \frac{1}{2\pi}\ln\frac{1}{|PP''|} + \frac{1}{2\pi}\ln\frac{a}{\rho'}
+\end{equation}
+其中 $\rho' = |OP'| = \sqrt{x'^2 + y'^2}$。同时由几何关系可定出
+\begin{equation}
+  \rho'' = |OP''| = \frac{a^2}{\rho'}
+\end{equation}
+为表述方便，下面我们选用极坐标 $(\rho,\theta)$，极轴为 $x$ 轴，则 $P'$ 点的坐标为 $P':(\rho', \theta')$，$P''$ 点的坐标为 $P'':(\rho'', \theta')$。对于我们考虑的区域 $C$ 内的任一点 $P(x, y) = \boldsymbol{\rho} = (\rho, \theta)$（$|\boldsymbol{\rho}| = \rho$），则有
+\begin{align*}
+  |PP'| &= |\boldsymbol{\rho} - \boldsymbol{\rho}'| = \sqrt{\rho^2 + \rho'^2 - 2\rho\rho'\cos(\theta - \theta')}, \\
+  |PP''| &= |\boldsymbol{\rho} - \boldsymbol{\rho}''| = \sqrt{\rho^2 + \rho''^2 - 2\rho\rho''\cos(\theta - \theta')} = \sqrt{\rho^2 + \frac{a^4}{\rho'^2} - 2\frac{\rho a^2}{\rho'}\cos(\theta - \theta')}.
+\end{align*}
+则 Green 函数可写成
+\begin{equation}
+  G(\rho, \theta; \rho', \theta') = \frac{1}{4\pi}\ln\frac{a^2\bigl[\rho^2 + \rho'^2 - 2\rho\rho'\cos(\theta - \theta')\bigr]}{\rho^2\rho'^2 + a^4 - 2\rho\rho'a^2\cos(\theta - \theta')}
+\end{equation}
+回到圆上 Poisson 方程的定解问题，在极坐标下：
+\begin{align}
+  \nabla^2 u(\rho, \theta) &= f(\rho, \theta), \quad \rho < a \\
+  u\big|_C &= \varphi(a, \theta) = \varphi(\theta)
+\end{align}
+由上一节二维 Poisson 方程第一类边界条件的定解问题的表达式可得解为
+\begin{align}
+  u(\rho, \theta)
+  &= \frac{1}{4\pi}\int_0^a \rho'\,\mathrm{d}\rho'\int_0^{2\pi}\mathrm{d}\theta'\,\ln\frac{\rho^2\rho'^2 + a^4 - 2\rho\rho'a^2\cos(\theta - \theta')}{a^2\bigl[\rho^2 + \rho'^2 - 2\rho\rho'\cos(\theta - \theta')\bigr]}f(\rho', \theta') \nonumber \\
+  &\quad + \frac{1}{2\pi}\int_0^{2\pi} \frac{(a^2 - \rho^2)\varphi(\theta')}{a^2 + \rho^2 - 2\rho a\cos(\theta - \theta')}\,\mathrm{d}\theta'
+\end{align}
+当 $f(\rho, \theta) = 0$ 时，是圆的 Laplace 方程的第一类边界条件的定解问题，解为
+\begin{equation}
+  u(\rho, \theta) = \frac{1}{2\pi}\int_0^{2\pi} \frac{(a^2 - \rho^2)\varphi(\theta')}{a^2 + \rho^2 - 2\rho a\cos(\theta - \theta')}\,\mathrm{d}\theta'
+\end{equation}
+此解亦称为圆上 Poisson 公式。
+
+\section{Helmholtz 算子的基本解}
+
+Helmholtz 算子 $L = \nabla^2 + k^2$（$k$ 为常数），在前面介绍的输运方程和波动方程分离变量时，出现在空间部分满足的 Helmholtz 方程中：
+\begin{equation}
+  (\nabla^2 + k^2)u(\boldsymbol{r}) = 0
+\end{equation}
+在量子物理中，Helmholtz 算子经常出现在形如
+\begin{equation}
+  (\nabla^2 + k^2)u(\boldsymbol{r}) = V(\boldsymbol{r})u(\boldsymbol{r})
+\end{equation}
+的方程中，其中 $V(\boldsymbol{r})$ 为已知的势函数。
+
+在本节中，我们只讨论物理学中经常碰到的三维空间中的 Helmholtz 算子的基本解的求法，这一求解的方法在物理学中经常用到。
+
+三维空间中 Helmholtz 算子的基本解 $G_0$ 满足
+\begin{equation}
+  (\nabla^2 + k^2)G_0(\boldsymbol{r}, \boldsymbol{r}') = \delta(\boldsymbol{r} - \boldsymbol{r}')
+\end{equation}
+则有
+\begin{equation}
+  G_0(\boldsymbol{r}, \boldsymbol{r}') = (\nabla^2 + k^2)^{-1}\delta(\boldsymbol{r} - \boldsymbol{r}')
+\end{equation}
+其中 $(\nabla^2 + k^2)^{-1}$ 为算子 $(\nabla^2 + k^2)$ 的逆算子。由 $\delta$ 函数的 Fourier 变换可得
+\begin{equation}
+  G_0(\boldsymbol{r}, \boldsymbol{r}') = \frac{1}{(2\pi)^3}\int (\nabla^2 + k^2)^{-1}\mathrm{e}^{\mathrm{i}\boldsymbol{q}\cdot(\boldsymbol{r} - \boldsymbol{r}')}\,\mathrm{d}\boldsymbol{q} = \frac{1}{(2\pi)^3}\int \frac{\mathrm{e}^{\mathrm{i}\boldsymbol{q}\cdot(\boldsymbol{r} - \boldsymbol{r}')}}{k^2 - q^2}\,\mathrm{d}\boldsymbol{q}
+\end{equation}
+其中积分号表示三维 $\boldsymbol{q}$ 空间中的无界积分，而 $q = |\boldsymbol{q}|$。
+
+令 $\boldsymbol{x} = \boldsymbol{r} - \boldsymbol{r}'$（$x = |\boldsymbol{x}|$），并选取它为 $z$ 轴的方向，则 $\boldsymbol{q}$ 与 $\boldsymbol{x}$ 的夹角为 $\theta$，在 $\boldsymbol{q}$ 空间中取球坐标，积分元为
+\begin{equation}
+  \mathrm{d}\boldsymbol{q} = q^2\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi\,\mathrm{d}q
+\end{equation}
+上式变成
+\begin{align}
+  G_0(\boldsymbol{r}, \boldsymbol{r}')
+  &= \frac{1}{(2\pi)^3}\int_0^{\infty}\mathrm{d}q\int_0^{2\pi}\mathrm{d}\varphi\int_0^{\pi}\mathrm{d}\theta\,\frac{\mathrm{e}^{\mathrm{i}qx\cos\theta}}{k^2 - q^2}q^2\sin\theta \nonumber \\
+  &= \frac{1}{(2\pi)^3}\int_0^{\infty}\mathrm{d}q\,\frac{q^2}{k^2 - q^2}\int_0^{2\pi}\mathrm{d}\varphi\int_0^{\pi}\mathrm{d}\theta\,\mathrm{e}^{\mathrm{i}qx\cos\theta}\sin\theta \nonumber \\
+  &= \frac{1}{4\pi^2\mathrm{i}x}\int_0^{\infty}\mathrm{d}q\,\frac{q}{k^2 - q^2}\bigl[\mathrm{e}^{\mathrm{i}qx} - \mathrm{e}^{-\mathrm{i}qx}\bigr] \nonumber \\
+  &= \frac{1}{4\pi^2\mathrm{i}x}\left(\int_0^{\infty}\mathrm{d}q\,\frac{q}{k^2 - q^2}\mathrm{e}^{\mathrm{i}qx} + \int_{-\infty}^0\mathrm{d}q\,\frac{q}{k^2 - q^2}\mathrm{e}^{\mathrm{i}qx}\right) \nonumber \\
+  &= \frac{1}{4\pi^2\mathrm{i}x}\int_{-\infty}^{\infty}\mathrm{d}q\,\frac{q}{k^2 - q^2}\mathrm{e}^{\mathrm{i}qx}
+\end{align}
+这是一个奇异积分，它在实轴上 $q = \pm k$ 是两个单极点，其 Cauchy 主值是存在的，可用求 Cauchy 主值作回路积分的方法去计算，取不同的回路计算的结果不同，即 $G_0$ 的表达式也不同。
+
+下面我们介绍一种常用的与前面计算 Cauchy 主值时用的回路积分等价的方法：为了避开奇点，我们采用把 $k$ 变成 $k + \mathrm{i}\varepsilon$（$\varepsilon$ 为一小量）的做法，当 $\varepsilon \to 0$ 时，$k + \mathrm{i}\varepsilon \to k$，因此把 $q$ 变量延伸到复平面上半平面，如图 18.5.1 所示，同时把 $-k \to -k - \mathrm{i}\varepsilon$，被积函数当 $q \to \infty$ 时为零。取积分回路如图 18.5.1 所示，此回路积分利用留数定理进行计算，被积函数
+\begin{equation}
+  \frac{q}{k^2 - q^2}\mathrm{e}^{\mathrm{i}qx} = \frac{-q\mathrm{e}^{\mathrm{i}qx}}{(q + k)(q - k)} = F(q)
+\end{equation}
+在回路内 $k + \mathrm{i}\varepsilon$ 点的留数为
+\begin{equation}
+  \lim_{\varepsilon\to 0}\operatorname{Res} F(k + \mathrm{i}\varepsilon) = -\frac{1}{2}\mathrm{e}^{\mathrm{i}kx}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig18_5_1.tex}
+  \captionof{figure}{计算 $G_0^+$ 的积分回路}
+\end{center}
+
+计算可得
+\begin{equation}
+  G_0^+(\boldsymbol{r}, \boldsymbol{r}') = -\frac{\mathrm{e}^{\mathrm{i}kx}}{4\pi x} = -\frac{\mathrm{e}^{\mathrm{i}k|\boldsymbol{r} - \boldsymbol{r}'|}}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}
+\end{equation}
+若选取如图 18.5.2 所示的回路积分，则在 $-k + \mathrm{i}\varepsilon$ 点的留数为
+\begin{equation}
+  \lim_{\varepsilon\to 0}\operatorname{Res} F(-k + \mathrm{i}\varepsilon) = -\frac{1}{2}\mathrm{e}^{-\mathrm{i}kx}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig18_5_2.tex}
+  \captionof{figure}{计算 $G_0^-$ 的积分回路}
+\end{center}
+
+则计算可得
+\begin{equation}
+  G_0^-(\boldsymbol{r}, \boldsymbol{r}') = -\frac{\mathrm{e}^{-\mathrm{i}kx}}{4\pi x} = -\frac{\mathrm{e}^{-\mathrm{i}k|\boldsymbol{r} - \boldsymbol{r}'|}}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}
+\end{equation}
+若选取如图 18.5.3 所示的回路，则计算可得
+\begin{equation}
+  G_0^0(\boldsymbol{r}, \boldsymbol{r}') = -\frac{\cos kx}{4\pi x} = -\frac{\cos k|\boldsymbol{r} - \boldsymbol{r}'|}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig18_5_3.tex}
+  \captionof{figure}{计算 $G_0^0$ 的积分回路}
+\end{center}
+
+得到这三种基本解 $G_0^+$、$G_0^-$ 和 $G_0^0$，在物理上皆称为 Green 函数，分别代表不同的物理意义：$G_0^-(\boldsymbol{r}, \boldsymbol{r}')$ 代表点源在 $\boldsymbol{r}'$ 点，并以此为中心向外发散的球面波的模式；$G_0^+(\boldsymbol{r}, \boldsymbol{r}')$ 代表点源在 $\boldsymbol{r}'$ 点，并以此为中心向内汇聚的球面波的模式；$G_0^0$ 则是 $G_0^+$、$G_0^-$ 的线性叠加，即 $G_0^0 = \dfrac{1}{2}(G_0^+ + G_0^-)$ 的驻波球面波模式。这三种不同的解可根据物理问题的要求来具体选取。
+
+对于 Helmholtz 算子满足边界条件的 Green 函数 $G(\boldsymbol{r}, \boldsymbol{r}')$：
+\begin{align}
+  (\nabla^2 + k^2)G(\boldsymbol{r}, \boldsymbol{r}') &= \delta(\boldsymbol{r} - \boldsymbol{r}'), \quad \boldsymbol{r}, \boldsymbol{r}' \in \Omega \\
+  \left.\left(\alpha G + \beta\frac{\partial G}{\partial n}\right)\right|_{\partial\Omega} &= 0
+\end{align}
+在相应的非齐次方程中的应用，具体的程序与前面介绍的相似，在这里我们不再加以讨论。
+
+\section{输运算子的 Green 函数}
+
+我们讨论输运算子 $L = \partial_t - a^2\nabla^2$（$x \in \mathbb{R}^n,\ n \leqslant 3,\ t > 0$）的 Green 函数。由于算子中只包含对 $t$ 的一次偏微商 $\partial_t$，当 $t \to -t$ 时，算子是不对称的，我们不能把 $t$ 延拓到 $-\infty < t < \infty$ 的区域中，这也是输运过程的不可逆性，故对 $t$ 变量的 $\delta$ 函数不能进行 Fourier 变换。因此当我们讨论输运算子的基本解时，要对基本解做特殊的要求，即要求它满足特定的初始条件。
+
+\begin{definition}[算子 $L = \partial_t - a^2\nabla^2$ 的基本解]
+算子 $L = \partial_t - a^2\nabla^2$ 的基本解 $G_0(x, t; x', t')$ 满足
+\begin{equation}
+  \begin{cases}
+    (\partial_t - a^2\nabla^2)G_0(x, t; x', t') = \delta(x - x')\delta(t - t'), & x \in \mathbb{R}^n,\ n \leqslant 3,\ t > 0, \\
+    G_0\big|_{t=0} = 0.
+  \end{cases}
+\end{equation}
+\end{definition}
+
+从物理上看，相当于在 $t = t'$ 时刻在 $x = x'$ 处存在一点源，即上述方程等价于
+\begin{equation}
+  \begin{cases}
+    (\partial_t - a^2\nabla^2)G_0(x, t; x', t') = 0, & t > t', \\
+    G_0\big|_{t=t'} = \delta(x - x').
+  \end{cases}
+\end{equation}
+为简单起见，我们讨论一维的情况。
+
+\subsection{一维输运算子的基本解}
+
+算子 $L = \dfrac{\partial}{\partial t} - a^2\dfrac{\partial^2}{\partial x^2}$（$-\infty < x < \infty,\ t > 0$）的基本解 $G_0$ 满足
+\begin{align}
+  (\partial_t - a^2\partial_x^2)G_0(x, t; x', t') &= \delta(x - x')\delta(t - t'), \quad -\infty < x < \infty,\ t > 0 \\
+  G_0\big|_{t=0} &= 0
+\end{align}
+要求出满足上述方程的 $G_0$，我们把 $t$ 作为参数，对 $x$ 变量作 Fourier 变换，令
+\begin{align}
+  G_0(x, t; x', t') &= \frac{1}{2\pi}\int_{-\infty}^{\infty} g_0(k, t, t')\mathrm{e}^{\mathrm{i}k(x - x')}\,\mathrm{d}k \\
+  \delta(x - x') &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \mathrm{e}^{\mathrm{i}k(x - x')}\,\mathrm{d}k
+\end{align}
+代入方程得 $g_0(k, t, t')$ 满足的方程：
+\begin{equation}
+  \frac{\partial}{\partial t}g_0(k, t, t') + a^2 k^2 g_0(k, t, t') = \delta(t - t')
+\end{equation}
+两边同乘 $\mathrm{e}^{a^2 k^2 t}$，上式变为
+\begin{equation}
+  \frac{\partial}{\partial t}\bigl[\mathrm{e}^{a^2 k^2 t}g_0(k, t, t')\bigr] = \mathrm{e}^{a^2 k^2 t}\delta(t - t')
+\end{equation}
+由 $\delta$ 函数的性质 $f(t)\delta(t - t') = f(t')\delta(t - t')$，上式变为
+\begin{equation}
+  \frac{\partial}{\partial t}\bigl[\mathrm{e}^{a^2 k^2 t}g_0(k, t, t')\bigr] = \mathrm{e}^{a^2 k^2 t'}\delta(t - t')
+\end{equation}
+此方程的特解为
+\[
+  \mathrm{e}^{a^2 k^2 t}g_0(k, t, t') = \mathrm{e}^{a^2 k^2 t'}\mathrm{H}(t - t')
+\]
+即
+\begin{equation}
+  g_0(k, t, t') = \mathrm{e}^{-a^2 k^2(t - t')}\mathrm{H}(t - t')
+\end{equation}
+其中 $\mathrm{H}(t - t')$ 是 Heaviside 函数。
+
+求 $g_0(k, t, t')$ 的逆变换，得
+\begin{equation}
+  G_0(x, t; x', t') = \frac{1}{2a\sqrt{\pi(t - t')}}\,\mathrm{e}^{-\frac{(x - x')^2}{4a^2(t - t')}}\mathrm{H}(t - t')
+\end{equation}
+此基本解表示了在一维输运问题中，在 $t = t'$ 时刻，在 $x = x'$ 处的点源的场，在 $t > t'$ 以后的分布。
+
+用同样的方法，我们可以求得二维和三维输运算子 $L = \partial_t - a^2\nabla^2$ 的基本解。
+
+\subsection{二维输运算子的基本解}
+
+\begin{equation}
+  G_0(x, y, t; x', y', t') = \left(\frac{1}{2a\sqrt{\pi(t - t')}}\right)^2 \mathrm{e}^{-\frac{(x - x')^2 + (y - y')^2}{4a^2(t - t')}}\mathrm{H}(t - t')
+\end{equation}
+
+\subsection{三维输运算子的基本解}
+
+\begin{equation}
+  G_0(\boldsymbol{r}, t; \boldsymbol{r}', t') = \left(\frac{1}{2a\sqrt{\pi(t - t')}}\right)^3 \mathrm{e}^{-\frac{(\boldsymbol{r} - \boldsymbol{r}')^2}{4a^2(t - t')}}\mathrm{H}(t - t')
+\end{equation}
+
+用输运算子的 Green 函数解输运方程的定解问题，我们仍以一维输运方程的定解问题为例，说明如何求出具有特定边界问题的 Green 函数，然后再由 Green 函数给出输运方程定解问题的解。
+
+\begin{example}
+以如下输运方程的定解问题为例，用 Green 函数法求解：
+\begin{align}
+  \frac{\partial u(x, t)}{\partial t} - a^2\frac{\partial^2 u(x, t)}{\partial x^2} &= f(x, t), \quad 0 \leqslant x \leqslant l,\ t > 0 \\
+  u(0, t) = g_1(t), \quad u(l, t) &= g_2(t), \quad t \geqslant 0 \\
+  u(x, 0) &= \varphi(x), \quad 0 \leqslant x \leqslant l
+\end{align}
+\end{example}
+
+首先我们求满足相应的齐次边界条件和初始条件的 Green 函数 $G(x, t; x', t')$，即 $G$ 满足
+\begin{align}
+  \frac{\partial G(x, t; x', t')}{\partial t} - a^2\frac{\partial^2 G(x, t; x', t')}{\partial x^2} &= \delta(x - x')\delta(t - t'), \quad 0 \leqslant x \leqslant l,\ t > 0 \\
+  G\big|_{x=0} = G\big|_{x=l} &= 0, \quad t \geqslant 0 \\
+  G\big|_{t=0} &= 0, \quad 0 \leqslant x \leqslant l
+\end{align}
+我们应注意到，对于有限区间齐次边界条件的 Green 函数与基本解的形式是不同的，基本解是无界空间的，因此它是个连续函数的形式，而有限区间齐次边界条件的 Green 函数是与相应的 Sturm-Liouville 问题的本征函数的级数求和形式联系在一起的。
+
+要求解 $G$ 满足的方程，首先要求出 $G$ 满足的齐次方程齐次边界条件的方程的解，即
+\begin{equation}
+  \begin{cases}
+    \left(\dfrac{\partial}{\partial t} - a^2\dfrac{\partial^2}{\partial x^2}\right)G = 0, \\
+    G\big|_{x=0} = G\big|_{x=l} = 0.
+  \end{cases}
+\end{equation}
+采取分离变量法，设 $G(x, t; x', t') = X(x)T(t)$，则可得 $X(x)$ 满足的 S-L 本征值问题：
+\begin{equation}
+  \begin{cases}
+    X''(x) + \lambda X(x) = 0, \\
+    X(0) = X(l) = 0,
+  \end{cases}
+\end{equation}
+即可解得
+\begin{equation}
+  X_n = \sqrt{\frac{2}{l}}\sin\frac{n\pi}{l}x, \quad n = 1, 2, \dots
+\end{equation}
+则 $G$ 具有形式为
+\begin{equation}
+  G = \sum_{n=1}^{\infty} T_n(t)X_n(x)
+\end{equation}
+由
+\begin{equation}
+  \delta(x - x') = \frac{2}{l}\sum_{n=1}^{\infty} \sin\frac{n\pi x}{l}\sin\frac{n\pi x'}{l}
+\end{equation}
+可得 $T_n(t)$ 满足的方程：
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t}T_n(t) + \left(\frac{n\pi}{l}\right)^2 a^2 T_n(t) = X_n(x')\delta(t - t')
+\end{equation}
+解得 $T_n(t)$ 为
+\begin{equation}
+  T_n(t) = X_n(x')\mathrm{e}^{-a^2\left(\frac{n\pi}{l}\right)^2(t - t')}\mathrm{H}(t - t')
+\end{equation}
+即可得 Green 函数 $G$ 为
+\begin{equation}
+  G(x, t; x', t') = \frac{2}{l}\sum_{n=1}^{\infty} \sin\frac{n\pi}{l}x\sin\frac{n\pi}{l}x'\,\mathrm{e}^{-a^2\left(\frac{n\pi}{l}\right)^2(t - t')}\mathrm{H}(t - t')
+\end{equation}
+如何用所求得的齐次边界条件 Green 函数 $G(x, t; x', t')$ 来表示一维输运方程定解问题的解？
+
+\textbf{第一步：}我们先用 Green 函数 $G(x, t; x', t')$ 的表达式表示出如下非齐次方程齐次边界条件的解：
+\begin{equation}
+  \begin{cases}
+    \dfrac{\partial u}{\partial t} - a^2\dfrac{\partial^2 u}{\partial x^2} = f(x, t), \\
+    u(0, t) = u(l, t) = 0, \\
+    u(x, 0) = 0.
+  \end{cases}
+\end{equation}
+此定解问题立即可用 Green 函数 $G$ 写出，即
+\begin{equation}
+  u(x, t) = \int_0^t \mathrm{d}t'\int_0^l \mathrm{d}x'\,G(x, t; x', t')f(x', t')
+\end{equation}
+很容易由 $G$ 所满足的方程和定解条件验证此解满足上述定解问题。
+
+\textbf{第二步：}对如下初始条件不为零的定解问题：
+\begin{align}
+  \frac{\partial u}{\partial t} - a^2\frac{\partial^2 u}{\partial x^2} &= 0 \\
+  u(0, t) = u(l, t) &= 0 \\
+  u(x, 0) &= \varphi(x)
+\end{align}
+则由 Green 函数表示此定解问题的解为
+\begin{equation}
+  u(x, t) = \int_0^l G(x, t; x', 0)\varphi(x')\,\mathrm{d}x'
+\end{equation}
+很容易验证此解满足上述定解问题。把上式代入方程可得
+\[
+  \int_0^l \left(\frac{\partial G}{\partial t} - a^2\frac{\partial^2 G}{\partial x^2}\right)\varphi(x')\,\mathrm{d}x' = 0 \implies \frac{\partial G}{\partial t} - a^2\frac{\partial^2 G}{\partial x^2} = 0
+\]
+代入边界条件可得
+\[
+  \int_0^l G(0, t; x', 0)\varphi(x')\,\mathrm{d}x' = \int_0^l G(l, t; x', 0)\varphi(x')\,\mathrm{d}x' = 0 \implies G(0, t; x', 0) = G(l, t; x', 0) = 0
+\]
+代入初始条件可得
+\[
+  \int_0^l G(x, 0; x', 0)\varphi(x')\,\mathrm{d}x' = \varphi(x) = \int_0^l \delta(x - x')\varphi(x')\,\mathrm{d}x' \implies G(x, 0; x', 0) = \delta(x - x')
+\]
+因此 $G(x, t; x', 0)$ 满足的定解问题与前面给出的 $G(x, t; x', t')$ 的定义是等价的。
+
+\textbf{第三步：}对定解问题
+\begin{align}
+  \frac{\partial u}{\partial t} - a^2\frac{\partial^2 u}{\partial x^2} &= f(x, t) \\
+  u(0, t) = u(l, t) &= 0 \\
+  u(x, 0) &= \varphi(x)
+\end{align}
+其解就是上面两个定解问题所得到的解的叠加，即得到了非齐次方程齐次边界条件的定解问题的解：
+\begin{equation}
+  u(x, t) = \int_0^t \mathrm{d}t'\int_0^l \mathrm{d}x'\,G(x, t; x', t')f(x', t') + \int_0^l \mathrm{d}x'\,G(x, t; x', 0)\varphi(x')
+\end{equation}
+其中 Green 函数 $G(x, t; x', t')$ 的表达式为 (18.6.29) 式，而 $G(x, t; x', 0)$ 为该表达式在 $t' = 0$ 时的情况。
+
+\textbf{第四步：}对非齐次方程非齐次边界条件的定解问题，我们将根据非齐次边界条件 $u(0, t) = g_1(t)$ 和 $u(l, t) = g_2(t)$，引入函数变换
+\begin{equation}
+  w(x, t) = u(x, t) - g(x, t)
+\end{equation}
+其中
+\begin{equation}
+  g(x, t) = g_1(t) + \frac{x}{l}\bigl[g_2(t) - g_1(t)\bigr]
+\end{equation}
+这样对于 $u(x, t)$ 满足的非齐次边界条件化为 $w(x, t)$ 函数满足的齐次边界条件：$w(0, t) = w(l, t) = 0$，再重复上述的步骤，最后得到定解问题的解为
+\begin{align}
+  u(x, t) &= \int_0^t \mathrm{d}t'\int_0^l \mathrm{d}x'\,G(x, t; x', t')f(x', t') + \int_0^l G(x, t; x', 0)\varphi(x')\,\mathrm{d}x' \nonumber \\
+          &\quad + a^2\int_0^t \left[\left.\frac{\partial G(x, t; x', t')}{\partial x'}\right|_{x'=0}g_1(t') - \left.\frac{\partial G(x, t; x', t')}{\partial x'}\right|_{x'=l}g_2(t')\right]\mathrm{d}t'
+\end{align}
+其中 $G(x, t; x', t')$ 的表达式由 (18.6.29) 式给出。这样我们就得到了最初给出的一维输运方程的定解问题，由相应齐次边界条件所定义的 Green 函数的解的表达式。当然这一定解问题，完全可由一维的分离变量法求解，这一问题看似比用 Green 函数法求解要简单，但它毕竟给出了解此类方程的另一种途径，特别是到高维时，当分离变量法不能实施时，Green 函数法给出了解决此类问题的一种可实施的方法。
+
+\section{波动算子的基本解}
+
+本节主要讨论三维空间中波动算子 $L = \dfrac{\partial^2}{\partial t^2} - a^2\nabla^2$ 的基本解问题，这是个无穷边界的 Green 函数问题，应用基本解给出三维空间中非齐次波动方程解的表达式。
+
+\begin{definition}[三维空间中波动算子 $L = \frac{\partial^2}{\partial t^2} - a^2\nabla^2$ 的基本解]
+基本解 $G_0(\boldsymbol{r}, t; \boldsymbol{r}', t')$ 满足
+\begin{equation}
+  \left(\frac{\partial^2}{\partial t^2} - a^2\nabla^2\right)G_0(\boldsymbol{r}, t; \boldsymbol{r}', t') = \delta(\boldsymbol{r} - \boldsymbol{r}')\delta(t - t')
+\end{equation}
+\end{definition}
+
+由于波动算子对时间反演 $t \to -t$ 是对称的，因此我们可以将函数 $\delta(t - t')$ 在 $t \in (-\infty, \infty)$ 区域中进行 Fourier 变换，同时我们对 $G_0$ 的 $t$ 分量也进行 Fourier 变换：
+\begin{align}
+  \delta(t - t') &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \mathrm{e}^{\mathrm{i}\omega(t - t')}\,\mathrm{d}\omega \\
+  G_0(\boldsymbol{r}, t; \boldsymbol{r}', t') &= \frac{1}{2\pi}\int_{-\infty}^{\infty} g(\boldsymbol{r}, \omega; \boldsymbol{r}', t')\mathrm{e}^{\mathrm{i}\omega t}\,\mathrm{d}\omega
+\end{align}
+把它们代入方程中，得
+\begin{equation}
+  (\nabla^2 + k^2)g(\boldsymbol{r}, \omega; \boldsymbol{r}', t') = -\frac{1}{a^2}\delta(\boldsymbol{r} - \boldsymbol{r}')\mathrm{e}^{-\mathrm{i}\omega t'}
+\end{equation}
+% TODO: 原书 (18.7.4) 及后续结果省略了系数 1/a^2（相当于取波速 a = 1 的单位制）
+其中 $k = \dfrac{\omega}{a}$。这是非齐次 Helmholtz 方程。因此可由前面介绍的 Helmholtz 算子的基本解给出
+\begin{align}
+  g_0^+ &= -\frac{1}{4\pi}\cdot\frac{\mathrm{e}^{\mathrm{i}k|\boldsymbol{r} - \boldsymbol{r}'|}}{|\boldsymbol{r} - \boldsymbol{r}'|} \\
+  g_0^- &= -\frac{1}{4\pi}\cdot\frac{\mathrm{e}^{-\mathrm{i}k|\boldsymbol{r} - \boldsymbol{r}'|}}{|\boldsymbol{r} - \boldsymbol{r}'|}
+\end{align}
+由于方程的非齐次项是 $\delta(\boldsymbol{r} - \boldsymbol{r}')$ 和与 $\boldsymbol{r}$ 无关的 $\mathrm{e}^{-\mathrm{i}\omega t'}$ 项，因此我们可以立即写出方程的两个线性无关的解（取 $a = 1$ 的记法）：
+\begin{align}
+  g^+(\boldsymbol{r}, \omega; \boldsymbol{r}', t') &= \frac{1}{4\pi}\cdot\frac{\mathrm{e}^{\mathrm{i}k|\boldsymbol{r} - \boldsymbol{r}'|}}{|\boldsymbol{r} - \boldsymbol{r}'|}\cdot\mathrm{e}^{-\mathrm{i}\omega t'} = \frac{1}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}\mathrm{e}^{-\mathrm{i}\omega\left(t' - \frac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}\right)} \\
+  g^-(\boldsymbol{r}, \omega; \boldsymbol{r}', t') &= \frac{1}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}\mathrm{e}^{-\mathrm{i}\omega\left(t' + \frac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}\right)}
+\end{align}
+因此可由 $G_0$ 的 Fourier 变换式得
+\begin{align}
+  G_0^+(\boldsymbol{r}, t; \boldsymbol{r}', t')
+  &= \frac{1}{2\pi}\int_{-\infty}^{\infty} g^+(\boldsymbol{r}, \omega; \boldsymbol{r}', t')\mathrm{e}^{\mathrm{i}\omega t}\,\mathrm{d}\omega \nonumber \\
+  &= \frac{1}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}\cdot\frac{1}{2\pi}\int_{-\infty}^{\infty} \mathrm{e}^{\mathrm{i}\omega\left(t - t' + \frac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}\right)}\,\mathrm{d}\omega \nonumber \\
+  &= \frac{1}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}\,\delta\!\left(t - t' + \frac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}\right)
+\end{align}
+和
+\begin{equation}
+  G_0^-(\boldsymbol{r}, t; \boldsymbol{r}', t') = \frac{1}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}\,\delta\!\left(t - t' - \frac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}\right)
+\end{equation}
+在物理上我们称基本解 $G_0^+$ 为超前 Green 函数，它只有在 $t - t' = -\dfrac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}$（$a$ 为波速）时才不为零，它表明如果在 $t'$ 时刻在 $\boldsymbol{r}'$ 处有一点源，则在 $t'$ 时刻之前的 $\dfrac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}$ 时刻，在 $\boldsymbol{r}$ 点处已感受到这个源的作用（一般这个源为汇聚源或为阱时就是这种情况）。而 $G_0^-$ 称为推迟 Green 函数，它只有在 $t - t' = \dfrac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}$ 时才不为零，它表明在 $t'$ 时刻在 $\boldsymbol{r}'$ 处有一点源，则在 $t'$ 时刻后的 $\dfrac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}$ 时刻在 $\boldsymbol{r}$ 处能感受到此源的作用。
+
+现在我们考虑在无穷边界的三维空间中有源分布 $f(\boldsymbol{r}, t)$ 的波动方程的解。它没有边界条件，若假定在 $t = 0$ 时刻之前不存在波动，从 $t = 0^+$ 以后源 $f(\boldsymbol{r}, t)$ 激发起波的传播。这一方程的定解问题为
+\begin{align}
+  \left(\frac{\partial^2}{\partial t^2} - a^2\nabla^2\right)u(\boldsymbol{r}, t) &= f(\boldsymbol{r}, t) \\
+  u(\boldsymbol{r}, 0) = 0, \qquad \left.\frac{\partial u}{\partial t}\right|_{t=0} &= 0 \\
+  f(\boldsymbol{r}, t)\big|_{t\leqslant 0} &= 0
+\end{align}
+这一定解问题的解，立即用推迟 Green 函数写出，即推迟解为
+\begin{align}
+  u^-(\boldsymbol{r}, t)
+  &= \int_0^t \mathrm{d}t'\int G_0^-(\boldsymbol{r}, t; \boldsymbol{r}', t')f(\boldsymbol{r}', t')\,\mathrm{d}\boldsymbol{r}' \nonumber \\
+  &= \int \frac{f\!\left(\boldsymbol{r}',\,t - \frac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}\right)}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}\,\mathrm{d}\boldsymbol{r}'
+\end{align}
+这一解中，由于 $f$ 满足 $f|_{t\leqslant 0} = 0$ 的条件，故保证了推迟解 $u^-$ 满足初始条件。如果取超前 Green 函数的超前解 $u^+$，它将不满足初始条件。
+
+这一推迟解 $u^-(\boldsymbol{r}, t)$ 在物理上通常称为推迟势。它的意义是表明在 $t - \dfrac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}$ 时刻的源决定 $t$ 时刻的场，这表明这个源产生了向外的波 $u^-$。
+
+如果我们考虑的定解问题是
+\begin{align}
+  \left(\frac{\partial^2}{\partial t^2} - a^2\nabla^2\right)u(\boldsymbol{r}, t) &= f(\boldsymbol{r}, t) \\
+  u(\boldsymbol{r}, 0) = 0, \qquad \left.\frac{\partial u}{\partial t}\right|_{t=0} &= 0 \\
+  f(\boldsymbol{r}, t)\big|_{t\geqslant 0} &= 0
+\end{align}
+它的解可以用超前 Green 函数写出：
+\begin{align}
+  u^+(\boldsymbol{r}, t)
+  &= \int_t^{\infty} \mathrm{d}t'\int G_0^+(\boldsymbol{r}, t; \boldsymbol{r}', t')f(\boldsymbol{r}', t')\,\mathrm{d}\boldsymbol{r}' \nonumber \\
+  &= \int \frac{f\!\left(\boldsymbol{r}',\,t + \frac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}\right)}{4\pi|\boldsymbol{r} - \boldsymbol{r}'|}\,\mathrm{d}\boldsymbol{r}'
+\end{align}
+这一解被称为超前势，它表示在 $t = 0$ 时刻以前存在着吸收波的汇聚源（或称为阱），而在 $t = 0$ 以后，此汇聚源不再存在。它表示 $t + \dfrac{|\boldsymbol{r} - \boldsymbol{r}'|}{a}$ 时刻的汇聚源，决定了 $t$ 时刻的场。
+
+本章讨论了以 Green 函数法求解数学物理方程的问题。这一方法的优点在于：
+
+第一，用 Green 函数即点源的场函数来给出非齐次偏微分方程的解，具有很直观明确的物理图像，表达式也简单明确。
+
+第二，给出了空间点的场与源点的关系，用物理学的语言来讲，即给出了源点与空间点的关联问题（包括时空的关联），Green 函数在某些场合下也称为关联函数。
+
+第三，在很多边界条件下，数学物理方程是无法用分离变量法来求解的（因为边界的形状无法选取合适的坐标进行分离变量），但从数学上却能证明在这些边界条件下 Green 函数的存在，因此仍可以用 Green 函数法求解。虽然在这些边界条件下很难用解析的方法具体求出 Green 函数的解析表达式，但毕竟给出了解此类数学物理方程的一条道路，特别在计算机普遍使用的今天，可以通过数值计算给出 Green 函数及数学物理方程的数值解，并可以给出数值拟合的解的图像，达到了我们求解的目的。
+
+\section*{第十八章习题}
+
+\begin{enumerate}[label=18.\arabic*]
+  \item 两个相距为 $a$ 均接地的理想导体平面，两平行导体平面间放置一电荷量为 $q$ 的点电荷，电荷距离下平面为 $b$（$b < a$），求导体间的电势分布。（提示：用镜像法求解。）
+
+  \item 一半径为 $a$ 的导体球壳接地，在球外距球心为 $b$ 处（$b > a$）放置一点电荷 $q$，试用镜像法求电场的分布，并求出导体球壳表面感应电荷的分布，进而证明此电荷分布等价于球内的镜像电荷。
+
+  \item 用 Green 函数法求解第一类边值问题的球内 Laplace 方程的解：
+  \[
+    \begin{cases}
+      \nabla^2 u = 0, & r < a, \\
+      u\big|_{r=a} = \cos\theta.
+    \end{cases}
+  \]
+
+  \item 半径为 $b$ 的无穷长均匀圆柱体，初始温度为 $U_0$，初始时刻外界空间的温度为零，用 Green 函数法求解 $t$ 时刻柱外空间的温度 $u(\rho, t)$（$\rho > b$）。
+
+  \item 侧面为绝热的无穷长细杆，初始温度为零，在 $t = 0$ 时刻在 $x = x_0$ 点有一瞬时热源 $Q$，试构造该一维问题的 Green 函数。
+\end{enumerate}

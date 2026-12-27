@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Latex, font=\small]
+  % 示意图: 氢原子/分子的拉曼光谱（瑞利线 + 斯托克斯线 + 反斯托克斯线）
+  \begin{axis}[
+    width=0.78\linewidth,
+    height=4.4cm,
+    axis lines=left,
+    xlabel={频率 $\omega$（相对激发光频率 $\omega_0$）},
+    ylabel={散射光相对强度},
+    xmin=-3.2, xmax=3.2,
+    ymin=0, ymax=1.2,
+    xtick={-2.2, -1.1, 0, 1.1, 2.2},
+    xticklabels={$\omega_0 - 2\omega_1$, $\omega_0 - \omega_1$, $\omega_0$, $\omega_0 + \omega_1$, $\omega_0 + 2\omega_1$},
+    xticklabel style={font=\scriptsize},
+    ytick=\empty,
+    thick
+  ]
+    % 瑞利线 (最强)
+    \draw[blue!75!black, line width=2.2pt] (axis cs:0,0) -- (axis cs:0,1.08);
+    \node[above, font=\scriptsize, blue!75!black] at (axis cs:0,1.08) {瑞利线};
+
+    % 斯托克斯线 (红伴线，较强)
+    \draw[red!75!black, line width=1.8pt] (axis cs:-1.1,0) -- (axis cs:-1.1,0.58);
+    \draw[red!75!black, line width=1.3pt] (axis cs:-2.2,0) -- (axis cs:-2.2,0.22);
+    \node[above, font=\scriptsize, red!75!black] at (axis cs:-1.5,0.62) {斯托克斯线（红伴线）};
+
+    % 反斯托克斯线 (紫伴线，显著较弱)
+    \draw[violet!80!black, line width=1.6pt] (axis cs:1.1,0) -- (axis cs:1.1,0.24);
+    \draw[violet!80!black, line width=1.1pt] (axis cs:2.2,0) -- (axis cs:2.2,0.08);
+    \node[above, font=\scriptsize, violet!80!black] at (axis cs:1.55,0.28) {反斯托克斯线（紫伴线）};
+  \end{axis}
+\end{tikzpicture}

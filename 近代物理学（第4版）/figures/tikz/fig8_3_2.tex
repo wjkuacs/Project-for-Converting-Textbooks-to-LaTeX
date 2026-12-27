@@ -1,0 +1,40 @@
+% 图 8.3.2  电子的弹性散射微分截面 (e-Ar, 低能偏离玻恩近似出现极小值)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{semilogyaxis}[
+    width=9.2cm,
+    height=6.2cm,
+    xmin=0, xmax=180,
+    ymin=1e-2, ymax=2e3,
+    xlabel={散射角 $\theta\;(^\circ)$},
+    ylabel={$\mathrm{d}\sigma/\mathrm{d}\Omega\;(a_0^2/\mathrm{sr}$, 相对偏移$)$},
+    xtick={0,30,60,90,120,150,180},
+    ytick={1e-2,1e-1,1,10,1e2,1e3},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+  ]
+    % 100 eV (x10^1 偏移示意)
+    \addplot[smooth, thick, blue!75!black] coordinates {
+      (10,800) (25,180) (45,35) (65,12) (80,6.5) (95,8.2) (115,15) (135,10) (155,14) (175,26)
+    };
+    \node[right, font=\scriptsize, blue!75!black] at (axis cs:15,500) {$100\text{ eV}\,(\times 10^{1})$};
+
+    % 50 eV (x10^0)
+    \addplot[smooth, thick, dashed, red!75!black] coordinates {
+      (10,200) (25,52) (45,12) (60,4.2) (72,2.1) (88,4.0) (108,8.5) (125,6.0) (145,2.8) (165,8.0) (175,15)
+    };
+    \node[right, font=\scriptsize, red!75!black] at (axis cs:15,95) {$50\text{ eV}\,(\times 10^{0})$};
+
+    % 20 eV (x10^-1)
+    \addplot[smooth, thick, dashdotted, green!55!black] coordinates {
+      (10,28) (25,10) (45,2.8) (65,0.85) (80,0.42) (95,0.75) (115,1.8) (135,1.1) (150,0.55) (170,1.9)
+    };
+    \node[right, font=\scriptsize, green!55!black] at (axis cs:15,15) {$20\text{ eV}\,(\times 10^{-1})$};
+
+    % 10 eV (x10^-2)
+    \addplot[smooth, thick, purple!75!black] coordinates {
+      (10,3.5) (25,1.4) (45,0.45) (65,0.14) (85,0.08) (105,0.18) (125,0.32) (145,0.18) (165,0.45)
+    };
+    \node[right, font=\scriptsize, purple!75!black] at (axis cs:15,2.2) {$10\text{ eV}\,(\times 10^{-2})$};
+  \end{semilogyaxis}
+\end{tikzpicture}

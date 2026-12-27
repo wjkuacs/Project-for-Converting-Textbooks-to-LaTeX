@@ -1,0 +1,31 @@
+% 图 8.1.2  光电子发射的角分布 (极坐标, 非相对论 -> 相对论 Sauter 分布)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, scale=1.0]
+  % 参考极坐标轴与圆
+  \draw[thin, gray!50] (0,0) circle (1.5);
+  \draw[thin, gray!50] (0,0) circle (3.0);
+  \draw[->, thin, gray!70] (-2.2,0) -- (3.8,0) node[right, black] {$0^\circ$（入射光子方向）};
+  \draw[thin, gray!70] (0,-2.3) -- (0,2.3);
+  \node[above, font=\scriptsize, gray!80!black] at (0,2.3) {$90^\circ$};
+  \node[below, font=\scriptsize, gray!80!black] at (0,-2.3) {$270^\circ$};
+  \node[left, font=\scriptsize, gray!80!black] at (-2.2,0) {$180^\circ$};
+
+  % 入射光子波浪箭
+  \draw[->, thick, orange!80!black, decorate, decoration={snake, amplitude=1.2pt, segment length=5pt, post length=4pt}] (-3.2,0) -- (-0.1,0);
+
+  % 低能极限 eta << 1: sin^2(theta)
+  \draw[thick, blue!75!black, domain=0:360, samples=120, variable=\t]
+    plot ({1.6*(sin(\t))^2*cos(\t)}, {1.6*(sin(\t))^2*sin(\t)});
+  \node[font=\scriptsize, blue!75!black] at (0.35,1.72) {$\eta \ll 1$};
+
+  % 中等能量 eta = 0.2 (beta ≈ 0.55): sin^2(theta)/(1 - beta cos(theta))^4 归一化
+  \draw[thick, dashed, green!55!black, domain=0:360, samples=160, variable=\t]
+    plot ({2.3*((sin(\t))^2/(1-0.50*cos(\t))^4)*0.32*cos(\t)},
+          {2.3*((sin(\t))^2/(1-0.50*cos(\t))^4)*0.32*sin(\t)});
+  \node[font=\scriptsize, green!55!black] at (1.55,1.35) {$\eta = 0.2$};
+
+  % 高能 eta = 1.0 (beta ≈ 0.87): 明显前倾
+  \draw[thick, red!75!black, domain=0:360, samples=200, variable=\t]
+    plot ({3.2*((sin(\t))^2/(1-0.78*cos(\t))^4)*0.055*cos(\t)},
+          {3.2*((sin(\t))^2/(1-0.78*cos(\t))^4)*0.055*sin(\t)});
+  \node[font=\scriptsize, red!75!black] at (2.85,0.85) {$\eta = 1.0$};
+\end{tikzpicture}

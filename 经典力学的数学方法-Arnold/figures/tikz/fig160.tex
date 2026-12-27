@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Outer square Pi divided into 4x4 grid of smaller squares Pi_i
+  \fill[blue!4] (0,0) rectangle (3.2,3.2);
+  \draw[step=0.8, thin, blue!55!black] (0,0) grid (3.2,3.2);
+  \draw[thick, blue!75!black] (0,0) rectangle (3.2,3.2);
+
+  % Outer boundary orientation arrows (counterclockwise)
+  \foreach \x in {0.4, 1.2, 2.0, 2.8} {
+    \draw[->, blue!75!black] (\x-0.18,0) -- (\x+0.18,0);
+    \draw[->, blue!75!black] (\x+0.18,3.2) -- (\x-0.18,3.2);
+  }
+  \foreach \y in {0.4, 1.2, 2.0, 2.8} {
+    \draw[->, blue!75!black] (3.2,\y-0.18) -- (3.2,\y+0.18);
+    \draw[->, blue!75!black] (0,\y+0.18) -- (0,\y-0.18);
+  }
+
+  % Highlight one sub-cell Pi_i and show opposing arrows on shared edge
+  \fill[red!14] (1.6,1.6) rectangle (2.4,2.4);
+  \draw[thick, red!75!black] (1.6,1.6) rectangle (2.4,2.4);
+  \node[red!75!black, font=\small] at (2.0,2.0) {$\Pi_i$};
+
+  % Small opposing arrows along an interior vertical shared edge (x=1.6)
+  \draw[->, thin, red!75!black] (1.68,2.2) -- (1.68,1.8);
+  \draw[->, thin, blue!65!black] (1.52,1.8) -- (1.52,2.2);
+
+  \node[below right] at (3.25,0.2) {$\Pi$};
+\end{tikzpicture}

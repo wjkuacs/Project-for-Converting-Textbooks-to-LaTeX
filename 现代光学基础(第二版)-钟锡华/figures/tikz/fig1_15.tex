@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Mirror line
+  \draw[thick] (-1.8,0) -- (2.2,0);
+  \node[above right, font=\scriptsize] at (1.5,0) {$n_1$};
+  \node[below right, font=\scriptsize] at (1.5,0) {$n_2$};
+
+  % Points
+  \coordinate (M) at (0,0);
+  \coordinate (Q) at (-1.3,1.3);
+  \coordinate (Qp) at (-1.3,-1.3);
+  \coordinate (P) at (1.8,1.8);
+
+  % Normal
+  \draw[dashed, thin] (0,-1.8) -- (0,1.9);
+
+  % Rays
+  \draw[thick, ->] (Q) -- ($(Q)!0.55!(M)$);
+  \draw[thick] ($(Q)!0.55!(M)$) -- (M);
+  \draw[thick, ->] (M) -- ($(M)!0.6!(P)$);
+  \draw[thick] ($(M)!0.6!(P)$) -- (P);
+  \draw[thick, dashed] (Qp) -- (M);
+
+  % Dots
+  \fill (Q) circle (1.6pt) node[left, font=\small] {$Q$};
+  \fill (Qp) circle (1.6pt) node[left, font=\small] {$Q'$};
+  \fill (P) circle (1.6pt) node[right, font=\small] {$P$};
+  \node[below right, font=\small] at (M) {$M$};
+
+  % Vertical line Q-Q'
+  \draw[dashed, thin] (Q) -- (Qp);
+
+  % Angles
+  \draw (0,0.55) arc (90:135:0.55);
+  \node[font=\scriptsize] at (-0.18,0.74) {$i$};
+  \draw (0,0.65) arc (90:45:0.65);
+  \node[font=\scriptsize] at (0.24,0.82) {$i'$};
+  \draw (-0.52,0) arc (180:135:0.52);
+  \node[font=\scriptsize] at (-0.68,0.20) {$\alpha$};
+  \draw (-0.52,0) arc (180:225:0.52);
+  \node[font=\scriptsize] at (-0.68,-0.22) {$\beta$};
+  \draw (0.52,0) arc (0:45:0.52);
+  \node[font=\scriptsize] at (0.68,0.22) {$\alpha'$};
+\end{tikzpicture}

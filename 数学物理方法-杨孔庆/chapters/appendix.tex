@@ -1,0 +1,284 @@
+\chapter{分离变量法}
+
+\section*{一、三类场方程的分量 $v(t,\bm{r}) = T(t)u(\bm{r})$}
+\addcontentsline{toc}{section}{一、三类场方程的分量}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small,
+              inner xsep=6pt, inner ysep=4pt, fill=blue!4},
+  arr/.style={-{Stealth[length=4pt]}, semithick},
+  scale=0.92, transform shape
+]
+  % Top row: 3 PDEs
+  \node[box, minimum width=3.2cm] (wave) at (0,0) {波动场\\$v_{tt} - a^2\Delta^2 v = 0$};
+  \node[box, minimum width=3.2cm] (diff) at (5.0,0) {扩散场\\$v_t - a^2\Delta^2 v = 0$};
+  \node[box, minimum width=3.0cm] (stat) at (9.6,0) {稳定场\\$\Delta^2 v = 0$};
+
+  % Middle row
+  \node[box, minimum width=2.8cm] (twave) at (-0.6,-1.7) {$T'' + a^2 k^2 T = 0$};
+  \node[box, minimum width=2.8cm] (helm) at (2.5,-2.1) {Helmholtz 方程\\$\Delta^2 u + k^2 u = 0$};
+  \node[box, minimum width=2.8cm] (tdiff) at (5.7,-1.7) {$T' + a^2 k^2 T = 0$};
+  \node[box, minimum width=2.0cm] (tstat) at (9.6,-1.7) {$T = 1$};
+
+  % Bottom row
+  \node[box, minimum width=2.4cm] (swave) at (-0.6,-3.3) {$T = \mathrm{e}^{\mathrm{i}akt}$};
+  \node[box, minimum width=2.4cm] (sdiff) at (5.7,-3.3) {$T = \mathrm{e}^{-a^2 k^2 t}$};
+  \node[box, minimum width=3.0cm] (lap) at (9.6,-3.3) {Laplace 方程\\$\Delta^2 u = 0$};
+
+  % Arrows (clean, zero box crossings)
+  \draw[arr] ([xshift=-0.6cm]wave.south) -- (twave.north);
+  \draw[arr] ([xshift=0.6cm]wave.south) |- ([yshift=0.5cm]helm.north) -| ([xshift=-0.5cm]helm.north);
+  \draw[arr] ([xshift=-0.6cm]diff.south) |- ([yshift=0.5cm]helm.north) -| ([xshift=0.5cm]helm.north);
+  \draw[arr] ([xshift=0.7cm]diff.south) -- (tdiff.north);
+  \draw[arr] (stat.south) -- (tstat.north);
+  \draw[arr] (stat.east) -- ++(0.45,0) |- (lap.east);
+  \draw[arr] (twave.south) -- (swave.north);
+  \draw[arr] (tdiff.south) -- (sdiff.north);
+\end{tikzpicture}
+\captionof{figure}{三类场方程的时间与空间分离}
+\end{center}
+
+\section*{二、空间方程在直角坐标中的变量分离}
+\addcontentsline{toc}{section}{二、空间方程在直角坐标中的变量分离}
+
+\noindent\textbf{(1)\quad 一维空间问题 $u = X(x)$}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.9cm}p{2.6cm}p{2.2cm}p{4.8cm}@{}}
+\toprule
+方程 & 边值条件 & 问题类型 & 本征值与本征函数（或特解） \\
+\midrule
+\multirow{3}{2.9cm}{Helmholtz 方程\newline $X'' + k^2 X = 0$}
+  & 第一类齐次边值 & 本征值问题 & $k^2 = \left(\dfrac{n\pi}{l}\right)^2$,\quad $X_n = \sin\dfrac{n\pi}{l}x$ \\
+\cmidrule{2-4}
+  & 第二类齐次边值 & 本征值问题 & $k^2 = \left(\dfrac{n\pi}{l}\right)^2$,\quad $X_n = \cos\dfrac{n\pi}{l}x$ \\
+\cmidrule{2-4}
+  & 第三类齐次边值 & 本征值问题 & $k^2 = \left(n+\dfrac{1}{2}\right)^2\dfrac{\pi^2}{l^2}$,\quad $X_n = \sin\dfrac{(n+\frac{1}{2})\pi}{l}x$ \\
+\midrule
+Laplace 方程 $X''=0$ & 非齐次边值 & 非本征值问题 & $X = x,\ 1$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{一维直角坐标空间方程的分离变量结果}
+\end{center}
+
+\noindent\textbf{(2)\quad 二维空间问题 $u = X(x)Y(y)$}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.7cm}p{3.0cm}p{2.3cm}p{4.5cm}@{}}
+\toprule
+方程 & 分离后常微分方程 & 边值与类型 & 第一类边值结果（第二、三类略） \\
+\midrule
+\multirow{2}{2.7cm}{Helmholtz 方程\newline $\Delta^2 u + k^2 u = 0$}
+  & $X'' + \lambda^2 X = 0$ & 齐次（本征值） & $\lambda^2 = \left(\dfrac{n\pi}{l_1}\right)^2$,\quad $X_n = \sin\dfrac{n\pi}{l_1}x$ \\
+\cmidrule{2-4}
+  & $Y'' + (k^2 - \lambda^2)Y = 0$ & 齐次（本征值） & $k^2-\lambda^2 = \left(\dfrac{m\pi}{l_2}\right)^2$,\quad $Y_m = \sin\dfrac{m\pi}{l_2}y$;\newline $k^2 = \pi^2\!\left[\left(\dfrac{n}{l_1}\right)^2 + \left(\dfrac{m}{l_2}\right)^2\right]$ \\
+\midrule
+\multirow{2}{2.7cm}{Laplace 方程\newline $\Delta^2 u = 0$\newline（边值不全齐次）}
+  & $X'' + \lambda^2 X = 0$ & 齐次（本征值） & $\lambda^2 = \left(\dfrac{n\pi}{l_1}\right)^2$,\quad $X_n = \sin\dfrac{n\pi}{l_1}x$ \\
+\cmidrule{2-4}
+  & $Y'' - \lambda^2 Y = 0$ & 非齐次（非本征值） & $Y = \begin{pmatrix}\mathrm{e}^{\frac{n\pi}{l_1}y}\\ \mathrm{e}^{-\frac{n\pi}{l_1}y}\end{pmatrix}$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{二维直角坐标空间方程的分离变量结果}
+\end{center}
+
+\section*{三、空间方程在球坐标系中的变量分离 $u = R(r)\Theta(\theta)\Phi(\varphi)$}
+\addcontentsline{toc}{section}{三、空间方程在球坐标系中的变量分离}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.0cm}p{4.6cm}p{2.3cm}p{3.9cm}@{}}
+\toprule
+分量 & 分离后方程与代换 & 边值条件 & 本征值与解 \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{共同的角向方程（Helmholtz 方程 $\Delta^2 u + k^2 u = 0$ 与 Laplace 方程 $\Delta^2 u = 0$）}} \\
+\midrule
+$\Phi(\varphi)$
+  & $\Phi'' + m^2\Phi = 0$
+  & 周期性边值\newline（本征问题）
+  & $m = 0,1,2,\dots$；本征值 $m^2$；\newline $\Phi_m(\varphi) = \mathrm{e}^{\pm\mathrm{i}m\varphi}$ \\
+\midrule
+\multirow{2}{*}{$\Theta(\theta)$}
+  & 无对称轴 $m\neq 0$，令 $x=\cos\theta$：\newline $\dfrac{\mathrm{d}}{\mathrm{d}x}[(1-x^2)y'] + \bigl[l(l+1) - \dfrac{m^2}{1-x^2}\bigr]y = 0$\newline（缔合 Legendre 方程）
+  & 自然边值\newline（本征问题）
+  & $l = 0,1,2,\dots$；本征值 $l(l+1)$；\newline $\Theta_{lm}(\theta) = P_l^m(\cos\theta)$，\newline $m=0,1,\dots,l$ \\
+\cmidrule{2-4}
+  & 有对称轴 $m=0$，令 $x=\cos\theta$：\newline $\dfrac{\mathrm{d}}{\mathrm{d}x}[(1-x^2)y'] + l(l+1)y = 0$\newline（Legendre 方程）
+  & 自然边值\newline（本征问题）
+  & $l = 0,1,2,\dots$；本征值 $l(l+1)$；\newline $\Theta_l(\theta) = P_l(\cos\theta)$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{径向方程 $R(r)$}} \\
+\midrule
+Laplace 方程\newline $\Delta^2 u = 0$
+  & $\dfrac{\mathrm{d}}{\mathrm{d}r}(r^2 R') - l(l+1)R = 0$\newline 设 $R=r^\lambda$，得 $(\lambda+l+1)(\lambda-l)=0$
+  & 齐次/非齐次
+  & $R(r) = r^l,\ \dfrac{1}{r^{l+1}}$ \\
+\midrule
+Helmholtz 方程\newline $\Delta^2 u + k^2 u = 0$
+  & $R'' + \dfrac{2}{r}R' + \bigl[k^2 - \dfrac{l(l+1)}{r^2}\bigr]R = 0$\newline（球 Bessel 方程）\newline 令 $kr=x$，$R(r)=\sqrt{\dfrac{\pi}{2x}}\,y(x)$，得\newline $x^2 y'' + xy' + \bigl[x^2 - (l+\frac{1}{2})^2\bigr]y = 0$
+  & 齐次边值：\newline 第一类 $R(b)=0$\newline 第二类 $R'(b)=0$\newline（$r\to 0$ 时 $n_l$ 发散）
+  & $R(r) = \sqrt{\dfrac{\pi}{2x}}J_{l+\frac{1}{2}}(kr)\equiv j_l(kr)$\newline（另解 $n_l(kr)$ 含奇点）\newline 本征值 $k_n^2 = \left(\dfrac{x_n}{b}\right)^2$：\newline 第一类 $x_n$ 是 $j_l(x)=0$ 的根\newline 第二类 $x_n$ 是 $j_l'(x)=0$ 的根\newline 球内本征函数：$R_n(r)=j_l(k_n r)$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{空间方程在球坐标系中的分离变量流程图摘要}
+\end{center}
+
+\section*{四、拉普拉斯方程在柱坐标系中的变量分离 $u = R(\rho)\Phi(\varphi)Z(z)$}
+\addcontentsline{toc}{section}{四、拉普拉斯方程在柱坐标系中的变量分离}
+
+考虑 $\nabla^2 u = 0$（边值不同时为零），角向方程均为 $\Phi'' + m^2\Phi = 0$，由周期性边值构成\textbf{本征值问题}：本征值 $m^2$（$m=0,1,2,\dots$），本征函数 $\Phi_m = \cos m\varphi,\ \sin m\varphi$. 径向与轴向方程按边值情形分为三类：
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{2.4cm}p{3.8cm}@{}}
+\toprule
+适用情形 & 分离方程与代换 & 边值条件 & 解与本征值 \\
+\midrule
+$u$ 与 $z$ 无关\newline（二维圆形问题）
+  & $Z_0=1$；\newline $\rho^2 R'' + \rho R' - m^2 R = 0$（Euler 方程）
+  & 非本征解
+  & $m\neq 0$: $R = \rho^m,\ \rho^{-m}$；\newline $m=0$: $R = 1,\ \ln\rho$ \\
+\midrule
+侧面齐次边值，\newline 上下底边值不全为齐次
+  & $Z'' - \omega^2 Z = 0$；\newline $\rho^2 R'' + \rho R' + (\omega^2\rho^2 - m^2)R = 0$；\newline 令 $\omega\rho=x,\ R(\rho)=y(x)$ 得\newline $x^2 y'' + xy' + (x^2 - m^2)y = 0$
+  & $R(\rho)$ 齐次边值\newline（本征问题）；\newline $Z$ 为非本征解
+  & $Z = \mathrm{e}^{\omega_n z},\ \mathrm{e}^{-\omega_n z}$；\newline $R_n(\rho) = J_m(\omega_n\rho)$（$N_m$ 在 $\rho\to 0$ 发散）；\newline 本征值 $\omega_n^2 = \left(\dfrac{x_n}{b}\right)^2$，$x_n$ 是齐次边值的根；\newline 当 $m=0$ 时有零根 $\omega_0=0$，$Z_0 = z,\ 1$ \\
+\midrule
+上下底齐次边值，\newline 侧面边值非零
+  & $Z'' + \mu_n^2 Z = 0$；\newline $\rho^2 R'' + \rho R' - (\mu_n^2\rho^2 + m^2)R = 0$\newline（虚宗量 Bessel 方程）；\newline 令 $\mathrm{i}\mu_n\rho=x$ 得\newline $x^2 y'' + xy' + (x^2 - m^2)y = 0$
+  & $Z(z)$ 齐次边值\newline（本征问题）；\newline $R$ 为非本征解
+  & $Z_n = \cos\mu_n z,\ \sin\mu_n z$；\newline 本征值 $\mu_n^2 = \left(\dfrac{n\pi}{h}\right)^2$；\newline $R(\rho) = I_m(\mu_n\rho),\ K_m(\mu_n\rho)$\newline（虚宗量 Bessel 函数与 MacDonald 函数） \\
+\bottomrule
+\end{tabular}
+\captionof{table}{柱坐标系下拉普拉斯方程分离变量流程图摘要}
+\end{center}
+
+\begin{note}
+对于 Helmholtz 方程 $\nabla^2 u + k^2 u = 0$，$Z$ 与 $\varphi$ 的方程不变，$R(\rho)$ 的方程改为
+\[
+  \rho^2 R'' + \rho R' + \bigl[(k^2 + \omega^2)\rho^2 - m^2\bigr]R = 0.
+\]
+$R(\rho)$ 的解可直接由 $\nabla^2 u = 0$ 的 $R(\rho)$ 解得到：只需用 $k^2 + \omega^2$ 代替 $\omega^2$ 即可，$Z$ 方程或 $R$ 方程同时构成本征值问题.
+\end{note}
+
+\section*{五、各种本征函数族的正交性及模方}
+\addcontentsline{toc}{section}{五、各种本征函数族的正交性及模方}
+
+\noindent\textbf{1.\quad 直角坐标系中的本征函数 $\left\{\cos\dfrac{n\pi}{l}x,\ \sin\dfrac{n\pi}{l}x\right\}$}
+
+正交性：
+\[
+  \left.\begin{aligned}
+    \int_0^l \sin\frac{n\pi}{l}x \sin\frac{k\pi}{l}x\,\mathrm{d}x &= 0, \\
+    \int_0^l \cos\frac{n\pi}{l}x \cos\frac{k\pi}{l}x\,\mathrm{d}x &= 0,
+  \end{aligned}\right\} \quad n \neq k,
+\]
+\[
+  \int_0^l \cos\frac{n\pi}{l}x \cdot \sin\frac{k\pi}{l}x\,\mathrm{d}x = 0, \qquad n = k \text{ 或 } n \neq k.
+\]
+
+模方：
+\[
+  [N_n]^2 = \int_0^l \left[\cos\frac{n\pi}{l}x\right]^2 \mathrm{d}x =
+  \begin{cases}
+    l, & n = 0, \\
+    \dfrac{l}{2}, & n \geqslant 1,
+  \end{cases}
+\]
+\[
+  [N_n]^2 = \int_0^l \left[\sin\frac{n\pi}{l}x\right]^2 \mathrm{d}x = \frac{l}{2}, \qquad n \geqslant 1.
+\]
+
+\noindent\textbf{2.\quad 球坐标、柱坐标系中 $\Phi(\varphi)$ 的本征函数 $\cos m\varphi,\ \sin m\varphi$}
+
+正交性：
+\[
+  \left.\begin{aligned}
+    \int_0^{2\pi} \sin m\varphi \sin k\varphi\,\mathrm{d}\varphi &= 0, \\
+    \int_0^{2\pi} \cos m\varphi \cos k\varphi\,\mathrm{d}\varphi &= 0,
+  \end{aligned}\right\} \quad m \neq k,
+\]
+\[
+  \int_0^{2\pi} \cos m\varphi \sin k\varphi\,\mathrm{d}\varphi = 0, \qquad m = k \text{ 或 } m \neq k.
+\]
+
+模方：
+\[
+  [N_m]^2 = \int_0^{2\pi} [\cos m\varphi]^2\,\mathrm{d}\varphi =
+  \begin{cases}
+    2\pi, & m = 0, \\
+    \pi, & m \geqslant 1,
+  \end{cases}
+\]
+\[
+  [N_m]^2 = \int_0^{2\pi} [\sin m\varphi]^2\,\mathrm{d}\varphi = \pi, \qquad m \geqslant 1.
+\]
+
+\noindent\textbf{3.\quad 球坐标中 $\Theta(\theta)$ 的本征函数 $P_l^m(\cos\theta)$}
+
+正交性（$x = \cos\theta$）：
+\[
+  \int_{-1}^{1} P_l^m(x) P_k^m(x)\,\mathrm{d}x = 0, \qquad l \neq k,
+\]
+\[
+  \int_{-1}^{1} P_l(x) P_k(x)\,\mathrm{d}x = 0, \qquad l \neq k,\quad m = 0.
+\]
+
+模方：
+\[
+  [N_l^m]^2 = \int_{-1}^{1} \bigl[P_l^m(x)\bigr]^2\,\mathrm{d}x = \frac{(l+m)!}{(l-m)!}\frac{2}{2l+1},
+\]
+\[
+  [N_l]^2 = \int_{-1}^{1} \bigl[P_l(x)\bigr]^2\,\mathrm{d}x = \frac{2}{2l+1}.
+\]
+
+\noindent\textbf{4.\quad 柱坐标中 $R(\rho)$ 的本征函数 $J_m(\omega\rho)$}
+
+正交性：
+\[
+  \int_0^b J_m(\omega_n\rho) J_m(\omega_k\rho)\rho\,\mathrm{d}\rho = 0, \qquad n \neq k.
+\]
+
+模方：
+\[
+  [N_m^n]^2 = \int_0^b \bigl[J_m(\omega_n\rho)\bigr]^2\rho\,\mathrm{d}\rho
+  = \frac{b^2}{2}\bigl[J_m'(\omega_n b)\bigr]^2 + \frac{b^2}{2}\!\left(1 - \frac{m^2}{(\omega_n b)^2}\right)\bigl[J_m(\omega_n b)\bigr]^2.
+\]
+
+\noindent\textbf{5.\quad 球坐标系中 $R(r)$ 的本征函数 $j_l(k_n r)$}
+
+正交性：
+\[
+  \int_0^b j_l(k_n r) j_l(k_m r) r^2\,\mathrm{d}r = 0, \qquad n \neq m.
+\]
+
+模方：
+\[
+  [N_l^m]^2 = \int_0^b \bigl[j_l(k_m r)\bigr]^2 r^2\,\mathrm{d}r
+  = \frac{\pi}{2k_m} \int_0^b \bigl[J_{l+\frac{1}{2}}(k_m r)\bigr]^2 r\,\mathrm{d}r.
+\]
+
+\section*{六、分离变量法运用的条件}
+\addcontentsline{toc}{section}{六、分离变量法运用的条件}
+
+\begin{enumerate}
+  \item 方程中不出现交叉导数，如 $u_{tx}, u_{xy}$ 之类. 因而波动方程 $u_{tt} = a^2\nabla^2 u$、扩散方程 $u_t = a^2\nabla^2 u$、稳定场方程 $\nabla^2 u = 0$、Schr\"odinger 方程
+  \[
+    \mathrm{i}\frac{h}{2\pi}\frac{\partial\psi}{\partial t} = \left[-\frac{\left(\frac{h}{2\pi}\right)^2}{2m}\nabla^2 + V(r)\right]\psi
+  \]
+  和 Helmholtz 方程 $\nabla^2 u + k^2 u = 0$ 均可以在直角坐标、球坐标、柱坐标中分离变量.
+  \item 边界条件也能分离变量，这就要求问题的边界面与一个或几个坐标面相合.
+\end{enumerate}
+
+\section*{七、分离变量法的解的特点}
+\addcontentsline{toc}{section}{七、分离变量法的解的特点}
+
+\begin{enumerate}
+  \item 在有界空间，本征值取分立值，本征函数构成分立谱，通解是本征函数的线性叠加.
+  \item 在无界空间，本征值取连续值，本征函数构成连续谱，通解是本征函数的积分.
+\end{enumerate}

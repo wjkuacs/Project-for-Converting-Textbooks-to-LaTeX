@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% Simple 3D cubic NaCl lattice (2x2x2 unit showing alternating Na+ and Cl-)
+\def\a{1.1}
+\coordinate (dx) at (\a,0);
+\coordinate (dy) at (0,\a);
+\coordinate (dz) at (0.48,0.34);
+
+% Draw lattice edges
+\foreach \i in {0,1,2} {
+  \foreach \j in {0,1,2} {
+    \draw[thin,gray!70] ($\i*(dx)+\j*(dy)$) -- ($\i*(dx)+\j*(dy)+2*(dz)$);
+    \draw[thin,gray!70] ($\i*(dx)+\j*(dz)$) -- ($\i*(dx)+\j*(dz)+2*(dy)$);
+    \draw[thin,gray!70] ($\i*(dy)+\j*(dz)$) -- ($\i*(dy)+\j*(dz)+2*(dx)$);
+  }
+}
+
+% Draw alternating ions
+\foreach \i in {0,1,2} {
+  \foreach \j in {0,1,2} {
+    \foreach \k in {0,1,2} {
+      \pgfmathtruncatemacro{\parity}{mod(\i+\j+\k,2)}
+      \ifnum\parity=0
+        \fill[blue!75!black] ($\i*(dx)+\j*(dy)+\k*(dz)$) circle (3.2pt);
+      \else
+        \fill[white,draw=black,thick] ($\i*(dx)+\j*(dy)+\k*(dz)$) circle (3.6pt);
+      \fi
+    }
+  }
+}
+
+% Legend
+\fill[blue!75!black] (4.2,1.6) circle (3.2pt); \node[right] at (4.4,1.6) {$\mathrm{Na}^+$};
+\fill[white,draw=black,thick] (4.2,1.0) circle (3.6pt); \node[right] at (4.4,1.0) {$\mathrm{Cl}^-$};
+\draw[<->] (0,-0.32) -- (\a,-0.32) node[midway,below] {$a_0=5.627\,\text{\AA}$};
+\end{tikzpicture}

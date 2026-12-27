@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % 坐标轴 z (竖直)
+  \draw[->, line width=0.7pt] (0,-1.85) -- (0,2.95) node[right, font=\small] {$z$};
+
+  % 倾斜旋转椭球核 (长轴沿对称轴 S)
+  \begin{scope}[rotate=36]
+    \draw[line width=0.8pt, fill=blue!6] (0,0) ellipse (1.62cm and 0.62cm);
+    \draw[densely dashed, line width=0.5pt, black!60] (0,-0.62) arc (-90:90:0.18cm and 0.62cm);
+    \draw[line width=0.5pt, black!65] (0,-0.62) arc (270:90:0.18cm and 0.62cm);
+  \end{scope}
+
+  % 对称轴 S
+  \draw[->, line width=0.7pt] (-1.8,-1.31) -- (2.25,1.64) node[right, font=\small] {$S$};
+
+  % 矢量 Omega (沿 S 轴)
+  \draw[->, line width=1.1pt, blue!75!black] (0,0) -- (1.42,1.03)
+    node[midway, above left, font=\small, inner sep=1pt] {$\bm{\Omega}$};
+
+  % 矢量 R (垂直于 S 轴)
+  \draw[->, line width=1.1pt, red!75!black] (0,0) -- (-0.82,1.13)
+    node[midway, left=2pt, font=\small, inner sep=1pt] {$\bm{R}$};
+
+  % 矢量 I = R + Omega
+  \coordinate (Itip) at (0.60, 2.16);
+  \draw[->, line width=1.2pt, black] (0,0) -- (Itip)
+    node[pos=0.62, right=2pt, font=\small, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] {$\bm{I}$};
+
+  % 平行四边形虚线
+  \draw[densely dashed, line width=0.5pt] (-0.82,1.13) -- (Itip);
+  \draw[densely dashed, line width=0.5pt] (1.42,1.03) -- (Itip);
+
+  % 投影虚线到 z 轴 (M) 和 S 轴 (K)
+  \draw[densely dashed, line width=0.5pt] (0, 2.16) -- (Itip);
+  \node[left=3pt, font=\small, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] at (0, 1.38) {$M$};
+  \node[below right=1pt, font=\small] at (0.78, 0.54) {$K$};
+\end{tikzpicture}

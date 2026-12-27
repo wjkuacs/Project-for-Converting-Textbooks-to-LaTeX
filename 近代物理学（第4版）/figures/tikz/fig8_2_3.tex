@@ -1,0 +1,38 @@
+% 图 8.2.3  产生电子对的能量分布 (Bethe-Heitler 近似)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=9.2cm,
+    height=6.0cm,
+    xmin=0, xmax=1,
+    ymin=0, ymax=3.8,
+    xlabel={$T_+/(h\nu - 2m_{\mathrm{e}}c^2)$},
+    ylabel={$\dfrac{1}{\bar{\phi}}\dfrac{\mathrm{d}\sigma_{\mathrm{p}}}{\mathrm{d}[T_+/(h\nu - 2m_{\mathrm{e}}c^2)]}$},
+    xtick={0,0.2,0.4,0.6,0.8,1.0},
+    ytick={0,1,2,3},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+    legend style={at={(0.5,0.03)}, anchor=south, font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+  ]
+    % 随光子能量增加，由单峰趋向双峰（非对称能量分配）
+    % h\nu = 10 m_e c^2
+    \addplot[domain=0.01:0.99, samples=120, thick, blue!75!black]
+      {1.5*(4*x*(1-x))^0.45};
+    \addlegendentry{$h\nu = 10\,m_{\mathrm{e}}c^2$}
+
+    % h\nu = 20 m_e c^2
+    \addplot[domain=0.01:0.99, samples=120, thick, dashed, green!55!black]
+      {2.1*(4*x*(1-x))^0.25};
+    \addlegendentry{$h\nu = 20\,m_{\mathrm{e}}c^2$}
+
+    % h\nu = 100 m_e c^2
+    \addplot[domain=0.01:0.99, samples=120, thick, dashdotted, orange!85!black]
+      {2.65*(1 + 0.18*(2*x-1)^2 - 0.55*(2*x-1)^4)*(4*x*(1-x))^0.10};
+    \addlegendentry{$h\nu = 100\,m_{\mathrm{e}}c^2$}
+
+    % h\nu = 1000 m_e c^2 (双峰)
+    \addplot[domain=0.01:0.99, samples=140, thick, red!75!black]
+      {3.15*(1 + 0.42*(2*x-1)^2 - 0.92*(2*x-1)^6)*(4*x*(1-x))^0.06};
+    \addlegendentry{$h\nu = 1\,000\,m_{\mathrm{e}}c^2$}
+  \end{axis}
+\end{tikzpicture}

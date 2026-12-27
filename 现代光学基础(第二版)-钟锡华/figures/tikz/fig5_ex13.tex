@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% Vertical grating
+\foreach \y in {-0.8,-0.4,0,0.4,0.8} {
+  \draw[line width=2.2pt] (0,\y-0.08) -- (0,\y+0.08);
+}
+\draw[<->] (-0.3,0) -- (-0.3,0.4) node[midway,left] {$d$};
+% Horizontal normal
+\draw[dash dot,gray] (-1.8,0) -- (1.8,0);
+% Incident ray at angle theta0
+\draw[->,red!70!black,thick] (-1.6,-0.65) -- (0,0);
+\draw[dashed,red!70!black] (0,0) -- (1.6,0.65) node[right,font=\footnotesize] {$\bm{k}_0$};
+% Diffracted ray at angle theta downward
+\draw[->,blue!75!black,thick] (0,0) -- (1.6,-0.95);
+% Angles
+\draw[thin] (-0.75,0) arc (180:202:0.75);
+\node[font=\footnotesize] at (-0.98,-0.18) {$\theta_0$};
+\draw[thin] (0.65,0) arc (0:22:0.65);
+\node[font=\footnotesize] at (0.85,0.14) {$\theta_0$};
+\draw[thin] (0.75,0) arc (0:-31:0.75);
+\node[font=\footnotesize] at (0.95,-0.22) {$\theta$};
+\draw[thin] (1.15,0.47) arc (22:-31:1.25);
+\node[right,font=\footnotesize] at (1.28,-0.12) {$\delta$};
+\end{tikzpicture}

@@ -1,0 +1,1160 @@
+\chapter{摄动理论介绍}
+\label{ch:10}
+
+所谓摄动理论是由一些很有用的方法组成的，这些方法可以用来求“摄动问题”的近似解，而这些问题很接近完全可解的“非摄动问题”。如果我们研究的是一小段时间中的运动，这些方法的合理性很容易论证。但是摄动理论的结论对于一个很长的甚至无限的时间区间中的运动可信到什么程度，对此我们所知相对地很少。
+
+我们将看到，许多“非摄动”的可积问题的运动都是条件周期的。在研究非摄动问题时，尤其在研究摄动问题时，一种特殊的坐标，称为“作用量-角”变量，是很有用的。最后，我们将证明一个定理以讨论单频率系统的摄动理论，并将证明作用量变量在这种系统中的绝热不变性。
+
+% ============================================================
+\section{\S 49\quad 可积方程组}
+\label{sec:49}
+
+为了求积一组 $2n$ 个常微分方程，需要知道 $2n$ 个首次积分。但结果是，若有一组典则微分方程组，时常只要 $n$ 个首次积分就够了——每一个能把方程组的阶数降低二阶而不只是一阶。
+
+\subsection*{A\quad 关于可积方程组的刘维尔定理}
+
+回忆一下，$F$ 是一个具有哈密尔顿函数 $H$ 的典则方程组的首次积分当且仅当波阿松括弧恒为零：
+\[
+  (H, F) \equiv 0.
+\]
+
+\begin{definition}[对合]
+  辛流形上的两个函数 $F_1$ 和 $F_2$ 称为\textbf{互相对合}，若其波阿松括弧为零。
+\end{definition}
+
+刘维尔证明了，若对一具有 $n$ 个自由度（即相空间维数为 $2n$）的系统，已知 $n$ 个独立的互为对合的首次积分，则它可用求积法积出。
+
+这个定理的确切说法是：
+
+\begin{theorem}[刘维尔定理]
+  设在 $2n$ 维辛流形上有 $n$ 个互相对合的函数
+  \[
+    F_1, \dots, F_n, \qquad (F_i, F_j) \equiv 0, \quad i, j = 1, 2, \dots, n.
+  \]
+  考虑这些函数的一个等值集
+  \[
+    M_{\bm{f}} = \{x : F_i(x) = f_i,\ i = 1, \dots, n\}.
+  \]
+  设这 $n$ 个函数 $F_i$ 在 $M_{\bm{f}}$ 上独立（即 $n$ 个 $1$-形式 $\dd F_i$ 在 $M_{\bm{f}}$ 上的各点线性无关）。则
+  \begin{enumerate}
+    \item $M_{\bm{f}}$ 是光滑流形且在哈密尔顿函数为 $H = F_1$ 的相流下不变。
+    \item 若流形 $M_{\bm{f}}$ 是紧且连通的，则它微分同胚于 $n$ 维环面
+      \[
+        T^n = \{(\varphi_1, \dots, \varphi_n) \bmod 2\pi\}.
+      \]
+    \item 以 $H$ 为哈密尔顿函数的相流在 $M_{\bm{f}}$ 上决定一个条件周期运动，即在角坐标 $\bm{\varphi} = (\varphi_1, \dots, \varphi_n)$ 中有
+      \[
+        \frac{\dd \bm{\varphi}}{\dd t} = \bm{\omega}, \qquad \bm{\omega} = \bm{\omega}(\bm{f}).
+      \]
+    \item 以 $H$ 为哈密尔顿函数的典则方程组可用求积法积出。
+  \end{enumerate}
+\end{theorem}
+
+在证明这个定理之前，先注意其几个系。
+
+\begin{corollary}
+  若对一个自由度为 $2$ 的典则方程组知道一个与哈密尔顿函数 $H$ 独立的首次积分 $F$，则此方程组可用求积法积出；相空间中的紧连通 $2$ 维子流形 $H = h,\ F = f$ 是不变的环面，而其上的运动是条件周期的。
+\end{corollary}
+
+\begin{proof}
+  $F$ 与 $H$ 互相对合，因为 $F$ 是以 $H$ 为哈密尔顿函数的方程组的首次积分。
+\end{proof}
+
+作为三个自由度的一个例子，考虑一个有重的对称拉格朗日陀螺而在其轴上一点固定。有三个显然的首次积分 $H, M_z$ 和 $M_3$。容易验证 $M_z, M_3$ 互相对合。此外相空间中流形 $H = h$ 是紧的。因此不需计算即可指出，对于大多数初始条件\footnote{例外是奇异等值集，即积分不为函数无关的等值集。}，陀螺的运动是条件周期的：相轨道填满三维环面 $H = c_1,\ M_z = c_2,\ M_3 = c_3$。相应的三个频率分别称为基本旋转、进动与章动频率。
+
+从以下的事实中可以得到其它的例子：若一个典则方程组可用哈密尔顿-雅可比方法积出，则它有 $n$ 个互相对合的首次积分。这方法在于求一典则变换 $(\bm{p}, \bm{q}) \to (\bm{P}, \bm{Q})$ 使 $P_i$ 为首次积分。但函数 $P_i$ 和 $P_j$ 显然互相对合。
+
+上述事实特别可应用于两个固定中心的吸引问题。其它例子也很容易找。事实上，以上的刘维尔定理包括了迄今一切可以积出的动力学问题。
+
+\subsection*{B\quad 刘维尔定理的证明的前一部分}
+
+现在转到定理之证明。考虑首次积分的等值集：
+\[
+  M_{\bm{f}} = \{x : F_i(x) = f_i,\ i = 1, \dots, n\}.
+\]
+由假设，$n$ 个 $1$-形式 $\dd F_i$ 在 $M_{\bm{f}}$ 之各点上线性无关；故由隐函数定理，$M_{\bm{f}}$ 是 $2n$ 维相空间的 $n$ 维子流形。
+
+\begin{lemma}
+  在 $n$ 维流形 $M_{\bm{f}}$ 上存在着 $n$ 个相互可换的在每一点线性无关的切矢量场。
+\end{lemma}
+
+\begin{proof}
+  相空间的辛构造定义了变 $1$-形式为矢量场的算子 $I$。$I$ 变 $\dd F_i$ 为 $I\dd F_i$，即以 $F_i$ 为哈密尔顿函数的方程组的相速度场。我们要证明 $I\dd F_i$ 这 $n$ 个场切于 $M_{\bm{f}}$，可换而且互相无关。
+
+  $I\dd F_i$ 在 $M_{\bm{f}}$ 之每一点的无关性可由 $\dd F_i$ 之无关性和同构 $I$ 的非奇异性得出。场 $I\dd F_i$ 是互相可换的，因为其哈密尔顿函数的波阿松括弧 $(F_i, F_j) \equiv 0$。同理 $F_i$ 在场 $I\dd F_j$ 的方向的导数等于零，$i, j = 1, 2, \dots, n$，于是场 $I\dd F_j$ 切于 $M_{\bm{f}}$。引理 1 证毕。
+\end{proof}
+
+我们要注意，实际上我们所证明的已多于引理 1：
+\begin{enumerate}
+  \item[$1'$.] 流形 $M_{\bm{f}}$ 在以 $F_i$ 为哈密尔顿函数的相流 $g_i^t$ 下不变，而这 $n$ 个相流又是可交换的：$g_i^t g_j^s = g_j^s g_i^t$。
+  \item[$1''$.] 流形 $M_{\bm{f}}$ 是零化的（即 $2$-形式 $\omega^2$ 在 $TM_{\bm{f}}$ 上为 $0$）。
+\end{enumerate}
+这是因为 $n$ 个矢量 $I\dd F_i$ 互为斜正交（$(F_i, F_j) \equiv 0$）而且构成流形 $M_{\bm{f}}$ 在 $x$ 的切空间的基底。
+
+\subsection*{C\quad 群 $\R^n$ 的作用为传递的流形}
+
+我们要应用下述拓扑命题（证明在节 D 中完成）。
+
+\begin{lemma}
+  令 $M^n$ 为一 $n$ 维紧连通微分流形，其上有 $n$ 个可交换且在各点线性无关的矢量场。这时 $M^n$ 微分同胚于 $n$ 维环面 $T^n$。
+\end{lemma}
+
+\begin{proof}
+  令 $g_i^t\ (i = 1, \dots, n)$ 表示相应于 $n$ 个已知矢量场的 $M^n$ 之微分同胚的单参数群。因为这些矢量场可交换，群 $g_i^t$ 和 $g_j^s$ 也可换。因此我们可以定义可换群 $\R^n = \{\bm{t}\}$ 在流形 $M^n$ 上的作用 $g$：
+  \[
+    g^{\bm{t}} : M^n \to M^n, \qquad g^{\bm{t}} = g_1^{t_1} \cdots g_n^{t_n} \quad \bigl(\bm{t} = (t_1, \dots, t_n) \in \R^n\bigr).
+  \]
+  显然，$g^{\bm{t}+\bm{s}} = g^{\bm{t}} \cdot g^{\bm{s}},\ \bm{t}, \bm{s} \in \R^n$。固定一点 $x_0 \in M^n$。有映射
+  \[
+    g : \R^n \to M^n, \qquad g(\bm{t}) = g^{\bm{t}} x_0.
+  \]
+  （点 $x_0$ 先沿第一个流的轨道运动时间 $t_1$，再沿第二个流运动时间 $t_2$ 等等。）
+
+  \begin{arnoldprob}[1]
+    证明 $O \in \R^n$ 的充分小邻域 $V$（图~\ref{fig:211}）被 $g$ 映为 $x_0$ 邻域中的区图；每点 $x_0 \in M^n$ 都有一个邻域 $U\ (x_0 \in U \subset M^n)$ 而 $g$ 将 $V$ 微分同胚地映到 $U$ 上。
+  \end{arnoldprob}
+
+  \begin{center}
+    \input{figures/tikz/fig211.tex}
+    \captionof{figure}{问题 1}
+    \label{fig:211}
+  \end{center}
+
+  \begin{arnoldhint}
+    应用隐函数定理以及场在 $x_0$ 线性无关。
+  \end{arnoldhint}
+
+  \begin{arnoldprob}[2]
+    证明 $g : \R^n \to M^n$ 是满射。
+  \end{arnoldprob}
+
+  \begin{arnoldhint}
+    用一曲线连接点 $x \in M^n$ 与 $x_0$（图~\ref{fig:212}）。用有限多个上题中的邻域 $U$ 覆盖此曲线，并定义 $\bm{t}$ 为相应于各段曲线的平移 $\bm{t}_i$ 之和。
+  \end{arnoldhint}
+
+  \begin{center}
+    \input{figures/tikz/fig212.tex}
+    \captionof{figure}{问题 2}
+    \label{fig:212}
+  \end{center}
+
+  我们要注意，映射 $g : \R^n \to M^n$ 不可能是一对一的，因为 $M^n$ 为紧而 $\R^n$ 不是。考虑点 $x_0 \in M^n$ 的原象的集合。
+
+  \begin{definition}[恒定群]
+    点 $x_0$ 的\textbf{恒定群}即使 $g^{\bm{t}} x_0 = x_0$ 的 $\bm{t} \in \R^n$ 之集合 $\Gamma$。
+  \end{definition}
+
+  \begin{arnoldprob}[3]
+    证明 $\Gamma$ 是 $\R^n$ 的子群且与 $x_0$ 无关。
+  \end{arnoldprob}
+
+  \begin{arnoldsol}
+    若 $g^{\bm{s}} x_0 = x_0,\ g^{\bm{t}} x_0 = x_0$，则 $g^{\bm{s}+\bm{t}} x_0 = g^{\bm{s}} g^{\bm{t}} x_0 = g^{\bm{s}} x_0 = x_0$，$g^{-\bm{t}} x_0 = g^{-\bm{t}} g^{\bm{t}} x_0 = x_0$。所以 $\Gamma$ 是 $\R^n$ 的子群。若 $x = g^{\bm{r}} x_0$ 而 $\bm{t} \in \Gamma$，则
+    \[
+      g^{\bm{t}} x = g^{\bm{t}+\bm{r}} x_0 = g^{\bm{r}} g^{\bm{t}} x_0 = g^{\bm{r}} x_0 = x.
+    \]
+  \end{arnoldsol}
+
+  这样，恒定群 $\Gamma$ 是 $\R^n$ 的与 $x_0$ 无关的适当定义子群。特别，$\bm{t} = \bm{0}$ 显然属于 $\Gamma$。
+
+  \begin{arnoldprob}[4]
+    证明在 $O \in \R^n$ 的充分小邻域 $V$ 中除 $\bm{t} = \bm{0}$ 外没有恒定群之其它点。
+  \end{arnoldprob}
+
+  \begin{arnoldhint}
+    映射 $g : V \to U$ 是微分同胚。
+  \end{arnoldhint}
+
+  \begin{arnoldprob}[5]
+    证明在任何点 $\bm{t} \in \Gamma \subset \R^n$ 的邻域 $\bm{t} + V$ 中除 $\bm{t}$ 外没有恒定群的其它点（图~\ref{fig:213}）。
+  \end{arnoldprob}
+
+  \begin{center}
+    \input{figures/tikz/fig213.tex}
+    \captionof{figure}{问题 5}
+    \label{fig:213}
+  \end{center}
+
+  所以恒定群之点在 $\R^n$ 中是离散的。这种子群称为\textbf{离散子群}。
+
+  \begin{example}
+    令 $\bm{e}_1, \dots, \bm{e}_k$ 是 $\R^n$ 的 $k$ 个线性无关矢量。其整系数线性组合之集（图~\ref{fig:214}）
+    \[
+      m_1 \bm{e}_1 + \cdots + m_k \bm{e}_k, \qquad m_i \in \Z = \{\dots, -2, -1, 0, 1, 2, \dots\}
+    \]
+    构成 $\R^n$ 的离散子群。例如平面上所有整点的集合就是平面上的离散子群。
+  \end{example}
+
+  \begin{center}
+    \input{figures/tikz/fig214.tex}
+    \captionof{figure}{平面的离散子群}
+    \label{fig:214}
+  \end{center}
+\end{proof}
+
+\subsection*{D\quad $\R^n$ 的离散子群}
+
+我们现在要用到一个代数事实：上例包含了 $\R^n$ 的所有离散子群。确切些说，我们要证明
+
+\begin{lemma}
+  令 $\Gamma$ 为 $\R^n$ 的离散子群。这时必存在 $k$ 个（$0 \leqslant k \leqslant n$）线性无关矢量 $\bm{e}_1, \dots, \bm{e}_k \in \Gamma$ 使 $\Gamma$ 恰为其所有整系数线性组合之集合。
+\end{lemma}
+
+\begin{proof}
+  我们将认为 $\R^n$ 带有某个欧氏构造。我们恒有 $O \in \Gamma$。若 $\Gamma = \{O\}$，则引理得证。否则必存在点 $\bm{e}_0 \in \Gamma,\ \bm{e}_0 \neq \bm{0}$（图~\ref{fig:215}）。考虑直线 $\R\bm{e}_0$。我们将证明 $\Gamma$ 在此直线上的元素中，必有一点 $\bm{e}_1$ 最接近于 $O$。事实上，在以 $O$ 为心、$|\bm{e}_0|$ 为半径的圆盘内，只有有限多个 $\Gamma$ 中的点（前已见到，$\Gamma$ 之每一点 $x$ 都有一个同样大小的邻域 $V$ 其中没有 $\Gamma$ 的其它点）。在这有限多个位于圆盘内且在直线 $\R\bm{e}_0$ 的 $\Gamma$ 的点中，最接近 $O$ 的点将是整个直线上最接近 $O$ 的 $\Gamma$ 之点。这个点 $\bm{e}_1$ 的整数倍（$m\bm{e}_1,\ m \in \Z$）即直线 $\R\bm{e}_0$ 与 $\Gamma$ 之交集。事实上 $m\bm{e}_1$ 这些点将直线划分为长度为 $|\bm{e}_1|$ 的小段。若在其中一段 $(m\bm{e}_1, (m+1)\bm{e}_1)$ 中有点 $\bm{e} \in \Gamma$，则 $\bm{e} - m\bm{e}_1$ 将比 $\bm{e}_1$ 更靠近 $O$。
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/tikz/fig215.tex}
+    \caption{关于离散子群引理的证明}
+    \label{fig:215}
+  \end{figure}
+
+  若 $\Gamma$ 中没有 $\R\bm{e}_1$ 外之点，引理得证。设若有点 $\bm{e} \in \Gamma,\ \bm{e} \notin \R\bm{e}_1$，我们将证必有一点 $\bm{e}_2 \in \Gamma$ 最靠近直线 $\R\bm{e}_1$（但又不在其上）。将 $\bm{e}$ 正交投影到 $\R\bm{e}_1$ 上。投影恰好落在一个小区间 $\Delta = \{\lambda \bm{e}_1\},\ m \leqslant \lambda \leqslant m + 1$ 中。考虑以 $\Delta$ 为轴、以 $\Delta$ 与 $\bm{e}$ 的距离为半径的正圆柱。其中有群 $\Gamma$ 的有限多个（不能没有）点。令 $\bm{e}_2$ 是其中最靠近轴 $\R\bm{e}_1$ 而又不在其上的点。
+
+  \begin{arnoldprob}[6]
+    证明 $\Gamma$ 之任意不在 $\R\bm{e}_1$ 上的点 $\bm{e}$ 到此轴的距离均大于或等于 $\bm{e}_2$ 到 $\R\bm{e}_1$ 的距离。
+  \end{arnoldprob}
+
+  \begin{arnoldhint}
+    平移 $m\bm{e}_1$ 可将 $\bm{e}$ 到轴的投影移入 $\Delta$ 内。
+  \end{arnoldhint}
+
+  $\bm{e}_1$ 与 $\bm{e}_2$ 的整系数线性组合成为平面 $\R\bm{e}_1 + \R\bm{e}_2$ 的格点。
+
+  \begin{arnoldprob}[7]
+    证明 $\Gamma$ 中除 $\bm{e}_1$ 与 $\bm{e}_2$ 的整系数线性组合外不再有点在平面 $\R\bm{e}_1 + \R\bm{e}_2$ 上。
+  \end{arnoldprob}
+
+  \begin{arnoldhint}
+    将此平面分划为平行四边形 $\Delta = \{\lambda_1 \bm{e}_1 + \lambda_2 \bm{e}_2\},\ m_i \leqslant \lambda_i \leqslant m_i + 1$（图~\ref{fig:216}）。若 $\Gamma$ 中有一点 $\bm{e} \in \Delta,\ \bm{e} \neq m_1\bm{e}_1 + m_2\bm{e}_2$，则点 $\bm{e} - m_1\bm{e}_1 - m_2\bm{e}_2$ 会比 $\bm{e}_2$ 更靠近 $\R\bm{e}_1$。
+  \end{arnoldhint}
+
+  \begin{center}
+    \input{figures/tikz/fig216.tex}
+    \captionof{figure}{问题 7}
+    \label{fig:216}
+  \end{center}
+
+  若 $\Gamma$ 在 $\R\bm{e}_1 + \R\bm{e}_2$ 外没有其它点，则引理证毕。设有一点 $\bm{e} \in \Gamma$ 在此平面外。则必有一点 $\bm{e}_3 \in \Gamma$ 最靠近 $\R\bm{e}_1 + \R\bm{e}_2$；点集 $m_1\bm{e}_1 + m_2\bm{e}_2 + m_3\bm{e}_3$，$m_i$ 为整数，穷尽了 $\Gamma$ 在三维空间 $\R\bm{e}_1 + \R\bm{e}_2 + \R\bm{e}_3$ 中的点。若 $\Gamma$ 还有其它点，又取最近于这个三维空间中之点，依此类推。
+
+  \begin{arnoldprob}[8]
+    证明这个最接近的点恒存在。
+  \end{arnoldprob}
+
+  \begin{arnoldhint}
+    取“柱” $C$ 中的有限多个点的最近者。
+  \end{arnoldhint}
+
+  注意，矢量 $\bm{e}_1, \bm{e}_2, \bm{e}_3, \dots$ 线性无关。因为它们都在 $\R^n$ 中，所以最多有 $k$ 个，$k \leqslant n$。
+
+  \begin{arnoldprob}[9]
+    证明 $\Gamma$ 为 $\bm{e}_1, \dots, \bm{e}_k$ 的整系数线性组合所穷尽。
+  \end{arnoldprob}
+
+  \begin{arnoldhint}
+    将 $\R\bm{e}_1 + \cdots + \R\bm{e}_k$ 分划为平行体 $\Delta$ 并证明 $\Gamma$ 中没有点在任一 $\Delta$ 中。若有一点 $\bm{e} \in \Gamma$ 在平面 $\R\bm{e}_1 + \cdots + \R\bm{e}_k$ 之外，则以上的作法还没有完。
+  \end{arnoldhint}
+
+  引理 3 得证。
+\end{proof}
+
+现在容易证明引理 2：$M_{\bm{f}}$ 微分同胚于环面 $T^n$。
+
+考虑 $k$ 个圆和 $n - k$ 条直线的直积：
+\[
+  T^k \times \R^{n-k} = \{(\varphi_1, \dots, \varphi_k; y_1, \dots, y_{n-k})\}, \qquad \bm{\varphi} \bmod 2\pi,
+\]
+以及自然的映射 $p : \R^n \to T^k \times \R^{n-k},\ p(\bm{\varphi}, \bm{y}) = (\bm{\varphi} \bmod 2\pi, \bm{y})$。点 $\bm{f}_1, \dots, \bm{f}_k \in \R^n$（$\bm{f}_i$ 的坐标为 $\varphi_i = 2\pi,\ \varphi_j = 0,\ \bm{y} = \bm{0}$）被它映为 $O$。
+
+令 $\bm{e}_1, \dots, \bm{e}_k \in \Gamma \subset \R^n$ 是群 $\Gamma$ 的生成元（引理 3）。将矢量空间 $\R^n = \{(\bm{\varphi}, \bm{y})\}$ 用同构 $A : \R^n \to \R^n$ 映到 $\R^n = \{\bm{t}\}$ 上，使 $\bm{f}_i$ 变为 $\bm{e}_i$。
+
+我们注意，$\R^n = \{(\bm{\varphi}, \bm{y})\}$ 是 $T^k \times \R^{n-k}$ 的区图，$\R^n = \{\bm{t}\}$ 是流形 $M_{\bm{f}}$ 的区图。
+
+\begin{arnoldprob}[10]
+  证明区图的映射 $A : \R^n \to \R^n$ 给出一个微分同胚 $\widetilde{A} : T^k \times \R^{n-k} \to M_{\bm{f}}$：
+  \[
+    \begin{array}{ccc}
+      \R^n = \{(\bm{\varphi}, \bm{y})\} & \xrightarrow{\ A\ } & \R^n = \{\bm{t}\} \\
+      \downarrow p & & \downarrow g \\
+      T^k \times \R^{n-k} & \xrightarrow{\ \widetilde{A}\ } & M_{\bm{f}}
+    \end{array}
+  \]
+\end{arnoldprob}
+
+但由假设流形 $M_{\bm{f}}$ 为紧，故 $k = n$ 而 $M_{\bm{f}}$ 是一个 $n$ 维环面。引理 2 证毕。
+
+\begin{arnoldprob}[11]
+  证明在哈密尔顿函数为 $H$ 的相流作用下，角坐标 $\bm{\varphi}$ 随时间匀速变动：
+  \[
+    \dot{\varphi}_i = \omega_i, \qquad \omega_i = \omega_i(\bm{f}), \qquad \bm{\varphi}(t) = \bm{\varphi}(0) + \bm{\omega} t.
+  \]
+  换言之，在不变环面 $M_{\bm{f}}$ 上的运动是条件周期的。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  $\bm{\varphi} = A^{-1}\bm{t}$。
+\end{arnoldhint}
+
+在定理的所有论断中未证的只有最后一个：方程组可用求积法积出。
+
+% ============================================================
+\section{\S 50\quad 作用量-角变量}
+\label{sec:50}
+
+我们在这里要证明，在刘维尔定理的条件下，可以找到辛坐标 $(\bm{I}, \bm{\varphi})$ 使首次积分 $\bm{F}$ 只含 $\bm{I}$，而 $\bm{\varphi}$ 是环面 $M_{\bm{f}}$ 上的角坐标。
+
+\subsection*{A\quad 作用量-角变量的描述}
+
+我们在节~\ref{sec:49} 中研究了一个紧连通流形即首次积分的等值流形：$M_{\bm{f}} = \{x : \bm{F}(x) = \bm{f}\}$；后来得知它是 $n$ 维环面而对相流不变。我们在 $M_{\bm{f}}$ 上取角坐标 $\varphi_i$ 使具有哈密尔顿函数 $H = F_1$ 的相流形状特别简单：
+\[
+  \frac{\dd \bm{\varphi}}{\dd t} = \bm{\omega}(\bm{f}), \qquad \bm{\varphi}(t) = \bm{\varphi}(0) + \bm{\omega} t.
+\]
+
+现在将要看 $n$ 维流形 $M_{\bm{f}}$ 在 $2n$ 维相空间中的邻域。
+
+\begin{arnoldprob}
+  证明流形 $M_{\bm{f}}$ 有一邻域微分同胚于 $n$ 维环面 $T^n$ 与 $n$ 维欧氏空间中的圆盘 $D^n$ 之直积。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  取上面作的函数 $F_i$ 与角 $\varphi_i$ 为坐标。因 $\dd F_i$ 线性无关，函数 $F_i$ 与 $\varphi_i\ (i = 1, \dots, n)$ 给出 $M_{\bm{f}}$ 之邻域到直积 $T^n \times D^n$ 的微分同胚。
+\end{arnoldhint}
+
+以 $H = F_1$ 为哈密尔顿函数的相流在坐标 $(\bm{F}, \bm{\varphi})$ 下可以写成以下形状极简单的 $2n$ 个常微分方程：
+\begin{equation}
+  \frac{\dd \bm{F}}{\dd t} = \bm{0}, \qquad \frac{\dd \bm{\varphi}}{\dd t} = \bm{\omega}(\bm{F}),
+  \label{eq:50_1}
+\end{equation}
+它很容易求积：$\bm{F}(t) = \bm{F}(0),\ \bm{\varphi}(t) = \bm{\varphi}(0) + \bm{\omega}(\bm{F}(0))t$。
+
+因此为了显式地积出原典则方程组，只需以显式求出 $\bm{\varphi}$ 变量，而这又可用求积法得出。变量 $\bm{\varphi}$ 的一个作法如下。
+
+我们注意到变量 $(\bm{F}, \bm{\varphi})$ 一般不是辛坐标。但是有 $\bm{F}$ 的函数 $\bm{I} = \bm{I}(\bm{F})$ 存在，$\bm{I} = (I_1, \dots, I_n)$，使变量 $(\bm{I}, \bm{\varphi})$ 为辛坐标；原来的辛构造 $\omega^2$ 可用它们按通常的公式表出：
+\[
+  \omega^2 = \sum \dd I_i \wedge \dd \varphi_i.
+\]
+变量 $\bm{I}$ 称为\textbf{作用量变量}\footnote{不难看到，$I$ 具有作用量的量纲。}；它和角变量 $\bm{\varphi}$ 一起构成了 $M_{\bm{f}}$ 邻域中的\textbf{作用量-角典则坐标系}。
+
+量 $I_i$ 是以 $H = F_1$ 为哈密尔顿函数的方程组之首次积分，因为它们是首次积分 $F_i$ 的函数。反过来，$F_i$ 也可用 $\bm{I}$ 来表示，特别是，$H = F_1 = H(\bm{I})$。在作用量-角变量中流~\eqref{eq:50_1} 的微分方程成为
+\begin{equation}
+  \frac{\dd \bm{I}}{\dd t} = \bm{0}, \qquad \frac{\dd \bm{\varphi}}{\dd t} = \bm{\omega}(\bm{I}).
+  \label{eq:50_2}
+\end{equation}
+
+\begin{arnoldprob}
+  \eqref{eq:50_2} 中的 $\bm{\omega}(\bm{I})$ 能不能是任意函数？
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  在变量 $(\bm{I}, \bm{\varphi})$ 下流~\eqref{eq:50_2} 的方程具有以 $H(\bm{I})$ 为哈密尔顿函数的典则形式。因此 $\bm{\omega}(\bm{I}) = \frac{\partial H}{\partial \bm{I}}$；因此若自由度 $n \geqslant 2$，$\bm{\omega}(\bm{I})$ 不会是任意的，而满足对称条件 $\frac{\partial \omega_i}{\partial I_j} = \frac{\partial \omega_j}{\partial I_i}$。
+\end{arnoldsol}
+
+作用量-角变量对摄动理论特别重要。我们将在节~\ref{sec:52} 中说明它们对绝热不变量的应用。
+
+\subsection*{B\quad 自由度为 $1$ 时作用量-角变量的作法}
+
+相平面 $(p, q)$ 上的单自由度力学系由哈密尔顿函数 $H(p, q)$ 给出。
+
+\begin{example}
+  对谐振子 $H = \frac{1}{2}p^2 + \frac{1}{2}q^2$；或更一般为 $H = \frac{1}{2}a^2 p^2 + \frac{1}{2}b^2 q^2$。
+\end{example}
+
+\begin{example}
+  数学摆的 $H = \frac{1}{2}p^2 - \cos q$。两例中均有紧闭曲线 $M_h\ (H = h)$ 存在，节~\ref{sec:49} 之定理的条件对 $n = 1$ 成立。
+\end{example}
+
+为了作出作用量-角变量，找一个典则变换 $(p, q) \to (I, \varphi)$ 使它满足下面两个条件：
+\begin{equation}
+  1.\ I = I(h). \qquad 2.\ \oint_{M_h} \dd \varphi = 2\pi.
+  \label{eq:50_3}
+\end{equation}
+
+\begin{arnoldprob}
+  求简单谐振子 $H = \frac{1}{2}p^2 + \frac{1}{2}q^2$ 的作用量-角变量。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  若 $r, \varphi$ 为极坐标，则 $\dd p \wedge \dd q = r\,\dd r \wedge \dd \varphi = \dd(r^2/2) \wedge \dd \varphi$。因此，$I = H = (p^2 + q^2)/2$。
+\end{arnoldsol}
+
+为在一般情况下作出典则变换 $(p, q) \to (I, \varphi)$，我们来找它的生成函数：
+\begin{equation}
+  p = \frac{\partial S(I, q)}{\partial q}, \qquad \varphi = \frac{\partial S(I, q)}{\partial I}, \qquad
+  H\!\left(\frac{\partial S(I, q)}{\partial q}, q\right) = h(I).
+  \label{eq:50_4}
+\end{equation}
+
+先设 $h(I)$ 已知而且可逆，使得每个曲线 $M_h$ 都是由 $I$ 决定的（$M_h = M_{h(I)}$）。于是对于固定的 $I$ 值，由~\eqref{eq:50_4} 有
+\[
+  \dd S\big|_{I = \const} = p\,\dd q,
+\]
+这个关系式在曲线 $M_{h(I)}$ 上决定一个适当定义的 $1$-形式 $\dd S$。
+
+沿曲线 $M_{h(I)}$ 积分这 $1$-形式即（在一个点 $q_0$ 附近）得到函数
+\[
+  S(I, q) = \int_{q_0}^{q} p\,\dd q.
+\]
+这函数将是变换~\eqref{eq:50_4} 在点 $(I, q_0)$ 附近的生成函数。条件~\eqref{eq:50_3} 中的第一个自动成立：$I = I(h)$。为了验证第二个条件，考虑 $S(I, q)$ 的“大范围”的性态。绕闭曲线 $M_{h(I)}$ 一周后，$p\,\dd q$ 之积分增加了 $M_{h(I)}$ 所围区域的面积 $\Pi$：
+\[
+  \Delta S(I) = \oint_{M_{h(I)}} p\,\dd q.
+\]
+所以函数 $S$ 是 $M_{h(I)}$ 上的“多值函数”，相差 $\Pi$ 的整数倍未定。这一项对导数 $\partial S(I, q)/\partial q$ 无影响，但使 $\varphi = \frac{\partial S}{\partial I}$ 成为多值。由~\eqref{eq:50_4}，这一导数相差 $\frac{\dd \Delta S(I)}{\dd I}$ 之整数倍未定。更确切地说，\eqref{eq:50_4} 在曲线 $M_{h(I)}$ 上定义 $1$-形式 $\dd \varphi$，而它在 $M_{h(I)}$ 上的积分等于 $\dd \Delta S(I)/\dd I$。
+
+为了满足第二个条件 $\oint_{M_h} \dd \varphi = 2\pi$，我们需要
+\[
+  \frac{\dd}{\dd I}\Delta S(I) = 2\pi, \qquad I = \frac{\Delta S}{2\pi} = \frac{\Pi}{2\pi}.
+\]
+这里 $\Pi = \oint_{M_h} p\,\dd q$ 是相曲线 $H = h$ 所围的面积。
+
+\begin{definition}[一维作用量变量]
+  具有哈密尔顿函数 $H(p, q)$ 的一维问题的作用量变量即 $I(h) = \frac{1}{2\pi}\Pi(h)$。
+\end{definition}
+
+我们最后得到以下结论。令 $\frac{\dd \Pi}{\dd h} \neq 0$。函数 $h(I)$ 的反函数 $I(h)$ 是有定义的。
+
+\begin{theorem}
+  记 $S(I, q) = \int_{q_0}^{q} p\,\dd q\big|_{H = h(I)}$。公式~\eqref{eq:50_4} 给出满足条件~\eqref{eq:50_3} 的典则变换 $(p, q) \to (I, \varphi)$。
+\end{theorem}
+
+这样作出了一维的作用量-角变量。
+
+\begin{arnoldprob}
+  求谐振子的 $S$ 与 $I$。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  若 $H = \frac{1}{2}a^2 p^2 + \frac{1}{2}b^2 q^2$（图~\ref{fig:217}），$M_h$ 是一椭圆，所围面积 $\Pi(h) = \pi(\sqrt{2h}/a)(\sqrt{2h}/b) = 2\pi h/(ab) = 2\pi h/\omega$。所以对于谐振子，作用量变量就是能量与频率之比。角变量 $\varphi$ 自然就是振动的相。
+\end{arnoldsol}
+
+\begin{center}
+  \input{figures/tikz/fig217.tex}
+  \captionof{figure}{谐振子的作用量变量}
+  \label{fig:217}
+\end{center}
+
+\begin{arnoldprob}
+  证明绕相平面 $(p, q)$ 上的闭曲线 $H = h$ 运动的周期 $T$ 等于此曲线所围面积对 $h$ 的导数：
+  \[
+    T = \frac{\dd \Pi(h)}{\dd h}.
+  \]
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  在作用量-角变量中方程~\eqref{eq:50_2} 给出
+  \[
+    \dot{\varphi} = \frac{\partial H}{\partial I} = \left(\frac{\dd I}{\dd h}\right)^{-1} = 2\pi \left(\frac{\dd \Pi}{\dd h}\right)^{-1},
+    \qquad T = \frac{2\pi}{\dot{\varphi}} = \frac{\dd \Pi}{\dd h}.
+  \]
+\end{arnoldsol}
+
+\subsection*{C\quad $\R^{2n}$ 中作用量-角变量的作法}
+
+现在我们转到 $\R^{2n} = \{(\bm{p}, \bm{q})\}$ 中的哈密尔顿函数 $H(\bm{p}, \bm{q})$ 给出的 $n$ 自由度力学系，它有 $n$ 个互相对合的首次积分 $F_1 = H, F_2, \dots, F_n$。我们不再重复一维时导出应选取 $2\pi I = \oint p\,\dd q$ 的推理而直接定义 $n$ 个作用量变量 $\bm{I}$。
+
+令 $\gamma_1, \dots, \gamma_n$ 是环面 $M_{\bm{f}}$ 上 $1$ 维循环的基底（坐标 $\varphi_j$ 在 $\gamma_i$ 上的增量若 $i = j$ 为 $2\pi$，若 $i \neq j$ 则为 $0$），令
+\begin{equation}
+  I_i(\bm{f}) = \frac{1}{2\pi} \oint_{\gamma_i} \bm{p}\,\dd \bm{q}.
+  \label{eq:50_5}
+\end{equation}
+
+\begin{arnoldprob}
+  证明此积分与代表循环的曲线 $\gamma_i$ 的选择无关（图~\ref{fig:218}）。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  在节~\ref{sec:49} 中我们已证明了 $2$-形式 $\omega^2 = \sum \dd p_i \wedge \dd q_i$ 在流形 $M_{\bm{f}}$ 上为零，故由斯托克斯公式
+  \[
+    \oint_{\gamma} - \oint_{\gamma'} \bm{p}\,\dd \bm{q} = \iint_{\sigma} \dd \bm{p} \wedge \dd \bm{q} = 0,
+  \]
+  这里 $\partial\sigma = \gamma - \gamma'$。
+\end{arnoldhint}
+
+\begin{center}
+  \input{figures/tikz/fig218.tex}
+  \captionof{figure}{作用量变量与积分路径的无关性}
+  \label{fig:218}
+\end{center}
+
+\begin{definition}[作用量变量]
+  \eqref{eq:50_5} 式给出的 $n$ 个量 $I_i(\bm{f})$ 称为\textbf{作用量变量}。
+\end{definition}
+
+我们现在设 $n$ 个量 $I_i$ 对 $n$ 个首次积分 $F_i$ 的已知值 $f_i$ 是独立的：$\det(\partial \bm{I}/\partial \bm{f})\big|_{\bm{f}} \neq 0$。于是在环面 $M_{\bm{f}}$ 附近可以取变量 $\bm{I}, \bm{\varphi}$ 为坐标。
+
+\begin{theorem}
+  变换 $(\bm{p}, \bm{q}) \to (\bm{I}, \bm{\varphi})$ 是典则的，即有
+  \[
+    \sum \dd p_i \wedge \dd q_i = \sum \dd I_i \wedge \dd \varphi_i.
+  \]
+\end{theorem}
+
+我们给出定理证明的大要。考虑 $M_{\bm{f}}$ 上的 $1$-形式 $\bm{p}\,\dd \bm{q}$。因为流形 $M_{\bm{f}}$ 是零化的（节~\ref{sec:49}），这个 $M_{\bm{f}}$ 上的 $1$-形式是闭的：其外微分 $\omega^2 = \dd \bm{p} \wedge \dd \bm{q}$ 在 $M_{\bm{f}}$ 上恒为零。因此（图~\ref{fig:219}）
+\[
+  S(x) = \int_{x_0}^{x} \bm{p}\,\dd \bm{q}\Big|_{M_{\bm{f}}}
+\]
+在积分路径变形时不变（斯托克斯公式）。于是 $S(x)$ 是 $M_{\bm{f}}$ 上的“多值函数”，而其周期为
+\[
+  \Delta_i S = \oint_{\gamma_i} \dd S = 2\pi I_i.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig219.tex}
+  \caption{$M_{\bm{f}}$ 上 $\bm{p}\,\dd\bm{q}$ 之积分与路径无关}
+  \label{fig:219}
+\end{figure}
+
+现令 $x_0$ 是 $M_{\bm{f}}$ 上之一点而在其邻域中 $M_{\bm{f}}$ 以 $n$ 个变量 $\bm{q}$ 为坐标，使子流形 $M_{\bm{f}} \subset \R^{2n}$ 由 $n$ 个方程 $\bm{p} = \bm{p}(\bm{I}, \bm{q})$，$\bm{q}(x_0) = \bm{q}_0$ 给出。在 $\bm{q}_0$ 的单连通邻域中有单值函数
+\[
+  S(\bm{I}, \bm{q}) = \int_{\bm{q}_0}^{\bm{q}} \bm{p}(\bm{I}, \bm{q})\,\dd \bm{q}
+\]
+存在，我们用它为典则变换 $(\bm{p}, \bm{q}) \to (\bm{I}, \bm{\varphi})$ 的生成函数：
+\[
+  \bm{p} = \frac{\partial S}{\partial \bm{q}}, \qquad \bm{\varphi} = \frac{\partial S}{\partial \bm{I}}.
+\]
+不难验证这些公式不仅在所考虑的点附近，而且在 $M_{\bm{f}}$ 的邻域中大范围地给出典则变换。坐标 $\bm{\varphi}$ 将是多值的，而且如所求证，其周期为
+\[
+  \Delta_i \varphi_j = \Delta_i \frac{\partial S}{\partial I_j} = \frac{\partial}{\partial I_j} \Delta_i S = \frac{\partial}{\partial I_j} (2\pi I_i) = 2\pi \delta_{i, j}.
+\]
+
+我们现在注意到，整个以上的作法都只用到“代数”运算（函数反演）和“求积”——计算已知函数的积分。因此求解 $2n$ 个方程的典则方程组，若已知其 $n$ 个对合的首次积分，可用求积法解出，这就证明了刘维尔定理的最后一个论断。
+
+\par\smallskip\noindent\textbf{注 1}\quad 甚至在一维情况下，作用量-角变量也不能由~\eqref{eq:50_3} 唯一决定。我们还可以取 $I' = I + \const$ 为作用量变量，取 $\varphi' = \varphi + c(I)$ 为角变量。
+
+\par\smallskip\noindent\textbf{注 2}\quad 我们对相空间为 $\R^{2n}$ 的方程组作出了作用量-角变量。也可以对任意辛流形上的方程组作出作用量-角变量。这里限于一个简单例子（图~\ref{fig:220}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig220.tex}
+  \caption{辛流形上的作用量-角变量}
+  \label{fig:220}
+\end{figure}
+
+我们可以用柱面 $\R^1 \times S^1$（相差 $2\pi$ 整数倍的角 $q$ 视为相同角）而不用平面 $\{(p, q)\}$ 为摆（$H = \frac{1}{2}p^2 - \cos q$）之相空间。
+
+临界等值线 $H = \pm 1$ 分柱面为三部分：$A, B$ 和 $C$，每部分均微分同胚于直积 $\R^1 \times S^1$。在每部分中我们都可以引入作用量-角变量。有界部分（$B$）的闭轨道表示摆的振动；无界部分中的闭轨道表示旋转。
+
+\par\smallskip\noindent\textbf{注 3}\quad 在一般情况下，和上面分析的例子一样，方程 $F_i = f_i$ 不再与某些 $f_i$ 值无关，$M_{\bm{f}}$ 也不再是流形。$\bm{f}$ 的这些临界值对应于将可积问题的相空间分成几部分（如上例的 $A, B, C$）的分界曲线。在有些部分里流形 $M_{\bm{f}}$ 可能是无界的（如柱面 $\R^1 \times S^1$ 中的 $A$ 和 $C$）；另一些分层成为 $M_{\bm{f}}$ 的 $n$ 维环面；在这样一个环面的邻域中我们可以引入作用量-角变量。
+
+% ============================================================
+\section{\S 51\quad 平均化}
+\label{sec:51}
+
+我们将在本节证明，对于作条件周期运动的力学系，时间平均和空间平均相等。
+
+\subsection*{A\quad 条件周期运动}
+
+在本书以前各节，我们时常遇到条件周期运动：如李萨茹图形，陀螺的进动、章动、旋转等等。
+
+\begin{definition}[条件周期运动]
+  令 $T^n$ 为 $n$ 维环面，$\bm{\varphi} = (\varphi_1, \dots, \varphi_n) \bmod 2\pi$ 为角坐标。\textbf{条件周期运动}是由以下微分方程所给的微分同胚 $T^n \to T^n$ 的单参数群（图~\ref{fig:221}）：
+  \[
+    \dot{\bm{\varphi}} = \bm{\omega}, \qquad \bm{\omega} = (\omega_1, \dots, \omega_n) = \const.
+  \]
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig221.tex}
+  \caption{条件周期运动}
+  \label{fig:221}
+\end{figure}
+
+这些微分方程很容易积出来：
+\[
+  \bm{\varphi}(t) = \bm{\varphi}(0) + \bm{\omega} t,
+\]
+所以在区图 $\{\bm{\varphi}\}$ 中轨道是直线。环面上的一条轨道叫做一个\textbf{螺旋线}。
+
+\begin{example}
+  令 $n = 2$。若 $\omega_1/\omega_2 = k_1/k_2$ 是整数之比，轨迹是闭的；若 $\omega_1/\omega_2$ 是无理数，轨迹在环面上稠密（见节 16）。
+\end{example}
+
+量 $\omega_1, \dots, \omega_n$ 称为条件周期运动的\textbf{频率}。若它们在有理数域上线性无关，即若 $\bm{k} \in \Z^n$\footnote{即 $\bm{k} = (k_1, \dots, k_n)$，$k_i$ 是整数。} 而且由 $(\bm{k}, \bm{\omega}) = 0$ 必有 $\bm{k} = \bm{0}$，就称这些频率是\textbf{独立的}。
+
+\subsection*{B\quad 空间平均和时间平均}
+
+令 $f(\bm{\varphi})$ 是环面 $T^n$ 上的可积函数。
+
+\begin{definition}[空间平均]
+  环面 $T^n$ 上的函数 $f$ 之\textbf{空间平均}即数
+  \[
+    \overline{f} = (2\pi)^{-n} \int_0^{2\pi} \cdots \int_0^{2\pi} f(\bm{\varphi})\,\dd\varphi_1 \cdots \dd\varphi_n.
+  \]
+\end{definition}
+
+考虑函数 $f(\bm{\varphi})$ 在轨道 $\bm{\varphi}(t) = \bm{\varphi}_0 + \bm{\omega} t$ 上之值。它是时间的函数 $f(\bm{\varphi}_0 + \bm{\omega} t)$。考虑它的平均值。
+
+\begin{definition}[时间平均]
+  环面 $T^n$ 上的函数 $f$ 之\textbf{时间平均}即函数
+  \[
+    f^*(\bm{\varphi}_0) = \lim_{T \to \infty} \frac{1}{T} \int_0^T f(\bm{\varphi}_0 + \bm{\omega} t)\,\dd t
+  \]
+  （当极限存在时有定义）。
+\end{definition}
+
+\begin{theorem}[关于平均值的定理]
+  若 $f$ 连续（或只需黎曼可积）且频率 $\omega_i$ 独立，则其时间平均处处存在而且与空间平均相等。
+\end{theorem}
+
+\begin{arnoldprob}
+  证明若频率不独立，则时间平均可能与空间平均不同。
+\end{arnoldprob}
+
+\begin{corollary}
+  若频率是独立的，则各轨迹 $\{\bm{\varphi}(t)\}$ 均在环面 $T^n$ 上稠密。
+\end{corollary}
+
+\begin{proof}
+  假设不然，则在环面的某点之某邻域 $D$ 中没有轨迹 $\bm{\varphi}(t)$ 上之点。容易作出一个连续函数 $f$ 使在 $D$ 外恒为零而且空间平均为 $1$。轨迹 $\bm{\varphi}(t)$ 的时间平均 $f^*(\bm{\varphi}_0) = 0 \neq 1$。这与定理结论矛盾。
+\end{proof}
+
+\begin{corollary}
+  若频率独立，则每个轨迹在环面 $T^n$ 上均匀分布。
+\end{corollary}
+
+这意味着，轨迹停留在邻域 $D$ 中的时间与 $D$ 的测度成正比。
+
+更确切些说，令 $D$ 为环面 $T^n$ 上的一（约当）可测区域。用 $\tau_D(T)$ 表区间 $0 \leqslant t \leqslant T$ 中轨迹停留在 $D$ 中的时间。这时
+\[
+  \lim_{T \to \infty} \frac{\tau_D(T)}{T} = \frac{\mathrm{mes}\,D}{(2\pi)^n}.
+\]
+
+\begin{proof}
+  把以上定理应用到 $D$ 的特征函数 $f$（因 $D$ 是约当可测，故 $f$ 黎曼可积），则 $\int_0^T f(\bm{\varphi}(t))\,\dd t = \tau_D(T)$，而 $\overline{f} = (2\pi)^{-n}\,\mathrm{mes}\,D$。由定理可以直接得到此系。
+\end{proof}
+
+由 $2^n$ 的十进表示的第一位数所成的序列
+\[
+  1, 2, 4, 8, 1, 3, 6, 1, 2, 5, 1, 2, \dots
+\]
+中，$7$ 出现的次数是 $(\log 8 - \log 7)/(\log 9 - \log 8)$ 倍于 $8$ 出现的次数。
+
+关于平均值的定理在拉普拉斯、拉格朗日和高斯关于天体力学的著作中已经隐含着了。它是第一批“遍历定理”之一。但严格的证明直到 1909 年才由玻尔（P. Bohl）、谢尔平斯基（V. Sierpi\'nski）和外尔（H. Weyl）结合着拉格朗日关于地球近日点的平均运动的一个问题给出。下面复述外尔的证明。
+
+\subsection*{C\quad 关于平均值定理的证明}
+
+\begin{lemma}
+  对于指数函数 $f = e^{i(\bm{k}, \bm{\varphi})}$，$\bm{k} \in \Z^n$，定理成立。
+\end{lemma}
+
+\begin{proof}
+  若 $\bm{k} = \bm{0}$，则 $\overline{f} = f = f^* = 1$，定理是显然的。若 $\bm{k} \neq \bm{0}$，则 $\overline{f} = 0$。另一方面，
+  \[
+    \int_0^T e^{i(\bm{k}, \bm{\varphi}_0 + \bm{\omega} t)}\,\dd t
+    = e^{i(\bm{k}, \bm{\varphi}_0)} \frac{e^{i(\bm{k}, \bm{\omega})T} - 1}{i(\bm{k}, \bm{\omega})}.
+  \]
+  因此时间平均是
+  \[
+    \lim_{T \to \infty} \frac{e^{i(\bm{k}, \bm{\varphi}_0)}}{i(\bm{k}, \bm{\omega})} \frac{e^{i(\bm{k}, \bm{\omega})T} - 1}{T} = 0.
+  \]
+\end{proof}
+
+\begin{lemma}
+  对三角多项式 $f = \sum_{|\bm{k}| < N} f_{\bm{k}} e^{i(\bm{k}, \bm{\varphi})}$，定理成立。
+\end{lemma}
+
+\begin{proof}
+  时间与空间平均都线性依赖于 $f$，由引理 1 二者相等。
+\end{proof}
+
+\begin{lemma}
+  令 $f$ 为一实值连续（或至少黎曼可积）函数。则对任一 $\varepsilon > 0$，必存在两个三角多项式 $P_1$ 与 $P_2$ 使 $P_1 < f < P_2$，而且 $(1/(2\pi)^n)\int_{T^n} (P_2 - P_1)\,\dd\bm{\varphi} < \varepsilon$。
+\end{lemma}
+
+\begin{proof}
+  先设 $f$ 为连续。由外尔斯特拉斯定理，可以用三角多项式 $P$ 去逼近 $f$ 使 $|f - P| < \frac{1}{2}\varepsilon$。三角多项式 $P_1 = P - \frac{\varepsilon}{2},\ P_2 = P + \frac{\varepsilon}{2}$ 即是所求。
+
+  若 $f$ 并不连续而只黎曼可积，则存在两个连续函数 $f_1$ 与 $f_2$，使 $f_1 < f < f_2$ 且 $(2\pi)^{-n}\int (f_2 - f_1)\,\dd\bm{\varphi} < \frac{1}{3}\varepsilon$（图~\ref{fig:222} 画了一个区间的特征函数）。用三角多项式 $P_1$ 和 $P_2$ 去逼近 $f_1, f_2$：$P_1 < f_1 < f < f_2 < P_2$，使 $(2\pi)^{-n}\int (P_2 - f_2)\,\dd\bm{\varphi} < \frac{1}{3}\varepsilon$，$(2\pi)^{-n}\int (f_1 - P_1)\,\dd\bm{\varphi} < \frac{1}{3}\varepsilon$，即得所需的三角多项式。引理证毕。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig222.tex}
+  \caption{用三角多项式 $P_1$ 与 $P_2$ 去逼近函数 $f$}
+  \label{fig:222}
+\end{figure}
+
+现在完成定理的证明就不难了。令 $\varepsilon > 0$。由引理 3 必有三角多项式 $P_1$ 和 $P_2$，$P_1 < f < P_2$，使 $(2\pi)^{-n}\int (P_2 - P_1)\,\dd\bm{\varphi} < \varepsilon$。
+
+于是对任意 $T$，我们有
+\[
+  \frac{1}{T}\int_0^T P_1(\bm{\varphi}(t))\,\dd t
+  < \frac{1}{T}\int_0^T f(\bm{\varphi}(t))\,\dd t
+  < \frac{1}{T}\int_0^T P_2(\bm{\varphi}(t))\,\dd t.
+\]
+由引理 2，当 $T > T_0(\varepsilon)$ 时，
+\[
+  \left|\overline{P_i} - \frac{1}{T}\int_0^T P_i(\bm{\varphi}(t))\,\dd t\right| < \varepsilon \qquad (i = 1, 2).
+\]
+此外，$\overline{P_1} < \overline{f} < \overline{P_2}$，且 $\overline{P_2} - \overline{P_1} < \varepsilon$，所以 $\overline{P_2} - \overline{f} < \varepsilon$，$\overline{f} - \overline{P_1} < \varepsilon$。因此当 $T > T_0(\varepsilon)$ 时，
+\[
+  \left|\frac{1}{T}\int_0^T f(\bm{\varphi}(t))\,\dd t - \overline{f}\right| < 2\varepsilon.
+\]
+证毕。
+
+\begin{arnoldprob}
+  一个动能为 $T = \frac{1}{2}\dot{x}^2 + \frac{1}{2}\dot{y}^2$、位能为 $U = \frac{1}{2}x^2 + \frac{1}{2}y^2$ 的 $2$ 维谐振子作振幅为 $a_x = 1,\ a_y = 1$ 的振动。求动能的时间平均。
+\end{arnoldprob}
+
+\begin{arnoldprob}\footnote{拉格朗日指出，行星近日点的平均运动的研究归结为一个类似的问题。这问题的解决可在外尔的论文中找到。地球轨道的离心率的变化也是一个类似的和之模，冰期的出现是与离心率的这种变化相关的。}
+  令 $\omega_k$ 为独立的，$a_k > 0$。计算
+  \[
+    \lim_{t \to \infty} \frac{1}{t}\arg \sum_{k=1}^{3} a_k e^{i\omega_k t}.
+  \]
+\end{arnoldprob}
+
+\par\smallskip\noindent\textbf{答}\footnote{参见 Arnold-Avez [1] 一书附录 13。——译本注}\quad $(\omega_1 \alpha_1 + \omega_2 \alpha_2 + \omega_3 \alpha_3)/\pi$，$\alpha_1, \alpha_2$ 和 $\alpha_3$ 是以 $a_k$ 为边的三角形的顶角（图~\ref{fig:223}）。
+
+\begin{center}
+  \input{figures/tikz/fig223.tex}
+  \captionof{figure}{近日点的平均运动}
+  \label{fig:223}
+\end{center}
+
+\subsection*{D\quad 蜕化情况}
+
+至今我们只讨论了频率 $\bm{\omega}$ 独立的情况。一个整数矢量 $\bm{k} \in \Z^n$ 若使 $(\bm{k}, \bm{\omega}) = 0$，就叫做频率间的\textbf{关系}。
+
+\begin{arnoldprob}
+  证明一组已给频率之间的关系之集是格点群 $\Z^n$ 的一个子群 $\Gamma$。
+\end{arnoldprob}
+
+我们已在节~\ref{sec:49} 中看到这样一个子群全由 $r$ 个独立矢量 $\bm{k}_i\ (1 \leqslant r \leqslant n)$ 的整系数线性组合构成。我们就说在频率之间有 $r$ 个（独立的）关系\footnote{证明数 $r$ 与独立矢量 $\bm{k}_i$ 的选择无关。}。
+
+\begin{arnoldprob}
+  证明若频率间有 $r$ 个独立的关系，则 $T^n$ 上轨道 $\{\bm{\varphi}(t) = \bm{\varphi}_0 + \bm{\omega} t\}$ 的闭包是一个 $n - r$ 维环面；这时 $T^{n-r}$ 上的运动是条件周期的且有 $n - r$ 个独立的频率。
+\end{arnoldprob}
+
+现在我们转到可积哈密尔顿方程组，可以用作用量-角变量 $\bm{I}, \bm{\varphi}$ 把它写成
+\[
+  \dot{\bm{I}} = \bm{0}, \qquad \dot{\bm{\varphi}} = \bm{\omega}(\bm{I}), \qquad \text{这里 } \bm{\omega}(\bm{I}) = \frac{\partial H}{\partial \bm{I}}.
+\]
+$2n$ 维相空间中的每个 $n$ 维环面 $\bm{I} = \const$ 都是不变的，其上的运动是条件周期的。
+
+\begin{definition}[非蜕化]
+  上述方程组称为\textbf{非蜕化的}，若行列式
+  \[
+    \det \frac{\partial \bm{\omega}}{\partial \bm{I}} = \det \frac{\partial^2 H}{\partial \bm{I}^2} \neq 0.
+  \]
+\end{definition}
+
+\begin{arnoldprob}
+  证明若一方程组非蜕化，则任一点之任一邻域中均有具有 $n$ 个频率的条件周期运动，也有具有任意较少频率的条件周期运动。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  取频率 $\bm{\omega}$ 自己而不是取 $\bm{I}$ 为局部坐标。在频率集合之空间中具有任意 $r\ (0 \leqslant r < n)$ 个关系的点 $\bm{\omega}$ 是稠密的。
+\end{arnoldhint}
+
+\begin{corollary}
+  若一方程组非蜕化，则不变环面 $\bm{I} = \const$ 唯一决定，而与作用量-角变量之选取（其中总有某些任意性\footnote{例如总可以作变换 $\bm{I}' = \bm{I},\ \bm{\varphi}' = \bm{\varphi} + S_1(\bm{I})$，或 $I_1, I_2, \varphi_1, \varphi_2 \to I_1 + I_2, I_2, \varphi_1, \varphi_2 - \varphi_1$。}）无关。
+\end{corollary}
+
+\begin{proof}
+  环面 $\bm{I} = \const$ 可定义为相应于独立的 $\bm{\omega}$ 的相轨道之闭包。
+\end{proof}
+
+我们顺便提一下，对于多数 $\bm{I}$ 值，频率 $\bm{\omega}$ 都是独立的。
+
+\begin{arnoldprob}
+  证明使非蜕化方程组的频率 $\bm{\omega}(\bm{I})$ 为相关的 $\bm{I}$ 之集的勒贝格测度为零。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  试证 $\mathrm{mes}\{\bm{\omega} : \exists\,\bm{k} \neq \bm{0},\ (\bm{\omega}, \bm{k}) = 0\} = 0$。
+\end{arnoldhint}
+
+另一方面，对于蜕化方程组可以作出不同的作用量-角变量系统使其不变环面 $\bm{I} = \const$ 各异。这是因为对于蜕化方程组，轨道的闭包是维数 $k < n$ 的环面，而可以包含在不同的 $n$ 维环面中。
+
+\begin{example}
+  平面谐振子 $\ddot{\bm{x}} = -\bm{x},\ n = 2,\ k = 1$。在笛卡尔坐标和极坐标下分离变量会给出不同的作用量-角变量和不同的环面。
+\end{example}
+
+\begin{example}
+  刻卜勒平面运动（$U = -1/r$），$n = 2,\ k = 1$。在极坐标和椭圆坐标下分离变量也会给出不同的 $\bm{I}$。
+\end{example}
+
+% ============================================================
+\section{\S 52\quad 摄动的平均化}
+\label{sec:52}
+
+我们在这里证明一单自由度力学系中作用量变量的绝热不变性。
+
+\subsection*{A\quad 接近于可积的方程组}
+
+我们已经考虑过许多可积方程组（一维问题、二体问题、小振动、具有固定点的刚体运动的欧拉和拉格朗日情形等等）。我们研究了这些方程组的相轨道的特征：它们都是“环面的螺旋线”，而且稠密地充塞着相空间的不变环面；每个轨道在此环面上都是均匀分布的。
+
+不应该由此得出一个结论，即误以为方程组为可积是典型的情况。实际上，高维方程组轨道的性质可以极不相同而与条件周期运动的性质全然不相似。特别是，具有 $n$ 个自由度的力学系的轨道的闭包可以填满 $2n$ 维相空间中维数高于 $n$ 的复杂的集合。一个轨道甚至可以在整个 $(2n - 1)$ 维流形 $H = h$ 上稠密而且均匀分布\footnote{例如一个负曲率流形上的惯性运动就有此性质。}。这样的方程组可以称为是“不可积分的”，因为它们并不具有与 $H$ 独立的单值首次积分。这种方程组的研究还远未完成；它是“遍历理论”中的一个问题。
+
+研究不可积分的方程组的途径之一是研究接近于可积分的方程组。例如行星绕日运动问题接近于互不作用的点绕一恒定中心运动这个可积问题；其它的例子还有略微不对称的重陀螺的运动问题和平衡位置附近的非线性振动（相近的可积分问题是线性的）问题。以下的方法在研究这些和类似问题上是特别有效的。
+
+\subsection*{B\quad 平均化原则}
+
+令 $\bm{I}, \bm{\varphi}$ 为一可积分（非摄动）方程组的作用量-角变量，此方程组之哈密尔顿函数是 $H_0(\bm{I})$：
+\[
+  \dot{\bm{I}} = \bm{0}, \qquad \dot{\bm{\varphi}} = \bm{\omega}(\bm{I}), \qquad \bm{\omega}(\bm{I}) = \frac{\partial H_0}{\partial \bm{I}}.
+\]
+作为接近的“摄动”问题，可取 $\varepsilon \ll 1$ 的方程组
+\begin{equation}
+  \dot{\bm{\varphi}} = \bm{\omega}(\bm{I}) + \varepsilon \bm{f}(\bm{I}, \bm{\varphi}), \qquad
+  \dot{\bm{I}} = \varepsilon \bm{g}(\bm{I}, \bm{\varphi}).
+  \label{eq:52_1}
+\end{equation}
+我们暂时忽略它是哈密尔顿方程组，而考虑一个例如~\eqref{eq:52_1} 的、给定在 $k$ 维环面 $T^k = \{\bm{\varphi} = (\varphi_1, \dots, \varphi_k)\allowbreak \bmod 2\pi\}$ 和 $l$ 维空间区域 $G \subset \R^l = \{\bm{I} = (I_1, \dots, I_l)\}$ 之直积 $T^k \times G$ 上的任意微分方程组。当 $\varepsilon = 0$ 时，运动~\eqref{eq:52_1} 是条件周期的而且最多有 $k$ 个频率和 $k$ 维不变环面。
+
+方程组~\eqref{eq:52_1} 的\textbf{平均化原则}就是将它代以另一个方程组：
+\begin{equation}
+  \dot{\bm{J}} = \varepsilon \overline{\bm{g}}(\bm{J}), \qquad
+  \overline{\bm{g}}(\bm{J}) = (2\pi)^{-k} \int_0^{2\pi} \cdots \int_0^{2\pi} \bm{g}(\bm{J}, \bm{\varphi})\,\dd\varphi_1 \cdots \dd\varphi_k.
+  \label{eq:52_2}
+\end{equation}
+它定义在 $l$ 维区域 $G \subset \R^l = \{\bm{J} = (J_1, \dots, J_l)\}$ 上，并称为\textbf{平均方程组}。
+
+我们断定方程组~\eqref{eq:52_2} 是方程组~\eqref{eq:52_1} 的“好的近似”。
+
+我们要注意，这个原则既非定理、公理，又非定义，而只是一个物理命题，即一陈述含糊而且严格说来并不成立的论断。这样的论断时常是数学定理的富有成果的来源。
+
+这个平均化原则可以在高斯的著作中明确地找到（高斯在研究行星间的相互摄动时提出，把行星的质量按时间成比例地分布在其轨道上，并将行星的引力代以所得的环的引力）。然而对于一般情况下的方程组~\eqref{eq:52_1} 和~\eqref{eq:52_2} 的解的联系仍未找到令人满意的描述。
+
+用~\eqref{eq:52_2} 代替~\eqref{eq:52_1} 时在右方略去了 $\varepsilon \widetilde{\bm{g}}(\bm{I}, \bm{\varphi}) = \varepsilon \bm{g}(\bm{I}, \bm{\varphi}) - \varepsilon \overline{\bm{g}}(\bm{I})$。这一项与剩下的 $\varepsilon \overline{\bm{g}}$ 都与 $\varepsilon$ 同阶。为了弄懂 $\overline{\bm{g}}$ 和 $\widetilde{\bm{g}}$ 两项在 $\bm{g}$ 中的不同作用，考虑最简单的例子。
+
+\begin{arnoldprob}
+  考虑 $k = l = 1$ 的情况：
+  \[
+    \dot{\varphi} = \omega \neq 0, \qquad \dot{I} = \varepsilon g(\varphi).
+  \]
+  证明当 $0 < t < 1/\varepsilon$ 时，$|I(t) - J(t)| < c\varepsilon$，这里 $J(t) = I(0) + \varepsilon\overline{g}t$。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  \begin{align*}
+    I(t) - I(0) &= \int_0^t \varepsilon g(\varphi_0 + \omega t)\,\dd t \\
+                &= \int_0^t \varepsilon \overline{g}\,\dd t + \frac{\varepsilon}{\omega}\int_0^{\omega t} \widetilde{g}(\varphi)\,\dd\varphi \\
+                &= \varepsilon \overline{g} t + \frac{\varepsilon}{\omega} h(\omega t),
+  \end{align*}
+  这里 $h(\varphi) = \int_0^{\varphi} \widetilde{g}(\varphi)\,\dd\varphi$ 是周期函数从而是有界的。
+\end{arnoldsol}
+
+这样 $I$ 随时间的变化有两个部分：一个是依赖于 $\widetilde{g}$ 的 $\varepsilon$ 阶的振动，另一个是速度为 $\varepsilon\overline{g}$ 的系统的“演化”（图~\ref{fig:224}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig224.tex}
+  \caption{演化与振动}
+  \label{fig:224}
+\end{figure}
+
+平均化原则的基础是下面的一般论断：在一般情况下方程组~\eqref{eq:52_1} 的运动可以分为“演化”~\eqref{eq:52_2} 和小振动。这个论断若取如此一般的形式是不成立的而上述原则也不为真。然而我们将应用此原则于哈密尔顿方程组~\eqref{eq:52_1}：
+% 原书 p.305 排印此处将正负号互换，现按 §50 与 §52B 统一的辛形式符号校定
+\[
+  \dot{\bm{\varphi}} = \frac{\partial}{\partial \bm{I}}\bigl(H_0(\bm{I}) + \varepsilon H_1(\bm{I}, \bm{\varphi})\bigr), \qquad
+  \dot{\bm{I}} = -\frac{\partial}{\partial \bm{\varphi}}\bigl(H_0(\bm{I}) + \varepsilon H_1(\bm{I}, \bm{\varphi})\bigr).
+\]
+对平均化方程组~\eqref{eq:52_2} 的右方我们就有
+\[
+  \overline{\bm{g}} = -(2\pi)^{-n}\int_0^{2\pi} \cdots \int_0^{2\pi} \frac{\partial}{\partial \bm{\varphi}} H_1(\bm{I}, \bm{\varphi})\,\dd\bm{\varphi} = \bm{0}.
+\]
+换言之，在非蜕化哈密尔顿方程组中没有演化。
+
+这个完全不严格的推导的一个变形给出所谓的\textbf{拉普拉斯定理}：行星的刻卜勒椭圆的半主轴没有长期摄动。
+
+以上的讨论足以使我们相信平均化原则的重要性；现在我们提出一个定理来在一个很特殊的情况下论证这个原则，即单频率摄动（$k = 1$）。这个定理表明了平均化原则正确地描述了在长的时间区间（$0 < t < 1/\varepsilon$）上的演化。
+
+\subsection*{C\quad 单频率系统的平均化}
+
+考虑一组 $l + 1$ 个微分方程
+\begin{equation}
+  \begin{aligned}
+    \dot{\varphi} &= \omega(\bm{I}) + \varepsilon f(\bm{I}, \varphi), & \varphi \bmod 2\pi &\in S^1, \\
+    \dot{\bm{I}}  &= \varepsilon \bm{g}(\bm{I}, \varphi),             & \bm{I} \in G &\subset \R^l,
+  \end{aligned}
+  \label{eq:52_1s}
+\end{equation}
+其中 $f(\bm{I}, \varphi + 2\pi) \equiv f(\bm{I}, \varphi)$，$\bm{g}(\bm{I}, \varphi + 2\pi) \equiv \bm{g}(\bm{I}, \varphi)$，以及 $l$ 个方程形成的“平均化”方程组
+\begin{equation}
+  \dot{\bm{J}} = \varepsilon \overline{\bm{g}}(\bm{J}), \qquad
+  \overline{\bm{g}}(\bm{J}) = \frac{1}{2\pi}\int_0^{2\pi} \bm{g}(\bm{J}, \varphi)\,\dd\varphi.
+  \label{eq:52_2s}
+\end{equation}
+我们用 $\bm{I}(t), \varphi(t)$ 表示~\eqref{eq:52_1s} 具有初始条件 $\bm{I}(0), \varphi(0)$ 的解，$\bm{J}(t)$ 表~\eqref{eq:52_2s} 具有同样初始条件 $\bm{J}(0) = \bm{I}(0)$ 的解（图~\ref{fig:225}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig225.tex}
+  \caption{关于平均化的定理}
+  \label{fig:225}
+\end{figure}
+
+\begin{theorem}[单频率系统的平均化定理]
+  设
+  \begin{enumerate}
+    \item 函数 $\omega, f$ 和 $\bm{g}$ 定义于属于有界域 $G$ 中的 $\bm{I}$ 上，在此域中这些函数连同其直到二阶的导数有界：
+      \[
+        \|\omega, f, \bm{g}\|_{C^2(G \times S^1)} < c_1;
+      \]
+    \item 在区域 $G$ 中有
+      \[
+        \omega(\bm{I}) > c > 0;
+      \]
+    \item 当 $0 \leqslant t \leqslant 1/\varepsilon$ 时，点 $\bm{J}(t)$ 连同它的半径为 $d$ 的邻域含于 $G$ 内：
+      \[
+        \bm{J}(t) \in G - d.
+      \]
+  \end{enumerate}
+  这时，对充分小的 $\varepsilon\ (0 < \varepsilon < \varepsilon_0)$，有
+  \[
+    |\bm{I}(t) - \bm{J}(t)| < c_0 \varepsilon \qquad \text{对一切 } t,\ 0 \leqslant t \leqslant \frac{1}{\varepsilon} \text{ 成立},
+  \]
+  这里 $c_0 > 0$ 依赖于 $c_1, c, d$，但不依赖于 $\varepsilon$。
+\end{theorem}
+
+下面将要给出这个定理的一些应用（“绝热不变量”）。我们提醒一下，此定理证明的基本思想（作变量变换以消去摄动）比定理本身更重要；在初等课程中以“常数变易法”的形式遇到过它。
+
+\subsection*{D\quad 平均化定理的证明}
+
+我们引入新变量 $\bm{P}$ 代替 $\bm{I}$：
+\begin{equation}
+  \bm{P} = \bm{I} + \varepsilon \bm{k}(\bm{I}, \varphi),
+  \label{eq:52_3}
+\end{equation}
+函数 $\bm{k}$ 关于变量 $\varphi$ 周期为 $2\pi$，将选得使 $\bm{P}$ 满足一个更简单的微分方程。
+
+由~\eqref{eq:52_1s} 和~\eqref{eq:52_3}，$\bm{P}(t)$ 的变化率是
+\begin{equation}
+  \begin{aligned}
+    \dot{\bm{P}} &= \dot{\bm{I}} + \varepsilon \frac{\partial \bm{k}}{\partial \bm{I}} \dot{\bm{I}} + \varepsilon \frac{\partial \bm{k}}{\partial \varphi}\dot{\varphi} \\
+                 &= \varepsilon \left[\bm{g}(\bm{I}, \varphi) + \frac{\partial \bm{k}}{\partial \varphi}\omega(\bm{I})\right]
+                  + \varepsilon^2 \frac{\partial \bm{k}}{\partial \bm{I}}\bm{g} + \varepsilon^2 \frac{\partial \bm{k}}{\partial \varphi} f.
+  \end{aligned}
+  \label{eq:52_4}
+\end{equation}
+设变换~\eqref{eq:52_3} 是可逆的，于是有 $\varphi$ 的 $2\pi$ 周期函数 $\bm{h}$ 使
+\begin{equation}
+  \bm{I} = \bm{P} + \varepsilon \bm{h}(\bm{P}, \varphi, \varepsilon).
+  \label{eq:52_5}
+\end{equation}
+\eqref{eq:52_4} 和~\eqref{eq:52_5} 表明，$\bm{P}(t)$ 应满足方程组
+\begin{equation}
+  \dot{\bm{P}} = \varepsilon \left[\bm{g}(\bm{P}, \varphi) + \frac{\partial \bm{k}}{\partial \varphi}\omega(\bm{P})\right] + \bm{R},
+  \label{eq:52_6}
+\end{equation}
+余项 $\bm{R}$ 对 $\varepsilon$ 是二阶小量，即有
+\begin{equation}
+  |\bm{R}| < c_2 \varepsilon^2, \qquad c_2(c_1, c_3, c_4) > 0,
+  \label{eq:52_7}
+\end{equation}
+只要
+\begin{equation}
+  \|\omega\|_{C^2} < c_1,\quad \|f\|_{C^2} < c_1,\quad \|\bm{g}\|_{C^2} < c_1,\quad \|\bm{k}\|_{C^2} < c_3,\quad \|\bm{h}\|_{C^2} < c_4.
+  \label{eq:52_8}
+\end{equation}
+
+现在我们试图选择变量变换~\eqref{eq:52_3} 使~\eqref{eq:52_6} 中含 $\varepsilon$ 的项为零。于是得到关于 $\bm{k}$ 的方程
+\[
+  \frac{\partial \bm{k}}{\partial \varphi} = -\frac{1}{\omega}\bm{g}.
+\]
+一般说来，这个方程在 $\varphi$ 的周期函数类 $\bm{k}$ 中不可解。事实上左方对 $\varphi$ 的平均值恒为零，而右方的平均值可能不是零。所以我们不能选取 $\bm{k}$ 以消掉~\eqref{eq:52_6} 中整个含 $\varepsilon$ 的项。然而我们可以消掉 $\bm{g}$ 的全部“周期”部分：
+\[
+  \widetilde{\bm{g}}(\bm{P}, \varphi) = \bm{g}(\bm{P}, \varphi) - \overline{\bm{g}}(\bm{P}),
+\]
+为此，只需令
+\begin{equation}
+  \bm{k}(\bm{P}, \varphi) = -\frac{1}{\omega(\bm{P})}\int_0^{\varphi} \widetilde{\bm{g}}(\bm{P}, \varphi)\,\dd\varphi.
+  \label{eq:52_9}
+\end{equation}
+我们这样用~\eqref{eq:52_9} 式定义函数 $\bm{k}$。于是由定理的假设 1 和 2 知道 $\bm{k}$ 适合估计式 $\|\bm{k}\|_{C^2} < c_3$，这里 $c_3(c_1, c) > 0$。为了证明不等式~\eqref{eq:52_8}，我们还需估计 $\bm{h}$。为此我们必须先证明变换~\eqref{eq:52_3} 是可逆的。
+
+固定一个正数 $\alpha$。
+
+\begin{lemma}
+  若 $\varepsilon$ 充分小，则映射~\eqref{eq:52_3}\footnote{对参数 $\varphi$ 的任意固定值。} 在 $G - \alpha$ 上的限制
+  \[
+    \bm{I} \to \bm{I} + \varepsilon \bm{k}(\bm{I}, \varphi), \qquad \text{这里 } \|\bm{k}\|_{C^2(G)} < c_3,
+  \]
+  是一微分同胚，$G - \alpha$ 由其 $\alpha$-邻域含于 $G$ 内之点组成。逆微分同胚~\eqref{eq:52_5} 在区域 $G - 2\alpha$ 中满足估计式 $\|\bm{h}\|_{C^2} < c_4$，这里 $c_4(\alpha, c_3) > 0$。
+\end{lemma}
+
+\begin{proof}
+  必要的估计可直接由隐函数定理而来。唯一的困难在于验证映射 $\bm{I} \to \bm{I} + \varepsilon \bm{k}$ 在区域 $G - \alpha$ 中是一对一的。我们注意函数 $\bm{k}$ 在 $G - \alpha$ 中满足李普希兹条件（带有某常数 $L(\alpha, c_3)$）。考虑 $G - \alpha$ 中的两点 $\bm{I}_1$ 和 $\bm{I}_2$。对充分小的 $\varepsilon$（具体说，$L\varepsilon < 1$），$\varepsilon\bm{k}(\bm{I}_1)$ 和 $\varepsilon\bm{k}(\bm{I}_2)$ 的距离小于 $|\bm{I}_1 - \bm{I}_2|$。故 $\bm{I}_1 + \varepsilon\bm{k}(\bm{I}_1) \neq \bm{I}_2 + \varepsilon\bm{k}(\bm{I}_2)$。于是映射~\eqref{eq:52_3} 在 $G - \alpha$ 上是一对一的而引理证毕。
+\end{proof}
+
+由此引理可知，对充分小的 $\varepsilon$，\eqref{eq:52_8} 中所有估计均成立，从而~\eqref{eq:52_7} 也成立。
+
+现在我们来比较 $\bm{J}$ 的微分方程组
+\[
+  \dot{\bm{J}} = \varepsilon \overline{\bm{g}}(\bm{J})
+\]
+与 $\bm{P}$ 的微分方程组；后者由于~\eqref{eq:52_9} 式可写成
+\begin{equation}
+  \dot{\bm{P}} = \varepsilon \overline{\bm{g}}(\bm{P}) + \bm{R}.
+  \label{eq:52_6p}
+\end{equation}
+因为二者右方之差之阶 $\leqslant \varepsilon^2$（参照~\eqref{eq:52_7}），所以在时间 $t \leqslant 1/\varepsilon$ 中解之差 $|\bm{P} - \bm{J}|$ 与 $\varepsilon$ 同阶（图~\ref{fig:226}）。另一方面 $|\bm{I} - \bm{P}| = \varepsilon|\bm{k}| \lesssim \varepsilon$，所以当 $t \leqslant 1/\varepsilon$ 时，差 $|\bm{I} - \bm{J}|$ 之阶 $\leqslant \varepsilon$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig226.tex}
+  \caption{平均化定理之证明}
+  \label{fig:226}
+\end{figure}
+
+为了得到精确的估计，我们引入量
+\begin{equation}
+  \bm{z}(t) = \bm{P}(t) - \bm{J}(t),
+  \label{eq:52_10}
+\end{equation}
+于是由~\eqref{eq:52_6p} 和~\eqref{eq:52_2s} 得
+\[
+  \dot{\bm{z}}(t) = \varepsilon\bigl(\overline{\bm{g}}(\bm{P}) - \overline{\bm{g}}(\bm{J})\bigr) + \bm{R}
+  = \varepsilon \frac{\partial \overline{\bm{g}}}{\partial \bm{P}}\bm{z} + \bm{R}',
+\]
+这里 $|\bm{R}'| < c_2 \varepsilon^2 + c_5 \varepsilon |\bm{z}|$，只要线段 $(\bm{P}, \bm{J})$ 位于 $G - \alpha$ 内。在这个假设下我们得到
+\begin{equation}
+  |\dot{\bm{z}}| < c_6 \varepsilon |\bm{z}| + c_2 \varepsilon^2 \qquad (c_6 = c_5 + c_1), \qquad |\bm{z}(0)| < c_3 \varepsilon.
+  \label{eq:52_11}
+\end{equation}
+
+\begin{lemma}
+  若 $|\dot{\bm{z}}| \leqslant a|\bm{z}| + b$，且 $|\bm{z}(0)| < d$，$a, b, d, t > 0$，则 $|\bm{z}(t)| \leqslant (d + bt)e^{at}$。
+\end{lemma}
+
+\begin{proof}
+  $|\bm{z}(t)|$ 不会大于方程 $\dot{y} = ay + b,\ y(0) = d$ 的解 $y(t)$。解后一方程，有 $y = Ce^{at}$，$\dot{C}e^{at} = b$，$\dot{C} = e^{-at}b$，$C(0) = d$，$C \leqslant d + bt$。
+\end{proof}
+
+由~\eqref{eq:52_11} 以及线段 $(\bm{P}, \bm{J})$ 在 $G - \alpha$ 内的这个假设（图~\ref{fig:226}），有
+\[
+  |\bm{z}(t)| \leqslant (c_3 \varepsilon + c_2 \varepsilon^2 t) e^{c_6 \varepsilon t},
+\]
+由此可知，当 $0 \leqslant t \leqslant 1/\varepsilon$ 时，
+\[
+  |\bm{z}(t)| < c_7 \varepsilon, \qquad c_7 = (c_3 + c_2) e^{c_6}.
+\]
+我们看到，若 $\alpha = d/3$ 而 $\varepsilon$ 充分小，整个线段 $(\bm{P}(t), \bm{J}(t))\ (0 \leqslant t \leqslant 1/\varepsilon)$ 都位于 $G - \alpha$ 内，所以
+\[
+  |\bm{P}(t) - \bm{J}(t)| < c_7 \varepsilon \qquad \text{对所有 } 0 \leqslant t \leqslant \frac{1}{\varepsilon} \text{ 成立。}
+\]
+另一方面，$|\bm{P}(t) - \bm{I}(t)| < |\varepsilon \bm{k}| < c_3 \varepsilon$。所以对所有 $0 \leqslant t \leqslant 1/\varepsilon$，
+\[
+  |\bm{I}(t) - \bm{J}(t)| < c_0 \varepsilon, \qquad c_0 = c_7 + c_3 > 0.
+\]
+定理证毕。
+
+\subsection*{E\quad 绝热不变量}
+
+考虑单自由度的哈密尔顿系统，其哈密尔顿函数 $H(p, q, \lambda)$ 含有参数 $\lambda$。例如看一个摆
+\[
+  H = \frac{p^2}{2l^2} + lg\frac{q^2}{2},
+\]
+我们以摆长 $l$ 或重力加速度 $g$ 作为参数 $\lambda$。设参数随时间缓慢变化。结果是，在参数变率趋于零这个极限情况，有一个值得注意的渐近现象：两个通常为独立的量变成彼此的函数。
+
+例如假设摆长缓慢地变化（与其本征振动比较而言）。这时振动振幅成为摆长的函数。如果我们非常慢地把摆长增加到两倍，再非常慢地使它还原，则在这个过程完结时，振动的振幅将和它开始时一样。
+
+此外还有，摆的能量 $H$ 与其频率 $\omega$ 之比在参数缓慢变化时几乎不变，尽管能量和频率本身都已变了很多。像这个比这种在参数缓慢变化下几乎不变的量，物理学家称为\textbf{绝热不变量}。
+
+很容易看到摆的能量与其频率之比的绝热不变性是一个物理学性质的论断，即是说，在没有进一步假设前是不成立的。事实上，若我们任意慢地改变摆长但是选定振动的相使摆长在这个相下变化，就能使摆振动（参数共振）。有鉴于此，物理学家建议把绝热不变性的定义这样陈述：不让改变系统参数的人看见系统在什么状态之中（图~\ref{fig:227}）。给定义以严格的数学含意是一件很细致而且一直未解决的问题。幸好用一个代替物也可以过得去。控制参数的人不能感知系统内部状态这一假设可代以另一个假设：参数的变化必须相当光滑，即二次连续可微。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig227.tex}
+  \caption{摆长的绝热变化}
+  \label{fig:227}
+\end{figure}
+
+确切些说，令 $H(p, q, \lambda)$ 是固定的对各个变元为二次连续可微的函数。置 $\lambda = \varepsilon t$ 并考虑所得的具有缓慢变化参数 $\lambda = \varepsilon t$ 的方程组
+\begin{equation}
+  \dot{p} = -\frac{\partial H}{\partial q}, \qquad \dot{q} = \frac{\partial H}{\partial p}, \qquad H = H(p, q, \varepsilon t).
+  \tag{$\bullet$}
+  \label{eq:52_bullet}
+\end{equation}
+
+\begin{definition}[绝热不变量]
+  量 $I(p, q, \lambda)$ 称为方程组~\eqref{eq:52_bullet} 的\textbf{绝热不变量}，如果对每个 $\kappa > 0$ 均有 $\varepsilon_0 > 0$ 使若 $\varepsilon < \varepsilon_0$ 而 $0 < t < 1/\varepsilon$，必有
+  \[
+    \bigl|I(p(t), q(t), \varepsilon t) - I(p(0), q(0), 0)\bigr| < \kappa.
+  \]
+\end{definition}
+
+很明显，首次积分都是绝热不变量。可以证明每个一维系统~\eqref{eq:52_bullet} 都有一个绝热不变量。相应常系数问题的作用量变量就是一个绝热不变量。
+
+设以 $H(p, q, \lambda)$ 为哈密尔顿函数的方程组之相轨道是闭的。定义函数 $I(p, q, \lambda)$ 如下。对于固定的 $\lambda$，相应于哈密尔顿函数 $H(p, q, \lambda)$ 有一相图（图~\ref{fig:228}）。考虑过点 $(p, q)$ 的闭的相轨道，它包围了相平面上的一个闭区域。记此区域的面积为 $2\pi I(p, q; \lambda)$。则在每个相轨道上（对固定的 $\lambda$）$I = \const$。显然 $I$ 正是作用量变量（参看节~\ref{sec:50}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig228.tex}
+  \caption{一维系统的绝热不变量}
+  \label{fig:228}
+\end{figure}
+
+\begin{theorem}
+  若方程组~\eqref{eq:52_bullet} 的频率 $\omega(I, \lambda)$ 处处不为零，则 $I(p, q; \lambda)$ 是一个绝热不变量。
+\end{theorem}
+
+\subsection*{F\quad 作用量的绝热不变性的证明}
+
+对固定的 $\lambda$，可以用一个含 $\lambda$ 的典则变换 $(p, q) \to (I, \varphi)$ 在~\eqref{eq:52_bullet} 中引入作用量-角变量 $I, \varphi$：$\dot{\varphi} = \omega(I, \lambda),\ \dot{I} = 0;\ \omega(I, \lambda) = \frac{\partial H_0}{\partial I},\ H_0 = H_0(I, \lambda)$。
+
+用 $S(I, q, \lambda)$ 记这个典则变换的（多值）生成函数：
+\[
+  p = \frac{\partial S}{\partial q}, \qquad \varphi = \frac{\partial S}{\partial I}.
+\]
+现令 $\lambda = \varepsilon t$。因为现在由变量 $p, q$ 到 $I, \varphi$ 的变换是通过与时间有关的典则变换完成的，运动方程在新变量 $I, \varphi$ 下也有哈密尔顿形式，但其哈密尔顿函数将是（参照节 45A）
+\[
+  K = H_0 + \frac{\partial S}{\partial t} = H_0 + \varepsilon \frac{\partial S}{\partial \lambda}.
+\]
+
+\begin{arnoldprob}
+  证明 $\partial S(I, q, \lambda)/\partial \lambda$ 是相平面上的单值函数。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  $S$ 只能确定到相差 $2\pi I$ 的倍数。
+\end{arnoldhint}
+
+这样我们得出运动方程如下：
+% 原书 p.312 排印此处将正负号互换，现按 K = H_0 + \varepsilon \partial S/\partial \lambda 的典则方程校定
+\begin{align*}
+  \dot{\varphi} &= \omega(I, \lambda) + \varepsilon f(I, \varphi, \lambda), & f &= \frac{\partial^2 S}{\partial I \partial \lambda}, \\
+  \dot{I} &= \varepsilon g(I, \varphi, \lambda), & g &= -\frac{\partial^2 S}{\partial \varphi \partial \lambda}, \\
+  \dot{\lambda} &= \varepsilon.
+\end{align*}
+因为 $\omega \neq 0$，可以应用平均化定理（节~\ref{sec:52}C）。平均化方程组成为
+\[
+  \dot{J} = \varepsilon \overline{g}, \qquad \dot{\lambda} = \varepsilon.
+\]
+但 $g = -(\partial/\partial \varphi)(\partial S/\partial \lambda)$，而 $\partial S/\partial \lambda$ 在圆周 $I = \const$ 上是单值函数。所以，$\overline{g} = (2\pi)^{-1}\int_0^{2\pi} g\,\dd\varphi = 0$，而在平均化方程组中 $J$ 完全不变：$J(t) = J(0)$。
+
+由平均化定理，对 $0 \leqslant t \leqslant 1/\varepsilon$ 的一切 $t$，$|I(t) - I(0)| < c\varepsilon$。定理证毕。
+
+\begin{example}
+  对于谐振子（见图~\ref{fig:217}）
+  \[
+    H = \frac{a^2}{2}p^2 + \frac{b^2}{2}q^2,
+  \]
+  \[
+    I = \frac{1}{2\pi}\cdot \pi \frac{\sqrt{2h}}{a}\cdot \frac{\sqrt{2h}}{b} = \frac{h}{\omega}, \qquad \omega = ab,
+  \]
+  即，能量与频率之比是绝热不变量。
+\end{example}
+
+\begin{arnoldprob}
+  将摆长缓慢地加倍（$l = l_0(1 + \varepsilon t),\ 0 \leqslant t \leqslant 1/\varepsilon$）。振动振幅 $q_{\max}$ 怎样变化？
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  $I = \frac{1}{2}l^{3/2} g^{1/2} q_{\max}^2$，因此
+  \[
+    q_{\max}(t) = q_{\max}(0)\left(\frac{l(0)}{l(t)}\right)^{\frac{3}{4}}.
+  \]
+\end{arnoldsol}
+
+第二个例子是考虑质量为 $1$ 的完全弹性刚体球在两堵完全弹性墙之间的运动，而墙的间距 $l$ 缓慢变化（图~\ref{fig:229}）。我们可把它看作是一个点在“无限深矩形势阱”上的运动，而相轨道是面积为 $2vl$ 的矩形，$v$ 是球的速度。这时球速 $v$ 和墙的间距 $l$ 之积 $vl$ 是绝热不变量\footnote{这一点并不经由定理形式地推出，因为定理讲的是没有碰撞的光滑方程组。这个方程组中 $vl$ 的绝热不变性的证明，是一个富有启发的初等问题。}。因此若使墙靠近一半，球速应该加倍，把两墙分离更远，球速就会变慢。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig229.tex}
+  \caption{在缓慢变化的墙之间的绝对弹性球的绝热不变量}
+  \label{fig:229}
+\end{figure}

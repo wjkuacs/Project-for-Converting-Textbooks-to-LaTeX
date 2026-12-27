@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % 激光束自右上射来
+  \draw[->, red!80!black, very thick] (2.4,1.95) -- (1.05,1.25);
+  \node[right, red!80!black, font=\small] at (2.4,1.95) {激光束};
+
+  % 分束镜 BS
+  \draw[thick, fill=gray!20] (0.85,1.1) -- (1.25,1.4);
+
+  % 照明物光路（向左下方射向物体）
+  \draw[->, red!80!black, thick] (1.05,1.25) -- (-2.15,-0.55);
+  \draw[fill=cyan!20] (-0.95,0.12) ellipse (0.14 and 0.06);
+
+  % 物体 O（左侧）
+  \draw[thick, fill=orange!15] (-2.15,-0.95) rectangle (-1.85,-0.05);
+  \draw[thick] (-1.95,-0.8) -- (-1.95,-0.2);
+  \node[below] at (-2.0,-1.0) {$\tilde{O}$};
+
+  % 成像透镜 L
+  \draw[thick, fill=cyan!15] (-0.25,-0.5) ellipse (0.15 and 0.95);
+
+  % 物体经透镜成像到像面 O'
+  \draw[->, orange!80!black, thick] (-1.85,-0.3) -- (-0.4,0.05) -- (1.05,-0.45);
+  \draw[->, orange!80!black, thick] (-1.85,-0.75) -- (-0.4,-0.95) -- (1.05,-0.55);
+  \draw[thick, orange!80!black] (1.05,-0.9) -- (1.05,-0.1);
+  \node[below] at (1.05,-0.95) {$\tilde{O}'$};
+
+  % 全息干版 H（位于像面附近）
+  \draw[thick, fill=cyan!12] (0.72,-1.15) rectangle (0.85,0.25);
+  \node[above] at (0.78,0.3) {H};
+
+  % 参考光 R（自右上方经过扩束从右侧斜射向 H）
+  \draw[->, blue!75!black, thick] (1.05,1.25) -- (2.15,0.15);
+  \draw[fill=cyan!20] (2.15,0.15) ellipse (0.06 and 0.16);
+  \draw[->, blue!75!black, thick] (2.15,0.15) -- (0.85,-0.15);
+  \draw[->, blue!75!black, thick] (2.15,0.15) -- (0.85,-0.85);
+  \node[right, blue!75!black] at (2.1,-0.35) {$\tilde{R}$};
+\end{tikzpicture}

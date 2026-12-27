@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% Micro-prism array (transmission blazed grating)
+\foreach \y in {-1.2,-0.6,0,0.6,1.2} {
+  \draw[thick,blue!70!black,fill=blue!10] (0,\y) -- (0.45,\y) -- (0,\y+0.55) -- cycle;
+}
+\draw[<->] (-0.3,0) -- (-0.3,0.6) node[midway,left] {$d$};
+% Incident parallel rays
+\draw[->,red!70!black,thick] (-1.2,0.22) -- (0,0.22);
+\draw[->,red!70!black,thick] (-1.2,0.82) -- (0,0.82);
+% Refracted rays
+\draw[->,red!70!black,thick] (0,0.22) -- (0.26,0.22) -- (1.45,-0.15);
+\draw[->,red!70!black,thick] (0,0.82) -- (0.26,0.82) -- (1.45,0.45);
+% Normal dashed line
+\draw[dashed] (0.26,0.22) -- (1.45,0.22);
+\draw[thin] (0.85,0.22) arc (0:-17:0.59);
+\node[font=\footnotesize] at (1.08,0.06) {$\theta_0$};
+\node[above right,font=\footnotesize] at (0.02,0.32) {$\alpha$};
+\end{tikzpicture}

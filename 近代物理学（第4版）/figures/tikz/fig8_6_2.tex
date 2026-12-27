@@ -1,0 +1,27 @@
+% 图 8.6.2  谱线的分辨（强度分布与半高宽 FWHM）
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=8.2cm,
+    height=5.0cm,
+    xmin=-4, xmax=4,
+    ymin=0, ymax=1.22,
+    xlabel={波长 $\lambda$},
+    ylabel={强度 $I(\lambda)$},
+    xtick={0},
+    xticklabels={$\lambda_0$},
+    ytick={0,0.5,1.0},
+    yticklabels={$0$,$I_0/2$,$I_0$},
+    axis x line=bottom,
+    axis y line=left,
+    tick align=inside,
+  ]
+    % 洛伦兹谱线 (FWHM = 2, gamma/2 = 1)
+    \addplot[domain=-3.8:3.8, samples=160, thick, blue!75!black] {1/(1 + x^2)};
+    % 峰值参考线与半高宽箭头
+    \draw[densely dotted] (axis cs:0,0) -- (axis cs:0,1.0);
+    \draw[densely dotted] (axis cs:-4,1.0) -- (axis cs:0,1.0);
+    \draw[densely dotted] (axis cs:-4,0.5) -- (axis cs:1,0.5);
+    \draw[<->, thick, red!75!black] (axis cs:-1,0.5) -- (axis cs:1,0.5);
+    \node[above, font=\scriptsize, red!75!black, fill=white, inner sep=1pt] at (axis cs:0,0.54) {$\Delta\lambda_{1/2}$};
+  \end{axis}
+\end{tikzpicture}

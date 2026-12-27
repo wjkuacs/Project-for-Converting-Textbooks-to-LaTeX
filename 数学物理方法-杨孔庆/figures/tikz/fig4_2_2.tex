@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 复平面（平行四边形透视）
+  \draw[line width=0.65pt] (-2.6, -0.85) -- (1.75, -0.85) -- (2.95, 0.85) -- (-1.4, 0.85) -- cycle;
+
+  % 球面（直径 1，南极 S 在原点 O，北极 N 在 (0, 1.8)）
+  \coordinate (S) at (0, 0);
+  \coordinate (C) at (0, 0.90);
+  \coordinate (N) at (0, 1.80);
+  \draw[line width=0.8pt] (C) circle (0.90cm);
+  \draw[dashed, thin] (0.90, 0.90) arc (0:180:0.90 and 0.22);
+  \draw[thin] (-0.90, 0.90) arc (180:360:0.90 and 0.22);
+
+  % 坐标轴 xi/x, eta/iy, zeta
+  \draw[->] (S) -- (-1.35, -1.15) node[left, inner sep=1.5pt] {$\xi$};
+  \node[right, font=\footnotesize] at (-1.02, -1.06) {$x$};
+  \draw[->] (S) -- (2.45, 0) node[above, inner sep=1.5pt] {$\mathrm{i}y$};
+  \node[below, inner sep=2pt] at (2.25, 0) {$\eta$};
+  \draw[->] (S) -- (0, 2.55) node[left, inner sep=1.5pt] {$\zeta$};
+
+  % 球极投影直线 N -> P -> z
+  \coordinate (Z) at (1.85, -0.62);
+  \coordinate (P) at (0.81, 0.74);
+  \draw[line width=0.75pt] (N) -- (Z);
+  \fill (N) circle (1.4pt) node[above left, inner sep=1.5pt] {$N$};
+  \fill (S) circle (1.3pt) node[below left, inner sep=1pt] {$S$};
+  \node[above right, inner sep=1pt] at (S) {$O$};
+  \fill (P) circle (1.4pt) node[above right, inner sep=1.5pt] {$p(\xi,\eta,\zeta)$};
+  \fill (Z) circle (1.4pt) node[below, inner sep=2pt] {$z=x+\mathrm{i}y$};
+\end{tikzpicture}

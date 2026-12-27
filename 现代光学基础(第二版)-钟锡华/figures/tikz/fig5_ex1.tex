@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.9,>=Stealth,font=\small]
+% (a) Character "E" aperture (2a wide, 5b tall)
+\begin{scope}[shift={(0,0)}]
+  \draw[thick,fill=white]
+    (0,0) -- (1.2,0) -- (1.2,0.45) -- (0.6,0.45) -- (0.6,0.9) -- (1.2,0.9) -- (1.2,1.35) -- (0.6,1.35) -- (0.6,1.8) -- (1.2,1.8) -- (1.2,2.25) -- (0,2.25) -- cycle;
+  \draw[<->] (0,2.45) -- (0.6,2.45) node[midway,above,font=\scriptsize] {$a$};
+  \draw[<->] (0.6,2.45) -- (1.2,2.45) node[midway,above,font=\scriptsize] {$a$};
+  \draw[<->] (-0.25,0) -- (-0.25,2.25) node[midway,left,font=\scriptsize] {$5b$};
+  \node[below] at (0.6,-0.25) {(a)};
+\end{scope}
+
+% (b) Five circles of diameter 2*rho
+\begin{scope}[shift={(3.8,1.125)}]
+  \draw[thick] (0,0) circle (0.36);
+  \draw[thick] (0.51,0.51) circle (0.36);
+  \draw[thick] (0.51,-0.51) circle (0.36);
+  \draw[thick] (-0.51,-0.51) circle (0.36);
+  \draw[thick] (-0.51,0.51) circle (0.36);
+  \draw[<->] (-0.36,-0.98) -- (0.36,-0.98) node[midway,below,font=\scriptsize] {$2\rho$};
+  \node[below] at (0,-1.38) {(b)};
+\end{scope}
+
+% (c) Character "王" aperture (3a wide, 3a+2b tall)
+\begin{scope}[shift={(6.4,0)}]
+  \draw[thick,fill=white]
+    (0,0) -- (1.5,0) -- (1.5,0.4) -- (1.0,0.4) -- (1.0,0.9) -- (1.5,0.9) -- (1.5,1.35) -- (1.0,1.35) -- (1.0,1.85) -- (1.5,1.85) -- (1.5,2.25)
+    -- (0,2.25) -- (0,1.85) -- (0.5,1.85) -- (0.5,1.35) -- (0,1.35) -- (0,0.9) -- (0.5,0.9) -- (0.5,0.4) -- (0,0.4) -- cycle;
+  \draw[<->] (0,2.45) -- (0.5,2.45) node[midway,above,font=\scriptsize] {$a$};
+  \draw[<->] (0.5,2.45) -- (1.0,2.45) node[midway,above,font=\scriptsize] {$a$};
+  \draw[<->] (1.0,2.45) -- (1.5,2.45) node[midway,above,font=\scriptsize] {$a$};
+  \draw[<->] (1.72,1.85) -- (1.72,2.25) node[midway,right,font=\scriptsize] {$a$};
+  \draw[<->] (1.72,1.35) -- (1.72,1.85) node[midway,right,font=\scriptsize] {$b$};
+  \draw[<->] (1.72,0.9) -- (1.72,1.35) node[midway,right,font=\scriptsize] {$a$};
+  \draw[<->] (1.72,0.4) -- (1.72,0.9) node[midway,right,font=\scriptsize] {$b$};
+  \draw[<->] (1.72,0) -- (1.72,0.4) node[midway,right,font=\scriptsize] {$a$};
+  \node[below] at (0.75,-0.25) {(c)};
+\end{scope}
+\end{tikzpicture}

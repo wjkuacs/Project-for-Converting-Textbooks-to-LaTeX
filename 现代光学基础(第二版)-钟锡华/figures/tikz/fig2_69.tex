@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Natural light through polarizer
+  \begin{scope}[shift={(-2.8,0)}]
+    \draw[->, gray] (-1.2,0) -- (1.2,0);
+    \draw[->, gray] (0,-1.2) -- (0,1.2);
+    \foreach \a in {0,30,60,90,120,150} {
+      \draw[<->, thick, blue!60!black] (\a:-0.8) -- (\a:0.8);
+    }
+    \draw[<->, very thick, red!75!black] (-22.5:-1.05) -- (22.5:1.05) node[right, font=\scriptsize] {$P$};
+    \draw (0.45,0) arc (0:22.5:0.45);
+    \node[font=\scriptsize] at (0.65,0.16) {$\alpha$};
+    \node[font=\footnotesize] at (0,-1.55) {(a) 自然光通过 $P$};
+  \end{scope}
+  % (b) Partially polarized light through polarizer
+  \begin{scope}[shift={(2.8,0)}]
+    \draw[->, gray] (-1.2,0) -- (1.2,0) node[right, font=\scriptsize] {$x\;(I_{\mathrm{m}})$};
+    \draw[->, gray] (0,-1.2) -- (0,1.2) node[above, font=\scriptsize] {$y\;(I_{\mathrm{M}})$};
+    \draw[blue!75!black, thick, dashed] (0,0) ellipse (0.55 and 0.95);
+    \draw[<->, very thick, red!75!black] (-1.05*cos{55},-1.05*sin{55}) -- (1.05*cos{55},1.05*sin{55}) node[above right, font=\scriptsize] {$P$};
+    \draw (0.42,0) arc (0:55:0.42);
+    \node[font=\scriptsize] at (0.52,0.22) {$\alpha$};
+    \draw (0,0.42) arc (90:55:0.42);
+    \node[font=\scriptsize] at (0.15,0.56) {$\beta$};
+    \node[font=\footnotesize] at (0,-1.55) {(b) 部分偏振光通过 $P$};
+  \end{scope}
+\end{tikzpicture}

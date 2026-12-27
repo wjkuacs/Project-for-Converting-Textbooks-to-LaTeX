@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.05]
+  % Wave front curve \Phi_{q_0}(t) : S_{q_0}(q) = t
+  \draw[very thick, blue!75!black]
+    (-0.4,-1.2) .. controls (0.4,-0.3) and (0.4,0.8) .. (-0.2,1.6);
+  \node[below, font=\small, align=center] at (-0.4,-1.25) {波前\\$\Phi_{q_0}(t)$};
+  \node[left, font=\small] at (-0.1,0.1) {$S_{q_0}(q)=t$};
+
+  % Point q on the wave front
+  \coordinate (Q) at (0.22,0.25);
+  \fill (Q) circle (1.8pt);
+
+  % Tangent line to the wave front at Q (nearly vertical, tilted slightly left)
+  \draw[dashed, gray] ($(Q)+(0.12,-1.1)$) -- ($(Q)+(-0.12,1.1)$);
+
+  % Normal slowness vector p = grad S (wave front propagation direction)
+  \draw[->, very thick, red!75!black] (Q) -- ++(1.55,0.17)
+    node[right, font=\small, black, align=left] {$\bm{p}=\grad S$\\波前运动方向};
+
+  % Right-angle mark
+  \draw[thin, gray] ($(Q)+(0.22,0.024)$) -- ++(-0.024,0.22) -- ++(-0.22,-0.024);
+
+  % Ray direction (not perpendicular to wave front in anisotropic medium)
+  \draw[->, very thick, blue!75!black] (Q) -- ++(1.15,1.25)
+    node[above right, font=\small, black] {光线的方向};
+\end{tikzpicture}

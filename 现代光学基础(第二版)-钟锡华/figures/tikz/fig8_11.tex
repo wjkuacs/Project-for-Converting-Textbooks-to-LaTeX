@@ -1,0 +1,55 @@
+\begin{tikzpicture}[scale=0.82, >=Stealth, line cap=round, line join=round]
+  % (a) Ray velocity surface v_r(xi)
+  \begin{scope}[xshift=0cm, yshift=1.8cm]
+    \draw[->] (-1.9,0) -- (2.1,0) node[right] {$x$};
+    \draw[->] (0,-1.25) -- (0,1.45) node[above] {$z$};
+    \draw[thick, blue!70!black] (0,0) ellipse (1.5 and 0.9);
+    \draw[->, thick] (0,0) -- (1.06,0.64) node[right, font=\scriptsize, fill=white, inner sep=0.5pt] {$v_r$};
+    \draw[thin] (0,0.35) arc[start angle=90, end angle=31, radius=0.35];
+    \node[font=\scriptsize] at (0.17,0.48) {$\xi$};
+    \node[left, font=\scriptsize] at (0,0.68) {$v_{\mathrm{o}}$};
+    \node[below, font=\scriptsize] at (1.05,0) {$v_{\mathrm{e}}$};
+    \node[below, font=\small] at (0,-1.45) {(a)};
+  \end{scope}
+
+  % (b) Normal velocity surface v_N(theta) (oval/dimpled curve)
+  \begin{scope}[xshift=5.2cm, yshift=1.8cm]
+    \draw[->] (-1.9,0) -- (2.1,0) node[right] {$x$};
+    \draw[->] (0,-1.25) -- (0,1.45) node[above] {$z$};
+    \draw[thick, red!70!black, domain=0:360, samples=120, smooth]
+      plot ({sqrt(0.81*cos(\x)*cos(\x)+2.25*sin(\x)*sin(\x))*sin(\x)},
+            {sqrt(0.81*cos(\x)*cos(\x)+2.25*sin(\x)*sin(\x))*cos(\x)});
+    \draw[->, thick] (0,0) -- (1.02,0.88) node[above right, font=\scriptsize] {$v_N$};
+    \draw[thin] (0,0.38) arc[start angle=90, end angle=41, radius=0.38];
+    \node[font=\scriptsize] at (0.16,0.52) {$\theta$};
+    \node[left, font=\scriptsize] at (0,0.62) {$v_{\mathrm{o}}$};
+    \node[below, font=\scriptsize] at (1.0,0) {$v_{\mathrm{e}}$};
+    \node[below, font=\small] at (0,-1.45) {(b)};
+  \end{scope}
+
+  % (c) Both surfaces together showing geometric relation ON perp NR
+  \begin{scope}[xshift=2.6cm, yshift=-1.9cm]
+    \draw[->] (-2.1,0) -- (2.3,0) node[right] {$x$};
+    \draw[->] (0,-1.45) -- (0,1.65) node[above] {$z$};
+    \draw[thick, blue!70!black] (0,0) ellipse (1.6 and 0.95);
+    \draw[thick, red!70!black, domain=0:360, samples=120, smooth]
+      plot ({sqrt(0.9025*cos(\x)*cos(\x)+2.56*sin(\x)*sin(\x))*sin(\x)},
+            {sqrt(0.9025*cos(\x)*cos(\x)+2.56*sin(\x)*sin(\x))*cos(\x)});
+    % Tangent rays from origin to illustrate envelope
+    \foreach \ang in {20,40,60,80,100,120,140,160} {
+      \pgfmathsetmacro{\vn}{sqrt(0.9025*cos(\ang)*cos(\ang)+2.56*sin(\ang)*sin(\ang))}
+      \pgfmathsetmacro{\nx}{\vn*sin(\ang)}
+      \pgfmathsetmacro{\ny}{\vn*cos(\ang)}
+      \draw[thin, gray!55] (0,0) -- (\nx,\ny);
+    }
+    % Highlight one pair N and R
+    \def\a{38}
+    \pgfmathsetmacro{\vn}{sqrt(0.9025*cos(\a)*cos(\a)+2.56*sin(\a)*sin(\a))}
+    \coordinate (N) at ({\vn*sin(\a)},{\vn*cos(\a)});
+    \coordinate (R) at ({2.56*sin(\a)/\vn},{0.9025*cos(\a)/\vn});
+    \draw[->, thick] (0,0) -- (N) node[above, font=\scriptsize] {$N$};
+    \draw[->, thick] (0,0) -- (R) node[right, font=\scriptsize] {$R$};
+    \draw[thick, dashed] (N) -- (R);
+    \node[below, font=\small] at (0,-1.6) {(c)};
+  \end{scope}
+\end{tikzpicture}

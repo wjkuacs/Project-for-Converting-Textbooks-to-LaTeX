@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 地面与阴影线
+  \fill[pattern=north east lines, pattern color=black!50] (-0.45, -0.24) rectangle (3.05, 0);
+  \draw[thick, black!80] (-0.45, 0) -- (3.05, 0);
+
+  % 铅直轴
+  \draw[->, thick, black!80] (0.35, 0) -- (0.35, 2.65);
+
+  % 石块径矢量 x
+  \draw[->, very thick, blue!75!black] (0.35, 0) -- (2.15, 1.48)
+    node[midway, above left=0pt] {$\bm{x}$};
+  \fill[blue!80!black] (2.15, 1.48) circle (1.8pt);
+
+  % 重力加速度矢量 g
+  \draw[->, very thick, red!75!black] (2.15, 1.48) -- (2.15, 0.35)
+    node[midway, right=2pt] {$\bm{g}$};
+  \path (0, -0.38);
+\end{tikzpicture}

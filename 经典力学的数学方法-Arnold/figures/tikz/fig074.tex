@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 水平桌面与斜阴影线
+  \draw[very thick] (-1.2, 0) -- (2.2, 0);
+  \foreach \x in {-1.05,-0.80,...,2.05}{
+    \draw[semithick, gray!80] (\x, 0) -- ({\x-0.22}, -0.26);
+  }
+
+  % 倾角 60° 的刚性杆/板（厚矩形条）
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (1.25, 2.165);
+  \begin{scope}[shift={(0,0)}, rotate=60]
+    \draw[very thick, blue!75!black, fill=blue!10!white]
+      (0, -0.10) rectangle (2.50, 0.10);
+  \end{scope}
+
+  % 桌面约束力 R（作用在接触端点，铅直向上）
+  \draw[->, very thick, red!75!black] (0.04, 0.08) -- (0.04, 1.15)
+    node[left=2pt, black] {$\bm{R}$};
+
+  % 重力 P（作用在杆中点，铅直向下）
+  \coordinate (Mid) at (0.625, 1.08);
+  \fill[black] (Mid) circle (1.6pt);
+  \draw[->, very thick, red!75!black] (Mid) -- (0.625, 0.22)
+    node[right=2pt, black] {$\bm{P}$};
+\end{tikzpicture}

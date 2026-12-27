@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.0, 0);
+  \coordinate (E) at (1.8, 2.15);
+
+  % Lines
+  \draw[thick] (A) -- (B) node[midway, above] {$R$};
+  \draw[thick] (A) -- (E) node[midway, left] {$r_{\mathrm{a}}$};
+  \draw[thick] (B) -- (E) node[midway, right] {$r_{\mathrm{b}}$};
+
+  % Protons
+  \filldraw[fill=white, draw=black, thick] (A) circle (0.28) node {$+$};
+  \filldraw[fill=white, draw=black, thick] (B) circle (0.28) node {$+$};
+  \node[below] at (0, -0.34) {$\mathrm{a}$};
+  \node[below] at (3.0, -0.34) {$\mathrm{b}$};
+
+  % Electron
+  \fill[black] (E) circle (0.06);
+  \node[above] at (E) {$\mathrm{e}$};
+\end{tikzpicture}

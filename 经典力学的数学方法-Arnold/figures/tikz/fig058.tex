@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % (1) 平面摆
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) circle (1.05);
+    \draw[dashed, gray!80] (0,0) -- (0,-1.28);
+    \draw[very thick, blue!75!black] (0,0) -- (-55:1.05);
+    \fill[black] (0,0) circle (1.6pt);
+    \fill[blue!75!black] (-55:1.05) circle (3.2pt);
+    \draw[->] (0,-0.48) arc (-90:-55:0.48);
+    \node at (-72:0.74) {$\varphi$};
+  \end{scope}
+
+  % (2) 球面摆
+  \begin{scope}[shift={(3.1,0)}]
+    \shade[ball color=blue!8!white, opacity=0.45] (0,0) circle (1.05);
+    \draw[thick] (0,0) circle (1.05);
+    \draw[dashed, gray!70] (-1.05,0) arc (180:360:1.05 and 0.28);
+    \draw[dotted, gray!60] (1.05,0) arc (0:180:1.05 and 0.28);
+    \draw[very thick, blue!75!black] (0,0) -- (0.68, -0.52);
+    \fill[black] (0,0) circle (1.6pt);
+    \fill[blue!75!black] (0.68, -0.52) circle (3.2pt);
+  \end{scope}
+
+  % (3) 平面双摆
+  \begin{scope}[shift={(5.5,0.95)}]
+    % 支点三角形
+    \draw[thick, fill=gray!20] (-0.18, 0.24) -- (0.18, 0.24) -- (0, 0) -- cycle;
+    \draw[dashed, gray!80] (0,0) -- (0,-1.45);
+    % 第一段摆杆
+    \coordinate (B1) at (0.62, -1.05);
+    \draw[very thick, blue!75!black] (0,0) -- (B1);
+    \fill[blue!75!black] (B1) circle (3.0pt);
+    \draw[->] (0,-0.52) arc (-90:-59.4:0.52);
+    \node at (0.26, -0.84) {$\varphi_1$};
+    % 第二段摆杆
+    \draw[dashed, gray!80] (B1) -- ++(0,-1.05);
+    \coordinate (B2) at ($(B1) + (0.92, -0.68)$);
+    \draw[very thick, blue!75!black] (B1) -- (B2);
+    \fill[blue!75!black] (B2) circle (3.0pt);
+    \draw[->] ($(B1)+(0,-0.45)$) arc (-90:-36.5:0.45);
+    \node at ($(B1)+(0.36,-0.64)$) {$\varphi_2$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.8cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0, xmax=20.5,
+    ymin=0, ymax=6.4,
+    xtick={0,5,10,15,20},
+    ytick={0,2.0,4.0,6.0},
+    xlabel={$T^{2}/\mathrm{K}^{2}\longrightarrow$},
+    ylabel={$(C_{V}/T)/(\mathrm{mJ}\cdot\mathrm{mol}^{-1}\cdot\mathrm{K}^{-2})\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.12,0.5)}, anchor=south},
+    tick style={black, semithick},
+  ]
+    \addplot[blue!75!black, densely dashed, thick, domain=0:19.5, no markers] {0.282*x};
+    \addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {
+      (1.8,0.50) (2.5,0.72) (3.2,0.88) (4.0,1.12) (5.2,1.46)
+      (6.5,1.84) (7.8,2.18) (9.0,2.52) (10.5,2.98) (12.0,3.38)
+      (14.0,3.92) (16.2,4.55) (18.8,5.32)
+    };
+  \end{axis}
+\end{tikzpicture}

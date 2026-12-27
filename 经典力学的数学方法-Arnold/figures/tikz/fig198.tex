@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % Axes (t horizontal, q vertical)
+  \draw[->] (-0.4,0) -- (4.8,0) node[right] {$t$};
+  \draw[->] (0,-0.4) -- (0,3.2) node[above] {$q$};
+
+  % Initial point (t_0, q_0)
+  \coordinate (P0) at (0.65, 1.35);
+  \fill (P0) circle (1.8pt) node[left, font=\small] {$(t_0,q_0)$};
+
+  % Central field of non-intersecting extremals radiating from (t_0, q_0)
+  \foreach \k in {-0.42, -0.26, -0.1, 0.06, 0.22, 0.38} {
+    \draw[thick, blue!70!black]
+      plot[domain=0:3.6, samples=40] ({0.65+\x}, {1.35 + \k*\x + 0.06*\x*\x - 0.015*\k*\x*\x});
+  }
+
+  % Highlight one extremal and endpoint (t, q)
+  \coordinate (P1) at (3.65, 2.02);
+  \fill[red!75!black] (P1) circle (1.8pt) node[above right, font=\small, black] {$(t,q)$};
+  \draw[dashed, red!70!black] (P1) ellipse (0.45 and 0.4);
+\end{tikzpicture}

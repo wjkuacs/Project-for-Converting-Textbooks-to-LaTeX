@@ -1,0 +1,50 @@
+\begin{tikzpicture}[>=Stealth, font=\small, line cap=round, line join=round]
+  % 左图：单参数一般族中的本征频率（避免交叉，双曲线两支）
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, line width=0.7pt] (0,0) -- (3.3,0);
+    \draw[->, line width=0.7pt] (0,0) -- (0,3.2) node[above] {$\lambda$};
+    % 上支双曲线
+    \draw[line width=1.1pt, blue!70!black, domain=0.6:2.85, samples=60, smooth]
+      plot (\x, {1.45 + 0.12*(\x-1.6) + sqrt(0.06 + 0.42*(\x-1.6)^2)});
+    % 下支双曲线
+    \draw[line width=1.1pt, blue!70!black, domain=0.6:2.85, samples=60, smooth]
+      plot (\x, {1.45 + 0.12*(\x-1.6) - sqrt(0.06 + 0.42*(\x-1.6)^2)});
+  \end{scope}
+
+  % 右图：二参数一般族中的本征频率（二叶锥面）
+  \begin{scope}[shift={(5.4,0)}]
+    % 参数平面（斜投影平行四边形）
+    \draw[line width=0.7pt, fill=blue!3!white] (0,0) -- (2.6,-0.55) -- (3.95,0.22) -- (1.35,0.77) -- cycle;
+    % 纵轴 \lambda
+    \draw[->, line width=0.7pt] (0,0) -- (0,3.3) node[above] {$\lambda$};
+
+    % 锥顶点坐标 V = (1.95, 1.80)
+    \coordinate (V) at (1.95, 1.80);
+    \coordinate (P0) at (1.95, 0.12);
+
+    % 参数平面奇点与投影虚线
+    \draw[dashed, line width=0.6pt, black!70] (P0) -- (V);
+    \fill[white] (P0) circle (1.6pt);
+    \draw[line width=0.7pt] (P0) circle (1.6pt);
+
+    % 下锥叶（侧面与底椭圆）
+    \fill[blue!10!white, opacity=0.75] (1.15, 0.96) -- (V) -- (2.75, 0.96) arc (0:-180:0.80 and 0.24) -- cycle;
+    \draw[line width=0.85pt, blue!70!black] (1.15, 0.96) -- (V) -- (2.75, 0.96);
+    \draw[line width=0.85pt, blue!70!black] (1.15, 0.96) arc (180:360:0.80 and 0.24);
+    \draw[dashed, line width=0.6pt, blue!60!black] (1.15, 0.96) arc (180:0:0.80 and 0.24);
+    % 下锥面素线阴影
+    \draw[line width=0.45pt, blue!50!black] (V) -- (1.60, 0.75);
+    \draw[line width=0.45pt, blue!50!black] (V) -- (2.25, 0.74);
+
+    % 上锥叶（侧面与顶椭圆）
+    \fill[blue!14!white, opacity=0.75] (1.15, 2.64) -- (V) -- (2.75, 2.64) arc (0:180:0.80 and 0.24) -- cycle;
+    \draw[line width=0.85pt, blue!70!black] (1.15, 2.64) -- (V) -- (2.75, 2.64);
+    \draw[line width=0.85pt, blue!70!black] (1.95, 2.64) ellipse (0.80 and 0.24);
+    % 上锥面素线阴影
+    \draw[line width=0.45pt, blue!50!black] (V) -- (1.62, 2.43);
+    \draw[line width=0.45pt, blue!50!black] (V) -- (2.28, 2.43);
+
+    % 锥顶点标记
+    \fill[blue!75!black] (V) circle (1.5pt);
+  \end{scope}
+\end{tikzpicture}

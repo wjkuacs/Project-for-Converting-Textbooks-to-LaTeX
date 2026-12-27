@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 环面外轮廓与淡色填充
+  \fill[blue!5!white] (0, 0) ellipse (2.15 and 0.92);
+  \draw[very thick, blue!75!black] (0, 0) ellipse (2.15 and 0.92);
+
+  % 环面中心孔洞（白色填充 + 上下两条相交弧）
+  \begin{scope}
+    \clip (0, 0.14) ellipse (1.05 and 0.42);
+    \fill[white] (0, -0.14) ellipse (1.05 and 0.42);
+  \end{scope}
+  % 下弧（孔洞下沿）
+  \draw[very thick, blue!75!black] (-1.05, 0.04) .. controls (-0.65, -0.26) and (0.65, -0.26) .. (1.05, 0.04);
+  % 上弧（孔洞上沿，位于下弧内侧）
+  \draw[very thick, blue!75!black] (-0.86, -0.05) .. controls (-0.45, 0.22) and (0.45, 0.22) .. (0.86, -0.05);
+
+  % 经线圆周 \varphi_1（绕环面一周的曲线）
+  \draw[thick, red!75!black, ->]
+    (-1.62, -0.18) .. controls (-1.15, -0.62) and (1.15, -0.62) .. (1.62, -0.18);
+  \draw[thick, red!75!black, dashed]
+    (1.62, -0.18) .. controls (1.92, 0.22) and (1.10, 0.56) .. (0, 0.56)
+    .. controls (-1.10, 0.56) and (-1.92, 0.22) .. (-1.62, -0.18);
+  \node[below=2pt, font=\small, red!75!black] at (-0.95, -0.68) {$\varphi_1$};
+
+  % 纬线圆周 \varphi_2（左侧截面圆）
+  \draw[thick, blue!75!black, ->]
+    (-1.82, 0.26) .. controls (-1.62, -0.35) and (-1.12, -0.38) .. (-0.92, -0.04);
+  \draw[thick, blue!75!black, dashed]
+    (-0.92, -0.04) .. controls (-1.05, 0.42) and (-1.62, 0.52) .. (-1.82, 0.26);
+  \node[above left=1pt, font=\small, blue!80!black] at (-1.52, 0.55) {$\varphi_2$};
+\end{tikzpicture}

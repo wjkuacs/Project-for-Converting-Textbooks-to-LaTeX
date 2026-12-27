@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % Upper curved hypersurface M^{2n-1}: H(p,q) = h
+  \draw[->] (-0.3,-1.6) -- (-0.3,2.6) node[above] {$p$};
+  \fill[blue!8, opacity=0.75]
+    (0.4,0.8) .. controls (1.5,2.2) and (3.5,2.2) .. (4.8,1.1)
+    .. controls (4.2,0.4) and (1.4,0.3) .. cycle;
+  \draw[thick] (0.4,0.8) .. controls (1.5,2.2) and (3.5,2.2) .. (4.8,1.1);
+  \draw[thick] (0.4,0.8) .. controls (1.4,0.3) and (4.2,0.4) .. (4.8,1.1);
+  \node[right, font=\small] at (4.7,1.4) {$M^{2n-1}\colon H(\bm{p},\bm{q})=h$};
+
+  % Lifted curve \hat{\gamma} on M^{2n-1}
+  \draw[very thick, blue!75!black] (1.3,1.15) .. controls (2.2,1.65) and (3.1,1.65) .. (3.9,1.25);
+  \draw[thick, red!75!black] (1.3,1.0) .. controls (2.1,1.1) and (3.1,1.15) .. (3.9,1.05);
+  \fill[blue!75!black] (1.3,1.15) circle (1.6pt) (3.9,1.25) circle (1.6pt);
+  \fill[red!75!black] (1.3,1.0) circle (1.6pt) (3.9,1.05) circle (1.6pt);
+  \node[above] at (2.6,1.6) {$\hat{\gamma}$};
+
+  % Vertical dashed projection lines
+  \draw[dashed, gray!80] (1.3,1.15) -- (1.3,-1.25);
+  \draw[dashed, gray!80] (3.9,1.25) -- (3.9,-1.05);
+
+  % Lower q-plane
+  \draw[thin, gray!70] (0.1,-1.7) -- (4.7,-1.7) -- (5.5,-0.7) -- (0.9,-0.7) -- cycle;
+  \node[right] at (5.3,-1.2) {$\bm{q}$};
+
+  % Projected curves in q-plane
+  \fill (1.3,-1.25) circle (1.8pt) node[below left, font=\small] {$\bm{q}_0$};
+  \fill (3.9,-1.05) circle (1.8pt) node[below right, font=\small] {$\bm{q}_1$};
+  \draw[very thick, blue!75!black] (1.3,-1.25) .. controls (2.2,-0.85) and (3.1,-0.9) .. (3.9,-1.05);
+  \node[above] at (2.6,-0.95) {$\gamma$};
+  \draw[thick, red!75!black] (1.3,-1.25) .. controls (2.2,-1.45) and (3.1,-1.35) .. (3.9,-1.05);
+\end{tikzpicture}

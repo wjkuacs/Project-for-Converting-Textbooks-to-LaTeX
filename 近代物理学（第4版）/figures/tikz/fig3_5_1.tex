@@ -1,0 +1,84 @@
+\begin{tikzpicture}[xscale=1.05, yscale=0.92, >=Stealth]
+  % Level titles on the left
+  \node[left, font=\small] at (-0.1, 4.30) {$3\,{}^2\mathrm{P}_{3/2}$};
+  \node[left, font=\small] at (-0.1, 2.30) {$3\,{}^2\mathrm{P}_{1/2}$};
+  \node[left, font=\small] at (-0.1, 0.25) {$3\,{}^2\mathrm{S}_{1/2}$};
+
+  % Unperturbed levels (dashed)
+  \draw[thick] (0, 4.30) -- (0.7, 4.30);
+  \draw[thin, densely dashed] (0.7, 4.30) -- (5.5, 4.30);
+  \draw[thick] (0, 2.30) -- (0.7, 2.30);
+  \draw[thin, densely dashed] (0.7, 2.30) -- (5.5, 2.30);
+  \draw[thick] (0, 0.25) -- (0.7, 0.25);
+  \draw[thin, densely dashed] (0.7, 0.25) -- (5.5, 0.25);
+
+  % Branching dashed lines from unperturbed to Zeeman levels
+  \foreach \y in {5.00, 4.53, 4.07, 3.60} {
+    \draw[thin, dashed] (0.7, 4.30) -- (1.7, \y);
+  }
+  \foreach \y in {2.42, 2.18} {
+    \draw[thin, dashed] (0.7, 2.30) -- (1.7, \y);
+  }
+  \foreach \y in {0.60, -0.10} {
+    \draw[thin, dashed] (0.7, 0.25) -- (1.7, \y);
+  }
+
+  % Split levels (solid) + m and mg labels
+  \node[above, font=\small] at (5.85, 5.18) {$m$};
+  \node[above, font=\small] at (6.75, 5.18) {$mg$};
+
+  % 3^2P_{3/2}: g=4/3, m=+3/2,+1/2,-1/2,-3/2 -> mg=+2,+2/3,-2/3,-2
+  \draw[thick] (1.7, 5.00) -- (5.5, 5.00); \node[right, font=\footnotesize] at (5.55, 5.00) {$+3/2$}; \node[right, font=\footnotesize] at (6.45, 5.00) {$+2$};
+  \draw[thick] (1.7, 4.53) -- (5.5, 4.53); \node[right, font=\footnotesize] at (5.55, 4.53) {$+1/2$}; \node[right, font=\footnotesize] at (6.45, 4.53) {$+2/3$};
+  \draw[thick] (1.7, 4.07) -- (5.5, 4.07); \node[right, font=\footnotesize] at (5.55, 4.07) {$-1/2$}; \node[right, font=\footnotesize] at (6.45, 4.07) {$-2/3$};
+  \draw[thick] (1.7, 3.60) -- (5.5, 3.60); \node[right, font=\footnotesize] at (5.55, 3.60) {$-3/2$}; \node[right, font=\footnotesize] at (6.45, 3.60) {$-2$};
+
+  % 3^2P_{1/2}: g=2/3, m=+1/2,-1/2 -> mg=+1/3,-1/3
+  \draw[thick] (1.7, 2.50) -- (5.5, 2.50); \node[right, font=\footnotesize] at (5.55, 2.50) {$+1/2$}; \node[right, font=\footnotesize] at (6.45, 2.50) {$+1/3$};
+  \draw[thick] (1.7, 2.10) -- (5.5, 2.10); \node[right, font=\footnotesize] at (5.55, 2.10) {$-1/2$}; \node[right, font=\footnotesize] at (6.45, 2.10) {$-1/3$};
+
+  % 3^2S_{1/2}: g=2, m=+1/2,-1/2 -> mg=+1,-1
+  \draw[thick] (1.7, 0.60) -- (5.5, 0.60); \node[right, font=\footnotesize] at (5.55, 0.60) {$+1/2$}; \node[right, font=\footnotesize] at (6.45, 0.60) {$+1$};
+  \draw[thick] (1.7, -0.10) -- (5.5, -0.10); \node[right, font=\footnotesize] at (5.55, -0.10) {$-1/2$}; \node[right, font=\footnotesize] at (6.45, -0.10) {$-1$};
+
+  % Field-free transitions (dashed arrows on left)
+  \draw[thick, densely dashed, ->] (0.25, 2.30) -- (0.25, 0.25) node[midway, left, font=\footnotesize, rotate=90, anchor=south, fill=white, inner sep=1pt] {$589.6\,\mathrm{nm}$};
+  \draw[thick, densely dashed, ->] (0.58, 4.30) -- (0.58, 0.25) node[midway, right, font=\footnotesize, rotate=90, anchor=north, fill=white, inner sep=1pt] {$589.0\,\mathrm{nm}$};
+
+  % D1 Zeeman transitions (4 lines): m2=+1/2->-1/2 (sigma-), -1/2->-1/2 (pi), +1/2->+1/2 (pi), -1/2->+1/2 (sigma+)
+  % Wait: delta(mg) = mg2 - mg1. D1 shifts: -4/3, -2/3, +2/3, +4/3
+  \draw[thick, ->] (2.05, 2.18) -- (2.05, 0.60);  % -1/3 - 1 = -4/3 (sigma-)
+  \draw[thick, ->] (2.35, 2.18) -- (2.35, -0.10); % -1/3 - (-1) = +2/3 (pi)
+  \draw[thick, ->] (2.65, 2.42) -- (2.65, 0.60);  % +1/3 - 1 = -2/3 (pi)
+  \draw[thick, ->] (2.95, 2.42) -- (2.95, -0.10); % +1/3 - (-1) = +4/3 (sigma+)
+
+  % D2 Zeeman transitions (6 lines): shifts = -5/3, -3/3, -1/3, +1/3, +3/3, +5/3
+  \draw[thick, ->] (3.85, 4.07) -- (3.85, 0.60);  % -2/3 - 1 = -5/3 (sigma-)
+  \draw[thick, ->] (4.12, 3.60) -- (4.12, -0.10); % -2 - (-1) = -1 (sigma-)
+  \draw[thick, ->] (4.39, 4.07) -- (4.39, -0.10); % -2/3 - (-1) = +1/3 (pi)
+  \draw[thick, ->] (4.66, 4.53) -- (4.66, 0.60);  % +2/3 - 1 = -1/3 (pi)
+  \draw[thick, ->] (4.93, 5.00) -- (4.93, 0.60);  % +2 - 1 = +1 (sigma+)
+  \draw[thick, ->] (5.20, 4.53) -- (5.20, -0.10); % +2/3 - (-1) = +5/3 (sigma+)
+
+  % Spectrum line below
+  \begin{scope}[shift={(0, -1.25)}]
+    \draw[thick, ->] (1.6, 0) -- (5.8, 0) node[right, font=\small] {$\nu$};
+    % D1 lines (dashed center)
+    \draw[thin, densely dashed] (2.50, 0) -- (2.50, 0.42);
+    \draw[thick] (2.05, 0) -- (2.05, 0.32) node[above=0pt, font=\footnotesize] {$\sigma^-$};
+    \draw[thick] (2.35, 0) -- (2.35, 0.32) node[above=0pt, font=\footnotesize] {$\pi$};
+    \draw[thick] (2.65, 0) -- (2.65, 0.32) node[above=0pt, font=\footnotesize] {$\pi$};
+    \draw[thick] (2.95, 0) -- (2.95, 0.32) node[above=0pt, font=\footnotesize] {$\sigma^+$};
+    \draw[thin] (2.00, -0.12) -- (3.00, -0.12) node[midway, below, font=\small] {$\mathrm{D}_1$};
+
+    % D2 lines (dashed center)
+    \draw[thin, densely dashed] (4.525, 0) -- (4.525, 0.42);
+    \draw[thick] (3.85, 0) -- (3.85, 0.22) node[above=0pt, font=\footnotesize] {$\sigma^-$};
+    \draw[thick] (4.12, 0) -- (4.12, 0.35) node[above=0pt, font=\footnotesize] {$\sigma^-$};
+    \draw[thick] (4.39, 0) -- (4.39, 0.42) node[above=0pt, font=\footnotesize] {$\pi$};
+    \draw[thick] (4.66, 0) -- (4.66, 0.42) node[above=0pt, font=\footnotesize] {$\pi$};
+    \draw[thick] (4.93, 0) -- (4.93, 0.35) node[above=0pt, font=\footnotesize] {$\sigma^+$};
+    \draw[thick] (5.20, 0) -- (5.20, 0.22) node[above=0pt, font=\footnotesize] {$\sigma^+$};
+    \draw[thin] (3.80, -0.12) -- (5.25, -0.12) node[midway, below, font=\small] {$\mathrm{D}_2$};
+  \end{scope}
+\end{tikzpicture}

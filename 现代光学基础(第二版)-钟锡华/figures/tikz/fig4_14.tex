@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.0]
+  % 参考轴
+  \draw[->,gray] (-0.4,0) -- (3.2,0) node[right] {$\mathrm{Re}$};
+  \draw[->,gray] (0,-2.0) -- (0,2.0) node[above] {$\mathrm{Im}$};
+  % 8 个矢量示意 (对称于实轴)
+  \draw[->,thick,blue!75!black] (0,0) -- (28:1.5) node[right,font=\footnotesize] {$\varphi_1$};
+  \draw[->,thick,blue!75!black] (0,0) -- (-28:1.5) node[right,font=\footnotesize] {$\varphi_5$};
+  \draw[->,thick,teal!75!black] (0,0) -- (55:1.5) node[above right,font=\footnotesize] {$\varphi_2,\varphi_8$};
+  \draw[->,thick,teal!75!black] (0,0) -- (-55:1.5) node[below right,font=\footnotesize] {$\varphi_4,\varphi_6$};
+  \draw[->,very thick,red!75!black] (0,0) -- (0:1.9) node[above,font=\footnotesize] {$\varphi_3,\varphi_7$};
+  % 角弧
+  \draw (0.55,0) arc (0:28:0.55);
+  \draw (0.55,0) arc (0:-28:0.55);
+  \node[right,font=\footnotesize] at (2.0,-0.45) {$\Gamma = 2\sum_{i=1}^{4}\cos\varphi_i$};
+\end{tikzpicture}

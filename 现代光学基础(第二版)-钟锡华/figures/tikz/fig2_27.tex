@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Left: Fresnel card
+  \begin{scope}[shift={(-3.0,0)}]
+    \draw[thick, fill=blue!5, rounded corners=4pt] (-1.35,-1.25) rectangle (1.35,1.25);
+    \node[font=\bfseries, blue!70!black] at (0,0.45) {A.J. Fresnel};
+    \node[font=\small] at (0,-0.15) {菲涅耳};
+    \node[font=\footnotesize, gray!80!black] at (0,-0.65) {(1788—1827)};
+    \node[font=\footnotesize] at (0,-1.65) {(a) 菲涅耳};
+  \end{scope}
+  % Right: Huygens-Fresnel integral geometry
+  \begin{scope}[shift={(1.8,0)}]
+    % Primary wavefront Sigma
+    \draw[blue!75!black, very thick] (-1.6,-1.2) .. controls (-0.8,-0.2) and (-0.8,0.5) .. (-1.6,1.3);
+    \node[above, font=\scriptsize, blue!75!black] at (-1.55,1.3) {$\Sigma$};
+    % Element dS at Q
+    \fill[red!70!black] (-1.0,0.25) circle (1.6pt) node[left, font=\scriptsize] {$Q$};
+    \draw[thick, red!75!black] (-1.05,0.08) -- (-0.98,0.42);
+    \node[below left, font=\scriptsize, red!75!black] at (-1.05,0.05) {$\mathrm{d}S$};
+    % Normal n
+    \draw[->, thick] (-1.0,0.25) -- (0.15,0.25) node[above, font=\scriptsize] {$\bm{n}$};
+    % Incoming direction from source O
+    \fill[black] (-2.8,-0.25) circle (1.8pt) node[below, font=\scriptsize] {$S$};
+    \draw[->, thin, gray!80!black] (-2.8,-0.25) -- (-1.0,0.25);
+    % Outgoing ray to P
+    \fill[black] (1.9,1.05) circle (1.8pt) node[right, font=\scriptsize] {$P$};
+    \draw[->, thick, red!75!black] (-1.0,0.25) -- (1.85,1.03) node[midway, above, font=\scriptsize] {$r$};
+    % Angles theta0 and theta
+    \draw (-0.45,0.25) arc (0:16:0.55);
+    \node[font=\scriptsize] at (-0.22,0.48) {$\theta$};
+    \draw (-1.45,0.12) arc (195:180:0.45);
+    \node[font=\scriptsize] at (-1.55,-0.15) {$\theta_0$};
+    \node[font=\footnotesize] at (-0.3,-1.65) {(b) 衍射积分几何关系};
+  \end{scope}
+\end{tikzpicture}

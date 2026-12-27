@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Manifold M
+  \draw[fill=blue!4, draw=blue!55!black] (0,0) ellipse (2.1 and 1.25);
+  \node[above right] at (1.35,0.85) {$M$};
+  % 1D curve from x to x_1
+  \coordinate (X) at (-0.95,-0.25);
+  \coordinate (X1) at (0.95,0.35);
+  \draw[blue!75!black, very thick] (X) to[bend left=18] (X1);
+  \fill (X) circle (1.6pt) node[below left] {$x$};
+  \fill (X1) circle (1.6pt) node[above right] {$x_1$};
+  % Tangent vector xi_1 at x
+  \draw[->, red!75!black, thick] (X) -- ++(0.95,0.58) node[above] {$\bm{\xi}_1$};
+\end{tikzpicture}

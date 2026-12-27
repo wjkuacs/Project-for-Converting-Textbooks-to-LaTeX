@@ -1,0 +1,56 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% (a) Cantor set (first 4 generations)
+\begin{scope}[shift={(0,0)}]
+  \draw[line width=3pt,black] (0,1.6) -- (2.7,1.6);
+  % Gen 1
+  \draw[line width=3pt,black] (0,1.15) -- (0.9,1.15);
+  \draw[line width=3pt,black] (1.8,1.15) -- (2.7,1.15);
+  % Gen 2
+  \foreach \x in {0,0.6,1.8,2.4} {
+    \draw[line width=3pt,black] (\x,0.7) -- (\x+0.3,0.7);
+  }
+  % Gen 3
+  \foreach \x in {0,0.2,0.6,0.8,1.8,2.0,2.4,2.6} {
+    \draw[line width=3pt,black] (\x,0.25) -- (\x+0.1,0.25);
+  }
+  \node[below] at (1.35,-0.25) {(a) 康托尔集合};
+\end{scope}
+
+% (b) Cantor bar (multi-generation self-similar vertical strips)
+\begin{scope}[shift={(3.9,0)}]
+  \draw[thin,gray!40] (0,0) rectangle (2.7,2.0);
+  % Central mother strip (width a=0.9)
+  \fill[black!85] (0.9,0) rectangle (1.8,2.0);
+  % Gen 1 (width 0.3, shifted by +-0.9)
+  \fill[black!85] (0.3,0) rectangle (0.6,2.0);
+  \fill[black!85] (2.1,0) rectangle (2.4,2.0);
+  % Gen 2 (width 0.1, shifted by +-0.3 from gen 1 centers)
+  \fill[black!85] (0.1,0) rectangle (0.2,2.0);
+  \fill[black!85] (0.7,0) rectangle (0.8,2.0);
+  \fill[black!85] (1.9,0) rectangle (2.0,2.0);
+  \fill[black!85] (2.5,0) rectangle (2.6,2.0);
+  \node[below] at (1.35,-0.25) {(b) 康托尔条幅};
+\end{scope}
+
+% (c) Cantor carpet (2 generations shown cleanly)
+\begin{scope}[shift={(7.8,0)}]
+  \draw[thin,gray!40] (0,0) rectangle (2.1,2.1);
+  % Central mother square (0.7 x 0.7)
+  \fill[black!85] (0.7,0.7) rectangle (1.4,1.4);
+  % Gen 1: 8 squares of size 0.233 around center
+  \foreach \cx/\cy in {0.35/0.35, 1.05/0.35, 1.75/0.35, 0.35/1.05, 1.75/1.05, 0.35/1.75, 1.05/1.75, 1.75/1.75} {
+    \fill[black!85] (\cx-0.116,\cy-0.116) rectangle (\cx+0.116,\cy+0.116);
+    % Gen 2: 8 tiny squares around each Gen 1 square
+    \foreach \dx in {-0.233,0,0.233} {
+      \foreach \dy in {-0.233,0,0.233} {
+        \ifdim\dx pt=0pt\ifdim\dy pt=0pt\else
+          \fill[black!85] (\cx+\dx-0.038,\cy+\dy-0.038) rectangle (\cx+\dx+0.038,\cy+\dy+0.038);
+        \fi\else
+          \fill[black!85] (\cx+\dx-0.038,\cy+\dy-0.038) rectangle (\cx+\dx+0.038,\cy+\dy+0.038);
+        \fi
+      }
+    }
+  }
+  \node[below] at (1.05,-0.25) {(c) 康托尔地毯};
+\end{scope}
+\end{tikzpicture}

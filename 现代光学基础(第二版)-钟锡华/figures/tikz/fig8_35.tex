@@ -1,0 +1,73 @@
+\begin{tikzpicture}[scale=0.85, >=Stealth, line cap=round, line join=round]
+  % (a) Convergent polarized light interference setup
+  \begin{scope}[xshift=0cm, yshift=1.9cm]
+    \draw[thick, fill=gray!10] (-2.6,-0.9) rectangle (-2.48,0.9);
+    \node[above, font=\scriptsize] at (-2.54,0.92) {$P_1$};
+    % Lens L_1
+    \draw[thick, fill=blue!6] (-1.55,-0.95) .. controls (-1.35,-0.4) and (-1.35,0.4) .. (-1.55,0.95)
+      .. controls (-1.75,0.4) and (-1.75,-0.4) .. (-1.55,-0.95);
+    \node[above, font=\scriptsize] at (-1.55,0.98) {$L_1$};
+    % Crystal C
+    \draw[thick, fill=blue!14] (-0.25,-0.75) rectangle (0.25,0.75);
+    \node[above, font=\scriptsize] at (0,0.78) {C};
+    % Lens L_2
+    \draw[thick, fill=blue!6] (1.55,-0.95) .. controls (1.35,-0.4) and (1.35,0.4) .. (1.55,0.95)
+      .. controls (1.75,0.4) and (1.75,-0.4) .. (1.55,-0.95);
+    \node[above, font=\scriptsize] at (1.55,0.98) {$L_2$};
+    \draw[thick, fill=gray!10] (2.48,-0.9) rectangle (2.6,0.9);
+    \node[above, font=\scriptsize] at (2.54,0.92) {$P_2$};
+    % Rays
+    \draw[->, thick] (-3.25,0.55) -- (-1.55,0.55) -- (0,0.12) -- (1.55,0.55) -- (3.15,0.55);
+    \draw[->, thick] (-3.25,0) -- (3.15,0);
+    \draw[->, thick] (-3.25,-0.55) -- (-1.55,-0.55) -- (0,-0.12) -- (1.55,-0.55) -- (3.15,-0.55);
+    \node[below, font=\small] at (0,-1.15) {(a)};
+  \end{scope}
+
+  % (b) Quantitative vector diagram
+  \begin{scope}[xshift=6.5cm, yshift=1.9cm]
+    \draw[->] (-1.35,0) -- (1.45,0) node[right, font=\scriptsize] {$P_2$};
+    \draw[->] (0,-1.25) -- (0,1.4) node[above, font=\scriptsize] {$P_1$};
+    \draw[dashed, thick] (0,0) circle (0.95);
+    % Point Q on circle at alpha = 38 deg
+    \coordinate (Q) at ({0.95*cos(38)},{0.95*sin(38)});
+    \fill (Q) circle (0.045) node[right, font=\scriptsize] {$Q$};
+    \draw[thin] (0,0) -- (Q);
+    \draw[->, thick, blue!70!black] (Q) -- ++(0,0.7) node[above, font=\scriptsize] {$\bm{A}_1$};
+    \draw[->, thick, red!70!black] (Q) -- ++({0.42*cos(38)},{0.42*sin(38)}) node[right, font=\scriptsize] {$\bm{A}_{\mathrm{e}}$};
+    \draw[->, thick, red!70!black] (Q) -- ++({-0.52*sin(38)},{0.52*cos(38)}) node[left, font=\scriptsize] {$\bm{A}_{\mathrm{o}}$};
+    \node[font=\scriptsize] at (0.38,0.14) {$\alpha$};
+    \node[above right, font=\scriptsize] at (0.02,0.92) {$Q_1$};
+    \node[below right, font=\scriptsize] at (0.92,-0.02) {$Q_2$};
+    \node[below left, font=\scriptsize] at (-0.02,-0.92) {$Q_3$};
+    \node[above left, font=\scriptsize] at (-0.92,0.02) {$Q_4$};
+    \node[below, font=\small] at (0,-1.45) {(b)};
+  \end{scope}
+
+  % (c) Uniaxial crystal interference pattern (concentric rings + dark Maltese cross)
+  \begin{scope}[xshift=0cm, yshift=-1.9cm]
+    \fill[white] (0,0) circle (1.35);
+    \foreach \r in {0.28, 0.5, 0.72, 0.94, 1.16} {
+      \draw[line width=2.2pt, black!80] (0,0) circle (\r);
+    }
+    % Dark cross isogyres
+    \fill[black!90] (-1.35,-0.14) rectangle (1.35,0.14);
+    \fill[black!90] (-0.14,-1.35) rectangle (0.14,1.35);
+    \draw[thick] (0,0) circle (1.35);
+    \node[below, font=\small] at (0,-1.55) {(c)};
+  \end{scope}
+
+  % (d) Biaxial crystal interference pattern (two "cat eyes" + lemniscates)
+  \begin{scope}[xshift=6.5cm, yshift=-1.9cm]
+    \fill[white] (0,0) circle (1.35);
+    \foreach \r in {0.22, 0.38, 0.54} {
+      \draw[thick, black!80] (-0.52,0) ellipse ({\r*0.95} and {\r*0.8});
+      \draw[thick, black!80] (0.52,0) ellipse ({\r*0.95} and {\r*0.8});
+    }
+    \draw[thick, black!80] (0,0) ellipse (1.18 and 0.92);
+    % Curved dark hyperbolic isogyres passing through the two optic-axis melatopes
+    \draw[line width=5pt, black!88] (-0.75,1.1) .. controls (-0.42,0.35) and (-0.42,-0.35) .. (-0.75,-1.1);
+    \draw[line width=5pt, black!88] (0.75,1.1) .. controls (0.42,0.35) and (0.42,-0.35) .. (0.75,-1.1);
+    \draw[thick] (0,0) circle (1.35);
+    \node[below, font=\small] at (0,-1.55) {(d)};
+  \end{scope}
+\end{tikzpicture}

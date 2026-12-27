@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=Latex, scale=1.0, font=\small]
+  % 三棱镜
+  \coordinate (A) at (0,2.4);
+  \coordinate (B) at (-1.7,0);
+  \coordinate (C) at (1.7,0);
+  \fill[cyan!10] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+  % 顶角 alpha
+  \draw ($(A)+(-125:0.48)$) arc (-125:-55:0.48);
+  \node at ($(A)+(0,-0.75)$) {$\alpha$};
+
+  % 入射、折射、出射光线
+  \coordinate (P1) at (-0.85,1.2);
+  \coordinate (P2) at (0.85,1.2);
+  \coordinate (In) at (-2.7,0.42);
+  \coordinate (Out) at (2.7,0.42);
+  \draw[->, blue!75!black, thick] (In) -- (P1);
+  \draw[blue!75!black, thick] (P1) -- (P2);
+  \draw[->, blue!75!black, thick] (P2) -- (Out);
+
+  % 延长线形成偏向角 delta
+  \draw[dashed, gray] (P1) -- (0.7,1.85);
+  \draw[dashed, gray] (P2) -- (-0.45,1.75);
+  \coordinate (I) at (0,1.55);
+  \draw[->, red!75!black] (0.55,1.79) arc (22:-22:0.55);
+  \node[right, red!75!black] at (0.62,1.58) {$\delta$};
+
+  % 入射角 alpha_1, alpha_2, beta_1, beta_2
+  \draw[dotted, thick] ($(P1)+(-0.6,0.42)$) -- ($(P1)+(0.65,-0.46)$);
+  \draw[dotted, thick] ($(P2)+(0.6,0.42)$) -- ($(P2)+(-0.65,-0.46)$);
+
+  \node[below left] at (-1.5,0.8) {入射光};
+  \node[below right] at (1.5,0.8) {出射光};
+  \node[above=2pt] at (A) {A};
+  \node[below left] at (B) {B};
+  \node[below right] at (C) {C};
+\end{tikzpicture}

@@ -1,0 +1,53 @@
+\begin{tikzpicture}
+  % CO 1<-0 vibrational Raman Stokes band (Q at ~2143 cm^-1, 4B ~ 7.7 cm^-1)
+  \begin{axis}[
+    width=11.4cm, height=5.4cm,
+    axis x line=bottom,
+    axis y line=none,
+    xmin=2015, xmax=2295,
+    ymin=0, ymax=1.22,
+    xtick={2040, 2080, 2120, 2160, 2200, 2240, 2280},
+    minor x tick num=1,
+    xlabel={$\Delta\tilde{\nu}/\mathrm{cm}^{-1}$},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    clip=false
+  ]
+    % Baseline
+    \draw[thin, black!70] (axis cs:2015, 0.04) -- (axis cs:2295, 0.04);
+
+    % Strong Q branch at 2143 cm^-1
+    \addplot[ycomb, thick, blue!75!black, mark=none] coordinates {
+      (2142.2, 0.59) (2143.0, 1.09) (2143.8, 0.59)
+    };
+    \node[above, font=\footnotesize] at (axis cs:2143, 1.10) {Q};
+
+    % O branch: O(J) at 2143 - 7.7*(J-0.5), J=2..16
+    \addplot[ycomb, thick, blue!75!black, mark=none] coordinates {
+      (2131.45, 0.16) (2123.75, 0.24) (2116.05, 0.34) (2108.35, 0.42)
+      (2100.65, 0.50) (2092.95, 0.54) (2085.25, 0.56) (2077.55, 0.54)
+      (2069.85, 0.50) (2062.15, 0.44) (2054.45, 0.38) (2046.75, 0.31)
+      (2039.05, 0.25) (2031.35, 0.19) (2023.65, 0.14)
+    };
+    % S branch: S(J) at 2143 + 7.7*(J+1.5), J=0..16
+    \addplot[ycomb, thick, blue!75!black, mark=none] coordinates {
+      (2154.55, 0.14) (2162.25, 0.23) (2169.95, 0.34) (2177.65, 0.45)
+      (2185.35, 0.54) (2193.05, 0.60) (2200.75, 0.62) (2208.45, 0.60)
+      (2216.15, 0.56) (2223.85, 0.50) (2231.55, 0.44) (2239.25, 0.37)
+      (2246.95, 0.30) (2254.65, 0.24) (2262.35, 0.18) (2270.05, 0.14)
+      (2277.75, 0.11)
+    };
+
+    % Selected peak labels
+    \node[above, font=\scriptsize] at (axis cs:2131.5, 0.16) {O(2)};
+    \node[above, font=\scriptsize] at (axis cs:2100.7, 0.52) {O(6)};
+    \node[above, font=\scriptsize] at (axis cs:2069.9, 0.52) {O(10)};
+    \node[above, font=\scriptsize] at (axis cs:2039.1, 0.27) {O(14)};
+
+    \node[above, font=\scriptsize] at (axis cs:2154.6, 0.14) {S(0)};
+    \node[above, font=\scriptsize] at (axis cs:2185.4, 0.55) {S(4)};
+    \node[above, font=\scriptsize] at (axis cs:2216.2, 0.57) {S(8)};
+    \node[above, font=\scriptsize] at (axis cs:2247.0, 0.31) {S(12)};
+    \node[above, font=\scriptsize] at (axis cs:2277.8, 0.12) {S(16)};
+  \end{axis}
+\end{tikzpicture}

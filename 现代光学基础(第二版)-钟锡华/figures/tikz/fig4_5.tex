@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.88]
+  % (a) 完整透镜对切
+  \begin{scope}
+    \draw[thick,fill=blue!10] (0,-1.2) arc (-35:35:2.1) arc (145:215:2.1);
+    \draw[dashed,red!70!black] (-0.5,0) -- (0.5,0);
+    \node at (0,-1.65) {(a) 对切};
+  \end{scope}
+  % (b) 横向移开（比列对切透镜）
+  \begin{scope}[shift={(4.8,0)}]
+    \draw[dashed,gray] (-1.8,0) -- (3.8,0);
+    \fill (-1.6,0) circle (1.6pt) node[below] {$S$};
+    % 上半透镜
+    \draw[thick,fill=blue!10] (0,0.2) arc (-25:25:1.9) arc (155:205:1.9);
+    % 下半透镜
+    \draw[thick,fill=blue!10] (0,-0.2) arc (25:-25:1.9) arc (205:155:1.9);
+    \fill[red!70!black] (2.4,0.5) circle (1.5pt) node[above] {$S_1$};
+    \fill[red!70!black] (2.4,-0.5) circle (1.5pt) node[below] {$S_2$};
+    \draw[blue!70!black] (-1.6,0) -- (0,0.9) -- (3.7,0.1);
+    \draw[teal!70!black] (-1.6,0) -- (0,-0.9) -- (3.7,-0.1);
+    \node at (1.0,-1.65) {(b) 横向移开};
+  \end{scope}
+  % (c) 纵向移开
+  \begin{scope}[shift={(10.8,0)}]
+    \draw[dashed,gray] (-1.6,0) -- (3.8,0);
+    \fill (-1.4,0) circle (1.6pt) node[below] {$S$};
+    % 前半透镜（上）
+    \draw[thick,fill=blue!10] (-0.2,0.05) -- (0.2,0.05) arc (10:35:2.0) -- (-0.2,1.15) arc (145:170:2.0);
+    % 后半透镜（下）
+    \draw[thick,fill=blue!10] (0.5,-0.05) -- (0.9,-0.05) arc (-10:-35:2.0) -- (0.5,-1.15) arc (215:190:2.0);
+    \fill[red!70!black] (2.2,0) circle (1.5pt) node[above] {$S_1$};
+    \fill[red!70!black] (3.0,0) circle (1.5pt) node[above] {$S_2$};
+    \node at (1.1,-1.65) {(c) 纵向移开};
+  \end{scope}
+\end{tikzpicture}

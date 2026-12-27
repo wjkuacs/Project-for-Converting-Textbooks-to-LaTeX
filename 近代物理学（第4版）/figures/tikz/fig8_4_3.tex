@@ -1,0 +1,69 @@
+% 图 8.4.3  alpha 粒子的射程测量和吸收曲线
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % (a) 测量装置示意图
+  \begin{scope}
+    % alpha 源
+    \draw[thick, fill=orange!30] (0,-0.25) rectangle (0.35,0.25);
+    \node[below, font=\scriptsize, align=center] at (0.18,-0.28) {$^{210}\mathrm{Po}$\\源};
+    % 准直器
+    \draw[very thick, black!80] (0.95,0.12) -- (0.95,0.65);
+    \draw[very thick, black!80] (0.95,-0.12) -- (0.95,-0.65);
+    % alpha 束
+    \draw[->, thick, red!75!black] (0.35,0) -- (3.0,0);
+    \node[above, font=\scriptsize, red!75!black] at (1.9,0.08) {$\alpha$ 粒子};
+    % 距离 r
+    \draw[<->] (0.35,-0.85) -- (3.05,-0.85) node[midway, below, font=\scriptsize] {$r$};
+    % 硅半导体探测器
+    \draw[thick, fill=cyan!20] (3.05,-0.55) rectangle (3.55,0.55);
+    \node[above, font=\scriptsize, align=center] at (3.3,0.58) {硅探测器};
+    % 放大器与计数器
+    \draw[->, thick] (3.55,0) -- (4.0,0);
+    \draw[thick, fill=gray!15] (4.0,-0.32) rectangle (5.0,0.32);
+    \node[font=\scriptsize] at (4.5,0) {计数器};
+
+    \node[font=\footnotesize] at (2.4,-1.65) {(a) 测量装置示意图};
+  \end{scope}
+
+  % (b) alpha 粒子吸收曲线
+  \begin{scope}[xshift=6.1cm, yshift=-1.05cm]
+    \begin{axis}[
+      width=6.2cm,
+      height=4.4cm,
+      xmin=0, xmax=4.6,
+      ymin=0, ymax=1.2,
+      xlabel={吸收厚度 $r\text{ (cm)}$},
+      ylabel={计数率 $N/N_0$},
+      xtick={0,1,2,3,3.8,4},
+      xticklabels={$0$,$1$,$2$,$3$,$\bar{R}$,$$},
+      ytick={0,0.5,1.0},
+      yticklabels={$0$,$0.5$,$1$},
+      axis x line=bottom,
+      axis y line=left,
+      tick align=inside,
+      clip=false,
+    ]
+      % 积分吸收曲线 a: 0.5*(1 - erf((r-R)/(sqrt(2)*sigma)))
+      \addplot[smooth, thick, blue!75!black] coordinates {
+        (0,1.0) (1.0,1.0) (2.0,1.0) (3.0,0.995) (3.4,0.95) (3.6,0.80)
+        (3.8,0.50) (4.0,0.18) (4.15,0.04) (4.3,0.005)
+      };
+      \node[above, font=\scriptsize, blue!75!black] at (axis cs:1.8,1.02) {$a$（积分曲线）};
+
+      % 外推切线 -> R_p
+      \draw[densely dashed, red!75!black] (axis cs:3.48,1.0) -- (axis cs:4.12,0);
+      \node[below, font=\scriptsize, red!75!black] at (axis cs:4.18,-0.02) {$R_{\mathrm{p}}$};
+
+      % 微分曲线 b: 高斯峰 (示意比例)
+      \addplot[smooth, thick, green!55!black, dashdotted] coordinates {
+        (3.1,0.0) (3.35,0.05) (3.55,0.28) (3.70,0.62) (3.80,0.78)
+        (3.90,0.62) (4.05,0.28) (4.25,0.05) (4.45,0.0)
+      };
+      \node[above, font=\scriptsize, green!55!black] at (axis cs:3.42,0.45) {$b$};
+
+      % 平均射程虚线
+      \draw[densely dotted] (axis cs:0,0.5) -- (axis cs:3.8,0.5) -- (axis cs:3.8,0);
+
+      \node[font=\footnotesize] at (axis cs:2.3,-0.32) {(b) $\alpha$ 粒子吸收曲线};
+    \end{axis}
+  \end{scope}
+\end{tikzpicture}

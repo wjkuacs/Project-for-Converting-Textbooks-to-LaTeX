@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % 半球形 GaAs
+  \fill[blue!10] (-1.6,0) arc (180:0:1.6) -- cycle;
+  \draw[thick] (-1.6,0) arc (180:0:1.6);
+  \draw[thick] (-1.6,0) -- (1.6,0);
+
+  % 发光区 AB
+  \draw[very thick,red!75!black] (-0.5,0) -- (0.5,0);
+  \node[below] at (-0.5,0) {$A$};
+  \node[below] at (0,0) {$d$};
+  \node[below] at (0.5,0) {$B$};
+
+  % 半径 r 与标注
+  \draw[dashed,->] (0,0) -- (1.13,1.13) node[midway,above left,font=\footnotesize] {$r$};
+  \node[above] at (0,1.65) {空气};
+  \node[font=\footnotesize] at (0.65,0.45) {GaAs};
+  \draw[->] (0.5,0) -- (1.28,0.95);
+  \draw[->] (0.5,0) -- (0.35,1.55);
+  \draw[->] (-0.5,0) -- (-1.15,1.1);
+\end{tikzpicture}

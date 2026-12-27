@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 时间轴 t
+  \draw[->] (-0.4,0) -- (5.2,0) node[right] {$t$};
+
+  % t=0 处的相空间切片 R^n（平行四边形示意）
+  \draw[thick, gray!75!black, fill=blue!4]
+    (-0.5,-0.5) -- (0.7,0.4) -- (0.7,2.4) -- (-0.5,1.5) -- cycle;
+  \node[above] at (0.7,2.4) {$\R^n$};
+  \fill (0,0) circle (1.4pt) node[below] {$0$};
+
+  % t=T 处的相空间切片 R^n
+  \draw[thick, gray!75!black, fill=blue!4]
+    (3.1,-0.5) -- (4.3,0.4) -- (4.3,2.4) -- (3.1,1.5) -- cycle;
+  \fill (3.6,0) circle (1.4pt) node[below] {$T$};
+
+  % 初值点 x 与一周期后的点 g^T x = Ax
+  \coordinate (X0) at (0.15,0.85);
+  \coordinate (XT) at (3.75,1.55);
+
+  % 解曲线 \varphi(t)
+  \draw[thick, blue!75!black]
+    (X0) .. controls (1.2,1.65) and (2.4,0.75) .. (XT);
+  \draw[->, blue!75!black, thick] (1.75,1.25) -- (1.92,1.21);
+
+  % 映射箭头 A = g^T
+  \draw[dashed, red!75!black, ->, bend right=18] (X0) to node[below] {$A = g^T$} (XT);
+
+  \fill[blue!75!black] (X0) circle (2pt) node[left=2pt] {$\bm{x}$};
+  \fill[red!75!black] (XT) circle (2pt) node[right=2pt] {$g^T\bm{x}$};
+\end{tikzpicture}

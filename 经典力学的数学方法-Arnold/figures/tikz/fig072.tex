@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 光滑曲面 M
+  \draw[thick, blue!75!black, fill=blue!6!white]
+    (0, 1.05) .. controls (1.15, 1.55) and (2.55, 1.60) .. (3.65, 1.15)
+    -- (4.30, -0.05) .. controls (3.05, 0.35) and (1.95, 0.30) .. (0.95, -0.10) -- cycle;
+  \node[right=2pt] at (4.10, 0.65) {$M$};
+
+  % 曲线 x(t) 与变分曲线 x(t) + \xi(t)
+  \coordinate (A) at (0.95, 0.65);
+  \coordinate (B) at (3.55, 0.72);
+  \draw[very thick, blue!85!black] (A) .. controls (1.75, 0.98) and (2.75, 0.95) .. (B);
+  \draw[thick, blue!65!black] (A) .. controls (1.75, 0.58) and (2.75, 0.55) .. (B);
+  \node[fill=white, inner sep=0.6pt] at (1.95, 0.98) {$\bm{x}(t)$};
+
+  % 切变分矢量场 \xi(t)（在端点处为零）
+  \draw[->, semithick, blue!70!black] (1.60, 0.88) -- (1.60, 0.68);
+  \draw[->, semithick, blue!70!black] (2.25, 0.94) -- (2.25, 0.62);
+  \draw[->, semithick, blue!70!black] (2.90, 0.90) -- (2.90, 0.66);
+  \node at (2.15, 0.42) {$\bm{\xi}(t)$};
+
+  % 法向矢量场 f(t)（沿曲线向上）
+  \draw[thick, red!75!black] (0.95, 1.65) .. controls (1.75, 1.72) and (2.65, 1.88) .. (3.55, 2.02);
+  \draw[->, semithick, red!75!black] (A) -- (0.95, 1.65);
+  \draw[->, semithick, red!75!black] (1.60, 0.88) -- (1.60, 1.69);
+  \draw[->, semithick, red!75!black] (2.25, 0.94) -- (2.25, 1.79);
+  \draw[->, semithick, red!75!black] (2.90, 0.90) -- (2.90, 1.91);
+  \draw[->, semithick, red!75!black] (B) -- (3.55, 2.02);
+  \node[fill=white, inner sep=0.8pt] at (1.92, 1.44) {$\bm{f}(t)$};
+
+  % 端点圆圈
+  \node[circle, draw=black, thick, fill=white, inner sep=1.5pt] at (A) {};
+  \node[circle, draw=black, thick, fill=white, inner sep=1.5pt] at (B) {};
+\end{tikzpicture}

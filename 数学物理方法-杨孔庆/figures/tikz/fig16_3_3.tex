@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \def\a{1.15}
+  \def\b{2.65}
+  % Dielectric sphere
+  \draw[fill=blue!5, line width=0.85pt] (0,0) circle (\a);
+
+  % z-axis
+  \draw[->, line width=0.75pt] (-0.4, 0) -- (3.85, 0) node[below] {$z$};
+  \node[below left, font=\small] at (0, -0.02) {$O$};
+
+  % Radius a
+  \draw[->, line width=0.7pt] (0,0) -- ({\a*cos(135)}, {\a*sin(135)}) node[midway, above right, font=\small] {$a$};
+
+  % Point charge q at b
+  \fill (\b, 0) circle (1.5pt);
+  \node[below, font=\small] at (\b, -0.06) {$q$};
+  \node[below, font=\small] at ({\b*0.56}, -0.04) {$b$};
+
+  % Observation point P outside sphere
+  \coordinate (P) at (1.05, 1.35);
+  \fill (P) circle (1.3pt);
+  \draw[->, thick, color=blue!75!black] (0,0) -- (P) node[midway, above left, font=\small] {$r$};
+  \draw[thick, color=red!75!black] (P) -- (\b, 0) node[midway, above right, font=\small] {$d$};
+
+  % Angle theta
+  \draw[->, thin] (0.48, 0) arc (0:52.1:0.48);
+  \node[font=\small] at (0.62, 0.25) {$\theta$};
+\end{tikzpicture}

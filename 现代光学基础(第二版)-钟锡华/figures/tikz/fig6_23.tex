@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % (a) Limited aperture loses high-frequency info
+  \begin{scope}[shift={(-3.2,0)}]
+    \draw[dashed, gray] (-2.0,0) -- (2.2,0);
+    \draw[thick] (-1.6,-0.8) -- (-1.6,0.8);
+    \draw[thick, fill=cyan!10] (-0.3,-0.85) .. controls (-0.1,-0.3) and (-0.1,0.3) .. (-0.3,0.85)
+      .. controls (-0.5,0.3) and (-0.5,-0.3) .. (-0.3,-0.85);
+    \draw[thick] (1.1,-0.9) -- (1.1,0.9) node[above] {频谱面};
+    % Low freq enters lens
+    \draw[->, blue!70!black] (-1.6,0) -- (-0.3,0.45) -- (1.1,0.3);
+    \draw[->, blue!70!black] (-1.6,0) -- (-0.3,-0.45) -- (1.1,-0.3);
+    % High freq misses lens
+    \draw[->, red!70!black, dashed] (-1.6,0) -- (-0.1,1.15) node[above right, font=\scriptsize] {高频信息};
+    \draw[->, red!70!black, dashed] (-1.6,0) -- (-0.1,-1.15) node[below right, font=\scriptsize] {高频信息};
+    \node at (0,-1.65) {(a)};
+  \end{scope}
+
+  % (b) Cutoff frequency estimation
+  \begin{scope}[shift={(2.6,0)}]
+    \draw[dashed, gray] (-1.6,0) -- (1.6,0);
+    \draw[thick] (-1.2,-0.6) -- (-1.2,0.6);
+    \draw[thick, fill=cyan!10] (0.6,-0.9) .. controls (0.8,-0.3) and (0.8,0.3) .. (0.6,0.9)
+      .. controls (0.4,0.3) and (0.4,-0.3) .. (0.6,-0.9);
+    \draw[blue!70!black] (-1.2,0) -- (0.6,0.85);
+    \draw[blue!70!black] (-1.2,0) -- (0.6,-0.85);
+    \draw[<->] (0.95,-0.9) -- (0.95,0.9) node[midway, right] {$D$};
+    \draw[<->] (-1.2,-1.1) -- (0.6,-1.1) node[midway, below] {$F$};
+    \node[font=\scriptsize] at (-0.65,0.18) {$\theta_{\mathrm{M}}$};
+    \node at (0,-1.65) {(b)};
+  \end{scope}
+\end{tikzpicture}

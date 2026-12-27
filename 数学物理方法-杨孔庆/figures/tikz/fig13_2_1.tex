@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \draw[->] (-0.35, 0) -- (4.25, 0) node[below, inner sep=2pt] {$x$};
+  \draw[->] (0, -0.55) -- (0, 0.95) node[left, inner sep=2pt] {$u$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % 弦振动曲线
+  \draw[line width=0.85pt, domain=0:3.55, samples=100, smooth]
+    plot (\x, {0.26*sin(deg(2.65*\x))});
+  \node[below, font=\footnotesize] at (3.55, -0.02) {$l$};
+\end{tikzpicture}

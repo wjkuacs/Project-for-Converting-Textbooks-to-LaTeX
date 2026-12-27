@@ -1,0 +1,28 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.5cm,
+  height=4.8cm,
+  axis lines=left,
+  xlabel={$\theta$},
+  ylabel={$I(\theta)$},
+  xmin=-3.2, xmax=4.2,
+  ymin=0, ymax=1.22,
+  xtick={0,1},
+  xticklabels={$\theta_k$,$\theta_k+\delta\theta$},
+  ytick={0,0.81,1},
+  yticklabels={$0$,$0.81I_0$,$I_0$},
+  samples=200,
+  domain=-3.2:4.2,
+]
+% Peak 1 centered at x=0 (first zero at x=+-1 => sinc(pi*x))
+\addplot[thick,blue!75!black,dashed] {abs(x)<1e-4 ? 1 : (sin(deg(pi*x))/(pi*x))^2};
+% Peak 2 centered at x=1 (Rayleigh criterion: peak 2 at first zero of peak 1)
+\addplot[thick,red!70!black,dashed] {abs(x-1)<1e-4 ? 1 : (sin(deg(pi*(x-1)))/(pi*(x-1)))^2};
+% Sum intensity
+\addplot[very thick,black] {
+  (abs(x)<1e-4 ? 1 : (sin(deg(pi*x))/(pi*x))^2) +
+  (abs(x-1)<1e-4 ? 1 : (sin(deg(pi*(x-1)))/(pi*(x-1)))^2)
+};
+\draw[<->,thin] (axis cs:0,1.08) -- (axis cs:1,1.08) node[midway,above,font=\footnotesize] {$\delta\theta = \Delta\theta_k$};
+\end{axis}
+\end{tikzpicture}

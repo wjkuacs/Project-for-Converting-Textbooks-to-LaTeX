@@ -1,0 +1,55 @@
+\begin{tikzpicture}[font=\small]
+  % (a) n1 = 1.0, n2 = 1.5
+  \begin{axis}[
+    name=plotA,
+    width=5.8cm, height=5.0cm,
+    xmin=0, xmax=90, ymin=0, ymax=1.02,
+    xlabel={$i_1$},
+    xtick={0,56.31,90},
+    xticklabels={$O$,$i_{\mathrm{B}}$,$\pi/2$},
+    ytick={0.04,0.15,1.0},
+    yticklabels={$4\%$,$15\%$,$100\%$},
+    axis lines=left,
+    clip=false,
+    samples=180,
+    domain=0:89.5,
+  ]
+    % Rs for n1=1.0, n2=1.5
+    \addplot[thick,blue!75!black] {((cos(x)-sqrt(1.5^2-(sin(x))^2))/(cos(x)+sqrt(1.5^2-(sin(x))^2)))^2};
+    % Rp for n1=1.0, n2=1.5
+    \addplot[thick,red!75!black] {((1.5^2*cos(x)-sqrt(1.5^2-(sin(x))^2))/(1.5^2*cos(x)+sqrt(1.5^2-(sin(x))^2)))^2};
+    \draw[dashed,gray] (axis cs:56.31,0) -- (axis cs:56.31,0.15) -- (axis cs:0,0.15);
+    \node[anchor=north west,align=left,font=\footnotesize] at (axis cs:2,0.96) {$n_1=1.0$\\$n_2=1.5$};
+    \node[blue!75!black,left,font=\footnotesize] at (axis cs:68,0.48) {$R_{\mathrm{s}}$};
+    \node[red!75!black,right,font=\footnotesize] at (axis cs:78,0.22) {$R_{\mathrm{p}}$};
+    \node[below] at (rel axis cs:0.5,-0.22) {(a)};
+  \end{axis}
+
+  % (b) n1 = 1.5, n2 = 1.0
+  \begin{axis}[
+    name=plotB,
+    at={(plotA.east)}, anchor=west, xshift=1.4cm,
+    width=5.8cm, height=5.0cm,
+    xmin=0, xmax=90, ymin=0, ymax=1.02,
+    xlabel={$i_1$},
+    xtick={0,33.69,41.81,90},
+    xticklabels={$O$,$i_{\mathrm{B}}'$,$i_{\mathrm{c}}$,$\pi/2$},
+    ytick={0.04,1.0},
+    yticklabels={$4\%$,$100\%$},
+    axis lines=left,
+    clip=false,
+    samples=160,
+  ]
+    % Rs (0 to ic)
+    \addplot[thick,blue!75!black,domain=0:41.80] {((1.5*cos(x)-sqrt(1-(1.5*sin(x))^2))/(1.5*cos(x)+sqrt(1-(1.5*sin(x))^2)))^2};
+    % Rp (0 to ic)
+    \addplot[thick,red!75!black,domain=0:41.80] {((cos(x)-1.5*sqrt(1-(1.5*sin(x))^2))/(cos(x)+1.5*sqrt(1-(1.5*sin(x))^2)))^2};
+    % Total internal reflection (ic to 90)
+    \addplot[thick,blue!75!black,domain=41.81:90,samples=2] {1};
+    \draw[dashed,gray] (axis cs:41.81,0) -- (axis cs:41.81,1.0);
+    \node[anchor=north west,align=left,font=\footnotesize] at (axis cs:2,0.96) {$n_1=1.5$\\$n_2=1.0$};
+    \node[blue!75!black,left,font=\footnotesize] at (axis cs:38,0.22) {$R_{\mathrm{s}}$};
+    \node[red!75!black,right,font=\footnotesize] at (axis cs:42,0.24) {$R_{\mathrm{p}}$};
+    \node[below] at (rel axis cs:0.5,-0.22) {(b)};
+  \end{axis}
+\end{tikzpicture}

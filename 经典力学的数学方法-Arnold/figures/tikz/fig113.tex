@@ -1,0 +1,52 @@
+\begin{tikzpicture}[scale=0.9, font=\small]
+  % 1. Sphere S^2 (n=0)
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, fill=blue!7] (0,0) circle (0.72);
+    \draw[dashed, gray] (-0.72,0) arc[start angle=180, end angle=0, x radius=0.72, y radius=0.2];
+    \draw[gray] (-0.72,0) arc[start angle=180, end angle=360, x radius=0.72, y radius=0.2];
+    \node[below] at (0,-0.88) {$S^2\ (n=0)$};
+  \end{scope}
+
+  % 2. Torus (n=1)
+  \begin{scope}[shift={(2.5,0)}]
+    \draw[thick, fill=blue!7] (0,0) ellipse [x radius=1.05, y radius=0.65];
+    \draw[thick, fill=white] (-0.36,0.03) .. controls (-0.18,-0.16) and (0.18,-0.16) .. (0.36,0.03)
+      .. controls (0.18,0.16) and (-0.18,0.16) .. (-0.36,0.03);
+    \draw[thick] (-0.46,0.09) .. controls (-0.22,-0.17) and (0.22,-0.17) .. (0.46,0.09);
+    \node[below] at (0,-0.88) {$n=1$};
+  \end{scope}
+
+  % 3. Double torus (n=2)
+  \begin{scope}[shift={(5.55,0)}]
+    \draw[thick, fill=blue!7]
+      (-1.35,0) .. controls (-1.35,0.68) and (-0.45,0.72) .. (0,0.42)
+      .. controls (0.45,0.72) and (1.35,0.68) .. (1.35,0)
+      .. controls (1.35,-0.68) and (0.45,-0.72) .. (0,-0.42)
+      .. controls (-0.45,-0.72) and (-1.35,-0.68) .. (-1.35,0);
+    \foreach \x in {-0.62, 0.62}{
+      \draw[thick, fill=white] (\x-0.28,0.02) .. controls (\x-0.14,-0.14) and (\x+0.14,-0.14) .. (\x+0.28,0.02)
+        .. controls (\x+0.14,0.13) and (\x-0.14,0.13) .. (\x-0.28,0.02);
+      \draw[thick] (\x-0.35,0.07) .. controls (\x-0.16,-0.15) and (\x+0.16,-0.15) .. (\x+0.35,0.07);
+    }
+    \node[below] at (0,-0.88) {$n=2$};
+  \end{scope}
+
+  % 4. Triple torus (n=3)
+  \begin{scope}[shift={(9.35,0)}]
+    \draw[thick, fill=blue!7]
+      (-1.85,0) .. controls (-1.85,0.65) and (-1.0,0.68) .. (-0.6,0.42)
+      .. controls (-0.2,0.66) and (0.2,0.66) .. (0.6,0.42)
+      .. controls (1.0,0.68) and (1.85,0.65) .. (1.85,0)
+      .. controls (1.85,-0.65) and (1.0,-0.68) .. (0.6,-0.42)
+      .. controls (0.2,-0.66) and (-0.2,-0.66) .. (-0.6,-0.42)
+      .. controls (-1.0,-0.68) and (-1.85,-0.65) .. (-1.85,0);
+    \foreach \x in {-1.18, 0, 1.18}{
+      \draw[thick, fill=white] (\x-0.25,0.02) .. controls (\x-0.12,-0.12) and (\x+0.12,-0.12) .. (\x+0.25,0.02)
+        .. controls (\x+0.12,0.12) and (\x-0.12,0.12) .. (\x-0.25,0.02);
+      \draw[thick] (\x-0.31,0.06) .. controls (\x-0.14,-0.13) and (\x+0.14,-0.13) .. (\x+0.31,0.06);
+    }
+    \node[below] at (0,-0.88) {$n=3$};
+  \end{scope}
+
+  \node at (11.75,0) {$\cdots$};
+\end{tikzpicture}

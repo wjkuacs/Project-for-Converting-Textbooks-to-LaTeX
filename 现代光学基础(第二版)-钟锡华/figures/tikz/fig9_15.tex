@@ -1,0 +1,53 @@
+\begin{tikzpicture}[font=\small]
+  % (a) 忽略二阶色散: 波形不变平移
+  \begin{axis}[
+    name=nogvd,
+    width=0.47\linewidth,
+    height=4.4cm,
+    axis lines=left,
+    xlabel={$x$},
+    ylabel={包络 $|P(x,t)|$},
+    xmin=-2, xmax=16,
+    ymin=0, ymax=1.25,
+    xtick=\empty,
+    ytick=\empty,
+    title={(a) 忽略 $\ddot{\omega}$（波包不展宽）},
+    title style={yshift=2pt},
+    thick
+  ]
+    \addplot[blue!75!black, very thick, domain=-1.5:15.5, samples=150]
+      {exp(-(x-2.5)^2/2.0)};
+    \addplot[red!75!black, thick, dashed, domain=-1.5:15.5, samples=150]
+      {exp(-(x-10.5)^2/2.0)};
+    \draw[->, >=Latex, thick] (axis cs:2.5,1.08) -- (axis cs:10.5,1.08) node[midway, above, font=\scriptsize] {$v_{\mathrm{g}} = \dot{\omega}$};
+    \node[below, font=\scriptsize, blue!75!black] at (axis cs:2.5,0.22) {$t=0$};
+    \node[below, font=\scriptsize, red!75!black] at (axis cs:10.5,0.22) {$t>0$};
+  \end{axis}
+
+  % (b) 计及二阶色散: 波形变矮变宽, 前沿速度大于中心速度
+  \begin{axis}[
+    name=gvd,
+    at={(nogvd.east)}, anchor=west, xshift=1.1cm,
+    width=0.47\linewidth,
+    height=4.4cm,
+    axis lines=left,
+    xlabel={$x$},
+    ylabel={包络 $|P(x,t)|$},
+    xmin=-2, xmax=18,
+    ymin=0, ymax=1.25,
+    xtick=\empty,
+    ytick=\empty,
+    title={(b) 计及 $\ddot{\omega}$（波包展宽变矮）},
+    title style={yshift=2pt},
+    thick
+  ]
+    \addplot[blue!75!black, very thick, domain=-1.5:17.5, samples=150]
+      {exp(-(x-2.5)^2/1.6)};
+    \addplot[red!75!black, thick, dashed, domain=-1.5:17.5, samples=180]
+      {0.58*exp(-(x-10.5)^2/6.2)};
+    \draw[->, >=Latex, thick] (axis cs:2.5,1.06) -- (axis cs:10.5,1.06) node[midway, above, font=\scriptsize] {$v_0 = \dot{\omega}$};
+    \draw[->, >=Latex, teal!75!black, thick] (axis cs:3.75,0.38) -- (axis cs:13.0,0.38) node[midway, above, font=\scriptsize, fill=white, inner sep=1pt] {$v_{\mathrm{f}} > v_0$};
+    \node[below, font=\scriptsize, blue!75!black] at (axis cs:2.5,0.22) {$t=0$};
+    \node[below, font=\scriptsize, red!75!black] at (axis cs:10.5,0.22) {$t>0$};
+  \end{axis}
+\end{tikzpicture}

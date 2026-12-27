@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Input beam
+  \draw[->, very thick, blue!75!black] (-2.2,0) -- (0,0);
+  % Beam splitter G
+  \draw[thick, fill=cyan!20] (-0.4,-0.4) -- (0.4,0.4) -- (0.32,0.48) -- (-0.48,-0.32) -- cycle;
+  \node[below right, font=\scriptsize] at (0.25,-0.25) {$G$};
+  % Mirrors M1 and M2
+  \draw[very thick] (-0.7,1.75) -- (0.7,1.75) node[right, font=\scriptsize] {$M_1$};
+  \draw[very thick] (2.4,-0.7) -- (2.4,0.7) node[right, font=\scriptsize] {$M_2$};
+  % Paths to H
+  \draw[->, thick, blue!75!black] (0,0) -- (0,1.75) -- (3.0,-1.8);
+  \draw[->, thick, red!75!black] (0,0) -- (2.4,0) -- (3.0,-1.8);
+  % Recording plate H
+  \draw[very thick, green!50!black] (2.4,-1.8) -- (3.6,-1.8) node[right, font=\scriptsize] {$H$};
+  \node[font=\scriptsize] at (0.8,-2.2) {大角度交叠（高频余弦光栅）};
+\end{tikzpicture}

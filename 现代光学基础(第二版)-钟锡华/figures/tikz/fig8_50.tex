@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % Polarizer P_1
+  \draw[thick, fill=gray!10] (-2.2,-0.8) -- (-1.85,-0.52) -- (-1.85,1.0) -- (-2.2,0.72) -- cycle;
+  \node[above, font=\scriptsize] at (-2.02,1.02) {$P_1$};
+  % Pockels crystal with transparent end electrodes
+  \draw[thick, fill=blue!10] (-0.65,-0.55) rectangle (0.65,0.55);
+  \draw[thick, cyan!60!black, fill=cyan!15] (-0.65,-0.55) rectangle (-0.52,0.55);
+  \draw[thick, cyan!60!black, fill=cyan!15] (0.52,-0.55) rectangle (0.65,0.55);
+  \node[above, font=\scriptsize] at (0,0.62) {透明电极};
+  \node[font=\scriptsize] at (0,0) {晶体};
+  \node[below, font=\scriptsize] at (0,-0.85) {泡克耳斯盒};
+  % Voltage leads
+  \draw[thick] (-0.58,-0.55) -- (-0.58,-0.78) -- (-0.2,-0.78) node[below, font=\tiny] {$+$};
+  \draw[thick] (0.58,-0.55) -- (0.58,-0.78) -- (0.2,-0.78) node[below, font=\tiny] {$-$};
+  % Analyzer P_2
+  \draw[thick, fill=gray!10] (1.85,-0.8) -- (2.2,-0.52) -- (2.2,1.0) -- (1.85,0.72) -- cycle;
+  \node[above, font=\scriptsize] at (2.02,1.02) {$P_2$};
+  % Light ray and output intensity I
+  \draw[->, thick] (-3.1,0) -- (-2.2,0);
+  \draw[->, thick] (-1.85,0) -- (-0.65,0);
+  \draw[->, thick] (0.65,0) -- (1.85,0);
+  \draw[->, thick] (2.2,0) -- (3.1,0) node[right, font=\scriptsize] {$I$};
+  % Small coordinate frame above
+  \draw[->] (-0.95,1.05) -- (-0.95,1.5) node[above, font=\tiny] {$y$};
+  \draw[->] (-0.95,1.05) -- (-0.5,1.05) node[right, font=\tiny] {$z$};
+  \draw[->] (-0.95,1.05) -- (-1.25,0.8) node[left, font=\tiny] {$x$};
+\end{tikzpicture}

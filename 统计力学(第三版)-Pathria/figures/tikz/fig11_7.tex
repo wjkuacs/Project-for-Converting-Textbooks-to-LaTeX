@@ -1,0 +1,22 @@
+% 图 11.7：BEC-BCS 相图示意图
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.95]
+  % 坐标轴
+  \draw[->,semithick] (-4.4,0) -- (2.2,0) node[below left=2pt] {$u_{0}$};
+  \draw[->,semithick] (0,0) -- (0,3.2) node[left=2pt] {$kT_{c}$};
+  \node[below right=1pt] at (0,0) {$0$};
+
+  % BCS 极限虚线
+  \draw[dashed,semithick,gray!80] (-1.6,0) -- (-0.45,0.08);
+  \node[below=2pt,font=\footnotesize] at (-1.0,-0.02) {BCS 极限};
+
+  % BEC-BCS 相变温度曲线（在负耦合适中处有极大值）
+  \draw[thick,blue!75!black,smooth]
+    plot coordinates {
+      (-4.2,0.52) (-3.5,0.68) (-2.8,0.92) (-2.1,1.32) (-1.45,1.88)
+      (-1.02,2.15) (-0.68,1.82) (-0.40,1.02) (-0.18,0.34) (0.0,0.0)
+    };
+
+  % 区域标注
+  \node[font=\footnotesize] at (-2.9,0.36) {BEC--BCS};
+  \node[font=\footnotesize] at (1.15,0.42) {费米液体};
+\end{tikzpicture}

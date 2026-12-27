@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Grid lines for Re_1 + Re_2
+  \draw[thin] (-0.6, 0) -- (3.8, 0) node[right] {$\mathbb{R}\bm{e}_1$};
+  \draw[thin] (-0.2, 1.3) -- (4.2, 1.3);
+
+  % Parallelogram Delta
+  \fill[blue!10] (0,0) -- (1.6,0) -- (2.25,1.3) -- (0.65,1.3) -- cycle;
+  \draw[thick] (0,0) -- (1.6,0) -- (2.25,1.3) -- (0.65,1.3) -- cycle;
+  \draw[thin] (1.6,0) -- (3.2,0) -- (3.85,1.3) -- (2.25,1.3);
+
+  % Basis vectors
+  \draw[->, thick, blue!70!black] (0,0) -- (1.6,0) node[midway, below] {$\bm{e}_1$};
+  \draw[->, thick, blue!70!black] (0,0) -- (0.65,1.3) node[midway, left] {$\bm{e}_2$};
+
+  % Vertices
+  \fill (0,0) circle (1.6pt) node[below left=1pt] {$O$};
+  \fill (1.6,0) circle (1.6pt);
+  \fill (0.65,1.3) circle (1.6pt);
+  \fill (2.25,1.3) circle (1.6pt);
+
+  % Interior point e in Delta
+  \fill (1.35, 0.72) circle (1.7pt) node[above right=0pt] {$\bm{e}$};
+  \draw[dashed] (1.35, 0.72) -- (1.35, 0);
+  \node[font=\small] at (0.72, 0.42) {$\Delta$};
+\end{tikzpicture}

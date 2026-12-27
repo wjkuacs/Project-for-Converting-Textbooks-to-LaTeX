@@ -1,0 +1,41 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% (a) (d1, theta1)
+\begin{scope}[shift={(0,0)}]
+  \foreach \y in {0.4,0,-0.4} {
+    \draw[thin,gray] (-0.8,\y) -- (0.8,\y);
+  }
+  \draw[<->] (-0.95,0) -- (-0.95,0.4) node[midway,left] {$d_1$};
+  \draw[->,red!70!black,thick] (-0.9,0.75) -- (0,0.4) -- (0.9,0.75);
+  \node[font=\footnotesize] at (-0.45,0.48) {$\theta_1$};
+  \node[font=\footnotesize] at (0.45,0.48) {$\theta_1$};
+  \node[below] at (0,-0.8) {(a) $(d_1,\theta_1)$};
+\end{scope}
+
+% (b) (d2, theta2)
+\begin{scope}[shift={(3.4,0)}]
+  \begin{scope}[rotate=35]
+    \foreach \y in {0.45,0,-0.45} {
+      \draw[thin,gray] (-0.8,\y) -- (0.8,\y);
+    }
+    \draw[<->] (-0.95,0) -- (-0.95,0.45) node[midway,left] {$d_2$};
+  \end{scope}
+  \draw[->,blue!75!black,thick] (-0.95,0.65) -- (0.05,0.35) -- (0.95,0.95);
+  \node[font=\footnotesize] at (-0.4,0.62) {$\theta_2$};
+  \node[font=\footnotesize] at (0.4,0.78) {$\theta_2$};
+  \node[below] at (0,-0.8) {(b) $(d_2,\theta_2)$};
+\end{scope}
+
+% (c) (d3, theta3)
+\begin{scope}[shift={(6.8,0)}]
+  \begin{scope}[rotate=-30]
+    \foreach \y in {0.5,0,-0.5} {
+      \draw[thin,gray] (-0.8,\y) -- (0.8,\y);
+    }
+    \draw[<->] (0.95,0) -- (0.95,0.5) node[midway,right] {$d_3$};
+  \end{scope}
+  \draw[->,green!55!black,thick] (-0.95,0.85) -- (0.05,0.28) -- (0.95,0.5);
+  \node[font=\footnotesize] at (-0.4,0.72) {$\theta_3$};
+  \node[font=\footnotesize] at (0.45,0.18) {$\theta_3$};
+  \node[below] at (0,-0.8) {(c) $(d_3,\theta_3)$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Plane parallelogram in 3D perspective
+  \fill[blue!5] (-1.8,-0.8) -- (1.8,-0.8) -- (3.0,0.8) -- (-0.6,0.8) -- cycle;
+  \draw[thick] (-1.8,-0.8) -- (1.8,-0.8) -- (3.0,0.8) -- (-0.6,0.8) -- cycle;
+
+  % Origin O
+  \coordinate (O) at (0.3,-0.1);
+  \fill (O) circle (1.6pt) node[below left] {$O$};
+
+  % Oriented basis vectors e1, e2 in plane
+  \draw[->, thick] (O) -- ++(1.15, 0.0) node[below, font=\footnotesize] {$\boldsymbol{e}_1$};
+  \draw[->, thick] (O) -- ++(0.65, 0.62) node[above right, font=\footnotesize] {$\boldsymbol{e}_2$};
+
+  % Position vector r and velocity vector r-dot
+  \coordinate (R) at (1.55, 0.42);
+  \draw[->, very thick, blue!75!black] (O) -- (R) node[midway, below right, font=\footnotesize] {$\boldsymbol{r}$};
+  \draw[->, very thick, red!75!black] (R) -- ++(0.75, -0.30) node[right, font=\footnotesize] {$\dot{\boldsymbol{r}}$};
+
+  % Normal vector n and angular momentum vector M perpendicular to plane
+  \draw[->, thick] (O) -- ++(0, 1.05) node[left, font=\footnotesize] {$\boldsymbol{n}$};
+  \draw[->, very thick, green!55!black] (O) -- ++(0, 2.35) node[right, font=\footnotesize] {$\boldsymbol{M}$};
+\end{tikzpicture}

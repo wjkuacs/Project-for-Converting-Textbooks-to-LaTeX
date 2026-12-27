@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Convex polygon D (hatched)
+  \coordinate (V1) at (0.0,0.75);
+  \coordinate (V2) at (1.15,0.0);
+  \coordinate (V3) at (2.4,1.2);
+  \coordinate (V4) at (1.55,2.45);
+  \coordinate (V5) at (0.15,2.05);
+
+  \fill[pattern=north east lines, pattern color=blue!40!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+  \draw[thick, blue!75!black] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+
+  % Right-handed frame (e_1, e_2) inside D
+  \coordinate (O) at (0.55,1.05);
+  \draw[->, very thick, blue!75!black] (O) -- ++(0.65,-0.15) node[below, fill=white, inner sep=1pt] {$\bm{e}_1$};
+  \draw[->, very thick, blue!75!black] (O) -- ++(0.15,0.65) node[above, fill=white, inner sep=1pt] {$\bm{e}_2$};
+  \node[fill=white, inner sep=1.5pt] at (1.3,1.2) {$D$};
+
+  % Face D_i (edge V3--V4): outward normal n and boundary tangent f
+  \coordinate (M) at ($(V3)!0.5!(V4)$);
+  \node[below left, fill=white, inner sep=1pt] at ($(M)+(-0.08,-0.05)$) {$D_i$};
+  \draw[->, very thick, red!75!black] (M) -- ++(0.68,0.46) node[right] {$\bm{n}$};
+  \draw[->, very thick, red!75!black] (M) -- ++(-0.55,0.80) node[above right] {$\bm{f}$};
+\end{tikzpicture}

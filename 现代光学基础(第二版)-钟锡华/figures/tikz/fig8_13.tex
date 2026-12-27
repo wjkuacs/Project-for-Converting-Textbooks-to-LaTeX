@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % (a) Original drawing: n(theta) along N
+  \begin{scope}[xshift=0cm]
+    \draw[->] (-1.35,0) -- (1.55,0) node[right] {$x$};
+    \draw[->] (0,-1.55) -- (0,1.75) node[above] {$z$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    % Ellipse vertical (negative crystal n_o > n_e)
+    \draw[thick, blue!70!black] (0,0) ellipse (0.9 and 1.35);
+    \draw[->, thick] (0,0) -- (0.95,1.65) node[above right, font=\scriptsize] {$N$};
+    \draw[thin] (0,0.45) arc[start angle=90, end angle=60, radius=0.45];
+    \node[font=\scriptsize] at (0.16,0.58) {$\theta$};
+    \node[left, font=\scriptsize] at (0,1.15) {$n_{\mathrm{o}}$};
+    \node[below, font=\scriptsize] at (1.05,0) {$n_{\mathrm{e}}$};
+    \node[below, font=\scriptsize] at (0.45,-0.55) {$n$};
+    \node[below, font=\scriptsize, align=center] at (-0.42,-0.5) {负\\晶\\体};
+    \node[below, font=\small] at (0,-1.85) {(a) 原始画法};
+  \end{scope}
+
+  % (b) Current convention: n(theta) perpendicular to N
+  \begin{scope}[xshift=4.8cm]
+    \draw[->] (-1.65,0) -- (1.85,0) node[right] {$x$};
+    \draw[->] (0,-1.25) -- (0,1.45) node[above] {$z$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    % Ellipse horizontal (n_o on x, n_e on z)
+    \draw[thick, red!70!black] (0,0) ellipse (1.35 and 0.9);
+    \draw[->, thick] (0,0) -- (0.85,1.45) node[above right, font=\scriptsize] {$N$};
+    \draw[->, thick] (0,0) -- (1.12,-0.55);
+    \draw[thin] (0,0.45) arc[start angle=90, end angle=60, radius=0.45];
+    \node[font=\scriptsize] at (0.16,0.58) {$\theta$};
+    \node[left, font=\scriptsize] at (0,0.7) {$n_{\mathrm{e}}$};
+    \node[below, font=\scriptsize] at (1.42,0) {$n_{\mathrm{o}}$};
+    \node[above, font=\scriptsize] at (0.72,-0.32) {$n$};
+    \draw[thin] (0.15,0.25) -- (0.28,0.17) -- (0.13,-0.06);
+    \node[below, font=\scriptsize, align=center] at (-0.5,-0.25) {负\\晶\\体};
+    \node[below, font=\small] at (0,-1.85) {(b) 现行画法};
+  \end{scope}
+\end{tikzpicture}

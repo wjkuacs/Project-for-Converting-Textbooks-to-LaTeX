@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+  % 四片玻璃片示意 (带空气层)
+  \foreach \y in {0, -0.75, -1.5, -2.25} {
+    \fill[blue!8] (-2.2,\y) rectangle (2.2,\y-0.42);
+    \draw[thick] (-2.2,\y) rectangle (2.2,\y-0.42);
+  }
+  \draw[dashed] (-0.3,1.2) -- (-0.3,-3.2);
+  \node[right,font=\footnotesize] at (2.25,-0.58) {空气层};
+
+  % 自然光入射
+  \draw[thick,->] (-2.4,1.35) -- (-0.3,0);
+  \node[left] at (-1.45,0.9) {自然光};
+  % 入射角标记
+  \draw (-0.3,0.55) arc (90:147:0.55);
+  \node[above left,font=\footnotesize] at (-0.32,0.5) {$i_{\mathrm{B}}$};
+
+  % 上表面反射 s 光
+  \draw[thick,->] (-0.3,0) -- (1.8,1.35);
+  \fill (0.95,0.80) circle (2pt) node[below right,font=\footnotesize] {s光};
+  \node[above,font=\footnotesize] at (1.5,1.2) {$15\%$};
+
+  % 透射光线穿过玻片组
+  \draw[thick] (-0.3,0) -- (0.05,-0.42) -- (0.28,-0.75) -- (0.63,-1.17)
+               -- (0.86,-1.5) -- (1.21,-1.92) -- (1.44,-2.25) -- (1.79,-2.67);
+  \draw[thick,->] (1.79,-2.67) -- (2.6,-3.2);
+
+  % 偏振度标注
+  \draw[<-] (0.02,-0.58) -- (-1.6,-0.58) node[left,align=right,font=\footnotesize] {偏振度\\$p_1=8\%$};
+  \node[below,align=center,font=\footnotesize] at (1.1,-2.95) {p光\\透射光};
+  \node[right,align=left,font=\footnotesize] at (2.5,-3.1) {偏振度\\$p_{16}\approx 90\%$};
+\end{tikzpicture}

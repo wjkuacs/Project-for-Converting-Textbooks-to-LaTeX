@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Axes
+  \draw[->] (-2.1, 0) -- (2.3, 0) node[right] {$q$};
+  \draw[->] (0, -1.55) -- (0, 1.75) node[above] {$p$};
+
+  % Label "lambda fixed"
+  \node[font=\small] at (1.55, 1.35) {$\lambda$ 固定};
+
+  % Nested phase curves
+  \draw[thin, gray!70!black] (0,0) ellipse (1.65 and 1.12);
+  \fill[pattern=north east lines, pattern color=blue!35] (0,0) ellipse (1.15 and 0.78);
+  \draw[thick, blue!75!black,
+    postaction={decorate, decoration={markings,
+      mark=at position 0.20 with {\arrow{Stealth[reversed]}}
+    }}
+  ] (0,0) ellipse (1.15 and 0.78);
+  \draw[thin, gray!70!black] (0,0) ellipse (0.58 and 0.39);
+  \fill (0,0) circle (1.3pt);
+
+  % Point (p, q) on the shaded orbit
+  \coordinate (pt) at (-0.82, 0.55);
+  \fill[red!75!black] (pt) circle (1.8pt);
+  \node[above left=1pt, fill=white, inner sep=1pt, font=\small] at (pt) {$(p, q)$};
+\end{tikzpicture}

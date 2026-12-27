@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 左侧：单闭合回路 C 内含奇点 z_0
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=0.8pt, postaction={decorate},
+      decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}, mark=at position 0.72 with {\arrow{Stealth}}}]
+      (0,0) ellipse (1.65cm and 1.15cm);
+    \fill (-0.15, -0.08) circle (1.4pt) node[right, font=\footnotesize] {$z_0$};
+    \node[above right] at (1.15, 0.82) {$C$};
+  \end{scope}
+
+  % 箭头
+  \draw[->, line width=0.8pt] (2.05, 0) -- (2.95, 0);
+
+  % 右侧：挖去小圆 C' 并作割线
+  \begin{scope}[shift={(5.0, 0)}]
+    \draw[line width=0.8pt, postaction={decorate},
+      decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}, mark=at position 0.72 with {\arrow{Stealth}}}]
+      (0,0) ellipse (1.65cm and 1.15cm);
+    \node[above right] at (1.15, 0.82) {$C$};
+
+    % 小圆 C'（顺时针）
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrowreversed{Stealth}}}]
+      (-0.15, -0.08) circle (0.42cm);
+    \fill (-0.15, -0.08) circle (1.3pt) node[below, font=\footnotesize] {$z_0$};
+    \node[below, font=\footnotesize] at (-0.15, -0.52) {$C'$};
+
+    % 割线 B'B 与 A'A
+    \draw[line width=0.7pt] (0.27, 0.02) -- (1.65, 0.02);
+    \draw[line width=0.7pt] (0.27, -0.18) -- (1.65, -0.18);
+    \node[above, font=\footnotesize, inner sep=1pt] at (0.50, 0.04) {$B'$};
+    \node[above left, font=\footnotesize, inner sep=1pt] at (1.63, 0.04) {$B$};
+    \node[below, font=\footnotesize, inner sep=1pt] at (0.50, -0.20) {$A'$};
+    \node[below left, font=\footnotesize, inner sep=1pt] at (1.63, -0.20) {$A$};
+  \end{scope}
+\end{tikzpicture}

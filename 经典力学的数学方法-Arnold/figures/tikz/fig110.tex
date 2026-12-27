@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  \def\R{1.6}
+  \coordinate (C) at (0,0);
+
+  % Earth sphere
+  \draw[thick] (C) circle (\R);
+  % Equator ellipse
+  \draw[dashed, gray] (-\R,0) arc[start angle=180, end angle=0, x radius=\R, y radius=0.42];
+  \draw[gray] (-\R,0) arc[start angle=180, end angle=360, x radius=\R, y radius=0.42];
+  \draw[dashed, gray] (-\R,0) -- (\R,0);
+
+  % Rotation axis Omega
+  \draw[->, thick, blue!75!black] (0,-\R-0.25) -- (0,\R+0.75) node[left] {$\bm{\Omega}$};
+  \draw[->, thick, blue!75!black] (-0.28,\R+0.42) arc[start angle=160, end angle=380, x radius=0.3, y radius=0.1];
+
+  % Point on Northern Hemisphere at latitude lambda = 48 deg
+  \def\lam{48}
+  \coordinate (P) at ({\R*cos(\lam)}, {\R*sin(\lam)});
+  \draw[thick] (C) -- (P);
+  \fill (P) circle (1.5pt);
+
+  % Angle lambda and pi/2 - lambda
+  \draw[->] (0.55,0) arc[start angle=0, end angle=\lam, radius=0.55];
+  \node at (0.78,0.32) {$\lambda$};
+  \draw[->] (0,0.68) arc[start angle=90, end angle=\lam, radius=0.68];
+  \node[fill=white, inner sep=0.8pt] at (0.38,0.88) {$\frac{\pi}{2}-\lambda$};
+
+  % Local triad at P: e_z (up), e_x (south-east tangent), e_y (into/east)
+  \draw[->, thick, red!75!black] (P) -- ++({0.95*cos(\lam)},{0.95*sin(\lam)}) node[above right, inner sep=1pt] {$\bm{e}_z$};
+  \draw[->, thick, red!75!black] (P) -- ++({0.85*sin(\lam)},{-0.85*cos(\lam)}) node[right, inner sep=1pt] {$\bm{e}_x$};
+  \draw[->, thick, red!75!black] (P) -- ++(0.62,0.18) node[right, inner sep=1pt] {$\bm{e}_y$};
+
+  % Local copy of Omega at P
+  \draw[->, thick, blue!75!black] (P) -- ++(0,0.95) node[above] {$\bm{\Omega}$};
+\end{tikzpicture}

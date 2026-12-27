@@ -1,0 +1,1798 @@
+\chapter{微分形式}
+\label{ch:07}
+
+\begin{tcolorbox}[colback=blue!4!white, colframe=blue!45!black, title={第三部分导言：哈密顿力学}]
+  哈密尔顿力学就是相空间的几何学。相空间有一个辛流形构造。辛微分同胚群作用在相空间上。哈密尔顿力学的基本概念与定理（即令用局部辛坐标来陈述）在此群下是不变的（而在更大的同时也变换时间的群下也是不变的）。
+
+  哈密尔顿力学系由一个偶数维流形（“相空间”）、其上的一个辛构造（“庞加莱积分不变式”）和其上一个函数（“哈密尔顿函数”）给出。对于相空间中每一个保持哈密尔顿函数不变的单参数辛微分同胚群，都有运动方程的一个首次积分。
+
+  拉格朗日力学包含在哈密尔顿力学中为其特例（这时相空间即构形空间的余切丛，而哈密尔顿函数是拉格朗日函数的勒让德变换）。
+
+  哈密尔顿的观点使我们能完全解出一系列力学问题，而用其它方法不能得解（例如，两个恒定中心的吸引问题和三轴椭球上的测地线问题）。对于摄动理论的近似方法（天体力学），以及了解复杂力学系运动的一般性质（遍历理论，统计力学），以及与其它数学物理领域（光学，量子力学等等）的联系上，哈密尔顿的观点甚至有更大的价值。
+\end{tcolorbox}
+
+在把场中沿一路径所作的功以及流体穿过一曲面的流量这些概念推广到高维时，就出现了外微分形式。
+
+不用微分形式就不能理解哈密尔顿力学。关于微分形式我们需要的知识有外乘积、外微分、积分和斯托克斯定理。
+
+% ============================================================
+\section{\S 32\quad 外形式}
+\label{sec:32}
+
+我们在这里定义外代数形式。
+
+\subsection*{A\quad 1-形式}
+
+令 $\R^n$ 为 $n$ 维实矢量空间\footnote{必须注意，在 $\R^n$ 上我们没有给定任意特定的欧氏构造。在有些例子里，我们要用这样的构造；这时，会特别指明（“欧氏 $\R^n$”）。}。我们将用 $\bm{\xi}, \bm{\eta}, \cdots$ 等等来记此空间中的矢量。
+
+\begin{definition}[1-形式]
+  一个 $1$ 次形式（或简称为 $1$-形式）就是一个线性函数 $\omega: \R^n \to \R$，即
+  \[
+    \omega(\lambda_1 \bm{\xi}_1 + \lambda_2 \bm{\xi}_2)
+    = \lambda_1 \omega(\bm{\xi}_1) + \lambda_2 \omega(\bm{\xi}_2),
+    \qquad \lambda_1, \lambda_2 \in \R,\quad \bm{\xi}_1, \bm{\xi}_2 \in \R^n.
+  \]
+\end{definition}
+
+我们回顾一下线性代数中关于 $1$-形式的基本事实。所有 $1$-形式之集构成一个实矢量空间，若我们定义两个形式的和为
+\[
+  (\omega_1 + \omega_2)(\bm{\xi}) = \omega_1(\bm{\xi}) + \omega_2(\bm{\xi}),
+\]
+并且数 $\lambda$ 与 $1$-形式 $\omega$ 的乘积为
+\[
+  (\lambda \omega)(\bm{\xi}) = \lambda \omega(\bm{\xi}).
+\]
+$\R^n$ 上的 $1$-形式之空间也是 $n$ 维的，称为对偶空间 $(\R^n)^*$。
+
+设在 $\R^n$ 上选定了一个线性坐标系 $x_1, \dots, x_n$。每个坐标 $x_i$ 本身就是一个 $1$-形式。这 $n$ 个 $1$-形式是线性无关的。所以每个 $1$-形式 $\omega$ 都可写成
+\[
+  \omega = a_1 x_1 + \cdots + a_n x_n, \qquad a_i \in \R,
+\]
+$\omega$ 在矢量 $\bm{\xi}$ 上的值等于
+\[
+  \omega(\bm{\xi}) = a_1 x_1(\bm{\xi}) + a_2 x_2(\bm{\xi}) + \cdots + a_n x_n(\bm{\xi}),
+\]
+$x_1(\bm{\xi}), \dots, x_n(\bm{\xi})$ 是矢量 $\bm{\xi}$ 在所选定的坐标系中的分量。
+
+\begin{example}
+  若在 $\R^3$ 上给定一个均匀力场 $\bm{F}$，它在位移 $\bm{\xi}$ 上的功 $A$ 是一个 $1$-形式作用在 $\bm{\xi}$ 上（图~\ref{fig:135}）。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig135.tex}
+  \caption{一个力所作的功是一个 $1$-形式作用在位移上}
+  \label{fig:135}
+\end{figure}
+
+\subsection*{B\quad 2-形式}
+
+\begin{definition}[2-形式]
+  一个 $2$ 次外形式（$2$-形式）就是一个定义在一对矢量上的双线性斜对称函数 $\omega^2: \R^n \times \R^n \to \R$：
+  \begin{align*}
+    \omega^2(\lambda_1 \bm{\xi}_1 + \lambda_2 \bm{\xi}_2, \bm{\xi}_3)
+      &= \lambda_1 \omega^2(\bm{\xi}_1, \bm{\xi}_3) + \lambda_2 \omega^2(\bm{\xi}_2, \bm{\xi}_3), \\
+    \omega^2(\bm{\xi}_1, \bm{\xi}_2)
+      &= -\omega^2(\bm{\xi}_2, \bm{\xi}_1),
+      \qquad \forall \lambda_1, \lambda_2 \in \R,\quad \bm{\xi}_1, \bm{\xi}_2, \bm{\xi}_3 \in \R^n.
+  \end{align*}
+\end{definition}
+
+\begin{example}
+  令 $S(\bm{\xi}_1, \bm{\xi}_2)$ 是有向欧氏平面 $\R^2$ 上的矢量 $\bm{\xi}_1, \bm{\xi}_2$ 所成平行四边形的有向面积，即
+  \[
+    S(\bm{\xi}_1, \bm{\xi}_2) = \begin{vmatrix} \xi_{11} & \xi_{12} \\ \xi_{21} & \xi_{22} \end{vmatrix},
+    \qquad \bm{\xi}_1 = \xi_{11}\bm{e}_1 + \xi_{12}\bm{e}_2,
+    \quad \bm{\xi}_2 = \xi_{21}\bm{e}_1 + \xi_{22}\bm{e}_2,
+  \]
+  $\bm{e}_1, \bm{e}_2$ 是给出 $\R^2$ 之定向的基底。容易看到 $S(\bm{\xi}_1, \bm{\xi}_2)$ 是一个 $2$-形式（图~\ref{fig:136}）。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig136.tex}
+    \caption{有向面积是一个 $2$-形式}
+    \label{fig:136}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig137.tex}
+    \caption{穿过一个面的流体之流量是一个 $2$-形式}
+    \label{fig:137}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+  令 $\bm{v}$ 为三维有向欧氏空间中的流体的均匀速度矢量场（图~\ref{fig:137}）。这时流体过平行四边形 $\bm{\xi}_1, \bm{\xi}_2$ 之面积的流量是 $\bm{\xi}_1$ 和 $\bm{\xi}_2$ 的双线性反对称函数，即由混合积所定义的 $2$-形式
+  \[
+    \omega^2(\bm{\xi}_1, \bm{\xi}_2) = (\bm{v}, \bm{\xi}_1, \bm{\xi}_2) = (\bm{v}, [\bm{\xi}_1, \bm{\xi}_2]).
+  \]
+\end{example}
+
+\begin{example}
+  边为 $\bm{\xi}_1, \bm{\xi}_2$ 的平行四边形在欧氏空间 $\R^n$ 的 $x_1, x_2$-平面上的投影的有向面积是一个 $2$-形式。
+\end{example}
+
+\begin{arnoldprob}[1]
+  证明对 $\R^n$ 上每一个 $2$-形式 $\omega^2$ 均有
+  \[
+    \omega^2(\bm{\xi}, \bm{\xi}) = 0, \qquad \forall \bm{\xi} \in \R^n.
+  \]
+\end{arnoldprob}
+\begin{arnoldsol}
+  由斜对称性，$\omega^2(\bm{\xi}, \bm{\xi}) = -\omega^2(\bm{\xi}, \bm{\xi})$。
+\end{arnoldsol}
+
+$\R^n$ 上的所有 $2$-形式之集构成一个实矢量空间，若我们定义其加法为
+\[
+  (\omega_1 + \omega_2)(\bm{\xi}_1, \bm{\xi}_2) = \omega_1(\bm{\xi}_1, \bm{\xi}_2) + \omega_2(\bm{\xi}_1, \bm{\xi}_2),
+\]
+定义其与数量之积为
+\[
+  (\lambda \omega)(\bm{\xi}_1, \bm{\xi}_2) = \lambda \omega(\bm{\xi}_1, \bm{\xi}_2).
+\]
+
+\begin{arnoldprob}[2]
+  证明这空间是有限维的并求其维数。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $n(n-1)/2$，下面将给出一个基底。
+
+\subsection*{C\quad $k$-形式}
+
+\begin{definition}[$k$-形式]
+  一个 $k$ 次外形式或 $k$-形式是一个定义在 $k$ 个矢量上的 $k$-线性斜对称函数：
+  \begin{align*}
+    \omega(\lambda_1 \bm{\xi}_1' + \lambda_2 \bm{\xi}_1'', \bm{\xi}_2, \dots, \bm{\xi}_k)
+      &= \lambda_1 \omega(\bm{\xi}_1', \bm{\xi}_2, \dots, \bm{\xi}_k)
+         + \lambda_2 \omega(\bm{\xi}_1'', \bm{\xi}_2, \dots, \bm{\xi}_k), \\
+    \omega(\bm{\xi}_{i_1}, \dots, \bm{\xi}_{i_k})
+      &= (-1)^\nu \omega(\bm{\xi}_1, \dots, \bm{\xi}_k),
+  \end{align*}
+  这里
+  \[
+    \nu = \begin{cases}
+      0, & \text{若 } (i_1, \dots, i_k) \text{ 是 } (1, \dots, k) \text{ 的偶排列}, \\
+      1, & \text{若 } (i_1, \dots, i_k) \text{ 是 } (1, \dots, k) \text{ 的奇排列}.
+    \end{cases}
+  \]
+\end{definition}
+
+\begin{example}
+  有向欧氏空间 $\R^n$ 中的以 $\bm{\xi}_1, \dots, \bm{\xi}_n$ 为棱的平行体的有向体积是一个 $n$-形式（图~\ref{fig:138}）：
+  \[
+    V(\bm{\xi}_1, \dots, \bm{\xi}_n) = \begin{vmatrix}
+      \xi_{11} & \cdots & \xi_{1n} \\
+      \vdots   & \ddots & \vdots \\
+      \xi_{n1} & \cdots & \xi_{nn}
+    \end{vmatrix},
+  \]
+  这里 $\bm{\xi}_i = \xi_{i1}\bm{e}_1 + \cdots + \xi_{in}\bm{e}_n$，$\bm{e}_1, \dots, \bm{e}_n$ 是 $\R^n$ 的一个基底。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig138.tex}
+  \caption{有向体积是一个 $3$-形式}
+  \label{fig:138}
+\end{figure}
+
+\begin{example}
+  令 $\R^k$ 是 $n$ 维欧氏空间 $\R^n$ 中的一个 $k$ 维有向平面。以 $\bm{\xi}_1, \dots, \bm{\xi}_k$ 为棱的平行体在 $\R^k$ 上的投影的 $k$ 维有向体积是 $\R^n$ 上的一个 $k$-形式。
+\end{example}
+
+$\R^n$ 中所有 $k$-形式的集合构成一个实矢量空间，如果我们引入加法运算
+\[
+  (\omega_1 + \omega_2)(\bm{\xi}) = \omega_1(\bm{\xi}) + \omega_2(\bm{\xi}),
+  \qquad \bm{\xi} = \{\bm{\xi}_1, \dots, \bm{\xi}_k\},\quad \bm{\xi}_j \in \R^n,
+\]
+以及与标量相乘之积
+\[
+  (\lambda \omega)(\bm{\xi}) = \lambda \omega(\bm{\xi}).
+\]
+
+\begin{arnoldprob}[3]
+  证明这个矢量空间具有限维，并求其维数。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $C_n^k$；下面将给出一个基底。
+
+\subsection*{D\quad 两个 1-形式的外乘积}
+
+现在我们再引入一个运算：形式的外乘积。若 $\omega^k$ 是 $\R^n$ 上的一个 $k$-形式，$\omega^l$ 是 $\R^n$ 上的一个 $l$-形式，它们的外乘积 $\omega^k \wedge \omega^l$ 将是一个 $(k+l)$-形式。我们先定义 $1$-形式的外积，它对每一对 $\R^n$ 上的 $1$-形式 $\omega_1, \omega_2$ 都给出一个 $\R^n$ 上的 $2$-形式 $\omega_1 \wedge \omega_2$。
+
+令 $\bm{\xi}$ 为 $\R^n$ 中一个矢量。给出两个 $1$-形式 $\omega_1$ 和 $\omega_2$，我们可以定义一个由 $\R^n$ 到平面 $\R \times \R$ 的映射：变 $\bm{\xi} \in \R^n$ 为分量为 $\omega_1(\bm{\xi}), \omega_2(\bm{\xi})$ 的平面矢量 $\omega(\bm{\xi})$，$\omega_1, \omega_2$ 为此平面的坐标（图~\ref{fig:139}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig139.tex}
+  \caption{两个 $1$-形式之外积的定义}
+  \label{fig:139}
+\end{figure}
+
+\begin{definition}[两个 $1$-形式的外积]
+  外积 $\omega_1 \wedge \omega_2$ 在一对矢量 $\bm{\xi}_1, \bm{\xi}_2 \in \R^n$ 上之值是棱为 $\omega(\bm{\xi}_1), \omega(\bm{\xi}_2)$ 的平行四边形在 $\omega_1, \omega_2$ 平面上之投影的有向面积：
+  \[
+    (\omega_1 \wedge \omega_2)(\bm{\xi}_1, \bm{\xi}_2) = \begin{vmatrix}
+      \omega_1(\bm{\xi}_1) & \omega_2(\bm{\xi}_1) \\
+      \omega_1(\bm{\xi}_2) & \omega_2(\bm{\xi}_2)
+    \end{vmatrix}.
+  \]
+\end{definition}
+
+\begin{arnoldprob}[4]
+  证明 $\omega_1 \wedge \omega_2$ 实是一个 $2$-形式。
+\end{arnoldprob}
+
+\begin{arnoldprob}[5]
+  证明映射 $(\omega_1, \omega_2) \to \omega_1 \wedge \omega_2$ 是双线性斜对称的：
+  \begin{align*}
+    \omega_1 \wedge \omega_2 &= -\omega_2 \wedge \omega_1, \\
+    (\lambda' \omega_1' + \lambda'' \omega_1'') \wedge \omega_2
+      &= \lambda' \omega_1' \wedge \omega_2 + \lambda'' \omega_1'' \wedge \omega_2.
+  \end{align*}
+\end{arnoldprob}
+\begin{arnoldhint}
+  行列式对行和列都是双线性斜对称的。
+\end{arnoldhint}
+
+现在设已在 $\R^n$ 上选定一组线性坐标，即已有 $n$ 个独立的 $1$-形式 $x_1, \dots, x_n$。我们称它们为基本 $1$-形式。
+
+基本 $1$-形式的外积 $x_i \wedge x_j$ 是 $2$-形式。由斜对称性，$x_i \wedge x_i = 0$，$x_i \wedge x_j = -x_j \wedge x_i$。$x_i \wedge x_j$ 的几何意义非常简单：它在一对矢量 $\bm{\xi}_1, \bm{\xi}_2$ 上的值等于平行四边形 $\bm{\xi}_1, \bm{\xi}_2$ 沿着与其它坐标方向平行的方向对坐标平面 $x_i, x_j$ 投影的象之有向面积。
+
+\begin{arnoldprob}[6]
+  证明 $C_n^2 = n(n-1)/2$ 个 $2$-形式 $x_i \wedge x_j$（$i < j$）线性无关。
+\end{arnoldprob}
+
+特别是，在三维欧氏空间 $(x_1, x_2, x_3)$ 中，在 $(x_1, x_2)$ 平面上投影的面积是 $x_1 \wedge x_2$，在 $(x_2, x_3)$ 平面上的是 $x_2 \wedge x_3$，在 $(x_3, x_1)$ 平面上的是 $x_3 \wedge x_1$。
+
+\begin{arnoldprob}[7]
+  证明三维空间 $(x_1, x_2, x_3)$ 中每个 $2$-形式都可写成
+  \[
+    P x_2 \wedge x_3 + Q x_3 \wedge x_1 + R x_1 \wedge x_2.
+  \]
+\end{arnoldprob}
+
+\begin{arnoldprob}[8]
+  证明在坐标为 $x_1, \dots, x_n$ 的 $n$ 维空间中的每个 $2$-形式都可唯一地表示为
+  \[
+    \omega^2 = \sum_{i<j} a_{ij} x_i \wedge x_j.
+  \]
+\end{arnoldprob}
+\begin{arnoldhint}
+  令 $\bm{e}_i$ 为第 $i$ 个基底矢量，即 $x_i(\bm{e}_i) = 1$ 而当 $i \neq j$ 时 $x_j(\bm{e}_i) = 0$。考虑 $\omega^2$ 在 $\bm{e}_i, \bm{e}_j$ 上的值，则 $a_{ij} = \omega^2(\bm{e}_i, \bm{e}_j)$。
+\end{arnoldhint}
+
+\subsection*{E\quad 外单项式}
+
+设已有 $k$ 个 $1$-形式 $\omega_1, \dots, \omega_k$。我们要定义其外积 $\omega_1 \wedge \cdots \wedge \omega_k$。
+
+\begin{definition}[外单项式]
+  我们规定
+  \[
+    (\omega_1 \wedge \cdots \wedge \omega_k)(\bm{\xi}_1, \dots, \bm{\xi}_k) = \begin{vmatrix}
+      \omega_1(\bm{\xi}_1) & \cdots & \omega_1(\bm{\xi}_k) \\
+      \vdots & \ddots & \vdots \\
+      \omega_k(\bm{\xi}_1) & \cdots & \omega_k(\bm{\xi}_k)
+    \end{vmatrix}.
+  \]
+\end{definition}
+
+换言之，$1$-形式之外积在 $\bm{\xi}_1, \dots, \bm{\xi}_k$ 上之值是 $\bm{\xi}_1, \dots, \bm{\xi}_k$ 被映射 $\bm{\xi} \to (\omega_1(\bm{\xi}), \dots, \omega_k(\bm{\xi}))$ 映到有向欧氏坐标空间 $\R^k$ 上的象所成的平行体的有向体积。
+
+\begin{arnoldprob}[9]
+  证明 $\omega_1 \wedge \cdots \wedge \omega_k$ 是一个 $k$-形式。
+\end{arnoldprob}
+
+\begin{arnoldprob}[10]
+  证明 $1$-形式的外积运算给出一个重线性斜对称映射
+  \[
+    (\omega_1, \dots, \omega_k) \to \omega_1 \wedge \cdots \wedge \omega_k,
+  \]
+  换句话说，
+  \begin{align*}
+    (\lambda' \omega_1' + \lambda'' \omega_1'') \wedge \omega_2 \wedge \cdots \wedge \omega_k
+      &= \lambda' \omega_1' \wedge \omega_2 \wedge \cdots \wedge \omega_k
+         + \lambda'' \omega_1'' \wedge \omega_2 \wedge \cdots \wedge \omega_k,
+  \end{align*}
+  而且
+  \[
+    \omega_{i_1} \wedge \cdots \wedge \omega_{i_k} = (-1)^\nu \omega_1 \wedge \cdots \wedge \omega_k,
+  \]
+  其中
+  \[
+    \nu = \begin{cases}
+      0, & \text{若 } (i_1, \dots, i_k) \text{ 是 } (1, \dots, k) \text{ 的偶排列}, \\
+      1, & \text{若 } (i_1, \dots, i_k) \text{ 是 } (1, \dots, k) \text{ 的奇排列}.
+    \end{cases}
+  \]
+\end{arnoldprob}
+
+现在考虑由基本形式 $x_1, \dots, x_n$ 给出的 $\R^n$ 之坐标系。$k$ 个基本形式的外积
+\[
+  x_{i_1} \wedge \cdots \wedge x_{i_k}, \qquad 1 \leqslant i_s \leqslant n,
+\]
+是一个 $k$-平行体沿平行于其它坐标轴的方向投影到 $k$-平面 $(x_{i_1}, \dots, x_{i_k})$ 上之象的有向体积。
+
+\begin{arnoldprob}[11]
+  证明若 $i_1, \dots, i_k$ 中有两个相同，则 $x_{i_1} \wedge \cdots \wedge x_{i_k} = 0$。
+\end{arnoldprob}
+
+\begin{arnoldprob}[12]
+  证明 $k$-形式
+  \[
+    x_{i_1} \wedge \cdots \wedge x_{i_k}, \qquad \text{其中 } 1 \leqslant i_1 < i_2 < \cdots < i_k \leqslant n
+  \]
+  之集合是线性无关的。
+\end{arnoldprob}
+
+这种形式总数为 $C_n^k$。我们称之为基本 $k$-形式。
+
+\begin{arnoldprob}[13]
+  证明 $\R^n$ 上每个 $k$-形式均可唯一地表示为基本形式的线性组合：
+  \[
+    \omega^k = \sum_{1 \leqslant i_1 < i_2 < \cdots < i_k \leqslant n}
+      a_{i_1 \cdots i_k} x_{i_1} \wedge \cdots \wedge x_{i_k}.
+  \]
+\end{arnoldprob}
+\begin{arnoldhint}
+  $a_{i_1 \cdots i_k} = \omega^k(\bm{e}_{i_1}, \dots, \bm{e}_{i_k})$。
+\end{arnoldhint}
+
+由这个问题可知 $\R^n$ 上的 $k$-形式矢量空间维数为 $C_n^k$。特别是当 $k = n$ 时 $C_n^n = 1$，由此即有
+
+\begin{corollary}
+  $\R^n$ 上每个 $n$-形式或者是某平行体按某体积单位计算的有向体积，或者为零：
+  \[
+    \omega^n = a \cdot x_1 \wedge \cdots \wedge x_n.
+  \]
+\end{corollary}
+
+\begin{arnoldprob}[14]
+  证明 $\R^n$ 上每一个 $k > n$ 的 $k$-形式必为零。
+\end{arnoldprob}
+
+我们现在考虑一个 $k$-形式 $\omega^k$ 和一个 $l$-形式 $\omega^l$ 之积。先设有了两个单项式
+\[
+  \omega^k = \omega_1 \wedge \cdots \wedge \omega_k, \qquad
+  \omega^l = \omega_{k+1} \wedge \cdots \wedge \omega_{k+l},
+\]
+$\omega_1, \dots, \omega_{k+l}$ 都是 $1$-形式，我们定义其外积 $\omega^k \wedge \omega^l$ 为单项式
+\[
+  (\omega_1 \wedge \cdots \wedge \omega_k) \wedge (\omega_{k+1} \wedge \cdots \wedge \omega_{k+l})
+  = \omega_1 \wedge \cdots \wedge \omega_k \wedge \omega_{k+1} \wedge \cdots \wedge \omega_{k+l}.
+\]
+
+\begin{arnoldprob}[15]
+  证明单项式的外积是结合的：
+  \[
+    (\omega^k \wedge \omega^l) \wedge \omega^m = \omega^k \wedge (\omega^l \wedge \omega^m),
+  \]
+  又是斜交换的：
+  \[
+    \omega^k \wedge \omega^l = (-1)^{kl} \omega^l \wedge \omega^k.
+  \]
+\end{arnoldprob}
+\begin{arnoldhint}
+  为了把 $\omega^l$ 的 $l$ 个因子之一移到 $\omega^k$ 前，需要与 $\omega^k$ 的 $k$ 个因子共作 $k$ 次反转。
+\end{arnoldhint}
+
+\par\smallskip\noindent\textbf{注}\quad 斜交换性只要 $k$ 和 $l$ 两个次数有一为偶时就是交换的，二者均奇时是反交换的，记住这一点是有用的。
+
+% ============================================================
+\section{\S 33\quad 外乘积}
+\label{sec:33}
+
+我们在这里定义外形式的外乘积运算并证明它是斜交换的、可分配的与可结合的。
+
+\subsection*{A\quad 外乘积的定义}
+
+我们现在定义任意 $k$-形式 $\omega^k$ 和 $l$-形式 $\omega^l$ 之外乘积。其结果 $\omega^k \wedge \omega^l$ 是一个 $(k+l)$-形式。于是外乘积运算具有：
+\begin{enumerate}
+  \item 斜交换性：$\omega^k \wedge \omega^l = (-1)^{kl} \omega^l \wedge \omega^k$；
+  \item 可分配性：$(\lambda_1 \omega_1^k + \lambda_2 \omega_2^k) \wedge \omega^l = \lambda_1 \omega_1^k \wedge \omega^l + \lambda_2 \omega_2^k \wedge \omega^l$；
+  \item 可结合性：$(\omega^k \wedge \omega^l) \wedge \omega^m = \omega^k \wedge (\omega^l \wedge \omega^m)$。
+\end{enumerate}
+
+\begin{definition}[一般外乘积]
+  $\R^n$ 上的一个 $k$-形式 $\omega^k$ 和一个 $l$-形式 $\omega^l$ 之外乘积是 $\R^n$ 上的一个 $(k+l)$-形式，其在 $k+l$ 个矢量 $\bm{\xi}_1, \dots, \bm{\xi}_k, \bm{\xi}_{k+1}, \dots, \bm{\xi}_{k+l} \in \R^n$ 上之值等于
+  \begin{equation}
+    (\omega^k \wedge \omega^l)(\bm{\xi}_1, \dots, \bm{\xi}_{k+l})
+    = \sum (-1)^\nu \omega^k(\bm{\xi}_{i_1}, \dots, \bm{\xi}_{i_k})
+                     \omega^l(\bm{\xi}_{j_1}, \dots, \bm{\xi}_{j_l}).
+    \label{eq:33-1}
+  \end{equation}
+  这里 $i_1 < \cdots < i_k$，$j_1 < \cdots < j_l$，$(i_1, \dots, i_k, j_1, \dots, j_l)$ 是 $(1, 2, \dots, k+l)$ 的排列；
+  \[
+    \nu = \begin{cases}
+      1, & \text{若此排列为奇}, \\
+      0, & \text{若此排列为偶}.
+    \end{cases}
+  \]
+\end{definition}
+
+换言之，把 $k+l$ 个矢量 $\bm{\xi}_1, \dots, \bm{\xi}_{k+l}$ 分为两组（各 $k$ 个与 $l$ 个矢量），任一种分法以及每一组按顺序排列给出 \eqref{eq:33-1} 中的和式的一项。这一项等于 $\omega^k$ 在第一组排列好的 $k$ 个矢量上之值乘上 $\omega^l$ 在第二组排列好的 $l$ 个矢量上的值，其符号 $+$ 与 $-$ 视这些矢量如何排列而定。若排列使得第一组 $k$ 个矢量继以第二组 $l$ 个矢量成为 $\bm{\xi}_1, \dots, \bm{\xi}_{k+l}$ 的偶排列，则取 $+$ 号，若为奇排列则取 $-$ 号。
+
+\begin{example}
+  若 $k = l = 1$，只有两种分法：$\bm{\xi}_1, \bm{\xi}_2$ 与 $\bm{\xi}_2, \bm{\xi}_1$，所以
+  \[
+    (\omega_1 \wedge \omega_2)(\bm{\xi}_1, \bm{\xi}_2)
+    = \omega_1(\bm{\xi}_1)\omega_2(\bm{\xi}_2) - \omega_1(\bm{\xi}_2)\omega_2(\bm{\xi}_1),
+  \]
+  这与\hyperref[sec:32]{节~32} 中关于 $1$-形式之外积定义一致。
+\end{example}
+
+\begin{arnoldprob}[1]
+  证明以上定义确实定义了一个 $(k+l)$-形式（即 $(\omega^k \wedge \omega^l)(\bm{\xi}_1, \dots, \bm{\xi}_{k+l})$ 之值多重线性地与斜对称地依赖于矢量 $\bm{\xi}$）。
+\end{arnoldprob}
+
+\subsection*{B\quad 外积的性质}
+
+\begin{theorem}
+  以上定义的外形式之外积是斜交换的、可分配的和可结合的。对于单项式它与\hyperref[sec:32]{节~32} 中给出的定义一致。
+\end{theorem}
+
+\begin{proof}
+  斜交换性之证明基于奇偶排列最简单的性质（参照\hyperref[sec:32]{节~32} 末的问题）并留给读者自己证明。
+
+  可分配性来自 \eqref{eq:33-1} 中各项对 $\omega^k$ 与 $\omega^l$ 为线性。
+
+  可结合性的证明要用到稍多的组合学。因为相应的论证通常用于代数中行列式按一列的子式展开的拉普拉斯定理，我们可以用此定理\footnote{可结合性的直接证明（也包含了拉普拉斯定理的一个证法）在于检查恒等式 $((\omega^k \wedge \omega^l) \wedge \omega^m)(\bm{\xi}_1, \dots, \bm{\xi}_{k+l+m}) = \sum \pm \omega^k(\bm{\xi}_{i_1}, \dots, \bm{\xi}_{i_k}) \omega^l(\bm{\xi}_{j_1}, \dots, \bm{\xi}_{j_l}) \omega^m(\bm{\xi}_{h_1}, \dots, \bm{\xi}_{h_m})$ 中各项的符号，这里 $i_1 < \cdots < i_k,\; j_1 < \cdots < j_l,\; h_1 < \cdots < h_m$，$(i_1, \dots, h_m)$ 是 $(1, \dots, k+l+m)$ 的一个排列。}。
+
+  首先注意到下一点：若可结合性对各项成立，则对其和也成立，即由
+  \[
+    \left.\begin{aligned}
+      (\omega_1' \wedge \omega_2) \wedge \omega_3 &= \omega_1' \wedge (\omega_2 \wedge \omega_3) \\
+      (\omega_1'' \wedge \omega_2) \wedge \omega_3 &= \omega_1'' \wedge (\omega_2 \wedge \omega_3)
+    \end{aligned}\right\}
+    \implies
+    ((\omega_1' + \omega_1'') \wedge \omega_2) \wedge \omega_3
+    = (\omega_1' + \omega_1'') \wedge (\omega_2 \wedge \omega_3).
+  \]
+  但由已经证明了的可分配性有
+  \begin{align*}
+    ((\omega_1' + \omega_1'') \wedge \omega_2) \wedge \omega_3
+      &= ((\omega_1' \wedge \omega_2) \wedge \omega_3) + ((\omega_1'' \wedge \omega_2) \wedge \omega_3), \\
+    (\omega_1' + \omega_1'') \wedge (\omega_2 \wedge \omega_3)
+      &= (\omega_1' \wedge (\omega_2 \wedge \omega_3)) + (\omega_1'' \wedge (\omega_2 \wedge \omega_3)).
+  \end{align*}
+  在\hyperref[sec:32]{节~32}（问题~13）已知，$\R^n$ 上每个形式都是单项式之和；所以，只需对单项式乘法证明可结合性就够了。
+
+  因为我们还没有证明\hyperref[sec:32]{节~32} 中 $k$ 个 $1$-形式的外积之定义与这里的一般定义 \eqref{eq:33-1} 的等价性，我们暂时用 $\overline{\wedge}$ 表示 $k$ 个 $1$-形式之外积，所以单项式可以写为
+  \[
+    \omega^k = \omega_1 \overline{\wedge} \cdots \overline{\wedge} \omega_k, \qquad
+    \omega^l = \omega_{k+1} \overline{\wedge} \cdots \overline{\wedge} \omega_{k+l},
+  \]
+  这里 $\omega_1, \dots, \omega_{k+l}$ 是 $1$-形式。
+
+  \begin{lemma}
+    两个单项式的外积仍为一单项式：
+    \[
+      (\omega_1 \overline{\wedge} \cdots \overline{\wedge} \omega_k) \wedge (\omega_{k+1} \overline{\wedge} \cdots \overline{\wedge} \omega_{k+l})
+      = \omega_1 \overline{\wedge} \cdots \overline{\wedge} \omega_k \overline{\wedge} \omega_{k+1} \overline{\wedge} \cdots \overline{\wedge} \omega_{k+l}.
+    \]
+  \end{lemma}
+
+  \noindent\emph{引理的证明}\quad 计算左右双方在 $k+l$ 个矢量 $\bm{\xi}_1, \dots, \bm{\xi}_{k+l}$ 上之值。由 \eqref{eq:33-1} 式，左方之值应为以下的乘积之和：
+  \[
+    \sum \pm \det_{1 \leqslant r, m \leqslant k} \big|\omega_r(\bm{\xi}_{i_m})\big|
+             \cdot \det_{k+1 \leqslant r \leqslant k+l,\; 1 \leqslant m \leqslant l} \big|\omega_r(\bm{\xi}_{j_m})\big|,
+  \]
+  各项是一个 $k+l$ 阶行列式前 $k$ 行的一个子式乘以余因子。由行列式按前 $k$ 行之子式展开的拉普拉斯定理可知，其各项之符号按定义 \eqref{eq:33-1} 选取，这个和等于行列式 $\det|\omega_r(\bm{\xi}_s)|$。
+
+  由此引理可知运算 $\overline{\wedge}$ 和 $\wedge$ 是一致的；我们依次可得
+  \begin{align*}
+    \omega_1 \overline{\wedge} \omega_2 &= \omega_1 \wedge \omega_2, \\
+    \omega_1 \overline{\wedge} \omega_2 \overline{\wedge} \omega_3
+      &= (\omega_1 \overline{\wedge} \omega_2) \wedge \omega_3 = (\omega_1 \wedge \omega_2) \wedge \omega_3, \\
+    \omega_1 \overline{\wedge} \omega_2 \overline{\wedge} \cdots \overline{\wedge} \omega_k
+      &= (\cdots((\omega_1 \wedge \omega_2) \wedge \omega_3) \wedge \cdots \wedge \omega_k).
+  \end{align*}
+  因此单项式的 $\wedge$-乘积的可结合性可以得自 $1$-形式的 $\overline{\wedge}$-乘积的明显的可结合性。于是由上面所看到的，一般情况下的可结合性得证。
+\end{proof}
+
+\begin{arnoldprob}[2]
+  试证 $1$-形式，或一般的奇次形式之外平方为零：当 $k$ 为奇时 $\omega^k \wedge \omega^k = 0$。
+\end{arnoldprob}
+
+\begin{example}
+  考虑 $\R^{2n}$ 上的坐标系 $p_1, \dots, p_n, q_1, \dots, q_n$ 以及 $2$-形式 $\omega^2 = \sum_{i=1}^n p_i \wedge q_i$。
+
+  ［这个形式在几何上表示一个平行体在 $n$ 个 $2$ 维坐标平面 $(p_1, q_1), \dots, (p_n, q_n)$ 上的投影的有向面积之和。以后我们会看到 $2$-形式 $\omega^2$ 对于哈密尔顿力学有特殊的意义。可以证明，$\R^{2n}$ 上的每一个非退化\footnote{一个双线性型 $\omega^2$ 非退化是指 $\forall \bm{\xi} \neq 0,\; \exists \bm{\eta},\; \omega^2(\bm{\xi}, \bm{\eta}) \neq 0$。} $2$-形式必可在某个坐标系 $(p_1, \dots, q_n)$ 中写为 $\omega^2$。］
+\end{example}
+
+\begin{arnoldprob}[3]
+  求 $2$-形式 $\omega^2$ 的外平方。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $\omega^2 \wedge \omega^2 = -2 \sum_{i<j} p_i \wedge p_j \wedge q_i \wedge q_j$。
+
+\begin{arnoldprob}[4]
+  求 $\omega^2$ 的 $k$ 次外幂 $(\omega^2)^k = \omega^2 \wedge \cdots \wedge \omega^2$（$k$ 个因子）。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad
+\[
+  \underbrace{\omega^2 \wedge \cdots \wedge \omega^2}_{k}
+  = \pm k! \sum_{i_1 < \cdots < i_k} p_{i_1} \wedge \cdots \wedge p_{i_k} \wedge q_{i_1} \wedge \cdots \wedge q_{i_k}.
+\]
+特别是
+\[
+  \underbrace{\omega^2 \wedge \omega^2 \wedge \cdots \wedge \omega^2}_{n}
+  = \pm n!\, p_1 \wedge \cdots \wedge p_n \wedge q_1 \wedge \cdots \wedge q_n,
+\]
+除了相差一个因子外它是 $\R^{2n}$ 中 $2n$ 维平行体的体积。
+
+\begin{example}
+  考虑有向欧氏空间 $\R^3$。每个矢量 $\bm{A} \in \R^3$ 通过 $\omega_{\bm{A}}^1(\bm{\xi}) = (\bm{A}, \bm{\xi})$（数量积）决定一个 $1$-形式 $\omega_{\bm{A}}^1$，又通过
+  \[
+    \omega_{\bm{A}}^2(\bm{\xi}, \bm{\eta}) = (\bm{A}, \bm{\xi}, \bm{\eta}) \qquad \text{（混合积）}
+  \]
+  决定一个 $2$-形式 $\omega_{\bm{A}}^2$。
+\end{example}
+
+\begin{arnoldprob}[5]
+  证明映射 $\bm{A} \to \omega_{\bm{A}}^1$，$\bm{A} \to \omega_{\bm{A}}^2$ 是 $\bm{A}$ 之矢量空间 $\R^3$ 以及 $\R^3$ 上之 $1$-形式空间与 $2$-形式空间的同构。若在 $\R^3$ 上取有向的标准正交坐标系 $(x_1, x_2, x_3)$，则
+  \begin{align*}
+    \omega_{\bm{A}}^1 &= A_1 x_1 + A_2 x_2 + A_3 x_3, \\
+    \omega_{\bm{A}}^2 &= A_1 x_2 \wedge x_3 + A_2 x_3 \wedge x_1 + A_3 x_1 \wedge x_2.
+  \end{align*}
+\end{arnoldprob}
+
+\par\smallskip\noindent\textbf{注}\quad 这些同构并不依赖于有向标准正交坐标系 $(x_1, x_2, x_3)$ 的选取。但它们依赖于 $\R^3$ 中欧氏构造的选取，同构 $\bm{A} \to \omega_{\bm{A}}^2$ 还依赖于定向的选取（暗地里来自混合积的定义）。
+
+\begin{arnoldprob}[6]
+  证明在上述同构之下，$1$-形式的外积就成为 $\R^3$ 中的矢量积，即有 $\omega_{\bm{A}}^1 \wedge \omega_{\bm{B}}^1 = \omega_{[\bm{A}, \bm{B}]}^2$ 对任意 $\bm{A}, \bm{B} \in \R^3$。
+\end{arnoldprob}
+
+这样 $1$-形式的外积可以看成是 $\R^3$ 的矢量积在高维时的推广。然而在 $n \neq 3$ 时，此积并非同一空间的矢量；只在 $n = 3$ 时，$\R^n$ 的 $2$-形式空间同构于 $\R^n$。$n = 1$ 时，$\R^1$ 上的 $2$-形式空间为 $0$ 空间。
+
+\begin{arnoldprob}[7]
+  证明在上述同构下，$1$-形式与 $2$-形式的外积变成 $\R^3$ 中矢量的数量积：
+  \[
+    \omega_{\bm{A}}^1 \wedge \omega_{\bm{B}}^2 = (\bm{A}, \bm{B})\, x_1 \wedge x_2 \wedge x_3.
+  \]
+\end{arnoldprob}
+
+\subsection*{C\quad 在映射下的性态}
+
+令 $f: \R^m \to \R^n$ 为一线性映射，$\omega^k$ 是 $\R^n$ 上的 $k$-形式。则必有 $\R^m$ 上的一个 $k$-形式 $f^* \omega^k$，它在 $k$ 个矢量 $\bm{\xi}_1, \dots, \bm{\xi}_k \in \R^m$ 上的值等于 $\omega^k$ 在 $\bm{\xi}_1, \dots, \bm{\xi}_k$ 的象上的值：
+\[
+  (f^* \omega^k)(\bm{\xi}_1, \dots, \bm{\xi}_k) = \omega^k(f\bm{\xi}_1, \dots, f\bm{\xi}_k).
+\]
+
+\begin{arnoldprob}[8]
+  验证 $f^* \omega^k$ 确是一个 $k$-形式。
+\end{arnoldprob}
+
+\begin{arnoldprob}[9]
+  验证 $f^*$ 是 $\R^n$ 上的 $k$-形式空间到 $\R^m$ 上的 $k$-形式空间的线性算子（上标星号表示 $f^*$ 与 $f$ 作用的方向相反）。
+\end{arnoldprob}
+
+\begin{arnoldprob}[10]
+  令 $f: \R^m \to \R^n$，$g: \R^n \to \R^l$，验证 $(g \circ f)^* = f^* \circ g^*$。
+\end{arnoldprob}
+
+\begin{arnoldprob}[11]
+  验证 $f^*$ 保持外乘积：$f^*(\omega^k \wedge \omega^l) = (f^* \omega^k) \wedge (f^* \omega^l)$。
+\end{arnoldprob}
+
+% ============================================================
+\section{\S 34\quad 微分形式}
+\label{sec:34}
+
+我们在这里给出微分流形上的微分形式的定义。
+
+\subsection*{A\quad 1-微分形式}
+
+微分形式最简单的例子就是一个函数的微分。
+
+\begin{example}
+  考虑函数 $y = f(x) = x^2$。它的微分 $\dd f = 2x\,\dd x$ 依赖于点 $x$ 和“变元的增量”，即 $x$ 轴的切矢量 $\xi$。固定点 $x$。这时函数在 $x$ 的微分 $\dd f|_x$ 线性依赖于 $\xi$。因此若 $x = 1$ 且切矢量 $\xi$ 之坐标为 $1$，则 $\dd f = 2$，若 $\xi$ 的坐标为 $10$ 则 $\dd f = 20$（图~\ref{fig:140}）。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig140.tex}
+  \caption{函数的微分}
+  \label{fig:140}
+\end{figure}
+
+令 $f: M \to \R$ 是流形 $M$ 上的可微函数（不妨设想一个“多元函数” $f: \R^n \to \R$）。它在 $x$ 的微分 $\dd f|_x$ 是一个从 $M$ 在 $x$ 的切空间到实数集上的线性映射：
+\[
+  \dd f|_x : TM_x \to \R.
+\]
+我们回想一下节~18C 中关于这个映射的定义：令 $\bm{\xi}$ 为曲线 $x(t): \R \to M$ 的速度矢量：$x(0) = x,\; \dot{x}(0) = \bm{\xi}$。这时我们定义
+\[
+  \dd f|_x(\bm{\xi}) = \left.\frac{\dd}{\dd t}\right|_{t=0} f(x(t)).
+\]
+
+\begin{arnoldprob}[1]
+  令 $\bm{\xi}$ 为平面曲线 $x(t) = \cos t,\; y(t) = \sin t$ 在 $t = 0$ 处的速度矢量。计算函数 $x$ 和 $y$ 的微分 $\dd x$ 和 $\dd y$ 在矢量 $\bm{\xi}$ 上的值（图~\ref{fig:141}）。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $\dd x|_{(1,0)}(\bm{\xi}) = 0,\quad \dd y|_{(1,0)}(\bm{\xi}) = 1$。
+
+\begin{center}
+  \input{figures/tikz/fig141.tex}
+  \captionof{figure}{问题 1}
+  \label{fig:141}
+\end{center}
+
+注意，函数 $f$ 在点 $x \in M$ 处的微分 $\dd f|_x$ 是切空间 $TM_x$ 上的 $1$-形式。
+
+$f$ 在流形 $M$ 上的微分 $\dd f$ 是切丛到实数集的光滑映射
+\[
+  \dd f : TM \to \R \qquad \Bigl(TM = \bigcup_{x \in M} TM_x\Bigr),
+\]
+这映射是可微的而在每个切空间 $TM_x \subset TM$ 上为线性。
+
+\begin{definition}[1-微分形式]
+  流形 $M$ 上的 $1$ 阶微分形式（$1$-微分形式）就是切丛到实数集的光滑映射
+  \[
+    \omega : TM \to \R,
+  \]
+  而且它在每个切空间 $TM_x$ 上是线性的。
+\end{definition}
+
+可以说，$M$ 上的 $1$-微分形式就是 $TM_x$ 上“对 $x$ 可微”的代数 $1$-形式。
+
+\begin{arnoldprob}[2]
+  证明实轴上每个 $1$-微分形式都是某函数的微分。
+\end{arnoldprob}
+
+\begin{arnoldprob}[3]
+  求平面上一个圆周上的一个 $1$-微分形式，使之不是任何函数的微分。
+\end{arnoldprob}
+
+\subsection*{B\quad $\R^n$ 上的 1-微分形式的一般形状}
+
+取坐标为 $x_1, \dots, x_n$ 的矢量空间 $\R^n$ 为 $M$。记住切矢量 $\bm{\xi} \in T\R_x^n$ 的分量 $\xi_1, \dots, \xi_n$ 就是微分 $\dd x_1, \dots, \dd x_n$ 在 $\bm{\xi}$ 上之值。$T\R_x^n$ 上的这 $n$ 个 $1$-形式是线性无关的。所以 $\dd x_1, \dots, \dd x_n$ 构成 $T\R_x^n$ 上的 $1$-形式的 $n$ 维空间的一个基底，而 $T\R_x^n$ 之每个 $1$-形式都写成 $a_1 \dd x_1 + \cdots + a_n \dd x_n$，$a_i$ 是实系数。现令 $\omega$ 是 $\R^n$ 上任意的 $1$-微分形式。在每一点 $x$，它都可以唯一地按基底 $\dd x_1, \dots, \dd x_n$ 展开。由此我们得到了：
+
+\begin{theorem}
+  具有给定坐标系 $x_1, \dots, x_n$ 的 $\R^n$ 上每个 $1$-微分形式都可以唯一地写为以光滑函数 $a_i(x)$ 为系数的
+  \[
+    \omega = a_1(x)\,\dd x_1 + \cdots + a_n(x)\,\dd x_n.
+  \]
+\end{theorem}
+
+\begin{arnoldprob}[4]
+  计算 $\omega_1 = \dd x_1$，$\omega_2 = x_1\,\dd x_2$，$\omega_3 = \dd r^2$（$r^2 = x_1^2 + x_2^2$）在矢量 $\bm{\xi}_1, \bm{\xi}_2, \bm{\xi}_3$ 上的值（图~\ref{fig:142}）。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad
+\begin{center}
+  \begin{minipage}[c]{0.42\textwidth}
+    \centering
+    \begin{tabular}{cccc}
+      \toprule
+      & $\bm{\xi}_1$ & $\bm{\xi}_2$ & $\bm{\xi}_3$ \\
+      \midrule
+      $\omega_1$ & $0$ & $-1$ & $1$ \\
+      $\omega_2$ & $0$ & $-2$ & $-2$ \\
+      $\omega_3$ & $0$ & $-8$ & $0$ \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.52\textwidth}
+    \centering
+    \input{figures/tikz/fig142.tex}
+    \captionof{figure}{问题 4}
+    \label{fig:142}
+  \end{minipage}
+\end{center}
+
+\begin{arnoldprob}[5]
+  令 $x_1, \dots, x_n$ 是流形 $M$ 上的函数而构成某区域中的局部坐标系。证明这个区域中每个 $1$-微分形式都可以唯一地写为 $\omega = a_1(x)\,\dd x_1 + \cdots + a_n(x)\,\dd x_n$。
+\end{arnoldprob}
+
+\subsection*{C\quad $k$-微分形式}
+
+\begin{definition}[$k$-微分形式]
+  流形 $M$ 上 $x$ 点处的 $k$-微分形式 $\omega^k|_x$ 就是 $M$ 在 $x$ 之切空间 $TM_x$ 上的 $k$-外形式，亦即对于在 $x$ 点切于 $M$ 的 $k$ 个矢量 $\bm{\xi}_1, \dots, \bm{\xi}_k$ 的 $k$-线性斜对称函数。
+
+  若在流形 $M$ 之每一点 $x$ 处都给出这样一个 $\omega^k|_x$ 而且后者对 $x$ 可微，就说在流形 $M$ 上有了一个 $k$ 阶微分形式 $\omega^k$。
+\end{definition}
+
+\begin{arnoldprob}[6]
+  在元素为 $k$ 个切 $M$ 于某点 $x$ 的矢量的矢量组上给一个自然的微分流形构造。
+\end{arnoldprob}
+
+一个 $k$ 阶微分形式就是从问题~6 中的流形到实数集的光滑映射。
+
+\begin{arnoldprob}[7]
+  证明 $M$ 上的 $k$-形式构成一个矢量空间（当 $k$ 不超过 $M$ 之维数时是无限维的）。
+\end{arnoldprob}
+
+微分形式既可以用数乘也可以用函数乘，所以 $C^\infty$ $k$-微分形式集合具有 $M$ 上的无穷可微实函数环上的模之自然构造。
+
+\subsection*{D\quad $\R^n$ 上 $k$-微分形式的一般形状}
+
+取具有固定坐标函数 $x_1, \dots, x_n: \R^n \to \R$ 的矢量空间 $\R^n$ 为流形 $M$。固定一点 $x$。我们前已看到 $n$ 个 $1$-形式 $\dd x_1, \dots, \dd x_n$ 是切空间 $T\R_x^n$ 上的 $1$-形式空间的基底。
+
+考虑基本形式的外积
+\[
+  \dd x_{i_1} \wedge \cdots \wedge \dd x_{i_k}, \qquad i_1 < \cdots < i_k.
+\]
+我们已在\hyperref[sec:32]{节~32} 中看到，这 $C_n^k$ 个 $k$-形式是 $T\R_x^n$ 上的 $k$-外形式空间的基底。因此，$T\R_x^n$ 上的每一个 $k$-外形式可以唯一地写成
+\[
+  \sum_{i_1 < \cdots < i_k} a_{i_1, \dots, i_k}\,\dd x_{i_1} \wedge \cdots \wedge \dd x_{i_k}.
+\]
+现令 $\omega^k$ 是 $\R^n$ 上任意的 $k$-微分形式。在每点 $x$ 它都可以用以上基底来唯一地表示。故有
+
+\begin{theorem}
+  具有给定的坐标系 $x_1, \dots, x_n$ 的空间 $\R^n$ 上的每一个 $k$-微分形式都可以唯一地写成
+  \[
+    \omega^k = \sum_{i_1 < \cdots < i_k} a_{i_1, \dots, i_k}(x)\,\dd x_{i_1} \wedge \cdots \wedge \dd x_{i_k}
+  \]
+  之形，这里 $a_{i_1, \dots, i_k}(x)$ 是 $\R^n$ 上的光滑函数。
+\end{theorem}
+
+\begin{arnoldprob}[8]
+  计算 $\omega_1 = \dd x_1 \wedge \dd x_2$，$\omega_2 = x_1\,\dd x_1 \wedge \dd x_2 - x_2\,\dd x_2 \wedge \dd x_1$ 和 $\omega_3 = r\,\dd r \wedge \dd\varphi$（这里 $x_1 = r\cos\varphi,\; x_2 = r\sin\varphi$）在矢量对 $(\bm{\xi}_1, \bm{\eta}_1)$，$(\bm{\xi}_2, \bm{\eta}_2)$ 与 $(\bm{\xi}_3, \bm{\eta}_3)$ 上之值（图~\ref{fig:143}）。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad
+\begin{center}
+  \begin{minipage}[c]{0.48\textwidth}
+    \centering
+    \begin{tabular}{cccc}
+      \toprule
+      & $(\bm{\xi}_1, \bm{\eta}_1)$ & $(\bm{\xi}_2, \bm{\eta}_2)$ & $(\bm{\xi}_3, \bm{\eta}_3)$ \\
+      \midrule
+      $\omega_1$ & $1$ & $1$ & $-1$ \\
+      $\omega_2$ & $2$ & $1$ & $-3$ \\
+      $\omega_3$ & $1$ & $1$ & $-1$ \\
+      \bottomrule
+    \end{tabular}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[c]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig143.tex}
+    \captionof{figure}{问题 8}
+    \label{fig:143}
+  \end{minipage}
+\end{center}
+
+\begin{arnoldprob}[9]
+  计算 $\omega_1 = \dd x_1 \wedge \dd x_2$，$\omega_2 = x_1\,\dd x_2 \wedge \dd x_1$ 和 $\omega_3 = \dd x_3 \wedge \dd r^2$（$r^2 = x_1^2 + x_2^2 + x_3^2$）在点 $x = (2, 0, 0)$ 处的矢量对 $\bm{\xi} = (1, 1, 1),\; \bm{\eta} = (1, 2, 3)$ 上之值。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $\omega_1 = 1,\quad \omega_2 = -2,\quad \omega_3 = -8$。
+
+\begin{arnoldprob}[10]
+  令 $x_1, \dots, x_n: M \to \R$ 是流形上某区域中构成一局部坐标系的函数。证明在此区域中每个 $k$-微分形式都可唯一地写为
+  \[
+    \omega^k = \sum_{i_1 < \cdots < i_k} a_{i_1, \dots, i_k}(x)\,\dd x_{i_1} \wedge \cdots \wedge \dd x_{i_k}.
+  \]
+\end{arnoldprob}
+
+\begin{example}[微分形式中的变量变换]
+  设有 $\R^3$ 中的两个坐标系 $x_1, x_2, x_3$ 和 $y_1, y_2, y_3$。令 $\omega$ 为 $\R^3$ 上一个 $2$-微分形式。由上定理，$\omega$ 在 $x$ 坐标中可写为
+  \[
+    \omega = X_1\,\dd x_2 \wedge \dd x_3 + X_2\,\dd x_3 \wedge \dd x_1 + X_3\,\dd x_1 \wedge \dd x_2,
+  \]
+  $X_1, X_2, X_3$ 是 $x_1, x_2, x_3$ 的函数，而在 $y$ 坐标中可写为
+  \[
+    \omega = Y_1\,\dd y_2 \wedge \dd y_3 + Y_2\,\dd y_3 \wedge \dd y_1 + Y_3\,\dd y_1 \wedge \dd y_2,
+  \]
+  $Y_1, Y_2, Y_3$ 是 $y_1, y_2, y_3$ 的函数。
+\end{example}
+
+\begin{arnoldprob}[11]
+  已知在 $x$ 坐标中写出的微分形式（即已知 $X_i$）以及变量变换公式 $x = x(y)$，写出 $y$ 坐标中的微分形式，即写出 $Y_i$。
+\end{arnoldprob}
+\begin{arnoldsol}
+  我们有 $\dd x_i = \frac{\partial x_i}{\partial y_1}\dd y_1 + \frac{\partial x_i}{\partial y_2}\dd y_2 + \frac{\partial x_i}{\partial y_3}\dd y_3$。故
+  \[
+    \dd x_2 \wedge \dd x_3
+    = \left(\frac{\partial x_2}{\partial y_1}\dd y_1 + \frac{\partial x_2}{\partial y_2}\dd y_2 + \frac{\partial x_2}{\partial y_3}\dd y_3\right)
+      \wedge \left(\frac{\partial x_3}{\partial y_1}\dd y_1 + \frac{\partial x_3}{\partial y_2}\dd y_2 + \frac{\partial x_3}{\partial y_3}\dd y_3\right),
+  \]
+  由此知
+  \[
+    Y_3 = X_1 \frac{D(x_2, x_3)}{D(y_1, y_2)}
+        + X_2 \frac{D(x_3, x_1)}{D(y_1, y_2)}
+        + X_3 \frac{D(x_1, x_2)}{D(y_1, y_2)}
+  \]
+  等等。
+\end{arnoldsol}
+
+\subsection*{E\quad 附录：三维空间中的微分形式}
+
+令 $M$ 是一个 $3$ 维有向黎曼流形（在下面的例子中 $M$ 都是 $3$ 维欧氏空间 $\R^3$）。令 $x_1, x_2, x_3$ 为局部坐标而线元素的平方为
+\[
+  \dd s^2 = E_1\,\dd x_1^2 + E_2\,\dd x_2^2 + E_3\,\dd x_3^2
+\]
+（即设坐标系是三重正交的）。
+
+\begin{arnoldprob}[12]
+  对欧氏空间 $\R^3$ 的笛卡尔坐标 $x, y, z$，柱坐标 $r, \varphi, z$ 以及球坐标 $R, \varphi, \theta$ 求出 $E_1, E_2, E_3$（图~\ref{fig:144}）。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad
+\begin{align*}
+  \dd s^2 &= \dd x^2 + \dd y^2 + \dd z^2 = \dd r^2 + r^2\,\dd\varphi^2 + \dd z^2 \\
+          &= \dd R^2 + R^2\cos^2\theta\,\dd\varphi^2 + R^2\,\dd\theta^2.
+\end{align*}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig144.tex}
+    \caption{问题 12}
+    \label{fig:144}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig145.tex}
+    \caption{问题 13}
+    \label{fig:145}
+  \end{minipage}
+\end{figure}
+
+我们用 $\bm{e}_1, \bm{e}_2, \bm{e}_3$ 表示坐标方向的单位矢量。这三个矢量构成切空间的基底。
+
+\begin{arnoldprob}[13]
+  求 $\dd x_1, \dd x_2$ 和 $\dd x_3$ 在矢量 $\bm{e}_1, \bm{e}_2, \bm{e}_3$ 上的值。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $\dd x_i(\bm{e}_i) = 1/\sqrt{E_i}$，其余为零。特别是对笛卡尔坐标有 $\dd x(\bm{e}_x) = \dd y(\bm{e}_y) = \dd z(\bm{e}_z) = 1$；对柱坐标 $\dd r(\bm{e}_r) = \dd z(\bm{e}_z) = 1$，$\dd\varphi(\bm{e}_\varphi) = 1/r$（图~\ref{fig:145}）；对球坐标 $\dd R(\bm{e}_R) = 1$，$\dd\varphi(\bm{e}_\varphi) = 1/(R\cos\theta)$ 而 $\dd\theta(\bm{e}_\theta) = 1/R$。
+
+流形 $M$ 的度量和定向给出了 $M$ 在各点的有向欧氏三维空间构造的切空间。使用这个构造就可以讨论它们的数量积、矢量积和混合积。
+
+\begin{arnoldprob}[14]
+  计算 $[\bm{e}_1, \bm{e}_2]$，$(\bm{e}_R, \bm{e}_\theta)$ 和 $(\bm{e}_r, \bm{e}_\varphi, \bm{e}_z)$。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $\bm{e}_3,\; 0,\; 1$。
+
+在一个有向欧氏三维空间中每个矢量 $\bm{A}$ 都相应于一个 $1$-形式 $\omega_{\bm{A}}^1$ 和一个 $2$-形式 $\omega_{\bm{A}}^2$，定义如下：
+\[
+  \omega_{\bm{A}}^1(\bm{\xi}) = (\bm{A}, \bm{\xi}), \qquad
+  \omega_{\bm{A}}^2(\bm{\xi}, \bm{\eta}) = (\bm{A}, \bm{\xi}, \bm{\eta}), \qquad
+  \bm{\xi}, \bm{\eta} \in \R^3.
+\]
+矢量场和外形式的对应关系不依赖于坐标系而只依赖于欧氏构造和定向。因此流形 $M$ 上的每个矢量场 $\bm{A}$ 都对应于 $M$ 上的一个 $1$-微分形式 $\omega_{\bm{A}}^1$ 和一个 $2$-微分形式 $\omega_{\bm{A}}^2$。
+
+由矢量场变为外形式和反变回来的公式在各坐标系下形状不同。设在上述坐标 $x_1, x_2$ 和 $x_3$ 中，矢量场 $\bm{A}$ 的形状是
+\[
+  \bm{A} = A_1 \bm{e}_1 + A_2 \bm{e}_2 + A_3 \bm{e}_3
+\]
+（分量 $A_i$ 是 $M$ 上的光滑函数）。相应的 $1$-形式 $\omega_{\bm{A}}^1$ 应按基底 $\dd x_i$ 分解而 $2$-形式则按基底 $\dd x_i \wedge \dd x_j$ 分解。
+
+\begin{arnoldprob}[15]
+  已知矢量场 $\bm{A}$ 的分量，求 $1$-形式 $\omega_{\bm{A}}^1$ 和 $2$-形式 $\omega_{\bm{A}}^2$ 的分解式。
+\end{arnoldprob}
+\begin{arnoldsol}
+  我们有 $\omega_{\bm{A}}^1(\bm{e}_1) = (\bm{A}, \bm{e}_1) = A_1$。故 $(a_1\,\dd x_1 + a_2\,\dd x_2 + a_3\,\dd x_3)(\bm{e}_1) = a_1\,\dd x_1(\bm{e}_1) = a_1/\sqrt{E_1}$，由此知 $a_1 = A_1\sqrt{E_1}$，从而
+  \[
+    \omega_{\bm{A}}^1 = A_1\sqrt{E_1}\,\dd x_1 + A_2\sqrt{E_2}\,\dd x_2 + A_3\sqrt{E_3}\,\dd x_3.
+  \]
+  同样地有 $\omega_{\bm{A}}^2(\bm{e}_2, \bm{e}_3) = (\bm{A}, \bm{e}_2, \bm{e}_3) = A_1$，于是
+  \[
+    (a_1\,\dd x_2 \wedge \dd x_3 + a_2\,\dd x_3 \wedge \dd x_1 + a_3\,\dd x_1 \wedge \dd x_2)(\bm{e}_2, \bm{e}_3)
+    = a_1/\sqrt{E_2 E_3}.
+  \]
+  所以 $a_1 = A_1\sqrt{E_2 E_3}$ 而
+  \[
+    \omega_{\bm{A}}^2
+    = A_1\sqrt{E_2 E_3}\,\dd x_2 \wedge \dd x_3
+      + A_2\sqrt{E_3 E_1}\,\dd x_3 \wedge \dd x_1
+      + A_3\sqrt{E_1 E_2}\,\dd x_1 \wedge \dd x_2.
+  \]
+  特别是，在 $\R^3$ 的笛卡尔坐标、柱坐标和球坐标系下，矢量场
+  \begin{align*}
+    \bm{A} &= A_x \bm{e}_x + A_y \bm{e}_y + A_z \bm{e}_z
+            = A_r \bm{e}_r + A_\varphi \bm{e}_\varphi + A_z \bm{e}_z \\
+           &= A_R \bm{e}_R + A_\varphi \bm{e}_\varphi + A_\theta \bm{e}_\theta
+  \end{align*}
+  相应于 $1$-微分形式
+  \begin{align*}
+    \omega_{\bm{A}}^1
+      &= A_x\,\dd x + A_y\,\dd y + A_z\,\dd z
+       = A_r\,\dd r + r A_\varphi\,\dd\varphi + A_z\,\dd z \\
+      &= A_R\,\dd R + R\cos\theta\, A_\varphi\,\dd\varphi + R A_\theta\,\dd\theta
+  \end{align*}
+  和 $2$-微分形式
+  \begin{align*}
+    \omega_{\bm{A}}^2
+      &= A_x\,\dd y \wedge \dd z + A_y\,\dd z \wedge \dd x + A_z\,\dd x \wedge \dd y \\
+      &= r A_r\,\dd\varphi \wedge \dd z + A_\varphi\,\dd z \wedge \dd r + r A_z\,\dd r \wedge \dd\varphi \\
+      &= R^2\cos\theta\, A_R\,\dd\varphi \wedge \dd\theta
+         + R A_\varphi\,\dd\theta \wedge \dd R
+         + R\cos\theta\, A_\theta\,\dd R \wedge \dd\varphi.
+  \end{align*}
+\end{arnoldsol}
+
+流形 $M$ 上矢量场的一个例子是函数 $f: M \to \R$ 的梯度。回忆一下，函数的梯度即对应于微分
+\[
+  \omega_{\grad f}^1 = \dd f \qquad \text{亦即} \qquad \dd f(\bm{\xi}) = (\grad f, \bm{\xi}) \quad \forall \bm{\xi}
+\]
+的矢量场 $\grad f$。
+
+\begin{arnoldprob}[16]
+  求函数梯度在基底 $\bm{e}_1, \bm{e}_2, \bm{e}_3$ 下的分量。
+\end{arnoldprob}
+\begin{arnoldsol}
+  我们有 $\dd f = (\partial f/\partial x_1)\,\dd x_1 + (\partial f/\partial x_2)\,\dd x_2 + (\partial f/\partial x_3)\,\dd x_3$，由上题
+  \[
+    \grad f = \frac{1}{\sqrt{E_1}}\frac{\partial f}{\partial x_1}\bm{e}_1
+            + \frac{1}{\sqrt{E_2}}\frac{\partial f}{\partial x_2}\bm{e}_2
+            + \frac{1}{\sqrt{E_3}}\frac{\partial f}{\partial x_3}\bm{e}_3.
+  \]
+  在笛卡尔坐标系、柱坐标系和球坐标系下有
+  \begin{align*}
+    \grad f &= \frac{\partial f}{\partial x}\bm{e}_x + \frac{\partial f}{\partial y}\bm{e}_y + \frac{\partial f}{\partial z}\bm{e}_z \\
+            &= \frac{\partial f}{\partial r}\bm{e}_r + \frac{1}{r}\frac{\partial f}{\partial\varphi}\bm{e}_\varphi + \frac{\partial f}{\partial z}\bm{e}_z \\
+            &= \frac{\partial f}{\partial R}\bm{e}_R + \frac{1}{R\cos\theta}\frac{\partial f}{\partial\varphi}\bm{e}_\varphi + \frac{1}{R}\frac{\partial f}{\partial\theta}\bm{e}_\theta.
+  \end{align*}
+\end{arnoldsol}
+
+% ============================================================
+\section{\S 35\quad 微分形式的积分}
+\label{sec:35}
+
+我们要在这里定义链、链的边缘和微分形式在链上的积分的概念。
+
+微分形式的积分是诸如流体通过某一曲面的流量或力沿一路径之功这样一些概念在高维下的推广。
+
+\subsection*{A\quad 1-微分形式沿路径的积分}
+
+我们先从流形 $M$ 上的 $1$-微分形式 $\omega^1$ 之积分开始。令
+\[
+  \gamma : [0 \leqslant t \leqslant 1] \to M
+\]
+为光滑映射（“积分路径”）。微分形式 $\omega^1$ 在路径 $\gamma$ 上的积分定义为黎曼和的极限。每个黎曼和都由微分形式 $\omega^1$ 在一些切矢量 $\bm{\xi}_i$ 上之值构成（图~\ref{fig:146}）：
+\[
+  \int_\gamma \omega^1 = \lim_{\Delta \to 0} \sum_{i=1}^n \omega^1(\bm{\xi}_i).
+\]
+切矢量 $\bm{\xi}_i$ 作法如下：把区间 $0 \leqslant t \leqslant 1$ 用点 $t_i$ 分成小段 $\Delta_i: t_i \leqslant t \leqslant t_{i+1}$。区间 $\Delta_i$ 可以看作是 $t$ 轴在 $t_i$ 点的切矢量。它在 $M$ 于 $\gamma(t_i)$ 点的切空间上的象是
+\[
+  \bm{\xi}_i = \dd\gamma|_{t_i}(\Delta_i) \in TM_{\gamma(t_i)}.
+\]
+当最大区间 $\Delta_i$ 趋于零时黎曼和有极限。它就叫作 $1$-微分形式 $\omega^1$ 沿路径 $\gamma$ 的积分。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.50\textwidth}
+    \centering
+    \input{figures/tikz/fig146.tex}
+    \caption{沿一路径积分一个 $1$-形式}
+    \label{fig:146}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig147.tex}
+    \caption{在曲面上求积一个 $2$-形式}
+    \label{fig:147}
+  \end{minipage}
+\end{figure}
+
+$k$-微分形式在 $k$ 维曲面上的积分可按照类似模式来定义。把积分曲面分成小的曲边 $k$ 维平行体（图~\ref{fig:147}）；把这些平行体换成切空间上的平行体。微分形式在切空间上的平行体上之值之和当分割加细时有一个极限。我们先考虑一个特例。
+
+\subsection*{B\quad 有向欧氏空间 $\R^k$ 上的 $k$-微分形式之积分}
+
+令 $x_1, \dots, x_k$ 为 $\R^k$ 的一个有向坐标系。$\R^k$ 上每一个 $k$-微分形式都正比于 $\dd x_1 \wedge \cdots \wedge \dd x_k$，即可写为 $\omega^k = \varphi(x)\,\dd x_1 \wedge \cdots \wedge \dd x_k$，$\varphi(x)$ 是一个光滑函数。
+
+令 $D$ 为 $\R^k$ 中的一有界多面体（图~\ref{fig:148}）。定义形式 $\omega^k$ 在 $D$ 上的积分即为 $\varphi$ 的积分：
+\[
+  \int_D \omega^k = \int_D \varphi(x)\,\dd x_1 \cdots \dd x_k,
+\]
+右方的积分理解为通常的黎曼和极限。
+
+这个定义是按照以上的模式的，因为这时流形的切空间就是流形本身。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig148.tex}
+  \caption{在 $k$ 维空间中积分一个 $k$-形式}
+  \label{fig:148}
+\end{figure}
+
+\begin{arnoldprob}[1]
+  证明 $\int_D \omega^k$ 线性依赖于 $\omega^k$。
+\end{arnoldprob}
+
+\begin{arnoldprob}[2]
+  求证：若将 $D$ 分成两个不相交的多面体 $D_1$ 和 $D_2$，则
+  \[
+    \int_D \omega^k = \int_{D_1} \omega^k + \int_{D_2} \omega^k.
+  \]
+\end{arnoldprob}
+
+一般情况（$n$ 维空间的 $k$-形式）不易把分割的单元看成切空间的平行体；这个情况下面再考虑。
+
+\subsection*{C\quad 微分形式在映射下的性态}
+
+令 $f: M \to N$ 是光滑流形 $M$ 到光滑流形 $N$ 的可微映射，$\omega$ 是 $N$ 上的 $k$-微分形式（图~\ref{fig:149}）。这时在 $M$ 上也会出现一个适当确定的 $k$-微分形式 $f^* \omega$，定义为：对于切矢量 $\bm{\xi}_1, \dots, \bm{\xi}_k \in TM_x$，
+\[
+  (f^* \omega)(\bm{\xi}_1, \dots, \bm{\xi}_k) = \omega(f_* \bm{\xi}_1, \dots, f_* \bm{\xi}_k),
+\]
+$f_*$ 是映射 $f$ 的微分。换句话说，$f^* \omega$ 在矢量 $\bm{\xi}_1, \dots, \bm{\xi}_k$ 上之值等于 $\omega$ 在这些矢量的象上之值。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig149.tex}
+  \caption{$N$ 上的微分形式诱导出 $M$ 上的微分形式}
+  \label{fig:149}
+\end{figure}
+
+\begin{example}
+  若 $y = f(x_1, x_2) = x_1^2 + x_2^2$ 而 $\omega = \dd y$，则
+  \[
+    f^* \omega = 2x_1\,\dd x_1 + 2x_2\,\dd x_2.
+  \]
+\end{example}
+
+\begin{arnoldprob}[3]
+  证明 $f^*(\omega)$ 是 $M$ 上的一个 $k$-微分形式。
+\end{arnoldprob}
+
+\begin{arnoldprob}[4]
+  证明 $f^*$ 保持微分形式的运算：
+  \begin{align*}
+    f^*(\lambda_1 \omega_1 + \lambda_2 \omega_2) &= \lambda_1 f^*(\omega_1) + \lambda_2 f^*(\omega_2), \\
+    f^*(\omega_1 \wedge \omega_2) &= (f^* \omega_1) \wedge (f^* \omega_2).
+  \end{align*}
+\end{arnoldprob}
+
+\begin{arnoldprob}[5]
+  令 $g: L \to M$ 也是可微映射，证明 $(f \circ g)^* = g^* \circ f^*$。
+\end{arnoldprob}
+
+\begin{arnoldprob}[6]
+  令 $D_1, D_2$ 是有向 $k$ 维空间 $\R^k$ 中的紧凸多面体，$f: D_1 \to D_2$ 是一可微映射且将 $D_1$ 的内域保持定向地微分同胚\footnote{即一个 1-1 的具有可微逆的可微映射。}于 $D_2$ 之内域上。这时，对 $D_2$ 上的任意 $k$-微分形式 $\omega^k$，有
+  \[
+    \int_{D_1} f^* \omega^k = \int_{D_2} \omega^k.
+  \]
+\end{arnoldprob}
+\begin{arnoldhint}
+  这就是重积分的变量变换定理：
+  \[
+    \int_{D_1} \frac{\partial(y_1, \dots, y_k)}{\partial(x_1, \dots, x_k)} \varphi(y(x))\,\dd x_1 \cdots \dd x_k
+    = \int_{D_2} \varphi(y)\,\dd y_1 \cdots \dd y_k.
+  \]
+\end{arnoldhint}
+
+\subsection*{D\quad $n$ 维流形上的 $k$-形式的积分}
+
+令 $\omega$ 为 $n$ 维流形 $M$ 上的 $k$-微分形式。$D$ 是 $k$ 维欧氏空间 $\R^k$ 中的一个有界凸 $k$ 维多面体（图~\ref{fig:150}）。“积分路径”的作用将由 $M$ 的一个 $k$ 维胞腔 $\sigma$\footnote{胞腔 $\sigma$ 时常叫做奇异 $k$ 维多面体。}来承担，它可用 $\sigma = (D, f, Or)$ 来表示：
+\begin{enumerate}
+  \item $D \subset \R^k$ 是一个凸多面体；
+  \item $f: D \to M$ 是一个可微映射；
+  \item $Or$ 表示 $\R^k$ 的一个定向。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig150.tex}
+  \caption{奇异 $k$ 维多面体}
+  \label{fig:150}
+\end{figure}
+
+\begin{definition}[$k$-形式在胞腔上的积分]
+  $k$-形式 $\omega$ 在 $k$ 维胞腔 $\sigma$ 上的积分即相应的微分形式在 $D$ 上的积分：
+  \[
+    \int_\sigma \omega = \int_D f^* \omega.
+  \]
+\end{definition}
+
+\begin{arnoldprob}[7]
+  证明这个积分线性依赖于微分形式：
+  \[
+    \int_\sigma (\lambda_1 \omega_1 + \lambda_2 \omega_2) = \lambda_1 \int_\sigma \omega_1 + \lambda_2 \int_\sigma \omega_2.
+  \]
+\end{arnoldprob}
+
+仅定向与 $\sigma$ 不同的 $k$ 维胞腔称为负 $\sigma$，记作 $-\sigma$ 或 $-1 \cdot \sigma$（图~\ref{fig:151}）。
+
+\begin{center}
+  \input{figures/tikz/fig151.tex}
+  \captionof{figure}{问题 8}
+  \label{fig:151}
+\end{center}
+
+\begin{arnoldprob}[8]
+  证明当定向改变时积分变号：
+  \[
+    \int_{-\sigma} \omega = -\int_\sigma \omega.
+  \]
+\end{arnoldprob}
+
+\subsection*{E\quad 链}
+
+集 $f(D)$ 不一定是 $M$ 的光滑子流形。它可能“自交”，也可能“折返”甚至可能化为一点。然而即令在一维情况下，限制积分路径只由一段构成，是显然不方便的。考虑由几段组成的积分路径，每一段可以按不同方向、乃至不止一次地走过，这是有用的。高维情况类此的概念称为链。
+
+\begin{definition}[$k$ 维链]
+  流形 $M$ 上的 $k$ 维链包含了 $M$ 上有限多个 $k$ 维有向胞腔 $\sigma_1, \dots, \sigma_r$ 和整数 $m_1, \dots, m_r$（称为重数，它们可正或负或 $0$）。链记作
+  \[
+    c_k = m_1 \sigma_1 + \cdots + m_r \sigma_r,
+  \]
+  我们引入自然的等同关系：
+  \[
+    m_1 \sigma + m_2 \sigma = (m_1 + m_2)\sigma, \qquad
+    m_1 \sigma_1 + m_2 \sigma_2 = m_2 \sigma_2 + m_1 \sigma_1, \qquad
+    0\sigma = 0, \qquad c_k + 0 = c_k.
+  \]
+\end{definition}
+
+\begin{arnoldprob}[9]
+  证明 $M$ 上所有 $k$ 维链的集是一个可换群，如果我们定义链的加法为
+  \[
+    (m_1 \sigma_1 + \cdots + m_r \sigma_r) + (m_1' \sigma_1' + \cdots + m_{r'}' \sigma_{r'}')
+    = m_1 \sigma_1 + \cdots + m_r \sigma_r + m_1' \sigma_1' + \cdots + m_{r'}' \sigma_{r'}'.
+  \]
+\end{arnoldprob}
+
+\subsection*{F\quad 例：多面体的边缘}
+
+令 $D$ 是 $k$ 维欧氏空间 $\R^k$ 中的一个凸有向 $k$ 维多面体。$D$ 的边缘是 $\R^k$ 的一个 $(k-1)$-链 $\partial D$，定义如下（图~\ref{fig:152}）。
+
+链 $\partial D$ 的胞腔 $\sigma_i$ 即多面体 $D$ 的 $(k-1)$-维面 $D_i$ 以及将面嵌入 $\R^k$ 的映射 $f_i: D_i \to \R^k$，以及如下定义的定向 $Or_i$；重数都等于 $1$：
+\[
+  \partial D = \sum \sigma_i, \qquad \sigma_i = (D_i, f_i, Or_i).
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig152.tex}
+  \caption{有向边缘}
+  \label{fig:152}
+\end{figure}
+
+\noindent\textbf{边缘的定向规则}\quad 令 $\bm{e}_1, \dots, \bm{e}_k$ 是 $\R^k$ 的有向标架。令 $D_i$ 是 $D$ 的一个面。取 $D_i$ 的一个内点由此作 $D$ 的外法线矢量 $\bm{n}$。取 $D_i$ 上的一个标架 $\bm{f}_1, \dots, \bm{f}_{k-1}$，使 $(\bm{n}, \bm{f}_1, \dots, \bm{f}_{k-1})$ 有正确定向（即与 $\bm{e}_1, \dots, \bm{e}_k$ 相同的定向），即以之为 $D_i$ 的定向标架。
+
+可以同样定义链的边缘。令 $\sigma = (D, f, Or)$ 是流形 $M$ 的一个 $k$ 维胞腔。其边缘是由胞腔 $\sigma_i = (D_i, f_i, Or_i)$ 组成的 $(k-1)$-链：$\partial\sigma = \sum \sigma_i$，$D_i$ 是 $D$ 的 $(k-1)$-维面，$Or_i$ 是按以上规则取的定向而 $f_i$ 是映射 $f: D \to M$ 在 $D_i$ 上的限制。
+
+$M$ 之 $k$-维链 $c_k$ 的边缘 $\partial c_k$ 就是 $c_k$ 中各胞腔边缘按其重数求和（图~\ref{fig:153}）：
+\[
+  \partial c_k = \partial(m_1 \sigma_1 + \cdots + m_r \sigma_r) = m_1 \partial\sigma_1 + \cdots + m_r \partial\sigma_r,
+\]
+$\partial c_k$ 显然是 $M$ 的一个 $(k-1)$-链\footnote{这里只讨论 $k > 1$。如果作下述规定，则 $1$ 维链也包括在一般格式中了：$0$ 维链就是附有重数的有限多个点的集；有向区间 $\overrightarrow{AB}$ 的边缘是 $B - A$（$B$ 的重数是 $1$，$A$ 的重数是 $-1$）；一点的边缘是空集。}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig153.tex}
+  \caption{链的边缘}
+  \label{fig:153}
+\end{figure}
+
+\begin{arnoldprob}[10]
+  证明任意链的边缘的边缘为零：$\partial\partial c_k = 0$。
+\end{arnoldprob}
+\begin{arnoldhint}
+  由于 $\partial$ 为线性，只对一个凸多面体 $D$ 证明 $\partial\partial D = 0$ 就行了。这只要证明 $D$ 的每一个 $(k-2)$-维面都在 $\partial\partial D$ 中出现两次而且重数反号。只需对 $k = 2$（平面截口）来证明即可。
+\end{arnoldhint}
+
+\subsection*{G\quad 微分形式在链上的积分}
+
+令 $\omega^k$ 为 $M$ 上的 $k$-形式，$c_k = \sum m_i \sigma_i$ 是 $M$ 上的 $k$-链。形式 $\omega^k$ 在 $c_k$ 上的积分定义为胞腔上的积分并按重数求和：
+\[
+  \int_{c_k} \omega^k = \sum m_i \int_{\sigma_i} \omega^k.
+\]
+
+\begin{arnoldprob}[11]
+  证明积分对微分形式是线性的：
+  \[
+    \int_{c_k} (\omega_1^k + \omega_2^k) = \int_{c_k} \omega_1^k + \int_{c_k} \omega_2^k.
+  \]
+\end{arnoldprob}
+
+\begin{arnoldprob}[12]
+  证明一个固定的形式 $\omega^k$ 在链 $c_k$ 上的积分定义了链群到实数集的一个同态。
+\end{arnoldprob}
+
+\begin{example}
+  令 $M$ 为平面 $\{(p, q)\}$，$\omega^1$ 为 $p\,\dd q$，$c_1$ 是一个一重胞腔 $\sigma$：
+  \[
+    [0 \leqslant t \leqslant 2\pi] \xrightarrow{f} (p = \cos t,\; q = \sin t)
+  \]
+  所成的链。这时 $\int_{c_1} p\,\dd q = \pi$。一般说来若链 $c_1$ 表示一个区域 $G$ 的边缘（图~\ref{fig:154}），则 $\int_{c_1} p\,\dd q$ 等于 $\pm(G\text{ 之面积})$，符号视矢量对（外法线，有向边缘矢量）与 $(p\text{ 轴},\, q\text{ 轴})$ 有相同或相反定向而定。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig154.tex}
+  \caption{$p\,\dd q$ 沿区域边缘之积分等于此区域的面积}
+  \label{fig:154}
+\end{figure}
+
+\begin{example}
+  令 $M$ 为有向 $3$ 维欧氏空间 $\R^3$。$M$ 上每个 $1$-形式 $\omega^1$ 都相应于一个矢量场 $\bm{A}$（$\omega^1 = \omega_{\bm{A}}^1$），而
+  \[
+    \omega_{\bm{A}}^1(\bm{\xi}) = (\bm{A}, \bm{\xi}).
+  \]
+  $\omega_{\bm{A}}^1$ 在表示曲线 $l$ 的链 $c_1$ 上的积分称为 $\bm{A}$ 在曲线 $l$ 上的环流：
+  \[
+    \int_{c_1} \omega_{\bm{A}}^1 = \int_l (\bm{A}, \dd\bm{l}).
+  \]
+  $M$ 上的每个 $2$-形式 $\omega^2$ 也相应于某个矢量场 $\bm{A}$（$\omega^2 = \omega_{\bm{A}}^2,\; \omega_{\bm{A}}^2(\bm{\xi}, \bm{\eta}) = (\bm{A}, \bm{\xi}, \bm{\eta})$）。形式 $\omega_{\bm{A}}^2$ 在表示一个有向曲面 $S$ 的链 $c_2$ 上的积分称为矢量场 $\bm{A}$ 穿过曲面 $S$ 的通量：
+  \[
+    \int_{c_2} \omega_{\bm{A}}^2 = \iint_S (\bm{A}, \dd\bm{n}).
+  \]
+\end{example}
+
+\begin{arnoldprob}[13]
+  求矢量场 $\bm{A} = (1/R^2)\bm{e}_R$ 在球面 $x^2 + y^2 + z^2 = 1$ 上的通量，球面定向由 $z = 1$ 处的矢量 $\bm{e}_x, \bm{e}_y$ 决定。求此场穿过椭球面 $(x^2/a^2) + (y^2/b^2) + z^2 = 1$ 的通量，定向同上。
+\end{arnoldprob}
+\begin{arnoldhint}
+  参看\hyperref[sec:36]{节~36H}。
+\end{arnoldhint}
+
+\begin{arnoldprob}[14]
+  设在 $2n$ 维空间 $\R^{2n} = \{(p_1, \dots, p_n;\, q_1, \dots, q_n)\}$ 中有一个 $2$ 维链 $c_2$ 表示边缘为 $l$ 的 $2$ 维有向曲面 $S$。试求
+  \[
+    \int_{c_2} \dd p_1 \wedge \dd q_1 + \cdots + \dd p_n \wedge \dd q_n
+    \qquad \text{和} \qquad
+    \int_l p_1\,\dd q_1 + \cdots + p_n\,\dd q_n.
+  \]
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad 它们是 $S$ 在 $2$ 维坐标平面 $(p_i, q_i)$ 上之投影的有向面积之和。
+
+% ============================================================
+\section{\S 36\quad 外微分}
+\label{sec:36}
+
+我们在这里定义 $k$-形式的外微分并证明斯托克斯定理：一个微分形式的外微分在一个链上的积分等于这个微分形式本身在链的边缘上的积分。
+
+\subsection*{A\quad 例：矢量场的散度}
+
+流形 $M$ 上的一个 $k$-形式 $\omega$ 的外导数是同一流形上的一个 $(k+1)$-形式 $\dd\omega$。由一个形式变到其外导数相当于作一个函数的微分或求一矢量场的散度。我们回顾一下散度的定义。
+
+令 $\bm{A}$ 为有向三维欧氏空间 $\R^3$ 上的一个矢量场，$S$ 为顶点在 $x$ 的三个棱 $\bm{\xi}_1, \bm{\xi}_2, \bm{\xi}_3$ 所成的平行六面体 $\Pi$ 之边缘（图~\ref{fig:155}）。考虑场 $\bm{A}$ 穿过表面 $S$ 的（“向外的”）通量：
+\[
+  F(\Pi) = \iint_S (\bm{A}, \dd\bm{n}).
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig155.tex}
+  \caption{矢量场散度的定义}
+  \label{fig:155}
+\end{figure}
+
+若平行六面体 $\Pi$ 很小，通量 $F$ 就近似于平行六面体体积 $V = (\bm{\xi}_1, \bm{\xi}_2, \bm{\xi}_3)$ 与 $x$ 点“源密度”之积。后者即
+\[
+  \lim_{\varepsilon \to 0} \frac{F(\varepsilon\Pi)}{\varepsilon^3 V},
+\]
+$\varepsilon\Pi$ 是以 $\varepsilon\bm{\xi}_1, \varepsilon\bm{\xi}_2, \varepsilon\bm{\xi}_3$ 为棱的平行六面体。这个极限并不依赖于平行六面体 $\Pi$ 的选取而只与点 $x$ 有关，并称为矢量场 $\bm{A}$ 在 $x$ 的散度 $\divg\bm{A}$。
+
+要想进到高维情况，我们注意到“$\bm{A}$ 穿过曲面单元的通量”是一个 $2$-形式，我们称为 $\omega_{\bm{A}}^2$。于是散度就是 $3$-形式 $\omega^3 = \divg\bm{A}\,\dd x \wedge \dd y \wedge \dd z$ 表达式之密度，而因为
+\[
+  \omega^3(\bm{\xi}_1, \bm{\xi}_2, \bm{\xi}_3) = \divg\bm{A} \cdot V(\bm{\xi}_1, \bm{\xi}_2, \bm{\xi}_3),
+\]
+故散度表示“单元平行六面体中的源”。
+
+$n$ 维流形 $M$ 上的 $k$-形式 $\omega^k$ 的外导数 $\dd\omega^k$ 可以定义为 $\omega^k$ 在 $(k+1)$-维平行体之边缘上的积分的主要重线性部分。
+
+\subsection*{B\quad 外导数的定义}
+
+我们来规定形式 $\dd\omega$ 在 $M$ 之 $x$ 点的 $k+1$ 个切矢量 $\bm{\xi}_1, \dots, \bm{\xi}_{k+1}$ 上的值。为此，在 $M$ 的 $x$ 的某邻域中取某坐标系，即由欧氏空间 $\R^n$ 中点 $O$ 的一邻域到 $M$ 中 $x$ 的某邻域的可微映射 $f$（图~\ref{fig:156}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig156.tex}
+  \caption{曲边平行体 $\Pi$}
+  \label{fig:156}
+\end{figure}
+
+矢量 $\bm{\xi}_1, \dots, \bm{\xi}_{k+1} \in TM_x$ 在 $f$ 的微分下的原象位于 $\R^n$ 在 $O$ 点的切空间中，所以可以把这些原象看作矢量
+\[
+  \bm{\xi}_1^*, \dots, \bm{\xi}_{k+1}^* \in \R^n.
+\]
+取这些矢量在 $\R^n$ 中所张的平行体 $\Pi^*$（严格说来，我们必须把 $\R^{k+1}$ 中的标准有向立方体及其到 $\Pi^*$ 上之线性映射看作 $\R^n$ 中的一个 $(k+1)$-胞腔。此映射把边 $\bm{e}_1, \dots, \bm{e}_{k+1}$ 映为 $\bm{\xi}_1^*, \dots, \bm{\xi}_{k+1}^*$）。映射 $f$ 把 $\Pi^*$ 映为 $M$ 上一个 $(k+1)$-维胞腔 $\Pi$（即一个“曲边平行体”）。胞腔 $\Pi$ 的边缘是一个 $k$-链 $\partial\Pi$。考虑形式 $\omega^k$ 在 $\Pi$ 的边缘 $\partial\Pi$ 上的积分：
+\[
+  F(\bm{\xi}_1, \dots, \bm{\xi}_{k+1}) = \int_{\partial\Pi} \omega^k.
+\]
+
+\begin{example}
+  我们将把光滑函数 $\varphi: M \to \R$ 称为 $M$ 上的 $0$-形式，$0$-形式 $\varphi$ 在 $0$-链 $c_0 = \sum m_i A_i$（$m_i$ 是整数，$A_i$ 是 $M$ 上之点）上的积分是
+  \[
+    \int_{c_0} \varphi = \sum m_i \varphi(A_i).
+  \]
+  这时以上的定义将给出函数 $\varphi$ 的“增量” $F(\bm{\xi}_1) = \varphi(x_1) - \varphi(x)$（图~\ref{fig:157}），而 $F(\bm{\xi}_1)$ 在 $0$ 的主要线性部分只不过是 $\varphi$ 的微分。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig157.tex}
+  \caption{一维平行体边缘上的积分是函数的改变量}
+  \label{fig:157}
+\end{figure}
+
+\begin{arnoldprob}[1]
+  证明函数 $F(\bm{\xi}_1, \dots, \bm{\xi}_{k+1})$ 对 $\bm{\xi}$ 是斜对称的。
+\end{arnoldprob}
+
+可以看到，“增量” $F(\bm{\xi}_1, \dots, \bm{\xi}_{k+1})$ 的主要 $(k+1)$-线性部分是 $M$ 在 $x$ 处的切空间 $TM_x$ 上的一个 $(k+1)$-形式在 $\bm{\xi}_1, \dots, \bm{\xi}_{k+1}$ 上的值。这个形式不依赖于用以定义曲边平行体的坐标系。它称为形式 $\omega^k$（在 $x$ 点的）外导数或外微分并记作 $\dd\omega^k$。
+
+\subsection*{C\quad 关于外微分的一个定理}
+
+\begin{theorem}
+  存在一个 $TM_x$ 上的唯一 $(k+1)$-形式 $\Omega$，它是曲边平行体边缘上的积分 $F(\varepsilon\bm{\xi}_1, \dots, \varepsilon\bm{\xi}_{k+1})$ 在 $0$ 处的 $(k+1)$-线性主部，即
+  \begin{equation}
+    F(\varepsilon\bm{\xi}_1, \dots, \varepsilon\bm{\xi}_{k+1})
+    = \varepsilon^{k+1} \Omega(\bm{\xi}_1, \dots, \bm{\xi}_{k+1}) + o(\varepsilon^{k+1})
+    \qquad (\varepsilon \to 0).
+    \label{eq:36-1}
+  \end{equation}
+  形式 $\Omega$ 与定义 $F$ 时用的坐标系无关。若形式 $\omega^k$ 在 $M$ 的局部坐标系 $x_1, \dots, x_n$ 中可以写为
+  \[
+    \omega^k = \sum a_{i_1 \cdots i_k}\,\dd x_{i_1} \wedge \cdots \wedge \dd x_{i_k},
+  \]
+  则 $\Omega$ 可写为
+  \begin{equation}
+    \Omega = \dd\omega^k = \sum \dd a_{i_1 \cdots i_k} \wedge \dd x_{i_1} \wedge \cdots \wedge \dd x_{i_k}.
+    \label{eq:36-2}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  我们将对 $x_1, x_2$ 平面上的形式 $\omega^1 = a(x_1, x_2)\,\dd x_1$ 来证明此定理。一般情况下的证明完全类似，但计算更为冗长。
+
+  我们来计算 $F(\bm{\xi}, \bm{\eta})$，即 $\omega^1$ 在以 $\bm{\xi}, \bm{\eta}$ 为棱以 $0$ 为顶点的平行四边形（图~\ref{fig:158}）边缘上的积分。链 $\partial\Pi$ 由区间 $0 \leqslant t \leqslant 1$ 到平面上的四个映射：$t \to \bm{\xi} t$，$t \to \bm{\xi} + \bm{\eta} t$，$t \to \bm{\eta} t$，$t \to \bm{\eta} + \bm{\xi} t$ 组成，其重数各为 $1, 1, -1, -1$。因此
+  \[
+    \int_{\partial\Pi} \omega^1
+    = \int_0^1 \Bigl\{ \bigl[a(\bm{\xi} t) - a(\bm{\xi} t + \bm{\eta})\bigr]\xi_1
+                     - \bigl[a(\bm{\eta} t) - a(\bm{\eta} t + \bm{\xi})\bigr]\eta_1 \Bigr\}\,\dd t,
+  \]
+  这里 $\xi_1 = \dd x_1(\bm{\xi}),\; \eta_1 = \dd x_1(\bm{\eta}),\; \xi_2 = \dd x_2(\bm{\xi}),\; \eta_2 = \dd x_2(\bm{\eta})$ 是矢量 $\bm{\xi}$ 和 $\bm{\eta}$ 的分量。但是
+  \[
+    a(\bm{\xi} t + \bm{\eta}) - a(\bm{\xi} t)
+    = \frac{\partial a}{\partial x_1}\eta_1 + \frac{\partial a}{\partial x_2}\eta_2 + O(\bm{\xi}^2, \bm{\eta}^2)
+  \]
+  （导数是在 $x_1 = x_2 = 0$ 处取的）。同样
+  \[
+    a(\bm{\eta} t + \bm{\xi}) - a(\bm{\eta} t)
+    = \frac{\partial a}{\partial x_1}\xi_1 + \frac{\partial a}{\partial x_2}\xi_2 + O(\bm{\xi}^2, \bm{\eta}^2).
+  \]
+  在积分中应用这些式子即得
+  \[
+    F(\bm{\xi}, \bm{\eta}) = \int_{\partial\Pi} \omega^1
+    = -\frac{\partial a}{\partial x_2}(\xi_1 \eta_2 - \xi_2 \eta_1) + o(\bm{\xi}^2, \bm{\eta}^2).
+  \]
+  \eqref{eq:36-1} 中提出的 $F$ 的主要双线性部分恰好是 $2$-形式
+  \[
+    \Omega = \frac{\partial a}{\partial x_2}\,\dd x_2 \wedge \dd x_1
+  \]
+  在一对矢量 $\bm{\xi}, \bm{\eta}$ 上之值。因此所得的外形式即 \eqref{eq:36-2}：
+  \[
+    \dd a \wedge \dd x_1
+    = \frac{\partial a}{\partial x_1}\,\dd x_1 \wedge \dd x_1
+      + \frac{\partial a}{\partial x_2}\,\dd x_2 \wedge \dd x_1
+    = \frac{\partial a}{\partial x_2}\,\dd x_2 \wedge \dd x_1.
+  \]
+  最后，若坐标系由 $x_1, x_2$ 变为其它的坐标系（图~\ref{fig:159}），平行四边形 $\Pi$ 变为一个很接近的曲边平行四边形 $\Pi'$，于是积分值之差 $\int_{\partial\Pi}\omega^1 - \int_{\partial\Pi'}\omega^1$ 将是高于 $2$ 阶的小量（请加证明！）。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig158.tex}
+    \caption{关于外导数的定理}
+    \label{fig:158}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig159.tex}
+    \caption{外微分对坐标系的独立性}
+    \label{fig:159}
+  \end{minipage}
+\end{figure}
+
+\begin{arnoldprob}[2]
+  作出一般情况下该定理的证明。
+\end{arnoldprob}
+
+\begin{arnoldprob}[3]
+  证明和与积的微分公式：
+  \[
+    \dd(\omega_1 + \omega_2) = \dd\omega_1 + \dd\omega_2
+  \]
+  和
+  \[
+    \dd(\omega^k \wedge \omega^l) = \dd\omega^k \wedge \omega^l + (-1)^k \omega^k \wedge \dd\omega^l.
+  \]
+\end{arnoldprob}
+
+\begin{arnoldprob}[4]
+  证明微分的微分为零：$\dd\dd = 0$。
+\end{arnoldprob}
+
+\begin{arnoldprob}[5]
+  令 $f: M \to N$ 是一光滑映射，$\omega$ 是 $N$ 上的一个 $k$-形式。证明 $f^*(\dd\omega) = \dd(f^* \omega)$。
+\end{arnoldprob}
+
+\subsection*{D\quad 斯托克斯公式}
+
+关于外微分的定理的最重要的一个推论是牛顿--莱布尼兹--高斯--格林--奥斯特洛格拉茨基--斯托克斯--庞加莱公式：
+\begin{equation}
+  \int_{\partial c} \omega = \int_c \dd\omega,
+  \label{eq:36-3}
+\end{equation}
+$c$ 是流形 $M$ 上任一个 $(k+1)$-链，$\omega$ 是 $M$ 上任意的 $k$-形式。
+
+\begin{proof}
+  为证明此公式只需考虑链由一个胞腔组成的情况即可。先设这个胞腔 $\sigma$ 是有向平行体 $\Pi \subset \R^{k+1}$（图~\ref{fig:160}）。
+
+  我们把 $\Pi$ 分割为 $N^{k+1}$ 个与 $\Pi$ 相似的全等的小平行体 $\Pi_i$。于是，显然有
+  \[
+    \int_{\partial\Pi} \omega = \sum_{i=1}^{N^{k+1}} F_i, \qquad F_i = \int_{\partial\Pi_i} \omega.
+  \]
+  由公式 \eqref{eq:36-1}，我们有
+  \[
+    F_i = \dd\omega(\bm{\xi}_1^i, \dots, \bm{\xi}_{k+1}^i) + o(N^{-(k+1)}),
+  \]
+  这里 $\bm{\xi}_1^i, \dots, \bm{\xi}_{k+1}^i$ 是 $\Pi_i$ 的棱。但 $\sum_{i=1}^{N^{k+1}} \dd\omega(\bm{\xi}_1^i, \dots, \bm{\xi}_{k+1}^i)$ 是 $\int_\Pi \dd\omega$ 的黎曼和。很容易验证 $o(N^{-(k+1)})$ 是一致的，所以
+  \[
+    \lim_{N \to \infty} \sum_{i=1}^{N^{k+1}} F_i
+    = \lim_{N \to \infty} \sum_{i=1}^{N^{k+1}} \dd\omega(\bm{\xi}_1^i, \dots, \bm{\xi}_{k+1}^i)
+    = \int_\Pi \dd\omega.
+  \]
+  最后，我们得到
+  \[
+    \int_{\partial\Pi} \omega = \sum F_i = \lim_{N \to \infty} \sum F_i = \int_\Pi \dd\omega.
+  \]
+  对于其多面体为平行体的链，由此自然有 \eqref{eq:36-3} 式。
+
+  为对任意凸多面体 $D$ 证明 \eqref{eq:36-3}，只需对一个单形\footnote{一个二维单形即一个三角形，三维单形是四面体，而 $k$ 维单形则是 $\R^k$ 中不位于任一个 $(k-1)$ 维平面上的 $k+1$ 个点的凸包。例：$\{x \in \R^k,\; x_i \geqslant 0 \text{ 且 } \sum_{i=1}^k x_i \leqslant 1\}$。}证明它即可，因为 $D$ 总可分割为单形（图~\ref{fig:161}）：
+  \[
+    D = \sum D_i, \qquad \partial D = \sum \partial D_i.
+  \]
+  我们将对一个单形证明公式 \eqref{eq:36-3}。注意，一个 $k$ 维有向立方体总可以这样映为一个 $k$ 维单形使：
+  \begin{enumerate}
+    \item 立方体的内域微分同胚于单形的内域且保持定向；
+    \item 立方体某些 $(k-1)$ 维面的内域微分同胚于单形的面的内域，且也保持定向；立方体的其它 $(k-1)$ 维面映到单形的 $(k-2)$ 维面上。
+  \end{enumerate}
+  例如在 $k = 2$ 时，映正方形 $0 \leqslant x_1, x_2 \leqslant 1$ 为一个三角形的这样的一个映射将是 $y_1 = x_1,\; y_2 = x_1 x_2$（图~\ref{fig:162}）。于是对单形的公式 \eqref{eq:36-3} 将由对立方体的公式 \eqref{eq:36-3} 和变量变换公式得出（参见\hyperref[sec:35]{节~35C}）。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig160.tex}
+    \caption{对于平行体的斯托克斯定理的证明}
+    \label{fig:160}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig161.tex}
+    \caption{凸多面体分为单形}
+    \label{fig:161}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig162.tex}
+  \caption{对单形证明斯托克斯公式}
+  \label{fig:162}
+\end{figure}
+
+\begin{example}
+  考虑坐标为 $p_1, \dots, p_n, q_1, \dots, q_n$ 的 $\R^{2n}$ 上的 $1$-形式
+  \[
+    \omega^1 = p_1\,\dd q_1 + \cdots + p_n\,\dd q_n = \bm{p}\,\dd\bm{q}.
+  \]
+  这时 $\dd\omega^1 = \dd p_1 \wedge \dd q_1 + \cdots + \dd p_n \wedge \dd q_n = \dd\bm{p} \wedge \dd\bm{q}$，所以
+  \[
+    \iint_{c_2} \dd\bm{p} \wedge \dd\bm{q} = \int_{\partial c_2} \bm{p}\,\dd\bm{q}.
+  \]
+  特别是在 $c_2$ 为闭曲面（$\partial c_2 = 0$）时，$\iint_{c_2} \dd\bm{p} \wedge \dd\bm{q} = 0$。
+\end{example}
+
+\subsection*{E\quad 例 2——矢量分析}
+
+在一个 $3$ 维有向黎曼空间 $M$ 中，每个矢量场 $\bm{A}$ 都对应于一个 $1$-形式 $\omega_{\bm{A}}^1$ 和一个 $2$-形式 $\omega_{\bm{A}}^2$。因此，外微分可以看成是对矢量的运算。
+
+$0$-形式（即函数），$1$-形式和 $2$-形式的外微分对应于梯度、旋度和散度如下：
+\[
+  \dd f = \omega_{\grad f}^1, \qquad
+  \dd\omega_{\bm{A}}^1 = \omega_{\curl\bm{A}}^2, \qquad
+  \dd\omega_{\bm{A}}^2 = (\divg\bm{A})\,\omega^3
+\]
+（$\omega^3$ 就是 $M$ 的体积元素）。因此由 \eqref{eq:36-3} 式有：
+\begin{align*}
+  f(y) - f(x) &= \int_l (\grad f, \dd\bm{l}), && \text{若 } \partial l = y - x, \\
+  \int_l (\bm{A}, \dd\bm{l}) &= \iint_S (\curl\bm{A}, \dd\bm{n}), && \text{若 } \partial S = l, \\
+  \iint_S (\bm{A}, \dd\bm{n}) &= \iiint_D (\divg\bm{A})\,\omega^3, && \text{若 } \partial D = S.
+\end{align*}
+
+\begin{arnoldprob}[6]
+  证明
+  \begin{align*}
+    \divg[\bm{A}, \bm{B}] &= (\curl\bm{A}, \bm{B}) - (\curl\bm{B}, \bm{A}), \\
+    \curl(a\bm{A}) &= [\grad a, \bm{A}] + a\curl\bm{A}, \\
+    \divg(a\bm{A}) &= (\grad a, \bm{A}) + a\divg\bm{A}.
+  \end{align*}
+\end{arnoldprob}
+\begin{arnoldhint}
+  对微分形式的积用求导公式：
+  \[
+    \dd(\omega_{[\bm{A}, \bm{B}]}^2) = \dd(\omega_{\bm{A}}^1 \wedge \omega_{\bm{B}}^1)
+    = \dd\omega_{\bm{A}}^1 \wedge \omega_{\bm{B}}^1 - \omega_{\bm{A}}^1 \wedge \dd\omega_{\bm{B}}^1.
+  \]
+\end{arnoldhint}
+
+\begin{arnoldprob}[7]
+  证明 $\curl\grad = 0$，$\divg\curl = 0$。
+\end{arnoldprob}
+\begin{arnoldhint}
+  $\dd\dd = 0$。
+\end{arnoldhint}
+
+\subsection*{F\quad 附录 1：三正交坐标系中的矢量运算}
+
+令 $x_1, x_2, x_3$ 为 $M$ 上一个三正交坐标系，$\dd s^2 = E_1\,\dd x_1^2 + E_2\,\dd x_2^2 + E_3\,\dd x_3^2$，而 $\bm{e}_i$ 是单位坐标矢量（参见\hyperref[sec:34]{节~34E}）。
+
+\begin{arnoldprob}[8]
+  已知矢量场 $\bm{A} = A_1\bm{e}_1 + A_2\bm{e}_2 + A_3\bm{e}_3$ 之分量，求其旋度的分量。
+\end{arnoldprob}
+\begin{arnoldsol}
+  由\hyperref[sec:34]{节~34E}，
+  \[
+    \omega_{\bm{A}}^1 = A_1\sqrt{E_1}\,\dd x_1 + A_2\sqrt{E_2}\,\dd x_2 + A_3\sqrt{E_3}\,\dd x_3.
+  \]
+  所以
+  \[
+    \dd\omega_{\bm{A}}^1
+    = \left(\frac{\partial(A_3\sqrt{E_3})}{\partial x_2} - \frac{\partial(A_2\sqrt{E_2})}{\partial x_3}\right)\dd x_2 \wedge \dd x_3 + \cdots
+    = \omega_{\curl\bm{A}}^2.
+  \]
+  由\hyperref[sec:34]{节~34E}，我们有
+  \begin{align*}
+    \curl\bm{A}
+      &= \frac{1}{\sqrt{E_2 E_3}}\left(\frac{\partial(A_3\sqrt{E_3})}{\partial x_2} - \frac{\partial(A_2\sqrt{E_2})}{\partial x_3}\right)\bm{e}_1 + \cdots \\
+      &= \frac{1}{\sqrt{E_1 E_2 E_3}} \begin{vmatrix}
+           \sqrt{E_1}\,\bm{e}_1 & \sqrt{E_2}\,\bm{e}_2 & \sqrt{E_3}\,\bm{e}_3 \\[4pt]
+           \dfrac{\partial}{\partial x_1} & \dfrac{\partial}{\partial x_2} & \dfrac{\partial}{\partial x_3} \\[8pt]
+           A_1\sqrt{E_1} & A_2\sqrt{E_2} & A_3\sqrt{E_3}
+         \end{vmatrix}.
+  \end{align*}
+  特别是，在 $\R^3$ 的笛卡尔坐标系、柱坐标系和球坐标系中分别有
+  \begin{align*}
+    \curl\bm{A}
+      &= \left(\frac{\partial A_z}{\partial y} - \frac{\partial A_y}{\partial z}\right)\bm{e}_x
+         + \left(\frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x}\right)\bm{e}_y
+         + \left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right)\bm{e}_z \\
+      &= \frac{1}{r}\left(\frac{\partial A_z}{\partial\varphi} - \frac{\partial(r A_\varphi)}{\partial z}\right)\bm{e}_r
+         + \left(\frac{\partial A_r}{\partial z} - \frac{\partial A_z}{\partial r}\right)\bm{e}_\varphi
+         + \frac{1}{r}\left(\frac{\partial(r A_\varphi)}{\partial r} - \frac{\partial A_r}{\partial\varphi}\right)\bm{e}_z \\
+      &= \frac{1}{R\cos\theta}\left(\frac{\partial A_\theta}{\partial\varphi} - \frac{\partial(A_\varphi\cos\theta)}{\partial\theta}\right)\bm{e}_R
+         + \frac{1}{R}\left(\frac{\partial A_R}{\partial\theta} - \frac{\partial(R A_\theta)}{\partial R}\right)\bm{e}_\varphi \\
+      &\quad + \frac{1}{R}\left(\frac{\partial(R A_\varphi)}{\partial R} - \frac{1}{\cos\theta}\frac{\partial A_R}{\partial\varphi}\right)\bm{e}_\theta.
+  \end{align*}
+\end{arnoldsol}
+
+\begin{arnoldprob}[9]
+  求矢量场 $\bm{A} = A_1\bm{e}_1 + A_2\bm{e}_2 + A_3\bm{e}_3$ 的散度。
+\end{arnoldprob}
+\begin{arnoldsol}
+  $\omega_{\bm{A}}^2 = A_1\sqrt{E_2 E_3}\,\dd x_2 \wedge \dd x_3 + A_2\sqrt{E_3 E_1}\,\dd x_3 \wedge \dd x_1 + \cdots$，所以
+  \[
+    \dd\omega_{\bm{A}}^2
+    = \frac{\partial}{\partial x_1}(A_1\sqrt{E_2 E_3})\,\dd x_1 \wedge \dd x_2 \wedge \dd x_3 + \cdots.
+  \]
+  但由散度的定义
+  \[
+    \dd\omega_{\bm{A}}^2 = \divg\bm{A}\,\sqrt{E_1 E_2 E_3}\,\dd x_1 \wedge \dd x_2 \wedge \dd x_3,
+  \]
+  这意味着
+  \[
+    \divg\bm{A} = \frac{1}{\sqrt{E_1 E_2 E_3}}\left(
+      \frac{\partial}{\partial x_1}(A_1\sqrt{E_2 E_3})
+      + \frac{\partial}{\partial x_2}(A_2\sqrt{E_3 E_1})
+      + \frac{\partial}{\partial x_3}(A_3\sqrt{E_1 E_2})
+    \right).
+  \]
+  特别是在 $\R^3$ 的笛卡尔坐标系、柱坐标系和球坐标系中有
+  \begin{align*}
+    \divg\bm{A}
+      &= \frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z} \\
+      &= \frac{1}{r}\left(\frac{\partial(r A_r)}{\partial r} + \frac{\partial A_\varphi}{\partial\varphi}\right) + \frac{\partial A_z}{\partial z} \\
+      &= \frac{1}{R^2\cos\theta}\left(
+           \frac{\partial(R^2\cos\theta\,A_R)}{\partial R}
+           + \frac{\partial(R A_\varphi)}{\partial\varphi}
+           + \frac{\partial(R\cos\theta\,A_\theta)}{\partial\theta}
+         \right).
+  \end{align*}
+\end{arnoldsol}
+
+\begin{arnoldprob}[10]
+  $M$ 上的拉普拉斯算子即是算子 $\Delta = \divg\grad$。求它在坐标 $x_i$ 中的表达式。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad
+\[
+  \Delta f = \frac{1}{\sqrt{E_1 E_2 E_3}}\left[
+    \frac{\partial}{\partial x_1}\left(\frac{\sqrt{E_2 E_3}}{\sqrt{E_1}}\frac{\partial f}{\partial x_1}\right)
+    + \cdots
+  \right].
+\]
+特别是，在 $\R^3$ 上有
+\begin{align*}
+  \Delta f
+    &= \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2} \\
+    &= \frac{\partial^2 f}{\partial r^2} + \frac{1}{r}\frac{\partial f}{\partial r} + \frac{1}{r^2}\frac{\partial^2 f}{\partial\varphi^2} + \frac{\partial^2 f}{\partial z^2} \\
+    &= \frac{1}{R^2\cos\theta}\left[
+         \frac{\partial}{\partial R}\left(R^2\cos\theta\frac{\partial f}{\partial R}\right)
+         + \frac{\partial}{\partial\varphi}\left(\frac{1}{\cos\theta}\frac{\partial f}{\partial\varphi}\right)
+         + \frac{\partial}{\partial\theta}\left(\cos\theta\frac{\partial f}{\partial\theta}\right)
+       \right].
+\end{align*}
+
+\subsection*{G\quad 附录 2：闭形式与循环}
+
+一个不可压缩（而且无源的）流体过区域 $D$ 之边缘的通量为零。我们要提出这个明显的论断的高维类比。若矢量场 $\bm{A}$ 适合 $\divg\bm{A} = 0$ 则为无源，而无源流体的高维类比称为闭形式。
+
+\begin{definition}[闭形式]
+  流形 $M$ 上的微分形式 $\omega$，若外微分为 $0$，则称为闭形式。
+\end{definition}
+
+特别是，相应于无源矢量场 $\bm{A}$ 的 $2$-形式 $\omega_{\bm{A}}^2$ 是闭的。还有，由斯托克斯公式 \eqref{eq:36-3} 有：
+
+\begin{theorem}
+  闭形式 $\omega^k$ 在任一 $(k+1)$ 维链 $c_{k+1}$ 之边缘上的积分为零：
+  \[
+    \int_{\partial c_{k+1}} \omega^k = 0, \qquad \text{若 } \dd\omega^k = 0.
+  \]
+\end{theorem}
+
+\begin{arnoldprob}[11]
+  证明一个微分形式的微分恒为闭。
+\end{arnoldprob}
+
+另一方面，确有不是微分的闭形式。例如取 $M$ 为除去原点的 $3$ 维欧氏空间 $\R^3$：$M = \R^3 - \{O\}$，而 $2$-形式为矢量场 $\bm{A} = (1/R^2)\bm{e}_R$ 之通量（图~\ref{fig:163}）。容易看到 $\divg\bm{A} = 0$，所以我们的 $2$-形式 $\omega_{\bm{A}}^2$ 为闭。同时，在任一以 $O$ 为心的球面上通量为 $4\pi$。我们要证明一个形式的微分在球面上积分必为零。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig163.tex}
+  \caption{矢量场 $\bm{A}$}
+  \label{fig:163}
+\end{figure}
+
+\begin{definition}[循环]
+  流形 $M$ 上的循环就是边缘为零的链。
+\end{definition}
+
+上述球的有向表面就是一个循环。由斯托克斯公式 \eqref{eq:36-3} 立刻就有
+
+\begin{theorem}
+  一个形式的外微分在任意循环上积分为零：
+  \[
+    \int_{c_{k+1}} \dd\omega^k = 0, \qquad \text{若 } \partial c_{k+1} = 0.
+  \]
+\end{theorem}
+
+于是上述 $2$-形式 $\omega_{\bm{A}}^2$ 不是任何 $1$-形式的微分。
+
+在 $M$ 上是否有不为微分的闭形式存在，这与 $M$ 的拓扑性质有关。可以证明若 $M$ 是矢量空间则其上每一个闭形式都是某一形式的外微分（庞加莱引理）。
+
+\begin{arnoldprob}[12]
+  对 $1$-形式证明庞加莱引理。
+\end{arnoldprob}
+\begin{arnoldhint}
+  考虑 $\int_0^{x_1} \omega^1 = \psi(x_1)$。
+\end{arnoldhint}
+
+\begin{arnoldprob}[13]
+  证明在矢量空间中闭形式在任意循环上的积分为零。
+\end{arnoldprob}
+\begin{arnoldhint}
+  作一个以所给循环为边缘的 $(k+1)$-链（图~\ref{fig:164}）。具体说来，对任意链 $c$ 考虑“$c$ 上以 $O$ 为顶点的锥”。若将构造出一个锥这个运算记为 $p$，则
+  \[
+    \partial \circ p + p \circ \partial = 1 \quad (\text{恒等映射}).
+  \]
+  因此，若一链 $c$ 为闭，则 $\partial(pc) = c$。
+\end{arnoldhint}
+
+\begin{center}
+  \input{figures/tikz/fig164.tex}
+  \captionof{figure}{一个循环上的锥}
+  \label{fig:164}
+\end{center}
+
+\begin{arnoldprob}[14]
+  证明矢量空间上的任一闭形式均是外微分。
+\end{arnoldprob}
+\begin{arnoldhint}
+  利用锥的作法。令 $\omega^k$ 为 $\R^n$ 上的 $k$-微分形式。我们如下定义一个 $(k-1)$-形式 $p\omega^k$（$\omega$ 上之“上锥”）：对任意链 $c_{k-1}$，
+  \[
+    \int_{c_{k-1}} p\omega^k = \int_{p c_{k-1}} \omega^k.
+  \]
+  容易证明 $(k-1)$-形式 $p\omega^k$ 存在且唯一：在 $x$ 点切于 $\R^n$ 的矢量 $\bm{\xi}_1, \dots, \bm{\xi}_{k-1}$ 上，其值为
+  \[
+    (p\omega)_x(\bm{\xi}_1, \dots, \bm{\xi}_{k-1}) = \int_0^1 \omega_{tx}(x, t\bm{\xi}_1, \dots, t\bm{\xi}_{k-1})\,\dd t.
+  \]
+  容易看到，对于 $\R^n$ 上的微分形式有
+  \[
+    \dd \circ p + p \circ \dd = 1 \quad (\text{恒等映射}),
+  \]
+  所以，若形式 $\omega^k$ 是闭的，$\dd(p\omega^k) = \omega^k$。
+\end{arnoldhint}
+
+\begin{arnoldprob}[15]
+  令 $\bm{X}$ 为 $M$ 上的矢量场而 $\omega$ 为 $k$-微分形式。我们用下式定义一个 $(k-1)$-微分形式 $i_{\bm{X}}\omega$（$\omega$ 沿 $\bm{X}$ 之内导数\footnote{应称为 $\bm{X}$ 与 $\omega$ 之内积或缩，记作 $\bm{X}\lrcorner\omega$。——中译者注}）：
+  \[
+    (i_{\bm{X}}\omega)(\bm{\xi}_1, \dots, \bm{\xi}_{k-1}) = \omega(\bm{X}, \bm{\xi}_1, \dots, \bm{\xi}_{k-1}).
+  \]
+  证明同伦公式，即对任意微分形式有
+  \[
+    i_{\bm{X}}\dd + \dd i_{\bm{X}} = L_{\bm{X}},
+  \]
+  $L_{\bm{X}}$ 是沿场 $\bm{X}$ 的方向求导的微分算子。
+
+  ［$L_{\bm{X}}$ 对一形式的作用可以利用 $\bm{X}$ 之相流 $\{g^t\}$ 由下式定义：
+  \[
+    (L_{\bm{X}}\omega)(\bm{\xi}) = \left.\frac{\dd}{\dd t}\right|_{t=0} \omega(g_*^t \bm{\xi}).
+  \]
+  $L_{\bm{X}}$ 称为李导数或渔夫产物\footnote{这自然是一个诙谐的说法，“导数”在俄语中是“产生”的派生词，而“Poisson 括弧”中 Poisson（波阿松）在不作为人的姓氏时是鱼的意思。——日译本注}：种种微分几何对象顺流游过渔夫，渔夫稳坐着钓出了种种东西。］
+\end{arnoldprob}
+\begin{arnoldhint}
+  用 $H$ 表示由下式定义的“同伦算子”，它把每一个 $k$-链 $\gamma: \sigma \to M$ 变为 $(k+1)$-链 $H\gamma: (I \times \sigma) \to M;\; (H\gamma)(t, x) = g^t(\gamma(x))$（$I = [0, 1]$）。于是
+  \[
+    g^1 \gamma - \gamma = \partial(H\gamma) + H(\partial\gamma).
+  \]
+\end{arnoldhint}
+
+\begin{arnoldprob}[16]
+  证明 $3$-维欧氏空间（或黎曼流形上）的矢量积求导公式：
+  \[
+    \curl[\bm{a}, \bm{b}] = \{\bm{a}, \bm{b}\} + \bm{a}\,\divg\bm{b} - \bm{b}\,\divg\bm{a}
+  \]
+  （$\{\bm{a}, \bm{b}\} = L_{\bm{a}}\bm{b}$ 是矢量场的波阿松括弧，参见节~39）。
+\end{arnoldprob}
+\begin{arnoldhint}
+  若 $\tau$ 是体积元素，则
+  \begin{align*}
+    i_{\curl[\bm{a}, \bm{b}]}\tau &= \dd i_{\bm{a}} i_{\bm{b}} \tau, \qquad
+    (\divg\bm{a})\tau = \dd i_{\bm{a}}\tau, \qquad
+    \{\bm{a}, \bm{b}\} = L_{\bm{a}}\bm{b}, \\
+    L_{\bm{b}} i_{\bm{a}} &= i_{\bm{a}} L_{\bm{b}} + i_{\{\bm{a}, \bm{b}\}};
+  \end{align*}
+  利用这些关系式以及 $\dd\tau = 0$ 这一事实，很容易由同伦公式导出 $\curl[\bm{a}, \bm{b}]$ 这一求导公式\footnote{最后一式是译者所加，它是一种积的求导公式（莱布尼兹公式），而由李导数之定义容易看出。注意我们的定义是 $L_{\bm{X}}\bm{\xi} = -\left.\frac{\dd}{\dd t}\right|_{t=0} g_*^t\bm{\xi}$。许多书上则符号相反。由 $\tau$ 非退化，故 $i_{\bm{a}}\tau = 0 \Rightarrow \bm{a} = 0$。——日译本注}。
+\end{arnoldhint}
+
+\subsection*{H\quad 附录 3：上同调和同调}
+
+$M$ 上 $k$-形式之集成一矢量空间，闭形式成一子空间而 $(k-1)$-形式之微分又是此子空间的子空间。商空间
+\[
+  (\text{闭形式}) / (\text{微分}) = H^k(M, \R)
+\]
+称为流形 $M$ 的 $k$ 维上同调群。它的元素是闭形式的等价类，相互之间只差一个微分。
+
+\begin{arnoldprob}[17]
+  证明对于圆周 $S^1$ 我们有 $H^1(S^1, \R) = \R$。
+\end{arnoldprob}
+
+空间 $H^k(M, \R)$ 的维数称为 $k$ 维贝蒂数。
+
+\begin{arnoldprob}[18]
+  求曲面 $T^2 = S^1 \times S^1$ 的 $1$ 维贝蒂数。
+\end{arnoldprob}
+
+不可压缩流体（无源）过同心球面的通量是相同的。一般说来在 $k$-维循环上积分一个闭形式时，可将此循环换成另一循环，只要二者之差是一个 $(k+1)$-链的边缘（图~\ref{fig:165}）：
+\[
+  \int_a \omega^k = \int_b \omega^k,
+\]
+只要 $a - b = \partial c_{k+1}$ 而且 $\dd\omega^k = 0$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig165.tex}
+  \caption{同调的循环}
+  \label{fig:165}
+\end{figure}
+
+庞加莱称这样两个循环为同调的。
+
+在适当定义\footnote{我们的群 $\{c_k\}$ 必须弄得小一点，即将只有参数化方式 $f$ 不同或只有多面体 $D$ 的选择不同的小块视为相同的。特别是，我们可以设 $D$ 总是同一个单形或立方体。此外，我们必须取每一个退化的 $k$-胞腔 $(D, f, Or)$ 为零，即若 $f = f_2 \circ f_1$，而 $f_1: D \to D'$，$D'$ 维数小于 $k$ 时，取 $(D, f, Or) = 0$。}流形 $M$ 上的链之群及其循环之子群与边缘（即同调于 $0$ 的循环）子群后，商群
+\[
+  (\text{循环}) / (\text{边缘}) = H_k(M)
+\]
+称为 $M$ 的 $k$ 维同调群。
+
+这群的元素是彼此同调的循环所成的等价类。
+
+这个群的秩等于 $M$ 的 $k$ 维贝蒂数（德拉姆（De Rham）定理）。

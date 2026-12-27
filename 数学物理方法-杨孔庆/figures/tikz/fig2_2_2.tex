@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, line width=0.65pt, font=\small]
+  % 坐标轴
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-1.65, -1.25) node[left] {$x$};
+  \draw[->] (O) -- (2.95, 0) node[right] {$y$};
+  \draw[->] (O) -- (0, 2.85) node[left] {$z$};
+
+  % 点 P 与投影
+  \coordinate (P) at (1.02, 1.52);
+  \coordinate (Pxy) at (1.02, -0.55);
+  \draw[line width=0.8pt] (O) -- (P) node[midway, right, inner sep=2pt] {$r$};
+  \draw[dashed, thin] (P) -- (Pxy) -- (O);
+  \draw[dashed, thin] (Pxy) -- (1.72, 0);
+  \draw[dashed, thin] (Pxy) -- (-0.70, -0.55);
+  \fill (P) circle (1.3pt);
+  \node[left, inner sep=2pt] at (O) {$O$};
+
+  % 角度 theta 与 phi
+  \draw[thin] (0, 0.62) arc (90:56.1:0.62);
+  \node[font=\footnotesize] at (0.20, 0.75) {$\theta$};
+  \draw[thin] (-0.36, -0.27) arc (217:331.5:0.45);
+  \node[font=\footnotesize] at (0.04, -0.52) {$\varphi$};
+
+  % P 点局部正交基矢 e_r, e_theta, e_varphi
+  \draw[->, line width=0.95pt] (P) -- ++(0.45, 0.67) node[above right, inner sep=1pt] {$\bm{e}_r$};
+  \draw[->, line width=0.95pt] (P) -- ++(0.42, -0.52) node[below right, inner sep=1pt] {$\bm{e}_\theta$};
+  \draw[->, line width=0.95pt] (P) -- ++(0.68, 0.14) node[right, inner sep=1pt] {$\bm{e}_\varphi$};
+\end{tikzpicture}

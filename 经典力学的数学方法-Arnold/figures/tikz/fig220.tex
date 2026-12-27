@@ -1,0 +1,69 @@
+\begin{tikzpicture}[>=Stealth, scale=0.9]
+  % Left panel: Flat phase portrait of pendulum on [-pi, pi]
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-2.2, 0) -- (2.3, 0) node[right] {$q$};
+    \draw[->] (0, -2.1) -- (0, 2.2) node[above] {$p$};
+
+    % Separatrices p = +- 2 cos(q/2) scaled to x in [-1.8, 1.8]
+    \draw[thick, blue!75!black, domain=-1.8:1.8, samples=80]
+      plot (\x, {1.15*cos(\x*50)});
+    \draw[thick, blue!75!black, domain=-1.8:1.8, samples=80]
+      plot (\x, {-1.15*cos(\x*50)});
+
+    % Librations inside B
+    \draw[thin, blue!60!black] (0,0) ellipse (1.05 and 0.68);
+    \draw[thin, blue!60!black] (0,0) ellipse (0.52 and 0.35);
+    \fill (0,0) circle (1.4pt);
+
+    % Rotations in A (top)
+    \draw[thin, domain=-1.8:1.8, samples=60] plot (\x, {1.45 + 0.22*cos(\x*100)});
+    \draw[thin, domain=-1.8:1.8, samples=60] plot (\x, {1.85 + 0.14*cos(\x*100)});
+
+    % Rotations in C (bottom)
+    \draw[thin, domain=-1.8:1.8, samples=60] plot (\x, {-1.45 - 0.22*cos(\x*100)});
+    \draw[thin, domain=-1.8:1.8, samples=60] plot (\x, {-1.85 - 0.14*cos(\x*100)});
+
+    \node[fill=white, inner sep=1pt] at (1.15, 1.65) {$A$};
+    \node[fill=white, inner sep=1pt] at (0.58, 0.0) {$B$};
+    \node[fill=white, inner sep=1pt] at (1.15, -1.65) {$C$};
+    \fill (-1.8, 0) circle (1.5pt);
+    \fill (1.8, 0) circle (1.5pt);
+  \end{scope}
+
+  % Right panel: Phase cylinder R^1 x S^1
+  \begin{scope}[shift={(5.4, 0)}]
+    % Cylinder boundary
+    \draw[thick] (-1.2, -2.0) -- (-1.2, 2.0);
+    \draw[thick] (1.2, -2.0) -- (1.2, 2.0);
+    \draw[thick] (0, 2.0) ellipse (1.2 and 0.32);
+    \draw[thick] (-1.2, -2.0) arc (180:360:1.2 and 0.32);
+    \draw[dashed, gray] (1.2, -2.0) arc (0:180:1.2 and 0.32);
+
+    % Separatrix wrapped on front of cylinder
+    \draw[thick, blue!75!black]
+      (-1.2, 0) .. controls (-0.6, 0.95) and (0.6, 0.95) .. (1.2, 0);
+    \draw[thick, blue!75!black]
+      (-1.2, 0) .. controls (-0.6, -0.95) and (0.6, -0.95) .. (1.2, 0);
+
+    % Closed libration loops inside B
+    \draw[thin, blue!60!black] (0,0) ellipse (0.72 and 0.45);
+    \draw[thin, blue!60!black] (0,0) ellipse (0.36 and 0.22);
+    \fill (0,0) circle (1.4pt);
+
+    % Rotation orbits on A (top)
+    \foreach \y in {1.25, 1.62} {
+      \draw[thin] (-1.2, \y) arc (180:360:1.2 and 0.28);
+      \draw[dashed, thin, gray] (1.2, \y) arc (0:180:1.2 and 0.28);
+    }
+
+    % Rotation orbits on C (bottom)
+    \foreach \y in {-1.25, -1.62} {
+      \draw[thin] (-1.2, \y) arc (180:360:1.2 and 0.28);
+      \draw[dashed, thin, gray] (1.2, \y) arc (0:180:1.2 and 0.28);
+    }
+
+    \node[fill=white, inner sep=1pt] at (0.55, 1.38) {$A$};
+    \node[fill=white, inner sep=1pt] at (0.38, -0.02) {$B$};
+    \node[fill=white, inner sep=1pt] at (0.55, -1.38) {$C$};
+  \end{scope}
+\end{tikzpicture}

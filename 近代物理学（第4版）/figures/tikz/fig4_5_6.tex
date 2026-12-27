@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Concentric shells K, L_I, L_{II,III}
+  \draw[thick] (0,0) circle (0.72);
+  \draw[thick] (0,0) circle (1.15);
+  \draw[thick] (0,0) circle (1.60);
+
+  % Nucleus
+  \fill (0,0) circle (2.2pt);
+  \node[right=2pt] at (0,0) {核};
+
+  % Shell labels
+  \node[above, fill=white, inner sep=0.8pt] at (0.35,-0.55) {K};
+  \node[above, fill=white, inner sep=0.8pt] at (0.70,-0.92) {$\mathrm{L}_{\mathrm{I}}$};
+  \node[above right, fill=white, inner sep=0.8pt] at (1.18,-1.18) {$\mathrm{L}_{\mathrm{II,III}}$};
+
+  % K vacancy (open circle)
+  \draw[thick, fill=white] (0.70,0.16) circle (2.5pt);
+  % L_I electron jumping into K vacancy
+  \fill (1.02,0.52) circle (2pt);
+  \draw[->, thick] (1.00,0.48) -- (0.75,0.22);
+
+  % Energy transfer wavy line to L_{II,III} electron
+  \fill (1.42,0.74) circle (2pt);
+  \draw[thick, decorate, decoration={snake, amplitude=1.3pt, segment length=4.5pt}]
+    (0.88,0.42) -- (1.38,0.70);
+
+  % Ejected Auger electron
+  \draw[->, thick] (1.46,0.77) -- (2.25,1.22);
+  \node[above=2pt] at (2.15,1.22) {俄歇电子};
+\end{tikzpicture}

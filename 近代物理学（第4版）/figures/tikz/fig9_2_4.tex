@@ -1,0 +1,180 @@
+\begin{tikzpicture}[
+    font=\scriptsize,
+    >=Stealth,
+    dot/.style={circle, fill=blue!60!black, inner sep=0pt, minimum size=4.5pt},
+]
+% ===== 左图：0^- 膺标量介子 16 重态 =====
+\begin{scope}[xshift=0cm]
+    % 坐标轴示意（左下）
+    \begin{scope}[xshift=-2.45cm, yshift=-1.95cm]
+        \draw[->, line width=0.5pt] (0, 0) -- (0.85, 0) node[right] {$I$};
+        \draw[->, line width=0.5pt] (0, 0) -- (0, 0.85) node[above] {$C$};
+        \draw[->, line width=0.5pt] (0, 0) -- (0.55, 0.5) node[above right=-1pt] {$Y$};
+    \end{scope}
+
+    % 三层平面顶点坐标
+    % 中层 (C = 0) 六边形
+    \coordinate (K0)  at (-0.75,  0.55);
+    \coordinate (Kp)  at ( 0.85,  0.55);
+    \coordinate (pip) at ( 1.60, -0.15);
+    \coordinate (K0b) at ( 0.75, -0.85);
+    \coordinate (Km)  at (-0.85, -0.85);
+    \coordinate (pim) at (-1.60, -0.15);
+
+    % 上层 (C = +1) 三角形
+    \coordinate (Dsp) at ( 0.00,  2.15);
+    \coordinate (D0)  at (-0.95,  1.45);
+    \coordinate (Dp)  at ( 0.95,  1.45);
+
+    % 下层 (C = -1) 三角形
+    \coordinate (Dm)  at (-0.95, -1.65);
+    \coordinate (D0b) at ( 0.95, -1.65);
+    \coordinate (Dsm) at ( 0.00, -2.35);
+
+    % 后侧虚线/细线
+    \draw[line width=0.5pt, black!45] (K0) -- (Kp) -- (pip) -- (K0b) -- (Km) -- (pim) -- cycle;
+    \draw[line width=0.5pt, black!45, dashed] (D0) -- (Dsp) -- (Dp);
+    \draw[line width=0.5pt, black!45, dashed] (Dm) -- (Dsm) -- (D0b);
+
+    % 中层浅填充
+    \fill[blue!6, opacity=0.6] (K0) -- (Kp) -- (pip) -- (K0b) -- (Km) -- (pim) -- cycle;
+    % 上层浅填充
+    \fill[cyan!12, opacity=0.7] (Dsp) -- (D0) -- (Dp) -- cycle;
+    % 下层浅填充
+    \fill[cyan!12, opacity=0.7] (Dm) -- (D0b) -- (Dsm) -- cycle;
+
+    % 外轮廓连线
+    \draw[line width=0.75pt, blue!45!black] (Dsp) -- (D0) -- (Dp) -- cycle;
+    \draw[line width=0.75pt, blue!45!black] (Dm) -- (D0b) -- (Dsm) -- cycle;
+    \draw[line width=0.75pt, blue!45!black] (D0) -- (pim) -- (Dm);
+    \draw[line width=0.75pt, blue!45!black] (Dp) -- (pip) -- (D0b);
+    \draw[line width=0.6pt, black!60] (D0) -- (K0) -- (Km) -- (Dm);
+    \draw[line width=0.6pt, black!60] (Dp) -- (Kp) -- (K0b) -- (D0b);
+    \draw[line width=0.6pt, black!60] (Dsp) -- (K0);
+    \draw[line width=0.6pt, black!60] (Dsp) -- (Kp);
+    \draw[line width=0.6pt, black!60] (Dsm) -- (Km);
+    \draw[line width=0.6pt, black!60] (Dsm) -- (K0b);
+
+    % 上层节点
+    \node[dot] at (Dsp) {}; \node[above=2pt] at (Dsp) {$\mathrm{D_s^+}$};
+    \node[left=3pt, yshift=-4pt] at (Dsp) {$\mathrm{c\bar{s}}$};
+    \node[dot] at (D0) {};  \node[left=2pt] at (D0) {$\mathrm{D}^0$};
+    \node[right=2pt, yshift=-1pt] at (D0) {$\mathrm{c\bar{u}}$};
+    \node[dot] at (Dp) {};  \node[right=2pt] at (Dp) {$\mathrm{D}^+$};
+    \node[left=2pt, yshift=-1pt] at (Dp) {$\mathrm{c\bar{d}}$};
+
+    % 中层节点
+    \node[dot] at (K0) {};  \node[above left=1pt] at (K0) {$\mathrm{K}^0$};
+    \node[below=2pt] at (K0) {$\mathrm{d\bar{s}}$};
+    \node[dot] at (Kp) {};  \node[above right=1pt] at (Kp) {$\mathrm{K}^+$};
+    \node[below=2pt] at (Kp) {$\mathrm{u\bar{s}}$};
+    \node[dot] at (pim) {}; \node[left=2pt] at (pim) {$\pi^-$};
+    \node[right=2pt, yshift=2pt] at (pim) {$\mathrm{d\bar{u}}$};
+    \node[dot] at (pip) {}; \node[right=2pt] at (pip) {$\pi^+$};
+    \node[left=2pt, yshift=-2pt] at (pip) {$\mathrm{u\bar{d}}$};
+    \node[dot] at (Km) {};  \node[below left=1pt] at (Km) {$\mathrm{K}^-$};
+    \node[above=2pt] at (Km) {$\mathrm{s\bar{u}}$};
+    \node[dot] at (K0b) {}; \node[below right=1pt] at (K0b) {$\overline{\mathrm{K}}^0$};
+    \node[above=2pt] at (K0b) {$\mathrm{s\bar{d}}$};
+
+    % 中层中心粒子
+    \node[dot] at (0, -0.15) {};
+    \node[align=center, fill=white, inner sep=0.6pt] at (-0.28, -0.15) {$\pi^0$\\[-1pt]$\eta_{\mathrm{c}}$};
+    \node[align=center, fill=white, inner sep=0.6pt] at (0.30, -0.15) {$\eta$\\[-1pt]$\eta'$};
+
+    % 下层节点
+    \node[dot] at (Dm) {};  \node[left=2pt] at (Dm) {$\mathrm{D}^-$};
+    \node[right=2pt, yshift=1pt] at (Dm) {$\mathrm{d\bar{c}}$};
+    \node[dot] at (D0b) {}; \node[right=2pt] at (D0b) {$\overline{\mathrm{D}}^0$};
+    \node[left=2pt, yshift=1pt] at (D0b) {$\mathrm{u\bar{c}}$};
+    \node[dot] at (Dsm) {}; \node[below=2pt] at (Dsm) {$\mathrm{D_s^-}$};
+    \node[above=2pt] at (Dsm) {$\mathrm{s\bar{c}}$};
+
+    \node[font=\small] at (0, -2.95) {$0^-$ 介子};
+\end{scope}
+
+% ===== 右图：(1/2)^+ 重子 20 重态 =====
+\begin{scope}[xshift=6.8cm]
+    % 顶层 (C = +2) 三角形
+    \coordinate (Xcc0)  at (-0.80,  2.10);
+    \coordinate (Xccpp) at ( 0.80,  2.10);
+    \coordinate (Occ)   at ( 0.00,  1.50);
+
+    % 中层 (C = +1)
+    \coordinate (Sc0)  at (-1.65,  0.75);
+    \coordinate (Scp)  at ( 0.00,  0.85);
+    \coordinate (Scpp) at ( 1.65,  0.75);
+    \coordinate (Xc0)  at (-1.05,  0.10);
+    \coordinate (Xcp)  at ( 1.05,  0.10);
+    \coordinate (Oc0)  at ( 0.00, -0.25);
+
+    % 底层 (C = 0) 八重态
+    \coordinate (nn)  at (-0.75, -0.95);
+    \coordinate (pp)  at ( 0.75, -0.95);
+    \coordinate (Sm)  at (-1.65, -1.55);
+    \coordinate (Sp)  at ( 1.65, -1.55);
+    \coordinate (Xm)  at (-0.85, -2.25);
+    \coordinate (X0)  at ( 0.85, -2.25);
+
+    % 三层平面浅色填充
+    \fill[cyan!12, opacity=0.7] (Xcc0) -- (Xccpp) -- (Occ) -- cycle;
+    \fill[blue!6, opacity=0.6] (Sc0) -- (Scp) -- (Scpp) -- (Xcp) -- (Oc0) -- (Xc0) -- cycle;
+    \fill[blue!8, opacity=0.6] (nn) -- (pp) -- (Sp) -- (X0) -- (Xm) -- (Sm) -- cycle;
+
+    % 连线
+    \draw[line width=0.7pt, blue!45!black] (Xcc0) -- (Xccpp) -- (Occ) -- cycle;
+    \draw[line width=0.7pt, blue!45!black] (Sc0) -- (Scp) -- (Scpp) -- (Xcp) -- (Oc0) -- (Xc0) -- cycle;
+    \draw[line width=0.7pt, blue!45!black] (nn) -- (pp) -- (Sp) -- (X0) -- (Xm) -- (Sm) -- cycle;
+
+    \draw[line width=0.6pt, black!60] (Xcc0) -- (Sc0) -- (Sm) -- (Xm);
+    \draw[line width=0.6pt, black!60] (Xccpp) -- (Scpp) -- (Sp) -- (X0);
+    \draw[line width=0.6pt, black!60] (Occ) -- (Oc0) -- (Xm);
+    \draw[line width=0.6pt, black!60] (Occ) -- (Oc0) -- (X0);
+    \draw[line width=0.5pt, black!45, dashed] (Xcc0) -- (Scp) -- (Xccpp);
+    \draw[line width=0.5pt, black!45, dashed] (Xc0) -- (Xcp);
+    \draw[line width=0.5pt, black!45, dashed] (Sc0) -- (nn);
+    \draw[line width=0.5pt, black!45, dashed] (Scpp) -- (pp);
+
+    % 顶层节点 (C = +2)
+    \node[dot] at (Xcc0) {};  \node[above=1pt] at (Xcc0) {$\Xi_{\mathrm{cc}}^+$};
+    \node[below left=1pt] at (Xcc0) {dcc};
+    \node[dot] at (Xccpp) {}; \node[above=1pt] at (Xccpp) {$\Xi_{\mathrm{cc}}^{++}$};
+    \node[below right=1pt] at (Xccpp) {ucc};
+    \node[dot] at (Occ) {};   \node[below=1pt] at (Occ) {$\Omega_{\mathrm{cc}}^+$};
+    \node[above=1pt] at (Occ) {scc};
+
+    % 中层节点 (C = +1)
+    \node[dot] at (Sc0) {};   \node[left=2pt] at (Sc0) {$\Sigma_{\mathrm{c}}^0$};
+    \node[below right=1pt] at (Sc0) {ddc};
+    \node[dot] at (Scp) {};   \node[above=1pt] at (Scp) {$\Lambda_{\mathrm{c}}^+\;\Sigma_{\mathrm{c}}^+$};
+    \node[below=1pt] at (Scp) {udc};
+    \node[dot] at (Scpp) {};  \node[right=2pt] at (Scpp) {$\Sigma_{\mathrm{c}}^{++}$};
+    \node[below left=1pt] at (Scpp) {uuc};
+    \node[dot] at (Xc0) {};   \node[left=2pt] at (Xc0) {$\Xi_{\mathrm{c}}^0$};
+    \node[above right=1pt] at (Xc0) {dsc};
+    \node[dot] at (Xcp) {};   \node[right=2pt] at (Xcp) {$\Xi_{\mathrm{c}}^+$};
+    \node[above left=1pt] at (Xcp) {usc};
+    \node[dot] at (Oc0) {};   \node[below=1pt] at (Oc0) {$\Omega_{\mathrm{c}}^0$};
+    \node[above=1pt] at (Oc0) {ssc};
+
+    % 底层节点 (C = 0)
+    \node[dot] at (nn) {};  \node[above left=1pt] at (nn) {n};
+    \node[below=2pt] at (nn) {udd};
+    \node[dot] at (pp) {};  \node[above right=1pt] at (pp) {p};
+    \node[below=2pt] at (pp) {uud};
+    \node[dot] at (Sm) {};  \node[left=2pt] at (Sm) {$\Sigma^-$};
+    \node[right=2pt] at (Sm) {dds};
+    \node[dot] at (Sp) {};  \node[right=2pt] at (Sp) {$\Sigma^+$};
+    \node[left=2pt] at (Sp) {uus};
+    \node[dot] at (0, -1.55) {};
+    \node[above left=1pt] at (-0.05, -1.55) {uds};
+    \node[above right=1pt] at (0.05, -1.55) {$\Sigma^0$};
+    \node[below=2pt] at (0, -1.55) {$\Lambda$};
+    \node[dot] at (Xm) {};  \node[below=2pt] at (Xm) {$\Xi^-$};
+    \node[above right=1pt] at (Xm) {dss};
+    \node[dot] at (X0) {};  \node[below=2pt] at (X0) {$\Xi^0$};
+    \node[above left=1pt] at (X0) {uss};
+
+    \node[font=\small] at (0, -2.95) {$(1/2)^+$ 重子};
+\end{scope}
+\end{tikzpicture}

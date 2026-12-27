@@ -1,0 +1,95 @@
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    wavy/.style={decorate, decoration={snake, amplitude=1.4pt, segment length=5pt}},
+]
+% ===== 左侧：实验原理示意图 =====
+% 三个液体闪烁体层
+\draw[fill=blue!8, draw=black!80, line width=0.7pt] (0, 2.7) rectangle (5.6, 3.6);
+\draw[fill=blue!8, draw=black!80, line width=0.7pt] (0, 0.9) rectangle (5.6, 1.8);
+\draw[fill=blue!8, draw=black!80, line width=0.7pt] (0, -0.9) rectangle (5.6, 0.0);
+
+% 中间两个水靶槽 H2O + CdCl2
+\draw[fill=cyan!12, draw=black!80, line width=0.7pt] (0.5, 1.8) rectangle (5.1, 2.7);
+\draw[fill=cyan!12, draw=black!80, line width=0.7pt] (0.5, 0.0) rectangle (5.1, 0.9);
+
+% 两端光电倍增管（简化示意图）
+\foreach \y in {3.15, 1.35, -0.45} {
+    \draw[fill=gray!30, draw=black!80, line width=0.5pt] (-0.35, \y-0.25) rectangle (0, \y+0.25);
+    \draw[fill=gray!30, draw=black!80, line width=0.5pt] (5.6, \y-0.25) rectangle (5.95, \y+0.25);
+}
+
+% 入射反中微子
+\draw[->, dashed, line width=0.8pt, red!70!black] (4.3, 4.15) -- (2.9, 2.25);
+\node[above, font=\small, red!70!black] at (4.3, 4.15) {$\bar{\nu}_{\mathrm{e}}$};
+
+% 质子靶与反应顶点
+\filldraw[fill=black!75, draw=black] (2.9, 2.25) circle (2.2pt);
+\node[below left, font=\footnotesize, inner sep=1pt] at (2.82, 2.18) {质子};
+
+% 正电子 e+ 与湮灭产生一对 gamma
+\draw[->, line width=0.8pt, blue!75!black] (2.9, 2.25) -- (3.5, 2.45);
+\node[above, font=\footnotesize, blue!75!black] at (3.22, 2.42) {$\mathrm{e}^+$};
+\filldraw[fill=white, draw=blue!75!black, line width=0.7pt] (3.5, 2.45) circle (1.8pt);
+\draw[->, wavy, line width=0.65pt, orange!85!black] (3.5, 2.45) -- (4.7, 3.25);
+\node[above left, font=\footnotesize] at (4.3, 2.95) {$\gamma$};
+\draw[->, wavy, line width=0.65pt, orange!85!black] (3.5, 2.45) -- (2.9, 1.35);
+\node[below right, font=\footnotesize] at (3.12, 1.72) {$\gamma$};
+
+% 中子慢化并被 Cd 俘获
+\draw[->, line width=0.8pt, green!50!black] (2.9, 2.25) -- (2.25, 2.38) -- (1.85, 2.2) -- (1.45, 2.35);
+\node[above, font=\footnotesize, green!50!black] at (2.25, 2.38) {n};
+\filldraw[fill=gray!60, draw=black] (1.38, 2.35) circle (3pt);
+\node[left, font=\footnotesize] at (1.33, 2.35) {Cd};
+% Cd 俘获放出的多个 gamma 光子
+\draw[->, wavy, line width=0.6pt, purple!80!black] (1.38, 2.35) -- (1.85, 3.3);
+\draw[->, wavy, line width=0.6pt, purple!80!black] (1.38, 2.35) -- (0.95, 3.2);
+\draw[->, wavy, line width=0.6pt, purple!80!black] (1.38, 2.35) -- (0.9, 1.4);
+\draw[->, wavy, line width=0.6pt, purple!80!black] (1.38, 2.35) -- (1.9, 1.25);
+
+% 尺寸标注 7.6 cm
+\draw[<->, line width=0.55pt] (5.25, 1.8) -- (5.25, 2.7);
+\node[right, font=\footnotesize, fill=white, inner sep=1pt] at (5.3, 2.25) {$7.6\,\mathrm{cm}$};
+
+% 右侧说明标签
+\draw[<-, line width=0.5pt] (5.65, 3.15) -- (6.35, 3.15);
+\node[right, font=\footnotesize] at (6.35, 3.15) {液体闪烁体};
+\draw[<-, line width=0.5pt] (5.15, 0.45) -- (6.35, 0.45);
+\node[right, font=\footnotesize] at (6.35, 0.45) {$\mathrm{H_2O+CdCl_2}$};
+\draw[<-, line width=0.5pt] (5.65, -0.45) -- (6.35, -0.45);
+\node[right, font=\footnotesize] at (6.35, -0.45) {液体闪烁体};
+\draw[<-, line width=0.5pt] (5.75, -0.7) -- (5.75, -1.2) -- (5.1, -1.2);
+\node[left, font=\footnotesize] at (5.1, -1.2) {光电倍增管};
+
+% 左侧标注
+\node[align=center, font=\footnotesize, fill=white, inner sep=1pt] at (0.65, 2.15) {中子被\\[-1pt]Cd 俘获};
+\node[align=center, font=\footnotesize, fill=white, inner sep=1pt] at (3.95, 1.35) {正电子湮灭};
+
+% ===== 右侧：三维装置立体示意图 =====
+\begin{scope}[xshift=8.9cm, yshift=-0.3cm, scale=0.88]
+    % 底座与三层闪烁体立体框
+    \foreach \i/\lbl in {0/I, 1/II, 2/III} {
+        \pgfmathsetmacro{\yy}{2.8 - \i*1.25}
+        % 前面
+        \draw[fill=blue!10, draw=black!80, line width=0.6pt] (0, \yy) rectangle (2.1, \yy+0.75);
+        % 右侧面（带PMT圆孔示意）
+        \draw[fill=gray!20, draw=black!80, line width=0.6pt] (2.1, \yy) -- (3.1, \yy+0.48) -- (3.1, \yy+1.23) -- (2.1, \yy+0.75) -- cycle;
+        % 顶面
+        \draw[fill=blue!5, draw=black!80, line width=0.6pt] (0, \yy+0.75) -- (1.0, \yy+1.23) -- (3.1, \yy+1.23) -- (2.1, \yy+0.75) -- cycle;
+        \node[font=\footnotesize] at (1.05, \yy+0.37) {\lbl};
+        % 侧面 PMT 小圆
+        \foreach \px/\py in {2.35/\yy+0.35, 2.6/\yy+0.47, 2.85/\yy+0.59,
+                             2.35/\yy+0.68, 2.6/\yy+0.80, 2.85/\yy+0.92} {
+            \filldraw[fill=white, draw=black!65, line width=0.35pt] (\px, \py) circle (1.6pt);
+        }
+    }
+    % 两层水靶槽
+    \foreach \yy in {2.30, 1.05} {
+        \draw[fill=cyan!18, draw=black!80, line width=0.6pt] (0.12, \yy) rectangle (1.98, \yy+0.5);
+        \draw[fill=cyan!12, draw=black!80, line width=0.6pt] (1.98, \yy) -- (2.88, \yy+0.43) -- (2.88, \yy+0.93) -- (1.98, \yy+0.5) -- cycle;
+    }
+    % 外部框架轮廓
+    \draw[line width=0.5pt, black!45, dashed] (-0.25, 0.1) -- (-0.25, 4.15) -- (0.95, 4.7) -- (3.4, 4.7);
+    \draw[line width=0.5pt, black!45, dashed] (3.4, 4.7) -- (3.4, 0.7) -- (2.2, 0.1) -- (-0.25, 0.1);
+\end{scope}
+\end{tikzpicture}

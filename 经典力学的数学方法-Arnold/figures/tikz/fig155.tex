@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.1,-0.35);
+  \coordinate (B) at (1.05,0.75);
+  \coordinate (C) at (0.3,1.85);
+  \coordinate (AB) at ($(A)+(B)$);
+  \coordinate (AC) at ($(A)+(C)$);
+  \coordinate (BC) at ($(B)+(C)$);
+  \coordinate (ABC) at ($(A)+(B)+(C)$);
+
+  \fill[blue!6] (O) -- (A) -- (AB) -- (B) -- cycle;
+  % Hidden back edges
+  \draw[dashed, gray!70!black] (B) -- (AB);
+  \draw[dashed, gray!70!black] (B) -- (BC);
+  % Visible edges
+  \draw[thin] (A) -- (AB) -- (ABC) -- (AC) -- cycle;
+  \draw[thin] (C) -- (AC) -- (ABC) -- (BC) -- cycle;
+  % Spanning vectors from x
+  \draw[->, thick, blue!70!black] (O) -- (A) node[midway, below] {$\bm{\xi}_1$};
+  \draw[->, thick, blue!70!black] (O) -- (B) node[pos=0.6, above left=-2pt] {$\bm{\xi}_2$};
+  \draw[->, thick, blue!70!black] (O) -- (C) node[midway, left] {$\bm{\xi}_3$};
+  \fill (O) circle (1.5pt) node[below left] {$x$};
+  \node at (1.65,1.1) {$\Pi$};
+\end{tikzpicture}

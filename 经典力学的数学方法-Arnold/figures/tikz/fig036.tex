@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Nominal circular orbit centered at O=(0,0) of radius 1.75
+  \coordinate (O) at (0,0);
+  \draw[thick, blue!75!black] (O) circle (1.75);
+  \fill (O) circle (1.6pt) node[below left, font=\footnotesize] {$O$};
+
+  % Perturbed orbit (nearly circular, equal radius 1.75, rotated by small angle at top point T=(0,1.75))
+  % Center shifted slightly down-left: (-0.36, -0.04) so it passes through (0, 1.75):
+  % dist((-0.36, -0.04), (0, 1.75)) = sqrt(0.1296 + 3.2041) = 1.826 -> adjust to exact radius 1.75:
+  % Center at (-1.75*sin(12), 1.75 - 1.75*cos(12)) = (-0.364, 0.038)
+  \draw[thick, dashed, red!75!black] (-0.364, 0.038) circle (1.75);
+
+  % Top injection point T = (0, 1.75)
+  \coordinate (T) at (0, 1.75);
+  \fill (T) circle (1.6pt);
+
+  % Horizontal tangent (nominal) and tilted tangent (perturbed, 12 deg downward)
+  \draw[->, thick, blue!75!black] (T) -- (1.45, 1.75);
+  \draw[->, thick, red!75!black] (T) -- ++(-12:1.45);
+
+  % Angle label 1 deg
+  \draw[thin] (0.85,1.75) arc (0:-12:0.85);
+  \node[right, font=\footnotesize] at (0.95, 1.62) {$1^\circ$};
+
+  % Radial line to center O
+  \draw[thin, gray] (O) -- (T);
+\end{tikzpicture}

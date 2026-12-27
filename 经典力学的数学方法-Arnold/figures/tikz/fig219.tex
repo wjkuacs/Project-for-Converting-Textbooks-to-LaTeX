@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Torus outline
+  \draw[thick] (0,0) ellipse (2.45 and 1.2);
+
+  % Inner hole
+  \draw[thick] (-0.9, 0.06) .. controls (-0.4, -0.34) and (0.4, -0.34) .. (0.9, 0.06);
+  \draw[thick] (-0.7, -0.06) .. controls (-0.32, 0.22) and (0.32, 0.22) .. (0.7, -0.06);
+
+  % Two homotopic paths from x_0 to x on top of torus
+  \coordinate (x0) at (-1.2, 0.45);
+  \coordinate (x1) at (1.25, 0.42);
+
+  \fill[blue!12]
+    (x0) .. controls (-0.4, 0.98) and (0.45, 0.98) .. (x1)
+    .. controls (0.5, 0.42) and (-0.45, 0.42) .. (x0);
+
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}}
+  ] (x0) .. controls (-0.4, 0.98) and (0.45, 0.98) .. (x1);
+
+  \draw[thick, red!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.5 with {\arrow{Stealth}}}}
+  ] (x0) .. controls (-0.45, 0.42) and (0.5, 0.42) .. (x1);
+
+  \fill (x0) circle (1.8pt) node[left=2pt] {$x_0$};
+  \fill (x1) circle (1.8pt) node[right=2pt] {$x$};
+  \node at (2.25, 0.95) {$M_f$};
+\end{tikzpicture}

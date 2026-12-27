@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth]
+  % (a) Fresnel diffraction (finite distance)
+  \begin{scope}[shift={(0,0)}]
+    \fill[black] (-2.0,0) circle (1.8pt) node[below, font=\scriptsize] {$S$};
+    \draw[very thick] (0,-1.1) -- (0,-0.35);
+    \draw[very thick] (0,0.35) -- (0,1.1);
+    \draw[thick, blue!70!black] (2.0,-1.1) -- (2.0,1.1);
+    \draw[->, thin, red!75!black] (-2.0,0) -- (0,0.35) -- (2.0,0.7);
+    \draw[->, thin, red!75!black] (-2.0,0) -- (0,-0.35) -- (2.0,-0.7);
+    \node[font=\footnotesize] at (0,-1.55) {(a) 菲涅耳衍射（近场）};
+  \end{scope}
+  % (b) Fraunhofer diffraction (parallel beam + lens)
+  \begin{scope}[shift={(5.4,0)}]
+    \draw[->, thin, red!75!black] (-2.1,0.35) -- (-0.5,0.35);
+    \draw[->, thin, red!75!black] (-2.1,-0.35) -- (-0.5,-0.35);
+    \draw[very thick] (-0.5,-1.1) -- (-0.5,-0.35);
+    \draw[very thick] (-0.5,0.35) -- (-0.5,1.1);
+    % Converging lens
+    \draw[thick, fill=cyan!18] (0.5,-1.0) .. controls (0.75,-0.3) and (0.75,0.3) .. (0.5,1.0) .. controls (0.25,0.3) and (0.25,-0.3) .. cycle;
+    \draw[thick, blue!70!black] (2.2,-1.1) -- (2.2,1.1);
+    \draw[->, thin, red!75!black] (-0.5,0.35) -- (0.5,0.35) -- (2.2,0);
+    \draw[->, thin, red!75!black] (-0.5,-0.35) -- (0.5,-0.35) -- (2.2,0);
+    \node[font=\footnotesize] at (0.1,-1.55) {(b) 夫琅禾费衍射（远场）};
+  \end{scope}
+\end{tikzpicture}

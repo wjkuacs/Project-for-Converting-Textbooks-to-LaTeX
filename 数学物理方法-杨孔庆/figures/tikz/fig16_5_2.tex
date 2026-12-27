@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Axes
+  \draw[->, line width=0.7pt] (-1.55, 0) -- (1.65, 0) node[right, font=\small] {$x\text{-}y$};
+  \draw[->, line width=0.7pt] (0, -2.1) -- (0, 2.25) node[left, font=\small] {$z$};
+
+  % Two tangent shaded 3D lobes along z-axis representing Y_{1,0}
+  \shade[ball color=gray!65] (0, 0.88) ellipse (0.78 and 0.88);
+  \draw[line width=0.35pt, gray!80] (0, 0.88) ellipse (0.78 and 0.88);
+  \shade[ball color=gray!65] (0, -0.88) ellipse (0.78 and 0.88);
+  \draw[line width=0.35pt, gray!80] (0, -0.88) ellipse (0.78 and 0.88);
+
+  % Re-draw axes tips cleanly on top
+  \draw[->, line width=0.7pt] (0, 1.76) -- (0, 2.25);
+  \draw[line width=0.7pt] (0, -1.76) -- (0, -2.05);
+\end{tikzpicture}

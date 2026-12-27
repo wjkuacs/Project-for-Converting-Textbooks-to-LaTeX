@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Rigid body elongated along tilted axis
+  \begin{scope}[rotate=28]
+    \draw[thick, fill=blue!8]
+      plot[smooth cycle, tension=0.75] coordinates {
+        (-1.7,-0.22) (-0.9,0.34) (0.3,0.42) (1.65,0.22) (1.75,-0.15) (0.7,-0.40) (-0.8,-0.38)
+      };
+    % Inertia ellipsoid elongated along the same axis
+    \draw[thick, red!75!black, dashed] (0,0) ellipse [x radius=2.15, y radius=0.82];
+    \draw[thin, red!55!black, dotted] (0,-0.82) arc[start angle=-90, end angle=90, x radius=0.28, y radius=0.82];
+    \draw[thin, red!55!black] (0,0.82) arc[start angle=90, end angle=270, x radius=0.28, y radius=0.82];
+    \fill (0,0) circle (1.5pt) node[below right, inner sep=1.5pt] {$O$};
+  \end{scope}
+
+  % Labels with callout lines
+  \node[blue!75!black] (L1) at (-1.85,1.2) {刚体};
+  \draw[->, thin, blue!75!black] (L1) -- (-0.95,0.05);
+
+  \node[red!75!black] (L2) at (1.55,-1.2) {惯量椭球};
+  \draw[->, thin, red!75!black] (L2) -- (1.05,-0.22);
+\end{tikzpicture}

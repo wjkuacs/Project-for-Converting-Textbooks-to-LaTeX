@@ -1,0 +1,1907 @@
+\chapter{相变：各种模型的严格（或近严格）结果}
+
+我们在上一章中看到，对于一给定物理化学系统，其相变的发生可由某些（奇异）特性来表征，这些特性的定性性质取决于系统所属的普适类。在这一章中，我们将致力于考虑隶属不同普适类的各模型系统，通过对它们做理论分析，以找出这些特性是如何产生的，以及在不同普适类中它们会有何不同。
+
+在此我们先回想一下，区分不同普适类的参量有：(i) 空间维度 $d$；(ii) 序参量维度 $n$，它常指自旋维度；以及 (iii) 微观相互作用的作用范围。对于最后一个，我们将一直假定相互作用是短程的，并在大多数情况下取最近邻相互作用，否则我们会作出特别声明；这样的话，我们可以自由选取的仅仅是 $d$ 和 $n$ 这两个参量。
+
+我们从一维流体、一维伊辛（$n = 1$）模型，以及更一般化的 $n$ 矢模型（仍旧是一维）开始，分析它们的性质。然后回到伊辛模型——但这次是二维的——并继而研究两个模型，它们有一般化的 $d$，而 $n \to \infty$。这些研究能够给我们提供一些启迪，让我们能对更有实际意义的三维情形有所了解——很不幸，我们无法得到三维情形的严格解，尽管我们业已发展了各种数学技巧以获取诸多感兴趣情形的近严格结果。出于完整性考虑，本章最后一节将再次展示这些结果，并附带其他具有重要物理意义的结果。
+
+\section{一维流体模型}
+
+相互作用粒子组成的一维系统对于某些情形而言可以解析求解。特别地，一维硬球系统可在正则系综中进行求解（Tonks，1936），而使用一维等压系综则可给出更一般的最近邻相互作用的解。这些模型无一能够相变到一个有序的相，但它们确实表现出诸多短程关联性质，这些性质是流体所特有的。
+
+\subsection*{13.1.A 环上的硬球模型}
+
+Tonks 最先计算了一维硬球系统的配分函数（Tonks, 1936）。为此，我们考虑 $N$ 个直径为 $D$ 的硬球，它们处在周长 $L$ 的环上，遵从周期性边界条件。不管是取有限的 $N$ 也好，或是取热力学极限也好，这个系统的自由能、压强以及对关联函数都可以严格确定。一对硬球的相互作用由下式给出：
+\begin{equation}
+  u(r) = \begin{cases}
+    \infty & \text{当 } r \leqslant D, \\
+    0 & \text{当 } r > D.
+  \end{cases} \tag{1}
+\end{equation}
+位形配分函数可以写成对 $N$ 个硬球按照空间位置顺序积分的形式。我们设定第 $1$ 个粒子的位置在 $x_{1} = 0$ 处，其他的粒子用 $j = 2, 3, \cdots, N$ 来编号，它们的位置限定在 $x_{j-1} + D < x_{j} < L - (N - j + 1)D$ 范围内。配分函数是：
+\begin{equation}
+  \begin{aligned}
+    Z_{N}(L) &= \frac{L}{N} \int_{D}^{L - (N - 1)D} \mathrm{d}x_{2} \int_{x_{2} + D}^{L - (N - 2)D} \mathrm{d}x_{3} \cdots \int_{x_{N-1} + D}^{L - D} \mathrm{d}x_{N} \\
+    &= \frac{L(L - ND)^{N-1}}{N!}.
+  \end{aligned} \tag{2}
+\end{equation}
+前面有个因子 $L$，它来自于 $x_{1}$ 沿环周长所做的积分，而因子 $1/N$ 的作用则是在积分之后去除粒子编号。在热力学极限下，亥姆霍兹自由能是
+\begin{equation}
+  A(N, L, T) = -NkT\ln\left(\frac{L - ND}{N\lambda}\right) - NkT, \tag{3}
+\end{equation}
+式中 $\lambda$ 是热德布罗意波长。于是压强便为
+\begin{equation}
+  P = -\left(\frac{\partial A}{\partial L}\right)_{T, N} = \frac{nkT}{1 - nD}, \tag{4}
+\end{equation}
+其中 $n$（$= N/L$）是一维数密度。这个结果等同于 $N$ 粒子理想气体处于自由体积 $L - ND$ 内的压强。等温压缩率是
+\begin{equation}
+  \kappa_{T} = \frac{1}{n}\left(\frac{\partial n}{\partial P}\right)_{T} = \frac{(1 - nD)^{2}}{nkT} = \kappa_{T}^{\text{理想}}(1 - nD)^{2}. \tag{5}
+\end{equation}
+
+环上粒子的对关联函数亦可严格确定（M. Foss-Feig, 未发表）。为此，我们先将粒子 $1$ 固定在原点，随后再将其余的粒子逐个固定在位置 $x$ 处（前提是粒子能够处于这个位置），然后对所有这样的位形做积分。如此给出
+\begin{equation}
+  g(x) = \sum_{j=1}^{N-1} g_{j}(x), \tag{6}
+\end{equation}
+其中 $g_{j}(x)$ 的表达式是
+\begin{equation}
+  g_{j}(x) = \left(\frac{L(N - 1)!}{N(L - ND)^{N-1}}\right)\left(\frac{(x - jD)^{j-1}(L - x - (N - j)D)^{N-1-j}}{(j - 1)!(N - 1 - j)!}\right), \tag{7}
+\end{equation}
+其定义域为 $jD \leqslant x \leqslant L - (N - j)D$；见图 13.1。在热力学极限下，关联函数变为
+\begin{equation}
+  g(x) = \sum_{j=1}^{\infty} g_{j}(x), \tag{8}
+\end{equation}
+其中 $g_{j}(x)$ 的表达式是
+\begin{equation}
+  g_{j}(x) = \frac{(\beta P(x - jD))^{j-1}\exp(-\beta P(x - jD))}{(1 - nD)(j - 1)!}, \tag{9}
+\end{equation}
+其定义域为 $jD \leqslant x \leqslant \infty$，(9) 式中的 $\beta P = n/(1 - nD)$；参见 Sells, Harris, and Guth (1953)。使用 (10.7.12) 式，可得到正确的位力物态方程压强
+\begin{equation}
+  \frac{P}{nkT} = 1 + nDg(D^{+}) = \frac{1}{1 - nD}; \tag{10}
+\end{equation}
+其中 $g(D^{+})$ 是接触对关联函数；见习题 13.28。
+
+\begin{center}
+  \input{figures/tikz/fig13_1}
+  \captionof{figure}{对关联函数。图中所示系统包含 $12$ 个硬球，分布于一环上，其标度化数密度为 $nD = 0.75$。实线表示方程 (6) 和 (7) 的严格解，与之作比对的是蒙特卡罗模拟的结果。}
+\end{center}
+
+\subsection*{13.1.B 一维流体的等压系综}
+
+考虑一个一维系统，粒子与其最近邻通过两体势 $u(r)$ 相互作用。高桥证明了这样的系统可以使用等压系综来进行解析分析（Takahashi, 1942）。系统的势能可写为
+\begin{equation}
+  U = \sum_{j=1}^{N+1} u(x_{j} - x_{j-1}), \tag{11}
+\end{equation}
+在这里我们将固定在 $x_{0} = 0$ 和 $x_{N+1} = L$ 处的粒子视作为左右边界。等压配分函数是
+\begin{equation}
+  Y_{N}(P, T) = \frac{1}{\lambda}\int_{0}^{\infty} \exp(-\beta PL) Q_{N}(L, T)\,\mathrm{d}L, \tag{12}
+\end{equation}
+其中 $\lambda$ 是热德布罗意波长。(12) 式可以因子化，每一项因子都是最近邻距离 $y_{i}$（$= x_{i} - x_{i-1}$）的积分：
+\begin{equation}
+  Y_{N}(P, T) = \left(\frac{1}{\lambda}\int_{0}^{\infty} \exp(-\beta Py - \beta u(y))\,\mathrm{d}y\right)^{N+1} = Y_{1}(P, T)^{N+1}. \tag{13}
+\end{equation}
+于是大系统的吉布斯自由能就可写作
+\begin{equation}
+  G(N, P, T) = -NkT\ln(Y_{1}(P, T)), \tag{14}
+\end{equation}
+而系统在压强为 $P$ 时的平均尺度就是
+\begin{equation}
+  \left(\frac{\partial G}{\partial P}\right)_{T, N} = L = N\langle y\rangle, \tag{15}
+\end{equation}
+其中
+\begin{equation}
+  \langle y\rangle = \frac{\int_{0}^{\infty} y\exp[-\beta Py - \beta u(y)]\,\mathrm{d}y}{\int_{0}^{\infty} \exp[-\beta Py - \beta u(y)]\,\mathrm{d}y} \tag{16}
+\end{equation}
+是最近邻粒子间距的平均值。等温压缩率
+\begin{equation}
+  \kappa_{T} = \frac{-1}{L}\left(\frac{\partial L}{\partial P}\right)_{T, N} = \frac{N}{kTL}(\langle y^{2}\rangle - \langle y\rangle^{2}) \tag{17}
+\end{equation}
+与最近邻间距的方差成正比。现在可以很容易地说明一维模型是无法构成长程序晶格的。编号为 $i$ 和 $j$ 的两个粒子的平均间距是 $\langle x_{i} - x_{j}\rangle = (i - j)\langle y\rangle$，而方差是 $\langle (x_{i} - x_{j})^{2}\rangle - \langle x_{i} - x_{j}\rangle^{2} = |i - j|(\langle y^{2}\rangle - \langle y\rangle^{2})$。因此，假如我们选取处于某特定格点上的某一粒子，那么，与之相隔 $m$ 个格点的粒子与它的平均距离就是这 $m$ 个格点的间距，但该粒子的位置相对于格点所在之处的方差却正比于 $m$。
+
+热力学极限下，结构因子 $S(k)$，即方程 (10.7.18)，可写为如下形式
+\begin{equation}
+  S(k) = \left\langle \sum_{j=-\infty}^{\infty} \mathrm{e}^{\mathrm{i}k(x_{j} - x_{0})} \right\rangle. \tag{18}
+\end{equation}
+由于 $(x_{j} - x_{0}) = \sum_{i=1}^{j} y_{i}$，因而结构因子的求和可以进行严格计算，这就给出
+\begin{equation}
+  S(k) = -1 + \sum_{j=0}^{\infty} z^{j} + \sum_{j=0}^{\infty} (z^{*})^{j} = \frac{1 - |z|^{2}}{1 + |z|^{2} - z - z^{*}}, \tag{19}
+\end{equation}
+其中
+\begin{equation}
+  z = \langle \mathrm{e}^{\mathrm{i}ky}\rangle = \frac{\int_{0}^{\infty} \exp[-\beta Py - \beta u(y) + \mathrm{i}ky]\,\mathrm{d}y}{\int_{0}^{\infty} \exp[-\beta Py - \beta u(y)]\,\mathrm{d}y}, \tag{20}
+\end{equation}
+而 $z^{*}$ 是 $z$ 的复共轭。现在，涨落--压缩率关系给出：$S(k \to 0) = \kappa_{T}/\kappa_{T}^{\text{理想}} = (\langle y^{2}\rangle - \langle y\rangle^{2})/\langle y\rangle^{2}$。对于硬球这一特定情形，(4) 式给出了压强，因而结构因子是
+\begin{equation}
+  S(k) = \frac{(kD)^{2}}{(kD)^{2} + 2(\beta PD)^{2}(1 - \cos(kD)) + 2(\beta PD)(kD)\sin(kD)}; \tag{21}
+\end{equation}
+见图 13.2。使用硬球对关联函数，即 (9) 式，将之代入方程 (10.7.20a)，同样可以给出 (21) 式。
+
+\begin{center}
+  \input{figures/tikz/fig13_2}
+  \captionof{figure}{硬球系统的结构因子 $S(k)$。硬球呈线形排列，密度是 $nD = 0.75$。$k = 0$ 处的结构因子是 $S(0) = (1 - nD)^{2} = \kappa_{T}/\kappa_{T}^{\text{理想}}$。}
+\end{center}
+
+\section{一维伊辛模型}
+
+在这一节中，我们将给出一维伊辛模型的一个严格描述。这节内容是重要的，理由如下。首先，确实有那么一些现象，例如弹性聚合物或蛋白质的吸附作用、纤维蛋白的弹性性质等，可以视作这一维最近邻问题。其次，这可以帮助我们改进处理更高维度晶格的数学技巧——我们若想了解各种真实物理系统的临界行为，势必要和更高维度打交道。第三，它使我们得以将 Bethe 近似视作为伊辛模型的一个“可用”理论，因为它从数学上证明了，至少对于一维情形，Bethe 近似能够得到严格结果。
+
+伊辛在 1925 年发表了一篇短小的论文，他在文中自己给出了这个问题在一维情形的严格解。他使用了组合法，这种方法现今已被其他方法所取代。在这里，我们将使用的是最早由 Kramers 和 Wannier 提出的传递矩阵法（Kramers and Wannier, 1941）。对于一维情形，这种方法立马就取得了成功。三年以后，1944 年，昂萨格运用他的聪明才智令这种方法成为第一个成功处理二维无外场伊辛模型的方法。为应用这种方法，我们不使用实际晶格，而是代之以封闭环形的拓扑结构；这样，对于一维情形，我们就以一弯曲链替代了两端开放的直链，弯曲链的第 $N$ 个自旋与第 $1$ 个自旋相邻（见图 13.3）。这样的替代消除了烦人的端点效应；不过，它不会改变（无限长）链的热力学性质。这一替代还有一个重要优点，由于 $\sigma_{N+1} \equiv \sigma_{1}$，所以我们可以将系统的哈密顿量
+\begin{equation}
+  H_{N}\{\sigma_{i}\} = -J\sum_{\mathrm{n.n.}}\sigma_{i}\sigma_{j} - \mu B\sum_{i=1}^{N}\sigma_{i} \tag{1}
+\end{equation}
+写成对称的形式，即
+\begin{equation}
+  H_{N}\{\sigma_{i}\} = -J\sum_{i=1}^{N}\sigma_{i}\sigma_{i+1} - \frac{1}{2}\mu B\sum_{i=1}^{N}(\sigma_{i} + \sigma_{i+1}). \tag{2}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig13_3}
+  \captionof{figure}{闭合无端点结构的伊辛链。}
+\end{center}
+
+系统的配分函数是
+\begin{equation}
+  \begin{aligned}
+    Q_{N}(B, T) &= \sum_{\sigma_{1}=\pm 1}\cdots\sum_{\sigma_{N}=\pm 1}\exp\left[\beta\sum_{i=1}^{N}\left\{J\sigma_{i}\sigma_{i+1} + \frac{1}{2}\mu B(\sigma_{i} + \sigma_{i+1})\right\}\right] \\
+    &= \sum_{\sigma_{1}=\pm 1}\cdots\sum_{\sigma_{N}=\pm 1}\langle\sigma_{1}|\boldsymbol{P}|\sigma_{2}\rangle\langle\sigma_{2}|\boldsymbol{P}|\sigma_{3}\rangle\cdots\langle\sigma_{N-1}|\boldsymbol{P}|\sigma_{N}\rangle\langle\sigma_{N}|\boldsymbol{P}|\sigma_{1}\rangle,
+  \end{aligned} \tag{3}
+\end{equation}
+其中 $\boldsymbol{P}$ 是一个算符，它的矩阵元是
+\[
+  \langle\sigma_{i}|\boldsymbol{P}|\sigma_{i+1}\rangle = \exp\left[\beta\left\{J\sigma_{i}\sigma_{i+1} + \frac{1}{2}\mu B(\sigma_{i} + \sigma_{i+1})\right\}\right],
+\]
+即
+\begin{equation}
+  (\boldsymbol{P}) = \begin{pmatrix}
+    \mathrm{e}^{\beta(J + \mu B)} & \mathrm{e}^{-\beta J} \\
+    \mathrm{e}^{-\beta J} & \mathrm{e}^{\beta(J - \mu B)}
+  \end{pmatrix}. \tag{4}
+\end{equation}
+根据矩阵代数规则，对 (3) 式中各 $\sigma_{i}$ 求和会得到如下简单结果
+\begin{equation}
+  Q_{N}(B, T) = \sum_{\sigma_{1}=\pm 1}\langle\sigma_{1}|\boldsymbol{P}^{N}|\sigma_{1}\rangle = \operatorname{Trace}(\boldsymbol{P}^{N}) = \lambda_{1}^{N} + \lambda_{2}^{N}, \tag{5}
+\end{equation}
+其中 $\lambda_{1}$ 和 $\lambda_{2}$ 是矩阵 $\boldsymbol{P}$ 的本征值。这两个本征值由方程
+\begin{equation}
+  \begin{vmatrix}
+    \mathrm{e}^{\beta(J + \mu B)} - \lambda & \mathrm{e}^{-\beta J} \\
+    \mathrm{e}^{-\beta J} & \mathrm{e}^{\beta(J - \mu B)} - \lambda
+  \end{vmatrix} = 0, \tag{6}
+\end{equation}
+亦即
+\begin{equation}
+  \lambda^{2} - 2\lambda\mathrm{e}^{\beta J}\cosh(\beta\mu B) + 2\sinh(2\beta J) = 0 \tag{7}
+\end{equation}
+给出。于是容易得到
+\begin{equation}
+  \begin{pmatrix} \lambda_{1} \\ \lambda_{2} \end{pmatrix} = \mathrm{e}^{\beta J}\cosh(\beta\mu B) \pm \left\{\mathrm{e}^{-2\beta J} + \mathrm{e}^{2\beta J}\sinh^{2}(\beta\mu B)\right\}^{1/2}. \tag{8}
+\end{equation}
+
+不失一般性，我们让 $\lambda_{2} < \lambda_{1}$；因此，随着 $N \to \infty$，$(\lambda_{2}/\lambda_{1})^{N} \to 0$。这样一来，系统在热力学极限下的主要物理性质仅仅取决于较大的本征值 $\lambda_{1}$；见 (5) 式。于是就有
+\begin{equation}
+  \begin{aligned}
+    \frac{1}{N}\ln Q_{N}(B, T) &\approx \ln\lambda_{1} \\
+    &= \ln\left[\mathrm{e}^{\beta J}\cosh(\beta\mu B) + \left\{\mathrm{e}^{-2\beta J} + \mathrm{e}^{2\beta J}\sinh^{2}(\beta\mu B)\right\}^{1/2}\right].
+  \end{aligned} \tag{9}
+\end{equation}
+于是，亥姆霍兹自由能就是
+\begin{equation}
+  A(B, T) = -NJ - NkT\ln\left[\cosh(\beta\mu B) + \left\{\mathrm{e}^{-4\beta J} + \sinh^{2}(\beta\mu B)\right\}^{1/2}\right]. \tag{11}
+\end{equation}
+从 (11) 式立马就能得到系统的各种性质。这样一来，
+\begin{equation}
+  \begin{aligned}
+    U(B, T) &\equiv -T^{2}\frac{\partial}{\partial T}\left(\frac{A}{T}\right) = -NJ - \frac{N\mu B\sinh(\beta\mu B)}{\left\{\mathrm{e}^{-4\beta J} + \sinh^{2}(\beta\mu B)\right\}^{1/2}} \\
+    &\quad + \frac{2NJ\mathrm{e}^{-4\beta J}}{\left[\cosh(\beta\mu B) + \left\{\mathrm{e}^{-4\beta J} + \sinh^{2}(\beta\mu B)\right\}^{1/2}\right]\left\{\mathrm{e}^{-4\beta J} + \sinh^{2}(\beta\mu B)\right\}^{1/2}},
+  \end{aligned} \tag{12}
+\end{equation}
+由此可以推导出比热，还有
+\begin{equation}
+  \overline{M}(B, T) \equiv -\left(\frac{\partial A}{\partial B}\right)_{T} = \frac{N\mu\sinh(\beta\mu B)}{\left\{\mathrm{e}^{-4\beta J} + \sinh^{2}(\beta\mu B)\right\}^{1/2}}, \tag{13}
+\end{equation}
+由它可以得到磁化率。
+
+我们立即注意到，随着 $B \to 0$，$\overline{M}$（对于所有有限 $\beta$）$\to 0$。这就排除了系统有自发磁化强度的可能性，也排除了任意有限温度 $T$ 下发生相变的可能性。当然，在 $T = 0$，$\overline{M}$（对任意 $B$）等于饱和值 $N\mu$，这意味着系统内存在完美的序。这说明终究还是有相变存在的，而相变温度 $T_{\mathrm{c}}$ 正是绝对零度！
+
+图 13.4 展示了对于不同的 $(\beta J)$，晶格磁化强度 $\overline{M}$ 与参量 $(\beta\mu B)$ 之间的函数关系。对于 $J = 0$，我们得到的是顺磁结果 $\overline{M} = N\mu\tanh(\beta\mu B)$；对比 (3.9.27) 式。正的 $J$ 会增强磁化强度，并使之更快地趋于饱和。随着 $\beta J \to \infty$，磁化强度曲线变成阶跃函数——这也就意味着 $T = 0$ 具有奇异性。系统的弱场磁化率由磁化强度曲线的初始斜率给出；我们求得
+\begin{equation}
+  \chi_{0}(T) = \frac{N\mu^{2}}{kT}\mathrm{e}^{2J/kT}, \tag{14}
+\end{equation}
+它随着 $T \to 0$ 而发散。应当注意的是，此处的奇异性并非呈幂次律形式，而是指数律。
+
+\begin{center}
+  \input{figures/tikz/fig13_4}
+  \captionof{figure}{伊辛链的磁化强度与参量 $(\beta\mu B)$ 的函数关系图。}
+\end{center}
+
+系统的零场能量和零场比热可由 (12) 式得到；我们有
+\begin{equation}
+  U_{0}(T) = -NJ\tanh(\beta J) \tag{15}
+\end{equation}
+以及
+\begin{equation}
+  C_{0}(T) = Nk(\beta J)^{2}\operatorname{sech}^{2}(\beta J). \tag{16}
+\end{equation}
+图 13.5 展示了比热 $C_{0}(T)$ 随温度的函数变化。$C_{0}$ 是 $T$ 的光滑函数，随着 $T \to 0$，$C_{0} \to 0$，不过在这过程中会经过一个最大值。我们注意到 Bethe 近似的对应公式 (12.6.29) 和 (12.6.30)，取配位数 $2$，相应的 $T_{\mathrm{c}} = 0$，这两个公式和 (15)、(16) 两式是相同的。由此可见对于一维链而言，Bethe 近似事实上能导出严格结果；关于这个问题的更完整论证见习题 13.3。
+
+\begin{center}
+  \input{figures/tikz/fig13_5}
+  \captionof{figure}{伊辛链的零场比热与温度的函数关系图。}
+\end{center}
+
+到了这一步之后，把系统在临界点附近的自由能如 12.10 节那般写成标度形式会是很有教益的。可是很不幸，这里有问题。由于 $T_{\mathrm{c}} = 0$，我们无法使用常规的定义 $t = (T - T_{\mathrm{c}})/T_{\mathrm{c}}$。不过，仔细看看 (11) 式和 (14) 式，就不难想到我们可以改用如下定义
+\begin{equation}
+  t = \mathrm{e}^{-pJ/kT} \quad (p > 0), \tag{17}
+\end{equation}
+这样的话，随着 $T \to T_{\mathrm{c}}$，$t \to 0$，这符合我们的要求，即随着温度接近 $T_{\mathrm{c}}$，$t$ 要远比 $1$ 小。$h$ 的定义一如既往，即 $\mu B/kT$。于是，自由能函数 $(A + NJ)/NkT$ 就有如下形式
+\begin{align}
+  \psi^{(s)}(t, h) &= -\ln\left[\cosh h + (t^{4/p} + \sinh^{2} h)^{1/2}\right] \tag{18a} \\
+  &\approx -(t^{4/p} + h^{2})^{1/2} \quad (t, h \ll 1), \tag{18b}
+\end{align}
+它可以写成标度形式
+\begin{equation}
+  \psi^{(s)}(t, h) \approx t^{2/p} f(h/t^{2/p}). \tag{19}
+\end{equation}
+与此同时，(14) 式变为
+\begin{equation}
+  \frac{\chi_{0}(T)}{(N\mu^{2}/kT)} \approx t^{-2/p}. \tag{20}
+\end{equation}
+将这些结果与 12.10 节的标度公式比较，我们可知对于这个模型
+\begin{equation}
+  \alpha = 2 - 2/p, \quad \Delta = 2/p, \quad \gamma = 2/p, \tag{21}
+\end{equation}
+这符合指数关系 (12.10.14b)。注意到这个模型的指数 $\beta$ 和 $\delta$ 都不能用通常常规的方法定义，然而，我们可以把 (13) 式写成这样的形式
+\begin{align}
+  m &= \sinh h / (t^{4/p} + \sinh^{2} h)^{1/2} \tag{22a} \\
+  &\approx h / (t^{4/p} + h^{2})^{1/2} \quad (t, h \ll 1) \nonumber \\
+  &= -t^{0} f'(h/t^{2/p}), \tag{22b}
+\end{align}
+这意味着 $\beta$ 形式上可以取为 $0$。与此同时，由于
+\begin{equation}
+  m\big|_{t=0} = 1, \tag{23}
+\end{equation}
+它 $\sim h^{0}$，于是指数 $\delta$ 形式上可取无穷大。
+
+我们现在来研究伊辛链的自旋-自旋关联。为此，我们令 $B = 0$，但同时让参量 $J$ 更为一般化，即让每个格点都有自己的 $J$（我们将很快看到这样做的理由）。于是系统的配分函数是
+\begin{equation}
+  Q_{N}(T) = \sum_{\sigma_{1}=\pm 1}\cdots\sum_{\sigma_{N}=\pm 1}\prod_{i}\mathrm{e}^{\beta J_{i}\sigma_{i}\sigma_{i+1}}; \tag{24}
+\end{equation}
+请读者将它与 (3) 式比较。要是 $B = 0$，处理开放链会更简单，它只有 $(N - 1)$ 个最近邻对；这样选择的优点在于，$\sigma_{1}$ 和 $\sigma_{N}$ 在 (24) 式的求和中都只出现一次！对任意之一的求和都可以简单算出；对 $\sigma_{N}$ 求和，我们有
+\begin{equation}
+  \sum_{\sigma_{N}=\pm 1}\mathrm{e}^{\beta J_{N-1}\sigma_{N-1}\sigma_{N}} = 2\cosh(\beta J_{N-1}\sigma_{N-1}) = 2\cosh(\beta J_{N-1}), \tag{25}
+\end{equation}
+这个结果无关乎 $\sigma_{N-1}$ 的符号。如此我们就得到了递归关系
+\begin{equation}
+  Q_{N}(T; J_{1}, \cdots, J_{N-1}) = 2\cosh(\beta J_{N-1})Q_{N-1}(T; J_{1}, \cdots, J_{N-2}). \tag{26}
+\end{equation}
+通过迭代，我们得
+\begin{equation}
+  Q_{N}(T) = \prod_{i=1}^{N-1}\left\{2\cosh(\beta J_{i})\right\}\sum_{\sigma_{1}=\pm 1} 1 = 2^{N}\prod_{i=1}^{N-1}\cosh(\beta J_{i}), \tag{27}
+\end{equation}
+这样就有
+\begin{equation}
+  \frac{1}{N}\ln Q_{N}(T) = \ln 2 + \frac{1}{N}\sum_{i=1}^{N-1}\ln\cosh(\beta J_{i}), \tag{28}
+\end{equation}
+我们可以将它与 (9) 式做比较——要记得，对于无外场情形，$\lambda_{1} = 2\cosh(\beta J)$。现在，让我们着手计算伊辛链的关联函数 $g(r)$。
+
+从 (24) 式可以直接看出
+\[
+  \overline{\sigma_{k}\sigma_{k+1}} = \frac{1}{Q_{N}}\left(\frac{1}{\beta}\frac{\partial}{\partial J_{k}}\right)Q_{N} = \left(\frac{1}{\beta}\frac{\partial}{\partial J_{k}}\right)\ln Q_{N}.
+\]
+用 (28) 式代入，并忆及在任何有限温度下 $\overline{\sigma}_{k} = 0$，我们就得到了最近邻关联函数
+\begin{equation}
+  g_{k}(\mathrm{n.n.}) = \overline{\sigma_{k}\sigma_{k+1}} = \tanh(\beta J_{k}). \tag{29}
+\end{equation}
+对于相隔 $r$ 晶格常数的自旋对，我们得
+\begin{equation}
+  \begin{aligned}
+    g_{k}(r) &= \overline{\sigma_{k}\sigma_{k+r}} = \overline{(\sigma_{k}\sigma_{k+1})(\sigma_{k+1}\sigma_{k+2})\cdots(\sigma_{k+r-1}\sigma_{k+r})} \quad (\text{由于所有 } \sigma_{i}^{2} = 1) \\
+    &= \frac{1}{Q_{N}}\left(\frac{1}{\beta}\frac{\partial}{\partial J_{k}}\right)\left(\frac{1}{\beta}\frac{\partial}{\partial J_{k+1}}\right)\cdots\left(\frac{1}{\beta}\frac{\partial}{\partial J_{k+r-1}}\right)Q_{N} \\
+    &= \prod_{i=k}^{k+r-1}\tanh(\beta J_{i}).
+  \end{aligned} \tag{31}
+\end{equation}
+现在回到所有 $J$ 都一样的情形，我们就得到了想要的结果
+\begin{equation}
+  g(r) = \tanh^{r}(\beta J), \tag{32}
+\end{equation}
+它可以写成标准形式
+\begin{equation}
+  g(r) = \mathrm{e}^{-r/\xi}, \quad \text{其中 } \xi = [\ln\coth(\beta J)]^{-1}. \tag{33a,b}
+\end{equation}
+对于 $\beta J \gg 1$，
+\begin{equation}
+  \xi \approx \frac{1}{2}\mathrm{e}^{2\beta J}, \tag{34}
+\end{equation}
+它随着 $T \to 0$ 发散。用 (17) 式定义的变量 $t$ 来表示它，
+\[
+  \xi \sim t^{-2/p} \quad (t \ll 1),
+\]
+这给出 $\nu = 2/p$。由于我们的 $g(r)$ 不包含 $r$ 的任何幂次，可知 $(d - 2 + \eta) = 0$——它给出 $\eta = 1$；读者可以验证通过 (12.12.10) 或 (12.12.11) 也能得到同样的结果。顺带提及，我们注意到，无论我们在定义 $t$ 时是如何选择 $p$ 这个数的，对这个模型我们总有
+\begin{equation}
+  \gamma = \nu = 2 - \alpha. \tag{35}
+\end{equation}
+我们进一步注意到，由于这里 $d = 1$，超标度关系 $d\nu = 2 - \alpha$ 同样得以满足。
+
+最后，我们观察到 $\xi$ 的表达式 (33b) 与一般性结论
+\[
+  \xi^{-1} = \ln(\lambda_{1}/\lambda_{2})
+\]
+一致，其中 $\lambda_{1}$ 是传递矩阵 $\boldsymbol{P}$ 的最大本征值，$\lambda_{2}$ 是次大值；关于这个结论的推导，见 Yeomans (1992) 的 5.3 节。对于我们的情形，$\lambda_{1} = 2\cosh(\beta J)$，$\lambda_{2} = 2\sinh(\beta J)$（见方程 (8) 并以 $B = 0$ 代入），如此就得到了 $\xi$ 的表达式 (33b)。
+
+\section{一维 $n$ 矢模型}
+
+我们现在来考虑伊辛链的一种推广形式。伊辛自旋 $\sigma_{i}$ 只能取 $+1$ 或 $-1$ 的离散值，而在我们的推广形式中，自旋变量 $\boldsymbol{\sigma}_{i}$ 是一个大小为 $1$ 的 $n$ 维矢量，其分量可以在 $-1$ 到 $+1$ 范围内连续变化。我们将要看到，不仅不同的矢量模型（$n \geqslant 2$）相互之间有定量上的不同，矢量模型与标量模型（$n = 1$）之间更是会有定性上的区别。这里的研究将会展示一部分定性区别，但更多区别则须在更高维度下才能彰显。在这里，我们将使用 Stanley——他最先求得了本问题对任意 $n$ 的解——的处理方式（Stanley, 1969a,b）。
+
+我们再次使用 $N$ 个自旋组成的开放链，它包含 $(N - 1)$ 个最近邻对。在没有外场的情况下，系统的哈密顿量是
+\begin{equation}
+  H_{N}\{\boldsymbol{\sigma}_{i}\} = -\sum_{i=1}^{N-1} J_{i}\,\boldsymbol{\sigma}_{i}\cdot\boldsymbol{\sigma}_{i+1}. \tag{1}
+\end{equation}
+我们假设自旋是经典的，如此，我们就无需顾及自旋分量的对易性质。由于现在各自旋矢量 $\boldsymbol{\sigma}_{i}$ 的分量 $\sigma_{i\alpha}$（$\alpha = 1, \cdots, n$）都是连续变量，系统的配分函数所包含的将会是对这些变量的积分，而不再是求和。假定 $n$ 维矢量空间中，相同模值的立体角具有相等的先验概率，我们可以写下
+\begin{equation}
+  Q_{N} = \int \frac{\mathrm{d}\Omega_{1}}{\Omega(n)}\cdots\frac{\mathrm{d}\Omega_{N}}{\Omega(n)}\prod_{i=1}^{N-1}\mathrm{e}^{\beta J_{i}\,\boldsymbol{\sigma}_{i}\cdot\boldsymbol{\sigma}_{i+1}}, \tag{2}
+\end{equation}
+其中 $\Omega(n)$ 是 $n$ 维空间的总体角；附录 C 的 (7b) 给出
+\begin{equation}
+  \Omega(n) = 2\pi^{n/2}/\Gamma(n/2). \tag{3}
+\end{equation}
+我们首先对 $\boldsymbol{\sigma}_{N}$ 进行积分，在此过程中保持其他的 $\boldsymbol{\sigma}_{i}$ 不变。这里要做的积分是
+\begin{equation}
+  \frac{1}{\Omega(n)}\int \mathrm{e}^{\beta J_{N-1}\,\boldsymbol{\sigma}_{N-1}\cdot\boldsymbol{\sigma}_{N}}\,\mathrm{d}\Omega_{N}. \tag{4}
+\end{equation}
+我们对 $\boldsymbol{\sigma}_{N}$ 使用球坐标，极轴方向取作 $\boldsymbol{\sigma}_{N-1}$ 的方向，而 $\mathrm{d}\Omega_{N}$ 则使用附录 C 的 (9) 式。对极角 $\theta$ 以外的其他角部积分生成因子
+\begin{equation}
+  2\pi^{(n-1)/2}/\Gamma\{(n - 1)/2\}. \tag{5}
+\end{equation}
+对极角的积分是
+\begin{equation}
+  \int_{0}^{\pi} \mathrm{e}^{\beta J_{N-1}\cos\theta}\sin^{n-2}\theta\,\mathrm{d}\theta = \frac{\pi^{1/2}\Gamma\{(n - 1)/2\}}{\left(\frac{1}{2}\beta J_{N-1}\right)^{(n-2)/2}} I_{(n-2)/2}(\beta J_{N-1}), \tag{6}
+\end{equation}
+其中 $I_{\mu}(x)$ 是变型贝塞尔函数；见 Abramowitz and Stegun (1964), 9.6.18 式。联立 (3)、(5) 和 (6)，我们得到 (4) 的表达式
+\begin{equation}
+  \frac{\Gamma(n/2)}{\left(\frac{1}{2}\beta J_{N-1}\right)^{(n-2)/2}} I_{(n-2)/2}(\beta J_{N-1}), \tag{7}
+\end{equation}
+它和 $\boldsymbol{\sigma}_{N-1}$ 的方向无关。通过迭代，我们得到
+\begin{equation}
+  Q_{N} = \prod_{i=1}^{N-1}\frac{\Gamma(n/2)}{\left(\frac{1}{2}\beta J_{i}\right)^{(n-2)/2}} I_{(n-2)/2}(\beta J_{i}); \tag{8}
+\end{equation}
+最后一个对 $\mathrm{d}\Omega_{1}$ 的积分简单地给出了因子 $1$。
+
+(8) 式对所有 $n$ 都成立——包括 $n = 1$，此时 (8) 式给出：$Q_{N} = \prod_{i}\cosh(\beta J_{i})$。最终结果与 (13.2.27) 式相差一个因子 $2^{N}$；有这样一个差别的原因是，随着 $\beta J_{i}$ 变为 $0$，当前研究的 $Q_{N}$ 是归一化到 $1$ 的 [见 (2) 式]，而前一节的 $Q_{N}$，它是对 $2^{N}$ 个离散态进行求和 [见 (13.2.24) 式]，则是归一化到 $2^{N}$ 的。这一差异在计算系统的熵的时候是重要的；但对接下来的计算而言却无关紧要。
+
+我们首先观察到配分函数对于所有 $\beta$ 都是解析的——唯有在 $\beta = \infty$ 处尚有不解析的可能性，我们也预期奇异性会出现在这个地方。这样一来，在任何有限温度 $T$ 下我们都不预期有长程序出现——唯有 $T = 0$ 处，我们理所当然地推想在这个地方会存在完美的序。有鉴于此，最近邻对 $(\boldsymbol{\sigma}_{k}, \boldsymbol{\sigma}_{k+1})$ 的关联函数就简单地为 $\overline{\boldsymbol{\sigma}_{k}\cdot\boldsymbol{\sigma}_{k+1}}$ 并由下式给出
+\begin{equation}
+  g_{k}(\mathrm{n.n.}) = \frac{1}{Q_{N}}\left(\frac{1}{\beta}\frac{\partial}{\partial J_{k}}\right)Q_{N} = \frac{I_{n/2}(\beta J_{k})}{I_{(n-2)/2}(\beta J_{k})}, \tag{9}
+\end{equation}
+见 (2) 式和 (8) 式。系统的内能则是
+\begin{equation}
+  U_{0} \equiv -\frac{\partial}{\partial\beta}(\ln Q_{N}) = -\sum_{i=1}^{N-1} J_{i}\frac{I_{n/2}(\beta J_{i})}{I_{(n-2)/2}(\beta J_{i})}; \tag{10}
+\end{equation}
+不出意料，$U_{0}$ 其实就是最近邻相互作用项 $-J_{i}\boldsymbol{\sigma}_{i}\cdot\boldsymbol{\sigma}_{i+1}$ 的期望值的简单求和，它恒等于量 $-J_{i}g_{i}(\mathrm{n.n.})$ 对系统所有最近邻对的求和。
+
+由于自旋是矢量，$g_{k}(r)$ 的计算多少需要点技巧，不过在这里我们只处理一维系统，事情就简单了。让我们考虑三个自旋 $\boldsymbol{\sigma}_{k}$、$\boldsymbol{\sigma}_{k+1}$ 和 $\boldsymbol{\sigma}_{k+2}$，并暂且假定我们的自旋是三维矢量；我们的目标是计算 $\overline{\boldsymbol{\sigma}_{k}\cdot\boldsymbol{\sigma}_{k+2}}$。选择球坐标，极轴沿 $\boldsymbol{\sigma}_{k+1}$ 方向；分别用 $(\theta_{0}, \phi_{0})$ 和 $(\theta_{2}, \phi_{2})$ 来定义 $\boldsymbol{\sigma}_{k}$ 和 $\boldsymbol{\sigma}_{k+2}$ 的方向。这样一来
+\begin{equation}
+  \overline{\boldsymbol{\sigma}_{k}\cdot\boldsymbol{\sigma}_{k+2}} = \overline{\cos\theta(k, k+2)} = \overline{\cos\theta_{0}\cos\theta_{2} + \sin\theta_{0}\sin\theta_{2}\cos(\phi_{0} - \phi_{2})}. \tag{11}
+\end{equation}
+现在，固定 $\boldsymbol{\sigma}_{k+1}$，自旋 $\boldsymbol{\sigma}_{k}$ 和 $\boldsymbol{\sigma}_{k+2}$ 的取向是相互独立的，这是因为除了 $\boldsymbol{\sigma}_{k+1}$，两者没有其他相互作用的渠道。如此，角度 $(\theta_{0}, \phi_{0})$ 和 $(\theta_{2}, \phi_{2})$ 的变化也是相互独立的；这就使得 $\overline{\cos(\phi_{0} - \phi_{2})} = 0$，$\overline{\cos\theta_{0}\cos\theta_{2}} = \overline{\cos\theta_{0}}\,\overline{\cos\theta_{2}}$。于是就有
+\begin{equation}
+  \overline{\boldsymbol{\sigma}_{k}\cdot\boldsymbol{\sigma}_{k+2}} = \overline{\boldsymbol{\sigma}_{k}\cdot\boldsymbol{\sigma}_{k+1}}\,\overline{\boldsymbol{\sigma}_{k+1}\cdot\boldsymbol{\sigma}_{k+2}}. \tag{12}
+\end{equation}
+将这样的论述推广到一般性的 $n$ 以及长度 $r$，我们得到
+\begin{equation}
+  g_{k}(r) = \prod_{i=k}^{k+r-1} g_{i}(\mathrm{n.n.}) = \prod_{i=k}^{k+r-1} I_{n/2}(\beta J_{i})/I_{(n-2)/2}(\beta J_{i}). \tag{13}
+\end{equation}
+
+如果所有的 $J$ 都相等，方程 (9)、(10)、(13) 就有以下形式
+\begin{align}
+  g(\mathrm{n.n.}) &= I_{n/2}(\beta J)/I_{(n-2)/2}(\beta J), \tag{14} \\
+  U_{0} &= -(N - 1)J\,I_{n/2}(\beta J)/I_{(n-2)/2}(\beta J) \tag{15}
+\end{align}
+以及
+\begin{equation}
+  g(r) = \{I_{n/2}(\beta J)/I_{(n-2)/2}(\beta J)\}^{r}. \tag{16}
+\end{equation}
+最后一个结果可以写成标准形式 $\mathrm{e}^{-r/\xi}$，其中
+\begin{equation}
+  \xi = [\ln\{I_{(n-2)/2}(\beta J)/I_{n/2}(\beta J)\}]^{-1}. \tag{17}
+\end{equation}
+对于 $n = 1$，我们有：$I_{1/2}(x)/I_{-1/2}(x) = \tanh x$；这样我们就成功地回到了前一节的结果。
+
+为了研究低温行为（$\beta J \gg 1$），我们借助渐近展开式
+\begin{equation}
+  I_{\mu}(x) = \frac{\mathrm{e}^{x}}{\sqrt{2\pi x}}\left[1 - \frac{4\mu^{2} - 1}{8x} + \cdots\right] \quad (x \gg 1), \tag{18}
+\end{equation}
+如此就得到如下结果
+\begin{align}
+  g(\mathrm{n.n.}) &\approx 1 - \frac{n - 1}{2\beta J}, \tag{14a} \\
+  U_{0} &\approx -(N - 1)J\left[1 - \frac{n - 1}{2\beta J}\right] \tag{15a}
+\end{align}
+以及
+\begin{equation}
+  \xi \approx \frac{2\beta J}{n - 1} \sim T^{-1}. \tag{17a}
+\end{equation}
+显然，以上结果只对 $n \geqslant 2$ 成立；如果 $n = 1$，渐近展开式 (18) 是不好的，因为它对 $\mu = \frac{1}{2}$ 和 $\mu = -\frac{1}{2}$ 会产生相同的结果。对于这种情形，我们只好使用闭环的结果，$g(\mathrm{n.n.}) = \tanh(\beta J)$，对于 $\beta J \gg 1$，它给出
+\begin{align}
+  g(\mathrm{n.n.}) &\approx 1 - 2\mathrm{e}^{-2\beta J}, \tag{14b} \\
+  U_{0} &\approx -(N - 1)J[1 - 2\mathrm{e}^{-2\beta J}] \tag{15b}
+\end{align}
+以及
+\begin{equation}
+  \xi \approx \frac{1}{2}\mathrm{e}^{2\beta J}. \tag{17b}
+\end{equation}
+这些结果都与上一节完全相符。完整起见，我们再给出系统的低温比热
+\begin{equation}
+  C_{0} \approx (N - 1)\begin{cases}
+    \dfrac{1}{2}(n - 1)k & \text{当 } n \geqslant 2, \\[6pt]
+    4k(\beta J)^{2}\mathrm{e}^{-2\beta J} & \text{当 } n = 1.
+  \end{cases} \tag{19a,b}
+\end{equation}
+
+对于一维模型，连续对称性（$n \geqslant 2$）模型和离散对称性（$n = 1$）模型两者最明显的区别在于 $T = 0$ 处的奇异性质。前者是幂次律奇点，临界指数\footnote{注意到由于此处 $T_{\mathrm{c}} = 0$，自由能 $\psi \equiv (A/NkT) \sim (T - T_{\mathrm{c}})^{2-\alpha}$ 意味着对于当前情形，在 $T = T_{\mathrm{c}}$ 附近有 $A \sim T^{3-\alpha}$；相应地，比热 $C_{0} \sim T^{2-\alpha}$。我们不好将它与 (19a) 做比较，因为 (19a) 的 $C_{0}$ 在 $T \to 0$ 极限是一个非零值；(19a) 所引的结果是当前模型的一个技巧，应当设法“减掉”它。下一级近似会产生一个与 $T$ 的一次方成正比的结果，它给出 $\alpha = 1$。球状模型（它属于 $n = \infty$ 情形）的 (13.5.35) 式也有类似的状况。}
+\begin{equation}
+  \alpha = 1, \quad \nu = 1, \quad \eta = 1, \quad \text{以及由此 } \gamma = 1, \tag{20}
+\end{equation}
+后者是指数奇点。不过，如果我们引入温度参量 $t = \mathrm{e}^{-p\beta J}$，见 (13.2.17) 式，就能将 $T$ 的指数奇点转换为 $t$ 的幂次律奇点，并有
+\begin{equation}
+  \alpha = 2 - 2/p, \quad \gamma = \nu = 2/p, \quad \eta = 1. \tag{21}
+\end{equation}
+然而，由于数 $p$ 的选取具有不确定性，这就使得这些指数也是不确定的；我们看到，选取 $p = 2$，可以使得 (21) 和 (20) 一致。
+
+接下来，我们观察到，$n \geqslant 2$ 的临界指数 (20) 其实是和 $n$ 无关的——这看起来应当是 $T_{\mathrm{c}} = 0$ 处特有的性质，对于更高的维度，$T_{\mathrm{c}}$ 为有限值，临界指数确实随 $n$ 而变；详情参见 13.7 节。无论何种情形，幅值总是依赖于 $n$。为此我们注意到，由于组成系统的 $N$ 个自旋每一个都有 $n$ 个分量，这里的自由度总数是 $Nn$。看起来把诸如 $U_{0}$、$C_{0}$ 之类的广延量都除以 $Nn$ 会是一个合适的做法，这样，这些量就都对应于单个自由度。看看公式 (15a)，我们知道参量 $J$ 应当有 $nJ'$ 形式，这样，在热力学极限下
+\begin{equation}
+  \frac{U_{0}}{Nn} \approx -J' + \frac{n - 1}{2n}kT, \tag{22}
+\end{equation}
+并且，相应地，
+\begin{equation}
+  \frac{C_{0}}{Nn} \approx \frac{n - 1}{2n}k. \tag{23}
+\end{equation}
+(17a) 就变成为
+\begin{equation}
+  \xi \approx \frac{2n}{n - 1}\frac{J'}{kT}. \tag{24}
+\end{equation}
+注意到公式 (22) 到 (24) 中所出现的那些幅值都有 $n \to \infty$ 的极限值；这个极限属于所谓的球状模型，我们将在 13.5 节研究它。
+
+图 13.6 展示了对应于数个 $n$ 值（包括极限情形 $n = 1$）的归一化能量 $u_{0}$（$= U_{0}/NnJ'$）的函数，变量是温度。我们注意到 $u_{0}$（在热力学极限下，它与最近邻关联函数 $g(\mathrm{n.n.})$ 相等但反号）随 $n$ 单调递增——这意味着 $g(\mathrm{n.n.})$ 乃至于 $g(r)$ 随 $n$ 单调递减。这一点与关联长度 $\xi$ 也随着 $n$ 的增加而减小一致；见 (24) 式。这一表现在物理上的原因是，系统中各自旋所具有的自由度数目的增加起到了削弱任意两个自旋之间的关联的效果。
+
+\begin{center}
+  \input{figures/tikz/fig13_6}
+  \captionof{figure}{一维链的归一化能量 $u_{0}$ $(= U_{0}/NnJ')$ 与温度参量 $kT/J'$ 的函数关系，选取了若干 $n$ 值作图（根据 Stanley, 1969a,b）。注意到对于这个经典模型，$T \to 0$ 的斜率由均分定理给出（每个自旋有 $n - 1$ 个自由度）。}
+\end{center}
+
+这里还出现了一个性质显示出矢量模型（$n \geqslant 2$）与标量模型（$n = 1$）的区别：这与量 $u_{0}$ 趋近于基态值 $-1$ 的方式有关。对于 $n = 1$，趋势相当缓慢——这导致了比热为 $0$，见 (15b) 和 (19b)——对 $n \geqslant 2$，趋近方式实际上与 $T$ 是一个线性关系，这就导致了有限比热；见 (15a) 和 (19a)。后一个结果与热力学第三定律冲突——根据热力学第三定律，真实系统的比热应当随着 $T \to 0$ 而变为 $0$。矛盾的化解之法在于如下事实：具有连续对称性（$n \geqslant 2$）的系统的低能态由长波激发所主导，即通常所说的 Goldstone 模，对于磁性系统，它以“自旋波”的形式出现，由频谱 $\omega(k) \sim k^{2}$ 所表征，这个频谱与粒子类似。系统在极低温下的行为主要就是由这些模支配的，与之相关的热能则为
+\begin{equation}
+  U_{\mathrm{thermal}} \sim \int \frac{\hbar\omega}{\exp(\hbar\omega/k_{\mathrm{B}}T) - 1}k^{d-1}\,\mathrm{d}k \sim T^{(d+2)/2}; \tag{25}
+\end{equation}
+这使得比热 $\sim T^{d/2}$，与热力学第三定律相符。关于 Goldstone 激发的一般性阐述，见 Huang (1987)；关于 Goldstone 激发在磁性系统中作为“自旋波”的作用，见 Plischke and Bergersen (1989)。
+
+读者若想进一步深入了解一维模型，可参阅 Lieb and Mattis (1966) 和 Thompson (1972a,b)。
+
+\section{二维伊辛模型}
+
+如前所述，伊辛本人对一维模型进行了组合分析，发现它在有限温度下不存在相变（Ising, 1925）。于是他推断他的模型在更高的维度也不会有相变，这个推断其实是错的。事实上，正是伊辛模型的这个“错误的想当然”促使海森伯在 1928 年建立起一个基于自旋间更复杂相互作用的铁磁理论；请读者比较海森伯相互作用 (12.3.6) 和伊辛相互作用 (12.3.7)。在对海森伯模型做了不少探索之后，人们才又回过头来研究伊辛模型的性质。
+
+Kramers 和 Wannier 求得了二维伊辛模型第一个严格的定量结果（Kramers and Wannier, 1941），他们成功求出了系统的临界温度。紧随其后的是昂萨格，他推导出了无外场情形自由能的显式表达式，并由此确定了比热奇异性的精确性质（Onsager, 1944）。他们使用的是 13.2 节所介绍的传递矩阵法（在那里我们用它来解决一维伊辛问题）；将该方法应用到二维伊辛模型是个相当艰巨的任务，哪怕不考虑外场也是如此。尽管随后 Kaufman 等人找出了一些处理方法来化解某些困难（Kaufman, 1949; Kaufman and Onsager, 1949），人们还是自然而然地想要寻求其他更简单的方法。
+
+其中一种方法系由 Kac 和 Ward 发展起来（Kac and Ward, 1952），随后 Potts 和 Ward 做了改进（Potts and Ward, 1955），这种方法通过组合论证将系统的配分函数表示成某一矩阵 $\boldsymbol{A}$ 的行列式。该方法特别关注“拓扑条件”，这个条件能给出二维的严格解，不过三维明显无此条件；Baker 对这种方法做了极其明了的阐述（Baker, 1990）。1960 年，Hurst 和 Green 引入了另一种方法来研究伊辛问题，他们的方法包括使用“与反对称行列式密切相关的量所组成的三角数组”，后来经发展成为了 Pfaffians 方法，后者对于“给定晶格上二聚物分子的位形”（它和伊辛模型联系密切）的研究相当适用；细节见 Kasteleyn (1963)、Montroll (1964) 以及 Green and Hurst (1964)。Thompson 对 Pfaffians 的方法做过教学性质的阐述（Thompson, 1972b），这篇文章对最初的代数处理方法也做了易懂的说明。另一组合解——一般认为这是最简单的解——由 Vdovichenko (1965) 和 Glasser (1970) 得到，在 Stanley (1971) 中很容易便能找到相关内容。关于二维伊辛模型的详尽叙述，参见 McCoy and Wu (1973)。
+
+我们使用组合方法来帮助我们分析问题，间以图形表示为辅助。系统的零场配分函数由以下熟悉的表达式给出
+\begin{equation}
+  Q(N, T) = \sum_{\{\sigma_{i}\}}\prod_{\mathrm{n.n.}}\mathrm{e}^{K\sigma_{i}\sigma_{j}} \quad (K = J/kT). \tag{1}
+\end{equation}
+我们所要做的第一步是对配分函数做高温和低温展开，并在两者之间建立紧密联系。
+
+\subsection*{高温展式}
+
+由于乘积 $(\sigma_{i}\sigma_{j})$ 只能是 $+1$ 或者 $-1$，我们可以这样写
+\begin{equation}
+  \mathrm{e}^{K\sigma_{i}\sigma_{j}} = \cosh K + \sigma_{i}\sigma_{j}\sinh K = \cosh K(1 + \sigma_{i}\sigma_{j}v), \quad v = \tanh K. \tag{2}
+\end{equation}
+对所有最近邻对的乘积就有以下形式
+\begin{equation}
+  \prod_{\mathrm{n.n.}}\mathrm{e}^{K\sigma_{i}\sigma_{j}} = (\cosh K)^{\mathcal{N}}\prod_{\mathrm{n.n.}}(1 + \sigma_{i}\sigma_{j}v), \tag{3}
+\end{equation}
+$\mathcal{N}$ 是晶格上最近邻对的总数目；对于取周期性边界条件的晶格，$\mathcal{N} = \frac{1}{2}qN$，$q$ 是配位数。于是配分函数就能写成
+\begin{equation}
+  Q(N, T) = (\cosh K)^{\mathcal{N}}\sum_{\sigma_{1}=\pm 1}\cdots\sum_{\sigma_{N}=\pm 1}\left[1 + v\sum_{(i,j)}\sigma_{i}\sigma_{j} + v^{2}\mathop{\sum_{(i,j)}\sum_{(k,l)}}_{(i,j)\neq(k,l)}\sigma_{i}\sigma_{j}\sigma_{k}\sigma_{l} + \cdots\right]. \tag{4}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig13_7}
+  \captionof{figure}{四方晶格上 $r = 1$ 和 $r = 2$ 的图形。图形 (i) 对应 $r = 1$；$r = 2$ 的图形有两种类型，一种没有共同格点，如 (ii)a 所示，另一种包含有一个共同格点，如 (ii)b 所示。}
+\end{center}
+
+现在，我们将 (4) 式中出现的每个乘积 $(\sigma_{i}\sigma_{j})$ 都用“连接给定晶格中 $i$、$j$ 两格点的键”来表示；这样，展式中每个 $v^{r}$ 的系数就可以用“晶格中包含 $r$ 个不同的键的图形”来表示。图 13.7 展示了四方晶格上，$r = 1$ 和 $r = 2$ 的所有可能图形。注意到对于每一种情形，我们都有一些 $\sigma_{i}$，它们在乘积项中只出现了一次，因而所有这些项对 $\{\sigma_{i}\}$ 的求和都为 $0$。$r = 3$ 也是如此。只有当 $r$ 取到 $4$ 时，我们才能得到非零值，这是具有类型 $(\sigma_{i}\sigma_{j}\sigma_{j}\sigma_{k}\sigma_{k}\sigma_{l}\sigma_{l}\sigma_{i}) \equiv 1$ 的那些项所贡献的，对 $\{\sigma_{i}\}$ 求和，每一项都等于 $2^{N}$。显然，非零项所对应的图形中，每个顶点都连接偶数个键——这使得图形是封闭的；见图 13.8，图中也展示了一些其他的封闭图形。通过这些观察，(4) 式可写作
+\begin{equation}
+  Q(N, T) = 2^{N}(\cosh K)^{\mathcal{N}}\sum_{r} n(r)v^{r} \quad [n(0) = 1], \tag{5}
+\end{equation}
+式中出现的 $n(r)$，是在给定晶格上使用 $r$ 个键所能画出的图形数，且这些图形要求每个顶点都由偶数个键连接。便捷起见，以后我们用封闭图形来指称这些图形。于是我们的问题就归结为数一数在给定的晶格上能够画出多少个这样的图形。
+
+\begin{center}
+  \input{figures/tikz/fig13_8}
+  \captionof{figure}{四方晶格上具有 $r$ 个键的封闭图形示例。}
+\end{center}
+
+由于 $v = \tanh(J/kT)$，温度越高，$v$ 越小，因此展式 (5) 对较高的温度特别好用（尽管它对所有 $T$ 都是严格的）。作为例证，我们将这个结果运用于一维伊辛链。对于开链情形，不可能存在封闭图形，因此我们从 (5) 式只能得到 $r = 0$ 的那项；由于 $\mathcal{N} = N - 1$，这就给出
+\begin{equation}
+  Q(N, T) = 2^{N}(\cosh K)^{N-1}, \tag{6}
+\end{equation}
+它与我们先前获得的结果 (13.2.27) 式相符。对于闭合链情形，我们的确有一个封闭图形——$r = N$ 的那个；于是我们有（注意到 $\mathcal{N} = N$）
+\begin{equation}
+  Q(N, T) = 2^{N}(\cosh K)^{N}[1 + v^{N}] = 2^{N}[(\cosh K)^{N} + (\sinh K)^{N}], \tag{7}
+\end{equation}
+与表达式 (13.2.5) 相符，其中 $(\lambda_{1})_{B=0} = 2\cosh K$，$(\lambda_{2})_{B=0} = 2\sinh K$。
+
+\subsection*{低温展式}
+
+我们观察到基态下系统所包含的所有自旋都指向同一方向，对应总能量 $E_{0} = -J\mathcal{N}$。我们就以此为出发点。反转一个自旋，这样会减少 $q$ 个同向最近邻对，同时产生了 $q$ 个反向最近邻对，系统的能量就增加了 $2qJ$。由此可见，把哈密顿量用 $N_{+-}$——晶格中反向最近邻对的数目——写出来会是一种合适的做法，即
+\begin{equation}
+  H(N_{+-}) = -J(N_{++} + N_{--} - N_{+-}) = -J(\mathcal{N} - 2N_{+-}). \tag{8}
+\end{equation}
+于是系统的配分函数可以写作
+\begin{equation}
+  Q(N, T) = \mathrm{e}^{K\mathcal{N}}\sum_{r} m(r)\mathrm{e}^{-2Kr} \quad [m(0) = 1], \tag{9}
+\end{equation}
+其中 $m(r)$ 表示这样一个数目：设置晶格中 $N$ 个自旋的方向，使之有 $r$ 个反向最近邻对，$m(r)$ 表示的就是满足如此条件之设置的数目。显然，在 (9) 式中，紧随 $r = 0$ 之后的第一个非零项是 $r = q$。
+
+数 $m(r)$ 可用图形来直接表示。图 13.9 是四方晶格的图形表示，我们看到，展式 (9) 中的每一项都与一封闭图形相联系，这个图形把“上”自旋的区域与“下”自旋区域隔离开来，图形的边界长度即对应于晶格相应位形的反向最近邻对数目。于是我们的问题就归结为数一数在给定晶格上可以画出多少个封闭图形——这些封闭图形都要有合适的边界长度。
+
+\begin{center}
+  \input{figures/tikz/fig13_9}
+  \captionof{figure}{具有 $r$ 个反向最近邻对、“上”“下”自旋区域被分隔开的图形。}
+\end{center}
+
+展式 (9) 是变量 $\mathrm{e}^{-2K}$ 的幂级数，随着 $T$ 增加，变量 $\mathrm{e}^{-2K}$ 也增加，因此这个展式对较低的温度特别好用（尽管对所有 $T$，它都是严格的）。现在我们要建立一个重要的关系式，以联系展式 (5) 和 (9) 中出现的系数。
+
+\subsection*{对偶变换}
+
+为了建立想要的关系式，我们先来构建给定晶格的对偶晶格。作为定义，我们对晶格的所有键作垂直平分线，这些平分线的所有交点就构成了新晶格的格点。最后得到的晶格和原晶格并不一定在结构上相似；举例而言，四方晶格的对偶还是四方晶格，三角晶格（$q = 6$）的对偶则实际上是六角蜂窝晶格（$q = 3$），反之亦然；见图 13.10 和图 13.11。接下来是展开论述：
+
+\begin{center}
+  \input{figures/tikz/fig13_10}
+  \captionof{figure}{四方晶格与其对偶晶格（后者同样是四方的）。}
+\end{center}
+
+我们从给定晶格出发，在这个晶格上画有一个键数为 $r$ 的封闭图形（$r$ 个键对应有 $n(r)$ 个封闭图形，这是其中之一）。我们构建它的对偶晶格，然后在图形内部的格点放置某一方向的自旋，外部格点放置反向自旋。如此一来，这个图形所表示的正是对偶晶格上具有 $r$ 个反向最近邻对的位形（$r$ 个反向最近邻对对应有 $m(r)$ 个图形，这就是其中之一）。反过来，如果原晶格上某位形具有 $r$ 个反向最近邻对，它可以用边界长度为 $r$ 的图形来表示（共有 $m(r)$ 个边界长度为 $r$ 的图形，这是其中之一），我们从它出发，构建它的对偶晶格，这个图形就成为了对偶晶格上键数为 $r$ 的封闭图形（键数 $r$ 对应有 $n(r)$ 个图形，这是其中之一）。事实上，给定晶格的某种图形与对偶晶格的另一种图形具有一种一一对应关系；请读者比较图 13.8 和图 13.9。这样就有
+\begin{equation}
+  n(r) = m_{D}(r) \quad \text{以及} \quad m(r) = n_{D}(r), \tag{10a,b}
+\end{equation}
+公式中的下标 $D$ 意指对偶晶格。
+
+建立关系式 (10) 之后，我们回到 (9) 式，并引入另一个温度变量 $K^{*}$（$= J/kT^{*}$）以使得
+\begin{equation}
+  \tanh K^{*} = \mathrm{e}^{-2K}; \tag{11}
+\end{equation}
+注意到 (11) 式也可写成对称形式
+\begin{equation}
+  \sinh(2K)\sinh(2K^{*}) = 1. \tag{12}
+\end{equation}
+将 (10b) 和 (11) 两式代入到 (9) 式中，我们得到
+\begin{equation}
+  Q(N, T) = \mathrm{e}^{K\mathcal{N}}\sum_{r} n_{D}(r)v^{*r}, \quad v^{*} = \tanh K^{*}. \tag{13}
+\end{equation}
+与此同时，我们将 (5) 式应用于温度为 $T^{*}$ 的对偶晶格，以得到
+\begin{equation}
+  Q_{D}(N_{D}, T^{*}) = 2^{N_{D}}(\cosh K^{*})^{\mathcal{N}}\sum_{r} n_{D}(r)v^{*r}, \tag{14}
+\end{equation}
+其中 $N_{D} = qN/q_{D}$；仍旧见图 13.11。比较 (13) 式和 (14) 式，我们就得到了想要的关系式
+\begin{equation}
+  Q(N, T) = 2^{-N_{D}}(\sinh K^{*}\cosh K^{*})^{-\mathcal{N}/2}Q_{D}(N_{D}, T^{*}), \tag{15}
+\end{equation}
+它将温度为 $T$ 的给定晶格与温度 $T^{*}$ 的对偶晶格两者的配分函数联系了起来。方程 (15) 就是所谓的对偶变换。
+
+\begin{center}
+  \input{figures/tikz/fig13_11}
+  \captionof{figure}{六角晶格（$q = 3$）与其对偶，后者是三角晶格（$q = 6$）。}
+\end{center}
+
+\subsection*{临界点的位置}
+
+对于自对偶的四方晶格而言，$Q$ 和 $Q_{D}$ 之间应该是没有区别的。四方晶格的 $q = 4$，因此 $\mathcal{N} = 2N$，(15) 式即为
+\begin{equation}
+  Q(N, T) = [\sinh(2K^{*})]^{-N}Q(N, T^{*}), \tag{16}
+\end{equation}
+它也可以写作
+\begin{equation}
+  [\sinh(2K)]^{-N/2}Q(N, T) = [\sinh(2K^{*})]^{-N/2}Q(N, T^{*}). \tag{17}
+\end{equation}
+从 (11) 式或 (12) 式可以看到，随着 $T \to \infty$，$T^{*} \to 0$，以及随着 $T \to 0$，$T^{*} \to \infty$；因此，(17) 式为晶格配分函数的高温值与低温值之间建立了一个一一对应关系。由此可知，如果配分函数在某个温度 $T_{\mathrm{c}}$ 存在奇点，在对应的温度 $T_{\mathrm{c}}^{*}$ 必然也有一个等价的奇点。而假如我们只有一个奇点的话——根据杨振宁和李政道所提出的一个定理（Yang and Lee, 1952），情况的确如此——那么奇点所在的温度 $T_{\mathrm{c}}$ 必然有 $T_{\mathrm{c}}^{*} = T_{\mathrm{c}}$。因此，四方晶格的临界温度由下式给出
+\begin{equation}
+  \sinh(2K_{\mathrm{c}}) = 1; \tag{18}
+\end{equation}
+见 (12) 式。这就给出
+\begin{equation}
+  K_{\mathrm{c}} = \frac{1}{2}\sinh^{-1} 1 = \frac{1}{2}\ln(\sqrt{2} + 1) = \frac{1}{2}\ln\cot(\pi/8) \simeq 0.4407. \tag{19}
+\end{equation}
+作为比较，我们注意到对于同样的晶格，Bragg-Williams 近似给出 $K_{\mathrm{c}} = 0.25$，而 Bethe 近似给出 $K_{\mathrm{c}} = \frac{1}{2}\ln 2 \simeq 0.3466$。
+
+对于那些并非自对偶的晶格，诸如三角晶格和六角晶格，(15) 式中的函数 $Q$ 和 $Q_{D}$ 是不一样的，情况就要来得复杂了。我们需要另一个技巧——所谓的星形--三角变换——最初，昂萨格在他的著名论文中涉及了这种技巧（Onsager, 1944），而明确提出则是 Wannier (1945)；具体细节参见 Baxter (1982)。举一隅便可知星形--三角变换与对偶变换之不同：它将三角晶格的高温模型与六角晶格的高温模型联系在了一起。结合这两个变换，我们可以完全消除掉对偶晶格，从而得到一个关系，将同一晶格的高温模型与低温模型联系起来。这样，我们就能直截了当地获悉临界点之所在；对于三角晶格（$q = 6$），我们求得
+\begin{equation}
+  K_{\mathrm{c}} = \frac{1}{2}\sinh^{-1}\frac{1}{\sqrt{3}} \simeq 0.2747, \tag{20}
+\end{equation}
+对于六角晶格（$q = 3$），
+\begin{equation}
+  K_{\mathrm{c}} = \frac{1}{2}\sinh^{-1}\sqrt{3} \simeq 0.6585. \tag{21}
+\end{equation}
+(19) 式到 (21) 式所给出的 $K_{\mathrm{c}}$ 的数值为如下事实提供了佐证：配位数越高，长程序在系统中的传递就越有效率，从而提升了临界温度 $T_{\mathrm{c}}$。
+
+\subsection*{配分函数和比热奇异性}
+
+根据本节开头所引的参考文献，四方晶格伊辛模型的配分函数由下式给出
+\begin{equation}
+  \frac{1}{N}\ln Q(T) = \ln\{2^{1/2}\cosh(2K)\} + \frac{1}{\pi}\int_{0}^{\pi/2}\mathrm{d}\phi\,\ln\{1 + \sqrt{1 - \kappa^{2}\sin^{2}\phi}\}, \tag{22}
+\end{equation}
+其中
+\begin{equation}
+  \kappa = 2\sinh(2K)/\cosh^{2}(2K). \tag{23}
+\end{equation}
+(22) 式对 $-\beta$ 求导，即可求得每个自旋的内能
+\begin{equation}
+  \frac{1}{N}U_{0}(T) = -2J\tanh(2K) + \frac{1}{\pi}\left(\kappa\frac{\mathrm{d}\kappa}{\mathrm{d}\beta}\right)\int_{0}^{\pi/2}\mathrm{d}\phi\,\frac{\sin^{2}\phi}{(1 + \sqrt{1 - \kappa^{2}\sin^{2}\phi})\sqrt{1 - \kappa^{2}\sin^{2}\phi}}. \tag{24}
+\end{equation}
+将被积函数有理化，(24) 式中的积分可写作
+\begin{equation}
+  \frac{1}{\kappa^{2}}\left\{-\frac{\pi}{2} + K_{1}(\kappa)\right\}, \tag{25}
+\end{equation}
+其中 $K_{1}(\kappa)$ 是第一类完整椭圆积分，$\kappa$ 是积分的模：
+\begin{equation}
+  K_{1}(\kappa) = \int_{0}^{\pi/2}\frac{\mathrm{d}\phi}{\sqrt{1 - \kappa^{2}\sin^{2}\phi}}. \tag{26}
+\end{equation}
+现在，将 (23) 式的对数对 $\beta$ 求导，这给出
+\begin{equation}
+  \frac{1}{\kappa}\frac{\mathrm{d}\kappa}{\mathrm{d}\beta} = 2J\{\coth(2K) - 2\tanh(2K)\}. \tag{27}
+\end{equation}
+将这些结果代入 (24) 式，我们求得
+\begin{equation}
+  \frac{1}{N}U_{0}(T) = -J\coth(2K)\left\{1 + \frac{2\kappa'}{\pi}K_{1}(\kappa)\right\}, \tag{28}
+\end{equation}
+其中 $\kappa'$ 是补模：
+\begin{equation}
+  \kappa' = 2\tanh^{2}(2K) - 1 \quad (\kappa^{2} + \kappa'^{2} = 1). \tag{29}
+\end{equation}
+
+图 13.12 画出了模 $\kappa$ 和 $\kappa'$ 随温度参量 $(kT/J) = K^{-1}$ 的变化。我们注意到，$\kappa$ 总是正的，然而 $\kappa'$ 可正可负；事实上，$\kappa$ 的范围在 $0$ 到 $1$ 之间，而 $\kappa'$ 则在 $-1$ 和 $1$ 之间。在临界点处，$\sinh(2K_{\mathrm{c}}) = 1$，即 $K_{\mathrm{c}}^{-1} \simeq 2.269$，此处模 $\kappa$ 和 $\kappa'$ 相应地等于 $1$ 和 $0$。
+
+\begin{center}
+  \input{figures/tikz/fig13_12}
+  \captionof{figure}{模 $\kappa$ 和 $\kappa'$ 随 $(kT/J)$ 的变化。}
+\end{center}
+
+为了确定晶格的比热，我们将 (28) 式对温度进行求导。在求导时，我们用到如下结果：
+\begin{equation}
+  \frac{\mathrm{d}\kappa}{\mathrm{d}\beta} = -\frac{\kappa'}{\kappa}\frac{\mathrm{d}\kappa'}{\mathrm{d}\beta}, \quad \frac{\mathrm{d}\kappa'}{\mathrm{d}\beta} = 8J\tanh(2K)\{1 - \tanh^{2}(2K)\} \tag{30}
+\end{equation}
+以及
+\begin{equation}
+  \frac{\mathrm{d}K_{1}(\kappa)}{\mathrm{d}\kappa} = \frac{1}{\kappa'^{2}\kappa}\{E_{1}(\kappa) - \kappa'^{2}K_{1}(\kappa)\}, \tag{31}
+\end{equation}
+其中 $E_{1}(\kappa)$ 是第二类完整椭圆积分：
+\begin{equation}
+  E_{1}(\kappa) = \int_{0}^{\pi/2}\sqrt{1 - \kappa^{2}\sin^{2}\phi}\,\mathrm{d}\phi. \tag{32}
+\end{equation}
+最后我们得到
+\begin{equation}
+  \frac{1}{Nk}C_{0}(T) = \frac{2}{\pi}\{K\coth(2K)\}^{2}\left[2\{K_{1}(\kappa) - E_{1}(\kappa)\} - (1 - \kappa')\left\{\frac{\pi}{2} + \kappa' K_{1}(\kappa)\right\}\right]. \tag{33}
+\end{equation}
+现在，椭圆积分 $K_{1}(\kappa)$ 在 $\kappa = 1$ 处（亦即 $\kappa' = 0$ 处）有一个奇点，在奇点附近
+\begin{equation}
+  K_{1}(\kappa) \approx \ln\{4/|\kappa'|\}, \quad E_{1}(\kappa) \approx 1. \tag{34}
+\end{equation}
+相应地，晶格的比热在温度 $T_{\mathrm{c}}$（由条件 $\kappa_{\mathrm{c}} = 1$ 或 $\kappa'_{\mathrm{c}} = 0$ 给定，和 (18) 式一致）处呈现出对数奇异性。在临界点周围，(33) 式简化为
+\begin{equation}
+  \frac{1}{Nk}C_{0}(T) \simeq \frac{8}{\pi}K_{\mathrm{c}}^{2}\left[\ln\{4/|\kappa'|\} - \left(1 + \frac{\pi}{4}\right)\right]; \tag{35}
+\end{equation}
+与此同时，参量 $\kappa'$ 简化为
+\begin{equation}
+  \kappa' \simeq 2\sqrt{2}K_{\mathrm{c}}\left(1 - \frac{T}{T_{\mathrm{c}}}\right); \tag{36}
+\end{equation}
+见 (30) 式。于是，比热的奇异性就由下式给出
+\begin{equation}
+  \begin{aligned}
+    \frac{1}{Nk}C_{0}(T) &\simeq \frac{8}{\pi}K_{\mathrm{c}}^{2}\left[-\ln\left|1 - \frac{T}{T_{\mathrm{c}}}\right| + \left\{\ln\left(\frac{\sqrt{2}}{K_{\mathrm{c}}}\right) - \left(1 + \frac{\pi}{4}\right)\right\}\right] \\
+    &\simeq -0.4945\ln\left|1 - \frac{T}{T_{\mathrm{c}}}\right| + \text{常数},
+  \end{aligned} \tag{37}
+\end{equation}
+在 $T = T_{\mathrm{c}}$ 处呈现对数发散。
+
+图 13.13 和图 13.14 展示了昂萨格表达式 (28) 和 (33) 所给出的四方晶格的内能和比热与温度之间的依赖关系；作为比较，图中也给出了 Bragg-Williams 近似和 Bethe 近似的结果（取 $q = 4$）。可以看到，图 13.14 中有一个（对数的）峰，这就是昂萨格表达式 (37) 所正确给出的比热奇异性，它与平均场理论所预言的跳跃间断性有着显著的区别。由此我们得到结论，临界指数 $\alpha = \alpha' = 0(\log)$。
+
+顺带，我们注意到晶格的内能在临界点是连续的，每个自旋具有 $-\sqrt{2}J$ 的值，并有无限大的正曲率；毋庸多言，内能的连续性意味着相变并不涉及潜热。
+
+\begin{center}
+  \input{figures/tikz/fig13_13}
+  \captionof{figure}{四方晶格（$q = 4$）的内能。(1) 据昂萨格解而作，(2) Bethe 近似的结果，(3) Bragg-Williams 近似的结果。}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig13_14}
+  \captionof{figure}{四方晶格（$q = 4$）的比热。(1) 据昂萨格解而作，(2) Bethe 近似的结果，(3) Bragg-Williams 近似的结果。}
+\end{center}
+
+\subsection*{其他性质}
+
+我们现在来考虑晶格序参量（即自发磁化强度）与温度的关系。这个量的严格表达式最先由昂萨格得出（Onsager, 1949），不过他不曾公布推导的细节。最早发表推导步骤的是杨振宁（Yang, 1952），他给出
+\begin{equation}
+  \overline{L}_{0}(T) \equiv \frac{1}{N\mu}\overline{M}(0, T) = \begin{cases}
+    [1 - \{\sinh(2K)\}^{-4}]^{1/8} & \text{当 } T \leqslant T_{\mathrm{c}}, \\
+    0 & \text{当 } T \geqslant T_{\mathrm{c}},
+  \end{cases} \tag{38a,b}
+\end{equation}
+其中 $K$ 如通常那样等于 $J/kT$。在 $T \to 0$ 极限下，
+\begin{equation}
+  \overline{L}_{0}(T) \simeq 1 - 2\exp(-8J/kT), \tag{39}
+\end{equation}
+它随 $T$ 的变化极为缓慢。另一方面，取极限 $T \to T_{\mathrm{c}}-$，
+\begin{equation}
+  \overline{L}_{0}(T) \approx \left\{8\sqrt{2}K_{\mathrm{c}}\left(1 - \frac{T}{T_{\mathrm{c}}}\right)\right\}^{1/8} \simeq 1.2224\left(1 - \frac{T}{T_{\mathrm{c}}}\right)^{1/8}, \tag{40}
+\end{equation}
+它随 $T$ 的变化是非常快的。$\overline{L}_{0}$ 与 $T$ 的具体依赖关系见图 13.15；作为比较，图中也给出了 Bragg-Williams 近似和 Bethe 近似的结果。由此我们知晓这个模型的临界指数 $\beta$ 是 $\frac{1}{8}$，与平均场值 $\frac{1}{2}$ 颇不一致。
+
+\begin{center}
+  \input{figures/tikz/fig13_15}
+  \captionof{figure}{四方晶格（$q = 4$）的自发磁化率。(1) 据昂萨格解而作，(2) Bethe 近似的结果，(3) Bragg-Williams 近似的结果。}
+\end{center}
+
+昂萨格还计算了晶格的关联长度 $\xi$，结果表明临界指数 $\nu = \nu' = 1$——与经典值 $\frac{1}{2}$ 截然不同。最后，他对关联函数 $g(r)$ 进行了计算，从关联函数我们获悉指数 $\eta = \frac{1}{4}$，它同样不同于经典值 $0$。后来有人推导得到了不同温度区间关联函数的精确渐近表达式（Fisher, 1959; Kadanoff, 1966a; Au-Yang and Perk, 1984）：
+\begin{align}
+  g(r) &\approx \frac{\{4(K_{\mathrm{c}} - K)\}^{1/4}}{2^{3/8}(\pi r/\xi)^{1/2}}\mathrm{e}^{-r/\xi}, \quad \xi = \{4(K_{\mathrm{c}} - K)\}^{-1} \quad \text{当 } T > T_{\mathrm{c}}, \tag{41} \\
+  g(r) &\approx \frac{\{4(K_{\mathrm{c}} - K)\}^{1/4}}{2^{21/8}\pi(r/\xi)^{2}}\mathrm{e}^{-2r/\xi}, \quad \xi = \{4(K - K_{\mathrm{c}})\}^{-1} \quad \text{当 } T < T_{\mathrm{c}}, \tag{42}
+\end{align}
+以及
+\begin{equation}
+  g(r) \approx \frac{2^{1/12}\exp\{3\zeta'(-1)\}}{r^{1/4}} \quad \text{当 } T = T_{\mathrm{c}}; \tag{43}
+\end{equation}
+在最后一个表达式中，$\zeta'(x)$ 表示黎曼泽塔函数的导数。从 (41) 和 (42) 两式，我们注意到尽管关联长度 $\xi$ 在 $T = T_{\mathrm{c}}$ 处发散，但它在临界点的两侧都是有限的。这一特征是标量模型（$n = 1$）所特有的——对于矢量模型（$n \geqslant 2$），$\xi$ 对所有的 $T \leqslant T_{\mathrm{c}}$ 都是无限的。
+
+人们同样计算出了这个系统的零场磁化率（见 Barouch et al., 1973; Tracy and McCoy, 1973; Wu et al., 1976），求得的渐近表达式是
+\begin{equation}
+  \chi_{0} \approx \frac{N\mu^{2}}{kT_{\mathrm{c}}}\times\begin{cases}
+    C_{+}t^{-7/4} & \text{当 } t \gtrsim 0, \\
+    C_{-}|t|^{-7/4} & \text{当 } t \lesssim 0,
+  \end{cases} \tag{44a,b}
+\end{equation}
+其中的 $t$ 如通常那般等于 $(T - T_{\mathrm{c}})/T_{\mathrm{c}}$，而常数 $C_{+}$ 和 $C_{-}$ 分别约为 $0.96258$ 和 $0.02554$。我们看到临界指数 $\gamma = \gamma' = \frac{7}{4}$，与平均场值 $1$ 不一样；$C_{+}$ 和 $C_{-}$ 之比约为 $37.69$，与平均场值 $2$ 不一样。我们把二维伊辛模型的所有指数写在一起：
+\begin{equation}
+  \alpha = \alpha' = 0(\log), \quad \beta = \frac{1}{8}, \quad \gamma = \gamma' = \frac{7}{4}, \quad \nu = \nu' = 1, \quad \eta = \frac{1}{4}. \tag{45}
+\end{equation}
+由于我们还没有在外场中求解这个模型，因而就无法直接计算指数 $\delta$。不过，假定标度关系有效，我们可以放心地得出 $\delta = 15$ 的结论——它和经典值 $3$ 仍然十分不同。总而言之，本节的结论向我们清楚地宣示了平均场理论是多么地不尽如人意。
+
+在结束这一节之前，应当再做一些评述。首先，要提一下：当前考虑的模型也能够计算界面张力 $s$。这个量可如此定义：“上自旋畴与下自旋畴的交界面上，每单位面积的自由能”；如果与气—液系统做类比的话，它就相当于气—液系统中人们熟知的表面张力 $\sigma$。在这个模型中对应的指数 $\mu$ 等于 $1$，它决定了随着 $T \to T_{\mathrm{c}}-$，$s$ 是如何趋向于 $0$ 的（参见 Baxter, 1982）。如习题 12.26 所述，它确实遵从标准关系 $\mu = (d - 1)\nu$。其次，我们要指出，二维伊辛模型解不仅仅是第一个揭示平均场理论不足之处的严格处理方法，它同样率先揭示了这个问题所潜藏的普适性。如昂萨格本人所发现的，假若允许自旋-自旋相互作用在水平与垂直方向具有不同的强度 $J$ 和 $J'$，比热在 $T = T_{\mathrm{c}}$ 处仍将保持对数发散——和比值 $J'/J$ 无关——尽管 $T_{\mathrm{c}}$ 的值本身以及最终表达式中出现的各种幅值都会变化。自发磁化强度也有类似的结论，张家骅证明了不管 $J'/J$ 的值怎么变，指数 $\beta$ 都会保持为 $\frac{1}{8}$（Chang, 1952）。对四方晶格以外的二维晶格进行分析，我们能够进一步得到普适性的确证：尽管结构不同，但这些晶格的临界指数是一样的，即 (45) 式所罗列的那些。
+
+\subsection*{13.4.A 有限晶格上的二维伊辛模型}
+
+我们视相变为一种临界现象，它不会在有限系统中发生，这是因为自由度有限的统计力学模型不会有不解析的配分函数或自由能。只有在热力学极限下才会产生临界性。真实物理系统的尺度皆有限，为了了解当关联长度 $\xi$ 趋向于系统尺度时的有限尺度效应，我们必须要知晓在真实系统中临界奇异性是如何变得“圆滑”的。为此，我们严格解出无外场二维有限四方晶格上的最近邻伊辛模型（使用周期性边界条件）（Kaufman, 1949），并由此来细细探索有限尺度效应，尤其在大体积系统临界点附近更是要仔细探究（“大体积”意指该系统在所有维度上都是无限的）；参见 Ferdinand and Fisher (1969)。Kaufman 的解法基于确定传递矩阵的所有本征值。
+
+昂萨格的解基于条带形几何，即一条边的长度取无限大，这使得昂萨格只要求出最大本征值即可（Onsager, 1944）。这里我们考虑 $n$ 行 $m$ 列晶格上的伊辛模型，并取周期性边界条件；见图 13.16。每一列上有 $n$ 个自旋，即有 $2^{n}$ 种可能位形，因此，结合最近邻列的传递矩阵 $\boldsymbol{P}$ 就是一个 $2^{n} \times 2^{n}$ 的玻尔兹曼因子矩阵，本征值 $\lambda_{\alpha}$，$\alpha = 1, 2, \cdots, 2^{n}$。和 13.2 节所研究的一维伊辛模型的情形一样，$n$ 行 $m$ 列系统的配分函数可以写作传递矩阵 $\boldsymbol{P}$ 的迹：
+\begin{equation}
+  Q_{n,m}(K) = \operatorname{Trace}(\boldsymbol{P}^{m}) = \sum_{\alpha=1}^{2^{n}}\lambda_{\alpha}^{m}, \tag{46}
+\end{equation}
+其中传递矩阵的本征值可归为两类：
+\begin{equation}
+  \lambda_{\alpha} = \begin{cases}
+    (2\sinh(2K))^{n/2}\exp\left(\frac{1}{2}(\pm\gamma_{0} \pm \gamma_{2} \pm \cdots \pm \gamma_{2n-2})\right), \\
+    (2\sinh(2K))^{n/2}\exp\left(\frac{1}{2}(\pm\gamma_{1} \pm \gamma_{3} \pm \cdots \pm \gamma_{2n-1})\right).
+  \end{cases} \tag{47}
+\end{equation}
+当 $0 < q < 2n$ 时，量 $\gamma_{q}$ 是以下方程的正根
+\begin{equation}
+  \cosh(\gamma_{q}) = \frac{\cosh^{2}(2K)}{\sinh(2K)} - \cos\left(\frac{\pi q}{n}\right), \tag{48}
+\end{equation}
+而 $q = 0$ 情形则由下式给出
+\begin{equation}
+  \mathrm{e}^{\gamma_{0}} = \mathrm{e}^{2K}\tanh(K). \tag{49}
+\end{equation}
+\begin{center}
+  \input{figures/tikz/fig13_16}
+  \captionof{figure}{$4$ 行 $6$ 列的有限四方晶格。根据周期性边界条件，最左边的一列格点与最右边的一列格点相互作用，最上与最下两行格点相互作用。}
+\end{center}
+(47) 式的求和中，只会出现那些指数包含偶数个减号的项，因此配分函数可写作
+\begin{equation}
+  Q_{n,m}(K) = \frac{1}{2}(2\sinh(2K))^{nm/2}(Y_{1} + Y_{2} + Y_{3} + Y_{4}), \tag{50}
+\end{equation}
+其中 % 注：原书 (51a-d) 误印为 \sum，按 Kaufman (1949) 精确解为 \prod
+\begin{align}
+  Y_{1} &= \prod_{q=0}^{n-1}\left(2\cosh\left(\frac{m}{2}\gamma_{2q+1}\right)\right), \tag{51a} \\
+  Y_{2} &= \prod_{q=0}^{n-1}\left(2\sinh\left(\frac{m}{2}\gamma_{2q+1}\right)\right), \tag{51b} \\
+  Y_{3} &= \prod_{q=0}^{n-1}\left(2\cosh\left(\frac{m}{2}\gamma_{2q}\right)\right), \tag{51c} \\
+  Y_{4} &= \prod_{q=0}^{n-1}\left(2\sinh\left(\frac{m}{2}\gamma_{2q}\right)\right); \tag{51d}
+\end{align}
+见 Kaufman (1949)。配分函数的这种形式使得我们能够严格计算有限晶格的自由能、内能和比热；见图 13.17。比热的峰高随着系统尺寸的增加而呈对数增大，即 $C_{nm}(K_{\mathrm{c}})/nmk \approx (8K_{\mathrm{c}}^{2}/\pi)\ln(n) \simeq 0.4945\ln(n)$；见 Ferdinand and Fisher (1969)，这种趋势就导致了比热在大体积系统临界点的对数奇异性。我们同样注意到，这里 $\ln(n)$ 的系数和 (37) 式给出的大体积系统比热中 $\ln(|1 - T/T_{\mathrm{c}}|)$ 的系数是一样的。
+
+\begin{center}
+  \input{figures/tikz/fig13_17}
+  \captionof{figure}{二维伊辛模型的比热，晶格是 $2 \times 2, 4 \times 4, \cdots, 64 \times 64$ 的有限尺寸晶格。对所有有限晶格来说，比热都是解析的。随着晶格尺寸的增大，比热的最大值也会增大，它与晶格线性尺度的对数成正比关系，而比热最大值所在处则逐渐接近于大体积系统的临界温度（图中竖线所及），两者之间的距离与晶格的线性尺度成反比。图取自 Ferdinand 和 Fisher (1969)，惠蒙许可重印：copyright \copyright\ 1969, American Physical Society.}
+\end{center}
+
+配分函数的低温级数展式可写作 $Q_{n,m}(K) = \mathrm{e}^{2nmK}\widetilde{Q}_{n,m}(K)$，其中
+\begin{equation}
+  \widetilde{Q}_{n,m}(K) = \sum_{q=0}^{nm} g_{q}x^{2q}, \tag{52}
+\end{equation}
+$x = \mathrm{e}^{-2K}$ 是单个激发的玻尔兹曼因子，系数 $g_{q}$ 表示能量比基态高 $4qJ$ 的位形数目。系数的求和遍及系统的所有微观态；因此
+\[
+  \lim_{K\to 0}\widetilde{Q}_{n,m}(K) = \sum_{q=0}^{nm} g_{q} = 2^{nm}.
+\]
+系数 $g_{q}$ 表示的是能量为 $(-2nmJ + 4qJ)$ 的位形数目，对应的熵是 $k\ln g_{q}$。
+
+级数的第一项是 $g_{0} = 2$，这是因为基态是二重简并的，即所有自旋都向上的态和所有自旋都向下的态。直接就能看出展式中只会出现 $x$ 的偶次项。图 13.18 给出了级数中一些低阶项的图形表示。级数的头几项是
+\begin{equation}
+  \begin{aligned}
+    \widetilde{Q}_{n,m}(K) &= 2 + (2nm)x^{4} + (4nm)x^{6} + ((nm)^{2} + 9nm)x^{8} \\
+    &\quad + (4(nm)^{2} + 24nm)x^{10} + \cdots.
+  \end{aligned} \tag{53}
+\end{equation}
+如果 $n$ 和 $m$ 都是偶数，模型的铁磁/反铁磁对称性（子晶格上 $J \to -J$，$s_{i} \to -s_{i}$）给出：$g_{q} = g_{nm-q}$。由于二维四方晶格的自对偶性，出现在高温级数展式中的也是同样的系数 $g_{q}$，这里的展开变量是 $\tanh K$。
+
+\begin{center}
+  \input{figures/tikz/fig13_18}
+  \captionof{figure}{晶格最低的几个激发态。(a) 是 $q = 2$ 的态，在上自旋的海洋中有一个下自旋，或者在下自旋的海洋中有一个上自旋；这些态的能量比基态高 $8J$，并有 $g_{2} = 2nm$ 种位形。(b) 是 $q = 3$ 的态，在上自旋的海洋中有一对下自旋，或者反之；这些态的能量比基态高 $12J$，并有 $g_{3} = 4nm$ 种位形。(c) 和 (d) 都是 $q = 4$ 的态，$q = 4$ 所对应的态可以是一团反向自旋，也可以是两个孤立的反向自旋；这些态的能量比基态高 $16J$，总位形数是 $g_{4} = (nm)^{2} + 9nm$。}
+\end{center}
+
+用 $P_{q}$ 表示找到能量比基态高 $4qJ$ 的平衡态的概率，
+\begin{equation}
+  P_{q} = \frac{g_{q}x^{2q}}{\widetilde{Q}_{n,m}(K)}, \tag{54}
+\end{equation}
+每个自旋的内能和热容是
+\begin{align}
+  \frac{U}{NJ} &= -2 + \frac{4}{N}\sum_{q=0}^{N} qP_{q} \quad (N = nm), \tag{55a} \\
+  \frac{C}{Nk} &= \frac{16}{N}\left(\frac{J}{kT}\right)^{2}\left(\sum_{q=0}^{N} q^{2}P_{q} - \left(\sum_{q=0}^{N} qP_{q}\right)^{2}\right). \tag{55b}
+\end{align}
+我们可以把 Kaufman 解，(50) 和 (51) 式，写成 (52) 式所示的低温展式形式，从而严格确定配分函数和平衡态能量分布；参见 Beale (1996)。低温级数 (52) 可写作
+\begin{equation}
+  \widetilde{Q}_{n,m}(K) = \sum_{q=0}^{nm} g_{q}x^{2q} = (Z_{1} + Z_{2} + Z_{3} + Z_{4}), \tag{56}
+\end{equation}
+如果 $n$ 是偶数，那么
+\begin{align}
+  Z_{1} &= \frac{1}{2}\prod_{q=0}^{n/2-1} c_{2q+1}^{2}, \tag{57a} \\
+  Z_{2} &= \frac{1}{2}\prod_{q=0}^{n/2-1} s_{2q+1}^{2}, \tag{57b} \\
+  Z_{3} &= \frac{1}{2}c_{0}c_{n}\prod_{q=1}^{n/2-1} c_{2q}^{2}, \tag{57c} \\
+  Z_{4} &= \frac{1}{2}s_{0}s_{n}\prod_{q=1}^{n/2-1} s_{2q}^{2}; \tag{57d}
+\end{align}
+奇数则
+\begin{align}
+  Z_{1} &= \frac{1}{2}c_{n}\prod_{q=0}^{(n-3)/2} c_{2q+1}^{2}, \tag{58a} \\
+  Z_{2} &= \frac{1}{2}s_{n}\prod_{q=0}^{(n-3)/2} s_{2q+1}^{2}, \tag{58b} \\
+  Z_{3} &= \frac{1}{2}c_{0}\prod_{q=1}^{(n-1)/2} c_{2q}^{2}, \tag{58c} \\
+  Z_{4} &= \frac{1}{2}s_{0}\prod_{q=1}^{(n-1)/2} s_{2q}^{2}. \tag{58d}
+\end{align}
+(57) 和 (58) 两式中的因子是
+\begin{align}
+  c_{0} &= (1 - x)^{m} + (x(1 + x))^{m}, \tag{59a} \\
+  s_{0} &= (1 - x)^{m} - (x(1 + x))^{m}, \tag{59b} \\
+  c_{n} &= (1 + x)^{m} + (x(1 - x))^{m}, \tag{59c} \\
+  s_{n} &= (1 + x)^{m} - (x(1 - x))^{m}, \tag{59d} \\
+  c_{q}^{2} &= \frac{1}{2^{m-1}}\left(\left(\sum_{j=0}^{\lfloor m/2\rfloor}\frac{m!(\alpha_{q}^{2} - \beta^{2})^{j}\alpha_{q}^{m-2j}}{(2j)!(m - 2j)!}\right) + \beta^{m}\right), \tag{59e} \\
+  s_{q}^{2} &= \frac{1}{2^{m-1}}\left(\left(\sum_{j=0}^{\lfloor m/2\rfloor}\frac{m!(\alpha_{q}^{2} - \beta^{2})^{j}\alpha_{q}^{m-2j}}{(2j)!(m - 2j)!}\right) - \beta^{m}\right), \tag{59f} \\
+  \beta &= 2x(1 - x^{2}), \tag{59g} \\
+  \alpha_{q} &= (1 + x^{2})^{2} - \beta\cos\left(\frac{\pi q}{n}\right). \tag{59h}
+\end{align}
+函数 $\lfloor z\rfloor$ 表示小于或等于 $z$ 的最大整数。量 $c_{q}^{2}$ 和 $s_{q}^{2}$ 用二项式级数展开，这样做是为了移除所有根号，免得看不清最终结果的多项式本质。我们可以使用符号程序设计语言（symbolic programming language）将配分函数数值展开为变量 $x$ 的多项式，就如 (52) 式那种形式。在做计算时，必须精确到小数点后 $nm\ln 2/\ln 10$ 位或更多，这样才能确定整数系数 $\{g_{q}\}$ 的严格值。我们可以用低阶结果 (53) 式或者严格计算小型晶格的能量来校验数值计算的可靠性。
+
+$32 \times 32$ 晶格上的伊辛模型的低温级数是
+\begin{equation}
+  \begin{aligned}
+    \widetilde{Q}_{32,32}(K) &= 2 + 2048x^{4} + 4096x^{6} + 1057792x^{8} + 4218880x^{10} \\
+    &\quad + 371621888x^{12} + 2191790080x^{14} \\
+    &\quad + 100903637504x^{16} + 768629792768x^{18} \\
+    &\quad + 22748079183872x^{20} + \cdots + 4096x^{2042} \\
+    &\quad + 2048x^{2044} + 2x^{2048},
+  \end{aligned} \tag{60}
+\end{equation}
+这其中最大的系数是
+\begin{equation}
+  \begin{aligned}
+    g_{512} ={}& 6,342,873,169,001,916,568,766,443,273,025,000,331,593,063, \\
+               & 924,436,135,196,680,443,689,656,478,072,741,300,511,612, \\
+               & 123,900,652,711,596,311,283,701,724,071,226,144,241,851, \\
+               & 411,641,714,893,727,789,741,510,169,213,344,005,116,385, \\
+               & 197,594,692,089,556,614,547,788,150,860,200,720,413,211, \\
+               & 442,412,355,672,291,841,364,265,145,274,980,444,405,423, \\
+               & 129,672,679,584,959,498,234,944,801,613,246,300,853,599, \\
+               & 317,229,362,316,
+  \end{aligned} \tag{61}
+\end{equation}
+也就是说，铁磁序态与反铁磁序态的中间能量对应了大约 $6.342 \times 10^{306}$ 个位形。该模型总共有 $2^{1024}$ 个位形，而这单个微观态就占据了其中的 $3.5\%$。图 13.19 和图 13.20 展示了 $128 \times 128$ 晶格的微正则熵和能量分布的严格结果。这些结果为蒙特卡罗模拟方法，包括宽直方图法，提供了绝好的测试；见 Beale (1996)，Wang and Landau (2001)，以及 Landau and Binder (2009)。\footnote{www.elsevierdirect.com 上提供有 Mathematica 代码，用以计算各种尺度晶格上的二维伊辛模型的低温级数展式系数、微正则熵、内能和比热。}
+
+\begin{center}
+  \input{figures/tikz/fig13_19}
+  \captionof{figure}{$128 \times 128$ 晶格上二维伊辛模型的每个自旋的微正则熵 $S/Nk = \ln(g_{q})/nm$，计算公式见 (56)、(57) 和 (59)。曲线的斜率反比于温度，因此具有 $q/nm = 1/2$ 的态表示的是温度无限大的态，其能量为铁磁与反铁磁这两个有序状态的能量的中间值；最大系数 $g_{8192} \simeq 1.049 \times 10^{4930}$ 是对应 $q = nm/2 = 8192$ 的位形数目。与此类似，$q = 0$ 和 $q = nm$ 表示铁磁与反铁磁基态，因此曲线的斜率在热力学极限下呈对数发散。}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig13_20}
+  \captionof{figure}{$128 \times 128$ 晶格上二维伊辛模型的严格能量分布 $P_{q}$，图中给出 $K = 0.4$、$K = K_{\mathrm{c}} \simeq 0.4407$，以及 $K = 0.5$ 三种情况。能量分布的方差与比热成正比，因此在 $K = K_{\mathrm{c}}$ 附近方差最大。参考图 13.17。}
+\end{center}
+
+\section{任意维度的球状模型}
+
+昂萨格给出了无外场二维伊辛问题的解，这促使人们意欲更进一步，尝试去解决无外场三维问题或者有外场的二维问题。但这些努力都没有成功；达到的最大成就就是用更加新的方法重新得到昂萨格解。于是就有人提出可以去考虑一些伊辛模型的“替代品”，这些“替代品”对于二维以上的维度在数学上较便于处理，这样就可以为真实系统（维度通常为 $3$）的相变问题讨论带来一些启迪。Kac 于 1947 年设想了一个这种替代品，他考虑一个模型，自旋变量可以从 $-\infty$ 到 $+\infty$ 连续变化（而不再是离散的 $-1$ 或 $+1$），并遵循高斯分布律
+\begin{equation}
+  p(\sigma_{i})\,\mathrm{d}\sigma_{i} = (A/\pi)^{1/2}\mathrm{e}^{-A\sigma_{i}^{2}}\,\mathrm{d}\sigma_{i} \quad (i = 1, \cdots, N), \tag{1}
+\end{equation}
+因此，$\sigma_{i}^{2}$ 的平均值等于 $1/(2A)$。显然，为了符合实际的标准值，即 $\sigma_{i}^{2} = 1$，这里的常数 $A$ 须等于 $\frac{1}{2}$；不过我们暂时还没有必要把它的值固定下来。如此得到的模型通常被称为高斯模型，它在外场中的配分函数由以下多重积分给出
+\begin{equation}
+  \begin{aligned}
+    Q_{N} &= \int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}\left(\frac{A}{\pi}\right)^{N/2}\mathrm{e}^{-A\sum_{i}\sigma_{i}^{2} + K\sum_{\mathrm{n.n.}}\sigma_{i}\sigma_{j} + h\sum_{i}\sigma_{i}}\prod_{i}\mathrm{d}\sigma_{i} \\
+    &\quad (K = \beta J,\; h = \beta\mu B).
+  \end{aligned} \tag{2}
+\end{equation}
+被积函数中的指数是 $\sigma_{i}$ 的对称二次函数；我们可以用标准步骤将它对角化。这样就能直接对（变换之后的）$\sigma_{j}$ 做积分——任何维度都行；细节参见 Berlin and Kac (1952) 或 Baker (1990)。
+
+我们发现，对于 $d > 2$，高斯模型会在有限温度 $T_{\mathrm{c}}$ 发生相变，对于简单超立方晶格，$T_{\mathrm{c}}$ 由条件 $K_{\mathrm{c}} = A/d$ 确定；注意到若取 $A = \frac{1}{2}$，这个结果其实就是平均场理论预言的结果（取 $q = 2d$）。然而还有若干缺陷。首先，当前模型对于 $d \leqslant 2$ 并不会在有限温度下发生相变。其次，尽管 $d > 4$ 的临界指数是经典的，但当 $2 < d < 4$ 时却非如此，有一些临界指数依赖于 $d$。更重要的是，对于低于 $T_{\mathrm{c}}$ 的温度，$K$ 超过了 $A/d$，(2) 式中的积分因发散，这个模型就没法使用了！这使得 Kac 抛弃了这个模型，随后他又发明了一个新模型，其中自旋仍然是连续变量，但服从一个全局约束
+\begin{equation}
+  \sum_{i}\sigma_{i}^{2} = N, \tag{3}
+\end{equation}
+而不再是对每个 $i$ 分别约束 $\sigma_{i}^{2} = 1$ 或是让它们服从某个概率分布律。约束 (3) 允许单个自旋在一个相当大的范围——$-N^{1/2}$ 到 $+N^{1/2}$——内变化，但将超自旋矢量 $\{\sigma_{i}\}$ 限制在“半径 $N^{1/2}$ 的 $N$ 维超球体的表面”之上；对于伊辛模型而言，超自旋矢量则是被限制在“上述超球体的内切超立方体的角落上”。如此得到的模型被称作球状模型。
+
+约束 (3) 可通过在配分函数的被积函数中插入合适的 $\delta$ 函数来实现。利用表示式
+\begin{equation}
+  \delta\left(N - \sum_{i}\sigma_{i}^{2}\right) = \frac{1}{2\pi\mathrm{i}}\int_{x-\mathrm{i}\infty}^{x+\mathrm{i}\infty}\mathrm{e}^{z\left(N - \sum_{i}\sigma_{i}^{2}\right)}\,\mathrm{d}z, \tag{4}
+\end{equation}
+球状模型的配分函数由下式给出
+\begin{equation}
+  Q_{N} = \frac{1}{2\pi\mathrm{i}}\int_{x-\mathrm{i}\infty}^{x+\mathrm{i}\infty}\mathrm{d}z\,\mathrm{e}^{zN}\int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}\mathrm{e}^{-z\sum_{i}\sigma_{i}^{2} + K\sum_{\mathrm{n.n.}}\sigma_{i}\sigma_{j} + h\sum_{i}\sigma_{i}}\prod_{i}\mathrm{d}\sigma_{i}. \tag{5}
+\end{equation}
+对于固定的 $z$，我们计算对 $\sigma_{i}$ 的积分，方法和高斯模型（见 (2) 式）一样。用符号 $Z_{N}(K, h; z)$ 表示这个计算结果。这样一来，球状模型的配分函数 $Q_{N}$ 就由如下复积分给出
+\begin{equation}
+  Q_{N} = \frac{1}{2\pi\mathrm{i}}\int_{x-\mathrm{i}\infty}^{x+\mathrm{i}\infty}\mathrm{d}z\,\mathrm{e}^{zN}Z_{N}(K, h; z), \tag{6}
+\end{equation}
+它可用鞍点法求出——这种方法的另一个名称是最速下降法；见 3.2 节。我们发现，(6) 式中的被积函数的鞍点位于 $z = x_{0}$ 处，$x_{0}$ 由以下条件确定
+\begin{equation}
+  \left.\frac{\partial}{\partial z}\{zN + \ln Z_{N}(K, h; z)\}\right|_{z=x_{0}} = 0, \tag{7}
+\end{equation}
+并伴有如下渐近结果
+\begin{equation}
+  \frac{1}{N}\ln Q_{N} \approx x_{0} + \frac{1}{N}\ln Z_{N}(K, h; x_{0}). \tag{8}
+\end{equation}
+如此，我们就可原原本本地求出系统的热力学性质。
+
+许多物理学家对必须使用最速下降法感到不舒服，他们试图谋求另外的方法。为此，Lewis 和 Wannier 指出（Lewis and Wannier, 1952），Berlin 和 Kac 模型的系综对于变量 $E$ 而言是正则系综，但对变量 $\sum_{i}\sigma_{i}^{2}$ 而言则是微正则的。他们建议大家考虑一个对 $E$ 和对 $\sum_{i}\sigma_{i}^{2}$ 而言都是正则的系综。这里所要做的，无非是将约束 (3) 式改为对系综平均值的约束
+\begin{equation}
+  \left\langle\sum_{i}\sigma_{i}^{2}\right\rangle = N, \tag{9}
+\end{equation}
+而无需再像刚开始时那么严格。这样得到的模型被称为平均球状模型。
+
+约束 (9) 很容易实现，只需修改系统的哈密顿量，在其中加入一正比于 $\sum_{i}\sigma_{i}^{2}$ 的项即可，即
+\begin{equation}
+  H = -J\sum_{\mathrm{n.n.}}\sigma_{i}\sigma_{j} - \mu B\sum_{i}\sigma_{i} + \lambda\sum_{i}\sigma_{i}^{2}, \tag{10}
+\end{equation}
+其中的 $\lambda$ 是所谓球状场，它满足
+\begin{equation}
+  \langle(\partial H/\partial\lambda)\rangle = N. \tag{11}
+\end{equation}
+于是修改过的模型的配分函数由下式给出
+\begin{equation}
+  \begin{aligned}
+    Q_{N} &= \int_{-\infty}^{+\infty}\cdots\int_{-\infty}^{+\infty}\mathrm{e}^{-\beta\lambda\sum_{i}\sigma_{i}^{2} + K\sum_{\mathrm{n.n.}}\sigma_{i}\sigma_{j} + h\sum_{i}\sigma_{i}}\prod_{i}\mathrm{d}\sigma_{i} \\
+    &= Z_{N}(K, h; \beta\lambda),
+  \end{aligned} \tag{12}
+\end{equation}
+它满足如下约束
+\begin{equation}
+  \frac{1}{\beta}\frac{\partial\ln Z_{N}(K, h; \beta\lambda)}{\partial\lambda} = -N. \tag{13}
+\end{equation}
+将 (13) 式与 (7) 式做比较，容易看出球状模型的参量 $x_{0}$ 正是平均球状模型的参量 $\beta\lambda$。不过，从 (12) 式得到的自由能却与 (8) 式稍有不同，这不足为奇，因为我们的模型从原来对变量 $\mathcal{S}^{2}$（$\equiv \sum_{i}\sigma_{i}^{2}$）的微正则模型变为了正则模型，这改变了自由能的性质——从“$\mathcal{S}$ 保持恒定”变为“$\lambda$ 保持恒定”。两个自由能由勒让德变换相联系
+\begin{equation}
+  A_{\lambda} = A_{\mathcal{S}} + \lambda\langle\mathcal{S}^{2}\rangle = A_{\mathcal{S}} + \lambda N, \tag{14}
+\end{equation}
+于是
+\begin{equation}
+  \frac{1}{N}A_{\mathcal{S}} = \frac{1}{N}A_{\lambda} - \lambda. \tag{15}
+\end{equation}
+这就是使用 (8) 式或使用 (12) 式两者之间的差别。
+
+现在我们要来检验平均球状模型的热力学性质，特别是任意维度平均球状模型临界行为的性质。在本节最后会论及这些结果的重要性。
+
+\subsection*{热力学函数}
+
+我们考虑一个简单超立方晶格，其大小为 $L_{1} \times \cdots \times L_{d}$，并令它满足周期性边界条件。(12) 式所给出的配分函数在这里就成为（参见 Joyce, 1972; Barber and Fisher, 1973）
+\begin{equation}
+  Z_{N}(K, h; \beta\lambda) = \prod_{\boldsymbol{k}}\left[\frac{\pi}{\beta(\lambda - \mu_{\boldsymbol{k}})}\right]^{1/2}\mathrm{e}^{Nh^{2}/4\beta(\lambda - \mu_{0})}, \tag{16}
+\end{equation}
+其中 $\mu_{\boldsymbol{k}}$ 是这个问题的本征值，
+\begin{align}
+  \mu_{\boldsymbol{k}} &= J\sum_{j=1}^{d}\cos(k_{j}a), \quad k_{j} = \frac{2\pi n_{j}}{L_{j}}\quad \{n_{j} = 0, 1, \cdots, (N_{j} - 1)\}, \tag{17a} \\
+  N_{j} &= L_{j}/a, \quad N = \prod_{j} N_{j}, \tag{17b}
+\end{align}
+$a$ 是系统的晶格常数。于是自由能 $A_{\lambda}$ 由
+\begin{equation}
+  A_{\lambda} = \frac{1}{2\beta}\sum_{\boldsymbol{k}}\ln\frac{\beta(\lambda - \mu_{\boldsymbol{k}})}{\pi} - \frac{N\mu^{2}B^{2}}{4(\lambda - \mu_{0})} \tag{18}
+\end{equation}
+给出，而参数 $\lambda$ 则由约束方程确定，见 (13) 式，
+\begin{equation}
+  \frac{1}{2\beta}\sum_{\boldsymbol{k}}\frac{1}{(\lambda - \mu_{\boldsymbol{k}})} + \frac{N\mu^{2}B^{2}}{4(\lambda - \mu_{0})^{2}} = N. \tag{19}
+\end{equation}
+从 (18) 式易得磁化强度 $\overline{M}$ 和弱场磁化率 $\chi_{0}$：\footnote{不过，须当注意，当我们计算依赖于外场的磁化率 $(\partial\overline{M}/\partial B)_{T,S}$（它服从球状约束 (19) 式）时，在对 (20a) 求导的时候，脑子里一定要记住 $\lambda$ 是依赖于外场的。}
+\begin{equation}
+  \overline{M} = \frac{N\mu^{2}B}{2(\lambda - \mu_{0})}, \quad \chi_{0} = \frac{N\mu^{2}}{2(\lambda - \mu_{0})}. \tag{20a,b}
+\end{equation}
+引入变量 $m$（$= \overline{M}/N\mu$），约束方程 (19) 可写为如下形式
+\begin{equation}
+  \sum_{\boldsymbol{k}}\frac{1}{\lambda - \mu_{\boldsymbol{k}}} = 2N\beta(1 - m^{2}). \tag{21}
+\end{equation}
+接下来给出无外场时系统的熵\footnote{为避免与波数 $k$ 混淆，这里我们用 $k_{\mathrm{B}}$ 来表示玻尔兹曼常量。}
+\begin{equation}
+  S_{0} = -(\partial A/\partial T)_{\mu_{\boldsymbol{k}}, B=0} = \frac{1}{2}k_{\mathrm{B}}\sum_{\boldsymbol{k}}[1 - \ln\{\beta(\lambda - \mu_{\boldsymbol{k}})\}], \tag{22}
+\end{equation}
+相应的比热是
+\begin{equation}
+  C_{0} = T\left(\frac{\partial S_{0}}{\partial T}\right) = \frac{1}{2}k_{\mathrm{B}}\sum_{\boldsymbol{k}}\left[1 - \frac{T(\partial\lambda/\partial T)_{0}}{\lambda - \mu_{\boldsymbol{k}}}\right] = N\left[\frac{1}{2}k_{\mathrm{B}} - \left(\frac{\partial\lambda}{\partial T}\right)_{0}\right]; \tag{23}
+\end{equation}
+这里用到了 (19) 式，其中取 $B = 0$。
+
+为了得到更多结果，我们需要确定 $\lambda$，即通过约束方程 (19) 将它写成 $B$ 和 $T$ 的函数。但首先要注意到，由于系统的自由能是个品优函数，根据 (18) 式，$\lambda$ 必定大于最大本征值 $\mu_{0}$——根据 (17a)，后者等于 $Jd$。与此同时，(20b) 式告诉我们这个问题的奇异性应当在 $\lambda = \mu_{0}$ 处。我们由此可以推断，随着 $T$ 从较高的值向下减小，$\lambda$ 也会减小，并最终在某个临界温度 $T_{\mathrm{c}}$ 上达到它的最小可能值，$\mu_{0}$，此时系统发生相变。因此，临界条件就是
+\begin{equation}
+  \lambda_{\mathrm{c}} = \mu_{0} = Jd, \tag{24}
+\end{equation}
+这意味着我们可以引入一个“约化场” $\phi$，定义如下
+\begin{equation}
+  \phi = (\lambda - \lambda_{\mathrm{c}})/J = (\lambda/J) - d; \tag{25}
+\end{equation}
+临界条件即成为
+\begin{equation}
+  \phi_{\mathrm{c}} = 0. \tag{26}
+\end{equation}
+于是，随着我们从上方接近临界点，参量 $\phi$ 会变得远小于 $1$；最终，当温度达到 $T_{\mathrm{c}}$ 时，$\phi$ 变为零，并对于所有 $T < T_{\mathrm{c}}$ 保持零值。
+
+现在，将本征值 $\mu_{\boldsymbol{k}}$ 代入到 (19) 式和 (20) 式出现的求和中去，并使用表示式
+\begin{equation}
+  \frac{1}{z} = \int_{0}^{\infty}\mathrm{e}^{-zx}\,\mathrm{d}x, \tag{27}
+\end{equation}
+我们有
+\begin{equation}
+  \begin{aligned}
+    \sum_{\boldsymbol{k}}\frac{1}{\lambda - \mu_{\boldsymbol{k}}} &= \frac{1}{J}\sum_{\{n_{j}\}}\int_{0}^{\infty}\exp\left\{-\left[\phi + \sum_{j=1}^{d}\left\{1 - \cos\left(\frac{2\pi n_{j}}{N_{j}}\right)\right\}\right]x\right\}\mathrm{d}x \\
+    &= \frac{1}{J}\int_{0}^{\infty}\mathrm{e}^{-\phi x}\prod_{j}\left[\sum_{n_{j}=0}^{N_{j}-1}\exp\left\{-x + x\cos\left(\frac{2\pi n_{j}}{N_{j}}\right)\right\}\right]\mathrm{d}x.
+  \end{aligned} \tag{28}
+\end{equation}
+由于 $N_{j} \gg 1$，我们可以把对 $n_{j}$ 的求和改为积分；写出 $\theta_{j} = 2\pi n_{j}/N_{j}$，我们得到
+\begin{equation}
+  \sum_{n_{j}}\exp\{\cdots\} \approx \int_{0}^{2\pi}\mathrm{e}^{-x+x\cos\theta_{j}}\frac{N_{j}}{2\pi}\,\mathrm{d}\theta_{j} = N_{j}\mathrm{e}^{-x}I_{0}(x), \tag{29}
+\end{equation}
+其中 $I_{0}(x)$ 是变型贝塞尔函数。对 $j$ 做积乘，我们最终得到
+\begin{equation}
+  \sum_{\boldsymbol{k}}\frac{1}{\lambda - \mu_{\boldsymbol{k}}} \equiv \frac{N}{J}W_{d}(\phi), \tag{30}
+\end{equation}
+其中 $W_{d}(\phi)$ 是所谓 Watson 函数，定义如下\footnote{注意我们对函数 $W_{d}(\phi)$ 的定义与 Barber and Fisher (1973) 所用的略有不同；差异源于我们这里的 $J$ 是他们的两倍，而 $\phi$ 则是一半。}
+\begin{equation}
+  W_{d}(\phi) = \int_{0}^{\infty}\mathrm{e}^{-\phi x}[\mathrm{e}^{-x}I_{0}(x)]^{d}\,\mathrm{d}x. \tag{31}
+\end{equation}
+方程 (19) 和 (21) 现在就变成这样的形式
+\begin{align}
+  W_{d}(\phi) &= 2K - \frac{(\beta\mu B)^{2}}{2K\phi^{2}} \tag{32a} \\
+  &= 2K(1 - m^{2}). \tag{32b}
+\end{align}
+附录 G 考查了函数 $W_{d}(\phi)$ 在 $\phi \ll 1$ 时的渐近行为。
+
+\subsection*{临界行为}
+
+我们现在来分析平均球状模型在 $d$ 的不同区间范围内的各种物理性质。
+
+\noindent (a) $d < 2$。这个区间，我们使用附录 G 的 (7a)，将它代入到 (32a) 式，$B$ 取 $0$。我们求得
+\begin{equation}
+  \phi\big|_{B=0} \approx \left[\frac{\Gamma\{(2 - d)/2\}}{2(2\pi)^{d/2}K}\right]^{2/(2-d)} \sim \left(\frac{k_{\mathrm{B}}T}{J}\right)^{2/(2-d)}. \tag{33}
+\end{equation}
+我们看到，这种情形中 $\phi$ 仅在 $T \to 0$ 时趋于 $0$。因此，相变发生在 $T_{\mathrm{c}} = 0$ 处。于是通过 (20b)、(23)、(24) 以及 (25) 式，我们就得到低温磁化率如下
+\begin{equation}
+  \chi_{0} = \frac{N\mu^{2}}{2J\phi} \sim \frac{N\mu^{2}}{J}\left(\frac{k_{\mathrm{B}}T}{J}\right)^{-2/(2-d)}, \tag{34}
+\end{equation}
+以及低温比热如下
+\begin{equation}
+  C_{0} - \frac{1}{2}Nk_{\mathrm{B}} = -NJ\left(\frac{\partial\phi}{\partial T}\right)_{0} \sim -Nk_{\mathrm{B}}\left(\frac{k_{\mathrm{B}}T}{J}\right)^{d/(2-d)}. \tag{35}
+\end{equation}
+
+\noindent (b) $d = 2$。这里我们使用附录 G 的 (7b)，这样就求得
+\begin{equation}
+  \phi\big|_{B=0} \sim \exp(-4\pi J/k_{\mathrm{B}}T), \tag{36}
+\end{equation}
+如此仍得 $T_{\mathrm{c}} = 0$，不过现在在低温下
+\begin{equation}
+  \chi_{0} \sim (N\mu^{2}/J)\exp(4\pi J/k_{\mathrm{B}}T) \tag{37}
+\end{equation}
+以及
+\begin{equation}
+  C_{0} - \frac{1}{2}Nk_{\mathrm{B}} \sim -Nk_{\mathrm{B}}(J/k_{\mathrm{B}}T)^{2}\exp(-4\pi J/k_{\mathrm{B}}T). \tag{38}
+\end{equation}
+
+\noindent (c) $2 < d < 4$。我们现在将附录 G 的 (7c) 代入到 (32a) 中，结果是
+\begin{equation}
+  W_{d}(0) - \frac{|\Gamma\{(2 - d)/2\}|}{(2\pi)^{d/2}}\phi^{(d-2)/2} = 2K - \frac{(\beta\mu B)^{2}}{2K\phi^{2}}. \tag{39}
+\end{equation}
+为了确定临界点，我们令 $B = 0$ 并让 $\phi \to 0$；由此可知临界条件是
+\begin{equation}
+  K_{\mathrm{c}} = \frac{1}{2}W_{d}(0). \tag{40}
+\end{equation}
+接近临界点的时候，$\phi$ 随 $T$ 的变化是
+\begin{equation}
+  \phi\big|_{B=0} \approx \left[\frac{2(2\pi)^{d/2}(K_{\mathrm{c}} - K)}{|\Gamma\{(2 - d)/2\}|}\right]^{2/(d-2)} \quad (K \lesssim K_{\mathrm{c}}). \tag{41a}
+\end{equation}
+我们同样注意到，一旦 $\phi$ 变为 $0$，它在更低的温度下将始终保持为 $0$，即
+\begin{equation}
+  \phi\big|_{B=0} = 0 \quad (K \geqslant K_{\mathrm{c}}). \tag{41b}
+\end{equation}
+由此可知
+\begin{equation}
+  \chi_{0} \sim (K_{\mathrm{c}} - K)^{-2/(d-2)} \sim (T - T_{\mathrm{c}})^{-2/(d-2)} \quad (T \gtrsim T_{\mathrm{c}}), \tag{42}
+\end{equation}
+而当 $T \leqslant T_{\mathrm{c}}$ 时，它是无限的。与此同时，
+\begin{equation}
+  C_{0} - \frac{1}{2}Nk_{\mathrm{B}} \sim (T - T_{\mathrm{c}})^{(4-d)/(d-2)} \quad (T \gtrsim T_{\mathrm{c}}), \tag{43}
+\end{equation}
+而当 $T \leqslant T_{\mathrm{c}}$ 时，它为 $0$。自发磁化率由 (32b)、(40)、(41b) 确定；我们求得的结果非常简单
+\begin{equation}
+  m_{0} = (1 - K_{\mathrm{c}}/K)^{1/2} = (1 - T/T_{\mathrm{c}})^{1/2} \quad (T \leqslant T_{\mathrm{c}}). \tag{44}
+\end{equation}
+最后，如果我们保留 (39) 式中的 $B$，但令 $T = T_{\mathrm{c}}$，我们得到
+\begin{equation}
+  \phi_{\mathrm{c}} \sim B^{4/(d+2)} \quad (T = T_{\mathrm{c}}); \tag{45}
+\end{equation}
+(20a) 式就给出
+\begin{equation}
+  m_{\mathrm{c}} = \frac{\mu B}{2J\phi_{\mathrm{c}}} \sim B^{(d-2)/(d+2)} \quad (T = T_{\mathrm{c}}). \tag{46}
+\end{equation}
+上述结果给出系统的临界指数
+\begin{equation}
+  \alpha = \frac{d - 4}{d - 2}, \quad \beta = \frac{1}{2}, \quad \gamma = \frac{2}{d - 2}, \quad \delta = \frac{d + 2}{d - 2} \quad (2 < d < 4). \tag{47}
+\end{equation}
+
+\noindent (d) $d > 4$。在这个区间，我们使用附录 G 的 (8) 式。临界条件仍然与 (40) 式一样；但趋近临界点时 $\phi$ 随 $T$ 的变化则有所不同。我们对所有 $d > 4$ 都有
+\begin{equation}
+  \phi\big|_{B=0} \sim (K_{\mathrm{c}} - K)^{1} \quad (K \lesssim K_{\mathrm{c}}). \tag{48}
+\end{equation}
+随之一些结果也有相应的变动：
+\begin{align}
+  \chi_{0} &\sim (T - T_{\mathrm{c}})^{-1}, \quad C_{0} - \frac{1}{2}Nk_{\mathrm{B}} \sim (T - T_{\mathrm{c}})^{0} \quad (T \gtrsim T_{\mathrm{c}}), \tag{49} \\
+  \phi_{\mathrm{c}} &\sim B^{2/3}, \quad m_{\mathrm{c}} \sim B^{1/3} \quad (T = T_{\mathrm{c}}). \tag{50}
+\end{align}
+(41b) 式和 (44) 式在此仍然不变。如此我们就有
+\begin{equation}
+  \alpha = 0, \quad \beta = \frac{1}{2}, \quad \gamma = 1, \quad \delta = 3 \quad (d > 4). \tag{51}
+\end{equation}
+
+\noindent (e) $d = 4$。对这一中间情形，我们使用附录 G 的 (12) 式。临界条件再一次保持不变；而趋近临界点时 $\phi$ 随 $T$ 的变化由下述隐式确定
+\begin{equation}
+  \phi\ln(1/\phi) \approx 8\pi^{2}(K_{\mathrm{c}} - K) \quad (K \lesssim K_{\mathrm{c}}). \tag{52}
+\end{equation}
+如通常所做的那样引入参量
+\begin{equation}
+  t = (T - T_{\mathrm{c}})/T_{\mathrm{c}} = (K_{\mathrm{c}} - K)/K, \tag{53}
+\end{equation}
+我们得到（略去 $t$ 的高阶项）
+\begin{equation}
+  \phi\big|_{B=0} \sim t/\ln(1/t) \quad (0 < t \ll 1). \tag{54}
+\end{equation}
+于是就有
+\begin{align}
+  \chi_{0} &\sim t^{-1}\ln(1/t), \quad C_{0} - \frac{1}{2}Nk_{\mathrm{B}} \sim 1/\ln(1/t) \quad (0 < t \ll 1), \tag{55} \\
+  \phi_{\mathrm{c}} &\sim B^{2/3}/\{\ln(1/B)\}^{1/3}, \quad m_{\mathrm{c}} \sim \{B\ln(1/B)\}^{1/3} \quad (t = 0). \tag{56}
+\end{align}
+
+\subsection*{自旋-自旋关联}
+
+照着导出 (18) 式到 (19) 式时的步骤，我们求得无外场时
+\begin{equation}
+  G(\boldsymbol{r}, \boldsymbol{r}') \equiv \overline{\sigma(\boldsymbol{r})\sigma(\boldsymbol{r}')} = \frac{1}{2N\beta}\sum_{\boldsymbol{k}}\frac{\exp\{\mathrm{i}(\boldsymbol{k}\cdot\boldsymbol{R})\}}{\lambda - \mu_{\boldsymbol{k}}} \quad (\boldsymbol{R} = \boldsymbol{r} - \boldsymbol{r}'); \tag{57}
+\end{equation}
+请读者将之与取 $B = 0$ 的 (19) 式做比较。(57) 式中对 $\boldsymbol{k}$ 的求和可以采取计算 (28) 式时所用的同样方法；不过现在对 $n_{j}$ 的求和结果是
+\begin{equation}
+  \begin{aligned}
+    \sum_{n_{j}}\{\cdots\} &\approx \int_{0}^{2\pi}\exp\{\mathrm{i}R_{j}\theta_{j}/a\}\mathrm{e}^{-x+x\cos\theta_{j}}\frac{N_{j}}{2\pi}\,\mathrm{d}\theta_{j} \\
+    &= N_{j}\mathrm{e}^{-x}I_{R_{j}/a}(x);
+  \end{aligned} \tag{58}
+\end{equation}
+读者可将它与 (29) 式做比较。这导致如下结果
+\begin{equation}
+  G(\boldsymbol{R}) = \frac{1}{2K}\int_{0}^{\infty}\mathrm{e}^{-\phi x}\prod_{j}[\mathrm{e}^{-x}I_{R_{j}/a}(x)]\,\mathrm{d}x; \tag{59}
+\end{equation}
+请将之与取 $B = 0$ 的 (32a) 比较。对于函数 $I_{n}(x)$，我们可以使用渐近表达式（见 Singh and Pathria, 1985a）
+\begin{equation}
+  I_{n}(x) \approx \frac{\mathrm{e}^{x-n^{2}/2x}}{\sqrt{2\pi x}} \quad (x \gg 1), \tag{60}
+\end{equation}
+这样的话，对 $\phi \ll 1$，
+\begin{equation}
+  \begin{aligned}
+    G(\boldsymbol{R}) &\approx \frac{1}{2(2\pi)^{d/2}K}\int_{0}^{\infty}\mathrm{e}^{-\phi x - R^{2}/(2a^{2}x)}x^{-d/2}\,\mathrm{d}x \\
+    &= \frac{1}{(2\pi)^{d/2}K}\left(\frac{a^{2}}{\xi R}\right)^{(d-2)/2}K_{(d-2)/2}\left(\frac{R}{\xi}\right),
+  \end{aligned} \tag{61}
+\end{equation}
+其中 $K_{\mu}(x)$ 是第二类变型贝塞尔函数，而
+\begin{equation}
+  \xi = a/(2\phi)^{1/2}. \tag{62}
+\end{equation}
+对于 $R \gg \xi$，我们可以使用渐近结果 $K_{\mu}(x) \approx (\pi/2x)^{1/2}\mathrm{e}^{-x}$；于是 (61) 式变为
+\begin{equation}
+  G(\boldsymbol{R}) \approx \frac{a^{d-2}}{2K\xi^{(d-3)/2}(2\pi R)^{(d-1)/2}}\mathrm{e}^{-R/\xi}, \tag{63}
+\end{equation}
+由此可见，$\xi$ 是系统的关联长度。
+
+现在，将 (62) 式与 (20b) 式做比较，我们发现
+\begin{equation}
+  \chi_{0} = \frac{N\mu^{2}}{2J\phi} = \frac{N\mu^{2}}{Ja^{2}}\xi^{2}. \tag{64}
+\end{equation}
+鉴于 $\xi \sim \chi_{0}^{1/2}$，可知在 $d$ 的所有区间范围内，指数 $\nu = \frac{1}{2}\gamma$，并且由此，根据关系式 (12.12.10) 和 (12.12.11)，指数 $\eta = 0$。为了直接从 (61) 式求得后一个结果，我们观察到随着 $T$ 从上方接近 $T_{\mathrm{c}}$，参量 $\phi \to 0$，由此 $\xi \to \infty$。这样我们就可以使用近似 $R/\xi \ll 1$，并利用公式
+\begin{equation}
+  K_{\mu}(x) \approx \frac{1}{2}\Gamma(\mu)\left(\frac{1}{2}x\right)^{-\mu} \quad (\mu > 0), \tag{65}
+\end{equation}
+以得到
+\begin{equation}
+  G(\boldsymbol{R})\big|_{T=T_{\mathrm{c}}} \approx \frac{\Gamma\{(d - 2)/2\}}{4\pi^{d/2}K_{\mathrm{c}}}\frac{a^{d-2}}{R^{d-2}} \quad (d > 2). \tag{66}
+\end{equation}
+上式中 $R$ 的幂明明白白地表明 $\eta = 0$。最后，将 (41a) 代入到 (62) 式，我们得到
+\begin{equation}
+  \xi \approx \frac{1}{2}a\left[\frac{|\Gamma\{(2 - d)/2\}|}{4\pi^{d/2}(K_{\mathrm{c}} - K)}\right]^{1/(d-2)} \quad (K \lesssim K_{\mathrm{c}}), \tag{67}
+\end{equation}
+它表明对于 $2 < d < 4$，临界指数 $\nu = 1/(d - 2)$。
+
+我们希望当 $T < T_{\mathrm{c}}$ 时，我们能够通过函数 $G(\boldsymbol{R})$ 以确认系统中存在有长程序，也就是说，在极限 $R \to \infty$ 下，它应当趋向于一个非零极限，$\overline{\sigma}^{2}$。为了检验 $G(\boldsymbol{R})$ 的性质，我们需要仔细查验一下这一小节的推导。推导的目的很明确，就是要求得在热力学极限 $N \to \infty$ 下成立的结果。推导有一些“误差”，在 $T \gtrsim T_{\mathrm{c}}$ 区域误差可忽略，但 $T < T_{\mathrm{c}}$ 则不然。第一个这样的误差潜藏于我们将 (28) 式对 $\{n_{j}\}$ 的求和替换为积分的时候；这样做削减了 $\boldsymbol{n} = \boldsymbol{0}$ 项的贡献。这样一来，(28) 式仅仅计及了初始求和式中（$\boldsymbol{k} \neq \boldsymbol{0}$）的那些项。我们可以人为加上遗失的那项，$1/J\phi$。\footnote{回溯 7.1 节所研究的玻色-爱因斯坦凝聚，在那里我们也遇到了相同的问题，并用了相似的解决手段；也可参看 13.6 节。}(19) 式即成为（取 $B = 0$）
+\begin{equation}
+  \frac{1}{2\beta}\left[\frac{1}{J\phi} + \frac{N}{J}W_{d}(\phi)\right] = N. \tag{68}
+\end{equation}
+现在，当 $\phi$ 非常非常小的时候，$W_{d}(\phi)$ 可近似为 $W_{d}(0)$，后者正好等于 $2K_{\mathrm{c}}$；(68) 式就给出
+\begin{equation}
+  \phi \approx [2N(K - K_{\mathrm{c}})]^{-1} \quad (K > K_{\mathrm{c}}), \tag{69}
+\end{equation}
+而不是 $0$！于是关联长度就是
+\begin{equation}
+  \xi = a/(2\phi)^{1/2} \approx a[N(K - K_{\mathrm{c}})]^{1/2} \quad (K > K_{\mathrm{c}}), \tag{70}
+\end{equation}
+而不是无穷大！现在，从 (57) 式到 (59) 式的运算也存在有同样的误差；因此，先前 (61) 式所给出的 $G(\boldsymbol{R})$ 的结果同样需要修缮，方法仍旧是加上遗失掉的项 $1/(2N\beta J\phi)$，根据 (69) 式，它正好等于 $(1 - K_{\mathrm{c}}/K)$。如此，对于 $R \ll \xi$，我们得到
+\begin{equation}
+  G(\boldsymbol{R}) \approx \left(1 - \frac{K_{\mathrm{c}}}{K}\right) + \frac{\Gamma\{(d - 2)/2\}}{4\pi^{d/2}K}\frac{a^{d-2}}{R^{d-2}} \quad (K > K_{\mathrm{c}}), \tag{71}
+\end{equation}
+而不再是 (66) 式。现在，如果我们让 $R \to \infty$，$G(\boldsymbol{R})$ 的确会趋向于一个非零值 $\overline{\sigma}^{2}$，这和 (44) 式所给出的 $m_{0}^{2}$ 完全一样。这样的结果真的是非常漂亮，当前计算的任何一步都没有引入磁场 $B$——这里的计算突出了关联在引发系统的长程序时所起到的基础作用。
+
+在以上段落中，我们勾勒了得到 $G(\boldsymbol{R})$ 表达式 (71) 的基本论证过程。若想了解关于这个问题的更严格分析，请参阅 Singh and Pathria (1985b, 1987a)。
+
+\subsection*{球状模型的物理意义}
+
+球状模型所要求的约束仅仅是松散的 (3) 式，甚或是更松散的 (9) 式。这样一个模型究竟能有多大的物理意义呢？Stanley 最先揭示出，球状模型正确地提供了最近邻相互作用 $n$ 矢模型在 $n \to \infty$ 极限下的性质（Stanley, 1968, 1969a,b），这使人们对球状模型有了信心；相关研究也可参见 Kac and Thompson (1971)。两个模型的这一联系源自于施加于模型上的约束的性质：球状模型引入了一个 $N$ 自由度的超自旋矢量 $\boldsymbol{\mathcal{S}}$；不足为奇，在极限 $N \to \infty$ 下，该模型所要求的自由度与 $n$ 矢模型在 $n \to \infty$ 极限下的自由度在某种意义上是相同的。
+
+这一联系所带来的结果，就是球状模型与所有的连续对称模型（即 $n \geqslant 2$ 的模型）在任何情况下都具有一致性，这也令球状模型成为了后者的极佳参考。由于球状模型在任意维度下都可严格求解，该模型让我们能够估摸一下对那些 $n$ 有限的模型可以得到些什么结果。比如说，我们已经看到，对于 $d > 4$，球状模型的临界指数与平均场理论得到的结果是一样的。现在这么看：平均场理论是忽略涨落的，而在我们所考虑的各种模型中，球状模型的涨落则是最大的（因为球状模型有着最大的自由度数目）。如果事实证明当 $d > 4$ 时我们可以忽略球状模型的涨落，那么在有限 $n$ 的模型中涨落就更可以忽略了。于是可知，平均场理论应当对所有 $d > 4$ 的模型都有效，无关 $n$ 的实际取值。关于这一点，也可参见 14.4 节。
+
+对于 $d < 4$，最终结果依赖于 $n$。球状模型为我们提供了一个出发点，由此我们可以做所谓的 $(1/n)$ 展开，以确定有限 $n$ 的模型在这个区域中的行为若何。这种方法是由 Abe 及其合作者（Abe, 1972, 1973）和马上庚（Ma, 1973）分别独立地创立的；有关这种方法的详细盘点，以及由此得到的结果，参见 Ma (1976c)。最后，关于球状模型的全面讨论，包括包含长程相互作用的球状模型的讨论，可参阅 Joyce 的综述文章（Joyce, 1972）。
+
+\section{任意维度理想玻色气体}
+
+在这一节中，我们要来考查任意维度理想玻色气体的玻色-爱因斯坦凝聚问题。Gunton 和 Buckingham 率先揭示出，玻色-爱因斯坦凝聚现象可以与球状模型的相变归为同一普适类（Gunton and Buckingham, 1968）；相应地，理想玻色气体也对应了 $n$ 矢模型的 $n \to \infty$ 极限。不过，脑子里必须要牢牢记住，液 $^{4}\mathrm{He}$——它从常规态到超流态的相变通常被看作“相互作用玻色液体的玻色-爱因斯坦凝聚”的体现——实际上属于 $n = 2$ 情形。先前我们已经看到，球状模型是所有连续对称性模型（包括 $n = 2$ 的 $XY$ 模型）的极佳参考，与之类似，理想玻色气体也是液 $^{4}\mathrm{He}$ 的极佳参考对象。
+
+我们考虑 $N$ 个无相互作用粒子组成的玻色气体，它们处于体积 $V$（$= L_{1} \times \cdots \times L_{d}$）的盒子内，温度为 $T$。根据 7.1 节的步骤，我们得到气体的压强
+\begin{equation}
+  P = -\frac{k_{\mathrm{B}}T}{V}\sum_{\varepsilon}\ln(1 - z\mathrm{e}^{-\beta\varepsilon}) = \frac{k_{\mathrm{B}}T}{\lambda^{d}}g_{(d+2)/2}(z), \tag{1}
+\end{equation}
+其中 $\lambda$（$= h/\sqrt{2\pi mk_{\mathrm{B}}T}$）是粒子的平均热波长，$z$ 是气体的逸度，它与化学势 $\mu$ 通过以下公式相联系
+\begin{equation}
+  z = \exp(\beta\mu) < 1 \quad (\beta = 1/k_{\mathrm{B}}T), \tag{2}
+\end{equation}
+而 $g_{\nu}(z)$ 则是玻色-爱因斯坦函数，其主要性质在附录 D 讨论。量 $z$ 由方程
+\begin{equation}
+  N = \sum_{\varepsilon}(z^{-1}\mathrm{e}^{\beta\varepsilon} - 1)^{-1} = N_{0} + N_{\mathrm{e}} \tag{3}
+\end{equation}
+确定，式中的 $N_{0}$ 是基态（$\varepsilon = 0$）粒子的平均数目，
+\begin{equation}
+  N_{0} = z/(1 - z), \tag{4}
+\end{equation}
+而 $N_{\mathrm{e}}$ 则是激发态（$\varepsilon > 0$）粒子的平均数目，
+\begin{equation}
+  N_{\mathrm{e}} = \frac{V}{\lambda^{d}}g_{d/2}(z). \tag{5}
+\end{equation}
+
+在高温下，$z$ 比极限值 $1$ 小得多，$N_{0}$ 相较于 $N$ 可忽略；于是我们可以通过下面这个简单的公式来确定量 $z$
+\begin{equation}
+  N = \frac{V}{\lambda^{d}}g_{d/2}(z), \tag{6}
+\end{equation}
+同时压强 $P$ 就由下式给出
+\begin{equation}
+  P = \frac{Nk_{\mathrm{B}}T}{V}\frac{g_{(d+2)/2}(z)}{g_{d/2}(z)}. \tag{7}
+\end{equation}
+气体的内能可通过关系式
+\begin{equation}
+  U = \frac{1}{2}d(PV) \tag{8}
+\end{equation}
+得到；参见 (6.1.12) 式的类似推导，也可见 (6.4.4) 式。
+
+现在，使用递归关系 (D.10)，并记住平均热波长 $\lambda \propto T^{-1/2}$，我们从 (6) 式得到
+\begin{equation}
+  \frac{1}{z}\left(\frac{\partial z}{\partial T}\right)_{v} = -\frac{d}{2T}\frac{g_{d/2}(z)}{g_{(d-2)/2}(z)} \quad \left(v = \frac{V}{N}\right), \tag{9}
+\end{equation}
+以及从 (1) 式得到
+\begin{equation}
+  \frac{1}{z}\left(\frac{\partial z}{\partial T}\right)_{P} = -\frac{d + 2}{2T}\frac{g_{(d+2)/2}(z)}{g_{d/2}(z)}. \tag{10}
+\end{equation}
+现在可以直接给出气体的比热 $C_{V}$ 和 $C_{P}$，它们分别是
+\begin{equation}
+  \frac{C_{V}}{Nk_{\mathrm{B}}} = \frac{d(d + 2)}{4}\frac{g_{(d+2)/2}(z)}{g_{d/2}(z)} - \frac{d^{2}}{4}\frac{g_{d/2}(z)}{g_{(d-2)/2}(z)} \tag{11}
+\end{equation}
+和
+\begin{equation}
+  \frac{C_{P}}{Nk_{\mathrm{B}}} = \frac{(d + 2)^{2}}{4}\frac{\{g_{(d+2)/2}(z)\}^{2}g_{(d-2)/2}(z)}{\{g_{d/2}(z)\}^{3}} - \frac{d(d + 2)}{4}\frac{g_{(d+2)/2}(z)}{g_{d/2}(z)}; \tag{12}
+\end{equation}
+于是比值
+\begin{equation}
+  \frac{C_{P}}{C_{V}} = \frac{(d + 2)}{d}\frac{g_{(d+2)/2}(z)g_{(d-2)/2}(z)}{\{g_{d/2}(z)\}^{2}}. \tag{13}
+\end{equation}
+等温压缩率 $\kappa_{T}$ 和绝热压缩率 $\kappa_{S}$ 则分别为
+\begin{equation}
+  \kappa_{T} = -\frac{1}{v}\left(\frac{\partial v}{\partial P}\right)_{T} = -\frac{1}{v}\frac{(\partial v/\partial z)_{T}}{(\partial P/\partial z)_{T}} = \frac{g_{(d+2)/2}(z)g_{(d-2)/2}(z)}{\{g_{d/2}(z)\}^{2}}\frac{1}{P} \tag{14}
+\end{equation}
+和
+\begin{equation}
+  \kappa_{S} = -\frac{1}{v}\left(\frac{\partial v}{\partial P}\right)_{S} = -\frac{1}{v}\frac{(\partial v/\partial T)_{z}}{(\partial P/\partial T)_{z}} = \frac{d}{d + 2}\frac{1}{P}; \tag{15}
+\end{equation}
+注意比值 $\kappa_{T}/\kappa_{S}$ 与比值 $C_{P}/C_{V}$ 相等，这正是热力学应有的结果。
+
+保持 $v$ 恒定，随着气体温度的下降，逸度 $z$ 会增加，并最终到达它的极限值 $1$——这标志着 $N_{0}$ 相比 $N$ 可以忽略的区域在此到达了尽头。$d$ 的取值完全决定了该极限所对应的温度 $T$ 是有限的还是零；见 (6) 式，这个公式告诉我们如果函数 $g_{d/2}(z)$ 随着 $z \to 1-$ 是有界的，那么我们所考虑的极限会在有限 $T$ 达到。而另一方面，如果 $g_{d/2}(z)$ 随着 $z \to 1-$ 是无界的，那么该极限就将在 $T = 0$ 达到。为了解决这个问题，我们参考公式 (D.9) 和 (D.11)，这两个公式归纳了函数 $g_{\nu}(z)$ 随着 $z \to 1-$（或随着 $\alpha \to 0+$，其中 $\alpha = -\ln z$）的行为；如此我们有
+\begin{equation}
+  g_{d/2}(\mathrm{e}^{-\alpha}) \approx \begin{cases}
+    \Gamma\left(\dfrac{2 - d}{2}\right)\alpha^{-(2-d)/2} + \text{常数} & \text{当 } d < 2, \\[6pt]
+    \ln(1/\alpha) + \dfrac{1}{2}\alpha & \text{当 } d = 2, \\[6pt]
+    \zeta\left(\dfrac{d}{2}\right) - \left|\Gamma\left(\dfrac{2 - d}{2}\right)\right|\alpha^{(d-2)/2} & \text{当 } 2 < d < 4, \\[6pt]
+    \zeta(2) - \{\ln(1/\alpha) + 1\}\alpha & \text{当 } d = 4, \\[6pt]
+    \zeta\left(\dfrac{d}{2}\right) - \zeta\left(\dfrac{d - 2}{2}\right)\alpha & \text{当 } d > 4,
+  \end{cases} \tag{16a--e}
+\end{equation}
+其中 $\zeta(\nu)$ 是黎曼泽塔函数。这个系统与球状模型的相似性是很明显的。
+
+从 (6) 式容易看出，对于 $d > 2$，$\alpha$ 在一有限温度 $T_{\mathrm{c}}$ 下趋于零，这个温度由下式给出
+\begin{equation}
+  \lambda_{\mathrm{c}}^{d} = v\zeta(d/2), \tag{17}
+\end{equation}
+最后给出的结果是
+\begin{equation}
+  T_{\mathrm{c}} = \frac{h^{2}}{2\pi mk_{\mathrm{B}}}\left[\frac{1}{v\zeta(d/2)}\right]^{2/d}; \tag{18}
+\end{equation}
+对于 $d \leqslant 2$，$\alpha$ 仅当 $\lambda \to \infty$ 时趋于零，因此 $T_{\mathrm{c}} = 0$。简明起见，我们在下面的讨论只限于 $d > 2$ 的情形。
+
+\subsection*{临界行为}
+
+随着 $T$ 从上方趋近于 $T_{\mathrm{c}}$，我们在 (16) 式中挑选适当的表达式代入到 (6) 式，并利用临界条件 (17)，由此便可确定 $\alpha$ 趋向于零的方式。对于 $2 < d < 4$，我们得到渐近式
+\begin{equation}
+  \left|\Gamma\left(\frac{2 - d}{2}\right)\right|\alpha^{(d-2)/2} \approx \frac{1}{v}(\lambda_{\mathrm{c}}^{d} - \lambda^{d}) \simeq \frac{d}{2}\zeta\left(\frac{d}{2}\right)\left[\frac{T}{T_{\mathrm{c}}} - 1\right]. \tag{19}
+\end{equation}
+当 $T \gtrsim T_{\mathrm{c}}$ 时，这给出
+\begin{equation}
+  \alpha \sim t^{2/(d-2)} \quad [t = (T - T_{\mathrm{c}})/T_{\mathrm{c}},\; 0 < t \ll 1]. \tag{20}
+\end{equation}
+随着 $T \to T_{\mathrm{c}}$，比热 $C_{P}$ 和等温压缩率 $\kappa_{T}$ 是发散的，这是因为 (12) 式和 (14) 式中出现的函数 $g_{(d-2)/2}(z) \sim \alpha^{-(4-d)/2}$ [见 (D.9)] 是发散的；对于小 $t$，
+\begin{equation}
+  C_{P} \sim \kappa_{T} \sim t^{-(4-d)/(d-2)}. \tag{21}
+\end{equation}
+另一方面，比热 $C_{V}$ 趋于有限值，
+\begin{equation}
+  \left(\frac{C_{V}}{Nk_{\mathrm{B}}}\right)_{T\to T_{\mathrm{c}}+} = \frac{d(d + 2)}{4}\frac{\zeta\{(d + 2)/2\}}{\zeta(d/2)}, \tag{22}
+\end{equation}
+它的导数依赖于 $d$ 的实际取值，有可能是发散的：
+\begin{equation}
+  \begin{aligned}
+    \frac{1}{Nk_{\mathrm{B}}}\left(\frac{\partial C_{V}}{\partial T}\right)_{V} &= \frac{1}{T}\left[\frac{d^{2}(d + 2)}{8}\frac{g_{(d+2)/2}(z)}{g_{d/2}(z)} - \frac{d^{2}}{4}\frac{g_{d/2}(z)}{g_{(d-2)/2}(z)}\right. \\
+    &\quad \left. - \frac{d^{3}}{8}\frac{\{g_{d/2}(z)\}^{2}g_{(d-4)/2}(z)}{\{g_{(d-2)/2}(z)\}^{3}}\right] \\
+    &\sim -\alpha^{-(d-3)} \sim -t^{-2(d-3)/(d-2)} \quad (3 < d < 4).
+  \end{aligned} \tag{23}
+\end{equation}
+令这里出现的指数等于 $(1 + \alpha)$，我们得到这个系统的临界指数 $\alpha$ 是 $(d - 4)/(d - 2)$；请读者将这个结果与 (13.5.47) 式比较。为了对 $C_{V}$ 的临界行为作出合适的评估，我们还应当考查 $T < T_{\mathrm{c}}$ 区域以及极限 $T \to T_{\mathrm{c}}-$。
+
+对于 $T < T_{\mathrm{c}}$，逸度 $z$ 基本上等于 $1$；于是，(5) 式和 (17) 式给出
+\begin{equation}
+  N_{\mathrm{e}} = \frac{V}{\lambda^{d}}\zeta\left(\frac{d}{2}\right) = N\left(\frac{\lambda_{\mathrm{c}}}{\lambda}\right)^{d} = N\left(\frac{T}{T_{\mathrm{c}}}\right)^{d/2}. \tag{24}
+\end{equation}
+这给出
+\begin{equation}
+  N_{0} = N - N_{\mathrm{e}} = N\left[1 - \left(\frac{T}{T_{\mathrm{c}}}\right)^{d/2}\right]. \tag{25}
+\end{equation}
+于是由 (4) 式可知，这个区域 $z$ 的精确值由下式给出
+\begin{equation}
+  z = N_{0}/(N_{0} + 1) \simeq 1 - 1/N_{0}, \tag{26}
+\end{equation}
+它给出
+\begin{equation}
+  \alpha = -\ln z \simeq 1/N_{0}, \tag{27}
+\end{equation}
+而不是零。不考虑这一细微差别，(1) 式给出
+\begin{equation}
+  P = \frac{k_{\mathrm{B}}T}{\lambda^{d}}\zeta\left(\frac{d + 2}{2}\right) \propto T^{(d+2)/2}. \tag{28}
+\end{equation}
+由于这里的 $P$ 仅仅是 $T$ 的函数，这个区域的量 $\kappa_{T}$ 和 $C_{P}$ 都是无限的；关于此，请参见习题 13.26。根据 (8) 和 (28) 两式，我们得到
+\begin{equation}
+  U = \frac{1}{2}d\frac{k_{\mathrm{B}}TV}{\lambda^{d}}\zeta\left(\frac{d + 2}{2}\right), \tag{29}
+\end{equation}
+它给出
+\begin{equation}
+  \frac{C_{V}}{Nk_{\mathrm{B}}} = \frac{d(d + 2)}{4}\frac{v}{\lambda^{d}}\zeta\left(\frac{d + 2}{2}\right) = \frac{d(d + 2)}{4}\frac{\zeta\{(d + 2)/2\}}{\zeta(d/2)}\left(\frac{T}{T_{\mathrm{c}}}\right)^{d/2}. \tag{30}
+\end{equation}
+随着 $T \to T_{\mathrm{c}}-$，我们得到的极限和 (22) 式完全一样——这表明 $C_{V}$ 在临界点是连续的。然而，它的导数却和 (23) 式给出的不同，现在随着 $T \to T_{\mathrm{c}}-$，导数是
+\begin{equation}
+  \begin{aligned}
+    \frac{1}{Nk_{\mathrm{B}}}\left(\frac{\partial C_{V}}{\partial T}\right)_{V} &= \frac{1}{T_{\mathrm{c}}}\frac{d^{2}(d + 2)}{8}\frac{\zeta\{(d + 2)/2\}}{\zeta(d/2)}\left(\frac{T}{T_{\mathrm{c}}}\right)^{(d-2)/2} \\
+    &\to \frac{1}{T_{\mathrm{c}}}\frac{d^{2}(d + 2)}{8}\frac{\zeta\{(d + 2)/2\}}{\zeta(d/2)}.
+  \end{aligned} \tag{31}
+\end{equation}
+至于凝聚分数，$N_{0}/N$，(25) 式给出
+\begin{equation}
+  \frac{N_{0}}{N} = 1 - \left(\frac{T}{T_{\mathrm{c}}}\right)^{d/2} \approx \frac{d}{2}|t| \quad [t < 0,\; |t| \ll 1]. \tag{32}
+\end{equation}
+现在来看序参量。当前问题的序参量是个复数，$\Psi_{0}$，它满足 $|\Psi_{0}|^{2} = N_{0}/V$，此即系统中处于凝聚状态的粒子的密度；见 Gunton and Buckingham (1968)。因此我们期待，对于 $|t| \ll 1$，$N_{0}$ 应当 $\sim |t|^{2\beta}$；于是由 (32) 式可获悉，这种情形的临界指数 $\beta$ 对所有 $d > 2$ 都有经典值 $\frac{1}{2}$。为了确定指数 $\gamma$ 和 $\delta$，我们必须引入“与序参量 $\Psi_{0}$ 共轭的复玻色场”，并在 $T = T_{\mathrm{c}}$ 处考查诸如“玻色感应率（Bose susceptibility）” $\chi$ 等物理量，以及 $\Psi_{0}$ 随玻色场的变化。通过这样的方法，我们求得 $\gamma = 2/(d - 2)$ 和 $\delta = (d + 2)/(d - 2)$，这结果与球状模型一致。
+
+\subsection*{对关联}
+
+我们现在来检验理想玻色气体的对关联函数
+\begin{equation}
+  G(\boldsymbol{R}) = \frac{1}{V}\sum_{\boldsymbol{k}}\frac{\mathrm{e}^{\mathrm{i}\boldsymbol{k}\cdot\boldsymbol{R}}}{\mathrm{e}^{\alpha+\beta\varepsilon(\boldsymbol{k})} - 1}. \tag{33}
+\end{equation}
+一如既往，我们把对 $\boldsymbol{k}$ 的求和改成积分（记住这一改动去掉了 $\boldsymbol{k} = \boldsymbol{0}$ 项，因此我们要人为保留它），运用附录 C 的 (C.11) 式，我们得到
+\begin{equation}
+  \begin{aligned}
+    G(\boldsymbol{R}) &= \frac{N_{0}}{V} + \frac{1}{(2\pi)^{d}}\int\frac{\mathrm{e}^{\mathrm{i}\boldsymbol{k}\cdot\boldsymbol{R}}}{\mathrm{e}^{\alpha+\beta\hbar^{2}k^{2}/2m} - 1}\,\mathrm{d}^{d}k \\
+    &= \frac{N_{0}}{V} + \frac{1}{(2\pi)^{d/2}R^{(d-2)/2}}\int_{0}^{\infty}\left[\sum_{j=1}^{\infty}\mathrm{e}^{-j\alpha-j\beta\hbar^{2}k^{2}/2m}\right]J_{(d-2)/2}(kR)k^{d/2}\,\mathrm{d}k \\
+    &= \frac{N_{0}}{V} + \frac{1}{\lambda^{d}}\sum_{j=1}^{\infty}\mathrm{e}^{-j\alpha-\pi R^{2}/j\lambda^{2}}j^{-d/2} \quad \left[\lambda = \hbar\left(\frac{2\pi\beta}{m}\right)^{1/2}\right];
+  \end{aligned} \tag{34}
+\end{equation}
+请将之与属于 $R = 0$ 情形的公式 (3) 到 (5) 比较。对于 $R > 0$，我们可以把对 $j$ 的求和延拓为从 $j = 0$ 到 $j = \infty$，这样的延拓所多加进去的那一项事实上等于零。与此同时，对 $j$ 的求和可用积分替代——由此产生误差 $O(\mathrm{e}^{-R/\lambda})$，只要 $R \gg \lambda$，误差就可忽略；细节请参见 Zasada and Pathria (1976)。于是我们求得
+\begin{equation}
+  \begin{aligned}
+    G(\boldsymbol{R}) &= \frac{N_{0}}{V} + \frac{1}{\lambda^{d}}\int_{0}^{\infty}\mathrm{e}^{-j\alpha-\pi R^{2}/j\lambda^{2}}j^{-d/2}\,\mathrm{d}j \\
+    &= \frac{N_{0}}{V} + \frac{2}{\lambda^{2}(2\pi)R^{(d-2)/2}}K_{(d-2)/2}\left(\frac{R}{\xi}\right),
+  \end{aligned} \tag{35}
+\end{equation}
+其中 $K_{\mu}(x)$ 是变型贝塞尔函数，而
+\begin{equation}
+  \xi = \lambda/(2\pi^{1/2}\alpha^{1/2}). \tag{36}
+\end{equation}
+对于 $T \gtrsim T_{\mathrm{c}}$，我们可以使用 (20) 式的 $\alpha$；(36) 式就给出
+\begin{equation}
+  \xi \sim \lambda t^{-1/(d-2)} \quad (0 < t \ll 1), \tag{37}
+\end{equation}
+这意味着 $\xi \gg \lambda$。现在，如果 $R \gg \xi$，(35) 式简化为
+\begin{equation}
+  G(\boldsymbol{R}) \approx \frac{1}{\lambda^{2}(2\pi\xi)^{(d-3)/2}R^{(d-1)/2}}\mathrm{e}^{-R/\xi}, \tag{38}
+\end{equation}
+这个公式说明 $\xi$ 是系统的关联长度。于是 (37) 式告诉我们，对于 $2 < d < 4$，理想玻色气体的临界指数 $\nu = 1/(d - 2)$。在 $T = T_{\mathrm{c}}$ 处，$\xi$ 是无限的；在此 (35) 式给出
+\begin{equation}
+  G(\boldsymbol{R}) \approx \frac{\Gamma\{(d - 2)/2\}}{\pi^{(d-2)/2}\lambda_{\mathrm{c}}^{2}R^{d-2}}, \tag{39}
+\end{equation}
+它表明临界指数 $\eta = 0$。对于 $T < T_{\mathrm{c}}$，$\xi$ 保持无限，但此时凝聚分数（它反映了系统中长程序的大小）是非零的。于是对关联函数呈现如下形式
+\begin{equation}
+  G(\boldsymbol{R}) = |\Psi_{0}|^{2} + \frac{A(T)}{R^{d-2}}, \tag{40}
+\end{equation}
+其中
+\begin{equation}
+  A(T) = \frac{\Gamma\{(d - 2)/2\}}{\pi^{(d-2)/2}\lambda^{2}} \propto T; \tag{41}
+\end{equation}
+请读者将这个结果与球状模型的对应公式 (13.5.71) 做比较。
+
+在先前所引的文章中，Gunton 和 Buckingham 也将对玻色-爱因斯坦凝聚的研究拓展到了单粒子能谱 $\varepsilon \sim k^{\sigma}$ 的情形，其中 $\sigma$ 是一个正数，不一定要等于 $2$。它们发现此时对于所有 $d > \sigma$ 都存在有限温度相变，而对于区域 $\sigma < d < 2\sigma$，临界指数是
+\begin{equation}
+  \alpha = \frac{d - 2\sigma}{d - \sigma}, \quad \beta = \frac{1}{2}, \quad \gamma = \frac{\sigma}{d - \sigma}, \quad \delta = \frac{d + \sigma}{d - \sigma}, \quad \nu = \frac{1}{d - \sigma}, \quad \eta = 2 - \sigma. \tag{42}
+\end{equation}
+不过，尽管数学上正确，这些结果却会导致一个别扭的结论，即极端相对论态（$\sigma = 1$）的玻色气体和非相对论态（$\sigma = 2$）的气体属于不同的普适类。Singh and Pandita (1983) 在随后阐明，如果我们使用合适的能谱 $\varepsilon = c\sqrt{m_{0}^{2}c^{2} + \hbar^{2}k^{2}}$，并且与此同时，就如稍前 Haber and Weldon (1981, 1982) 所建议的那样，允许系统中产生正反粒子对，这样一来，相对论性玻色气体就会和非相对论气体属于同一个普适类；见习题 13.27。
+
+\section{其他模型}
+
+我们在 13.4 节看到，用离散序参量（$n = 1$）表征的二维晶格模型会在有限温度 $T_{\mathrm{c}}$ 下发生相变，并伴有自发磁化强度 $m_{0}$；我们自然期望当 $d$ 大于 $2$ 时也能有同样现象。而另一方面，用连续序参量（$n = \infty$）表征的球状模型则仅在 $d > 2$ 情形会发生相变。问题来了，对于介于两者之间，$n = 2, 3, \cdots$ 的模型，在 $d = 2$ 情形是否会在有限温度 $T_{\mathrm{c}}$ 下发生相变？Mermin and Wagner (1966) 给出了对这个重要问题的回答，他们使用 Bogoliubov 的著名不等式（Bogoliubov, 1962），建立了如下定理：\footnote{关于这个定理以及其他相关问题的综述，参见 Griffiths (1972, 84--89 页)。}
+\begin{quote}
+  对于 $d \leqslant 2$ 的空间维度，由具有连续对称性（$n \geqslant 2$）和短程相互作用的自旋所组成的系统不会在任何有限温度 $T$ 下产生自发磁化强度。
+\end{quote}
+在这个意义上，$n \geqslant 2$ 的系统的行为比较像球状模型——而和伊辛模型很不相同！
+
+不过，我们应当留意中间情形（$n = 2, d = 2$）。很明显，这一情形对应了二维 $XY$ 模型，它与吸附在基底上的超流 $^{4}\mathrm{He}$ 直接相关。如 Kosterlitz and Thouless (1972, 1973) 所示，这个模型所展现的相变是令人惊奇的。在这里的相变中，在任何有限温度 $T$ 下都不会产生长程序，但诸如磁化率、关联长度、比热以及超流密度等诸多物理量却会在有限温度 $T_{\mathrm{c}}$ 下出现奇异性，$T_{\mathrm{c}}$ 的精确值由系统的点缺陷（如涡旋、位错等）确定。随着 $T \to T_{\mathrm{c}}+$，关联长度 $\xi$ 表现出的奇异性是
+\begin{equation}
+  \xi \sim \mathrm{e}^{b'/(T - T_{\mathrm{c}})^{1/2}}, \tag{1}
+\end{equation}
+其中 $b'$ 是一个非普适常数；当然，临界温度本身也不是普适的，对于四方晶格，临界温度由下式给出
+\begin{equation}
+  K_{\mathrm{c}} = J/kT_{\mathrm{c}} \simeq 1.12; \tag{2}
+\end{equation}
+参见 Hasenbusch and Pinn (1997) 和 Dukovski, Machta, and Chayes (2002)。比热的奇异性部分展现出某种熟悉的行为，即
+\begin{equation}
+  C^{(s)} \sim \xi^{-2}, \tag{3}
+\end{equation}
+这个奇异性在正常背景下颇难察觉，这是因为在临界点处比热的每阶导数都为有限，不过比热函数是不解析的。超流密度的行为相当奇怪；随着 $T \to T_{\mathrm{c}}-$，它先是出现一个平方根尖点，随后趋向于一有限值。关联函数没有区别；在 $T = T_{\mathrm{c}}$ 处，Kosterlitz (1974) 发现了一个伴有幂次律形式的对数因子，即
+\begin{equation}
+  g(r) \sim \frac{[\ln(r/a)]^{1/8}}{r^{1/4}}, \tag{4}
+\end{equation}
+而对于 $T < T_{\mathrm{c}}$，我们遇到了依赖于温度的指数 $\eta$，
+\begin{equation}
+  g(r) \sim \frac{1}{r^{\eta(T)}}, \tag{5}
+\end{equation}
+其中，如 Berezinskii (1970) 所证明的，当 $kT \ll J$ 时，$\eta(T) \approx kT/2\pi J$；另外如 Kosterlitz (1974) 所证明的，$\eta(T_{\mathrm{c}}) = 1/4$；$\eta(T)$ 可用数值方法确定，参见 Berche, Sanchez, and Paredes (2002)。这个相关的关联按幂次律衰减，我们称它表现出准长程序。该相变的更多细节参见 Kosterlitz and Thouless (1978) 和 Nelson (1983)；教学性质的盘点参见 Plischke and Bergersen (1989), 5.E 节。
+
+关于其他二维可解模型，可参考 Baxter (1982)、Wu (1982)、Nienhuis (1987)，以及 Cardy (1987)，在这些文章中还可以找到这个课题的更多相关文献。
+
+我们接下来考虑三维情形。在这里，除了极端情形 $n = \infty$（已在 13.5 节讨论）外，再没有严格解存在。然而人们花费了巨大的努力来获取近似解，经年累月下来，这些近似解已足够精确，因而我们几乎可以将它们视为“准严格解”。不限于具体研究的模型，该问题一般有三种不同的处理方式，而经过完善后，这三种方式给出基本上一样的结果。兹将这三种方式总结概括如下。
+
+\subsection*{级数展开法}
+
+在这种方法中，我们获得系统的配分函数或其他相关热力学量的类似 (13.4.5) 式那样的高温级数展开，展开参量是 $v = \tanh(\beta J)$，或者采用 (13.4.9) 式那样的低温级数展开，展开参量是 $w = \exp(-2\beta J)$；在存在外场的情况下，我们可以把级数的展开参量从 $1$ 个增加到 $2$ 个。无论何种情形，首要任务都是以图论及其他相关技巧为基础，数值计算出诸如 $n(r)$、$m(r)$ 之类的因子。接下来的主要任务是分析这些因子，以确定奇异性的所在及其性质，正是这些奇异性决定了我们所考虑问题的性质。接着的任务通常用比值法完成，这种方法考查两个相邻系数比值的趋势，比如考查 $n(r)$ 和 $n(r - 1)$ 的比值随着 $r \to \infty$ 的趋势；或者也可通过构造 Pad\'e 近似来完成这个任务，这种方法从某种意义上来说，是将已知的（有限）级数做延拓，从常规的有效范围一直拓展到其收敛半径——这样便能找出相关的奇异性所在，并对其性质做考查。自从这两种方法被提出（比值法是 20 世纪 50 年代中期，Pad\'e 近似是 20 世纪 60 年代早期）以来，人们运用了很多方法来改善、丰富这些技巧，以至于我们很难在此对这些方法进行综述。于是建议读者参考 Domb-Green 系列的第 3 卷，这一卷是专门阐述级数展开法的——特别地，关于各种系数的渐近分析，见 Gaunt 和 Guttmann 的文章（Gaunt and Guttmann, 1974）；关于伊辛模型，见 Domb (1974)；关于海森伯模型，见 Rushbrooke, Baker, and Wood (1974)；关于 $n$ 矢模型，见 Stanley (1974)；关于 $XY$ 模型，见 Betts (1974)。若要找较近时期的综述，可参看 Guttmann (1989) 和 Baker (1990)，在这里面也可以找到本课题其他相关工作的参考文献。
+
+\subsection*{重正化群方法}
+
+这个方法基于我们观察到的如下重要现象（Wilson, 1971）：伴随着接近临界点，系统的关联长度变得极大——这就导致长度变换（或重正化）对系统的影响变得极微。在临界点本身，关联长度变为无穷大，于是长度变换将完全不会对系统产生影响！由此可知，长度变换的不动点就是系统的临界点，而诸如 $K, h$（见 (13.5.2) 式）这些系统参量在不动点附近的行为则决定了临界指数等。由于只有极少系统能够严格求解，我们不得不发展出一些近似方法以处理研究中遇到的大部分情形。
+
+其中一种近似方法，是从已经知晓的上临界维度 $d = 4$ 的结果出发，对（小）参量 $\varepsilon = 4 - d$ 做展开运算，而另一种近似方法，则是从已经知晓的球状模型（$n = \infty$）的结果出发，对（小）参量 $1/n$ 做展开运算；对于前者，展开算法会依赖于 $n$，而后者则会依赖于 $d$。通过极为精密复杂的操作，我们在 $\varepsilon$ 大至 $1$（这对应最有现实意义的维度 $d = 3$）、$n$ 小至 $1$（这对应大量使用标量序参量描述的系统）时也能获得可信赖的结果。我们将在第 14 章详尽地讨论这种方法；而在这里，我们只是告知感兴趣的读者可以在 Domb-Green 系列的第 6 卷中寻找到更多细节，这一卷完全是讲述这个课题的。
+
+\subsection*{蒙特卡罗方法}
+
+顾名思义，这方法使用伪随机数来模拟统计涨落以计算数值积分，或是对那些有大量自由度的系统进行计算机模拟。这方法流行了相当长的时间，而且幸运的是，它能够与其他方法齐头并进——甚至蒙特卡罗方法可适用于重正化群的理念（见 Ma, 1976b）。感兴趣的读者可以参阅 Binder (1986, 1987, 1992)、Frenkel and Smit (2002)、Binder and Heermann (2002)，以及 Landau and Binder (2009)。我们将在第 16 章讨论计算机模拟方法。
+
+如先前所提到的，上述这些方法所得到的结果是相洽的，事实上，在规定的误差范围内它们其实是一致的。表 13.1 列出了人们普遍接受的三维系统对于 $n = 0, 1, 2, 3, \infty$ 的临界指数值。表格包括了所有主要的指数，只有 $\alpha$ 没有列出，因为它可通过标度关系式 $\alpha + 2\beta + \gamma = 2$（或者超标度关系 $d\nu = 2 - \alpha$）来确定；如此，对于 $n = 0, 1, 2, 3, \infty$，我们相应地求得 $\alpha = 0.235, 0.111, -0.008, -0.114, -1$——这些值当然都带有适当的误差。这里所集中给出的理论结果可以与相应的实验结果做比对，我们早在表 12.1 中就给出了实验结果。要记住，尽管那个表格中绝大部分数据都是伊辛模型类型的（$n = 1$），但表中的超流 $^{4}\mathrm{He}$ 却属于 $n = 2$。
+
+表 13.1 也包括了 $n = 0$ 情形的临界指数。这涉及如下事实：如果我们把自旋维度 $n$ 当作连续变化参量来处理，那么极限 $n \to 0$ 就对应了自回避随机行走的统计行为，由此也就对应了高分子的统计行为（de Gennes, 1972; des Cloizeaux, 1974）。在那些情形中，$t$ 的角色由参量 $1/N$ 扮演，$N$ 指的是行走所包含的步数，或者是组成高分子链的单体的数目；如此，极限 $N \to \infty$ 就对应于 $t \to 0$，我们通过取这样的极限来接近系统的临界点。我们可以将诸如关联函数、关联长度、磁化率、自由能，以及等等概念系统地引入这个问题，于是可以得出一个定义明确的模型，它与同族的其余模型整齐划一。细节请参看 de Gennes (1979) 和 des Cloizeaux (1982)。\footnote{有时候我们会遇到表 13.1 没有出现的 $n$ 值。比如说，描述某些铁磁序-无序相变需要 $n = 4, 6, 8$ 或 $12$ 的序参量；参见 Mukamel (1975) 和 Bak, Krinsky, and Mukamel (1976)。液 $^{3}\mathrm{He}$ 的超流性提供了另外一个这样的例子，它看起来需要一个 $n = 18$ 的序参量；参考文献可选 Anderson (1984) 以及 Vollhardt and W\"olfle (1990)。也有人研究过 $n$ 为偶数负值的情形；见 Balian and Toulouse (1973) 和 Fisher (1973)。}
+
+\begin{center}
+  \captionof{table}{三维临界指数的理论值}
+  \begin{tabular}{cccccc}
+    \toprule
+    & $n = 0$ & $n = 1$ & $n = 2$ & $n = 3$ & $n = \infty$ \\
+    \midrule
+    $\beta$ & $0.302 \pm 0.004$ & $0.324 \pm 0.006$ & $0.346 \pm 0.009$ & $0.362 \pm 0.012$ & $0.5$ \\
+    $\gamma$ & $1.161 \pm 0.003$ & $1.241 \pm 0.004$ & $1.316 \pm 0.009$ & $1.39 \pm 0.01$ & $2.0$ \\
+    $\delta$ & $4.85 \pm 0.08$ & $4.82 \pm 0.06$ & $4.81 \pm 0.08$ & $4.82 \pm 0.12$ & $5.0$ \\
+    $\nu$ & $0.588 \pm 0.001$ & $0.630 \pm 0.002$ & $0.669 \pm 0.003$ & $0.705 \pm 0.005$ & $1.0$ \\
+    $\eta$ & $0.026 \pm 0.014$ & $0.031 \pm 0.011$ & $0.032 \pm 0.015$ & $0.031 \pm 0.022$ & $0.0$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip{\footnotesize 数据来源：Baker (1990)。}
+\end{center}
+
+我们最后再来看看 $d \geqslant 4$ 的情形。如前所述（确切而言，就是 13.5 节最后所述），$d > 4$ 的临界指数是不依赖于 $n$ 的，它们的值与平均场理论所预言的一样。兹将这些值摘记于下：
+\begin{equation}
+  \alpha = 0, \quad \beta = \frac{1}{2}, \quad \gamma = 1, \quad \delta = 3, \quad \nu = \frac{1}{2}, \quad \eta = 0. \tag{6}
+\end{equation}
+中间维度 $d = 4$ 会出现两个非经典性质。首先，奇异性的性质不再是仅仅用幂次律就能够表示的了；这其中也出现了对数因子。其次，对 $n$ 的依赖以一种引人瞩目的形式出现。在此我们简单地引用结果；细节可参见 Br\'ezin et al. (1976)：
+\begin{align}
+  C^{(s)} &\sim |\ln t|^{(4-n)/(n+8)} \quad (h = 0,\; t \gtrsim 0), \tag{7} \\
+  m_{0} &\sim |t|^{1/2}|\ln|t||^{3/(n+8)} \quad (h = 0,\; t \lesssim 0), \tag{8} \\
+  \chi &\sim t^{-1}|\ln t|^{(n+2)/(n+8)} \quad (h = 0,\; t \gtrsim 0), \tag{9} \\
+  h &\sim m^{3}|\ln m|^{-1} \quad (t = 0,\; h \gtrsim 0), \tag{10}
+\end{align}
+除此之外还有 $\eta = 0$，并由此 $\xi \sim \chi^{1/2}$。在 $n \to \infty$ 极限下，这些结果回到球状模型的结果；见 13.5 节。
+
+\subsection*{习题}
+
+\begin{exercise}
+\textbf{13.1.} 利用表达式 (12.3.17) 到 (12.3.19)、(13.2.12)，以及 (13.2.13)，证明在伊辛链情形中，$N_{+}$、$N_{-}$、$N_{++}$、$N_{--}$，还有 $N_{+-}$ 这些数的期望值是
+\begin{align*}
+  \overline{N}_{\pm} &= N\frac{P(\beta, B) \pm \sinh(\beta\mu B)}{2P(\beta, B)}, \\
+  \overline{N}_{++} &= \frac{N}{2D(\beta, B)}\mathrm{e}^{\beta\mu B}[P(\beta, B) + \sinh(\beta\mu B)], \\
+  \overline{N}_{--} &= \frac{N}{2D(\beta, B)}\mathrm{e}^{-\beta\mu B}[P(\beta, B) - \sinh(\beta\mu B)],
+\end{align*}
+以及
+\[
+  \overline{N}_{+-} = \frac{N}{D(\beta, B)}\mathrm{e}^{-4\beta J},
+\]
+其中
+\begin{align*}
+  P(\beta, B) &= \{\mathrm{e}^{-4\beta J} + \sinh^{2}(\beta\mu B)\}^{1/2}, \\
+  D(\beta, B) &= [P(\beta, B) + \cosh(\beta\mu B)].
+\end{align*}
+检验：(i) 上述表达式满足 $\overline{N}_{++} + \overline{N}_{--} + \overline{N}_{+-} = N$ 这一要求；(ii) 无论 $B$ 取值如何，这些表达式都符合准化学近似 (12.6.22)。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.2.} (a) 试证明伊辛晶格的配分函数能够写作
+\[
+  Q_{N}(B, T) = \sideset{}{'}\sum_{N_{+}, N_{+-}} g_{N}(N_{+}, N_{+-})\exp\{-\beta H_{N}(N_{+}, N_{+-})\},
+\]
+公式中
+\[
+  H_{N}(N_{+}, N_{+-}) = -J\left(\frac{1}{2}qN - 2N_{+-}\right) - \mu B(2N_{+} - N),
+\]
+其他符号均为它们通常的含义；将这些结果与 (12.3.19) 式和 (12.3.20) 式做比较。
+
+(b) 随后确定伊辛链（$q = 2$）的组合因子 $g_{N}(N_{+}, N_{+-})$，并证明如下渐近公式：
+\begin{align*}
+  \ln g_{N}(N_{+}, N_{+-}) &\approx N_{+}\ln N_{+} + (N - N_{+})\ln(N - N_{+}) \\
+  &\quad - \left(N_{+} - \frac{1}{2}N_{+-}\right)\ln\left(N_{+} - \frac{1}{2}N_{+-}\right) \\
+  &\quad - \left(N - N_{+} - \frac{1}{2}N_{+-}\right)\ln\left(N - N_{+} - \frac{1}{2}N_{+-}\right) \\
+  &\quad - 2\left(\frac{1}{2}N_{+-}\right)\ln\left(\frac{1}{2}N_{+-}\right).
+\end{align*}
+现在，假设 $\ln Q_{N} \approx$（求和 $\sum$ 中最大一项的对数），试求系统的亥姆霍兹自由能 $A(B, T)$，并证明由此能够得到上题所引述的结果，也能得到我们在 13.2 节中求得的结果。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.3.} 使用 Guggenheim 公式（见 Fowler and Guggenheim, 1940），
+\[
+  g_{N}(N_{1}, N_{12}) \simeq \frac{\left(\frac{1}{2}qN\right)!}{N_{11}!N_{22}!\left[\left(\frac{1}{2}N_{12}\right)!\right]^{2}}\left(\frac{N_{1}!N_{2}!}{N!}\right)^{q-1},
+\]
+来计算伊辛晶格的配分函数，试证由此所得到的结果与我们使用 Bethe 近似所得结果相同。
+
+[注意到对于 $q = 2$，这里的量 $\ln g$ 是渐近严格的；见习题 13.2(b)。Bethe 近似在伊辛链情形中能给出严格结果，这是不足为奇的。]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.4.} 利用关系式 (13.2.37) 以及传递矩阵 $\boldsymbol{P}$ 的本征值 $\lambda_{1}$ 和 $\lambda_{2}$ 的表达式 (13.2.8)，确定有外磁场情况下伊辛链的关联长度 $\xi(B, T)$。计算临界指数 $\nu^{\mathrm{c}}$，其定义见习题 12.25，并验证 $\nu^{\mathrm{c}} = \nu/\Delta$，其中 $\nu$ 和 $\Delta$ 是 12.10 节和 12.12 节中定义的标准指数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.5.} 考虑一处于涨落磁场 $B$ 中的一维伊辛系统，它有
+\[
+  Q_{N}(s, T) \sim \int_{-\infty}^{\infty}\mathrm{d}B\sum_{\{\sigma_{i}\}}\exp\left\{-\frac{\beta NB^{2}}{2s} + \sum_{i=1}^{N}[\beta\mu B\sigma_{i} + \beta J\sigma_{i}\sigma_{i+1}]\right\},
+\]
+其中 $\sigma_{N+1} = \sigma_{1}$。注意到当系统非常大（即 $N \gg 1$）时，典型的 $B$ 值是很小的；然而，这一微小的涨落场的存在却会导致此一维系统发生有序--无序相变！试确定该相变的临界温度。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.6.} 考虑最近邻和次最近邻相互作用
+\[
+  H\{\sigma_{i}\} = -J_{1}\sum_{i}\sigma_{i}\sigma_{i+1} - J_{2}\sum_{i}\sigma_{i}\sigma_{i+2},
+\]
+对无外场伊辛链问题进行严格求解，并考查各种我们感兴趣的性质。
+
+[提示：引入新变量 $\tau_{i} = \sigma_{i}\sigma_{i+1} = \pm 1$，这样就有
+\[
+  H\{\tau_{i}\} = -J_{1}\sum_{i}\tau_{i} - J_{2}\sum_{i}\tau_{i}\tau_{i+1},
+\]
+这个式子形式上与 (13.2.1) 式相似。]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.7.} 考虑一个双伊辛链，每一条链上的最近邻耦合常数是 $J_{1}$，而两链对应自旋之间的耦合常数是 $J_{2}$。这样，在没有外场的情况下，
+\[
+  H\{\sigma_{i}, \sigma'_{i}\} = -J_{1}\sum_{i}(\sigma_{i}\sigma_{i+1} + \sigma'_{i}\sigma'_{i+1}) - J_{2}\sum_{i}\sigma_{i}\sigma'_{i}.
+\]
+试证此系统的配分函数是
+\[
+  \frac{1}{2N}\ln Q \approx \frac{1}{2}\ln\left\{2\cosh K_{2}\left[\cosh 2K_{1} + \sqrt{1 + \sinh^{2} 2K_{1}\tanh^{2} K_{2}}\right]\right\},
+\]
+其中 $K_{1} = \beta J_{1}, K_{2} = \beta J_{2}$。考查这个系统的各种热力学性质。
+
+[提示：将哈密顿量的最后一项写成 $-\frac{1}{2}J_{2}\sum_{i}(\sigma_{i}\sigma'_{i} + \sigma_{i+1}\sigma'_{i+1})$，以把 $H$ 表达成对称形式，然后使用传递矩阵法。]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.8.} 无外场情形自旋为 $1$ 的一维伊辛模型可用如下哈密顿量描述
+\[
+  H_{N}\{\sigma_{i}\} = -J\sum_{i}\sigma_{i}\sigma_{i+1} \quad (\sigma_{i} = -1, 0, +1).
+\]
+试写出这个模型的传递矩阵 $\boldsymbol{P}$，并证明其自由能由下式给出
+\[
+  \frac{1}{N}A(T) = -kT\ln\left\{\frac{1}{2}\left[(1 + 2\cosh\beta J) + \sqrt{8 + (2\cosh\beta J - 1)^{2}}\right]\right\}.
+\]
+考查这个量在 $T \to 0$ 和 $T \to \infty$ 极限下的极限行为。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.9.} (a) 将 13.2 节中的理论应用于一维晶格气，试证明压强 $P$ 和每粒子体积 $v$ 分别是
+\[
+  \frac{P}{kT} = \ln\left[\frac{1}{2}\left\{(y + 1) + \sqrt{(y - 1)^{2} + 4y\eta^{2}}\right\}\right]
+\]
+和
+\[
+  \frac{1}{v} = \frac{1}{2}\left[1 + \frac{y - 1}{\sqrt{(y - 1)^{2} + 4y\eta^{2}}}\right],
+\]
+其中 $y = z\exp(4\beta J)$，$\eta = \exp(-2\beta J)$，$z$ 是气体的逸度。考查这些表达式的高温和低温极限。
+
+(b) 取 $J \to -\infty$ 极限，这样就得到了硬核晶格气；此时 $y \to 0$，$\eta \to 0$，而量 $y\eta^{2}$（它等于 $z$）则保持有限。试证由此可得如下物态方程
+\[
+  \frac{P}{kT} = \ln\left(\frac{1 - \rho}{1 - 2\rho}\right) \quad \left(\rho = \frac{1}{v}\right).
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.10.} 对于一维系统（诸如 13.2 节和 13.3 节所讨论的那些）而言，在所有温度下关联函数 $g(r)$ 都有 $\exp(-ra/\xi)$ 的形式，其中 $a$ 是系统的晶格常数。使用涨落--磁化率关系 (12.11.11)，试证这类系统的弱场磁化率是
+\[
+  \chi_{0} = N\beta\mu^{2}\coth(a/2\xi).
+\]
+注意到随着 $T \to 0$（随之有 $\xi \to \infty$），$\chi_{0}$ 变为直接正比于 $\xi$——这与临界指数 $\eta = 1$ 这一点一致。
+
+对于 $n$ 矢模型（包括标量情形 $n = 1$），$\xi$ 由 (13.3.17) 式给出，由此可得到如下结果
+\[
+  \chi_{0} = N\beta\mu^{2}\frac{I_{(n-2)/2}(\beta J) + I_{n/2}(\beta J)}{I_{(n-2)/2}(\beta J) - I_{n/2}(\beta J)}.
+\]
+检验对于 $n = 1$ 这一特殊情形，这个结果可简化为 (13.2.14) 式。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.11.} 试证对于不受外场作用的一维伊辛模型，
+\[
+  \overline{\sigma_{k}\sigma_{l}\sigma_{m}\sigma_{n}} = \{\tanh\beta J\}^{n-m+l-k},
+\]
+其中 $k \leqslant l \leqslant m \leqslant n$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.12.} 回忆 (13.4.5) 式中的符号 $n(r)$，它表示在给定晶格上所能画出的正好具有 $r$ 个键的封闭图形的数目。试证对于一个卷成环状的四方晶格（这等价于设定周期性边界条件）而言，
+\[
+  n(4) = N, \quad n(6) = 2N, \quad n(8) = \frac{1}{2}N^{2} + \frac{9}{2}N, \cdots.
+\]
+将这些数代入到 (13.4.5) 式中并取对数，我们得到
+\[
+  \ln Q(N, T) = N\left\{\ln(2\cosh^{2} K) + v^{4} + 2v^{6} + \frac{9}{2}v^{8} + \cdots\right\}, \quad v = \tanh K.
+\]
+我们发现含有 $N^{2}$ 的项消失了——事实上，所有 $N$ 的更高次幂的项都是如此。这是什么原因所致？
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.13.} 根据昂萨格的理论，无外场长方晶格（在互为垂直的两个方向上的相互作用参量为 $J$ 和 $J'$）的配分函数是
+\[
+  \frac{1}{N}\ln Q(T) = \ln 2 + \frac{1}{2\pi^{2}}\int_{0}^{\pi}\int_{0}^{\pi}\ln\left\{\cosh(2\gamma)\cosh(2\gamma') - \sinh(2\gamma)\cos\omega - \sinh(2\gamma')\cos\omega'\right\}\mathrm{d}\omega\,\mathrm{d}\omega',
+\]
+其中 $\gamma = J/kT, \gamma' = J'/kT$。试证如果 $J' = 0$，由此可得到线形链的表达式 (13.2.9) 式，其中 $B$ 取 $0$；而如果 $J' = J$，则我们可以得到四方晶格的表达式 (13.4.22)。找出长方晶格的临界点，并研究临界点附近的热力学行为。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.14.} 将椭圆积分 $K_{1}(\kappa)$ 写作如下形式
+\[
+  K_{1}(\kappa) = \int_{0}^{\pi/2}\frac{1 - \kappa\sin\phi}{\sqrt{1 - \kappa^{2}\sin^{2}\phi}}\,\mathrm{d}\phi + \int_{0}^{\pi/2}\frac{\kappa\sin\phi}{\sqrt{1 - \kappa^{2}\sin^{2}\phi}}\,\mathrm{d}\phi,
+\]
+然后证明随着 $\kappa \to 1-$，表达式中第一个积分值 $\to \ln 2$，而第二个积分值 $\approx \ln[2/(1 - \kappa^{2})^{1/2}]$。由此，就如 (13.4.34) 式所给出的，$K_{1}(\kappa) \approx \ln(4/|\kappa'|)$。
+
+[提示：在第二个积分中，用 $\cos\phi = x$ 代入。]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.15.} 在 $T = T_{\mathrm{c}}$ 处利用公式 (13.4.22) 和 (13.4.28)，证明四方晶格上的二维伊辛模型在临界点处的熵是
+\[
+  \frac{S_{\mathrm{c}}}{Nk} = \frac{2G}{\pi} + \frac{1}{2}\ln 2 - \sqrt{2}K_{\mathrm{c}} \simeq 0.3065;
+\]
+此处的 $G$ 是 Catalan 常数，它近似等于 $0.915\,966$。将这个结果与通过 Bragg-Williams 近似和 Bethe 近似得到的结果做比较；参见习题 12.15。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.16.} 当 $T < T_{\mathrm{c}}$ 时，四方晶格上的二维伊辛模型的自发磁化强度由 (13.4.38a) 式给出。试将这个结果用 $B|t|^{\beta}\{1 + b|t| + \cdots\}$ 的形式表达出来，其中 $B$ 和 $\beta$ 的含义参见 (13.4.40) 式，而 $b = (1 - 9K_{\mathrm{c}}/\sqrt{2})/8$。如通常那样，$t = (T - T_{\mathrm{c}})/T_{\mathrm{c}} < 0$ 且 $|t| \ll 1$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.17.} 将 13.4 节的理论应用于二维晶格气，证明在 $T = T_{\mathrm{c}}$ 处量 $kT_{\mathrm{c}}/P_{\mathrm{c}}v_{\mathrm{c}} \simeq 10.35$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.18.} 试证对于一维球状模型，与常量 $\lambda$ 相对应的自由能是
+\[
+  \frac{\beta A_{\lambda}}{N} = \frac{1}{2}\ln\left[\frac{\beta\{\lambda + \sqrt{\lambda^{2} - J^{2}}\}}{2\pi}\right] - \frac{\beta\mu^{2}B^{2}}{4(\lambda - J)},
+\]
+其中 $\lambda$ 由如下约束方程确定
+\[
+  \frac{1}{2\beta\sqrt{\lambda^{2} - J^{2}}} + \frac{\mu^{2}B^{2}}{4(\lambda - J)^{2}} = 1.
+\]
+当不存在外磁场时（$B = 0$），$\lambda = \sqrt{1 + 4\beta^{2}J^{2}}/2\beta$，于是与常量 $\mathcal{S}$ 相对应的自由能是
+\[
+  \frac{\beta A_{\mathcal{S}}}{N} = \frac{1}{2}\ln\left[\frac{\sqrt{1 + 4\beta^{2}J^{2}} + 1}{4\pi}\right] - \frac{1}{2}\sqrt{1 + 4\beta^{2}J^{2}}.
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.19.} 从一维 $n$ 矢模型的配分函数 (13.3.8) 式出发，其中取 $J_{i} = nJ'$，试证
+\[
+  \lim_{n, N\to\infty}\frac{1}{nN}\ln Q_{N}(nK) = \frac{1}{2}\left[\sqrt{4K^{2} + 1} - 1 - \ln\left\{\frac{\sqrt{4K^{2} + 1} + 1}{2}\right\}\right],
+\]
+其中 $K = \beta J'$。注意到除了相差一常数项外，这个结果与球状模型的结果完全相同；差异源于当前结果所满足的归一化条件：当 $K = 0$ 时须有 $Q_{N} = 1$。
+
+[提示：利用渐近公式（适用于 $\nu \gg 1$）
+\[
+  \Gamma(\nu) \approx (2\pi/\nu)^{1/2}(\nu/\mathrm{e})^{\nu}
+\]
+和
+\[
+  I_{\nu}(\nu z) \approx (2\pi\nu)^{-1/2}(z^{2} + 1)^{-1/4}\mathrm{e}^{\nu\eta},
+\]
+其中
+\[
+  \eta = \sqrt{z^{2} + 1} - \ln[(\sqrt{z^{2} + 1} + 1)/z].]
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.20.} 试证球状模型在 $T < T_{\mathrm{c}}$ 下的弱场磁化率 $\chi_{0}$ 由以下渐近表达式给出
+\[
+  \chi_{0} \approx (N\mu^{2}/k_{\mathrm{B}}T)\cdot Nm_{0}^{2}(T),
+\]
+其中 $m_{0}(T)$ 是系统的自发磁化强度；注意到在热力学极限下，约化磁化率 $k_{\mathrm{B}}T\chi_{0}/N\mu^{2}$ 对于所有的 $T < T_{\mathrm{c}}$ 都为无穷大。请将本题结果与习题 13.26 做比较。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.21.} 在确定相变的性质时，只有那些大尺度的涨落才会起到主导作用，有鉴于此，球状模型的关联长度表达式 (13.5.57) 中，量 $(\lambda - \mu_{\boldsymbol{k}})$ 可作如下替代
+\[
+  \lambda - \mu_{\boldsymbol{k}} = \lambda - J\sum_{j=1}^{d}\cos(k_{j}a) \simeq J\left[\phi + \frac{k^{2}a^{2}}{2}\right],
+\]
+其中 $\phi = (\lambda/J) - d$。试证由这个近似所得的 $G(\boldsymbol{R})$ 结果与 (13.5.61) 式相同，其中的 $\xi$ 和 (13.5.62) 式一样。
+
+根据类似的理由，理想玻色气体的关联函数 (13.6.33) 式中，量 $[\exp(\alpha + \beta\varepsilon) - 1]$ 可作如下替代
+\[
+  \mathrm{e}^{\alpha+\beta\varepsilon} - 1 \simeq \alpha + \beta\varepsilon = \alpha + (\beta\hbar^{2}/2m)k^{2},
+\]
+试证由此所得的 $G(\boldsymbol{R})$ 与 (13.6.35) 式相同，其中的 $\xi$ 和 (13.6.36) 式一样。\footnote{与平均场结果 (12.11.25) 和 (12.11.26) 做比较，可知这些模型与相变的平均场图像非常相似；比如说，它们都有一个共同的临界指数 $\eta$，它等于零。然而其中也有重要的区别：举一例而言，这些模型的关联长度是用非经典的临界指数 $\nu$ 来表征的——“非经典”意指 $\nu$ 是依赖于 $d$ 的，而在平均场情形中它不依赖于 $d$。}
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.22.} 考虑一球状模型，其自旋通过长程势相互作用，势随两自旋间距 $r$ 的变化关系是 $(a/r)^{d+\sigma}$（$\sigma > 0$）。这样一来，当 $\sigma < 2$ 时，(13.5.16) 和 (13.5.57) 两式中的量 $(\lambda - \mu_{\boldsymbol{k}})$ 将近似变为 $J\left[\phi + \frac{1}{2}(ka)^{\sigma}\right]$，$\sigma > 2$ 时则变为 $J\left[\phi + \frac{1}{2}(ka)^{2}\right]$；注意到最近邻相互作用对应于极限 $\sigma \to \infty$，也就是后一种情形。
+
+假设 $\sigma$ 小于 $2$，试证上述系统对所有 $d > \sigma$ 都会在有限的温度 $T_{\mathrm{c}}$ 下发生相变。进一步证明对于 $\sigma < d < 2\sigma$，这个系统的临界指数是
+\[
+  \alpha = \frac{d - 2\sigma}{d - \sigma}, \quad \beta = \frac{1}{2}, \quad \gamma = \frac{\sigma}{d - \sigma}, \quad \delta = \frac{d + \sigma}{d - \sigma}, \quad \nu = \frac{1}{d - \sigma}, \quad \eta = 2 - \sigma,
+\]
+对于 $d > 2\sigma$，
+\[
+  \alpha = 0, \quad \beta = \frac{1}{2}, \quad \gamma = 1, \quad \delta = 3, \quad \nu = \frac{1}{\sigma}, \quad \eta = 2 - \sigma.
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.23.} 阅读 13.6 节关于 $d$ 维理想玻色气体的讨论，补全从 (13.6.9) 到 (13.6.15) 式的推导步骤以及 (13.6.23) 式的推导步骤。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.24.} 试证当 $T > T_{\mathrm{c}}$ 时，$d$ 维理想玻色气体有
+\[
+  V\left(\frac{\partial^{2}P}{\partial T^{2}}\right)_{v} = \frac{Nk_{\mathrm{B}}}{T}\left[\frac{d(d + 2)}{4}\frac{g_{(d+2)/2}(z)}{g_{d/2}(z)} - \frac{d}{2}\frac{g_{d/2}(z)}{g_{(d-2)/2}(z)} - \frac{d^{2}}{4}\frac{\{g_{d/2}(z)\}^{2}g_{(d-4)/2}(z)}{\{g_{(d-2)/2}(z)\}^{3}}\right]
+\]
+和
+\[
+  \left(\frac{\partial^{2}\mu}{\partial T^{2}}\right)_{v} = \frac{k_{\mathrm{B}}}{T}\left[\frac{d(d - 2)}{4}\frac{g_{d/2}(z)}{g_{(d-2)/2}(z)} - \frac{d^{2}}{4}\frac{\{g_{d/2}(z)\}^{2}g_{(d-4)/2}(z)}{\{g_{(d-2)/2}(z)\}^{3}}\right],
+\]
+其中 $\mu$（$= k_{\mathrm{B}}T\ln z$）是气体的化学势，而其他符号的含义均与 13.6 节相同。注意到这些量满足热力学关系式
+\[
+  VT\left(\frac{\partial^{2}P}{\partial T^{2}}\right)_{v} - NT\left(\frac{\partial^{2}\mu}{\partial T^{2}}\right)_{v} = C_{V}.
+\]
+同样注意到，由于这里 $P$ 等于 $(2U/dV)$，量 $(\partial P/\partial T)_{v}$ 和 $(\partial^{2}P/\partial T^{2})_{v}$ 分别与 $C_{V}$ 和 $(\partial C_{V}/\partial T)_{V}$ 直接成正比。最后，考查当 $T$ 从上方趋近 $T_{\mathrm{c}}$ 时，这些量的奇异行为。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.25.} 试证明对任何给定流体而言，有
+\[
+  C_{P} = VT(\partial P/\partial T)_{S}(\partial P/\partial T)_{V}\kappa_{T}
+\]
+以及
+\[
+  C_{V} = VT(\partial P/\partial T)_{S}(\partial P/\partial T)_{V}\kappa_{S},
+\]
+其中各个符号的含义都如通常那般。在二相区域中，这两个公式分别具有如下形式
+\[
+  C_{P} = VT(\mathrm{d}P/\mathrm{d}T)^{2}\kappa_{T} \quad \text{和} \quad C_{V} = VT(\mathrm{d}P/\mathrm{d}T)^{2}\kappa_{S}.
+\]
+使用最后一个式子，重新推导当 $T < T_{\mathrm{c}}$ 时的 $C_{V}$ 公式 (13.6.30)。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.26.} 试证对任何给定流体而言
+\[
+  \kappa_{T} \equiv \rho^{-2}(\partial\rho/\partial\mu)_{T},
+\]
+其中 $\rho$（$= N/V$）是粒子密度，$\mu$ 是流体的化学势。对于 $T < T_{\mathrm{c}}$ 的理想玻色气体，
+\[
+  \rho = \rho_{0} + \rho_{\mathrm{e}} \approx -\frac{k_{\mathrm{B}}T}{V\mu} + \frac{\zeta(d/2)}{\lambda^{d}}.
+\]
+利用这些结果证明\footnote{Singh 和 Pathria 最先指出了有限尺度玻色气体的等温压缩率与相应的大体积系统的凝聚部分密度之间存在这样一个引人注目的关系（Singh and Pathria, 1987b）。}
+\[
+  \kappa_{T} \approx (V/k_{\mathrm{B}}T)(\rho_{0}/\rho)^{2} \quad (T < T_{\mathrm{c}});
+\]
+要注意的是在热力学极限下约化压缩率 $k_{\mathrm{B}}T\kappa_{T}/v$ 对于所有的 $T < T_{\mathrm{c}}$ 都为无穷大。请与习题 13.20 做比较。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.27.} 考虑由 $N_{1}$ 个粒子和 $N_{2}$ 个反粒子组成的相对论性理想玻色气体，粒子和反粒子的静质量都是 $m_{0}$，占有数分别为
+\[
+  \frac{1}{\exp[\beta(\varepsilon - \mu_{1})] - 1} \quad \text{和} \quad \frac{1}{\exp[\beta(\varepsilon - \mu_{2})] - 1},
+\]
+能谱是 $\varepsilon = c\sqrt{p^{2} + m_{0}^{2}c^{2}}$。粒子和反粒子应该是成对产生的，因此系统所受的约束并非 $N_{1}$ 和 $N_{2}$ 分别守恒，而是数 $Q$（$= N_{1} - N_{2}$）守恒；相应地，$\mu_{1} = -\mu_{2}$，我们用 $\mu$ 来表示这个值。
+
+在三维空间中建立这个系统的热力学函数，并考查随着 $T$ 趋近于临界值 $T_{\mathrm{c}}$（它由“数密度” $Q/V$ 决定），系统会发生玻色-爱因斯坦凝聚。试证明 $T = T_{\mathrm{c}}$ 处奇异性的性质是这样的：不管相对论效应有多么显著，这个系统都和非相对论性系统归属于同一个普适类。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.28.} 从 (13.1.7) 式出发，推导一维硬球系统的 (13.1.9) 式。绘制对关联函数图，$nD$ 分别取作 $0.25$、$0.50$、$0.75$ 以及 $0.90$。数值计算出结构因子 $S(k)$ 并作图，密度仍取上述值。将你的结果与 (13.1.21) 式做比较。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.29.} 使用对关联函数 (13.1.8) 和 (13.1.9) 以求出确定一维硬球结构因子的解析解。试证 $S(k)$ 由 (13.1.21) 式给出。绘制 $g(x)$ 和 $S(k)$ 图，$nD$ 分别取作 $0.25$、$0.50$、$0.75$ 以及 $0.90$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.30.} 使用 13.1 节中的高桥（Takahashi）方法研究由质点和长度为 $a$ 的简谐振弦所组成的系统的性质。假设粒子可以互相穿透，这样配分函数就能用封闭形式来计算。试证这个系统在零压强下是稳定的。确定链上相距甚远的粒子之间的平均距离，以及这个距离的方差。确定结构因子，并绘制参量 $m\omega^{2}a^{2}/kT$ 取不同值时结构因子的图形，其中 $m$ 是质量，$m\omega^{2}$ 是弹性系数。试证正如均分定理所给出的，这个系统的比热并不依赖于温度。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.31.} 确认二维伊辛模型的低温级数 (13.4.53) 式中的前几项系数。编写程序以计算 $4 \times 4$ 周期晶格所有 $2^{16}$ 个状态的能量。试证明这里的系数是
+\[
+  g_{q} = \{2, 0, 32, 64, 424, 1728, 6688, 13568, 20524, 13568, 6688, 1728, 424, 64, 32, 0, 2\}.
+\]
+修改你的代码，用它来计算 $6 \times 6$ 晶格的配分函数，这个晶格有 $2^{36}$ 个状态。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.32.} 使用 (13.2.5) 式，计算零场下 $n$ 个自旋组成的周期链上的一维伊辛模型的严格配分函数，用 (13.4.52) 式这样的形式写出 $\widetilde{Q}_{n}(0, T)$。试证当 $x \to 1$ 时，配分函数 $\to 2^{n}$。计算微正则熵 $S(q)/k = \ln g_{q}$，并绘制 $n = 16$ 时它的图像。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.33.} 使用 www.elsevierdirect.com 上提供的代码来计算 (13.4.56) 式到 (13.4.59) 式，以确定 $8 \times 8$ 晶格上二维伊辛模型的低温级数系数。绘制内能--温度曲线和比热--温度曲线。对于 $16 \times 16$ 晶格、$32 \times 32$ 晶格，也做同样的计算。
+\end{exercise}
+
+\begin{exercise}
+\textbf{13.34.} 使用 www.elsevierdirect.com 上提供的数据来计算 (13.4.56) 式到 (13.4.59) 式，以绘制 $L \times L$ 晶格上，二维伊辛模型的内能--温度曲线和比热--温度曲线，$L$ 取 $64$。将你的结果与图 13.17 给出的图像做比较。
+\end{exercise}

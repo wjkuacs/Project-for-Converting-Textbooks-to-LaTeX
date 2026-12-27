@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95, font=\small]
+  % 左图：|\tr A| > 2，实固有值 \lambda_1, \lambda_2（一在单位圆内，一在单位圆外）
+  \begin{scope}
+    \draw[->] (-1.9,0) -- (2.5,0);
+    \draw[->] (0,-1.7) -- (0,1.8);
+    \draw[thick, blue!75!black] (0,0) circle (1.2);
+    \fill[red!75!black] (0.65,0) circle (2.2pt) node[above=2pt] {$\lambda_1$};
+    \fill[red!75!black] (2.05,0) circle (2.2pt) node[above=2pt] {$\lambda_2$};
+    \node[below left] at (0,0) {$O$};
+    \node[below right] at (1.2,0) {$1$};
+  \end{scope}
+
+  % 右图：|\tr A| < 2，共轭复固有值位于单位圆周上
+  \begin{scope}[xshift=5.6cm]
+    \draw[->] (-1.9,0) -- (2.1,0);
+    \draw[->] (0,-1.7) -- (0,1.8);
+    \draw[thick, blue!75!black] (0,0) circle (1.2);
+    \coordinate (L1) at (48:1.2);
+    \coordinate (L2) at (-48:1.2);
+    \draw[dashed, gray] (L1) -- (L2);
+    \draw[red!75!black] (0,0) -- (L1) (0,0) -- (L2);
+    \fill[red!75!black] (L1) circle (2.2pt) node[above right=-1pt] {$\lambda_1$};
+    \fill[red!75!black] (L2) circle (2.2pt) node[below right=-1pt] {$\lambda_2$};
+    % 辐角 \alpha
+    \draw (0.42,0) arc[start angle=0, end angle=48, radius=0.42];
+    \node at (24:0.62) {$\alpha$};
+    \node[below left] at (0,0) {$O$};
+  \end{scope}
+\end{tikzpicture}

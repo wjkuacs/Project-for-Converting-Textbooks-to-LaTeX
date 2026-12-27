@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.05]
+  % Axes: vertical q, horizontal p
+  \draw[->] (0,0) -- (3.8,0) node[right] {$p$};
+  \draw[->] (0,0) -- (0,3.4) node[above] {$q$};
+
+  % Points x, y and g_eps(x), g_eps(y)
+  \coordinate (X) at (0.55, 0.7);
+  \coordinate (Y) at (1.85, 2.65);
+  \coordinate (GX) at (2.15, 0.95);
+  \coordinate (GY) at (3.05, 3.05);
+
+  % Hatched strip sigma(eps) bounded by gamma, g_eps gamma, g_tau x, g_tau y
+  \fill[pattern=north east lines, pattern color=blue!40]
+    (X) .. controls (1.1,1.35) and (1.35,2.05) .. (Y)
+    .. controls (2.25,2.85) and (2.65,2.95) .. (GY)
+    .. controls (2.8,2.2) and (2.55,1.45) .. (GX)
+    .. controls (1.6,0.78) and (1.1,0.72) .. cycle;
+
+  % Boundary curves with orientation
+  \draw[very thick, blue!75!black] (X) .. controls (1.1,1.35) and (1.35,2.05) .. (Y);
+  \node[left] at (1.15,1.85) {$\gamma$};
+
+  \draw[very thick, blue!75!black] (GX) .. controls (2.55,1.45) and (2.8,2.2) .. (GY);
+  \node[right] at (2.78,1.85) {$g_\varepsilon\gamma$};
+
+  \draw[thick] (X) .. controls (1.1,0.72) and (1.6,0.78) .. (GX);
+  \draw[thick] (Y) .. controls (2.25,2.85) and (2.65,2.95) .. (GY);
+
+  % Orientation arrows inside/on boundary
+  \draw[->, very thick, blue!75!black] (1.18,1.62) -- (1.28,1.78);
+  \draw[->, very thick, blue!75!black] (2.67,1.82) -- (2.75,2.02);
+  \draw[->, thick] (1.3,0.74) -- (1.5,0.76);
+  \draw[->, thick] (2.4,2.89) -- (2.6,2.94);
+
+  % Points x and y
+  \fill (X) circle (1.8pt) node[below left] {$x$};
+  \fill (Y) circle (1.8pt) node[above left] {$y$};
+  \fill (GX) circle (1.5pt);
+  \fill (GY) circle (1.5pt);
+
+  % Label sigma with white background
+  \node[fill=white, inner sep=1.5pt] at (1.95, 1.8) {$\sigma$};
+\end{tikzpicture}

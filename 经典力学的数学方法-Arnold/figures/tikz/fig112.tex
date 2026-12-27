@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Rigid body blob
+  \draw[thick, fill=blue!6]
+    plot[smooth cycle, tension=0.8] coordinates {
+      (-1.5,-0.5) (-1.1,1.0) (0.3,1.5) (1.9,1.0) (2.1,-0.3) (1.2,-1.2) (-0.4,-1.1)
+    };
+
+  % Three non-collinear points x1, x2, x3
+  \coordinate (X1) at (-0.4,-0.3);
+  \coordinate (X2) at (1.3,-0.15);
+  \coordinate (X3) at (0.35,0.95);
+
+  \draw[dashed, gray] (X1) -- (X2) -- (X3) -- cycle;
+
+  % Orthonormal frame attached at x1
+  \draw[->, thick, blue!75!black] (X1) -- ++(1.15,0.1) node[below, inner sep=2pt] {$\bm{e}_1$};
+  \draw[->, thick, blue!75!black] (X1) -- ++(-0.1,1.15) node[left, inner sep=1.5pt] {$\bm{e}_2$};
+  \draw[->, thick, blue!75!black] (X1) -- ++(-0.62,-0.52) node[below left, inner sep=1pt] {$\bm{e}_3$};
+
+  % Points and labels
+  \fill (X1) circle (1.8pt) node[below right, inner sep=2pt] {$\bm{x}_1$};
+  \fill (X2) circle (1.8pt) node[right, inner sep=2pt] {$\bm{x}_2$};
+  \fill (X3) circle (1.8pt) node[above right, inner sep=2pt] {$\bm{x}_3$};
+\end{tikzpicture}

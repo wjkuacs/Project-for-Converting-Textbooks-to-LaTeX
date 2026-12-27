@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% Photorefractive crystal block
+\fill[blue!10,draw=blue!70!black,thick] (-1.1,-0.9) rectangle (1.1,0.9);
+% Three intersecting parallel beams
+\draw[->,red!70!black,thick] (-2.6,0.0) -- (-1.15,0.0);
+\draw[->,red!70!black,thick] (-2.2,1.5) -- (-0.95,0.6);
+\draw[->,red!70!black,thick] (-2.2,-1.5) -- (-0.95,-0.6);
+% 3D periodic interference dots inside the crystal
+\foreach \x in {-0.75,-0.25,0.25,0.75} {
+  \foreach \y in {-0.6,-0.2,0.2,0.6} {
+    \fill[blue!75!black] (\x,\y) circle (1.5pt);
+  }
+}
+% Exit arrows
+\draw[->,red!70!black,dashed] (1.15,0.0) -- (2.2,0.0);
+\draw[->,red!70!black,dashed] (0.95,-0.6) -- (1.9,-1.25);
+\draw[->,red!70!black,dashed] (0.95,0.6) -- (1.9,1.25);
+\node[below,font=\footnotesize] at (0,-1.05) {光折变样品};
+\end{tikzpicture}

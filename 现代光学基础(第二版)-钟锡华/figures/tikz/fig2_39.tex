@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Source S and spherical wavefront Sigma
+  \fill (-2.2,0) circle (1.8pt) node[below, font=\scriptsize] {$S$};
+  \draw[blue!75!black, thick] (-2.2,0) ++(-42:2.0) arc (-42:42:2.0);
+  \node[above, font=\scriptsize, blue!75!black] at (-0.7,1.4) {$\Sigma$};
+  % Observation point P0
+  \fill (2.8,0) circle (1.8pt) node[right, font=\scriptsize] {$P_0$};
+  \draw[dashed, gray] (-2.2,0) -- (2.8,0);
+  % M0 and zone boundaries
+  \fill (-0.2,0) circle (1.4pt) node[below left, font=\scriptsize] {$M_0$};
+  \foreach \r/\ang/\lbl in {3.0/16/M_1, 3.35/28/M_2, 3.7/39/M_3} {
+    \draw[red!70!black, dashed, thin] (2.8,0) ++(180-\ang:\r) arc (180-\ang:180+\ang:\r);
+  }
+  \draw[thin] (2.8,0) -- (-0.38,0.84) node[midway, above, font=\scriptsize] {$b+\frac{\lambda}{2}$};
+  \draw[thin] (2.8,0) -- (-0.65,1.28) node[midway, above right, font=\scriptsize] {$b+\lambda$};
+  \draw[<->, thin] (-2.2,-1.1) -- (-0.2,-1.1) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$R$};
+  \draw[<->, thin] (-0.2,-1.1) -- (2.8,-1.1) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$b$};
+\end{tikzpicture}

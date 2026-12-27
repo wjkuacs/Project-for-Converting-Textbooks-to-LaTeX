@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  \draw[->] (-1.35,0) -- (1.45,0);
+  \draw[->] (0,-1.15) -- (0,1.75) node[above, font=\scriptsize] {$\bm{E}_0$};
+  \draw[thick] (0,0) circle (0.85);
+  % Left- and right-rotating components E_L(t) and E_R(t)
+  \draw[->, very thick, blue!70!black] (0,0) -- (-0.6,0.6) node[left, font=\scriptsize] {$\bm{E}_{\mathrm{L}}(t)$};
+  \draw[->, very thick, red!70!black] (0,0) -- (0.6,0.6) node[right, font=\scriptsize] {$\bm{E}_{\mathrm{R}}(t)$};
+  % Resultant E(t)
+  \draw[->, very thick] (0,0) -- (0,1.2) node[right, font=\scriptsize] {$\bm{E}(t)$};
+  \draw[dashed, thin] (-0.6,0.6) -- (0,1.2) -- (0.6,0.6);
+  % Rotation angles omega t
+  \draw[->, thin] (0,0.45) arc[start angle=90, end angle=135, radius=0.45];
+  \node[font=\tiny] at (-0.18,0.58) {$\omega t$};
+  \draw[->, thin] (0,0.45) arc[start angle=90, end angle=45, radius=0.45];
+  \node[font=\tiny] at (0.18,0.58) {$\omega t$};
+\end{tikzpicture}

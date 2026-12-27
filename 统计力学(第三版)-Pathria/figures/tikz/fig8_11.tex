@@ -1,0 +1,36 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.4cm, height=6.4cm,
+    xmin=0, xmax=1.05,
+    ymin=0, ymax=5.7,
+    axis lines=left,
+    axis line style={-{Stealth[length=2.2mm]}, thick},
+    xlabel={$M/M_0 \longrightarrow$},
+    ylabel={$R/l \longrightarrow$},
+    xtick={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+    xticklabels={0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+    ytick={0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5},
+    tick style={thick},
+    font=\small,
+    clip=true
+  ]
+    % 精确钱德拉塞卡质量-半径关系数值解
+    \addplot[very thick, blue!75!black, smooth] coordinates {
+      (0.0512,5.3802) (0.0876,4.4541) (0.1210,3.9552) (0.1532,3.6135) (0.2165,3.1375)
+      (0.2814,2.7885) (0.3503,2.4961) (0.4260,2.2262) (0.5123,1.9608) (0.6159,1.6659)
+      (0.6783,1.4930) (0.7524,1.2855) (0.8471,0.9973) (0.9242,0.7050) (0.9573,0.5355)
+      (0.9767,0.4020) (0.9948,0.1980) (1.0000,0.0000)
+    };
+    % 典型白矮星相对大小示意图圆圈
+    \fill (axis cs:0.426,2.226) circle (1.8pt);
+    \draw[thick] (axis cs:0.426,2.226) circle (14pt);
+    \fill (axis cs:0.616,1.666) circle (1.8pt);
+    \draw[thick] (axis cs:0.616,1.666) circle (10pt);
+    \fill (axis cs:0.752,1.286) circle (1.8pt);
+    \draw[thick] (axis cs:0.752,1.286) circle (7pt);
+    \fill (axis cs:0.847,0.997) circle (1.8pt);
+    \draw[thick] (axis cs:0.847,0.997) circle (5pt);
+    \fill (axis cs:0.957,0.536) circle (1.5pt);
+    \draw[thick] (axis cs:0.957,0.536) circle (3pt);
+  \end{axis}
+\end{tikzpicture}

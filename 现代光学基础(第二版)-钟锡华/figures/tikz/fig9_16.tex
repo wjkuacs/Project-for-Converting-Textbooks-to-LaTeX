@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=Latex, scale=0.95, font=\small]
+  % (a) 波长尺度参考
+  \begin{scope}[shift={(0,0)}]
+    \draw[blue!75!black, very thick, domain=0:2.2, samples=80, smooth] plot (\x, {0.35*sin(360*\x/1.1)});
+    \draw[<->] (0,0.55) -- (1.1,0.55) node[midway, above, font=\scriptsize] {$\lambda$};
+    \node[below=6pt] at (1.1,-0.45) {(a) 波长尺度};
+  \end{scope}
+
+  % (b) a << lambda: 偶极各向同性/8字形辐射
+  \begin{scope}[shift={(4.0,0)}]
+    \fill[red!70!black] (0,0) circle (0.07);
+    \draw[->, blue!75!black, thick] (-1.0,0) -- (-0.2,0);
+    \draw[orange!85!black, thick, domain=0:360, samples=100, smooth] plot ({0.65*(1+0.35*cos(2*\x))*cos(\x)}, {0.65*(1+0.35*cos(2*\x))*sin(\x)});
+    \node[below=6pt] at (0,-0.6) {(b) $a \ll \lambda$};
+  \end{scope}
+
+  % (c) a ~ lambda: 米氏前向增强散射
+  \begin{scope}[shift={(7.5,0)}]
+    \fill[gray!60] (0,0) circle (0.18);
+    \draw[thick] (0,0) circle (0.18);
+    \draw[->, blue!75!black, thick] (-1.0,0) -- (-0.25,0);
+    \draw[orange!85!black, thick] (-0.35,0) .. controls (-0.35,0.45) and (0.2,0.55) .. (1.25,0.0) .. controls (0.2,-0.55) and (-0.35,-0.45) .. (-0.35,0);
+    \node[below=6pt] at (0.25,-0.6) {(c) $a \lesssim \lambda$};
+  \end{scope}
+
+  % (d) a >> lambda: 强烈前向衍射 + 几何反射/透射
+  \begin{scope}[shift={(11.3,0)}]
+    \fill[cyan!20] (0,0) circle (0.38);
+    \draw[thick] (0,0) circle (0.38);
+    \draw[->, blue!75!black, thick] (-1.15,0) -- (-0.42,0);
+    \draw[->, orange!85!black, thick] (0.38,0) -- (1.45,0);
+    \draw[->, orange!85!black] (0.35,0.16) -- (1.25,0.45);
+    \draw[->, orange!85!black] (0.35,-0.16) -- (1.25,-0.45);
+    \draw[->, orange!85!black] (-0.32,0.22) -- (-0.95,0.72);
+    \draw[->, orange!85!black] (-0.32,-0.22) -- (-0.95,-0.72);
+    \node[below=6pt] at (0.1,-0.6) {(d) $a \gg \lambda$};
+  \end{scope}
+\end{tikzpicture}

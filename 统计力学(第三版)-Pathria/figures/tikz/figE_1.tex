@@ -1,0 +1,41 @@
+% 图 E.1: 费米-狄拉克因子与阶跃函数对比图
+\begin{tikzpicture}[scale=1.0]
+    % Axes
+    \draw[line width=0.7pt] (0,0) -- (2.05,0);
+    \draw[line width=0.7pt,-Stealth] (2.35,0) -- (7.4,0);
+    \draw[line width=0.7pt] (0,0) -- (0,2.85);
+    \draw[line width=0.5pt,-Stealth] (-0.98,1.55) -- (-0.98,2.65);
+    \draw[line width=0.5pt,-Stealth] (2.9,-0.75) -- (4.1,-0.75);
+
+    % Axis break marks (~)
+    \node[font=\small] at (2.2,0) {$\sim$};
+    \node[font=\small] at (2.2,2.0) {$\sim$};
+
+    % Y labels and ticks
+    \draw (0,0) -- (0.12,0);
+    \draw (0,1.0) -- (0.12,1.0) node[left=4pt,font=\footnotesize] {$0.5$};
+    \draw (0,2.0) -- (0.12,2.0) node[left=4pt,font=\footnotesize] {$1.0$};
+    \node[rotate=90,font=\footnotesize] at (-0.98,0.68) {$(\mathrm{e}^{x-\xi}+1)^{-1}$};
+
+    % Step function (dashed)
+    \draw[dashed,line width=0.7pt] (0,2.0) -- (2.05,2.0);
+    \draw[dashed,line width=0.7pt] (2.35,2.0) -- (4.9,2.0) -- (4.9,0);
+
+    % Smooth Fermi-Dirac curve
+    \draw[thick,black] (0,2.0) -- (2.05,2.0);
+    \draw[thick,black,domain=2.35:7.1,samples=120]
+        plot (\x, {2.0/(exp(2.0*(\x-4.9))+1)});
+
+    % X ticks and labels
+    \draw (3.1,0) -- (3.1,0.12);
+    \node[below=2pt,font=\footnotesize] at (3.1,0) {$\xi-4$};
+    \draw (4.0,0) -- (4.0,0.12);
+    \node[below=2pt,font=\footnotesize] at (4.0,0) {$\xi-2$};
+    \draw (4.9,0) -- (4.9,0.12);
+    \node[below=2pt,font=\footnotesize] at (4.9,0) {$\xi$};
+    \draw (5.8,0) -- (5.8,0.12);
+    \node[below=2pt,font=\footnotesize] at (5.8,0) {$\xi+2$};
+    \draw (6.7,0) -- (6.7,0.12);
+    \node[below=2pt,font=\footnotesize] at (6.7,0) {$\xi+4$};
+    \node[left=4pt,font=\footnotesize] at (2.85,-0.75) {$x$};
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  % Baseline
+  \draw[thick] (-5.4, 0) -- (5.4, 0);
+
+  % Rayleigh line (center, very strong)
+  \draw[line width=1.6pt, black] (0, 0) -- (0, 3.35);
+  \node[above right, font=\footnotesize] at (0.06, 3.05) {$\tilde{\nu}_{\mathrm{i}}$};
+  \node[left, font=\footnotesize] at (-0.08, 3.05) {瑞利线};
+
+  % Small shift Stokes (left of center)
+  \foreach \i/\h in {1/0.45, 2/0.85, 3/1.15, 4/1.30, 5/1.10, 6/0.72, 7/0.35} {
+    \draw[thick, blue!75!black] ({-0.22 - 0.14*\i}, 0) -- ({-0.22 - 0.14*\i}, \h);
+  }
+  % Small shift Anti-Stokes (right of center)
+  \foreach \i/\h in {1/0.45, 2/0.85, 3/1.15, 4/1.30, 5/1.10, 6/0.72, 7/0.35} {
+    \draw[thick, blue!75!black] ({0.22 + 0.14*\i}, 0) -- ({0.22 + 0.14*\i}, \h);
+  }
+
+  % Large shift Stokes (far left)
+  \draw[line width=1.2pt, red!75!black] (-4.1, 0) -- (-4.1, 0.95);
+  \foreach \i/\h in {1/0.18, 2/0.28, 3/0.24, 4/0.14} {
+    \draw[thin, red!75!black] ({-4.1 - 0.14*\i}, 0) -- ({-4.1 - 0.14*\i}, \h);
+    \draw[thin, red!75!black] ({-4.1 + 0.14*\i}, 0) -- ({-4.1 + 0.14*\i}, \h);
+  }
+  % Large shift Anti-Stokes (far right, much weaker)
+  \draw[line width=1.2pt, red!75!black] (4.1, 0) -- (4.1, 0.34);
+  \foreach \i/\h in {1/0.07, 2/0.11, 3/0.09, 4/0.05} {
+    \draw[thin, red!75!black] ({4.1 - 0.14*\i}, 0) -- ({4.1 - 0.14*\i}, \h);
+    \draw[thin, red!75!black] ({4.1 + 0.14*\i}, 0) -- ({4.1 + 0.14*\i}, \h);
+  }
+
+  % Labels and arrows
+  \node[above, font=\footnotesize] at (-1.9, 2.25) {斯托克斯线$(\tilde{\nu}_{\mathrm{i}}-\Delta\tilde{\nu})$};
+  \draw[-Latex, thin] (-2.1, 2.20) -- (-4.05, 1.02);
+  \draw[-Latex, thin] (-1.55, 2.20) -- (-0.85, 1.38);
+
+  \node[above, font=\footnotesize] at (1.9, 2.25) {反斯托克斯线$(\tilde{\nu}_{\mathrm{i}}+\Delta\tilde{\nu})$};
+  \draw[-Latex, thin] (2.1, 2.20) -- (4.05, 0.42);
+  \draw[-Latex, thin] (1.55, 2.20) -- (0.85, 1.38);
+
+  \node[below, font=\footnotesize] at (-4.1, -0.08) {大拉曼位移线};
+  \node[below, font=\footnotesize] at (0, -0.08) {小拉曼位移线};
+  \node[below, font=\footnotesize] at (4.1, -0.08) {大拉曼位移线};
+
+  \draw[-Latex, thin] (0.95, -0.58) -- (2.15, -0.58) node[right] {$\tilde{\nu}$};
+\end{tikzpicture}

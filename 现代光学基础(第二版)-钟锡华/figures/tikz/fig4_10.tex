@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % 非相干线光源
+  \draw[ultra thick,orange!80!black] (0,-0.8) -- (0,0.8);
+  \draw[<->] (-0.3,-0.8) -- (-0.3,0.8) node[midway,left] {$b$};
+  \node[above,font=\footnotesize] at (0,0.8) {线光源};
+  % 线元 dx0
+  \draw[ultra thick,red!70!black] (0,0.22) -- (0,0.42);
+  \node[left,font=\footnotesize] at (-0.02,0.32) {$\mathrm{d}x_0$};
+  \draw[dashed,gray] (0,0) -- (6.8,0);
+  % 双孔屏
+  \draw[very thick] (3.0,-1.5) -- (3.0,-0.7);
+  \draw[very thick] (3.0,-0.4) -- (3.0,0.4);
+  \draw[very thick] (3.0,0.7) -- (3.0,1.5);
+  \node[above,font=\footnotesize] at (3.0,0.55) {$S_1$};
+  \node[below,font=\footnotesize] at (3.0,-0.55) {$S_2$};
+  \draw[<->] (3.22,-0.55) -- (3.22,0.55) node[midway,right,fill=white,inner sep=1pt] {$d$};
+  % 光线
+  \draw[blue!70!black] (0,0.32) -- (3.0,0.55) -- (6.5,-0.4);
+  \draw[teal!70!black] (0,0.32) -- (3.0,-0.55) -- (6.5,-0.4);
+  % 接收屏
+  \draw[very thick] (6.5,-1.5) -- (6.5,1.5) node[above] {$(xy)$};
+  \draw[<->] (0,-1.65) -- (3.0,-1.65) node[midway,below] {$R$};
+  \draw[<->] (3.0,-1.65) -- (6.5,-1.65) node[midway,below] {$D$};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+  % (1) 单棱镜全反射
+  \begin{scope}[shift={(-4.6,0)}]
+    \fill[blue!8] (0,-1.0) -- (1.0,0) -- (0,1.0) -- cycle;
+    \draw[thick] (0,-1.0) -- (1.0,0) -- (0,1.0) -- cycle;
+    \draw[thick,->] (-1.2,0.5) -- (0,0.5);
+    \draw[thick] (0,0.5) -- (0.5,0.5) -- (0.5,-0.5);
+    \draw[thick,->] (0.5,-0.5) -- (-1.2,-0.5);
+  \end{scope}
+
+  % (2) 靠近
+  \begin{scope}[shift={(-0.5,0)}]
+    \fill[blue!8] (-0.1,-1.0) -- (0.9,0) -- (-0.1,1.0) -- cycle;
+    \draw[thick] (-0.1,-1.0) -- (0.9,0) -- (-0.1,1.0) -- cycle;
+    \fill[blue!8] (0.15,1.0) -- (1.15,0) -- (1.15,1.0) -- cycle;
+    \draw[thick] (0.15,1.0) -- (1.15,0) -- (1.15,1.0) -- cycle;
+    \draw[thick,->] (-1.2,0.5) -- (-0.1,0.5);
+    \draw[thick] (-0.1,0.5) -- (0.4,0.5);
+    \draw[thick] (0.4,0.5) -- (0.4,-0.5);
+    \draw[thick,->] (0.4,-0.5) -- (-1.2,-0.5);
+    \draw[thick,->] (0.65,0.5) -- (1.85,0.5);
+    \node[above,font=\footnotesize] at (0.5,1.1) {靠近};
+  \end{scope}
+
+  % (3) 更靠近
+  \begin{scope}[shift={(3.8,0)}]
+    \fill[blue!8] (-0.05,-1.0) -- (0.95,0) -- (-0.05,1.0) -- cycle;
+    \draw[thick] (-0.05,-1.0) -- (0.95,0) -- (-0.05,1.0) -- cycle;
+    \fill[blue!8] (0.08,1.0) -- (1.08,0) -- (1.08,1.0) -- cycle;
+    \draw[thick] (0.08,1.0) -- (1.08,0) -- (1.08,1.0) -- cycle;
+    \draw[thick,->] (-1.2,0.5) -- (-0.05,0.5);
+    \draw[thick] (-0.05,0.5) -- (0.45,0.5);
+    \draw[dashed,->] (0.45,0.5) -- (0.45,-0.5) -- (-1.2,-0.5);
+    \draw[very thick,->] (0.58,0.5) -- (1.85,0.5);
+    \node[above,font=\footnotesize] at (0.5,1.1) {更靠近};
+  \end{scope}
+\end{tikzpicture}

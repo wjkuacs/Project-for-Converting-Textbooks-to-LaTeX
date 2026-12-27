@@ -1,0 +1,105 @@
+% 图1.1.2 密立根实验装置简图
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    line width=0.6pt
+]
+    % 圆柱形金属外壳
+    \draw[thick] (-1.2, -1.55) -- (-1.2, 0.85);
+    \draw[thick] (1.2, -1.55) -- (1.2, 0.85);
+    \draw[thick] (-1.2, 0.85) arc[start angle=180, end angle=360, x radius=1.2, y radius=0.32];
+    \draw[thick] (-1.2, 0.85) arc[start angle=180, end angle=0, x radius=1.2, y radius=0.32];
+    \draw[thick] (-1.2, -1.55) arc[start angle=180, end angle=360, x radius=1.2, y radius=0.34];
+    \draw[dashed, thin] (-1.2, -1.55) arc[start angle=180, end angle=0, x radius=1.2, y radius=0.34];
+
+    % 平行板电容器 P1, P2
+    \draw[thick, fill=black!5] (0, -0.15) ellipse (0.85 and 0.22);
+    \draw[thick] (-0.85, -0.15) -- (-0.85, -0.25);
+    \draw[thick] (0.85, -0.15) -- (0.85, -0.25);
+    \draw[thick] (-0.85, -0.25) arc[start angle=180, end angle=360, x radius=0.85, y radius=0.22];
+    % 上极板小孔
+    \draw[fill=white] (0, -0.12) ellipse (0.10 and 0.04);
+    \node[left] at (-0.28, -0.10) {$\mathrm{P}_1$};
+
+    \draw[thick, fill=black!5] (-0.85, -0.78) arc[start angle=180, end angle=360, x radius=0.85, y radius=0.22];
+    \draw[dashed] (-0.85, -0.78) arc[start angle=180, end angle=0, x radius=0.85, y radius=0.22];
+    \draw[thick] (-0.85, -0.78) -- (-0.85, -0.88);
+    \draw[thick] (0.85, -0.78) -- (0.85, -0.88);
+    \draw[thick] (-0.85, -0.88) arc[start angle=180, end angle=360, x radius=0.85, y radius=0.22];
+    \node[left] at (-0.28, -0.72) {$\mathrm{P}_2$};
+
+    % 顶盖开孔与小窗
+    \draw[fill=white] (0, 0.85) ellipse (0.16 and 0.09);
+    \draw[thin] (-0.08, 0.85) -- (0.08, 0.85);
+    \draw[thin] (0, 0.77) -- (0, 0.93);
+
+    % 喷雾器 AD
+    \draw[thick, fill=white] (1.65, 1.35) circle (0.30 and 0.20);
+    \draw[thick, rounded corners=2pt] (1.35, 1.38) -- (0.78, 1.48) -- (0.65, 1.25) -- (0.80, 1.18) -- (1.36, 1.28);
+    \draw[thick] (0.65, 1.25) -- (0.35, 1.05);
+    \node[above] at (1.05, 1.48) {AD};
+    \node[below right] at (1.45, 1.15) {喷雾器};
+
+    % 窗 F1（左侧）
+    \draw[thick, fill=white] (-1.18, -0.35) ellipse (0.12 and 0.26);
+    \draw[thick] (-1.18, -0.35) ellipse (0.07 and 0.16);
+    \node[below left] at (-1.28, -0.45) {$\mathrm{F}_1$};
+
+    % 窗 F2（右侧）
+    \draw[thick, fill=white] (1.18, -0.42) ellipse (0.11 and 0.24);
+    \draw[thick] (1.18, -0.42) ellipse (0.06 and 0.14);
+    \node[above right] at (1.26, -0.25) {$\mathrm{F}_2$};
+
+    % 光源 a 与光束
+    \draw[thick] (-1.85, -0.28) circle (0.20 and 0.28);
+    \draw[thin] (-1.85, -0.10) -- (-1.68, -0.10);
+    \draw[thin] (-1.85, -0.28) -- (-1.66, -0.28);
+    \draw[thin] (-1.85, -0.46) -- (-1.68, -0.46);
+    \node[left] at (-2.08, -0.18) {光源};
+    \node[below left] at (-2.12, -0.42) {$a$};
+
+    % 显微镜与三脚架
+    \draw[thick, fill=black!5, rotate around={-16:(2.25,-0.55)}]
+        (1.65, -0.42) rectangle (2.95, -0.68);
+    \draw[thick, fill=white] (2.96, -0.75) ellipse (0.07 and 0.14);
+    \draw[thick] (2.25, -0.70) -- (1.92, -1.60);
+    \draw[thick] (2.25, -0.70) -- (2.28, -1.62);
+    \draw[thick] (2.25, -0.70) -- (2.68, -1.52);
+    \node[above] at (2.45, -0.20) {显微镜};
+
+    % 电源、开关、电压表 V
+    % 电池组
+    \draw[thick] (-5.05, 0.25) -- (-4.75, 0.25);
+    \draw[thick] (-4.98, 0.13) -- (-4.82, 0.13);
+    \draw[thick] (-5.05, 0.01) -- (-4.75, 0.01);
+    \draw[thick] (-4.98, -0.11) -- (-4.82, -0.11);
+    \draw[thick] (-5.05, -0.23) -- (-4.75, -0.23);
+    \draw[thick] (-4.98, -0.35) -- (-4.82, -0.35);
+    \node[left] at (-5.08, 0.28) {$+$};
+    \node[left] at (-5.08, -0.36) {$-$};
+
+    % 分压电阻与滑动变阻器
+    \draw[thick] (-4.90, 0.25) -- (-4.90, 0.45) -- (-4.25, 0.45) -- (-4.25, 0.10);
+    \draw[thick] (-4.25, 0.10) -- (-4.34, 0.04) -- (-4.16, -0.04) -- (-4.34, -0.12) -- (-4.16, -0.20) -- (-4.25, -0.26) -- (-4.25, -0.55) -- (-4.90, -0.55) -- (-4.90, -0.35);
+
+    % 电压表 V
+    \draw[thick, fill=white] (-3.72, -0.10) circle (0.20);
+    \node at (-3.72, -0.10) {$V$};
+    \draw[thick] (-4.25, 0.45) -- (-3.72, 0.45) -- (-3.72, 0.10);
+    \draw[thick] (-4.25, -0.08) -- (-4.00, -0.08);
+    \draw[thick] (-3.72, -0.30) -- (-3.72, -0.60) -- (-3.05, -0.60);
+    \draw[thick] (-3.72, 0.45) -- (-3.05, 0.45);
+
+    % 换向开关连接到极板 P1, P2
+    \draw[fill=white] (-3.05, 0.45) circle (0.055);
+    \draw[fill=white] (-3.05, -0.60) circle (0.055);
+    \draw[fill=white] (-3.05, 0.10) circle (0.055);
+    \draw[fill=white] (-3.05, -0.25) circle (0.055);
+    \draw[thick] (-3.05, -0.25) -- (-2.65, -0.15);
+    \draw[thick] (-2.65, -0.15) -- (-0.85, -0.15);
+    \draw[thick] (-3.05, 0.10) .. controls (-2.4, 0.10) and (-2.4, -0.90) .. (-0.85, -0.82);
+
+    % 油滴
+    \fill[black] (0, -0.45) circle (0.04);
+    \draw[->, thin] (0, -0.20) -- (0, -0.40);
+\end{tikzpicture}

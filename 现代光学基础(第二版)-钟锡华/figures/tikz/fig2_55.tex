@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth]
+  % (a) Right-triangle aperture
+  \begin{scope}[shift={(-4.4,0)}]
+    \draw[->, thin] (-0.4,0) -- (2.1,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thin] (0,-0.4) -- (0,1.9) node[above, font=\scriptsize] {$y$};
+    \fill[blue!18] (0,0) -- (1.5,0) -- (0,1.4) -- cycle;
+    \draw[very thick, blue!75!black] (0,0) -- (1.5,0) -- (0,1.4) -- cycle;
+    \node[below, font=\scriptsize] at (1.5,0) {$a$};
+    \node[left, font=\scriptsize] at (0,1.4) {$b$};
+    \node[font=\footnotesize] at (0.8,-0.85) {(a) 基元三角孔};
+  \end{scope}
+  % (b) Slicing into narrow strips
+  \begin{scope}[shift={(0.0,0)}]
+    \draw[->, thin] (-0.4,0) -- (2.1,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thin] (0,-0.4) -- (0,1.9) node[above, font=\scriptsize] {$y$};
+    \draw[thick, blue!75!black] (0,0) -- (1.5,0) -- (0,1.4) -- cycle;
+    \fill[red!50] (0.55,0) rectangle (0.72,0.84);
+    \draw[thin, red!80!black] (0.55,0) rectangle (0.72,0.84);
+    \node[below, font=\scriptsize] at (0.64,0) {$\mathrm{d}x$};
+    \node[right, font=\scriptsize] at (0.72,0.45) {$y$};
+    \node[font=\footnotesize] at (0.8,-0.85) {(b) 分条积分};
+  \end{scope}
+  % (c) Three pairs of diffraction rays perpendicular to sides
+  \begin{scope}[shift={(4.4,0.65)}]
+    \fill[blue!80!black] (0,0) circle (0.22);
+    \draw[blue!75!black, line width=2pt] (-1.0,0) -- (1.0,0);
+    \draw[blue!75!black, line width=2pt] (0,-1.0) -- (0,1.0);
+    \draw[blue!75!black, line width=2pt] (-0.75,-0.75) -- (0.75,0.75);
+    \node[font=\footnotesize] at (0,-1.5) {(c) 三对衍射光芒};
+  \end{scope}
+\end{tikzpicture}

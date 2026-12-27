@@ -1,0 +1,55 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 平面环面 (x, y) mod 1（正方形对边粘合）
+  \draw[thick] (0,0) rectangle (3.6,3.6);
+
+  % 中央圆形散射墙
+  \draw[thick, fill=gray!15] (1.8,1.8) circle (0.65);
+
+  % 精确镜面反射 + 环面周期折返的弹子球轨道
+  % 段 1: (3.431, 0) -> (0, 1.600)
+  \draw[semithick, blue!75!black,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.52 with {\arrow{>}}}]
+    (3.431, 0) -- (0, 1.600);
+
+  % 段 2: 折返至 (3.6, 1.600) -> 撞击圆墙于 B(2.311, 2.201)
+  \draw[semithick, blue!75!black,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (3.6, 1.600) -- (2.311, 2.201);
+
+  % 段 3: 由 B 反射 -> 上边 Q1(2.034, 3.6)
+  \draw[semithick, blue!75!black,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (2.311, 2.201) -- (2.034, 3.6);
+
+  % 段 4: 折返至下边 Q1'(2.034, 0) -> 撞击圆墙于 D(1.807, 1.150)
+  \draw[semithick, blue!75!black,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (2.034, 0) -- (1.807, 1.150);
+
+  % 段 5: 由 D 反射 -> 下边 (1.604, 0)
+  \draw[semithick, blue!75!black,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (1.807, 1.150) -- (1.604, 0);
+
+  % 段 6: 折返至上边 (1.604, 3.6) -> 撞击圆墙于 E(1.373, 2.290)
+  \draw[semithick, blue!75!black,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (1.604, 3.6) -- (1.373, 2.290);
+
+  % 段 7: 由 E 反射 -> 左边 (0, 2.237)
+  \draw[semithick, blue!75!black,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (1.373, 2.290) -- (0, 2.237);
+
+  % 碰撞点小圆点
+  \foreach \p in {(2.311,2.201), (1.807,1.150), (1.373,2.290)}{
+    \fill[blue!75!black] \p circle (1.2pt);
+  }
+\end{tikzpicture}

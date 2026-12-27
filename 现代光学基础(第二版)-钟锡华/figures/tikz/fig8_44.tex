@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
+  % (a) Time evolution at z=z_0 (left-handed rotation)
+  \begin{scope}[xshift=0cm, yshift=-0.2cm]
+    \draw[thick] (0,0) circle (0.95);
+    \foreach \k/\lbl in {0/0, 1/\frac{1}{8}T, 2/\frac{1}{4}T, 3/\frac{3}{8}T, 4/\frac{1}{2}T, 5/\frac{5}{8}T, 6/\frac{3}{4}T, 7/\frac{7}{8}T} {
+      \pgfmathsetmacro{\ang}{90+\k*45}
+      \draw[->, thin, blue!70!black] (0,0) -- ({0.95*cos(\ang)},{0.95*sin(\ang)});
+      \node[font=\tiny] at ({1.25*cos(\ang)},{1.25*sin(\ang)}) {$\lbl$};
+    }
+    \node[below, font=\small] at (0,-1.55) {(a)};
+  \end{scope}
+
+  % (b) Spatial snapshot of left-handed circular wave (right-handed helix along z)
+  \begin{scope}[xshift=3.4cm, yshift=-0.5cm]
+    \draw[->] (-0.4,0) -- (4.2,0) node[right, font=\scriptsize] {$z$};
+    \draw[->] (0,-0.2) -- (0,1.6) node[above, font=\scriptsize] {$E$};
+    \draw[thick, blue!70!black, domain=0:2.5*pi, samples=100, smooth]
+      plot ({0.42*\x}, {0.65*sin(\x r)-0.18*cos(\x r)});
+    \foreach \k in {0,1,2,3,4,5,6,7,8,9,10} {
+      \pgfmathsetmacro{\ang}{\k*pi/4}
+      \draw[->, thin, blue!70!black] ({0.42*\ang},0) -- ({0.42*\ang},{0.65*sin(\ang r)-0.18*cos(\ang r)});
+    }
+    \node[above, font=\scriptsize] at (0.3,1.0) {$z=z_0$};
+    \node[below, font=\small] at (1.9,-1.25) {(b)};
+  \end{scope}
+
+  % (c) Reference linearly polarized wave snapshot
+  \begin{scope}[xshift=8.7cm, yshift=0.5cm]
+    \draw[->] (-0.2,0) -- (2.8,0) node[right, font=\scriptsize] {$z$};
+    \draw[thick, red!70!black, domain=0:2*pi, samples=60, smooth]
+      plot ({0.38*\x}, {0.6*sin(\x r)});
+    \foreach \k in {0,1,2,3,4,5,6,7,8} {
+      \pgfmathsetmacro{\ang}{\k*pi/4}
+      \draw[->, thin, red!70!black] ({0.38*\ang},0) -- ({0.38*\ang},{0.6*sin(\ang r)});
+    }
+    \node[below, font=\small] at (1.2,-0.85) {(c)};
+  \end{scope}
+\end{tikzpicture}

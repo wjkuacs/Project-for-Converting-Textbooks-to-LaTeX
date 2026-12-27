@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \draw[->] (-2.75, 0) -- (2.85, 0) node[below, inner sep=2pt] {$x$};
+
+  % 半圆围道 C_R + 绕过 x_1 和 x_n 的两个小半圆
+  \draw[line width=0.85pt, postaction={decorate},
+    decoration={markings, mark=at position 0.65 with {\arrow{Stealth}}}]
+    (-1.95, 0) -- (-1.45, 0) arc (180:0:0.22) -- (0.85, 0) arc (180:0:0.22) -- (1.95, 0) arc (0:180:1.95);
+
+  % 奇点
+  \fill (-1.23, 0) circle (1.2pt);
+  \fill (1.07, 0) circle (1.2pt);
+  \fill (-0.95, 0.78) circle (1.3pt) node[right, font=\footnotesize] {$z_1$};
+  \fill (0.78, 0.85) circle (1.3pt) node[below right, font=\footnotesize] {$z_n$};
+
+  \node[below, font=\footnotesize] at (-1.95, -0.02) {$-R$};
+  \node[below, font=\footnotesize] at (-1.23, -0.04) {$x_1$};
+  \node[below, font=\footnotesize] at (1.07, -0.04) {$x_n$};
+  \node[below, font=\footnotesize] at (1.95, -0.02) {$R$};
+  \node[above right, font=\footnotesize] at (1.32, 1.44) {$C_R$};
+  \node[font=\footnotesize] at (-0.15, 0.52) {$\cdots$};
+  \node[font=\footnotesize] at (-0.08, -0.22) {$\cdots$};
+\end{tikzpicture}

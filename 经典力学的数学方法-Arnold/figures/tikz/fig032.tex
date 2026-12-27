@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \coordinate (O) at (0,0);
+
+  % Inner and outer bounding circles r_min = 0.75, r_max = 1.85
+  \draw[thick, gray!80] (O) circle (0.75);
+  \draw[thick, gray!80] (O) circle (1.85);
+
+  % Smooth oscillating orbit tangent to r_min and r_max (Phi = 115 deg between pericenter and apocenter)
+  % r(phi) = 1.30 - 0.55*cos(180/115 * (phi - 65))
+  \draw[very thick, blue!75!black, domain=-50:295, samples=160, variable=\a]
+    plot ({(1.30 - 0.55*cos(1.565*(\a - 65)))*cos(\a)},
+          {(1.30 - 0.55*cos(1.565*(\a - 65)))*sin(\a)});
+
+  % Center O
+  \fill (O) circle (1.6pt) node[below right, font=\footnotesize] {$O$};
+
+  % Pericenter at angle 65 deg (r_min = 0.75) and Apocenter at angle 180 deg (r_max = 1.85)
+  \coordinate (Peri) at (65:0.75);
+  \coordinate (Apo) at (180:1.85);
+  \draw[thin] (O) -- (Peri);
+  \draw[thin] (O) -- (Apo);
+  \fill (Peri) circle (1.6pt);
+  \fill (Apo) circle (1.6pt);
+
+  % Angle Phi arc between pericenter and apocenter
+  \draw[->] (65:0.42) arc (65:180:0.42);
+  \node[font=\footnotesize] at (122:0.58) {$\Phi$};
+
+  % Radius labels
+  \node[right, font=\footnotesize, fill=white, inner sep=1pt] at (50:0.48) {$r_{\min}$};
+  \node[below, font=\footnotesize, fill=white, inner sep=1pt] at (-1.05,-0.08) {$r_{\max}$};
+
+  % Chinese labels matching book Fig 32
+  \draw[<-, thin] (Peri) -- ++(55:0.75) node[above right, font=\footnotesize] {近心点};
+  \draw[<-, thin] (Apo) -- ++(-120:0.55) node[below, font=\footnotesize] {远心点};
+  \node[font=\footnotesize, blue!75!black] at (135:1.58) {轨道};
+\end{tikzpicture}

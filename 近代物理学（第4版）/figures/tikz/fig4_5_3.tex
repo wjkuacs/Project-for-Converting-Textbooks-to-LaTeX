@@ -1,0 +1,41 @@
+\begin{tikzpicture}
+  % Exact Moseley formula with R = 1.09737e7 m^-1:
+  % K_alpha: sqrt(nu_tilde) = sqrt(R * 3/4) * (Z - 1) = 2868.8 * (Z - 1) m^{-1/2} = 0.02869*(Z-1) * 10^5 m^{-1/2}
+  % L_alpha: sqrt(nu_tilde) = sqrt(R * 5/36) * (Z - 7.4) = 1234.5 * (Z - 7.4) m^{-1/2} = 0.01235*(Z-7.4) * 10^5 m^{-1/2}
+  \begin{axis}[
+    width=0.68\textwidth,
+    height=6.2cm,
+    xlabel={$Z$},
+    ylabel={$(1/\lambda)^{1/2}\,(10^5\,\mathrm{m}^{-1/2})$},
+    xmin=10, xmax=80,
+    ymin=0.5, ymax=1.0,
+    xtick={20,40,60,80},
+    ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+    yticklabels={$0.5$,$0.6$,$0.7$,$0.8$,$0.9$,$1.0$},
+    tick align=inside,
+    axis line style={thick},
+    major tick style={thick, black},
+    font=\small,
+    clip=true
+  ]
+    % K_alpha line
+    \addplot[thick, black, domain=18.4:36] {0.02869*(x - 1)};
+    % L_alpha line
+    \addplot[thick, black, domain=47.9:80] {0.01235*(x - 7.4)};
+
+    % Curve labels
+    \node[right, font=\footnotesize] at (axis cs:28,0.82) {$\mathrm{K}_\alpha$};
+    \node[left, font=\footnotesize] at (axis cs:60,0.66) {$\mathrm{L}_\alpha$};
+
+    % Element markers along x-axis (Cr=24, Fe=26, Cu=29, Mo=42, W=74)
+    \draw[thick] (axis cs:24,0.5) -- (axis cs:24,0.518);
+    \draw[thick] (axis cs:26,0.5) -- (axis cs:26,0.518);
+    \draw[thick] (axis cs:29,0.5) -- (axis cs:29,0.518);
+    \draw[thick] (axis cs:42,0.5) -- (axis cs:42,0.518);
+    \draw[thick] (axis cs:74,0.5) -- (axis cs:74,0.518);
+    \node[above, font=\scriptsize] at (axis cs:24,0.52) {$\mathrm{Cr}$};
+    \node[above, font=\scriptsize] at (axis cs:29,0.52) {$\mathrm{Fe\ Cu}$};
+    \node[above, font=\scriptsize] at (axis cs:42,0.52) {$\mathrm{Mo}$};
+    \node[above, font=\scriptsize] at (axis cs:74,0.52) {$\mathrm{W}$};
+  \end{axis}
+\end{tikzpicture}

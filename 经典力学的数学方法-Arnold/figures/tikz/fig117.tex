@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Vertical symmetry axis (3-fold axis)
+  \draw[->, thick, blue!75!black] (0,-1.45) -- (0,1.75);
+
+  % Oblate spheroid of revolution (inertia ellipsoid)
+  \draw[thick, fill=blue!7] (0,0) ellipse [x radius=1.35, y radius=0.85];
+  \draw[dashed, gray] (-1.35,0) arc[start angle=180, end angle=0, x radius=1.35, y radius=0.36];
+  \draw[gray] (-1.35,0) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.36];
+
+  % Equilateral triangle in horizontal plane (perspective)
+  \coordinate (A) at (-1.9,-0.55);
+  \coordinate (B) at (1.9,-0.55);
+  \coordinate (C) at (0,0.68);
+  \draw[thick, red!75!black] (A) -- (B) -- (C) -- cycle;
+
+  % Three equal masses m at vertices
+  \fill[red!75!black] (A) circle (2.4pt) node[left, black, inner sep=3pt] {$m$};
+  \fill[red!75!black] (B) circle (2.4pt) node[right, black, inner sep=3pt] {$m$};
+  \fill[red!75!black] (C) circle (2.4pt) node[above right, black, inner sep=2pt] {$m$};
+
+  % Center O
+  \fill (0,0) circle (1.5pt) node[below left, inner sep=1.5pt] {$O$};
+\end{tikzpicture}

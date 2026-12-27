@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 坐标轴 \omega 与 \varepsilon
+  \draw[->] (-0.2,0) -- (5.5,0) node[right] {$\omega$};
+  \draw[->] (0,-1.85) -- (0,1.95) node[above] {$\varepsilon$};
+
+  % 有小摩擦时，共振舌离开 \omega 轴，临界振幅 \varepsilon_1 随 k 迅速增大
+  % k=1 (\omega = 1/2)
+  \fill[blue!22, draw=blue!75!black, thick]
+    (0.7,1.7) .. controls (1.05,0.45) and (1.35,0.45) .. (1.7,1.7) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (0.7,-1.7) .. controls (1.05,-0.45) and (1.35,-0.45) .. (1.7,-1.7) -- cycle;
+
+  % k=2 (\omega = 1)
+  \fill[blue!22, draw=blue!75!black, thick]
+    (2.15,1.7) .. controls (2.42,0.88) and (2.58,0.88) .. (2.85,1.7) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (2.15,-1.7) .. controls (2.42,-0.88) and (2.58,-0.88) .. (2.85,-1.7) -- cycle;
+
+  % k=3 (\omega = 3/2)
+  \fill[blue!22, draw=blue!75!black, thick]
+    (3.62,1.7) .. controls (3.76,1.25) and (3.84,1.25) .. (3.98,1.7) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (3.62,-1.7) .. controls (3.76,-1.25) and (3.84,-1.25) .. (3.98,-1.7) -- cycle;
+
+  % 刻度与临界振幅标注 \varepsilon_1
+  \draw (1.2,0.06) -- (1.2,-0.06) node[below=1pt] {$\frac{1}{2}$};
+  \draw (2.5,0.06) -- (2.5,-0.06) node[below=1pt] {$1$};
+  \draw (3.8,0.06) -- (3.8,-0.06) node[below=1pt] {$\frac{3}{2}$};
+  \draw[dashed, red!75!black] (0,0.75) node[left] {$\varepsilon_1$} -- (1.2,0.75);
+\end{tikzpicture}

@@ -1,0 +1,70 @@
+\begin{tikzpicture}
+  % HCl 1<-0 band fine structure (wavenumber descending from 3120 to 2580 cm^-1)
+  % R-branch (left of 2886): R(J) at ~2886 + 20.6*(J+1) - 0.30*(J+1)^2
+  % P-branch (right of 2886): P(J) at ~2886 - 20.6*J - 0.30*J^2
+  \begin{axis}[
+    width=11.6cm, height=5.8cm,
+    xmin=2580, xmax=3120,
+    x dir=reverse,
+    ymin=0, ymax=1.08,
+    xtick={3100, 3000, 2900, 2800, 2700, 2600},
+    minor x tick num=4,
+    ytick={0.0, 0.2, 0.4, 0.6, 0.8, 1.0},
+    minor y tick num=1,
+    xlabel={波数 $(\mathrm{cm}^{-1})$},
+    ylabel={吸收率},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    clip=false
+  ]
+    % Baseline
+    \draw[thin, black!60] (axis cs:3120, 0.01) -- (axis cs:2580, 0.01);
+
+    % R-branch H35Cl main peaks
+    \addplot[ycomb, thick, blue!75!black, mark=none] coordinates {
+      (2906.2, 0.56) (2925.8, 0.87) (2944.8, 0.99) (2963.2, 0.85) (2981.0, 0.62)
+      (2998.1, 0.41) (3014.5, 0.24) (3030.2, 0.14) (3045.2, 0.09) (3059.5, 0.05)
+      (3073.1, 0.03) (3086.0, 0.02)
+    };
+    % R-branch H37Cl isotope peaks (shifted by -2.1 cm^-1)
+    \addplot[ycomb, thin, blue!45!black, mark=none] coordinates {
+      (2904.1, 0.18) (2923.7, 0.28) (2942.7, 0.32) (2961.1, 0.27) (2978.9, 0.20)
+      (2996.0, 0.13) (3012.4, 0.08) (3028.1, 0.045) (3043.1, 0.03) (3057.4, 0.018)
+      (3071.0, 0.01) (3083.9, 0.008)
+    };
+    % P-branch H35Cl main peaks
+    \addplot[ycomb, thick, blue!75!black, mark=none] coordinates {
+      (2865.1, 0.61) (2843.6, 0.87) (2821.5, 0.94) (2798.9, 0.84) (2775.8, 0.63)
+      (2752.2, 0.43) (2728.0, 0.28) (2703.3, 0.17) (2678.0, 0.10) (2652.2, 0.05)
+      (2625.8, 0.03) (2598.9, 0.02)
+    };
+    % P-branch H37Cl isotope peaks
+    \addplot[ycomb, thin, blue!45!black, mark=none] coordinates {
+      (2863.0, 0.20) (2841.5, 0.28) (2819.4, 0.30) (2796.8, 0.27) (2773.7, 0.20)
+      (2750.1, 0.14) (2725.9, 0.09) (2701.2, 0.055) (2675.9, 0.032) (2650.1, 0.018)
+      (2623.7, 0.01) (2596.8, 0.008)
+    };
+
+    % Selected branch labels
+    \node[above, font=\scriptsize] at (axis cs:2906.2, 0.56) {R(0)};
+    \node[above, font=\scriptsize] at (axis cs:2944.8, 0.99) {R(2)};
+    \node[right, font=\scriptsize] at (axis cs:2963.2, 0.85) {R(4)};
+    \node[right, font=\scriptsize] at (axis cs:2998.1, 0.41) {R(6)};
+    \node[right, font=\scriptsize] at (axis cs:3030.2, 0.14) {R(8)};
+    \node[above, font=\scriptsize] at (axis cs:3059.5, 0.05) {R(10)};
+    \node[above, font=\scriptsize] at (axis cs:3086.0, 0.02) {R(12)};
+
+    \node[above, font=\scriptsize] at (axis cs:2843.6, 0.87) {P(2)};
+    \node[above, font=\scriptsize] at (axis cs:2821.5, 0.94) {P(4)};
+    \node[right, font=\scriptsize] at (axis cs:2775.8, 0.63) {P(6)};
+    \node[right, font=\scriptsize] at (axis cs:2728.0, 0.28) {P(8)};
+    \node[above, font=\scriptsize] at (axis cs:2678.0, 0.10) {P(10)};
+    \node[above, font=\scriptsize] at (axis cs:2625.8, 0.03) {P(12)};
+
+    % Isotope callout near P(1)
+    \draw[-Latex, thin] (axis cs:2872, -0.07) -- (axis cs:2865.1, 0.0);
+    \draw[-Latex, thin] (axis cs:2852, -0.07) -- (axis cs:2863.0, 0.0);
+    \node[below, font=\tiny] at (axis cs:2872, -0.07) {$^{35}\mathrm{Cl}$};
+    \node[below, font=\tiny] at (axis cs:2850, -0.07) {$^{37}\mathrm{Cl}$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Axes (y points downward)
+  \draw[->] (-0.2,0) -- (4.6,0) node[below] {$x$};
+  \draw[->] (0,0.2) -- (0,-3.1) node[left] {$y$};
+  \node[above left] at (0,0) {$O$};
+
+  % Points A (origin) and B
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (4.0,-2.35);
+
+  % Cycloid brachistochrone curve (a = 1.18, theta from 0 to 3.45 rad)
+  % x = a*(theta - sin(theta)), y = -a*(1 - cos(theta))
+  \draw[thick, blue!75!black, domain=0:3.45, samples=80, smooth]
+    plot ({1.18*(\x - sin(\x r))}, {-1.18*(1 - cos(\x r))});
+
+  % Particle m along the curve (theta = 1.25 rad)
+  \pgfmathsetmacro{\mx}{1.18*(1.25 - sin(1.25 r))}
+  \pgfmathsetmacro{\my}{-1.18*(1 - cos(1.25 r))}
+  \fill[red!75!black] (\mx,\my) circle (2.2pt) node[below left] {$m$};
+
+  % Endpoints A and B
+  \fill (A) circle (2pt) node[below left] {$A$};
+  \fill (B) circle (2pt) node[right] {$B$};
+\end{tikzpicture}

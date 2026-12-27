@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \def\R{1.75}
+  % Semicircular contour C in upper half plane
+  \draw[line width=0.85pt, color=blue!75!black] (-\R, 0) -- (\R, 0) arc (0:180:\R);
+  \node[above right, font=\small] at ({\R*cos(45)}, {\R*sin(45)}) {$C$};
+
+  % Origin O
+  \fill (0,0) circle (1.2pt);
+  \node[below, font=\small] at (0, -0.04) {$O$};
+
+  % Pole -k + i\varepsilon inside contour
+  \fill[red!80!black] (-0.85, 0.18) circle (1.4pt);
+  \node[above, font=\small, inner sep=1.5pt] at (-0.85, 0.18) {$-k+\mathrm{i}\varepsilon$};
+
+  % Pole k - i\varepsilon outside contour
+  \fill[red!80!black] (0.85, -0.18) circle (1.4pt);
+  \node[below, font=\small, inner sep=1.5pt] at (0.85, -0.18) {$k-\mathrm{i}\varepsilon$};
+\end{tikzpicture}

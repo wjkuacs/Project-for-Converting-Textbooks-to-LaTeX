@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Upper panel: damped cosine K(s)
+  \begin{scope}[yshift=3.8cm]
+    \draw[->] (-4.6,0) -- (4.8,0) node[right, font=\small] {$s$};
+    \draw[->] (0,-1.4) -- (0,2.35) node[above, font=\small] {$K(s)$};
+
+    \draw[thick, blue!75!black, domain=-4.4:4.4, samples=220]
+      plot (\x, {1.95*exp(-abs(\x)/1.45)*cos(deg(2*pi*\x/1.6))});
+
+    \foreach \pos/\lbl in {-3.2/-2\sigma, -1.6/-\sigma, 1.6/\sigma, 3.2/2\sigma} {
+      \draw (\pos,0) -- (\pos,0.08);
+      \node[below, font=\scriptsize, fill=white, inner sep=0.5pt] at (\pos,-0.04) {$\lbl$};
+    }
+    \node[below right, font=\scriptsize] at (0.04,-0.02) {$0$};
+  \end{scope}
+
+  % Lower panel: Lorentzian-like narrow peak at f*
+  \begin{scope}[xshift=-2.3cm, yshift=0cm]
+    \draw[->] (-0.4,0) -- (6.8,0);
+    \draw[->] (0,-0.2) -- (0,2.6);
+    \node[below, font=\small] at (3.2,-0.55) {$f \longrightarrow$};
+    \node[rotate=90, above, font=\small] at (-0.32,1.15) {$w(f) \longrightarrow$};
+
+    \node[below, font=\scriptsize] at (0,0) {$0$};
+
+    % Peak centered at f* = 3.6, half-width w = 0.25
+    \draw[thick, blue!75!black, domain=0.6:6.5, samples=200]
+      plot (\x, {2.15/(1 + ((\x - 3.6)/0.25)^2)});
+
+    % Width markers below x-axis
+    \draw[thin] (3.6,0) -- (3.6,-0.5);
+    \draw[thin] (5.35,0) -- (5.35,-0.5);
+    \draw[<->, thin] (3.6,-0.32) -- (5.35,-0.32) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$\dfrac{1}{2\sigma}$};
+    \node[below left, font=\scriptsize] at (3.6,-0.02) {$f^*$};
+  \end{scope}
+\end{tikzpicture}

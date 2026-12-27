@@ -1,0 +1,25 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  every node/.style={font=\normalsize}
+]
+  \node (gl)  at (0, 2.0)   {$\mathfrak{g}$};
+  \node (tg)  at (2.6, 2.0) {$TG_g$};
+  \node (gr)  at (5.2, 2.0) {$\mathfrak{g}$};
+  \node (gsl) at (0, 0)     {$\mathfrak{g}^*$};
+  \node (tsg) at (2.6, 0)   {$T^*G_g$};
+  \node (gsr) at (5.2, 0)   {$\mathfrak{g}^*$};
+
+  % Top horizontal arrows and curved Ad_g
+  \draw[->, thick] (tg) -- node[below, font=\small] {$L_{g^{-1}*}$} (gl);
+  \draw[->, thick] (tg) -- node[below, font=\small] {$R_{g^{-1}*}$} (gr);
+  \draw[->, thick] (gl) to[bend left=26] node[above, font=\small] {$\Ad_g$} (gr);
+
+  % Vertical arrows
+  \draw[->, thick] (gl) -- node[left, font=\small] {$A$} (gsl);
+  \draw[->, thick] (tg) -- node[left, font=\small] {$A_g$} (tsg);
+
+  % Bottom horizontal arrows and curved Ad_g^*
+  \draw[->, thick] (tsg) -- node[above, font=\small] {$L_g^*$} (gsl);
+  \draw[->, thick] (tsg) -- node[above, font=\small] {$R_g^*$} (gsr);
+  \draw[->, thick] (gsr) to[bend left=26] node[below, font=\small] {$\Ad_g^*$} (gsl);
+\end{tikzpicture}

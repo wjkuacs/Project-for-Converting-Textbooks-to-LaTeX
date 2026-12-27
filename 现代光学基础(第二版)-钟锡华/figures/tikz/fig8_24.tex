@@ -1,0 +1,184 @@
+\begin{tikzpicture}[scale=0.68, >=Stealth, line cap=round, line join=round]
+  % Left table: rows (a)-(e)
+  \def\cw{2.3}
+  \def\rh{1.55}
+  \draw[thick] (0,0) rectangle (3*\cw+0.7, -5*\rh-0.8);
+  % Header
+  \draw[thick] (0,-0.8) -- (3*\cw+0.7,-0.8);
+  \foreach \x in {0.7, 0.7+\cw, 0.7+2*\cw} {
+    \draw[thin] (\x,0) -- (\x,-5*\rh-0.8);
+  }
+  \foreach \i in {1,2,3,4} {
+    \draw[thin] (0,-0.8-\i*\rh) -- (3*\cw+0.7,-0.8-\i*\rh);
+  }
+  \node[font=\scriptsize] at (0.7+0.5*\cw,-0.4) {入射光偏振态};
+  \node[font=\scriptsize] at (0.7+1.5*\cw,-0.4) {通过$+\lambda/4$片};
+  \node[font=\scriptsize] at (0.7+2.5*\cw,-0.4) {通过$-\lambda/4$片};
+
+  % Helper macro style for mini axes
+  % (a) linear ~25 deg -> ellipses
+  \node[font=\scriptsize] at (0.35,-0.8-0.5*\rh) {(a)};
+  \begin{scope}[shift={(0.7+0.5*\cw,-0.8-0.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0) node[right,font=\tiny,black]{e};
+    \draw[thin,gray!70] (0,-0.55) -- (0,0.55) node[above,font=\tiny,black]{o};
+    \draw[thick,blue!70!black] (-0.55,-0.32) -- (0.55,0.32);
+  \end{scope}
+  \begin{scope}[shift={(0.7+1.5*\cw,-0.8-0.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,red!70!black] (0,0) ellipse (0.55 and 0.32);
+    \draw[->,red!70!black,thin] (0.15,0.31) -- (-0.05,0.32);
+  \end{scope}
+  \begin{scope}[shift={(0.7+2.5*\cw,-0.8-0.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,red!70!black] (0,0) ellipse (0.55 and 0.32);
+    \draw[->,red!70!black,thin] (-0.05,0.32) -- (0.15,0.31);
+  \end{scope}
+
+  % (b) linear +45 deg -> circles
+  \node[font=\scriptsize] at (0.35,-0.8-1.5*\rh) {(b)};
+  \begin{scope}[shift={(0.7+0.5*\cw,-0.8-1.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,blue!70!black] (-0.45,-0.45) -- (0.45,0.45);
+    \node[font=\tiny] at (0.28,0.12) {$\pi/4$};
+  \end{scope}
+  \begin{scope}[shift={(0.7+1.5*\cw,-0.8-1.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,red!70!black] (0,0) circle (0.45);
+    \draw[->,red!70!black,thin] (0.1,0.44) -- (-0.1,0.44);
+  \end{scope}
+  \begin{scope}[shift={(0.7+2.5*\cw,-0.8-1.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,red!70!black] (0,0) circle (0.45);
+    \draw[->,red!70!black,thin] (-0.1,0.44) -- (0.1,0.44);
+  \end{scope}
+
+  % (c) linear ~120 deg -> vertical ellipse
+  \node[font=\scriptsize] at (0.35,-0.8-2.5*\rh) {(c)};
+  \begin{scope}[shift={(0.7+0.5*\cw,-0.8-2.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,blue!70!black] (0.28,-0.5) -- (-0.28,0.5);
+  \end{scope}
+  \begin{scope}[shift={(0.7+1.5*\cw,-0.8-2.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,red!70!black] (0,0) ellipse (0.28 and 0.5);
+    \draw[->,red!70!black,thin] (0.28,-0.08) -- (0.28,0.1);
+  \end{scope}
+  \begin{scope}[shift={(0.7+2.5*\cw,-0.8-2.5*\rh)}]
+    \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+    \draw[thick,red!70!black] (0,0) ellipse (0.28 and 0.5);
+    \draw[->,red!70!black,thin] (0.28,0.1) -- (0.28,-0.08);
+  \end{scope}
+
+  % (d) linear along e -> unchanged
+  \node[font=\scriptsize] at (0.35,-0.8-3.5*\rh) {(d)};
+  \foreach \k in {0,1,2} {
+    \begin{scope}[shift={(0.7+0.5*\cw+\k*\cw,-0.8-3.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[very thick,blue!70!black] (-0.6,0) -- (0.6,0);
+    \end{scope}
+  }
+
+  % (e) linear along o -> unchanged
+  \node[font=\scriptsize] at (0.35,-0.8-4.5*\rh) {(e)};
+  \foreach \k in {0,1,2} {
+    \begin{scope}[shift={(0.7+0.5*\cw+\k*\cw,-0.8-4.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[very thick,blue!70!black] (0,-0.45) -- (0,0.45);
+    \end{scope}
+  }
+
+  % Right table: rows (f)-(j)
+  \begin{scope}[xshift=3*\cw+1.4cm]
+    \draw[thick] (0,0) rectangle (3*\cw+0.7, -5*\rh-0.8);
+    \draw[thick] (0,-0.8) -- (3*\cw+0.7,-0.8);
+    \foreach \x in {0.7, 0.7+\cw} {
+      \draw[thin] (\x,0) -- (\x,-5*\rh-0.8);
+    }
+    \draw[thin] (0.7+2*\cw,0) -- (0.7+2*\cw,-3*\rh-0.8);
+    \foreach \i in {1,2,3,4} {
+      \draw[thin] (0,-0.8-\i*\rh) -- (3*\cw+0.7,-0.8-\i*\rh);
+    }
+    \draw[thick] (0,-3*\rh-0.8) -- (3*\cw+0.7,-3*\rh-0.8);
+    \node[font=\scriptsize] at (0.7+0.5*\cw,-0.4) {入射光偏振态};
+    \node[font=\scriptsize] at (0.7+1.5*\cw,-0.4) {通过$+\lambda/4$片};
+    \node[font=\scriptsize] at (0.7+2.5*\cw,-0.4) {通过$-\lambda/4$片};
+
+    % (f) circular -> +-45 linear
+    \node[font=\scriptsize] at (0.35,-0.8-0.5*\rh) {(f)};
+    \begin{scope}[shift={(0.7+0.5*\cw,-0.8-0.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,blue!70!black] (0,0) circle (0.45);
+      \draw[->,blue!70!black,thin] (0.1,0.44) -- (-0.1,0.44);
+    \end{scope}
+    \begin{scope}[shift={(0.7+1.5*\cw,-0.8-0.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black] (-0.45,0.45) -- (0.45,-0.45);
+    \end{scope}
+    \begin{scope}[shift={(0.7+2.5*\cw,-0.8-0.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black] (-0.45,-0.45) -- (0.45,0.45);
+    \end{scope}
+
+    % (g) upright ellipse -> linear
+    \node[font=\scriptsize] at (0.35,-0.8-1.5*\rh) {(g)};
+    \begin{scope}[shift={(0.7+0.5*\cw,-0.8-1.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,blue!70!black] (0,0) ellipse (0.55 and 0.32);
+      \draw[->,blue!70!black,thin] (0.15,0.31) -- (-0.05,0.32);
+    \end{scope}
+    \begin{scope}[shift={(0.7+1.5*\cw,-0.8-1.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black] (-0.55,0.32) -- (0.55,-0.32);
+    \end{scope}
+    \begin{scope}[shift={(0.7+2.5*\cw,-0.8-1.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black] (-0.55,-0.32) -- (0.55,0.32);
+    \end{scope}
+
+    % (h) tilted ellipse -> tilted ellipses
+    \node[font=\scriptsize] at (0.35,-0.8-2.5*\rh) {(h)};
+    \begin{scope}[shift={(0.7+0.5*\cw,-0.8-2.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,blue!70!black,rotate=30] (0,0) ellipse (0.55 and 0.25);
+    \end{scope}
+    \begin{scope}[shift={(0.7+1.5*\cw,-0.8-2.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black,rotate=-30] (0,0) ellipse (0.48 and 0.35);
+    \end{scope}
+    \begin{scope}[shift={(0.7+2.5*\cw,-0.8-2.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black,rotate=45] (0,0) ellipse (0.45 and 0.28);
+    \end{scope}
+
+    % Subheader for lambda/2 plate
+    \node[font=\scriptsize] at (0.7+0.5*\cw,-3*\rh-0.4) {入射光偏振态};
+    \node[font=\scriptsize] at (0.7+2*\cw,-3*\rh-0.4) {通过$\lambda/2$片};
+
+    % (i) linear at alpha -> linear at -alpha
+    \node[font=\scriptsize] at (0.35,-0.8-3.5*\rh) {(i)};
+    \begin{scope}[shift={(0.7+0.5*\cw,-0.8-3.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0) node[right,font=\tiny,black]{e};
+      \draw[thin,gray!70] (0,-0.55) -- (0,0.55) node[above,font=\tiny,black]{o};
+      \draw[thick,blue!70!black] (-0.52,-0.32) -- (0.52,0.32);
+      \node[font=\tiny] at (0.36,0.12) {$\alpha$};
+    \end{scope}
+    \begin{scope}[shift={(0.7+2*\cw,-0.8-3.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black] (-0.52,0.32) -- (0.52,-0.32);
+      \node[font=\tiny] at (0.36,-0.12) {$\alpha$};
+    \end{scope}
+
+    % (j) circular -> opposite handedness circular
+    \node[font=\scriptsize] at (0.35,-0.8-4.5*\rh) {(j)};
+    \begin{scope}[shift={(0.7+0.5*\cw,-0.8-4.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,blue!70!black] (0,0) circle (0.45);
+      \draw[->,blue!70!black,thin] (0.1,0.44) -- (-0.1,0.44);
+    \end{scope}
+    \begin{scope}[shift={(0.7+2*\cw,-0.8-4.5*\rh)}]
+      \draw[thin,gray!70] (-0.75,0) -- (0.75,0); \draw[thin,gray!70] (0,-0.55) -- (0,0.55);
+      \draw[thick,red!70!black] (0,0) circle (0.45);
+      \draw[->,red!70!black,thin] (-0.1,0.44) -- (0.1,0.44);
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

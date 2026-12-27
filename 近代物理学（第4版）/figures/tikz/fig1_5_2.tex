@@ -1,0 +1,153 @@
+% 图1.5.2 钛的μ原子的X射线能谱
+\begin{tikzpicture}[font=\footnotesize]
+    % ===== 上半图：Ti 巴耳末系 =====
+    \begin{axis}[
+        name=topspec,
+        width=9.6cm,
+        height=3.6cm,
+        xmin=172, xmax=392,
+        ymin=0, ymax=5200,
+        xtick={180,200,250,300,350},
+        ytick={0,1000,2000,3000,4000,5000},
+        yticklabels={0,1\,000,2\,000,3\,000,4\,000,5\,000},
+        ylabel={计\quad 数},
+        xlabel={能量(keV)},
+        xlabel style={yshift=2pt},
+        axis line style={thick},
+        tick style={black, thin},
+        clip=false
+    ]
+        % 模拟 X 射线能谱曲线（与原书各峰位置对应）
+        \addplot[smooth, thick, black, tension=0.45] coordinates {
+            (172, 1000) (182, 850) (188, 1250) (192, 5050) (196, 1550) (200, 620)
+            (208, 420) (218, 1550) (224, 1650) (230, 1400)
+            (236, 1500) (242, 4150) (248, 1700) (255, 1100)
+            (265, 1150) (274, 2350) (282, 1120) (292, 1050)
+            (300, 1920) (307, 1050) (315, 1320) (322, 950)
+            (335, 820) (348, 780)
+        };
+        \node[font=\small] at (axis cs:295, 4550) {Ti巴耳末系};
+        \node at (axis cs:205, 2900) {$\times\dfrac{1}{5}$};
+        \draw[->, >=Latex] (axis cs:336, 1850) -- (axis cs:336, 1080);
+        \node[above] at (axis cs:336, 1860) {系限};
+        % 断轴标记
+        \node[font=\small] at (axis cs:210, 0) {//};
+    \end{axis}
+
+    % 上半图下方：计算的强度棒图
+    \begin{axis}[
+        name=topstick,
+        at={(topspec.south west)},
+        anchor=north west,
+        yshift=-0.88cm,
+        width=9.6cm,
+        height=3.0cm,
+        xmin=172, xmax=392,
+        ymin=0, ymax=1.15,
+        xtick=\empty,
+        ytick=\empty,
+        ylabel={计算的强度},
+        axis line style={thick},
+        clip=false
+    ]
+        \draw[thick] (axis cs:175,0) -- (axis cs:175,0.22);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:175,0.23) {3p$\to$2s};
+        \draw[thick] (axis cs:192,0) -- (axis cs:192,0.95);
+        \node[right, font=\scriptsize] at (axis cs:193,0.92) {3d$\to$2p};
+        \node[font=\scriptsize] at (axis cs:203,0.62) {$\times\dfrac{1}{5}$};
+        \draw[thick] (axis cs:224,0) -- (axis cs:224,0.12);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:224,0.13) {4p$\to$2s};
+        \draw[thick] (axis cs:242,0) -- (axis cs:242,0.72);
+        \node[above, font=\scriptsize] at (axis cs:242,0.72) {4d$\to$2p};
+        \draw[thick] (axis cs:262,0) -- (axis cs:262,0.08);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:262,0.09) {5p$\to$2s};
+        \draw[thick] (axis cs:274,0) -- (axis cs:274,0.38);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:274,0.39) {5d$\to$2p};
+        \draw[thick] (axis cs:284,0) -- (axis cs:284,0.08);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:284,0.09) {6p$\to$2s};
+        \draw[thick] (axis cs:298,0) -- (axis cs:298,0.24);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:298,0.25) {6d$\to$2p};
+        \draw[thick] (axis cs:314,0) -- (axis cs:314,0.16);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:314,0.17) {7$\to$2};
+        \draw[thick] (axis cs:323,0) -- (axis cs:323,0.10);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:323,0.11) {8$\to$2};
+        \draw[thick] (axis cs:330,0) -- (axis cs:330,0.07);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:330,0.08) {9$\to$2};
+        \draw[thin] (axis cs:334,0) -- (axis cs:334,0.04);
+        \draw[thin] (axis cs:337,0) -- (axis cs:337,0.03);
+    \end{axis}
+
+    % ===== 下半图：Ti 赖曼系 =====
+    \begin{axis}[
+        name=botspec,
+        at={(topstick.south west)},
+        anchor=north west,
+        yshift=-0.70cm,
+        width=9.6cm,
+        height=3.6cm,
+        xmin=920, xmax=1305,
+        ymin=0, ymax=650,
+        xtick={920,960,1120,1200,1280},
+        xticklabels={920,960,1\,120,1\,200,1\,280},
+        ytick={0,100,200,300,400,500,600},
+        ylabel={计\quad 数},
+        xlabel={能量(keV)},
+        xlabel style={yshift=2pt},
+        axis line style={thick},
+        tick style={black, thin},
+        clip=false
+    ]
+        \addplot[smooth, thick, black, tension=0.45] coordinates {
+            (920, 20) (932, 35) (942, 505) (952, 85) (962, 20)
+            (985, 25) (1020, 35) (1055, 22) (1095, 25)
+            (1118, 30) (1126, 360) (1135, 60) (1145, 25)
+            (1168, 40) (1182, 165) (1192, 55)
+            (1205, 50) (1218, 175) (1228, 48)
+            (1238, 145) (1246, 55) (1256, 115) (1264, 65)
+            (1272, 48) (1285, 35) (1296, 30)
+        };
+        \node[font=\small] at (axis cs:1185, 540) {Ti赖曼系};
+        \node at (axis cs:975, 290) {$\times\dfrac{1}{10}$};
+        \draw[->, >=Latex] (axis cs:1265, 195) -- (axis cs:1265, 105);
+        \node[above] at (axis cs:1265, 198) {系限};
+        \node[font=\small] at (axis cs:1075, 0) {//};
+        \node[font=\small] at (axis cs:1158, 0) {//};
+    \end{axis}
+
+    % 下半图下方：计算的强度棒图
+    \begin{axis}[
+        name=botstick,
+        at={(botspec.south west)},
+        anchor=north west,
+        yshift=-0.88cm,
+        width=9.6cm,
+        height=3.0cm,
+        xmin=920, xmax=1305,
+        ymin=0, ymax=1.15,
+        xtick=\empty,
+        ytick=\empty,
+        ylabel={计算的强度},
+        axis line style={thick},
+        clip=false
+    ]
+        \draw[thick] (axis cs:942,0) -- (axis cs:942,0.92);
+        \node[right, font=\scriptsize] at (axis cs:944,0.88) {2p$\to$1s};
+        \node[font=\scriptsize] at (axis cs:968,0.48) {$\times\dfrac{1}{10}$};
+        \draw[thick] (axis cs:1126,0) -- (axis cs:1126,0.58);
+        \node[above, font=\scriptsize] at (axis cs:1126,0.58) {3p$\to$1s};
+        \draw[thick] (axis cs:1182,0) -- (axis cs:1182,0.22);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:1182,0.23) {4p$\to$1s};
+        \draw[thick] (axis cs:1218,0) -- (axis cs:1218,0.16);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:1218,0.17) {5p$\to$1s};
+        \draw[thick] (axis cs:1238,0) -- (axis cs:1238,0.12);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:1238,0.13) {6p$\to$1s};
+        \draw[thick] (axis cs:1252,0) -- (axis cs:1252,0.09);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:1252,0.10) {7p$\to$1s};
+        \draw[thick] (axis cs:1260,0) -- (axis cs:1260,0.07);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:1260,0.08) {8p$\to$1s};
+        \draw[thick] (axis cs:1266,0) -- (axis cs:1266,0.06);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:1266,0.07) {9p$\to$1s};
+        \draw[thick] (axis cs:1278,0) -- (axis cs:1278,0.04);
+        \node[rotate=90, right, font=\scriptsize] at (axis cs:1278,0.05) {14p$\to$1s};
+    \end{axis}
+\end{tikzpicture}

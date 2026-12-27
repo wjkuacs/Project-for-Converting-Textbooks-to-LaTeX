@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.85, transform shape]
+  % Left interval [0,1]
+  \draw[thick] (0,0.3) -- (0,2.7);
+  \fill (0,0.3) circle (1.5pt) node[left] {$0$};
+  \fill (0,2.7) circle (1.5pt) node[left] {$1$};
+  \fill (0,1.4) circle (1.3pt) node[left] {$t_i$};
+  \draw[->, very thick, red!70!black] (0,1.4) -- (0,1.95) node[midway, left] {$\Delta_i$};
+
+  % Mapping arrow gamma
+  \draw[->, thick] (0.5,1.8) to[bend left=22] node[above] {$\gamma$} (2.2,1.8);
+
+  % Right manifold M with curve gamma(t)
+  \begin{scope}[shift={(2.4,0)}]
+    \draw[fill=blue!4, draw=blue!55!black] plot[smooth cycle, tension=0.7] coordinates {(0.2,0.5) (1.8,0.1) (3.6,0.6) (3.8,2.1) (2.3,2.8) (0.5,2.4)};
+    \node[below right] at (3.0,2.55) {$M$};
+    \draw[blue!70!black, thick] plot[smooth, tension=0.7] coordinates {(0.7,0.9) (1.7,1.45) (2.6,1.35) (3.2,2.05)};
+    \fill (0.7,0.9) circle (1.3pt);
+    \fill (3.2,2.05) circle (1.3pt);
+    \fill (1.7,1.45) circle (1.5pt);
+    \node[above left] at (1.8,1.5) {$\gamma(t_i)$};
+    \draw[->, very thick, red!70!black] (1.7,1.45) -- (2.55,1.65) node[above] {$\bm{\xi}_i$};
+  \end{scope}
+\end{tikzpicture}

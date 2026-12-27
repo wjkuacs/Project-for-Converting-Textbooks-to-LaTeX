@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.65, >=Latex]
+  % Exact coordinates in cm: O at (0,0), F' at (10,0), r0 = 7.64, d = 2.36, R = 5.0
+  % Optical axis
+  \draw[thin] (-1.2,0) -- (11.2,0);
+  % Flat front surface
+  \draw[thick] (0,-5.0) -- (0,5.0);
+  % Exact hyperbolic back surface r(theta) = 7.64 / (3*cos(theta) - 2)
+  \draw[thick, blue!70!black, domain=-26.57:26.57, samples=60]
+    plot ({10 - (7.64/(3*cos(\x)-2))*cos(\x)}, {(7.64/(3*cos(\x)-2))*sin(\x)});
+
+  % Rays from parallel beam to focus F'
+  \foreach \ang in {-26.57, -18, -10, 10, 18, 26.57} {
+    \pgfmathsetmacro{\rad}{7.64/(3*cos(\ang)-2)}
+    \pgfmathsetmacro{\px}{10 - \rad*cos(\ang)}
+    \pgfmathsetmacro{\py}{\rad*sin(\ang)}
+    \draw[thin, ->] (-0.9,\py) -- (0,\py);
+    \draw[thin] (0,\py) -- (\px,\py) -- (10,0);
+  }
+  \fill (10,0) circle (2.5pt) node[above right, font=\small] {$F'$};
+
+  % Labels and dimensions
+  \draw[|<->|, thin] (-0.8,0) -- (-0.8,5.0) node[midway, fill=white, inner sep=1pt, font=\small] {$R$};
+  \draw[|<->|, thin] (0,-2.0) -- (2.36,-2.0) node[midway, fill=white, inner sep=1pt, font=\small] {$d$};
+  \draw[|<->|, thin] (2.36,-1.1) -- (10,-1.1) node[midway, fill=white, inner sep=1pt, font=\small] {$r_0$};
+  \draw[|<->|, thin] (0,-5.8) -- (10,-5.8) node[midway, fill=white, inner sep=1pt, font=\small] {$D$};
+  \node[above, font=\small] at (5.0,2.75) {$r_{\mathrm{M}}$};
+  \draw (10,0) ++(180:2.2) arc (180:153.4:2.2);
+  \node[font=\small] at (7.15,0.65) {$\theta_{\mathrm{M}}$};
+\end{tikzpicture}

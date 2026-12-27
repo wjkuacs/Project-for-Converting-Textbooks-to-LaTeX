@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Manifold M
+  \draw[fill=blue!4, draw=blue!60!black] (0,0) ellipse (1.15 and 0.72);
+  \node[above] at (0,0.75) {$M$};
+  \fill (-0.25,-0.1) circle (1.4pt);
+  \draw[->, red!70!black] (-0.25,-0.1) -- (0.55,0.2) node[midway, below right=-2pt] {$\bm{\xi}$};
+
+  % Arrow f: M -> N
+  \draw[->, thick] (1.1,0.45) to[bend left=24] node[above] {$f$} (2.4,0.45);
+
+  % Manifold N
+  \begin{scope}[shift={(3.5,0)}]
+    \draw[fill=blue!4, draw=blue!60!black] (0,0) ellipse (1.15 and 0.72);
+    \node[above] at (0,0.75) {$N$};
+    \fill (-0.25,-0.1) circle (1.4pt);
+    \draw[->, red!70!black] (-0.25,-0.1) -- (0.6,0.22) node[midway, below right=-2pt] {$f_*\bm{\xi}$};
+  \end{scope}
+
+  % Real line R
+  \draw[thick] (5.8,-0.85) -- (6.35,0.95) node[above] {$\R$};
+  % Arrow omega: N -> R
+  \draw[->, thick] (4.6,0.3) to[bend left=20] node[above] {$\omega$} (6.0,0.3);
+  % Curved pullback arrow f^* omega: M -> R underneath
+  \draw[->, thick, blue!70!black] (0.55,-0.65) to[bend right=28] node[below] {$f^*\omega$} (5.85,-0.55);
+\end{tikzpicture}

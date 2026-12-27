@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.8cm, height=4.8cm,
+    axis lines=left,
+    axis line style={-Latex},
+    xmin=0.4, xmax=5.2,
+    ymin=-1.35, ymax=1.4,
+    xtick=\empty, ytick=\empty,
+    xlabel={$R$},
+    ylabel={$U(R)$},
+    xlabel style={at={(ticklabel* cs:1)}, anchor=north west},
+    ylabel style={at={(ticklabel* cs:0.5)}, anchor=south, yshift=6pt, rotate=0},
+    clip=true,
+    samples=180
+  ]
+    % Asymptote U = 0
+    \draw[dashed, gray] (axis cs:0.4, 0) -- (axis cs:5.1, 0);
+    % Morse potential: U(R) = (1 - exp(-a*(x-1.6)))^2 - 1
+    \addplot[thick, blue!75!black, domain=0.85:5.1] {(1 - exp(-1.1*(x-1.6)))^2 - 1};
+    % Harmonic approximation (parabola)
+    \addplot[dashed, red!75!black, domain=0.6:2.8] {1.21*(x-1.6)^2 - 1};
+    % R0 line
+    \draw[dashed, gray] (axis cs:1.6, 0) -- (axis cs:1.6, -1.0);
+    \node[above, font=\footnotesize] at (axis cs:1.6, 0.03) {$R_0$};
+  \end{axis}
+\end{tikzpicture}

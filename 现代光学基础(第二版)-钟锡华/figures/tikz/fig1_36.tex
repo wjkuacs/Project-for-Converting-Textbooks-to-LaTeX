@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.92, >=Latex]
+  % Ground / runway axis
+  \draw[->] (-0.4,0) -- (6.2,0) node[right, font=\small] {$x$};
+  \draw[->] (0,-0.25) -- (0,1.9) node[above, font=\small] {$y$};
+  % Parabolic ray y = beta * x^2 / 2 (scaled)
+  \draw[thick, blue!70!black, ->, domain=0:5.2, samples=60] plot (\x, {0.045*\x*\x});
+  % Observer stick figure at x = 5.2, height h = 1.22
+  \coordinate (Foot) at (5.2,0);
+  \coordinate (Eye) at (5.2,1.22);
+  \draw[thick] (5.2,0) -- (5.05,0.48) -- (5.2,0.85);
+  \draw[thick] (5.35,0) -- (5.2,0.48);
+  \draw[thick] (5.2,0.75) -- (5.0,0.62);
+  \draw[thick] (5.2,0.75) -- (5.35,0.62);
+  \draw[thick, fill=white] (5.2,1.12) circle (0.14);
+  % Height h dimension
+  \draw[|<->|, thin] (5.75,0) -- (5.75,1.22) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$h$};
+  \draw[dotted, thin] (Eye) -- (5.75,1.22);
+  % Distance x_0 dimension
+  \draw[|<->|, thin] (0,-0.32) -- (5.2,-0.32) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$x_0$};
+\end{tikzpicture}

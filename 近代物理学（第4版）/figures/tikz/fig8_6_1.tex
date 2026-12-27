@@ -1,0 +1,44 @@
+% 图 8.6.1  三种辐射跃迁过程
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % (a) 自发辐射
+  \begin{scope}
+    \draw[thick] (0,1.6) -- (2.2,1.6) node[right, font=\scriptsize] {$E_2$};
+    \draw[thick] (0,0.0) -- (2.2,0.0) node[right, font=\scriptsize] {$E_1$};
+    \filldraw[fill=blue!75!black] (0.9,1.6) circle (0.10);
+    \draw[->, thick, blue!75!black] (0.9,1.46) -- (0.9,0.14);
+    \draw[->, thick, red!75!black, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=4pt}]
+      (1.0,0.8) -- (2.15,0.8);
+    \node[above, font=\scriptsize, red!75!black] at (1.58,0.86) {$h\nu$};
+    \node[font=\footnotesize] at (1.1,-0.65) {(a) 自发辐射};
+  \end{scope}
+
+  % (b) 受激辐射
+  \begin{scope}[xshift=4.0cm]
+    \draw[thick] (0,1.6) -- (2.2,1.6) node[right, font=\scriptsize] {$E_2$};
+    \draw[thick] (0,0.0) -- (2.2,0.0) node[right, font=\scriptsize] {$E_1$};
+    \filldraw[fill=blue!75!black] (1.1,1.6) circle (0.10);
+    \draw[->, thick, red!75!black, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=4pt}]
+      (-0.55,1.0) -- (0.95,1.0);
+    \node[above, font=\scriptsize, red!75!black] at (0.15,1.06) {$h\nu$};
+    \draw[->, thick, blue!75!black] (1.1,1.46) -- (1.1,0.14);
+    \draw[->, thick, red!75!black, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=4pt}]
+      (1.22,0.95) -- (2.4,0.95);
+    \draw[->, thick, red!75!black, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=4pt}]
+      (1.22,0.65) -- (2.4,0.65);
+    \node[above, font=\scriptsize, red!75!black] at (1.85,1.01) {$h\nu$};
+    \node[below, font=\scriptsize, red!75!black] at (1.85,0.59) {$h\nu$};
+    \node[font=\footnotesize] at (1.1,-0.65) {(b) 受激辐射};
+  \end{scope}
+
+  % (c) 吸收
+  \begin{scope}[xshift=8.2cm]
+    \draw[thick] (0,1.6) -- (2.2,1.6) node[right, font=\scriptsize] {$E_2$};
+    \draw[thick] (0,0.0) -- (2.2,0.0) node[right, font=\scriptsize] {$E_1$};
+    \filldraw[fill=blue!75!black] (1.1,0.0) circle (0.10);
+    \draw[->, thick, red!75!black, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=4pt}]
+      (-0.45,0.8) -- (0.98,0.8);
+    \node[above, font=\scriptsize, red!75!black] at (0.25,0.86) {$h\nu$};
+    \draw[->, thick, blue!75!black] (1.1,0.14) -- (1.1,1.46);
+    \node[font=\footnotesize] at (1.1,-0.65) {(c) 吸收};
+  \end{scope}
+\end{tikzpicture}

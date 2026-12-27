@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->] (0,0) -- (4.4,0) node[right] {$r$};
+  \draw[->] (0,0) -- (0,3.1) node[above] {$V$};
+
+  % Effective potential V(r) = 0.65/r^2 + 0.35*(r-1.2)^2 + 0.45
+  \draw[thick, blue!75!black, domain=0.52:3.35, samples=90]
+    plot (\x, {0.65/(\x*\x) + 0.35*(\x - 1.2)^2 + 0.45});
+
+  % Energy level E = 1.65: roots near r_min = 0.72, r_max = 2.95
+  \draw[dashed, red!75!black] (0,1.65) node[left, black, font=\footnotesize] {$E$} -- (3.02,1.65);
+  \draw[dashed, gray] (0.76,1.65) -- (0.76,0) node[below, black, font=\footnotesize] {$r_{\min}$};
+  \draw[dashed, gray] (3.02,1.65) -- (3.02,0) node[below, black, font=\footnotesize] {$r_{\max}$};
+
+  % Bold allowed segment on horizontal line
+  \draw[very thick, red!75!black] (0.76,1.65) -- (3.02,1.65);
+\end{tikzpicture}

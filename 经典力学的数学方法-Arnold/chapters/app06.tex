@@ -1,0 +1,120 @@
+\chapter{二次哈密顿函数的标准形式}
+\label{app:06}
+
+在这个附录里我们要列举出可用实的辛变换将二次哈密尔顿函数化成的标准形式的清单。这个清单是由加林（{\fontspec{XCharter}Д.~М.~Галин}）根据威廉逊 J.~Williamson~[1] 一文编成的。威廉逊的文章给出了辛空间中任意域上的二次型可以化成的标准形式。
+
+\section*{A\quad 记号}
+
+我们将哈密尔顿函数写成
+\[
+  H = \frac{1}{2}(A\bm{x}, \bm{x}).
+\]
+$\bm{x} = (p_1, \dots, p_n;\; q_1, \dots, q_n)$ 是在辛基底下写出的矢量，$A$ 是对称线性算子。典则方程的形状是
+\[
+  \dot{\bm{x}} = IA\bm{x}, \qquad
+  I = \begin{pmatrix} 0 & -E \\ E & 0 \end{pmatrix}.
+\]
+
+哈密尔顿函数的固有值即指线性无穷小辛算子 $IA$ 的固有值。同样，约当方块即指 $IA$ 的约当方块。
+
+哈密尔顿函数的固有值有四种类型：实的 $(a, -a)$，纯虚的 $(\mathrm{i}b, -\mathrm{i}b)$，四元组 $(\pm a \pm \mathrm{i}b)$ 和零固有值。
+
+相应于同一对或同一四元组的两个或四个固有值的约当方块构造相同。
+
+若一固有值的实部为零，我们必需区别偶数阶和奇数阶的约当方块。有偶数个具有零固有值的奇数阶方块，它们可以自然地分成对。
+
+标准形式的一个完整的清单如下。
+
+\section*{B\quad 哈密尔顿函数}
+
+对固有值 $\pm a$ 的一对 $k$ 阶约当方块，哈密尔顿函数是
+\[
+  H = -a \sum_{j=1}^{k} p_j q_j + \sum_{j=1}^{k-1} p_j q_{j+1}.
+\]
+
+对应于固有值 $\pm a \pm b\mathrm{i}$ 的一组四个 $k$ 阶约当方块，哈密尔顿函数是
+\[
+  \begin{aligned}
+    H &= -a \sum_{j=1}^{2k} p_j q_j + b \sum_{j=1}^{k} (p_{2j-1} q_{2j} - p_{2j} q_{2j-1}) \\
+      &\quad + \sum_{j=1}^{2k-2} p_j q_{j+2}.
+  \end{aligned}
+\]
+
+对应于一对具有零固有值的 $k$ 阶约当方块，哈密尔顿函数是
+\[
+  H = \sum_{j=1}^{k-1} p_j q_{j+1} \qquad (k = 1 \text{ 时 } H = 0).
+\]
+
+对于有零固有值的一对 $k$ 阶约当方块\footnote{按原著，前项为“一对具有零固有值的奇数 $k$ 阶约当方块”，本项为“具有零固有值的偶数 $2k$ 阶约当方块”。——校注}，哈密尔顿函数是以下两种不等价类型之一：
+\[
+  H = \pm \frac{1}{2} \left( \sum_{j=1}^{k-1} p_j p_{k-j} - \sum_{j=1}^{k} q_j q_{k-j+1} \right) - \sum_{j=1}^{k-1} p_j q_{j+1}
+\]
+（当 $k = 1$ 时就是 $H = \pm \frac{1}{2} q_1^2$）。
+
+对于一对纯虚固有值 $\pm b\mathrm{i}$ 的奇数 $2k + 1$ 阶约当方块，哈密尔顿函数是以下两种不等价类型之一：
+\[
+  \begin{aligned}
+    H &= \pm \frac{1}{2} \Biggl[ \sum_{j=1}^{k} \bigl( b^2 p_{2j} p_{2k-2j+2} + q_{2j} q_{2k-2j+2} \bigr) \\
+      &\qquad\quad - \sum_{j=1}^{k+1} \bigl( b^2 p_{2j-1} p_{2k-2j+3} + q_{2j-1} q_{2k-2j+3} \bigr) \Biggr] \\
+      &\quad - \sum_{j=1}^{2k} p_j q_{j+1}.
+  \end{aligned}
+\]
+当 $k = 0$ 时，$H = \pm \frac{1}{2}(b^2 p_1^2 + q_1^2)$。
+
+对于一对纯虚固有值 $\pm b\mathrm{i}$ 的偶数 $2k$ 阶约当方块，哈密尔顿函数是以下两种不等价类型之一：
+\[
+  \begin{aligned}
+    H &= \pm \frac{1}{2} \Biggl[ \sum_{j=1}^{k} \left( \frac{1}{b^2} q_{2j-1} q_{2k-2j+1} + q_{2j} q_{2k-2j+2} \right) \\
+      &\qquad\quad - \sum_{j=1}^{k-1} \bigl( b^2 p_{2j+1} p_{2k-2j+1} + p_{2j+2} p_{2k-2j+2} \bigr) \Biggr] \\
+      &\quad - b^2 \sum_{j=1}^{k} p_{2j-1} q_{2j} + \sum_{j=1}^{k} p_{2j} q_{2j-1}
+  \end{aligned}
+\]
+（当 $k = 1$ 时，$H = \pm \frac{1}{2}\Bigl(\dfrac{1}{b^2} q_1^2 + q_2^2\Bigr) - b^2 p_1 q_2 + p_2 q_1$）。
+
+\begin{theorem}[威廉逊定理]
+  具有已给二次型 $H$ 的实辛矢量空间可以分解为逐对斜正交的实辛子空间的直和，使形式 $H$ 可以表为这些子空间的以上列举形式的二次型之和。
+\end{theorem}
+
+\section*{C\quad 不可去约当方块}
+
+一个单独的“一般位置”的哈密尔顿函数没有重固有值而可化为一简单形状（所有约当方块均为一阶）。但若考虑的不是一个哈密尔顿函数而是一族含参数的方程组，则对参数的某些例外值，可能出现较复杂的约当构造。对此族稍加改变可以除去其中某些，另一些则不能除去而只在此族变化时小有改变。如果族中参数个数 $l$ 是有限的，则在 $l$ 参数族中不可去类型的数目也是有限的。下面提出的加林的定理使我们能对任意固定 $l$ 算出所有这些类型。
+
+我们以 $n_1(z) \geqslant n_2(z) \geqslant \cdots \geqslant n_s(z)$ 记固有值 $z \neq 0$ 的各约当方块的维数，以 $m_1 \geqslant m_2 \geqslant \cdots \geqslant m_u$ 和 $\widetilde{m}_1 \geqslant \widetilde{m}_2 \geqslant \cdots \geqslant \widetilde{m}_v$ 记固有值为零的约当方块的维数，但 $m_i$ 为偶，$\widetilde{m}_i$ 为奇（在每一对奇数维方块中只考虑一个）。
+
+\begin{theorem}
+  在所有哈密尔顿函数的空间中，具有所指定维数的约当方块的哈密尔顿函数所成的流形的余维数为
+  \[
+    \begin{aligned}
+      c &= \frac{1}{2} \sum_{z \neq 0} \left[ \sum_{j=1}^{s(z)} (2j - 1) n_j(z) - 1 \right] + \frac{1}{2} \sum_{j=1}^{u} (2j - 1) m_j \\
+        &\quad + \sum_{j=1}^{v} \bigl[ 2(2j - 1)\widetilde{m}_j + 1 \bigr] + 2 \sum_{j=1}^{u} \sum_{k=1}^{v} \min\{m_j, \widetilde{m}_k\}.
+    \end{aligned}
+  \]
+\end{theorem}
+
+（注意，若零不是固有值，则上面和式中只有第一项非零）。
+
+\begin{corollary}
+  在一般位置的线性哈密尔顿方程组的 $l$-参数族中，只出现具有以下性质的约当方块的方程组，即按上式算出的 $c$ 不大于 $l$；一切具有更大的 $c$ 的情况均可用族的微小改变来消去。
+\end{corollary}
+
+\begin{corollary}
+  在单参数或两参数族中，不可去约当方块只可能有 $12$ 个类型出现：
+  \[
+    l = 1\text{：}\quad (\pm a)^2, \quad (\pm \mathrm{i}a)^2, \quad 0^2
+  \]
+  （这里约当方块是用其行列式来表示的；例如 $(\pm a)^2$ 表示一对二阶约当方块，固有值为 $a$ 和 $-a$）；
+  \[
+    \begin{aligned}
+      l = 2\text{：}\quad & (\pm a)^3, \quad (\pm \mathrm{i}a)^3, \quad (\pm a \pm b\mathrm{i})^2, \quad 0^4, \\
+      & (\pm a)^2 (\pm b)^2, \quad (\pm \mathrm{i}a)^2 (\pm \mathrm{i}b)^2, \\
+      & (\pm a)^2 (\pm b\mathrm{i})^2, \quad (\pm a)^2 0^2, \quad (\pm a\mathrm{i})^2 0^2
+    \end{aligned}
+  \]
+  （其余固有值都是简单的）。
+\end{corollary}
+
+加林也算出了任意光滑地依赖于参数的线性哈密尔顿方程组所可以化成的标准形式，变换时用坐标的光滑地依赖于参数的线性辛变换。例如对于最简单的约当方块 $(\pm a)^2$，哈密尔顿函数的标准形式将是
+\[
+  H(\lambda) = -a(p_1 q_1 + p_2 q_2) + p_1 q_2 + \lambda_1 p_1 q_1 + \lambda_2 p_2 q_1
+\]
+（$\lambda_1, \lambda_2$ 是参数）。

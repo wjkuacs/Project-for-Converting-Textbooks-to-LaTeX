@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % Schematic photoelastic stress pattern around a loaded circular hole in a plate
+  \fill[black!90] (-2.2,-1.6) rectangle (2.2,1.6);
+  \draw[thick, gray!40] (-2.2,-1.6) rectangle (2.2,1.6);
+  % Stress concentration isochromatic fringes on left & right of central hole
+  \foreach \dx in {-0.55, 0.55} {
+    \foreach \r/\c in {0.85/gray!30, 0.65/gray!55, 0.48/black!85, 0.34/gray!75, 0.22/black!85, 0.13/white} {
+      \draw[thick, \c] (\dx,0) ellipse ({\r*0.72} and {\r*1.15});
+    }
+  }
+  % Central circular hole
+  \fill[white] (0,0) circle (0.32);
+  \draw[thick, black] (0,0) circle (0.32);
+  % Load arrows at top and bottom
+  \draw[->, thick, white] (0,1.45) -- (0,1.02);
+  \draw[->, thick, white] (0,-1.45) -- (0,-1.02);
+\end{tikzpicture}

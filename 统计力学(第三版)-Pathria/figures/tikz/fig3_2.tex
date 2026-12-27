@@ -1,0 +1,48 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, scale=0.95]
+  % Re z 轴
+  \draw[->] (-2.4,0) -- (3.6,0) node[right] {$\operatorname{Re} z$};
+  % 竖直轴 |exp{N g(z)}|
+  \draw[->] (0,0) -- (0,4.2) node[above] {$|\exp\{\mathcal{N}g(z)\}|$};
+  % Im z 斜轴 (透视)
+  \draw[->] (-0.9,-0.8) -- (1.45,1.25);
+  \node[rotate=41, font=\small] at (0.72,0.85) {$\operatorname{Im} z$};
+
+  % 积分围线 (椭圆透视圆，半径 x_0)
+  \draw[line width=0.85pt] (0,0) ellipse (1.85 and 0.62);
+  % 指向积分围线的标注
+  \node[below right, font=\small] at (0.55,-0.82) {积分围线};
+  \draw[->, line width=0.55pt] (0.55,-0.88) -- (0.28,-0.63);
+
+  % 原点 O 与 x_0
+  \node[below left, font=\small] at (0,0) {$O$};
+  \node[below right, font=\small] at (1.85,-0.02) {$x_0$};
+
+  % 鞍点处的三维曲面示意
+  % 前侧实轴方向截面曲线 (U 形极小值)
+  \draw[line width=0.9pt]
+    (0.92,2.65) .. controls (1.15,2.05) and (1.50,1.90) .. (1.85,1.90)
+                .. controls (2.20,1.90) and (2.55,2.05) .. (2.78,2.65);
+  % 后侧实轴方向曲线 (略微右上平移)
+  \draw[line width=0.65pt]
+    (1.42,3.15) .. controls (1.65,2.62) and (2.00,2.46) .. (2.35,2.46)
+                .. controls (2.68,2.46) and (3.00,2.62) .. (3.20,3.15);
+
+  % 沿着平行虚轴方向的尖锐极大值曲线 (过鞍点)
+  \draw[line width=0.95pt]
+    (1.30,1.15) .. controls (1.42,2.05) and (1.68,2.52) .. (1.85,2.52)
+                .. controls (2.02,2.52) and (2.25,2.05) .. (2.36,1.15);
+  % 鞍点虚轴方向辅助线 (前/后边缘)
+  \draw[line width=0.6pt] (0.92,2.65) .. controls (1.10,2.92) and (1.28,3.06) .. (1.42,3.15);
+  \draw[line width=0.6pt] (2.78,2.65) .. controls (2.96,2.92) and (3.10,3.06) .. (3.20,3.15);
+
+  % 竖直垂线连接到 x_0
+  \draw[dashed, line width=0.55pt] (1.85,0) -- (1.85,1.90);
+
+  % 鞍点标记
+  \fill (1.85,2.52) circle (1.3pt);
+  \draw[<-, line width=0.6pt] (1.88,2.62) -- (1.95,3.25) -- (2.18,3.25);
+  \node[right, font=\small] at (2.18,3.25) {鞍点};
+
+  % 前侧实轴曲线在 x_0 处的小圆点
+  \draw[fill=white] (1.85,1.90) circle (1.0pt);
+\end{tikzpicture}

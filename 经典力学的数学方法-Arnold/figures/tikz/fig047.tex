@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 相空间坐标轴
+  \draw[->, thick, black!80] (0, 0) -- (4.2, 0);
+  \draw[->, thick, black!80] (0, 0) -- (0, 2.8);
+
+  % 相轨迹
+  \draw[very thick, blue!75!black]
+    (0.65, 0.95) .. controls (1.45, 1.65) and (2.45, 1.92) .. (3.35, 1.82);
+
+  % 切向/演化方向指示箭头 g^t
+  \draw[->, thick, red!75!black] (0.65, 0.95) -- (1.45, 2.05)
+    node[above=1pt, font=\small] {$g^t$};
+
+  % 起点与终点
+  \node[circle, draw=blue!75!black, thick, fill=white, inner sep=1.4pt] (p0) at (0.65, 0.95) {};
+  \fill[blue!75!black] (3.35, 1.82) circle (1.6pt);
+
+  \node[below right=1pt, font=\small] at (0.35, 0.85) {$(\bm{p}(0),\bm{q}(0))$};
+  \node[below=3pt, font=\small] at (3.25, 1.78) {$(\bm{p}(t),\bm{q}(t))$};
+\end{tikzpicture}

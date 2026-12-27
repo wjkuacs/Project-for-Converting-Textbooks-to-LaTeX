@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Mine shaft walls
+  \draw[thick] (-0.75,0) -- (-0.75,-3.6);
+  \draw[thick] (0.75,0) -- (0.75,-3.6);
+  \draw[thick] (-1.45,0) -- (-0.75,0);
+  \draw[thick] (0.75,0) -- (1.45,0);
+  \draw[thick] (-0.75,-3.6) -- (0.75,-3.6);
+
+  % Origin at top center
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt);
+
+  % Plumb line (vertical dashed)
+  \draw[dashed, gray] (O) -- (0,-3.6);
+
+  % Vectors g and Omega
+  \draw[->, thick, blue!75!black] (O) -- (0,-1.25) node[midway, left] {$\bm{g}$};
+  \draw[->, thick, green!50!black] (O) -- (0.85,0.95) node[above right, inner sep=1pt] {$\bm{\Omega}$};
+
+  % Curved falling trajectory deflected East (to the right)
+  \draw[thick, red!75!black] (O) .. controls (0,-1.4) and (0.18,-2.6) .. (0.55,-3.6);
+  \fill[red!75!black] (0.55,-3.6) circle (1.6pt);
+
+  % Eastward deflection label
+  \draw[->, thick, red!75!black] (0,-3.9) -- (0.55,-3.9) node[midway, below] {$\bm{Q}_2$（向东）};
+\end{tikzpicture}

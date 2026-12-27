@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 四个关键点: q, q(t), h^s(q), q(s,t)=h^s(q(t))
+  \coordinate (Q0) at (0, 0.35);
+  \coordinate (Qt) at (1.15, 1.60);
+  \coordinate (HsQ0) at (1.65, -0.40);
+  \coordinate (HsQt) at (3.30, 0.55);
+
+  % 轨道 q(t)
+  \draw[very thick, blue!75!black] (Q0) .. controls (0.38, 0.98) and (0.78, 1.36) .. (Qt);
+  % 平移后的轨道 h^s(q(t))
+  \draw[very thick, blue!75!black] (HsQ0) .. controls (2.25, 0.02) and (2.80, 0.30) .. (HsQt);
+
+  % 单参数群轨道 s-曲线
+  \draw[thick, gray!85] (Q0) .. controls (0.78, 0.30) and (1.35, 0.02) .. (HsQ0);
+  \draw[thick, gray!85] (Qt) .. controls (2.05, 1.35) and (2.75, 0.98) .. (HsQt);
+
+  % 速度矢量 v 与推送矢量 h_*^s(\dot{q})
+  \draw[->, very thick, red!70!black] (Q0) -- (0.40, 1.35)
+    node[midway, left=1pt, black] {$\bm{v}$};
+  \draw[->, very thick, red!70!black] (HsQ0) -- (2.50, 0.35);
+  \node[fill=white, inner sep=0.8pt] at (2.82, -0.12) {$h_*^s(\dot{\bm{q}})$};
+
+  % 空心圆点与标注
+  \node[circle, draw=black, thick, fill=white, inner sep=1.6pt] at (Q0) {};
+  \node[below=2pt] at (Q0) {$\bm{q}$};
+
+  \node[circle, draw=black, thick, fill=white, inner sep=1.6pt] at (Qt) {};
+  \node[above=2pt] at (Qt) {$\bm{q}(t)$};
+
+  \node[circle, draw=black, thick, fill=white, inner sep=1.6pt] at (HsQ0) {};
+  \node[below=2pt] at (HsQ0) {$h^s(\bm{q})$};
+
+  \node[circle, draw=black, thick, fill=white, inner sep=1.6pt] at (HsQt) {};
+  \node[right=3pt] at (HsQt) {$\bm{q}(s,t)=h^s(\bm{q}(t))$};
+\end{tikzpicture}

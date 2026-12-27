@@ -1,0 +1,31 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.2cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0, xmax=2.55,
+    ymin=0, ymax=17.5,
+    xtick={0,0.5,1.0,1.5,2.0,2.5},
+    ytick={0,5,10,15},
+    xlabel={$(p/\hbar)/\text{\AA}^{-1}\longrightarrow$},
+    ylabel={$(\varepsilon/k)/\mathrm{K}\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.11,0.5)}, anchor=south},
+    tick style={black, semithick},
+  ]
+    \addplot[black!65, densely dashed, thick, domain=0:0.92, no markers] {18.24*x};
+    \addplot[blue!75!black, thick, smooth, no markers] coordinates {
+      (0.00,0.0) (0.20,3.6) (0.40,7.2) (0.55,9.7) (0.70,11.6)
+      (0.85,12.8) (1.00,13.6) (1.11,13.92) (1.25,13.5) (1.40,12.4)
+      (1.55,11.0) (1.70,9.6) (1.82,8.85) (1.92,8.65) (2.02,8.85)
+      (2.12,9.7) (2.22,11.2) (2.32,12.9) (2.42,14.6) (2.48,15.6)
+    };
+    \addplot[only marks, mark=*, mark size=1.4pt, black] coordinates {
+      (0.55,9.7) (0.70,11.6) (0.85,12.8) (1.00,13.6) (1.11,13.92)
+      (1.25,13.5) (1.40,12.4) (1.55,11.0) (1.70,9.6) (1.82,8.85)
+      (1.92,8.65) (2.02,8.85) (2.12,9.7) (2.22,11.2) (2.32,12.9) (2.45,15.1)
+    };
+    \node[font=\small] at (axis cs:1.85,5.2) {$T = 1.1\,\mathrm{K}$};
+  \end{axis}
+\end{tikzpicture}

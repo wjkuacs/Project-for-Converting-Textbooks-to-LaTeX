@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  \def\a{1.0}
+  % Conducting sphere (circle)
+  \draw[fill=blue!5, line width=0.8pt] (0,0) circle (\a);
+
+  % Axes
+  \draw[->, line width=0.7pt] (-3.1, 0) -- (3.1, 0) node[below] {$x$};
+  \draw[->, line width=0.7pt] (0, -2.5) -- (0, 2.6) node[left] {$y$};
+  \node[below left, font=\small] at (-0.04, -0.02) {$O$};
+
+  % Field lines bending around the grounded conducting sphere (symmetric in y)
+  \foreach \sgn in {1,-1} {
+    % Outer nearly straight line
+    \draw[thick, color=blue!75!black, ->] (-2.8, \sgn*2.05) .. controls (-1.2, \sgn*2.02) and (-0.7, \sgn*1.85) .. (0, \sgn*1.85)
+      .. controls (0.7, \sgn*1.85) and (1.2, \sgn*2.02) .. (2.8, \sgn*2.05);
+    % Middle line dipping closer
+    \draw[thick, color=blue!75!black, ->] (-2.8, \sgn*1.45) .. controls (-1.3, \sgn*1.42) and (-0.75, \sgn*1.22) .. (0, \sgn*1.22)
+      .. controls (0.75, \sgn*1.22) and (1.3, \sgn*1.42) .. (2.8, \sgn*1.45);
+    % Inner line terminating perpendicularly on the sphere surface
+    \draw[thick, color=blue!75!black, ->] (-2.8, \sgn*0.62) .. controls (-1.8, \sgn*0.62) and (-1.3, \sgn*0.58) .. ({-\a*cos(30)}, {\sgn*\a*sin(30)});
+    \draw[thick, color=blue!75!black, <-] (2.8, \sgn*0.62) .. controls (1.8, \sgn*0.62) and (1.3, \sgn*0.58) .. ({\a*cos(30)}, {\sgn*\a*sin(30)});
+  }
+
+  % Label E
+  \node[above, font=\small, color=blue!75!black] at (2.15, 1.48) {$\boldsymbol{E}$};
+
+  % Ground connection symbol from bottom-right of sphere
+  \draw[line width=0.7pt] ({\a*cos(-60)}, {\a*sin(-60)}) -- (0.85, -1.05) -- (0.85, -1.85);
+  \draw[line width=0.9pt] (0.62, -1.85) -- (1.08, -1.85);
+  \draw[line width=0.8pt] (0.70, -1.96) -- (1.00, -1.96);
+  \draw[line width=0.7pt] (0.78, -2.07) -- (0.92, -2.07);
+\end{tikzpicture}

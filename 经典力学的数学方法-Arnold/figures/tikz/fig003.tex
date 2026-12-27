@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 平面直角坐标框
+  \draw[thick, black!80] (0, 2.85) -- (0, 0) -- (3.75, 0);
+
+  % 一点的运动轨迹（含自交环、上方尖点、右下尖点）
+  \draw[very thick, blue!75!black]
+    (0.52, 1.85)
+    .. controls (0.95, 2.38) and (1.52, 2.02) .. (1.52, 1.38)
+    .. controls (1.52, 0.85) and (1.28, 0.72) .. (1.00, 0.72)
+    .. controls (0.64, 0.72) and (0.45, 0.96) .. (0.58, 1.24)
+    .. controls (0.74, 1.54) and (1.55, 1.82) .. (1.92, 2.40)
+    .. controls (1.88, 1.58) and (2.26, 0.86) .. (3.22, 0.68)
+    .. controls (2.94, 1.18) and (2.74, 1.62) .. (2.56, 2.04);
+
+  % 下方光滑弧上的点与指向凸侧（外侧）的加速度矢量
+  \fill[blue!80!black] (1.00, 0.72) circle (1.7pt);
+  \draw[->, thick, red!75!black] (1.00, 0.72) -- (2.05, 0.44);
+  \node[below=1pt] at (1.28, 0.56) {$\ddot{\bm{x}}$};
+\end{tikzpicture}

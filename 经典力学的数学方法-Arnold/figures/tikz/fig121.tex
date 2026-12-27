@@ -1,0 +1,63 @@
+\begin{tikzpicture}[>=Stealth, scale=1.15, font=\small]
+  % Constant-energy ellipsoid 2E = M_1^2/I_1 + M_2^2/I_2 + M_3^2/I_3 (I_1 > I_2 > I_3)
+  % Major axis M_1 horizontal, minor axis M_3 vertical, intermediate axis M_2 forward
+  \def\a{2.7}
+  \def\b{1.45}
+
+  % Outer ellipsoid boundary
+  \draw[thick, fill=blue!4] (0,0) ellipse [x radius=\a, y radius=\b];
+
+  % Axes M_1 (right), M_3 (up), M_2 (front-left)
+  \draw[->, gray!75] (-\a-0.45,0) -- (\a+0.65,0) node[right, black] {$M_1$};
+  \draw[->, gray!75] (0,-\b-0.35) -- (0,\b+0.55) node[above, black] {$M_3$};
+  \draw[->, gray!75] (0,0) -- (-0.95,-0.95) node[below left, black, inner sep=1pt] {$M_2$};
+
+  % Saddle point on the front face (intermediate axis M_2)
+  \coordinate (S) at (-0.32,-0.32);
+
+  % Separatrix curves (two ellipses crossing at saddle S)
+  \draw[thick, red!75!black]
+    (-2.15,0.88) .. controls (-1.2,0.5) and (-0.75,0.12) .. (S)
+    .. controls (0.1,-0.75) and (0.95,-1.18) .. (1.65,-1.14);
+  \draw[thick, red!75!black]
+    (2.15,0.88) .. controls (1.1,0.52) and (0.25,0.12) .. (S)
+    .. controls (-0.85,-0.72) and (-1.45,-1.05) .. (-1.85,-1.06);
+  % Back dashed continuations of separatrices
+  \draw[dashed, red!60] (-2.15,0.88) .. controls (-2.45,0.55) and (-2.4,-0.6) .. (-1.85,-1.06);
+  \draw[dashed, red!60] (2.15,0.88) .. controls (2.45,0.4) and (2.3,-0.75) .. (1.65,-1.14);
+
+  % Arrows on separatrices near saddle S (2 in, 2 out)
+  \draw[->, thick, red!75!black] (-1.25,0.44) -- (-1.05,0.30);
+  \draw[->, thick, red!75!black] (0.55,-0.88) -- (0.78,-0.98);
+  \draw[->, thick, red!75!black] (0.75,0.28) -- (0.98,0.38);
+  \draw[->, thick, red!75!black] (-1.15,-0.80) -- (-0.92,-0.68);
+
+  % Closed orbits around right stable pole (+M_1)
+  \draw[thick, blue!75!black] (2.25,0) ellipse [x radius=0.35, y radius=0.52];
+  \draw[thick, blue!75!black] (1.92,0) ellipse [x radius=0.62, y radius=0.86];
+  \draw[->, thick, blue!75!black] (1.92,0.86) -- (1.84,0.86);
+  \draw[->, thick, blue!75!black] (2.25,0.52) -- (2.18,0.52);
+
+  % Closed orbits around left stable pole (-M_1)
+  \draw[thick, blue!75!black] (-2.25,0) ellipse [x radius=0.35, y radius=0.52];
+  \draw[thick, blue!75!black] (-1.92,0) ellipse [x radius=0.62, y radius=0.86];
+  \draw[->, thick, blue!75!black] (-1.92,-0.86) -- (-1.84,-0.86);
+  \draw[->, thick, blue!75!black] (-2.25,-0.52) -- (-2.18,-0.52);
+
+  % Closed orbits around top stable pole (+M_3)
+  \draw[thick, green!50!black] (0,1.16) ellipse [x radius=0.72, y radius=0.22];
+  \draw[thick, green!50!black] (0,0.92) ellipse [x radius=1.22, y radius=0.38];
+  \draw[->, thick, green!50!black] (0.15,0.55) -- (-0.05,0.55);
+  \draw[->, thick, green!50!black] (0.12,0.94) -- (-0.06,0.94);
+
+  % Closed orbits around bottom stable pole (-M_3)
+  \draw[thick, green!50!black] (0,-1.18) ellipse [x radius=0.65, y radius=0.20];
+  \draw[->, thick, green!50!black] (-0.12,-0.98) -- (0.08,-0.98);
+
+  % Highlight poles and saddle
+  \fill[blue!75!black] (\a,0) circle (1.8pt);
+  \fill[blue!75!black] (-\a,0) circle (1.8pt);
+  \fill[green!50!black] (0,\b) circle (1.8pt);
+  \fill[green!50!black] (0,-\b) circle (1.8pt);
+  \fill[red!75!black] (S) circle (2.0pt);
+\end{tikzpicture}

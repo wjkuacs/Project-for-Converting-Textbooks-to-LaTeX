@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
+  % 平行入射光
+  \foreach \y in {-0.75,-0.35,0.05,0.45,0.85} {
+    \draw[->, blue!75!black, thick] (-2.8,\y) -- (-1.65,\y);
+  }
+  % 上方会聚透镜形成参考点源
+  \draw[thick, fill=cyan!20] (-1.65,0.65) ellipse (0.08 and 0.45);
+  \coordinate (RS) at (-1.05,0.65);
+  \draw[blue!75!black, thick] (-1.57,1.0) -- (RS) -- (0.65,0.15);
+  \draw[blue!75!black, thick] (-1.57,0.3) -- (RS) -- (0.65,1.0);
+
+  % 傅里叶变换透镜 L
+  \draw[thick, fill=cyan!15] (0.65,0) ellipse (0.14 and 1.25);
+
+  % 参考光经透镜变成斜入射平面波
+  \draw[->, blue!75!black, thick] (0.79,0.95) -- (2.35,0.15);
+  \draw[->, blue!75!black, thick] (0.79,0.45) -- (2.35,-0.35);
+  \draw[->, blue!75!black, thick] (0.79,0.0) -- (2.35,-0.80);
+
+  % 前焦面物 O（与参考点源共面）
+  \draw[very thick] (-1.05,-0.95) -- (-1.05,0.15);
+  \draw[very thick] (-1.05,0.95) -- (-1.05,1.2);
+  \node[below] at (-1.05,-1.0) {$\tilde{O}$};
+  % 衍射波前曲线
+  \foreach \x in {-0.55,-0.2,0.15} {
+    \draw[red!70!black, thin, decorate, decoration={snake, amplitude=0.4mm, segment length=3mm}] (\x,-0.65) -- (\x,0.15);
+  }
+
+  % 后焦面全息干版 H
+  \draw[thick, fill=cyan!12] (2.35,-1.1) rectangle (2.5,1.1);
+  \node[above] at (2.42,1.15) {H};
+
+  % 标尺 F, F
+  \draw[|<->|] (-1.05,-1.35) -- (0.65,-1.35) node[midway, fill=white, inner sep=1pt, font=\small] {$F$};
+  \draw[|<->|] (0.65,-1.35) -- (2.35,-1.35) node[midway, fill=white, inner sep=1pt, font=\small] {$F$};
+\end{tikzpicture}

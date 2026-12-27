@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 外回路 C（逆时针）
+  \draw[line width=0.8pt, postaction={decorate},
+    decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}, mark=at position 0.72 with {\arrow{Stealth}}}]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (1.75, 0) (1.42, 0.98) (0.25, 1.38) (-1.15, 0.95) (-1.68, 0.1) (-1.35, -0.95) (-0.15, -1.28) (1.28, -0.82)
+    };
+  \node[above left, font=\footnotesize] at (-1.15, 0.98) {$C$};
+
+  % 内部孤立奇点及小圆 C_1, C_2, ..., C_k
+  \draw[line width=0.7pt, postaction={decorate},
+    decoration={markings, mark=at position 0.3 with {\arrow{Stealth}}}]
+    (-0.75, -0.25) circle (0.34cm);
+  \fill (-0.75, -0.25) circle (1.2pt) node[below, font=\footnotesize] {$z_1$};
+  \node[below, font=\footnotesize] at (-0.75, -0.62) {$C_1$};
+
+  \draw[line width=0.7pt, postaction={decorate},
+    decoration={markings, mark=at position 0.3 with {\arrow{Stealth}}}]
+    (-0.1, 0.48) circle (0.34cm);
+  \fill (-0.1, 0.48) circle (1.2pt) node[below, font=\footnotesize] {$z_2$};
+  \node[below, font=\footnotesize] at (-0.1, 0.12) {$C_2$};
+
+  \node[font=\footnotesize] at (0.48, 0.22) {$\ddots$};
+
+  \draw[line width=0.7pt, postaction={decorate},
+    decoration={markings, mark=at position 0.3 with {\arrow{Stealth}}}]
+    (0.88, -0.22) circle (0.34cm);
+  \fill (0.88, -0.22) circle (1.2pt) node[below, font=\footnotesize] {$z_k$};
+  \node[below, font=\footnotesize] at (0.88, -0.58) {$C_k$};
+\end{tikzpicture}

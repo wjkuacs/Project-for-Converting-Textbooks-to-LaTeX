@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % Axes: t horizontal, q vertical
+  \draw[->] (-0.3,0) -- (5.4,0) node[right] {$t$};
+  \draw[->] (0,-2.0) -- (0,2.0) node[above] {$q$};
+
+  % Characteristic lines q(t) = q0 - 0.55 * tanh(1.1 * q0) * t
+  % Caustic forms at t2 = 1 / (0.55 * 1.1) = 1.65 (we scale t so t2 ~ 2.4)
+  % Let p0(q0) = -0.52 * tanh(0.8 * q0) -> cusp at t2 = 1/(0.52*0.8) = 2.40
+  \foreach \qz in {-1.7, -1.4, -1.1, -0.8, -0.5, -0.25, 0, 0.25, 0.5, 0.8, 1.1, 1.4, 1.7} {
+    \pgfmathsetmacro{\slope}{-0.52*tanh(0.8*\qz)}
+    \pgfmathsetmacro{\qend}{\qz + \slope*4.6}
+    \draw[thin, blue!70!black] (0,\qz) -- (4.6,\qend);
+  }
+
+  % Mark t_0, t_1, t_2, t_3
+  \draw[dashed, gray] (1.1,-1.85) -- (1.1,1.85);
+  \draw[dashed, gray] (2.4,-1.85) -- (2.4,1.85);
+  \draw[dashed, gray] (4.0,-1.85) -- (4.0,1.85);
+
+  \node[below left, font=\small] at (0,0) {$t_0$};
+  \node[below, font=\small, fill=white, inner sep=1pt] at (1.1,-1.85) {$t_1$};
+  \node[below, font=\small, fill=white, inner sep=1pt] at (2.4,-1.85) {$t_2$};
+  \node[below, font=\small, fill=white, inner sep=1pt] at (4.0,-1.85) {$t_3$};
+
+  % Highlight caustic cusp at (t_2, 0)
+  \fill[red!75!black] (2.4,0) circle (2pt);
+\end{tikzpicture}

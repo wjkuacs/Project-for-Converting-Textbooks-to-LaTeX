@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Optical axis
+  \draw[dashed, gray] (-3.2,0) -- (3.8,0) node[right] {$z$};
+
+  % Object / screen plane
+  \draw[thick] (-1.8,-1.25) -- (-1.8,1.25) node[above] {$y$};
+  \draw[->, blue!70!black] (-2.9,0.5) -- (-1.85,0.5);
+  \draw[->, blue!70!black] (-2.9,0) -- (-1.85,0);
+  \draw[->, blue!70!black] (-2.9,-0.5) -- (-1.85,-0.5);
+  \node[above, font=\scriptsize] at (-2.4,0.52) {$\lambda$};
+  \node[right, font=\scriptsize] at (-1.8,0.8) {$x$};
+
+  % Lens
+  \draw[thick, fill=cyan!10] (0.2,-1.35) .. controls (0.5,-0.45) and (0.5,0.45) .. (0.2,1.35)
+    .. controls (-0.1,0.45) and (-0.1,-0.45) .. (0.2,-1.35);
+
+  % Fourier plane
+  \draw[thick] (2.4,-1.25) -- (2.4,1.25) node[above] {$y'$};
+  \node[above left, font=\scriptsize] at (2.4,1.0) {$\mathscr{F}'$};
+  \node[right, font=\scriptsize] at (3.25,0.0) {$x'$};
+
+  % Rays for 0, +1, -1 orders
+  \draw[blue!70!black] (-1.8,0.5) -- (0.2,0.5) -- (2.4,0);
+  \draw[blue!70!black] (-1.8,-0.5) -- (0.2,-0.5) -- (2.4,0);
+  \draw[red!70!black] (-1.8,0.4) -- (0.2,1.05) -- (2.4,0.8);
+  \draw[red!70!black] (-1.8,-0.4) -- (0.2,0.25) -- (2.4,0.8);
+  \draw[green!55!black] (-1.8,0.4) -- (0.2,-0.25) -- (2.4,-0.8);
+  \draw[green!55!black] (-1.8,-0.4) -- (0.2,-1.05) -- (2.4,-0.8);
+
+  % Dual-language annotations
+  \node[align=center, font=\scriptsize] at (-1.8,-1.75) {经典衍射光学语言：衍射屏\\现代变换光学语言：光学图像};
+  \node[align=center, font=\scriptsize] at (0.2,-1.75) {透镜\\频谱分析器};
+  \node[align=center, font=\scriptsize] at (2.6,-1.75) {夫琅禾费衍射场\\傅里叶频谱面};
+\end{tikzpicture}

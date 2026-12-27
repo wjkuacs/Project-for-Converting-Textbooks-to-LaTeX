@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  \draw[->, thick] (0,-1.8) -- (0,2.2) node[above, font=\footnotesize] {$\varphi(t)$};
+  \draw[->, thick] (-0.3,0) -- (6.2,0) node[right, font=\footnotesize] {$t$};
+  \node[left, font=\scriptsize] at (0,1.6) {$\pi$};
+  \node[left, font=\scriptsize] at (0,-1.6) {$-\pi$};
+  \draw[dashed, gray] (0,1.6) -- (5.8,1.6);
+  \draw[dashed, gray] (0,-1.6) -- (5.8,-1.6);
+  % Random phase jumps (parallel linear segments with different intercepts)
+  \foreach \xstart/\xend/\ystart/\amp/\lbl in {
+    0.2/1.2/-0.6/0.22/1,
+    1.2/2.3/0.4/0.16/2,
+    2.3/3.4/-1.1/0.26/3,
+    3.4/4.5/0.8/0.18/4,
+    4.5/5.6/-0.2/0.24/5
+  } {
+    \draw[blue!75!black, thick] (\xstart,\ystart) -- (\xend,{\ystart+0.9*(\xend-\xstart)});
+    \draw[dashed, gray!65] (0,{\ystart-0.9*\xstart}) -- (\xstart,\ystart);
+    \node[font=\scriptsize, above] at ({(\xstart+\xend)/2},{\ystart+0.9*((\xend-\xstart)/2)+0.1}) {\lbl};
+  }
+  \node[font=\scriptsize, blue!75!black] at (4.0,1.95) {斜率 $=\omega$，截距 $=\varphi_0(t)$};
+\end{tikzpicture}

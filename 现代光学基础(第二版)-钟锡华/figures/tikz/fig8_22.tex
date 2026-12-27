@@ -1,0 +1,55 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth, line cap=round, line join=round]
+  % (a) Single wedge crystal prism
+  \begin{scope}[xshift=0cm]
+    \draw[->] (-0.6,0) -- (2.0,0) node[right, font=\scriptsize] {$z$};
+    \draw[->] (0,-1.25) -- (0,1.65) node[above, font=\scriptsize] {$x$};
+    \fill[blue!6] (0,-1.05) -- (0.95,-1.05) -- (0.18,1.15) -- (0,1.15) -- cycle;
+    \draw[thick] (0,-1.05) -- (0.95,-1.05) -- (0.18,1.15) -- (0,1.15) -- cycle;
+    \draw[dashed, gray!70] (0.12,-1.05) -- (0.12,1.15);
+    \node[above, font=\scriptsize] at (0.12,1.18) {$\alpha$};
+    \draw[<->, thin] (0,0.35) -- (0.45,0.35) node[right, font=\scriptsize] {$d(x)$};
+    \draw[<->, thin] (0,-0.25) -- (0.65,-0.25) node[below, font=\scriptsize] {$d_0$};
+    \node[below, font=\small] at (0.45,-1.55) {(a) 晶体薄棱镜};
+  \end{scope}
+
+  % (b) Babinet compensator
+  \begin{scope}[xshift=4.2cm]
+    \fill[blue!6] (0,-1.1) rectangle (1.1,1.1);
+    \draw[thick] (0,-1.1) rectangle (1.1,1.1);
+    \draw[thick, gray!80!black] (0,1.1) -- (1.1,-1.1);
+    % Optic axes: left parallel (dashes), right perpendicular (dots)
+    \foreach \y in {-0.7,-0.2,0.3,0.7} {
+      \draw[dashed, gray!70, thin] (0.12,\y) -- (0.12,\y+0.25);
+    }
+    \foreach \x/\y in {0.82/0.2,0.82/0.55,0.82/0.85,0.55/0.8} {
+      \fill[gray!70!black] (\x,\y) circle (0.032);
+    }
+    % Ray across middle
+    \draw[->, thick] (-0.7,0.45) -- (1.85,0.45);
+    \node[above, font=\scriptsize] at (0.18,0.48) {$d_1$};
+    \node[above, font=\scriptsize] at (0.78,0.48) {$d_2$};
+    \fill (0.55,0) circle (0.04) node[left, font=\scriptsize] {$C$};
+    \node[below, font=\small] at (0.55,-1.55) {(b) 巴比涅补偿器};
+  \end{scope}
+
+  % (c) Soleil compensator
+  \begin{scope}[xshift=8.2cm]
+    % Two sliding wedges on left
+    \fill[blue!6] (0,-1.1) -- (0.75,-1.1) -- (0.75,1.1) -- (0,1.1) -- cycle;
+    \draw[thick] (0,-1.1) rectangle (0.75,1.1);
+    \draw[thick, gray!80!black] (0.2,1.1) -- (0.75,-1.1);
+    \draw[->, thin] (0.48,1.25) -- (0.48,1.52);
+    \draw[->, thin] (0.48,-1.25) -- (0.48,-1.52);
+    % Uniform plate on right
+    \fill[blue!10] (0.95,-1.1) rectangle (1.45,1.1);
+    \draw[thick] (0.95,-1.1) rectangle (1.45,1.1);
+    % Optic axes dots on wedges, vertical line on plate
+    \foreach \y in {-0.6,0,0.6} {
+      \fill[gray!70!black] (0.25,\y) circle (0.03);
+    }
+    \draw[dashed, gray!70, thin] (1.2,-0.9) -- (1.2,0.9);
+    % Beams
+    \draw[->, thick] (-0.65,0) -- (2.15,0);
+    \node[below, font=\small] at (0.72,-1.55) {(c) 索累补偿器};
+  \end{scope}
+\end{tikzpicture}

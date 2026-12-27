@@ -1,0 +1,881 @@
+\chapter{流形上的拉格朗日力学}
+\label{ch:04}
+
+我们将在本章中介绍微分流形及其切丛的概念。给定在切丛上的拉格朗日函数在流形上定义一个拉格朗日“完整系”。具有完整约束的质点组（例如摆或刚体）是其特例。
+
+% ============================================================
+\section{\S 17\quad 完整约束}
+\label{sec:17}
+
+我们将在本节定义具有完整约束的质点组的概念。
+
+\subsection*{A\quad 例子}
+
+令 $\gamma$ 为平面光滑曲线。若在 $\gamma$ 附近有一个很强的指向 $\gamma$ 的力场，则一个运动的质点将总是靠近于 $\gamma$。在具有无穷大力场的极限情况，质点必留在 $\gamma$ 上。这时我们就说，对这个力学系加上了一个约束（图~\ref{fig:054}）。
+
+为了把这说得更精确，我们在 $\gamma$ 的邻域中引入曲线坐标 $q_1$ 和 $q_2$；$q_1$ 是沿 $\gamma$ 的，而 $q_2$ 表示到此曲线的距离。
+
+考虑具有依赖于参数 $N$ 的位能的力学系
+\[
+  U_N = N q_2^2 + U_0(q_1, q_2)
+\]
+（以后将使 $N$ 趋向无穷大）（图~\ref{fig:055}）。
+
+考虑在 $\gamma$ 上的初始条件：
+\[
+  q_1(0) = q_1^0, \quad \dot{q}_1(0) = \dot{q}_1^0, \qquad q_2(0) = 0, \quad \dot{q}_2(0) = 0.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig054.tex}
+    \caption{约束作为无限强的场}
+    \label{fig:054}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\textwidth}
+    \centering
+    \input{figures/tikz/fig055.tex}
+    \caption{位能 $U_N$}
+    \label{fig:055}
+  \end{minipage}
+\end{figure}
+
+用 $q_1 = \varphi(t, N)$ 表示在 $U_N$ 的场中在这些初始条件下的运动中 $q_1$ 坐标的演化。
+
+\begin{theorem}{完整约束极限定理}{ch04-holonomic-limit}
+  当 $N \to \infty$ 时以下极限存在：
+  \[
+    \lim_{N \to \infty} \varphi(t, N) = \psi(t).
+  \]
+  极限函数 $q_1 = \psi(t)$ 满足拉格朗日方程
+  \[
+    \frac{\dd}{\dd t}\left(\frac{\partial L_*}{\partial \dot{q}_1}\right) = \frac{\partial L_*}{\partial q_1},
+  \]
+  这里 $L_*(q_1, \dot{q}_1) = T\big|_{q_2=\dot{q}_2=0} - U_0\big|_{q_2=0}$（$T$ 是沿 $\gamma$ 运动的动能）。
+\end{theorem}
+
+这样，当 $N \to \infty$ 时，由关于 $q_1$ 和 $q_2$ 的拉格朗日方程导出了关于 $q_1 = \psi(t)$ 的拉格朗日方程。
+
+现用 $n$ 个质点的 $3n$ 维构形空间代替平面，它们组成一个具有度量 $\dd s^2 = \sum_{i=1}^n m_i\,\dd\bm{r}_i^2$（$m_i$ 为质量）的力学系，又用这 $3n$ 维空间的一个子流形作为 $\gamma$，$q_1$ 换成沿 $\gamma$ 的某些坐标 $\bm{q}_1$，$q_2$ 换成垂直于 $\gamma$ 方向上的某些坐标 $\bm{q}_2$，也会得到完全一样的结果。若位能的形状是
+\[
+  U = U_0(\bm{q}_1) + N\bm{q}_2^2,
+\]
+则当 $N \to \infty$ 时，将由拉格朗日函数为
+\[
+  L_* = T\big|_{\bm{q}_2=\dot{\bm{q}}_2=0} - U_0\big|_{\bm{q}_2=0}
+\]
+的拉格朗日方程定义 $\gamma$ 上的一个运动。
+
+\subsection*{B\quad 具有约束的力学系的定义}
+
+我们将不证明以上定理\footnote{证明基于这样一个事实：由于能量守恒，动点不可能离 $\gamma$ 比 $cN^{-\frac{1}{2}}$ 更远，而当 $N \to \infty$ 时这个距离趋向零。}，但也不去用它。我们只需要它来说明下面定义是有道理的。
+
+\begin{definition}{具有理想完整约束的力学系}{ch04-holonomic-def}
+  令 $\gamma$ 为质量为 $m_1, \cdots, m_n$ 的点 $\bm{r}_1, \cdots, \bm{r}_n$ 所成的 $3n$ 维构形空间中的 $m$ 维曲面。令 $\bm{q} = (q_1, \cdots, q_m)$ 是 $\gamma$ 上的某坐标系：$\bm{r}_i = \bm{r}_i(\bm{q})$。则由以下方程所描述的力学系称为具有 $3n - m$ 个\textbf{理想完整约束}的 $n$ 质点力学系：
+  \[
+    \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{\bm{q}}}\right) = \frac{\partial L}{\partial \bm{q}}, \qquad L = \frac{1}{2}\sum m_i \dot{\bm{r}}_i^2 - U(\bm{q}).
+  \]
+  曲面 $\gamma$ 称为具有约束的力学系之\textbf{构形空间}。
+\end{definition}
+
+若曲面 $\gamma$ 由 $k = 3n - m$ 个函数无关方程 $f_1(\bm{r}) = 0, \cdots, f_k(\bm{r}) = 0$ 给出，我们就说这个力学系受到关系式 $f_1 = 0, \cdots, f_k = 0$ 的约束。
+
+完整约束也可以定义为具有很大位能的力学系之极限情况。这些约束在力学上的意义在于实验证实了许多力学系以程度不同的精确性属于这一类。
+
+由此以往，为简单起见我们就称理想完整约束为约束。本书中不考虑其它约束。
+
+% ============================================================
+\section{\S 18\quad 微分流形}
+\label{sec:18}
+
+一个具有约束的力学系的构形空间是一个微分流形。我们将在本节中给出关于微分流形的基本的事实。
+
+\subsection*{A\quad 微分流形的定义}
+
+一个集合 $M$ 若有有限多或可数多个\textbf{区图}而其每点均可以至少在一个区图中表示，就说 $M$ 上有一个\textbf{微分流形构造}。
+
+区图就是欧氏坐标空间 $\bm{q} = (q_1, \cdots, q_n)$ 中的开集 $U$ 以及由 $U$ 到 $M$ 的某个子集上的一对一映射 $\varphi$，$\varphi: U \to \varphi U \subset M$。
+
+若两个区图 $U$ 与 $U'$ 中的点 $p$ 与 $p'$ 在 $M$ 中有相同的象，则 $p$ 与 $p'$ 各有邻域 $V \subset U$ 与 $V' \subset U'$ 在 $M$ 中也有相同的象（图~\ref{fig:056}）。这样就得到一个映射 $\varphi'^{-1}\varphi: V \to V'$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig056.tex}
+  \caption{相容的区图}
+  \label{fig:056}
+\end{figure}
+
+这是由欧氏空间 $\bm{q}$ 中的区域 $V$ 到欧氏空间 $\bm{q}'$ 中的区域 $V'$ 上的映射，而由 $n$ 个 $n$ 元函数给出，$\bm{q}' = \bm{q}'(\bm{q})$，（$\bm{q} = \bm{q}(\bm{q}')$）。若 $\bm{q}'(\bm{q})$ 和 $\bm{q}(\bm{q}')$ 都可微\footnote{这里所谓可微是指 $r$ 次连续可微：$r$ 的确实的值（$1 \leqslant r \leqslant \infty$）无关紧要（例如我们可取 $r = \infty$）。}，就说这两个区图是\textbf{相容的}。
+
+\textbf{图册}就是相容区图的并。若两个图册之并仍为图册，就说它们是\textbf{等价的}。
+
+\textbf{微分流形}就是等价图册的类。我们只考虑连通\footnote{若一流形不能分成两个分离的非空开子集之并，就说它是连通的。}流形。于是对所有区图，数 $n$ 都相同，称为流形的\textbf{维数}。
+
+流形上一点的邻域即此点在区图 $U$ 中的表示之一邻域在映射 $\varphi: U \to M$ 下的象。我们将设任意两个不同的点都有不相交的邻域。
+
+\subsection*{B\quad 例子}
+
+\par\medskip\noindent\textbf{例 1}\quad 欧氏空间 $\R^n$ 是一个流形，图册仅由一个区图组成。
+
+\par\medskip\noindent\textbf{例 2}\quad 球面 $S^2 = \{(x, y, z) : x^2 + y^2 + z^2 = 1\}$ 有微分流形构造，例如其一图册可由两个区图 $(U_i, \varphi_i,\ i = 1, 2)$ 用球极投影构成（图~\ref{fig:057}）。类似的作法适用于 $n$ 维球面
+\[
+  S^n = \Bigl\{(x_1, \cdots, x_{n+1}) : \sum x_i^2 = 1\Bigr\}.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig057.tex}
+  \caption{球面的图册}
+  \label{fig:057}
+\end{figure}
+
+\par\medskip\noindent\textbf{例 3}\quad 考虑一个平面摆。其构形空间——圆周 $S^1$——是一个流形。一个常用的图册是角坐标 $\varphi: \R^1 \to S^1$，$U_1 = (-\pi, \pi)$，$U_2 = (0, 2\pi)$（图~\ref{fig:058}）。
+
+\par\medskip\noindent\textbf{例 4}\quad “球面”数学摆的构形空间是二维球面 $S^2$（图~\ref{fig:058}）。
+
+\par\medskip\noindent\textbf{例 5}\quad “平面双摆”的构形空间是两个圆周的直积，即二维环面
+\[
+  T^2 = S^1 \times S^1.
+\]
+
+\par\medskip\noindent\textbf{例 6}\quad 球面双摆的构形空间是两个球面的直积，$S^2 \times S^2$。
+
+\par\medskip\noindent\textbf{例 7}\quad $(q_1, q_2)$ 平面上的刚性直线段的构形空间是流形 $\R^2 \times S^1$，坐标为 $(q_1, q_2, q_3)$（图~\ref{fig:059}）。它可用两个区图覆盖。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.60\textwidth}
+    \centering
+    \input{figures/tikz/fig058.tex}
+    \caption{平面摆、球面摆与平面双摆}
+    \label{fig:058}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.38\textwidth}
+    \centering
+    \input{figures/tikz/fig059.tex}
+    \caption{平面上一个线段的构形空间}
+    \label{fig:059}
+  \end{minipage}
+\end{figure}
+
+\par\medskip\noindent\textbf{例 8}\quad 设刚性直角三角形 $OAB$ 绕顶点 $O$ 运动。这三角形的位置可用三个数来表示：方向 $OA \in S^2$ 由两个数表示。若 $OA$ 已知，可以让 $OB \in S^1$ 绕轴 $OA$ 旋转（图~\ref{fig:060}）。
+
+与此三角形 $OAB$ 的位置相联结有一个正交右手标架，$\bm{e}_1 = OA / |OA|$，$\bm{e}_2 = OB / |OB|$，$\bm{e}_3 = [\bm{e}_1, \bm{e}_2]$。位置与标架的对应是一对一的；所以三角形的位置可用一个行列式为 $1$ 的三阶正交矩阵来表示。
+
+一切三阶方阵之集是 $9$ 维空间 $\R^9$。六个正交条件可以从上述 $\R^9$ 中区分出两个三维连通的矩阵流形，其行列式分别为 $+1$ 与 $-1$。三维空间的旋转（行列式 $+1$）构成一个群，称为 $\SO(3)$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig060.tex}
+  \caption{一个三角形的构形空间}
+  \label{fig:060}
+\end{figure}
+
+所以三角形 $OAB$ 的构形空间是 $\SO(3)$。
+
+\begin{arnoldprob}
+  证明 $\SO(3)$ 同胚于三维实射影空间。
+\end{arnoldprob}
+
+\begin{definition}{自由度}{ch04-dof}
+  构形空间的维数称为\textbf{自由度}。
+\end{definition}
+
+\par\medskip\noindent\textbf{例 9}\quad 考虑 $k$ 个铰接杆所成的封闭链条这个力学系。
+
+\begin{arnoldprob}
+  这个力学系的自由度是多少？
+\end{arnoldprob}
+
+\par\medskip\noindent\textbf{例 10}\quad \textbf{嵌入流形}。我们说 $M$ 是欧氏空间 $E^n$ 的一个 $k$ 维\textbf{嵌入子流形}（图~\ref{fig:061}），如果在每一点 $\bm{x} \in M$ 的一个邻域 $U$ 中都有 $n - k$ 个函数 $f_1: U \to \R$，$f_2: U \to \R$，$\cdots$，$f_{n-k}: U \to \R$ 使得 $U$ 与 $M$ 的交可由方程 $f_1 = 0, \cdots, f_{n-k} = 0$ 给出，而且矢量 $\grad f_1, \cdots, \grad f_{n-k}$ 在 $\bm{x}$ 点线性无关。
+
+容易给 $M$ 以流形构造，即在 $\bm{x}$ 的邻域中给出坐标系（怎样给法？）。% 原书印刷作“给 x 以流形构造”，按文意校为 M
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig061.tex}
+    \caption{嵌入子流形}
+    \label{fig:061}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig062.tex}
+    \caption{切空间}
+    \label{fig:062}
+  \end{minipage}
+\end{figure}
+
+可以证明每个流形都可嵌入在某个欧氏空间中。在例~8 中 $\SO(3)$ 就是 $\R^9$ 的子集。
+
+\begin{arnoldprob}
+  证明 $\SO(3)$ 嵌入在 $\R^9$ 中而且是一个流形。
+\end{arnoldprob}
+
+\subsection*{C\quad 切空间}
+
+令 $M$ 是嵌入在 $E^n$ 中的一个 $k$ 维流形，则在每一点 $\bm{x}$ 都有一个 $k$ 维\textbf{切空间} $TM_{\bm{x}}$。具体说，它就是 $\{\grad f_1, \cdots, \grad f_{n-k}\}$ 的正交补（图~\ref{fig:062}）。切空间 $TM_{\bm{x}}$ 中以 $\bm{x}$ 为起点的矢量称为 $M$ 在 $\bm{x}$ 的\textbf{切矢量}。我们也可以把这些矢量直接定义为 $M$ 中曲线的速度矢量：
+\[
+  \dot{\bm{x}} = \lim_{t \to 0} \frac{\bm{\varphi}(t) - \bm{\varphi}(0)}{t}, \qquad \text{其中 } \bm{\varphi}(0) = \bm{x},\quad \bm{\varphi}(t) \in M.
+\]
+
+也可以不依赖于 $M$ 在 $E^n$ 中的嵌入而内蕴地定义切矢量。
+
+设有二曲线 $\bm{x} = \bm{\varphi}(t)$ 与 $\bm{x} = \bm{\psi}(t)$，$\bm{\varphi}(0) = \bm{\psi}(0) = \bm{x}$，而且在某个区图中 $\lim_{t \to 0} (\bm{\varphi}(t) - \bm{\psi}(t))/t = 0$，我们就说这两条曲线是等价的。这种等价关系称为相切，而且在任何区图中都成立（请证明！）。
+
+\begin{definition}{切矢量与切空间}{ch04-tangent-vec}
+  流形 $M$ 在 $\bm{x}$ 点的\textbf{切矢量}就是适合 $\bm{\varphi}(0) = \bm{x}$ 的曲线 $\bm{\varphi}(t)$ 在上述意义下的等价类。
+\end{definition}
+
+很容易定义切矢量乘以数和切矢量的加法两种运算。$M$ 在 $\bm{x}$ 的切矢量构成一个线性空间 $TM_{\bm{x}}$。这空间也称为 $M$ 在 $\bm{x}$ 的\textbf{切空间}。
+
+对于嵌入流形这个定义和前面说的定义是一致的。这定义的优点在于它可以适用于不嵌入在什么地方的抽象流形。
+
+\begin{definition}{切矢量的分量}{ch04-tangent-comp}
+  令 $U$ 为 $M$ 之某图册中的一个区图，其坐标为 $q_1, \cdots, q_n$。曲线 $\bm{q} = \bm{\varphi}(t)$ 的切矢量的\textbf{分量}即数 $\xi_1, \cdots, \xi_n$，这里 $\xi_i = (\dd\varphi_i/\dd t)\big|_{t=0}$。
+\end{definition}
+
+\subsection*{D\quad 切丛}
+
+$M$ 在其各点的切空间的并 $\bigcup_{\bm{x} \in M} TM_{\bm{x}}$ 有一个自然的微分流形构造，其维数两倍于 $M$ 的维数。
+
+这个流形称为 $M$ 之\textbf{切丛}，记作 $TM$。$TM$ 的点即在某点 $\bm{x}$ 切于 $M$ 的矢量 $\bm{\xi}$。$TM$ 的局部坐标作法如下。令 $q_1, \cdots, q_n$ 为 $M$ 上之局部坐标，$\xi_1, \cdots, \xi_n$ 是此坐标系下切矢量的分量。则 $(q_1, \cdots, q_n, \xi_1, \cdots, \xi_n)$ 这 $2n$ 个数给出 $TM$ 的一个局部坐标系。有时用 $\dd q_i$ 记 $\xi_i$。
+
+将切矢量 $\bm{\xi}$ 映到切点 $\bm{x} \in M$% 原书印刷作 x \in U，按文意校为 x \in M
+（在这点，矢量 $\bm{\xi}$ 与 $M$ 相切（$\bm{\xi} \in TM_{\bm{x}}$））的映射 $p: TM \to M$ 称为\textbf{自然投影}。点 $\bm{x} \in M$ 在自然投影下的原象 $p^{-1}(\bm{x})$ 即切空间 $TM_{\bm{x}}$。这空间称为切丛在 $\bm{x}$ 点的\textbf{纤维}。
+
+\subsection*{E\quad 黎曼流形}
+
+若 $M$ 是嵌入在欧氏空间中的一个流形，则欧氏空间中的度量使我们能量度曲线之长、矢量之交角、体积等等。所有这些量均可用切矢量之长来表示，即以给在每个切空间 $TM_{\bm{x}}$ 上的正定二次型来表示（图~\ref{fig:063}）：
+\[
+  TM_{\bm{x}} \to \R, \qquad \bm{\xi} \mapsto \langle \bm{\xi}, \bm{\xi} \rangle.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig063.tex}
+  \caption{黎曼度量}
+  \label{fig:063}
+\end{figure}
+
+例如流形上曲线之长可用这个二次型表为 $l(\gamma) = \int_{\bm{x}_0}^{\bm{x}_1} \sqrt{\langle \dd\bm{x}, \dd\bm{x} \rangle}$，而若此曲线用参数形式 $\gamma: [t_0, t_1] \to M$，$t \mapsto \bm{x}(t) \in M$ 给出，则
+\[
+  l(\gamma) = \int_{t_0}^{t_1} \sqrt{\langle \dot{\bm{x}}, \dot{\bm{x}} \rangle}\,\dd t.
+\]
+
+\begin{definition}{黎曼流形与黎曼度量}{ch04-riemannian}
+  每个切空间 $TM_{\bm{x}}$ 上均有一固定正定二次型 $\langle \bm{\xi}, \bm{\xi} \rangle$ 的微分流形称为\textbf{黎曼流形}。这个二次型称为其\textbf{黎曼度量}。
+\end{definition}
+
+\begin{note}
+  令 $U$ 为 $M$ 之某图册的一个区图，坐标为 $q_1, \cdots, q_n$。则黎曼度量可由以下公式给出：
+  \[
+    \dd s^2 = \sum_{i, j=1}^n a_{ij}(\bm{q})\,\dd q_i\,\dd q_j, \qquad a_{ij} = a_{ji},
+  \]
+  $\dd q_i$ 是一个切矢量的分量。
+
+  函数 $a_{ij}(\bm{q})$ 设为任意次可微。
+\end{note}
+
+\subsection*{F\quad 映射的微分}
+
+令 $f: M \to N$ 是流形 $M$ 到流形 $N$ 的映射。$f$ 称为\textbf{可微的}，若在 $M$ 与 $N$ 的局部坐标下 $f$ 由可微函数给出。
+
+\begin{definition}{映射的微分}{ch04-differential}
+  可微映射 $f: M \to N$ 在一点 $\bm{x} \in M$ 的\textbf{微分}是切空间之间的线性映射
+  \[
+    f_{*\bm{x}}: TM_{\bm{x}} \to TN_{f(\bm{x})}.
+  \]
+  它由以下方式来定义（图~\ref{fig:064}）：
+
+  令 $\bm{v} \in TM_{\bm{x}}$。考虑曲线 $\bm{\varphi}: \R \to M$，$\bm{\varphi}(0) = \bm{x}$，且速度矢量 $(\dd\bm{\varphi}/\dd t)\big|_{t=0} = \bm{v}$。$f_{*\bm{x}}\bm{v}$ 即曲线 $f \circ \bm{\varphi}: \R \to N$ 的速度矢量：
+  \[
+    f_{*\bm{x}}\bm{v} = \left.\frac{\dd}{\dd t}\right|_{t=0} f(\bm{\varphi}(t)).
+  \]
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig064.tex}
+  \caption{映射的微分}
+  \label{fig:064}
+\end{figure}
+
+\begin{arnoldprob}
+  证明矢量 $f_{*\bm{x}}\bm{v}$ 不依赖于曲线 $\bm{\varphi}$，只依赖于矢量 $\bm{v}$。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  证明映射 $f_{*\bm{x}}: TM_{\bm{x}} \to TN_{f(\bm{x})}$ 是线性的。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  令 $\bm{x} = (x_1, \cdots, x_n)$ 是 $\bm{x} \in M$ 邻域中的坐标，$\bm{y} = (y_1, \cdots, y_m)$% 原书印刷末项作 y_n，按一般维数校为 y_m
+  是 $\bm{y} \in N$ 邻域中的坐标。$\bm{\xi}$ 是矢量 $\bm{v}$ 之分量的集，$\bm{\eta}$ 为矢量 $f_{*\bm{x}}\bm{v}$ 之分量的集。证明
+  \[
+    \bm{\eta} = \frac{\partial \bm{y}}{\partial \bm{x}}\,\bm{\xi}, \qquad \text{即 } \eta_i = \sum_j \frac{\partial y_i}{\partial x_j}\,\xi_j.
+  \]
+\end{arnoldprob}
+
+对一切 $\bm{x}$，取 $f_{*\bm{x}}$ 之并，即得整个切丛的映射
+\[
+  f_*: TM \to TN, \qquad f_*\bm{v} = f_{*\bm{x}}\bm{v} \quad \text{若 } \bm{v} \in TM_{\bm{x}}.
+\]
+
+\begin{arnoldprob}
+  证明 $f_*$ 是可微映射。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  令 $f: M \to N$，$g: N \to K$ 而 $h = g \circ f: M \to K$。证明 $h_* = g_* \circ f_*$。
+\end{arnoldprob}
+
+% ============================================================
+\section{\S 19\quad 拉格朗日动力系统}
+\label{sec:19}
+
+在本节中我们将定义流形上的拉格朗日动力系统。具有完整约束的力学系是一个特例。
+
+\subsection*{A\quad 拉格朗日动力系统的定义}
+
+令 $M$ 为一微分流形，$TM$ 为其切丛，$L: TM \to \R$ 为一可微函数。映射 $\gamma: \R \to M$ 称为具有构形流形 $M$ 及拉格朗日函数 $L$ 的\textbf{拉格朗日动力系统}中的运动，如果 $\gamma$ 是以下泛函的驻定曲线：
+\[
+  \Phi(\gamma) = \int_{t_0}^{t_1} L(\gamma, \dot{\gamma})\,\dd t,
+\]
+这里 $\dot{\gamma}$ 是速度矢量，$\dot{\gamma} \in TM_{\gamma(t)}$。
+
+\par\medskip\noindent\textbf{例}\quad 令 $M$ 是坐标为 $\bm{q} = (q_1, \cdots, q_n)$ 的坐标空间的区域，拉格朗日函数 $L: TM \to \R$ 可以写成 $2n$ 个变量之函数 $L(\bm{q}, \dot{\bm{q}})$。如我们在节~12 中讲过的那样，一个随时间运动的点的坐标的演化满足拉格朗日方程组。
+
+\begin{theorem}{流形上的拉格朗日方程组}{ch04-lagrange-eq}
+  流形上的拉格朗日动力系统中动点 $\gamma(t)$ 的局部坐标 $\bm{q} = (q_1, \cdots, q_n)$ 之演化满足拉格朗日方程组
+  \[
+    \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{\bm{q}}} = \frac{\partial L}{\partial \bm{q}},
+  \]
+  $L(\bm{q}, \dot{\bm{q}})$ 是函数 $L: TM \to \R$ 在 $TM$ 的坐标 $\bm{q}, \dot{\bm{q}}$ 中的表达式。
+\end{theorem}
+
+我们时常遇到以下的特例。
+
+\subsection*{B\quad 自然的动力系统}
+
+令 $M$ 为一黎曼流形，各切空间上的二次型
+\[
+  T = \frac{1}{2}\langle \bm{v}, \bm{v} \rangle, \qquad \bm{v} \in TM_{\bm{x}}
+\]
+称为\textbf{动能}。一个可微函数 $U: M \to \R$ 称为\textbf{位能}。
+
+\begin{definition}{自然的动力系统}{ch04-natural-sys}
+  黎曼流形上的拉格朗日动力系统若其拉格朗日函数是动能与位能之差：$L = T - U$，就称为\textbf{自然的动力系统}。
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad 考虑由 $(x, y)$ 平面上长为 $l$ 的直线段连接的两个质点 $m_1$ 与 $m_2$。则在两自由点 $(x_1, y_1)$、$(x_2, y_2)$ 的四维构形空间 $\R^2 \times \R^2$ 中由条件 $\sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2} = l$（图~\ref{fig:065}）定义一个三维构形空间：
+\[
+  M = \R^2 \times S^1 \subset \R^2 \times \R^2.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig065.tex}
+  \caption{平面上之线段}
+  \label{fig:065}
+\end{figure}
+
+在四维空间 $(x_1, x_2, y_1, y_2)$ 的切空间上有一个二次型
+\[
+  m_1(\dot{x}_1^2 + \dot{y}_1^2) + m_2(\dot{x}_2^2 + \dot{y}_2^2).
+\]
+我们的三维流形，因其嵌入在此四维流形中，具有黎曼度量。这样得到的完整力学系在力学中称为 $(x, y)$ 平面上的定长线段。它的动能是
+\[
+  T = m_1\frac{\dot{x}_1^2 + \dot{y}_1^2}{2} + m_2\frac{\dot{x}_2^2 + \dot{y}_2^2}{2}.
+\]
+
+\subsection*{C\quad 具有完整约束的力学系}
+
+我们已在节~17 中定义了具有完整约束的质点力学系的概念。我们现在证明它是自然的。
+
+把具有约束的力学系的构形流形 $M$ 看作是嵌入在自由质点组的 $3n$ 维构形空间中。$3n$ 维空间的黎曼度量由二次形 $\sum_{i=1}^n m_i \dot{\bm{r}}_i^2$ 给出。具有位能 $U$ 的嵌入黎曼流形 $M$ 与节~17 中定义的力学系一样，亦即与位能为 $U + N\bm{q}_2^2$ 的力学系当 $N \to \infty$ 时的极限情况一样，这时位能在 $M$ 之外急增。
+
+\subsection*{D\quad 求解具有约束的问题的程序}
+
+\begin{enumerate}
+  \item 定出构形流形并在其各点附近引入坐标 $q_1, \cdots, q_k$。
+  \item 把动能表为广义速度的二次型
+  \[
+    T = \frac{1}{2}\sum a_{ij}(\bm{q})\,\dot{q}_i \dot{q}_j.
+  \]
+  \item 作出拉格朗日函数 $L = T - U(\bm{q})$，求解拉格朗日方程。
+\end{enumerate}
+
+\par\medskip\noindent\textbf{例}\quad 考虑质量为 $1$ 的质点在三维空间旋转面（图~\ref{fig:066}）上的运动。可以证明轨道是测地线。此曲面在柱坐标 $r, \varphi, z$ 下可以（局部地）表为 $r = r(z)$ 或 $z = z(r)$。在坐标 $\varphi$ 与 $z$ 下动能是
+\[
+  T = \frac{1}{2}(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) = \frac{1}{2}\bigl[(1 + r_z'^2)\dot{z}^2 + r^2(z)\dot{\varphi}^2\bigr],
+\]
+而在坐标 $r$ 与 $\varphi$ 下
+\[
+  T = \frac{1}{2}(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) = \frac{1}{2}\bigl[(1 + z_r'^2)\dot{r}^2 + r^2\dot{\varphi}^2\bigr],
+\]
+这里我们用了 $\dot{x}^2 + \dot{y}^2 = \dot{r}^2 + r^2\dot{\varphi}^2$。
+
+拉格朗日函数 $L$ 就是 $T$。在两个坐标系下 $\varphi$ 都是循环坐标。相应的动量守恒；但 $p_\varphi = r^2\dot{\varphi}$ 正是角动量的 $z$ 坐标分量。因为这个力学系自由度为 $2$，知道一个循环坐标即可完全解出这个问题（参照节~15 系~3）。
+
+用略有不同的推理可以更容易地得到轨道的清楚的图形。用 $\alpha$ 记轨道与子午线之交角，我们有 $r\dot{\varphi} = |\bm{v}|\sin\alpha$，$|\bm{v}|$ 是速度矢量的大小（图~\ref{fig:066}）。
+
+由能量守恒，$H = L = T$ 不变。因此 $|\bm{v}| = \const$。因此 $p_\varphi$ 的守恒律就成为“克莱罗（Clairaut）定理”：
+\[
+  r\sin\alpha = \const.
+\]
+
+这个关系式表明运动在 $|\sin\alpha| \leqslant 1$ 即在区域 $r \geqslant r_0 \sin\alpha_0$\footnote{$(r_0, \alpha_0)$ 是 $t = 0$ 时 $r$ 与 $\alpha$ 之值——日译本注。} 中发生，而且轨道与子午线的偏角随 $r$ 之减少而增加。当半径达到其最小可能值 $r = r_0 \sin\alpha_0$ 后，轨道折回到 $r$ 较大的区域（图~\ref{fig:067}）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig066.tex}
+    \caption{旋转曲面}
+    \label{fig:066}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\textwidth}
+    \centering
+    \input{figures/tikz/fig067.tex}
+    \caption{旋转面上的测地线}
+    \label{fig:067}
+  \end{minipage}
+\end{figure}
+
+\begin{arnoldprob}
+  证明旋转曲面上的测地线分成三类：子午线、闭曲线与环 $r \geqslant c$ 中稠密的测地线。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  讨论环面 $\bigl((r - R)^2 + z^2 = \rho^2\bigr)$% 原书印刷作 (r - R^2) + z^2 = \rho^2，按环面方程校正
+  上的测地线之性状。
+\end{arnoldprob}
+
+\subsection*{E\quad 非自治系统}
+
+非自治拉格朗日动力系统与我们迄今所讨论的自治系统的区别在于其拉格朗日函数还依赖于时间：
+\[
+  L: TM \times \R \to \R, \qquad L = L(\bm{q}, \dot{\bm{q}}, t).
+\]
+特别是，在一个自然的非自治系统中，动能和位能均依赖于时间：
+\[
+  T: TM \times \R \to \R, \qquad U: M \times \R \to \R,
+\]
+\[
+  T = T(\bm{q}, \dot{\bm{q}}, t), \qquad U = U(\bm{q}, t).
+\]
+
+具有依赖于时间的完整约束的 $n$ 个质点的力学系，可以用自由力学系的构形空间之依赖于时间的子流形来定义。这个子流形可由映射
+\[
+  i: M \times \R \to E^{3n}, \qquad i(\bm{q}, t) = \bm{x}
+\]
+来给出。它对每个固定的 $t \in \R$ 定义了一个嵌入 $M \to E^{3n}$。节~D 的程序对非自治系统仍适用。
+
+\par\medskip\noindent\textbf{例}\quad 考虑珠子在半径为 $r$ 的铅直圆周上的运动（图~\ref{fig:068}），此圆周以角速度 $\omega$ 绕过圆心 $O$ 的铅直轴旋转。圆周即流形 $M$。令 $q$ 表示自圆周最高点量起的角坐标。
+
+令 $x, y, z$ 为 $E^3$ 的坐标，以圆心 $O$ 为原点，铅直轴为 $z$ 轴。令 $\varphi$ 为圆周所在的平面与 $xOz$ 平面之交角。由假设，$\varphi = \omega t$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig068.tex}
+  \caption{旋转圆周上的珠子}
+  \label{fig:068}
+\end{figure}
+
+映射 $i: M \times \R \to E^3$ 的公式如下：
+\[
+  i(q, t) = (r\sin q \cos\omega t,\ r\sin q \sin\omega t,\ r\cos q).
+\]
+用此式（或更简单些，利用“无穷小直角三角形”）可得
+\[
+  T = \frac{m}{2}(\omega^2 r^2 \sin^2 q + r^2 \dot{q}^2), \qquad U = mgr\cos q.
+\]
+在这个情况，尽管约束与时间有关，动能位能却与时间无关。此外，拉格朗日函数也和动能为
+\[
+  T_* = \frac{M}{2}\dot{q}^2, \qquad M = mr^2,
+\]
+而位能为
+\[
+  V = A\cos q - B\sin^2 q, \qquad A = mgr, \quad B = \frac{m}{2}\omega^2 r^2
+\]
+的一维力学系的拉格朗日函数一样。相图之形状与 $A$ 和 $B$ 之比值有关。对于 $2B < A$（即圆周旋转得足够慢，使得 $\omega^2 r < g$），珠子的最低位置（$q = \pi$）是稳定的，而且它和数学摆（$\omega = 0$）的情况在运动的特征上大体相同。
+
+对于 $2B > A$，即圆周旋转相当快，珠子之最低位置变成不稳定的了；另一方面，在圆周上出现了珠子的另外两个稳定位置，即 $\cos q = -A / (2B) = -g / (\omega^2 r)$ 处。珠子在一切可能的初始位置下的性态从它在 $(q, \dot{q})$ 平面上的相曲线的形状可以清楚地看到（图~\ref{fig:069}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig069.tex}
+  \caption{珠子的有效位能和相平面}
+  \label{fig:069}
+\end{figure}
+
+% ============================================================
+\section{\S 20\quad E. 诺特定理}
+\label{sec:20}
+
+种种守恒律（如动量、角动量之守恒等等）都是如下一般定理的特例：
+
+相应于拉格朗日系统的每一个保持拉格朗日函数的单参数微分同胚群，必有运动方程组的一个首次积分。
+
+\subsection*{A\quad 定理的陈述}
+
+令 $M$ 为一光滑流形。$L: TM \to \R$ 是切丛 $TM$ 上的光滑函数。再令 $h: M \to M$ 为一光滑映射。
+
+\begin{definition}{拉格朗日系统容许的映射}{ch04-admit-map}
+  我们说拉格朗日系统 $(M, L)$ \textbf{容许映射} $h$，如果对任意切矢量 $\bm{v} \in TM$ 均有
+  \[
+    L(h_*\bm{v}) = L(\bm{v}).
+  \]
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad 令 $M = \{(x_1, x_2, x_3)\}$，$L = (m/2)(\dot{x}_1^2 + \dot{x}_2^2 + \dot{x}_3^2) - U(x_2, x_3)$。这个系统容许沿 $x_1$ 轴的平移 $h: (x_1, x_2, x_3) \mapsto (x_1 + s, x_2, x_3)$，但一般不容许沿 $x_2$ 轴的平移。
+
+\begin{theorem}{诺特定理}{ch04-noether}
+  若系统 $(M, L)$ 容许一个单参数微分同胚群 $h^s: M \to M$，$s \in \R$，则相应于 $L$ 的拉格朗日方程组有一个首次积分 $I: TM \to \R$。
+
+  在 $M$ 的局部坐标 $\bm{q}$ 下，首次积分 $I$ 可写为
+  \[
+    I(\bm{q}, \dot{\bm{q}}) = \left.\frac{\partial L}{\partial \dot{\bm{q}}}\cdot\frac{\dd h^s(\bm{q})}{\dd s}\right|_{s=0}.
+  \]
+\end{theorem}
+
+\subsection*{B\quad 证明}
+
+\begin{proof}
+先设 $M = \R^n$ 为坐标空间。令 $\bm{\varphi}: \R \to M$，$\bm{q} = \bm{\varphi}(t)$ 是拉格朗日方程组的解。因为 $h^s$ 保持 $L$，所以解的平移 $h^s \circ \bm{\varphi}: \R \to M$ 对任意 $s$ 仍适合拉格朗日方程组\footnote{有些教本的作者错误地认为其逆也成立，即若 $h^s$ 把解变为解，则它必定保持 $L$。}。
+
+考虑由 $\bm{q} = \bm{\Phi}(s, t) = h^s(\bm{\varphi}(t))$ 给出的映射 $\bm{\Phi}: \R \times \R \to \R^n$（图~\ref{fig:070}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig070.tex}
+  \caption{诺特定理}
+  \label{fig:070}
+\end{figure}
+
+用 $\dot{\phantom{x}}$ 记对 $t$ 的导数，用 $'$ 记对 $s$ 的导数。由假设
+\begin{equation}
+  \label{eq:ch04-noether-1}
+  0 = \frac{\partial L(\bm{\Phi}, \dot{\bm{\Phi}})}{\partial s}
+    = \frac{\partial L}{\partial \bm{q}} \cdot \bm{\Phi}' + \frac{\partial L}{\partial \dot{\bm{q}}} \cdot \dot{\bm{\Phi}}',
+\end{equation}
+这里 $L$ 的偏导数是在点 $\bm{q} = \bm{\Phi}(s, t)$，$\dot{\bm{q}} = \dot{\bm{\Phi}}(s, t)$ 处取的。
+
+上面已经说了，映射 $\bm{\Phi}\big|_{s=\const}: \R \to \R^n$ 对任意固定的 $s$ 都适合拉格朗日方程组
+\[
+  \frac{\partial}{\partial t}\left[\frac{\partial L}{\partial \dot{\bm{q}}}(\bm{\Phi}(s, t), \dot{\bm{\Phi}}(s, t))\right]
+  = \frac{\partial L}{\partial \bm{q}}(\bm{\Phi}(s, t), \dot{\bm{\Phi}}(s, t)).
+\]
+引入记号 $\bm{F}(s, t) = (\partial L / \partial \dot{\bm{q}})(\bm{\Phi}(s, t), \dot{\bm{\Phi}}(s, t))$ 并在~\eqref{eq:ch04-noether-1} 中将 $\frac{\partial L}{\partial \bm{q}}$ 代以 $\partial \bm{F}/\partial t$，则得
+\begin{align*}
+  0 &= \left(\frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{\bm{q}}}\right)\cdot \bm{q}'
+       + \frac{\partial L}{\partial \dot{\bm{q}}}\cdot\left(\frac{\dd}{\dd t}\bm{q}'\right) \\
+    &= \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{\bm{q}}}\cdot \bm{q}'\right) = \frac{\dd I}{\dd t}.
+\end{align*}
+\end{proof}
+
+\begin{note}
+  上面是用局部坐标 $\bm{q}$ 来定义首次积分 $I = (\partial L/\partial \dot{\bm{q}})\cdot \bm{q}'$ 的。但是可证明 $I(\bm{v})$ 之值并不依赖于坐标系 $\bm{q}$ 的选取。
+
+  事实上，$I$ 是 $L(\bm{v})$ 当矢量 $\bm{v} \in TM_{\bm{x}}$ 在 $TM_{\bm{x}}$ 内以速度 $\left.\left(\frac{\dd}{\dd s} h^s \bm{x}\right)\right|_{s=0}$ 变化时的变率。因此 $I(\bm{v})$ 可以作为切矢量 $\bm{v} \in TM_{\bm{x}}$ 之函数而适当定义。当 $M$ 是流形时，也可以同样方式证明诺特定理。
+\end{note}
+
+\subsection*{C\quad 例子}
+
+\par\medskip\noindent\textbf{例 1}\quad 考虑一组质量分别为 $m_i$ 的质点组：
+\[
+  L = \sum m_i \dot{\bm{x}}_i^2 / 2 - U(\bm{x}), \qquad \bm{x}_i = x_{i1}\bm{e}_1 + x_{i2}\bm{e}_2 + x_{i3}\bm{e}_3,
+\]
+并有约束条件 $f_j(\bm{x}) = 0$。设此质点组容许沿 $\bm{e}_1$ 轴的平移：
+\[
+  h^s: \bm{x}_i \mapsto \bm{x}_i + s\bm{e}_1 \qquad \text{对一切 } i,
+\]
+换言之，即设约束允许质点组整个地沿 $\bm{e}_1$ 轴运动，而且这时位能也不改变。
+
+由诺特定理可得：若一质点组容许沿 $\bm{e}_1$ 轴平移，则质心在 $\bm{e}_1$ 轴上的投影作匀速直线运动。
+
+事实上 $\left.\left(\frac{\dd}{\dd s} h^s \bm{x}_i\right)\right|_{s=0} = \bm{e}_1$。由节~B 末的注，量
+\[
+  I = \sum \frac{\partial L}{\partial \dot{\bm{x}}_i}\cdot \bm{e}_1 = \sum m_i \dot{x}_{i1}
+\]
+守恒，即动量的第一个分量 $P_1$ 守恒。对于无约束的质点组，我们前已证明过这一点。
+
+\par\medskip\noindent\textbf{例 2}\quad 若质点组容许绕 $\bm{e}_1$ 轴旋转，则相对于此轴的角动量
+\[
+  M_1 = \sum_i \bigl([\bm{x}_i, m_i \dot{\bm{x}}_i],\, \bm{e}_1\bigr)
+\]
+守恒。
+
+容易验证，若 $h^s$ 是绕 $\bm{e}_1$ 轴旋转一个角 $s$，则 $(\dd/\dd s)\big|_{s=0} h^s \bm{x}_i = [\bm{e}_1, \bm{x}_i]$，由此可知
+\[
+  I = \sum_i \frac{\partial L}{\partial \dot{\bm{x}}_i}\cdot[\bm{e}_1, \bm{x}_i]
+    = \sum_i \bigl(m_i \dot{\bm{x}}_i,\, [\bm{e}_1, \bm{x}_i]\bigr)
+    = \sum_i \bigl([\bm{x}_i, m_i \dot{\bm{x}}_i],\, \bm{e}_1\bigr).
+\]
+
+\begin{arnoldprob}[1]
+  设质点在等角螺线 $x = \cos\varphi,\ y = \sin\varphi,\ z = c\varphi$ 的场中运动。找出相应于这种螺旋对称性的守恒律。
+
+  \par\smallskip\noindent\textbf{答}\quad 任一质点组若容许螺旋运动且使以上螺线不变，则量 $I = cP_3 + M_3$ 守恒。
+\end{arnoldprob}
+
+\begin{arnoldprob}[2]
+  设刚体因惯性运动。证明其质心作匀速直线运动。若质心不动，则相应于质心的角动量守恒。
+\end{arnoldprob}
+
+\begin{arnoldprob}[3]
+  若重刚体在运动中其中某点 $O$ 固定，什么量守恒？若此物体关于某个过 $O$ 的轴对称，又如何？
+\end{arnoldprob}
+
+\begin{arnoldprob}[4]
+  将诺特定理推广到非自治拉格朗日动力系统。
+  \begin{arnoldhint}
+    令 $M_1 = M \times \R$ 为拓广的构形空间（构形流形 $M$ 与时间轴 $\R$ 的直积）。
+
+    定义函数 $L_1: TM_1 \to \R$ 为
+    \[
+      L\,\frac{\dd t}{\dd\tau};
+    \]
+    在 $M_1$ 之局部坐标系 $\bm{q}, t$ 下它的定义是
+    \[
+      L_1\!\left(\bm{q}, t, \frac{\dd\bm{q}}{\dd\tau}, \frac{\dd t}{\dd\tau}\right)
+      = L\!\left(\bm{q}, \frac{\dd\bm{q}/\dd\tau}{\dd t/\dd\tau}, t\right)\frac{\dd t}{\dd\tau}.
+    \]
+    对拉格朗日动力系统 $(M_1, L_1)$ 应用诺特定理。
+
+    若 $L_1$ 容许变换 $h^s: M_1 \to M_1$，可得一首次积分 $I_1: TM_1 \to \R$。因 $\int L\,\dd t = \int L_1\,\dd\tau$，这就化为原系统的首次积分 $I: TM \times \R \to \R$。若在 $M_1$ 的局部坐标 $(\bm{q}, t)$ 中 $I_1 = I_1(\bm{q}, t, \dd\bm{q}/\dd\tau, \dd t/\dd\tau)$，则 $I(\bm{q}, \dot{\bm{q}}, t) = I_1(\bm{q}, t, \dot{\bm{q}}, 1)$。
+
+    特别是，若 $L$ 不含时间，$L_1$ 容许对时间的平移，$h^s(\bm{q}, t) = (\bm{q}, t + s)$。相应的首次积分就是能量。
+  \end{arnoldhint}
+\end{arnoldprob}
+
+% ============================================================
+\section{\S 21\quad 达朗贝尔原理}
+\label{sec:21}
+
+我们将在这里给具有完整约束的质点组以新定义，并且证明它和节~17 中给的定义的等价性。
+
+\subsection*{A\quad 例子}
+
+考虑完整组 $(M, L)$，$M$ 是三维空间 $\{\bm{x}\}$ 中的一个曲面；
+\[
+  L = \frac{1}{2}m\dot{\bm{x}}^2 - U(\bm{x}).
+\]
+用力学的语言说就是“质量为 $m$ 的质点必留在光滑曲面 $M$ 上”。
+
+考虑这点的运动 $\bm{x}(t)$，若能满足牛顿方程 $m\ddot{\bm{x}} + \partial U/\partial\bm{x} = 0$，则在无外力（$U = 0$）时，它的轨迹应是一条直线而不会% 原书印刷漏印“不”字
+位于曲面 $M$ 上。
+
+从牛顿的观点看来，这表明应有一个新力以“迫使该点留在曲面上”。
+
+\begin{definition}{约束力}{ch04-reaction-force}
+  $\bm{R} = m\ddot{\bm{x}} + \partial U/\partial\bm{x}$ 称为\textbf{约束力}（图~\ref{fig:071}）。
+\end{definition}
+
+如果把约束力 $\bm{R}(t)$ 也考虑进来，牛顿方程显然就能满足：
+\[
+  m\ddot{\bm{x}} = -\frac{\partial U}{\partial\bm{x}} + \bm{R}.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig071.tex}
+  \caption{约束力}
+  \label{fig:071}
+\end{figure}
+
+如果把我们的有约束的力学系看作具有位能 $U + NU_1$ 的力学系当 $N \to \infty$ 时的极限，约束力的物理意义就清楚了，这里 $U_1(\bm{x}) = \rho^2(\bm{x}, M)$。对于大的 $N$，约束位能 $NU_1$ 产生一个急速改变的力 $\bm{F} = -N\partial U_1/\partial\bm{x}$；若取极限（$N \to \infty$），则 $\bm{x}$ 在 $M$ 附近振荡时力 $\bm{F}$ 的平均值就是 $\bm{R}$。力 $\bm{F}$ 垂直于 $M$。
+
+因此约束力 $\bm{R}$ 垂直于 $M$：$(\bm{R}, \bm{\xi}) = 0$ 对任意切矢量 $\bm{\xi}$ 成立。
+
+\subsection*{B\quad 达朗贝尔原理的陈述}
+
+在力学中，构形流形的切矢量称为\textbf{虚位移}。达朗贝尔原理是说对任意虚位移 $\bm{\xi}$，
+\[
+  \left(m\ddot{\bm{x}} + \frac{\partial U}{\partial\bm{x}},\, \bm{\xi}\right) = 0,
+\]
+或者换个说法就是，约束力在任意虚位移上作的功为零。
+
+对质量各为 $m_i$ 的点 $\bm{x}_i$ 的质点组，约束力 $\bm{R}_i$ 定义为 $m_i\ddot{\bm{x}}_i + (\partial U/\partial\bm{x}_i)$，而达朗贝尔原理的形式是 $\sum (\bm{R}_i, \bm{\xi}_i) = 0$，即 $\sum \bigl((m_i\ddot{\bm{x}}_i + (\partial U/\partial\bm{x}_i)),\, \bm{\xi}_i\bigr) = 0$，亦即约束力在任意虚位移上的功总和为零。
+
+具有这个性质的约束称为\textbf{理想约束}。
+
+若将具有完整约束的质点组定义为 $N \to \infty$ 时的极限，则达朗贝尔--拉格朗日原理成为一个定理：上面概述了它在最简单情况下的证明。
+
+然而，也可以用达朗贝尔--拉格朗日原理来定义理想完整约束。这样，关于有完整约束的力学系我们就有了三个定义：
+\begin{enumerate}
+  \item 它是位能为 $U + NU_1$ 的力学系当 $N \to \infty$ 时的极限。
+  \item 它是一个完整力学系 $(M, L)$，$M$ 是一个无约束的质点组之构形空间的光滑子流形，$L$ 是拉格朗日函数。
+  \item 它是符合于达朗贝尔--拉格朗日原理的力学系。
+\end{enumerate}
+
+这三个定义在数学上是等价的。
+
+$(1) \Rightarrow (2)$ 和 $(1) \Rightarrow (3)$ 的证明上面已经概述过了，下面不再详述。现在我们要证明 $(2) \Leftrightarrow (3)$。
+
+\subsection*{C\quad 达朗贝尔原理与变分原理的等价性}
+
+令 $M$ 为欧氏空间的子流形，$M \subset \R^N$，$\bm{x}: \R \to M$ 为一曲线，而且 $\bm{x}(t_0) = \bm{x}_0$，$\bm{x}(t_1) = \bm{x}_1$。
+
+\begin{definition}{条件驻定曲线}{ch04-cond-extremal}
+  曲线 $\bm{x}$ 称为作用量泛函
+  \[
+    \Phi = \int_{t_0}^{t_1} \left\{\frac{\dot{\bm{x}}^2}{2} - U(\bm{x})\right\}\dd t
+  \]
+  的\textbf{条件驻定曲线}，若其微分 $\delta\Phi$ 在以下条件下为零：变分是 $M$ 上连接 $\bm{x}_0$ 和 $\bm{x}_1$ 的邻近的曲线\footnotemark{}。
+\end{definition}
+\footnotetext{严格说来，要定义变分 $\delta\Phi$，就必须在 $M$ 上 $\bm{x}$ 附近的曲线之集合上定义一个矢量空间构造，可以用 $M$ 上的坐标来做这件事；然而一曲线成为条件驻定曲线这一点并不依赖于坐标的选取。}
+
+我们将把条件驻定曲线的变分条件写作
+\begin{equation}
+  \label{eq:ch04-dalembert-1}
+  \delta_M \Phi = 0.
+\end{equation}
+
+显然，方程~\eqref{eq:ch04-dalembert-1} 等价于 $M$ 上某局部坐标 $\bm{q}$ 下的拉格朗日方程组
+\[
+  \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{\bm{q}}} = \frac{\partial L}{\partial \bm{q}},
+  \qquad L = \frac{\dot{\bm{x}}^2}{2} - U(\bm{x}),\quad \bm{x} = \bm{x}(\bm{q}).
+\]
+
+\begin{theorem}{达朗贝尔原理与变分原理的等价性}{ch04-dalembert-equiv}
+  曲线 $\bm{x}: \R \to M \subset \R^N$ 是作用量的条件驻定曲线（即满足方程~\eqref{eq:ch04-dalembert-1}），当且仅当它适合达朗贝尔方程
+  \begin{equation}
+    \label{eq:ch04-dalembert-2}
+    \left(\ddot{\bm{x}} + \frac{\partial U}{\partial\bm{x}},\, \bm{\xi}\right) = 0, \qquad \forall\,\bm{\xi} \in TM_{\bm{x}}.
+  \end{equation}
+\end{theorem}
+
+\begin{lemma}{关于法线场的引理}{ch04-normal-field}
+  令 $\bm{f}: \{t : t_0 \leqslant t \leqslant t_1\} \to \R^N$ 为一连续矢量场% 原书印刷作“连续切矢量场”，按俄/英原著校为“连续矢量场”
+  。若对任一在 $\bm{x}$ 点切于 $M$ 的切矢量场 $\bm{\xi}$（即 $\bm{\xi}(t) \in TM_{\bm{x}(t)}$），且当 $t = t_0, t_1$ 时 $\bm{\xi}(t) = 0$，我们有
+  \[
+    \int_{t_0}^{t_1} \bm{f}(t)\cdot\bm{\xi}(t)\,\dd t = 0,
+  \]
+  则在每一点 $\bm{x}(t)$ 上 $\bm{f}(t)$ 均垂直于 $M$（即对每个矢量 $\bm{h} \in TM_{\bm{x}(t)}$ 均有 $(\bm{f}(t), \bm{h}) = 0$）（图~\ref{fig:072}）。
+\end{lemma}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig072.tex}
+  \caption{关于法线场的引理}
+  \label{fig:072}
+\end{figure}
+
+引理的证法就是重复节~12 中导出欧拉--拉格朗日方程的论证。
+
+\begin{proof}
+比较 $\Phi$ 在两条曲线 $\bm{x}(t)$ 和 $\bm{x}(t) + \bm{\xi}(t)$ 上之值，这里 $\bm{\xi}(t_0) = \bm{\xi}(t_1) = 0$。分部积分后即有
+\[
+  \delta\Phi = \int_{t_0}^{t_1} \left(\dot{\bm{x}}\cdot\dot{\bm{\xi}} - \frac{\partial U}{\partial\bm{x}}\cdot\bm{\xi}\right)\dd t
+             = -\int_{t_0}^{t_1} \left(\ddot{\bm{x}} + \frac{\partial U}{\partial\bm{x}}\right)\cdot\bm{\xi}\,\dd t.
+\]
+由此公式\footnote{点 $\bm{x}(t) + \bm{\xi}(t)$ 到 $M$ 之距离与 $\bm{\xi}(t)$ 比较是二阶小量。}显然知，方程~\eqref{eq:ch04-dalembert-1}，$\delta_M \Phi = 0$，等价于对于所有切矢量场 $\bm{\xi}(t) \in TM_{\bm{x}(t)}$（$\bm{\xi}(t_0) = \bm{\xi}(t_1) = 0$）均成立的方程
+\begin{equation}
+  \label{eq:ch04-dalembert-3}
+  \int_{t_0}^{t_1} \left(\ddot{\bm{x}} + \frac{\partial U}{\partial\bm{x}}\right)\cdot\bm{\xi}\,\dd t = 0.
+\end{equation}
+由引理（其中须设 $\bm{f} = \ddot{\bm{x}} + (\partial U/\partial\bm{x})$）知，方程~\eqref{eq:ch04-dalembert-3} 等价于达朗贝尔--拉格朗日方程~\eqref{eq:ch04-dalembert-2}。
+\end{proof}
+
+\subsection*{D\quad 注}
+
+\par\medskip\noindent\textbf{注 1}\quad 我们要从以上定理推导出质量为 $m_i$ 的具有完整约束的 $n$ 个质点 $\bm{x}_i \in \R^3$（$i = 1, \cdots, n$）之质点组的达朗贝尔--拉格朗日原理。
+
+在坐标系 $\overline{\bm{x}} = \{\overline{\bm{x}}_i = \sqrt{m_i}\,\bm{x}_i\}$ 下，动能 $T = \frac{1}{2}\sum m_i \dot{\bm{x}}_i^2 = \sum \frac{1}{2}\dot{\overline{\bm{x}}}_i^2$。
+
+由定理，最小作用原理的驻定曲线应满足
+\[
+  \left(\ddot{\overline{\bm{x}}} + \frac{\partial U}{\partial\overline{\bm{x}}},\, \overline{\bm{\xi}}\right) = 0
+\]
+（即 $\R^{3n}$ 中的点的达朗贝尔--拉格朗日原理：$3n$ 维反作用力在度量 $T$ 下垂直于流形 $M$）。回到坐标 $\bm{x}_i$，即有
+\begin{align*}
+  0 &= \sum_i \left(\sqrt{m_i}\,\ddot{\bm{x}}_i + \frac{\partial U}{\partial(\sqrt{m_i}\,\bm{x}_i)},\, \sqrt{m_i}\,\bm{\xi}_i\right) \\
+    &= \sum_i \left(m_i \ddot{\bm{x}}_i + \frac{\partial U}{\partial\bm{x}_i},\, \bm{\xi}_i\right).
+\end{align*}
+这就是前面已指出的那种形式的达朗贝尔--拉格朗日原理：反作用力在虚位移上之功的和为零。
+
+\par\medskip\noindent\textbf{注 2}\quad 若回到静力学，还可给达朗贝尔--拉格朗日原理稍许不同的形式。一个\textbf{平衡位置}即是一点 $\bm{x}_0$，它同时是一个运动的轨道：$\bm{x}(t) = \bm{x}_0$。
+
+设质点在力 $\bm{f} = -\frac{\partial U}{\partial\bm{x}}$ 影响下沿一光滑曲面 $M$ 运动。
+
+\begin{theorem}{平衡位置的条件}{ch04-equilibrium}
+  $M$ 上的点 $\bm{x}_0$ 是一平衡位置，当且仅当力在 $\bm{x}_0$ 点垂直于此曲面：即对一切 $\bm{\xi} \in TM_{\bm{x}_0}$，$(\bm{f}(\bm{x}_0), \bm{\xi}) = 0$。
+\end{theorem}
+
+这可用达朗贝尔--拉格朗日方程由 $\ddot{\bm{x}} = 0$ 这一事实得出。
+
+\begin{definition}{惯性力}{ch04-inertia-force}
+  $-m\ddot{\bm{x}}$ 称为\textbf{惯性力}。
+\end{definition}
+
+现在，达朗贝尔--拉格朗日原理成为：
+
+\begin{theorem}{达朗贝尔--拉格朗日原理（静力学形式）}{ch04-dalembert-static}
+  若将惯性力加到作用力上，$\bm{x}$ 变成平衡位置\footnotemark{}。
+\end{theorem}
+\footnotetext{准确地说应为，对每个 $t$，$\bm{x}(t)$ 是平衡位置。当势场与时间有关时，平衡位置的定义也容易理解，见注~3——日译本注。}
+
+\begin{proof}
+达朗贝尔方程
+\[
+  (-m\ddot{\bm{x}} + \bm{f},\, \bm{\xi}) = 0
+\]
+由前一个定理，表明了 $\bm{x}$ 是在力为 $-m\ddot{\bm{x}} + \bm{f}$ 的力学系统的平衡位置。
+\end{proof}
+
+对于质点组也有完全类似的命题成立：若 $\bm{x} = \{\bm{x}_i\}$ 是平衡位置，则作用力在虚位移上作的功和为零。若将惯性力 $-m_i\ddot{\bm{x}}_i(t)$ 加到作用力中，则 $\bm{x}(t)$ 变成平衡位置。
+
+这样，一个运动问题就化为在其它力作用下的平衡问题。
+
+\par\medskip\noindent\textbf{注 3}\quad 迄今我们未曾考虑约束依赖于时间的情况，以上所述全可不加改变地用于这种约束。
+
+\par\medskip\noindent\textbf{例}\quad 考虑沿一杆滑动的珠子，而此杆与铅直轴有倾角 $\alpha$ 且以角速度 $\omega$ 绕此轴旋转（重力不计）。我们取珠子到 $O$ 点的距离作为坐标 $q$（图~\ref{fig:073}）。动能和拉格朗日函数是
+\[
+  L = T = \frac{1}{2}mv^2 = \frac{1}{2}m\dot{q}^2 + \frac{1}{2}m\omega^2 r^2,
+\]
+\[
+  r = q\sin\alpha,
+\]
+拉格朗日方程为：$m\ddot{q} = m\omega^2 q\sin^2\alpha$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig073.tex}
+  \caption{旋转杆上的珠子}
+  \label{fig:073}
+\end{figure}
+
+各时刻的约束力均垂直于虚位移（即垂直于杆的方向），但并不总是垂直于真实的运动轨道。
+
+\par\medskip\noindent\textbf{注 4}\quad 很容易由达朗贝尔--拉格朗日方程导出各个守恒律。例如，若沿 $x_1$ 轴 $\bm{\xi}_i = \bm{e}_1$ 平移是一个虚位移，则约束力在此虚位移上的功之和为零：
+\[
+  \sum (\bm{R}_i, \bm{e}_1) = \Bigl(\sum \bm{R}_i,\, \bm{e}_1\Bigr) = 0.
+\]
+若将约束力看作外力，则我们有外力的第一分量之和为零。这意味着动量矢量的第一个分量 $P_1$ 守恒。
+
+前面我们曾用诺特定理得到同样结果。
+
+\par\medskip\noindent\textbf{注 5}\quad 我们再次强调，某个特定的物理约束或其它约束（准确到一定程度）是否为完整约束，这是一个实验问题。从数学观点来看，约束的完整性质是一个有物理根据的假设；它可以以不同的但是等价的形式引入，例如最小作用原理形式~\eqref{eq:ch04-dalembert-1} 或达朗贝尔--拉格朗日原理形式~\eqref{eq:ch04-dalembert-2}，但是当定义约束时，约束这个词总是讲的牛顿运动方程以外的实验事实。
+
+\par\medskip\noindent\textbf{注 6}\quad 我们的用语与其它力学教本略有不同，那里达朗贝尔--拉格朗日原理被推广到一类更广泛的力学系（“具有理想约束的非完整系”）。这本书里不讨论非完整系。我们只想提到非完整系的一个例子，即在一个平面上滚动而不滑动的球。非完整系的构形流形每一点的切空间均有一个子空间，而速度矢量必在其内。
+
+\par\medskip\noindent\textbf{注 7}\quad 若一个力学系中包含有用杆、铰链等等连接起来的质点，则可能有必要讨论某一特定约束的约束力。
+
+我们定义了“一切约束对每一质点 $m_i$ 的总约束力” $\bm{R}_i$。每一个单独约束的约束力的概念则是无法定义的，从支持在三根柱子上的梁这一简单例子就可以看到这一点。若我们试图把每个柱子的约束力 $\bm{R}_1, \bm{R}_2, \bm{R}_3$ 作为极限来定义（即把柱子看作很硬的弹簧），我们就会信服，其结果依赖于刚性的分布。
+
+选给学生作的问题是不会发生这种困难的。
+
+\begin{arnoldprob}
+  一个重为 $P$ 的杆与水平桌面倾角为 $60^\circ$，从初速度为零开始倒下（图~\ref{fig:074}）。求桌面在初始时刻的约束力而且把桌面看作是 a）绝对光滑的，b）绝对粗糙的。（在前一情况，完整约束将杆的端点附着在桌面上，而在第二种情况，则附着在一固定点上。）
+\end{arnoldprob}
+
+\begin{center}
+  \input{figures/tikz/fig074.tex}
+  \captionof{figure}{一个板的约束力}
+  \label{fig:074}
+\end{center}

@@ -1,0 +1,137 @@
+\begin{tikzpicture}
+  % 第 1 行：n=1 (1s)
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(0,7.2cm)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$R_{nl}(r)$},
+    xmin=0, xmax=12, ymin=0, ymax=2.05,
+    xtick={0,3,6,9,12}, ytick={0,0.5,1.0,1.5,2.0},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=0:12, samples=80] {2*exp(-x)};
+    \node[font=\scriptsize] at (axis cs:4.5,0.85) {$1\mathrm{s}$};
+    \draw[->, thin] (axis cs:3.8,0.8) -- (axis cs:1.1,0.68);
+  \end{axis}
+
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(4.6cm,7.2cm)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$R_{nl}^2(r)$},
+    xmin=0, xmax=12, ymin=0, ymax=4.1,
+    xtick={0,3,6,9,12}, ytick={0,1,2,3,4},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=0:12, samples=80] {4*exp(-2*x)};
+    \node[font=\scriptsize] at (axis cs:3.8,1.55) {$1\mathrm{s}$};
+    \draw[->, thin] (axis cs:3.1,1.45) -- (axis cs:0.8,0.95);
+  \end{axis}
+
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(9.2cm,7.2cm)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$r^2 R_{nl}^2(r)$},
+    xmin=0, xmax=12, ymin=0, ymax=0.82,
+    xtick={0,3,6,9,12}, ytick={0,0.2,0.4,0.6,0.8},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=0:12, samples=80] {4*x*x*exp(-2*x)};
+    \node[font=\scriptsize] at (axis cs:4.5,0.58) {$1\mathrm{s}$};
+    \draw[->, thin] (axis cs:3.8,0.55) -- (axis cs:1.8,0.42);
+  \end{axis}
+
+  % 第 2 行：n=2 (2s, 2p)
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(0,3.6cm)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$R_{nl}(r)$},
+    xmin=0, xmax=12, ymin=-0.2, ymax=1.02,
+    xtick={0,3,6,9,12}, ytick={-0.2,0,0.2,0.4,0.6,0.8,1.0},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \draw[thin, gray] (axis cs:0,0) -- (axis cs:12,0);
+    \addplot[thick, blue!80!black, smooth, domain=0:12, samples=80] {(1/sqrt(2))*(1-0.5*x)*exp(-0.5*x)};
+    \addplot[thick, red!75!black, dashed, smooth, domain=0:12, samples=80] {(1/(2*sqrt(6)))*x*exp(-0.5*x)};
+    \node[font=\scriptsize] at (axis cs:2.4,0.62) {$2\mathrm{s}$};
+    \node[font=\scriptsize] at (axis cs:5.2,0.28) {$2\mathrm{p}$};
+  \end{axis}
+
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(4.6cm,3.6cm)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$R_{nl}^2(r)$},
+    xmin=0, xmax=12, ymin=0, ymax=0.41,
+    xtick={0,3,6,9,12}, ytick={0,0.1,0.2,0.3,0.4},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=0:12, samples=80] {0.5*(1-0.5*x)^2*exp(-x)};
+    \addplot[thick, red!75!black, dashed, smooth, domain=0:12, samples=80] {(1/24)*x*x*exp(-x)};
+    \node[font=\scriptsize] at (axis cs:3.0,0.18) {$2\mathrm{s}$};
+    \node[font=\scriptsize] at (axis cs:4.5,0.06) {$2\mathrm{p}$};
+  \end{axis}
+
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(9.2cm,3.6cm)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$r^2 R_{nl}^2(r)$},
+    xmin=0, xmax=12, ymin=0, ymax=0.205,
+    xtick={0,2,4,6,8,10,12}, ytick={0,0.05,0.10,0.15,0.20},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=0:12, samples=100] {0.5*x*x*(1-0.5*x)^2*exp(-x)};
+    \addplot[thick, red!75!black, dashed, smooth, domain=0:12, samples=100] {(1/24)*x^4*exp(-x)};
+    \node[font=\scriptsize] at (axis cs:8.2,0.13) {$2\mathrm{s}$};
+    \node[font=\scriptsize] at (axis cs:2.1,0.16) {$2\mathrm{p}$};
+  \end{axis}
+
+  % 第 3 行：n=3 (3s, 3p, 3d)
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(0,0)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$R_{nl}(r)$},
+    xmin=0, xmax=24, ymin=-0.1, ymax=0.41,
+    xtick={0,4,8,12,16,20,24}, ytick={-0.1,0,0.1,0.2,0.3,0.4},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \draw[thin, gray] (axis cs:0,0) -- (axis cs:24,0);
+    \addplot[thick, blue!80!black, smooth, domain=0:24, samples=100] {(2/(3*sqrt(3)))*(1 - 2*x/3 + 2*x*x/27)*exp(-x/3)};
+    \addplot[thick, red!75!black, dashed, smooth, domain=0:24, samples=100] {(8/(27*sqrt(6)))*(1 - x/6)*(x/3)*exp(-x/3)};
+    \addplot[thick, teal!80!black, dotted, smooth, domain=0:24, samples=100] {(4/(81*sqrt(30)))*(x*x/9)*exp(-x/3)};
+    \node[font=\scriptsize] at (axis cs:4.5,0.24) {$3\mathrm{s}$};
+    \node[font=\scriptsize] at (axis cs:6.5,0.11) {$3\mathrm{p}$};
+    \node[font=\scriptsize] at (axis cs:10.5,0.08) {$3\mathrm{d}$};
+  \end{axis}
+
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(4.6cm,0)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$R_{nl}^2(r)$},
+    xmin=0, xmax=24, ymin=0, ymax=0.021,
+    xtick={0,4,8,12,16,20,24}, ytick={0,0.005,0.010,0.015,0.020},
+    scaled y ticks=false,
+    yticklabels={$0.000$,$0.005$,$0.010$,$0.015$,$0.020$},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=0:24, samples=100] {((2/(3*sqrt(3)))*(1 - 2*x/3 + 2*x*x/27)*exp(-x/3))^2};
+    \addplot[thick, red!75!black, dashed, smooth, domain=0:24, samples=100] {((8/(27*sqrt(6)))*(1 - x/6)*(x/3)*exp(-x/3))^2};
+    \addplot[thick, teal!80!black, dotted, smooth, domain=0:24, samples=100] {((4/(81*sqrt(30)))*(x*x/9)*exp(-x/3))^2};
+    \node[font=\scriptsize] at (axis cs:5.2,0.011) {$3\mathrm{s}$};
+    \node[font=\scriptsize] at (axis cs:7.0,0.006) {$3\mathrm{p}$};
+    \node[font=\scriptsize] at (axis cs:10.0,0.003) {$3\mathrm{d}$};
+  \end{axis}
+
+  \begin{axis}[
+    width=4.3cm, height=3.8cm, at={(9.2cm,0)},
+    axis lines=left, axis line style={-},
+    xlabel={$r/a_0$}, ylabel={$r^2 R_{nl}^2(r)$},
+    xmin=0, xmax=24, ymin=0, ymax=0.165,
+    xtick={0,4,8,12,16,20,24}, ytick={0,0.04,0.08,0.12,0.16},
+    tick label style={font=\scriptsize}, label style={font=\scriptsize}
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=0:24, samples=120] {x*x*((2/(3*sqrt(3)))*(1 - 2*x/3 + 2*x*x/27)*exp(-x/3))^2};
+    \addplot[thick, red!75!black, dashed, smooth, domain=0:24, samples=120] {x*x*((8/(27*sqrt(6)))*(1 - x/6)*(x/3)*exp(-x/3))^2};
+    \addplot[thick, teal!80!black, dotted, smooth, domain=0:24, samples=120] {x*x*((4/(81*sqrt(30)))*(x*x/9)*exp(-x/3))^2};
+    \node[font=\scriptsize] at (axis cs:19.5,0.085) {$3\mathrm{s}$};
+    \node[font=\scriptsize] at (axis cs:16.5,0.115) {$3\mathrm{p}$};
+    \node[font=\scriptsize] at (axis cs:4.8,0.11) {$3\mathrm{d}$};
+  \end{axis}
+\end{tikzpicture}

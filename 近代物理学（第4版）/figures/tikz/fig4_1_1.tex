@@ -1,0 +1,111 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  font=\footnotesize,
+  lvl/.style={thick, black},
+  trans/.style={->, thin, black!85},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}
+]
+  % Frame and y-axis (E in eV)
+  \draw[thick] (-0.2,-0.1) -- (-0.2,6.4);
+  % Axis break symbol near bottom
+  \draw[white, line width=2.5pt] (-0.2,1.1) -- (-0.2,1.5);
+  \draw[thick] (-0.35,1.0) -- (-0.05,1.2);
+  \draw[thick] (-0.35,1.4) -- (-0.05,1.6);
+
+  % Ticks
+  \foreach \y/\lab in {0.3/-25, 2.0/-6, 3.0/-4, 4.0/-2, 5.8/0} {
+    \draw[thick] (-0.2,\y) -- (-0.05,\y);
+    \node[left] at (-0.2,\y) {$\lab$};
+  }
+  \node[above] at (-0.35,5.95) {$E(\mathrm{eV})$};
+  \node[above] at (0.35,5.75) {$n$};
+  \node[below] at (0.35,5.72) {$\infty$};
+
+  % Continuum shading at E=0
+  \draw[thick] (0.5,5.8) -- (10.3,5.8);
+  \pattern[pattern=north east lines, pattern color=black!45] (0.5,5.8) rectangle (10.3,6.05);
+
+  % Divider between Singlet and Triplet
+  \draw[dashed, black!70] (5.5,0.1) -- (5.5,6.2);
+
+  % Headers
+  \node[font=\small] at (3.0,6.55) {单重态};
+  \node[font=\small] at (8.0,6.55) {三重态};
+
+  \foreach \x/\lab in {1.2/{^1\mathrm{S}}, 2.4/{^1\mathrm{P}}, 3.6/{^1\mathrm{D}}, 4.8/{^1\mathrm{F}},
+                       6.2/{^3\mathrm{S}}, 7.4/{^3\mathrm{P}}, 8.6/{^3\mathrm{D}}, 9.8/{^3\mathrm{F}}} {
+    \node at (\x,6.2) {$\lab$};
+  }
+
+  % --- Singlet levels (n=1,2,3,4) ---
+  % n=1: 1^1S (-24.587 eV)
+  \draw[lvl] (0.85,0.3) -- (1.55,0.3);
+  \node[left, font=\scriptsize] at (0.85,0.3) {$1$};
+
+  % n=2: 2^1S (-3.97 eV), 2^1P (-3.37 eV)
+  \draw[lvl] (0.85,3.02) -- (1.55,3.02);
+  \node[left, font=\scriptsize] at (0.85,3.02) {$2$};
+  \draw[lvl] (2.05,3.38) -- (2.75,3.38);
+  \node[left, font=\scriptsize] at (2.05,3.38) {$2$};
+
+  % n=3: 3^1S (-1.67), 3^1P (-1.50), 3^1D (-1.51)
+  \draw[lvl] (0.85,4.35) -- (1.55,4.35);
+  \node[left, font=\scriptsize] at (0.85,4.35) {$3$};
+  \draw[lvl] (2.05,4.55) -- (2.75,4.55);
+  \node[left, font=\scriptsize] at (2.05,4.55) {$3$};
+  \draw[lvl] (3.25,4.52) -- (3.95,4.52);
+  \node[left, font=\scriptsize] at (3.25,4.52) {$3$};
+
+  % n=4: 4^1S (-0.91), 4^1P (-0.85), 4^1D (-0.85), 4^1F (-0.85)
+  \draw[lvl] (0.85,5.08) -- (1.55,5.08);
+  \node[left, font=\scriptsize] at (0.85,5.08) {$4$};
+  \draw[lvl] (2.05,5.16) -- (2.75,5.16);
+  \node[left, font=\scriptsize] at (2.05,5.16) {$4$};
+  \draw[lvl] (3.25,5.16) -- (3.95,5.16);
+  \node[left, font=\scriptsize] at (3.25,5.16) {$4$};
+  \draw[lvl] (4.45,5.16) -- (5.15,5.16);
+  \node[left, font=\scriptsize] at (4.45,5.16) {$4$};
+
+  % Singlet transitions
+  \draw[trans] (2.25,3.38) -- (1.35,0.3) node[midway, right, lbl] {$58.4$};
+  \draw[trans] (2.20,4.55) -- (1.35,3.02) node[midway, left, lbl, xshift=-2pt] {$501.6$};
+  \draw[trans] (2.35,5.16) -- (1.45,3.02) node[pos=0.78, left, lbl, xshift=-3pt] {$396.5$};
+  \draw[trans] (1.35,4.35) -- (2.18,3.38) node[midway, left, lbl, xshift=-1pt] {$728.1$};
+  \draw[trans] (1.42,5.08) -- (2.26,3.38) node[pos=0.58, right, lbl] {$504.8$};
+  \draw[trans] (3.55,4.52) -- (2.55,3.38) node[midway, right, lbl] {$667.8$};
+  \draw[trans] (3.50,5.16) -- (2.48,3.38);
+
+  % --- Triplet levels (n=2,3,4) ---
+  % n=2: 2^3S (-4.77 eV), 2^3P (-3.62 eV)
+  \draw[lvl] (5.85,2.55) -- (6.55,2.55);
+  \node[left, font=\scriptsize] at (5.85,2.55) {$2$};
+  \draw[lvl] (7.05,3.26) -- (7.75,3.26);
+  \draw[lvl, thin] (7.05,3.32) -- (7.75,3.32);
+  \node[left, font=\scriptsize] at (7.05,3.26) {$2$};
+
+  % n=3: 3^3S (-1.87), 3^3P (-1.58), 3^3D (-1.51)
+  \draw[lvl] (5.85,4.22) -- (6.55,4.22);
+  \node[left, font=\scriptsize] at (5.85,4.22) {$3$};
+  \draw[lvl] (7.05,4.50) -- (7.75,4.50);
+  \node[left, font=\scriptsize] at (7.05,4.50) {$3$};
+  \draw[lvl] (8.25,4.54) -- (8.95,4.54);
+  \node[left, font=\scriptsize] at (8.25,4.54) {$3$};
+
+  % n=4: 4^3S (-0.99), 4^3P (-0.87), 4^3D (-0.85), 4^3F (-0.85)
+  \draw[lvl] (5.85,5.02) -- (6.55,5.02);
+  \node[left, font=\scriptsize] at (5.85,5.02) {$4$};
+  \draw[lvl] (7.05,5.14) -- (7.75,5.14);
+  \node[left, font=\scriptsize] at (7.05,5.14) {$4$};
+  \draw[lvl] (8.25,5.16) -- (8.95,5.16);
+  \node[left, font=\scriptsize] at (8.25,5.16) {$4$};
+  \draw[lvl] (9.45,5.16) -- (10.15,5.16);
+  \node[left, font=\scriptsize] at (9.45,5.16) {$4$};
+
+  % Triplet transitions
+  \draw[trans] (7.22,4.50) -- (6.30,2.55) node[pos=0.68, left, lbl] {$388.9$};
+  \draw[trans] (7.38,5.14) -- (6.40,2.55) node[pos=0.72, left, lbl, xshift=-5pt] {$318.8$};
+  \draw[trans] (6.35,4.22) -- (7.18,3.30) node[midway, left, lbl, xshift=-1pt] {$706.5$};
+  \draw[trans] (6.42,5.02) -- (7.28,3.30) node[pos=0.28, left, lbl] {$471.3$};
+  \draw[trans] (8.52,4.54) -- (7.52,3.30) node[midway, right, lbl] {$587.6$};
+  \draw[trans] (8.46,5.16) -- (7.45,3.30) node[pos=0.48, left, lbl, xshift=1pt] {$447.1$};
+\end{tikzpicture}

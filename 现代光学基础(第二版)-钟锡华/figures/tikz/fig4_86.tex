@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.88]
+  % (a) 光学黏胶法：六束正交激光
+  \begin{scope}
+    \fill[orange!30] (0,0) circle (0.35);
+    \node[font=\scriptsize] at (0,0) {原子};
+    \draw[->,very thick,red!75!black] (-1.6,0) -- (-0.42,0);
+    \draw[->,very thick,red!75!black] (1.6,0) -- (0.42,0);
+    \draw[->,very thick,red!75!black] (0,-1.5) -- (0,-0.42);
+    \draw[->,very thick,red!75!black] (0,1.5) -- (0,0.42);
+    \draw[->,very thick,red!75!black] (-1.1,-0.9) -- (-0.3,-0.25);
+    \draw[->,very thick,red!75!black] (1.1,0.9) -- (0.3,0.25);
+    \node at (0,-1.95) {(a) 光学黏胶法};
+  \end{scope}
+  % (b) 多普勒冷却原理
+  \begin{scope}[shift={(6.2,0)}]
+    \fill[blue!25,draw=blue!75!black,thick] (0,0) circle (0.4);
+    \draw[->,thick] (0.45,0) -- (1.4,0) node[right,font=\footnotesize] {$\bm{v}$};
+    \draw[->,very thick,red!75!black,decorate,decoration={snake,amplitude=1.3pt,segment length=5pt}] (2.6,0.5) -- (0.45,0.25);
+    \node[above,font=\footnotesize,red!75!black] at (1.8,0.5) {迎面光子吸收（减速）};
+    \foreach \ang in {60,130,210,290} {
+      \draw[->,orange!80!black,dashed] (\ang:0.42) -- (\ang:1.15);
+    }
+    \node[below,font=\footnotesize,orange!80!black] at (0,-1.15) {自发辐射各向同性（平均反冲为零）};
+    \node at (0,-1.95) {(b) 多普勒冷却原理};
+  \end{scope}
+\end{tikzpicture}

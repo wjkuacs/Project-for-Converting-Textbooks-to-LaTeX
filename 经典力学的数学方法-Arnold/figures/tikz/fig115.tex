@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Rigid body blob around tilted axis
+  \draw[thick, fill=blue!6]
+    plot[smooth cycle, tension=0.8] coordinates {
+      (-1.1,-0.4) (-1.3,0.9) (-0.3,1.8) (1.2,1.6) (1.7,0.5) (1.3,-0.8) (0.0,-1.1)
+    };
+
+  % Tilted rotation axis through O
+  \coordinate (O) at (-0.25,-0.55);
+  \draw[dashed, gray] (-0.85,-1.55) -- (O);
+  \draw[->, thick, blue!75!black] (O) -- (1.45,2.35) node[above right, inner sep=1pt] {$\bm{\Omega} = \Omega\bm{e}$};
+  \fill (O) circle (1.6pt) node[below right, inner sep=2pt] {$O$};
+
+  % Rotation sense around axis
+  \draw[->, thick, blue!75!black] (0.85,1.85) arc[start angle=145, end angle=355, x radius=0.32, y radius=0.12];
+
+  % Point m_i and perpendicular foot on axis
+  \coordinate (F) at (0.35,0.47);
+  \coordinate (P) at (1.38,-0.08);
+  \draw[dashed, thick] (F) -- (P) node[midway, above right, inner sep=1pt] {$r_i$};
+  \fill (P) circle (1.8pt) node[below right, inner sep=1.5pt] {$m_i$};
+
+  % Velocity arrow v_i
+  \draw[->, thick, red!75!black] (P) -- ++(0.62,0.52) node[right, inner sep=1.5pt] {$\bm{v}_i$};
+\end{tikzpicture}

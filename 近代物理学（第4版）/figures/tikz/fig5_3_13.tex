@@ -1,0 +1,73 @@
+\begin{tikzpicture}[font=\small]
+  % (a) Rotational transitions in an electronic band (P, Q, R branches)
+  \begin{scope}[shift={(0, 0)}]
+    % Lower rotational levels J=0..4
+    \foreach \j/\y in {0/0.0, 1/0.16, 2/0.46, 3/0.92, 4/1.52} {
+      \draw[thick] (0, \y) -- (4.8, \y);
+      \node[anchor=west, font=\scriptsize] at (4.85, \y) {\j};
+    }
+    \node[above, font=\scriptsize] at (4.95, 1.65) {$J$};
+
+    % Upper rotational levels J'=0..4
+    \foreach \j/\y in {0/2.6, 1/2.82, 2/3.22, 3/3.78, 4/4.52} {
+      \draw[thick] (0, \y) -- (4.8, \y);
+      \node[anchor=west, font=\scriptsize] at (4.85, \y) {\j};
+    }
+    \node[above, font=\scriptsize] at (4.95, 4.65) {$J'$};
+
+    % P branch (Delta J = -1)
+    \node[above, font=\footnotesize] at (0.85, 4.62) {P支};
+    \foreach \x/\ya/\yb in {0.4/1.52/3.78, 0.7/0.92/3.22, 1.0/0.46/2.82, 1.3/0.16/2.6} {
+      \draw[-Latex, thin, red!75!black] (\x, \ya) -- (\x, \yb);
+    }
+
+    % Q branch (Delta J = 0, J>=1)
+    \node[above, font=\footnotesize] at (2.4, 4.62) {Q支};
+    \foreach \x/\ya/\yb in {1.95/1.52/4.52, 2.25/0.92/3.78, 2.55/0.46/3.22, 2.85/0.16/2.82} {
+      \draw[-Latex, thin, green!55!black] (\x, \ya) -- (\x, \yb);
+    }
+
+    % R branch (Delta J = +1)
+    \node[above, font=\footnotesize] at (3.95, 4.62) {R支};
+    \foreach \x/\ya/\yb in {3.45/0.0/2.82, 3.75/0.16/3.22, 4.05/0.46/3.78, 4.35/0.92/4.52} {
+      \draw[-Latex, thin, blue!75!black] (\x, \ya) -- (\x, \yb);
+    }
+    \node[below] at (2.4, -0.35) {(a)};
+  \end{scope}
+
+  % (b) Fortrat parabola for B' > B (band head in P branch)
+  \begin{scope}[shift={(6.4, 0.15)}]
+    \begin{axis}[
+      width=6.0cm, height=5.3cm,
+      axis lines=left,
+      axis line style={-Latex},
+      xmin=-14, xmax=28,
+      ymin=0, ymax=11.8,
+      xtick=\empty,
+      ytick={0,1,2,3,4,5,6,7,8,9,10,11},
+      xlabel={$\tilde{\nu}$},
+      ylabel={$J$},
+      xlabel style={at={(ticklabel* cs:0.5)}, anchor=north, yshift=-2pt},
+      ylabel style={at={(ticklabel* cs:1)}, anchor=south east, rotate=-90, xshift=10pt},
+      tick label style={font=\scriptsize},
+      clip=false
+    ]
+      % Let B = 1.0, B' = 1.35 (so B'-B = 0.35 > 0)
+      % P branch: x = -(2.35)*J + 0.35*J^2, J=1..10
+      \addplot[thick, red!75!black, mark=*, mark size=1.4pt, domain=0:10.5, samples=40] ({-2.35*x + 0.35*x^2}, {x});
+      % Q branch: x = 0.35*J + 0.35*J^2, J=1..7
+      \addplot[thick, green!55!black, mark=*, mark size=1.4pt, domain=0:7.5, samples=30] ({0.35*x + 0.35*x^2}, {x});
+      % R branch: x = 2.7 + 3.05*J + 0.35*J^2, J=0..5
+      \addplot[thick, blue!75!black, mark=*, mark size=1.4pt, domain=0:5.2, samples=25] ({2.7 + 3.05*x + 0.35*x^2}, {x});
+
+      % Band head indicator line
+      \draw[dashed, gray] (axis cs:0, 0) -- (axis cs:0, 11.2);
+      \draw[dashed, gray] (axis cs:-3.94, 0) -- (axis cs:-3.94, 3.36);
+
+      \node[above, font=\footnotesize] at (axis cs:14, 10.1) {P支};
+      \node[above, font=\footnotesize] at (axis cs:22, 6.2) {Q支};
+      \node[above, font=\footnotesize] at (axis cs:22, 3.6) {R支};
+    \end{axis}
+    \node[below] at (2.25, -0.50) {(b)};
+  \end{scope}
+\end{tikzpicture}

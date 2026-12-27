@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Tilted ellipse centered at (0,0) rotated 35 deg, semi-axes a=2.1, b=1.15
+  \begin{scope}[rotate=35]
+    \coordinate (O) at (-0.65, 0);
+
+    % Shaded sector Delta S on the right (near apocenter, narrow angle)
+    \fill[blue!18] (O) -- (34:2.1 and 1.15) arc (34:54:2.1 and 1.15) -- cycle;
+
+    % Equal-area hatched sector on the left (near pericenter, wide angle)
+    \fill[pattern=north east lines, pattern color=blue!55]
+      (O) -- (152:2.1 and 1.15) arc (152:222:2.1 and 1.15) -- cycle;
+
+    % Ellipse boundary
+    \draw[thick, blue!75!black] (0,0) ellipse (2.1 and 1.15);
+
+    % Rays from O to Delta S sector
+    \draw[thick] (O) -- (34:2.1 and 1.15) node[above right, font=\footnotesize] {$\boldsymbol{r}(t)$};
+    \draw[thick] (O) -- (54:2.1 and 1.15) node[above left, font=\footnotesize] {$\boldsymbol{r}(t+\Delta t)$};
+
+    % Rays for left hatched sector
+    \draw[thin] (O) -- (152:2.1 and 1.15);
+    \draw[thin] (O) -- (222:2.1 and 1.15);
+
+    % Origin dot
+    \fill (O) circle (1.6pt);
+
+    % Angle arc and labels
+    \node[font=\footnotesize] at (0.88, 0.52) {$\Delta S$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (0.15, 0.28) {$\dot{\varphi}\Delta t$};
+  \end{scope}
+\end{tikzpicture}

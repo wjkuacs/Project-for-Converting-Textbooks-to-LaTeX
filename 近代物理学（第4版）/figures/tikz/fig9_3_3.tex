@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+% ===== 左侧：原始粒子（d 与 μ 同向）=====
+\begin{scope}[xshift=-2.6cm, yshift=0cm]
+    \shade[ball color=gray!35] (0, 0) circle (0.58);
+    \node[font=\footnotesize, above=0pt] at (0, 0.05) {$-$};
+    \node[font=\footnotesize, below=0pt] at (0, -0.05) {$+$};
+    \draw[->, line width=0.85pt, red!75!black] (-0.18, 0.68) -- (-0.18, 1.38) node[left=1pt, pos=0.6] {$\bm{d}$};
+    \draw[->, line width=0.85pt, blue!70!black] (0.18, 0.68) -- (0.18, 1.38) node[right=1pt, pos=0.6] {$\bm{\mu}$};
+\end{scope}
+
+% ===== 右上：P 变换后（μ 不变，d 反向）=====
+\begin{scope}[xshift=1.8cm, yshift=1.65cm]
+    \shade[ball color=gray!35] (0, 0) circle (0.58);
+    \node[font=\footnotesize, above=0pt] at (0, 0.05) {$-$};
+    \node[font=\footnotesize, below=0pt] at (0, -0.05) {$+$};
+    \draw[->, line width=0.85pt, blue!70!black] (0, 0.68) -- (0, 1.38) node[right=1pt, pos=0.6] {$\bm{\mu}$};
+    \draw[->, line width=0.85pt, red!75!black] (0, -0.68) -- (0, -1.38) node[left=1pt, pos=0.6] {$\bm{d}$};
+\end{scope}
+
+% ===== 右下：T 变换后（d 不变，μ 反向）=====
+\begin{scope}[xshift=1.8cm, yshift=-1.65cm]
+    \shade[ball color=gray!35] (0, 0) circle (0.58);
+    \node[font=\footnotesize, above=0pt] at (0, 0.05) {$-$};
+    \node[font=\footnotesize, below=0pt] at (0, -0.05) {$+$};
+    \draw[->, line width=0.85pt, red!75!black] (0, 0.68) -- (0, 1.38) node[left=1pt, pos=0.6] {$\bm{d}$};
+    \draw[->, line width=0.85pt, blue!70!black] (0, -0.68) -- (0, -1.38) node[right=1pt, pos=0.6] {$\bm{\mu}$};
+\end{scope}
+
+% ===== 变换箭头 =====
+\draw[->, line width=0.75pt] (-1.85, 0.35) -- (0.95, 1.55) node[midway, above left=-1pt, font=\footnotesize] {$P$};
+\draw[->, line width=0.75pt] (-1.85, -0.35) -- (0.95, -1.55) node[midway, below left=-1pt, font=\footnotesize] {$T$};
+\end{tikzpicture}

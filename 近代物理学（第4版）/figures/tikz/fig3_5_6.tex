@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.6cm,
+    height=6.2cm,
+    xmin=3345, xmax=3355,
+    ymin=-0.75, ymax=1.18,
+    xtick={3346,3348,3350,3352,3354},
+    xticklabels={3\,346,3\,348,3\,350,3\,352,3\,354},
+    ytick=\empty,
+    xlabel={磁场强度(G,高斯)},
+    ylabel={信号强度},
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    tick label style={font=\footnotesize},
+    samples=200,
+    domain=3345:3355,
+  ]
+    % Baseline y=0
+    \addplot[thin, dashed, gray] {0};
+
+    % Exact Lorentzian absorption curve centered at B0 = 3350 G, HWHM Gamma = 0.65 G
+    \addplot[thick, black] {1.0 / (1.0 + ((x - 3350)/0.65)^2)};
+
+    % Exact first derivative of Lorentzian scaled for visual clarity
+    \addplot[thick, black, densely dashed] {-1.6 * ((x - 3350)/0.65) / (1.0 + ((x - 3350)/0.65)^2)^2};
+
+    % Labels
+    \node[anchor=west, font=\small] at (axis cs:3345.4, 0.96) {$\nu=9\,388.2\,\mathrm{MHz}$};
+    \node[anchor=west, font=\small] at (axis cs:3351.2, 0.56) {吸收谱};
+    \node[anchor=west, font=\small] at (axis cs:3351.4, -0.35) {一阶导数谱};
+  \end{axis}
+\end{tikzpicture}

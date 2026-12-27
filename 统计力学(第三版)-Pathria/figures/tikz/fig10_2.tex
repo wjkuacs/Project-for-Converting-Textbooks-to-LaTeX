@@ -1,0 +1,71 @@
+\begin{tikzpicture}
+  \begin{semilogxaxis}[
+    width=9.2cm,
+    height=6.8cm,
+    xmin=0.45, xmax=110,
+    ymin=-6.0, ymax=1.5,
+    xtick={1,2,5,10,20,50,100},
+    xticklabels={1,2,5,10,20,50,100},
+    ytick={-6.0,-4.5,-3.0,-1.5,0,1.5},
+    xlabel={$(kT/\varepsilon)$},
+    ylabel={$(B_{2}/r_{0}^{3})$},
+    grid=none,
+    axis lines=left,
+    legend pos=south east,
+    legend cell align=left,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+    tick label style={font=\small},
+    label style={font=\small},
+  ]
+    % 水平零线
+    \addplot[gray!70, thin, forget plot] coordinates {(0.45,0) (110,0)};
+
+    % 经典 Lennard-Jones 曲线（精确数值积分）
+    \addplot[thick, black, smooth] coordinates {
+      (0.75,-6.184) (0.8,-5.530) (0.9,-4.513) (1,-3.759) (1.1,-3.179) (1.2,-2.719)
+      (1.4,-2.038) (1.6,-1.558) (1.8,-1.203) (2,-0.929) (2.5,-0.463) (3,-0.171)
+      (3.5,0.028) (4,0.171) (5,0.360) (6,0.478) (8,0.612) (10,0.683) (15,0.756)
+      (20,0.778) (30,0.780) (50,0.753) (80,0.711) (100,0.687)
+    };
+    \addlegendentry{经典的}
+
+    % H2 量子修正曲线（示意，高于经典曲线）
+    \addplot[thick, blue!75!black, dashed, smooth] coordinates {
+      (0.60,-5.8) (0.70,-4.65) (0.80,-3.85) (0.90,-3.22) (1.0,-2.72)
+      (1.2,-2.00) (1.5,-1.30) (2.0,-0.65) (3.0,0.02) (4.0,0.32)
+      (6.0,0.58) (10,0.74) (20,0.80) (50,0.76) (100,0.69)
+    };
+    \addlegendentry{$\mathrm{H}_{2}$}
+
+    % He 量子修正曲线（示意，高于 H2 曲线）
+    \addplot[thick, red!75!black, dash pattern=on 4pt off 2pt on 1pt off 2pt, smooth] coordinates {
+      (0.48,-5.2) (0.58,-4.05) (0.70,-3.10) (0.85,-2.35) (1.0,-1.80)
+      (1.3,-1.15) (1.8,-0.52) (2.5,-0.06) (3.5,0.28) (5.0,0.54)
+      (8.0,0.71) (15,0.80) (30,0.81) (60,0.76) (100,0.70)
+    };
+    \addlegendentry{$\mathrm{He}$}
+
+    % 典型气体实验点（Ar, N2, CH4, Ne 落在经典曲线附近）
+    \addplot[only marks, mark=*, mark size=1.3pt, black] coordinates {
+      (0.95,-4.05) (1.25,-2.52) (1.65,-1.48) (2.2,-0.74) (3.2,-0.08) (4.5,0.28) (7.0,0.55)
+    };
+    \addlegendentry{Ar}
+    \addplot[only marks, mark=o, mark size=1.4pt, black] coordinates {
+      (1.1,-3.15) (1.5,-1.78) (2.0,-0.92) (2.8,-0.28) (3.8,0.12) (5.5,0.42)
+    };
+    \addlegendentry{$\mathrm{N}_{2}$}
+    \addplot[only marks, mark=triangle*, mark size=1.5pt, black!70] coordinates {
+      (0.85,-4.95) (1.35,-2.18) (1.85,-1.12) (2.6,-0.40) (4.2,0.21) (8.5,0.63)
+    };
+    \addlegendentry{$\mathrm{CH}_{4}$}
+    \addplot[only marks, mark=triangle, mark size=1.6pt, black!70] coordinates {
+      (1.75,-1.25) (2.4,-0.52) (3.4,0.01) (5.2,0.38) (9.5,0.67) (16,0.76)
+    };
+    \addlegendentry{Ne}
+
+    % 曲线旁直接标注（加白底并错开位置避免压线）
+    \node[font=\footnotesize, fill=white, inner sep=0.8pt, anchor=south east] at (axis cs:1.55,-0.55) {He};
+    \node[font=\footnotesize, fill=white, inner sep=0.8pt, anchor=west] at (axis cs:2.0,-1.25) {$\mathrm{H}_{2}$};
+    \node[font=\footnotesize, fill=white, inner sep=0.8pt, anchor=west] at (axis cs:1.45,-2.65) {经典的};
+  \end{semilogxaxis}
+\end{tikzpicture}

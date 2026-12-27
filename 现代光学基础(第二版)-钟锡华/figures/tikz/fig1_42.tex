@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.88, >=Latex]
+  \draw[very thick] (-2.8,0) -- (2.8,0);
+  \coordinate (S) at (-1.8,1.5);
+  \coordinate (P) at (1.8,1.5);
+  \draw[fill=gray!30, thick] (-0.1,1.15) rectangle (0.1,1.8);
+  \node[below, font=\scriptsize] at (0,1.15) {$Q$};
+  \fill (S) circle (1.6pt) node[above left, font=\scriptsize] {$S$};
+  \fill (P) circle (1.6pt) node[above right, font=\scriptsize] {$P$};
+
+  % Rays hitting A, B, D, G, H, K, M
+  \foreach \x/\lbl in {-2.6/A, -2.0/B, -1.0/D, 0.0/G, 0.6/H, 1.8/K, 2.6/M} {
+    \draw[thin] (S) -- (\x,0) -- (P);
+    \node[below, font=\scriptsize] at (\x,-0.05) {$\lbl$};
+  }
+\end{tikzpicture}

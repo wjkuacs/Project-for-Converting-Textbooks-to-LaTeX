@@ -1,0 +1,55 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=11.0cm,
+    height=4.8cm,
+    xmin=0, xmax=12,
+    ymin=-0.52, ymax=0.52,
+    axis lines=box,
+    axis line style={line width=0.7pt},
+    grid=both,
+    grid style={line width=0.35pt, gray!65},
+    xtick={0,1,2,3,4,5,6,7,8,9,10,11,12},
+    xticklabels={},
+    ytick={-0.5,-0.4,-0.3,-0.2,-0.1,0,0.1,0.2,0.3,0.4,0.5},
+    yticklabels={$-0.5$,$-0.4$,$-0.3$,$-0.2$,$-0.1$,$0$,$0.1$,$0.2$,$0.3$,$0.4$,$0.5$},
+    tick label style={font=\scriptsize},
+    xlabel={时间},
+    ylabel={偏转},
+    xlabel style={font=\small},
+    ylabel style={font=\small},
+    clip=true,
+  ]
+    % 零线加粗
+    \draw[line width=0.65pt, black] (axis cs:0,0) -- (axis cs:12,0);
+
+    % 反向核磁化典型实验记录示意 (Purcell and Pound, 1951)
+    % 左侧正常平衡态磁化 (T ~ 300 K) 约 +0.35
+    \addplot[smooth, line width=0.85pt, black] coordinates {
+      (0.0, 0.34) (0.35, 0.35) (0.65, 0.32) (0.85, 0.28)
+      (1.00, 0.12) (1.12, -0.05) (1.25, -0.25) (1.38, -0.44)
+      (1.50, -0.50) (1.68, -0.43) (1.95, -0.34) (2.30, -0.28)
+      (2.70, -0.24) (3.20, -0.20) (3.80, -0.15) (4.40, -0.11)
+      (5.00, -0.07) (5.70, -0.03) (6.40, 0.00) (7.10, 0.025)
+      (7.90, 0.05) (8.70, 0.07) (9.50, 0.09) (10.4, 0.11)
+      (11.3, 0.125) (12.0, 0.135)
+    };
+
+    % 反向后的一系列脉冲采样尖峰示意 (Purcell & Pound 周期性扫描峰)
+    \draw[line width=0.75pt, black] (axis cs:1.75,0) -- (axis cs:1.75,-0.44);
+    \draw[line width=0.75pt, black] (axis cs:2.35,0) -- (axis cs:2.35,-0.31);
+    \draw[line width=0.75pt, black] (axis cs:3.15,0) -- (axis cs:3.15,-0.22);
+    \draw[line width=0.75pt, black] (axis cs:4.00,0) -- (axis cs:4.00,-0.14);
+    \draw[line width=0.75pt, black] (axis cs:4.95,0) -- (axis cs:4.95,-0.08);
+    \draw[line width=0.75pt, black] (axis cs:6.00,0) -- (axis cs:6.00,-0.02);
+    \draw[line width=0.75pt, black] (axis cs:7.10,0) -- (axis cs:7.10,0.03);
+    \draw[line width=0.75pt, black] (axis cs:8.20,0) -- (axis cs:8.20,0.06);
+    \draw[line width=0.75pt, black] (axis cs:9.40,0) -- (axis cs:9.40,0.09);
+    \draw[line width=0.75pt, black] (axis cs:10.6,0) -- (axis cs:10.6,0.115);
+
+    % 1 min 时间标尺
+    \draw[fill=white, draw=none] (axis cs:5.2,-0.175) rectangle (axis cs:6.8,-0.085);
+    \node[font=\scriptsize] at (axis cs:6.0,-0.13) {$1\ \mathrm{min}$};
+    \draw[->, line width=0.6pt] (axis cs:5.35,-0.13) -- (axis cs:4.9,-0.13);
+    \draw[->, line width=0.6pt] (axis cs:6.65,-0.13) -- (axis cs:7.1,-0.13);
+  \end{axis}
+\end{tikzpicture}

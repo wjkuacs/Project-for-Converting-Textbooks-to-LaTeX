@@ -1,0 +1,63 @@
+% TODO: 原书图 11.8 为 NIST/JILA/科罗拉多大学提供的飞行时间实验三维密度图照片（Regal, Greiner, and Jin, 2004）。
+%       按项目规范禁止直接截图，此处用原生 PGFPlots 三维高斯+凝聚峰示意图代替。
+\begin{tikzpicture}[font=\scriptsize]
+  % 图 (a): 凝聚分数约 1%（几乎纯宽热云）
+  \begin{axis}[
+    name=tof1,
+    width=4.0cm,
+    height=3.6cm,
+    view={22}{24},
+    hide axis,
+    domain=-2.2:2.2,
+    y domain=-2.2:2.2,
+    samples=22,
+    samples y=22,
+    colormap/cool,
+  ]
+    \addplot3[surf,shader=interp,opacity=0.92]
+      {0.55*exp(-0.55*(x^2+y^2)) + 0.08*exp(-5.0*(x^2+y^2))};
+  \end{axis}
+  \node[below=2pt] at (tof1.south) {凝聚分数 $\approx 1\%$};
+
+  % 图 (b): 凝聚分数约 5%（中等双峰结构）
+  \begin{axis}[
+    name=tof2,
+    at={(tof1.east)},
+    anchor=west,
+    xshift=0.3cm,
+    width=4.0cm,
+    height=3.6cm,
+    view={22}{24},
+    hide axis,
+    domain=-2.2:2.2,
+    y domain=-2.2:2.2,
+    samples=22,
+    samples y=22,
+    colormap/cool,
+  ]
+    \addplot3[surf,shader=interp,opacity=0.92]
+      {0.48*exp(-0.55*(x^2+y^2)) + 0.45*exp(-5.5*(x^2+y^2))};
+  \end{axis}
+  \node[below=2pt] at (tof2.south) {凝聚分数 $\approx 5\%$};
+
+  % 图 (c): 凝聚分数约 10%（显著尖锐凝聚峰）
+  \begin{axis}[
+    name=tof3,
+    at={(tof2.east)},
+    anchor=west,
+    xshift=0.3cm,
+    width=4.0cm,
+    height=3.6cm,
+    view={22}{24},
+    hide axis,
+    domain=-2.2:2.2,
+    y domain=-2.2:2.2,
+    samples=22,
+    samples y=22,
+    colormap/cool,
+  ]
+    \addplot3[surf,shader=interp,opacity=0.92]
+      {0.40*exp(-0.55*(x^2+y^2)) + 1.15*exp(-6.0*(x^2+y^2))};
+  \end{axis}
+  \node[below=2pt] at (tof3.south) {凝聚分数 $\approx 10\%$};
+\end{tikzpicture}

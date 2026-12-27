@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Axes
+  \draw[->] (-2.4, 0) -- (2.6, 0) node[right] {$q$};
+  \draw[->] (0, -1.6) -- (0, 1.8) node[above] {$p$};
+
+  % Filled ellipse H = h
+  \fill[pattern=north east lines, pattern color=blue!35] (0,0) ellipse (1.8 and 1.05);
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings,
+      mark=at position 0.15 with {\arrow{Stealth[reversed]}},
+      mark=at position 0.65 with {\arrow{Stealth[reversed]}}
+    }}
+  ] (0,0) ellipse (1.8 and 1.05);
+
+  % Semi-axes annotations
+  \node[fill=white, inner sep=1pt, font=\small] at (0.68, 1.42) {$\dfrac{\sqrt{2h}}{a}$};
+  \node[fill=white, inner sep=1pt, font=\small] at (2.25, -0.45) {$\dfrac{\sqrt{2h}}{b}$};
+  \node[fill=white, inner sep=1.5pt] at (-1.62, 0.95) {$M_h$};
+\end{tikzpicture}

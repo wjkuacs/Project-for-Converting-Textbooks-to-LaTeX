@@ -1,0 +1,51 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  scale=1.18
+]
+  % Equilateral triangle vertices (downward-pointing):
+  % N at 150 deg (R=1.30): (-1.126, 0.650)
+  % M at  30 deg (R=1.30): ( 1.126, 0.650)
+  % B at 270 deg (R=1.30): ( 0.000,-1.300)
+
+  % 3-fold symmetric heteroclinic tangle of separatrices
+  \foreach \ang in {0,120,240}{
+    \begin{scope}[rotate=\ang]
+      % Unstable manifold leaving N (top-left) smoothly toward M (top-right),
+      % then oscillating with elongating lobes along M's unstable diagonal (60 deg)
+      \draw[semithick, black]
+        (-1.82,0.650) -- (-1.126,0.650)
+        .. controls (-0.65,0.650) and (-0.28,0.650) .. (0.00,0.650)
+        .. controls (0.24,0.650) and (0.42,0.56) .. (0.60,0.56)
+        .. controls (0.78,0.56) and (0.86,0.84) .. (1.06,0.92)
+        .. controls (1.20,0.97) and (1.25,0.82) .. (1.11,0.650)
+        .. controls (0.92,0.41) and (0.58,-0.12) .. (0.50,-0.22)
+        .. controls (0.44,-0.30) and (0.57,-0.34) .. (0.70,-0.11)
+        .. controls (0.90,0.23) and (1.14,0.64) .. (1.38,1.05)
+        .. controls (1.46,1.19) and (1.55,1.32) .. (1.62,1.42);
+
+      % Symmetric stable manifold entering M (top-right) smoothly from N (top-left),
+      % oscillating with elongating lobes along N's stable diagonal (120 deg)
+      \draw[semithick, black]
+        (1.82,0.650) -- (1.126,0.650)
+        .. controls (0.65,0.650) and (0.28,0.650) .. (0.00,0.650)
+        .. controls (-0.24,0.650) and (-0.42,0.74) .. (-0.60,0.74)
+        .. controls (-0.78,0.74) and (-0.86,0.46) .. (-1.06,0.38)
+        .. controls (-1.20,0.33) and (-1.25,0.48) .. (-1.11,0.650)
+        .. controls (-0.92,0.89) and (-0.58,1.42) .. (-0.50,1.52);
+    \end{scope}
+  }
+
+  % Saddle fixed points (N, M, bottom) & origin
+  \foreach \ang in {30,150,270}{
+    \fill (\ang:1.30) circle (1.5pt);
+  }
+  \draw[fill=white, semithick] (0,0) circle (1.8pt);
+
+  % Labels matching book Fig 240
+  \node[font=\small, fill=white, inner sep=1pt] at (-1.52,0.42) {$N$};
+  \node[font=\small, fill=white, inner sep=1pt] at (1.52,0.42) {$M$};
+  \node[font=\small] at (-1.62,1.56) {$\Gamma^+$};
+  \node[font=\small] at (1.66,1.56) {$\Gamma^-$};
+\end{tikzpicture}

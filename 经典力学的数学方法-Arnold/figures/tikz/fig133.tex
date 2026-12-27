@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % Axes
+  \draw[->, thick] (-0.25,0) -- (4.3,0) node[right] {$\theta$};
+  \draw[->, thick] (0,-0.25) -- (0,2.75) node[above] {$U_{\mathrm{eff}}$};
+
+  % Effective potential well shifted slightly to the right (minimum at theta_g = 2.15)
+  % U(x) = 0.65 + 1.15*(x - 2.15)^2
+  \draw[very thick, blue!75!black, domain=0.95:3.45, samples=120]
+    plot (\x, {0.65 + 1.15*(\x - 2.15)^2});
+
+  % Initial angle theta_0 = 1.55 -> energy level E' = 0.65 + 1.15*(-0.6)^2 = 1.064
+  % Right turning point at theta_0 + 2*x_g = 2.75
+  \coordinate (L) at (1.55,1.064);
+  \coordinate (M) at (2.15,0.65);
+  \coordinate (R) at (2.75,1.064);
+
+  % Horizontal energy level line
+  \draw[thick, red!75!black] (L) -- (R);
+
+  % Dashed vertical drop lines
+  \draw[dashed, gray] (L) -- (1.55,0) node[below, black] {$\theta_0$};
+  \draw[dashed, gray] (M) -- (2.15,0) node[below, black] {$\theta_g$};
+  \draw[dashed, gray] (R) -- (2.75,0);
+
+  \fill[red!75!black] (L) circle (1.7pt);
+  \fill[blue!75!black] (M) circle (1.7pt);
+  \fill[red!75!black] (R) circle (1.7pt);
+
+  % Nutation amplitude x_g indicator
+  \draw[<->, thick, green!50!black] (1.55,1.38) -- (2.15,1.38) node[midway, above, inner sep=2pt] {$x_g$};
+\end{tikzpicture}

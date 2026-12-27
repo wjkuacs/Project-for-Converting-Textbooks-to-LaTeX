@@ -1,0 +1,106 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Horizontal Z axis: Z from 0 to 85 mapped to x = 0..6.8 (scale 0.08/Z)
+  \draw[thick] (0,0) -- (6.8,0);
+  \foreach \z in {0,20,40,60,80} {
+    \draw[thick] ({0.08*\z},0) -- ({0.08*\z},0.12);
+    \node[below] at ({0.08*\z},0) {$\z$};
+  }
+  \foreach \z in {10,30,50,70} {
+    \draw[thin] ({0.08*\z},0) -- ({0.08*\z},0.07);
+  }
+  \node[below] at (2.8,-0.45) {原子序数 $Z$};
+  \draw[->, thin] (3.8,-0.45) -- (4.5,-0.45);
+
+  % Left and right labels
+  \node[align=left, font=\scriptsize, below] at (-1.3,-0.15) {依次排布价\\壳层可容纳\\的电子数};
+  \node[align=left, font=\scriptsize, below] at (7.9,-0.15) {内壳层可容纳的\\电子数};
+
+  % Energy axis arrow on left
+  \node[rotate=90] at (0.2,2.1) {能量};
+  \draw[->, thin] (0.2,2.55) -- (0.2,3.1);
+
+  % Subshell curves (x = 0.08*Z)
+  % 1s
+  \draw[thick] (0.08,0.45) -- (6.8,0.45);
+  \fill (0.08,0.45) circle (1.4pt) node[left=1pt] {$1\mathrm{s}$};
+  \node[right=2pt] at (6.8,0.45) {$1\mathrm{s}$};
+  \node at (-1.5,0.45) {$2$};
+  \node at (7.6,0.45) {$2$};
+
+  % 2s, 2p
+  \draw[thick] (0.24,1.35) -- (6.8,1.35);
+  \fill (0.24,1.35) circle (1.4pt) node[left=1pt] {$2\mathrm{s}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,1.25) {$2\mathrm{s}$};
+
+  \draw[thick] (0.40,1.72) .. controls (0.65,1.52) and (1.1,1.48) .. (6.8,1.48);
+  \fill (0.40,1.72) circle (1.4pt) node[left=1pt] {$2\mathrm{p}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,1.58) {$2\mathrm{p}$};
+  \node at (-1.5,1.55) {$8$};
+  \node at (7.8,1.42) {$8$};
+
+  % 3s, 3p, 3d
+  \draw[thick] (0.88,2.45) -- (6.8,2.45);
+  \fill (0.88,2.45) circle (1.4pt) node[left=1pt] {$3\mathrm{s}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,2.28) {$3\mathrm{s}$};
+
+  \draw[thick] (1.04,2.80) .. controls (1.35,2.56) and (1.8,2.54) .. (6.8,2.54);
+  \fill (1.04,2.80) circle (1.4pt) node[left=1pt] {$3\mathrm{p}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,2.56) {$3\mathrm{p}$};
+  \node at (-1.5,2.62) {$8$};
+
+  \draw[thick] (1.68,3.62) .. controls (2.2,3.45) and (2.5,2.68) .. (6.8,2.66);
+  \fill (1.68,3.62) circle (1.4pt) node[left=1pt] {$3\mathrm{d}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,2.84) {$3\mathrm{d}$};
+  \node at (7.8,2.56) {$18$};
+
+  % 4s, 4p, 4d, 4f
+  \draw[thick] (1.52,3.42) -- (6.8,3.42);
+  \fill (1.52,3.42) circle (1.4pt) node[left=1pt] {$4\mathrm{s}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,3.26) {$4\mathrm{s}$};
+
+  \draw[thick] (2.48,3.88) .. controls (2.7,3.55) and (3.2,3.52) .. (6.8,3.52);
+  \fill (2.48,3.88) circle (1.4pt) node[left=1pt] {$4\mathrm{p}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,3.52) {$4\mathrm{p}$};
+  \node at (-1.5,3.70) {$18$};
+
+  \draw[thick] (3.12,4.68) .. controls (3.5,4.45) and (3.9,3.66) .. (6.8,3.62);
+  \fill (3.12,4.68) circle (1.4pt) node[above left=0pt] {$4\mathrm{d}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,3.78) {$4\mathrm{d}$};
+
+  \draw[thick] (4.64,5.42) .. controls (5.1,5.20) and (5.4,3.82) .. (6.8,3.78);
+  \fill (4.64,5.42) circle (1.4pt) node[left=1pt] {$4\mathrm{f}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,4.04) {$4\mathrm{f}$};
+  \node at (7.8,3.65) {$32$};
+
+  % 5s, 5p, 5d, 5f
+  \draw[thick] (2.96,4.48) -- (6.8,4.48);
+  \fill (2.96,4.48) circle (1.4pt) node[left=1pt] {$5\mathrm{s}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,4.36) {$5\mathrm{s}$};
+
+  \draw[thick] (3.92,4.95) .. controls (4.2,4.62) and (4.7,4.58) .. (6.8,4.58);
+  \fill (3.92,4.95) circle (1.4pt) node[left=1pt] {$5\mathrm{p}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,4.62) {$5\mathrm{p}$};
+  \node at (-1.5,4.78) {$18$};
+
+  \draw[thick] (4.56,5.68) .. controls (5.2,5.45) and (5.7,4.76) .. (6.8,4.72);
+  \fill (4.56,5.68) circle (1.4pt) node[above left=0pt] {$5\mathrm{d}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,4.88) {$5\mathrm{d}$};
+
+  \draw[thick] (6.16,6.42) .. controls (6.4,6.15) and (6.5,5.0) .. (6.8,4.92);
+  \fill (6.16,6.42) circle (1.4pt) node[above left=0pt] {$5\mathrm{f}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,5.14) {$5\mathrm{f}$};
+
+  % 6s, 6p
+  \draw[thick] (4.40,5.30) -- (6.8,5.30);
+  \fill (4.40,5.30) circle (1.4pt) node[left=1pt] {$6\mathrm{s}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,5.36) {$6\mathrm{s}$};
+
+  \draw[thick] (5.36,5.78) .. controls (5.6,5.48) and (6.0,5.44) .. (6.8,5.44);
+  \fill (5.36,5.78) circle (1.4pt) node[above left=0pt] {$6\mathrm{p}$};
+  \node[right=2pt, font=\scriptsize] at (6.8,5.62) {$6\mathrm{p}$};
+  \node at (-1.5,5.95) {$32$};
+
+  % 7s
+  \draw[thick] (5.92,6.22) -- (6.8,6.22);
+  \fill (5.92,6.22) circle (1.4pt) node[left=1pt] {$7\mathrm{s}$};
+\end{tikzpicture}

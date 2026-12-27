@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Top-left: slightly opened upward parabola (phase shift near -pi/2)
+  \begin{scope}[xshift=-2.4cm, yshift=1.65cm]
+    \draw[->] (-1.55,0) -- (1.7,0) node[right, font=\footnotesize] {$x_1$};
+    \draw[->] (0,-1.2) -- (0,1.35) node[above, font=\footnotesize] {$x_2$};
+    \draw[thick] (-1.25,-0.95) rectangle (1.25,0.95);
+    \draw[thick, blue!75!black, domain=0:360, samples=120, variable=\t]
+      plot ({1.25*sin(\t)}, {0.95*sin(2*\t - 60)});
+  \end{scope}
+
+  % Top-right: symmetric figure-8 (phase shift 0)
+  \begin{scope}[xshift=2.4cm, yshift=1.65cm]
+    \draw[->] (-1.55,0) -- (1.7,0) node[right, font=\footnotesize] {$x_1$};
+    \draw[->] (0,-1.2) -- (0,1.35) node[above, font=\footnotesize] {$x_2$};
+    \draw[thick] (-1.25,-0.95) rectangle (1.25,0.95);
+    \draw[thick, blue!75!black, domain=0:360, samples=120, variable=\t]
+      plot ({1.25*sin(\t)}, {0.95*sin(2*\t)});
+  \end{scope}
+
+  % Bottom-left: figure-8 closing toward inverted parabola (phase shift +55 deg)
+  \begin{scope}[xshift=-2.4cm, yshift=-1.65cm]
+    \draw[->] (-1.55,0) -- (1.7,0) node[right, font=\footnotesize] {$x_1$};
+    \draw[->] (0,-1.2) -- (0,1.35) node[above, font=\footnotesize] {$x_2$};
+    \draw[thick] (-1.25,-0.95) rectangle (1.25,0.95);
+    \draw[thick, blue!75!black, domain=0:360, samples=120, variable=\t]
+      plot ({1.25*sin(\t)}, {0.95*sin(2*\t + 55)});
+  \end{scope}
+
+  % Bottom-right: inverted parabola (phase shift +pi/2)
+  \begin{scope}[xshift=2.4cm, yshift=-1.65cm]
+    \draw[->] (-1.55,0) -- (1.7,0) node[right, font=\footnotesize] {$x_1$};
+    \draw[->] (0,-1.2) -- (0,1.35) node[above, font=\footnotesize] {$x_2$};
+    \draw[thick] (-1.25,-0.95) rectangle (1.25,0.95);
+    \draw[very thick, blue!75!black, domain=-1.25:1.25, samples=80]
+      plot (\x, {0.95*(1 - 2*(\x/1.25)^2)});
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % Indicatrix 1 (top-left)
+  \begin{scope}[shift={(-1.5,1.0)}, rotate=20]
+    \draw[thick, fill=blue!6] (0,0) ellipse (0.72 and 0.42);
+    \fill (0,0) circle (1.5pt);
+    \foreach \ang in {0,55,120,195,270} {
+      \draw[->, thin, blue!75!black] (0,0) -- ({0.72*cos(\ang)},{0.42*sin(\ang)});
+    }
+  \end{scope}
+
+  % Indicatrix 2 (top-right)
+  \begin{scope}[shift={(1.3,1.1)}, rotate=-30]
+    \draw[thick, fill=blue!6] (0,0) ellipse (0.85 and 0.36);
+    \fill (0,0) circle (1.5pt);
+    \foreach \ang in {15,80,155,220,305} {
+      \draw[->, thin, blue!75!black] (0,0) -- ({0.85*cos(\ang)},{0.36*sin(\ang)});
+    }
+  \end{scope}
+
+  % Indicatrix 3 (center-bottom)
+  \begin{scope}[shift={(0.0,-0.45)}, rotate=10]
+    \draw[thick, fill=blue!6]
+      (0.65,0) .. controls (0.65,0.45) and (0.1,0.6) .. (-0.35,0.45)
+      .. controls (-0.75,0.3) and (-0.7,-0.35) .. (-0.25,-0.52)
+      .. controls (0.25,-0.62) and (0.65,-0.35) .. cycle;
+    \fill (-0.05,0) circle (1.5pt) node[below right, font=\small] {$q$};
+    \draw[->, thin, blue!75!black] (-0.05,0) -- (0.65,0);
+    \draw[->, thin, blue!75!black] (-0.05,0) -- (0.15,0.5);
+    \draw[->, thin, blue!75!black] (-0.05,0) -- (-0.63,0.18);
+    \draw[->, thin, blue!75!black] (-0.05,0) -- (-0.32,-0.48);
+    \draw[->, thin, blue!75!black] (-0.05,0) -- (0.45,-0.4);
+  \end{scope}
+
+  % Indicatrix 4 (bottom-right)
+  \begin{scope}[shift={(1.9,-0.65)}, rotate=55]
+    \draw[thick, fill=blue!6] (0,0) ellipse (0.58 and 0.45);
+    \fill (0,0) circle (1.5pt);
+    \foreach \ang in {0,72,144,216,288} {
+      \draw[->, thin, blue!75!black] (0,0) -- ({0.58*cos(\ang)},{0.45*sin(\ang)});
+    }
+  \end{scope}
+
+  % Indicatrix 5 (bottom-left)
+  \begin{scope}[shift={(-1.7,-0.7)}, rotate=-15]
+    \draw[thick, fill=blue!6] (0,0) ellipse (0.55 and 0.48);
+    \fill (0,0) circle (1.5pt);
+    \foreach \ang in {20,100,180,260,320} {
+      \draw[->, thin, blue!75!black] (0,0) -- ({0.55*cos(\ang)},{0.48*sin(\ang)});
+    }
+  \end{scope}
+\end{tikzpicture}

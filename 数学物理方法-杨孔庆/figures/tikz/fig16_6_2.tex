@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \def\R{1.55}
+  % Sphere of radius R
+  \draw[line width=0.8pt] (0,0) circle (\R);
+  \draw[dashed, gray!70, line width=0.6pt] (\R,0) arc (0:180:{\R} and 0.42);
+  \draw[line width=0.65pt] (-\R,0) arc (180:360:{\R} and 0.42);
+
+  % Axes
+  \draw[->, line width=0.7pt] (0, 0) -- (0, \R+0.75) node[left, font=\small] {$z$};
+  \draw[->, line width=0.7pt] (0, 0) -- (\R+0.85, 0) node[below, font=\small] {$y$};
+  \draw[->, line width=0.7pt] (0, 0) -- (-1.45, -1.40) node[below left, font=\small] {$x$};
+  \node[left, font=\small] at (-0.04, 0.04) {$O$};
+
+  % Interior source point Q(r')
+  \coordinate (Q) at (0.28, 0.82);
+  \fill (Q) circle (1.2pt);
+  \node[above left, font=\small] at (0.26, 0.82) {$Q$};
+  \draw[->, thick, color=red!75!black] (0,0) -- (Q) node[midway, left, font=\small] {$\boldsymbol{r}'$};
+
+  % Exterior observation point P(r)
+  \coordinate (P) at (2.05, 1.52);
+  \fill (P) circle (1.3pt);
+  \node[right, font=\small] at (2.08, 1.52) {$P$};
+  \draw[->, thick, color=blue!75!black] (0,0) -- (P) node[midway, below right, font=\small] {$\boldsymbol{r}$};
+
+  % Segment Q -> P
+  \draw[dashed, line width=0.65pt] (Q) -- (P);
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth, scale=0.85]
+  % Slanted 2D lattice of discrete subgroup
+  \foreach \i in {-1,0,1,2} {
+    \foreach \j in {-1,0,1,2} {
+      \pgfmathsetmacro{\px}{1.15*\i + 0.45*\j}
+      \pgfmathsetmacro{\py}{0.18*\i + 0.85*\j}
+      \fill (\px, \py) circle (1.8pt);
+    }
+  }
+  % Origin and basis vectors e_1, e_2
+  \node[below left=1pt] at (0,0) {$O$};
+  \draw[->, thick, blue!70!black] (0,0) -- (1.15, 0.18) node[below right=-1pt] {$\bm{e}_1$};
+  \draw[->, thick, blue!70!black] (0,0) -- (0.45, 0.85) node[above left=-1pt] {$\bm{e}_2$};
+\end{tikzpicture}

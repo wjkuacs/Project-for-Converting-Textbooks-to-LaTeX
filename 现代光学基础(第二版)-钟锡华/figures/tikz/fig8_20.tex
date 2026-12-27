@@ -1,0 +1,86 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth, line cap=round, line join=round]
+  % (a) Nicol prism
+  \begin{scope}[xshift=0cm]
+    \fill[blue!5] (0,0) rectangle (2.9,1.25);
+    \draw[thick] (0,0) rectangle (2.9,1.25);
+    % Diagonal Canada balsam interface AB
+    \draw[thick, gray!80!black] (0,1.25) -- (2.9,0);
+    \node[above left, font=\scriptsize] at (0,1.25) {$A$};
+    \node[below right, font=\scriptsize] at (2.9,0) {$B$};
+    % Optic axis vertical (parallel to end faces)
+    \foreach \x in {0.45,2.45} {
+      \draw[<->, dashed, gray!70, thin] (\x,0.12) -- (\x,1.12);
+    }
+    % Incident beam
+    \draw[->, thick] (-0.9,0.62) -- (0,0.62);
+    \draw[thin] (-0.42,0.5) -- (-0.42,0.74);
+    \fill (-0.42,0.62) circle (0.04);
+    % Inside: e-ray straight through
+    \draw[thick, red!70!black] (0,0.62) -- (2.9,0.62);
+    \draw[->, thick, red!70!black] (2.9,0.62) -- (3.6,0.62);
+    \draw[red!70!black, thin] (0.75,0.5) -- (0.75,0.74);
+    \draw[red!70!black, thin] (2.15,0.5) -- (2.15,0.74);
+    % o-ray totally reflected downward
+    \draw[->, thick, blue!70!black] (1.45,0.62) -- (1.0,0);
+    \fill[blue!70!black] (1.28,0.38) circle (0.04);
+    \node[above, font=\scriptsize] at (1.35,0.72) {$i_0$};
+    \node[below, font=\small] at (1.45,-0.25) {(a) 尼科耳棱镜};
+  \end{scope}
+
+  % (b) Rochon prism
+  \begin{scope}[xshift=4.8cm]
+    \fill[blue!5] (0,0) rectangle (2.1,1.35);
+    \draw[thick] (0,0) rectangle (2.1,1.35);
+    \draw[thick, gray!80!black] (0,0) -- (2.1,1.35);
+    % First prism optic axis horizontal
+    \draw[dashed, gray!70, thin] (0.2,0.95) -- (1.05,0.95);
+    \draw[dashed, gray!70, thin] (0.2,0.65) -- (0.65,0.65);
+    % Second prism optic axis perpendicular to page (dots)
+    \foreach \x/\y in {1.55/0.35,1.8/0.55,1.8/0.25} {
+      \fill[gray!70!black] (\x,\y) circle (0.03);
+    }
+    % Incident beam
+    \draw[->, thick] (-0.7,0.68) -- (0,0.68);
+    \draw[thick] (0,0.68) -- (1.05,0.68);
+    \draw[thin] (-0.35,0.56) -- (-0.35,0.80);
+    \fill (-0.35,0.68) circle (0.04);
+    % o-ray straight
+    \draw[thick, blue!70!black] (1.05,0.68) -- (2.1,0.68);
+    \draw[->, thick, blue!70!black] (2.1,0.68) -- (2.8,0.68) node[right, font=\scriptsize] {$r_1$};
+    \draw[blue!70!black, thin] (2.45,0.56) -- (2.45,0.80);
+    % e-ray bent downward
+    \draw[thick, red!70!black] (1.05,0.68) -- (2.1,0.42);
+    \draw[->, thick, red!70!black] (2.1,0.42) -- (2.8,0.22) node[right, font=\scriptsize] {$r_2$};
+    \fill[red!70!black] (2.45,0.32) circle (0.04);
+    \node[above, font=\scriptsize] at (1.5,1.15) {$\alpha$};
+    \node[below, font=\small] at (1.05,-0.25) {(b) 罗雄棱镜};
+  \end{scope}
+
+  % (c) Wollaston prism
+  \begin{scope}[xshift=9.2cm]
+    \fill[blue!5] (0,0) rectangle (2.1,1.35);
+    \draw[thick] (0,0) rectangle (2.1,1.35);
+    \draw[thick, gray!80!black] (0,0) -- (2.1,1.35);
+    % First prism optic axis vertical
+    \draw[dashed, gray!70, thin] (0.4,0.3) -- (0.4,1.25);
+    \draw[dashed, gray!70, thin] (0.7,0.5) -- (0.7,1.25);
+    % Second prism optic axis perpendicular to page (dots)
+    \foreach \x/\y in {1.55/0.35,1.8/0.55,1.8/0.25} {
+      \fill[gray!70!black] (\x,\y) circle (0.03);
+    }
+    % Incident beam
+    \draw[->, thick] (-0.7,0.68) -- (0,0.68);
+    \draw[thick] (0,0.68) -- (1.05,0.68);
+    \draw[thin] (-0.35,0.56) -- (-0.35,0.80);
+    \fill (-0.35,0.68) circle (0.04);
+    % Upper ray (bent upward)
+    \draw[thick, blue!70!black] (1.05,0.68) -- (2.1,0.92);
+    \draw[->, thick, blue!70!black] (2.1,0.92) -- (2.8,1.12) node[right, font=\scriptsize] {$r_1$};
+    \draw[blue!70!black, thin] (2.45,0.90) -- (2.45,1.14);
+    % Lower ray (bent downward)
+    \draw[thick, red!70!black] (1.05,0.68) -- (2.1,0.44);
+    \draw[->, thick, red!70!black] (2.1,0.44) -- (2.8,0.22) node[right, font=\scriptsize] {$r_2$};
+    \fill[red!70!black] (2.45,0.33) circle (0.04);
+    \node[below, font=\small] at (1.05,-0.25) {(c) 沃拉斯顿棱镜};
+  \end{scope}
+\end{tikzpicture}

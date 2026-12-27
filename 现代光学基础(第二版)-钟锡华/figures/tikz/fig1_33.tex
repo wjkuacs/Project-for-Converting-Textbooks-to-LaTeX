@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.85, >=Latex]
+  % (a) Self-focusing (positive nonlinear index)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (0,-1.1) -- (0,1.2) node[above, font=\scriptsize] {$r$};
+    \draw[->] (0,0) -- (1.8,0) node[right, font=\scriptsize] {$n$};
+    \draw[thick, blue!70!black, domain=-0.95:0.95, samples=40] plot ({1.3*(1-0.45*\x*\x)}, \x);
+    \node[left, font=\scriptsize] at (0,0) {$O$};
+    \node[font=\small] at (0.85,-1.55) {(a) 自聚焦};
+  \end{scope}
+
+  % (b) Self-defocusing (negative nonlinear index)
+  \begin{scope}[shift={(3.4,0)}]
+    \draw[->] (0,-1.1) -- (0,1.2) node[above, font=\scriptsize] {$r$};
+    \draw[->] (0,0) -- (1.8,0) node[right, font=\scriptsize] {$n$};
+    \draw[thick, red!70!black, domain=-0.95:0.95, samples=40] plot ({0.65*(1+0.95*\x*\x)}, \x);
+    \node[left, font=\scriptsize] at (0,0) {$O$};
+    \node[font=\small] at (0.85,-1.55) {(b) 自散焦};
+  \end{scope}
+\end{tikzpicture}

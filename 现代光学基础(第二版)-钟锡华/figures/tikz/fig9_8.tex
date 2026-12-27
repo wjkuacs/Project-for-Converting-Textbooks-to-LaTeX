@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Latex, scale=1.05, font=\small]
+  % 三棱镜
+  \coordinate (A) at (0,2.5);
+  \coordinate (B) at (-1.8,0);
+  \coordinate (C) at (1.8,0);
+  \fill[cyan!10] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+  % 顶角
+  \draw ($(A)+(-125:0.48)$) arc (-125:-55:0.48);
+  \node at ($(A)+(0,-0.78)$) {$\alpha$};
+
+  % 对称传播光线 (棱镜内水平)
+  \coordinate (P1) at (-0.86,1.3);
+  \coordinate (P2) at (0.86,1.3);
+  \draw[->, blue!75!black, thick] (-2.75,0.35) -- (P1);
+  \draw[blue!75!black, thick] (P1) -- (P2);
+  \draw[->, blue!75!black, thick] (P2) -- (2.75,0.35);
+
+  % 法线
+  \draw[dashed, gray] ($(P1)+(-0.82,0.59)$) -- ($(P1)+(0.75,-0.54)$);
+  \draw[dashed, gray] ($(P2)+(0.82,0.59)$) -- ($(P2)+(-0.75,-0.54)$);
+
+  % 延长线形成最小偏向角 delta_m
+  \draw[dashed, red!70!black] (P1) -- (0.85,2.16);
+  \draw[dashed, red!70!black] (P2) -- (-0.85,2.16);
+  \draw[<->, red!75!black] (0.55,2.01) arc (26:-26:0.6);
+  \node[right, red!75!black] at (0.62,1.76) {$\delta_{\mathrm{m}}$};
+
+  % 角度标注
+  \node[left] at (-1.28,1.25) {$\alpha_1$};
+  \node[below] at (-0.42,1.28) {$\beta_1$};
+  \node[below] at (0.42,1.28) {$\alpha_2$};
+  \node[right] at (1.28,1.25) {$\beta_2$};
+  \node[above=2pt] at (0,1.3) {$\delta_1\ \delta_2$};
+
+  \node[above=2pt] at (A) {A};
+  \node[below left] at (B) {B};
+  \node[below right] at (C) {C};
+\end{tikzpicture}

@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Polar axis from O
+  \coordinate (O) at (0,0);
+  \draw[thin] (O) -- (4.2,0);
+  \fill (O) circle (1.6pt) node[below left] {$O$};
+
+  % Point r at polar angle 28 deg, length 2.9
+  \coordinate (P) at (28:2.9);
+  \draw[thick] (O) -- (P);
+  \fill (P) circle (1.5pt);
+
+  % Angle phi
+  \draw[->] (0:1.15) arc (0:28:1.15);
+  \node[font=\footnotesize] at (14:1.45) {$\varphi$};
+
+  % Unit vectors e_r and e_phi at P
+  \draw[->, thick] (P) -- ++(28:1.25) node[below right, font=\footnotesize] {$\boldsymbol{e}_r$};
+  \draw[->, thick] (P) -- ++(118:1.25) node[above left, font=\footnotesize] {$\boldsymbol{e}_\varphi$};
+
+  % Velocity components: rdot along e_r (length 0.72), r*phidot along e_phi (length 1.05)
+  \coordinate (Vr) at ($(P)+(28:0.72)$);
+  \coordinate (Vp) at ($(P)+(118:1.05)$);
+  \coordinate (V) at ($(P)+(28:0.72)+(118:1.05)$);
+
+  % Dashed decomposition rectangle
+  \draw[dashed, gray] (Vr) -- (V) -- (Vp);
+
+  % Velocity vector r-dot
+  \draw[->, very thick, red!75!black] (P) -- (V) node[above right, font=\footnotesize] {$\dot{\boldsymbol{r}}$};
+
+  % Component labels
+  \node[below right, font=\footnotesize] at ($(P)+(28:0.42)$) {$\dot{r}$};
+  \node[left, font=\footnotesize] at ($(P)+(118:0.58)$) {$r\dot{\varphi}$};
+\end{tikzpicture}

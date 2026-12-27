@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 坐标轴 q_1, q_2
+  \draw[->] (-2.1,0) -- (2.2,0) node[right] {$q_1$};
+  \draw[->] (0,-2.1) -- (0,2.2) node[above] {$q_2$};
+  % 对角线 q_1 = q_2
+  \draw[dashed, gray!70!black] (-1.85,-1.85) -- (1.85,1.85);
+  % 强连接（\alpha >> 1）时沿 q_1 = q_2 方向极度拉长的同心等位能椭圆
+  \begin{scope}[rotate=45]
+    \draw[thick, blue!70!black] (0,0) ellipse [x radius=2.0, y radius=0.36];
+    \draw[blue!65!black] (0,0) ellipse [x radius=1.35, y radius=0.24];
+    \draw[blue!55!black] (0,0) ellipse [x radius=0.72, y radius=0.13];
+  \end{scope}
+\end{tikzpicture}

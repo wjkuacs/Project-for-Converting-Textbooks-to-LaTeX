@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.8cm,
+    height=5.4cm,
+    xmin=0, xmax=6,
+    ymin=0, ymax=1.18,
+    axis lines=left,
+    axis line style={-},
+    tick style={black, thin},
+    xtick={0,2,4,6},
+    ytick={0,0.5,1.0},
+    yticklabels={0,0.5,1.0},
+    xlabel={$\dfrac{kT}{\varepsilon} \longrightarrow$},
+    ylabel={$\dfrac{M}{N\mu}$},
+    ylabel style={rotate=-90, at={(-0.14,0.45)}, anchor=south},
+    clip=true,
+    samples=160,
+  ]
+    % M/(N mu) = tanh(1/x)
+    \addplot[smooth, line width=0.95pt, black, domain=0.05:6] {tanh(1/x)};
+  \end{axis}
+\end{tikzpicture}

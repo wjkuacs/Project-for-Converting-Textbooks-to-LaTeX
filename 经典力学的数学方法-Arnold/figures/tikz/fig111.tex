@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % Outer circle boundary
+  \draw[dashed, gray] (0,0) circle (1.65);
+
+  % Precessing Foucault pendulum rosette: full 360-deg coverage with 10 petals
+  % w(t) = R * e^{-i * 0.1 * t} * cos(t), t in [0, 10*pi]
+  \draw[thick, blue!75!black, domain=0:31.416, samples=520, variable=\t]
+    plot ({1.65*cos(\t r)*cos(-0.1*\t r)}, {1.65*cos(\t r)*sin(-0.1*\t r)});
+
+  % Direction arrow showing clockwise precession
+  \draw[->, thick, red!75!black] (1.35,1.25) arc[start angle=43, end angle=12, radius=1.84];
+  \node[red!75!black, right, inner sep=2pt] at (1.82,0.78) {$-\Omega_z$};
+
+  \fill (0,0) circle (1.3pt);
+\end{tikzpicture}

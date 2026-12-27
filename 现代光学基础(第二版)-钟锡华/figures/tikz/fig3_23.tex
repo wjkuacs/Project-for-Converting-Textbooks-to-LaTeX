@@ -1,0 +1,43 @@
+\begin{tikzpicture}[font=\small]
+  % (a) 近场光谱示意
+  \begin{axis}[
+    name=specA,
+    width=7.5cm, height=3.8cm,
+    xmin=4600, xmax=5500, ymin=0, ymax=1.15,
+    xtick={4600,4800,5000,5200,5400},
+    xticklabels={},
+    ytick=\empty,
+    clip=true,
+  ]
+    % 主峰在 ~5080 A
+    \addplot[thick,blue!75!black,domain=4600:5500,samples=160]
+      {0.03 + 0.35*exp(-((x-4600)/120)^2) + 0.92*exp(-((x-5080)/42)^2) + 0.12*exp(-((x-5020)/80)^2)};
+    \addplot[thick,gray!70!black,domain=4600:5500,samples=160]
+      {0.02 + 0.28*exp(-((x-4600)/140)^2) + 0.58*exp(-((x-5095)/55)^2)};
+    \node[anchor=north west,font=\footnotesize] at (axis cs:4620,1.08) {(a)};
+    \node[font=\footnotesize] at (axis cs:4900,0.78) {近场光谱};
+    \node[anchor=north west,align=left,font=\scriptsize] at (axis cs:5180,0.88) {$z\sim 1\,\mathrm{nm}$\\$x=0,\,0.5,\,1\,\mu\mathrm{m}$};
+    \node[font=\footnotesize] at (axis cs:5410,0.20) {$\times 1$};
+  \end{axis}
+
+  % (b) 远场光谱示意
+  \begin{axis}[
+    name=specB,
+    at={(specA.south)}, anchor=north, yshift=-0.15cm,
+    width=7.5cm, height=3.6cm,
+    xmin=4600, xmax=5500, ymin=0, ymax=1.05,
+    xlabel={波长/\AA},
+    xtick={4600,4800,5000,5200,5400},
+    ytick=\empty,
+    clip=true,
+  ]
+    \addplot[thick,red!75!black,domain=4600:5500,samples=180]
+      {0.04 + 0.65*exp(-((x-4600)/180)^2) + 0.25*exp(-((x-4880)/12)^2) + 0.18*exp(-((x-4820)/10)^2) + 0.12*exp(-((x-5020)/15)^2) + 0.08*exp(-((x-5140)/20)^2)};
+    \node[anchor=north west,font=\footnotesize] at (axis cs:4620,0.98) {(b)};
+    \node[font=\footnotesize] at (axis cs:4900,0.75) {远场光谱};
+    \node[font=\scriptsize] at (axis cs:5260,0.75) {$z>100\,\mu\mathrm{m}$};
+    \node[font=\footnotesize] at (axis cs:5410,0.22) {$\times 5$};
+  \end{axis}
+
+  \node[rotate=90,font=\footnotesize] at ($(specA.west)!0.5!(specB.west)+(-0.45cm,0)$) {光致发光（相对强度）};
+\end{tikzpicture}

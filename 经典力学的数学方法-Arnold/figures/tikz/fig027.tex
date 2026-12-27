@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Center dot
+  \fill (0,0) circle (2pt);
+
+  % 6 clockwise tangential vectors F = (x2, -x1) around circle
+  \foreach \ang in {30, 90, 150, 210, 270, 330} {
+    \coordinate (A) at ({1.25*cos(\ang)}, {1.25*sin(\ang)});
+    \fill[white, draw=black, thick] (A) circle (1.8pt);
+    \draw[->, thick, blue!75!black]
+      (A) -- ++({0.90*sin(\ang)}, {-0.90*cos(\ang)});
+  }
+\end{tikzpicture}

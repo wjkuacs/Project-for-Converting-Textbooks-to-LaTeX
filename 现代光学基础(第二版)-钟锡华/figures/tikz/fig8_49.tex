@@ -1,0 +1,46 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
+  % (a) Kerr cell 3D schematic setup
+  \begin{scope}[xshift=0cm]
+    \draw[thick, fill=gray!10] (-2.0,-0.75) -- (-1.7,-0.5) -- (-1.7,0.95) -- (-2.0,0.7) -- cycle;
+    \node[above, font=\scriptsize] at (-1.85,0.95) {$P_1$};
+    % Kerr cell box
+    \draw[thick, fill=cyan!8] (-0.75,-0.55) rectangle (0.75,0.55);
+    \draw[very thick] (-0.65,0.32) -- (0.65,0.32);
+    \draw[very thick] (-0.65,-0.32) -- (0.65,-0.32);
+    \node[above, font=\scriptsize] at (0,0.58) {$+$};
+    \node[below, font=\scriptsize] at (0,-0.58) {$-$};
+    \node[below, font=\scriptsize] at (0,-0.82) {克尔盒};
+    \draw[thick, fill=gray!10] (1.7,-0.75) -- (2.0,-0.5) -- (2.0,0.95) -- (1.7,0.7) -- cycle;
+    \node[above, font=\scriptsize] at (1.85,0.95) {$P_2$};
+    \draw[->, thick] (-2.85,0) -- (-2.0,0);
+    \draw[->, thick] (-1.7,0) -- (-0.75,0);
+    \draw[->, thick] (0.75,0) -- (1.7,0);
+    \draw[->, thick] (2.0,0) -- (2.75,0);
+    \node[below, font=\small] at (0,-1.35) {(a) 装置};
+  \end{scope}
+
+  % (b) Simplified diagram
+  \begin{scope}[xshift=5.6cm]
+    \draw[thick, fill=gray!10] (-1.6,-0.75) rectangle (-1.48,0.75);
+    \node[above, font=\scriptsize] at (-1.54,0.78) {$P_1$};
+    \draw[thick, fill=cyan!8] (-0.65,-0.4) rectangle (0.65,0.4);
+    \draw[<->, thin] (-0.65,-0.62) -- (0.65,-0.62) node[midway, below, font=\scriptsize] {$l$};
+    \draw[thick] (0,0.4) -- (0,0.75) node[right, font=\scriptsize] {$+$};
+    \draw[thick] (0,-0.4) -- (0,-0.75) node[right, font=\scriptsize] {$-$};
+    \node[right, font=\scriptsize] at (0.35,0.68) {$U$};
+    \draw[thick, fill=gray!10] (1.48,-0.75) rectangle (1.6,0.75);
+    \node[above, font=\scriptsize] at (1.54,0.78) {$P_2$};
+    \draw[->, thick] (-2.2,0) -- (2.25,0);
+    \node[below, font=\small] at (0,-1.35) {(b) 简图};
+  \end{scope}
+
+  % (c) Transverse orientation
+  \begin{scope}[xshift=9.6cm]
+    \draw[->] (-1.1,0) -- (1.25,0) node[right, font=\scriptsize] {e};
+    \draw[->] (0,-1.05) -- (0,1.2) node[above, font=\scriptsize] {o};
+    \draw[->, thick, blue!70!black] (-0.75,-0.75) -- (0.75,0.75) node[above, font=\scriptsize] {$P_1$};
+    \draw[->, thick, red!70!black] (-0.75,0.75) -- (0.75,-0.75) node[below, font=\scriptsize] {$P_2$};
+    \draw[->, very thick, teal!70!black] (0,0) -- (0.95,0) node[below right, font=\scriptsize] {$\bm{E}_{\text{外}}$};
+    \node[below, font=\small] at (0,-1.35) {(c) 取向};
+  \end{scope}
+\end{tikzpicture}

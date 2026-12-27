@@ -1,0 +1,31 @@
+% 图 8.2.1  一个质量为 m 的粒子的正负能态
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % 正能连续区
+  \fill[blue!12] (-2.2,1.2) rectangle (2.2,2.8);
+  \draw[thick, blue!75!black] (-2.2,1.2) -- (2.2,1.2);
+  \node[font=\footnotesize, blue!75!black] at (0,2.0) {正能态连续区（未占据）};
+
+  % 负能连续区（填满电子）
+  \fill[red!12] (-2.2,-2.8) rectangle (2.2,-1.2);
+  \draw[thick, red!75!black] (-2.2,-1.2) -- (2.2,-1.2);
+  \node[font=\footnotesize, red!75!black] at (0,-2.05) {负能态连续区（填满电子）};
+
+  % 能量坐标轴
+  \draw[->, thick] (-2.7,-3.0) -- (-2.7,3.1) node[above] {$E$};
+  \draw[thin, gray!70] (-2.7,0) -- (2.3,0);
+  \node[left] at (-2.7,1.2) {$+mc^2$};
+  \node[left] at (-2.7,0) {$0$};
+  \node[left] at (-2.7,-1.2) {$-mc^2$};
+
+  % 禁带宽度 2mc^2
+  \draw[<->, thick] (2.45,-1.2) -- (2.45,1.2) node[midway, right] {$2mc^2$};
+
+  % 电子空穴对示意
+  \filldraw[fill=blue!75!black, draw=blue!75!black] (0.55,1.65) circle (0.11);
+  \node[right, font=\scriptsize] at (0.70,1.65) {电子 $\mathrm{e}^-$};
+  \filldraw[fill=white, draw=red!75!black, thick] (-0.55,-1.55) circle (0.11);
+  \node[left, font=\scriptsize] at (-0.70,-1.55) {空穴（正电子 $\mathrm{e}^+$）};
+  \draw[->, thick, orange!85!black, decorate, decoration={snake, amplitude=1.4pt, segment length=6pt, post length=4pt}]
+    (-0.55,-1.40) -- (0.50,1.50);
+  \node[right, font=\scriptsize, orange!80!black, fill=white, inner sep=1pt] at (0.15,0.25) {$h\nu \geqslant 2mc^2$};
+\end{tikzpicture}

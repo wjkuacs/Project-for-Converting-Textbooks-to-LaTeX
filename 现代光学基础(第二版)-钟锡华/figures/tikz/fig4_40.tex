@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % (a) 增透膜
+  \begin{scope}
+    \fill[blue!12] (0,-0.55) rectangle (3.6,0);
+    \fill[gray!22] (0,-1.2) rectangle (3.6,-0.55);
+    \draw[thick] (0,0) -- (3.6,0);
+    \draw[thick] (0,-0.55) -- (3.6,-0.55);
+    \node[right,font=\footnotesize] at (3.6,0.22) {$n_1$ (空气)};
+    \node[right,font=\footnotesize] at (3.6,-0.28) {$n_2$ (L)};
+    \node[right,font=\footnotesize] at (3.6,-0.88) {$n_g$ (玻璃)};
+    \draw[blue!70!black,->] (0.7,1.1) -- (1.5,0) -- (2.3,1.1);
+    \draw[teal!70!black,->] (1.5,0) -- (1.8,-0.55) -- (2.1,0) -- (2.9,1.1);
+    \node[above,font=\footnotesize] at (1.8,1.15) {相干相消 ($\Delta L=\lambda_0/2$)};
+    \node at (1.8,-1.55) {(a) 增透膜 ($n_1<n_2<n_g$)};
+  \end{scope}
+  % (b) 增反膜
+  \begin{scope}[shift={(6.4,0)}]
+    \fill[orange!20] (0,-0.55) rectangle (3.6,0);
+    \fill[gray!22] (0,-1.2) rectangle (3.6,-0.55);
+    \draw[thick] (0,0) -- (3.6,0);
+    \draw[thick] (0,-0.55) -- (3.6,-0.55);
+    \node[right,font=\footnotesize] at (3.6,0.22) {$n_1$ (空气)};
+    \node[right,font=\footnotesize] at (3.6,-0.28) {$n_2$ (H)};
+    \node[right,font=\footnotesize] at (3.6,-0.88) {$n_g$ (玻璃)};
+    \draw[blue!70!black,->] (0.7,1.1) -- (1.5,0) -- (2.3,1.1);
+    \draw[red!70!black,->] (1.5,0) -- (1.8,-0.55) -- (2.1,0) -- (2.9,1.1);
+    \node[above,font=\footnotesize] at (1.8,1.15) {相干相长 ($\Delta L=\lambda_0$)};
+    \node at (1.8,-1.55) {(b) 增反膜 ($n_1<n_2>n_g$)};
+  \end{scope}
+\end{tikzpicture}

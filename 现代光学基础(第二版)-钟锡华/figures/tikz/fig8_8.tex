@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % Crystal surface and body
+  \fill[blue!5] (-1.8,-2.0) rectangle (1.8,0);
+  \draw[thick] (-1.8,0) -- (1.8,0);
+  % Surface normal N_s
+  \draw[dashed, thick, gray!70!black] (0,-2.0) -- (0,1.45) node[above, font=\scriptsize] {$N_{\mathrm{s}}$};
+  % Optic axis z (dashed)
+  \draw[dashed, thick, gray!70!black] (-0.9,-0.8) -- (1.45,1.05) node[right, font=\scriptsize] {$z$};
+  % Incident ray r_1
+  \draw[->, thick] (-1.45,1.15) -- (-0.65,0.52);
+  \draw[thick] (-0.65,0.52) -- (0,0);
+  \node[left, font=\scriptsize] at (-0.95,0.75) {$r_1$};
+  % Refracted o-ray r_o
+  \draw[->, thick, blue!70!black] (0,0) -- (0.95,-1.75) node[below right, font=\scriptsize] {$r_{\mathrm{o}}$};
+  % Refracted e-ray r_e
+  \draw[->, thick, red!70!black] (0,0) -- (0.28,-1.85) node[below, font=\scriptsize] {$r_{\mathrm{e}}$};
+  % Wave normal N_e
+  \draw[->, thick, gray!50!black] (0,0) -- (0.62,-1.8) node[below, font=\scriptsize] {$N_{\mathrm{e}}$};
+  % Angle arcs
+  \draw[thin] (0.55,0.4) arc[start angle=36, end angle=-71, radius=0.68];
+  \node[right, font=\scriptsize] at (0.66,0.08) {$\theta$};
+  \draw[thin] (0.8,0.58) arc[start angle=36, end angle=-81, radius=1.0];
+  \node[right, font=\scriptsize] at (0.98,-0.25) {$\xi$};
+  \draw[thin] (0.2,-1.25) arc[start angle=-81, end angle=-71, radius=1.25];
+  \node[below, font=\scriptsize] at (0.32,-1.28) {$\alpha$};
+\end{tikzpicture}

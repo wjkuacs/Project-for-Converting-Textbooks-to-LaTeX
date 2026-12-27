@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  \coordinate (I) at (0,0);
+  \coordinate (J) at (3.6,0.55);
+
+  % Connecting line
+  \draw[thin, gray] (I) -- (J);
+
+  % Equal and opposite interaction forces along the line
+  \draw[->, very thick, blue!75!black] (I) -- ($(I)!0.34!(J)$) node[above, font=\footnotesize] {$\boldsymbol{F}_{ij}$};
+  \draw[->, very thick, red!75!black] (J) -- ($(J)!0.34!(I)$) node[below, font=\footnotesize] {$\boldsymbol{F}_{ji}$};
+
+  % Points i and j
+  \fill (I) circle (2pt) node[below left, font=\footnotesize] {$i$};
+  \fill (J) circle (2pt) node[above right, font=\footnotesize] {$j$};
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % (a) 平面参考波 + 轴外点源球面物光波
+  \begin{scope}[xshift=0cm]
+    \draw[->] (-2.2,0) -- (1.05,0) node[right] {$z$};
+    \draw[->] (0,-1.15) -- (0,1.25) node[above] {$x$};
+    \draw[thick, fill=cyan!12] (-0.06,-1.0) rectangle (0.06,1.0);
+    \node[below] at (0,-1.05) {H};
+    % 平行参考波 R
+    \foreach \y in {-0.55,0.0,0.55} {
+      \draw[->, blue!75!black, thick] (-2.0,\y) -- (-0.06,\y);
+    }
+    \node[above, blue!75!black] at (-1.45,0.6) {$\tilde{R}$};
+    % 轴外点源 O (-z0, -x0)
+    \coordinate (P) at (-1.45,-0.55);
+    \fill[red!75!black] (P) circle (0.05);
+    \draw[->, red!75!black, thick] (P) -- (-0.06,0.55);
+    \draw[->, red!75!black, thick] (P) -- (-0.06,-0.55);
+    \node[below, red!75!black] at (-1.05,-0.65) {$\tilde{O}$};
+    \draw[|<->|] (-1.45,-1.0) -- (0.0,-1.0) node[midway, fill=white, inner sep=1pt, font=\small] {$z_0$};
+    \draw[|<->|] (-1.9,0) -- (-1.9,-0.55) node[midway, left, font=\small] {$x_0$};
+    \node[below] at (-0.4,-1.45) {(a)};
+  \end{scope}
+
+  % (b) 平行光正入射再现
+  \begin{scope}[xshift=4.7cm]
+    \draw[->] (-1.75,0) -- (1.05,0) node[right] {$z$};
+    \draw[->] (0,-1.15) -- (0,1.25) node[above] {$x$};
+    \draw[thick, fill=cyan!12] (-0.06,-1.0) rectangle (0.06,1.0);
+    \node[below] at (0,-1.05) {H};
+    \foreach \y in {-0.5,0.0,0.5} {
+      \draw[->, blue!75!black, thick] (-1.6,\y) -- (-0.06,\y);
+    }
+    \node[above, blue!75!black] at (-1.2,0.55) {$\tilde{R}'$};
+    \node[below] at (-0.3,-1.45) {(b)};
+  \end{scope}
+
+  % (c) 傍轴球面波照明再现
+  \begin{scope}[xshift=9.2cm]
+    \draw[->] (-2.1,0) -- (1.05,0) node[right] {$z$};
+    \draw[->] (0,-1.15) -- (0,1.25) node[above] {$x$};
+    \draw[thick, fill=cyan!12] (-0.06,-1.0) rectangle (0.06,1.0);
+    \node[below] at (0,-1.05) {H};
+    \coordinate (SP) at (-1.75,0.0);
+    \fill[blue!75!black] (SP) circle (0.05);
+    \draw[->, blue!75!black, thick] (SP) -- (-0.06,0.75);
+    \draw[->, blue!75!black, thick] (SP) -- (-0.06,0.0);
+    \draw[->, blue!75!black, thick] (SP) -- (-0.06,-0.75);
+    \draw[|<->|] (-1.75,-0.95) -- (0.0,-0.95) node[midway, fill=white, inner sep=1pt, font=\small] {$z'$};
+    \node[below] at (-0.4,-1.45) {(c)};
+  \end{scope}
+\end{tikzpicture}

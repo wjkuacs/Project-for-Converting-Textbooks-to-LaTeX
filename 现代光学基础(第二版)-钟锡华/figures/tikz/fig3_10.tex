@@ -1,0 +1,48 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % 薄膜
+  \fill[blue!8] (-2.2,0) rectangle (2.2,-1.1);
+  \draw[thick] (-2.2,0) -- (2.2,0);
+  \draw[thick] (-2.2,-1.1) -- (2.2,-1.1);
+  \draw[dashed] (-0.3,1.5) -- (-0.3,-1.6);
+
+  \node[left] at (-2.2,0.55) {$n_1$};
+  \node[left] at (-2.2,-0.55) {$n_2$};
+  \node[left] at (-2.2,-1.45) {$n_3$};
+  \node[right] at (2.1,0.55) {$1.0$};
+  \node[right] at (2.1,-0.55) {$1.6$};
+  \node[right] at (2.1,-1.45) {$1.5$};
+  \draw[<->] (1.65,0) -- (1.65,-1.1) node[midway,right,font=\footnotesize] {$h$};
+
+  % 入射光线
+  \draw[thick,->] (-1.6,1.4) -- (-0.3,0);
+  \fill (-1.0,0.75) circle (1.6pt);
+  \draw[->] (-1.0,0.75) -- (-1.35,0.40);
+
+  % 光束 1 (上界面反射)
+  \draw[thick,->] (-0.3,0) -- (1.0,1.4);
+  \node[above] at (0.85,1.35) {$1$};
+  \draw (0.35,0.70) circle (1.8pt);
+  \draw (0.30,0.65) -- (0.40,0.75);
+  \draw (0.30,0.75) -- (0.40,0.65);
+  \draw[->] (0.35,0.70) -- (0.0,1.05);
+  \node[left,font=\scriptsize] at (0.15,0.85) {实};
+
+  % 折射进入薄膜
+  \draw[thick,->] (-0.3,0) -- (0.25,-1.1);
+  \fill (-0.03,-0.55) circle (1.6pt);
+  \draw[->] (-0.03,-0.55) -- (-0.32,-0.72);
+
+  % 下界面反射
+  \draw[thick,->] (0.25,-1.1) -- (0.8,0);
+  \fill (0.52,-0.55) circle (1.6pt);
+  \draw[->] (0.52,-0.55) -- (0.82,-0.72);
+
+  % 光束 2 (出射)
+  \draw[thick,->] (0.8,0) -- (2.1,1.4);
+  \node[above] at (1.95,1.35) {$2$};
+  \fill (1.45,0.70) circle (1.6pt);
+  \draw[->] (1.45,0.70) -- (1.80,0.35);
+  \node[right,font=\scriptsize] at (1.55,0.45) {设};
+
+  \node[below] at (0,-1.8) {$n_1<n_2>n_3$};
+\end{tikzpicture}

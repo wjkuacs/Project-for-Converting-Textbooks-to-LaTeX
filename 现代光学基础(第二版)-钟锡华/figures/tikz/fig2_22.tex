@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % (a) Two parallel beams overlapping
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,-1.6) -- (0,1.6) node[above, font=\scriptsize] {$x$};
+    \draw[->, thin] (-2.2,0) -- (2.2,0) node[right, font=\scriptsize] {$z$};
+    % Beam 1 going up at theta1
+    \draw[->, very thick, blue!75!black] (-1.8,-0.65) -- (1.8,0.65) node[right, font=\scriptsize] {$\tilde{U}_1\;(\theta_1)$};
+    % Beam 2 going down at theta2
+    \draw[->, very thick, red!75!black] (-1.8,0.85) -- (1.8,-0.85) node[right, font=\scriptsize] {$\tilde{U}_2\;(\theta_2)$};
+    \draw (0.7,0) arc (0:20:0.7);
+    \node[font=\scriptsize, blue!75!black] at (0.95,0.18) {$\theta_1$};
+    \draw (0.65,0) arc (0:-25:0.65);
+    \node[font=\scriptsize, red!75!black] at (0.95,-0.22) {$\theta_2$};
+    \node[font=\footnotesize] at (0,-2.0) {(a) 两束平行光交叠};
+  \end{scope}
+  % (b) Straight cosine fringes
+  \begin{scope}[shift={(4.4,-1.25)}]
+    \draw[thin] (0,0) rectangle (2.2,2.5);
+    \foreach \x in {0.0, 0.36, 0.72, 1.08, 1.44, 1.80} {
+      \fill[blue!75!black!70] (\x+0.02,0.05) rectangle (\x+0.18,2.45);
+    }
+    \draw[<->, thin] (0.1,-0.18) -- (0.46,-0.18) node[midway, below, font=\scriptsize] {$\Delta x$};
+    \node[font=\footnotesize] at (1.1,-0.75) {(b) 干涉条纹};
+  \end{scope}
+\end{tikzpicture}

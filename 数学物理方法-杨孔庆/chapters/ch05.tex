@@ -1,0 +1,393 @@
+\chapter{解析函数}
+
+\section{复变函数的导数}
+
+\subsection*{一、复变函数的连续性}
+
+复变函数 $f(z)$ 在 $z_0$ 点及其邻域内有定义，当自变量 $z$ 以任何路径趋于 $z_0$ 时，有
+\begin{equation}
+  \lim_{z \to z_0} f(z) = f(z_0) \label{eq:5.1.1}
+\end{equation}
+则称 $f(z)$ 在 $z_0$ 点连续。如果 $f(z)$ 在区域 $\Omega$ 内的所有点都连续，则称 $f(z)$ 在 $\Omega$ 内连续。
+
+复变函数 $f(z)$ 的连续性的定义等价于 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 的表达式中 $u(x,y)$ 和 $v(x,y)$ 这两个二元函数为连续函数。
+
+\begin{note}
+\begin{itemize}
+  \item $z$ 点的邻域：是指以 $z$ 为圆心，以 $\varepsilon$ 为半径的开圆。
+  \item 区域：是指连通的、不包含边界的点的集合，即指开的区域。
+  \item 闭区域：是指包含边界的区域。
+\end{itemize}
+\end{note}
+
+\subsection*{二、复变函数的导数}
+
+对于 $z_0$ 为复变函数 $f(z)$ 的定义域 $\Omega$ 内的一点，当 $z$ 以任何路径趋于 $z_0$ 时，即 $\Delta z = z - z_0$ 以任何方式趋于零时，若极限
+\begin{equation}
+  \lim_{\Delta z \to 0} \frac{\Delta f}{\Delta z} = \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} \label{eq:5.1.2}
+\end{equation}
+存在且唯一，则称 $f(z)$ 在 $z_0$ 点可导。$f(z)$ 在 $z_0$ 的导数记为 $f'(z_0)$：
+\begin{equation}
+  f'(z_0) = \left.\frac{\mathrm{d}f(z)}{\mathrm{d}z}\right|_{z=z_0} = \lim_{\Delta z \to 0} \frac{f(z_0 + \Delta z) - f(z_0)}{\Delta z} \label{eq:5.1.3}
+\end{equation}
+
+\subsection*{三、Cauchy-Riemann（柯西--黎曼）条件}
+
+这是复变函数 $f(z)$ 在定义域中某一点可导必须满足的条件。由于函数 $f(z)$ 可表示成 $f(z) = u(x,y) + \mathrm{i}v(x,y)$，且 $z = x + \mathrm{i}y,\ \Delta z = \Delta x + \mathrm{i}\Delta y$，则 $\Delta f(z)$ 可表示为 $\Delta f = \Delta u + \mathrm{i}\Delta v$，其中
+\[
+  \Delta u = u(x+\Delta x, y+\Delta y) - u(x,y), \qquad
+  \Delta v = v(x+\Delta x, y+\Delta y) - v(x,y),
+\]
+故 $f(z)$ 在 $z$ 点的导数可写成：
+\begin{equation}
+  f'(z) = \lim_{\Delta z \to 0} \frac{\Delta u + \mathrm{i}\Delta v}{\Delta x + \mathrm{i}\Delta y} \label{eq:5.1.4}
+\end{equation}
+
+当 $\Delta z = \Delta x + \mathrm{i}\Delta y$ 趋于零的方式取两种特殊的路径时（见图~\ref{fig:5.1.1}）：
+
+(1) 取平行于 $x$ 轴的路径趋于零，即 $\mathrm{i}\Delta y = 0,\ \Delta x \to 0$，有
+\begin{equation}
+  f'(z)_1 = \lim_{\Delta x \to 0} \frac{\Delta u + \mathrm{i}\Delta v}{\Delta x} = \frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x} \label{eq:5.1.5}
+\end{equation}
+
+(2) 取平行于 $y$ 轴的路径趋于零，即 $\Delta x = 0,\ \mathrm{i}\Delta y \to 0$，有
+\begin{equation}
+  f'(z)_2 = \lim_{\mathrm{i}\Delta y \to 0} \frac{\Delta u + \mathrm{i}\Delta v}{\mathrm{i}\Delta y} = -\mathrm{i}\frac{\partial u}{\partial y} + \frac{\partial v}{\partial y} \label{eq:5.1.6}
+\end{equation}
+
+因为 $f(z)$ 在 $z$ 点可导，则这两种路径的极限存在且相等，即要求
+\begin{equation}
+  \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad
+  \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x} \label{eq:5.1.7}
+\end{equation}
+这一组方程就称为 Cauchy-Riemann 条件，或称为 Cauchy-Riemann 方程，简写为 C-R 条件。C-R 条件是 $f(z)$ 在 $z$ 点可导的必要条件，但不是充分条件。
+
+例如，$f(z) = \sqrt{\operatorname{Re} z \cdot \operatorname{Im} z}$，在 $z = 0$ 满足 C-R 条件，但在 $z = 0$ 点不可导。因为 $z = x + \mathrm{i}y,\ f(z) = \sqrt{xy}$，即 $u = \sqrt{xy},\ v = 0$，容易验证 $f(z)$ 在 $z = 0$ 点满足 C-R 条件。
+
+但当 $\Delta z$ 沿一条射线趋于零，即 $\Delta\rho \to 0$ 时，如图~\ref{fig:5.1.2}，此时有 $z = \rho\mathrm{e}^{\mathrm{i}\varphi},\ \Delta z = \Delta\rho\mathrm{e}^{\mathrm{i}\varphi} \to 0 \iff \Delta\rho \to 0$，$\varphi$ 不变，而 $f = \sqrt{\rho^2\cos\varphi\sin\varphi} = \rho\sqrt{\cos\varphi\sin\varphi}$。当 $\Delta z$ 沿射线趋于零时，$\Delta f = \Delta\rho\sqrt{\cos\varphi\sin\varphi}$，则
+\[
+  f'(z=0) = \lim_{\Delta z \to 0} \frac{\Delta f}{\Delta z}
+  = \lim_{\Delta\rho \to 0} \frac{\Delta\rho\sqrt{\cos\varphi\sin\varphi}}{\Delta\rho\,\mathrm{e}^{\mathrm{i}\varphi}}
+  = \frac{\sqrt{\cos\varphi\sin\varphi}}{\mathrm{e}^{\mathrm{i}\varphi}}.
+\]
+显然，当 $\Delta z$ 沿不同射线趋于零，即 $\varphi$ 值不同时，$f'(z=0)$ 的极限值也不同，即极限值不唯一，故 $f(z) = \sqrt{\operatorname{Re} z \cdot \operatorname{Im} z}$ 在 $z = 0$ 点不可导。
+
+\begin{center}
+  \begin{minipage}[b]{0.45\textwidth}
+    \centering
+    \input{figures/tikz/fig5_1_1.tex}
+    \captionof{figure}{沿平行坐标轴路径趋近 $z$}
+    \label{fig:5.1.1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.45\textwidth}
+    \centering
+    \input{figures/tikz/fig5_1_2.tex}
+    \captionof{figure}{沿射线路径趋近原点}
+    \label{fig:5.1.2}
+  \end{minipage}
+\end{center}
+
+\section{复变函数的解析性}
+
+如果复变函数 $f(z)$ 在 $z_0$ 点可导，并在 $z_0$ 点的邻域内每一点都可导，则我们称 $f(z)$ 在 $z_0$ 点是解析的。由此可以看出复变函数的解析性比可导要严格得多。
+
+如果复变函数 $f(z)$ 在其定义域 $\Omega$ 内每一点都是可导的，则称 $f(z)$ 在其定义域 $\Omega$ 内是解析的，或称为全纯的。
+
+\begin{theorem}
+复变函数 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 在区域 $\Omega$ 内为解析函数的充分且必要的条件是在与复平面区域 $\Omega$ 相应的实平面区域内 $u(x,y),\ v(x,y)$ 可微，并且 $u(x,y),\ v(x,y)$ 满足 C-R 条件。
+\end{theorem}
+\begin{proof}
+必要性：前面 \eqref{eq:5.1.7} 式的证明中已给出。
+
+充分性：由于 $u(x,y),\ v(x,y)$ 可微，有
+\begin{align}
+  \Delta u &= \frac{\partial u}{\partial x}\Delta x + \frac{\partial u}{\partial y}\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y, \nonumber \\
+  \Delta v &= \frac{\partial v}{\partial x}\Delta x + \frac{\partial v}{\partial y}\Delta y + \varepsilon_3\Delta x + \varepsilon_4\Delta y, \label{eq:5.2.1}
+\end{align}
+且当 $\Delta x, \Delta y \to 0$ 时，$\varepsilon_1, \varepsilon_2, \varepsilon_3, \varepsilon_4 \to 0$。
+
+因此有
+\[
+  \Delta f = \Delta u + \mathrm{i}\Delta v = \left(\frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x}\right)\Delta x + \mathrm{i}\left(-\mathrm{i}\frac{\partial u}{\partial y} + \frac{\partial v}{\partial y}\right)\Delta y + (\varepsilon_1 + \mathrm{i}\varepsilon_3)\Delta x + (\varepsilon_2 + \mathrm{i}\varepsilon_4)\Delta y.
+\]
+由 C-R 条件 $\dfrac{\partial u}{\partial x} = \dfrac{\partial v}{\partial y},\ \dfrac{\partial u}{\partial y} = -\dfrac{\partial v}{\partial x}$，代入上式得
+\begin{align*}
+  \Delta f &= \left(\frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x}\right)(\Delta x + \mathrm{i}\Delta y) + (\varepsilon_1 + \mathrm{i}\varepsilon_3)\Delta x + (\varepsilon_2 + \mathrm{i}\varepsilon_4)\Delta y \\
+  &= \left(\frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x}\right)\Delta z + (\varepsilon_1 + \mathrm{i}\varepsilon_3)\Delta x + (\varepsilon_2 + \mathrm{i}\varepsilon_4)\Delta y.
+\end{align*}
+当 $\Delta z$ 以任何方式趋于零时，有
+\[
+  \lim_{\Delta z \to 0} \frac{\Delta f}{\Delta z} = \frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x} + \lim_{\Delta z \to 0}\left[(\varepsilon_1 + \mathrm{i}\varepsilon_3)\frac{\Delta x}{\Delta z} + (\varepsilon_2 + \mathrm{i}\varepsilon_4)\frac{\Delta y}{\Delta z}\right].
+\]
+由于 $\left|\dfrac{\Delta x}{\Delta z}\right| \leqslant 1,\ \left|\dfrac{\Delta y}{\Delta z}\right| \leqslant 1$，故当 $\Delta z \to 0$ 时，上式最后一项的极限为零，即有
+\begin{equation}
+  \lim_{\Delta z \to 0} \frac{\Delta f}{\Delta z} = \frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x} \label{eq:5.2.3}
+\end{equation}
+上式表明 $\lim_{\Delta z \to 0} \dfrac{\Delta f}{\Delta z}$ 的极限存在且与 $\Delta z \to 0$ 的方式无关，即 $f(z)$ 的导数存在，且只取决于上式右边 $u$ 和 $v$ 对 $x$ 的偏导数，故 $f(z)$ 在其定义域内解析。
+\end{proof}
+
+\begin{note}
+该定理满足的条件可放宽：对于区域 $\Omega$ 上的连续函数 $f(z)$，其为解析的充要条件就是 C-R 条件。
+\end{note}
+
+\begin{proposition}
+若 $f(z)$ 为区域 $\Omega$ 上的解析函数，且 $f(z)$ 为实函数，即 $f(z) = f^*(z)$，则 $f(z)$ 为常数。
+\end{proposition}
+\begin{proof}
+由 $f(z) = u(x,y) + \mathrm{i}v(x,y)$，且 $f(z) = f^*(z)$，故 $f(z) = u(x,y),\ v(x,y) = 0$。由于 $f(z)$ 为解析函数，满足 C-R 条件，则有
+\[
+  \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} = 0, \qquad
+  \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x} = 0,
+\]
+可得 $\mathrm{d}u = \dfrac{\partial u}{\partial x}\mathrm{d}x + \dfrac{\partial u}{\partial y}\mathrm{d}y = 0$，即 $u(x,y)$ 为常数。
+\end{proof}
+
+\begin{proposition}
+若 $f(z)$ 为区域 $\Omega$ 上的解析函数，则在 $\Omega$ 上有 $\dfrac{\partial f(z)}{\partial z^*} = 0$，即 $f(z)$ 不依赖 $z^*$。
+\end{proposition}
+\begin{proof}
+由 $z = x + \mathrm{i}y,\ z^* = x - \mathrm{i}y,\ x = \dfrac{z+z^*}{2},\ y = \dfrac{z-z^*}{2\mathrm{i}}$。对于 $f(z) = u(x,y) + \mathrm{i}v(x,y)$，且满足 C-R 条件，有
+\begin{align*}
+  \frac{\partial f}{\partial z^*} &= \frac{\partial f}{\partial x}\cdot\frac{\partial x}{\partial z^*} + \frac{\partial f}{\partial y}\cdot\frac{\partial y}{\partial z^*} \\
+  &= \left(\frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x}\right)\cdot\frac{1}{2} + \left(\frac{\partial u}{\partial y} + \mathrm{i}\frac{\partial v}{\partial y}\right)\cdot\left(-\frac{1}{2\mathrm{i}}\right) \\
+  &= \left(\frac{\partial u}{\partial x} - \frac{\partial v}{\partial y}\right)\cdot\frac{1}{2} + \left(\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\right)\cdot\frac{\mathrm{i}}{2} = 0.
+\end{align*}
+\end{proof}
+
+此命题告知我们一个重要的性质：解析函数 $f(z)$ 不依赖 $z^*$。同样，如果 $f(z^*)$ 对于 $z^*$ 是解析的，则 $f(z^*)$ 亦不依赖 $z$，故 $f(z^*)$ 为反解析函数或称为反全纯函数。全纯与反全纯函数的性质是对称的，因此只要研究全纯函数的性质也就了解反全纯函数的性质。对一般的复变函数，若以 $z$ 和 $z^*$ 为变量，应写成 $f(z, z^*)$，但连最简单的显含 $z^*$ 的函数形式 $f(z, z^*) = z^*$，或 $f(z, z^*) = |z| = \sqrt{z\cdot z^*}$ 对于变量 $z$ 均不是解析函数。
+
+\begin{proposition}
+在复平面区域 $\Omega$ 内解析的函数 $f(z) = u(x,y) + \mathrm{i}v(x,y)$，其实部 $u(x,y)$ 和虚部 $v(x,y)$ 都为 $(x,y)$ 平面区域 $\Omega$ 内的调和函数（即满足二维 Laplace 方程的函数）。
+\end{proposition}
+\begin{proof}
+由 $f(z)$ 在 $\Omega$ 内解析，故在 $\Omega$ 内满足 C-R 条件，即
+\[
+  \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad
+  \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}
+\]
+上两式分别对 $x, y$ 求导，即可容易得到
+\begin{align}
+  \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} &= 0 \label{eq:5.2.4} \\
+  \frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} &= 0 \label{eq:5.2.5}
+\end{align}
+故 $u(x,y)$ 和 $v(x,y)$ 为调和函数。
+\end{proof}
+
+\section{复势}
+
+复势的概念是与解析函数的实部和虚部密切相关的。
+
+\begin{proposition}
+解析函数 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 的实部与虚部所构成的两个曲线族 $u(x,y) = u_0$（$u_0$ 为常数）和 $v(x,y) = v_0$（$v_0$ 为常数），是两族相互正交的曲线族。
+\end{proposition}
+\begin{proof}
+由 C-R 条件我们有 $\dfrac{\partial u}{\partial x} = \dfrac{\partial v}{\partial y},\ \dfrac{\partial u}{\partial y} = -\dfrac{\partial v}{\partial x}$，此两式两边分别相乘可得
+\begin{equation}
+  \frac{\partial u}{\partial x}\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\frac{\partial v}{\partial y} = 0 \label{eq:5.3.1}
+\end{equation}
+此式即为
+\begin{equation}
+  \nabla u \cdot \nabla v = \left(\frac{\partial u}{\partial x}\bm{e}_x + \frac{\partial u}{\partial y}\bm{e}_y\right)\cdot\left(\frac{\partial v}{\partial x}\bm{e}_x + \frac{\partial v}{\partial y}\bm{e}_y\right) = \frac{\partial u}{\partial x}\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\frac{\partial v}{\partial y} = 0 \label{eq:5.3.2}
+\end{equation}
+由于 $\nabla u$ 是函数 $u(x,y)$ 的梯度，即 $u(x,y) = u_0$ 所描述的是平面曲线的法向量；$\nabla v$ 是 $v(x,y)$ 的梯度，即 $v(x,y) = v_0$ 曲线的法向量。上式给出的 $\nabla u \cdot \nabla v = 0$ 说明了两曲线的法向量是正交的，当 $u_0, v_0$ 取不同值时所构成的两曲线族是相互正交的。
+\end{proof}
+
+此命题说明了解析函数实部和虚部相互依存的关系，给出了实部和虚部所构成的两曲线族相互正交的几何特征。
+
+由 C-R 条件相联系的解析函数的实部和虚部都是满足 Laplace 方程的调和函数。在物理学中一个势场在不包含源的区域中是满足 Laplace 方程的。在二维问题中，如果我们把 $v(x,y)$ 看作一个势场函数（如二维电势场），而 $v(x,y) = v_0$ 的曲线为等势线，则把 $u(x,y)$ 看作通量函数，$u(x,y) = u_0$ 的曲线为等通量线（如电力线）。由电学中我们知道等势线与电力线是相互正交的，由于 $u(x,y)$ 和 $v(x,y)$ 为相互依存的调和函数，故我们称解析函数 $f(z) = u + \mathrm{i}v$ 为复势，或是描述势场的复函数。
+
+\begin{example}[由虚部求复势]
+已知电势场 $v(x,y) = 2xy$，且 $f(z)\big|_{z=0} = 0$，求复势。
+\end{example}
+\begin{solution}
+本例题是典型的利用 C-R 条件，对给出的解析函数的实部（或虚部）求出其虚部（或实部）的例题，再由给出的数值条件定出求解过程中的积分常数，最后给出解的物理解释。
+\[
+  \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y} = 2x, \qquad
+  \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x} = -2y
+\]
+故
+\[
+  u(x,y) = \int_0^x \frac{\partial u}{\partial x}\,\mathrm{d}x + \phi(y) = \int_0^x 2x\,\mathrm{d}x + \phi(y) = x^2 + \phi(y)
+\]
+积分函数 $\phi(y)$ 由 $\dfrac{\partial u}{\partial y} = -2y$ 定，即
+\[
+  \frac{\partial u}{\partial y} = \frac{\partial}{\partial y}[x^2 + \phi(y)] = -2y
+\]
+可得 $\phi(y) = -y^2 + C$，故得 $u(x,y) = x^2 - y^2 + C$。积分常数 $C$ 由 $f(z)\big|_{z=0} = 0$ 确定，可得 $C = 0$，即得到复势为
+\begin{equation}
+  f(z) = (x^2 - y^2) + \mathrm{i}2xy = z^2 \label{eq:5.3.3}
+\end{equation}
+此结果表明该复势的等电势线及电力线如图~\ref{fig:5.3.1} 所示，它是正截面如 $x\text{-}y$ 轴的“十”字型的无穷大带电金属面板，且面板接地所形成的电场。图~\ref{fig:5.3.1} 显示了电场的截面，等势线为 $2xy = v_0$ 所形成的实曲线族，可看出在 $x = 0$ 或 $y = 0$ 时 $v = 0$，即电势在板上都为零；而电力线为 $u = x^2 - y^2 = u_0$ 所形成的曲线族，都由面板上至无穷远处，电力线的方向依带电板的电荷的“$+$”、“$-$”而定。
+\end{solution}
+
+\begin{center}
+  \input{figures/tikz/fig5_3_1.tex}
+  \captionof{figure}{复势 $f(z)=z^2$ 的等势线（实线）与电力线（虚线）}
+  \label{fig:5.3.1}
+\end{center}
+
+\section{*解析函数变换}
+
+解析函数变换通常称为保角变换或称为共形变换。解析函数变换在诸多领域（如理论物理中的场论、通讯中的信息分析、流体力学中的流线分析等）都有广泛的应用。
+
+对于定义在复平面 $\mathbf{C}$ 某一区域 $\Omega$ 中的一个解析函数 $w = f(z) = u + \mathrm{i}v$，它是把复平面 $\Omega$ 中的元素映射到复函数 $W$ 平面的某一区域 $D$ 的一种映射：
+\[
+  f : \Omega \to D
+\]
+$\Omega \subset \mathbf{C}$ 平面，$D \subset W$ 平面，即
+\[
+  f : (x, \mathrm{i}y) \to (u, \mathrm{i}v), \qquad (x, \mathrm{i}y) \in \Omega,\quad (u, \mathrm{i}v) \in D
+\]
+其中 $(x, \mathrm{i}y)$ 为 $\mathbf{C}$ 平面上的坐标，$(u, \mathrm{i}v)$ 为 $W$ 平面的坐标。
+
+考虑 $\Omega$ 中的一点 $z_0$ 的一个小增量 $\Delta z$，且 $z_0 + \Delta z \in \Omega$，通过 $f(z)$ 变换（即映射）到 $W$ 平面的 $D$ 中的 $w_0$ 及 $w_0 + \Delta w$，如图~\ref{fig:5.4.1} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig5_4_1.tex}
+  \captionof{figure}{解析函数变换下的微小增量映射}
+  \label{fig:5.4.1}
+\end{center}
+
+由于 $f(z)$ 为解析函数，则 $f'(z_0) = \lim_{\Delta z \to 0} \dfrac{\Delta w}{\Delta z}$，对于 $f'(z_0) \neq 0$（如果 $f'(z_0) = 0$，即 $\Delta w = 0$，则 $\arg\Delta w$ 无意义），
+\begin{equation}
+  \arg f'(z_0) = \arg \lim_{\Delta z \to 0} \frac{\Delta w}{\Delta z} = \lim_{\Delta z \to 0}(\arg\Delta w - \arg\Delta z) \label{eq:5.4.1}
+\end{equation}
+由于 $f'(z_0)$ 存在且唯一，故 $\arg f'(z_0)$ 为定值。上式说明当 $\Delta z \to 0$ 时，不管 $\Delta z$ 取什么路径趋于 $z_0$，其幅角 $\arg\Delta z$ 在经过解析函数 $f(z)$ 映射到 $w_0$ 点时 $\Delta w$ 的幅角总是增加一个定值 $\arg f'(z_0)$，即 $\arg\Delta w = \arg\Delta z + \arg f'(z_0)$。
+
+同时可以看出：$\Delta z$ 在 $f(z)$ 的映射下，其模长 $|\Delta z|$ 变到 $W$ 平面中 $\Delta w$ 的模长 $|\Delta w| = |\Delta z|\cdot|f'(z_0)|$，即总是乘上一个定值 $|f'(z_0)|$，而与 $\Delta z$ 趋于 $z_0$ 的路径无关。
+
+由上面的讨论可以看出解析函数的变换，把 $\mathbf{C}$ 平面上过 $z_0$ 点的两条相交的曲线 $l_1, l_2$，映射到 $W$ 平面上过 $w_0$ 点的两条相交的曲线 $C_1, C_2$，且保持两曲线的夹角不变，如图~\ref{fig:5.4.2}。记 $l_1$ 过 $z_0$ 点切线的辐角为 $\arg l_1(z_0)$，记 $l_2$ 过 $z_0$ 点切线的辐角为 $\arg l_2(z_0)$，$l_1$ 与 $l_2$ 的夹角为 $\arg l_2(z_0) - \arg l_1(z_0)$；同样 $C_1$ 与 $C_2$ 过 $w_0$ 的切线的夹角为 $\arg C_2(w_0) - \arg C_1(w_0)$。由 \eqref{eq:5.4.1} 式我们有
+\begin{align*}
+  \arg l_1(z_0) + \arg f'(z_0) &= \arg C_1(w_0) \\
+  \arg l_2(z_0) + \arg f'(z_0) &= \arg C_2(w_0)
+\end{align*}
+则有
+\begin{equation}
+  \arg l_2(z_0) - \arg l_1(z_0) = \arg C_2(w_0) - \arg C_1(w_0) \label{eq:5.4.2}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig5_4_2.tex}
+  \captionof{figure}{保角变换示意图}
+  \label{fig:5.4.2}
+\end{center}
+
+即通过解析变换的两曲线的夹角保持不变，因此我们通常称解析变换为保角变换。如果再考虑到变换后模长的性质，即 $|\Delta w| = |\Delta z|\cdot|f'(z_0)|$，故称解析变换为共形变换。
+
+\begin{example}[$f(z)=z^2$ 的共形映射]
+考虑上节例中给出的 $w = f(z) = z^2 = (x^2 - y^2) + \mathrm{i}2xy$ 这一解析函数所表示的解析函数变换的图像，仅考虑在 $\mathbf{C}$ 平面中第一象限内的图像，如图~\ref{fig:5.4.3}，$f(z) = z^2$ 把 $\mathbf{C}$ 平面中的 $u = u_0,\ v = v_0$ 的正交曲线族映射到 $W$ 平面的上半平面的正交曲线族。
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig5_4_3.tex}
+  \captionof{figure}{$w = f(z) = z^2$ 对第一象限的保角变换}
+  \label{fig:5.4.3}
+\end{center}
+
+从静电学的角度看，$f(z) = z^2$ 这一解析变换是把截面为直角状的无穷大带电接地的金属板构成的电场的等势线族与电力线族，变换到 $W$ 平面上半平面所构成的新的平面静电场的等势线族与电场线族，这两曲线族仍保持处处正交，但区域的边界在保角变换下发生了变化，由直角形变为平面，等势线与电场线的形状亦发生变化。
+
+故通过解析函数可以把原来具有较复杂的边界的物理问题变成较简单边界的物理问题。
+
+几种常用的解析函数变换留给读者在习题中练习。
+
+下面我们看一下物理学中常用的二维 Laplace 算子在解析函数变换下的变换形式。
+
+在 $(x,y)$ 平面上的 Laplace 算符 $\nabla^2 = \dfrac{\partial^2}{\partial x^2} + \dfrac{\partial^2}{\partial y^2}$ 在解析函数 $w = f(z) = u(x,y) + \mathrm{i}v(x,y)$ 的变换下，变成 $(u,v)$ 平面上的 Laplace 算符的形式，即以 $u, v$ 为变量的算符。由
+\begin{align*}
+  \frac{\partial}{\partial x} &= \frac{\partial u}{\partial x}\frac{\partial}{\partial u} + \frac{\partial v}{\partial x}\frac{\partial}{\partial v}, \qquad
+  \frac{\partial}{\partial y} = \frac{\partial u}{\partial y}\frac{\partial}{\partial u} + \frac{\partial v}{\partial y}\frac{\partial}{\partial v}, \\
+  \frac{\partial^2}{\partial x^2} &= \frac{\partial^2 u}{\partial x^2}\frac{\partial}{\partial u} + \left(\frac{\partial u}{\partial x}\right)^2\frac{\partial^2}{\partial u^2} + \frac{\partial^2 v}{\partial x^2}\frac{\partial}{\partial v} + \left(\frac{\partial v}{\partial x}\right)^2\frac{\partial^2}{\partial v^2} + 2\frac{\partial u}{\partial x}\frac{\partial v}{\partial x}\frac{\partial^2}{\partial u\partial v}, \\
+  \frac{\partial^2}{\partial y^2} &= \frac{\partial^2 u}{\partial y^2}\frac{\partial}{\partial u} + \left(\frac{\partial u}{\partial y}\right)^2\frac{\partial^2}{\partial u^2} + \frac{\partial^2 v}{\partial y^2}\frac{\partial}{\partial v} + \left(\frac{\partial v}{\partial y}\right)^2\frac{\partial^2}{\partial v^2} + 2\frac{\partial u}{\partial y}\frac{\partial v}{\partial y}\frac{\partial^2}{\partial u\partial v},
+\end{align*}
+则有
+\begin{align*}
+  \nabla^2 &= \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} \\
+  &= \left[\left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial u}{\partial y}\right)^2\right]\frac{\partial^2}{\partial u^2} + \left[\left(\frac{\partial v}{\partial x}\right)^2 + \left(\frac{\partial v}{\partial y}\right)^2\right]\frac{\partial^2}{\partial v^2} \\
+  &\quad + \left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right)\frac{\partial}{\partial u} + \left(\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2}\right)\frac{\partial}{\partial v} + 2\left(\frac{\partial u}{\partial x}\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\frac{\partial v}{\partial y}\right)\frac{\partial^2}{\partial u\partial v}.
+\end{align*}
+由于 $u, v$ 满足 C-R 条件，$u, v$ 为调和函数，即
+\[
+  \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0, \qquad
+  \frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} = 0, \qquad
+  \frac{\partial u}{\partial x}\frac{\partial v}{\partial x} + \frac{\partial u}{\partial y}\frac{\partial v}{\partial y} = 0,
+\]
+且对于 $f'(z)$ 计算时，取 $\Delta y = 0$ 的路径有
+\begin{align*}
+  f'(z) &= \frac{\partial u}{\partial x} + \mathrm{i}\frac{\partial v}{\partial x} = \frac{\partial u}{\partial x} - \mathrm{i}\frac{\partial u}{\partial y} = \frac{\partial v}{\partial y} + \mathrm{i}\frac{\partial v}{\partial x}, \\
+  |f'(z)|^2 &= \left(\frac{\partial u}{\partial x}\right)^2 + \left(\frac{\partial u}{\partial y}\right)^2 = \left(\frac{\partial v}{\partial x}\right)^2 + \left(\frac{\partial v}{\partial y}\right)^2,
+\end{align*}
+最后可得
+\begin{equation}
+  \nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} = |f'(z)|^2\left(\frac{\partial^2}{\partial u^2} + \frac{\partial^2}{\partial v^2}\right) \label{eq:5.4.3}
+\end{equation}
+这一结果说明在 $(x,y)$ 平面上的 Laplace 方程
+\[
+  \left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right)\varphi(x,y) = 0
+\]
+在解析函数 $w = f(z) = u(x,y) + \mathrm{i}v(x,y)$ 的变换下，在 $W$ 平面即 $(u,v)$ 平面中，对于 $f'(z) \neq 0$ 的区域中仍保持为二维的 Laplace 方程：
+\begin{equation}
+  |f'(z)|^2\left(\frac{\partial^2}{\partial u^2} + \frac{\partial^2}{\partial v^2}\right)\varphi[x(u,v), y(u,v)] = 0 \label{eq:5.4.4}
+\end{equation}
+
+\section*{第五章习题}
+\addcontentsline{toc}{section}{第五章习题}
+
+\begin{exercise}
+\textbf{5.1}\quad 请说明下面复变函数在复平面上的哪些点或区域上可导，在复平面上的哪些区域上解析：
+\begin{enumerate}
+  \item[(1)] $f(z) = \operatorname{Re} z$ \qquad (2) $f(z) = z^*$ \qquad (3) $f(z) = |z|$
+  \item[(4)] $f(z) = \mathrm{e}^z$ \qquad (5) $f(z) = z^2$
+  \item[(6)] $f(z) = (x^2 - y^2 - x) + \mathrm{i}(2xy - y^2)$ \qquad (7) $f(z) = x^3 - y^3 - \mathrm{i}2x^2y$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{5.2}\quad 若 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 和 $f^*(z) = u(x,y) - \mathrm{i}v(x,y)$ 都为解析函数，请说明 $f(z)$ 的函数形式。
+\end{exercise}
+
+\begin{exercise}
+\textbf{5.3}\quad 若 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 为解析函数，请证明 $f^*(z^*)$ 也是解析函数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{5.4}\quad 请证明：极坐标系下的解析函数 $f(z) = u(\rho,\varphi) + \mathrm{i}v(\rho,\varphi)$ 满足的 Cauchy-Riemann 方程
+\[
+  \begin{cases}
+    \dfrac{\partial u}{\partial\rho} = \dfrac{1}{\rho}\dfrac{\partial v}{\partial\varphi}, \\[8pt]
+    \dfrac{1}{\rho}\dfrac{\partial u}{\partial\varphi} = -\dfrac{\partial v}{\partial\rho}.
+  \end{cases}
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{5.5}\quad 已知解析函数 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 的实部 $u(x,y)$ 或虚部 $v(x,y)$，求此解析函数：
+\begin{enumerate}
+  \item[(1)] $v(x,y) = xy$ \qquad (2) $v(x,y) = \dfrac{y}{x^2+y^2}$
+  \item[(3)] $u(x,y) = \mathrm{e}^{-y}\sin x$ \qquad (4) $u(x,y) = \cos x\cosh y$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{5.6}\quad 在平面极坐标系 $(z = \rho\mathrm{e}^{\mathrm{i}\varphi})$ 中，已知解析函数 $f(z) = u(\rho,\varphi) + \mathrm{i}v(\rho,\varphi)$ 的实部 $u(\rho,\varphi) = \varphi$，且 $f(1) = 0$，求此解析函数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{5.7}\quad 在直角坐标系中，已知解析函数 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 的实部和虚部之和为 $u(x,y) + v(x,y) = -(x+y)(x^2 - 4xy + y^2)$，求此解析函数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{5.8}\quad 有两条平行相距为 $2a$ 且均匀带电的细金属线，每单位长度所带的电荷量分别是 $+q$ 和 $-q$，求与此两金属线垂直的平面静电场的复势、电场线和等势线。
+\end{exercise}
+
+\begin{exercise}
+\textbf{*5.9}\quad 试分析以下几种常见的解析函数变换：
+\begin{enumerate}
+  \item[(1)] 线性变换：$W = f(z) = az + b,\ a,b\in\mathbf{C}$，且 $a \neq 0$；
+  \item[(2)] 幂函数变换：$W = f(z) = z^n,\ n\in\mathbf{Z}$；
+  \item[(3)] 根式变换：$W = f(z) = z^{1/n},\ n\in\mathbf{Z}$；
+  \item[(4)] 对数变换：$W = f(z) = \ln z$；
+  \item[(5)] 指数变换：$W = f(z) = \mathrm{e}^z$；
+  \item[(6)] 分式线性变换：$W = f(z) = \dfrac{az+b}{cz+d},\ a,b,c,d\in\mathbf{C}$ 且 $ad - bc \neq 0$。% TODO: 原书勘误 (PDF p.81)：(6) 原书误印为“根式变换”，实际为分式线性变换
+\end{enumerate}
+\end{exercise}

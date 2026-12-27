@@ -1,0 +1,42 @@
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  % Schematic power spectrum curves for sawtooth phase grating (a)-(d)
+  \begin{scope}[shift={(-3.2,1.6)}]
+    \draw[->] (-2.2,0) -- (2.3,0) node[right] {$f\cdot a$};
+    \draw[->] (0,-0.05) -- (0,1.35) node[above] {$|\tilde{U}|^2$};
+    \draw[thick, blue!70!black, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.5*sin(deg(pi*\x - pi/4))/(pi*\x - pi/4 + 0.002) + 0.5*sin(deg(pi*1*\x + pi/4))/(pi*1*\x + pi/4 + 0.002))^2});
+    \draw[thick, red!70!black, dashed, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.5*sin(deg(pi*\x - pi/2))/(pi*\x - pi/2 + 0.002) + 0.5*sin(deg(pi*1*\x + pi/2))/(pi*1*\x + pi/2 + 0.002))^2});
+    \node at (0,-0.38) {(a) $b/a=1$};
+  \end{scope}
+
+  \begin{scope}[shift={(2.6,1.6)}]
+    \draw[->] (-2.2,0) -- (2.3,0) node[right] {$f\cdot a$};
+    \draw[->] (0,-0.05) -- (0,1.35) node[above] {$|\tilde{U}|^2$};
+    \draw[thick, blue!70!black, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.333*sin(deg(pi*\x - pi/4))/(pi*\x - pi/4 + 0.002) + 0.667*sin(deg(pi*2*\x + pi/4))/(pi*2*\x + pi/4 + 0.002))^2});
+    \draw[thick, red!70!black, dashed, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.333*sin(deg(pi*\x - pi/2))/(pi*\x - pi/2 + 0.002) + 0.667*sin(deg(pi*2*\x + pi/2))/(pi*2*\x + pi/2 + 0.002))^2});
+    \node at (0,-0.38) {(b) $b/a=2$};
+  \end{scope}
+
+  \begin{scope}[shift={(-3.2,-1.1)}]
+    \draw[->] (-2.2,0) -- (2.3,0) node[right] {$f\cdot a$};
+    \draw[->] (0,-0.05) -- (0,1.35) node[above] {$|\tilde{U}|^2$};
+    \draw[thick, blue!70!black, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.25*sin(deg(pi*\x - pi/4))/(pi*\x - pi/4 + 0.002) + 0.75*sin(deg(pi*3*\x + pi/4))/(pi*3*\x + pi/4 + 0.002))^2});
+    \draw[thick, red!70!black, dashed, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.25*sin(deg(pi*\x - pi/2))/(pi*\x - pi/2 + 0.002) + 0.75*sin(deg(pi*3*\x + pi/2))/(pi*3*\x + pi/2 + 0.002))^2});
+    \node at (0,-0.38) {(c) $b/a=3$};
+  \end{scope}
+
+  \begin{scope}[shift={(2.6,-1.1)}]
+    \draw[->] (-2.2,0) -- (2.3,0) node[right] {$f\cdot a$};
+    \draw[->] (0,-0.05) -- (0,1.35) node[above] {$|\tilde{U}|^2$};
+    \draw[thick, blue!70!black, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.2*sin(deg(pi*\x - pi/4))/(pi*\x - pi/4 + 0.002) + 0.8*sin(deg(pi*4*\x + pi/4))/(pi*4*\x + pi/4 + 0.002))^2});
+    \draw[thick, red!70!black, dashed, domain=-2.0:2.0, samples=120]
+      plot (\x, {0.9*(0.2*sin(deg(pi*\x - pi/2))/(pi*\x - pi/2 + 0.002) + 0.8*sin(deg(pi*4*\x + pi/2))/(pi*4*\x + pi/2 + 0.002))^2});
+    \node at (0,-0.38) {(d) $b/a=4$};
+  \end{scope}
+\end{tikzpicture}

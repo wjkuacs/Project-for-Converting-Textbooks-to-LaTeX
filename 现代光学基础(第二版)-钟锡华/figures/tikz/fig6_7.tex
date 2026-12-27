@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % (a) Derivation
+  \begin{scope}[shift={(-3.1,0)}]
+    \draw[dashed, gray] (-2.2,0) -- (1.8,0);
+    \draw[thick, fill=cyan!10] (0,-1.0) -- (0,1.0) -- (0.45,-1.0) -- cycle;
+    \fill (-1.65,0) circle (1.5pt) node[below] {$Q$};
+    \fill (-1.65,0.58) circle (1.5pt) node[above] {$Q'$};
+    \draw[blue!70!black] (-1.65,0) -- (0,0.6) -- (1.4,0.1);
+    \draw[blue!70!black] (-1.65,0) -- (0,-0.4) -- (1.4,-1.0);
+    \draw[dashed, blue!70!black] (0,0.6) -- (-1.65,0.58);
+    \draw[dashed, blue!70!black] (0,-0.4) -- (-1.65,0.58);
+    \draw[<->] (-1.65,-0.8) -- (0,-0.8) node[midway, below] {$s$};
+    \node[left] at (-1.68,0.29) {$d$};
+    \node at (0,-1.55) {(a) 导出};
+  \end{scope}
+
+  % (b) Another viewpoint
+  \begin{scope}[shift={(2.6,0)}]
+    \draw[dashed, gray] (-2.2,0) -- (1.8,0);
+    % Diverging lens equivalent
+    \draw[thick, fill=cyan!10] (0,-1.0) .. controls (-0.18,-0.3) and (-0.18,0.3) .. (0,1.0)
+      -- (0.2,1.0) .. controls (0.02,0.3) and (0.02,-0.3) .. (0.2,-1.0) -- cycle;
+    \node[above] at (0.1,1.05) {$\tilde{t}_{\mathrm{el}}$};
+    % Tilted plane wave
+    \draw[->, red!70!black] (-1.7,0.85) -- (-0.1,0.3);
+    \draw[->, red!70!black] (-1.7,0.25) -- (-0.1,-0.3);
+    \node[left, red!70!black] at (-1.7,0.55) {$\tilde{U}_{\mathrm{el}}$};
+    % Virtual image Q'
+    \fill (-1.65,0.58) circle (1.5pt) node[above] {$Q'$};
+    \draw[blue!70!black] (0.1,0.3) -- (1.4,0.1);
+    \draw[blue!70!black] (0.1,-0.3) -- (1.4,-1.0);
+    \draw[dashed, blue!70!black] (0.1,0.3) -- (-1.65,0.58);
+    \draw[dashed, blue!70!black] (0.1,-0.3) -- (-1.65,0.58);
+    \node at (0,-1.55) {(b) 另一种眼光};
+  \end{scope}
+\end{tikzpicture}

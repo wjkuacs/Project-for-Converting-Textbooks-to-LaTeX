@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+  % Axes
+  \draw[->] (-0.2,0) -- (4.4,0) node[below] {$x$};
+  \draw[->] (0,-0.2) -- (0,3.2) node[left] {$y$};
+  \node[below left] at (0,0) {$O$};
+
+  % Closed smooth curve l enclosing region \Omega
+  \draw[thick, blue!75!black, fill=blue!8, postaction={decorate,
+    decoration={markings, mark=at position 0.16 with {\arrow{Stealth}}}}]
+    plot[smooth cycle, tension=0.85]
+    coordinates {(1.1,1.3) (1.7,2.45) (2.95,2.55) (3.45,1.55) (2.7,0.65) (1.55,0.7)};
+
+  \node at (2.25,1.55) {$\Omega$};
+  \node[right] at (3.45,1.35) {$l$};
+\end{tikzpicture}

@@ -1,0 +1,65 @@
+\begin{tikzpicture}[>=Stealth]
+  \begin{axis}[
+    width=9.2cm,
+    height=6.2cm,
+    axis lines=middle,
+    xmin=0, xmax=4.72,
+    ymin=-6.8, ymax=7.2,
+    xtick=\empty,
+    ytick=\empty,
+    xlabel={$B$},
+    ylabel={$E$},
+    xlabel style={at={(axis description cs:1.0,0.48)}, anchor=west, font=\small},
+    ylabel style={at={(axis description cs:0.0,1.0)}, anchor=south, font=\small},
+    clip=false,
+    samples=120,
+    domain=0:4.6,
+  ]
+    % Exact Breit-Rabi eigenvalues for 2P (l=1, s=1/2) with xi = 1.0, mu_B*B = 0.65*x
+    % E_0 offset: 2P_{3/2} at +0.5, 2P_{1/2} at -1.0 (total splitting 1.5)
+    % m_j = +3/2: E = 0.5 + 2*u
+    \addplot[thick, black] {0.5 + 1.30*x};
+    % m_j = -3/2: E = 0.5 - 2*u
+    \addplot[thick, black] {0.5 - 1.30*x};
+    % m_j = +1/2 upper & lower
+    \addplot[thick, black] {-0.25 + 0.325*x + 0.5*sqrt(2.25 + 0.65*x + (0.65*x)^2)};
+    \addplot[thick, black] {-0.25 + 0.325*x - 0.5*sqrt(2.25 + 0.65*x + (0.65*x)^2)};
+    % m_j = -1/2 upper & lower
+    \addplot[thick, black] {-0.25 - 0.325*x + 0.5*sqrt(2.25 - 0.65*x + (0.65*x)^2)};
+    \addplot[thick, black] {-0.25 - 0.325*x - 0.5*sqrt(2.25 - 0.65*x + (0.65*x)^2)};
+
+    % Left labels at B=0
+    \node[left, font=\small] at (axis cs:0, 0.5) {${}^2\mathrm{P}_{3/2}$};
+    \node[left, font=\small] at (axis cs:0,-1.0) {${}^2\mathrm{P}_{1/2}$};
+
+    % Right column headers
+    \node[above, font=\small] at (axis cs:5.40, 6.7) {$m_l$};
+    \node[above, font=\small] at (axis cs:6.15, 6.7) {$m_s$};
+    \node[above, font=\small] at (axis cs:7.45, 6.7) {$\Delta E_{ls}$};
+
+    % Labels at x = 4.6 (u = 2.99)
+    % +3/2: y = 6.48
+    \node[font=\footnotesize] at (axis cs:5.40, 6.48) {$+1$};
+    \node[font=\footnotesize] at (axis cs:6.15, 6.48) {$+1/2$};
+    \node[font=\footnotesize] at (axis cs:7.45, 6.48) {$2\mu_{\mathrm{B}}B+\xi_{n\mathrm{p}}/2$};
+    % +1/2 upper -> m_l=0, m_s=+1/2: y = 2.86
+    \node[font=\footnotesize] at (axis cs:5.40, 2.86) {$0$};
+    \node[font=\footnotesize] at (axis cs:6.15, 2.86) {$+1/2$};
+    \node[font=\footnotesize] at (axis cs:7.45, 2.86) {$\mu_{\mathrm{B}}B$};
+    % -1/2 upper -> m_l=-1, m_s=+1/2 AND +1/2 lower -> m_l=+1, m_s=-1/2 (asymptote -0.5)
+    \node[font=\footnotesize] at (axis cs:5.40, -0.05) {$-1$};
+    \node[font=\footnotesize] at (axis cs:6.15, -0.05) {$+1/2$};
+    \node[font=\footnotesize] at (axis cs:5.40, -0.85) {$+1$};
+    \node[font=\footnotesize] at (axis cs:6.15, -0.85) {$-1/2$};
+    \node[font=\footnotesize] at (axis cs:6.68, -0.45) {$\Big\}$};
+    \node[font=\footnotesize] at (axis cs:7.45, -0.45) {$-\xi_{n\mathrm{p}}/2$};
+    % -1/2 lower -> m_l=0, m_s=-1/2: y = -3.14
+    \node[font=\footnotesize] at (axis cs:5.40, -3.14) {$0$};
+    \node[font=\footnotesize] at (axis cs:6.15, -3.14) {$-1/2$};
+    \node[font=\footnotesize] at (axis cs:7.45, -3.14) {$-\mu_{\mathrm{B}}B$};
+    % -3/2: y = -5.48
+    \node[font=\footnotesize] at (axis cs:5.40, -5.48) {$-1$};
+    \node[font=\footnotesize] at (axis cs:6.15, -5.48) {$-1/2$};
+    \node[font=\footnotesize] at (axis cs:7.45, -5.48) {$-2\mu_{\mathrm{B}}B+\xi_{n\mathrm{p}}/2$};
+  \end{axis}
+\end{tikzpicture}

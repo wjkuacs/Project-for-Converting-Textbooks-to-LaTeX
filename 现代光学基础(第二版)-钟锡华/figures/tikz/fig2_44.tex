@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Poisson spot imaging
+  \begin{scope}[shift={(0,0)}]
+    \draw[very thick, red!75!black] (-2.8,-0.75) -- (-2.8,0.75);
+    \node[left, font=\scriptsize] at (-2.8,0.75) {$A$};
+    \node[left, font=\scriptsize] at (-2.8,-0.75) {$B$};
+    \shade[ball color=gray!60] (0,0) circle (0.55);
+    \draw[thick, blue!70!black] (2.2,-1.1) -- (2.2,1.1);
+    \draw[thick, blue!70!black, dashed] (3.3,-1.2) -- (3.3,1.2);
+    \draw[->, thin, red!75!black] (-2.8,0.75) -- (0,0) -- (3.3,-0.88);
+    \draw[->, thin, red!75!black] (-2.8,-0.75) -- (0,0) -- (3.3,0.88);
+    \node[right, font=\scriptsize] at (2.2,-0.58) {$A'$};
+    \node[right, font=\scriptsize] at (2.2,0.58) {$B'$};
+    \node[right, font=\scriptsize] at (3.3,-0.88) {$A''$};
+    \node[right, font=\scriptsize] at (3.3,0.88) {$B''$};
+    \node[font=\footnotesize] at (0.2,-1.55) {(a) 泊松斑成像（无透镜成像）};
+  \end{scope}
+  % (b) Smooth sphere roughness
+  \begin{scope}[shift={(6.4,0)}]
+    \draw[thick, fill=gray!20] (0,0) circle (0.9);
+    \draw[dashed, gray] (0,0) -- (0.9,0);
+    \draw[<->, thin] (0,0.95) -- (0.9,0.95) node[midway, above, font=\scriptsize] {$\Delta\rho$};
+    \node[font=\scriptsize] at (0,-1.15) {$\tilde{\Delta}\ll\Delta\rho$};
+    \node[font=\footnotesize] at (0,-1.55) {(b) 光滑球表面光洁度};
+  \end{scope}
+\end{tikzpicture}

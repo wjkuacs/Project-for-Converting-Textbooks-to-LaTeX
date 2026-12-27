@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 外圆 C_1 与内圆 C_2
+  \draw[line width=0.8pt] (0,0) circle (1.55cm);
+  \draw[line width=0.8pt] (0,0) circle (0.72cm);
+  \fill (0,0) circle (1.2pt);
+
+  % 半径 R_1 与 R_2
+  \draw[->, thin] (0,0) -- (152:1.55) node[midway, below, font=\footnotesize] {$R_1$};
+  \draw[->, thin] (0,0) -- (25:0.72) node[midway, below right, inner sep=0.5pt, font=\footnotesize] {$R_2$};
+
+  % 环形区域内任一闭合曲线 C（逆时针）
+  \draw[line width=0.75pt, postaction={decorate},
+    decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}}]
+    plot[smooth cycle, tension=0.8] coordinates {
+      (1.12, 0) (0.85, 0.78) (0, 1.22) (-0.98, 0.72) (-1.18, -0.15) (-0.65, -0.95) (0.28, -1.08) (0.98, -0.68)
+    };
+
+  \node[above left, font=\footnotesize] at (-1.28, 0.92) {$C_1$};
+  \node[right, font=\footnotesize] at (0.72, -0.15) {$C_2$};
+  \node[above, font=\footnotesize, fill=white, inner sep=0.5pt] at (0.12, 1.24) {$C$};
+\end{tikzpicture}

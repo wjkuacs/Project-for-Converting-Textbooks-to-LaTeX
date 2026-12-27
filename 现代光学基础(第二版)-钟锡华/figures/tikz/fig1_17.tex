@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.88, >=Latex]
+  \coordinate (Q) at (0,0);
+  \coordinate (Qp) at (6.0,0);
+
+  % Object-space wavefront Sigma_0 (centered at Q)
+  \draw[thick, dashed] (Q) ++(-36:1.7) arc (-36:26:1.7);
+  \node[above, font=\scriptsize] at ($(Q)+(20:1.7)$) {$\Sigma_0$};
+
+  % Image-space wavefront Sigma' (centered at Q')
+  \draw[thick, dashed] (Qp) ++(154:1.7) arc (154:216:1.7);
+  \node[above, font=\scriptsize] at ($(Qp)+(158:1.7)$) {$\Sigma'$};
+
+  % System boundary curves (abstract optical system)
+  \draw[thick] (2.4,-1.6) .. controls (2.8,-0.5) and (2.8,0.6) .. (2.4,1.6);
+  \draw[thick] (3.6,-1.6) .. controls (3.2,-0.5) and (3.2,0.6) .. (3.6,1.6);
+
+  % Rays
+  \foreach \ang/\angp/\lbl in {22/160/1, 8/172/2, -22/204/i} {
+    \coordinate (M\lbl) at ($(Q)+(\ang:2.72)$);
+    \coordinate (N\lbl) at ($(Qp)+(\angp:2.72)$);
+    \draw[thick] (Q) -- (M\lbl);
+    \draw[thick] (N\lbl) -- (Qp);
+    \node[font=\scriptsize, right] at ($(M\lbl)+(-0.02,0.1)$) {$M_{\lbl}$};
+    \node[font=\scriptsize, left] at ($(N\lbl)+(0.02,0.1)$) {$N_{\lbl}$};
+  }
+  % Wavefront intersections
+  \node[font=\scriptsize, above] at ($(Q)+(22:1.7)$) {$M_{10}$};
+  \node[font=\scriptsize, above] at ($(Q)+(8:1.7)$) {$M_{20}$};
+  \node[font=\scriptsize, below left] at ($(Q)+(-22:1.7)$) {$M_{i0}$};
+  \node[font=\scriptsize, above] at ($(Qp)+(160:1.7)$) {$N_1'$};
+  \node[font=\scriptsize, above] at ($(Qp)+(172:1.7)$) {$N_2'$};
+  \node[font=\scriptsize, below right] at ($(Qp)+(204:1.7)$) {$N_i'$};
+
+  \fill (Q) circle (1.8pt) node[left, font=\small] {$Q$};
+  \fill (Qp) circle (1.8pt) node[right, font=\small] {$Q'$};
+\end{tikzpicture}

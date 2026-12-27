@@ -1,0 +1,524 @@
+\chapter{Laplace（拉普拉斯）变换}
+
+\noindent 对于 Fourier 变换，因变换核为 $\mathrm{e}^{-\mathrm{i}kx}$，此积分的变换核是个振荡因子，因此对函数 $f(x)$ 的要求比较严格，要满足 $\int_{-\infty}^{\infty}|f(x)|\,\mathrm{d}x$ 收敛。但在很多问题中，被积函数 $f(x)$ 是不具备这一性质的。如果我们的积分变换核是个很强的收敛因子 $\mathrm{e}^{-px}\ (\operatorname{Re} p > 0)$，则 $f(x)$ 对收敛条件的要求可放宽很多，这就是下面要介绍的 Laplace 变换。
+
+\section{Laplace（拉普拉斯）变换}
+
+对于定义在实变数 $t \in [0, \infty)$ 上的实函数或复函数 $f(t)$，定义 $f(t)$ 的 Laplace 变换为
+\begin{equation}
+  F(p) = \int_0^\infty f(t)\mathrm{e}^{-pt}\,\mathrm{d}t \label{eq:10.1.1}
+\end{equation}
+其中 $p$ 为复数，$p = s + \mathrm{i}\sigma$，$\mathrm{e}^{-pt}$ 称为 Laplace 变换核。$f(t)$ 称为 Laplace 变换的原函数，$F(p)$ 称为 Laplace 变换的像函数，记为
+\begin{equation}
+  F(p) \fallingdotseq f(t) \quad \text{或} \quad f(t) \risingdotseq F(p) \label{eq:10.1.2}
+\end{equation}
+
+下面我们分析 Laplace 变换与 Fourier 变换的关系并分析 Laplace 变换的收敛性问题。
+
+我们把上面定义的 Laplace 变换式改写为
+\begin{equation}
+  F(p) = \int_0^\infty f(t)\mathrm{e}^{-st}\mathrm{e}^{-\mathrm{i}\sigma t}\,\mathrm{d}t \label{eq:10.1.3}
+\end{equation}
+定义函数 $g(t)$：
+\begin{equation}
+  g(t) = \begin{cases}
+    f(t)\mathrm{e}^{-st}, & 0 \leqslant t < \infty, \\
+    0, & -\infty < t < 0,
+  \end{cases} \label{eq:10.1.4}
+\end{equation}
+则 $g(t)$ 的 Fourier 变换式为
+\begin{equation}
+  F[g(t)] = \int_{-\infty}^{\infty} g(t)\mathrm{e}^{-\mathrm{i}\sigma t}\,\mathrm{d}t = \int_0^\infty f(t)\mathrm{e}^{-st}\mathrm{e}^{-\mathrm{i}\sigma t}\,\mathrm{d}t = F(p) \label{eq:10.1.5}
+\end{equation}
+即为 $f(t)$ 的 Laplace 变换式。
+
+要使 $g(t)$ 的 Fourier 变换存在，除要求函数 $g(t)$ 满足 Dirichlet 条件外，还要求 $\int_0^\infty |g(t)|\,\mathrm{d}t$ 收敛。由 $g(t)$ 的定义可知，在 $0 \leqslant t < \infty$ 时，当 $|f(t)| \leqslant M\mathrm{e}^{s_0 t}$ 时（其中 $M, s_0$ 为正实数），只要当 $s > s_0$ 时，就有 $\int_0^\infty |g(t)|\,\mathrm{d}t$ 收敛。在这一条件下 $F[g(t)]$ 存在，也就是 $f(t)$ 的 Laplace 变换存在。我们称 $s_0$ 为收敛横坐标。
+
+下面举例说明如何由定义求一般常用函数的 Laplace 变换的像函数。
+
+\begin{example}
+函数 $f(t) = 1$，其像函数为
+\begin{equation}
+  F(p) = \int_0^\infty \mathrm{e}^{-pt}\,\mathrm{d}t = \left[-\frac{1}{p}\mathrm{e}^{-pt}\right]_0^\infty = \frac{1}{p} \label{eq:10.1.6}
+\end{equation}
+即 $1 \risingdotseq \dfrac{1}{p}$，收敛横坐标为 $s_0 = 0$，即 $\operatorname{Re} p > 0$。
+\end{example}
+
+\begin{example}
+函数 $f(t) = t$，其像函数为
+\begin{equation}
+  F(p) = \int_0^\infty t\mathrm{e}^{-pt}\,\mathrm{d}t = \left[-\frac{1}{p}t\mathrm{e}^{-pt}\right]_0^\infty + \frac{1}{p}\int_0^\infty \mathrm{e}^{-pt}\,\mathrm{d}t = \frac{1}{p^2} \label{eq:10.1.7}
+\end{equation}
+即 $t \risingdotseq \dfrac{1}{p^2}$，收敛横坐标为 $s_0 = 0$。
+\end{example}
+
+\begin{example}
+同理可计算函数 $f(t) = t^n$（$n$ 为正整数），反复作分部积分，
+\begin{equation}
+  F(p) = \frac{n!}{p^{n+1}} \label{eq:10.1.8}
+\end{equation}
+即 $t^n \risingdotseq \dfrac{n!}{p^{n+1}}$，收敛横坐标为 $s_0 = 0$，即 $\operatorname{Re} p > 0$。
+\end{example}
+
+\begin{example}
+$f(t) = \mathrm{e}^{\alpha t}$，其像函数为
+\begin{equation}
+  F(p) = \int_0^\infty \mathrm{e}^{\alpha t}\cdot\mathrm{e}^{-pt}\,\mathrm{d}t = \int_0^\infty \mathrm{e}^{-(p-\alpha)t}\,\mathrm{d}t = \frac{1}{p - \alpha} \label{eq:10.1.9}
+\end{equation}
+即 $\mathrm{e}^{\alpha t} \risingdotseq \dfrac{1}{p - \alpha}$，收敛横坐标为 $s_0 = \operatorname{Re}\alpha$，即 $\operatorname{Re} p > \operatorname{Re}\alpha$。
+\end{example}
+
+\begin{example}
+函数 $f(t) = t^\alpha\ (\operatorname{Re}\alpha > -1)$，其像函数为 $F(p) = \int_0^\infty t^\alpha \mathrm{e}^{-pt}\,\mathrm{d}t$，收敛横坐标为 $s_0 = 0$，即 $\operatorname{Re} p > 0$。
+
+求此积分时，作变量代换，令 $\tau = pt$，故有
+\begin{equation}
+  F(p) = \int_0^\infty \frac{\tau^\alpha}{p^\alpha}\mathrm{e}^{-\tau}\frac{1}{p}\,\mathrm{d}\tau = \frac{1}{p^{\alpha+1}}\int_0^\infty \tau^\alpha \mathrm{e}^{-\tau}\,\mathrm{d}\tau = \frac{\Gamma(\alpha+1)}{p^{\alpha+1}} \label{eq:10.1.10}
+\end{equation}
+即 $t^\alpha \risingdotseq \dfrac{\Gamma(\alpha+1)}{p^{\alpha+1}}\ (\operatorname{Re}\alpha > -1,\ \operatorname{Re} p > 0)$。当 $\alpha = -\dfrac{1}{2}$ 时，有
+\begin{equation}
+  \frac{1}{\sqrt{t}} \risingdotseq \frac{\Gamma\!\left(\frac{1}{2}\right)}{\sqrt{p}} = \frac{\sqrt{\pi}}{\sqrt{p}} \label{eq:10.1.11}
+\end{equation}
+（注：关于 $\Gamma$ 函数的简介见本节附录。）
+\end{example}
+
+\begin{example}
+$f(t) = \sin\sqrt{t}$，求其像函数 $F(p)$。
+\end{example}
+\begin{solution}
+按定义直接求积分较难，把 $f(t)$ 作级数展开：
+\[
+  \sin\sqrt{t} = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}\,t^{(2n+1)/2}
+\]
+由上一例的结果
+\begin{equation}
+  t^{n+1/2} \risingdotseq \frac{\Gamma\!\left(n + \frac{1}{2} + 1\right)}{p^{n+3/2}} = \frac{\sqrt{\pi}(2n+1)!!}{2^{n+1}}\cdot\frac{1}{p^{n+3/2}} \label{eq:10.1.12}
+\end{equation}
+其中 $(2n+1)!! = 1\times 3\times 5\times \cdots \times (2n+1) = \prod_{k=0}^n (2k+1)$，$\Gamma\!\left(n+1+\dfrac{1}{2}\right) = \dfrac{\sqrt{\pi}(2n+1)!!}{2^{n+1}}$。故
+\begin{align*}
+  F(p) &= \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)!}\cdot\frac{\sqrt{\pi}(2n+1)!!}{2^{n+1} p^{n+3/2}} \\
+  &= \frac{\sqrt{\pi}}{2p^{3/2}} \sum_{n=0}^{\infty} \frac{(-1)^n}{2n\cdot(2n-2)\cdots 2}\cdot\frac{1}{2^n p^n} \\
+  &= \frac{\sqrt{\pi}}{2p^{3/2}} \sum_{n=0}^{\infty} \frac{(-1)^n}{n!}\cdot\frac{1}{4^n p^n} = \frac{\sqrt{\pi}}{2p^{3/2}}\mathrm{e}^{-1/(4p)}
+\end{align*}
+即
+\begin{equation}
+  \sin\sqrt{t} \risingdotseq \frac{\sqrt{\pi}}{2p^{3/2}}\mathrm{e}^{-1/(4p)} \label{eq:10.1.13}
+\end{equation}
+\end{solution}
+
+\subsection*{本节附录：$\Gamma$ 函数及其解析延拓}
+
+$\Gamma$ 函数通常是用积分形式来定义的函数，而最早对 $\Gamma$ 函数的定义是 Euler（欧拉）所给出的无穷乘积的表达式：
+\begin{equation}
+  \Gamma(z) = \frac{1}{z}\prod_{n=1}^{\infty}\left[\left(1+\frac{z}{n}\right)^{-1}\left(1+\frac{1}{n}\right)^z\right]
+  = \lim_{n\to+\infty} \frac{1\times 2\times \cdots \times n}{z(z+1)(z+2)\cdots(z+n)}\,n^z \label{eq:10.1.14}
+\end{equation}
+可以看出，在复平面上，除 $z = 0, -1, -2, \dots$ 是 $\Gamma(z)$ 的一阶极点外，没有其他的奇异性。
+
+通常 $\Gamma(z)$ 的积分定义式为
+\begin{equation}
+  \Gamma(z) = \int_0^\infty \mathrm{e}^{-t} t^{z-1}\,\mathrm{d}t, \qquad t \in \mathbf{R} \label{eq:10.1.15}
+\end{equation}
+$z$ 定义在以正 $x$ 轴（实轴）为 $\arg z = 0$ 且 $\arg z$ 从 $0 \to 2\pi$ 的 Riemann 面上，即通常的复平面上。
+
+对于参数 $t \in [0, \infty)$ 的积分，$\Gamma(z)$ 在 $\operatorname{Re} z > 0$ 时是解析的。把对 $t$ 的积分分为 $\Gamma(z) = \int_0^1 \mathrm{e}^{-t} t^{z-1}\,\mathrm{d}t + \int_1^\infty \mathrm{e}^{-t} t^{z-1}\,\mathrm{d}t\ (t\in\mathbf{R})$，对于此积分 $\operatorname{Re} z = x$，而 $z$ 的虚部 $\mathrm{i}y$ 的贡献 $t^{\mathrm{i}y} = \mathrm{e}^{\mathrm{i}y\ln t}$ 是个相位因子，对收敛性有影响的是 $\operatorname{Re} z = x$，可证明右边第二个积分收敛；而对右边第一个积分当 $z = 0$ 时，积分下限 $t = 0$ 是被积函数的一阶奇点，因此 $\Gamma(z)$ 在 $z = 0$ 点不解析，但除 $z = 0$ 点外，对 $\operatorname{Re} z > 0$ 时可证明右边第一个积分收敛。有兴趣的读者可自证。
+
+下面以 $\Gamma(z)$ 函数为例，给出复变函数的解析延拓的概念。
+
+对上面介绍的 $\Gamma(z)$ 函数，它在右半复平面（$\operatorname{Re} z > 0$）上解析，而 $z = 0$ 为 $\Gamma(z)$ 的一阶奇点。我们要问，$\Gamma(z)$ 在复平面的左半边的解析性如何？如果能把其在左半复平面的孤立奇点都找出来，而其在这部分再也没有奇异性，这样我们可以把 $\Gamma(z)$ 的解析区域从右半平面扩展到除孤立奇点外的左半边的区域中，即把 $\Gamma(z)$ 的解析区域延拓扩大。
+
+由 $\Gamma(z)$ 的定义有
+\begin{equation}
+  \Gamma(z+1) = \int_0^\infty \mathrm{e}^{-t} t^z\,\mathrm{d}t = \bigl[-\mathrm{e}^{-t} t^z\bigr]_0^\infty + z\int_0^\infty \mathrm{e}^{-t} t^{z-1}\,\mathrm{d}t = z\Gamma(z) \label{eq:10.1.16}
+\end{equation}
+对 $\Gamma(z)$ 在 $\operatorname{Re} z > 0$ 解析，可知在 $\operatorname{Re} z > 0$ 的区域中 $z\Gamma(z) = \Gamma(z+1)$ 为解析函数，由
+\begin{equation}
+  \Gamma(z) = \frac{\Gamma(z+1)}{z} \label{eq:10.1.17}
+\end{equation}
+可知，$z = 0$ 为 $\Gamma(z)$ 的一阶极点。则 $\Gamma(z+1)$ 在 $\operatorname{Re}(z+1) > 0$ 即 $\operatorname{Re} z > -1$ 且 $z \neq 0$ 上解析，即把 $z = 0$ 这一孤立奇点除外，可把 $\Gamma(z)$ 的解析区域扩展到 $\operatorname{Re} z > -1$ 的区域中。
+
+同理，在 $\operatorname{Re} z > -1$ 且 $z \neq 0$ 的区域中，$\Gamma(z+1)$ 解析，且可得
+\begin{equation}
+  \Gamma(z+2) = (z+1)\Gamma(z+1) \label{eq:10.1.18}
+\end{equation}
+在 $\operatorname{Re} z > -2$ 上解析，有
+\begin{equation}
+  \Gamma(z+1) = \frac{\Gamma(z+2)}{z+1} \label{eq:10.1.19}
+\end{equation}
+表明 $z+1 = 0$ 即 $z = -1$ 为 $\Gamma(z+1)$ 的一阶极点，则有
+\begin{equation}
+  \Gamma(z) = \frac{\Gamma(z+2)}{z(z+1)} \label{eq:10.1.20}
+\end{equation}
+这就把 $\Gamma(z)$ 的解析区域延拓到 $\operatorname{Re} z > -2$ 且 $z \neq 0,\ z \neq -1$ 的区域中。同理，可得 $\Gamma(z)$ 函数的一般关系是
+\begin{equation}
+  \Gamma(z+n+1) = z(z+1)\cdots(z+n)\Gamma(z) \label{eq:10.1.21}
+\end{equation}
+即
+\begin{equation}
+  \Gamma(z) = \frac{\Gamma(z+n+1)}{z(z+1)\cdots(z+n)} \label{eq:10.1.22}
+\end{equation}
+$z = 0, -1, \dots, -n$ 为 $\Gamma(z)$ 的一阶极点。因此我们可以把 $\Gamma(z)$ 的解析区域由 $\operatorname{Re} z > 0$ 的右半复平面延拓到除 $z = 0, -1, \dots, -n, \dots$ 单极点外的整个复平面，即 $\Gamma(z)$ 除在实轴上 $x = 0, -1, \dots, -n, \dots$ 的单极点外的整个复平面上解析，这就是 $\Gamma(z)$ 函数的解析延拓。
+
+\begin{definition}[解析延拓]
+设复变函数 $f_1(z)$ 在 $\Omega_1$ 内解析，$f_2(z)$ 在 $\Omega_2$ 内解析，在 $\Omega_1 \cap \Omega_2$ 内有 $f_1(z) = f_2(z)$，则称 $f_2(z)$ 为 $f_1(z)$ 在 $\Omega_2$ 内的解析延拓。反之可称 $f_1(z)$ 为 $f_2(z)$ 在 $\Omega_1$ 内的解析延拓。
+\end{definition}
+
+由 $\Gamma(z)$ 函数的定义 \eqref{eq:10.1.15} 式，当 $z = 1, 2, 3, \dots$，利用分部积分可得 $\Gamma(n)$ 的重要表达式：
+\begin{equation}
+  \Gamma(n+1) = n! \label{eq:10.1.23}
+\end{equation}
+同时由 $\Gamma(z)$ 的定义，可得到多个有用的表达式：
+\begin{align}
+  \Gamma(z)\Gamma(1-z) &= \frac{\pi}{\sin\pi z} \label{eq:10.1.24} \\
+  \Gamma(z)\Gamma(-z) &= \frac{-\pi}{z\sin\pi z} \label{eq:10.1.25}
+\end{align}
+当 $z$ 退化成 $x$ 时，上两式仍成立。
+
+由 \eqref{eq:10.1.24} 式可得到重要的表达式：
+\begin{align}
+  \Gamma\!\left(\frac{1}{2}\right) &= \sqrt{\pi} \label{eq:10.1.26} \\
+  \Gamma\!\left(n+\frac{1}{2}\right) &= \frac{(2n-1)!!}{2^n}\sqrt{\pi} \label{eq:10.1.27}
+\end{align}
+
+\section{Laplace 变换的基本性质}
+
+\subsection*{一、线性定理}
+\begin{theorem}[线性定理]
+\begin{equation}
+  \alpha_1 f_1 + \alpha_2 f_2 \risingdotseq \alpha_1 F_1(p) + \alpha_2 F_2(p) \label{eq:10.2.1}
+\end{equation}
+其中 $\alpha_1, \alpha_2$ 为常数。
+\end{theorem}
+\begin{proof}
+\[
+  \int_0^\infty [\alpha_1 f_1(t) + \alpha_2 f_2(t)]\mathrm{e}^{-pt}\,\mathrm{d}t = \alpha_1 \int_0^\infty f_1(t)\mathrm{e}^{-pt}\,\mathrm{d}t + \alpha_2 \int_0^\infty f_2(t)\mathrm{e}^{-pt}\,\mathrm{d}t.
+\]
+\end{proof}
+
+\subsection*{二、延迟定理}
+\begin{theorem}[延迟定理]
+\begin{equation}
+  f(t - \tau) \risingdotseq \mathrm{e}^{-p\tau} F(p), \qquad \tau > 0 \label{eq:10.2.2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+令 $t - \tau = \xi$，则有
+\[
+  \int_0^\infty f(t - \tau)\mathrm{e}^{-pt}\,\mathrm{d}t = \int_0^\infty f(t - \tau)\mathrm{e}^{-p(t-\tau)}\mathrm{e}^{-p\tau}\,\mathrm{d}t = \mathrm{e}^{-p\tau}\int_0^\infty f(\xi)\mathrm{e}^{-p\xi}\,\mathrm{d}\xi = \mathrm{e}^{-p\tau} F(p).
+\]
+此处要求 $\xi \geqslant 0$ 时 $f(t - \tau)$ 存在，当 $t < \tau$ 时 $f(t - \tau) = 0$。
+\end{proof}
+
+\subsection*{三、位移定理}
+\begin{theorem}[位移定理]
+\begin{equation}
+  \mathrm{e}^{-\lambda t} f(t) \risingdotseq F(p + \lambda) \label{eq:10.2.3}
+\end{equation}
+\end{theorem}
+由变换的定义即可得证。
+
+\subsection*{四、卷积定理}
+\begin{theorem}[卷积定理]
+\begin{equation}
+  f_1(t) * f_2(t) \risingdotseq F_1(p) F_2(p) \label{eq:10.2.4}
+\end{equation}
+其中 $f_1(t), f_2(t)$ 的定义域为 $[0, \infty)$，当 $t < 0$ 时，$f_1(t), f_2(t)$ 为零。
+
+卷积 $f_1(t) * f_2(t)$ 的定义为
+\begin{equation}
+  f_1(t) * f_2(t) = \int_0^t f_1(\tau) f_2(t - \tau)\,\mathrm{d}\tau \label{eq:10.2.5}
+\end{equation}
+\end{theorem}
+注：此处的积分限为 $\int_0^t$，同 Fourier 变换中卷积定义的积分限不同。由于当 $\tau > t$ 时 $t - \tau < 0$，$f_2(t - \tau) = 0$，故此卷积仍可写成
+\begin{equation}
+  f_1(t) * f_2(t) = \int_0^\infty f_1(\tau) f_2(t - \tau)\,\mathrm{d}\tau \label{eq:10.2.6}
+\end{equation}
+\begin{proof}
+\begin{align*}
+  \int_0^\infty [f_1(t) * f_2(t)]\mathrm{e}^{-pt}\,\mathrm{d}t
+  &= \int_0^\infty \mathrm{d}t\,\mathrm{e}^{-pt}\int_0^\infty f_1(\tau) f_2(t - \tau)\,\mathrm{d}\tau \\
+  &= \int_0^\infty \mathrm{d}\tau\, f_1(\tau)\mathrm{e}^{-p\tau}\int_0^\infty f_2(t - \tau)\mathrm{e}^{-p(t-\tau)}\,\mathrm{d}t \\
+  &= F_1(p)\cdot F_2(p).
+\end{align*}
+\end{proof}
+
+\subsection*{五、微分定理}
+\begin{theorem}[微分定理]
+\begin{align}
+  f'(t) &\risingdotseq pF(p) - f(0) \label{eq:10.2.7} \\
+  f''(t) &\risingdotseq p^2 F(p) - pf(0) - f'(0) \label{eq:10.2.8} \\
+  f^{(n)}(t) &\risingdotseq p^n F(p) - p^{n-1}f(0) - p^{n-2}f'(0) - \cdots - pf^{(n-2)}(0) - f^{(n-1)}(0) \label{eq:10.2.9}
+\end{align}
+\end{theorem}
+\begin{proof}
+\[
+  f'(t) \risingdotseq \int_0^\infty f'(t)\mathrm{e}^{-pt}\,\mathrm{d}t = \bigl[f(t)\mathrm{e}^{-pt}\bigr]_0^\infty + p\int_0^\infty f(t)\mathrm{e}^{-pt}\,\mathrm{d}t = pF(p) - f(0).
+\]
+式 \eqref{eq:10.2.8}、\eqref{eq:10.2.9} 同样由多次分部积分可得证。
+\end{proof}
+
+微分定理在求解微分方程时，直接把初值条件包含进去，这是 Laplace 变换在求解微分方程时显示出来的优越性。
+
+\subsection*{六、标度变换定理}
+\begin{theorem}[标度变换定理]
+\begin{equation}
+  f(at) \risingdotseq \frac{1}{a} F\!\left(\frac{p}{a}\right), \qquad a > 0 \label{eq:10.2.10}
+\end{equation}
+\end{theorem}
+由变换的定义容易得证。
+
+\subsection*{七、周期函数变换定理}
+\begin{theorem}[周期函数变换定理]
+若 $f(t) = f(t + T)$，$T$ 为函数 $f(t)$ 的周期，则
+\begin{equation}
+  f(t) \risingdotseq \frac{\int_0^T f(\tau)\mathrm{e}^{-p\tau}\,\mathrm{d}\tau}{1 - \mathrm{e}^{-pT}} \label{eq:10.2.11}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\[
+  F(p) = \int_0^\infty f(t)\mathrm{e}^{-pt}\,\mathrm{d}t = \sum_{n=0}^{\infty} \int_{nT}^{(n+1)T} f(t)\mathrm{e}^{-pt}\,\mathrm{d}t.
+\]
+令 $\tau = t - nT$，即 $t = \tau + nT$，有 $\mathrm{d}t = \mathrm{d}\tau$，则
+\[
+  F(p) = \sum_{n=0}^{\infty} \int_0^T f(\tau)\mathrm{e}^{-p\tau}\mathrm{e}^{-npT}\,\mathrm{d}\tau
+  = \int_0^T f(\tau)\mathrm{e}^{-p\tau}\,\mathrm{d}\tau \sum_{n=0}^{\infty} \mathrm{e}^{-npT}
+  = \frac{\int_0^T f(\tau)\mathrm{e}^{-p\tau}\,\mathrm{d}\tau}{1 - \mathrm{e}^{-pT}}.
+\]
+\end{proof}
+
+\section{Laplace 变换的反演}
+
+在利用 Laplace 变换求解微分方程时，由像函数所满足的代数方程解出像函数的表达式。由像函数利用 Laplace 变换的基本性质和基本的 Laplace 变换，直接求出原函数。如：
+\begin{gather*}
+  1 \risingdotseq \frac{1}{p}, \qquad t \risingdotseq \frac{1}{p^2}, \qquad t^n \risingdotseq \frac{n!}{p^{n+1}}, \\
+  \mathrm{e}^{\alpha t} \risingdotseq \frac{1}{p-\alpha}, \qquad t^n\mathrm{e}^{\alpha t} \risingdotseq \frac{n!}{(p-\alpha)^{n+1}}, \\
+  \sin\alpha t \risingdotseq \frac{\alpha}{p^2+\alpha^2}, \qquad \cos\alpha t \risingdotseq \frac{p}{p^2+\alpha^2}, \\
+  \operatorname{sh}\alpha t \risingdotseq \frac{\alpha}{p^2-\alpha^2}, \qquad \operatorname{ch}\alpha t \risingdotseq \frac{p}{p^2-\alpha^2}, \\
+  t^\alpha\mathrm{e}^{-\beta t} \risingdotseq \frac{\Gamma(\alpha+1)}{(p+\beta)^{\alpha+1}}, \qquad \frac{1}{\sqrt{\pi t}} \risingdotseq \frac{1}{\sqrt{p}}.
+\end{gather*}
+此外，加上卷积定理，对简单的问题就能把原函数求出，得到微分方程的解。
+
+如果得到的像函数为有理式，可化为像函数的乘积，用卷积求出原函数；但如果此有理式能化成简单的基本的像函数之和，我们可直接采取待定系数法求解。
+
+\begin{example}
+求像函数 $\dfrac{1}{p^3(p+\alpha)}$ 的反演。
+\end{example}
+\begin{solution}
+令 $\dfrac{1}{p^3(p+\alpha)} = \dfrac{A}{p^3} + \dfrac{B}{p^2} + \dfrac{C}{p} + \dfrac{D}{p+\alpha}$，$A, B, C, D$ 为待定系数。
+
+以 $p^3$ 乘等式两边再令 $p \to 0$，可得 $A = \dfrac{1}{\alpha}$。
+
+以 $p^3$ 乘等式两边再对 $p$ 求导一次，令 $p \to 0$，可得 $B = -\dfrac{1}{\alpha^2}$。
+
+以 $p^3$ 乘等式两边再对 $p$ 求导两次，令 $p \to 0$，可得 $C = \dfrac{1}{\alpha^3}$。
+
+以 $p+\alpha$ 乘等式两边，令 $p \to -\alpha$，可得 $D = -\dfrac{1}{\alpha^3}$。（亦可从 $D$ 是 $p = -\alpha$ 点的留数，而由函数 $\dfrac{1}{p^3(p+\alpha)}$ 在全平面留数之和为零，直接得到 $D = -C = -\dfrac{1}{\alpha^3}$。）
+
+因此得到
+\[
+  \frac{1}{p^3(p+\alpha)} \fallingdotseq \frac{1}{2\alpha}t^2 - \frac{1}{\alpha^2}t + \frac{1}{\alpha^3} - \frac{1}{\alpha^3}\mathrm{e}^{-\alpha t}.
+\]
+\end{solution}
+
+对复杂的像函数可结合像函数的求导公式、像函数的积分公式和直接由像函数求逆变换的定理把原函数求出。
+
+\subsection*{1. 对像函数的求导公式}
+设 $F(p) \fallingdotseq f(t)$，则有
+\[
+  F^{(n)}(p) = \frac{\mathrm{d}^n}{\mathrm{d}p^n}\int_0^\infty f(t)\mathrm{e}^{-pt}\,\mathrm{d}t = \int_0^\infty (-1)^n t^n f(t)\mathrm{e}^{-pt}\,\mathrm{d}t
+\]
+可得：
+\begin{equation}
+  F^{(n)}(p) \fallingdotseq (-1)^n t^n f(t) \label{eq:10.3.1}
+\end{equation}
+
+\subsection*{2. 对像函数的积分公式}
+设 $F(p) \fallingdotseq f(t)$，则有
+\begin{equation}
+  \int_p^\infty F(p)\,\mathrm{d}p \fallingdotseq \frac{f(t)}{t} \label{eq:10.3.2}
+\end{equation}
+此公式应用的条件：积分路线在 $\operatorname{Re}(p) > s_0$ 的区域中，$s_0$ 为 $f(t)$ 的 Laplace 变换的收敛横坐标，该积分收敛，且当 $t \to 0$ 时 $\left|\dfrac{f(t)}{t}\right|$ 有界。
+
+\begin{example}
+由 $\sin t \risingdotseq \dfrac{1}{p^2+1}$，有
+\[
+  \frac{\sin t}{t} \risingdotseq \int_p^\infty \frac{1}{p^2+1}\,\mathrm{d}p = \bigl[\operatorname{arctg} p\bigr]_p^\infty = \frac{\pi}{2} - \operatorname{arctg} p.
+\]
+\end{example}
+
+\subsection*{3. 由像函数求逆变换的定理}
+
+\begin{theorem}
+设 $f(t) \risingdotseq F(p)$，当 $t > 0$ 时，在 $f(t)$ 的每一个连续点处均有
+\begin{equation}
+  f(t) = \frac{1}{2\pi\mathrm{i}}\int_{\beta-\mathrm{i}\infty}^{\beta+\mathrm{i}\infty} F(p)\mathrm{e}^{pt}\,\mathrm{d}p \label{eq:10.3.3}
+\end{equation}
+其中 $\operatorname{Re} p > s_0$，$s_0$ 为 $f(t)$ 的 Laplace 变换的收敛横坐标，积分路线为右半平面中任一条平行于虚轴的直线 $\operatorname{Re} p = \beta\ (\beta > s_0)$，如图~\ref{fig:10.3.1}。
+\end{theorem}
+
+\begin{center}
+  \input{figures/tikz/fig10_3_1.tex}
+  \captionof{figure}{Laplace 逆变换积分路线 $\operatorname{Re} p = \beta$}
+  \label{fig:10.3.1}
+\end{center}
+
+此定理在此不给出证明，但用此定理可以给出用复变函数的积分直接由像函数求原函数的方法。
+
+\section{Laplace 变换的应用}
+
+Laplace 变换通常用来解具有初值问题的常微分方程和偏微分方程。它把微分方程的求解问题，变成方程解的像函数的代数方程的求解问题。由代数方程解出的像函数再通过 Laplace 变换的反演求得此像函数的原函数，即微分方程的解。
+
+那么由像函数反演得到的原函数一定是微分方程的解吗？这是 Laplace 变换反演的唯一性问题，即对同一个像函数 $F(p)$，是否存在两个不同的原函数 $f_1(t), f_2(t)$ 使 $f_1(t) \risingdotseq F(p),\ f_2(t) \risingdotseq F(p)$？一般而言，Laplace 变换的反演不是唯一的，但如果原函数是连续函数的话，则其像函数与原函数之间是一一对应的。因此物理学中用 Laplace 变换解微分方程时，都约定其解为连续函数，也就是说，在我们的问题中 Laplace 变换的反演是唯一的。
+
+下面举例如何应用 Laplace 变换求解常微分方程。
+
+\begin{example}
+求解方程
+\begin{equation}
+  \begin{cases}
+    y''(t) - k^2 y(t) = f(t), & t > 0, \\
+    y(0) = c_0,\quad y'(0) = c_1.
+  \end{cases} \label{eq:10.4.1}
+\end{equation}
+\end{example}
+\begin{solution}
+对 $y(t)$ 和 $f(t)$ 作 Laplace 变换：$y(t) \risingdotseq Y(p),\ f(t) \risingdotseq F(p)$。因为 $f(t)$ 为已知函数，则 $F(p)$ 为已知的。
+
+由变换的性质可知 $y''(t) \risingdotseq p^2 Y(p) - py(0) - y'(0)$，故原方程变为关于 $Y(p)$ 的代数方程：
+\begin{equation}
+  p^2 Y(p) - py(0) - y'(0) - k^2 Y(p) = F(p) \label{eq:10.4.2}
+\end{equation}
+可得 $Y(p)$ 的解为
+\begin{equation}
+  Y(p) = \frac{F(p)}{p^2 - k^2} + c_0\frac{p}{p^2 - k^2} + \frac{c_1}{p^2 - k^2} \label{eq:10.4.3}
+\end{equation}
+此等式右边各项皆为像函数。一般可通过 Laplace 变换表求出原函数，由
+\[
+  \frac{p}{p^2 - k^2} \fallingdotseq \operatorname{ch} kt, \qquad
+  \frac{k}{p^2 - k^2} \fallingdotseq \operatorname{sh} kt,
+\]
+而 $\dfrac{F(p)}{p^2 - k^2}$ 项可化为两个像函数之积，再利用卷积定理求出：
+\[
+  \frac{F(p)}{p^2 - k^2} = \frac{1}{k} F(p)\cdot\frac{k}{p^2 - k^2} \fallingdotseq \frac{1}{k}\int_0^t f(\tau)\operatorname{sh} k(t - \tau)\,\mathrm{d}\tau.
+\]
+故原方程的解为
+\begin{equation}
+  y(t) = c_0\operatorname{ch} kt + \frac{c_1}{k}\operatorname{sh} kt + \frac{1}{k}\int_0^t f(\tau)\operatorname{sh} k(t - \tau)\,\mathrm{d}\tau \label{eq:10.4.4}
+\end{equation}
+\end{solution}
+
+\begin{example}
+一质量为 $m$ 的物体，可视为一质点，与一弹性系数为常数 $k$ 的弹簧连接。同时物体受一外力 $f(t)$ 的作用和与瞬时速度成正比的阻力 $\mu(t)$ 的作用，如图~\ref{fig:10.4.1} 所示。设 $x$ 为质点 $m$ 的坐标，当 $t = 0$ 时质点静止且取其为 $x(t=0) = x_0 = 0$，求质点的运动。
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig10_4_1.tex}
+  \captionof{figure}{受外力与阻尼作用的弹簧振子}
+  \label{fig:10.4.1}
+\end{center}
+
+\begin{solution}
+设质点所受阻力 $\mu = -\beta x'(t)$，则运动方程为
+\begin{equation}
+  \begin{cases}
+    mx''(t) = f(t) - \beta x'(t) - kx(t), \\
+    x(0) = 0,\quad x'(0) = 0.
+  \end{cases} \label{eq:10.4.5}
+\end{equation}
+对方程作 Laplace 变换，设 $x(t) \risingdotseq X(p),\ f(t) \risingdotseq F(p)$，则像函数满足的方程为
+\begin{equation}
+  m\bigl[p^2 X(p) - px(0) - x'(0)\bigr] + \beta\bigl[pX(p) - x(0)\bigr] + kX(p) = F(p) \label{eq:10.4.6}
+\end{equation}
+可得
+\begin{equation}
+  X(p) = \frac{F(p)}{mp^2 + \beta p + k} = \frac{F(p)}{m\left[\left(p + \frac{\beta}{2m}\right)^2 + R\right]} \label{eq:10.4.7}
+\end{equation}
+其中
+\begin{equation}
+  R = \frac{k}{m} - \frac{\beta^2}{4m^2} \label{eq:10.4.8}
+\end{equation}
+由于像函数的形式决定反演后的原函数的形式，故对 $R$ 要进行讨论，分三种情况：
+
+(1) $R > 0$，设 $R = \omega^2$，则 $\dfrac{1}{\left(p+\frac{\beta}{2m}\right)^2 + \omega^2} \fallingdotseq \mathrm{e}^{-\frac{\beta t}{2m}}\dfrac{\sin\omega t}{\omega}$，由卷积定理可得
+\begin{equation}
+  x(t) = \frac{1}{\omega m}\int_0^t f(\tau)\mathrm{e}^{-\frac{\beta}{2m}(t-\tau)}\sin\omega(t-\tau)\,\mathrm{d}\tau \label{eq:10.4.9}
+\end{equation}
+此解为一般的阻尼运动。
+
+(2) $R = 0$，则 $\dfrac{1}{\left(p+\frac{\beta}{2m}\right)^2} \fallingdotseq t\mathrm{e}^{-\frac{\beta t}{2m}}$，由卷积定理可得
+\begin{equation}
+  x(t) = \frac{1}{m}\int_0^t f(\tau)(t-\tau)\mathrm{e}^{-\frac{\beta}{2m}(t-\tau)}\,\mathrm{d}\tau \label{eq:10.4.10}
+\end{equation}
+此解为临界阻尼运动。
+
+(3) $R < 0$，设 $R = -\alpha^2$，则 $\dfrac{1}{\left(p+\frac{\beta}{2m}\right)^2 - \alpha^2} \fallingdotseq \mathrm{e}^{-\frac{\beta t}{2m}}\dfrac{1}{\alpha}\operatorname{sh}\alpha t$，由卷积定理可得
+\begin{equation}
+  x(t) = \frac{1}{\alpha m}\int_0^t f(\tau)\mathrm{e}^{-\frac{\beta}{2m}(t-\tau)}\operatorname{sh}\alpha(t-\tau)\,\mathrm{d}\tau \label{eq:10.4.11}
+\end{equation}
+此解为过阻尼运动。
+
+当然当 $f(t) = 0$ 时，由初始条件可知，质点停止在 $x = 0$ 点，三种解与结果无矛盾。对 $R$ 的讨论只表明该系统的一种力学特性，与外力的形式无关。
+\end{solution}
+
+\section*{第十章习题}
+\addcontentsline{toc}{section}{第十章习题}
+
+\begin{exercise}
+\textbf{10.1}\quad 求下列函数的 Laplace 变换的像函数：
+\begin{enumerate}
+  \item[(1)] $\sinh\omega t$ \qquad (2) $\cosh\omega t$ \qquad (3) $\cos(\omega t + \alpha)$
+  \item[(4)] $\cos^2\omega t$ \qquad (5) $\mathrm{e}^{-\alpha t}\sin\alpha t,\ \alpha > 0$ \qquad (6) $\dfrac{\cos at - \cos bt}{b^2 - a^2},\ a^2 \neq b^2$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{10.2}\quad 若一函数 $f(t)$，其 Laplace 的像函数为 $F(p)$，请证明：
+\[
+  \lim_{t \to 0^+} f(t) = \lim_{p \to \infty} pF(p).
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{10.3}\quad 已知下列 Laplace 变换的像函数 $F(p)$，求原函数 $f(t)$：
+\begin{enumerate}
+  \item[(1)] $F(p) = \dfrac{1}{(p+a)(p+b)},\ a \neq b$ \qquad (2) $F(p) = \dfrac{3p}{p^2 - 1}$
+  \item[(3)] $F(p) = \dfrac{E}{Lp^2 + Rp + \frac{1}{C}},\ E, L, R, C$ 都为大于零的实常数
+  \item[(4)] $F(p) = \dfrac{1}{(p^2+a^2)(p^2+b^2)},\ a^2 \neq b^2$
+  \item[(5)] $F(p) = \dfrac{\mathrm{e}^{-\alpha p}}{p^2},\ \alpha > 0$ \qquad (6) $F(p) = \dfrac{1}{p}\cdot\dfrac{\mathrm{e}^{-\alpha p}}{1 - \mathrm{e}^{-\alpha p}},\ \alpha > 0$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{10.4}\quad 已知误差函数的定义为：
+\[
+  \operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x \mathrm{e}^{-\tau^2}\,\mathrm{d}\tau
+\]
+试求 $\operatorname{erf}(\sqrt{t})$ 的像函数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{10.5}\quad 用 Laplace 变换求下列积分：
+\begin{enumerate}
+  \item[(1)] $f(t) = \displaystyle\int_0^\infty \frac{\sin tx}{x}\,\mathrm{d}x$ \qquad
+  (2) $f(t) = \displaystyle\int_0^\infty \frac{\sin tx}{x(x^2+1)}\,\mathrm{d}x$ \qquad
+  (3) $\displaystyle\int_0^\infty \mathrm{e}^{-\sqrt{x}}\,\mathrm{d}x$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{10.6}\quad 用 Laplace 变换求解下列常微分方程，其中 $y = y(t),\ z = z(t)$：
+\begin{enumerate}
+  \item[(1)] $\begin{cases} y'' - 4y = 0 \\ y(0) = -1,\ y'(0) = 1 \end{cases}$ \qquad
+  (2) $\begin{cases} y''' - y'' + 4y' - 4y = t \\ y(0) = 0,\ y'(0) = 0,\ y''(0) = 1 \end{cases}$
+  \item[(3)] $\begin{cases} y''' + 3y'' + 3y' + y = 6\mathrm{e}^{-t} \\ y(0) = 0,\ y'(0) = 0,\ y''(0) = 0 \end{cases}$ \qquad
+  (4) $\begin{cases} y' + y + 2z' + 2z = \mathrm{e}^{-t} \\ 3y' - y + 4z' + z = 0 \\ y(0) = -1,\ z(0) = 0 \end{cases}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{10.7}\quad 用 Laplace 变换求解 $T(t)$ 的方程：
+\begin{enumerate}
+  \item[(1)] $\begin{cases} T'' + \dfrac{\pi^2 a^2}{l^2} T = A\sin\omega t \\ T(0) = 0,\ T'(0) = 0 \end{cases}$，其中 $a, A, \omega$ 均为正的常数；
+  \item[(2)] $\begin{cases} T' + \omega^2 a^2 T = g(t) \\ T(0) = 0 \end{cases}$，其中 $g(t)$ 为已知函数，$\omega, a$ 为正的常数。
+\end{enumerate}
+\end{exercise}

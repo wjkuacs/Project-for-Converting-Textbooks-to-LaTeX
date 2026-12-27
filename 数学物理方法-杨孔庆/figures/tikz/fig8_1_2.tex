@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \draw[->] (-2.15, 0) -- (2.15, 0) node[below, inner sep=2pt] {$x$};
+  \draw[->] (0, -1.35) -- (0, 1.55) node[left, inner sep=2pt] {$\mathrm{i}y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % 外回路 C（逆时针）
+  \draw[line width=0.8pt, postaction={decorate},
+    decoration={markings, mark=at position 0.35 with {\arrow{Stealth}}}]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (1.38, 0.15) (0.95, 0.88) (-0.1, 0.82) (-1.15, 0.72) (-1.35, -0.1) (-0.85, -0.78) (0.35, -0.92) (1.22, -0.45)
+    };
+  \node[above left, font=\footnotesize] at (-1.05, 0.72) {$C$};
+
+  % 内圆 C_r
+  \draw[line width=0.75pt] (0,0) circle (0.42cm);
+  \node[below right, font=\footnotesize] at (0.28, -0.28) {$C_r$};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  % Objective lens (large, long focal length)
+  \draw[thick, fill=cyan!18] (-1.8,-1.25) .. controls (-1.5,-0.35) and (-1.5,0.35) .. (-1.8,1.25) .. controls (-2.1,0.35) and (-2.1,-0.35) .. cycle;
+  \node[above, font=\scriptsize] at (-1.8,1.28) {物镜 ($f_{\mathrm{o}},D_{\mathrm{o}}$)};
+  % Eyepiece lens (small, short focal length)
+  \draw[thick, fill=cyan!18] (2.4,-0.7) .. controls (2.6,-0.2) and (2.6,0.2) .. (2.4,0.7) .. controls (2.2,0.2) and (2.2,-0.2) .. cycle;
+  \node[above, font=\scriptsize] at (2.4,0.75) {目镜 ($f_{\mathrm{e}}$)};
+  % Optical axis
+  \draw[dashed, gray] (-3.2,0) -- (3.6,0);
+  % Common focal point F0' = Fe
+  \fill (1.4,0) circle (1.5pt) node[below, font=\scriptsize] {$F_{\mathrm{o}}',F_{\mathrm{e}}$};
+  % Parallel rays entering objective at angle theta -> exiting eyepiece at larger angle theta'
+  \draw[->, thin, red!75!black] (-3.2,0.9) -- (-1.8,0.6) -- (1.4,-0.2) -- (2.4,-0.45) -- (3.4,0.25);
+  \draw[->, thin, red!75!black] (-3.2,-0.3) -- (-1.8,-0.6) -- (1.4,-0.2) -- (2.4,-0.05) -- (3.4,0.65);
+  \draw[<->, thin] (-1.8,-1.35) -- (1.4,-1.35) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$f_{\mathrm{o}}$};
+  \draw[<->, thin] (1.4,-1.35) -- (2.4,-1.35) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$f_{\mathrm{e}}$};
+\end{tikzpicture}

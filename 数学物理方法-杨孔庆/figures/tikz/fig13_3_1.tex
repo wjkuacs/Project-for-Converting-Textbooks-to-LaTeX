@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-1.35, -1.15) node[left, inner sep=2pt] {$x$};
+  \draw[->] (O) -- (2.95, 0) node[below, inner sep=2pt] {$y$};
+  \draw[->] (O) -- (0, 2.35) node[left, inner sep=2pt] {$z$};
+  \node[below right, font=\footnotesize] at (O) {$O$};
+
+  % 任意三维区域 Omega
+  \draw[line width=0.85pt]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (1.75, 0.72) (1.68, 1.65) (0.78, 1.98) (0.42, 1.38) (0.48, 0.42) (1.28, 0.32)
+    };
+  \node[font=\footnotesize] at (1.08, 1.25) {$\Omega$};
+  \node[right, font=\footnotesize] at (1.76, 1.15) {$\partial\Omega$};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  % Object points O1, O2 -> Lens -> Overlapping Airy disks
+  \fill (-2.2,0.3) circle (1.8pt) node[left, font=\scriptsize] {$O_1$};
+  \fill (-2.2,-0.3) circle (1.8pt) node[left, font=\scriptsize] {$O_2$};
+  \draw[thick, fill=cyan!18] (0,-1.2) .. controls (0.28,-0.35) and (0.28,0.35) .. (0,1.2) .. controls (-0.28,0.35) and (-0.28,-0.35) .. cycle;
+  \draw[dashed, gray] (-2.5,0) -- (3.2,0);
+  \draw[->, thin, red!75!black] (-2.2,0.3) -- (2.6,-0.35);
+  \draw[->, thin, blue!75!black] (-2.2,-0.3) -- (2.6,0.35);
+  \draw (0.7,-0.09) arc (-7:7:0.7);
+  \node[font=\scriptsize] at (1.05,0) {$\delta\theta$};
+  % Image plane
+  \draw[thick] (2.6,-1.2) -- (2.6,1.2);
+  \fill[red!70!black, opacity=0.45] (2.6,-0.35) circle (0.32);
+  \fill[blue!70!black, opacity=0.45] (2.6,0.35) circle (0.32);
+  \node[right, font=\scriptsize] at (2.95,0.35) {艾里斑 2};
+  \node[right, font=\scriptsize] at (2.95,-0.35) {艾里斑 1};
+\end{tikzpicture}

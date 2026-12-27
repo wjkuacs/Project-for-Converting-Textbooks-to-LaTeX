@@ -1,0 +1,35 @@
+\begin{tikzpicture}
+  \begin{loglogaxis}[
+    width=9.6cm,
+    height=7.2cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0.09, xmax=2.6,
+    ymin=5e-9, ymax=1.5,
+    xtick={0.1,0.2,0.3,0.4,0.5,0.6,0.8,1.0,1.5,2.0},
+    xticklabels={$0.1$,$0.2$,$0.3$,$0.4$,$0.5$,$0.6$,$0.8$,$1.0$,$1.5$,$2.0$},
+    ytick={1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1,1},
+    xlabel={$T/\mathrm{K}\longrightarrow$},
+    ylabel={$(\rho_{n}/\rho)\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.12,0.5)}, anchor=south},
+    tick style={black, semithick},
+  ]
+    \addplot[red!70!black, densely dashed, thick, domain=0.1:1.6, no markers] {1.24e-4 * x^4};
+    \addplot[black!65, densely dashed, thick, domain=0.55:2.18, no markers] {(x/2.18)^5.6};
+    \addplot[blue!75!black, thick, smooth] coordinates {
+      (0.10,1.24e-8) (0.20,1.98e-7) (0.30,1.00e-6) (0.40,3.17e-6) (0.50,8.0e-6)
+      (0.60,2.2e-5) (0.70,8.5e-5) (0.80,3.2e-4) (0.90,9.8e-4) (1.00,2.4e-3)
+      (1.20,1.5e-2) (1.40,5.2e-2) (1.60,1.4e-1) (1.80,3.0e-1) (2.00,5.6e-1) (2.17,9.6e-1)
+    };
+    \addplot[only marks, mark=*, mark size=1.4pt, black] coordinates {
+      (0.10,1.24e-8) (0.20,1.98e-7) (0.30,1.00e-6) (0.40,3.17e-6) (0.50,8.0e-6)
+      (0.60,2.2e-5) (0.80,3.2e-4) (1.00,2.4e-3) (1.20,1.5e-2) (1.40,5.2e-2)
+      (1.60,1.4e-1) (1.80,3.0e-1) (2.00,5.6e-1) (2.17,9.6e-1)
+    };
+    \node[font=\scriptsize, rotate=32, right] at (axis cs:0.85,5.0e-5) {$\rho_{\text{声子}}/\rho = 1.24\times 10^{-4} T^{4}$};
+    \node[font=\scriptsize, rotate=46, left] at (axis cs:0.95,1.2e-3) {$(T/T_{\lambda})^{5.6}$};
+    \draw[densely dotted, black!55] (axis cs:2.18,5e-9) -- (axis cs:2.18,1.0);
+    \node[font=\scriptsize, below] at (axis cs:2.18,1.2e-8) {$T_{\lambda}$};
+  \end{loglogaxis}
+\end{tikzpicture}

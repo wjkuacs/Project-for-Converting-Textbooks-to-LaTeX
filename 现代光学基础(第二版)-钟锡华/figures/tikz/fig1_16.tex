@@ -1,0 +1,46 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Interface
+  \draw[thick] (-1.0,0) -- (3.8,0);
+  \node[above left, font=\small] at (2.8,0.7) {$n_1$};
+  \node[below left, font=\small] at (0.4,-0.5) {$n_2$};
+
+  % Coordinates
+  \coordinate (A) at (0,0);
+  \coordinate (M) at (1.5,0);
+  \coordinate (B) at (3.0,0);
+  \coordinate (Q) at (0,1.7);
+  \coordinate (P) at (3.0,-1.1);
+
+  % Perpendiculars
+  \draw[thin] (Q) -- (A);
+  \draw[thin] (P) -- (B);
+  \draw[dashed, thin] (M) -- ++(0,1.1);
+  \draw[dashed, thin] (M) -- ++(0,-1.1);
+
+  % Ray
+  \draw[thick, ->] (Q) -- ($(Q)!0.55!(M)$);
+  \draw[thick] ($(Q)!0.55!(M)$) -- (M);
+  \draw[thick, ->] (M) -- ($(M)!0.6!(P)$);
+  \draw[thick] ($(M)!0.6!(P)$) -- (P);
+
+  % Points & Labels
+  \fill (Q) circle (1.6pt) node[above left, font=\small] {$Q$};
+  \fill (P) circle (1.6pt) node[below right, font=\small] {$P$};
+  \node[below left, font=\small] at (A) {$A$};
+  \node[below left, font=\small] at (M) {$M$};
+  \node[above right, font=\small] at (B) {$B$};
+
+  % Lengths
+  \node[left, font=\small] at (0,0.85) {$a$};
+  \node[right, font=\small] at (3.0,-0.55) {$b$};
+  \node[below, font=\small] at (0.75,0) {$x$};
+  \draw[|<->|, thin] (0,-1.55) -- (3.0,-1.55) node[midway, fill=white, inner sep=1pt, font=\small] {$d$};
+  \draw[thin, dotted] (A) -- (0,-1.55);
+  \draw[thin, dotted] (P) -- (3.0,-1.55);
+
+  % Angles
+  \draw (M) ++(0,0.55) arc (90:131:0.55);
+  \node[font=\scriptsize] at ($(M)+(-0.18,0.72)$) {$i_1$};
+  \draw (M) ++(0,-0.50) arc (-90:-36:0.50);
+  \node[font=\scriptsize] at ($(M)+(0.22,-0.68)$) {$i_2$};
+\end{tikzpicture}

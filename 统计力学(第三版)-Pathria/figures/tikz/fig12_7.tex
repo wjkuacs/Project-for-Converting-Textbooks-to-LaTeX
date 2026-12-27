@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[
+    width=8.0cm,
+    height=5.6cm,
+    axis lines=left,
+    xmin=0, xmax=1.38,
+    ymin=0, ymax=1.18,
+    xtick={0.5, 1.0},
+    ytick={0.5, 1.0},
+    xlabel={$(T/T_{\mathrm{c}}) \longrightarrow$},
+    ylabel={$\overline{L}_0(T) \longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.12,0.5)}, anchor=south, rotate=0},
+    clip=false
+]
+    % Exact Weiss curve L_0 = tanh(L_0 * Tc/T) parametrically
+    \addplot[thick, domain=0.05:5.5, samples=120, smooth] ({tanh(x)/x}, {tanh(x)});
+
+    % Schematic data points: Fe (x), Ni (o), Co (triangle), magnetite (+)
+    \addplot[only marks, mark=x, mark size=2.0pt] coordinates {
+        (0.18,0.99) (0.38,0.97) (0.58,0.91) (0.74,0.82) (0.86,0.68) (0.94,0.50) (0.98,0.34)
+    };
+    \addplot[only marks, mark=o, mark size=1.6pt] coordinates {
+        (0.10,1.00) (0.28,0.98) (0.48,0.94) (0.68,0.85) (0.80,0.72) (0.91,0.54) (0.97,0.35)
+    };
+    \addplot[only marks, mark=triangle, mark size=1.8pt] coordinates {
+        (0.22,0.99) (0.44,0.96) (0.64,0.88) (0.82,0.70) (0.93,0.48)
+    };
+    \addplot[only marks, mark=+, mark size=2.0pt] coordinates {
+        (0.32,0.95) (0.42,0.88) (0.55,0.83) (0.65,0.76) (0.77,0.65) (0.87,0.52) (0.95,0.32) (0.99,0.16)
+    };
+\end{axis}
+\end{tikzpicture}

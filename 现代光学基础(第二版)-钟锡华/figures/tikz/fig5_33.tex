@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% (a) theta = 0: completely ordered walk
+\begin{scope}[shift={(0,0)}]
+  \draw[->,very thick,blue!75!black] (0,0) -- (2.2,0);
+  \foreach \x in {0.44,0.88,1.32,1.76} {
+    \fill[blue!75!black] (\x,0) circle (1.2pt);
+  }
+  \node[below,font=\footnotesize] at (1.1,-0.35) {$\theta=0$（完全有序）};
+  \node[above,font=\footnotesize] at (1.1,0.12) {$F=N^2$};
+\end{scope}
+
+% (b) small theta: inhibited random walk
+\begin{scope}[shift={(3.5,-0.1)}]
+  \draw[thick,red!70!black,->] (0,0) -- (0.35,0.15) -- (0.65,0.02) -- (0.95,0.28) -- (1.30,0.22) -- (1.55,0.48) -- (1.85,0.35) -- (2.15,0.62);
+  \draw[->,dashed,black] (0,0) -- (2.15,0.62);
+  \node[below,font=\footnotesize] at (1.1,-0.25) {$0<\theta<\theta_0$（受抑无规行走）};
+\end{scope}
+
+% (c) large theta: free random walk
+\begin{scope}[shift={(7.3,-0.1)}]
+  \draw[thick,green!55!black,->] (0,0) -- (0.3,0.25) -- (0.05,0.55) -- (0.45,0.45) -- (0.35,0.05) -- (0.85,0.20) -- (0.70,0.65) -- (1.05,0.35) -- (0.95,0.02);
+  \draw[->,dashed,black] (0,0) -- (0.95,0.02);
+  \node[below,font=\footnotesize] at (0.65,-0.25) {$\theta>\theta_0$（自由无规行走）};
+  \node[above,font=\footnotesize] at (0.65,0.72) {$F\approx N$};
+\end{scope}
+\end{tikzpicture}

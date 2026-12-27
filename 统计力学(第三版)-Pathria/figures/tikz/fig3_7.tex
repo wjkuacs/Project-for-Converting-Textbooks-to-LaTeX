@@ -1,0 +1,27 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.4cm,
+    height=8.4cm,
+    xmin=0, xmax=80,
+    ymin=0, ymax=82,
+    axis lines=left,
+    axis line style={-},
+    tick style={black, thin},
+    xtick={0,20,40,60,80},
+    ytick={0,10,20,30,40,50,60,70,80},
+    xlabel={$(10^{3}/T)/\mathrm{K}^{-1}\longrightarrow$},
+    ylabel={$(\chi\cdot 10^{6})\longrightarrow$},
+    clip=true,
+  ]
+    % 实验数据点 (Hupse, 1942) 六水硫酸铜钾粉末样品
+    \addplot[only marks, mark=*, mark size=1.3pt, black] coordinates {
+      (3.4, 4.0)
+      (12.2, 13.7)
+      (48.5, 50.8)
+      (56.0, 58.6)
+      (67.2, 70.5)
+    };
+    % 居里定律拟合直线
+    \addplot[line width=0.85pt, black, domain=0:78] {1.05*x};
+  \end{axis}
+\end{tikzpicture}

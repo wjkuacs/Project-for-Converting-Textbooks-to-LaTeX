@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=1.0,font=\small]
+% (a) lambda_1 = 400 nm
+\begin{scope}[shift={(0,1.6)}]
+  \fill[black!90] (0,0) rectangle (8.0,0.48);
+  \foreach \x/\lbl in {4.0/0, 3.35/-1, 4.65/1, 2.7/-2, 5.3/2, 2.05/-3, 5.95/3, 1.4/-4, 6.6/4} {
+    \draw[violet!65!white,line width=1.6pt] (\x,0.03) -- (\x,0.45);
+    \node[above,font=\scriptsize] at (\x,0.48) {$\lbl$};
+  }
+  \node[left,font=\footnotesize] at (-0.1,0.24) {(a) $\lambda_1=400\,\mathrm{nm}$};
+\end{scope}
+
+% (b) lambda_2 = 600 nm
+\begin{scope}[shift={(0,0.8)}]
+  \fill[black!90] (0,0) rectangle (8.0,0.48);
+  \foreach \x/\lbl in {4.0/0, 3.03/-1, 4.97/1, 2.06/-2, 5.94/2, 1.09/-3, 6.91/3} {
+    \draw[red!75!white,line width=1.6pt] (\x,0.03) -- (\x,0.45);
+    \node[above,font=\scriptsize] at (\x,0.48) {$\lbl$};
+  }
+  \node[left,font=\footnotesize] at (-0.1,0.24) {(b) $\lambda_2=600\,\mathrm{nm}$};
+\end{scope}
+
+% (c) Both lambda_1 and lambda_2
+\begin{scope}[shift={(0,0)}]
+  \fill[black!90] (0,0) rectangle (8.0,0.48);
+  \foreach \x in {3.35,4.65,2.7,5.3,2.05,5.95,1.4,6.6} {
+    \draw[violet!65!white,line width=1.6pt] (\x,0.03) -- (\x,0.45);
+  }
+  \foreach \x in {3.03,4.97,2.06,5.94,1.09,6.91} {
+    \draw[red!75!white,line width=1.6pt] (\x,0.03) -- (\x,0.45);
+  }
+  \draw[white,line width=2.0pt] (4.0,0.03) -- (4.0,0.45);
+  \node[below,font=\scriptsize] at (4.0,0) {$0$};
+  \node[below,font=\scriptsize] at (4.65,0) {$1$};
+  \node[below,font=\scriptsize] at (5.3,0) {$2$};
+  \node[below,font=\scriptsize] at (5.95,0) {$3$};
+  \node[below,font=\scriptsize] at (6.6,0) {$4$};
+  \node[left,font=\footnotesize] at (-0.1,0.24) {(c) $\lambda_1,\lambda_2$ 一起};
+\end{scope}
+\end{tikzpicture}

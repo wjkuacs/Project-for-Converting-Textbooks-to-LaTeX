@@ -1,0 +1,28 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.4cm, height=5.8cm,
+    xmin=0, xmax=19.5,
+    ymin=0, ymax=2.45,
+    axis lines=left,
+    axis line style={-{Stealth[length=2.2mm]}, thick},
+    xlabel={$T^2 / \mathrm{K}^2 \longrightarrow$},
+    ylabel={$(C_V/T)/(\mathrm{mJ}\cdot\mathrm{mol}^{-1}\cdot\mathrm{K}^{-2}) \longrightarrow$},
+    xtick={0,2,4,6,8,10,12,14,16,18},
+    ytick={0,0.4,0.8,1.2,1.6,2.0,2.4},
+    tick style={thick},
+    font=\small,
+    clip=true
+  ]
+    % Corak et al. (1955): gamma = 0.688 mJ/(mol K^2), Theta_D = 343.8 K
+    % delta = (12 pi^4 / 5) * R / Theta_D^3 = 1943.7e3 / (343.8^3) = 0.04783 mJ/(mol K^4)
+    \addplot[thick, blue!75!black, domain=0:18.2] {0.688 + 0.04783*x};
+    % 实验数据点示意 (沿拟合直线分布，微小实验误差)
+    \addplot[only marks, mark=*, mark size=1.3pt, black] coordinates {
+      (1.2,0.745) (1.8,0.774) (2.5,0.809) (3.2,0.840) (4.0,0.880)
+      (4.8,0.916) (5.7,0.963) (6.6,1.003) (7.5,1.045) (8.4,1.091)
+      (9.3,1.132) (10.2,1.178) (11.1,1.219) (12.0,1.263) (12.9,1.304)
+      (13.8,1.347) (14.7,1.392) (15.6,1.434) (16.5,1.477) (17.4,1.522)
+      (18.0,1.549)
+    };
+  \end{axis}
+\end{tikzpicture}

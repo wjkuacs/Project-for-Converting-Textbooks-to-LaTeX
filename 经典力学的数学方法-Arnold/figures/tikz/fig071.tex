@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 光滑曲面 M
+  \draw[thick, blue!75!black, fill=blue!7!white]
+    (0, 1.05) .. controls (0.85, 0.92) and (1.75, 1.08) .. (2.55, 1.48)
+    .. controls (2.88, 1.18) and (3.30, 0.95) .. (3.85, 0.72)
+    .. controls (2.95, 0.20) and (1.95, -0.05) .. (1.05, 0.05)
+    .. controls (0.55, 0.25) and (0.20, 0.62) .. (0, 1.05) -- cycle;
+  \node at (3.38, 0.35) {$M$};
+
+  % 曲面上的轨迹 x(t)
+  \draw[very thick, blue!85!black] (0.55, 0.78) .. controls (1.45, 0.38) and (2.25, 0.55) .. (3.15, 0.98)
+    node[above right=0pt, black] {$\bm{x}(t)$};
+
+  % 切点与约束力 R (垂直于 M 向上)
+  \coordinate (P) at (1.72, 0.55);
+  \fill[black] (P) circle (1.8pt);
+  \draw[->, very thick, red!75!black] (P) -- (1.72, 2.05)
+    node[left=2pt, black] {$\bm{R}$};
+
+  % 若干切矢量（虚位移 \xi）
+  \draw[->, semithick, blue!70!black] (P) -- (2.38, 0.74);
+  \draw[->, semithick, blue!70!black] (P) -- (2.42, 0.42);
+  \draw[->, semithick, blue!70!black] (P) -- (2.15, 0.16);
+  \draw[->, semithick, blue!70!black] (P) -- (1.58, 0.06) node[below=1pt, black] {$\bm{\xi}$};
+  \draw[->, semithick, blue!70!black] (P) -- (1.10, 0.26);
+  \draw[->, semithick, blue!70!black] (P) -- (1.05, 0.68);
+  \draw[->, semithick, blue!70!black] (P) -- (1.35, 0.88);
+\end{tikzpicture}

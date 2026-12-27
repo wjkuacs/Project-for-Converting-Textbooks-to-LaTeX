@@ -1,0 +1,61 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % ===== Left: Strip rolled into a cylinder =====
+  \begin{scope}[xshift=-3.2cm]
+    % Flat strip portion on left
+    \draw[thick] (-2.6,-1.1) -- (0.6,-0.25);
+    \draw[thick] (-2.6,0.9) -- (0.6,1.75);
+    \draw[thick] (-2.6,-1.1) -- (-2.6,0.9);
+    % Dashed centerline on strip
+    \draw[dashed, gray] (-2.6,-0.1) -- (0.6,0.75);
+
+    % Height 2A2 dimension
+    \draw[<->, thin] (-2.95,-1.1) -- (-2.95,0.9) node[midway, left, font=\footnotesize] {$2A_2$};
+
+    % Sine wave on flat strip
+    \draw[thick, blue!75!black, domain=-2.5:0.45, samples=80]
+      plot (\x, {0.266*(\x+2.6) - 0.1 + 0.82*sin(deg(2.6*(\x+2.5)))});
+
+    % Period label 2 pi A1 / omega
+    \draw[<->, thin] (-2.2,1.15) -- (-0.98,1.48)
+      node[midway, above=2pt, font=\scriptsize, fill=white, inner sep=1pt] {$\dfrac{2\pi A_1}{\omega}$};
+
+    % Rolled cylinder on right
+    \draw[thick] (1.15,1.55) ellipse (0.85 and 0.30);
+    \draw[thick] (0.30,-0.45) arc (180:360:0.85 and 0.30);
+    \draw[dashed, gray!80] (0.30,-0.45) arc (180:0:0.85 and 0.30);
+    \draw[thick] (0.30,-0.45) -- (0.30,1.55);
+    \draw[thick] (2.00,-0.45) -- (2.00,1.55);
+
+    % Diameter 2A1 label
+    \draw[<->, thin] (0.30,2.0) -- (2.00,2.0) node[midway, above, font=\footnotesize] {$2A_1$};
+
+    % Sine wave wrapped on cylinder front (solid) and back (dashed)
+    \draw[thick, blue!75!black, domain=-90:90, samples=60, variable=\t]
+      plot ({1.15 + 0.85*sin(\t)}, {0.55 - 0.25*cos(\t) + 0.78*sin(2.5*\t)});
+    \draw[dashed, blue!55!black, domain=90:270, samples=60, variable=\t]
+      plot ({1.15 + 0.85*sin(\t)}, {0.55 - 0.25*cos(\t) + 0.78*sin(2.5*\t)});
+  \end{scope}
+
+  % Projection arrow
+  \draw[->, very thick] (-0.55,0.55) -- (0.55,0.10);
+
+  % ===== Right: Projected Lissajous figure in (x1, x2) plane =====
+  \begin{scope}[xshift=2.6cm, yshift=0.1cm]
+    % Slightly tilted perspective axes
+    \draw[->] (-1.35,-0.55) -- (1.55,0.65) node[right] {$x_1$};
+    \draw[->] (0,-1.45) -- (0,1.65) node[above] {$x_2$};
+
+    % Projected bounding rectangle in perspective
+    \draw[thick] (-1.0,-1.40) -- (1.0,-0.58) -- (1.0,1.42) -- (-1.0,0.60) -- cycle;
+
+    % Projected Lissajous curve inside perspective rectangle
+    \draw[thick, red!75!black, domain=0:360, samples=120, variable=\t]
+      plot ({1.0*sin(\t)}, {0.41*sin(\t) + 1.0*sin(2.5*\t - 20)});
+
+    % Labels A1, A2
+    \node[below right, font=\footnotesize] at (0.55,-0.80) {$A_1$};
+    \node[below left, font=\footnotesize] at (-0.35,-1.18) {$A_1$};
+    \node[right, font=\footnotesize] at (1.05,0.85) {$A_2$};
+    \node[right, font=\footnotesize] at (1.05,-0.10) {$A_2$};
+  \end{scope}
+\end{tikzpicture}

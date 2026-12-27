@@ -1,0 +1,85 @@
+\begin{tikzpicture}[font=\small]
+  % (a) 块状硅 (约 520 cm^-1 对称尖峰)
+  \begin{axis}[
+    name=siBulk,
+    width=0.45\linewidth,
+    height=3.6cm,
+    axis lines=left,
+    xlabel={波数差 $\Delta\tilde{\nu} / \mathrm{cm}^{-1}$},
+    ylabel={强度},
+    xmin=460, xmax=560,
+    ymin=0, ymax=1.2,
+    xtick={480, 500, 520, 540},
+    ytick=\empty,
+    title={(a) 块状硅},
+    title style={yshift=2pt},
+    thick
+  ]
+    \addplot[blue!75!black, very thick, domain=462:558, samples=160]
+      {1.0/(1 + ((x-520)/3.5)^2)};
+  \end{axis}
+
+  % (b) 块状碳/石墨 (G峰 ~1580 cm^-1)
+  \begin{axis}[
+    name=cBulk,
+    at={(siBulk.east)}, anchor=west, xshift=1.1cm,
+    width=0.45\linewidth,
+    height=3.6cm,
+    axis lines=left,
+    xlabel={波数差 $\Delta\tilde{\nu} / \mathrm{cm}^{-1}$},
+    ylabel={强度},
+    xmin=1200, xmax=1750,
+    ymin=0, ymax=1.2,
+    xtick={1350, 1580},
+    ytick=\empty,
+    title={(b) 块状碳（石墨）},
+    title style={yshift=2pt},
+    thick
+  ]
+    \addplot[blue!75!black, very thick, domain=1210:1740, samples=160]
+      {1.0/(1 + ((x-1580)/18)^2) + 0.15/(1 + ((x-1350)/25)^2)};
+  \end{axis}
+
+  % (c) 硅纳米线 (峰位红移且向低波数展宽不对称)
+  \begin{axis}[
+    name=siNW,
+    at={(siBulk.south)}, anchor=north, yshift=-1.45cm,
+    width=0.45\linewidth,
+    height=3.6cm,
+    axis lines=left,
+    xlabel={波数差 $\Delta\tilde{\nu} / \mathrm{cm}^{-1}$},
+    ylabel={强度},
+    xmin=460, xmax=560,
+    ymin=0, ymax=1.2,
+    xtick={480, 500, 520, 540},
+    ytick=\empty,
+    title={(c) 硅纳米线},
+    title style={yshift=2pt},
+    thick
+  ]
+    \addplot[red!75!black, very thick, domain=462:558, samples=160]
+      {x < 509 ? 0.92/(1 + ((x-509)/14)^2) : 0.92/(1 + ((x-509)/5.5)^2)};
+    \draw[dashed, gray] (axis cs:520,0) -- (axis cs:520,1.05);
+  \end{axis}
+
+  % (d) 碳纳米管 (D峰增强, G峰劈裂/红移)
+  \begin{axis}[
+    name=cnt,
+    at={(cBulk.south)}, anchor=north, yshift=-1.45cm,
+    width=0.45\linewidth,
+    height=3.6cm,
+    axis lines=left,
+    xlabel={波数差 $\Delta\tilde{\nu} / \mathrm{cm}^{-1}$},
+    ylabel={强度},
+    xmin=1200, xmax=1750,
+    ymin=0, ymax=1.2,
+    xtick={1350, 1580},
+    ytick=\empty,
+    title={(d) 碳纳米管},
+    title style={yshift=2pt},
+    thick
+  ]
+    \addplot[red!75!black, very thick, domain=1210:1740, samples=180]
+      {0.92/(1 + ((x-1590)/22)^2) + 0.55/(1 + ((x-1555)/22)^2) + 0.42/(1 + ((x-1348)/28)^2)};
+  \end{axis}
+\end{tikzpicture}

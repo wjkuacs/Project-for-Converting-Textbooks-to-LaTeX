@@ -1,0 +1,65 @@
+% 图 9.4 轻元素原初丰度与重子-光子比（Ω_b h^2 及 ρ_B）的函数关系
+\begin{tikzpicture}
+  \begin{loglogaxis}[
+    width=0.62\textwidth,
+    height=7.6cm,
+    xmin=5e-32, xmax=3e-29,
+    ymin=1e-10, ymax=0.8,
+    xlabel={$\rho_B / (\mathrm{g\cdot cm^{-3}})$},
+    ylabel={丰度},
+    xtick={1e-31,1e-30,1e-29},
+    ytick={1e-10,1e-9,1e-8,1e-7,1e-6,1e-5,1e-4,1e-3,1e-2,1e-1},
+    axis x line*=bottom,
+    tick align=inside,
+  ]
+    % 实验可及范围竖直灰带（Ω_b h^2 ≈ 0.01 - 0.025 -> ρ_B ≈ 1.88e-31 - 4.7e-31）
+    \fill[black!22] (axis cs:1.8e-31,1e-10) rectangle (axis cs:5.2e-31,0.8);
+    \fill[black!55] (axis cs:3.0e-31,1e-10) rectangle (axis cs:4.4e-31,0.8);
+
+    % 对应 H0 = 65 km/s/Mpc 的临界密度竖直线 (ρ_c ≈ 7.9e-30 g/cm^3)
+    \draw[dashed, black] (axis cs:7.9e-30,1e-10) -- (axis cs:7.9e-30,0.8);
+    \node[rotate=90, font=\scriptsize, anchor=north, fill=white, inner sep=1pt]
+      at (axis cs:6.8e-30,1.2e-3) {对应 $H_0=65\ \mathrm{km/s/Mpc}$};
+    \node[rotate=90, font=\scriptsize, anchor=south, fill=white, inner sep=1pt]
+      at (axis cs:9.2e-30,1.2e-3) {的临界密度};
+
+    % 4He 质量分数（从 ~0.20 缓慢上升至 ~0.27）
+    \addplot[thick, black] coordinates {
+      (5e-32,0.19) (1e-31,0.215) (2e-31,0.233) (4e-31,0.246) (1e-30,0.256) (3e-30,0.264) (1e-29,0.270) (3e-29,0.274)
+    };
+    \node[font=\footnotesize, anchor=south west] at (axis cs:8e-32,0.22) {$^{4}\mathrm{He}$};
+
+    % D (2H) 丰度
+    \addplot[thick, black] coordinates {
+      (5e-32,5.5e-3) (1e-31,1.8e-3) (2e-31,4.8e-4) (3.5e-31,1.3e-4) (5e-31,6.0e-5) (1e-30,1.2e-5) (2e-30,2.4e-6) (5e-30,4.5e-7) (1e-29,1.0e-7) (2e-29,2.5e-8)
+    };
+    \node[font=\footnotesize, anchor=south west] at (axis cs:8e-32,2.2e-3) {$\mathrm{D}$};
+
+    % 3He 丰度
+    \addplot[thick, black] coordinates {
+      (5e-32,1.6e-4) (1e-31,1.1e-4) (2e-31,6.5e-5) (4e-31,3.8e-5) (1e-30,2.2e-5) (3e-30,1.3e-5) (1e-29,8.5e-6) (3e-29,5.5e-6)
+    };
+    \node[font=\footnotesize, anchor=north east] at (axis cs:1.4e-31,9e-5) {$^{3}\mathrm{He}$};
+
+    % 7Li 丰度（经典的“谷”形曲线）
+    \addplot[thick, black] coordinates {
+      (5e-32,3.5e-9) (1e-31,1.3e-9) (2e-31,3.2e-10) (4e-31,1.7e-10) (6e-31,2.2e-10) (1e-30,6.5e-10) (2e-30,2.6e-9) (5e-30,9.5e-9) (1e-29,2.0e-8) (2e-29,3.5e-8)
+    };
+    \node[font=\footnotesize, anchor=south west] at (axis cs:1.0e-31,1.6e-9) {$^{7}\mathrm{Li}$};
+  \end{loglogaxis}
+
+  % 顶部 Ω_b h^2 坐标轴（ρ_B = 1.878e-29 * Ω_b h^2 g/cm^3）
+  \begin{loglogaxis}[
+    width=0.62\textwidth,
+    height=7.6cm,
+    xmin=2.66e-3, xmax=1.60,
+    ymin=1e-10, ymax=0.8,
+    axis x line*=top,
+    axis y line=none,
+    xlabel={$\Omega_b h^2$},
+    xtick={0.01,0.1,1},
+    xticklabels={0.01,0.1,1},
+    tick align=inside,
+  ]
+  \end{loglogaxis}
+\end{tikzpicture}

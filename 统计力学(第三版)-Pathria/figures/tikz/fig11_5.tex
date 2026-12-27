@@ -1,0 +1,39 @@
+% 图 11.5：量子化涡环截面示意图
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.95]
+  % 中心虚线轴（对称轴与环平面）
+  \draw[dashed,gray!80] (0,-2.05) -- (0,2.05);
+  \draw[dashed,gray!80] (-3.2,0) -- (3.2,0);
+
+  % 左侧涡旋核心（出纸面 ⊙）
+  \coordinate (L) at (-1.8,0);
+  \draw[thick,fill=white] (L) circle (0.18);
+  \fill (L) circle (0.045);
+
+  % 右侧涡旋核心（入纸面 ⊗）
+  \coordinate (R) at (1.8,0);
+  \draw[thick,fill=white] (R) circle (0.18);
+  \draw[thick] ($(R)+(-0.125,-0.125)$) -- ($(R)+(0.125,0.125)$);
+  \draw[thick] ($(R)+(-0.125,0.125)$) -- ($(R)+(0.125,-0.125)$);
+
+  % 同心流线（左侧逆时针，右侧顺时针）
+  \foreach \rad in {0.42, 0.72, 1.05}{
+    \draw[semithick,decoration={markings,mark=at position 0.25 with {\arrow{>}},mark=at position 0.75 with {\arrow{>}}},postaction={decorate}]
+      (L) circle (\rad);
+    \draw[semithick,decoration={markings,mark=at position 0.25 with {\arrow{<}},mark=at position 0.75 with {\arrow{<}}},postaction={decorate}]
+      (R) circle (\rad);
+  }
+
+  % 速度箭头 V
+  \draw[->,thick,blue!75!black] (-1.8,1.25) -- (-1.8,2.05) node[above] {$V$};
+  \draw[->,thick,blue!75!black] (1.8,1.25) -- (1.8,2.05) node[above] {$V$};
+
+  % 底部尺寸标注 l 与 r
+  \draw[thin] (-1.98,-0.25) -- (-1.98,-1.85);
+  \draw[thin] (-1.8,-1.55) -- (-1.8,-1.85);
+  \draw[thin] (0,-1.55) -- (0,-1.85);
+  \draw[thin] (1.8,-1.55) -- (1.8,-1.85);
+
+  \draw[<-] (-1.98,-1.70) -- (-2.38,-1.70) node[left] {$l$};
+  \draw[<->] (-1.8,-1.70) -- (0,-1.70) node[midway,fill=white,inner sep=1.5pt] {$r$};
+  \draw[<->] (0,-1.70) -- (1.8,-1.70) node[midway,fill=white,inner sep=1.5pt] {$r$};
+\end{tikzpicture}

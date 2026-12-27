@@ -1,0 +1,57 @@
+\begin{tikzpicture}[>=Stealth, scale=0.84]
+  % Outer manifold patch M
+  \draw[thick] (-0.4,-0.35) .. controls (1.2,-0.15) and (2.7,-0.25) .. (4.0,-0.55)
+    .. controls (4.25,0.95) and (4.45,2.35) .. (4.65,3.75)
+    .. controls (3.0,4.15) and (1.3,4.05) .. (-0.95,3.55)
+    .. controls (-0.35,2.2) and (-0.15,0.9) .. (-0.4,-0.35);
+  \node[below right=2pt] at (-0.3,-0.15) {$M$};
+
+  % Key outer points
+  \coordinate (x) at (0.6,0.25);
+  \coordinate (Bx) at (0.15,3.05);
+  \coordinate (Ax) at (3.25,0.05);
+  \coordinate (ABx) at (3.15,3.42);
+  \coordinate (BAx) at (4.05,2.62);
+
+  % Outer orbit paths
+  \draw[thick] (x) .. controls (0.55,1.2) and (0.4,2.15) .. (Bx);
+  \draw[thick] (Bx) .. controls (1.15,3.35) and (2.15,3.45) .. (ABx);
+  \draw[thick] (x) .. controls (1.55,0.32) and (2.45,0.22) .. (Ax);
+  \draw[thick] (Ax) .. controls (3.55,0.85) and (3.85,1.75) .. (BAx);
+
+  % Interior path starting on bottom orbit, climbing to delta
+  \coordinate (start) at (1.42,0.28);
+  \coordinate (e) at (1.98,1.58);
+  \coordinate (g) at (2.68,1.50);
+  \coordinate (a) at (2.05,2.18);
+  \coordinate (b) at (2.82,2.10);
+  \coordinate (a1) at (2.56,2.15);
+  \coordinate (a2) at (2.68,2.60);
+  \coordinate (a3) at (3.06,2.58);
+  \coordinate (ap) at (3.18,2.95);
+  \coordinate (b1) at (2.92,2.48);
+  \coordinate (b2) at (3.28,2.46);
+  \coordinate (bp) at (3.42,2.88);
+
+  % Common stem from bottom orbit to delta
+  \draw[thick, blue!75!black] (start) -- (1.46,1.58) -- (e);
+  % Path 1: delta -> eps -> alpha -> alpha'
+  \draw[thick, blue!75!black] (e) -- (a) -- (a1) -- (a2) -- (a3) -- (ap);
+  % Path 2: delta -> gamma -> beta -> beta'
+  \draw[thick, red!75!black] (e) -- (g) -- (b) -- (b1) -- (b2) -- (bp);
+
+  % Draw points
+  \fill (x) circle (1.8pt) node[below=2pt] {$\bm{x}$};
+  \fill (Bx) circle (1.8pt) node[above left=0pt] {$B^{s_0}\bm{x}$};
+  \fill (Ax) circle (1.8pt) node[below=2pt] {$A^{t_0}\bm{x}$};
+  \draw[thick, fill=white] (ABx) circle (2.2pt) node[above=2pt] {$A^{t_0}B^{s_0}\bm{x}$};
+  \draw[thick, fill=white] (BAx) circle (2.2pt) node[right=2pt] {$B^{s_0}A^{t_0}\bm{x}$};
+
+  \fill (e) circle (1.8pt) node[below=2pt] {$\delta$};
+  \fill (g) circle (1.8pt) node[below right=-1pt] {$\gamma$};
+  \fill (a) circle (1.8pt) node[left=1pt] {$\varepsilon$};
+  \draw[thick, fill=white] (a1) circle (1.8pt) node[above left=1pt, fill=white, inner sep=0.6pt] {$\alpha$};
+  \draw[thick, fill=white] (b) circle (1.8pt) node[right=2pt] {$\beta$};
+  \draw[thick, fill=white] (ap) circle (2pt) node[above left=0pt] {$\alpha'$};
+  \draw[thick, fill=white] (bp) circle (2pt) node[above right=0pt] {$\beta'$};
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.76\textwidth,
+    height=6.2cm,
+    xlabel={波长 $(\mathrm{nm})$},
+    ylabel={强度（任意单位）},
+    xmin=0, xmax=0.25,
+    ymin=0, ymax=1.0,
+    xtick={0,0.05,0.10,0.15,0.20,0.25},
+    xticklabels={$0.00$,$0.05$,$0.10$,$0.15$,$0.20$,$0.25$},
+    ytick={0,0.2,0.4,0.6,0.8,1.0},
+    yticklabels={$0.0$,$0.2$,$0.4$,$0.6$,$0.8$,$1.0$},
+    tick align=inside,
+    axis line style={thick},
+    major tick style={thick, black},
+    font=\small,
+    clip=true
+  ]
+    % 50 kV curve (lambda_min = 0.0248 nm) + Cu K_beta (0.139 nm) and K_alpha (0.154 nm)
+    \addplot[thick, black, smooth, samples=180, domain=0.0248:0.25]
+      { 0.085*(x-0.0248)/(x^2 + 0.0020)*exp(-5.0*(x-0.0248))
+        + 0.25*exp(-((x-0.139)/0.0025)^2)
+        + 0.85*exp(-((x-0.154)/0.0022)^2) };
+
+    % 25 kV curve (lambda_min = 0.0496 nm) + weaker K_beta and K_alpha
+    \addplot[thick, black, smooth, samples=180, domain=0.0496:0.25]
+      { 0.048*(x-0.0496)/(x^2 + 0.0038)*exp(-4.0*(x-0.0496))
+        + 0.11*exp(-((x-0.139)/0.0025)^2)
+        + 0.36*exp(-((x-0.154)/0.0022)^2) };
+
+    % 8.5 kV curve (below K excitation threshold of Cu ~ 8.98 kV, no K lines!)
+    \addplot[thick, black, smooth, samples=80, domain=0.146:0.25]
+      { 0.032*(1 - exp(-18*(x-0.146))) };
+
+    % Labels
+    \node[above, font=\footnotesize] at (axis cs:0.056,0.40) {$50\,\mathrm{kV}$};
+    \node[above, font=\footnotesize] at (axis cs:0.072,0.14) {$25\,\mathrm{kV}$};
+    \node[above, font=\footnotesize] at (axis cs:0.180,0.038) {$8.5\,\mathrm{kV}$};
+    \node[left, font=\footnotesize] at (axis cs:0.138,0.41) {$\mathrm{K}_\beta$};
+    \node[right, font=\footnotesize] at (axis cs:0.156,0.93) {$\mathrm{K}_\alpha$};
+    \node[above left, font=\footnotesize] at (axis cs:0.028,0.13) {$\lambda_{\min}$};
+    \draw[->, thin, >=Stealth] (axis cs:0.022,0.12) -- (axis cs:0.0248,0.01);
+  \end{axis}
+\end{tikzpicture}

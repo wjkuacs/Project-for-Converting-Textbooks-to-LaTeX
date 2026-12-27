@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+  % Closed Ising chain (ellipse)
+  \draw[line width=0.65pt] (0,0) ellipse (3.4cm and 1.35cm);
+
+  % Sites placed along the lower/side arc matching the textbook layout
+  % Angles chosen so labels match N-3, N-2, N-1, N, 1, 2, 3, 4, 5
+  \coordinate (sNm3) at (185:3.4cm and 1.35cm);
+  \coordinate (sNm2) at (208:3.4cm and 1.35cm);
+  \coordinate (sNm1) at (232:3.4cm and 1.35cm);
+  \coordinate (sN)   at (256:3.4cm and 1.35cm);
+  \coordinate (s1)   at (277:3.4cm and 1.35cm);
+  \coordinate (s2)   at (298:3.4cm and 1.35cm);
+  \coordinate (s3)   at (320:3.4cm and 1.35cm);
+  \coordinate (s4)   at (342:3.4cm and 1.35cm);
+  \coordinate (s5)   at (5:3.4cm and 1.35cm);
+
+  % Odd sites (solid dots, kept)
+  \foreach \p in {sNm3, sNm1, s1, s3, s5} {
+    \fill (\p) circle (2.2pt);
+  }
+  % Even sites (bull's-eye, summed out)
+  \foreach \p in {sNm2, sN, s2, s4} {
+    \fill[white] (\p) circle (4.2pt);
+    \draw[line width=0.55pt] (\p) circle (4.2pt);
+    \fill (\p) circle (1.7pt);
+  }
+
+  % Labels
+  \node[left]        at (185:3.55cm and 1.45cm) {$N-3$};
+  \node[below left]  at (208:3.45cm and 1.42cm) {$N-2$};
+  \node[below left]  at (232:3.42cm and 1.42cm) {$N-1$};
+  \node[below]       at (256:3.42cm and 1.42cm) {$N$};
+  \node[below]       at (277:3.42cm and 1.42cm) {$1$};
+  \node[below right] at (298:3.42cm and 1.42cm) {$2$};
+  \node[below right] at (320:3.42cm and 1.42cm) {$3$};
+  \node[right]       at (342:3.52cm and 1.42cm) {$4$};
+  \node[right]       at (5:3.55cm and 1.45cm)   {$5$};
+\end{tikzpicture}

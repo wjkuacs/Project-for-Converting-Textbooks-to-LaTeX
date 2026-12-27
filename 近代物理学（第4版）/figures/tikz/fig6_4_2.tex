@@ -1,0 +1,78 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % (a) 带电粒子之间交换虚光子
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (e1i) at (0,0);
+    \coordinate (A)   at (0.55,1.0);
+    \coordinate (e1f) at (0,2.15);
+    \coordinate (e2i) at (3.0,0);
+    \coordinate (B)   at (2.45,1.1);
+    \coordinate (e2f) at (3.0,2.15);
+
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (e1i) -- (A);
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (A) -- (e1f);
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (e2i) -- (B);
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (B) -- (e2f);
+
+    % 虚光子波浪线
+    \draw[line width=0.7pt, decorate, decoration={snake, amplitude=1.8pt, segment length=5.5pt}]
+      (A) -- (B) node[midway, above=3pt, font=\small] {$\gamma$};
+
+    \node[left, font=\small]  at (e1i) {$\mathrm{e}^-$};
+    \node[left, font=\small]  at (e1f) {$\mathrm{e}^-$};
+    \node[right, font=\small] at (e2i) {$\mathrm{e}^-$};
+    \node[right, font=\small] at (e2f) {$\mathrm{e}^-$};
+    \node[left=2pt, font=\small]  at (A) {$A$};
+    \node[right=2pt, font=\small] at (B) {$B$};
+
+    \node[font=\small] at (1.5, -0.45) {(a)};
+  \end{scope}
+
+  % (b) 核子之间交换虚介子
+  \begin{scope}[shift={(5.0,0)}]
+    \coordinate (n1i) at (0,0);
+    \coordinate (A)   at (0.65,1.05);
+    \coordinate (n1f) at (0,2.15);
+    \coordinate (n2i) at (3.4,0);
+    \coordinate (B)   at (2.75,1.05);
+    \coordinate (n2f) at (3.4,2.15);
+
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (n1i) -- (A);
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (A) -- (n1f);
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (n2i) -- (B);
+    \draw[line width=0.75pt, postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=4pt]}}}]
+      (B) -- (n2f);
+
+    % 虚 pi 介子虚线
+    \draw[line width=0.7pt, densely dashed] (A) -- (B)
+      node[midway, above=2pt, font=\small] {$\pi$}
+      node[midway, below=3pt, font=\small] {$\Delta x$};
+
+    % 顶点圆圈
+    \filldraw[fill=white, draw=black, line width=0.6pt] (A) circle (2.2pt);
+    \filldraw[fill=white, draw=black, line width=0.6pt] (B) circle (2.2pt);
+
+    \node[left, font=\small]  at (n1i) {$\mathrm{N}$};
+    \node[left, font=\small]  at (n1f) {$\mathrm{N}$};
+    \node[right, font=\small] at (n2i) {$\mathrm{N}$};
+    \node[right, font=\small] at (n2f) {$\mathrm{N}$};
+    \node[left=3pt, font=\small]  at (A) {$A$};
+    \node[right=3pt, font=\small] at (B) {$B$};
+
+    \node[font=\small] at (1.7, -0.45) {(b)};
+  \end{scope}
+\end{tikzpicture}

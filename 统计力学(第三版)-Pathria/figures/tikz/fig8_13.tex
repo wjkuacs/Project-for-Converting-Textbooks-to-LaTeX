@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=1.0, font=\small]
+  % 坐标轴
+  \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (7.6,0)
+    node[midway, below=14pt] {$x \longrightarrow$};
+  \draw[-{Stealth[length=2.2mm]}, thick] (0,0) -- (0,3.2)
+    node[midway, rotate=90, above=14pt] {$(\mathrm{e}^{x-\xi}+1)^{-1} \longrightarrow$};
+
+  % 纵轴刻度
+  \draw (0,1.25) -- (0.12,1.25) node[left=4pt] {$0.5$};
+  \draw (0,2.5)  -- (0.12,2.5)  node[left=4pt] {$1.0$};
+  \node[below left=1pt] at (0,0) {$0$};
+
+  % x轴波浪断号
+  \fill[white] (1.6,-0.15) rectangle (1.95,0.15);
+  \draw[thick] (1.62,0) .. controls (1.68,0.12) and (1.76,-0.12) .. (1.82,0);
+  \fill[white] (1.6,2.35) rectangle (1.95,2.65);
+  \draw[thick] (1.62,2.5) .. controls (1.68,2.62) and (1.76,2.38) .. (1.82,2.5);
+
+  % 实际费米分布曲线 (x = xi 对应 4.7, 每 1 单位 x = 0.45cm)
+  \draw[thick, blue!70!black, domain=1.95:7.35, samples=120, smooth]
+    plot (\x, {2.5/(exp((\x-4.7)/0.45)+1)});
+  \draw[thick, blue!70!black] (0,2.5) -- (1.62,2.5);
+
+  % 在 x = xi 处与实际曲线相切的折线近似
+  % 斜率 df/dx|_{x=xi} = -1/4 => 在 TikZ 坐标中每 dx = 2*0.45 = 0.9cm, dy = -1.25cm
+  \draw[very thick] (1.95,2.5) -- (3.8,2.5) -- (5.6,0) -- (7.35,0);
+
+  % 横轴刻度
+  \foreach \dx/\lbl in {-1.8/$\xi{-}4$, -0.9/$\xi{-}2$, 0/$\xi$, 0.9/$\xi{+}2$, 1.8/$\xi{+}4$} {
+    \draw ({4.7+\dx},0) -- ({4.7+\dx},0.12);
+    \node[below=2pt] at ({4.7+\dx},0) {\lbl};
+  }
+\end{tikzpicture}

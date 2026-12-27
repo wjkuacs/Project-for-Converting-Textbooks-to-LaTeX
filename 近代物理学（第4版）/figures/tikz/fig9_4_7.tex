@@ -1,0 +1,89 @@
+\begin{tikzpicture}
+% ===== 左图：能量 > 1 GeV 的电子中微子 =====
+\begin{scope}[xshift=0cm]
+\begin{axis}[
+    width=0.47\textwidth,
+    height=5.6cm,
+    xmin=-1, xmax=1,
+    ymin=0, ymax=150,
+    xlabel={$\cos\Theta$},
+    ylabel={事例数},
+    xtick={-1, -0.5, 0, 0.5, 1},
+    ytick={0, 20, 40, 60, 80, 100, 120, 140},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    title={能量 $>1\,\mathrm{GeV}$ 的电子中微子},
+    title style={font=\footnotesize, yshift=-14pt},
+]
+% 无振荡蒙特卡洛（虚线）
+\addplot[const plot, dashed, line width=0.8pt, black!70] coordinates {
+    (-1.0, 52) (-0.8, 60) (-0.6, 65) (-0.4, 72) (-0.2, 85)
+    ( 0.0, 96) ( 0.2, 95) ( 0.4, 78) ( 0.6, 62) ( 0.8, 52) (1.0, 52)
+};
+% 最佳拟合（实线）
+\addplot[const plot, line width=0.85pt, blue!75!black] coordinates {
+    (-1.0, 56) (-0.8, 64) (-0.6, 68) (-0.4, 74) (-0.2, 88)
+    ( 0.0, 98) ( 0.2, 96) ( 0.4, 76) ( 0.6, 60) ( 0.8, 50) (1.0, 50)
+};
+% 实验数据点
+\addplot[only marks, mark=*, mark size=1.3pt, color=black,
+    error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.5pt}, error mark options={rotate=90, mark size=0.8pt}] coordinates {
+    (-0.9, 58) +- (0, 8)
+    (-0.7, 68) +- (0, 8)
+    (-0.5, 70) +- (0, 8)
+    (-0.3, 82) +- (0, 9)
+    (-0.1, 90) +- (0, 10)
+    ( 0.1, 86) +- (0, 9)
+    ( 0.3, 104) +- (0, 10)
+    ( 0.5, 70) +- (0, 8)
+    ( 0.7, 58) +- (0, 8)
+    ( 0.9, 48) +- (0, 7)
+};
+\end{axis}
+\end{scope}
+
+% ===== 右图：能量 > 1 GeV 的缪子中微子 =====
+\begin{scope}[xshift=6.8cm]
+\begin{axis}[
+    width=0.47\textwidth,
+    height=5.6cm,
+    xmin=-1, xmax=1,
+    ymin=0, ymax=360,
+    xlabel={$\cos\Theta$},
+    ylabel={事例数},
+    xtick={-1, -0.5, 0, 0.5, 1},
+    ytick={0, 50, 100, 150, 200, 250, 300, 350},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+    title={能量 $>1\,\mathrm{GeV}$ 的缪子中微子},
+    title style={font=\footnotesize, yshift=-14pt},
+]
+% 无振荡蒙特卡洛（虚线）
+\addplot[const plot, dashed, line width=0.8pt, black!70] coordinates {
+    (-1.0, 180) (-0.8, 195) (-0.6, 205) (-0.4, 215) (-0.2, 230)
+    ( 0.0, 240) ( 0.2, 235) ( 0.4, 210) ( 0.6, 190) ( 0.8, 175) (1.0, 175)
+};
+% 最佳拟合 ν_μ -> ν_τ（实线）
+\addplot[const plot, line width=0.95pt, red!75!black] coordinates {
+    (-1.0, 85) (-0.8, 92) (-0.6, 105) (-0.4, 118) (-0.2, 138)
+    ( 0.0, 170) ( 0.2, 198) ( 0.4, 192) ( 0.6, 178) ( 0.8, 168) (1.0, 168)
+};
+% 实验数据点
+\addplot[only marks, mark=*, mark size=1.3pt, color=black,
+    error bars/.cd, y dir=both, y explicit,
+    error bar style={line width=0.5pt}, error mark options={rotate=90, mark size=0.8pt}] coordinates {
+    (-0.9, 88) +- (0, 12)
+    (-0.7, 94) +- (0, 12)
+    (-0.5, 112) +- (0, 13)
+    (-0.3, 125) +- (0, 14)
+    (-0.1, 142) +- (0, 14)
+    ( 0.1, 175) +- (0, 15)
+    ( 0.3, 192) +- (0, 16)
+    ( 0.5, 188) +- (0, 15)
+    ( 0.7, 172) +- (0, 14)
+    ( 0.9, 178) +- (0, 15)
+};
+\end{axis}
+\end{scope}
+\end{tikzpicture}

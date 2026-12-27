@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 顶部固定支承
+  \fill[pattern=north east lines, pattern color=gray!60] (-1.2,0) rectangle (1.6,0.22);
+  \draw[thick] (-1.2,0) -- (1.6,0);
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.8pt);
+
+  % 竖直参考虚线
+  \draw[dashed, gray] (O) -- (0,-2.8);
+
+  % 摆杆（长度随时间周期变化 l(t)）
+  \coordinate (M) at (-65:2.45);
+  \coordinate (Mhi) at (-65:1.75);
+  \draw[thick] (O) -- (M);
+
+  % 沿摆杆方向的周期伸缩双箭头
+  \draw[<->, red!75!black, thick] ($(Mhi)+(-155:0.25)$) -- ($(M)+(-155:0.25)$)
+    node[midway, below left=-1pt] {$l(t)$};
+
+  % 摆球（以及周期上移位置虚线示意）
+  \draw[dashed, blue!60!black] (Mhi) circle (3.6pt);
+  \filldraw[fill=blue!75!black, draw=black] (M) circle (3.8pt);
+
+  % 摆角弧
+  \draw[->] (0,-0.95) arc[start angle=-90, end angle=-65, radius=0.95];
+  \node at (-77:1.2) {$q$};
+\end{tikzpicture}

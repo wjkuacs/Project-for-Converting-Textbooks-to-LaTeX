@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 坐标轴 \alpha, \lambda
+  \draw[->] (-0.2,0) -- (4.6,0) node[right] {$\alpha$};
+  \draw[->] (0,-0.2) -- (0,3.8) node[above] {$\lambda$};
+
+  % 参数示例：m_1=1, l_1=0.6 (l_1^-1=1.67), m_2=1, l_2=1.4 (l_2^-1=0.714)
+  % a = l_1^2 l_2^2 = 0.7056, b_0 = l_1 l_2 (l_1+l_2) = 1.68, b_1 = l_1^2 + l_2^2 = 2.32
+  % c_0 = l_1 l_2 = 0.84, c_1 = l_1 + l_2 = 2.0
+  % \omega_\infty^2 = c_1 / b_1 = 0.862, 斜渐近线 \lambda = (b_1/a)*\alpha + ...
+  % 适当缩放使图形美观清晰：令纵坐标单位为 1.2
+  % 水平渐近线 \omega_\infty^2
+  \draw[dashed, gray!80!black] (0,1.25) -- (4.3,1.25);
+  \node[left] at (0,1.25) {$\omega_\infty^2$};
+
+  % 斜渐近线（上支）
+  \draw[dashed, gray!80!black] (0,1.65) -- (2.9,3.7);
+
+  % 纵轴截距 l_2^{-1} 和 l_1^{-1}
+  \fill (0,0.8) circle (1.4pt) node[left] {$l_2^{-1}$};
+  \fill (0,2.05) circle (1.4pt) node[left] {$l_1^{-1}$};
+
+  % 下支双曲线（单调上升趋于 \omega_\infty^2）
+  \draw[thick, blue!75!black, domain=0:4.2, samples=80]
+    plot (\x, {1.25 - 0.45/(1 + 0.95*\x)});
+
+  % 上支双曲线（单调上升趋于斜渐近线）
+  \draw[thick, blue!75!black, domain=0:2.8, samples=80]
+    plot (\x, {1.65 + 0.707*\x + 0.40/(1 + 0.95*\x)});
+
+  % 标注曲线含义
+  \node[right, blue!75!black] at (2.8,3.6) {$\lambda_2(\alpha)$};
+  \node[below right, blue!75!black] at (3.2,1.16) {$\lambda_1(\alpha)$};
+\end{tikzpicture}

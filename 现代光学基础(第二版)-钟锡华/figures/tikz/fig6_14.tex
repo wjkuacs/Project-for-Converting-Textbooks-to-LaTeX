@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \begin{axis}[
+    width=7.5cm, height=3.8cm,
+    axis lines=middle,
+    xlabel={$x$}, ylabel={$t(x)$},
+    xmin=-1.1, xmax=1.1,
+    ymin=0, ymax=1.15,
+    xtick=\empty, ytick={0.5,1},
+    samples=200, domain=-1.0:1.0
+  ]
+    \addplot[thick, blue!70!black] {0.5 + 0.25*cos(deg(2*pi*x)) + 0.2*cos(deg(6*pi*x))};
+  \end{axis}
+  \begin{scope}[shift={(3.1,-0.9)}]
+    \draw[->] (-2.4,0) -- (2.4,0) node[right] {$x'$};
+    \fill (0,0) circle (2.6pt) node[below=3pt] {$0$};
+    \fill (0.65,0) circle (1.6pt) node[below=3pt] {$+1$};
+    \fill (-0.65,0) circle (1.6pt) node[below=3pt] {$-1$};
+    \fill (1.95,0) circle (1.6pt) node[below=3pt] {$+3$};
+    \fill (-1.95,0) circle (1.6pt) node[below=3pt] {$-3$};
+  \end{scope}
+\end{tikzpicture}

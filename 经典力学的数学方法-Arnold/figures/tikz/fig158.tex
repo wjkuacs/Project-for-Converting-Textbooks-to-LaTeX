@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Axes x_1, x_2
+  \draw[->, thin, gray!70!black] (-0.3,0) -- (4.0,0) node[right, black] {$x_1$};
+  \draw[->, thin, gray!70!black] (0,-0.3) -- (0,2.9) node[above, black] {$x_2$};
+
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.4,0.45);
+  \coordinate (B) at (1.0,1.75);
+  \coordinate (AB) at ($(A)+(B)$);
+
+  \fill[blue!7] (O) -- (A) -- (AB) -- (B) -- cycle;
+  % Oriented boundary edges: O -> A -> AB -> B -> O
+  \draw[blue!75!black, thick,
+    postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+    (O) -- (A);
+  \draw[blue!75!black, thick,
+    postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+    (A) -- (AB);
+  \draw[blue!75!black, thick,
+    postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+    (AB) -- (B);
+  \draw[blue!75!black, thick,
+    postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+    (B) -- (O);
+
+  \fill (O) circle (1.5pt) node[below left] {$0$};
+  \fill (A) circle (1.5pt) node[below right] {$\bm{\xi}$};
+  \fill (B) circle (1.5pt) node[above left] {$\bm{\eta}$};
+  \fill (AB) circle (1.5pt) node[above right] {$\bm{\xi}+\bm{\eta}$};
+  \node at (1.7,1.1) {$\Pi$};
+\end{tikzpicture}

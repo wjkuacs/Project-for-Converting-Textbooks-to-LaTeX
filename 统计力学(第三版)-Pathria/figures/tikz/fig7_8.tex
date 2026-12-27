@@ -1,0 +1,31 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=10.5cm,
+    height=7.0cm,
+    view={40}{30},
+    xmin=-10, xmax=10,
+    ymin=-10, ymax=10,
+    zmin=0, zmax=1.25,
+    xlabel={$x/(v_{0}t)$},
+    ylabel={$y/(v_{0}t)$},
+    ztick=\empty,
+    xtick={-10,-5,0,5,10},
+    ytick={-10,-5,0,5,10},
+    axis lines*=box,
+    axis line style={semithick},
+    tick label style={font=\footnotesize},
+    domain=-10:10,
+    y domain=-10:10,
+    samples=33,
+    samples y=33,
+  ]
+    \addplot3[
+      surf,
+      shader=flat,
+      draw=black!65,
+      fill=blue!12,
+      line width=0.2pt,
+      fill opacity=0.85,
+    ] {0.38*exp(-(x^2 + y^2)/34) + 0.80*exp(-(x^2)/2.2 - (y^2)/(2.2*2.828))};
+  \end{axis}
+\end{tikzpicture}

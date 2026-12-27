@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Axes
+  \draw[->] (-2.2,0) -- (2.3,0) node[right] {$x$};
+  \draw[->] (0,-2.1) -- (0,2.2) node[above] {$y$};
+  \fill (0,0) circle (1.5pt) node[below left] {$O$};
+
+  % Concentric circles (phase curves, clockwise)
+  \draw[thick, blue!75!black] (0,0) circle (0.9);
+  \draw[thick, blue!75!black] (0,0) circle (1.65);
+
+  % Clockwise direction arrows on circles
+  \foreach \r/\ang in {0.9/60, 0.9/240, 1.65/45, 1.65/135, 1.65/225, 1.65/315} {
+    \draw[->, thick, blue!75!black]
+      ({\r*cos(\ang)},{\r*sin(\ang)}) -- ++({0.42*sin(\ang)},{-0.42*cos(\ang)});
+  }
+\end{tikzpicture}

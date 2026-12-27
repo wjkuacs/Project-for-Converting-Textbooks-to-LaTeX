@@ -1,0 +1,70 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % H2 beam line entering furnace
+  \draw[thick] (-5.2, 0.3) -- (-4.6, 0.3);
+  \draw[thick] (-5.2, -0.3) -- (-4.6, -0.3);
+  \node[left, font=\small] at (-5.2, 0) {$\mathrm{H}_2$};
+
+  % Thermal dissociation oven (热解炉)
+  \draw[thick] (-4.6, 0.55) -- (-3.6, 0.55) -- (-3.6, 0.12);
+  \draw[thick] (-4.6, -0.55) -- (-3.6, -0.55) -- (-3.6, -0.12);
+  \draw[thick] (-4.6, 0.55) -- (-4.6, 0.3);
+  \draw[thick] (-4.6, -0.55) -- (-4.6, -0.3);
+  \node[below, font=\small] at (-4.1, -1.0) {热解炉};
+
+  % H atom beam
+  \draw[thick, ->] (-3.6, 0) -- (-2.65, 0);
+  \node[above, font=\small] at (-2.95, 0.04) {$\mathrm{H}$};
+  % Collimator slit
+  \draw[thick] (-3.25, 0.55) -- (-3.25, 0.12);
+  \draw[thick] (-3.25, -0.55) -- (-3.25, -0.12);
+
+  % Electron gun (电子枪)
+  % Anode plate (+)
+  \draw[thick] (-2.65, 0.50) -- (-1.65, 0.50);
+  \node[above left, font=\small] at (-2.55, 0.50) {$+$};
+  % Electron trajectories from filament to anode
+  \draw[thin, ->] (-2.45, -0.42) -- (-2.45, 0.48);
+  \draw[thin, ->] (-2.25, -0.42) -- (-2.25, 0.48);
+  \draw[thin, ->] (-2.05, -0.42) -- (-2.05, 0.48);
+  \draw[thin, ->] (-1.85, -0.42) -- (-1.85, 0.48);
+  \node[left, font=\footnotesize] at (-2.45, 0.18) {$\mathrm{e}^-$};
+  % Heated filament (-)
+  \draw[thick] (-2.55, -0.78) -- (-2.55, -0.50) to[out=90,in=180] (-2.45,-0.40) to[out=0,in=90] (-2.35,-0.50)
+    to[out=90,in=180] (-2.25,-0.40) to[out=0,in=90] (-2.15,-0.50)
+    to[out=90,in=180] (-2.05,-0.40) to[out=0,in=90] (-1.95,-0.50)
+    to[out=90,in=180] (-1.85,-0.40) to[out=0,in=90] (-1.75,-0.50) -- (-1.75, -0.78);
+  \node[left, font=\small] at (-2.55, -0.60) {$-$};
+  \node[below, font=\small] at (-2.15, -1.0) {电子枪};
+
+  % Metastable H* beam
+  \draw[thick, ->] (-1.65, 0) -- (1.85, 0);
+  \node[above, font=\small] at (-1.15, 0.05) {$\mathrm{H}^*$};
+
+  % Microwave quenching region (magnet poles N and S)
+  \draw[thick] (-0.55, 1.35) -- (-0.55, 0.42) -- (0.75, 0.42) -- (0.75, 1.35);
+  \node[font=\small] at (0.10, 0.90) {N};
+  \draw[thick] (-0.55, -1.35) -- (-0.55, -0.42) -- (0.75, -0.42) -- (0.75, -1.35);
+  \node[font=\small] at (0.10, -0.90) {S};
+  % Waveguide lines
+  \draw[thick] (-0.95, 0.16) -- (1.15, 0.16);
+  \draw[thick] (-0.95, -0.16) -- (1.15, -0.16);
+  \node[below, font=\small] at (0.10, -1.45) {微波淬灭区};
+
+  % Metastable detector (W plate + collector A + ammeter I)
+  \draw[thick] (1.85, 0.50) -- (2.35, -0.15); % W plate tilted
+  \node[above right, font=\small] at (2.10, 0.35) {W};
+  % Collector plate A
+  \draw[thick] (2.05, -0.58) -- (2.45, -0.58);
+  \node[left, font=\small] at (2.05, -0.60) {A};
+  % Emitted electron arrow
+  \draw[thin, ->] (2.18, 0.06) -- (2.18, -0.52);
+  \node[left, font=\footnotesize] at (2.18, -0.25) {$\mathrm{e}^-$};
+  % Circuit with ammeter I and battery
+  \draw[thick] (2.25, -0.58) -- (2.25, -1.15) -- (3.05, -1.15);
+  \draw[thick] (3.05, -0.92) -- (3.05, -1.38); % long plate
+  \draw[thick] (3.18, -1.03) -- (3.18, -1.27); % short plate
+  \draw[thick] (3.18, -1.15) -- (3.65, -1.15) -- (3.65, -0.22);
+  \draw[thick] (3.65, -0.02) circle (0.20) node[font=\small] {$I$};
+  \draw[thick] (3.65, 0.18) -- (3.65, 0.32) -- (2.00, 0.32);
+  \node[below, font=\small] at (2.55, -1.45) {亚稳态探测};
+\end{tikzpicture}

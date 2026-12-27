@@ -1,0 +1,483 @@
+\chapter{$\delta$ 函数}
+
+\noindent 在物理学中，我们用数学手段处理一些物理的理论模型时，经常要遇到如“点电荷”、“点质量”等所谓的“点源”问题。对这些“点源”量，如果要保持“密度”的概念，就必须研究所出现的密度为无穷的量。
+
+例如在电学中我们都熟悉的电荷量 $q = \int_V \rho\,\mathrm{d}V$，$\rho$ 是电荷的密度分布。如果电荷 $q$ 只是一维的均匀分布在 $\Delta x$ 区间上，则电荷密度为 $\rho = \dfrac{q}{\Delta x}$，而在 $\Delta x$ 区间外的电荷密度处处为零。当 $\Delta x$ 越小时，$\rho$ 越大，$\rho$ 作为 $\Delta x$ 的函数总是在 $(\Delta x)^{-1}$ 的数量级，当 $\Delta x \to 0$ 的极限情况下，就是我们通常所说的点电荷，此时的 $\rho \to \infty$，但它的电荷量却是有限的 $q$，即 $q = \int_{-\infty}^{\infty} \rho\,\mathrm{d}x$。因此点电荷的密度 $\rho(x)$ 与通常数学分析中的函数性质是截然不同的。数学分析中，一个函数在某奇异点时（即其值为 $\infty$ 时），它的积分也是奇异的，即发散的。因此物理上像点电荷密度这一类无穷大的量不可能是通常意义下的函数。为了描述这一类物理量，Dirac（狄拉克）引入了 $\delta$ 函数，它不是通常意义下的函数，它是广义函数的一种。
+
+\section{$\delta$ 函数的定义}
+
+\begin{definition}[$\delta$ 函数]
+$\delta$ 函数是定义在 $(-\infty, +\infty)$ 区间上的一个函数，对于某一点 $x_0$，有
+\begin{equation}
+  \delta(x - x_0) = \begin{cases}
+    0, & x \neq x_0, \\
+    \infty, & x = x_0,
+  \end{cases} \label{eq:11.1.1}
+\end{equation}
+且
+\begin{equation}
+  \int_a^b \delta(x - x_0)\,\mathrm{d}x = \begin{cases}
+    1, & x_0 \in (a, b), \\
+    0, & x_0 \notin (a, b).
+  \end{cases} \label{eq:11.1.2}
+\end{equation}
+\end{definition}
+
+以上是一维空间中 $\delta$ 函数的定义，对于二维、三维空间的 $\delta$ 函数可把定义做维数的推广即可。
+
+由上面 $\delta$ 函数的定义我们知道，对任何一个小量 $\varepsilon > 0$，都有
+\begin{equation}
+  \int_{x_0-\varepsilon}^{x_0+\varepsilon} \delta(x - x_0)\,\mathrm{d}x = 1 \label{eq:11.1.3}
+\end{equation}
+因此对一维点电荷的密度 $\rho(x)$ 很容易用 $\delta$ 函数表示出来，在 $x_0$ 点有点电荷 $q$，则
+\begin{equation}
+  \rho(x) = q\delta(x - x_0) \label{eq:11.1.4}
+\end{equation}
+且有
+\begin{equation}
+  \int_{-\infty}^{\infty} \rho(x)\,\mathrm{d}x = \int_{-\infty}^{\infty} q\delta(x - x_0)\,\mathrm{d}x = q \label{eq:11.1.5}
+\end{equation}
+
+从数学上看，对一维阶跃函数（Heaviside 函数）求微商，就得到 $\delta$ 函数。考虑 Heaviside 函数
+\begin{equation}
+  H(x) = \begin{cases}
+    1, & x \geqslant 0, \\
+    0, & x < 0.
+  \end{cases} \label{eq:11.1.6}
+\end{equation}
+对 $H(x)$ 求导有
+\begin{equation}
+  H'(x) = \frac{\mathrm{d}H(x)}{\mathrm{d}x} = \begin{cases}
+    0, & x \neq 0, \\
+    \infty, & x = 0.
+  \end{cases} \label{eq:11.1.7}
+\end{equation}
+对 $a < 0 < b$，有
+\begin{equation}
+  \int_a^b H'(x)\,\mathrm{d}x = \bigl[H(x)\bigr]_a^b = 1 \label{eq:11.1.8}
+\end{equation}
+因此由 $\delta$ 函数的定义可知 $H'(x) = \delta(x)$。
+
+从另一方面看，$\delta$ 函数可作为带参数的连续函数的极限。考虑带参数 $\alpha > 0$ 的连续函数
+\begin{equation}
+  \delta(x, \alpha) = \frac{1}{\pi}\int_0^\infty \mathrm{e}^{-\alpha k}\cos(kx)\,\mathrm{d}k = \frac{1}{\pi}\frac{\alpha}{\alpha^2 + x^2} \label{eq:11.1.9}
+\end{equation}
+当 $\alpha \to 0^+$ 时，有
+\begin{equation}
+  \lim_{\alpha \to 0^+} \delta(x, \alpha) = \begin{cases}
+    0, & x \neq 0, \\
+    \infty, & x = 0.
+  \end{cases} \label{eq:11.1.10}
+\end{equation}
+且当 $a < 0 < b$ 时，有
+\begin{align}
+  \lim_{\alpha \to 0^+} \int_a^b \delta(x, \alpha)\,\mathrm{d}x
+  &= \lim_{\alpha \to 0^+} \frac{1}{\pi}\int_a^b \frac{\alpha}{\alpha^2 + x^2}\,\mathrm{d}x \nonumber \\
+  &= \lim_{\alpha \to 0^+} \frac{1}{\pi}\left[\operatorname{arctg}\frac{x}{\alpha}\right]_a^b
+  = \frac{1}{\pi}\left[\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right] = 1 \label{eq:11.1.11}
+\end{align}
+所以
+\begin{equation}
+  \lim_{\alpha \to 0^+} \delta(x, \alpha) = \delta(x) \label{eq:11.1.12}
+\end{equation}
+
+从数学上可构造各种形式不同的 $\delta$ 函数：
+
+\begin{example}
+\begin{equation}
+  \delta(x) = \lim_{\varepsilon \to 0^+} \delta_\varepsilon(x), \qquad
+  \delta_\varepsilon(x) = \begin{cases}
+    0, & x < 0,\ x > \varepsilon, \\
+    \dfrac{1}{\varepsilon}, & 0 \leqslant x \leqslant \varepsilon.
+  \end{cases} \label{eq:11.1.13}
+\end{equation}
+\end{example}
+
+\begin{example}
+\begin{equation}
+  \delta(x) = \lim_{n \to \infty} \sqrt{\frac{n}{\pi}}\,\mathrm{e}^{-nx^2} \label{eq:11.1.14}
+\end{equation}
+\end{example}
+
+\begin{example}
+\begin{equation}
+  \delta(x) = \lim_{n \to \infty} \frac{1}{\pi}\int_0^n \cos(kx)\,\mathrm{d}k = \lim_{n \to \infty} \frac{\sin(nx)}{\pi x} \label{eq:11.1.15}
+\end{equation}
+\end{example}
+
+以上三个例子留给读者作为练习，自证。
+
+\section{$\delta$ 函数的性质}
+
+\noindent\textbf{(1) 筛选性质}\quad 对连续函数 $f(x)$，有
+\begin{equation}
+  \int_{-\infty}^{\infty} f(x)\delta(x - x_0)\,\mathrm{d}x = f(x_0) \label{eq:11.2.1}
+\end{equation}
+\begin{proof}
+设 $\varepsilon$ 为任意小的一个正数，由 $\delta$ 函数的定义有
+\[
+  \int_{-\infty}^{\infty} f(x)\delta(x - x_0)\,\mathrm{d}x = \int_{x_0-\varepsilon}^{x_0+\varepsilon} f(x)\delta(x - x_0)\,\mathrm{d}x
+\]
+由积分中值定理，$\exists \xi \in [x_0-\varepsilon, x_0+\varepsilon]$，有
+\[
+  \int_{x_0-\varepsilon}^{x_0+\varepsilon} f(x)\delta(x - x_0)\,\mathrm{d}x = f(\xi)\int_{x_0-\varepsilon}^{x_0+\varepsilon} \delta(x - x_0)\,\mathrm{d}x = f(\xi)
+\]
+当 $\varepsilon \to 0$ 时，$\lim_{\varepsilon\to 0}\xi = x_0$，即可得 $\int_{-\infty}^{\infty} f(x)\delta(x - x_0)\,\mathrm{d}x = f(x_0)$。
+\end{proof}
+
+此性质是 $\delta$ 函数在应用中最重要的性质，它说明了用 $\delta(x - x_0)$ 乘上某个连续函数 $f(x)$ 并对所有的 $x$ 进行积分的过程等于用 $x_0$ 代替变量 $x$，即把 $f(x) \to f(x_0)$。人们通常也把具有此积分性质的函数认定为 $\delta$ 函数，故此性质也可作为认定 $\delta$ 函数的判据。
+
+\begin{example}
+对 Heaviside 函数
+\[
+  H(x) = \begin{cases} 1, & x \geqslant 0, \\ 0, & x < 0, \end{cases}
+\]
+当 $a < 0 < b$ 时，对任一连续函数 $f(x)$，有
+\[
+  \int_a^b f(x) H'(x)\,\mathrm{d}x = \bigl[f(x)H(x)\bigr]_a^b - \int_a^b f'(x)H(x)\,\mathrm{d}x = f(b) - \int_0^b f'(x)\,\mathrm{d}x = f(0),
+\]
+故可知 $H'(x) = \delta(x)$。
+\end{example}
+
+\noindent\textbf{(2) 偶函数性质}\quad $\delta$ 函数为偶函数：
+\begin{equation}
+  \delta(-x) = \delta(x) \label{eq:11.2.2}
+\end{equation}
+由 $\delta$ 函数的定义即可推出。
+
+\noindent\textbf{(3)}\quad
+\begin{equation}
+  f(x)\delta(x - x_0) = f(x_0)\delta(x - x_0) \label{eq:11.2.3}
+\end{equation}
+由 $\delta$ 函数的定义即可得证。
+
+\noindent\textbf{(4)}\quad
+\begin{equation}
+  x\delta(x) = 0 \label{eq:11.2.4}
+\end{equation}
+\begin{proof}
+设任一连续函数 $f(x)$，对 $f(x)x$ 可视为另一连续函数，由性质 (1) 可得 $\int_{-\infty}^{\infty} f(x)x\delta(x)\,\mathrm{d}x = 0$，即在积分中，被积函数中出现 $x\delta(x)$ 时，此时的 $x\delta(x)$ 与“$0$”等价。
+\end{proof}
+
+\noindent\textbf{(5)}\quad
+\begin{equation}
+  \int_{-\infty}^{\infty} \delta(x - x_2)\delta(x - x_1)\,\mathrm{d}x = \delta(x_1 - x_2) \label{eq:11.2.5}
+\end{equation}
+这是性质 (1) 的推广，把 $\delta(x - x_2)$ 看作特殊的 $f(x)$ 即可得此关系。
+
+\noindent\textbf{(6)}\quad
+\begin{equation}
+  \delta(\varphi(x)) = \sum_{i=1}^k \frac{1}{|\varphi'(x_i)|}\,\delta(x - x_i) \label{eq:11.2.6}
+\end{equation}
+其中 $x_i\ (i=1,2,3,\dots,k)$ 为 $\varphi(x) = 0$ 的单根，$\varphi'(x_i)$ 为 $\varphi(x)$ 的导数在 $x_i$ 的值。
+\begin{proof}
+由 $\delta$ 函数的定义，
+\[
+  \delta(\varphi(x)) = \begin{cases}
+    0, & \varphi(x) \neq 0\ (\text{即 } x \neq x_i), \\
+    \infty, & \varphi(x) = 0\ (\text{即 } x = x_i),
+  \end{cases} \qquad i = 1, 2, 3, \dots, k.
+\]
+可把 $\delta(\varphi(x))$ 写成如下的形式：$\delta(\varphi(x)) = \sum_{i=1}^k C_i \delta(x - x_i)$。
+
+为确定每个 $\delta(x - x_i)$ 的系数 $C_i$，我们设 $x_i$ 的邻域 $[x_i-\varepsilon, x_i+\varepsilon]$，使得当 $x_j \neq x_i$ 时，$x_j \notin [x_i-\varepsilon, x_i+\varepsilon]$，则有
+\[
+  \int_{x_i-\varepsilon}^{x_i+\varepsilon} \delta(\varphi(x))\,\mathrm{d}x
+  = \sum_{j=1}^k C_j \int_{x_i-\varepsilon}^{x_i+\varepsilon} \delta(x - x_j)\,\mathrm{d}x
+  = C_i \int_{x_i-\varepsilon}^{x_i+\varepsilon} \delta(x - x_i)\,\mathrm{d}x = C_i.
+\]
+由 $\mathrm{d}\varphi(x) = \varphi'(x)\,\mathrm{d}x$，有 $\mathrm{d}x = \dfrac{\mathrm{d}\varphi(x)}{\varphi'(x)}$，则可得
+\[
+  \int_{\varphi(x_i-\varepsilon)}^{\varphi(x_i+\varepsilon)} \delta(\varphi(x))\frac{\mathrm{d}\varphi(x)}{\varphi'(x)} = C_i.
+\]
+由中值定理，令 $\xi \in [x_i-\varepsilon, x_i+\varepsilon]$，有
+\[
+  \int_{\varphi(x_i-\varepsilon)}^{\varphi(x_i+\varepsilon)} \delta(\varphi(x))\frac{\mathrm{d}\varphi(x)}{\varphi'(x)}
+  = \frac{1}{\varphi'(\xi)} \int_{\varphi(x_i-\varepsilon)}^{\varphi(x_i+\varepsilon)} \delta(\varphi(x))\,\mathrm{d}\varphi(x).
+\]
+由于 $x_i$ 为 $\varphi(x) = 0$ 的单根，当 $\varepsilon \to 0$ 时，$\varphi(x)$ 可视为在 $[x_i-\varepsilon, x_i+\varepsilon]$ 上的单调函数。若 $\varphi'(x_i) > 0$，则 $\varphi(x_i+\varepsilon) > \varphi(x_i-\varepsilon)$，有 $\int_{\varphi(x_i-\varepsilon)}^{\varphi(x_i+\varepsilon)} \delta(\varphi(x))\,\mathrm{d}\varphi(x) = 1$；若 $\varphi'(x_i) < 0$，则 $\varphi(x_i+\varepsilon) < \varphi(x_i-\varepsilon)$，有 $\int_{\varphi(x_i-\varepsilon)}^{\varphi(x_i+\varepsilon)} \delta(\varphi(x))\,\mathrm{d}\varphi(x) = -1$。故可得
+\[
+  C_i = \lim_{\varepsilon\to 0}\int_{\varphi(x_i-\varepsilon)}^{\varphi(x_i+\varepsilon)} \delta(\varphi(x))\frac{\mathrm{d}\varphi(x)}{\varphi'(x)} = \frac{1}{|\varphi'(x_i)|}.
+\]
+\end{proof}
+
+作为此性质的重要例子，有
+\begin{align}
+  \delta(ax) &= \frac{1}{|a|}\delta(x) \qquad (a\text{ 为非零常数}) \label{eq:11.2.7} \\
+  \delta(x^2 - a^2) &= \frac{1}{2|a|}\bigl[\delta(x+a) + \delta(x-a)\bigr] \qquad (a\text{ 为非零常数}) \label{eq:11.2.8}
+\end{align}
+
+\section{$\delta$ 函数的导数}
+
+由于 $\delta$ 函数是广义函数，故其导数不是在一般数学分析意义下的导数。$\delta$ 函数的导数 $\delta'(x)$ 是由 $\delta$ 函数作为带参数的连续函数极限表达式的求导引入的。
+
+\noindent\textbf{(1)}\quad 对于带参数的连续函数 \eqref{eq:11.1.9} 式：
+\begin{equation}
+  \delta(x, \alpha) = \frac{1}{\pi}\int_0^\infty \mathrm{e}^{-\alpha k}\cos(kx)\,\mathrm{d}k = \frac{1}{\pi}\frac{\alpha}{\alpha^2 + x^2} \label{eq:11.3.1}
+\end{equation}
+有 $\lim_{\alpha\to 0^+} \delta(x, \alpha) = \delta(x)$，因此由 \eqref{eq:11.3.1} 式对 $x$ 求导有
+\begin{equation}
+  \frac{\partial\delta(x, \alpha)}{\partial x} = -\frac{1}{\pi}\int_0^\infty \mathrm{e}^{-\alpha k} k\sin(kx)\,\mathrm{d}k = -\frac{2}{\pi}\frac{\alpha x}{(\alpha^2 + x^2)^2} \label{eq:11.3.2}
+\end{equation}
+则定义 $\delta$ 函数的导数 $\delta'(x)$ 为
+\begin{equation}
+  \delta'(x) = \lim_{\alpha \to 0^+} \frac{\partial\delta(x, \alpha)}{\partial x} = \lim_{\alpha \to 0^+} \left[-\frac{2}{\pi}\frac{\alpha x}{(\alpha^2 + x^2)^2}\right] \label{eq:11.3.3}
+\end{equation}
+由此定义式我们可以看出
+\begin{equation}
+  \delta'(x) = \begin{cases}
+    0, & x \neq 0, \\
+    \infty, & x = 0,
+  \end{cases} \label{eq:11.3.4}
+\end{equation}
+即 $\delta'(x)$ 仍为广义函数。
+
+\noindent\textbf{(2)}\quad $\delta$ 函数的导数 $\delta'(x - x_0)$ 在积分运算中作为被积函数，可进行如下的运算：
+\begin{align}
+  \int_a^b f(x)\delta'(x - x_0)\,\mathrm{d}x &= \int_a^b f(x)\,\mathrm{d}\delta(x - x_0) \nonumber \\
+  &= \bigl[f(x)\delta(x - x_0)\bigr]_a^b - \int_a^b f'(x)\delta(x - x_0)\,\mathrm{d}x \qquad (a < x_0 < b) \nonumber \\
+  &= -f'(x_0) \label{eq:11.3.5}
+\end{align}
+
+\noindent\textbf{(3)}\quad 由 $\delta$ 函数导数的定义可知，$\delta'(x)$ 为奇函数：
+\begin{equation}
+  \delta'(-x) = -\delta'(x) \label{eq:11.3.6}
+\end{equation}
+
+\noindent\textbf{(4)}\quad 由 $\delta$ 函数导数的定义可推广到 $\delta$ 函数的 $n$ 阶导数：
+\begin{equation}
+  \delta^{(n)}(x - x_0) = \frac{\partial}{\partial x}\delta^{(n-1)}(x - x_0) \label{eq:11.3.7}
+\end{equation}
+并可得其在积分中的运算为连续分部积分：
+\begin{equation}
+  \int_a^b f(x)\delta^{(n)}(x - x_0)\,\mathrm{d}x = (-1)^n f^{(n)}(x_0), \qquad a < x_0 < b \label{eq:11.3.8}
+\end{equation}
+
+\section{三维 $\delta$ 函数}
+
+\begin{definition}[三维 $\delta$ 函数]
+作为一维 $\delta$ 函数的推广，三维 $\delta$ 函数定义为
+\begin{equation}
+  \delta(\bm{r} - \bm{r}_0) = \begin{cases}
+    0, & \bm{r} \neq \bm{r}_0, \\
+    \infty, & \bm{r} = \bm{r}_0,
+  \end{cases} \label{eq:11.4.1}
+\end{equation}
+且
+\begin{equation}
+  \int_V \delta(\bm{r} - \bm{r}_0)\,\mathrm{d}\bm{r} = 1, \qquad \bm{r}_0 \in V \label{eq:11.4.2}
+\end{equation}
+\end{definition}
+
+三维 $\delta$ 函数 $\delta(\bm{r} - \bm{r}_0)$ 在物理学中是经常出现的，在不同的坐标系中，$\delta(\bm{r} - \bm{r}_0)$ 有不同的表示形式：
+
+在三维 Cartesian（笛卡儿）坐标系 $(x, y, z)$ 中：
+\begin{equation}
+  \delta(\bm{r} - \bm{r}_0) = \delta(x - x_0)\delta(y - y_0)\delta(z - z_0) \label{eq:11.4.3}
+\end{equation}
+
+在三维球坐标系 $(r, \theta, \varphi)$ 中，其坐标曲线的度量系数为 $h_r = 1,\ h_\theta = r,\ h_\varphi = r\sin\theta$，则 $\delta(\bm{r} - \bm{r}_0)$ 的表达式为：
+\begin{equation}
+  \delta(\bm{r} - \bm{r}_0) = \frac{1}{h_r}\delta(r - r_0)\frac{1}{h_\theta}\delta(\theta - \theta_0)\frac{1}{h_\varphi}\delta(\varphi - \varphi_0)
+  = \frac{1}{r^2\sin\theta}\delta(r - r_0)\delta(\theta - \theta_0)\delta(\varphi - \varphi_0) \label{eq:11.4.4}
+\end{equation}
+
+在三维柱坐标系 $(\rho, \varphi, z)$ 中，其坐标曲线的度量系数为 $h_\rho = 1,\ h_\varphi = \rho,\ h_z = 1$，则 $\delta(\bm{r} - \bm{r}_0)$ 的表达式为：
+\begin{equation}
+  \delta(\bm{r} - \bm{r}_0) = \frac{1}{h_\rho}\delta(\rho - \rho_0)\frac{1}{h_\varphi}\delta(\varphi - \varphi_0)\frac{1}{h_z}\delta(z - z_0)
+  = \frac{1}{\rho}\delta(\rho - \rho_0)\delta(\varphi - \varphi_0)\delta(z - z_0) \label{eq:11.4.5}
+\end{equation}
+
+对二维的 $\delta$ 函数的表达式，把三维表达式中去掉相应的一维及其相应的度量系数，即可得到相应二维的表达式，在此不一一列出。
+
+\begin{proposition}
+对三维 $\delta$ 函数有一重要的表达式：
+\begin{equation}
+  \delta(\bm{r}) = -\frac{1}{4\pi}\nabla^2\frac{1}{r} \label{eq:11.4.6}
+\end{equation}
+或
+\begin{equation}
+  \nabla^2\frac{1}{r} = -4\pi\delta(\bm{r}) \label{eq:11.4.7}
+\end{equation}
+\end{proposition}
+\begin{proof}
+取球坐标 $(r, \theta, \varphi)$，由向量分析中的计算：
+
+当 $r \neq 0$ 时：$\nabla^2\left(\dfrac{1}{r}\right) = \nabla\cdot\nabla\left(\dfrac{1}{r}\right) = 0$；
+
+当 $r = 0$ 时：$\nabla^2\left(\dfrac{1}{r}\right) = \infty$。
+
+取坐标原点为球心的一个球体 $V$，其表面为球面 $\partial V$，$\partial V$ 的面元为 $\mathrm{d}\bm{\sigma}$，作积分：
+\[
+  \int_V \nabla^2\left(\frac{1}{r}\right)\mathrm{d}V
+  = \int_V \nabla\cdot\nabla\left(\frac{1}{r}\right)\mathrm{d}V
+  = \oint_{\partial V} \nabla\left(\frac{1}{r}\right)\cdot\mathrm{d}\bm{\sigma}
+  = \oint_{\partial V} \frac{-1}{r^2}\,\mathrm{d}\sigma
+  = -\frac{1}{r^2}\cdot 4\pi r^2 = -4\pi,
+\]
+即可得 $\int_V \left(-\dfrac{1}{4\pi}\nabla^2\dfrac{1}{r}\right)\mathrm{d}V = 1$。由 $\delta$ 函数的判据可得表达式 \eqref{eq:11.4.6}。
+\end{proof}
+
+\section{$\delta$ 函数的 Fourier 变换及 Fourier 级数展开}
+
+\subsection*{一、$\delta$ 函数的 Fourier 变换}
+
+由函数 $f(x)$ 的 Fourier 变换：
+\begin{align}
+  f(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} C(k)\mathrm{e}^{\mathrm{i}kx}\,\mathrm{d}k \label{eq:11.5.1} \\
+  C(k) &= \int_{-\infty}^{\infty} f(x)\mathrm{e}^{-\mathrm{i}kx}\,\mathrm{d}x \label{eq:11.5.2}
+\end{align}
+可得
+\begin{align*}
+  f(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\left(\int_{-\infty}^{\infty} f(x')\mathrm{e}^{-\mathrm{i}kx'}\,\mathrm{d}x'\right)\mathrm{e}^{\mathrm{i}kx}\,\mathrm{d}k \\
+  &= \frac{1}{2\pi}\int_{-\infty}^{\infty} f(x')\left(\int_{-\infty}^{\infty}\mathrm{e}^{\mathrm{i}k(x - x')}\,\mathrm{d}k\right)\mathrm{d}x'.
+\end{align*}
+由 $\delta$ 函数的性质可知 $f(x) = \int_{-\infty}^{\infty} f(x')\delta(x - x')\,\mathrm{d}x'$，两式相比较可得：
+\begin{equation}
+  \delta(x - x') = \frac{1}{2\pi}\int_{-\infty}^{\infty} \mathrm{e}^{\mathrm{i}k(x - x')}\,\mathrm{d}k \label{eq:11.5.3}
+\end{equation}
+这一表达式就是 $\delta$ 函数的 Fourier 变换式。
+
+我们很容易得到 $\delta$ 函数的 Fourier 变换的像函数：
+\begin{equation}
+  F[\delta(x - x')] = \int_{-\infty}^{\infty} \delta(x - x')\mathrm{e}^{-\mathrm{i}kx}\,\mathrm{d}x = \mathrm{e}^{-\mathrm{i}kx'} \label{eq:11.5.4}
+\end{equation}
+（当 $x' = 0$ 时，$F[\delta(x)] = 1$。）
+
+对于三维的 $\delta$ 函数，其 Fourier 变换式为：
+\begin{equation}
+  \delta(\bm{r} - \bm{r}') = \frac{1}{(2\pi)^3}\int_{-\infty}^{\infty} \mathrm{e}^{\mathrm{i}\bm{k}\cdot(\bm{r} - \bm{r}')}\,\mathrm{d}\bm{k} \label{eq:11.5.5}
+\end{equation}
+
+\begin{example}[$\delta$ 函数 Fourier 变换式在理论公式证明中的应用]
+证明 Parseval（帕萨瓦）关系式：
+\begin{equation}
+  \int_{-\infty}^{\infty} f(x) g^*(x)\,\mathrm{d}x = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(k) G^*(k)\,\mathrm{d}k \label{eq:11.5.6}
+\end{equation}
+其中
+\begin{align}
+  f(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} F(k)\mathrm{e}^{\mathrm{i}kx}\,\mathrm{d}k \label{eq:11.5.7} \\
+  g(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} G(k)\mathrm{e}^{\mathrm{i}kx}\,\mathrm{d}k \label{eq:11.5.8} \\
+  g^*(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} G^*(k)\mathrm{e}^{-\mathrm{i}kx}\,\mathrm{d}k \label{eq:11.5.9}
+\end{align}
+\end{example}
+\begin{proof}
+\begin{align*}
+  \int_{-\infty}^{\infty} f(x) g^*(x)\,\mathrm{d}x
+  &= \int_{-\infty}^{\infty}\left(\frac{1}{2\pi}\int_{-\infty}^{\infty} F(k)\mathrm{e}^{\mathrm{i}kx}\,\mathrm{d}k\right)\left(\frac{1}{2\pi}\int_{-\infty}^{\infty} G^*(k')\mathrm{e}^{-\mathrm{i}k'x}\,\mathrm{d}k'\right)\mathrm{d}x \\
+  &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{d}k\int_{-\infty}^{\infty}\mathrm{d}k'\, F(k) G^*(k') \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{e}^{\mathrm{i}(k - k')x}\,\mathrm{d}x \\
+  &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{d}k\, F(k) \int_{-\infty}^{\infty} G^*(k')\delta(k - k')\,\mathrm{d}k' \\
+  &= \frac{1}{2\pi}\int_{-\infty}^{\infty} F(k) G^*(k)\,\mathrm{d}k.
+\end{align*}
+\end{proof}
+
+Parseval 关系式或称为 Parseval 公式在物理学的理论证明中和在频谱分析的应用中，特别在小波变换中经常用到。
+
+\subsection*{二、$\delta$ 函数的 Fourier 级数展开式}
+
+设 $\{\varphi_i(x)\}$ 是向量空间 $L$ 中的一组正交归一的函数基，即
+\begin{equation}
+  \int_{-\infty}^{\infty} \varphi_i^*(x)\varphi_j(x)\,\mathrm{d}x = \delta_{ij} \label{eq:11.5.10}
+\end{equation}
+则任一函数 $f(x) \in L$，可在这一组基上展开：
+\begin{equation}
+  f(x) = \sum_{i=-\infty}^{\infty} C_i \varphi_i(x), \qquad C_i = \int_{-\infty}^{\infty} f(x)\varphi_i^*(x)\,\mathrm{d}x \label{eq:11.5.11}
+\end{equation}
+则可得
+\[
+  f(x) = \sum_{i=-\infty}^{\infty}\left(\int_{-\infty}^{\infty} f(x')\varphi_i^*(x')\,\mathrm{d}x'\right)\varphi_i(x)
+  = \int_{-\infty}^{\infty} f(x')\left(\sum_{i=-\infty}^{\infty}\varphi_i^*(x')\varphi_i(x)\right)\mathrm{d}x'.
+\]
+由 $\delta$ 函数的性质有 $f(x) = \int_{-\infty}^{\infty} f(x')\delta(x - x')\,\mathrm{d}x'$，与上式比较可得
+\begin{equation}
+  \delta(x - x') = \sum_{i=-\infty}^{\infty} \varphi_i^*(x')\varphi_i(x) \label{eq:11.5.13}
+\end{equation}
+这是 $\delta$ 函数在正交归一函数系 $\{\varphi_i(x)\}$ 中的展开式，也称为 $\delta$ 函数的广义 Fourier 级数展式。它把 $\delta$ 函数表示成离散的级数形式。
+
+下面举例几个常用的 $\delta$ 函数的 Fourier 级数展开式：
+
+\begin{example}
+若 $x \in [0, l]$，对一个偶函数 $f(x)$，它可在正交函数系 $\left\{\cos\dfrac{k\pi x}{l}\right\}$ 中展开：$f(x) = \sum_{k=0}^{\infty} a_k \cos\dfrac{k\pi x}{l}$，其中 $a_0 = \dfrac{1}{l}\int_0^l f(x)\,\mathrm{d}x,\ a_k = \dfrac{2}{l}\int_0^l f(x)\cos\dfrac{k\pi x}{l}\,\mathrm{d}x$。因此
+\[
+  f(x) = \int_0^l f(x')\left(\frac{1}{l} + \frac{2}{l}\sum_{k=1}^{\infty}\cos\frac{k\pi x}{l}\cos\frac{k\pi x'}{l}\right)\mathrm{d}x',
+\]
+即可得
+\begin{equation}
+  \delta(x - x') = \frac{1}{l} + \frac{2}{l}\sum_{k=1}^{\infty}\cos\frac{k\pi x}{l}\cos\frac{k\pi x'}{l} \label{eq:11.5.14}
+\end{equation}
+这就是 $\delta$ 函数在 $\left\{\cos\dfrac{k\pi x}{l}\right\}$ 中的 Fourier 级数表达式。
+\end{example}
+
+\begin{example}
+用同样的方法可求得 $\delta$ 函数在正交函数系 $\left\{\sin\dfrac{k\pi x}{l}\right\}$ 中的 Fourier 级数表达式：
+\begin{equation}
+  \delta(x - x') = \frac{2}{l}\sum_{k=1}^{\infty}\sin\frac{k\pi x}{l}\sin\frac{k\pi x'}{l} \label{eq:11.5.15}
+\end{equation}
+\end{example}
+
+\begin{example}
+同样，在正交函数系 $\left\{\mathrm{e}^{\mathrm{i}\frac{k\pi x}{l}}\right\}$ 中，$\delta$ 函数的 Fourier 级数表达式为：
+\begin{equation}
+  \delta(x - x') = \frac{1}{2l}\sum_{k=-\infty}^{\infty}\mathrm{e}^{\mathrm{i}\frac{k\pi}{l}(x - x')} \label{eq:11.5.16}
+\end{equation}
+\end{example}
+
+$\delta$ 函数的 Fourier 变换及其广义 Fourier 级数展开式，在物理的理论与计算中是经常出现的，特别在现代频谱分析中有着十分广泛的应用。
+
+\section*{第十一章习题}
+\addcontentsline{toc}{section}{第十一章习题}
+
+\begin{exercise}
+\textbf{11.1}\quad 若函数 $\delta_\varepsilon(x)$ 的定义为
+\[
+  \delta_\varepsilon(x) = \begin{cases}
+    0, & x > \varepsilon,\ x < 0, \\
+    \dfrac{1}{\varepsilon}, & 0 \leqslant x < \varepsilon,
+  \end{cases}
+\]
+请验证 $\lim_{\varepsilon\to 0^+} \delta_\varepsilon(x) = \delta(x)$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{11.2}\quad 请验证：
+\[
+  \lim_{n\to\infty} \sqrt{\frac{n}{\pi}}\,\mathrm{e}^{-nx^2} = \delta(x).
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{11.3}\quad 请验证：
+\[
+  \lim_{n\to\infty} \frac{1}{\pi}\int_0^n \cos kx\,\mathrm{d}k = \lim_{n\to\infty} \frac{\sin nx}{\pi x} = \delta(x).
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{11.4}\quad 设函数 $f(t) = \cos xt$ 的 Laplace 变换为 $F(p)$，即 $F(p) \fallingdotseq \cos xt$，请验证：
+\[
+  \lim_{p\to 0^+} \frac{1}{\pi} F(p) = \delta(x).
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{11.5}\quad 对 Heaviside 函数
+\[
+  H(t - \tau) = \begin{cases}
+    1, & t \geqslant \tau, \\
+    0, & t < \tau,
+  \end{cases}
+\]
+请验证 $H'(t - \tau) = \delta(t - \tau)$，并以此求 $\delta(t - \tau)$ 的 Laplace 变换的像函数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{11.6}\quad 已知某一频谱为：
+\[
+  f(\omega) = \frac{2A\omega_0}{\pi(\omega^2 - \omega_0^2)}\sin\left(\frac{\omega}{\omega_0} 2\pi N\right),
+\]
+请验证：
+\[
+  \lim_{N\to\infty} f(\omega) = A\delta(\omega - \omega_0) - A\delta(\omega + \omega_0),
+\]
+其中 $A, \omega_0$ 为正的常数，$N$ 为正整数。
+\end{exercise}

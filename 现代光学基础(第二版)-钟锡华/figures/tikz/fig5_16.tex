@@ -1,0 +1,61 @@
+\begin{tikzpicture}[font=\small]
+% Three stacked plots: structure factor, unit factor (shifted to k=1), product
+\begin{scope}[shift={(0,4.8)}]
+  \begin{axis}[
+    width=9.2cm, height=2.6cm,
+    axis lines=left,
+    xmin=-2.5, xmax=2.5,
+    ymin=0, ymax=1.15,
+    xtick={-2,-1,0,1,2},
+    ytick={0,1}, yticklabels={$0$,$N^2$},
+    xlabel={$\sin\theta / (\lambda/d)$},
+    ylabel={$|\tilde{S}|^2$},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+    ylabel style={font=\footnotesize},
+  ]
+  \addplot[very thick,blue!75!black,samples=300,domain=-2.5:2.5] {
+    (abs(sin(deg(pi*x)))<1e-3 ? 1 : (sin(deg(8*pi*x))/(8*sin(deg(pi*x))))^2)
+  };
+  \end{axis}
+\end{scope}
+
+\begin{scope}[shift={(0,2.4)}]
+  \begin{axis}[
+    width=9.2cm, height=2.6cm,
+    axis lines=left,
+    xmin=-2.5, xmax=2.5,
+    ymin=0, ymax=1.15,
+    xtick={-2,-1,0,1,2},
+    xticklabels={$-3$,$-2$,$-1$,$0$,$1$},
+    ytick={0,1}, yticklabels={$0$,$1$},
+    xlabel={$\sin\theta / (\lambda/a)$},
+    ylabel={$\operatorname{sinc}^2\alpha$},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+    ylabel style={font=\footnotesize},
+  ]
+  \addplot[very thick,red!70!black,samples=250,domain=-2.5:2.5] {
+    abs(x-1)<1e-3 ? 1 : (sin(deg(pi*(x-1)))/(pi*(x-1)))^2
+  };
+  \end{axis}
+\end{scope}
+
+\begin{scope}[shift={(0,0)}]
+  \begin{axis}[
+    width=9.2cm, height=2.6cm,
+    axis lines=left,
+    xmin=-2.5, xmax=2.5,
+    ymin=0, ymax=1.15,
+    xtick={-2,-1,0,1,2},
+    ytick={0,1}, yticklabels={$0$,$N^2$},
+    xlabel={$\sin\theta / (\lambda/d)$},
+    ylabel={两因子乘积},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+    ylabel style={font=\footnotesize},
+  ]
+  \addplot[very thick,green!50!black,samples=300,domain=-2.5:2.5] {
+    (abs(sin(deg(pi*x)))<1e-3 ? 1 : (sin(deg(8*pi*x))/(8*sin(deg(pi*x))))^2) *
+    (abs(x-1)<1e-3 ? 1 : (sin(deg(pi*(x-1)))/(pi*(x-1)))^2)
+  };
+  \end{axis}
+\end{scope}
+\end{tikzpicture}

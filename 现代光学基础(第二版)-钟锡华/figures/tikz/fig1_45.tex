@@ -1,0 +1,61 @@
+\begin{tikzpicture}[scale=0.85, >=Latex]
+  % (a) All 13 paths A to M
+  \begin{scope}[shift={(0,2.7)}]
+    \draw[very thick] (-0.2,0) -- (6.2,0);
+    \coordinate (S) at (1.0,1.5);
+    \coordinate (P) at (5.0,1.5);
+    \draw[fill=gray!30, thick] (2.9,1.15) rectangle (3.1,1.75);
+    \node[below, font=\scriptsize] at (3.0,1.15) {$Q$};
+    \fill (S) circle (1.5pt) node[above left, font=\scriptsize] {$S$};
+    \fill (P) circle (1.5pt) node[above right, font=\scriptsize] {$P$};
+    \foreach \i/\lbl in {0/A,1/B,2/C,3/D,4/E,5/F,6/G,7/H,8/I,9/J,10/K,11/L,12/M} {
+      \draw[thin] (S) -- (\i*0.5,0) -- (P);
+      \node[below, font=\scriptsize] at (\i*0.5,-0.02) {$\lbl$};
+    }
+    \node[font=\small] at (3.0,-0.65) {(a)};
+  \end{scope}
+
+  % (b) Time curve (parabola with minimum at G)
+  \begin{scope}[shift={(0,0.5)}]
+    \draw[->] (-0.2,0) -- (6.3,0);
+    \draw[->] (-0.2,0) -- (-0.2,1.5) node[midway, left, rotate=90, anchor=south, font=\scriptsize] {时间};
+    \draw[thick, blue!70!black, domain=0:6.0, samples=50] plot (\x, {0.25 + 0.12*(\x-3.0)^2});
+    \foreach \i/\lbl in {0/A,1/B,2/C,3/D,4/E,5/F,6/G,7/H,8/I,9/J,10/K,11/L,12/M} {
+      \pgfmathsetmacro{\tx}{\i*0.5}
+      \pgfmathsetmacro{\ty}{0.25 + 0.12*(\tx-3.0)^2}
+      \draw[thin] (\tx,\ty-0.06) -- (\tx,\ty+0.06) (\tx-0.06,\ty) -- (\tx+0.06,\ty);
+      \node[below, font=\scriptsize] at (\tx,-0.02) {$\lbl$};
+    }
+    \node[font=\small] at (3.0,-0.65) {(b)};
+  \end{scope}
+
+  % (c) Individual amplitude arrows (phases)
+  \begin{scope}[shift={(0,-1.0)}]
+    \foreach \i/\ang in {0/15,1/-45,2/210,3/120,4/45,5/15,6/5,7/15,8/45,9/120,10/210,11/-45,12/15} {
+      \draw[thick, ->] (\i*0.5,0) ++(\ang+180:0.18) -- ++(\ang:0.36);
+    }
+    \node[font=\small] at (3.0,-0.55) {(c)};
+  \end{scope}
+
+  % (d) Vector sum A -> M (Cornu-like spiral)
+  \begin{scope}[shift={(1.4,-3.1)}]
+    \coordinate (p0) at (0,0);
+    \coordinate (p1) at (0.35,0.12);
+    \coordinate (p2) at (0.58,-0.16);
+    \coordinate (p3) at (0.28,-0.32);
+    \coordinate (p4) at (0.12,-0.02);
+    \coordinate (p5) at (0.42,0.22);
+    \coordinate (p6) at (0.85,0.34);
+    \coordinate (p7) at (1.30,0.40);
+    \coordinate (p8) at (1.74,0.52);
+    \coordinate (p9) at (2.06,0.78);
+    \coordinate (p10) at (1.92,1.10);
+    \coordinate (p11) at (1.60,0.96);
+    \coordinate (p12) at (1.82,0.68);
+    \draw[thick, blue!70!black] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--(p10)--(p11)--(p12);
+    \draw[very thick, red!75!black, ->] (p0) -- (p12);
+    \node[left, font=\tiny] at (p0) {$A$};
+    \node[above, font=\tiny] at (p12) {$M$};
+    \node[font=\small] at (1.1,-0.75) {(d)};
+  \end{scope}
+\end{tikzpicture}

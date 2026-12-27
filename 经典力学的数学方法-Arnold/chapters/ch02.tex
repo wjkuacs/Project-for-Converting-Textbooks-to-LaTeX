@@ -1,0 +1,1512 @@
+\chapter{运动方程的研究}
+
+在绝大多数情况（例如，三体问题）下，我们既不能解出运动的微分方程组，也不能完全地描述解的性态。在这一章里，我们要考虑一些简单然而重要的问题，它们的牛顿方程是可解的。
+
+% ============================================================
+\section{\S 4\quad 具一个自由度的力学系}
+% ============================================================
+
+在本节中我们要研究微分方程~\eqref{eq:4-1} 的相平面。看一看位能的图象就足够对这个方程作定性的分析了。此外，用求积法积出了方程~\eqref{eq:4-1}。
+
+\subsection*{A \quad 定义}
+
+具一个自由度的力学系就是可以用一个微分方程来描述的力学系：
+\begin{equation}\label{eq:4-1}
+  \ddot{x} = f(x), \qquad x \in \R.
+\end{equation}
+动能是二次型
+\[
+  T = \frac{1}{2}\dot{x}^2,
+\]
+位能是函数
+\[
+  U(x) = -\int_{x_0}^{x} f(\xi)\,\dd\xi.
+\]
+公式前的符号使得当石块高于地面时，其位能为正。
+
+注意，位能决定了 $f$。因此，为了刻划~\eqref{eq:4-1} 形的系统，给出位能就够了。对位能加一个常数不会改变运动方程~\eqref{eq:4-1}。
+
+总能量是二者之和：
+\[
+  E = T + U.
+\]
+总能量一般是 $x$ 和 $\dot{x}$ 的函数：$E(x, \dot{x})$。
+
+\begin{theorem}[能量守恒定律]
+按方程~\eqref{eq:4-1} 运动的点之总能量守恒：$E(x(t), \dot{x}(t))$ 与 $t$ 无关。
+\end{theorem}
+
+\begin{proof}
+\[
+  \frac{\dd}{\dd t}(T+U) = \dot{x}\ddot{x} + \frac{\dd U}{\dd x}\dot{x} = \dot{x}\bigl(\ddot{x} - f(x)\bigr) = 0.
+\]
+\end{proof}
+
+\subsection*{B \quad 相平面}
+
+方程~\eqref{eq:4-1} 等价于以下两个方程的方程组
+\begin{equation}\label{eq:4-2}
+  \dot{x} = y, \qquad \dot{y} = f(x).
+\end{equation}
+考虑坐标 $x, y$ 的平面，称为方程~\eqref{eq:4-1} 的相平面。相平面上的点称为相点。方程组~\eqref{eq:4-2} 的右方在相平面上决定了一个矢量场，称为相速度矢量场。
+
+\eqref{eq:4-2} 的解是相平面上一个相点的运动 $\varphi\colon \R \to \R^2$，而动点在每时刻的速度等于相点在该时刻\footnote{为简单计，我们于此假设解定义在整个时间轴 $\R$ 上。}所在位置处的相速度矢量。
+
+$\varphi$ 的象称为相曲线，因此，相曲线由以下的参数方程给出：
+\[
+  x = \varphi(t), \qquad y = \psi(t).
+\]
+
+\begin{arnoldprob}
+证明经过每个相点有一条且仅有一条相曲线。
+\end{arnoldprob}
+\begin{arnoldhint}
+参考常微分方程教本。
+\end{arnoldhint}
+
+我们要注意，相曲线可能只含一点。这种点称为平衡位置。平衡位置上的相速度矢量为零。
+
+能量守恒定律使我们很容易找到相曲线。在每条相曲线上，总能量是恒定的。每条相曲线都完全位于一个等能集 $E(x, y) = h$ 上。
+
+\subsection*{C \quad 例子}
+
+\begin{example}
+振动理论的基本方程是
+\[
+  \ddot{x} = -x.
+\]
+这时（图~\ref{fig:009}）我们有
+\[
+  T = \frac{\dot{x}^2}{2}, \qquad U = \frac{x^2}{2}, \qquad E = \frac{\dot{x}^2}{2} + \frac{x^2}{2}.
+\]
+等能集是同心圆和原点。相点 $(x, y)$ 处的相速度矢量分量为 $(y, -x)$，它与动径方向垂直、大小相等。因此，相点在相平面上的运动是绕 $O$ 的匀速旋转：
+\[
+  x = r_0\cos(\varphi_0 - t), \qquad y = r_0\sin(\varphi_0 - t).
+\]
+每个等能集都是相曲线。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig009.tex}
+  \caption{方程 $\ddot{x} = -x$ 的相平面}
+  \label{fig:009}
+\end{figure}
+
+\begin{example}
+设位能由图~\ref{fig:010} 的图象给出。我们要画出等能集 $\frac{1}{2}y^2 + U(x) = E$。下面的事实对此是有用处的。
+\begin{enumerate}
+  \item \eqref{eq:4-2} 的平衡位置必在相平面的 $x$ 轴上。若 $\xi$ 是位能的临界点，即 $(\partial U/\partial x)|_{x=\xi} = 0$，则点 $x = \xi, y = 0$ 是一个平衡位置。
+  \item 等能集在其上各点附近都是光滑曲线，只要这点不是平衡位置（这可由隐函数定理得出）。特别是，若数 $E$ 不是位能的临界值（即不是位能在其一个临界点上所取的值），则能量为 $E$ 的等能集是一条光滑曲线。
+\end{enumerate}
+
+因此，为了研究等能曲线，应该注意 $E$ 的临界值与近临界值。这里，想象一个小球在势阱 $U$ 中的滚动是很方便的。
+
+例如，考虑以下的论证：“动能是非负的。这意味着位能小于或等于总能量。位能越小，速度越大。”这一点就可以翻译成：“小球不可能升高到高于其初始能量的能级上而跳出势阱。当它跌入势阱时，小球就获得了速度。”我们也注意到，位能的局部极大点是不稳定的，但其极小点是稳定平衡位置。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig010.tex}
+  \caption{位能和相曲线}
+  \label{fig:010}
+\end{figure}
+
+\begin{arnoldprob}
+证明这一点。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+图~\ref{fig:010} 中相应于能级 $E_2$ 的分界流形，即相应于 $E_2$ 的 8 字形曲线，由几条相曲线组成？
+\end{arnoldprob}
+\begin{arnoldsol}
+三条。
+\end{arnoldsol}
+
+\begin{arnoldprob}
+决定沿分离曲线运动所需时间。
+\end{arnoldprob}
+\begin{arnoldsol}
+由唯一性定理知时间为无限。
+\end{arnoldsol}
+
+\begin{arnoldprob}
+证明（沿一个方向）由 $x_1$ 到 $x_2$ 所需时间等于
+\[
+  t_2 - t_1 = \int_{x_1}^{x_2} \frac{\dd x}{\sqrt{2\bigl(E - U(x)\bigr)}}.
+\]
+\end{arnoldprob}
+
+\begin{arnoldprob}
+给出位能的图象如图~\ref{fig:011}，画出相曲线。
+\end{arnoldprob}
+\begin{center}
+  \input{figures/tikz/fig011.tex}
+  \captionof{figure}{位能}
+  \label{fig:011}
+\end{center}
+\begin{arnoldsol}
+图~\ref{fig:012}。
+\end{arnoldsol}
+\begin{center}
+  \input{figures/tikz/fig012.tex}
+  \captionof{figure}{相曲线}
+  \label{fig:012}
+\end{center}
+
+\begin{arnoldprob}
+画出“理想平面摆”方程 $\ddot{x} = -\sin x$ 的相曲线。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+画出“在旋转轴上的摆方程”：$\ddot{x} = -\sin x + M$ 的相曲线。
+\end{arnoldprob}
+
+\begin{remark}
+以上两题中 $x$ 表示摆的角位移。坐标相差 $2\pi$ 的点对应于摆的相同位置。所以，除了相平面以外，考虑相柱面 $\{x \pmod{2\pi}, y\}$ 是自然的。
+\end{remark}
+
+\begin{arnoldprob}
+求出相应于最大位能 $E = U(\xi)$（图~\ref{fig:013}）的临界等能曲线各分枝的切线。
+\end{arnoldprob}
+\begin{arnoldsol}
+\[
+  y = \pm \sqrt{-U''(\xi)}\,(x - \xi).
+\]
+\end{arnoldsol}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig013.tex}
+  \caption{临界等能曲线}
+  \label{fig:013}
+\end{figure}
+
+\begin{arnoldprob}
+令 $S(E)$ 为对应于能级 $E$ 的闭曲线所包围的面积。证明沿此曲线运动的周期是
+\[
+  T = \frac{\dd S}{\dd E}.
+\]
+\end{arnoldprob}
+
+\begin{arnoldprob}
+令 $E_0$ 为位能在极小点 $\xi$ 的值。求在点 $\xi$ 附近的小振动的周期 $T_0$，这里 $T_0 = \lim_{E \to E_0} T(E)$。
+\end{arnoldprob}
+\begin{arnoldsol}
+$2\pi / \sqrt{U''(\xi)}$。
+\end{arnoldsol}
+
+\begin{arnoldprob}
+考虑相应于能级 $E$ 的封闭相曲线。它是否在李雅普诺夫意义下稳定\footnote{关于李雅普诺夫稳定性的定义，见 V. I. Arnold, \textit{Ordinary Differential Equations}, MIT Press, 1973, 155 页。——英译本注}\footnote{见 Smale, S., Hirsch, M., W., [1]。——日译本注}？
+\end{arnoldprob}
+\begin{arnoldsol}
+否\footnote{唯一的例外是周期不依赖于能量的情况。}。
+\end{arnoldsol}
+
+\subsection*{D \quad 相流}
+
+令 $M$ 为相平面上一点。我们来看方程组~\eqref{eq:4-2} 的解，其在 $t = 0$ 时的初始条件由点 $M$ 表示。我们假设方程组的任一解都可以拓展到整个时间轴上。我们的解在任意值 $t$ 时所取的值依赖于 $M$。我们记所得的相点（图~\ref{fig:014}）为
+\[
+  M(t) = g^t M.
+\]
+这样，我们定义了相平面到其自身的映射 $g^t\colon \R^2 \to \R^2$。由常微分方程中的定理，映射 $g^t$ 是一个微分同胚（即具有可微逆的 1—1 可微映射）。这些微分同胚 $g^t\ (t \in \R)$ 构成一个群：$g^{t+s} = g^t \circ g^s$。映射 $g^0$ 是恒等映射（$g^0 M = M$），$g^{-t}$ 是 $g^t$ 之逆。由式子 $g(t, M) = g^t M$ 所定义的映射 $g\colon \R \times \R^2 \to \R^2$ 是可微的。把所有这些性质综合起来就说，变换 $g^t$ 构成相平面的微分同胚的一个单参数群。这个群也称为由方程组~\eqref{eq:4-2}（或方程~\eqref{eq:4-1}）给出的相流。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig014.tex}
+  \caption{相流}
+  \label{fig:014}
+\end{figure}
+
+\begin{example}
+方程 $\ddot{x} = -x$ 给出的相流即绕原点旋转角 $t$ 的旋转 $g^t$ 之群。
+\end{example}
+
+\begin{arnoldprob}
+证明位能为 $U = -x^4$ 的力学系不定义相流。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+证明若位能为正，则必有相流。
+\end{arnoldprob}
+\begin{arnoldhint}
+用能量守恒律证明解必可无界地拓展。
+\end{arnoldhint}
+
+\begin{arnoldprob}
+画出圆 $x^2 + (y - 1)^2 < \frac{1}{4}$ 在方程 (a)“反摆” $\ddot{x} = x$ 与 (b)“非线性摆” $\ddot{x} = -\sin x$ 的相流之变换作用下的象。
+\end{arnoldprob}
+\begin{arnoldsol}
+图~\ref{fig:015}。
+\end{arnoldsol}
+\begin{center}
+  \input{figures/tikz/fig015.tex}
+  \captionof{figure}{相流对圆的作用}
+  \label{fig:015}
+\end{center}
+
+% ============================================================
+\section{\S 5\quad 具二个自由度的力学系}
+% ============================================================
+
+分析一个一般的具有二个自由度的有势力学系超出了现代科学的能力。在这一节里我们将看几个最简单的例子。
+
+\subsection*{A \quad 定义}
+
+所谓二个自由度的力学系，我们是指由以下微分方程所定义的系统：
+\begin{equation}\label{eq:5-1}
+  \ddot{\boldsymbol{x}} = \boldsymbol{f}(\boldsymbol{x}), \qquad \boldsymbol{x} \in E^2,
+\end{equation}
+$\boldsymbol{f}$ 是一个平面矢量场。
+
+一个力学系如果有一函数 $U\colon E^2 \to \R$ 使 $\boldsymbol{f} = -\partial U / \partial \boldsymbol{x}$，就称为保守系。于是保守系的运动方程的形状是 $\ddot{\boldsymbol{x}} = -\partial U / \partial \boldsymbol{x}$\footnote{在平面 $E^2$ 的笛卡尔坐标中是 $\ddot{x}_1 = -\partial U/\partial x_1$ 和 $\ddot{x}_2 = -\partial U/\partial x_2$。}。
+
+\subsection*{B \quad 能量守恒定律}
+
+\begin{theorem}
+保守系的总能量守恒，即有
+\[
+  \frac{\dd E}{\dd t} = 0, \qquad \text{这里 } E = \frac{1}{2}\dot{\boldsymbol{x}}^2 + U(\boldsymbol{x}), \quad \dot{\boldsymbol{x}}^2 = (\dot{\boldsymbol{x}}, \dot{\boldsymbol{x}}).
+\]
+\end{theorem}
+
+\begin{proof}
+由运动方程，
+\[
+  \frac{\dd E}{\dd t} = (\dot{\boldsymbol{x}}, \ddot{\boldsymbol{x}}) + \left(\frac{\partial U}{\partial \boldsymbol{x}}, \dot{\boldsymbol{x}}\right) = \left(\ddot{\boldsymbol{x}} + \frac{\partial U}{\partial \boldsymbol{x}}, \dot{\boldsymbol{x}}\right) = 0.
+\]
+\end{proof}
+
+\begin{corollary}
+若初始时刻的总能量为 $E$，则一切轨道均位于区域 $U(\boldsymbol{x}) \leqslant E$ 中，即一点在任何时刻都位于势阱 $U(x_1, x_2) \leqslant E$ 内。
+\end{corollary}
+
+\begin{remark}
+对具一个自由度的力学系，总可以引入位能
+\[
+  U(x) = -\int_{x_0}^{x} f(\xi)\,\dd\xi.
+\]
+具有二个自由度的力学系就不是这样了。
+\end{remark}
+
+\begin{arnoldprob}
+找一个形如 $\ddot{\boldsymbol{x}} = \boldsymbol{f}(\boldsymbol{x}),\ \boldsymbol{x} \in E^2$ 的非保守系之例。
+\end{arnoldprob}
+
+\subsection*{C \quad 相空间}
+
+运动方程~\eqref{eq:5-1} 可以化为方程组
+\begin{equation}\label{eq:5-2}
+  \begin{aligned}
+    \dot{x}_1 &= y_1, & \dot{x}_2 &= y_2, \\
+    \dot{y}_1 &= -\frac{\partial U}{\partial x_1}, & \dot{y}_2 &= -\frac{\partial U}{\partial x_2}.
+  \end{aligned}
+\end{equation}
+具二自由度力学系的相空间即坐标为 $x_1, x_2, y_1$ 和 $y_2$ 的四维空间。
+
+方程组~\eqref{eq:5-2} 在四维空间中定义了相速度矢量场以及相流\footnote{在和上节相同的通常限制下。}（即四维空间中微分同胚的一个单参数群）。\eqref{eq:5-2} 的相曲线是四维相空间的子集。整个相空间被分解成相曲线的集合。把相曲线由四维空间投影到 $x_1, x_2$ 平面上就给出了动点在 $x_1, x_2$ 平面上的轨迹。这些轨迹称为轨道。尽管相曲线彼此不相交，轨迹则可以有交点。能量守恒定律的方程
+\[
+  E = \frac{\dot{\boldsymbol{x}}^2}{2} + U(\boldsymbol{x}) = \frac{y_1^2 + y_2^2}{2} + U(x_1, x_2)
+\]
+在四维空间中定义一个三维超曲面：$E(x_1, x_2, y_1, y_2) = E_0$；这个曲面 $\pi_{E_0}$ 在相流下不变：$g^t\pi_{E_0} = \pi_{E_0}$。可以说，相流沿等能超曲面流动。相速度矢量在各点上都切于 $\pi_{E_0}$。所以 $\pi_{E_0}$ 完全由相曲线组成（图~\ref{fig:016}）。
+
+\begin{example}[“球面摆的小振动”]
+令 $U = \frac{1}{2}(x_1^2 + x_2^2)$。在 $x_1, x_2$ 平面上的等位能集是同心圆（图~\ref{fig:017}）。
+
+运动方程 $\ddot{x}_1 = -x_1,\ \ddot{x}_2 = -x_2$ 等价于方程组
+\[
+  \begin{aligned}
+    \dot{x}_1 &= y_1, & \dot{x}_2 &= y_2, \\
+    \dot{y}_1 &= -x_1, & \dot{y}_2 &= -x_2.
+  \end{aligned}
+\]
+这个方程组可以分解为两个独立的方程组；换言之，坐标 $x_1$ 和 $x_2$ 的每一个随时间变化的方式都和具一个自由度的力学系一样。
+
+每一个解的形状都是
+\[
+  \begin{aligned}
+    x_1 &= c_1\cos t + c_2\sin t, & x_2 &= c_3\cos t + c_4\sin t, \\
+    y_1 &= -c_1\sin t + c_2\cos t, & y_2 &= -c_3\sin t + c_4\cos t.
+  \end{aligned}
+\]
+由能量守恒定律，
+\[
+  E = \frac{1}{2}(y_1^2 + y_2^2) + \frac{1}{2}(x_1^2 + x_2^2) = \const.
+\]
+因此，等能超曲面是四维相空间 $\{(x_1, x_2, y_1, y_2)\}$ 中的球面。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig016.tex}
+    \caption{等能面与相曲线}
+    \label{fig:016}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig017.tex}
+    \caption{球面摆的等位能曲线}
+    \label{fig:017}
+  \end{minipage}
+\end{figure}
+
+\begin{arnoldprob}
+证明上例的相曲线是此球面上的大圆（即球面与过球心的二维平面的截口）。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+证明曲面 $\pi_{E_0}$ 上之相曲线集构成一个二维球面。公式 $w = (x_1 + \mathrm{i}y_1)/(x_2 + \mathrm{i}y_2)$ 给出了由三维球面 $\pi_{E_0}$ 到此二维球面（即 $w$ 的复平面补充以 $\infty$ 点）上的“霍普夫（Hopf）映射”。相曲线即点在霍普夫映射下的原象。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+求相曲线在 $x_1, x_2$ 平面上的投影（即画出一点的运动轨道）。
+\end{arnoldprob}
+
+\begin{example}[“李萨茹（Lissajous）图形”]
+我们再来看一个平面运动（“具有二自由度的小振动”）：
+\[
+  \ddot{x}_1 = -x_1, \qquad \ddot{x}_2 = -\omega^2 x_2.
+\]
+位能是
+\[
+  U = \frac{1}{2}x_1^2 + \frac{1}{2}\omega^2 x_2^2.
+\]
+由能量守恒定律，若初始时刻的总能量为
+\[
+  \frac{1}{2}(\dot{x}_1^2 + \dot{x}_2^2) + U(x_1, x_2) = E,
+\]
+则所有的运动都发生在椭圆 $U(x_1, x_2) \leqslant E$ 内。
+
+我们的力学系包含了两个独立的一维力学系。因此，能量守恒定律对其中的每一个都分别成立，即是说，以下的量都分别是守恒的：
+\[
+  E_1 = \frac{1}{2}\dot{x}_1^2 + \frac{1}{2}x_1^2, \qquad E_2 = \frac{1}{2}\dot{x}_2^2 + \frac{1}{2}\omega^2 x_2^2 \qquad (E = E_1 + E_2).
+\]
+所以，变量 $x_1$ 界于区域 $|x_1| \leqslant A_1$ 内，$A_1 = \sqrt{2E_1(0)}$，而 $x_2$ 则在区域 $|x_2| \leqslant A_2$ 内振动，$A_2 = \sqrt{2E_2(0)}/\omega$。这两个区域的交定义了包含着一切轨道的矩形（图~\ref{fig:018}）。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig018.tex}
+  \caption{区域 $U \leqslant E$，$U_1 \leqslant E_1$ 和 $U_2 \leqslant E_2$}
+  \label{fig:018}
+\end{figure}
+
+\begin{arnoldprob}
+证明此矩形内接于椭圆 $U \leqslant E$。
+\end{arnoldprob}
+
+我们的方程通解是 $x_1 = A_1\sin(t + \varphi_1),\ x_2 = A_2\sin(\omega t + \varphi_2)$；动点独立地在水平方向上作一个频率为 $1$、振幅为 $A_1$ 的振动，以及在铅直方向上作一个频率为 $\omega$、振幅为 $A_2$ 的振动。
+
+考虑下面的在 $x_1, x_2$ 平面上描画轨道的方法。作一个底长为 $2A_1$、高为 $2A_2$ 的带形。在带上作一个周期为 $2\pi A_1/\omega$、振幅为 $A_2$ 的正弦波，并把这带卷成圆柱面（图~\ref{fig:019}）。把绕在圆柱面上的正弦波正交投影到 $x_1, x_2$ 平面上就给出了所求的轨道，称为李萨茹图形。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig019.tex}
+  \caption{李萨茹图形的作法}
+  \label{fig:019}
+\end{figure}
+
+李萨茹图形可以在示波器上很方便地看见，示波器可以把水平和铅直轴上独立的谐振动显示出来。
+
+李萨茹图形的形状与频率 $\omega$ 很有关系。若 $\omega = 1$（例~1 中的球面摆），圆柱面上的曲线是一个椭圆。它在 $x_1, x_2$ 平面上的投影依赖于相位差 $\varphi_2 - \varphi_1$。对于 $\varphi_1 = \varphi_2$ 我们得到矩形的一条对角线；对于小的 $\varphi_2 - \varphi_1$，我们得到一个内接于矩形而很接近于对角线的椭圆；对 $\varphi_2 - \varphi_1 = \frac{\pi}{2}$，我们得到一个主轴为 $x_1, x_2$ 轴的椭圆；当 $\varphi_2 - \varphi_1$ 由 $\pi/2$ 增加到 $\pi$ 时，椭圆缩成第二条对角线；当 $\varphi_2 - \varphi_1$ 再增加时，整个过程又从头重复（图~\ref{fig:020}）。
+
+现在设频率仅为近似相等：$\omega \approx 1$。曲线上相应于 $0 \leqslant t \leqslant 2\pi$ 的一段很接近于一个椭圆。下一圈也还很像椭圆，但这时相位差 $\varphi_2 - \varphi_1$ 比原来增加了 $2\pi(\omega - 1)$。所以 $\omega \approx 1$ 时李萨茹图形是一个变形了的椭圆，而随位相之改变由与一条对角线相合进而与另一条对角线相合（图~\ref{fig:021}）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig020.tex}
+    \caption{$\omega = 1$ 时的一串李萨茹图形}
+    \label{fig:020}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig021.tex}
+    \caption{$\omega \approx 1$ 的李萨茹图形}
+    \label{fig:021}
+  \end{minipage}
+\end{figure}
+
+若一个频率为另一个的 $2$ 倍（$\omega = 2$），则对于某些特定的相移，李萨茹图形将变成一个两次走过的弧（图~\ref{fig:022}）。
+
+\begin{arnoldprob}
+证明此曲线是一个抛物线。增加相移 $\varphi_2 - \varphi_1$ 将依次得出图~\ref{fig:023} 上的曲线。
+\end{arnoldprob}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig022.tex}
+  \caption{$\omega = 2$ 的李萨茹图形}
+  \label{fig:022}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig023.tex}
+  \caption{$\omega = 2$ 时的一串李萨茹图形}
+  \label{fig:023}
+\end{figure}
+
+一般说来，若一个频率是另一个的 $n$ 倍（$\omega = n$），则在相应的李萨茹图形的图象中有一个 $n$ 次多项式的图象（图~\ref{fig:024}）；这个多项式称为契比舍夫（Chebyshev）多项式。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig024.tex}
+  \caption{契比舍夫多项式}
+  \label{fig:024}
+\end{figure}
+
+\begin{arnoldprob}
+证明若 $\omega = m/n$，则李萨茹图形是一个闭合的代数曲线；但若 $\omega$ 是无理数，则李萨茹图形将处处稠密地填满矩形。相应的相曲线将填满什么？
+\end{arnoldprob}
+
+% ============================================================
+\section{\S 6\quad 保守力场}
+% ============================================================
+
+我们将在本节中讨论功与位能的关系。
+
+\subsection*{A \quad 力场沿一路径所作的功}
+
+回忆一下力 $\boldsymbol{F}$ 沿路径 $\boldsymbol{S}$ 所作的功的定义。恒定力（例如我们举起一个负荷时所用的力）在路径 $\boldsymbol{S} = \overrightarrow{M_1 M_2}$ 上所作的功定义为数量积（图~\ref{fig:025}）：
+\[
+  A = (\boldsymbol{F}, \boldsymbol{S}) = |\boldsymbol{F}|\,|\boldsymbol{S}|\cos\varphi.
+\]
+
+设有矢量场 $\boldsymbol{F}$ 与一有限长曲线 $l$。我们用分段为 $\Delta\boldsymbol{S}_i$ 的折线去逼近曲线 $l$，并记 $\boldsymbol{F}_i$ 为力在 $\Delta\boldsymbol{S}_i$ 上某点之值；则场 $\boldsymbol{F}$ 在 $l$ 上之功定义为（图~\ref{fig:026}）
+\[
+  A = \lim_{|\Delta\boldsymbol{S}_i| \to 0} \sum (\boldsymbol{F}_i, \Delta\boldsymbol{S}_i).
+\]
+在数学分析课程中证明了，若场是连续的而且 $l$ 为可求长的，则此极限存在，它记作 $\int_l (\boldsymbol{F}, \dd\boldsymbol{S})$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig025.tex}
+    \caption{恒定力 $\boldsymbol{F}$ 沿直的路径 $\boldsymbol{S}$ 所作的功}
+    \label{fig:025}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig026.tex}
+    \caption{力场 $\boldsymbol{F}$ 沿路径 $l$ 所作之功}
+    \label{fig:026}
+  \end{minipage}
+\end{figure}
+
+\subsection*{B \quad 场为保守的条件}
+
+\begin{theorem}
+矢量场 $\boldsymbol{F}$ 为保守的当且仅当它沿路径 $M_1 M_2$ 之功仅依赖于路径之端点，而与其形状无关。
+\end{theorem}
+
+\begin{proof}
+设场 $\boldsymbol{F}$ 之功与路径无关。这时
+\[
+  U(M) = -\int_{M_0}^{M} (\boldsymbol{F}, \dd\boldsymbol{S})
+\]
+定义为点 $M$ 的函数。容易验证
+\[
+  \boldsymbol{F} = -\frac{\partial U}{\partial \boldsymbol{x}},
+\]
+即场为保守的而 $U$ 是其位能。当然，位能只确定到可加上一个任意选定的常数 $U(M_0)$。
+
+反之，设场是保守的而 $U$ 是其位能。这时容易验证
+\[
+  \int_{M_0}^{M} (\boldsymbol{F}, \dd\boldsymbol{S}) = -U(M) + U(M_0),
+\]
+即是说，功不依赖于路径的形状。
+\end{proof}
+
+\begin{arnoldprob}
+证明矢量场 $F_1 = x_2,\ F_2 = -x_1$ 不是保守的（图~\ref{fig:027}）。
+\end{arnoldprob}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig027.tex}
+  \caption{一个非势场}
+  \label{fig:027}
+\end{figure}
+
+\begin{arnoldprob}
+在除去原点的平面上的场 $F_1 = x_2/(x_1^2 + x_2^2)$，$F_2 = -x_1/(x_1^2 + x_2^2)$ 是否是保守的？证明一个场当且仅当它沿任一闭回路的功为零时才是保守的。
+\end{arnoldprob}
+
+\subsection*{C \quad 有心场}
+
+\begin{definition}
+平面 $E^2$ 上的矢量场称为以 $O$ 为心的有心场，如果它对平面上保持 $O$ 固定的运动之群\footnote{其中包括反射。}是不变的。
+\end{definition}
+
+\begin{arnoldprob}
+证明有心场中一切矢量都位于过 $O$ 的射线上，而且矢量场在一点的大小只依赖于此点到场的中心的距离。
+\end{arnoldprob}
+
+考虑在点 $O$ 没有定义的有心场也是有用的。
+
+\begin{example}
+牛顿场 $\boldsymbol{F} = -k(\boldsymbol{r}/|\boldsymbol{r}|^3)$ 是有心场，但节~6B 问题中的场不是。
+\end{example}
+
+\begin{theorem}
+每个有心场都是保守的，而且其位能只依赖于到场的中心的距离，$U = U(r)$。
+\end{theorem}
+
+\begin{proof}
+由上面的问题，可以设 $\boldsymbol{F}(\boldsymbol{r}) = \Phi(r)\boldsymbol{e}_r$，$\boldsymbol{r}$ 是关于 $O$ 的动径，$r$ 是其长，单位矢量 $\boldsymbol{e}_r = \boldsymbol{r}/|\boldsymbol{r}|$ 是其方向。于是
+\[
+  \int_{M_1}^{M_2} (\boldsymbol{F}, \dd\boldsymbol{S}) = \int_{r(M_1)}^{r(M_2)} \Phi(r)\,\dd r,
+\]
+这个积分显然与路径无关。
+\end{proof}
+
+\begin{arnoldprob}
+计算牛顿场的位能。
+\end{arnoldprob}
+
+\begin{remark}
+本节中的定义和定理均可直接用于任意维欧氏空间。
+\end{remark}
+
+% ============================================================
+\section{\S 7\quad 角动量}
+% ============================================================
+
+我们以后会看到，一个力学问题的方程对某个运动群的不变性总蕴含着一个守恒律。有心场对旋转群是不变的。相应的首次积分称为角动量。
+
+\begin{definition}
+质点（具单位质量）在平面有心场中的运动方程是
+\[
+  \ddot{\boldsymbol{r}} = \Phi(r)\boldsymbol{e}_r.
+\]
+$\boldsymbol{r}$ 是以场的中心 $O$ 为起点的动径，$r$ 为其长，$\boldsymbol{e}_r$ 为其方向。我们认为平面在有向三维欧氏空间内。
+\end{definition}
+
+\begin{definition}
+单位质量质点关于 $O$ 点的角动量是矢量积
+\[
+  \boldsymbol{M} = [\boldsymbol{r}, \dot{\boldsymbol{r}}].
+\]
+矢量 $\boldsymbol{M}$ 垂直于此平面并由数 $M$ 给出：$\boldsymbol{M} = M\boldsymbol{n}$，$\boldsymbol{n} = [\boldsymbol{e}_1, \boldsymbol{e}_2]$ 是法矢量，$\boldsymbol{e}_1$ 与 $\boldsymbol{e}_2$ 给出了此平面的有向标架（图~\ref{fig:028}）。
+\end{definition}
+
+\begin{remark}
+一般说来，“作用在 $\boldsymbol{r}$ 点”的矢量 $\boldsymbol{a}$ 关于 $O$ 点的矩是 $[\boldsymbol{r}, \boldsymbol{a}]$；例如在中学静力学中讲过力矩。角动量就是动量矩。
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig028.tex}
+  \caption{角动量}
+  \label{fig:028}
+\end{figure}
+
+\subsection*{A \quad 角动量守恒定律}
+
+\begin{lemma}
+令 $\boldsymbol{a}, \boldsymbol{b}$ 为有向欧氏空间 $\R^3$ 中随时间变化的矢量，于是
+\[
+  \frac{\dd}{\dd t}[\boldsymbol{a}, \boldsymbol{b}] = [\dot{\boldsymbol{a}}, \boldsymbol{b}] + [\boldsymbol{a}, \dot{\boldsymbol{b}}].
+\]
+\end{lemma}
+
+\begin{proof}
+由导数定义可知。
+\end{proof}
+
+\begin{theorem}[角动量守恒定律]
+在有心场中的运动，关于中心 $O$ 的动量矩 $\boldsymbol{M}$ 不随时间而变。
+\end{theorem}
+
+\begin{proof}
+由定义 $\boldsymbol{M} = [\boldsymbol{r}, \dot{\boldsymbol{r}}]$。由引理，$\dot{\boldsymbol{M}} = [\dot{\boldsymbol{r}}, \dot{\boldsymbol{r}}] + [\boldsymbol{r}, \ddot{\boldsymbol{r}}]$。因为场是有心的，由运动方程可知 $\ddot{\boldsymbol{r}}$ 与 $\boldsymbol{r}$ 共线，所以 $\dot{\boldsymbol{M}} = \boldsymbol{0}$。
+\end{proof}
+
+\subsection*{B \quad 刻卜勒定律}
+
+角动量守恒定律最早是由刻卜勒通过观察火星运动而发现的。刻卜勒对它的陈述方式与此稍有不同。
+
+在我们的平面上引入极坐标 $r, \varphi$，极点在中心 $O$。在坐标为 $(|\boldsymbol{r}| = r, \varphi)$ 的点 $\boldsymbol{r}$ 处考虑两个单位矢量：其中 $\boldsymbol{e}_r$ 沿着动径，因此
+\[
+  \boldsymbol{r} = r\boldsymbol{e}_r,
+\]
+另外 $\boldsymbol{e}_\varphi$ 与它垂直且指向 $\varphi$ 增加的方向。我们把速度矢量 $\dot{\boldsymbol{r}}$ 用基底 $\boldsymbol{e}_r$ 与 $\boldsymbol{e}_\varphi$ 来表示（图~\ref{fig:029}）。
+
+\begin{lemma}
+有关系式
+\[
+  \dot{\boldsymbol{r}} = \dot{r}\boldsymbol{e}_r + r\dot{\varphi}\boldsymbol{e}_\varphi.
+\]
+\end{lemma}
+
+\begin{proof}
+显然，$\boldsymbol{e}_r$ 与 $\boldsymbol{e}_\varphi$ 均以角速度 $\dot{\varphi}$ 旋转，即有
+\[
+  \dot{\boldsymbol{e}}_r = \dot{\varphi}\boldsymbol{e}_\varphi, \qquad \dot{\boldsymbol{e}}_\varphi = -\dot{\varphi}\boldsymbol{e}_r.
+\]
+对等式 $\boldsymbol{r} = r\boldsymbol{e}_r$ 求导即得
+\[
+  \dot{\boldsymbol{r}} = \dot{r}\boldsymbol{e}_r + r\dot{\boldsymbol{e}}_r = \dot{r}\boldsymbol{e}_r + r\dot{\varphi}\boldsymbol{e}_\varphi.
+\]
+\end{proof}
+
+由此知角动量即是
+\[
+  \begin{aligned}
+    \boldsymbol{M} &= [\boldsymbol{r}, \dot{\boldsymbol{r}}] = [\boldsymbol{r}, \dot{r}\boldsymbol{e}_r] + [\boldsymbol{r}, r\dot{\varphi}\boldsymbol{e}_\varphi] \\
+    &= r\dot{\varphi}[\boldsymbol{r}, \boldsymbol{e}_\varphi] = r^2\dot{\varphi}[\boldsymbol{e}_r, \boldsymbol{e}_\varphi].
+  \end{aligned}
+\]
+所以量 $r^2\dot{\varphi}$ 守恒。它有简单的几何意义。
+
+刻卜勒把动径所扫过的面积 $S(t)$ 之变率称为面积速度 $C$（图~\ref{fig:030}）：
+\[
+  C = \frac{\dd S}{\dd t}.
+\]
+刻卜勒通过观察行星运动所发现的定律说：在相等时间内，动径扫过的面积相等，所以面积速度是常数 $\frac{\dd S}{\dd t} = \const$。这也是角动量守恒定律的一种陈述方式。因为
+\[
+  \Delta S = S(t + \Delta t) - S(t) = \frac{1}{2}r^2\dot{\varphi}\,\Delta t + o(\Delta t),
+\]
+所以面积速度
+\[
+  C = \frac{\dd S}{\dd t} = \frac{1}{2}r^2\dot{\varphi} = \frac{1}{2}M
+\]
+是单位质点的角动量之半，从而是守恒的。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig029.tex}
+    \caption{矢量 $\dot{\boldsymbol{r}}$ 按基底 $\boldsymbol{e}_r, \boldsymbol{e}_\varphi$ 的分解}
+    \label{fig:029}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig030.tex}
+    \caption{面积速度}
+    \label{fig:030}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+通信卫星（闪电）的轨道是很细长的。由刻卜勒定律，这样一个卫星绝大部分时间停留在其轨道远离中心的部分，因为 $\dot{\varphi}$ 之量在那里很小。
+\end{example}
+
+% ============================================================
+\section{\S 8\quad 在有心力场中的运动的研究}
+% ============================================================
+
+角动量守恒定律使我们把有心力场中的运动问题化为一个自由度的问题。由此，可以完全决定有心力场中的运动。
+
+\subsection*{A \quad 化为一维问题}
+
+考虑（质量为 $1$）的质点在平面有心力场中的运动：
+\[
+  \ddot{\boldsymbol{r}} = -\frac{\partial U}{\partial \boldsymbol{r}}, \qquad U = U(r).
+\]
+采用极坐标 $r, \varphi$ 是很自然的。
+
+由角动量守恒定律，量 $M = \dot{\varphi}(t)r^2(t)$ 为常数（即与 $t$ 无关）。
+
+\begin{theorem}
+对于单位质量质点在平面有心力场中的运动，质点到中心的距离之变化，与位能为
+\[
+  V(r) = U(r) + \frac{M^2}{2r^2}
+\]
+的一维问题中 $r$ 的变化方式相同。
+\end{theorem}
+
+\begin{proof}
+将第~7 节中证明了的关系式（$\dot{\boldsymbol{r}} = \dot{r}\boldsymbol{e}_r + r\dot{\varphi}\boldsymbol{e}_\varphi$）微分，
+\[
+  \ddot{\boldsymbol{r}} = (\ddot{r} - r\dot{\varphi}^2)\boldsymbol{e}_r + (2\dot{r}\dot{\varphi} + r\ddot{\varphi})\boldsymbol{e}_\varphi.
+\]
+因为场是有心的，所以
+\[
+  \frac{\partial U}{\partial \boldsymbol{r}} = \frac{\partial U}{\partial r}\boldsymbol{e}_r.
+\]
+因此，极坐标下的运动方程形状为
+\[
+  \ddot{r} - r\dot{\varphi}^2 = -\frac{\partial U}{\partial r}, \qquad 2\dot{r}\dot{\varphi} + r\ddot{\varphi} = 0.
+\]
+但由角动量守恒定律，
+\[
+  \dot{\varphi} = \frac{M}{r^2},
+\]
+$M$ 与 $t$ 无关，而由初始条件决定。所以
+\[
+  \ddot{r} = -\frac{\partial U}{\partial r} + r\frac{M^2}{r^4}, \qquad \text{或} \qquad \ddot{r} = -\frac{\partial V}{\partial r}, \quad \text{而 } V = U + \frac{M^2}{2r^2}.
+\]
+量 $V(r)$ 称为有效位能。
+\end{proof}
+
+\begin{remark}
+在化出的一维问题中总能量
+\[
+  E_1 = \frac{\dot{r}^2}{2} + V(r)
+\]
+等于原问题的总能量
+\[
+  E = \frac{1}{2}\dot{\boldsymbol{r}}^2 + U(r),
+\]
+这是因为
+\[
+  \frac{1}{2}\dot{\boldsymbol{r}}^2 = \frac{1}{2}\dot{r}^2 + \frac{1}{2}r^2\dot{\varphi}^2 = \frac{\dot{r}^2}{2} + \frac{M^2}{2r^2}.
+\]
+\end{remark}
+
+\subsection*{B \quad 运动方程的求积}
+
+化出的一维问题总能量守恒。因此，$r$ 对 $t$ 的依赖性可由求积法得出：
+\[
+  \dot{r} = \sqrt{2\bigl(E - V(r)\bigr)}, \qquad \int \dd t = \int \frac{\dd r}{\sqrt{2\bigl(E - V(r)\bigr)}}.
+\]
+因为 $\dot{\varphi} = M/r^2$，$\frac{\dd\varphi}{\dd r} = \frac{M}{r^2}\big/\sqrt{2\bigl(E - V(r)\bigr)}$，从而极坐标下的轨道方程也可用求积法得出：
+\[
+  \varphi = \int \frac{(M/r^2)\,\dd r}{\sqrt{2\bigl(E - V(r)\bigr)}}.
+\]
+
+\subsection*{C \quad 轨道的研究}
+
+固定角动量之值为 $M$。若画出有效位能 $V(r)$ 的图象（图~\ref{fig:031}），就容易看得见 $r$ 随时间 $t$ 的变化。
+
+令总能量之值为 $E$。相应于给定的 $E$ 与 $M$ 的一切轨道均位于 $V(r) \leqslant E$ 的区域内。在此区域的边界上，$V = E$，亦即 $\dot{r} = 0$。然而动点的速度一般并不为零，因为当 $M \neq 0$ 时 $\dot{\varphi} \neq 0$。
+
+不等式 $V(r) \leqslant E$ 在平面上给出一个或几个环形区域：
+\[
+  0 \leqslant r_{\min} \leqslant r \leqslant r_{\max} \leqslant \infty.
+\]
+若 $0 \leqslant r_{\min} < r_{\max} < \infty$，运动总是有界的，而且位于半径为 $r_{\min}$ 和 $r_{\max}$ 的圆周所成的环内。
+
+图~\ref{fig:032} 上画出了一个轨道的形状。角 $\varphi$ 单调地变化，而 $r$ 则在 $r_{\min}$ 与 $r_{\max}$ 间周期振动。$r = r_{\min}$ 处的点称为近心点，$r = r_{\max}$ 处称为远心点（若以地球为心，称为近地点和远地点；中心为太阳则为近日点和远日点；中心为月亮则为近月点和远月点）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig031.tex}
+    \caption{有效位能的图象}
+    \label{fig:031}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig032.tex}
+    \caption{质点在有心力场中的轨道}
+    \label{fig:032}
+  \end{minipage}
+\end{figure}
+
+由中心到远心点或近心点的各射线均为轨道的对称轴。
+
+轨道通常不是封闭的：相邻的近心点与远心点之间的角由以下积分给出：
+\[
+  \Phi = \int_{r_{\min}}^{r_{\max}} \frac{(M/r^2)\,\dd r}{\sqrt{2\bigl(E - V(r)\bigr)}}.
+\]
+两个相邻近心点或两个相邻远心点之间的角是其两倍。
+
+若 $\Phi$ 与 $2\pi$ 可通约，即若 $\Phi = 2\pi(m/n)$ 而 $m$ 与 $n$ 为整数，则轨道是封闭的。
+
+可以证明，若角 $\Phi$ 与 $2\pi$ 不可通约，则轨道在环中处处稠密（图~\ref{fig:033}）。
+
+若 $r_{\min} = r_{\max}$，即若 $E$ 是 $V$ 的一个极小值，环就退化为一个圆，轨道也就是它。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig033.tex}
+  \caption{在环中稠密的轨道}
+  \label{fig:033}
+\end{figure}
+
+\begin{arnoldprob}
+对于 $\alpha$ 的哪些值，在位能为 $U = r^\alpha\ (-2 < \alpha < \infty)$ 的场中沿圆形轨道的运动是李雅普诺夫稳定的？
+\end{arnoldprob}
+\begin{arnoldsol}
+只有 $\alpha = 2$ 时才是\footnote{$\alpha > 0$ 时轨道的形状是稳定的，$\alpha = 2$ 为轨道稳定。——日译本注}。
+\end{arnoldsol}
+
+对于稍大于 $V$ 的一个极小值的 $E$ 值，环 $r_{\min} \leqslant r \leqslant r_{\max}$ 是很窄的，而轨道接近于圆。在相应的一维问题中，$r$ 将在 $V$ 的这个极小点附近振动。
+
+\begin{arnoldprob}
+对于接近于半径为 $r$ 的圆的轨道求角 $\Phi$。
+\end{arnoldprob}
+\begin{arnoldhint}
+参照下面的节~D 问题~2。
+\end{arnoldhint}
+
+现在看 $r_{\max} = \infty$ 的情况。若 $\lim_{r\to\infty} U(r) = \lim_{r\to\infty} V(r) = U_\infty < \infty$，轨道可能引向无穷远处。若初始能量 $E$ 大于 $U_\infty$，质点以有限速度 $\dot{r}_\infty = \sqrt{2(E - U_\infty)}$ 走向无穷远处。我们注意到，若 $U(r)$ 趋于极限的速度慢于 $r^{-2}$，则有效位能 $V$ 将在无穷远处是吸引的（这里我们假设位能 $U$ 在无穷远处是吸引的）。
+
+若当 $r \to 0$ 时 $|U(r)|$ 的增加不快于 $M^2/(2r^2)$，则 $r_{\min} > 0$ 而轨道永不能达到中心。然而，若当 $r \to 0$ 时，$U(r) + M^2/(2r^2) \to -\infty$，则它可能“落进场的中心”，甚至可能在有限时间内就落进场的中心（例如在 $U(r) = -1/r^3$ 的场中）。
+
+\begin{arnoldprob}
+考察总能量等于有效位能 $V$ 的一个局部极大值时轨道的形状。
+\end{arnoldprob}
+
+\subsection*{D \quad 一切有界轨道都封闭的有心场}
+
+由下面一系列问题可知，只有在两种情况下，有心场中的一切有界轨道都是封闭的，即
+\[
+  U = a r^2, \qquad a \geqslant 0
+\]
+以及
+\[
+  U = -k/r, \qquad k \geqslant 0.
+\]
+
+\begin{arnoldprob}[1]
+证明近心点和远心点间的角度等于位能为 $W(x) = U(M/x) + (x^2/2)$ 的一维力学系中振动的半周期。
+\end{arnoldprob}
+\begin{arnoldhint}
+作代换 $x = M/r$ 给出
+\[
+  \Phi = \int_{x_{\min}}^{x_{\max}} \frac{\dd x}{\sqrt{2(E - W)}}.
+\]
+\end{arnoldhint}
+
+\begin{arnoldprob}[2]
+求接近于半径为 $r$ 的圆的轨道之角 $\Phi$\footnote{因为 $\Phi = \Phi(E, M)$，这时 $M$ 即由 $V'(r) = 0$ 所决定的 $r$ 之值，$E \approx V(r)$，因此 $\Phi_{\mathrm{cir}}$ 只是 $r$ 的函数。——日译本注}。
+\end{arnoldprob}
+\begin{arnoldsol}
+$\Phi \approx \Phi_{\mathrm{cir}} = \pi M / \bigl(r^2\sqrt{V''(r)}\bigr) = \pi\sqrt{U' / (3U' + rU'')}$。
+\end{arnoldsol}
+
+\begin{arnoldprob}[3]
+对 $U$ 的哪些值 $\Phi_{\mathrm{cir}}$ 的大小与 $r$ 无关？
+\end{arnoldprob}
+\begin{arnoldsol}
+$U(r) = a r^\alpha\ (\alpha \geqslant -2,\ \alpha \neq 0)$ 以及 $U(r) = b\ln r$。由此可知 $\Phi_{\mathrm{cir}} = \pi/\sqrt{\alpha + 2}$（对数情况对应于 $\alpha = 0$）。例如，对 $\alpha = 2$ 我们有 $\Phi_{\mathrm{cir}} = \pi/2$，而对 $\alpha = -1$ 我们有 $\Phi_{\mathrm{cir}} = \pi$。
+\end{arnoldsol}
+
+\begin{arnoldprob}[4]
+设当 $r \to \infty$ 时 $U(r) \to \infty$。求 $\lim_{E \to \infty} \Phi(E, M)$。
+\end{arnoldprob}
+\begin{arnoldsol}
+$\pi/2$。
+\end{arnoldsol}
+\begin{arnoldhint}
+作代换 $x = y x_{\max}$，可将 $\Phi$ 化为
+\[
+  \Phi = \int_{y_{\min}}^{1} \frac{\dd y}{\sqrt{2\bigl(W^*(1) - W^*(y)\bigr)}}, \qquad
+  W^*(y) = \frac{y^2}{2} + \frac{1}{x_{\max}^2}\,U\!\left(\frac{M}{y x_{\max}}\right).
+\]
+当 $E \to \infty$ 时我们有 $x_{\max} \to \infty$，$y_{\min} \to 0$，$W^*$ 的第二项可以舍去。
+\end{arnoldhint}
+
+\begin{arnoldprob}[5]
+令 $U(r) = -k r^{-\beta}\ (0 < \beta < 2)$，求 $\Phi_0 = \lim_{E \to -0} \Phi$。
+\end{arnoldprob}
+\begin{arnoldsol}
+$\Phi_0 = \int_0^1 \dd x / \sqrt{x^\beta - x^2} = \pi/(2 - \beta)$。注意 $\Phi_0$ 不依赖于 $M$。
+\end{arnoldsol}
+
+\begin{arnoldprob}[6]
+求出所有的有心场，其中有有界轨道存在而且为封闭。
+\end{arnoldprob}
+\begin{arnoldsol}
+$U = ar^2$ 或 $U = -k/r$。
+
+若一切有界轨道都是封闭的，则特别应有 $\Phi_{\mathrm{cir}} = 2\pi \cdot (m/n) = \const$。由问题~3，$U = a r^\alpha\ (\alpha \geqslant -2)$ 或 $U = b\ln r\ (\alpha = 0)$。在这两个情况下均有 $\Phi_{\mathrm{cir}} = \pi/\sqrt{\alpha + 2}$。若 $\alpha > 0$，则按问题~4，$\lim_{E \to \infty} \Phi(E, M) = \pi/2$，所以 $\Phi_{\mathrm{cir}} = \pi/2,\ \alpha = 2$。若 $\alpha < 0$，由问题~5，$\lim_{E \to -0} \Phi(E, M) = \pi/(2 + \alpha)$，因此 $\pi/(2 + \alpha) = \pi/\sqrt{2 + \alpha},\ \alpha = -1$。在 $\alpha = 0$ 时，我们可得 $\Phi_{\mathrm{cir}} = \pi/\sqrt{2}$ 与 $2\pi$ 不可通约。因此，只有在 $U = ar^2$ 或 $U = -k/r$ 的场中，才可能所有有界轨道都是封闭的。在 $U = ar^2$ 的场中，所有轨道都是封闭的（为中心在 $O$ 的椭圆，参看第~5 节例~1）。在场 $U = -k/r$ 中，所有有界轨道也都是封闭的，也都是椭圆，这一点下面就会看到。
+\end{arnoldsol}
+
+\subsection*{E \quad 刻卜勒问题}
+
+这个问题讲的是位能 $U = -k/r$ 的有心场中的运动，因此 $V(r) = -(k/r) + (M^2/2r^2)$（图~\ref{fig:034}）。
+
+由一般公式
+\[
+  \varphi = \int \frac{(M/r^2)\,\dd r}{\sqrt{2\bigl(E - V(r)\bigr)}},
+\]
+积分后有
+\[
+  \varphi = \arccos \frac{\dfrac{M}{r} - \dfrac{k}{M}}{\sqrt{2E + \dfrac{k^2}{M^2}}}.
+\]
+对此式应加一个任意常数。我们设它为 $0$；这等价于假设把角 $\varphi$ 的参考系原点取在近心点。引入以下记号：
+\[
+  \frac{M^2}{k} = p, \qquad \sqrt{1 + \frac{2EM^2}{k^2}} = e.
+\]
+现在我们有 $\varphi = \arccos\bigl(((p/r) - 1)/e\bigr)$，亦即
+\[
+  r = \frac{p}{1 + e\cos\varphi}.
+\]
+这就是圆锥截线的焦方程。$E < 0$ 时运动是有界的（图~\ref{fig:035}）。这里 $e < 1$，即此圆锥截线是椭圆。$p$ 称为椭圆的参数，$e$ 为离心率。刻卜勒由观测火星运行而发现的第一定律就是：行星划出椭圆，太阳在其中一个焦点上。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.45\linewidth}
+    \centering
+    \input{figures/tikz/fig034.tex}
+    \caption{刻卜勒问题的有效位能}
+    \label{fig:034}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.52\linewidth}
+    \centering
+    \input{figures/tikz/fig035.tex}
+    \caption{刻卜勒椭圆}
+    \label{fig:035}
+  \end{minipage}
+\end{figure}
+
+若设行星在有心的引力场中运动，则刻卜勒第一定律蕴含了牛顿的引力定律：$U = -(k/r)$（参见上面的~D）。
+
+参数和离心率与半轴间的关系有公式
+\[
+  2a = \frac{p}{1 - e} + \frac{p}{1 + e} = \frac{2p}{1 - e^2},
+\]
+即
+\[
+  a = \frac{p}{1 - e^2},
+\]
+$e = c/a = \sqrt{a^2 - b^2}/a$，$c = ae$ 是中心到焦点的距离（图~\ref{fig:035}）。
+
+\begin{remark}
+具有小离心率的椭圆很近似于圆\footnote{让一束光落在一杯茶中心附近，就容易观察在焦点处现象。理由是，由椭圆的焦点出发，由一个焦点发出的波会聚焦在另一个焦点上。}。如果焦点到中心的距离是一阶小量，则两半轴之差是二阶小量：$b = a\sqrt{1 - e^2} \approx a\bigl(1 - \frac{1}{2}e^2\bigr)$。例如，半长轴为 $10\,\mathrm{cm}$、离心率为 $0.1$ 的椭圆，两半轴之差是 $0.5\,\mathrm{mm}$，而焦点到中心的距离是 $1\,\mathrm{cm}$。
+
+行星轨道的离心率都很小。因此刻卜勒原来是这样提出第一定律的：行星沿圆周绕太阳运动，但太阳并不在中心上。
+\end{remark}
+
+刻卜勒第二定律：面积速度为常数。这在任意有心场中都成立。
+
+刻卜勒第三定律说，绕椭圆轨道的周期只依赖于长半轴之大小。
+
+两行星在不同椭圆轨道上旋转周期平方之比等于其长半轴立方之比\footnote{这里行星就意味着有心场中的质点。}。
+
+\begin{proof}
+用 $T$ 表示旋转周期，$S$ 表示动径在时间 $T$ 内扫过的面积。因为 $M/2$ 即面积速度，$2S = MT$，但椭圆面积等于 $\pi ab$，所以 $T = 2\pi ab/M$。因为由 $a = p/(1 - e^2)$ 可得
+\[
+  a = \frac{M^2/k}{2|E|M^2/k^2} = \frac{k}{2|E|}, \qquad
+  b = \frac{M^2}{k}\cdot\frac{1}{\sqrt{2|E|}\,\dfrac{M}{k}} = \frac{M}{\sqrt{2|E|}},
+\]
+所以 $T = 2\pi\bigl(k/(\sqrt{2|E|})^3\bigr)$；但 $2|E| = k/a$，所以
+\[
+  T = 2\pi a^{3/2} k^{-1/2}.
+\]
+\end{proof}
+
+我们要注意，总能量只依赖于轨道的长半轴 $a$，所以从半径为 $a$ 的圆到长为 $2a$ 的线段，这一套椭圆轨道的总能量都相同。
+
+\begin{arnoldprob}
+设卫星在离地 $300$ 公里处进入圆形轨道时，速度方向比原定方向向地偏 $1^\circ$。近地点变多少？
+\end{arnoldprob}
+\begin{arnoldsol}
+近地点高度要少大约 $110\,\mathrm{km}$。
+\end{arnoldsol}
+\begin{arnoldhint}
+轨道与圆只差二阶小量，将它舍去。因为初始能量有预定值，半径也有预定值，所以把预定轨道扭转 $1^\circ$ 即得真轨道（图~\ref{fig:036}）。
+\end{arnoldhint}
+
+\begin{center}
+  \input{figures/tikz/fig036.tex}
+  \captionof{figure}{一个接近于圆的轨道}
+  \label{fig:036}
+\end{center}
+
+\begin{arnoldprob}
+若真速度比原定速度少 $1\,\mathrm{m/sec}$，近地点变多少？
+\end{arnoldprob}
+
+\begin{arnoldprob}
+第一宇宙速度即沿半径接近地球半径的圆形轨道运动的速度。求第一宇宙速度 $v_1$ 之大小，并证明 $v_2 = \sqrt{2}v_1$（参见节~3B）。
+\end{arnoldprob}
+\begin{arnoldsol}
+$8.1\,\mathrm{km/sec}$。
+\end{arnoldsol}
+
+\begin{arnoldprob}\hspace{-1em}\footnote{此题引自 V. V. 别列茨基写的有趣的书，V. V. Beletskii [1]。}\hspace{1em}
+宇航员 A.~列昂诺夫在外空行走时把他的电影摄影机镜头盖向地球抛去。取抛掷速度为 $10\,\mathrm{m/sec}$，描述这镜头盖相对于空间船的运动。
+\end{arnoldprob}
+\begin{arnoldsol}
+镜头盖相对于宇航员大体上作椭圆运动，长半轴约 $32\,\mathrm{km}$，短半轴约 $16\,\mathrm{km}$。椭圆中心将在宇航员轨道前方 $16\,\mathrm{km}$ 处，而绕椭圆旋转周期等于宇宙飞船绕轨道的周期。
+\end{arnoldsol}
+\begin{arnoldhint}
+以宇宙飞船圆形轨道之半径为长度单位，并取时间单位使绕轨道的周期为 $2\pi$。我们要研究牛顿方程
+\[
+  \ddot{\boldsymbol{r}} = -\frac{\boldsymbol{r}}{r^3}
+\]
+接近于圆的解，而 $r_0 = 1,\ \varphi_0 = t$。求以下形状的解：
+\[
+  r = r_0 + r_1, \qquad \varphi = \varphi_0 + \varphi_1, \qquad r_1 \ll 1,\quad \varphi_1 \ll 1.
+\]
+由解对初始值的可微性定理知，函数 $r_1(t)$ 和 $\varphi_1(t)$ 适合一组线性微分方程（变分方程），只相差一个高阶小量而以初始偏离为一阶小量。
+
+将 $r$ 与 $\varphi$ 的表达式代入牛顿方程，经过简单的计算即得变分方程为
+\[
+  \ddot{r}_1 = 3r_1 + 2\dot{\varphi}_1, \qquad \ddot{\varphi}_1 = -2\dot{r}_1.
+\]
+按已知初始值 $\bigl(r_1(0) = \varphi_1(0) = \dot{\varphi}_1(0) = 0,\ \dot{r}_1(0) = -1/800\bigr)$ 解出这些方程后，即得上面给的答案。
+
+舍去二阶小量的效应低于已得结果的 $1/800$（即每周 $10$ 米的数量级）。因此，镜头盖每一个半小时转一周即一个 $30\,\mathrm{km}$ 的椭圆，在地球的反面赶上宇宙飞船并在距它数十米处赶过它。
+
+当然，在计算中我们略去了轨道对圆的偏移以及重力以外其它力的效应，等等。
+\end{arnoldhint}
+
+% ============================================================
+\section{\S 9\quad 三维空间中质点的运动}
+% ============================================================
+
+在本节中我们要定义关于一个轴的角动量，并且证明在轴对称场中的运动，它是守恒的。
+
+关于平面运动所得到的一切结果，都很容易移到空间运动中来。
+
+\subsection*{A \quad 保守场}
+
+考虑保守场中的运动
+\[
+  \ddot{\boldsymbol{r}} = -\frac{\partial U}{\partial \boldsymbol{r}},
+\]
+其中 $U = U(\boldsymbol{r}),\ \boldsymbol{r} \in E^3$。
+
+能量守恒定律仍成立：
+\[
+  \frac{\dd E}{\dd t} = 0, \qquad \text{其中 } E = \frac{1}{2}\dot{\boldsymbol{r}}^2 + U(\boldsymbol{r}).
+\]
+
+\subsection*{B \quad 有心场}
+
+对于有心场中的运动，$\boldsymbol{M} = [\boldsymbol{r}, \dot{\boldsymbol{r}}]$ 不变；即 $\frac{\dd\boldsymbol{M}}{\dd t} = \boldsymbol{0}$。
+
+每个有心场都是保守的（证明与二维情况相同），而且
+\[
+  \frac{\dd\boldsymbol{M}}{\dd t} = [\dot{\boldsymbol{r}}, \dot{\boldsymbol{r}}] + [\boldsymbol{r}, \ddot{\boldsymbol{r}}] = \boldsymbol{0}.
+\]
+这是由于 $\ddot{\boldsymbol{r}} = -(\partial U/\partial \boldsymbol{r})$，而因为场是有心的，所以 $\frac{\partial U}{\partial \boldsymbol{r}}$ 与 $\boldsymbol{r}$ 共线。
+
+\begin{corollary}
+在有心场中的运动，其轨道总是平面曲线。
+\end{corollary}
+
+\begin{proof}
+$(\boldsymbol{M}, \boldsymbol{r}) = ([\boldsymbol{r}, \dot{\boldsymbol{r}}], \boldsymbol{r}) = 0$；所以 $\boldsymbol{r}(t) \perp \boldsymbol{M}$，又因 $\boldsymbol{M} = \const$，所有轨道都位于垂直于 $\boldsymbol{M}$ 的平面上\footnote{$\boldsymbol{M} = \boldsymbol{0}$ 的情况留给读者。}。
+\end{proof}
+
+因此三维空间有心场的轨道的研究化为前节中研究过的平面问题。
+
+\begin{arnoldprob}
+研究 $n$ 维欧氏空间中有心场中的运动。
+\end{arnoldprob}
+
+\subsection*{C \quad 轴对称场}
+
+\begin{definition}
+若 $E^3$ 中一个矢量场对一个旋转群不变，而且这些旋转使某轴上各点不动，则称为具有轴对称。
+\end{definition}
+
+\begin{arnoldprob}
+证明若一个场是轴对称而且保守的，则其中的位能形如 $U = U(r, z)$，$r, \varphi, z$ 是柱坐标。
+\end{arnoldprob}
+
+特别是由此可知，场中的矢量均位于过 $z$ 轴的平面中。
+
+作为这种场的例子可取旋转体产生的引力场。
+
+令轴为 $z$ 轴，由三维欧氏空间 $E^3$ 中的矢量 $\boldsymbol{e}_z$ 规定其指向；$\boldsymbol{F}$ 为欧氏线性空间 $\R^3$ 中一个矢量；$O$ 是 $z$ 轴上一点，$\boldsymbol{r} = x - O \in \R^3$ 为点 $x \in E^3$ 相对于 $O$ 的动径（图~\ref{fig:037}）。
+
+\begin{definition}
+作用在点 $\boldsymbol{r}$ 的矢量 $\boldsymbol{F}$ 对于 $z$ 轴的矩 $M_z$，即该矢量 $\boldsymbol{F}$ 对此轴上某点的矩在 $z$ 轴上的投影：
+\[
+  M_z = (\boldsymbol{e}_z, [\boldsymbol{r}, \boldsymbol{F}]).
+\]
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig037.tex}
+  \caption{矢量 $\boldsymbol{F}$ 对一轴的矩}
+  \label{fig:037}
+\end{figure}
+
+数 $M_z$ 之大小并不依赖于 $z$ 轴上 $O$ 点的选取。事实上，若考虑轴上的 $O'$ 点，由混合积的性质\footnote{$(\boldsymbol{A}, [\boldsymbol{B}, \boldsymbol{C}])$ 对于 $\boldsymbol{A}, \boldsymbol{B}, \boldsymbol{C}$ 是轮换对称的。——日译本注}，
+\[
+  M_z' = (\boldsymbol{e}_z, [\boldsymbol{r}', \boldsymbol{F}]) = ([\boldsymbol{e}_z, \boldsymbol{r}'], \boldsymbol{F}) = ([\boldsymbol{e}_z, \boldsymbol{r}], \boldsymbol{F}) = M_z.
+\]
+
+\begin{remark}
+$M_z$ 依赖于 $z$ 轴上指向的选择：若把 $\boldsymbol{e}_z$ 改成 $-\boldsymbol{e}_z$，$M_z$ 将要变号。
+\end{remark}
+
+\begin{theorem}
+在对 $z$ 轴为轴对称的保守场中的运动，速度关于 $z$ 轴之矩守恒。
+\end{theorem}
+
+\begin{proof}
+$M_z = (\boldsymbol{e}_z, [\boldsymbol{r}, \dot{\boldsymbol{r}}])$。因为 $\ddot{\boldsymbol{r}} = \boldsymbol{F}$，所以 $\boldsymbol{r}$ 与 $\ddot{\boldsymbol{r}}$ 位于过 $z$ 轴的同一平面内，而因此 $[\boldsymbol{r}, \ddot{\boldsymbol{r}}]$ 与 $\boldsymbol{e}_z$ 垂直。所以
+\[
+  \dot{M}_z = (\boldsymbol{e}_z, [\dot{\boldsymbol{r}}, \dot{\boldsymbol{r}}]) + (\boldsymbol{e}_z, [\boldsymbol{r}, \ddot{\boldsymbol{r}}]) = 0.
+\]
+\end{proof}
+
+\begin{remark}
+对任意力场，只要 $\boldsymbol{F}$ 在 $\boldsymbol{r}$ 与 $\boldsymbol{e}_z$ 所张的平面内，这个证明总是适用的。
+\end{remark}
+
+% ============================================================
+\section{\S 10\quad \texorpdfstring{$n$}{n} 质点力学系的运动}
+% ============================================================
+
+我们将在本节中证明对于 $E^3$ 中的质点组也有能量、动量和角动量的守恒性。
+
+\subsection*{A \quad 内力和外力}
+
+质量为 $m_i$、动径为 $\boldsymbol{r}_i \in E^3$ 的 $n$ 质点力学系的牛顿运动方程是
+\[
+  m_i\ddot{\boldsymbol{r}}_i = \boldsymbol{F}_i, \qquad i = 1, 2, \dots, n.
+\]
+矢量 $\boldsymbol{F}_i$ 称为作用在第 $i$ 个质点上的力。
+
+力 $\boldsymbol{F}_i$ 要由实验确定。我们时常在一个力学系中看到，对于两个质点，这些力大小相等，作用在两点连线上而方向相反（图~\ref{fig:038}）。这种力称为相互作用力（例：万有引力）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig038.tex}
+  \caption{相互作用力}
+  \label{fig:038}
+\end{figure}
+
+如果作用于一力学系的每一点上的力都是相互作用力，这个力学系称为封闭的。由定义，作用在一封闭系之第 $i$ 个质点上的力是
+\[
+  \boldsymbol{F}_i = \sum_{\substack{j=1 \\ j \neq i}}^{n} \boldsymbol{F}_{ij},
+\]
+力 $\boldsymbol{F}_{ij}$ 就是第 $j$ 质点作用在第 $i$ 质点上的力。
+
+因为力 $\boldsymbol{F}_{ij}$ 与 $\boldsymbol{F}_{ji}$ 是相反的（$\boldsymbol{F}_{ij} = -\boldsymbol{F}_{ji}$），我们可以把它们写成 $\boldsymbol{F}_{ij} = f_{ij}\boldsymbol{e}_{ij}$，$f_{ij} = f_{ji}$ 是力的大小，$\boldsymbol{e}_{ij}$ 是由第 $i$ 点到第 $j$ 点的方向上之单位矢量。
+
+若此力学系不封闭，时常可将作用于其上的力写成
+\[
+  \boldsymbol{F}_i = \sum_{j \neq i} \boldsymbol{F}_{ij} + \boldsymbol{F}_i',
+\]
+$\boldsymbol{F}_{ij}$ 是相互作用力，而 $\boldsymbol{F}_i'(\boldsymbol{r}_i)$ 是所谓外力。
+
+\begin{example}
+（图~\ref{fig:039}）把一个封闭力学系分为两部分 $\mathrm{I}$ 和 $\mathrm{II}$。作用在力学系 $\mathrm{I}$ 之第 $i$ 个质点上的力 $\boldsymbol{F}_i$ 是由力学系 $\mathrm{I}$ 内部各点之相互作用力和由力学系 $\mathrm{II}$ 的各质点作用在第 $i$ 质点上之力所决定的，即
+\[
+  \boldsymbol{F}_i = \sum_{\substack{j \in \mathrm{I} \\ j \neq i}} \boldsymbol{F}_{ij} + \boldsymbol{F}_i'.
+\]
+$\boldsymbol{F}_i'$ 相对于力学系 $\mathrm{I}$ 是外力。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig039.tex}
+  \caption{内力和外力}
+  \label{fig:039}
+\end{figure}
+
+\subsection*{B \quad 动量守恒定律}
+
+\begin{definition}
+力学系的动量即矢量
+\[
+  \boldsymbol{P} = \sum_{i=1}^{n} m_i\dot{\boldsymbol{r}}_i.
+\]
+\end{definition}
+
+\begin{theorem}
+一力学系动量的变率等于作用于其各点上外力之和。
+\end{theorem}
+
+\begin{proof}
+\[
+  \frac{\dd\boldsymbol{P}}{\dd t} = \sum_{i=1}^{n} m_i\ddot{\boldsymbol{r}}_i = \sum_{i=1}^{n} \boldsymbol{F}_i = \sum_{i,j} \boldsymbol{F}_{ij} + \sum_{i} \boldsymbol{F}_i' = \sum_{i} \boldsymbol{F}_i'.
+\]
+这是因为，由 $\boldsymbol{F}_{ij} = -\boldsymbol{F}_{ji}$ 有 $\sum_{i,j} \boldsymbol{F}_{ij} = \boldsymbol{0}$。
+\end{proof}
+
+\begin{corollary}[1]
+封闭系统的动量守恒。
+\end{corollary}
+
+\begin{corollary}[2]
+若作用于一力学系之外力的和垂直于 $x$ 轴，则动量在 $x$ 轴上的投影 $P_x$ 守恒，即 $P_x = \const$。
+\end{corollary}
+
+\begin{definition}
+力学系的质心即点
+\[
+  \boldsymbol{r} = \frac{\sum m_i \boldsymbol{r}_i}{\sum m_i}.
+\]
+\end{definition}
+
+\begin{arnoldprob}
+证明质心是确定的，即不依赖于动径的参照点的选择。
+\end{arnoldprob}
+
+力学系的动量等于位于质心而质量为 $\sum m_i$ 的质点的动量。事实上，$\bigl(\sum m_i\bigr)\boldsymbol{r} = \sum m_i\boldsymbol{r}_i$，由此有 $\bigl(\sum m_i\bigr)\dot{\boldsymbol{r}} = \sum m_i\dot{\boldsymbol{r}}_i$。
+
+现在可以把关于动量的定理表述为关于质心运动的定理。
+
+\begin{theorem}
+质心的运动相同于全部质量和外力均集中于它所得的运动。
+\end{theorem}
+
+\begin{proof}
+$\bigl(\sum m_i\bigr)\dot{\boldsymbol{r}} = \boldsymbol{P}$，所以 $\bigl(\sum m_i\bigr)\ddot{\boldsymbol{r}} = \dd\boldsymbol{P}/\dd t = \sum \boldsymbol{F}_i'$。
+\end{proof}
+
+\begin{corollary}
+若一力学系是封闭的，其质心作匀速直线运动。
+\end{corollary}
+
+\subsection*{C \quad 角动量守恒}
+
+\begin{definition}
+质量为 $m$ 的质点相对于点 $O$ 的角动量即其动量矢量关于 $O$ 点之矩：
+\[
+  \boldsymbol{M} = [\boldsymbol{r}, m\dot{\boldsymbol{r}}].
+\]
+力学系关于 $O$ 的角动量即其中各质点角动量之和：
+\[
+  \boldsymbol{M} = \sum_{i=1}^{n} [\boldsymbol{r}_i, m_i\dot{\boldsymbol{r}}_i].
+\]
+\end{definition}
+
+\begin{theorem}
+力学系角动量之变率等于作用于其各质点上之外力力矩\footnote{力矩英语中也叫作 torque。——英译本注}之和。
+\end{theorem}
+
+\begin{proof}
+\[
+  \frac{\dd\boldsymbol{M}}{\dd t} = \sum_{i=1}^{n} [\dot{\boldsymbol{r}}_i, m_i\dot{\boldsymbol{r}}_i] + \sum_{i=1}^{n} [\boldsymbol{r}_i, m_i\ddot{\boldsymbol{r}}_i].
+\]
+第一项等于 $\boldsymbol{0}$，第二项由牛顿运动方程等于
+\[
+  \sum_{i=1}^{n} [\boldsymbol{r}_i, \boldsymbol{F}_i] = \sum_{i=1}^{n} \Bigl[\boldsymbol{r}_i,\, \sum_{j \neq i}\boldsymbol{F}_{ij} + \boldsymbol{F}_i'\Bigr] = \sum_{i=1}^{n} [\boldsymbol{r}_i, \boldsymbol{F}_i'].
+\]
+两相互作用力力矩之和为 $\boldsymbol{0}$，因为 $\boldsymbol{F}_{ij} = -\boldsymbol{F}_{ji}$，故
+\[
+  [\boldsymbol{r}_i, \boldsymbol{F}_{ij}] + [\boldsymbol{r}_j, \boldsymbol{F}_{ji}] = [\boldsymbol{r}_i - \boldsymbol{r}_j, \boldsymbol{F}_{ij}] = \boldsymbol{0}.
+\]
+因此，一切相互作用力力矩之和为 $\boldsymbol{0}$：
+\[
+  \sum_{i=1}^{n} \Bigl[\boldsymbol{r}_i,\, \sum_{j \neq i}\boldsymbol{F}_{ij}\Bigr] = \boldsymbol{0}.
+\]
+所以，$\dd\boldsymbol{M}/\dd t = \sum_{i=1}^{n} [\boldsymbol{r}_i, \boldsymbol{F}_i']$。
+\end{proof}
+
+\begin{corollary}[1（角动量守恒定律）]
+若一力学系是封闭的，则 $\boldsymbol{M} = \const$。
+\end{corollary}
+
+我们记外力力矩之和为 $\boldsymbol{N} = \sum_{i=1}^{n} [\boldsymbol{r}_i, \boldsymbol{F}_i']$。于是由上面之定理 $\dd\boldsymbol{M}/\dd t = \boldsymbol{N}$，由此又有
+
+\begin{corollary}[2]
+若外力相对于 $z$ 轴之矩为 $0$，则 $M_z$ 为常数。
+\end{corollary}
+
+\subsection*{D \quad 能量守恒定律}
+
+\begin{definition}
+质量为 $m$ 的质点之动能为
+\[
+  T = \frac{m\dot{\boldsymbol{r}}^2}{2}.
+\]
+\end{definition}
+
+\begin{definition}
+质点组之动能为各点动能之和：
+\[
+  T = \sum_{i=1}^{n} \frac{m_i\dot{\boldsymbol{r}}_i^2}{2},
+\]
+$m_i$ 为该质点之质量；$\dot{\boldsymbol{r}}_i$ 为其速度。
+\end{definition}
+
+\begin{theorem}
+力学系动能的增量等于作用于其各点上的力所作的功之和。
+\end{theorem}
+
+\begin{proof}
+\[
+  \frac{\dd T}{\dd t} = \sum_{i=1}^{n} m_i(\dot{\boldsymbol{r}}_i, \ddot{\boldsymbol{r}}_i) = \sum_{i=1}^{n} (\dot{\boldsymbol{r}}_i, m_i\ddot{\boldsymbol{r}}_i) = \sum_{i=1}^{n} (\dot{\boldsymbol{r}}_i, \boldsymbol{F}_i).
+\]
+所以
+\[
+  T(t) - T(t_0) = \int_{t_0}^{t} \frac{\dd T}{\dd t}\,\dd t = \sum_{i=1}^{n} \int_{t_0}^{t} (\dot{\boldsymbol{r}}_i, \boldsymbol{F}_i)\,\dd t = \sum_{i=1}^{n} A_i.
+\]
+\end{proof}
+
+$E^3$ 中 $n$ 个质点的力学系的构形空间是 $n$ 个欧氏空间的直积：$E^{3n} = E^3 \times \cdots \times E^3$。它也有欧氏空间的构造。
+
+令 $\boldsymbol{r} = (\boldsymbol{r}_1, \dots, \boldsymbol{r}_n)$ 为构形空间中一点的动径，$\boldsymbol{F} = (\boldsymbol{F}_1, \dots, \boldsymbol{F}_n)$ 是力矢量。可将以上定理写成
+\[
+  T(t_1) - T(t_0) = \int_{\boldsymbol{r}(t_0)}^{\boldsymbol{r}(t_1)} (\boldsymbol{F}, \dd\boldsymbol{r}) = \int_{t_0}^{t_1} (\dot{\boldsymbol{r}}, \boldsymbol{F})\,\dd t.
+\]
+换言之：动能的增量等于构形空间中的“力” $\boldsymbol{F}$ 沿“路径” $\boldsymbol{r}(t)$ 所作的功。
+
+\begin{definition}
+力学系称为保守的，若其中的力只依赖于此力学系中一点的位置（$\boldsymbol{F} = \boldsymbol{F}(\boldsymbol{r})$），而且 $\boldsymbol{F}$ 沿任一路径之功只依赖于路径的起点与终点：
+\[
+  \int_{M_1}^{M_2} (\boldsymbol{F}, \dd\boldsymbol{r}) = \Phi(M_1, M_2).
+\]
+\end{definition}
+
+\begin{theorem}
+力学系是保守系的充分必要条件是其中存在位能，即存在一函数 $U(\boldsymbol{r})$ 使
+\[
+  \boldsymbol{F} = -\frac{\partial U(\boldsymbol{r})}{\partial \boldsymbol{r}}.
+\]
+\end{theorem}
+
+\begin{proof}
+参照节~6B。
+\end{proof}
+
+\begin{theorem}
+保守系的总能量（$E = T + U$）在运动中守恒：$E(t_1) = E(t_0)$。
+\end{theorem}
+
+\begin{proof}
+由上面已证的可知
+\[
+  T(t_1) - T(t_0) = \int_{\boldsymbol{r}(t_0)}^{\boldsymbol{r}(t_1)} (\boldsymbol{F}, \dd\boldsymbol{r}) = U(\boldsymbol{r}(t_0)) - U(\boldsymbol{r}(t_1)).
+\]
+\end{proof}
+
+把作用在一个力学系上各点的力分为相互作用力和外力：
+\[
+  \boldsymbol{F}_i = \sum_{j \neq i} \boldsymbol{F}_{ij} + \boldsymbol{F}_i',
+\]
+这里 $\boldsymbol{F}_{ij} = -\boldsymbol{F}_{ji} = f_{ij}\boldsymbol{e}_{ij}$。
+
+\begin{proposition}
+若相互作用力只依赖于距离，$f_{ij} = f_{ij}(|\boldsymbol{r}_i - \boldsymbol{r}_j|)$，则这些力是保守的。
+\end{proposition}
+
+\begin{proof}
+若一力学系中只有两点 $i$ 和 $j$，容易看到相互作用位能由以下公式给出：
+\[
+  U_{ij}(r) = -\int_{r_0}^{r} f_{ij}(\rho)\,\dd\rho,
+\]
+\[
+  -\frac{\partial U_{ij}(|\boldsymbol{r}_i - \boldsymbol{r}_j|)}{\partial \boldsymbol{r}_i} = f_{ij}\frac{\partial|\boldsymbol{r}_i - \boldsymbol{r}_j|}{\partial \boldsymbol{r}_i} = f_{ij}\boldsymbol{e}_{ji}.
+\]
+因此所有点的相互作用位能为
+\[
+  U(\boldsymbol{r}) = \sum_{i > j} U_{ij}(|\boldsymbol{r}_i - \boldsymbol{r}_j|).
+\]
+\end{proof}
+
+若外力也是保守的，即有 $\boldsymbol{F}_i' = -(\partial U_i'/\partial \boldsymbol{r}_i)$，则此力学系是保守的，而其总位能为
+\[
+  U(\boldsymbol{r}) = \sum_{i > j} U_{ij} + \sum_{i} U_i'(\boldsymbol{r}_i).
+\]
+对这样一个力学系，总的机械能
+\[
+  E = T + U = \sum_{i} \frac{m_i\dot{\boldsymbol{r}}_i^2}{2} + \sum_{i > j} U_{ij} + \sum_{i} U_i'
+\]
+是守恒的。
+
+若力学系不是保守的，则总机械能一般不守恒。
+
+\begin{definition}
+机械能的减少量 $E(t_0) - E(t_1)$ 称为非机械能 $E'$ 的增加量：
+\[
+  E'(t_1) - E'(t_0) = E(t_0) - E(t_1).
+\]
+\end{definition}
+
+\begin{theorem}[能量守恒定律]
+总能量 $H = E + E'$ 守恒。
+\end{theorem}
+
+这定理是以上定义的明显推论。它的价值在于，在具体的物理系统中，可以找到非机械能的大小用其它物理量（温度等）描述的表达式。
+
+\subsection*{E \quad 例：二体问题}
+
+设有质量为 $m_1$ 和 $m_2$ 的两质点相互作用位能为 $U$，因此，运动方程的形状是
+\[
+  m_1\ddot{\boldsymbol{r}}_1 = -\frac{\partial U}{\partial \boldsymbol{r}_1}, \qquad
+  m_2\ddot{\boldsymbol{r}}_2 = -\frac{\partial U}{\partial \boldsymbol{r}_2}, \qquad
+  U = U(|\boldsymbol{r}_1 - \boldsymbol{r}_2|).
+\]
+
+\begin{theorem}
+二体问题中 $\boldsymbol{r} = \boldsymbol{r}_2 - \boldsymbol{r}_1$ 随时间变化的方式与一个质量为 $m = m_1 m_2 / (m_1 + m_2)$\footnote{称为换算质量。——日译本注}的质点在位能为 $U(|\boldsymbol{r}|)$ 的场中之运动一样。
+\end{theorem}
+
+\begin{proof}
+我们用 $\boldsymbol{r}_0$ 表示质心的动径：$\boldsymbol{r}_0 = (m_1\boldsymbol{r}_1 + m_2\boldsymbol{r}_2)/(m_1 + m_2)$。由动量守恒原理，点 $\boldsymbol{r}_0$ 作匀速直线运动。
+
+现在看矢量 $\boldsymbol{r} = \boldsymbol{r}_1 - \boldsymbol{r}_2$。用 $m_2$ 乘第一个运动方程，用 $m_1$ 乘第二个，相减即有
+\[
+  m_1 m_2 \ddot{\boldsymbol{r}} = -(m_1 + m_2)\frac{\partial U}{\partial \boldsymbol{r}},
+\]
+其中 $U = U(|\boldsymbol{r}_1 - \boldsymbol{r}_2|) = U(|\boldsymbol{r}|)$。
+\end{proof}
+
+特别是在牛顿引力问题的情况下，这两个质点分别描出一圆锥截线，它们有一个公共的焦点即两点的质心（图~\ref{fig:040}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig040.tex}
+  \caption{二体问题}
+  \label{fig:040}
+\end{figure}
+
+\begin{arnoldprob}
+决定地心绕地球和月球之公共质心所描出的椭圆之长半轴。质心在地球之内还是在其外？（月球质量是地球质量的 $1/81$，月球与地球之平均距离为地球赤道半径的大约 $60$ 倍。）
+\end{arnoldprob}
+
+% ============================================================
+\section{\S 11\quad 相似性方法}
+% ============================================================
+
+应用相似性和量纲方法，有时可以不必解出运动方程而仅由其形状即可得到重要的讯息。这些方法的主要思想是作比例尺（关于时间、长度、质量等等）的变化而使运动方程形状不变。
+
+\subsection*{A \quad 例子}
+
+令 $\boldsymbol{r}(t)$ 满足方程 $m(\dd^2\boldsymbol{r}/\dd t^2) = -(\partial U/\partial\boldsymbol{r})$。我们取 $t_1 = \alpha t,\ m_1 = \alpha^2 m$，则 $\boldsymbol{r}(t_1)$ 适合方程 $m_1(\dd^2\boldsymbol{r}/\dd t_1^2) = -(\partial U/\partial\boldsymbol{r})$。换言之，有：
+
+若质点的质量减少到四分之一，则质点在同一力场中沿同一轨道快二倍运动\footnote{这里我们假设 $U$ 不依赖于 $m$。在引力场中，位能 $U$ 正比于 $m$，因而加速度不依赖于动点的质量 $m$。}。
+
+\subsection*{B \quad 一个问题}
+
+设一有心场的位能是 $\nu$ 次齐次函数，即有
+\[
+  U(\alpha\boldsymbol{r}) = \alpha^\nu U(\boldsymbol{r}) \qquad \text{对任意 } \alpha > 0.
+\]
+证明若曲线 $\gamma$ 是一个运动的轨道，则以 $\boldsymbol{r} = \boldsymbol{0}$ 为中心的位似于它的曲线 $\alpha\gamma$ 也是一个轨道（在适当初始条件下）。定出绕这些轨道循环时间的比。由此导出摆的振动（$\nu = 2$）的等时性和刻卜勒第三定律（$\nu = -1$）。
+
+\begin{arnoldprob}
+若一行星半径 $\alpha$ 倍于地球半径，而质量为 $\beta$ 倍，求重力加速度之比及其第一、第二宇宙速度与地球相应量之比。
+\end{arnoldprob}
+\begin{arnoldsol}
+$\gamma = \beta\alpha^{-2},\ \delta = \sqrt{\beta/\alpha}$。
+
+例如对于月球 $\alpha = 1/3.7,\ \beta = 1/81$，因此月球上之重力加速度大约为地球上的 $1/6$（$\gamma \approx 1/6$），而宇宙速度大约为地球的宇宙速度的 $1/5$（$\delta \approx 1/4.7$）。
+\end{arnoldsol}
+
+\begin{arnoldprob}\hspace{-1em}\footnote{引自 J. M. Smith, [1]。}\hspace{1em}
+沙漠上的动物必须能跑完两个水源之间的距离。这个动物能跑的最长时间怎样依赖于动物的大小 $L$？
+\end{arnoldprob}
+\begin{arnoldsol}
+正比于 $L$。
+
+动物贮水量正比于身体体积即 $L^3$；水的蒸发量正比于其表面积 $L^2$。所以能在两水源之间跑的最长时间正比于 $L$。
+
+我们还可看到，动物所能跑过的最大距离也正比于 $L$（参照下题）。
+\end{arnoldsol}
+
+\begin{arnoldprob}\hspace{-1em}\footnote{同上。}\hspace{1em}
+动物在平地上与上坡时的跑动速度怎样依赖于动物的大小 $L$？
+\end{arnoldprob}
+\begin{arnoldsol}
+在平地上 $\sim L^0$，上坡时 $\sim L^{-1}$。
+
+动物所能发出的功率正比于 $L^2$（肌肉耗用的百分比是恒定的，约 $25\%$，其余 $75\%$ 转化为热；热的散出正比于身体表面积 $L^2$，这意味着有效功率正比于 $L^2$）。
+
+空气阻力正比于速度平方和横截面面积，所以用于克服它的功率正比于 $v^2 L^2 v$。所以 $v^3 L^2 \sim L^2,\ v \sim L^0$。所以兔子在平地上跑动的速度并不比马慢，实际上不显著地依赖于其大小。
+
+上坡所需功率是 $mgv \sim L^3 v$；由于发出的功率 $\sim L^2$，我们得到 $v \sim L^{-1}$。事实是，狗很容易上坡，而马则要放慢步伐。
+\end{arnoldsol}
+
+\begin{arnoldprob}\hspace{-1em}\footnote{同上。}\hspace{1em}
+动物能跳的高度怎样依赖于其大小？
+\end{arnoldprob}
+\begin{arnoldsol}
+$\sim L^0$。
+
+要跳过高度 $h$ 需要能量正比于 $L^3 h$，肌肉力 $F$ 作的功正比于 $FL$。力 $F$ 正比于 $L^2$（因为骨骼强度正比于其断面）。所以 $L^3 h \sim L^2 L$，即所跳高度不依赖于动物大小。事实上，跳鼠\footnote{产于非洲沙漠中，善跳跃。——中译者注}和袋鼠能跳过大体相同的高度。
+\end{arnoldsol}

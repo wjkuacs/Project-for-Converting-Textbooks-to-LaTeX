@@ -1,0 +1,46 @@
+% 图1.2.3 α粒子被核式原子散射示意图
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    line width=0.65pt
+]
+    % 水平基准虚线（过核 O）
+    \draw[dashed, dash pattern=on 4pt off 3pt] (-2.9, -0.45) -- (2.9, -0.45);
+    % 入射粒子初始延伸线
+    \draw[dashed, dash pattern=on 4pt off 3pt] (-2.9, 0.0) -- (2.9, 0.0);
+
+    % 原子核 O (+Ze, M)
+    \fill[black] (0.55, -0.45) circle (0.06);
+    \node[above] at (0.55, -0.40) {$O$};
+    \node[below] at (0.55, -0.52) {$+Ze, M$};
+
+    % 双曲线散射轨迹（近似）
+    \draw[thick] (-2.9, 0.0)
+        .. controls (-1.1, 0.0) and (-0.2, 0.05) .. (0.35, 0.42)
+        -- (2.20, 1.68);
+    % 入射速度箭头
+    \draw[->, thick] (-2.2, 0.0) -- (-1.6, 0.0);
+    \node[above] at (-2.05, 0.06) {$+2e, v, m, E$};
+    % 出射速度箭头 v'
+    \draw[->, thick] (0.20, 0.32) -- (0.72, 0.67);
+    \node[above left] at (0.52, 0.56) {$v'$};
+
+    % 渐近线（反向延长至 O）
+    \draw[dashed, dash pattern=on 4pt off 3pt] (0.55, -0.45) -- (2.55, 1.35);
+
+    % 矢径 r
+    \draw[->] (0.55, -0.45) -- (0.28, 0.37);
+    \node[left] at (0.38, -0.08) {$r$};
+
+    % 极角 φ（从右方基准线量至 r）
+    \draw[->] (1.05, -0.45) arc[start angle=0, end angle=108, radius=0.50];
+    \node[above right] at (0.98, -0.18) {$\varphi$};
+
+    % 散射角 θ（渐近线与水平线夹角）
+    \draw[->] (1.60, 0.0) arc[start angle=0, end angle=42, radius=0.55];
+    \node[right] at (1.55, 0.24) {$\theta$};
+
+    % 碰撞参数 b
+    \draw[<->] (2.25, -0.45) -- (2.25, 0.0);
+    \node[right] at (2.28, -0.22) {$b$};
+\end{tikzpicture}

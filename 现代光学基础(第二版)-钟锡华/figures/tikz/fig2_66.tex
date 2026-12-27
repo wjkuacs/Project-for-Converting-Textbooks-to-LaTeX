@@ -1,0 +1,42 @@
+\begin{tikzpicture}[scale=0.82, >=Stealth]
+  % (a) Linear polarization
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, gray] (-1.1,0) -- (1.1,0); \draw[->, gray] (0,-1.1) -- (0,1.1);
+    \draw[<->, very thick, blue!75!black] (-0.75,-0.55) -- (0.75,0.55);
+    \node[font=\scriptsize] at (0,-1.45) {(a) 线偏振光};
+  \end{scope}
+  % (b) Natural light
+  \begin{scope}[shift={(3.0,0)}]
+    \draw[->, gray] (-1.1,0) -- (1.1,0); \draw[->, gray] (0,-1.1) -- (0,1.1);
+    \foreach \a in {0,30,60,90,120,150} {
+      \draw[<->, thick, blue!75!black] (\a:-0.8) -- (\a:0.8);
+    }
+    \node[font=\scriptsize] at (0,-1.45) {(b) 自然光};
+  \end{scope}
+  % (c) Partially polarized light
+  \begin{scope}[shift={(6.0,0)}]
+    \draw[->, gray] (-1.1,0) -- (1.1,0); \draw[->, gray] (0,-1.1) -- (0,1.1);
+    \foreach \a/\r in {0/0.45,30/0.52,60/0.75,90/0.92,120/0.75,150/0.52} {
+      \draw[<->, thick, blue!75!black] (\a:-\r) -- (\a:\r);
+    }
+    \node[font=\scriptsize] at (0,-1.45) {(c) 部分偏振光};
+  \end{scope}
+  % (d) Circular polarization
+  \begin{scope}[shift={(0,-3.1)}]
+    \draw[->, gray] (-1.1,0) -- (1.1,0); \draw[->, gray] (0,-1.1) -- (0,1.1);
+    \draw[very thick, blue!75!black, postaction={decorate, decoration={markings, mark=at position 0.15 with {\arrow{Stealth}}, mark=at position 0.65 with {\arrow{Stealth}}}}] (0,0) circle (0.78);
+    \node[font=\scriptsize] at (0,-1.45) {(d) 圆偏振光};
+  \end{scope}
+  % (e) Upright elliptical
+  \begin{scope}[shift={(3.0,-3.1)}]
+    \draw[->, gray] (-1.1,0) -- (1.1,0); \draw[->, gray] (0,-1.1) -- (0,1.1);
+    \draw[very thick, blue!75!black, postaction={decorate, decoration={markings, mark=at position 0.15 with {\arrow{Stealth}}, mark=at position 0.65 with {\arrow{Stealth}}}}] (0,0) ellipse (0.9 and 0.52);
+    \node[font=\scriptsize] at (0,-1.45) {(e) 正椭圆偏振光};
+  \end{scope}
+  % (f) Tilted elliptical
+  \begin{scope}[shift={(6.0,-3.1)}]
+    \draw[->, gray] (-1.1,0) -- (1.1,0); \draw[->, gray] (0,-1.1) -- (0,1.1);
+    \draw[very thick, blue!75!black, rotate=32, postaction={decorate, decoration={markings, mark=at position 0.15 with {\arrow{Stealth}}, mark=at position 0.65 with {\arrow{Stealth}}}}] (0,0) ellipse (0.92 and 0.45);
+    \node[font=\scriptsize] at (0,-1.45) {(f) 斜椭圆偏振光};
+  \end{scope}
+\end{tikzpicture}

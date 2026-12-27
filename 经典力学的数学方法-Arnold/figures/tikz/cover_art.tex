@@ -1,0 +1,123 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings,shadings,calc}
+
+\definecolor{symDeep}{RGB}{12, 24, 54}
+\definecolor{symMid}{RGB}{22, 54, 104}
+\definecolor{symBlue}{RGB}{52, 118, 192}
+\definecolor{symCyan}{RGB}{106, 202, 236}
+\definecolor{symGold}{RGB}{240, 198, 102}
+\definecolor{symSoft}{RGB}{204, 224, 246}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % 16:9 封面画布 (16cm x 9cm)
+  \clip (0,0) rectangle (16,9);
+
+  % 深蓝渐变底色
+  \shade[left color=symDeep, right color=symMid, shading angle=135] (0,0) rectangle (16,9);
+
+  % 柔和光晕
+  \shade[inner color=symBlue!50!symMid, outer color=symDeep, opacity=0.48] (11.2, 4.7) circle (6.4cm);
+  \shade[inner color=symCyan!30!symMid, outer color=symMid, opacity=0.30] (4.4, 6.2) circle (4.6cm);
+
+  % 淡淡相空间网格
+  \draw[symSoft, opacity=0.09, thin, step=0.8] (0,0) grid (16,9);
+
+  % 左侧：单摆相图（分界线与闭轨族）
+  \begin{scope}[shift={(4.30, 4.55)}, scale=0.80]
+    % 坐标轴
+    \draw[symSoft!45, -{Stealth[length=5pt]}, line width=0.6pt] (-4.4, 0) -- (4.4, 0) node[right, symSoft!75, font=\footnotesize] {$q$};
+    \draw[symSoft!45, -{Stealth[length=5pt]}, line width=0.6pt] (0, -2.8) -- (0, 2.8) node[above, symSoft!75, font=\footnotesize] {$p$};
+
+    % 内部闭轨（天平动）
+    \foreach \e in {0.35, 0.72, 1.15, 1.55} {
+      \draw[symCyan, opacity=0.45, line width=0.75pt, domain=-180:180, samples=72]
+        plot ({acos(1-\e)*0.017453*cos(\x)}, {sqrt(2*\e)*sin(\x)*0.95});
+    }
+    % 分界线（猫眼）
+    \draw[symGold, line width=1.45pt, domain=-3.14:3.14, samples=61,
+      postaction={decorate},
+      decoration={markings,
+        mark=at position 0.30 with {\arrow[symGold]{Stealth[length=6pt]}},
+        mark=at position 0.72 with {\arrow[symGold]{Stealth[length=6pt]}}
+      }]
+      plot (\x, {1.75*cos(28.648*\x)});
+    \draw[symGold, line width=1.45pt, domain=-3.14:3.14, samples=61,
+      postaction={decorate},
+      decoration={markings,
+        mark=at position 0.30 with {\arrow[symGold]{Stealth[length=6pt,reversed]}},
+        mark=at position 0.72 with {\arrow[symGold]{Stealth[length=6pt,reversed]}}
+      }]
+      plot (\x, {-1.75*cos(28.648*\x)});
+
+    % 外部转动轨线
+    \foreach \h in {2.1, 2.65} {
+      \draw[symSoft, opacity=0.35, line width=0.7pt, domain=-4.1:4.1, samples=71]
+        plot (\x, {sqrt(\h + 1.5*cos(57.296*\x))});
+      \draw[symSoft, opacity=0.35, line width=0.7pt, domain=-4.1:4.1, samples=71]
+        plot (\x, {-sqrt(\h + 1.5*cos(57.296*\x))});
+    }
+
+    % 平衡点与鞍点
+    \fill[symCyan] (0,0) circle (2.2pt);
+    \fill[symGold] (-3.14,0) circle (2.4pt);
+    \fill[symGold] (3.14,0) circle (2.4pt);
+  \end{scope}
+
+  % 右侧：Liouville-Arnold 不变环面 T^n 与条件周期缠绕轨线
+  \begin{scope}[shift={(11.80, 4.55)}]
+    % 环面主体填充（挖去中心杏仁孔）
+    \fill[symBlue!55!symDeep, opacity=0.34, even odd rule]
+      (0,0) ellipse (3.15cm and 1.98cm)
+      (-1.18, 0.06) to[bend right=28] (1.18, 0.06)
+      to[bend right=24] (-1.18, 0.06);
+
+    % 柔和经线圈
+    \foreach \r/\ry in {2.45/1.48, 1.85/1.05} {
+      \draw[symSoft, opacity=0.16, thin] (0,0) ellipse (\r cm and \ry cm);
+    }
+
+    % 环面外边界
+    \draw[symCyan!85, line width=1.25pt] (0,0) ellipse (3.15cm and 1.98cm);
+
+    % 干净的中心孔洞（上沿略宽、下沿柔和收口）
+    \draw[symCyan!90, line width=1.15pt] (-1.35, 0.14) to[bend right=28] (1.35, 0.14);
+    \draw[symCyan!90, line width=1.15pt] (-1.05, -0.02) to[bend left=24] (1.05, -0.02);
+
+    % 环面上的条件周期轨线：背面虚线（透视感）+ 正面金线
+    % 3D 参数化环面 (R=2.15, r=0.95, 倾角 tilt=36deg):
+    % x(t) = (R + r*cos(q*t))*cos(p*t)
+    % y(t) = ((R + r*cos(q*t))*sin(p*t))*0.56 + r*sin(q*t)*0.78
+    \draw[symGold!55, dashed, line width=0.85pt, opacity=0.55,
+      domain=0:360, samples=181]
+      plot ({(2.12 + 0.92*cos(3*\x))*cos(\x)},
+            {(2.12 + 0.92*cos(3*\x))*sin(\x)*0.55 + 0.82*sin(3*\x)*0.76});
+
+    % 正面亮段（sin(q*t) > 0 或前半部分）分段高亮
+    \foreach \a/\b in {0/60, 120/180, 240/300} {
+      \draw[symGold, line width=1.55pt, opacity=0.95,
+        domain=\a:\b, samples=31,
+        postaction={decorate},
+        decoration={markings,
+          mark=at position 0.55 with {\arrow[symGold]{Stealth[length=5.5pt]}}
+        }]
+        plot ({(2.12 + 0.92*cos(3*\x))*cos(\x)},
+              {(2.12 + 0.92*cos(3*\x))*sin(\x)*0.55 + 0.82*sin(3*\x)*0.76});
+    }
+
+    % 标注 T^n
+    \node[symGold!95, font=\normalsize] at (2.75, 1.85) {$\mathbb{T}^n$};
+  \end{scope}
+
+  % 上下金色装饰线
+  \draw[symGold!75, line width=0.8pt] (0.7, 0.68) -- (15.3, 0.68);
+  \draw[symGold!75, line width=0.8pt] (0.7, 8.32) -- (15.3, 8.32);
+
+  % 底部与顶部经典辛几何公式水印
+  \node[symSoft, opacity=0.60, anchor=west, font=\normalsize] at (0.9, 1.12)
+    {$\omega^2 = \sum \mathrm{d}p_i \wedge \mathrm{d}q_i \qquad \dot{\boldsymbol{x}} = I\,\mathrm{d}H(\boldsymbol{x})$};
+  \node[symSoft, opacity=0.50, anchor=east, font=\small] at (15.1, 7.90)
+    {$\delta \int_{t_0}^{t_1} L(\boldsymbol{q}, \dot{\boldsymbol{q}}, t)\,\mathrm{d}t = 0$};
+\end{tikzpicture}
+\end{document}

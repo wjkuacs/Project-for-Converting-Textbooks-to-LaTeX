@@ -1,0 +1,42 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% (a) Incident beam perpendicular to macroscopic grating plane
+\begin{scope}[shift={(0,0)}]
+  % Sawtooth grating profile (vertical)
+  \draw[very thick,blue!70!black,fill=gray!20]
+    (0,-1.8) -- (0,-1.2) -- (0.35,-0.6) -- (0,-0.6) -- (0.35,0) -- (0,0) -- (0.35,0.6) -- (0,0.6) -- (0.35,1.2) -- (0,1.2) -- (0,1.8) -- (-0.25,1.8) -- (-0.25,-1.8) -- cycle;
+  % Period d
+  \draw[<->] (-0.45,0) -- (-0.45,0.6) node[midway,left] {$d$};
+  % Macroscopic normal N
+  \draw[->,thick] (0.18,0.3) -- (2.2,0.3) node[right] {$N$};
+  % Facet normal n (angle theta_b)
+  \draw[->,dashed,thick] (0.18,0.3) -- (1.85,1.25) node[above right] {$n$};
+  % Incident rays along -N
+  \draw[->,red!70!black,thick] (2.0,0.9) -- (0.18,0.9);
+  \draw[->,red!70!black,thick] (2.0,-0.3) -- (0.18,-0.3);
+  % Reflected rays at 2*theta_b
+  \draw[->,green!55!black,thick] (0.18,0.9) -- (1.35,2.05);
+  \draw[->,green!55!black,thick] (0.18,-0.3) -- (1.35,0.85);
+  \draw[thin] (0.75,0.3) arc (0:30:0.57);
+  \node[font=\footnotesize] at (0.95,0.47) {$\theta_{\mathrm{b}}$};
+  \draw[thin] (0.55,0.9) arc (0:45:0.37);
+  \node[font=\footnotesize] at (0.75,1.15) {$2\theta_{\mathrm{b}}$};
+  \node[below] at (0.8,-2.1) {(a) 入射光沿 $N$ 方向};
+\end{scope}
+
+% (b) Incident beam perpendicular to groove facet (Littrow)
+\begin{scope}[shift={(5.5,0)}]
+  \draw[very thick,blue!70!black,fill=gray!20]
+    (0,-1.8) -- (0,-1.2) -- (0.35,-0.6) -- (0,-0.6) -- (0.35,0) -- (0,0) -- (0.35,0.6) -- (0,0.6) -- (0.35,1.2) -- (0,1.2) -- (0,1.8) -- (-0.25,1.8) -- (-0.25,-1.8) -- cycle;
+  \draw[<->] (-0.45,0) -- (-0.45,0.6) node[midway,left] {$d$};
+  % Macroscopic normal N
+  \draw[->,thick] (0.18,0.3) -- (2.2,0.3) node[right] {$N$};
+  % Facet normal n
+  \draw[->,dashed,thick] (0.18,0.3) -- (1.85,1.25) node[above right] {$n$};
+  % Incident & retroreflected rays along n
+  \draw[<->,red!70!black,thick] (0.18,0.9) -- (1.65,1.74);
+  \draw[<->,red!70!black,thick] (0.18,-0.3) -- (1.65,0.54);
+  \draw[thin] (0.75,0.3) arc (0:30:0.57);
+  \node[font=\footnotesize] at (0.95,0.47) {$\theta_{\mathrm{b}}$};
+  \node[below] at (0.8,-2.1) {(b) 入射光沿 $n$ 方向};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,120 @@
+\documentclass[lang=cn,11pt,normal,color=blue]{elegantbook}
+
+\title{经典力学的数学方法}
+\subtitle{Mathematical Methods of Classical Mechanics (GTM 60)}
+\author{V. I. Arnold 著 \quad 齐民友 译}
+\date{一九九二年}
+\version{1.0}
+\extrainfo{GTM 60 · 俄文原著 1974 年版中译本（齐民友 译）}
+\cover{figures/cover.jpg}
+
+% 常用数学与物理宏包
+\usepackage{amsmath,amssymb,amsfonts,bm,mathrsfs,extarrows,mathtools}
+\usepackage{booktabs}
+\usepackage{array,multirow,longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{
+  arrows.meta,positioning,shapes.arrows,shapes.geometric,calc,
+  decorations.markings,decorations.pathmorphing,bending,patterns,
+  angles,quotes,backgrounds,fit,intersections
+}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\graphicspath{{figures/}}
+
+% 统一微排版与长公式容错
+\allowdisplaybreaks[2]
+
+% 常用力学与微分几何记号
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\SDiff}{\operatorname{SDiff}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\const}{\mathrm{const}}
+
+% 阿诺尔德风格辅助小环境（问题、例、注等）
+\newenvironment{arnoldprob}[1][]{\par\medskip\noindent\textbf{问题\if\relax\detokenize{#1}\relax\else~#1\fi}\quad}{\par\medskip}
+\newenvironment{arnoldsol}{\par\smallskip\noindent\textbf{解}\quad}{\par\medskip}
+\newenvironment{arnoldhint}{\par\smallskip\noindent\textbf{提示}\quad}{\par\medskip}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\tableofcontents
+
+\mainmatter
+
+% ============================================================
+% 第一部分 牛顿力学
+% ============================================================
+\part{牛顿力学}
+\include{chapters/ch01}
+\include{chapters/ch02}
+
+% ============================================================
+% 第二部分 拉格朗日力学
+% ============================================================
+\part{拉格朗日力学}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+
+% ============================================================
+% 第三部分 哈密顿力学
+% ============================================================
+\part{哈密顿力学}
+\include{chapters/ch07}
+\include{chapters/ch08}
+\include{chapters/ch09}
+\include{chapters/ch10}
+
+% ============================================================
+% 附录 1–13
+% ============================================================
+\appendix
+\renewcommand{\thechapter}{\arabic{chapter}}
+\include{chapters/app01}
+\include{chapters/app02}
+\include{chapters/app03}
+\include{chapters/app04}
+\include{chapters/app05}
+\include{chapters/app06}
+\include{chapters/app07}
+\include{chapters/app08}
+\include{chapters/app09}
+\include{chapters/app10}
+\include{chapters/app11}
+\include{chapters/app12}
+\include{chapters/app13}
+
+% ============================================================
+% 书末内容
+% ============================================================
+\backmatter
+\include{chapters/references}
+\include{chapters/afterword}
+\include{chapters/glossary}
+
+\end{document}

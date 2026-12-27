@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \def\L{2.3}
+  \def\th{28}
+
+  % Ceiling with hatching
+  \draw[line width=0.8pt] (-1.35, 0) -- (1.35, 0);
+  \foreach \x in {-1.25,-1.05,...,1.25} {
+    \draw[line width=0.45pt] (\x, 0) -- (\x+0.14, 0.18);
+  }
+
+  % Vertical equilibrium line and y-axis arrow
+  \draw[line width=0.65pt] (0, 0) -- (0, -\L-0.55);
+  \draw[->, line width=0.7pt] (0, -\L) -- (0, -\L-0.55) node[right, font=\small] {$y$};
+
+  % Circular arc trajectory
+  \draw[line width=0.65pt] ({-\L*sin(\th)}, {-\L*cos(\th)}) arc ({-90-\th}:{-90+\th}:\L);
+
+  % Left extreme dashed pendulum
+  \draw[dashed, gray!80, line width=0.65pt] (0, 0) -- ({-\L*sin(\th)}, {-\L*cos(\th)});
+  \draw[dashed, fill=white, line width=0.65pt] ({-\L*sin(\th)}, {-\L*cos(\th)}) circle (0.12);
+
+  % Right pendulum at angle theta
+  \draw[line width=0.85pt] (0, 0) -- ({\L*sin(\th)}, {-\L*cos(\th)}) node[midway, right, font=\small] {$l$};
+  \fill ({\L*sin(\th)}, {-\L*cos(\th)}) circle (0.12);
+  \node[right, font=\small] at ({\L*sin(\th)+0.12}, {-\L*cos(\th)}) {$m$};
+
+  % Angle theta
+  \draw[->, thin] (0, -0.55) arc (-90:{-90+\th}:0.55);
+  \node[font=\small] at (0.16, -0.76) {$\theta$};
+
+  % Arc length S label
+  \node[below, font=\small] at (0.58, -2.28) {$s$};
+\end{tikzpicture}

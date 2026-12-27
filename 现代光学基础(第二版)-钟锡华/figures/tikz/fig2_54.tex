@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Schematic Fraunhofer pattern of rectangular aperture (a > b => wider along y)
+  \draw[->, thin] (-2.6,0) -- (2.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, thin] (0,-2.0) -- (0,2.0) node[above, font=\scriptsize] {$y$};
+  % Central bright spot (short along x, tall along y)
+  \fill[blue!80!black!85] (-0.32,-0.55) rectangle (0.32,0.55);
+  % First side lobes along x
+  \fill[blue!70!black!45] (-0.85,-0.52) rectangle (-0.42,0.52);
+  \fill[blue!70!black!45] (0.42,-0.52) rectangle (0.85,0.52);
+  % Second side lobes along x
+  \fill[blue!70!black!22] (-1.35,-0.48) rectangle (-0.95,0.48);
+  \fill[blue!70!black!22] (0.95,-0.48) rectangle (1.35,0.48);
+  % First side lobes along y
+  \fill[blue!70!black!45] (-0.30,0.65) rectangle (0.30,1.25);
+  \fill[blue!70!black!45] (-0.30,-1.25) rectangle (0.30,-0.65);
+  % Corner weak lobes
+  \fill[blue!70!black!20] (-0.85,0.65) rectangle (-0.42,1.25);
+  \fill[blue!70!black!20] (0.42,0.65) rectangle (0.85,1.25);
+  \fill[blue!70!black!20] (-0.85,-1.25) rectangle (-0.42,-0.65);
+  \fill[blue!70!black!20] (0.42,-1.25) rectangle (0.85,-0.65);
+  \node[font=\scriptsize] at (1.55,-1.55) {$a>b\Rightarrow\Delta\theta_1<\Delta\theta_2$};
+\end{tikzpicture}

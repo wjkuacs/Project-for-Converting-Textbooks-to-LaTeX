@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % Crystal surface
+  \fill[blue!5] (-1.6,-1.9) rectangle (2.2,0);
+  \draw[thick] (-1.6,0) -- (2.2,0);
+  \draw[dashed, gray!70] (0,-1.9) -- (0,1.6);
+  \node[above right, font=\scriptsize] at (1.2,0.55) {$n=1$};
+  \node[below right, font=\scriptsize] at (1.0,-0.95) {$(n_{\mathrm{o}}, n_{\mathrm{e}})$};
+  % Incident parallel rays
+  \draw[->, thick] (-1.2,1.4) -- (0,0);
+  \draw[->, thick] (-0.05,1.4) -- (1.15,0);
+  \node[font=\scriptsize] at (-0.25,0.65) {$i$};
+  \draw[thin] (0,0.52) arc[start angle=90, end angle=131, radius=0.52];
+  % Oblique optic axis z at angle beta
+  \draw[dashed, thick, gray!70!black] (-0.9,-0.65) -- (1.5,1.08) node[right, font=\scriptsize] {$z$};
+  \draw[thin] (0.55,0) arc[start angle=0, end angle=36, radius=0.55];
+  \node[font=\scriptsize] at (0.72,0.22) {$\beta$};
+  % Tilted e-wavelet ellipse
+  \begin{scope}[rotate=36]
+    \draw[thick, red!70!black] (0,0) ellipse (1.1 and 0.72);
+    \draw[->, thin, gray!70!black] (0,0) -- (0,1.15) node[above left, font=\scriptsize] {$x$};
+  \end{scope}
+  % Tangent from Q=(1.15,0) to ellipse
+  \coordinate (O) at (0,0);
+  \coordinate (Q) at (1.15,0);
+  \coordinate (P) at (0.28,-0.88);
+  \fill (O) circle (0.04) node[left, font=\scriptsize] {$O$};
+  \fill (Q) circle (0.04) node[above right, font=\scriptsize] {$Q$};
+  \fill (P) circle (0.04) node[below left, font=\scriptsize] {$P$};
+  \draw[thick, red!70!black] (Q) -- ($(Q)!1.45!(P)$) node[below left, font=\scriptsize] {$M$};
+  % Refracted e-ray OP
+  \draw[->, thick, red!70!black] (0,0) -- ($(0,0)!1.75!(P)$) node[below right, font=\scriptsize] {$r$};
+  \draw[thin] (0,-0.55) arc[start angle=-90, end angle=-72, radius=0.55];
+  \node[below, font=\scriptsize] at (0.14,-0.58) {$i_{\mathrm{e}}$};
+\end{tikzpicture}

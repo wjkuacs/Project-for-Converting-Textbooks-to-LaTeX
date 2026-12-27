@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % 激光束
+  \draw[->, red!80!black, very thick] (-3.2,1.15) -- (-2.15,1.15);
+  \node[above, red!80!black, font=\small] at (-2.75,1.2) {激光束};
+
+  % 分束镜 BS
+  \draw[thick, fill=gray!20] (-2.3,1.0) -- (-1.98,1.32);
+
+  % 细参考光束（斜射到 H 上一小区域）
+  \draw[->, blue!75!black, thick] (-2.15,1.15) -- (1.45,1.15) -- (2.55,0.05);
+  \draw[very thick] (1.28,1.35) -- (1.62,0.95);
+
+  % 照明物光路（向下扩束）
+  \draw[->, red!80!black, thick] (-2.15,1.15) -- (-2.15,-0.15) -- (-1.15,-0.15);
+  \draw[very thick] (-2.35,-0.3) -- (-1.95,0.0);
+  \draw[fill=cyan!20] (-1.65,-0.15) ellipse (0.05 and 0.18);
+
+  % 透明图片 O（前焦面）
+  \draw[thick, fill=orange!15] (-0.95,-0.65) rectangle (-0.8,0.45);
+  \node[above] at (-0.88,0.5) {$O$};
+
+  % 傅里叶透镜 L
+  \draw[thick, fill=cyan!15] (0.85,-0.1) ellipse (0.14 and 1.15);
+
+  % 物光频谱会聚至 H（后焦面小区域 Delta S）
+  \draw[->, red!75!black, thin] (-0.8,0.2) -- (0.85,0.65) -- (2.55,0.05);
+  \draw[->, red!75!black, thin] (-0.8,-0.4) -- (0.85,-0.85) -- (2.55,0.05);
+
+  % 全息干版 H
+  \draw[thick, fill=cyan!12] (2.55,-0.95) rectangle (2.7,0.95);
+  \node[above] at (2.62,1.0) {H};
+  \fill[blue!60!black] (2.55,0.05) circle (0.07);
+
+  % 焦距标尺
+  \draw[|<->|] (-0.88,-1.25) -- (0.85,-1.25) node[midway, fill=white, inner sep=1pt, font=\small] {$F$};
+  \draw[|<->|] (0.85,-1.25) -- (2.55,-1.25) node[midway, fill=white, inner sep=1pt, font=\small] {$F$};
+\end{tikzpicture}

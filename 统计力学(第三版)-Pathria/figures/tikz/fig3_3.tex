@@ -1,0 +1,53 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.8cm,
+    height=7.6cm,
+    xmin=0, xmax=2.3,
+    ymin=0, ymax=1.22,
+    axis lines=left,
+    axis line style={-},
+    tick style={black, thin},
+    xtick=\empty,
+    ytick={0, 0.5, 1.0},
+    yticklabels={0, 0.5, 1.0},
+    xlabel style={at={(0.75,-0.06)}, anchor=north},
+    xlabel={$E \longrightarrow$},
+    ylabel style={at={(-0.14,0.52)}, anchor=south},
+    ylabel={$g(E)\mathrm{e}^{-\beta E} \longrightarrow$},
+    clip=false,
+    samples=180,
+    every axis plot/.append style={smooth, line width=0.85pt, black},
+  ]
+    % 归一化曲线 (N=10, 3N/2 = 15, u = E/U):
+    % g(E)/g(U) = u^14
+    \addplot[domain=0.72:1.015] {x^14};
+    % exp(-beta E)/exp(-beta U) = exp(15*(1-u))
+    \addplot[domain=0.985:2.25] {exp(15*(1-x))};
+    % g(E)exp(-beta E) / [g(U)exp(-beta U)] = u^14 * exp(15*(1-u))
+    \addplot[domain=0.01:2.25, line width=1.05pt] {x^14 * exp(15*(1-x))};
+
+    % E* = 14/15 U 和 U 的参考竖线与标注
+    \draw[dashed, thin] (axis cs:0.9333,0) -- (axis cs:0.9333,1.02);
+    \draw[dashed, thin] (axis cs:1.0,0) -- (axis cs:1.0,1.0);
+    \draw[thin] (axis cs:0.9333,0) -- (axis cs:0.9333,-0.03);
+    \draw[thin] (axis cs:1.0,0) -- (axis cs:1.0,-0.03);
+    \node[below, font=\footnotesize] at (axis cs:0.91,-0.01) {$E^*$};
+    \node[below, font=\footnotesize] at (axis cs:1.03,-0.01) {$U$};
+
+    % 有效宽度 Delta 标注 (Delta = sqrt(2/30) U = 0.258 U)
+    \draw[thin] (axis cs:0.742,0) -- (axis cs:0.742,-0.055);
+    \draw[thin] (axis cs:1.258,0) -- (axis cs:1.258,-0.055);
+    \draw[thin] (axis cs:1.0,-0.04) -- (axis cs:1.0,-0.055);
+    \node[font=\scriptsize] at (axis cs:0.87,-0.085) {$\Delta$};
+    \node[font=\scriptsize] at (axis cs:1.13,-0.085) {$\Delta$};
+    \draw[<->, very thin] (axis cs:0.742,-0.055) -- (axis cs:1.0,-0.055);
+    \draw[<->, very thin] (axis cs:1.0,-0.055) -- (axis cs:1.258,-0.055);
+
+    % 曲线文字标签与指示箭头
+    \node[left, font=\small] at (axis cs:0.60,0.55) {$g(E)$};
+    \draw[->, thin] (axis cs:0.61,0.55) -- (axis cs:0.955,0.55);
+
+    \node[right, font=\small] at (axis cs:1.38,0.55) {$\mathrm{e}^{-\beta E}$};
+    \draw[->, thin] (axis cs:1.36,0.55) -- (axis cs:1.045,0.55);
+  \end{axis}
+\end{tikzpicture}

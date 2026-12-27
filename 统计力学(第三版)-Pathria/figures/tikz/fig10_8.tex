@@ -1,0 +1,57 @@
+\begin{tikzpicture}
+  % (a) 液态氩的对关联函数 g(r)
+  \begin{axis}[
+    name=plotA,
+    width=6.6cm,
+    height=4.8cm,
+    xmin=0, xmax=28,
+    ymin=0, ymax=3.3,
+    xtick={0,5,10,15,20,25},
+    ytick={0,1,2,3},
+    xlabel={$r/\text{\AA}$},
+    ylabel={$g(r)$},
+    title style={yshift=-1ex},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+  ]
+    \addplot[gray!65, dashed, thin] coordinates {(0,1) (28,1)};
+    \addplot[thick, blue!75!black, smooth] coordinates {
+      (0,0.00) (0.6,0.05) (1.2,-0.04) (1.8,0.03) (2.4,0.00) (2.9,0.02)
+      (3.2,0.28) (3.45,1.45) (3.70,2.85) (3.95,2.45) (4.30,1.42) (4.70,0.80)
+      (5.20,0.58) (5.75,0.68) (6.30,0.92) (6.80,1.22) (7.25,1.28) (7.75,1.12)
+      (8.30,0.92) (8.90,0.84) (9.50,0.90) (10.1,1.04) (10.7,1.10) (11.3,1.05)
+      (11.9,0.96) (12.6,0.93) (13.3,0.97) (14.0,1.03) (14.8,1.04) (15.6,1.00)
+      (16.5,0.97) (17.5,0.99) (18.5,1.02) (19.6,1.01) (20.8,0.99) (22.0,1.00)
+      (24.0,1.00) (26.0,1.00) (28.0,1.00)
+    };
+  \end{axis}
+  \node[font=\small] at ([yshift=-1.38cm]plotA.south) {(a)};
+
+  % (b) 液态氩的静态结构因子 S(k)
+  \begin{axis}[
+    name=plotB,
+    at={(plotA.east)},
+    anchor=west,
+    xshift=1.4cm,
+    width=6.6cm,
+    height=4.8cm,
+    xmin=0, xmax=12,
+    ymin=0, ymax=3.0,
+    xtick={0,2,4,6,8,10,12},
+    ytick={0,1,2,3},
+    xlabel={$k/(\text{\AA}^{-1})$},
+    ylabel={$S(k)$},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+  ]
+    \addplot[gray!65, dashed, thin] coordinates {(0,1) (12,1)};
+    \addplot[thick, red!75!black, smooth] coordinates {
+      (0.0,0.06) (0.5,0.07) (1.0,0.12) (1.35,0.32) (1.65,0.85) (1.88,2.10)
+      (2.00,2.78) (2.15,2.15) (2.40,1.05) (2.75,0.68) (3.10,0.66) (3.45,0.82)
+      (3.75,1.15) (4.00,1.29) (4.30,1.18) (4.65,0.96) (5.05,0.86) (5.45,0.93)
+      (5.85,1.07) (6.20,1.10) (6.60,1.02) (7.05,0.95) (7.50,0.97) (7.95,1.03)
+      (8.45,1.04) (9.00,0.99) (9.60,0.98) (10.3,1.01) (11.0,1.01) (11.8,1.00) (12.0,1.00)
+    };
+  \end{axis}
+  \node[font=\small] at ([yshift=-1.38cm]plotB.south) {(b)};
+\end{tikzpicture}

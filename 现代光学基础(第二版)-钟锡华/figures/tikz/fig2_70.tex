@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Partially polarized = Natural + Linear
+  \begin{scope}[shift={(-3.0,0)}]
+    \draw[blue!75!black, thick, dashed] (0,0) ellipse (0.52 and 0.95);
+    \foreach \a/\r in {0/0.52,45/0.68,90/0.95,135/0.68} {
+      \draw[<->, thick, blue!75!black] (\a:-\r) -- (\a:\r);
+    }
+    \node[font=\scriptsize] at (0,-1.35) {部分偏振光};
+  \end{scope}
+  \node[font=\Large] at (-1.5,0) {$=$};
+  \begin{scope}[shift={(0,0)}]
+    \foreach \a in {0,45,90,135} {
+      \draw[<->, thick, blue!75!black] (\a:-0.52) -- (\a:0.52);
+    }
+    \node[font=\scriptsize] at (0,-1.35) {自然光 ($2I_{\mathrm{m}}$)};
+  \end{scope}
+  \node[font=\Large] at (1.5,0) {$+$};
+  \begin{scope}[shift={(3.0,0)}]
+    \draw[<->, very thick, red!75!black] (0,-0.88) -- (0,0.88);
+    \node[font=\scriptsize] at (0,-1.35) {线偏振光 ($I_{\mathrm{M}}-I_{\mathrm{m}}$)};
+  \end{scope}
+\end{tikzpicture}

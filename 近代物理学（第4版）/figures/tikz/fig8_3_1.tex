@@ -1,0 +1,27 @@
+% 图 8.3.1  有质量的两粒子碰撞示意图
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % 入射粒子
+  \draw[->, thick, blue!75!black] (-3.2,0) -- (-0.25,0);
+  \node[above, font=\scriptsize, blue!75!black] at (-1.8,0.08) {$m,\; E_0,\; \bm{p}_0$};
+
+  % 靶粒子（静止）
+  \filldraw[fill=red!25, draw=red!75!black, thick] (0,0) circle (0.20);
+  \node[below, font=\scriptsize] at (0,-0.24) {靶粒子 $M$};
+
+  % 参考水平线
+  \draw[densely dashed, gray!70] (0.22,0) -- (3.0,0);
+
+  % 散射粒子
+  \draw[->, thick, blue!75!black] (0.15,0.14) -- (2.3,1.75);
+  \node[above left, font=\scriptsize, blue!75!black] at (1.55,1.25) {$m,\; E_{\mathrm{a}},\; \bm{p}_{\mathrm{a}}$};
+
+  % 反冲靶粒子
+  \draw[->, thick, red!75!black] (0.15,-0.14) -- (2.3,-1.35);
+  \node[below right, font=\scriptsize, red!75!black] at (1.45,-0.85) {$M,\; E_{\mathrm{A}},\; \bm{p}_{\mathrm{A}}$};
+
+  % 角度标记
+  \draw[->] (1.05,0) arc (0:36:1.05);
+  \node[font=\scriptsize] at (1.28,0.34) {$\theta$};
+  \draw[->] (1.25,0) arc (0:-30:1.25);
+  \node[font=\scriptsize] at (1.48,-0.33) {$\varphi$};
+\end{tikzpicture}

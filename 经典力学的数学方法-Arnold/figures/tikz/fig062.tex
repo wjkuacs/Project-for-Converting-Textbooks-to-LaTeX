@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 3D 坐标轴 E^n
+  \draw[->, thick] (0,0) -- (3.8,0) node[right=2pt] {$E^n$};
+  \draw[->, thick] (0,0) -- (0,2.7);
+  \draw[->, thick] (0,0) -- (-1.0,-0.85);
+
+  % 曲面 M
+  \draw[thick, blue!75!black, fill=blue!8!white]
+    (0.55, 1.35) .. controls (1.15, 1.85) and (2.15, 1.88) .. (2.65, 1.35)
+    -- (2.95, 0.40) .. controls (2.25, 0.68) and (1.40, 0.64) .. (0.95, 0.30) -- cycle;
+  \node at (2.40, 0.72) {$M$};
+
+  % 切平面 TM_x
+  \draw[thick, fill=white, fill opacity=0.82]
+    (0.35, 1.40) -- (1.85, 2.30) -- (2.90, 1.65) -- (1.40, 0.78) -- cycle;
+  \node[right=2pt] at (2.78, 1.98) {$TM_{\bm{x}}$};
+
+  % 切点 x 与若干切矢量
+  \coordinate (X) at (1.62, 1.54);
+  \fill[black] (X) circle (1.8pt);
+  \draw[->, semithick, red!70!black] (X) -- ++(0.70, 0.24);
+  \draw[->, semithick, red!70!black] (X) -- ++(0.45, -0.22);
+  \draw[->, semithick, red!70!black] (X) -- ++(-0.55, 0.25);
+  \draw[->, semithick, red!70!black] (X) -- ++(-0.42, -0.28);
+  \draw[->, semithick, red!70!black] (X) -- ++(0.18, 0.46);
+\end{tikzpicture}

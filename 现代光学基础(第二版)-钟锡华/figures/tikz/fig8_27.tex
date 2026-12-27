@@ -1,0 +1,45 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth, line cap=round, line join=round]
+  % (a) Circularly polarized light incident
+  \begin{scope}[xshift=0cm, yshift=1.4cm]
+    \draw[thick, fill=blue!10] (0,-0.75) rectangle (0.38,0.75);
+    \node[above, font=\scriptsize] at (0.19,0.78) {$\lambda/4$片};
+    \node[below, font=\scriptsize] at (0,-0.78) {$A$};
+    \node[below, font=\scriptsize] at (0.38,-0.78) {$B$};
+    \draw[thick, fill=gray!10] (1.35,-0.75) rectangle (1.5,0.75);
+    \node[above, font=\scriptsize] at (1.42,0.78) {$P$};
+    \draw[->, thick] (-1.2,0) -- (0,0);
+    \draw[->, thick] (0.38,0) -- (2.25,0);
+    % Circular symbol before
+    \draw[thick, blue!70!black] (-0.65,0) circle (0.22);
+    % Linear symbol after
+    \draw[thick, red!70!black] (0.88,-0.22) -- (0.88,0.22);
+    \node[left, font=\small] at (-1.35,0) {(a)};
+  \end{scope}
+
+  % (b) Natural light incident
+  \begin{scope}[xshift=0cm, yshift=-0.8cm]
+    \draw[thick, fill=blue!10] (0,-0.75) rectangle (0.38,0.75);
+    \node[above, font=\scriptsize] at (0.19,0.78) {$\lambda/4$片};
+    \node[below, font=\scriptsize] at (0,-0.78) {$A$};
+    \node[below, font=\scriptsize] at (0.38,-0.78) {$B$};
+    \draw[thick, fill=gray!10] (1.35,-0.75) rectangle (1.5,0.75);
+    \node[above, font=\scriptsize] at (1.42,0.78) {$P$};
+    \draw[->, thick] (-1.2,0) -- (0,0);
+    \draw[->, thick] (0.38,0) -- (2.25,0);
+    % Natural light symbol
+    \draw[thin] (-0.65,-0.16) -- (-0.65,0.16);
+    \fill (-0.65,0) circle (0.045);
+    \node[left, font=\small] at (-1.35,0) {(b)};
+  \end{scope}
+
+  % (c) Output polarization structure on plane B for natural light
+  \begin{scope}[xshift=4.8cm, yshift=0.3cm]
+    \draw[->] (-1.35,0) -- (1.45,0) node[right, font=\scriptsize] {e};
+    \draw[->] (0,-1.25) -- (0,1.4) node[above, font=\scriptsize] {o};
+    \foreach \rx/\ry in {0.85/0.85, 1.0/0.6, 0.6/1.0, 1.08/0.3, 0.3/1.08} {
+      \draw[thin, blue!70!black] (0,0) ellipse [x radius=\rx, y radius=\ry];
+    }
+    \node[above right, font=\scriptsize] at (0.7,0.85) {$B$面};
+    \node[below, font=\small] at (0,-1.55) {(c)};
+  \end{scope}
+\end{tikzpicture}

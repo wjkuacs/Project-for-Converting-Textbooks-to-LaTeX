@@ -1,0 +1,1237 @@
+\chapter{相互作用系统的统计力学：集团展开法}
+
+% 局部小圆圈顶点宏（用于 10.1 与 10.2 节的迈耶集团图）
+\newcommand{\cnode}[2]{\node[draw,circle,inner sep=0.6pt,minimum size=9.5pt,font=\tiny] (#1) at #2}
+
+前面几章中考虑过的所有物理系统都是，或者都可以把它们看作是，由无相互作用的客体所组成的。因此，虽然得到了极其重要的结果，但是当将这些结果应用到存在于自然界中的实际系统时就遇到严重的限制。为了使理论和实验之间达到真正的吻合，我们就必须考虑在给定系统中普遍存在的粒子间相互作用的问题。这个问题可以借助于第三章至第五章中所发展的表述形式来研究。从原则上说，那些表述形式可以应用于各类物理系统和各种问题；不过，实际上，人们在多数情形下在数学分析方面却遇到了严重的困难。在诸如（稀薄的）实际气体的系统中，这些困难倒不太严重，因此这种系统可以用相应的无相互作用的系统作为近似。对于这样的一个系统的各种物理量的数学表达式能够写成级数展开的形式，级数的主要项表示相应的理想系统的结果，而其后各项表示由于系统中粒子间的相互作用所产生的修正。迈耶（Mayer）及其合作者（从 1937 年起）早就对遵循经典统计的实际气体，研究了进行这些级数展开的系统的方法，并称这个方法为集团展开法。卡恩和乌伦贝克首先把集团展开法推广，使它也适用于遵循量子统计的气体（Kahn 和 Uhlenbeck，1938），后来李政道和杨振宁将这个方法完善了（1959a, b; 1960a, b, c）。
+
+\section{经典气体的集团展开}
+
+我们首先讨论一个比较简单的物理系统，即单成分的、经典的、单原子气体，这种气体的势能由二粒子相互作用势能 $u_{ij}$ 之和给出。该系统的哈密顿函数于是为：
+\begin{equation}
+  H = \sum_{i} \left( \frac{1}{2m} p_{i}^{2} \right) + \sum_{i < j} u_{ij}, \quad (i, j = 1, 2, \cdots, N) \tag{1}
+\end{equation}
+其中第二部分的总和是对该系统中所有 $N(N - 1)/2$ 对粒子求和的。一般地说，势能 $u_{ij}$ 是相对位置矢量 $\bm{r}_{ij} (= \bm{r}_{j} - \bm{r}_{i})$ 的函数。然而，如果二体作用力是有心力的话，则 $u_{ij}$ 函数仅依赖于粒子之间的距离 $r_{ij}$。
+
+有了上述的哈密顿函数之后，就可以给出系统的配分函数（见 (3.5.5) 式）：
+\begin{equation}
+  Q_{N}(V, T) = \frac{1}{N! h^{3N}} \int \exp\left\{ -\beta \sum_{i} \left( \frac{1}{2m} p_{i}^{2} \right) - \beta \sum_{i < j} u_{ij} \right\} \mathrm{d}^{3N}p\,\mathrm{d}^{3N}r. \tag{2}
+\end{equation}
+我们能够直接了当地对粒子的动量进行积分，其结果为：
+\begin{equation}
+  Q_{N}(V, T) = \frac{1}{N! \lambda^{3N}} \int \exp\left\{ -\beta \sum_{i < j} u_{ij} \right\} \mathrm{d}^{3N}r = \frac{1}{N! \lambda^{3N}} Z_{N}(V, T), \tag{3}
+\end{equation}
+这里 $\lambda \{= h/(2\pi mkT)^{1/2}\}$ 是粒子的平均热波长，而 $Z_{N}(V, T)$ 函数表示对空间坐标 $\bm{r}_{1}, \bm{r}_{2}, \cdots, \bm{r}_{N}$ 的积分：
+\begin{equation}
+  Z_{N}(V, T) = \int \exp\left[ -\beta \sum_{i < j} u_{ij} \right] \mathrm{d}^{3N}r = \int \prod_{i < j} \left(\mathrm{e}^{-\beta u_{ij}}\right) \mathrm{d}^{3N}r. \tag{4}
+\end{equation}
+函数 $Z_{N}(V, T)$ 一般称为系统的位形积分。对于无相互作用粒子组成的气体，在 (4) 式中的被积函数会恒等于 $1$。因此，我们就会有：
+\begin{equation}
+  Z_{N}^{(0)}(V, T) = V^{N} \quad \text{和} \quad Q_{N}^{(0)}(V, T) = \frac{V^{N}}{N! \lambda^{3N}}, \tag{5}
+\end{equation}
+这与我们早先的结果 (3.5.9) 是相一致的。
+
+为了处理非理想的情形，根据迈耶理论，引进二粒子函数 $f_{ij}$，它由以下关系式所定义：
+\begin{equation}
+  f_{ij} = \mathrm{e}^{-\beta u_{ij}} - 1. \tag{6}
+\end{equation}
+不存在相互作用时，$f_{ij}$ 函数恒等于零；存在相互作用时，$f_{ij}$ 函数就不等于零，但是在足够高的温度下 $f_{ij}$ 函数比 $1$ 小得多。因此，我们期望函数 $f_{ij}$ 能十分适于用作 (4) 式中的被积函数在高温下的展开。
+
+函数 $u_{ij}$ 和 $f_{ij}$ 的典型图形示于图~\ref{fig:10.1}。我们注意到：(i) 函数 $f_{ij}$ 是处处有界的；(ii) 当粒子间的距离 $r_{ij}$ 变到大于位势的“有效”范围 $r_{0}$ 时，$f_{ij}$ 就变成小得可以忽略不计。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_1}
+  \caption{二体势函数 $u_{ij}$ 及其相应的迈耶函数 $f_{ij}$ 的典型图}
+  \label{fig:10.1}
+\end{figure}
+
+现在，为了计算位形积分 (4)，我们将被积函数展开成函数 $f_{ij}$ 的升幂形式：
+\begin{align}
+  Z_{N}(V, T) &= \int \prod_{i < j} (1 + f_{ij})\,\mathrm{d}^{3}r_{1}\cdots\mathrm{d}^{3}r_{N} \nonumber \\
+  &= \int \left[ 1 + \sum f_{ij} + \sum f_{ij} f_{kl} + \cdots \right] \mathrm{d}^{3}r_{1}\cdots\mathrm{d}^{3}r_{N}. \tag{7}
+\end{align}
+
+枚举 (7) 式中各项的一种简便的方法就是，将每一项与一个相应的 $N$ 粒子图联系起来。例如，如果 $N$ 等于 $8$ 的话，那么在 $8$ 粒子系统的位形积分 $Z_{8}$ 展开式中的
+\begin{equation}
+  \left.
+  \begin{aligned}
+    t_{A} &= \int f_{34} f_{68}\,\mathrm{d}^{3}r_{1}\cdots\mathrm{d}^{3}r_{8} \\
+    t_{B} &= \int f_{12} f_{14} f_{67}\,\mathrm{d}^{3}r_{1}\cdots\mathrm{d}^{3}r_{8}
+  \end{aligned}
+  \right\} \tag{8}
+\end{equation}
+可分别与以下 $8$ 粒子图相联系：
+\begin{equation}
+  \left[\,
+  \begin{tikzpicture}[baseline=0.18cm]
+    \cnode{n1}{(0,0.52)}{1}; \cnode{n2}{(0,0)}{2};
+    \cnode{n3}{(0.52,0.52)}{3}; \cnode{n4}{(0.52,0)}{4};
+    \cnode{n5}{(1.04,0.52)}{5}; \cnode{n6}{(1.04,0)}{6};
+    \cnode{n7}{(1.56,0.52)}{7}; \cnode{n8}{(1.56,0)}{8};
+    \draw (n3) -- (n4); \draw (n6) -- (n8);
+  \end{tikzpicture}
+  \,\right]
+  \quad \text{和} \quad
+  \left[\,
+  \begin{tikzpicture}[baseline=0.18cm]
+    \cnode{n1}{(0,0.52)}{1}; \cnode{n2}{(0,0)}{2};
+    \cnode{n3}{(0.52,0.52)}{3}; \cnode{n4}{(0.52,0)}{4};
+    \cnode{n5}{(1.04,0.52)}{5}; \cnode{n6}{(1.04,0)}{6};
+    \cnode{n7}{(1.56,0.52)}{7}; \cnode{n8}{(1.56,0)}{8};
+    \draw (n1) -- (n2); \draw (n1) -- (n4); \draw (n6) -- (n7);
+  \end{tikzpicture}
+  \,\right] \tag{9}
+\end{equation}
+
+更仔细地看一下 $t_{A}$ 项和 $t_{B}$ 项（及其相应的图），我们自然地就会提出，最好把这些项看成是适当的因式分解（及其图的相应分解），那就是
+\begin{align}
+  t_{A} &= \int \mathrm{d}^{3}r_{1} \int \mathrm{d}^{3}r_{2} \int \mathrm{d}^{3}r_{5} \int \mathrm{d}^{3}r_{7} \int f_{34}\,\mathrm{d}^{3}r_{3}\mathrm{d}^{3}r_{4} \int f_{68}\,\mathrm{d}^{3}r_{6}\mathrm{d}^{3}r_{8} \nonumber \\
+  &\equiv \bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{1};}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{2};}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{5};}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{7};}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{3};\cnode{b}{(0.55,0)}{4};\draw (a)--(b);}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{6};\cnode{b}{(0.55,0)}{8};\draw (a)--(b);}\bigr] \tag{10}
+\end{align}
+以及类似地
+\begin{align}
+  t_{B} &= \int \mathrm{d}^{3}r_{3} \int \mathrm{d}^{3}r_{5} \int \mathrm{d}^{3}r_{8} \int f_{12} f_{14}\,\mathrm{d}^{3}r_{1}\mathrm{d}^{3}r_{2}\mathrm{d}^{3}r_{4} \int f_{67}\,\mathrm{d}^{3}r_{6}\mathrm{d}^{3}r_{7} \nonumber \\
+  &\equiv \bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{3};}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{5};}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{8};}\bigr]\!\cdot\!\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{6};\cnode{b}{(0.55,0)}{7};\draw (a)--(b);}\bigr]\!\cdot\!\left[\tikz[baseline=0.14cm]{\cnode{a}{(0.3,0.46)}{1};\cnode{b}{(0,0)}{2};\cnode{c}{(0.6,0)}{4};\draw (a)--(b);\draw (a)--(c);}\right]. \tag{11}
+\end{align}
+
+于是，我们就说在积分 $Z_{8}$ 的展开式中 $t_{A}$ 项代表一种“位形”，在这种位形中单个粒子的“集团”有四个，以及两个粒子的“集团”有两个；而 $t_{B}$ 项表示另一种“位形”，在该位形中单个粒子的“集团”有三个，两个粒子的“集团”有一个，以及三个粒子的“集团”有一个。
+
+鉴于这点，我们可以引进 $N$ 粒子图的概念，根据定义，$N$ 粒子图就是“$N$ 个不同圆圈的一个集合，其中圆圈以 $1, 2, \cdots, N$ 数字标记，并用线段把一些（或全部）圆圈连结在一起”。如果通过这些线段联系的一对对不同的圆圈用符号 $\alpha, \beta, \cdots, \lambda$ 来表示（这些符号中的每一个表示标号 $1, 2, \cdots, N$ 集合当中的不同的标号对），则该图代表展开式 (7) 中的项：
+\begin{equation}
+  \int (f_{\alpha} f_{\beta} \cdots f_{\lambda})\,\mathrm{d}^{3}r_{1}\cdots\mathrm{d}^{3}r_{N}. \tag{12}
+\end{equation}
+一个图要是与上述图具有相同数目的连结对，但是 $(\alpha', \beta', \cdots, \lambda')$ 集合与 $(\alpha, \beta, \cdots, \lambda)$ 集合不同，则这样的一个图就必须看作是一个不同性质的图，因为该图在展开式中代表不同的项。当然，这些项将属于展开式中的一个相同的组。考虑到在展开式 (7) 中的各项与各个 $N$ 粒子图之间的一一对应关系，我们必有：
+\begin{equation}
+  Z_{N}(V, T) = \text{所有不同的 } N \text{ 粒子图之和}. \tag{13}
+\end{equation}
+
+进一步地，考虑到各项可能的因式分解（或各个图形的可能分解），我们可以引进 $l$ 集团的概念，根据定义，$l$ 集团就是“一个 $l$ 粒子图，它用 $1, 2, \cdots, l$ 数字标记 $l$ 个圆圈，而每一个圆圈都是直接地或间接地与其他圆圈相连结的”。作为一个例子，我们在这里写出一个 $5$ 粒子图（它也是 $5$ 集团的）：
+\begin{equation}
+  \begin{tikzpicture}[baseline=0.18cm]
+    \cnode{n1}{(0.55,0.55)}{1};
+    \cnode{n2}{(1.2,0.55)}{2};
+    \cnode{n3}{(0,0)}{3};
+    \cnode{n4}{(0.55,0)}{4};
+    \cnode{n5}{(1.2,0)}{5};
+    \draw (n1)--(n2) (n1)--(n4) (n1)--(n5) (n2)--(n5) (n3)--(n4);
+  \end{tikzpicture}
+  \equiv \int f_{12} f_{14} f_{15} f_{25} f_{34}\,\mathrm{d}^{3}r_{1}\cdots\mathrm{d}^{3}r_{5}. \tag{14}
+\end{equation}
+
+很显然，一个集团不能被分解为更简单的图，正如不能把相应的项分解因式为更简单的项一样。而且，一组 $l$ 粒子（除了当 $l = 1$ 或 $2$ 之外）可以导出各种 $l$ 集团，其中有一些集团可能是等值的。例如，一组三个粒子就可得出四种不同的 $3$ 集团，即
+\begin{equation}
+  \begin{tikzpicture}[baseline=0.14cm]
+    \cnode{a}{(0.3,0.48)}{1}; \cnode{b}{(0,0)}{2}; \cnode{c}{(0.6,0)}{3};
+    \draw (a)--(b) (a)--(c);
+  \end{tikzpicture}
+  \quad
+  \begin{tikzpicture}[baseline=0.14cm]
+    \cnode{a}{(0.3,0.48)}{1}; \cnode{b}{(0,0)}{2}; \cnode{c}{(0.6,0)}{3};
+    \draw (a)--(b) (b)--(c);
+  \end{tikzpicture}
+  \quad
+  \begin{tikzpicture}[baseline=0.14cm]
+    \cnode{a}{(0.3,0.48)}{1}; \cnode{b}{(0,0)}{2}; \cnode{c}{(0.6,0)}{3};
+    \draw (a)--(c) (b)--(c);
+  \end{tikzpicture}
+  \quad \text{和} \quad
+  \begin{tikzpicture}[baseline=0.14cm]
+    \cnode{a}{(0.3,0.48)}{1}; \cnode{b}{(0,0)}{2}; \cnode{c}{(0.6,0)}{3};
+    \draw (a)--(b) (a)--(c) (b)--(c);
+  \end{tikzpicture}\,, \tag{15}
+\end{equation}
+其中头三个集团就是等值的。考虑到 $l$ 集团能够以各种方式出现，我们可以引进集团积分 $b_{l}$ 的概念，并定义为：
+\begin{equation}
+  b_{l}(V, T) = \frac{1}{l! \lambda^{3(l-1)} V} \times (\text{所有可能的 } l \text{ 集团之和}). \tag{16}
+\end{equation}
+这样定义的集团积分 $b_{l}(V, T)$ 是个无量纲量，在 $V \to \infty$ 的极限情形下，$b_{l}(V, T)$ 趋向于有限值 $\bar{b}_{l}(T)$，只要容器的形状不是特别古怪，$\bar{b}_{l}(T)$ 是与容器的尺寸和形状无关的。第一个性质是十分明显的。第二个性质从下述事实得出，即，如果 $l$ 个粒子中的一个粒子的位置固定不变，比如固定在 $\bm{r}_{1}$ 点处，对其余 $(l - 1)$ 个粒子的坐标积分，则由于函数 $f_{ij}$ 的伸展范围只是一个较小的有限距离，因此这个积分仅伸展至粒子可资用空间内的有限区域，该区域的线度具有函数 $f_{ij}$（显著不为零的）伸展范围的数量级\footnote{因此名为“集团”。}。这个积分的结果几乎与容器的体积无关\footnote{当然，如果被固定的粒子刚好很靠近容器壁，则将产生对容器几何形状的某种依赖性。不过，当 $V \to \infty$ 时，这点并不重要。}。最后，我们对那个被固定的粒子的坐标 $\bm{r}_{1}$ 进行积分，从而得到一个纯因子 $V$，并与定义式 (16) 分母中的 $V$ 相消掉。因此，集团积分 $b_{l}(V, T)$ 对容器体积 $V$ 的依赖性只不过是一个纯粹的“表面效应”——当 $V \to \infty$ 时这种依赖性就消失了，我们最终得到一个与体积无关的 $\bar{b}_{l}(T)$ 数。
+
+一些比较简单的集团积分是：
+\begin{equation}
+  b_{1} = \frac{1}{V}\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{1};}\bigr] = \frac{1}{V}\int \mathrm{d}^{3}r_{1} \equiv 1, \tag{17}
+\end{equation}
+\begin{align}
+  b_{2} &= \frac{1}{2\lambda^{3}V}\bigl[\tikz[baseline=-2.8pt]{\cnode{a}{(0,0)}{1};\cnode{b}{(0.55,0)}{2};\draw (a)--(b);}\bigr] \equiv \frac{1}{2\lambda^{3}V}\iint f_{12}\,\mathrm{d}^{3}r_{1}\mathrm{d}^{3}r_{2} \nonumber \\
+  &\approx \frac{1}{2\lambda^{3}}\int f_{12}\,\mathrm{d}^{3}r_{12} = \frac{2\pi}{\lambda^{3}}\int_{0}^{\infty} f(r) r^{2}\,\mathrm{d}r \nonumber \\
+  &= \frac{2\pi}{\lambda^{3}}\int_{0}^{\infty} \bigl(\mathrm{e}^{-u(r)/kT} - 1\bigr) r^{2}\,\mathrm{d}r, \tag{18}
+\end{align}
+\begin{align}
+  b_{3} &= \frac{1}{6\lambda^{6}V} \times [(15)\text{式集团之和}] \nonumber \\
+  &= \frac{1}{6\lambda^{6}V}\int \bigl(f_{12}f_{13} + f_{12}f_{23} + f_{13}f_{23} + f_{12}f_{13}f_{23}\bigr)\,\mathrm{d}^{3}r_{1}\mathrm{d}^{3}r_{2}\mathrm{d}^{3}r_{3} \nonumber \\
+  &\approx \frac{1}{6\lambda^{6}V}\left[ 3V\iint f_{12}f_{13}\,\mathrm{d}^{3}r_{12}\mathrm{d}^{3}r_{13} + V\iint f_{12}f_{13}f_{23}\,\mathrm{d}^{3}r_{12}\mathrm{d}^{3}r_{13} \right] \nonumber \\
+  &= 2b_{2}^{2} + \frac{1}{6\lambda^{6}}\iint f_{12}f_{13}f_{23}\,\mathrm{d}^{3}r_{12}\mathrm{d}^{3}r_{13}, \tag{19}
+\end{align}
+等等。
+
+我们现在来讨论对 (13) 式的计算。一个 $N$ 粒子图将是由比如 $m_{1}$ 个 $1$ 集团、$m_{2}$ 个 $2$ 集团、$m_{3}$ 个 $3$ 集团等等“许多集团”所组成的。很显然，$\{m_{l}\}$ 数的集合必须满足条件：
+\begin{equation}
+  \sum_{l=1}^{N} l m_{l} = N, \quad m_{l} = 0, 1, 2, \cdots, N. \tag{20}
+\end{equation}
+然而，$\{m_{l}\}$ 数的一个给定集合并不规定唯一的单个图；更恰切地说，它代表一个“图形集体”，这个总和可以用符号 $S\{m_{l}\}$ 来表示。我们因而可以写出：
+\begin{equation}
+  Z_{N}(V, T) = \sum_{\{m_{l}\}}' S\{m_{l}\}, \tag{21}
+\end{equation}
+这里带撇的求和 $\sum'$ 是遍及符合约束条件 (20) 式的全部 $\{m_{l}\}$ 的集合。与在 (7) 式中第一次出现的直接简便的分组相反，方程 (21) 式表示对图重新进行系统的分组。
+
+我们下一个任务在于计算“图形集体”总和 $S\{m_{l}\}$。为此目的，我们看到在 $\{m_{l}\}$ 集合下“图形集体”的产生实质上由于以下两种原因：
+\begin{enumerate}
+  \item[(i)] 一般地说，把系统的 $N$ 个粒子分配到 $\sum_{l} m_{l}$ 个集团中存在许多不同的方式；以及
+  \item[(ii)] 对于任一给定的分配，一般地说，形成各种集团有许多不同的方式，因为甚至对于一组给定的粒子，可以用很多不同的方式来构成 $l$ 集团（如果 $l > 2$ 的话）。例如，像 (15) 式中所示的那样，用一组给定的三个粒子构成 $3$ 集团就有四种不同的方式。
+\end{enumerate}
+
+由于原因 (i)，我们求得一个简单的因子：
+\begin{equation}
+  \frac{N!}{(1!)^{m_{1}}(2!)^{m_{2}}\cdots} = \frac{N!}{\prod_{l} (l!)^{m_{l}}}. \tag{22}
+\end{equation}
+那么，要是原因 (ii) 不存在的话，即如果所有的 $l$ 集团在它们的构成上是唯一的，则本来可以由 (22) 式的组合因子与“该结构中任一个图的值”，即
+\begin{equation}
+  \prod_{l} (\text{一个 } l \text{ 集团相应的位形积分值})^{m_{l}} \tag{23}
+\end{equation}
+之乘积给出和 $S\{m_{l}\}$。但是，由于下述事实还需要作进一步的修正：即任意两排列的区别仅在于一个集团中的所有的粒子与相同大小的另一个集团中的所有的粒子交换，则不得当作不同的结构计数，相应的修正因子是：
+\begin{equation}
+  \prod_{l} (1/m_{l}!). \tag{24}
+\end{equation}
+现在稍加仔细考虑便可证明，如果用下述表达式\footnote{为了理解这个代换的逻辑性，我们应将 (25) 式中 $[\ ]$ 表达式考虑为一个多项展开式，并用各类 $l$ 集团来解释展开式的各项。}：
+\begin{equation}
+  \prod_{l} \bigl[ (\text{所有可能的 } l \text{ 集团相应的位形积分值})^{m_{l}} / m_{l}! \bigr], \tag{25}
+\end{equation}
+代替 (23) 式和 (24) 式的乘积，这就完全而正确地考虑了原因 (ii)。借助于方程 (16) 式，能够把 (25) 式写成：
+\begin{equation}
+  \prod_{l} \bigl[ \bigl(b_{l}\, l!\, \lambda^{3(l-1)} V\bigr)^{m_{l}} / m_{l}! \bigr]. \tag{26}
+\end{equation}
+于是由因子 (22) 和表达式 (26) 之乘积就给出和 $S\{m_{l}\}$。将这个结果代入方程 (21) 中，我们求得位形积分：
+\begin{equation}
+  Z_{N}(V, T) = N! \lambda^{3N} \sum_{\{m_{l}\}}' \left[ \prod_{l} \left\{ \left(b_{l}\frac{V}{\lambda^{3}}\right)^{m_{l}} \frac{1}{m_{l}!} \right\} \right]. \tag{27}
+\end{equation}
+这里，已经利用了关系式：
+\begin{equation}
+  \prod_{l} (\lambda^{3l})^{m_{l}} = \lambda^{3\sum_{l} l m_{l}} = \lambda^{3N}. \tag{28}
+\end{equation}
+请看约束条件 (20) 式。从方程 (3) 和 (27) 可求得系统的配分函数，其结果为：
+\begin{equation}
+  Q_{N}(V, T) = \sum_{\{m_{l}\}}' \left[ \prod_{l=1}^{N} \left\{ \left(b_{l}\frac{V}{\lambda^{3}}\right)^{m_{l}} \frac{1}{m_{l}!} \right\} \right]. \tag{29}
+\end{equation}
+
+由于每个 $\{m_{l}\}$ 集合都必须遵从约束条件 (20) 式，这就使得 (29) 式中带撇的求和变得复杂化了。因此，我们转向考虑系统的巨配分函数：
+\begin{equation}
+  \mathcal{Q}(z, V, T) = \sum_{N=0}^{\infty} z^{N} Q_{N}(V, T). \tag{30}
+\end{equation}
+写出
+\begin{equation}
+  z^{N} = z^{\sum_{l} l m_{l}} = \prod_{l} (z^{l})^{m_{l}}, \tag{31}
+\end{equation}
+由 (29) 式代换 $Q_{N}(V, T)$，并注意到，受条件 $\sum_{l} l m_{l} = N$ 约束的遍及 $\{m_{l}\}$ 集合的求和，继而遍及所有的 $N$ 值（从 $N = 0$ 到 $N = \infty$）求和，这种求和等效于遍及所有可能的 $\{m_{l}\}$ 集合的无约束求和，我们求得：
+\begin{align}
+  \mathcal{Q}(z, V, T) &= \sum_{m_{1}, m_{2}, \cdots = 0}^{\infty} \left[ \prod_{l=1}^{\infty} \left\{ \left(b_{l} z^{l} \frac{V}{\lambda^{3}}\right)^{m_{l}} \frac{1}{m_{l}!} \right\} \right] \nonumber \\
+  &= \prod_{l=1}^{\infty} \left[ \sum_{m_{l}=0}^{\infty} \left\{ \left(b_{l} z^{l} \frac{V}{\lambda^{3}}\right)^{m_{l}} \frac{1}{m_{l}!} \right\} \right] \nonumber \\
+  &= \prod_{l=1}^{\infty} \left[ \exp\left(b_{l} z^{l} \frac{V}{\lambda^{3}}\right) \right] = \exp\left[ \sum_{l=1}^{\infty} b_{l} z^{l} \frac{V}{\lambda^{3}} \right], \tag{32}
+\end{align}
+以及因此
+\begin{equation}
+  \frac{1}{V} \ln \mathcal{Q} = \frac{1}{\lambda^{3}} \sum_{l=1}^{\infty} b_{l} z^{l}. \tag{33}
+\end{equation}
+
+在 $V \to \infty$ 的极限情形，我们求得：
+\begin{equation}
+  \frac{P}{kT} \equiv \lim_{V \to \infty} \left(\frac{1}{V} \ln \mathcal{Q}\right) = \frac{1}{\lambda^{3}} \sum_{l=1}^{\infty} \bar{b}_{l} z^{l} \tag{34}
+\end{equation}
+和
+\begin{equation}
+  \frac{N}{V} = \lim_{V \to \infty} \left(\frac{z}{V} \frac{\partial \ln \mathcal{Q}}{\partial z}\right) = \frac{1}{\lambda^{3}} \sum_{l=1}^{\infty} l \bar{b}_{l} z^{l}, \tag{35}
+\end{equation}
+这两式就是迈耶--乌泽尔表述形式的著名的集团展开式。只要在方程 (34) 式和 (35) 式之间将逸度参数 $z$ 消掉，我们便得到系统的物态方程。
+
+\section{物态方程的位力展开}
+
+只要我们把上节所研究的近似方法应用于只有汽相的系统就可导出严格的结果。如果我们试图把凝聚现象、临界点和液相包括在我们的研究之中，那我们就会遇到严重的困难，这是由于：(i) 涉及在 (10.1.34) 式和 (10.1.35) 式中取极限的方法；(ii) 对 $l$ 求和的收敛性；和 (iii) 集团积分的体积依赖性。因此，我们只局限于研究汽相的情形。于是，物态方程可以写成下列形式：
+\begin{equation}
+  \frac{Pv}{kT} = \sum_{l=1}^{\infty} a_{l}(T) \left(\frac{\lambda^{3}}{v}\right)^{l-1}, \tag{1}
+\end{equation}
+这里 $v (= V/N)$ 表示系统中每个粒子的容积。展开式 (1) 就是在 (10.1.34) 式和 (10.1.35) 式之间消去 $z$ 所得到的，被称为系统的位力展开，而 $a_{l}(T)$ 称为位力系数\footnote{对于位力物态方程的各种运算处理，请参看基尔帕特里克和福特的论著 (Kilpatrick and Ford, 1969)。}。为了确定系数 $a_{l}$ 和集团积分 $\bar{b}_{l}$ 之间的关系，我们将 (10.1.35) 式求逆以得到 $z$（用 $\lambda^{3}/v$ 的幂级数表示），并将之代入 (10.1.34) 式。这就得到了 (1) 式，并有
+\begin{align}
+  a_{1} &= \bar{b}_{1} \equiv 1, \tag{2} \\
+  a_{2} &= -\bar{b}_{2} = -\frac{2\pi}{\lambda^{3}}\int_{0}^{\infty} \bigl(\mathrm{e}^{-u(r)/kT} - 1\bigr) r^{2}\,\mathrm{d}r, \tag{3} \\
+  a_{3} &= 4\bar{b}_{2}^{2} - 2\bar{b}_{3} = -\frac{1}{3\lambda^{6}}\int_{0}^{\infty}\int_{0}^{\infty} f_{12} f_{13} f_{23}\,\mathrm{d}^{3}r_{12}\mathrm{d}^{3}r_{13}, \tag{4} \\
+  a_{4} &= -20\bar{b}_{2}^{3} + 18\bar{b}_{2}\bar{b}_{3} - 3\bar{b}_{4} = \cdots, \tag{5}
+\end{align}
+等等；这里已经利用了公式 (10.1.17—19)。我们注意到位力系数 $a_{l}$ 是完全由量 $\bar{b}_{1}, \bar{b}_{2}, \cdots, \bar{b}_{l}$ 即位形积分的序列 $Z_{1}, Z_{2}, \cdots, Z_{l}$ 所决定的。参看方程 (10.4.5—8)。
+
+从方程 (4) 我们看到，气体的第三位力系数只由 $3$ 集团 $\tikz[baseline=0.14cm]{\cnode{a}{(0.28,0.44)}{1};\cnode{b}{(0,0)}{2};\cnode{c}{(0.56,0)}{3};\draw (a)--(b) (a)--(c) (b)--(c);}$ 所决定。这就使人联想到，高阶位力系数 ($l > 3$) 也可能只由各种 $l$ 集团的特殊“子群”所决定。这确实是如此，并且在无穷大体积极限下，有关的结果为\footnote{关于这个结果的证明，请见希尔的书 (Hill, 1956) 第 24 节和 25 节，也请见本书第 10.4 节。}：
+\begin{equation}
+  a_{l} = -\frac{l-1}{l}\,\beta_{l-1} \quad (l \geqslant 2), \tag{6}
+\end{equation}
+这里 $\beta_{l-1}$ 称为不可约集团积分，并定义为：
+\begin{equation}
+  \beta_{l-1} = \frac{1}{(l-1)! \lambda^{3(l-1)} V} \times (\text{所有不可约 } l \text{ 集团之和}). \tag{7}
+\end{equation}
+对不可约 $l$ 集团，我们意指“一个多连通的 $l$ 粒子图（这是在这样的意义上说的，即在图形中至少存在两个完全独立且无相交的连接每对粒子的路线）”。例如，关于四种可能的 $3$ 集团，请看 (10.1.15) 式，只有最后一个图形才是不可约集团。确实，如果我们用这个特殊集团写出方程 (4)，并对 $\beta_{2}$ 利用其定义式 (7)，则我们求得第三位力系数：
+\begin{equation}
+  a_{3} = -\frac{2}{3}\beta_{2}, \tag{8}
+\end{equation}
+这与普遍的结果 (6) 式相一致\footnote{这里可以提醒一下，一个 $2$ 集团也被看作为不可约集团。相应地，我们有：$\beta_{1} = 2\bar{b}_{2}$；请看 (10.1.16) 式和 (10.2.7) 式。(3) 式于是给出：$a_{2} = -\bar{b}_{2} = -\frac{1}{2}\beta_{1}$，这个结果又一次与普遍的结果 (6) 式相一致。}。
+
+量 $\beta_{l-1}$ 如同量 $\bar{b}_{l}$ 一样，也是无量纲量，并且在 $V \to \infty$ 时，除非容器特别的古怪，否则 $\beta_{l-1}$ 接近于一个与容器的尺寸和形状无关的有限值。而且，这两个量的集合是彼此相关的。请参考 (10.4.27) 和 (10.4.29)。
+
+\section{位力系数的计算}
+
+如果一个给定的物理系统偏离理想气体行为并不很大的话，则由头几项位力系数就足以给出系统的物态方程。现在，既然 $a_{1} \equiv 1$，我们这里需要考虑的最低阶的位力系数就是 $a_{2}$ 了，它由公式 (10.2.3) 给出：
+\begin{equation}
+  a_{2} \equiv -\bar{b}_{2} = \frac{2\pi}{\lambda^{3}}\int_{0}^{\infty} \bigl(1 - \mathrm{e}^{-u(r)/kT}\bigr) r^{2}\,\mathrm{d}r. \tag{1}
+\end{equation}
+$u(r)$ 为粒子间相互作用的势能。在图~\ref{fig:10.1} 中给出了 $u(r)$ 函数的一个典型图；伦纳德--琼斯 (Lennard-Jones, 1924) 给出了一个典型的半经验公式：
+\begin{equation}
+  u(r) = 4\varepsilon \left[ \left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^{6} \right]. \tag{2}
+\end{equation}
+我们将注意到，伦纳德--琼斯公式较好地模拟了实际粒子间势的最重要的特征。例如，由这个公式给出的函数在距离 $r_{0} (= 2^{1/6}\sigma)$ 处出现一个“最小值”$-\varepsilon$，对于 $r < \sigma$ 情形上升至一个很大（正）值，以及对于 $r \gg \sigma$ 情形 $u(r)$ 上升至接近为零的小（负）值。当两个粒子彼此靠近时排斥力就开始起作用，所以“最小值”的左边部分是排斥相互作用占主导地位；而当两个粒子相距一个不小的距离时，吸引力起作用，所以“最小值”的右边部分由吸引相互作用占主导地位。对于大多数实际目的，势能的排斥部分的精确形式并不很重要，它也可以由粗略的近似来代替：
+\begin{equation}
+  u(r) = +\infty \quad (\text{对于 } r < r_{0}). \tag{3}
+\end{equation}
+这就相当于将每个粒子看成是一个半径为 $r_{0}$ 的不可入的核心。但是，势能的吸引部分的精确形式一般说来是很重要的。考虑到存在有较好理论基础的六次幂吸引势（请见习题 3.36）这一事实，所以这部分可以简单地表示为：
+\begin{equation}
+  u(r) = -u_{0}(r_{0}/r)^{6} \quad (\text{对于 } r \geqslant r_{0}). \tag{4}
+\end{equation}
+如果人们只对势物理情况的定性评价感兴趣而不是对理论与实验之间的定量比较感兴趣的话，则可以采用由 (3) 式和 (4) 式所给出的势能。
+
+将 (3) 式和 (4) 式代入 (1) 式，我们求得第二位力系数：
+\begin{equation}
+  a_{2} = \frac{2\pi}{\lambda^{3}}\left[ \int_{0}^{r_{0}} r^{2}\,\mathrm{d}r + \int_{r_{0}}^{\infty} \left[ 1 - \exp\left\{ \frac{u_{0}}{kT}\left(\frac{r_{0}}{r}\right)^{6} \right\} \right] r^{2}\,\mathrm{d}r \right]. \tag{5}
+\end{equation}
+第一项积分是很简单的；如果我们假定 $(u_{0}/kT) \ll 1$，此式使得第二项积分中的被积函数几乎等于 $-(u_{0}/kT)(r_{0}/r)^{6}$，故第二项积分被大大地简化。(5) 式因而给出：
+\begin{equation}
+  a_{2} \simeq \frac{2\pi r_{0}^{3}}{3\lambda^{3}}\left(1 - \frac{u_{0}}{kT}\right). \tag{6}
+\end{equation}
+
+把 (6) 式代入展开式 (10.2.1) 中，我们得到关于理想气体定律的第一级改进，即
+\begin{align}
+  P &\simeq \frac{kT}{v}\left\{ 1 + \frac{2\pi r_{0}^{3}}{3v}\left(1 - \frac{u_{0}}{kT}\right) \right\} \tag{7a} \\
+  &= \frac{kT}{v}\left\{ 1 + \frac{B_{2}(T)}{v} \right\}, \tag{7b}
+\end{align}
+系数 $B_{2}$ 有时也称为系统的第二位力系数，它由下式给出：
+\begin{equation}
+  B_{2} \equiv a_{2}\lambda^{3} \simeq \frac{2\pi r_{0}^{3}}{3}\left(1 - \frac{u_{0}}{kT}\right). \tag{8}
+\end{equation}
+
+在我们的推导中很明显地作了下列假设：(i) 势能函数 $u(r)$ 是由简化的表达式 (3) 和 (4) 所给定的；和 (ii) $(u_{0}/kT) \ll 1$。因此，我们不能期望 (8) 式就是实际气体的第二位力系数的可靠的表达式。不过，(8) 式确实对应于，几乎是精确地对应于实际气体物态方程的范德瓦尔斯近似。这点可以通过 (7a) 式改写成下列形式来得出：
+\[
+  \left(P + \frac{2\pi r_{0}^{3} u_{0}}{3v^{2}}\right) \simeq \frac{kT}{v}\left(1 + \frac{2\pi r_{0}^{3}}{3v}\right) \simeq \frac{kT}{v}\left(1 - \frac{2\pi r_{0}^{3}}{3v}\right)^{-1},
+\]
+上式轻而易举地导出范德瓦尔斯物态方程：
+\begin{equation}
+  \left(P + \frac{a}{v^{2}}\right)(v - b) \simeq kT, \tag{9}
+\end{equation}
+这里
+\begin{equation}
+  a = \frac{2\pi r_{0}^{3} u_{0}}{3} \quad \text{和} \quad b = \frac{2\pi r_{0}^{3}}{3} = 4v_{0}. \tag{10}
+\end{equation}
+我们注意到，在范德瓦尔斯物态方程中的参数 $b$ 是实际的分子体积 $v_{0}$ 的四倍，$v_{0}$ 是“直径为 $r_{0}$ 的球的体积”（请参看习题 1.4）。我们也注意到，在这个推导中我们假设了 $b \ll v$，这意味着气体是足够稀薄的，因为粒子之间的平均距离比起粒子间相互作用的有效范围大得多。最后，根据这个简化的计算，我们看到范德瓦尔斯常数 $a$ 和 $b$ 都与温度无关，这个结论实际上并不正确。
+
+逼真的研究第二位力系数，要求利用一种逼真的势能，例如伦纳德--琼斯所给出的势能，以便计算 (1) 式中所出现的积分。确实已经有人这样做了，所得的结果示于图~\ref{fig:10.2} 中，图上画出了约化系数 $B_{2}' (= B_{2}/r_{0}^{3})$ 与约化温度 $T' (= kT/\varepsilon)$ 之间的关系：
+\begin{equation}
+  B_{2}'(T') = 2\pi\int_{0}^{\infty} \bigl(1 - \mathrm{e}^{-u'(r')/T'}\bigr) r'^{2}\,\mathrm{d}r', \tag{11}
+\end{equation}
+其中
+\begin{equation}
+  u'(r') = \left\{ \left(\frac{1}{r'}\right)^{12} - 2\left(\frac{1}{r'}\right)^{6} \right\}, \tag{12}
+\end{equation}
+$r'$ 等于 $r/r_{0}$。用这种形式表示之后，量 $B_{2}'$ 就是 $T'$ 的普适函数。图中所画的曲线是几种气体的实验结果。我们注意到，对于多数气体理论和实验符合得很好；特别令人满意的是，在每种情形中对于极其大量的可得到的实验点只要调节两个参数 $r_{0}$ 和 $\varepsilon$ 即可。首先，这种一致性证明了伦纳德--琼斯势是合适的，可以提供解析地描述典型的粒子势；其次，这种一致性能够使人们导出势的各种参数的经验值，例如，人们求得，对于氩：$r_{0} = 3.82\,\text{\AA}$ 和 $\varepsilon/k = 120\,\mathrm{K}$\footnote{关于各种气体的参数的经验值已总结在希尔 (Hill, 1960) 所著的书中第 484 页。}。我们不能不看到，从理论和实验符合的普遍规律来说，较轻的气体氢和氦明显地出现了例外情形。人们认为这种不一致的原因在于，这些气体中量子力学效应非常重要——在低温之下更是如此。为了证明这个论点，我们已经把考虑了量子力学效应的 $\mathrm{H}_{2}$ 和 $\mathrm{He}$ 的理论曲线也包括在图~\ref{fig:10.2} 中，从而，我们又一次发现理论和实验之间符合得十分好。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_2}
+  \caption{以无量纲量表示的几种气体的第二位力系数与温度关系图（取自赫希菲尔德 (Hirschfelder et al., 1954)）}
+  \label{fig:10.2}
+\end{figure}
+
+关于较高阶位力系数 ($l > 2$)，我们将只限于讨论直径为 $D$ 的硬球气体的情形。我们因而有：
+\begin{equation}
+  u(r) = \begin{cases}
+    0, & \text{对于 } r > D, \\
+    \infty, & \text{对于 } r \leqslant D,
+  \end{cases} \tag{13}
+\end{equation}
+以及因此
+\begin{equation}
+  f(r) = \begin{cases}
+    0, & \text{对于 } r > D, \\
+    -1, & \text{对于 } r \leqslant D.
+  \end{cases} \tag{14}
+\end{equation}
+由表达式：
+\begin{equation}
+  a_{2} = \frac{2\pi D^{3}}{3\lambda^{3}} = 4\frac{v_{0}}{\lambda^{3}}, \tag{15}
+\end{equation}
+精确地给出气体的第二位力系数，比较 (6) 式。借助于 (10.2.4) 式，即
+\begin{equation}
+  a_{3} = -\frac{1}{3\lambda^{6}}\int_{0}^{\infty}\int_{0}^{\infty} f_{12} f_{13} f_{23}\,\mathrm{d}^{3}r_{12}\mathrm{d}^{3}r_{13}, \tag{16}
+\end{equation}
+能够决定第三位力系数。
+
+为了计算这个积分，我们先固定粒子 $1$ 和 $2$ 的位置（这样使得 $r_{12} < D$），并让粒子 $3$ 取所有可能的位置，以便我们可以实施对变量 $\bm{r}_{13}$ 的积分，请看图~\ref{fig:10.3}。如果 $r_{13}$ 和 $r_{23}$ 的每个距离（像 $r_{12}$ 距离一样）都小于 $D$ 的话，则被积函数等于 $-1$，否则被积函数等于零，我们能够写成：
+\begin{equation}
+  a_{3} = \frac{1}{3\lambda^{6}}\int_{r_{12}=0}^{D} \left\{ \int' \mathrm{d}^{3}r_{13} \right\} \mathrm{d}^{3}r_{12}, \tag{17}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_3}
+  \caption{固定粒子 $1$ 和 $2$ 时粒子 $3$ 的相对位置三角形}
+  \label{fig:10.3}
+\end{figure}
+
+这里带撇的积分是由于粒子 $3$ 取所有可能的有意义的位置所产生的。鉴于条件 $r_{13} < D$ 和 $r_{23} < D$，这个积分精确地等于“球心在固定点 $1$ 和 $2$ 上每个球半径为 $D$ 的球 $S_{1}$ 和球 $S_{2}$ 所共有的体积”。请看图~\ref{fig:10.4}。这又可以通过计算“在图中阴影面积围绕中心线旋转一周所扫过的体积”而算出 (17) 式的积分。我们得到
+\begin{equation}
+  \int' \mathrm{d}^{3}r_{13} = \int_{0}^{\sqrt{D^{2}-(r_{12}/2)^{2}}} \bigl\{ 2(D^{2} - y^{2})^{1/2} - r_{12} \bigr\} 2\pi y\,\mathrm{d}y. \tag{18}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_4}
+  \caption{两重叠硬球公共体积的积分示意}
+  \label{fig:10.4}
+\end{figure}
+
+大括号中的量代表图中所标出的带的长度，面元 $2\pi y\,\mathrm{d}y$ 由给定的旋转所产生；而变量 $y$ 的积分限很容易加以核对。这个积分的计算是简易的，我们得到
+\begin{equation}
+  \int' \mathrm{d}^{3}r_{13} = \frac{4\pi}{3}\left\{ D^{3} - \frac{3D^{2}r_{12}}{4} + \frac{r_{12}^{3}}{16} \right\}. \tag{19}
+\end{equation}
+把这个结果代入 (17) 式中，并对 $\bm{r}_{12}$ 积分后，最后我们得到
+\begin{equation}
+  a_{3} = \frac{5\pi^{2} D^{6}}{18\lambda^{6}} = \frac{5}{8} a_{2}^{2}. \tag{20}
+\end{equation}
+
+硬球气体的第四位力系数也已被精确地算出了。玻尔兹曼 (Boltzmann, 1899) 和马江达 (Majumdar, 1929)\footnote{也参看桂的论著 (Katsura, 1959)。}给出第四位力系数：
+\begin{align}
+  a_{4} &= \left\{ \frac{1283}{8960} + \frac{3}{2}\cdot\frac{73\sqrt{2} + 1377\bigl(\tan^{-1}\sqrt{2} - \pi/4\bigr)}{1120\pi} \right\} a_{2}^{3} \nonumber \\
+  &= 0.28695\,a_{2}^{3}. \tag{21}
+\end{align}
+人们已经用数值法算出这个系统的第五和第六位力系数。这样求得的结果为（参看 Ree and Hoover, 1964）：
+\begin{equation}
+  a_{5} = (0.1103 \pm 0.003) a_{2}^{4}, \tag{22}
+\end{equation}
+和
+\begin{equation}
+  a_{6} = (0.0386 \pm 0.004) a_{2}^{5}. \tag{23}
+\end{equation}
+Ree 和 Hoover 估算的第七位力系数是 $0.0127 a_{2}^{6}$。通过数值计算可确定到第 $10$ 级项；参见 Hansen and McDonald (1986) 和 Malijevsky and Kolafa (2008)。若将硬球的位力物态方程用体填充率 $\eta = \pi n D^{3}/6$ 写出，则前十项是
+\begin{align}
+  \frac{P}{nkT} &= 1 + 4\eta + 10\eta^{2} + 18.364768\eta^{3} + 28.22445\eta^{4} + 39.81545\eta^{5} \nonumber \\
+  &\quad + 53.3418\eta^{6} + 68.534\eta^{7} + 85.805\eta^{8} + 105.8\eta^{9} + \cdots. \tag{24}
+\end{align}
+
+Carnahan 和 Starling 提出物态方程的一种简单形式，它非常接近所有已知的位力系数 (Carnahan and Starling, 1969)：
+\begin{align}
+  \frac{P}{nkT} &\approx \frac{1 + \eta + \eta^{2} - \eta^{3}}{(1 - \eta)^{3}} \nonumber \\
+  &= 1 + 4\eta + 10\eta^{2} + 18\eta^{3} + 28\eta^{4} + 40\eta^{5} \nonumber \\
+  &\quad + 54\eta^{6} + 70\eta^{7} + 88\eta^{8} + 108\eta^{9} + 130\eta^{10} + \cdots. \tag{25}
+\end{align}
+它极好地符合计算机模拟所确定的硬球整个流体相的物态方程。这个流体相在 $0 < \eta \lesssim 0.491$ 范围内是平衡相。硬球的高密度平衡相是面心立方固体；参见第 16 章。人们也提出了许多其他的近似解析形式以图精确复现位力级数；例如，可参见 Mulero et al. (2008)。
+
+\section{关于集团展开法的一般评述}
+
+在迈耶的首创工作后不久，卡恩和乌伦贝克（Kahn and Uhlenbeck，1938）开始研究类似的方法用来处理量子力学系统。当然，他们的方法也适用于经典系统的极限情形。但是，这个方法在分析方面面临一定的内在困难。其中的一些难题已经由李政道和杨振宁（Lee and Yang, 1959a, b; 1960a, b, c）所发展的有效方法解决了。我们打算在本章的其余章节里来讨论这些研究结果。不过，在讨论之前，我们想就集团展开法的问题先作一些一般性的评述。最初小野周（Ono，1951）和基尔帕特里克（Kilpatrick，1953）曾作过探讨，这些探讨是大有用处的，因为对很大一类物理系统都是成立的。例如，系统可以是量子力学的或经典的，系统可以是多成分的或单成分的，系统的分子可以是多原子的或单原子的，等等。我们所要作的全部假设就是：(i) 系统处于气体状态；和 (ii) 对于一些较低的 $N$ 值情形，能够设法求出配分函数 $Q_{N}(V, T)$。从而，我们就能够按照下述简便的方法计算系统的“集团积分” $\bar{b}_{l}$ 和位力系数 $a_{l}$。
+
+相当一般地，系统的巨配分函数可以写成：
+\begin{equation}
+  \mathcal{Q}(z, V, T) \equiv \sum_{N=0}^{\infty} Q_{N}(V, T) z^{N} = \sum_{N=0}^{\infty} \frac{Z_{N}(V, T)}{N!}\left(\frac{z}{\lambda^{3}}\right)^{N}, \tag{1}
+\end{equation}
+这里我们引进了“位形积分” $Z_{N}(V, T)$，其定义类似于经典处理的 (10.1.3) 式：
+\begin{equation}
+  Z_{N}(V, T) \equiv N! \lambda^{3N} Q_{N}(V, T). \tag{2}
+\end{equation}
+从量纲上说，量 $Z_{N}$ 就像 $(\text{体积})^{N}$ 一样；此外，量 $Z_{0}$（就像 $Q_{0}$ 一样）被假定恒等于 $1$，而 $Z_{1} (\equiv \lambda^{3} Q_{1})$ 恒等于 $V$。我们于是就有，比如，在 $V \to \infty$ 的极限情形：
+\begin{align}
+  \frac{P}{kT} &\equiv \frac{1}{V} \ln \mathcal{Q} = \frac{1}{V} \ln\left\{ 1 + \frac{Z_{1}}{1!}\left(\frac{z}{\lambda^{3}}\right)^{1} + \frac{Z_{2}}{2!}\left(\frac{z}{\lambda^{3}}\right)^{2} + \cdots \right\} \tag{3} \\
+  &= \frac{1}{\lambda^{3}} \sum_{l=1}^{\infty} \bar{b}_{l} z^{l}, \tag{4}
+\end{align}
+这个最后表达式又一次写成与经典的集团展开式 (10.1.34) 相类似的形式。因此，可以认为系数 $\bar{b}_{l}$ 就是给定系统的集团积分。只要把 (3) 式展开成 $z$ 的幂级数形式，然后令 $z^{l}$ 的相应系数等于方程 (4) 中相同幂次的系数 $\bar{b}_{l}$。我们求得：
+\begin{align}
+  \bar{b}_{1} &= \frac{1}{V} Z_{1} \equiv 1, \tag{5} \\
+  \bar{b}_{2} &= \frac{1}{2! \lambda^{3} V} (Z_{2} - Z_{1}^{2}), \tag{6} \\
+  \bar{b}_{3} &= \frac{1}{3! \lambda^{6} V} (Z_{3} - 3Z_{2}Z_{1} + 2Z_{1}^{3}), \tag{7} \\
+  \bar{b}_{4} &= \frac{1}{4! \lambda^{9} V} (Z_{4} - 4Z_{3}Z_{1} - 3Z_{2}^{2} + 12Z_{2}Z_{1}^{2} - 6Z_{1}^{4}), \tag{8}
+\end{align}
+等等。我们注意到，对于所有 $l > 1$ 情形，出现在圆括号内的数值系数之和恒等于零。因此，对于 $Z_{i} \equiv V^{i}$ 的经典理想气体情形，请参看 (10.1.4) 式，凡是 $l > 1$ 的所有集团积分恒为零。这又一次意味着气体的所有的位力系数都变为零（当然，除了 $a_{1}$ 恒等于 $1$ 之外）。
+
+把 (6)—(8) 式与方程 (10.1.16)（此式定义了经典的集团积分 $b_{l}$）进行比较之后，我们发现括号中出现的包含各 $Z_{i}$ 的乘积的表达式在此处起到的作用与“所有可能的 $l$ 集团之和”在经典情况中起到的作用是相同的。因此，我们期望在 $V \to \infty$ 的极限情形下，这里的 $\bar{b}_{l}$ 也会与容器的大小和形状无关（除非容器的形状特别的古怪）。这又要求，在括括号内的 $Z_{i}$ 的组合总是与 $V$ 的一次幂成正比；拉什布鲁克 (Rushbrooke) 首先注意到这个情况导致很有趣的结果，即
+\begin{equation}
+  \bar{b}_{l} = \frac{1}{l! \lambda^{3(l-1)}} \times (Z_{l}\text{ 的体积展开式中的 } V^{1} \text{ 的系数}). \tag{9}
+\end{equation}
+
+此刻看来值得指出：现在 (6)—(8) 式的括号内的表达式正好就是数理统计学中著名的蒂尔 (Thiele) 半不变量。这些表达式的一般公式为：
+\begin{align}
+  (\cdots)_{l} &\equiv \bar{b}_{l} \bigl\{ l! \lambda^{3(l-1)} V \bigr\} \nonumber \\
+  &= l! \sum_{\{m_{i}\}}' (-1)^{\sum_{i} m_{i} - 1} \left[ \left(\sum_{i} m_{i} - 1\right)! \prod_{i} \left\{ \frac{(Z_{i}/i!)^{m_{i}}}{m_{i}!} \right\} \right], \tag{10}
+\end{align}
+这里带撇的求和遍及遵从条件
+\begin{equation}
+  \sum_{i=1}^{l} i m_{i} = l, \quad m_{i} = 0, 1, 2, \cdots \tag{11}
+\end{equation}
+的所有的 $\{m_{i}\}$ 集合。(10) 式的逆关系的一般表达式可以根据经典分析的 (10.1.29) 式写出来，因此，我们有：
+\begin{equation}
+  Z_{M} \equiv M! \lambda^{3M} Q_{M} = M! \lambda^{3M} \sum_{\{m_{l}\}}' \prod_{l=1}^{M} \left\{ \frac{(V \bar{b}_{l}/\lambda^{3})^{m_{l}}}{m_{l}!} \right\}, \tag{12}
+\end{equation}
+这里带撇的求和遍及遵从条件
+\begin{equation}
+  \sum_{l=1}^{M} l m_{l} = M, \quad m_{l} = 0, 1, 2, \cdots \tag{13}
+\end{equation}
+的所有的 $\{m_{l}\}$ 集合。现在，计算位力系数 $a_{l}$ 可通过一个简单明了的数学步骤，它涉及把公式 (5)—(8) 和公式 (10.2.2—5) 联合起来应用。在这里说明从数学上得出位力系数 $a_{l}$ 和“不可约集团积分” $\beta_{l-1}$ 之间的一般关系 (10.2.6) 式的方式看来是有意义的。这个阐明的另一个优点就是，我们将获得 $\beta_{k}$ 的意义的另一种解释。
+
+现在，鉴于基本公式：
+\begin{align}
+  \frac{P}{kT} &\equiv \lim_{V \to \infty} \left(\frac{1}{V} \ln \mathcal{Q}\right) = \frac{1}{\lambda^{3}} \sum_{l=1}^{\infty} \bar{b}_{l} z^{l}, \tag{14} \\
+  \frac{1}{v} &\equiv \lim_{V \to \infty} \left(\frac{z}{V} \frac{\partial \ln \mathcal{Q}}{\partial z}\right) = \frac{1}{\lambda^{3}} \sum_{l=1}^{\infty} l \bar{b}_{l} z^{l}, \tag{15}
+\end{align}
+我们可以写出
+\begin{equation}
+  \frac{P(z)}{kT} = \int_{0}^{z} \frac{1}{v(z)}\,\frac{\mathrm{d}z}{z}. \tag{16}
+\end{equation}
+让我们引进一个新变量 $x$，定义为
+\begin{equation}
+  x = n\lambda^{3} = \lambda^{3}/v. \tag{17}
+\end{equation}
+利用这个变量，方程 (15) 变为：
+\begin{equation}
+  x(z) = \sum_{l=1}^{\infty} l \bar{b}_{l} z^{l}, \tag{18}
+\end{equation}
+此式的逆关系可以写成（请见迈耶和哈里森 (Mayer and Harrison, 1938; Harrison and Mayer, 1938)，也请见卡恩 (Kahn, 1938)）：
+\begin{equation}
+  z(x) = x \exp\{-\varphi(x)\}. \tag{19}
+\end{equation}
+现在，鉴于对 $z \ll 1$ 情形变量 $z$ 和 $x$ 实际上是相同的，所以当 $x \to 0$ 时函数 $\varphi(x)$ 必趋向于零。因此，$\varphi(x)$ 可以按 $x$ 的幂级数来表示：
+\begin{equation}
+  \varphi(x) = \sum_{k=1}^{\infty} \beta_{k} x^{k}. \tag{20}
+\end{equation}
+这里可以预先提醒一下，上述展开式中的系数 $\beta_{k}$ 最终验明就是“不可约集团积分” $\beta_{l-1}$。将 (17)、(19) 和 (20) 式代入 (16) 式中，我们求得：
+\begin{align}
+  \frac{P(x)}{kT} &= \int_{0}^{x} \frac{x}{\lambda^{3}}\left\{ \frac{1}{x} - \varphi'(x) \right\}\mathrm{d}x = \frac{1}{\lambda^{3}}\left[ x - \int_{0}^{x} \left\{ \sum_{k=1}^{\infty} k \beta_{k} x^{k} \right\}\mathrm{d}x \right] \nonumber \\
+  &= \frac{x}{\lambda^{3}}\left[ 1 - \sum_{k=1}^{\infty} \left(\frac{k}{k+1}\beta_{k} x^{k}\right) \right]. \tag{21}
+\end{align}
+将 (17) 式和 (21) 式合并之后，我们得到：
+\begin{equation}
+  \frac{Pv}{kT} = 1 - \sum_{k=1}^{\infty} \left(\frac{k}{k+1}\beta_{k} x^{k}\right). \tag{22}
+\end{equation}
+把这个结果与位力展开式 (10.2.1) 进行比较后，我们得到所期望的关系：
+\begin{equation}
+  a_{l} = -\frac{l-1}{l}\,\beta_{l-1} \quad (l > 1). \tag{23}
+\end{equation}
+考虑到我们的方法的普适性，看来这里出现的 $\beta_{k}$ 可以认为是迈耶不可约集团积分的推广。
+
+最后，我们想来推导 $\beta_{k}$ 和 $\bar{b}_{l}$ 之间的关系式。为此目的，我们利用拉格朗日的一个重要定理，对于现在的实际情况，这个定理指出：“方程式
+\begin{equation}
+  z(x) = x / f(x) \tag{24}
+\end{equation}
+的解为：
+\begin{equation}
+  x(z) = \sum_{j=1}^{\infty} \frac{z^{j}}{j!}\left[ \frac{\mathrm{d}^{j-1}}{\mathrm{d}\xi^{j-1}} \{f(\xi)\}^{j} \right]_{\xi=0}\text{”}; \tag{25}
+\end{equation}
+很明显，在方括号内的表达式是“函数 $\{f(\xi)\}^{j}$ 在 $\xi = 0$ 点附近泰勒展开式中 $\xi^{j-1}$ 项的系数”的 $(j-1)!$ 倍。把这个定理应用于函数
+\begin{equation}
+  f(x) = \exp\{\varphi(x)\} = \exp\left\{ \sum_{k=1}^{\infty} \beta_{k} x^{k} \right\} = \prod_{k=1}^{\infty} \exp(\beta_{k} x^{k}), \tag{26}
+\end{equation}
+我们求得：
+\[
+  x(z) = \sum_{j=1}^{\infty} \frac{z^{j}}{j!}(j-1)! \left\{ \prod_{k=1}^{\infty} \exp(j\beta_{k}\xi^{k})\text{ 在 }\xi = 0\text{ 点邻近泰勒展开式中的 }\xi^{j-1}\text{ 项的系数} \right\}.
+\]
+将此式与方程 (18) 进行比较后，我们求得：
+\begin{align}
+  \bar{b}_{j} &= \frac{1}{j^{2}} \times \left\{ \text{在 } \prod_{k=1}^{\infty} \left[ \sum_{m_{k} \geqslant 0} \frac{(j\beta_{k})^{m_{k}}}{m_{k}!}\xi^{k m_{k}} \right] \text{ 中 } \xi^{j-1} \text{ 的系数} \right\} \nonumber \\
+  &= \frac{1}{j^{2}} \sum_{\{m_{k}\}}' \prod_{k=1}^{j-1} \frac{(j\beta_{k})^{m_{k}}}{m_{k}!}, \tag{27}
+\end{align}
+这里带撇的求和是遍及遵从条件
+\begin{equation}
+  \sum_{k=1}^{j-1} k m_{k} = j - 1, \quad m_{k} = 0, 1, 2, \cdots \tag{28}
+\end{equation}
+的所有的 $\{m_{k}\}$ 集合。
+
+(27) 式最先是由 Maria Goeppert-Mayer 在 1937 年得到的。而其逆表达式则在很晚之后方得建立 (Mayer et al., 1942; Kilpatrick, 1953)：
+\begin{equation}
+  \beta_{l-1} = \sum_{\{m_{i}\}}' (-1)^{\sum_{i} m_{i} - 1} \frac{(l - 2 + \sum_{i} m_{i})!}{(l - 1)!} \prod_{i} \frac{(i \bar{b}_{i})^{m_{i}}}{m_{i}!}, \tag{29}
+\end{equation}
+这里带撇的求和号表示求和遍及所有满足以下条件的集合 $\{m_{i}\}$：
+\begin{equation}
+  \sum_{i=2}^{l} (i - 1) m_{i} = l - 1, \quad m_{i} = 0, 1, 2, \cdots. \tag{30}
+\end{equation}
+不难看到，集合 $\{m_{i}\}$ 中指标 $i$ 的最高值是 $l$（相应集合中，所有的 $\{m_{i}\}$ 都为零，唯有 $m_{l}$ 等于 $1$）；相应地，$\beta_{l-1}$ 表达式中量 $\bar{b}_{i}$ 的最高阶会出现在 $\bar{b}_{l}$ 上。于是，我们再次看到，位力系数 $a_{l}$ 完全是由 $\bar{b}_{1}, \bar{b}_{2}, \cdots, \bar{b}_{l}$ 这些量所确定的。
+
+\section{第二位力系数的精确处理}
+
+我们现在来介绍最初由贝思和乌伦贝克作出的表述形式 (Uhlenbeck and Beth, 1936; Beth and Uhlenbeck, 1937)，它能够使我们根据二体相互作用势 $u(r)$ 的知识来精确地计算量子力学系统中的第二位力系数\footnote{关于第三位力系数的讨论，请见佩斯和乌伦贝克 (Pais and Uhlenbeck, 1959)。}。考虑到 (10.4.6) 式，我们有：
+\begin{equation}
+  \bar{b}_{2} = -a_{2} = \frac{1}{2\lambda^{3} V} (Z_{2} - Z_{1}^{2}). \tag{1}
+\end{equation}
+对于相应的无相互作用的系统，我们会有：
+\begin{equation}
+  \bar{b}_{2}^{(0)} = -a_{2}^{(0)} = \frac{1}{2\lambda^{3} V} \bigl(Z_{2}^{(0)} - Z_{1}^{(0)2}\bigr). \tag{2}
+\end{equation}
+上述所有符号的上标 $(0)$ 意指这些量是与无相互作用系统有关的。取 (1) 式和 (2) 式之差，并记住 $Z_{1} \equiv V \equiv Z_{1}^{(0)}$，我们求得：
+\begin{equation}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} = \frac{1}{2\lambda^{3} V} \bigl(Z_{2} - Z_{2}^{(0)}\bigr), \tag{3}
+\end{equation}
+借助于关系式 (10.4.2)，上式变为：
+\begin{equation}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} = \frac{\lambda^{3}}{V} \bigl(Q_{2} - Q_{2}^{(0)}\bigr) = \frac{\lambda^{3}}{V}\,\mathrm{Tr}\!\left(\mathrm{e}^{-\beta \hat{H}_{2}} - \mathrm{e}^{-\beta \hat{H}_{2}^{(0)}}\right). \tag{4}
+\end{equation}
+
+为了计算 (4) 式中的迹 (trace)，我们应该知道二体哈密顿算符的本征值，这又要求求解薛定谔方程\footnote{为了简化起见，我们假定粒子是“无自旋”的。对于考虑自旋影响的结果，请看习题 10.11 和 10.12。}：
+\begin{equation}
+  \hat{H}_{2} \Psi_{\alpha}(\bm{r}_{1}, \bm{r}_{2}) = E_{\alpha} \Psi_{\alpha}(\bm{r}_{1}, \bm{r}_{2}), \tag{5}
+\end{equation}
+这里
+\begin{equation}
+  \hat{H}_{2} = -\frac{\hbar^{2}}{2m}(\nabla_{1}^{2} + \nabla_{2}^{2}) + u(r_{12}). \tag{6}
+\end{equation}
+变换到质心坐标 $\bm{R} \{= \frac{1}{2}(\bm{r}_{1} + \bm{r}_{2})\}$ 和相对坐标 $\bm{r} \{= (\bm{r}_{2} - \bm{r}_{1})\}$，我们求得：
+\begin{equation}
+  \Psi_{\alpha}(\bm{R}, \bm{r}) = \psi_{j}(\bm{R})\psi_{n}(\bm{r}) = \left\{ \frac{1}{V^{1/2}} \exp\bigl[\mathrm{i}(\bm{P}_{j}\cdot\bm{R})/\hbar\bigr] \right\} \psi_{n}(\bm{r}), \tag{7}
+\end{equation}
+及
+\begin{equation}
+  E_{\alpha} = \frac{P_{j}^{2}}{2(2m)} + \varepsilon_{n}. \tag{8}
+\end{equation}
+这里，$\bm{P}$ 表示两个粒子的总动量，$2m$ 为两个粒子的总质量，而 $\varepsilon$ 为与粒子的相对运动有关的能量；符号 $\alpha$ 指的是决定变量 $\bm{P}$ 和 $\varepsilon$ 实际值的量子数 $j$ 和 $n$ 的集合。相对运动的波动方程将为：
+\begin{equation}
+  \left\{ -\frac{\hbar^{2}}{2(\frac{1}{2}m)}\nabla_{r}^{2} + u(r) \right\} \psi_{n}(\bm{r}) = \varepsilon_{n}\psi_{n}(\bm{r}), \tag{9}
+\end{equation}
+$\frac{1}{2}m$ 是粒子的约化质量；相对波函数的归一化条件将是：
+\begin{equation}
+  \int |\psi_{n}(\bm{r})|^{2}\,\mathrm{d}^{3}r = 1. \tag{10}
+\end{equation}
+
+(4) 式于是变成：
+\begin{align}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} &= \frac{\lambda^{3}}{V}\sum_{\alpha}\bigl(\mathrm{e}^{-\beta E_{\alpha}} - \mathrm{e}^{-\beta E_{\alpha}^{(0)}}\bigr) \nonumber \\
+  &= \frac{\lambda^{3}}{V}\sum_{j}\mathrm{e}^{-\beta P_{j}^{2}/4m} \sum_{n}\bigl\{\mathrm{e}^{-\beta\varepsilon_{n}} - \mathrm{e}^{-\beta\varepsilon_{n}^{(0)}}\bigr\}. \tag{11}
+\end{align}
+对于第一个和项我们求得：
+\begin{align}
+  \sum_{j}\mathrm{e}^{-\beta P_{j}^{2}/4m} &\simeq \frac{4\pi V}{h^{3}}\int_{0}^{\infty} \mathrm{e}^{-(\beta P^{2}/4m)} P^{2}\,\mathrm{d}P \nonumber \\
+  &= \frac{8^{1/2} V}{\lambda^{3}}. \tag{12}
+\end{align}
+由此，(11) 式变为：
+\begin{equation}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} = 8^{1/2}\sum_{n}\bigl\{\mathrm{e}^{-\beta\varepsilon_{n}} - \mathrm{e}^{-\beta\varepsilon_{n}^{(0)}}\bigr\}. \tag{13}
+\end{equation}
+
+下一步在于检验两个系统的能谱 $\varepsilon_{n}$ 和 $\varepsilon_{n}^{(0)}$。对于无相互作用系统，能谱是“连续的”：
+\begin{equation}
+  \varepsilon_{n}^{(0)} = \frac{p^{2}}{2(\frac{1}{2}m)} = \frac{\hbar^{2} k^{2}}{m} \quad (k = p/\hbar), \tag{14}
+\end{equation}
+具有标准态密度 $g^{(0)}(k)$。对于相互作用系统，可能有一组离散本征值 $\varepsilon_{B}$（相应于二体“束缚”态），同时具有一个“连续谱”：
+\begin{equation}
+  \varepsilon_{n} = \frac{\hbar^{2} k^{2}}{m} \quad (k = p/\hbar), \tag{15}
+\end{equation}
+具有特征态密度 $g(k)$。因此，(13) 式可以写成：
+\begin{equation}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} = 8^{1/2}\sum_{B}\mathrm{e}^{-\beta\varepsilon_{B}} + 8^{1/2}\int_{0}^{\infty}\mathrm{e}^{-\beta\hbar^{2}k^{2}/m}\bigl\{g(k) - g^{(0)}(k)\bigr\}\,\mathrm{d}k. \tag{16}
+\end{equation}
+这里第一部分中的求和遍及具有相互作用的二体系统的所有可能的束缚态。
+
+下一步要考虑的问题就是态密度 $g(k)$。为此目的，我们注意到，既然已经假设二体势是中心势，于是相对运动的波函数 $\psi_{n}(\bm{r})$ 可以写成径向函数 $\chi(r)$ 和球谐函数 $Y(\theta, \varphi)$ 的乘积：
+\begin{equation}
+  \psi_{klm}(\bm{r}) = A_{klm}\,\frac{\chi_{kl}(r)}{r}\,Y_{l,m}(\theta, \varphi). \tag{17}
+\end{equation}
+而且，由对称的要求，即对于玻色子，$\psi(-\bm{r}) = \psi(\bm{r})$ 和对于费米子，$\psi(-\bm{r}) = -\psi(\bm{r})$，拟定了约束条件：对于玻色子量子数 $l$ 必须为偶数，对于费米子量子数 $l$ 必须为奇数。关于波函数的（外部的）边界条件可以写成：
+\begin{equation}
+  \chi_{kl}(R_{0}) = 0, \tag{18}
+\end{equation}
+这里 $R_{0}$ 为变量 $r$ 的一个相当大的值，最终趋向无穷大。函数 $\chi_{kl}(r)$ 的渐近形式是熟知的：
+\begin{equation}
+  \chi_{kl}(r) \propto \sin\left\{ kr - \frac{l\pi}{2} + \eta_{l}(k) \right\}. \tag{19}
+\end{equation}
+因此，我们必有：
+\begin{equation}
+  k R_{0} - \frac{l\pi}{2} + \eta_{l}(k) = n\pi, \quad n = 0, 1, 2, \cdots \tag{20}
+\end{equation}
+这里符号 $\eta_{l}(k)$ 表示对于波数 $k$ 的 $l$ 分波由于二体势所引起的散射相移。
+
+(20) 式决定分波的完全谱。为了求得各自的态密度 $g_{l}(k)$ 表达式，我们看到，在相邻态 $n$ 和 $n+1$ 之间的波数差 $\Delta k$ 由下式给出：
+\begin{equation}
+  \left\{ R_{0} + \frac{\mathrm{d}\eta_{l}(k)}{\mathrm{d}k} \right\} \Delta k = \pi, \tag{21}
+\end{equation}
+由此得出：
+\begin{equation}
+  g_{l}(k) = \frac{2l+1}{\Delta k} = \frac{2l+1}{\pi}\left\{ R_{0} + \frac{\partial\eta_{l}(k)}{\partial k} \right\}, \tag{22}
+\end{equation}
+因子 $(2l+1)$ 在这里用以解释如下事实，属于 $l$ 分波的每个本征值 $k$ 是 $(2l+1)$ 重简并的（因为磁量子数 $m$ 能够取 $l, (l-1), \cdots, -l$ 的任意值，而不影响本征值）。在波数 $k$ 值附近的所有的有关的分波的总态密度 $g(k)$ 于是由下式给出：
+\begin{equation}
+  g(k) = \sum_{l}' g_{l}(k) = \frac{1}{\pi}\sum_{l}' (2l+1)\left\{ R_{0} + \frac{\partial\eta_{l}(k)}{\partial k} \right\}. \tag{23}
+\end{equation}
+请注意带撇的求和 $\sum'$ 对于玻色子遍及 $l = 0, 2, 4, \cdots$，以及对于费米子则遍及 $l = 1, 3, 5, \cdots$。对于相应的无相互作用情形，我们有（因为所有的 $\eta_{l}(k) = 0$）：
+\begin{equation}
+  g^{(0)}(k) = \frac{R_{0}}{\pi}\sum_{l}' (2l+1). \tag{24}
+\end{equation}
+把 (23) 式和 (24) 式合并后，我们求得所期望的公式：
+\begin{equation}
+  g(k) - g^{(0)}(k) = \frac{1}{\pi}\sum_{l}' (2l+1)\frac{\partial\eta_{l}(k)}{\partial k}. \tag{25}
+\end{equation}
+把 (25) 式代入 (16) 式之后，我们得到最后的结果：
+\begin{equation}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} = 8^{1/2}\sum_{B}\mathrm{e}^{-\beta\varepsilon_{B}} + \frac{8^{1/2}}{\pi}\sum_{l}' (2l+1)\int_{0}^{\infty}\mathrm{e}^{-\beta\hbar^{2}k^{2}/m}\frac{\partial\eta_{l}(k)}{\partial k}\,\mathrm{d}k, \tag{26}
+\end{equation}
+原则上，上式通过各自的相移 $\eta_{l}(k)$ 对于任何给定的势 $u(r)$ 都是可以计算的。
+
+(26) 式可以用来确定量 $\bar{b}_{2} - \bar{b}_{2}^{(0)}$。为了决定 $\bar{b}_{2}$，我们必须知道值 $\bar{b}_{2}^{(0)}$。这个值对于玻色子已经在第 7.1 节中求得，而对于费米子这个值已经在第 8.1 节中得到，请分别看方程 (7.1.14) 式和 (8.1.18) 式。因此，
+\begin{equation}
+  \bar{b}_{2}^{(0)} = -a_{2}^{(0)} = \pm \frac{1}{2^{5/2}}, \tag{27}
+\end{equation}
+这里上符号表示玻色子，下符号表示费米子。值得注意的是，从关系式：
+\[
+  \bar{b}_{2}^{(0)} = \frac{1}{2\lambda^{3}V}\bigl(Z_{2}^{(0)} - Z_{1}^{(0)2}\bigr) \equiv \frac{\lambda^{3}}{V}\left(Q_{2}^{(0)} - \frac{1}{2}Q_{1}^{(0)2}\right)
+\]
+可以直接求得上述的结果。用精确表达式 (5.5.25) 代替 $Q_{2}^{(0)}$，得到\footnote{这个计算顺带证明了 $l=2$ 情形下的一般公式 (10.4.9)。根据那个公式，一个给定系统的“集团积分” $\bar{b}_{2}$ 应等于该系统的“位形积分” $Z_{2}$ 的体积展开式中 $V^{1}$ 的系数的 $1/(2\lambda^{3})$ 倍。对于所研究的情形，这个系数等于 $\pm\lambda^{3}/2^{3/2}$，因而求得上述结果。}：
+\begin{equation}
+  \bar{b}_{2}^{(0)} = \frac{\lambda^{3}}{V}\left[ \left\{ \frac{1}{2}\left(\frac{V}{\lambda^{3}}\right)^{2} \pm \frac{1}{2^{5/2}}\left(\frac{V}{\lambda^{3}}\right)^{1} \right\} - \frac{1}{2}\left(\frac{V}{\lambda^{3}}\right)^{2} \right] = \pm \frac{1}{2^{5/2}}. \tag{28}
+\end{equation}
+注意到下述这点是有意义的，即利用经典公式 (10.1.18) 和用“统计势” (5.5.28) 式代替二体势 $u(r)$，我们也可以求得上述结果：
+\begin{align}
+  \bar{b}_{2}^{(0)} &= \frac{2\pi}{\lambda^{3}}\int_{0}^{\infty}\bigl(\mathrm{e}^{-u_{s}(r)/kT} - 1\bigr) r^{2}\,\mathrm{d}r \nonumber \\
+  &= \pm \frac{2\pi}{\lambda^{3}}\int_{0}^{\infty}\mathrm{e}^{-2\pi r^{2}/\lambda^{2}} r^{2}\,\mathrm{d}r = \pm \frac{1}{2^{5/2}}. \tag{29}
+\end{align}
+
+作为实例，我们在这里计算一下硬球气体的第二位力系数。在这种情况中二体势可以写成：
+\begin{equation}
+  u(r) = \begin{cases}
+    +\infty, & \text{对于 } r < D, \\
+    0, & \text{对于 } r > D.
+  \end{cases} \tag{30}
+\end{equation}
+这里我们可以利用（内）边界条件——即对所有 $r < D$ 有 $\chi(r) = 0$，以及因此当 $r$ 从上方趋向于 $D$ 时 $\chi$ 变为零——来确定散射相移 $\eta_{l}(k)$。我们因而求得［例如，请看席夫 (Schiff, 1968)］：
+\begin{equation}
+  \eta_{l}(k) = \tan^{-1}\frac{j_{l}(kD)}{n_{l}(kD)}, \tag{31}
+\end{equation}
+这里 $j_{l}(x)$ 和 $n_{l}(x)$ 两函数分别是“球贝塞尔函数”和“球诺依曼函数”：
+\begin{align*}
+  j_{0}(x) &= \frac{\sin x}{x}, \\
+  j_{1}(x) &= \frac{\sin x - x\cos x}{x^{2}}, \\
+  j_{2}(x) &= \frac{(3 - x^{2})\sin x - 3x\cos x}{x^{3}}, \cdots
+\end{align*}
+及
+\begin{align*}
+  n_{0}(x) &= -\frac{\cos x}{x}, \\
+  n_{1}(x) &= -\frac{\cos x + x\sin x}{x^{2}}, \\
+  n_{2}(x) &= -\frac{(3 - x^{2})\cos x + 3x\sin x}{x^{3}}, \cdots.
+\end{align*}
+相应地，我们有：
+\begin{equation}
+  \eta_{0}(k) = \tan^{-1}\{-\tan(kD)\} = -kD, \tag{32}
+\end{equation}
+\begin{align}
+  \eta_{1}(k) &= \tan^{-1}\left\{ -\frac{\tan(kD) - kD}{1 + kD\tan(kD)} \right\} = -\bigl\{kD - \tan^{-1}(kD)\bigr\} \nonumber \\
+  &= -\frac{(kD)^{3}}{3} + \frac{(kD)^{5}}{5} - \cdots, \tag{33}
+\end{align}
+\begin{align}
+  \eta_{2}(k) &= \tan^{-1}\left\{ -\frac{\tan(kD) - 3(kD)/[3 - (kD)^{2}]}{1 + 3(kD)\tan(kD)/[3 - (kD)^{2}]} \right\} \nonumber \\
+  &= -\left\{ kD - \tan^{-1}\frac{3(kD)}{3 - (kD)^{2}} \right\} \nonumber \\
+  &= -\frac{(kD)^{5}}{45} + \cdots, \tag{34}
+\end{align}
+等等。我们现在必须把这些结果代入公式 (26) 中。不过，在代入之前，我们要指出，在硬球相互作用的情形中，(i) 我们不可能有任何的束缚态；和 (ii) 因为对于所有的 $l$ 值，$\eta_{l}(0) = 0$，可以对公式 (26) 中的积分首先用分部积分法来简化。因而，我们就有：
+\begin{equation}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} = \frac{8^{1/2}\lambda^{2}}{\pi^{2}}\sum_{l}' (2l+1)\int_{0}^{\infty}\mathrm{e}^{-\beta\hbar^{2}k^{2}/m}\eta_{l}(k)k\,\mathrm{d}k. \tag{35}
+\end{equation}
+把 $l = 0, 2$ 代入玻色子情形中，以及把 $l = 1$ 代入费米子情形中，我们得到（求至 $D/\lambda$ 的五次幂）：
+\begin{align}
+  \bar{b}_{2} - \bar{b}_{2}^{(0)} &= -2\left(\frac{D}{\lambda}\right)^{1} - \frac{10\pi^{2}}{3}\left(\frac{D}{\lambda}\right)^{5} - \cdots \quad (\text{玻色子}), \tag{36} \\
+  &= -6\pi\left(\frac{D}{\lambda}\right)^{3} + 18\pi^{2}\left(\frac{D}{\lambda}\right)^{5} - \cdots \quad (\text{费米子}), \tag{37}
+\end{align}
+此可与相应的经典结果 $-(2\pi/3)(D/\lambda)^{3}$ 相比较。
+
+\section{量子力学系统的集团展开}
+
+当问题归结为计算对于 $l > 2$ 情形的 $\bar{b}_{l}$ 时，我们并没有得到可以与计算 $\bar{b}_{2}$ 的公式 (10.5.26) 相媲美的任何简单的公式。这是由于我们并不能像分析二体问题的相移那样简洁地处理 $l$ 体问题（对于 $l > 2$ 情形）。不过，卡恩和乌伦贝克（Kahn and Uhlenbeck, 1938）曾经发展了一种用于计算高阶的“集团积分”的有效理论，这一理论经李政道和杨振宁（Lee and Yang, 1959a, b; 1960a, b, c）作了精心完善之后，几乎和迈耶理论能够很好地处理经典气体系统一样，可以很好地处理量子力学系统。这个理论的基本方法就是，要研究一种适于给定系统的巨配分函数展开的方案，本质上这个方案与人们进行经典气体的巨配分函数的集团展开的方式相同。但是，因为有量子统计效应和粒子间相互作用所产生的效应的联合作用，所以这个理论较多地涉及数学结构问题。
+
+我们在这里考虑被封闭在体积为 $V$ 的盒子里的 $N$ 个全同粒子组成的量子力学系统。假设系统的哈密顿算符具有形式：
+\begin{equation}
+  \hat{H}_{N} = -\frac{\hbar^{2}}{2m}\sum_{i=1}^{N}\nabla_{i}^{2} + \sum_{i < j} u(r_{ij}), \tag{1}
+\end{equation}
+现在系统的配分函数为：
+\begin{align}
+  Q_{N}(V, T) &\equiv \mathrm{Tr}\bigl(\mathrm{e}^{-\beta\hat{H}_{N}}\bigr) = \sum_{\alpha}\mathrm{e}^{-\beta E_{\alpha}} \nonumber \\
+  &= \sum_{\alpha}\int\bigl\{\Psi_{\alpha}^{*}(1, \cdots, N)\mathrm{e}^{-\beta\hat{H}_{N}}\Psi_{\alpha}(1, \cdots, N)\bigr\}\,\mathrm{d}^{3N}r, \tag{2}
+\end{align}
+这里假定函数 $\Psi_{\alpha}$ 构成该系统的（适当对称的）正交归一波函数的一个完备集，而 $1, 2, \cdots, N$ 数字分别表示位置坐标 $\bm{r}_{1}, \cdots, \bm{r}_{N}$。我们也可以通过矩阵元：
+\begin{align}
+  \langle 1', \cdots, N'|\hat{W}_{N}|1, \cdots, N\rangle &\equiv N!\lambda^{3N}\sum_{\alpha}\bigl\{\Psi_{\alpha}(1', \cdots, N')\mathrm{e}^{-\beta\hat{H}_{N}}\Psi_{\alpha}^{*}(1, \cdots, N)\bigr\} \nonumber \\
+  &= N!\lambda^{3N}\sum_{\alpha}\bigl\{\Psi_{\alpha}(1', \cdots, N')\Psi_{\alpha}^{*}(1, \cdots, N)\bigr\}\mathrm{e}^{-\beta E_{\alpha}} \tag{3}
+\end{align}
+引进系统的概率密度算符 $\hat{W}_{N}$。我们用符号 $W_{N}(1, \cdots, N)$ 表示算符 $\hat{W}_{N}$ 的对角元；因而
+\begin{equation}
+  W_{N}(1, \cdots, N) = N!\lambda^{3N}\sum_{\alpha}\bigl\{\Psi_{\alpha}(1, \cdots, N)\Psi_{\alpha}^{*}(1, \cdots, N)\bigr\}\mathrm{e}^{-\beta E_{\alpha}}, \tag{4}
+\end{equation}
+由此方程 (2) 取形式：
+\begin{equation}
+  Q_{N}(V, T) = \frac{1}{N!\lambda^{3N}}\int_{V} W_{N}(1, \cdots, N)\,\mathrm{d}^{3N}r = \frac{1}{N!\lambda^{3N}}\mathrm{Tr}(\hat{W}_{N}). \tag{5}
+\end{equation}
+(5) 式与 (10.1.3) 式以及 (10.4.2) 式比较表明，“概率密度算符 $\hat{W}_{N}$ 的迹”就是“位形积分” $Z_{N}$ 的真正的类似量，以及量 $W_{N}(1, \cdots, N)\,\mathrm{d}^{3N}r$ 就是给定系统的“位形”处在间隔
+\[
+  \bigl[(\bm{r}_{1}, \cdots, \bm{r}_{N}), (\bm{r}_{1} + \mathrm{d}\bm{r}_{1}, \cdots, \bm{r}_{N} + \mathrm{d}\bm{r}_{N})\bigr]
+\]
+之内的概率的量度。
+
+在进一步处理之前，让我们先了解矩阵元 (3) 的一些重要性质：
+\begin{enumerate}
+  \item[(i)]
+  \begin{align}
+    \langle 1'|\hat{W}_{1}|1\rangle &= \lambda^{3}\sum_{\bm{p}}\left\{\frac{1}{\sqrt{V}}\mathrm{e}^{\mathrm{i}(\bm{p}\cdot\bm{r}_{1}')/\hbar}\frac{1}{\sqrt{V}}\mathrm{e}^{-\mathrm{i}(\bm{p}\cdot\bm{r}_{1})/\hbar}\right\}\mathrm{e}^{-\beta p^{2}/2m} \nonumber \\
+    &\simeq \frac{\lambda^{3}}{V}\iiint_{-\infty}^{+\infty}\frac{V\,\mathrm{d}^{3}p}{h^{3}}\exp\bigl\{\mathrm{i}\bm{p}\cdot(\bm{r}_{1}' - \bm{r}_{1})/\hbar - \beta p^{2}/2m\bigr\} \nonumber \\
+    &= \exp\bigl\{-\pi(\bm{r}_{1}' - \bm{r}_{1})^{2}/\lambda^{2}\bigr\}. \tag{6}
+  \end{align}
+  请参看关于单粒子密度矩阵的方程 (5.3.14)。上述的结果是给定粒子（或者，就这点而论，在给定系统中任何粒子）的位置 $\bm{r}$ 和 $\bm{r}'$ 之间的量子力学关联的体现，而不是量子统计关联的体现。显然这种关联扩展到 $\lambda$ 量级的距离，因此，$\lambda$ 是代表粒子的波包的线性尺度的一种量度。当 $T \to \infty$ 时，因而 $\lambda \to 0$，则对于 $|\bm{r}_{1}' - \bm{r}_{1}|$ 的所有的有限值，矩阵元 (6) 式趋向于零。
+
+  \item[(ii)]
+  \begin{equation}
+    \langle 1|\hat{W}_{1}|1\rangle = 1. \tag{7}
+  \end{equation}
+  因此，根据 (5) 式，我们有：
+  \begin{equation}
+    Q_{1}(V, T) = \frac{1}{\lambda^{3}}\int_{V} 1\,\mathrm{d}^{3}r = \frac{V}{\lambda^{3}}. \tag{8}
+  \end{equation}
+
+  \item[(iii)] 不管波函数 $\Psi$ 的对称性质如何，概率密度算符的对角矩阵元 $W_{N}(1, \cdots, N)$ 相对于自变量 $(1, \cdots, N)$ 的置换总是对称的。
+
+  \item[(iv)] 在 $\{\Psi_{\alpha}\}$ 集合的幺正变换下矩阵元 $W_{N}(1, \cdots, N)$ 都是不变的。
+
+  \item[(v)] 假定坐标 $\bm{r}_{1}, \cdots, \bm{r}_{N}$ 的值是这样的：可以将它们分成两组，$A$ 和 $B$，有任意两个坐标，比如 $\bm{r}_{i}$ 和 $\bm{r}_{j}$，其一属于 $A$ 组，其二属于 $B$ 组。则满足以下条件：
+  \begin{enumerate}
+    \item[(a)] 间距 $r_{ij}$ 比粒子的平均热波长 $\lambda$ 大得多；以及
+    \item[(b)] 间距 $r_{ij}$ 也比二态势的有效范围 $r_{0}$ 大得多，因此
+  \end{enumerate}
+  \begin{equation}
+    W_{N}(\bm{r}_{1}, \cdots, \bm{r}_{N}) \simeq W_{A}(\bm{r}_{A}) W_{B}(\bm{r}_{B}). \tag{9}
+  \end{equation}
+  这里符号 $\bm{r}_{A}$ 和 $\bm{r}_{B}$ 分别总体地表示 $A$ 组的坐标和 $B$ 组的坐标。虽然这点在物理意义上很好理解，但是对这个性质作严格的数学证明不是轻而易举的。只要注意到下述情况我们就能理解这点，即鉴于条件 (a) 和 (b)，在 $A$ 组粒子和 $B$ 组粒子之间（或借助于统计，或借助于粒子间的相互作用）并不存在任何的空间相关。因此，两组的行为彼此就像两个独立的客体。因而很自然地，在很好的近似程度内，应该由概率密度 $W_{A}$ 和 $W_{B}$ 的乘积给出组合位形的概率密度 $W_{N}$。
+\end{enumerate}
+
+现在让我们用公式来处理。首先，为了确定我们所要遵循的方法的思路，我们可以考虑 $N = 2$ 的简单情况。在这个情况中，当 $r_{12} \to \infty$ 时，鉴于性质 (v)，我们期望：
+\begin{equation}
+  W_{2}(1, 2) \to W_{1}(1)W_{1}(2) \equiv 1. \tag{10}
+\end{equation}
+然而，一般地说，$W_{2}(1, 2)$ 并不等于 $W_{1}(1)W_{1}(2)$。那么，如果我们用 $U_{2}(1, 2)$ 符号来表示 $W_{2}(1, 2)$ 和 $W_{1}(1)W_{1}(2)$ 之间的差，当 $r_{12} \to \infty$ 时，则
+\begin{equation}
+  U_{2}(1, 2) \to 0. \tag{11}
+\end{equation}
+不难看出，量 $U_{2}(1, 2)$ 就是迈耶函数 $f_{ij}$ 在量子力学中的类似量。记住这点，我们引进由以下方程链定义的集团函数 $\hat{U}_{l}$ 的数列\footnote{函数 $U_{l}$ 首先是由厄塞尔 (Ursell, 1927) 为了简化经典位形积分而引进的。后来由卡恩和乌伦贝克 (Kahn and Uhlenbeck, 1938) 将这个函数引进到量子力学的表述形式中。}：
+\begin{align}
+  \langle 1'|\hat{W}_{1}|1\rangle &= \langle 1'|\hat{U}_{1}|1\rangle, \tag{12} \\
+  \langle 1', 2'|\hat{W}_{2}|1, 2\rangle &= \langle 1'|\hat{U}_{1}|1\rangle\langle 2'|\hat{U}_{1}|2\rangle + \langle 1', 2'|\hat{U}_{2}|1, 2\rangle, \tag{13} \\
+  \langle 1', 2', 3'|\hat{W}_{3}|1, 2, 3\rangle &= \langle 1'|\hat{U}_{1}|1\rangle\langle 2'|\hat{U}_{1}|2\rangle\langle 3'|\hat{U}_{1}|3\rangle \nonumber \\
+  &\quad + \langle 1'|\hat{U}_{1}|1\rangle\langle 2', 3'|\hat{U}_{2}|2, 3\rangle \nonumber \\
+  &\quad + \langle 2'|\hat{U}_{1}|2\rangle\langle 1', 3'|\hat{U}_{2}|1, 3\rangle \nonumber \\
+  &\quad + \langle 3'|\hat{U}_{1}|3\rangle\langle 1', 2'|\hat{U}_{2}|1, 2\rangle \nonumber \\
+  &\quad + \langle 1', 2', 3'|\hat{U}_{3}|1, 2, 3\rangle, \tag{14}
+\end{align}
+等等。于是借助于方程链的前 $l$ 个方程定义一个特定函数 $\hat{U}_{l}$。在方程链中的最后一个方程将是（只写对角矩阵元）：
+\begin{equation}
+  W_{N}(1, \cdots, N) = \sum_{\{m_{l}\}}' \left\{ \sum_{P} \bigl[\underbrace{U_{1}(\cdot)\cdots U_{1}(\cdot)}_{m_{1}\text{ 个因子}}\bigr] \bigl[\underbrace{U_{2}(\cdot)\cdots U_{2}(\cdot)}_{m_{2}\text{ 个因子}}\bigr] \cdots \right\}, \tag{15}
+\end{equation}
+这里带撇的求和遍及遵从下列条件的所有的 $\{m_{l}\}$ 集合：
+\begin{equation}
+  \sum_{l=1}^{N} l m_{l} = N, \quad m_{l} = 0, 1, 2, \cdots. \tag{16}
+\end{equation}
+而且，从数字 $1, 2, \cdots, N$ 当中选择方程 (15) 中出现的各种 $U_{l}$ 的自变量时，我们必须记住，在同一方括号内的自变量的置换并不视为会导致相较置换前有任何差别的结果。因此，$\sum_{P}$ 符号表示求和遍及在 $\{m_{l}\}$ 集合之下选择自变量的所有的不同的方式。
+
+上式的逆关系为：
+\begin{align}
+  \langle 1'|\hat{U}_{1}|1\rangle &= \langle 1'|\hat{W}_{1}|1\rangle, \tag{17} \\
+  \langle 1', 2'|\hat{U}_{2}|1, 2\rangle &= \langle 1', 2'|\hat{W}_{2}|1, 2\rangle - \langle 1'|\hat{W}_{1}|1\rangle\langle 2'|\hat{W}_{1}|2\rangle, \tag{18} \\
+  \langle 1', 2', 3'|\hat{U}_{3}|1, 2, 3\rangle &= \langle 1', 2', 3'|\hat{W}_{3}|1, 2, 3\rangle \nonumber \\
+  &\quad - \langle 1'|\hat{W}_{1}|1\rangle\langle 2', 3'|\hat{W}_{2}|2, 3\rangle \nonumber \\
+  &\quad - \langle 2'|\hat{W}_{1}|2\rangle\langle 1', 3'|\hat{W}_{2}|1, 3\rangle \nonumber \\
+  &\quad - \langle 3'|\hat{W}_{1}|3\rangle\langle 1', 2'|\hat{W}_{2}|1, 2\rangle \nonumber \\
+  &\quad + 2\langle 1'|\hat{W}_{1}|1\rangle\langle 2'|\hat{W}_{1}|2\rangle\langle 3'|\hat{W}_{1}|3\rangle, \tag{19}
+\end{align}
+等等。将这些方程式等号右边与 (10.4.5) 式到 (10.4.7) 式括号中出现的表达式做比较，我们注意到，(i) 这些方程右边一般项的系数为：
+\begin{equation}
+  (-1)^{\sum_{l} m_{l} - 1} \left(\sum_{l} m_{l} - 1\right)!, \tag{20}
+\end{equation}
+这里 $\sum_{l} m_{l}$ 为该项中 $W_{n}$ 的数目；(ii) (18)、(19) 式右边的所有项的系数之和恒等于零。不过，正像算符 $\hat{W}_{n}$ 的对角矩阵元一样，对角矩阵元 $U_{l}(1, \cdots, l)$ 相对于自变量 $(1, \cdots, l)$ 之间的置换是对称的，并且是由对角矩阵元 $W_{1}, W_{2}, \cdots, W_{l}$ 序列所决定的。最后，鉴于 $W_{n}$ 的性质 (v)，正如在公式 (9) 中所体现的那样，$U_{l}$ 具有以下的重要性质：
+\begin{equation}
+  U_{l}(1, \cdots, l) \simeq 0, \quad \text{如果 } r_{ij} \gg \lambda, r_{0}. \tag{21}
+\end{equation}
+这里，$r_{ij}$ 是 $(1, \cdots, l)$ 之间任意两个坐标的距离\footnote{当“集团”中 $l$ 个坐标的一个或几个坐标与其余的坐标之间分离得足够大时，通过检验方程链 (18, 19, $\cdots$) 中任何一个方程右边的结构破裂可以看出这一点。}。
+
+我们现在由下列公式定义“集团积分” $b_{l}$：
+\begin{equation}
+  b_{l}(V, T) = \frac{1}{l!\lambda^{3(l-1)}V}\int U_{l}(1, \cdots, l)\,\mathrm{d}^{3l}r, \tag{22}
+\end{equation}
+请参看 (10.1.16) 式。很显然，量 $b_{l}(V, T)$ 是无量纲的，并且借助于对角元 $U_{l}(1, \cdots, l)$ 的性质 (21) 可知，量 $b_{l}(V, T)$ 是与 $V$ 无关的（只要 $V$ 较大）。因此，在 $V \to \infty$ 的极限情形中，$b_{l}(V, T)$ 趋向于一个与体积无关的有限值，它可以用 $\bar{b}_{l}(T)$ 来表示。于是我们求得系统的配分函数（请看方程 (5) 和 (15) 式）：
+\begin{align}
+  Q_{N}(V, T) &= \frac{1}{N!\lambda^{3N}}\int\mathrm{d}^{3N}r \left\{ \sum_{\{m_{l}\}}'\sum_{P} [U_{1}\cdots U_{1}][U_{2}\cdots U_{2}]\cdots \right\} \nonumber \\
+  &= \frac{1}{N!\lambda^{3N}}\sum_{\{m_{l}\}}'\frac{N!}{(1!)^{m_{1}}(2!)^{m_{2}}\cdots m_{1}! m_{2}!\cdots} \nonumber \\
+  &\quad \times \int\mathrm{d}^{3N}r \bigl\{ [U_{1}\cdots U_{1}][U_{2}\cdots U_{2}]\cdots \bigr\}. \tag{23}
+\end{align}
+我们在给出最后结果时已经利用了如下事实，即因为在 $U_{l}$ 函数的自变量中间进行置换并不影响有关的积分值，所以可以用求和中的任何项乘以 $\{m_{l}\}$ 集合所允许的不同排列的总数来代替对 $P$ 的求和（请参看 (10.1.22) 式和 (10.1.24) 式的相应乘积数）。利用定义式 (22) 之后，可以把方程 (23) 写成：
+\begin{align}
+  Q_{N}(V, T) &= \frac{1}{\lambda^{3N}}\sum_{\{m_{l}\}}'\left[ \prod_{l=1}^{N}\bigl\{\bigl(b_{l}\lambda^{3(l-1)}V\bigr)^{m_{l}}/m_{l}!\bigr\} \right] \nonumber \\
+  &= \sum_{\{m_{l}\}}'\left[ \prod_{l=1}^{N}\left\{ \left(b_{l}\frac{V}{\lambda^{3}}\right)^{m_{l}}\frac{1}{m_{l}!} \right\} \right], \tag{24}
+\end{align}
+这里再次地利用了以下事实：
+\begin{equation}
+  \prod_{l}(\lambda^{3l})^{m_{l}} = \lambda^{3\sum_{l} l m_{l}} = \lambda^{3N}. \tag{25}
+\end{equation}
+
+(24) 式与迈耶理论的方程 (10.1.29) 形式上是相同的。于是，很自然地，这种表述形式的进一步展开（它将导出系统的物态方程）也将在形式上与迈耶理论的公式是相同的。因此，我们最后必将得到熟悉的集团展开：
+\begin{equation}
+  \frac{P}{kT} = \frac{1}{\lambda^{3}}\sum_{l=1}^{\infty}\bar{b}_{l} z^{l} \quad \text{和} \quad \frac{1}{v} = \frac{1}{\lambda^{3}}\sum_{l=1}^{\infty} l\bar{b}_{l} z^{l}. \tag{26}
+\end{equation}
+
+然而，两者有重要的物理区别。我们可以回想起来，在经典情况中集团积分 $b_{l}$ 的计算涉及一些有限的 $3l$ 维积分的计算。在量子力学的情形中相应的计算则必须知道关于 $U_{l}$ 函数以及因而对于 $n \leqslant l$ 时所有的 $W_{n}$ 函数的行为；这又要求对于所有 $n \leqslant l$ 情形得出 $n$ 体薛定谔方程的解。$l = 2$ 的情形可以简洁地处理，如同在第 10.5 节中已经处理过的一样。对于 $l > 2$ 的情形，数学处理方法是相当麻烦的。不过，李政道和杨振宁已经发展了一种理论方法（Lee and Yang, 1959a, b; 1960a, b, c），它能够使我们运用近似法来计算高阶 $b_{l}$ 系数。根据该方案，我们可以把计算一个给定系统的 $U_{l}$ 函数的问题“分解为”统计效应和粒子间的相互作用效应来求解，即我们可以首先考虑该问题的统计方面，然后再去解决该问题的动力学方面。因此，整个技巧是分两步来完成的。
+
+首先，将给定系统的 $U$ 函数用对应的遵从玻尔兹曼统计的量子力学系统的 $U$ 函数来表示，即用由非对称波函数所描述的一个（虚构）系统的 $U$ 函数来表示。这一步考虑了给定系统的统计性，即描述系统的波函数的对称性。然后，不严格地说，将（虚构的）玻尔兹曼系统的 $U$ 函数按照两体核 $B$（它可以从具有给定相互作用的两体问题的解求得）的幂次来展开。这个方法有个令人赞许的特点，就是即使给定相互作用包含有奇异排斥核心，也就是即使对于系统的某些位形来说势能变得无穷大，这个方法也能够应用。尽管该方法的体系性令人叹服，原理上也很直截了当，但将它应用到真实系统上却会相当复杂。因此我们将转而使用一个更实用的方法——量子化场方法（见第 11 章）——在研究由相互作用粒子组成的量子力学系统时，该方法极其有用。有关李--杨（两体碰撞）方法的详细阐述，参见本书第一版的 9.7 节和 9.8 节。
+
+顺便提一下，我们不妨注意到量子力学情形与经典情形之间还有另一个重要差别。在经典情形中，如果不存在粒子间的相互作用的话，则凡是 $l \geqslant 2$ 的所有的 $\bar{b}_{l}$ 都恒变为零。但是这点在量子力学情况中就不对了。在量子力学情形中（请看第 7.1 节和 8.1 节）我们相应地有：
+\begin{equation}
+  \bar{b}_{l}^{(0)} = (\pm 1)^{l-1} l^{-5/2}, \tag{28}
+\end{equation}
+(10.5.27) 式只是 (28) 式的一种特殊情况。
+
+\section{关联和散射}
+
+在现代统计物理中关联和散射扮演了极其重要的角色。不同的相大多可由它们所表现的不同空间序而容易区分。在低密度的蒸气中，分子几乎没有关联，然而在稠密的液体中，由于分子之间强大的空间排斥性，分子具有强关联，并表现出短程序，但在长距离上这个关联会迅速衰减。在晶体固体中，每个粒子的位置都与所有其他粒子的位置高度相关，这些关联并不会因为粒子之间的距离很大而衰减到零；我们称其为长程序。在临界点处，系统呈现出介于短程和长程之间的序，这一所谓的准长程序可由关联的幂次律衰减来表征。晶体和液晶相除了分子具有各种各样的空间序之外，还会表现出分子取向关联，这样的关联可以是短程的、长程的，亦或是准长程的。磁体的不同相由磁偶极子的空间序来区别：顺磁体中是短程序，铁磁体和反铁磁体中是长程序，在磁临界点处关联按幂次律衰减。
+
+空间关联函数基于 $n$ 粒子密度。单体数密度由如下平均量定义：
+\begin{equation}
+  n_{1}(\bm{r}) = \left\langle \sum_{i} \delta(\bm{r} - \bm{r}_{i}) \right\rangle. \tag{1}
+\end{equation}
+它定义了局域数密度，$n_{1}(\bm{r})\,\mathrm{d}\bm{r}$ 可测度在位置 $\bm{r}$ 处的无限小体积 $\mathrm{d}\bm{r}$ 内找到一个粒子的概率。如果系统是平移不变的，则单体密度就是通常的数密度 $n_{1}(\bm{r}) = n = \langle N \rangle/V$。单体密度对体积 $V$ 的空间积分给出体积中的平均粒子数：
+\begin{equation}
+  \int n_{1}(\bm{r})\,\mathrm{d}\bm{r} = \langle N \rangle. \tag{2}
+\end{equation}
+二体数密度定义为：
+\begin{equation}
+  n_{2}(\bm{r}, \bm{r}') = \left\langle \sum_{i \neq j} \delta(\bm{r} - \bm{r}_{i})\delta(\bm{r}' - \bm{r}_{j}) \right\rangle. \tag{3}
+\end{equation}
+量 $n_{2}(\bm{r}, \bm{r}')\,\mathrm{d}\bm{r}\,\mathrm{d}\bm{r}'$ 可测度在位置 $\bm{r}$ 处的无限小体积 $\mathrm{d}\bm{r}$ 内找到一个粒子、在位置 $\bm{r}'$ 处的无限小体积 $\mathrm{d}\bm{r}'$ 内找到另一个粒子的概率。在稀薄的经典气体中，仅仅当粒子非常靠近另外一个粒子时才有相互作用，因此，发现两个不同粒子在两个不同位置（相距许多倍原子直径）的概率，无非就是发现各单个粒子概率的乘积，即当 $|\bm{r} - \bm{r}'| \to \infty$ 时，有 $n_{2}(\bm{r}, \bm{r}') \to n_{1}(\bm{r})n_{1}(\bm{r}')$。与这一非关联行为的偏差是令人感兴趣的，也是重要的。二体密度对体积 $V$ 的空间积分给出：
+\begin{equation}
+  \int n_{2}(\bm{r}, \bm{r}')\,\mathrm{d}\bm{r}\,\mathrm{d}\bm{r}' = \langle N^{2} \rangle - \langle N \rangle. \tag{4}
+\end{equation}
+如果系统具有平移不变性和旋转不变性，则单体密度与位置无关，而二体密度只依赖于 $\bm{r}$ 和 $\bm{r}'$ 间距的大小。这使得我们能够定义对关联函数 $g(r)$：
+\begin{equation}
+  n_{2}(\bm{r}, \bm{r}') = n^{2} g(|\bm{r} - \bm{r}'|). \tag{5}
+\end{equation}
+在三维情形中，选定一个粒子的位置作为原点，在半径 $r$、厚度 $\mathrm{d}r$ 的球壳中发现另一个粒子的概率就是 $4\pi n r^{2} g(r)\,\mathrm{d}r$。经典理想气体的对关联函数等于 $1$；参见习题 10.17 的脚注。
+
+图~\ref{fig:10.5} 给出了通过对势
+\begin{equation}
+  u(r) = \begin{cases}
+    0, & \text{如果 } r > D, \\
+    \infty, & \text{如果 } r \leqslant D,
+  \end{cases} \tag{6}
+\end{equation}
+相互作用的硬球系统的对关联函数 $g(r)$。很清楚，对于 $r < D$ 情形，对关联函数变为零，这是因为无限大的排斥力使得系统中没有两个粒子彼此能够靠得比 $D$ 更近。这样的空间排斥导致 $g(r)$ 振荡衰减。在间距稍大于 $D$ 时关联函数大于 $1$，这是因为流体的局部几何特性增大了发现两个粒子间距稍大于 $D$ 的概率；参见图~\ref{fig:10.6} 的图解。在稍大的距离上对关联函数小于 $1$，这是由刚好在硬球排斥距离之外的粒子集团的斥力所导致的。随着距离增加，关联边振荡，边迅速衰减，最终在距离很大时 $g(r)$ 趋近于 $1$。对关联函数的这一行为是所有稠密流体的典型行为，我们称之为短程序，因为关联是随距离衰减的：$g(r) - 1 \sim \exp(-r/\xi)$，其中 $\xi$ 被称为关联长度。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_5}
+  \caption{三维空间中直径为 $D$ 的硬球的近似对关联函数。体积分数 $\eta = \pi n D^{3}/6 \simeq 0.49$ 是粒子所占据体积的分数，它接近该模型固--液相变的液体一侧。关联函数系用 Percus-Yevick 近似的严格解计算得到；参见 Percus 和 Yevick (1958)，Wertheim (1963) 以及 Hansen 和 McDonald (1986)。本情形的关联长度 $\xi \approx 2D$。}
+  \label{fig:10.5}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_6}
+  \caption{硬碟的平衡位形，它展示了导致对关联函数产生振荡的空间效应。最里面的虚线圆圈半径为 $D$，它是能靠近中心硬碟的最近距离。在这一情形下，五个硬碟的中心接近距离 $D$，它们使得 $r = D$ 附近的 $g(r)$ 增强。外面一个虚线圆圈展示了粒子围成的下一个壳，它对 $g(r)$ 的第 $2$ 峰有贡献。在这两个壳之间找到粒子中心的概率较小，这导致 $g(r) < 1$。}
+  \label{fig:10.6}
+\end{figure}
+
+对关联函数可用来直接计算流体中的压强。对于势能能够写成对势求和形式
+\begin{equation}
+  U_{N}(\bm{r}_{1}, \bm{r}_{2}, \cdots, \bm{r}_{N}) = \sum_{i < j} u(r_{ij}) \tag{7}
+\end{equation}
+的经典流体，压强由粒子对之间量 $r(\partial u/\partial r)$ 的平均值来确定，如 3.7 节所讨论的。在正则系综里，压强 $P$ 为
+\begin{equation}
+  P \equiv -\left(\frac{\partial A}{\partial V}\right)_{T, N} = \frac{kT}{Z_{N}}\left(\frac{\partial Z_{N}}{\partial V}\right)_{T, N}, \tag{8}
+\end{equation}
+其中 $Z_{N}$ 为构形配分函数
+\begin{equation}
+  Z_{N} = \frac{1}{N!}\int \mathrm{d}^{N}\bm{r}\,\exp\left(-\beta\sum_{i < j} u(r_{ij})\right). \tag{9}
+\end{equation}
+对体积 $V$ 的 $d$ 维积分可用一组标度化变量 $\{\bm{s}_{i}\}$ 来重写，$\{\bm{s}_{i}\}$ 的定义是 $\bm{r}_{i} = V^{1/d}\bm{s}_{i}$，因此标度化积分的范围遍及单位体积：
+\begin{equation}
+  Z_{N} = \frac{V^{N}}{N!}\int \mathrm{d}^{N}\bm{s}\,\exp\left(-\beta\sum_{i < j} u(V^{1/d} s_{ij})\right). \tag{10}
+\end{equation}
+于是 (8) 式和 (10) 式给出
+\begin{equation}
+  P = nkT\left(1 - \frac{n}{2dkT}\int \frac{\mathrm{d}u}{\mathrm{d}r}\,r\,g(r)\,\mathrm{d}\bm{r}\right). \tag{11}
+\end{equation}
+此式被称作位力物态方程，若要从对关联函数的近似表达式确定压强，便可使用这个方程。请将 (11) 式与 (3.7.15) 式中的位力物态方程的形式进行比较。
+
+对于硬球这一特别情形，非连续势导致了压强是由接触对关联函数来确定的。在一、二、三维情形，硬球压强为
+\begin{equation}
+  \frac{P_{\text{硬球}}}{nkT} = \begin{cases}
+    1 + \eta g(D^{+}), & \eta = nD, \quad d = 1, \\
+    1 + 2\eta g(D^{+}), & \eta = \dfrac{\pi}{4} n D^{2}, \quad d = 2, \\
+    1 + 4\eta g(D^{+}), & \eta = \dfrac{\pi}{6} n D^{3}, \quad d = 3,
+  \end{cases} \tag{12}
+\end{equation}
+其中 $g(D^{+})$ 是接触关联函数，$\eta$ 是体积分数，即采样的 $d$ 维体积中硬球所占据的分数；参见习题 10.14。同样地，流体的内能可以写成对对关联函数与对势的积分
+\begin{equation}
+  U(N, V, T) = \langle H \rangle = \frac{dNkT}{2} + \frac{nN}{2}\int u(r) g(r)\,\mathrm{d}\bm{r}. \tag{13}
+\end{equation}
+
+对关联函数本身就包含了构建系统全部热力学行为所需的所有统计信息。例如，(4) 式可用来证明：等温压缩率——它正比于数密度涨落——也正比于对对关联函数的积分：
+\begin{equation}
+  nkT\kappa_{T} = \frac{\kappa_{T}}{\kappa_{T}^{\text{理想}}} = 1 + n\int \bigl(g(r) - 1\bigr)\,\mathrm{d}\bm{r} = \frac{\langle N^{2} \rangle - \langle N \rangle^{2}}{\langle N \rangle}; \tag{14}
+\end{equation}
+此式被称为压缩率物态方程。由于 $\kappa_{T}^{-1} = n\left(\frac{\partial P}{\partial n}\right)_{T}$，我们可以利用 (14) 式，通过对粒子密度进行热力学积分，来确定系统的压强和自由能。
+
+\subsection*{10.7.A\quad 静态结构因子}
+
+利用准弹性散射，我们能够实验测量对关联函数 $g(r)$。假如用单色的 X 射线、中子、可见光等波束照射样品，那么散射强度（它是与入射波束方向的夹角的函数）正比于 $g(r)$ 的傅里叶变换。用振幅 $\phi_{0}$、波矢 $\bm{k}_{0}$ 的平面波照射位置 $\bm{r}_{i}$ 处的单个粒子，散射到 $\bm{R}$ 处探测器的准弹性散射波幅是
+\begin{equation}
+  \Phi_{1}(\bm{k}) = \phi_{0} f(\bm{k})\,\frac{\mathrm{e}^{\mathrm{i}\bm{k}_{0}\cdot\bm{r}_{i}}\mathrm{e}^{\mathrm{i}\bm{k}_{1}\cdot(\bm{R}-\bm{r}_{i})}}{|\bm{R} - \bm{r}_{i}|}, \tag{15}
+\end{equation}
+其中 $\bm{k} = \bm{k}_{1} - \bm{k}_{0}$ 为波矢传递，$f(\bm{k})$ 是单粒子散射形式因子；参见图~\ref{fig:10.7}。样品中 $N$ 个粒子产生的总散射波幅为
+\begin{equation}
+  \Phi_{N}(\bm{k}) \approx \frac{\phi_{0} f(\bm{k})}{|\bm{R}|}\,\mathrm{e}^{\mathrm{i}\bm{k}_{1}\cdot\bm{R}}\sum_{i}\mathrm{e}^{-\mathrm{i}\bm{k}\cdot\bm{r}_{i}}, \tag{16}
+\end{equation}
+这里我们已经假设探测器远离样品。$N$ 粒子样品产生的散射强度是
+\begin{equation}
+  I_{N}(\bm{k}) = |\Phi_{N}(\bm{k})|^{2} \approx \frac{|\phi_{0} f(\bm{k})|^{2}}{|\bm{R}|^{2}}\left\langle \sum_{i,j}\mathrm{e}^{-\mathrm{i}\bm{k}\cdot(\bm{r}_{i}-\bm{r}_{j})} \right\rangle = N I_{1}(\bm{k}) S(\bm{k}), \tag{17}
+\end{equation}
+其中 $I_{1}(\bm{k})$ 是单个粒子产生的散射强度，另外
+\begin{equation}
+  S(\bm{k}) = \frac{1}{N}\left\langle \sum_{i,j}\exp\bigl(-\mathrm{i}\bm{k}\cdot(\bm{r}_{i} - \bm{r}_{j})\bigr) \right\rangle \tag{18}
+\end{equation}
+是静态结构因子。它表示实际散射强度除以一个假想的随机分布（也就是具有相同粒子密度 $n$ 的无关联原子样品）所产生的散射强度。
+
+如果样品具有平移不变性和各向同性，如均匀流体就是如此，则静态结构因子只依赖于波矢传递的大小，即 $S(\bm{k}) = S(k)$。对此情形我们可将 $S(k)$ 写成对关联函数的傅里叶变换：
+\begin{equation}
+  S(k) = 1 + \frac{N}{V}\int \bigl(g(r) - 1\bigr)\,\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}\,\mathrm{d}\bm{r} + \frac{N}{V^{2}}\left|\int \mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}\,\mathrm{d}\bm{r}\right|^{2}. \tag{19}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_7}
+  \caption{两个粒子产生的散射。入射波矢是 $\bm{k}_{0}$，朝向探测器方向的散射波矢是 $\bm{k}_{1}$，波矢传递为 $\bm{k} = \bm{k}_{1} - \bm{k}_{0}$。对于准弹性散射有 $|\bm{k}_{1}| = |\bm{k}_{0}|$，因此波矢传递 $k = 2k_{0}\sin(\theta/2)$，其中 $\theta$ 是 $\bm{k}_{0}$ 和 $\bm{k}_{1}$ 之间的夹角。}
+  \label{fig:10.7}
+\end{figure}
+
+(19) 式中最后一项表示样品体积的前向形状散射。当 $k \gg 1/L$ 时，形状散射项可忽略不计，因此在热力学极限下当 $k \neq 0$ 时可忽略这一项。于是一维、二维、三维中各向同性流体的结构因子是
+\begin{align}
+  S(k) &= 1 + 2n\int_{0}^{\infty}\bigl(g(r) - 1\bigr)\cos(kr)\,\mathrm{d}r, \quad d = 1, \tag{20a} \\
+  S(k) &= 1 + 2\pi n\int_{0}^{\infty} r\bigl(g(r) - 1\bigr) J_{0}(kr)\,\mathrm{d}r, \quad d = 2, \tag{20b} \\
+  S(k) &= 1 + \frac{4\pi n}{k}\int_{0}^{\infty} r\bigl(g(r) - 1\bigr)\sin(kr)\,\mathrm{d}r, \quad d = 3. \tag{20c}
+\end{align}
+
+将测得的结构因子做逆傅里叶变换，我们就能确定对关联函数 $g(r)$，如图~\ref{fig:10.8} 所示。对于液体和其他短程序材料，随着 $k \to \infty$ 结构因子趋向于 $1$。当 $k \to 0$ 时，$S(k)$ 值是样品中数密度涨落的测度：
+\begin{equation}
+  \lim_{k \to 0} S(k) = 1 + n\int \bigl(g(r) - 1\bigr)\,\mathrm{d}\bm{r} = \frac{\kappa_{T}}{\kappa_{T}^{\text{ideal}}} = \frac{\langle N^{2} \rangle - \langle N \rangle^{2}}{\langle N \rangle}. \tag{21}
+\end{equation}
+(21) 式被称为涨落--压缩率关系，它是涨落--耗散定理的平衡极限，我们会在 15.6 节讨论涨落--耗散定理。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig10_8}
+  \caption{实验测得的温度 $85\,\mathrm{K}$ 的液态氩的对关联函数 $g(r)$ 和结构因子 $S(k)$。结构因子 (b) 是通过中子散射确定的，而对关联函数 (a) 是由结构因子的逆傅里叶变换确定的。$r = 0$ 附近 $g(r)$ 的小幅振荡是散射数据做傅里叶变换产生的实验假象。这个图展示出流体中关联的典型特点：在短距离处 $g(r)$ 接近零，而当粒子间距将近一个分子直径时 $g(r)$ 很大，大间距时关联振荡衰减到 $1$；由于稠密流体压缩率小，对于小的波矢 $S(k)$ 较小，而当波矢很大时 $S(k)$ 趋近于 $1$。图引自 Yarnell, Katz, Wenzel, and Koenig (1973)，获许可印刷，copyright \copyright{} 1973, American Physical Society。}
+  \label{fig:10.8}
+\end{figure}
+
+\subsection*{10.7.B\quad 来自晶状固体的散射}
+
+在理想的晶状固体中，晶体中的原子坐在周期结构的格点上。对于简单晶体，全同原子坐在布拉维晶格 $\{\bm{R}\}$ 的格点上。例如，简单立方晶体具有晶格矢量 $\bm{R} \in \{(n_{1}\hat{\bm{x}} + n_{2}\hat{\bm{y}} + n_{3}\hat{\bm{z}})a\}$，其中 $n_{1}, n_{2}$ 和 $n_{3}$ 是整数，$a$ 是晶格常数。倒晶格 $\{\bm{G}\}$ 定义为倒晶格矢量 $\bm{G}$ 的集合，这里 $\bm{G}$ 满足 $\bm{G}\cdot\bm{R} = 2\pi m$，其中的 $m$ 对全部 $\{\bm{G}\}$ 和 $\{\bm{R}\}$ 都是整数。简单立方晶格的倒晶格也是简单立方晶格：$\bm{G} \in \{(m_{1}\hat{\bm{x}} + m_{2}\hat{\bm{y}} + m_{3}\hat{\bm{z}})\frac{2\pi}{a}\}$，其中 $m_{1}, m_{2}$ 和 $m_{3}$ 都是整数。对于完美的布拉维晶格，结构因子 $S(\bm{k})$ 具有如下形式：
+\begin{equation}
+  S(\bm{k}) = \frac{1}{N}\left\langle \sum_{\bm{R}, \bm{R}'}\mathrm{e}^{\mathrm{i}\bm{k}\cdot(\bm{R}-\bm{R}')} \right\rangle = N\sum_{\bm{G}}\delta_{\bm{k}, \bm{G}}, \tag{22}
+\end{equation}
+其中 $\delta_{\bm{k}, \bm{G}}$ 是克罗内克函数。结构因子在每个倒晶格矢量上都增强一个因子 $N$，这源自于长程有序的原子阵列导致散射相干相长干涉。从这些实验得到的尖锐的布拉格峰图案，人们可以确定固体的晶体结构；参见 Ashcroft and Mermin (1976)。
+
+热激发导致原子偏离它们的平衡位置。平衡位置为 $\bm{R}$ 的原子的位移位置可写作 $\bm{R} + \bm{u}(\bm{R})$，其中 $\bm{u}(\bm{R})$ 表示从平衡位置的位移。只要原子仍然靠近它们的晶格格点，那么结构因子中仍旧存在尖锐布拉格峰，但是每个峰的强度将减小，其减小量取决于偏差 $\langle |\bm{u}(\bm{R})|^{2} \rangle$ 的平方平均值。这正是正常三维固体的情况。于是结构因子取以下形式：
+\begin{equation}
+  S(\bm{k}) = \frac{1}{N}\sum_{\bm{R}, \bm{R}'}\mathrm{e}^{\mathrm{i}\bm{k}\cdot(\bm{R}-\bm{R}')}\bigl\langle \mathrm{e}^{\mathrm{i}\bm{k}\cdot(\bm{u}(\bm{R})-\bm{u}(\bm{R}'))} \bigr\rangle. \tag{23}
+\end{equation}
+如果围绕平衡位置的激发是高斯分布（即，哈密顿函数中高于 $\bm{u}(\bm{R})$ 二阶的项都可忽略），那么指数中偏差平均值可简化给出
+\begin{equation}
+  \bigl\langle \mathrm{e}^{\mathrm{i}\bm{k}\cdot(\bm{u}(\bm{R})-\bm{u}(\bm{R}'))} \bigr\rangle = \mathrm{e}^{-\frac{1}{2}\langle |\bm{k}\cdot(\bm{u}(\bm{R})-\bm{u}(\bm{R}'))|^{2} \rangle}. \tag{24}
+\end{equation}
+如果晶格中相距甚远的原子位移无关联，就如三维晶体中的原子，
+\begin{equation}
+  \frac{1}{2}\bigl\langle |\bm{k}\cdot(\bm{u}(\bm{R}) - \bm{u}(\bm{R}'))|^{2} \bigr\rangle \approx \frac{k^{2}\langle \bm{u}^{2} \rangle}{3} \quad \text{若 } |\bm{R} - \bm{R}'| \to \infty, \tag{25}
+\end{equation}
+于是结构因子的形式为
+\begin{equation}
+  S(\bm{k}) = N\sum_{\bm{G}} W_{\bm{G}}\delta_{\bm{k}, \bm{G}}, \tag{26}
+\end{equation}
+其中
+\begin{equation}
+  W_{\bm{G}} = \exp\left(-\frac{G^{2}\langle \bm{u}^{2} \rangle}{3}\right) \tag{27}
+\end{equation}
+称为 Debye-Waller 因子。偏离晶格格点的随机原子偏差减弱了布拉格峰的强度，但是标志长程序的尖锐散射依旧完好；参见 Ashcroft and Mermin (1976)。
+
+这个计算的一个有趣变式出现在二维固体中。派尔斯和朗道证明二维中的谐波热涨落破坏了晶体的长程序 (Peierls, 1935 and Landau, 1937)。1968 年 Mermin 将之推广并证明具有短程相互作用的粒子组成的任何二维系统都不可能有长程晶体序。二维固体的平移关联展现出幂次律衰减特性，同时在晶体定向关联中仍保有长程序。这使得静态结构因子中出现的是幂次律奇异性而不是 $\delta$ 函数。固体的熔化有可能是通过两个类 Kosterlitz-Thouless 连续相变，而不是单个一级相变来达到的。介于中间的“六角 (hexatic)”相展现短程平移关联和准长程定向关联；参见 13.7 节，Kosterlitz and Thouless (1972, 1973)，Halperin and Nelson (1978)，和 Young (1979)。
+
+\section*{习题}
+
+\begin{enumerate}
+  \item[10.1.] 对于非理想气体人们有时采用萨瑟兰 (Sutherland) 势能：
+  \[
+    u(r) = \begin{cases}
+      \infty, & \text{对于 } r < D, \\
+      -\varepsilon\left(\dfrac{\sigma}{r}\right)^{6}, & \text{对于 } r > D.
+    \end{cases}
+  \]
+  利用这个势能，试确定经典气体的第二位力系数。并确定对气体定律的一级修正和对气体的各种热力学性质的一级修正。
+
+  \item[10.2.] 根据伦纳德--琼斯理论，如果假设分子间势具有形式：
+  \[
+    u(r) = \frac{A}{r^{m}} - \frac{B}{r^{n}},
+  \]
+  则能很好地解释大多数气体的物理行为，这里 $n$ 几乎等于 $6$，而 $m$ 在 $11$ 和 $13$ 之间。试确定伦纳德--琼斯气体的第二位力系数，并将结果与范德瓦尔斯气体的结果进行比较（请参看 (10.3.8) 式）。
+
+  \item[10.3.] (a) 试证明，对于遵从范德瓦尔斯物态方程 (10.3.9) 式的气体，有
+  \[
+    C_{P} - C_{V} = Nk\left\{ 1 - \frac{2a}{kTv^{3}}(v - b)^{2} \right\}^{-1}.
+  \]
+  (b) 再求证，对于具有恒定比热 $C_{V}$ 的范德瓦尔斯气体，绝热过程的方程为：
+  \[
+    (v - b) T^{C_{V}/Nk} = \text{常数}.
+  \]
+  试将这个结果与 (1.4.30) 式进行比较。
+
+  (c) 进一步证明，由于气体（向真空中）膨胀，体积从 $V_{1}$ 变到 $V_{2}$ 所引起的温度变化为：
+  \[
+    T_{2} - T_{1} = \frac{N^{2} a}{C_{V}}\left(\frac{1}{V_{2}} - \frac{1}{V_{1}}\right).
+  \]
+
+  \item[10.4.] 若气体的体胀系数 $\alpha$ 和等温体积弹性模量 $B$ 分别由经验公式给出为：
+  \[
+    \alpha = \frac{1}{T}\left(1 + \frac{3a'}{vT^{2}}\right) \quad \text{和} \quad B = P\left(1 + \frac{a'}{vT^{2}}\right)^{-1},
+  \]
+  这里 $a'$ 是一个恒定参数。试证明，上述表达式彼此是相容的，并导出这种气体的物态方程。
+
+  \item[10.5.] 求证，气体的一级焦耳--汤姆孙 (Joule-Thomson) 系数的公式为：
+  \[
+    \left(\frac{\partial T}{\partial p}\right)_{H} = \frac{1}{C_{P}}\left(T\frac{\partial(a_{2}\lambda^{3})}{\partial T} - a_{2}\lambda^{3}\right),
+  \]
+  这里 $a_{2}(T)$ 是气体的第二位力系数，$H$ 是焓（请看 (10.2.1) 式）。并在粒子间具有相互作用
+  \[
+    u(r) = \begin{cases}
+      +\infty, & \text{对于 } 0 < r < D, \\
+      -u_{0}, & \text{对于 } D < r < r_{1}, \\
+      0, & \text{对于 } r_{1} < r < \infty
+    \end{cases}
+  \]
+  的气体中，试导出焦耳--汤姆孙系数的显式表达式和讨论系数对温度的依赖性。
+
+  \item[10.6.] 假设氮气分子通过上题的势发生相互作用。利用下面所给的实验数据：
+  \begin{center}
+    \begin{tabular}{c ccccc}
+      \toprule
+      $T/\mathrm{K}$ & $100$ & $200$ & $300$ & $400$ & $500$ \\
+      \midrule
+      $a_{2}\lambda^{3}/(\mathrm{K/atm})$ & $-1.80$ & $-4.26\times 10^{-1}$ & $-5.49\times 10^{-2}$ & $+1.12\times 10^{-1}$ & $+2.05\times 10^{-1}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  试确定参数 $D, r_{1}$ 和 $u_{0}/k$ 的“最佳”经验值。
+
+  \item[10.7.] 试决定实际气体对理想气体的以下各种热力学量的最低阶修正：亥姆霍兹自由能、吉布斯自由能、熵、内能、焓和（定容及定压）比热。并讨论以习题 10.5 的势发生相互作用的分子气体中这些修正对温度的依赖性。
+
+  \item[10.8.] 一个固体的分子以力 $F(r) = \alpha(l/r)^{5}$ 相互吸引。今有每单位体积 $n$ 个分子所组成的两块半无限大固体，它们相距为 $d$，即固体充满 $x \leqslant 0$ 或 $x \geqslant d$ 的整个空间。试计算在两块固体之间每单位表面积的吸引力。
+
+  \item[10.9.] 参考硬球气体相移 $\eta_{l}(k)$ 的公式 (10.5.31)，试证明对于 $kD \ll 1$ 的情况，有
+  \[
+    \eta_{l}(k) \simeq -\frac{(kD)^{2l+1}}{(2l+1)\{1\cdot 3\cdots(2l-1)\}^{2}}.
+  \]
+
+  \item[10.10.] 今选择波函数
+  \[
+    u_{\bm{p}}(\bm{r}) = \frac{1}{\sqrt{V}}\mathrm{e}^{\mathrm{i}(\bm{p}\cdot\bm{r})/\hbar}
+  \]
+  来描写一个自由粒子的运动，试写出对于一对无相互作用的玻色子或费米子的对称化波函数，并从第一性原理导出公式：
+  \[
+    \langle 1', 2'|\hat{U}_{2}^{S/A}|1, 2\rangle = \pm\langle 2'|\hat{W}_{1}|1\rangle\langle 1'|\hat{W}_{1}|2\rangle.
+  \]
+
+  \item[10.11.] 对于具有自旋 $J$ 的粒子组成的气体，试求证
+  \[
+    \bar{b}_{2}^{S}(J) = (J + 1)(2J + 1)\bar{b}_{2}^{S}(0) + J(2J + 1)\bar{b}_{2}^{A}(0),
+  \]
+  和
+  \[
+    \bar{b}_{2}^{A}(J) = J(2J + 1)\bar{b}_{2}^{S}(0) + (J + 1)(2J + 1)\bar{b}_{2}^{A}(0).
+  \]
+
+  \item[10.12.] 试证明：由“无自旋”粒子所组成的量子力学玻尔兹曼气体的系数 $\bar{b}_{2}$ 满足以下关系：
+  \begin{align*}
+    \bar{b}_{2} &= \lim_{J \to \infty}\left\{ \frac{1}{(2J + 1)^{2}}\bar{b}_{2}^{S}(J) \right\} = \lim_{J \to \infty}\left\{ \frac{1}{(2J + 1)^{2}}\bar{b}_{2}^{A}(J) \right\} \\
+    &= \frac{1}{2}\bigl\{\bar{b}_{2}^{S}(0) + \bar{b}_{2}^{A}(0)\bigr\}.
+  \end{align*}
+  利用 (10.5.36) 和 (10.5.37) 中的 Beth-Uhlenbeck 表达式求出 $\bar{b}_{2}$ 的值（到 $(D/\lambda)$ 的第 $5$ 阶），并把你的结果与 $\bar{b}_{2}$ 的经典值，即 $-(2\pi/3)(D/\lambda)^{3}$ 进行比较。
+
+  \item[10.13.] 利用位力展开方法以确定 $d$ 维对关联函数 $g(r)$ 前几个非平庸阶的贡献。试证明对关联函数具有形式 $g(r) = \mathrm{e}^{-\beta u(r)} y(r)$，其中 $u(r)$ 是对势，$y(r)$ 是 $r$ 的光滑函数。试证明：甚至对于硬球相互作用情形，$y(r)$ 及其前几个导数都是连续的。
+
+  \item[10.14.] 对于硬球这一特别情形，位力物态方程中的压强可通过计算接触对关联函数来确定。试将对关联函数写成 $g(r) = \mathrm{e}^{-\beta u(r)} y(r)$，并在一、二、三维情形下推导硬球方程 (10.7.12)。
+
+  ［提示：对于硬球，玻尔兹曼因子 $\mathrm{e}^{-\beta u(r)}$ 是阶跃函数。］
+
+  \item[10.15.] 利用对关联函数 $g(r)$ 和数密度 $n$，推导最近邻粒子距离的概率分布 $w(r)$。试证在三维下
+  \[
+    w(r) = 4\pi n r^{2} g(r)\exp\left(-\int_{0}^{r} 4\pi n s^{2} g(s)\,\mathrm{d}s\right)
+  \]
+  以及对于理想气体，平均最近邻距离是
+  \[
+    r_{1} = \int_{0}^{\infty} r w(r)\,\mathrm{d}r = \Gamma\!\left(\frac{4}{3}\right)\left(\frac{4\pi n}{3}\right)^{-1/3}.
+  \]
+
+  \item[10.16.] 考虑一无限广延的气体，它被一假想的薄片分成 $A$ 和 $B$ 两个区域，薄片贯穿整个系统。气体分子通过势能函数 $u(r)$ 相互作用。试证明：在薄片 $A$ 侧的所有分子所受的平均净力 $\bm{F}$（由在 $B$ 侧的所有分子所施加）垂直于薄片的平面，其（每单位面积）大小为
+  \[
+    \frac{F}{A} = -\frac{2\pi n^{2}}{3}\int_{0}^{\infty}\left(\frac{\mathrm{d}u}{\mathrm{d}r}\right) g(r)\,\mathrm{d}r.
+  \]
+
+  \item[10.17.] 试证明：对于无相互作用的玻色或费米气体，对关联函数 $g(r)$ 的表达式为
+  \[
+    g(r) = 1 \pm \frac{g_{s}}{n^{2} h^{6}}\left|\int_{-\infty}^{\infty}\frac{\mathrm{e}^{\mathrm{i}(\bm{p}\cdot\bm{r})/\hbar}\,\mathrm{d}^{3}p}{\mathrm{e}^{(p^{2}/2m - \mu)/kT} \mp 1}\right|^{2},
+  \]
+  其中 $g_{s} (= 2s + 1)$ 是自旋多重性因子。注意这里上面的符号适用于玻色子，下面的符号适用于费米子\footnote{注意到在经典极限 ($\hbar \to 0$) 下，$\exp\{\mathrm{i}(\bm{p}\cdot\bm{r})/\hbar\}$ 因子极快的振荡使得积分变为零。相应地，对于理想经典气体，函数 $g(r)$ 恒等于 $1$。由于玻色和费米统计，即便在无相互作用情况下全同粒子的量子力学系统亦呈现出空间关联。不难看到，对于 $n\lambda^{3} \ll 1$（其中 $\lambda = h/\sqrt{2\pi mkT}$），
+  \[
+    g(r) \simeq 1 \pm \frac{1}{g_{s}}\exp(-2\pi r^{2}/\lambda^{2});
+  \]
+  请将之与 (5.5.27) 式进行比较。}。
+
+  ［提示：可利用第 11 章阐述的二次量子化方法来求解这个习题。于是粒子密度算符 $\hat{n}$ 便由如下求和给出
+  \[
+    \sum_{\alpha, \beta} a_{\alpha}^{\dagger} a_{\beta} u_{\alpha}^{*}(\bm{r}) u_{\beta}(\bm{r}),
+  \]
+  其对角项与系统中的平均粒子密度直接相关。非对角项给出密度涨落算符 $(\hat{n} - n)$ 等；参见 (11.1.25) 式。］
+
+  \item[10.18.] 试证明：在费米子的简并气体情形 ($T \ll T_{F}$)，对于 $r \gg \hbar/p_{F}$，关联函数 $g(r)$ 变成以下形式
+  \[
+    g(r) - 1 = -\frac{3(mkT)^{2}}{4p_{F}^{3}\hbar r^{2}}\left\{\sinh\left(\frac{\pi mkTr}{p_{F}\hbar}\right)\right\}^{-2}.
+  \]
+  注意到随着 $T \to 0$，这个表达式趋于极限形式
+  \[
+    g(r) - 1 = -\frac{3\hbar}{4\pi^{2} p_{F} r^{4}} \propto \frac{1}{r^{4}}.
+  \]
+
+  \item[10.19.] (a) 对于稀薄气体，对关联函数 $g(r)$ 可近似写为
+  \[
+    g(r) \simeq \exp\{-u(r)/kT\}.
+  \]
+  试证明在这个近似下，位力物态方程 (10.7.11) 式取如下形式
+  \[
+    \frac{PV}{NkT} \simeq 1 - 2\pi n\int_{0}^{\infty} f(r) r^{2}\,\mathrm{d}r,
+  \]
+  其中 $f(r) = [\exp\{-u(r)/kT\} - 1]$ 是迈耶函数 (10.1.6) 式。
+
+  (b) 对于硬球气体情形这个结果将是什么形式？请把你的结果与习题 1.4 的结果进行比较。
+
+  \item[10.20.] 试证明，对温度为 $T$ 的流体，其压强和亥姆霍兹自由能可通过对等温压缩率的倒数从选定的密度到理想气体参考态进行热力学积分而确定。
+
+  \item[10.21.] 试证明：对于变量 $u_{j}$ 的一般性高斯分布，该变量线性组合的指数的平均遵循以下关系
+  \[
+    \left\langle \exp\left(\sum_{j} a_{j} u_{j}\right) \right\rangle = \exp\left[\frac{1}{2}\left\langle \left(\sum_{j} a_{j} u_{j}\right)^{2} \right\rangle\right].
+  \]
+
+  \item[10.22.] 试计算 Carnahan-Starling 物态方程 (10.3.25) 的等温压缩率和亥姆霍兹自由能，并证明亥姆霍兹自由能为
+  \[
+    \frac{\beta A}{N} = \frac{\beta A_{\text{理想}}}{N} + \frac{\eta(4 - 3\eta)}{(1 - \eta)^{2}},
+  \]
+  其中 $A_{\text{理想}}$ 是在相同密度下经典单原子气体的亥姆霍兹自由能。
+
+  \item[10.23.] 二维硬碟系统的位力展开式用二维填充率 $\eta = \pi n D^{2}/4$ 来表示，会给出如下级数
+  \begin{align*}
+    \frac{P}{nkT} &= 1 + 2\eta + 3.128018\eta^{2} + 4.257854\eta^{3} + 5.3368964\eta^{4} + 6.363026\eta^{5} \\
+    &\quad + 7.352080\eta^{6} + 8.118668\eta^{7} + 9.2236\eta^{8} + 10.2161\eta^{9} + \cdots;
+  \end{align*}
+  参见 Malijevsky and Kolafa (2008)。给出一些密切近似于这个级数的简单解析函数 $f(\eta)$。
+\end{enumerate}

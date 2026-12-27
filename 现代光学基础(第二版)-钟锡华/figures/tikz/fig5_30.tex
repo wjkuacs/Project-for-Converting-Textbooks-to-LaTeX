@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% (a) Path difference between lattice points O and P
+\begin{scope}[shift={(0,0)}]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (1.2,1.15);
+  \fill (O) circle (2pt) node[below left] {$O$};
+  \fill (P) circle (2pt) node[above] {$P$};
+  \draw[->,very thick] (O) -- (P) node[midway,left] {$\bm{r}$};
+  % Incident rays n0
+  \draw[->,red!70!black,thick] (-1.2,0.5) -- (O);
+  \draw[->,red!70!black,thick] (-0.0,1.65) -- (P);
+  \node[above left,red!70!black,font=\footnotesize] at (-0.6,1.4) {$\bm{k}_0,\bm{n}_0$};
+  % Diffracted rays n
+  \draw[->,blue!75!black,thick] (O) -- (2.4,0.45);
+  \draw[->,blue!75!black,thick] (P) -- (3.6,1.6);
+  \node[above right,blue!75!black,font=\footnotesize] at (2.8,1.45) {$\bm{k},\bm{n}$};
+  % Perpendiculars to find A and B
+  \draw[dashed] (P) -- (0.78,-0.32) node[below,font=\scriptsize] {$A$};
+  \draw[dashed] (O) -- (0.78,0.88) node[above left,font=\scriptsize] {$B$};
+  % Plane Sigma
+  \draw[dash dot,gray!80] (-0.8,0) -- (2.6,0) node[right] {$\Sigma$};
+  \node[below] at (1.1,-0.9) {(a) 计算光程差};
+\end{scope}
+
+% (b) Relative direction vector N = n - n0
+\begin{scope}[shift={(5.5,0.2)}]
+  \coordinate (C) at (0,0);
+  \draw[->,red!70!black,thick] (-1.1,0.55) -- (C) node[midway,above,font=\footnotesize] {$\bm{n}_0$};
+  \draw[->,blue!75!black,thick] (C) -- (1.1,0.55) node[midway,above,font=\footnotesize] {$\bm{n}$};
+  \draw[->,red!70!black,dashed] (C) -- (1.1,-0.55) node[midway,below,font=\footnotesize] {$\bm{n}_0$};
+  \draw[->,very thick,black] (1.1,-0.55) -- (1.1,0.55) node[midway,right] {$\bm{N}$};
+  \draw[dash dot,gray!80] (-1.1,0) -- (1.6,0) node[right] {$\Sigma$};
+  \draw[thin] (0.55,-0.28) arc (-26:26:0.6);
+  \node[font=\scriptsize] at (0.78,0.12) {$\theta$};
+  \node[font=\scriptsize] at (0.78,-0.12) {$\theta$};
+  \node[below] at (0.2,-1.1) {(b) 相对方向矢量 $\bm{N}=\bm{n}-\bm{n}_0$};
+\end{scope}
+\end{tikzpicture}

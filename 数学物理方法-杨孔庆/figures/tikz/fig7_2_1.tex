@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, line width=0.75pt, font=\small]
+  % 圆周 C（逆时针）
+  \draw[line width=0.8pt, postaction={decorate},
+    decoration={markings, mark=at position 0.18 with {\arrow{Stealth}}, mark=at position 0.65 with {\arrow{Stealth}}}]
+    (0,0) circle (1.35cm);
+  \node[above right] at (0.95, 0.95) {$C$};
+
+  % 圆心 z_0，点 z 与 zeta
+  \fill (0, 0.12) circle (1.2pt) node[above, font=\footnotesize] {$z_0$};
+  \coordinate (Zeta) at (1.02, -0.88);
+  \fill (Zeta) circle (1.2pt) node[below right, font=\footnotesize] {$\zeta$};
+  \draw[thin] (0, 0.12) -- (Zeta) node[midway, above right, inner sep=1pt, font=\footnotesize] {$R$};
+
+  \coordinate (Z) at (-0.65, -0.45);
+  \fill (Z) circle (1.2pt) node[below left, font=\footnotesize] {$z$};
+  \draw[thin] (0, 0.12) -- (Z);
+\end{tikzpicture}

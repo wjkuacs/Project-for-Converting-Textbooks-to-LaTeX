@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=10.5cm, height=5.2cm,
+    axis lines=middle,
+    xlabel={$u/\pi = bf_0 = b/b_0 = d/d_0$},
+    ylabel={$\gamma$},
+    xmin=0, xmax=3.3,
+    ymin=0, ymax=1.18,
+    xtick={0,0.5,1,2,3},
+    xticklabels={$0$,$0.5$,$1$,$2$,$3$},
+    ytick={0,0.22,0.64,1},
+    yticklabels={$0$,$0.22$,$0.64$,$1$},
+    samples=300,
+    domain=0.001:3.25,
+    grid=major,
+    grid style={dashed,gray!25}
+  ]
+    \addplot[very thick,blue!75!black] {abs(sin(deg(pi*x))/(pi*x))};
+    \addplot[only marks,mark=*,mark size=2pt,red!75!black] coordinates {(0.5,0.6366) (1,0) (2,0) (3,0)};
+    \draw[dashed,red!60!black] (axis cs:0.5,0) -- (axis cs:0.5,0.6366) -- (axis cs:0,0.6366);
+    \node[above right,font=\footnotesize,red!70!black] at (axis cs:0.5,0.64) {$(b_0/2,\,0.64)$};
+    \node[above,font=\footnotesize,red!70!black] at (axis cs:1,0.03) {$b_0$};
+  \end{axis}
+\end{tikzpicture}

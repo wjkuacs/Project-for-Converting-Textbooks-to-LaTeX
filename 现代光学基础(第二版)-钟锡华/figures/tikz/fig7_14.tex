@@ -1,0 +1,46 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
+  % 乳胶介质层（厚 h）
+  \fill[cyan!6] (0,-1.8) rectangle (1.9,1.8);
+  \draw[thick] (0,-1.8) -- (0,1.8);
+  \draw[thick] (1.9,-1.8) -- (1.9,1.8);
+
+  % 坐标轴
+  \draw[->] (0,-1.95) -- (0,2.35) node[above] {$x$};
+  \draw[->] (-0.3,0) -- (2.9,0) node[right] {$z$};
+
+  % U1 正入射波等相面（竖直线）
+  \foreach \xx in {0.25,0.55,0.85,1.15,1.45,1.75} {
+    \draw[blue!45, very thin] (\xx,-1.8) -- (\xx,1.8);
+  }
+  % U2 斜入射波等相面（倾角 theta）
+  \begin{scope}
+    \clip (0,-1.8) rectangle (1.9,1.8);
+    \foreach \c in {-2.6,-2.2,-1.8,-1.4,-1.0,-0.6,-0.2,0.2,0.6,1.0,1.4,1.8,2.2,2.6} {
+      \draw[red!45, very thin] (0,\c) -- (1.9,\c+1.1);
+    }
+    % 布拉格面族（粗黑线，与 z 轴倾角 theta/2）
+    \foreach \y in {-2.1,-1.4,-0.7,0.0,0.7,1.4} {
+      \draw[very thick, black] (0,\y) -- (1.9,\y+0.55);
+    }
+  \end{scope}
+
+  % 标注角度 theta/2 与厚度 h, D, d
+  \draw[|<->|] (0,2.0) -- (1.9,2.0) node[midway, fill=white, inner sep=1pt, font=\small] {$h$};
+  \draw[|<->|] (-0.35,0.0) -- (-0.35,0.7) node[midway, fill=white, inner sep=1pt, font=\small] {$d$};
+  \draw[->] (0.75,0) arc[start angle=0, end angle=16, radius=0.75];
+  \node[right, font=\small] at (0.78,0.13) {$\theta/2$};
+  \node[right, font=\small] at (1.95,0.55) {$D$};
+
+  % 入射波 U1（水平向右）
+  \draw[->, blue!75!black, thick] (-1.55,1.15) -- (-0.02,1.15);
+  \draw[->, blue!75!black, thick] (-1.55,0.65) -- (-0.02,0.65);
+  \node[left, blue!75!black] at (-1.55,1.0) {$\tilde{U}_1$};
+  \draw[|<->|] (-1.15,0.65) -- (-1.15,1.15) node[midway, fill=white, inner sep=0.5pt, font=\small] {$\lambda$};
+
+  % 入射波 U2（自左下斜向右上方）
+  \draw[->, red!75!black, thick] (-1.45,-1.55) -- (-0.02,-0.7);
+  \draw[->, red!75!black, thick] (-1.05,-1.8) -- (-0.02,-1.18);
+  \node[below, red!75!black] at (-1.1,-1.75) {$\tilde{U}_2$};
+  \draw[->] (-0.65,0) arc[start angle=180, end angle=210, radius=0.65];
+  \node[left, font=\small] at (-0.62,-0.22) {$\theta$};
+\end{tikzpicture}

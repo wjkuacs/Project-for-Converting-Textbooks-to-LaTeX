@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.2cm, height=6.0cm,
+    xmin=4.3, xmax=5.2,
+    ymin=0, ymax=2.1,
+    axis lines=left,
+    axis line style={-{Stealth[length=2.2mm]}, thick},
+    xlabel={$(10^4/T)/\mathrm{K}^{-1} \longrightarrow$},
+    ylabel={$\ln(J/T^2)/\text{任意单位} \longrightarrow$},
+    xtick={4.3,4.4,4.5,4.6,4.7,4.8,4.9,5.0,5.1,5.2},
+    ytick={0,0.5,1.0,1.5,2.0},
+    tick style={thick},
+    font=\small,
+    clip=true
+  ]
+    % 理论斜率: -phi/k * 10^-4 ≈ -4.5 * 1.16045 / 1 ≈ -5.22? 
+    % 在图8.6中纵轴从 2.0 (x=4.34) 线性降到 0.08 (x=5.15), 斜率约 -2.37 (= -phi/(k ln10) 尺度)
+    \addplot[thick, black, domain=4.32:5.18] {2.08 - 2.38*(x - 4.30)};
+    \addplot[thick, dashed, blue!70!black, domain=4.32:5.18] {2.11 - 2.38*(x - 4.30)};
+    % 实验数据点 (空心圆)
+    \addplot[only marks, mark=o, mark size=2.1pt, black] coordinates {
+      (4.36,1.94) (4.42,1.80) (4.50,1.61) (4.58,1.42) (4.67,1.20)
+      (4.76,0.99) (4.85,0.77) (4.95,0.54) (5.04,0.32) (5.13,0.11)
+    };
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.95]
+  % 入射电子束（多条平行水平箭头）
+  \foreach \y in {-0.85,-0.57,-0.28,0,0.28,0.57,0.85} {
+    \draw[->, thin] (-1.4,\y) -- (-0.15,\y);
+  }
+  \node[rotate=90, left=8pt] at (-1.55,0.0) {入射电子束};
+
+  % 狭缝屏
+  \draw[line width=1.4pt] (0,0.32) -- (0,1.95);
+  \draw[line width=1.4pt] (0,-0.32) -- (0,-1.95);
+  \node[below=3pt] at (0,-1.95) {狭缝};
+
+  % 缝宽 d
+  \draw[->, thin] (-0.28,0.72) -- (-0.28,0.32);
+  \draw[->, thin] (-0.28,-0.72) -- (-0.28,-0.32);
+  \draw[thin] (-0.38,0.32) -- (-0.02,0.32);
+  \draw[thin] (-0.38,-0.32) -- (-0.02,-0.32);
+  \node[left] at (-0.3,0) {$d$};
+
+  % 中心线
+  \draw[thin] (0,0) -- (6.2,0);
+
+  % 衍射光线到 ±theta_0
+  \draw[thick] (0,0) -- (6.2,0.78);
+  \draw[thick] (0,0) -- (6.2,-0.78);
+  \draw[->, thin] (3.1,-0.39) arc (-7.2:0:3.1);
+  \node[right, inner sep=1pt] at (3.2,-0.22) {$\theta_0$};
+
+  % 动量矢量三角形
+  \draw[->, thick] (1.6,0) -- (2.95,0.34) node[above right, inner sep=1pt] {$p$};
+  \draw[->, thick] (1.6,0) -- (2.95,0) node[below=2pt] {$p_y$};
+  \draw[->, thick] (2.95,0) -- (2.95,0.34) node[left=12pt, above=1pt] {$p_x$};
+
+  % 坐标轴小图
+  \draw[->, thick] (2.4,-1.55) -- (2.4,-0.85) node[left] {$x$};
+  \draw[->, thick] (2.4,-1.55) -- (3.15,-1.55) node[right] {$y$};
+
+  % 照相底板与 x 轴
+  \draw[->, thick] (6.2,-1.95) -- (6.2,2.15) node[right] {$x$};
+  \node[below=3pt] at (6.2,-1.95) {照相底板};
+
+  % 单缝衍射强度曲线
+  \draw[thick, blue!80!black, smooth, domain=-1.85:1.85, samples=160]
+    plot ({6.2 - (abs(\x)<0.02 ? 1.55 : 1.55*(sin(deg(4.0*\x))/(4.0*\x))^2)}, {\x});
+  \node[right] at (6.25,-0.78) {$B$};
+  \node[right] at (6.25,-1.56) {$A$};
+\end{tikzpicture}

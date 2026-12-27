@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Rocket body
+  \draw[thick] (-0.85,0) -- (-0.85,2.7) .. controls (-0.85,3.45) and (-0.25,3.9) .. (0,4.15)
+    .. controls (0.25,3.9) and (0.85,3.45) .. (0.85,2.7) -- (0.85,0) -- cycle;
+  % Fins
+  \draw[thick] (-0.85,0.8) -- (-1.25,0) -- (-0.85,0);
+  \draw[thick] (0.85,0.8) -- (1.25,0) -- (0.85,0);
+  % Interior ceiling bar
+  \draw[thick] (-0.85,2.85) -- (0.85,2.85);
+
+  % Spring hanging from ceiling
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=5pt, amplitude=4.5pt}] (0,2.85) -- (0,1.65);
+
+  % Weight mass m
+  \filldraw[fill=blue!15, draw=black, thick] (0,1.42) circle (0.23);
+  \node at (0,1.42) {$m$};
+
+  % Downward force arrows: m(-W) and mg
+  \draw[->, thick, red!75!black] (0.14,1.22) -- (0.14,0.45) node[right, inner sep=2pt] {$m(-\bm{W})$};
+  \draw[->, thick, blue!75!black] (-0.14,1.22) -- (-0.14,0.25) node[left, inner sep=2pt] {$m\bm{g}$};
+
+  % Upward rocket acceleration arrow W
+  \draw[->, very thick, green!50!black] (-1.55,1.2) -- (-1.55,2.8) node[midway, left] {$\bm{W}$};
+\end{tikzpicture}

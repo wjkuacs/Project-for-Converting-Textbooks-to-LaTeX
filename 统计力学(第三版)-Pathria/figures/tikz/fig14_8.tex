@@ -1,0 +1,86 @@
+\begin{tikzpicture}[scale=0.62, >=Stealth, every node/.style={font=\small}]
+  % Helper macro for cross mark
+  \tikzset{
+    cross/.style={path picture={
+      \draw[black, line width=0.45pt]
+        (path picture bounding box.south east) -- (path picture bounding box.north west)
+        (path picture bounding box.south west) -- (path picture bounding box.north east);
+    }, minimum size=3.5pt, inner sep=0pt}
+  }
+
+  % (a) Original square lattice (4x4 cells, 5x5 sites) with coupling J
+  \begin{scope}
+    \draw[line width=0.55pt] (0,0) grid (4,4);
+    \foreach \x in {0,...,4} {
+      \foreach \y in {0,...,4} {
+        \pgfmathtruncatemacro{\xm}{mod(\x,2)}
+        \pgfmathtruncatemacro{\ym}{mod(\y,2)}
+        \ifnum\xm=0
+          \ifnum\ym=0
+            \fill (\x,\y) circle (2.2pt);
+          \else
+            \node[cross] at (\x,\y) {};
+          \fi
+        \else
+          \node[cross] at (\x,\y) {};
+        \fi
+      }
+    }
+    \node[above=1pt] at (0.5, 4) {$J$};
+    \node[above=1pt] at (1.5, 4) {$J$};
+    \node[above=1pt] at (0.5, 3) {$J$};
+    \node[above=1pt] at (1.5, 3) {$J$};
+    \node at (2, -0.8) {(a)};
+  \end{scope}
+
+  % Arrow (a) -> (b)
+  \draw[->, line width=0.7pt] (4.45, 2.0) -- (5.55, 2.0);
+
+  % (b) Half the bonds removed, remaining bonds have coupling 2J
+  \begin{scope}[xshift=6cm]
+    \foreach \x in {0,2,4} {
+      \draw[line width=0.55pt] (\x, 0) -- (\x, 4);
+    }
+    \foreach \y in {0,2,4} {
+      \draw[line width=0.55pt] (0, \y) -- (4, \y);
+    }
+    \foreach \x in {0,2,4} {
+      \foreach \y in {0,2,4} {
+        \fill (\x,\y) circle (2.2pt);
+      }
+    }
+    \foreach \x in {0,2,4} {
+      \foreach \y in {1,3} {
+        \node[cross] at (\x,\y) {};
+      }
+    }
+    \foreach \x in {1,3} {
+      \foreach \y in {0,2,4} {
+        \node[cross] at (\x,\y) {};
+      }
+    }
+    \node[above=1pt] at (0.5, 4) {$2J$};
+    \node[above=1pt] at (1.5, 4) {$2J$};
+    \node at (2, -0.8) {(b)};
+  \end{scope}
+
+  % Arrow (b) -> (c)
+  \draw[->, line width=0.7pt] (10.45, 2.0) -- (11.55, 2.0);
+
+  % (c) Decimated lattice with coupling J'
+  \begin{scope}[xshift=12cm]
+    \foreach \x in {0,2,4} {
+      \draw[line width=0.65pt] (\x, 0) -- (\x, 4);
+    }
+    \foreach \y in {0,2,4} {
+      \draw[line width=0.65pt] (0, \y) -- (4, \y);
+    }
+    \foreach \x in {0,2,4} {
+      \foreach \y in {0,2,4} {
+        \fill (\x,\y) circle (2.4pt);
+      }
+    }
+    \node[above=1pt] at (1.0, 4) {$J'$};
+    \node at (2, -0.8) {(c)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,550 @@
+\chapter{线性空间}
+
+\noindent 前面介绍的 $\mathbf{R}^3$ 空间上的向量分析，已经能够用来描述经典物理学中的很多物理现象。但在研究更为复杂的物理现象时，仅把 $\mathbf{R}^3$ 作为工具是远远不够的，我们需要把 $\mathbf{R}^3$ 空间推广到更一般的线性空间中，特别是量子物理学中，物理系统的状态需要用一种特殊的线性空间——Hilbert（希尔伯特）空间中的向量来描述，物理量需要用作用在其中的线性算符来描述。因此本章介绍的线性空间和线性算符，是后续学习物理课程（特别是量子力学）所必备的数学工具。
+
+\section{线性空间的定义}
+
+线性空间是 $\mathbf{R}^3$ 空间的推广，如下空间亦称为向量空间或线性流形（linear manifold），其定义如下：
+
+对于元素的集合 $L = \{\psi_i\}$，$\forall \psi_i, \psi_j \in L$，则有唯一的 $\psi_i + \psi_j \in L$，称为 $L$ 上的“加法”；对于数域 $K$（在物理学中我们取实数域 $\mathbf{R}$ 或复数域 $\mathbf{C}$），$\forall a \in K,\ \psi_i \in L$，有唯一的 $a\psi_i \in L$，称为“数乘”。如果所定义的“加法”与“数乘”这两种运算满足以下的条件，则称 $L$ 为数域 $K$ 上的线性空间：
+\begin{align}
+  \text{(1)}\quad & \forall \psi_i, \psi_j, \psi_k \in L,\ (\psi_i + \psi_j) + \psi_k = \psi_i + (\psi_j + \psi_k) \label{eq:3.1.1} \\
+  \text{(2)}\quad & \text{存在零元素 } 0 \in L,\ \forall \psi \in L,\ \text{有 } \psi + 0 = 0 + \psi = \psi \label{eq:3.1.2} \\
+  \text{(3)}\quad & \forall \psi_i \in L,\ \exists -\psi_i \in L,\ \text{使 } \psi_i + (-\psi_i) = 0 \label{eq:3.1.3} \\
+  \text{(4)}\quad & \forall \psi_i, \psi_j \in L,\ \psi_i + \psi_j = \psi_j + \psi_i \label{eq:3.1.4} \\
+  \text{(5)}\quad & \forall a \in K,\ \psi_i, \psi_j \in L,\ a(\psi_i + \psi_j) = a\psi_i + a\psi_j \label{eq:3.1.5} \\
+  \text{(6)}\quad & \forall a, b \in K,\ \psi \in L,\ (ab)\psi = a(b\psi) \label{eq:3.1.6} \\
+  \text{(7)}\quad & \forall a, b \in K,\ \psi \in L,\ (a+b)\psi = a\psi + b\psi \label{eq:3.1.7} \\
+  \text{(8)}\quad & \exists 1 \in K,\ \text{使得 } 1\psi = \psi \label{eq:3.1.8}
+\end{align}
+
+对于线性空间 $L$，$L$ 中的元素称为向量，$K$ 称为线性空间的基域或数域，其元素称为标量。当 $K$ 为实数域 $\mathbf{R}$ 时，$L$ 称为实线性空间或实向量空间；当 $K$ 为复数域 $\mathbf{C}$ 时，$L$ 称为复线性空间或复向量空间。
+
+\noindent\textbf{向量的相关性}\quad 在线性空间 $L$ 中，存在 $k$ 个向量 $\psi_i\ (i=1,2,\dots,k)$，当且仅当
+\begin{equation}
+  a_i \psi_i = 0 \implies a_i = 0, \qquad a_i \in K \label{eq:3.1.9}
+\end{equation}
+对所有的 $a_i$ 都成立时，我们称这 $k$ 个向量 $\psi_i$ 是线性无关的，即要求 $a_i$ 必须全为零才能使求和为零。否则，若存在至少一个不为零的数 $a_i$ 使得 $a_i \psi_i = 0$，则称这 $k$ 个向量是线性相关的。
+
+\noindent\textbf{线性空间的维数}\quad 线性空间 $L$ 中具有线性无关向量的最大个数 $n$，称为 $L$ 的维数，亦称 $L$ 为 $n$ 维线性空间，$n$ 可为无穷大。
+
+\section{线性空间的内积}
+
+线性空间中两个向量的内积是 $\mathbf{R}^3$ 空间中两个三维向量 $\bm{A}$ 和 $\bm{B}$ 的点积的直接推广：
+\begin{equation}
+  \langle \bm{A}, \bm{B} \rangle = \bm{A}\cdot\bm{B} = A_i B_i, \qquad i = 1, 2, 3. \label{eq:3.2.1}
+\end{equation}
+我们希望把点积运算推广到一般线性空间中，称其为内积。由于物理学中（特别是量子力学中）更多用到的是复线性空间，所以这里我们考虑复线性空间。
+
+\begin{definition}[线性空间的内积]
+对于数域 $K$（实数域 $\mathbf{R}$ 或复数域 $\mathbf{C}$）和线性空间 $L$，内积为一个映射
+\[
+  \langle \cdot, \cdot \rangle : L \times L \to K,
+\]
+满足：
+\begin{enumerate}
+  \item[(1)] 共轭对称：对于任意 $\psi, \chi \in L$，有
+  \begin{equation}
+    \langle \psi, \chi \rangle = \langle \chi, \psi \rangle^* \label{eq:3.2.2}
+  \end{equation}
+  其中 $*$ 表示复共轭。
+  \item[(2)] 对第二个元素是线性的，即对于任意 $\alpha \in K,\ \psi, \chi \in L$，
+  \begin{equation}
+    \langle \psi, \alpha\chi \rangle = \alpha \langle \psi, \chi \rangle \label{eq:3.2.3}
+  \end{equation}
+  可推得
+  \begin{equation}
+    \langle \alpha\psi, \chi \rangle = \alpha^* \langle \psi, \chi \rangle \label{eq:3.2.4}
+  \end{equation}
+  且对于任意 $\psi, \chi, \varphi \in L$，
+  \begin{equation}
+    \langle \psi, \chi + \varphi \rangle = \langle \psi, \chi \rangle + \langle \psi, \varphi \rangle \label{eq:3.2.5}
+  \end{equation}
+  \item[(3)] 非负性：对于任意 $\psi \in L$，
+  \begin{equation}
+    \langle \psi, \psi \rangle \geqslant 0 \label{eq:3.2.6}
+  \end{equation}
+  等号“$=$”当且仅当 $\psi = 0$ 时成立。
+\end{enumerate}
+\end{definition}
+
+不难验证，$\mathbf{R}^3$ 空间中的两个向量的点积 \eqref{eq:3.2.1} 式满足上述内积的性质，可以作为 $\mathbf{R}^3$ 空间中的两个向量的内积。
+
+\begin{definition}[线性空间向量的模]
+在内积定义的基础上，我们可以定义 $L$ 中向量 $\psi$ 的模即“长度”，记为 $|\psi|$：
+\begin{equation}
+  |\psi| = \langle \psi, \psi \rangle^{1/2} \label{eq:3.2.7}
+\end{equation}
+有 $|\psi| \geqslant 0$，当 $|\psi| = 0$ 时 $\psi$ 为零向量。
+\end{definition}
+
+\begin{definition}[线性空间中向量的正交]
+在定义了内积的基础上，我们还可定义 $L$ 空间中的两向量的正交。对于 $\psi, \chi \in L$，若
+\begin{equation}
+  \langle \psi, \chi \rangle = 0 \label{eq:3.2.8}
+\end{equation}
+则称 $\psi$ 与 $\chi$ 正交。显然零向量与所有向量正交。
+\end{definition}
+
+\begin{definition}[向量的归一化]
+如果一个非零向量 $\psi$ 被它的模除，$\dfrac{\psi}{|\psi|}$ 即成了一个单位向量，亦称此单位向量是归一的。
+\end{definition}
+
+\noindent\textbf{施密特正交化规则}\quad 有了长度和正交的概念，即在 $n$ 维空间 $L$ 中由任意一组线性无关向量 $\{\varphi_1, \varphi_2, \dots, \varphi_n\}$ 经施密特（Schmidt）正交化过程可构造出一组正交归一基 $\{\widetilde{\varphi}_1, \widetilde{\varphi}_2, \dots, \widetilde{\varphi}_n\}$：
+\begin{align*}
+  \widetilde{\varphi}_1 &= \frac{\varphi_1}{|\varphi_1|} \quad \text{是归一的；} \\
+  \widetilde{\varphi}_2 &: \text{设 } \langle \widetilde{\varphi}_1, \varphi_2 \rangle = c_1,\ \text{则 } \varphi_2 - c_1\widetilde{\varphi}_1 \text{ 与 } \widetilde{\varphi}_1 \text{ 正交，即 } \widetilde{\varphi}_2 = \frac{\varphi_2 - c_1\widetilde{\varphi}_1}{|\varphi_2 - c_1\widetilde{\varphi}_1|} \text{ 与 } \widetilde{\varphi}_1 \text{ 正交且归一；} \\
+  \widetilde{\varphi}_3 &: \text{设 } \langle \widetilde{\varphi}_1, \varphi_3 \rangle = c_1,\ \langle \widetilde{\varphi}_2, \varphi_3 \rangle = c_2,\ \text{则 } \widetilde{\varphi}_3 = \frac{\varphi_3 - c_1\widetilde{\varphi}_1 - c_2\widetilde{\varphi}_2}{|\varphi_3 - c_1\widetilde{\varphi}_1 - c_2\widetilde{\varphi}_2|} \text{ 与 } \widetilde{\varphi}_1, \widetilde{\varphi}_2 \text{ 正交且归一；} \\
+  &\ \ \vdots \\
+  \widetilde{\varphi}_i &: \text{设 } \langle \widetilde{\varphi}_1, \varphi_i \rangle = c_1,\ \langle \widetilde{\varphi}_2, \varphi_i \rangle = c_2,\ \dots,\ \langle \widetilde{\varphi}_{i-1}, \varphi_i \rangle = c_{i-1}, \\
+  &\quad \widetilde{\varphi}_i = \frac{\varphi_i - c_1\widetilde{\varphi}_1 - c_2\widetilde{\varphi}_2 - \dots - c_{i-1}\widetilde{\varphi}_{i-1}}{|\varphi_i - c_1\widetilde{\varphi}_1 - c_2\widetilde{\varphi}_2 - \dots - c_{i-1}\widetilde{\varphi}_{i-1}|} \text{ 与前面 } \widetilde{\varphi}_1 \text{ 到 } \widetilde{\varphi}_{i-1} \text{ 均正交且归一；} \\
+  &\ \ \vdots
+\end{align*}
+依此类推可以把 $n$ 个正交归一的基向量 $\{\widetilde{\varphi}_1, \dots, \widetilde{\varphi}_n\}$ 构造出来。
+
+由于任给 $n$ 个线性无关的向量都可以构造 $n$ 个正交归一的基矢，为了方便起见，后面我们将直接假设 $\{\varphi_1, \varphi_2, \dots, \varphi_n\} = \{\varphi_i\}$ 为 $n$ 维空间 $L$ 的正交归一基。对于相互正交归一的基向量系 $\{\varphi_i\}$ 有：
+\begin{equation}
+  \langle \varphi_i, \varphi_j \rangle = \delta_{ij} \label{eq:3.2.9}
+\end{equation}
+
+\begin{theorem}
+在 $n$ 维线性空间中，$n$ 个正交归一的向量是线性无关的。
+\end{theorem}
+\begin{proof}
+设 $\{\varphi_i\}$ 是 $n$ 个正交归一向量，若有一组 $n$ 个数 $a_i\ (i=1,2,\dots,n)$ 使得 $a_i\varphi_i = 0$ 成立，则将此零向量与任一基向量 $\varphi_j$ 做内积必为零，即
+\[
+  \langle \varphi_j, a_i\varphi_i \rangle = 0 \implies a_i \langle \varphi_j, \varphi_i \rangle = a_i \delta_{ji} = a_j = 0.
+\]
+当 $j$ 取 $1,2,\dots,n$ 时，即得所有的 $a_j = 0$，即要使 $a_i\varphi_i = 0$，只能是 $a_i = 0\ (i=1,2,\dots,n)$，故 $\{\varphi_i\}$ 线性无关。
+\end{proof}
+
+\noindent\textbf{正交归一基的完备性}\quad 对于线性空间 $L$ 上的正交归一基 $\{\varphi_i\}$，如果有 $L$ 上的向量 $\psi$ 对所有的基向量 $\varphi_i$ 都有 $\langle \psi, \varphi_i \rangle = 0$，满足此关系的 $\psi$ 当且仅当 $\psi = 0$ 才成立，则我们称这一正交归一基 $\{\varphi_i\}$ 是完备的。
+
+下面我们所涉及的正交归一基 $\{\varphi_i\}$ 都是完备的。
+
+\noindent\textbf{向量在正交归一基上的展开}\quad 设有 $L$ 中的正交归一基 $\{\varphi_i\}$，则 $L$ 中的任意元素 $\psi$ 都可以表示成基向量 $\{\varphi_i\}$ 的线性组合，即 $\psi$ 可以在 $\{\varphi_i\}$ 中展开：
+\begin{equation}
+  \psi = \xi_i \varphi_i, \qquad \xi_i = \langle \varphi_i, \psi \rangle \in K \label{eq:3.2.10}
+\end{equation}
+$\xi_i$ 称为向量 $\psi$ 在基 $\{\varphi_i\}$ 上的分量，一般情况下，$\psi$ 亦可由其分量表示：
+\begin{equation}
+  \psi = (\xi_1, \dots, \xi_i, \dots, \xi_n) \label{eq:3.2.11}
+\end{equation}
+基向量 $\{\varphi_i\}$ 的选取是多种多样的，一般选择便于我们描述物理问题的基向量。
+
+当我们在 $L$ 中选取正交归一基为 $\{\varphi_i\}$ 时，对于任意两个向量 $\psi, \chi \in L$，$\psi = \xi_i\varphi_i,\ \chi = \eta_j\varphi_j$，即 $\psi = (\xi_1, \dots, \xi_n),\ \chi = (\eta_1, \dots, \eta_n)$，此两个向量的内积为
+\begin{equation}
+  \langle \psi, \chi \rangle = \langle \xi_i\varphi_i, \eta_j\varphi_j \rangle = \xi_i^* \eta_j \langle \varphi_i, \varphi_j \rangle = \xi_i^* \eta_j \delta_{ij} = \xi_i^* \eta_i \label{eq:3.2.12}
+\end{equation}
+其中我们采用了爱因斯坦求和约定，$\xi_i^*$ 为 $\xi_i$ 的复共轭。
+
+由此内积定义，我们可以定义复线性空间 $L$ 中向量 $\psi$ 的模 $|\psi|$：
+\begin{equation}
+  |\psi| = \langle \psi, \psi \rangle^{1/2} = (\xi_i^* \xi_i)^{1/2} = \left(\sum_i |\xi_i|^2\right)^{1/2} \label{eq:3.2.13}
+\end{equation}
+其中 $|\xi_i|^2 = \xi_i^* \xi_i$（$i$ 不求和）。若 $\xi_i = a + \mathrm{i}b\ (a, b \in \mathbf{R})$，则
+\[
+  |\xi| = (\xi^*\xi)^{1/2} = [(a+\mathrm{i}b)(a-\mathrm{i}b)]^{1/2} = (a^2 + b^2)^{1/2},
+\]
+可以看出 $|\psi|$ 仍为实数且 $|\psi| \geqslant 0$，对于 $|\psi| = 0$，即 $\psi$ 为零向量。
+
+\noindent\textbf{内积的性质}\quad 由内积的定义，我们还可得如下性质：
+\begin{align}
+  \langle \varphi, \alpha\psi + \beta\chi \rangle &= \alpha\langle \varphi, \psi \rangle + \beta\langle \varphi, \chi \rangle \nonumber \\
+  \langle \alpha\psi + \beta\chi, \varphi \rangle &= \alpha^*\langle \psi, \varphi \rangle + \beta^*\langle \chi, \varphi \rangle \label{eq:3.2.14} \\
+  |\alpha\psi| &= |\alpha|\cdot|\psi| \label{eq:3.2.15}
+\end{align}
+这些性质对实线性空间仍然具有，只是所有的复共轭量等于其自身。
+
+我们称具有内积的线性空间为内积空间；具有内积的实线性空间称为欧氏空间（Euclidean space）；具有内积的复线性空间称为酉空间（unitary space）。
+
+\section{Hilbert（希尔伯特）空间}
+
+下面介绍物理学中非常重要的空间——Hilbert（希尔伯特）空间。
+
+\begin{definition}[Hilbert 空间]
+完备的内积空间称为 Hilbert 空间，一般记为 $H$。若 $K = \mathbf{R}$，则称为实 Hilbert 空间；若 $K = \mathbf{C}$，则称为复 Hilbert 空间。
+\end{definition}
+
+一般的量子理论都建立在复 Hilbert 空间上。
+
+对空间“完备性”的理解，我们可先从有限维向量空间开始：在有限维向量空间中，如果能找出一个正交归一基不含于任何更大的正交归一基中，则该正交归一基是完备的。从前面我们给出的正交归一基的完备性，我们也可以理解空间的完备性。
+
+Hilbert 空间是有限维欧氏空间的推广，我们希望它能够保持欧氏空间中的一些好的性质，比如连续性、微积分性等。而完备性的要求就使得微积分中的大部分概念都可以无障碍地推广到 Hilbert 空间中来。
+
+我们所熟悉的 $\mathbf{R}, \mathbf{R}^2, \dots, \mathbf{R}^n$ 都是有限维 Hilbert 空间。经典物理学中常遇到的定义在 $[0, 2\pi]$ 上周期为 $2\pi$ 的平方可积函数 $f(x)$ 的函数空间也是一个 Hilbert 空间（需满足相应的连续/可积条件）。这一 Hilbert 空间的 Fourier（傅里叶）级数展开，就是以 $\{1, \cos nx, \sin nx,\ n=1,2,\dots\}$ 为基向量的展开：
+\begin{equation}
+  f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx) \label{eq:3.3.1}
+\end{equation}
+其中 $a_0, a_n, b_n$ 为 $f(x)$ 在相应基上的投影，即相应的分量。
+
+一般 Hilbert 空间的内积，因知其元素是可积的函数，故我们定义定义在 $\mathbf{R}^n$ 上某一区域 $\Omega\ (\Omega \subset \mathbf{R}^n)$ 上的复函数 $\varphi(\bm{x})$：
+\begin{equation}
+  \varphi(\bm{x}) = u(\bm{x}) + \mathrm{i}v(\bm{x}), \qquad \varphi \in H \label{eq:3.3.2}
+\end{equation}
+其中 $u(\bm{x}), v(\bm{x})$ 都为实函数，$\bm{x} \in \Omega$。
+
+对于任意 $\varphi(\bm{x}), \chi(\bm{x}) \in H$，$\varphi$ 与 $\chi$ 的内积为
+\begin{equation}
+  \langle \varphi, \chi \rangle = \int_\Omega \varphi^*(\bm{x})\chi(\bm{x})\,\mathrm{d}\bm{x} \label{eq:3.3.3}
+\end{equation}
+$H$ 空间中向量 $\varphi(\bm{x})$ 的模为
+\begin{equation}
+  |\varphi| = \langle \varphi, \varphi \rangle^{1/2} = \left(\int_\Omega \varphi^*\varphi\,\mathrm{d}\bm{x}\right)^{1/2} < \infty \label{eq:3.3.4}
+\end{equation}
+通常称 Hilbert 空间是平方可积的空间，记为 $L^2$ 空间。
+
+当我们在 $H$ 中选定正交归一的基 $\{\varphi_i,\ i=1,2,\dots,n\}$（$n$ 可以是 $\infty$，即无穷维的线性空间），对任何一个 $\varphi \in H$，可以在 $\{\varphi_i\}$ 上展开 $\varphi = \xi_i\varphi_i$，引入符号 $|\varphi(\bm{x})\rangle$ 代表 $H$ 中的向量，在 $\{\varphi_i\}$ 中表示
+\begin{equation}
+  |\varphi(\bm{x})\rangle = \begin{pmatrix} \xi_1 \\ \xi_2 \\ \vdots \\ \xi_n \end{pmatrix} \label{eq:3.3.5}
+\end{equation}
+是 $n$ 维空间中的列向量。
+
+记 $\langle \varphi(\bm{x})| \equiv (|\varphi(\bm{x})\rangle)^\dagger$ 为 $|\varphi(\bm{x})\rangle$ 的复共轭行转置，称为 $|\varphi(\bm{x})\rangle$ 的 Hermite 共轭向量：
+\begin{equation}
+  \langle \varphi(\bm{x})| = (\xi_1^*, \xi_2^*, \dots, \xi_n^*) \label{eq:3.3.6}
+\end{equation}
+可得向量 $\varphi(\bm{x})$ 的模长为
+\begin{equation}
+  |\varphi| = \sqrt{\langle \varphi | \varphi \rangle} = \left(\sum_{i=1}^n \xi_i^* \xi_i\right)^{1/2} = \left(\sum_{i=1}^n |\xi_i|^2\right)^{1/2} \label{eq:3.3.7}
+\end{equation}
+对归一化的基向量 $\{\varphi_i\}$，此基向量系的完备性可由下式表示：
+\begin{equation}
+  \sum_{i=1}^n |\varphi_i\rangle\langle\varphi_i| = I \label{eq:3.3.8}
+\end{equation}
+等式左边为 $n$ 个 $n \times n$ 的矩阵之和，$I$ 为该 $n$ 维空间中的单位矩阵。这一记号在量子理论中经常被用到。
+
+\section{线性算符}
+
+我们所熟悉的 $\mathbf{R}^3$ 中的坐标变换：
+\begin{equation}
+  \bm{A}: \mathbf{R}^3 \to \mathbf{R}^3,\quad \bm{X}' = \bm{A}\bm{X},\qquad \bm{X}, \bm{X}' \in \mathbf{R}^3 \label{eq:3.4.1}
+\end{equation}
+其中
+\[
+  \bm{X}' = \begin{pmatrix} x'_1 \\ x'_2 \\ x'_3 \end{pmatrix}, \quad
+  \bm{X} = \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix}, \quad
+  \bm{A} = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}, \quad \det\bm{A} \neq 0.
+\]
+$\bm{A}$ 满足线性性：
+\begin{align}
+  \bm{A}(a\bm{X} + b\bm{Y}) &= a\bm{A}\bm{X} + b\bm{A}\bm{Y}, \qquad a, b \in \mathbf{R},\ \bm{X}, \bm{Y} \in \mathbf{R}^3 \label{eq:3.4.2} \\
+  (\bm{A} + \bm{B})\bm{X} &= \bm{A}\bm{X} + \bm{B}\bm{X} \label{eq:3.4.3} \\
+  (\bm{A}\cdot\bm{B})\bm{X} &= \bm{A}\cdot(\bm{B}\bm{X}) \label{eq:3.4.4}
+\end{align}
+其中 $\bm{A}$ 与 $\bm{B}$ 同为 $\mathbf{R}^3$ 中的线性变换，称为 $\mathbf{R}^3$ 上的线性算符。
+
+我们把这一概念推广到一般线性空间 $L$ 中，在 $L$ 中引入其他算符，如微分算符等。
+
+\begin{definition}[$L$ 上的线性算符]
+若算符 $A, B$，对于 $\varphi, \chi \in L,\ a, b \in K$，
+\begin{equation}
+  A, B : \varphi \in L \to A\varphi \in L,\ B\varphi \in L, \label{eq:3.4.5}
+\end{equation}
+并且满足：
+\begin{align}
+  A(a\varphi + b\chi) &= aA\varphi + bA\chi \label{eq:3.4.6} \\
+  (A + B)\varphi &= A\varphi + B\varphi \label{eq:3.4.7} \\
+  (A\cdot B)\varphi &= A\cdot(B\varphi) \label{eq:3.4.8}
+\end{align}
+则称算符 $A, B$ 为 $L$ 上的线性算符。
+\end{definition}
+
+下面介绍几种常用的线性算符：
+
+\subsection*{一、$L$ 空间中的坐标变换 $A$（或看成空间中的向量的转动）}
+\[
+  A: \varphi \to \chi, \quad \varphi, \chi \in L \quad (L\text{ 为 } n \text{ 维线性空间})
+\]
+即
+\begin{equation}
+  \chi = A\varphi \label{eq:3.4.9}
+\end{equation}
+若 $\varphi = (\xi_1, \xi_2, \dots, \xi_n)^{\mathsf{T}},\ \chi = (\eta_1, \eta_2, \dots, \eta_n)^{\mathsf{T}}$，$A = (a_{ij})$ 为 $n \times n$ 矩阵，则上式变换的分量形式为
+\begin{equation}
+  \eta_i = a_{ij}\xi_j \label{eq:3.4.10}
+\end{equation}
+如果 $A$ 为零算符 $A = 0$，即为 $n$ 维空间中的零矩阵，则
+\begin{equation}
+  \forall \varphi \in L,\ \text{有 } 0\cdot\varphi = 0 \label{eq:3.4.11}
+\end{equation}
+这是一个奇异算符，它把任何向量缩为一点，失去了方向性和长度。
+
+如果 $A$ 为恒等算符 $A = I$，即 $n$ 维空间中的单位矩阵 $I$，则
+\begin{equation}
+  \forall \varphi \in L,\ \text{有 } I\cdot\varphi = \varphi \label{eq:3.4.12}
+\end{equation}
+恒等算符不改变任何向量。
+
+\subsection*{二、$L$ 上的线性微分算符 $D$、数乘算符及对易运算}
+
+设 $L$ 为定义在 $\mathbf{R}$ 上的函数空间 $\{\varphi(x)\}$，则线性微分算符 $D$ 定义为
+\begin{equation}
+  D_x = \frac{\mathrm{d}}{\mathrm{d}x}, \qquad D_x\varphi(x) = \frac{\mathrm{d}}{\mathrm{d}x}\varphi(x) \label{eq:3.4.13}
+\end{equation}
+即 $D_x : \varphi(x) \in L \to \dfrac{\mathrm{d}}{\mathrm{d}x}\varphi(x) \in L$。
+
+$L$ 上的线性数乘算符 $X$（或称坐标算符），其定义为
+\begin{equation}
+  X\varphi(x) \equiv x\varphi(x) \label{eq:3.4.14}
+\end{equation}
+由线性算符 $D_x$ 与 $X$ 的乘积作用在 $\varphi(x)$ 上，
+\begin{align}
+  (D_x \cdot X)\varphi(x) &= D_x(X\varphi(x)) = \frac{\mathrm{d}}{\mathrm{d}x}(x\varphi(x)) = \varphi(x) + x\frac{\mathrm{d}}{\mathrm{d}x}\varphi(x) \label{eq:3.4.15} \\
+  (X \cdot D_x)\varphi(x) &= X(D_x\varphi(x)) = x\frac{\mathrm{d}}{\mathrm{d}x}\varphi(x) \label{eq:3.4.16}
+\end{align}
+可知：
+\begin{equation}
+  D_x \cdot X \neq X \cdot D_x \label{eq:3.4.17}
+\end{equation}
+即一般情况下，两个线性算符的乘积是不对易的，顺序交换后结果不同。
+
+我们引入算符的对易括号的运算，对算符 $A, B$ 我们定义：
+\begin{equation}
+  [A, B] \equiv A\cdot B - B\cdot A \label{eq:3.4.18}
+\end{equation}
+即 $[\cdot, \cdot]$ 为算符的对易括号，或称为 Lie（李）括号。于是
+\[
+  [D_x, X]\varphi(x) = (D_x\cdot X - X\cdot D_x)\varphi(x) = \varphi(x)
+\]
+或写成
+\begin{equation}
+  [D_x, X] = I \label{eq:3.4.19}
+\end{equation}
+即 $D_x$ 与 $X$ 的 Lie 括号运算为一恒等算符而不为零，即 $D_x$ 与 $X$ 是非对易的。
+
+如果 $[A, B] = 0$，说明 $A\cdot B = B\cdot A$，即 $A$ 与 $B$ 可对易。
+
+对易括号运算在量子力学中起着非常重要的作用：在量子力学中，物理量用线性算符表示，算符的对易关系反映了相应物理量能否同时精确测量，是量子体系的重要特征之一。
+
+\subsection*{三、$L$ 上的对称算符和反对称算符}
+
+设 $B$ 为 $L$ 上的线性算符，$\widetilde{B}$ 为 $B$ 的转置。若 $\widetilde{B} = B$，则此算符称为对称算符；若 $\widetilde{B} = -B$，则此算符称为反对称算符。若算符为一矩阵，则对称算符为对称矩阵，反对称算符为反对称矩阵。
+
+对 $L$ 中的任何一个线性算符 $B$ 可构成一个对称算符 $S$ 和反对称算符 $A$（读者自证）：
+\begin{align}
+  S &= \frac{1}{2}(B + \widetilde{B}) \label{eq:3.4.20} \\
+  A &= \frac{1}{2}(B - \widetilde{B}) \label{eq:3.4.21}
+\end{align}
+由此我们可以看出，任何一个线性算符 $B$，可分解为对称算符 $S$ 和反对称算符 $A$ 之和：
+\begin{equation}
+  B = S + A \label{eq:3.4.22}
+\end{equation}
+反对称算符 $A$ 有一个很重要的性质：反对称算符必是无迹的，即 $\operatorname{tr} A = 0$（读者自证）。
+
+\subsection*{四、$L$ 上的 Hermite（厄米）算符}
+
+设算符 $A$，其矩阵表示 $\bm{A} = (a_{ij})$，定义 $A$ 的复共轭 $A^*$，$\bm{A}^* = (a_{ij}^*)$。定义 $A$ 的伴随算符 $A^\dagger \equiv \widetilde{A}^*$，其矩阵形式为 $\bm{A}^\dagger = (a_{ji}^*)$。
+
+由内积的定义可得伴随算符满足
+\begin{equation}
+  \langle A\varphi, \chi \rangle = \langle \varphi, A^\dagger\chi \rangle \qquad \forall \varphi, \chi \in L \label{eq:3.4.23}
+\end{equation}
+此关系式亦可以作为伴随算符 $A^\dagger$ 的广义定义，即满足此关系式的算符 $A^\dagger$ 为算符 $A$ 的伴随算符。
+
+由伴随算符的定义容易证明伴随算符满足如下关系：
+\begin{align}
+  (A + B)^\dagger &= A^\dagger + B^\dagger \label{eq:3.4.24} \\
+  (AB)^\dagger &= B^\dagger A^\dagger \label{eq:3.4.25} \\
+  (aA)^\dagger &= a^* A^\dagger, \qquad a \in \mathbf{C} \label{eq:3.4.26} \\
+  (A^\dagger)^\dagger &= A \label{eq:3.4.27}
+\end{align}
+
+\begin{proposition}
+线性算符 $A$ 的伴随算符 $A^\dagger$ 为线性算符。
+\end{proposition}
+\begin{proof}
+$\forall \varphi, \chi, \psi \in L,\ \alpha, \beta \in \mathbf{C}$，
+\begin{align*}
+  \langle \varphi, A^\dagger(\alpha\chi + \beta\psi) \rangle &= \langle A\varphi, \alpha\chi + \beta\psi \rangle \\
+  &= \alpha\langle A\varphi, \chi \rangle + \beta\langle A\varphi, \psi \rangle \\
+  &= \alpha\langle \varphi, A^\dagger\chi \rangle + \beta\langle \varphi, A^\dagger\psi \rangle
+\end{align*}
+故有
+\[
+  \langle \varphi, A^\dagger(\alpha\chi + \beta\psi) - \alpha A^\dagger\chi - \beta A^\dagger\psi \rangle = 0.
+\]
+由于 $\varphi \in L$ 任意，故有
+\[
+  A^\dagger(\alpha\chi + \beta\psi) = \alpha A^\dagger\chi + \beta A^\dagger\psi,
+\]
+即 $A^\dagger$ 为一线性算符。
+\end{proof}
+
+\begin{definition}[Hermite（厄米）算符]
+若 $A^\dagger = A$，则 $A$ 称为 Hermite 算符，或称为自伴算符。
+\end{definition}
+
+\begin{proposition}
+设 $A, B$ 为 Hermite 算符，则 $[A, B] = 0$ 的充分且必要条件是 $(AB)^\dagger = AB$，即 $AB$ 亦是 Hermite 算符。
+\end{proposition}
+\begin{proof}
+若 $[A, B] = 0$，则 $(AB)^\dagger = B^\dagger A^\dagger = BA = AB$，即 $AB$ 为 Hermite 算符。
+
+若 $AB$ 为 Hermite 算符，则 $AB = (AB)^\dagger = B^\dagger A^\dagger = BA$，即可得 $[A, B] = 0$。
+\end{proof}
+
+\begin{proposition}
+复内积空间中的一算符 $A$ 为 Hermite 算符的充分且必要条件是
+\begin{equation}
+  \forall \varphi \in L,\qquad \langle \varphi, A\varphi \rangle \in \mathbf{R}. \label{eq:3.4.28}
+\end{equation}
+\end{proposition}
+\begin{proof}
+若 $A^\dagger = A$，则
+\[
+  \langle \varphi, A\varphi \rangle^* = \langle A\varphi, \varphi \rangle = \langle \varphi, A^\dagger\varphi \rangle = \langle \varphi, A\varphi \rangle,
+\]
+故 $\langle \varphi, A\varphi \rangle \in \mathbf{R}$ 为实数。
+
+反之，若 $\forall \varphi \in L,\ \langle \varphi, A\varphi \rangle \in \mathbf{R}$，则
+\[
+  \langle \varphi, A\varphi \rangle = \langle \varphi, A\varphi \rangle^* = \langle A\varphi, \varphi \rangle = \langle \varphi, A^\dagger\varphi \rangle,
+\]
+即 $\langle \varphi, (A - A^\dagger)\varphi \rangle = 0$，由此可得 $A = A^\dagger$。
+\end{proof}
+
+\subsection*{五、幺正算符 $U$}
+
+在复线性空间 $L$ 中的线性算符若满足 $U^\dagger U = I$，即 $U^\dagger = U^{-1}$，我们称 $U$ 为幺正算符；在实线性空间中则称为正交算符。
+
+\begin{proposition}
+若 $U$ 为幺正算符，则 $\forall \varphi, \chi \in L$ 有
+\[
+  \langle U\varphi, U\chi \rangle = \langle \varphi, \chi \rangle
+\]
+且 $|U\varphi| = |\varphi|$。
+\end{proposition}
+\begin{proof}
+\[
+  \langle U\varphi, U\chi \rangle = \langle \varphi, U^\dagger U\chi \rangle = \langle \varphi, I\chi \rangle = \langle \varphi, \chi \rangle.
+\]
+当 $\chi = \varphi$ 时，即有 $|U\varphi| = |\varphi|$。
+\end{proof}
+
+幺正算符在量子力学的表象变换中出现，是量子力学中常用到的算符。
+
+\section{线性算符的本征值和本征向量}
+
+若线性算符 $A$ 满足方程
+\begin{equation}
+  A\varphi = \lambda\varphi, \qquad \lambda \in K,\ \varphi \in L \quad (\varphi \neq 0) \label{eq:3.5.1}
+\end{equation}
+则此方程称为算符 $A$ 的本征方程，$\lambda$ 称为算符 $A$ 的本征值，$\varphi$ 称为算符 $A$ 的属于本征值 $\lambda$ 的本征向量。
+
+若 $L$ 为实线性空间，则 $\lambda \in \mathbf{R}$，即当有 $A\varphi = \lambda\varphi$ 时，$A$ 作用在 $\varphi$ 上只改变 $\varphi$ 的长度，不改变方向（当 $\lambda < 0$ 时，$A$ 作用后使 $\varphi$ 反向且长度变为 $|\lambda|$ 倍）。
+
+对于给定的线性算符 $A$，其本征值及相应的本征向量的求法：从本征方程 \eqref{eq:3.5.1} 式出发，本征方程可写成
+\begin{equation}
+  (A - \lambda I)\varphi = 0 \label{eq:3.5.2}
+\end{equation}
+设 $A = (a_{ij})$，这是一齐次线性方程组，要使 $\varphi$ 有非零解的条件是
+\begin{equation}
+  \det(A - \lambda I) = 0 \label{eq:3.5.3}
+\end{equation}
+即
+\[
+  \begin{vmatrix}
+    a_{11}-\lambda & a_{12} & \cdots & a_{1n} \\
+    a_{21} & a_{22}-\lambda & \cdots & a_{2n} \\
+    \vdots & \vdots & \ddots & \vdots \\
+    a_{n1} & a_{n2} & \cdots & a_{nn}-\lambda
+  \end{vmatrix} = 0.
+\]
+这一方程称为算符 $A$ 的本征方程（久期方程），它是 $\lambda$ 的 $n$ 次方程，共有 $n$ 个根 $\lambda_1, \lambda_2, \dots, \lambda_n$（按重数计），称为算符 $A$ 的本征谱。
+
+多项式 $\det(A - \lambda I)$ 称为算符 $A$ 的本征多项式。如果 $A$ 的本征方程的解 $\{\lambda_i\}$ 无重根时，称 $A$ 的本征谱 $\{\lambda_i\}$ 是非简并的；若 $\lambda_i$ 有重根时，则称谱 $\{\lambda_i\}$ 为简并的，设 $\lambda_i$ 为 $k$ 重根，则称本征值 $\lambda_i$ 为 $k$ 重简并的，或称 $\lambda_i$ 的简并度为 $k$。
+
+当我们求出 $A$ 的本征值 $\lambda_i$ 后，将每个 $\lambda_i$ 代入 $A$ 的本征方程，即可求出属于该本征值的本征向量。
+
+对于 Hermite 算符，其本征值与本征向量具有两个很重要的性质：
+
+\begin{proposition}
+Hermite 算符的本征值是实数。
+\end{proposition}
+\begin{proof}
+设 $A$ 为 Hermite 算符，$A^\dagger = A$，$\varphi$ 为 $A$ 的本征值为 $\lambda$ 的本征向量（$\varphi \neq 0$）。由 $A\varphi = \lambda\varphi$，则
+\[
+  \langle \varphi, A\varphi \rangle = \langle \varphi, \lambda\varphi \rangle = \lambda\langle \varphi, \varphi \rangle.
+\]
+又
+\[
+  \langle \varphi, A\varphi \rangle = \langle A^\dagger\varphi, \varphi \rangle = \langle A\varphi, \varphi \rangle = \langle \varphi, A\varphi \rangle^* = \lambda^*\langle \varphi, \varphi \rangle^* = \lambda^*\langle \varphi, \varphi \rangle,
+\]
+其中用到 $\langle \varphi, \varphi \rangle^* = \langle \varphi, \varphi \rangle$。由于 $\varphi \neq 0$，即 $\langle \varphi, \varphi \rangle \neq 0$，故得 $\lambda = \lambda^*$，即 $\lambda$ 为实数。
+\end{proof}
+
+\begin{proposition}
+属于 Hermite 算符 $A$ 的不同本征值的本征向量是正交的。
+\end{proposition}
+\begin{proof}
+设 Hermite 算符 $A$ 的本征值为 $\lambda_1$ 的本征向量为 $\chi_1$，本征值为 $\lambda_2$ 的本征向量为 $\chi_2$，且 $\lambda_1 \neq \lambda_2$。则
+\[
+  \langle \chi_2, A\chi_1 \rangle = \langle \chi_2, \lambda_1\chi_1 \rangle = \lambda_1\langle \chi_2, \chi_1 \rangle.
+\]
+又
+\[
+  \langle \chi_2, A\chi_1 \rangle = \langle A^\dagger\chi_2, \chi_1 \rangle = \langle A\chi_2, \chi_1 \rangle = \langle \chi_1, A\chi_2 \rangle^* = \lambda_2^*\langle \chi_1, \chi_2 \rangle^* = \lambda_2\langle \chi_2, \chi_1 \rangle,
+\]
+其中用到 $\langle \chi_1, \chi_2 \rangle^* = \langle \chi_2, \chi_1 \rangle$ 和 $\lambda_2$ 为实数的性质。由以上两式可得：
+\[
+  (\lambda_1 - \lambda_2)\langle \chi_2, \chi_1 \rangle = 0.
+\]
+由于 $\lambda_1 \neq \lambda_2$，故有 $\langle \chi_2, \chi_1 \rangle = 0$，即 $\chi_1, \chi_2$ 正交。
+\end{proof}
+
+由于 Hermite 算符的这两个重要性质，它在物理学的数学描述中显得尤为重要。因为量子物理学中的基本假设：量子体系的状态是由 Hilbert 空间的向量来描述，而物理量的测量值为实数，因此表示物理量的算符必为 Hermite 算符。
+
+\section*{第三章习题}
+\addcontentsline{toc}{section}{第三章习题}
+
+\begin{exercise}
+\textbf{3.1}\quad 设 $A, B$ 都为 $n$ 维空间中的坐标变换的矩阵，即都为 $n \times n$ 的非奇异（$\det A \neq 0,\ \det B \neq 0$）方阵，求证：
+\[
+  \det(A\cdot B) = \det A \det B
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.2}\quad 试证明，若 $A$ 为实内积空间的一个自伴算子，则当且仅当对此空间内所有的向量 $X$，有 $\langle X, AX \rangle = 0$ 时，$A = 0$，其中 $\langle \cdot, \cdot \rangle$ 为内积。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.3}\quad 若 $A$ 为 $n$ 维空间中的反对称算子（即 $n \times n$ 的反对称矩阵），请证明：
+\[
+  \operatorname{tr} A = 0
+\]
+（$\operatorname{tr} A$ 为矩阵 $A$ 的迹。）
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.4}\quad 若算子 $A$ 为 $3 \times 3$ 的矩阵
+\[
+  A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 2 & 1 \\ 3 & 4 & 3 \end{pmatrix}
+\]
+求 $A$ 的伴随算子 $A^\dagger$ 和逆算子 $A^{-1}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.5}\quad 求下列矩阵的本征值及相应的本征向量：
+\begin{enumerate}
+  \item[(1)] $A = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ \qquad
+  (2) $A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$
+  \item[(3)] $A = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix}$ \qquad
+  (4) $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.6}\quad 已知矩阵 $A = \begin{pmatrix} -1 & -2 & 2 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$，求 $A$ 的本征值和相应的本征向量。若此方阵可对角化，求使 $A$ 对角化的相似变换 $MAM^{-1}$ 的满秩矩阵 $M$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.7}\quad 求 Pauli（泡利）矩阵
+\[
+  \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad
+  \sigma_y = \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}, \qquad
+  \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\]
+的本征值及相应的本征向量，其中 $\mathrm{i}$ 为虚数单位。
+\end{exercise}

@@ -1,0 +1,85 @@
+% 图 7.6.1  235U(上), 238U 和 232Th 等(下)的裂变截面
+\begin{tikzpicture}[font=\footnotesize]
+  % 上图：235U 和 238U 的裂变截面 (对数坐标)
+  \begin{loglogaxis}[
+    name=upper,
+    width=7.8cm,
+    height=4.8cm,
+    xmin=0.01, xmax=1e7,
+    ymin=0.1, ymax=1e4,
+    xlabel={入射中子能量 (eV)},
+    ylabel={截面 $\sigma_{\mathrm{f}}\text{ (b)}$},
+    xtick={0.01,0.1,1,10,1e2,1e3,1e4,1e5,1e6,1e7},
+    xticklabels={0.01,0.1,1.0,10,$10^2$,$10^3$,$10^4$,$10^5$,$10^6$,$10^7$},
+    ytick={0.1,1,10,100,1000,10000},
+    yticklabels={0.1,1.0,10,100,1\,000,10\,000},
+    tick align=inside,
+    clip=false,
+  ]
+    % 235U 曲线 (近似轮廓 + 共振区)
+    \addplot[thick, blue!75!black] coordinates {
+      (0.01, 1000) (0.025, 582) (0.05, 340) (0.1, 180) (0.2, 95) (0.3, 180)
+      (0.45, 70) (0.7, 55) (1.0, 42) (1.4, 120) (2.0, 35) (3.2, 70)
+      (5.0, 22) (6.5, 110) (8.5, 35) (12, 180) (16, 40) (22, 150)
+      (30, 35) (45, 120) (70, 32) (100, 45) (200, 25) (500, 15)
+      (1e3, 10) (3e3, 6.2) (1e4, 3.8) (3e4, 2.5) (1e5, 1.7) (3e5, 1.3)
+      (1e6, 1.2) (3e6, 1.2) (1e7, 1.8)
+    };
+    \node[font=\scriptsize] at (axis cs:3e3,150) {$^{235}_{92}\mathrm{U}$};
+
+    % 238U 曲线 (阈能 ~1 MeV)
+    \addplot[thick, red!75!black] coordinates {
+      (1e6, 0.08) (1.3e6, 0.12) (1.6e6, 0.42) (2.5e6, 0.55) (5e6, 0.55) (1e7, 1.0)
+    };
+    \node[font=\scriptsize] at (axis cs:3.5e6,3.2) {$^{238}_{92}\mathrm{U}$};
+
+    % 区域标注
+    \node[font=\scriptsize] at (axis cs:0.15,0.32) {热中子};
+    \node[font=\scriptsize] at (axis cs:1.5,0.32) {$1\text{ eV}$};
+    \node[font=\scriptsize] at (axis cs:300,0.32) {$1\text{ keV}$};
+    \node[font=\scriptsize] at (axis cs:5e5,0.32) {快中子};
+  \end{loglogaxis}
+
+  % 下图：234U, 236U, 238U, 232Th (线性坐标)
+  \begin{axis}[
+    name=lower,
+    at={(upper.below south west)},
+    anchor=north west,
+    yshift=-0.75cm,
+    width=7.8cm,
+    height=4.8cm,
+    xmin=0, xmax=4.0,
+    ymin=0, ymax=1.75,
+    xlabel={$E_{\mathrm{n}}\text{ (MeV)}$},
+    ylabel={$\sigma_{\mathrm{f}}\text{ (b)}$},
+    xtick={0.5,1.0,1.5,2.0,2.5,3.0,3.5},
+    ytick={0,0.25,0.50,0.75,1.00,1.25,1.50,1.75},
+    grid=major,
+    grid style={gray!35},
+    tick align=inside,
+  ]
+    % 234U
+    \addplot[smooth, thick, blue!75!black] coordinates {
+      (0.35, 0.0) (0.45, 0.15) (0.60, 0.70) (0.75, 1.25) (1.0, 1.20) (1.3, 1.25) (1.7, 1.50) (2.1, 1.55)
+    };
+    \node[left, font=\scriptsize] at (axis cs:1.35,1.42) {$^{234}\mathrm{U}$};
+
+    % 236U
+    \addplot[smooth, thick, green!50!black] coordinates {
+      (0.75, 0.0) (0.90, 0.18) (1.10, 0.45) (1.35, 0.72) (1.65, 0.70) (2.1, 0.82)
+    };
+    \node[above, font=\scriptsize] at (axis cs:1.85,0.82) {$^{236}\mathrm{U}$};
+
+    % 238U
+    \addplot[smooth, thick, red!75!black] coordinates {
+      (1.10, 0.0) (1.35, 0.12) (1.60, 0.40) (1.85, 0.50) (2.10, 0.52)
+    };
+    \node[above, font=\scriptsize] at (axis cs:1.72,0.53) {$^{238}\mathrm{U}$};
+
+    % 232Th
+    \addplot[smooth, thick, orange!85!black] coordinates {
+      (1.30, 0.0) (1.55, 0.06) (1.85, 0.09) (2.15, 0.12) (2.5, 0.13)
+    };
+    \node[above, font=\scriptsize] at (axis cs:2.15,0.14) {$^{232}\mathrm{Th}$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % 上方流形 M
+  \draw[thick] (0, 2.35) ellipse (2.05 and 1.00);
+  \node at (0, 1.54) {$M$};
+
+  % M 中两个相交的区图之象
+  \begin{scope}
+    \clip (-0.42, 2.42) ellipse (0.85 and 0.56);
+    \fill[blue!22!white, postaction={pattern=north east lines, pattern color=blue!60!black}]
+      (0.42, 2.42) ellipse (0.85 and 0.56);
+  \end{scope}
+  \draw[thick, blue!75!black] (-0.42, 2.42) ellipse (0.85 and 0.56);
+  \draw[thick, blue!75!black] (0.42, 2.42) ellipse (0.85 and 0.56);
+
+  % 左下角坐标空间 q 与区图 U, V
+  \draw[->, thick] (-4.4, 0) -- (-1.9, 0) node[right=2pt] {$\bm{q}$};
+  \draw[->, thick] (-4.4, 0) -- (-4.4, 1.9);
+  \begin{scope}
+    \clip (-3.25, 0.92) ellipse (0.82 and 0.62);
+    \fill[blue!22!white, postaction={pattern=north east lines, pattern color=blue!60!black}]
+      (-2.60, 1.15) ellipse (0.58 and 0.45);
+    \draw[semithick, blue!75!black] (-2.60, 1.15) ellipse (0.58 and 0.45);
+  \end{scope}
+  \draw[thick] (-3.25, 0.92) ellipse (0.82 and 0.62);
+  \node at (-3.55, 0.85) {$U$};
+  \node at (-3.15, 1.78) {$V$};
+
+  % 右下角坐标空间 q' 与区图 U', V'
+  \draw[->, thick] (1.9, 0) -- (4.4, 0) node[right=2pt] {$\bm{q}'$};
+  \draw[->, thick] (1.9, 0) -- (1.9, 1.9);
+  \begin{scope}
+    \clip (3.05, 0.92) ellipse (0.75 and 0.58);
+    \fill[blue!22!white, postaction={pattern=north east lines, pattern color=blue!60!black}]
+      (2.48, 1.12) ellipse (0.52 and 0.44);
+    \draw[semithick, blue!75!black] (2.48, 1.12) ellipse (0.52 and 0.44);
+  \end{scope}
+  \draw[thick] (3.05, 0.92) ellipse (0.75 and 0.58);
+  \node at (3.30, 0.85) {$U'$};
+  \node at (2.82, 1.76) {$V'$};
+
+  % 映射箭头 \varphi 和 \varphi'
+  \draw[->, thick, blue!75!black] (-2.55, 1.38) .. controls (-1.80, 1.95) and (-0.95, 2.25) .. (-0.12, 2.38)
+    node[pos=0.45, above left=2pt, black] {$\varphi$};
+  \draw[->, thick, blue!75!black] (2.45, 1.36) .. controls (1.72, 1.95) and (0.95, 2.25) .. (0.12, 2.38)
+    node[pos=0.45, above right=2pt, black] {$\varphi'$};
+\end{tikzpicture}

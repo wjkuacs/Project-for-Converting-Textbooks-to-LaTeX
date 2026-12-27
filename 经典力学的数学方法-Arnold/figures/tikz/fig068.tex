@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 铅直轴 z、y 轴、x 轴
+  \coordinate (O) at (0,0);
+  \draw[->, thick] (O) -- (0, 2.55) node[above=1pt] {$z$};
+  \draw[->, thick] (O) -- (2.15, 0) node[right=2pt] {$y$};
+  \draw[->, thick] (O) -- (-1.65, -1.10) node[below left=0pt] {$x$};
+
+  % 旋转圆周（绕 z 轴转过角度 \varphi 的斜椭圆视图）
+  \draw[very thick, blue!75!black, rotate around={18:(0,0)}] (0,0) ellipse (1.28 and 1.52);
+
+  % 旋转角速度 \omega 箭头（顶部绕 z 轴）
+  \draw[->, thick, red!70!black] (-0.42, 2.02) arc (195:355:0.42 and 0.16);
+  \node[right=1pt] at (0.38, 1.98) {$\omega$};
+
+  % 水平面内的赤道辅助线与角 \varphi
+  \draw[semithick, gray!80] (-1.20, -0.39) -- (1.20, 0.39);
+  \draw[->] (-0.65, -0.43) arc (214:320:0.65 and 0.35);
+  \node at (0.30, -0.82) {$\varphi$};
+
+  % 珠子位置与角坐标 q (自最高点量起)
+  \coordinate (Bead) at (0.98, 0.72);
+  \draw[thick] (O) -- (Bead);
+  \fill[red!75!black] (Bead) circle (3.2pt);
+
+  % 角 q 的弧线
+  \draw[->, thick, red!70!black] (0, 0.68) arc (90:36.3:0.68);
+  \node at (0.30, 0.78) {$q$};
+
+  % 原点 O
+  \fill[black] (O) circle (1.6pt) node[below left=-1pt] {$O$};
+\end{tikzpicture}

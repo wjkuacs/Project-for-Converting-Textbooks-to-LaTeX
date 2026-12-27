@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=11cm, height=4.6cm,
+    axis lines=middle,
+    xlabel={$x / L_0$},
+    ylabel={$\mathrm{Re}\,\widetilde{U}(x)/A_0$},
+    xmin=-2.4, xmax=2.4,
+    ymin=-1.15, ymax=1.22,
+    xtick={-1,0,1},
+    xticklabels={$x_{-1}$,$0$,$x_{+1}$},
+    ytick={-1,0,1},
+    samples=400,
+    domain=-2.3:2.3
+  ]
+    \addplot[thick,blue!75!black] {(sin(deg(pi*x))/(pi*x))*cos(deg(14*pi*x))};
+    \addplot[dashed,red!75!black,thick] {sin(deg(pi*x))/(pi*x)};
+    \addplot[dashed,red!75!black,thick] {-sin(deg(pi*x))/(pi*x)};
+    \draw[<->,teal!70!black,thick] (axis cs:-1,-0.45) -- (axis cs:1,-0.45) node[midway,fill=white,inner sep=1pt,font=\footnotesize] {$2L_0$};
+  \end{axis}
+\end{tikzpicture}

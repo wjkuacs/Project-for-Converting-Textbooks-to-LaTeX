@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Open even zones (odd zones black)
+  \begin{scope}[shift={(0,0)}]
+    \foreach \k in {9,8,7,6,5,4,3,2,1} {
+      \pgfmathsetmacro{\r}{0.52*sqrt(\k)}
+      \ifodd\k
+        \fill[black] (0,0) circle (\r);
+      \else
+        \fill[white] (0,0) circle (\r);
+      \fi
+    }
+    \draw[thick] (0,0) circle ({0.52*sqrt(9)});
+    \node[font=\footnotesize] at (0,-1.95) {(a) 开放偶数半波带};
+  \end{scope}
+  % (b) Open odd zones (even zones black)
+  \begin{scope}[shift={(4.4,0)}]
+    \foreach \k in {9,8,7,6,5,4,3,2,1} {
+      \pgfmathsetmacro{\r}{0.52*sqrt(\k)}
+      \ifodd\k
+        \fill[white] (0,0) circle (\r);
+      \else
+        \fill[black] (0,0) circle (\r);
+      \fi
+    }
+    \draw[thick] (0,0) circle ({0.52*sqrt(9)});
+    \node[font=\footnotesize] at (0,-1.95) {(b) 开放奇数半波带};
+  \end{scope}
+\end{tikzpicture}

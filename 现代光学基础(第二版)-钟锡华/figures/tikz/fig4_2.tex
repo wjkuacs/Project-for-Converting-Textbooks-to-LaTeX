@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % (a) 菲涅耳双面镜光路
+  \begin{scope}
+    % 交棱 O 与双面镜
+    \coordinate (O) at (2.8,0);
+    \draw[very thick] (O) -- ++(18:2.4) node[right] {$M_1$};
+    \draw[very thick] (O) -- ++(-6:2.4) node[right] {$M_2$};
+    \draw (O) ++(18:0.8) arc (18:-6:0.8);
+    \node[right,font=\footnotesize] at ($(O)+(6:0.82)$) {$\alpha$};
+    % 点源 S 与双像 S1, S2
+    \coordinate (S) at (0.8,0.85);
+    \coordinate (S1) at (0.8,-0.25);
+    \coordinate (S2) at (0.8,-0.95);
+    \fill (S) circle (1.8pt) node[above] {$S$};
+    \fill[red!70!black] (S1) circle (1.6pt) node[left] {$S_1$};
+    \fill[red!70!black] (S2) circle (1.6pt) node[below] {$S_2$};
+    \draw[dashed,gray] (S) -- (O);
+    \draw[dashed,gray] (S1) -- (O);
+    \draw[dashed,gray] (S2) -- (O);
+    % 反射光线
+    \draw[blue!70!black] (S) -- (3.3,0.16) -- (4.5,2.4);
+    \draw[blue!70!black] (S) -- (4.5,0.55) -- (5.5,2.2);
+    \draw[teal!70!black] (S) -- (3.4,-0.06) -- (4.2,2.4);
+    \draw[teal!70!black] (S) -- (4.7,-0.20) -- (5.8,2.1);
+    % 屏幕
+    \draw[very thick] (3.8,2.55) -- (6.2,2.05) node[right] {屏};
+    % 标注 B 与 C
+    \draw[<->] (0.8,1.5) -- (2.8,1.5) node[midway,above] {$B$};
+    \draw[<->] (2.8,1.5) -- (4.9,1.5) node[midway,above] {$C$};
+    \node at (2.8,-1.55) {(a) 光路};
+  \end{scope}
+  % (b) 条纹示意图
+  \begin{scope}[shift={(7.8,0)}]
+    \draw[thick] (-0.9,-1.1) rectangle (0.9,1.1);
+    \foreach \x in {-0.75,-0.5,-0.25,0,0.25,0.5,0.75} {
+      \fill[blue!60!black,opacity=0.85] (\x-0.06,-1.08) rectangle (\x+0.06,1.08);
+    }
+    \node at (0,-1.55) {(b) 条纹};
+  \end{scope}
+\end{tikzpicture}

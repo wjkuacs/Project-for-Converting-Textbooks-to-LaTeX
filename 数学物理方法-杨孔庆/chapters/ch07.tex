@@ -1,0 +1,421 @@
+\chapter{复变函数的级数展开}
+
+\section{复变函数项级数}
+
+一个复变函数项的无穷级数（简称级数）可表示为
+\begin{equation}
+  w_1(z) + w_2(z) + \cdots + w_k(z) + \cdots = \sum_{k=1}^{\infty} w_k(z) \equiv S(z) \label{eq:7.1.1}
+\end{equation}
+在这里我们感兴趣的是级数的收敛问题和收敛的区域。
+
+对级数 $\sum_{k=1}^{\infty} w_k(z)$ 的部分和
+\begin{equation}
+  S_n(z) = \sum_{k=1}^{n} w_k(z) \label{eq:7.1.2}
+\end{equation}
+在其定义域内某点 $z$，若极限 $\lim_{n\to\infty} S_n(z)$ 存在，则称级数在 $z$ 点收敛，反之级数在 $z$ 点发散。
+
+级数在 $z$ 点收敛的必要条件是
+\begin{equation}
+  \lim_{k\to\infty} w_k(z) = 0 \label{eq:7.1.3}
+\end{equation}
+
+级数 $\sum_{k=1}^{\infty} w_k(z)$ 的所有收敛点的集合 $\Omega$ 称为级数的收敛区域。
+
+若级数每一项的模 $|w_k(z)|$ 构成的级数 $\sum_{k=1}^{\infty} |w_k(z)|$ 在 $z$ 点（或在 $\Omega$ 上）收敛，则称级数 $\sum_{k=1}^{\infty} w_k(z)$ 在 $z$ 点（或在 $\Omega$ 上）绝对收敛。
+
+设级数 $\sum_{k=1}^{\infty} w_k(z)$ 的收敛区域为 $\Omega$，对于任意给定的 $\varepsilon > 0$，存在与 $z\ (z \in \Omega)$ 无关的正整数 $N$，使得当 $n > N$ 时，级数的部分和满足
+\begin{equation}
+  |S(z) - S_n(z)| < \varepsilon \label{eq:7.1.4}
+\end{equation}
+则称级数在 $\Omega$ 上一致收敛。
+
+级数的绝对收敛与一致收敛是两个不同的概念，绝对收敛不一定一致收敛，一致收敛不一定绝对收敛。
+
+关于复变函数项级数的收敛性讨论，由于绝对收敛的级数必定收敛，有许多判定绝对收敛的方法与实变函数级数相类似，下面介绍两个常用的判别法：
+
+\subsection*{1. d'Alembert（达朗贝尔）判别法}
+对级数 $\sum_{k=1}^{\infty} w_k(z)$，当 $\lim_{k\to\infty} \left|\dfrac{w_{k+1}}{w_k}\right| = p < 1$（$p$ 为常数）时，级数绝对收敛。此方法通常称为比值判别法。
+
+\subsection*{2. Cauchy（柯西）判别法}
+对级数 $\sum_{k=1}^{\infty} w_k(z)$，若 $\lim_{k\to\infty} \sqrt[k]{|w_k|} = p < 1$（$p$ 为常数），级数绝对收敛。此方法通常称为根式判别法。
+
+在一致收敛的判定中通常采用 Weierstrass（魏尔斯特拉斯）判别法：在级数 $\sum_{k=1}^{\infty} w_k(z)$ 的收敛区域 $\Omega$ 内，若存在与 $z$ 无关的 $a_k$，有 $|w_k(z)| < a_k$，且 $\sum_{k=1}^{\infty} a_k$ 收敛，则级数在 $\Omega$ 内绝对且一致收敛。
+
+一个级数是否在 $\Omega$ 上一致收敛的问题是很重要的，它说明一个级数能否一致地（或称均匀地）收敛到一个定义在 $\Omega$ 上的函数 $f(z)$，而且如果级数项函数 $w_k(z)$ 是解析的，则 $f(z)$ 在 $\Omega$ 内解析，这也是研究一个解析函数在 $\Omega$ 上能否表示为一个级数的问题。
+
+\section{解析函数的 Taylor（泰勒）展开}
+
+\begin{theorem}[Taylor 展开定理]
+设 $z_0$ 为 $f(z)$ 解析区域 $\Omega$ 内的一点，以 $z_0$ 为圆心的圆周 $C$ 在 $\Omega$ 内，则 $f(z)$ 可以在 $C$ 内展成 Taylor 级数
+\begin{equation}
+  f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n \label{eq:7.2.1}
+\end{equation}
+其中展开系数 $a_n$ 为
+\begin{equation}
+  a_n = \frac{f^{(n)}(z_0)}{n!} = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(z)}{(z - z_0)^{n+1}}\,\mathrm{d}z \label{eq:7.2.2}
+\end{equation}
+\end{theorem}
+\begin{proof}
+由 Cauchy 积分公式
+\begin{equation}
+  f(z) = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(\zeta)}{\zeta - z}\,\mathrm{d}\zeta \label{eq:7.2.3}
+\end{equation}
+其中 $\zeta$ 为积分回路 $C$ 上的点，令 $|\zeta - z_0| = R$，则 $|z - z_0| < R$，如图~\ref{fig:7.2.1}。令 $t = \dfrac{z - z_0}{\zeta - z_0}$，则 $|t| < 1$，而 $1 - t = \dfrac{\zeta - z}{\zeta - z_0}$，故 $\dfrac{1}{1 - t} = \dfrac{\zeta - z_0}{\zeta - z}$。当 $|t| < 1$ 时，有几何级数
+\begin{equation}
+  \sum_{n=0}^{\infty} t^n = \frac{1}{1 - t} \label{eq:7.2.4}
+\end{equation}
+即 $\sum_{n=0}^{\infty} \left(\dfrac{z - z_0}{\zeta - z_0}\right)^n = \dfrac{\zeta - z_0}{\zeta - z}$，可得
+\begin{equation}
+  \frac{1}{\zeta - z} = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}} \label{eq:7.2.5}
+\end{equation}
+将此关系式代入 Cauchy 积分公式 \eqref{eq:7.2.3} 式，得
+\begin{align*}
+  f(z) &= \frac{1}{2\pi\mathrm{i}} \oint_C f(\zeta) \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}\,\mathrm{d}\zeta \\
+  &= \sum_{n=0}^{\infty} (z - z_0)^n \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\,\mathrm{d}\zeta \\
+  &= \sum_{n=0}^{\infty} \frac{f^{(n)}(z_0)}{n!}(z - z_0)^n \\
+  &= \sum_{n=0}^{\infty} a_n (z - z_0)^n
+\end{align*}
+这就是 $f(z)$ 的 Taylor 展开，定理得证。
+\end{proof}
+
+\begin{center}
+  \input{figures/tikz/fig7_2_1.tex}
+  \captionof{figure}{Taylor 展开的积分圆周 $C$}
+  \label{fig:7.2.1}
+\end{center}
+
+当 $z_0 = 0$ 时的 Taylor 展开式称为 Maclaurin（麦克劳林）级数：
+\begin{equation}
+  f(z) = \sum_{n=0}^{\infty} a_n z^n \label{eq:7.2.6}
+\end{equation}
+其中
+\begin{equation}
+  a_n = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(z)}{z^{n+1}}\,\mathrm{d}z = \frac{f^{(n)}(0)}{n!} \label{eq:7.2.7}
+\end{equation}
+$C$ 为 $f(z)$ 解析区域内以 $z_0 = 0$ 为圆心的圆周。
+
+Taylor 级数收敛半径 $R$ 的定义：
+\begin{equation}
+  R = \lim_{n\to\infty} \left|\frac{a_n}{a_{n+1}}\right| \label{eq:7.2.8}
+\end{equation}
+它说明了解析函数在某点能作 Taylor 展开的最大区域，是以该点为圆心，以 $R$ 为半径的开圆。
+
+\begin{example}
+把 $f(z) = \mathrm{e}^z$ 在 $z = 1$ 点展成 Taylor 级数。
+\end{example}
+\begin{solution}
+$f(z) = \mathrm{e}^z$ 在整个复平面（除 $\infty$ 远点外）解析，因此有 $\mathrm{e}^z$ 的 $n$ 阶导数 $(\mathrm{e}^z)^{(n)} = \mathrm{e}^z$，由 Taylor 展开定理可得
+\[
+  \mathrm{e}^z = \mathrm{e} + \frac{\mathrm{e}}{1!}(z - 1) + \frac{\mathrm{e}}{2!}(z - 1)^2 + \cdots + \frac{\mathrm{e}}{n!}(z - 1)^n + \cdots = \sum_{n=0}^{\infty} \frac{\mathrm{e}}{n!}(z - 1)^n,
+\]
+其收敛半径 $R = \infty$。
+\end{solution}
+
+\begin{example}
+把 $f(z) = \dfrac{1}{1 - z}$ 在 $z_0 = \mathrm{i}$ 点展成 Taylor 级数，并求其收敛半径。
+\end{example}
+\begin{solution}
+\textbf{解法一}：由 $f(z) = (1-z)^{-1},\ f'(z) = (1-z)^{-2},\ \dots,\ f^{(n)}(z) = n!(1-z)^{-(n+1)}$，则可得
+\[
+  f(z) = \sum_{n=0}^{\infty} \frac{1}{n!} f^{(n)}(z_0)(z - z_0)^n = \sum_{n=0}^{\infty} \frac{1}{(1 - \mathrm{i})^{n+1}}(z - \mathrm{i})^n.
+\]
+由于 $a_n = \dfrac{1}{(1 - \mathrm{i})^{n+1}}$，故收敛半径 $R$ 为
+\[
+  R = \lim_{n\to\infty} \left|\frac{a_n}{a_{n+1}}\right| = |1 - \mathrm{i}| = \sqrt{2}.
+\]
+
+\textbf{解法二}：利用已有的展开式 $\dfrac{1}{1 - t} = \sum_{n=0}^{\infty} t^n\ (|t| < 1)$，
+\begin{align*}
+  f(z) &= \frac{1}{1 - z} = \frac{1}{1 - \mathrm{i} - (z - \mathrm{i})} \\
+  &= \frac{1}{1 - \mathrm{i}}\cdot\frac{1}{1 - \frac{z - \mathrm{i}}{1 - \mathrm{i}}} \qquad \left(\text{要求 } \left|\frac{z - \mathrm{i}}{1 - \mathrm{i}}\right| < 1\right) \\
+  &= \frac{1}{1 - \mathrm{i}} \sum_{n=0}^{\infty} \left(\frac{z - \mathrm{i}}{1 - \mathrm{i}}\right)^n = \sum_{n=0}^{\infty} \frac{(z - \mathrm{i})^n}{(1 - \mathrm{i})^{n+1}}.
+\end{align*}
+这里要求 $|z - \mathrm{i}| < |1 - \mathrm{i}| = \sqrt{2}$，即收敛半径为 $\sqrt{2}$。
+\end{solution}
+
+复变函数是 Riemann 面到复平面的映射。上面所举例的函数是定义在复平面上的函数，如果要研究的函数其 Riemann 面较复杂，在复平面上有枝点和割线时，此时要研究此函数的展开就较复杂一些，要选定该函数所定义的 Riemann 面的一叶（或称为一片，即定义域中的一个单值分支），展开点应在此叶上，割线的构造应避开以指定展开点为圆心、以展开点和枝点的距离为半径的圆，在这样构造的 Riemann 面上对函数进行展开。
+
+\begin{example}
+把 $f(z) = \ln(1 + z)$ 在 $z = 0$ 点展成 Taylor 级数，规定 $\ln(1 + z)\big|_{z=0} = 0$。
+\end{example}
+\begin{solution}
+$\ln(1 + z)$ 的枝点为 $z = -1$，作割线如图~\ref{fig:7.2.2}，从 $x = -1$ 沿 $x$ 轴的负方向直至无穷远。在这一叶 Riemann 面上，在以 $z = 0$ 为圆心、以 $|z| = 1$ 为半径的圆内展开，有
+\begin{align*}
+  \ln(1 + z) &= \int_0^z \frac{1}{1 + z}\,\mathrm{d}z = \int_0^z \sum_{n=0}^{\infty} (-1)^n z^n\,\mathrm{d}z \\
+  &= \sum_{n=0}^{\infty} (-1)^n \int_0^z z^n\,\mathrm{d}z \\
+  &= \sum_{n=0}^{\infty} \frac{(-1)^n}{n + 1} z^{n+1} = \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n} z^n.
+\end{align*}
+注意此方法在构造的 Riemann 面上作展开，其收敛半径 $R = 1$，为最大。如果割线的作法是沿其他方向穿过以 $z = 0$ 为圆心的半径为 $1$ 的圆，则收敛半径就小于 $1$，要视割线的作法而定。
+\end{solution}
+
+\begin{center}
+  \input{figures/tikz/fig7_2_2.tex}
+  \captionof{figure}{$\ln(1+z)$ 的枝点与割线}
+  \label{fig:7.2.2}
+\end{center}
+
+\begin{example}
+把 $f(z) = \sqrt{z}$ 在 $z = 0$ 点展成 Taylor 级数。
+\end{example}
+\begin{solution}
+因为 $z = 0$ 是 $f(z)$ 的枝点，故 $f(z)$ 无法在枝点展成 Taylor 级数。
+\end{solution}
+
+\section{*Taylor 展开的理论应用}
+
+\begin{theorem}[最大模定理]
+任何解析函数 $f(z)$ 的模 $|f(z)|$ 的最大值 $\max |f(z)|$ 只能在其解析区域的边界上达到。除非 $f(z)$ 为常数，否则在解析区域内不可能达到 $\max |f(z)|$。
+\end{theorem}
+\begin{proof}
+用反证法。设在 $f(z)$ 的解析区域 $\Omega$ 内一点 $z_0$，在此点上 $|f(z_0)| = \max |f(z)|$，则在 $z_0$ 的邻域内，作一个以 $z_0$ 为圆心、以 $r$ 为半径的圆周（$r$ 小于收敛半径），使整个圆周在 $\Omega$ 内。我们可在 $z = z_0$ 点作 Taylor 展开：
+\begin{equation}
+  f(z) = \sum_{n=0}^{\infty} a_n (z - z_0)^n \label{eq:7.3.1}
+\end{equation}
+令 $z - z_0 = r\mathrm{e}^{\mathrm{i}\theta}$，即 $z = z_0 + r\mathrm{e}^{\mathrm{i}\theta}$，$|f(z_0)| = |a_0|$。因 $|f(z_0)| \geqslant |f(z)|$，我们有
+\begin{align*}
+  |a_0|^2 &= \frac{1}{2\pi} \int_0^{2\pi} |f(z_0)|^2\,\mathrm{d}\theta \\
+  &\geqslant \frac{1}{2\pi} \int_0^{2\pi} |f(z)|^2\,\mathrm{d}\theta \\
+  &= \frac{1}{2\pi} \int_0^{2\pi} f(z)\cdot f^*(z)\,\mathrm{d}\theta \\
+  &= \frac{1}{2\pi} \int_0^{2\pi} \sum_{n=0}^{\infty} a_n (z - z_0)^n \sum_{m=0}^{\infty} a_m^* (z^* - z_0^*)^m\,\mathrm{d}\theta \\
+  &= \frac{1}{2\pi} \sum_{m,n=0}^{\infty} a_n a_m^* r^{m+n} \int_0^{2\pi} \mathrm{e}^{\mathrm{i}(n-m)\theta}\,\mathrm{d}\theta \\
+  &= \frac{1}{2\pi} \sum_{m,n=0}^{\infty} a_n a_m^* r^{m+n} \cdot 2\pi\delta_{m,n} \\
+  &= \sum_{n=0}^{\infty} |a_n|^2 r^{2n}
+\end{align*}
+其中用到 $\dfrac{1}{2\pi}\int_0^{2\pi} \mathrm{e}^{\mathrm{i}(n-m)\theta}\,\mathrm{d}\theta = \delta_{n,m}$。
+
+因此我们有关系式
+\begin{equation}
+  |a_0|^2 \geqslant |a_0|^2 + \sum_{n=1}^{\infty} |a_n|^2 r^{2n} \label{eq:7.3.2}
+\end{equation}
+它说明除非 $a_n = 0\ (n=1,2,3,\dots)$，即 $f(z)$ 为常数 $a_0$，否则上式不成立。这与 $f(z)$ 的 Taylor 展式相矛盾，除非 $f(z)$ 为常数。故在 $\Omega$ 内除 $f(z)$ 为常数这一情况外，$\max |f(z)|$ 不能在 $\Omega$ 内，只能在 $\Omega$ 的边界 $\partial\Omega$ 上达到。
+\end{proof}
+
+\begin{theorem}[Liouville（刘维尔）定理]
+在全平面（包括 $\infty$ 点）内解析且非奇异（有界）的函数是常数函数。
+\end{theorem}
+\begin{proof}
+$f(z)$ 在全平面解析且非奇异，即 $f(z)$ 有界：
+\[
+  |f(z)| \leqslant M \qquad (M\text{ 为常数})
+\]
+我们在 $z = 0$ 点把 $f(z)$ 展成 Taylor 级数 $f(z) = \sum_{n=0}^{\infty} a_n z^n$，其中 $a_n = \dfrac{1}{2\pi\mathrm{i}}\oint_C \dfrac{f(z)}{z^{n+1}}\,\mathrm{d}z = \dfrac{f^{(n)}(0)}{n!}$。$C$ 为以原点 $z = 0$ 为圆心、半径为 $r$ 的任意圆周，圆周上的点 $z = r\mathrm{e}^{\mathrm{i}\theta}$，则对 $n > 0$ 时，
+\[
+  |a_n| \leqslant \frac{1}{2\pi} \oint_C \left|\frac{f(z)}{z^{n+1}}\right|\,|\mathrm{d}z|
+  \leqslant \frac{1}{2\pi} \oint_C \frac{M}{r^{n+1}}\,|\mathrm{d}z|
+  = \frac{M}{2\pi} \int_0^{2\pi} \frac{1}{r^n}\,\mathrm{d}\theta
+  = \frac{M}{r^n}.
+\]
+当 $r \to \infty$ 时，$a_n = 0\ (n=1,2,\dots)$，故 $f(z) = f(0)$ 为常数。
+\end{proof}
+
+\section{解析函数的 Laurent（洛朗）展开}
+
+上面研究的是解析函数在其解析区域内的点展成 Taylor 级数的问题。如果函数在某一点 $z_0$ 是奇异的（非正则的），而在 $z_0$ 点的邻域内仍是解析的，那么这一函数能否在 $z_0$ 点的解析邻域内作级数展开呢？这就导致解析函数的 Laurent（洛朗）展开问题。
+
+\subsection*{一、复变函数的零点及奇点}
+
+函数 $f(z)$ 在 $z = z_0$ 点，有 $f(z_0) = 0$，则称 $z_0$ 为函数 $f(z)$ 的零点。若 $\dfrac{f(z)}{(z - z_0)^k}$（其中 $k$ 为正整数）是非零的解析函数，则称 $z_0$ 点为函数 $f(z)$ 的 $k$ 阶零点。
+
+\subsection*{二、奇点}
+
+函数 $f(z)$ 在 $z = z_0$ 点无定义或在 $z_0$ 点 $f(z)$ 的导数不存在或导数不唯一，则 $z_0$ 点称为函数 $f(z)$ 的奇点。
+
+函数的奇点可分为孤立奇点与非孤立奇点两大类：
+
+\subsubsection*{1. 孤立奇点}
+若 $z_0$ 为函数 $f(z)$ 的奇点，而在 $z_0$ 点任意小的邻域内，即在 $0 < |z - z_0| < \varepsilon$（$\varepsilon$ 为任意小的正数）区域内，函数 $f(z)$ 解析，则称 $z_0$ 为 $f(z)$ 的孤立奇点。
+
+\subsubsection*{2. 非孤立奇点}
+若 $z_0$ 为函数 $f(z)$ 的奇点，而在 $z_0$ 点的任意小的邻域内，除 $z_0$ 点外存在 $f(z)$ 的其他奇点，则称 $z_0$ 为 $f(z)$ 的非孤立奇点。
+
+\begin{example}
+$f(z) = \dfrac{1}{\sin\frac{1}{z}}$，其中 $z = \dfrac{1}{n\pi}\ (n = \pm 1, \pm 2, \dots)$ 是 $f(z)$ 的孤立奇点；$z = 0$ 点是 $f(z)$ 的非孤立奇点，因为在 $z = 0$ 的任意小的邻域内都存在 $f(z)$ 的无穷多个奇点。
+\end{example}
+
+\subsubsection*{3. 孤立奇点的分类}
+在本课程中，我们只讨论函数的孤立奇点问题。孤立奇点又分为极点（或称非本性奇点）、本性奇点和可去奇点三种：
+
+\begin{itemize}
+  \item \textbf{极点}：$z_0$ 为 $f(z)$ 的孤立奇点，若存在一个正整数 $k\ (k < \infty)$，使得 $(z - z_0)^k f(z)$ 为非零的解析函数，则称 $z_0$ 为 $f(z)$ 的 $k$ 阶极点，即 $f(z)$ 具有 $(z - z_0)$ 的最高负幂次项为 $(z - z_0)^{-k}$。
+  \item \textbf{本性奇点}：$z_0$ 为 $f(z)$ 的孤立奇点，若不存在一个正整数 $k\ (k < \infty)$，使得 $(z - z_0)^k f(z)$ 为非零的解析函数，则称 $z_0$ 为 $f(z)$ 的本性奇点，即 $f(z)$ 具有 $(z - z_0)$ 的无穷负幂次项。
+  \item \textbf{可去奇点}：$z_0$ 为函数 $f(z)$ 的孤立奇点，$f(z)$ 在 $z_0$ 没定义或没有确定的值，但 $f(z)$ 在 $z_0$ 的邻域内（除 $z_0$ 外）解析，且 $\lim_{z\to z_0} f(z)$ 存在有限，此时可重定义 $f(z_0) = \lim_{z\to z_0} f(z)$ 使 $f(z)$ 在 $z_0$ 点解析，则称 $z_0$ 为 $f(z)$ 的可去奇点。
+\end{itemize}
+
+\subsection*{三、解析函数的 Laurent 展开}
+
+\begin{theorem}[解析函数的 Laurent 展开定理]
+函数 $f(z)$ 在以 $z_0$ 为圆心、半径为 $R_1$ 和 $R_2$ 的两个圆周 $C_1$ 和 $C_2$ 所包围的环形区域 $R_2 < |z - z_0| < R_1$ 上解析，则在此区域内 $f(z)$ 可展成 Laurent 级数：
+\begin{equation}
+  f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n \label{eq:7.4.1}
+\end{equation}
+其中
+\begin{equation}
+  a_n = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\,\mathrm{d}\zeta \label{eq:7.4.2}
+\end{equation}
+$C$ 是任一条在环形区域内把 $C_2$ 包围在内的闭曲线（如图~\ref{fig:7.4.1}）。
+\end{theorem}
+\begin{proof}
+由于 $f(z)$ 在环形区域 $R_2 < |z - z_0| < R_1$ 上解析，由 Cauchy 积分公式，对环形区域内的任意一点 $z$ 有
+\begin{equation}
+  f(z) = \frac{1}{2\pi\mathrm{i}} \oint_{C_1} \frac{f(\zeta)}{\zeta - z}\,\mathrm{d}\zeta - \frac{1}{2\pi\mathrm{i}} \oint_{C_2} \frac{f(\zeta)}{\zeta - z}\,\mathrm{d}\zeta \label{eq:7.4.3}
+\end{equation}
+（此式的证明只要在 $C_1$ 和 $C_2$ 间连接一条割线，即可把环形复连通区域构造成由 $C_1$ 和 $C_2$ 及割线所围成的单连通区域，由 Cauchy 公式即可得上式）。
+
+对于 $C_1$ 积分，有 $\zeta \in C_1,\ |\zeta - z_0| > |z - z_0|$，则有 Taylor 展开：
+\[
+  \frac{1}{\zeta - z} = \frac{1}{(\zeta - z_0) - (z - z_0)} = \frac{1}{\zeta - z_0}\cdot\frac{1}{1 - \frac{z - z_0}{\zeta - z_0}} = \sum_{n=0}^{\infty} \frac{(z - z_0)^n}{(\zeta - z_0)^{n+1}}.
+\]
+对于 $C_2$ 积分，有 $\zeta \in C_2,\ |\zeta - z_0| < |z - z_0|$：
+\[
+  \frac{1}{\zeta - z} = \frac{-1}{(z - z_0) - (\zeta - z_0)} = \frac{-1}{z - z_0}\cdot\frac{1}{1 - \frac{\zeta - z_0}{z - z_0}} = -\sum_{n=1}^{\infty} \frac{(\zeta - z_0)^{n-1}}{(z - z_0)^n} = -\sum_{n=-1}^{-\infty} (z - z_0)^n \frac{1}{(\zeta - z_0)^{n+1}}.
+\]
+故 \eqref{eq:7.4.3} 式可写成
+\[
+  f(z) = \sum_{n=0}^{\infty} (z - z_0)^n \frac{1}{2\pi\mathrm{i}} \oint_{C_1} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\,\mathrm{d}\zeta + \sum_{n=-1}^{-\infty} (z - z_0)^n \frac{1}{2\pi\mathrm{i}} \oint_{C_2} \frac{f(\zeta)}{(\zeta - z_0)^{n+1}}\,\mathrm{d}\zeta.
+\]
+由 Cauchy 积分定理可知 $\oint_{C_1} = \oint_C,\ \oint_{C_2} = \oint_C$，故上式可统一写成
+\[
+  f(z) = \sum_{n=-\infty}^{\infty} a_n (z - z_0)^n, \qquad
+  a_n = \frac{1}{2\pi\mathrm{i}} \oint_C (\zeta - z_0)^{-(n+1)} f(\zeta)\,\mathrm{d}\zeta.
+\]
+\end{proof}
+
+\begin{center}
+  \input{figures/tikz/fig7_4_1.tex}
+  \captionof{figure}{Laurent 展开的环形区域与围道 $C$}
+  \label{fig:7.4.1}
+\end{center}
+
+对一个函数 $f(z)$ 的 Laurent 展开，其 $n \geqslant 0$ 的幂级数部分在 $z_0$ 点的邻域内（此邻域内没有其他奇点）称为 Laurent 展式的正则部分（它说明如果 $f(z)$ 在 $z_0$ 点解析时，我们对 $f(z)$ 作 Laurent 展开时，只能得到正幂次部分，没有负幂次部分）；对 Laurent 展式中的 $n < 0$ 的幂级数部分正反映 $f(z)$ 在 $z_0$ 点的奇异性，我们称这一部分为 Laurent 展式的主部。如果展式的最高负幂次为 $(z - z_0)^{-k}$ 时，即 $z_0$ 为 $f(z)$ 的 $k$ 阶极点。如果 $n = -\infty$ 时，则 $z_0$ 为 $f(z)$ 的本性奇点。
+
+如果 $f(z)$ 在孤立奇点 $z_0$ 的邻域内的 Laurent 展开式没有主部，只有正则部分，则 $z_0$ 为 $f(z)$ 的可去奇点，通常把可去奇点看成解析点。
+
+\begin{example}
+函数 $f(z) = \dfrac{1}{z^2(1 - z)}$，讨论该函数的 Laurent 展开。
+\end{example}
+\begin{solution}
+由于该函数具有 $z_0 = 0$ 和 $z_0 = 1$ 两个奇点，因此有多种环形解析区域的展开，其结果是不一样的。
+
+\textbf{讨论 1}：在 $z_0 = 0$ 点把函数 $f(z)$ 在 $0 < |z| < 1$ 的环形区域中展开。
+
+由于 $|z| < 1$，则 $\dfrac{1}{1 - z}$ 在 $z_0 = 0$ 点解析，它的 Taylor 展式为 $\dfrac{1}{1 - z} = \sum_{n=0}^{\infty} z^n$，即可得
+\[
+  f(z) = \frac{1}{z^2} \sum_{n=0}^{\infty} z^n = \sum_{n=-2}^{\infty} z^n.
+\]
+可看出 $z_0 = 0$ 是 $f(z)$ 的二阶极点，是当 $z \to 0$ 时所表现出来的 $f(z)$ 的奇异性。
+
+\textbf{讨论 2}：在 $z_0 = 0$ 点把函数 $f(z)$ 在 $1 < |z| < \infty$ 的区域中展开。
+
+由于 $|z| > 1$，故
+\[
+  f(z) = \frac{-1}{z^3}\cdot\frac{1}{1 - \frac{1}{z}} = \frac{-1}{z^3} \sum_{n=0}^{\infty} \left(\frac{1}{z}\right)^n = \sum_{n=0}^{\infty} \frac{-1}{z^{n+3}}.
+\]
+这一展开式具有无穷多负幂次项。由于在 $1 < |z| < \infty$ 的解析区域包围了 $f(z)$ 的两个奇点，这一展式已不再是一般意义下某一孤立奇点环形邻域中的 Laurent 展开式。把 $f(z)$ 写成
+\[
+  f(z) = \frac{1}{z^2(1 - z)} = \frac{1}{z^2} + \frac{1}{z} + \frac{1}{1 - z}
+\]
+就会发现在 $z_0 = 0$ 点展开时，对 $\dfrac{1}{1 - z}$ 这一函数 $z_0 = 0$ 并非奇异，但在 $z = 1$ 时是奇异的，这就导致在 $z_0 = 0$ 点展开时 $\dfrac{1}{1 - z} = \dfrac{-1}{z}\cdot\dfrac{1}{1 - \frac{1}{z}}\ (|z| > 1)$ 存在无穷多个负幂次项。
+
+\textbf{讨论 3}：在 $z_0 = 1$ 点把函数 $f(z)$ 在 $0 < |z - 1| < 1$ 的环形区域中展开。
+
+把 $f(z)$ 写成 $f(z) = \dfrac{-1}{z - 1}\cdot\dfrac{1}{[1 - (1 - z)]^2}$，令 $t = 1 - z$，则 $|t| < 1$，利用
+\[
+  \frac{1}{(1 - t)^2} = \frac{\mathrm{d}}{\mathrm{d}t}\frac{1}{1 - t} = \frac{\mathrm{d}}{\mathrm{d}t}\sum_{n=0}^{\infty} t^n = \sum_{n=1}^{\infty} n t^{n-1},
+\]
+故在 $0 < |z - 1| < 1$ 时，有
+\[
+  f(z) = \frac{-1}{z - 1} \sum_{n=1}^{\infty} n(1 - z)^{n-1} = \frac{-1}{z - 1} \sum_{n=1}^{\infty} (-1)^{n-1} n(z - 1)^{n-1} = \sum_{n=1}^{\infty} (-1)^n n(z - 1)^{n-2}.
+\]
+令 $k = n - 2$，可得
+\[
+  f(z) = \sum_{k=-1}^{\infty} (-1)^k (k + 2)(z - 1)^k.
+\]
+因此我们可看出 $z_0 = 1$ 点是 $f(z)$ 的一阶极点。
+
+\textbf{讨论 4}：在 $z_0 = 1$ 点把 $f(z)$ 在 $1 < |z - 1| < \infty$ 的区域中展开。此问题与讨论 2 相类似，留给读者自己讨论。
+\end{solution}
+
+\section*{第七章习题}
+\addcontentsline{toc}{section}{第七章习题}
+
+\begin{exercise}
+\textbf{7.1}\quad 求下列幂级数的收敛半径：
+\begin{enumerate}
+  \item[(1)] $\displaystyle\sum_{k=1}^{\infty} \left(\frac{z}{k}\right)^k$ \qquad
+  (2) $\displaystyle\sum_{k=1}^{\infty} k!\left(\frac{z}{k}\right)^k$ \qquad
+  (3) $\displaystyle\sum_{k=1}^{\infty} k^k z^k$
+  \item[(4)] $\displaystyle\sum_{k=1}^{\infty} k^{\ln k} z^k$ \qquad
+  (5) $\displaystyle\sum_{k=1}^{\infty} \frac{k^{\ln k}}{k!} z^k$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.2}\quad 已知幂级数 $\sum_{k=0}^{\infty} a_k z^k$ 和 $\sum_{k=0}^{\infty} b_k z^k$ 的收敛半径分别为 $R_a$ 和 $R_b$，求下列幂级数的收敛半径：
+\begin{enumerate}
+  \item[(1)] $\displaystyle\sum_{k=0}^{\infty} (a_k - b_k) z^k$ \qquad
+  (2) $\displaystyle\sum_{k=0}^{\infty} \frac{a_k}{b_k} z^k\ (b_k \neq 0)$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.3}\quad 在 $z = 0$ 点，将下列函数展成 Taylor 级数，并求出其收敛半径：
+\begin{enumerate}
+  \item[(1)] $f(z) = \dfrac{\mathrm{e}^z}{1 - z}$ \qquad
+  (2) $f(z) = \mathrm{e}^{\frac{1}{z - 1}}$ \qquad
+  (3) $f(z) = \arctan z$
+  \item[(4)] $f(z) = \displaystyle\int_0^z \mathrm{e}^{z^2}\,\mathrm{d}z$ \qquad
+  (5) $f(z) = \displaystyle\int_0^z \frac{\sin z}{z}\,\mathrm{d}z$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.4}\quad 求函数 $f(z) = \sin^3 z$ 在 $z = 0$ 的展开式。
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.5}\quad 把函数 $f(z) = \dfrac{1}{z - b}$ 展成幂级数 $\sum_{k=0}^{\infty} c_k (z - a)^k$ 的形式，并给出可以作此展开的条件，其中 $a, b$ 为不相等的复常数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.6}\quad 请指出下列函数的奇点，并说明属于什么类型的奇点，对于极点请说明极点的阶数：
+\begin{enumerate}
+  \item[(1)] $\dfrac{z - 1}{z(z^2 + 1)^2}$ \qquad
+  (2) $\dfrac{1}{(z^2 + \mathrm{i})^2}$ \qquad
+  (3) $\dfrac{\mathrm{e}^z - 1}{z^m}$（$m$ 为正整数）
+  \item[(4)] $\dfrac{\mathrm{e}^z}{\mathrm{e}^z - 1}$ \qquad
+  (5)] $\dfrac{1 - \cos z}{z^2}$ \qquad
+  (6) $\dfrac{1 - \cos z}{z^3}$
+  \item[(7)] $\dfrac{1}{\sin z}$ \qquad
+  (8) $\dfrac{1}{\sin z + \cos z}$ \qquad
+  (9) $\dfrac{\tan(z - 1)}{z - 1}$ \qquad
+  (10) $\cos\dfrac{1}{z + \mathrm{i}}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.7}\quad 把函数 $f(z) = \dfrac{1}{z^2 - 3z + 2}$ 在下列区域中展成 Laurent 级数：
+\begin{enumerate}
+  \item[(1)] $0 < |z| < 1$ \qquad (2) $1 < |z| < 2$ \qquad (3) $2 < |z| < \infty$
+  \item[(4)] $0 < |z - 1| < 1$ \qquad (5) $1 < |z - 1| < \infty$ \qquad (6) $0 < |z - 2| < 1$ \qquad (7) $1 < |z - 2| < \infty$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.8}\quad 请将函数 $f(z) = \dfrac{1}{z(z - \mathrm{i})}$ 分别在 $z = 1,\ z = 0,\ z = \mathrm{i}$ 点进行 Laurent 展开，把对每个展开点所有可能的环形区域上的 Laurent 展开式写出。
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.9}\quad 请将函数 $f(z) = \dfrac{1}{z^4(z^2 - 1)^2}$ 在 $z = 0$ 点的所有环形区域上展成 Laurent 级数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.10}\quad 请将函数 $f(z) = \dfrac{1}{(z - 1)(z - 2)^2}$ 分别在 $z = 0,\ z = 1$ 和 $z = 2$ 点的所有环形区域上展成 Laurent 级数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.11}\quad 请将函数 $f(z) = \mathrm{e}^{\frac{1}{1 - z}}$ 在 $|z| < 1$ 和 $|z| > 1$ 的区域中展成级数。
+\end{exercise}
+
+\begin{exercise}
+\textbf{7.12}\quad 请将函数 $f(z) = \sin\dfrac{1}{z}$ 在 $|z| > 1$ 的区域中展成级数。
+\end{exercise}

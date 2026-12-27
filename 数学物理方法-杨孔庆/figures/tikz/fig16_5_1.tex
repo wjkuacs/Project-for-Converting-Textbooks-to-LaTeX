@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Left: Cross section circle
+  \begin{scope}[xshift=-2.65cm]
+    \draw[->, line width=0.7pt] (-1.55, 0) -- (1.55, 0) node[right, font=\small] {$x\text{-}y$};
+    \draw[->, line width=0.7pt] (0, -1.55) -- (0, 1.65) node[left, font=\small] {$z$};
+    \draw[line width=0.9pt] (0,0) circle (1.05);
+  \end{scope}
+
+  % Divider bar
+  \fill[black] (-0.06, -1.65) rectangle (0.06, 1.65);
+
+  % Right: Shaded 3D sphere representing Y_{0,0}
+  \begin{scope}[xshift=2.45cm]
+    \draw[->, line width=0.7pt] (-1.55, 0) -- (1.55, 0) node[right, font=\small] {$x\text{-}y$};
+    \draw[->, line width=0.7pt] (0, -1.55) -- (0, 1.65) node[left, font=\small] {$z$};
+    \shade[ball color=gray!65] (0,0) circle (1.05);
+    \draw[line width=0.4pt, gray!80] (0,0) circle (1.05);
+  \end{scope}
+\end{tikzpicture}

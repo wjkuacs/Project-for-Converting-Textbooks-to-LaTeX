@@ -1,0 +1,90 @@
+% 图 7.1.1  131I 放射性衰变曲线
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % (a) 线性坐标
+  \begin{axis}[
+    name=plotA,
+    width=7.0cm,
+    height=5.2cm,
+    xmin=0, xmax=70,
+    ymin=0, ymax=110,
+    xlabel={$t\text{ (d)}$},
+    ylabel={相对数目 $N$},
+    xtick={0,8,16,24,32,40,48,56,64},
+    ytick={0,20,40,60,80,100},
+    axis y line*=left,
+    axis x line*=bottom,
+    clip=false,
+    xlabel style={yshift=-2pt},
+    tick align=inside,
+  ]
+    % N(t) 实线
+    \addplot[domain=0:68, samples=120, thick, blue!75!black] {100*2^(-x/8)};
+    \node[above right, font=\footnotesize] at (axis cs:3,72) {$N$};
+    % A(t) = lambda N(t) 虚线（示意）
+    \addplot[domain=0:68, samples=120, thick, dashed, red!75!black] {50*2^(-x/8)};
+    \node[below, font=\footnotesize] at (axis cs:15,10) {$\lambda N$};
+    % t = T 参考线
+    \draw[densely dotted] (axis cs:8,0) -- (axis cs:8,50) -- (axis cs:0,50);
+    \draw[densely dotted] (axis cs:8,50) -- (axis cs:70,50);
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:9.5,24) {$t=T$};
+    % 说明文字
+    \node[align=left, font=\footnotesize] at (axis cs:44,82) {$^{131}\mathrm{I}\to{}^{131}\mathrm{Xe}$\\[2pt]$T\approx 8\text{ d}$};
+    % 下方第二行刻度：半衰期数
+    \node[left, font=\scriptsize] at (axis cs:0,-27) {半衰期数};
+    \node[font=\scriptsize] at (axis cs:8,-27) {$1$};
+    \node[font=\scriptsize] at (axis cs:16,-27) {$2$};
+    \node[font=\scriptsize] at (axis cs:24,-27) {$3$};
+    \node[font=\scriptsize] at (axis cs:32,-27) {$4$};
+    \node[font=\scriptsize] at (axis cs:40,-27) {$5$};
+    \node[font=\scriptsize] at (axis cs:48,-27) {$6$};
+    \node[font=\scriptsize] at (axis cs:56,-27) {$7$};
+    \node[font=\scriptsize] at (axis cs:64,-27) {$8$};
+    \node[font=\scriptsize] at (axis cs:73,-27) {$T$};
+    % 子图标签
+    \node[font=\footnotesize] at (axis cs:35,-42) {(a)};
+  \end{axis}
+
+  % (a) 右侧纵坐标轴
+  \begin{axis}[
+    at={(plotA.south west)},
+    anchor=south west,
+    width=7.0cm,
+    height=5.2cm,
+    xmin=0, xmax=70,
+    ymin=0, ymax=110,
+    axis y line*=right,
+    axis x line=none,
+    ytick={0,50,100},
+    ylabel={相对放射性 ($\lambda N$)},
+    ylabel style={rotate=180},
+    xlabel style={yshift=-2pt},
+    tick align=inside,
+  ]
+  \end{axis}
+
+  % (b) 半对数坐标
+  \begin{semilogyaxis}[
+    name=plotB,
+    at={(plotA.east)},
+    anchor=west,
+    xshift=1.9cm,
+    width=5.8cm,
+    height=5.2cm,
+    xmin=0, xmax=29,
+    ymin=10, ymax=105,
+    xlabel={$t\text{ (d)}$},
+    ylabel={$N$},
+    ylabel style={rotate=-90},
+    xtick={8,16,24},
+    ytick={10,50,100},
+    yticklabels={10,50,100},
+    axis line style={-},
+    tick align=inside,
+    clip=false,
+  ]
+    \addplot[domain=0:26.575, samples=80, thick, blue!75!black] {100*2^(-x/8)};
+    \draw[densely dotted] (axis cs:8,10) -- (axis cs:8,50) -- (axis cs:0,50);
+    \node[right, font=\footnotesize] at (axis cs:9.2,24) {$t=T$};
+    \node[font=\footnotesize] at (axis cs:14.5,4.1) {(b)};
+  \end{semilogyaxis}
+\end{tikzpicture}

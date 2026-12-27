@@ -1,0 +1,133 @@
+% 图1.3.2 氢原子的轨道图(a)和能级图(b)
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small
+]
+    % ===== (a) 轨道图 =====
+    \begin{scope}[shift={(0.5, 8.0)}]
+        % 圆轨道（半径按比例 0.20, 0.72, 1.56, 2.72 近似表现 r_n ∝ n^2）
+        \draw[thick] (0,0) circle (0.18);
+        \draw[thick] (0,0) circle (0.72);
+        \draw[thick] (0,0) circle (1.55);
+        \draw[thick] (0,0) circle (2.68);
+
+        % n 与 r 标注
+        \node[above, fill=white, inner sep=0.8pt] at (0, 0.21) {$n=1$};
+        \node[above, fill=white, inner sep=0.8pt] at (0, 0.75) {$n=2$};
+        \node[above, fill=white, inner sep=0.8pt] at (0, 1.58) {$n=3$};
+        \node[above, fill=white, inner sep=0.8pt] at (0, 2.71) {$n=4$};
+
+        \node[below, fill=white, inner sep=0.8pt] at (0, -0.20) {$r=a_0$};
+        \node[below, fill=white, inner sep=0.8pt] at (0, -0.75) {$r=4a_0$};
+        \node[below, fill=white, inner sep=0.8pt] at (0, -1.58) {$r=9a_0$};
+        \node[above, fill=white, inner sep=0.8pt] at (0, -2.66) {$r=16a_0$};
+
+        % 赖曼系跃迁箭头（落到 n=1，角度约 45°）
+        \draw[->] (48:0.72) -- (48:0.18);
+        \draw[->] (39:1.55) -- (39:0.18);
+        \draw[->] (30:2.68) -- (30:0.18);
+        \node[rotate=33, fill=white, inner sep=1.2pt] at (33:2.05) {赖曼系};
+
+        % 巴耳末系跃迁箭头（落到 n=2，角度约 -5°）
+        \draw[->] (-2:1.55) -- (-2:0.72);
+        \draw[->] (-10:2.68) -- (-10:0.72);
+        \node[rotate=-8, fill=white, inner sep=1.2pt] at (-8:2.10) {巴耳末系};
+
+        % 帕邢系跃迁箭头（落到 n=3，角度约 -48°）
+        \draw[->] (-48:2.68) -- (-48:1.55);
+        \node[rotate=-48, fill=white, inner sep=1.2pt] at (-52:2.12) {帕邢系};
+
+        \node[below] at (0, -2.85) {(a)};
+    \end{scope}
+
+    % ===== (b) 能级图 =====
+    \begin{scope}[shift={(-4.3, -2.2)}]
+        % 纵向坐标比例：E_n = 13.6 - 13.6/n^2，总高度约 6.0 cm
+        \def\yscale{0.44}
+        % 连续谱斜线区（n=∞ 以上）
+        \fill[pattern=north east lines, pattern color=black!55] (0, {13.6*\yscale}) rectangle (5.6, {13.6*\yscale+0.35});
+        \draw[thick] (0, {13.6*\yscale}) -- (5.6, {13.6*\yscale});
+
+        % 各能级横线
+        \draw[thick] (0, 0) -- (5.6, 0); % n=1
+        \draw[thick] (0, {10.2*\yscale}) -- (5.6, {10.2*\yscale}); % n=2
+        \draw[thick] (0, {12.089*\yscale}) -- (5.6, {12.089*\yscale}); % n=3
+        \draw[thick] (0, {12.75*\yscale}) -- (5.6, {12.75*\yscale}); % n=4
+        \draw[thick] (0, {13.056*\yscale}) -- (5.6, {13.056*\yscale}); % n=5
+
+        % 左侧主量子数 n
+        \node[left] at (0, 0) {$1$};
+        \node[left] at (0, {10.2*\yscale}) {$2$};
+        \node[left] at (0, {12.089*\yscale}) {$3$};
+        \node[left] at (0, {12.75*\yscale}) {$4$};
+        \node[left] at (0, {13.056*\yscale}) {$5$};
+        \node[left] at (0, {13.6*\yscale}) {$\infty$};
+        \node[left] at (0, {13.6*\yscale+0.32}) {$n$};
+
+        % 右侧数值列（加宽列距避免拥挤）
+        \begin{scope}[font=\scriptsize]
+            \node[above] at (6.30, {13.6*\yscale+0.42}) {$T_n=R/n^2$};
+            \node[above] at (7.95, {13.6*\yscale+0.42}) {$E_n=-hcR/n^2$};
+            \node[above] at (9.45, {13.6*\yscale+0.42}) {$E_n$};
+            \node[above] at (10.35, {13.6*\yscale+0.42}) {$E_n(\mathrm{eV})$};
+
+            \node at (6.30, 0) {$109\,677$};
+            \node at (7.95, 0) {$-hcR$};
+            \node at (9.45, 0) {$0$};
+            \node at (10.35, 0) {$0$};
+
+            \node at (6.30, {10.2*\yscale}) {$27\,419$};
+            \node at (7.95, {10.2*\yscale}) {$-hcR/4$};
+            \node at (9.45, {10.2*\yscale}) {$3hcR/4$};
+            \node at (10.35, {10.2*\yscale}) {$10.2$};
+
+            \node at (6.30, {12.089*\yscale-0.08}) {$12\,686$};
+            \node at (7.95, {12.089*\yscale-0.08}) {$-hcR/9$};
+            \node at (9.45, {12.089*\yscale-0.08}) {$8hcR/9$};
+            \node at (10.35, {12.089*\yscale-0.08}) {$12.1$};
+
+            \node at (6.30, {12.75*\yscale-0.04}) {$6\,855$};
+            \node at (7.95, {12.75*\yscale-0.04}) {$-hcR/16$};
+            \node at (9.45, {12.75*\yscale-0.04}) {$15hcR/16$};
+            \node at (10.35, {12.75*\yscale-0.04}) {$12.8$};
+
+            \node at (6.30, {13.056*\yscale+0.09}) {$4\,387$};
+            \node at (7.95, {13.056*\yscale+0.09}) {$-hcR/25$};
+            \node at (9.45, {13.056*\yscale+0.09}) {$24hcR/25$};
+            \node at (10.35, {13.056*\yscale+0.09}) {$13.1$};
+
+            \node at (6.30, {13.6*\yscale+0.12}) {$0$};
+            \node at (7.95, {13.6*\yscale+0.12}) {$0$};
+            \node at (9.45, {13.6*\yscale+0.12}) {$hcR$};
+            \node at (10.35, {13.6*\yscale+0.12}) {$13.6$};
+        \end{scope}
+
+        % 赖曼系跃迁箭头（落到 n=1）
+        \draw[->, thin] (0.55, {10.2*\yscale}) -- (0.55, 0);
+        \draw[->, thin] (0.78, {12.089*\yscale}) -- (0.78, 0);
+        \draw[->, thin] (1.01, {12.75*\yscale}) -- (1.01, 0);
+        \draw[->, thin] (1.24, {13.056*\yscale}) -- (1.24, 0);
+        \draw[->, thin] (1.47, {13.6*\yscale}) -- (1.47, 0);
+        \node[below] at (1.01, -0.05) {赖曼系};
+
+        % 巴耳末系跃迁箭头（落到 n=2）
+        \draw[->, thin] (2.05, {12.089*\yscale}) -- (2.05, {10.2*\yscale});
+        \draw[->, thin] (2.28, {12.75*\yscale}) -- (2.28, {10.2*\yscale});
+        \draw[->, thin] (2.51, {13.056*\yscale}) -- (2.51, {10.2*\yscale});
+        \draw[->, thin] (2.74, {13.6*\yscale}) -- (2.74, {10.2*\yscale});
+        \node[below] at (2.40, {10.2*\yscale-0.05}) {巴耳末系};
+
+        % 帕邢系跃迁箭头（落到 n=3）
+        \draw[->, thin] (3.30, {12.75*\yscale}) -- (3.30, {12.089*\yscale});
+        \draw[->, thin] (3.53, {13.056*\yscale}) -- (3.53, {12.089*\yscale});
+        \draw[->, thin] (3.76, {13.6*\yscale}) -- (3.76, {12.089*\yscale});
+        \node[below] at (3.53, {12.089*\yscale-0.05}) {帕邢系};
+
+        % 布拉开系跃迁箭头（落到 n=4）
+        \draw[->, thin] (4.35, {13.056*\yscale}) -- (4.35, {12.75*\yscale});
+        \draw[->, thin] (4.58, {13.6*\yscale}) -- (4.58, {12.75*\yscale});
+        \node[below, font=\scriptsize] at (4.48, {12.75*\yscale-0.03}) {布拉开系};
+
+        \node[below] at (4.8, -0.55) {(b)};
+    \end{scope}
+\end{tikzpicture}

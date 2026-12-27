@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % 坐标轴 \omega 与 \varepsilon
+  \draw[->] (-0.2,0) -- (6.0,0) node[right] {$\omega$};
+  \draw[->] (0,-1.8) -- (0,1.9) node[above] {$\varepsilon$};
+
+  % \omega = 1/2: 线性楔形 \omega = 1/2 \pm (2/\pi)\varepsilon
+  \fill[blue!22, draw=blue!75!black, thick]
+    (1.2,0) -- (1.85,1.65) -- (0.55,1.65) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (1.2,0) -- (1.85,-1.65) -- (0.55,-1.65) -- cycle;
+
+  % \omega = 1: 抛物线尖舌 \omega = 1 \pm \varepsilon^2
+  \fill[blue!22, draw=blue!75!black, thick]
+    (2.5,0) parabola (2.86,1.65) -- (2.14,1.65) parabola[bend at end] (2.5,0);
+  \fill[blue!22, draw=blue!75!black, thick]
+    (2.5,0) parabola (2.86,-1.65) -- (2.14,-1.65) parabola[bend at end] (2.5,0);
+
+  % \omega = 3/2: 线性楔形 \omega = 3/2 \pm (2/3\pi)\varepsilon（宽度为 1/2 处的 1/3）
+  \fill[blue!22, draw=blue!75!black, thick]
+    (3.8,0) -- (4.05,1.65) -- (3.55,1.65) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (3.8,0) -- (4.05,-1.65) -- (3.55,-1.65) -- cycle;
+
+  % \omega = 2: 抛物线尖舌 \omega = 2 \pm \varepsilon^2/4（更窄）
+  \fill[blue!22, draw=blue!75!black, thick]
+    (5.1,0) parabola (5.22,1.65) -- (4.98,1.65) parabola[bend at end] (5.1,0);
+  \fill[blue!22, draw=blue!75!black, thick]
+    (5.1,0) parabola (5.22,-1.65) -- (4.98,-1.65) parabola[bend at end] (5.1,0);
+
+  % 刻度
+  \node[fill=white, inner sep=1pt, above right=2pt] at (1.2,0) {$\frac{1}{2}$};
+  \node[fill=white, inner sep=1pt, above right=2pt] at (2.5,0) {$1$};
+  \node[fill=white, inner sep=1pt, above right=2pt] at (3.8,0) {$\frac{3}{2}$};
+  \node[fill=white, inner sep=1pt, above right=2pt] at (5.1,0) {$2$};
+\end{tikzpicture}

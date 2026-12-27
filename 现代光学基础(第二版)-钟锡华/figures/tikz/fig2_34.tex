@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Screen a: opaque with aperture
+  \begin{scope}[shift={(-3.0,0)}]
+    \fill[gray!65] (-1.0,-1.0) rectangle (1.0,1.0);
+    \fill[white] (0,0) circle (0.45);
+    \draw[thick] (-1.0,-1.0) rectangle (1.0,1.0);
+    \draw[thick] (0,0) circle (0.45);
+    \node[font=\footnotesize] at (0,-1.35) {$\Sigma_{\mathrm{a}}$};
+  \end{scope}
+  \node[font=\Large] at (-1.5,0) {$+$};
+  % Screen b: transparent with opaque disk
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (-1.0,-1.0) rectangle (1.0,1.0);
+    \fill[gray!65] (0,0) circle (0.45);
+    \draw[thick] (0,0) circle (0.45);
+    \node[font=\footnotesize] at (0,-1.35) {$\Sigma_{\mathrm{b}}$};
+  \end{scope}
+  \node[font=\Large] at (1.5,0) {$=$};
+  % Screen 0: fully open
+  \begin{scope}[shift={(3.0,0)}]
+    \draw[thick] (-1.0,-1.0) rectangle (1.0,1.0);
+    \node[font=\footnotesize] at (0,-1.35) {$\Sigma_0$};
+  \end{scope}
+\end{tikzpicture}

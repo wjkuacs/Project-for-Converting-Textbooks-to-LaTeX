@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % 绘制单幅核子交换介子图的宏: \mesonDiag{xshift}{Lbot}{Ltop}{Rbot}{Rtop}{meson}
+  \newcommand{\mesonDiag}[6]{
+    \begin{scope}[shift={(#1,0)}]
+      \coordinate (li) at (0,0);
+      \coordinate (A)  at (0.48,0.88);
+      \coordinate (lf) at (0,1.76);
+      \coordinate (ri) at (2.15,0);
+      \coordinate (B)  at (1.67,0.88);
+      \coordinate (rf) at (2.15,1.76);
+
+      \draw[line width=0.72pt, postaction={decorate},
+        decoration={markings, mark=at position 0.54 with {\arrow{Stealth[length=3.8pt]}}}]
+        (li) -- (A);
+      \draw[line width=0.72pt, postaction={decorate},
+        decoration={markings, mark=at position 0.54 with {\arrow{Stealth[length=3.8pt]}}}]
+        (A) -- (lf);
+      \draw[line width=0.72pt, postaction={decorate},
+        decoration={markings, mark=at position 0.54 with {\arrow{Stealth[length=3.8pt]}}}]
+        (ri) -- (B);
+      \draw[line width=0.72pt, postaction={decorate},
+        decoration={markings, mark=at position 0.54 with {\arrow{Stealth[length=3.8pt]}}}]
+        (B) -- (rf);
+
+      \draw[line width=0.68pt, densely dashed] (A) -- (B)
+        node[midway, above=1.5pt, font=\small] {#6};
+
+      \node[left=1pt, font=\small]  at (li) {#2};
+      \node[left=1pt, font=\small]  at (lf) {#3};
+      \node[right=1pt, font=\small] at (ri) {#4};
+      \node[right=1pt, font=\small] at (rf) {#5};
+    \end{scope}
+  }
+
+  \mesonDiag{0.0}{$\mathrm{p}$}{$\mathrm{n}$}{$\mathrm{n}$}{$\mathrm{p}$}{$\pi^+$}
+  \mesonDiag{3.35}{$\mathrm{p}$}{$\mathrm{p}$}{$\mathrm{p}$}{$\mathrm{p}$}{$\pi^0$}
+  \mesonDiag{6.70}{$\mathrm{n}$}{$\mathrm{p}$}{$\mathrm{p}$}{$\mathrm{n}$}{$\pi^-$}
+  \mesonDiag{10.05}{$\mathrm{n}$}{$\mathrm{n}$}{$\mathrm{n}$}{$\mathrm{n}$}{$\pi^0$}
+\end{tikzpicture}

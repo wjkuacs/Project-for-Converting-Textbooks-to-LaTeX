@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=10cm, height=5.0cm,
+    axis lines=middle,
+    xlabel={$bf_0$},
+    ylabel={$\gamma$},
+    xmin=0, xmax=2.15,
+    ymin=0, ymax=1.15,
+    xtick={0,0.5,0.78,1.0,1.5,2.0},
+    xticklabels={$0$,$0.5$,$0.78$,$1.0$,$1.5$,$2.0$},
+    ytick={0,0.4,0.8,1.0},
+    grid=major,
+    grid style={dashed,gray!25}
+  ]
+    % 八联珠精确计算曲线: | (cos(pi*x) + 2*cos(0.7071*pi*x) + 1) / 4 |
+    \addplot[very thick,blue!75!black,samples=240,domain=0:2.05] {abs(0.25*(cos(deg(pi*x)) + 2*cos(deg(0.7071*pi*x)) + 1))};
+    \addplot[only marks,mark=*,mark size=1.8pt,red!75!black] coordinates {
+      (0,1.0) (0.25,0.85) (0.5,0.47) (0.75,0.02) (0.8,0.06) (0.85,0.13)
+      (0.9,0.20) (1.0,0.31) (1.25,0.40) (1.5,0.24) (2.0,0.38)
+    };
+    \node[above right,font=\footnotesize,red!70!black] at (axis cs:0.78,0.03) {$bf_0 \approx 0.78$};
+  \end{axis}
+\end{tikzpicture}

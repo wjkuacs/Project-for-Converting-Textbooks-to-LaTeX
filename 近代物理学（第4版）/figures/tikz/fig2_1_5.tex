@@ -1,0 +1,55 @@
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.9]
+  % (a) (111) 面原子点阵
+  \begin{scope}[shift={(0,0)}]
+    \def\dy{0.62}
+    \def\dx{0.54}
+    % 竖直晶列线
+    \draw[thin] (0,-1.05) -- (0,1.35);
+    \draw[thin] (\dx,-1.05) -- (\dx,1.35);
+    \draw[thin] (2*\dx,-1.05) -- (2*\dx,1.35);
+
+    % 格点
+    \foreach \i in {-1,0,1} {
+      \fill (0,\i*\dy) circle (2.2pt);
+      \fill (\dx,\i*\dy+0.5*\dy) circle (2.2pt);
+      \fill (2*\dx,\i*\dy) circle (2.2pt);
+    }
+    % 标注 d=0.215 nm
+    \draw[->, thin] (-0.38,1.2) -- (0,1.2);
+    \draw[->, thin] (0.92,1.2) -- (\dx,1.2);
+    \node[above] at (0.27,1.24) {$d=0.215\,\mathrm{nm}$};
+
+    % 三角形标注 sqrt(2)a 与 60°
+    \draw[thin] (0,-\dy) -- (2*\dx,0);
+    \draw[thin] (0,-\dy) -- (\dx,-0.5*\dy);
+    \node[below right, fill=white, inner sep=0.6pt] at (0.35,-0.55) {$\sqrt{2}a$};
+    \node[right, inner sep=1pt] at (2*\dx+0.05,0) {$60^\circ$};
+
+    \node[below=10pt] at (\dx,-1.05) {(a)};
+  \end{scope}
+
+  % (b) 电子垂直入射与衍射反射
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[line width=1.1pt] (-0.35,-0.15) -- (2.55,-0.15);
+    % 三列原子行与入射/反射光线
+    \foreach \x in {0.1, 0.7, 1.3, 1.9} {
+      \fill (\x,-0.15) circle (1.8pt);
+      \draw[->, thin] (\x,1.35) -- (\x,0.02);
+      \draw[->, thick] (\x,-0.15) -- (\x+1.35,0.95);
+    }
+    % 垂直于反射线的波前虚线
+    \draw[thin, dashed] (0.7,-0.15) -- (0.37,0.25);
+    % 标注 d
+    \draw[->, thin] (-0.28,-0.45) -- (0.1,-0.45);
+    \draw[->, thin] (1.08,-0.45) -- (0.7,-0.45);
+    \draw[thin] (0.1,-0.15) -- (0.1,-0.58);
+    \draw[thin] (0.7,-0.15) -- (0.7,-0.58);
+    \node[below] at (0.4,-0.45) {$d$};
+
+    % 角度 theta
+    \draw[thin] (0.1,0.45) arc (90:39:0.6);
+    \node[above right, inner sep=0.5pt] at (0.2,0.45) {$\theta$};
+
+    \node[below=10pt] at (1.1,-1.05) {(b)};
+  \end{scope}
+\end{tikzpicture}

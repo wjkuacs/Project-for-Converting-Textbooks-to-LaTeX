@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95, font=\small]
+  % 上图：具有铅直振动悬挂点的倒立摆
+  \begin{scope}[yshift=2.6cm]
+    % 铅直参考虚线
+    \draw[dashed, gray] (0,-0.4) -- (0,2.35);
+    % 悬挂点上下振动范围 2a
+    \draw[<->, red!75!black, thick] (-0.55,-0.3) -- (-0.55,0.45) node[midway, left] {$2a$};
+    \draw[dashed, gray!70!black] (-0.55,-0.3) -- (0,-0.3);
+    \draw[dashed, gray!70!black] (-0.55,0.45) -- (0,0.45);
+
+    % 悬挂点与倒立摆杆
+    \coordinate (O) at (0,0.08);
+    \coordinate (M) at ($(O)+(74:2.15)$);
+    \draw[thick] (O) -- node[left=1pt] {$l$} (M);
+    \filldraw[fill=white, draw=black, thick] (O) circle (2.2pt);
+    \filldraw[fill=blue!75!black, draw=black] (M) circle (3.6pt);
+
+    % 重力箭头 mg
+    \draw[->, thick, blue!75!black] (M) -- ++(0,-0.85) node[right=1pt] {$mg$};
+  \end{scope}
+
+  % 下图：悬挂点位移随时间变化的逐段抛物线图像
+  \begin{scope}[xshift=-1.6cm]
+    \draw[->] (-0.2,0) -- (4.8,0) node[right] {$t$};
+    \draw[->] (0,-0.95) -- (0,1.15);
+    \draw[dashed, gray!70!black] (0,0.65) node[left, black] {$a$} -- (4.3,0.65);
+    \draw[dashed, gray!70!black] (0,-0.65) node[left, black] {$-a$} -- (4.3,-0.65);
+
+    % 逐段抛物线：半周期 \tau = 1.4，周期 2\tau = 2.8
+    % [0, 1.4]: 开口向下抛物线，顶点 (0.7, 0.65)
+    \draw[thick, blue!75!black, domain=0:1.4, samples=40]
+      plot (\x, {0.65*(1 - ((\x-0.7)/0.7)^2)});
+    % [1.4, 2.8]: 开口向上抛物线，顶点 (2.1, -0.65)
+    \draw[thick, blue!75!black, domain=1.4:2.8, samples=40]
+      plot (\x, {-0.65*(1 - ((\x-2.1)/0.7)^2)});
+    % [2.8, 4.2]: 开口向下抛物线，顶点 (3.5, 0.65)
+    \draw[thick, blue!75!black, domain=2.8:4.2, samples=40]
+      plot (\x, {0.65*(1 - ((\x-3.5)/0.7)^2)});
+
+    \draw (1.4,0.06) -- (1.4,-0.06) node[below left=1pt] {$\tau$};
+    \draw (2.8,0.06) -- (2.8,-0.06) node[below right=1pt] {$2\tau$};
+    \node[above, blue!75!black] at (1.05,0.72) {抛物线};
+  \end{scope}
+\end{tikzpicture}

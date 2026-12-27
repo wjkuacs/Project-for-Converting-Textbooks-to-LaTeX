@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.92]
+  % (a) 光程差计算
+  \begin{scope}
+    \fill[cyan!12] (-0.5,-1.2) rectangle (5.2,0);
+    \draw[thick] (-0.5,0) -- (5.2,0);
+    \draw[thick] (-0.5,-1.2) -- (5.2,-1.2);
+    \draw[dashed,gray] (2.0,1.2) -- (2.0,-1.5);
+    \draw[dashed,gray] (3.6,1.2) -- (3.6,-1.5);
+    \fill (0.2,1.8) circle (1.8pt) node[left] {$Q$};
+    \coordinate (A) at (2.0,0);
+    \coordinate (B) at (2.8,-1.2);
+    \coordinate (P) at (3.6,0);
+    \draw[blue!70!black,->] (0.2,1.8) -- (P);
+    \draw[teal!70!black,->] (0.2,1.8) -- (A) -- (B) -- (P);
+    \draw[dashed,red!70!black] (A) -- ($(0.2,1.8)!(A)!(P)$) node[above right,font=\footnotesize] {$C$};
+    \node[above left,font=\footnotesize] at (A) {$A$};
+    \node[below,font=\footnotesize] at (B) {$B$};
+    \node[above right,font=\footnotesize] at (P) {$P$};
+    \draw[<->] (4.6,0) -- (4.6,-1.2) node[midway,right] {$h$};
+    \node[below,font=\footnotesize] at (2.15,-0.55) {$i$};
+    \node[above,font=\footnotesize] at (3.25,0.45) {$i_1$};
+    \node at (2.4,-1.85) {(a) 光程差计算};
+  \end{scope}
+  % (b) 膜越薄 Δθ 越小
+  \begin{scope}[shift={(7.0,0)}]
+    \fill[cyan!12] (-0.4,-0.45) rectangle (3.4,0);
+    \draw[thick] (-0.4,0) -- (3.4,0);
+    \draw[thick] (-0.4,-0.45) -- (3.4,-0.45);
+    \fill (0.1,1.6) circle (1.8pt) node[left] {$Q$};
+    \draw[blue!70!black,->] (0.1,1.6) -- (2.5,0);
+    \draw[teal!70!black,->] (0.1,1.6) -- (1.9,0) -- (2.2,-0.45) -- (2.5,0);
+    \node[above,font=\footnotesize] at (1.3,0.9) {$\Delta\theta$};
+    \node at (1.5,-1.85) {(b) 薄膜时 $\Delta\theta$ 很小};
+  \end{scope}
+\end{tikzpicture}

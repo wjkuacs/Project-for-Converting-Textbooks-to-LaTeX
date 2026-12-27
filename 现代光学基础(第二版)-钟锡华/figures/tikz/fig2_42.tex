@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \fill (-2.0,0) circle (1.8pt) node[below, font=\scriptsize] {$S$};
+  \fill (2.6,0) circle (1.8pt) node[below, font=\scriptsize] {$P_0$};
+  \draw[dashed, gray] (-2.0,0) -- (2.6,0);
+  \draw[blue!75!black, thick] (-2.0,0) ++(-42:2.0) arc (-42:42:2.0);
+  % Point Mk on wavefront
+  \coordinate (Mk) at ({-2.0+2.0*cos(32)},{2.0*sin(32)});
+  \fill[red!80!black] (Mk) circle (1.6pt) node[above, font=\scriptsize] {$M_k$};
+  \draw[thin] (-2.0,0) -- (Mk) node[midway, above left, font=\scriptsize] {$R$};
+  \draw[thin] (2.6,0) -- (Mk) node[midway, above right, font=\scriptsize] {$r_k=b+k\frac{\lambda}{2}$};
+  \draw[thick, red!75!black] (Mk) -- ({-2.0+2.0*cos(32)},0) node[midway, right, font=\scriptsize] {$\rho_k$};
+  \draw (-1.2,0) arc (0:32:0.8);
+  \node[font=\scriptsize] at (-0.98,0.22) {$\alpha_k$};
+  \draw[<->, thin] (-2.0,-0.65) -- (0,-0.65) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$R$};
+  \draw[<->, thin] (0,-0.65) -- (2.6,-0.65) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$b$};
+\end{tikzpicture}

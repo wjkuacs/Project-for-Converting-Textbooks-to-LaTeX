@@ -1,0 +1,53 @@
+% 图1.3.1 氢原子光谱（按对数波长标度精确绘制里德伯公式谱线）
+\begin{tikzpicture}[
+    font=\small,
+    xscale=1.0,
+    yscale=1.0
+]
+    % 波长标度：x = 6.2 * (log10(2200) - log10(lambda_nm))
+    % lambda = 2000 -> x=0.26; 1000 -> 2.12; 500 -> 3.99; 250 -> 5.86; 125 -> 7.72; 100 -> 8.32; 85 -> 8.76
+    \pgfmathsetmacro{\xmax}{9.2}
+    \draw[thick] (0, 0) -- (\xmax, 0);
+    \draw[thick] (0, 1.05) -- (\xmax, 1.05);
+
+    % 刻度与标签
+    \foreach \lam/\lbl in {2000/{2\,000}, 1000/{1\,000}, 500/{500}, 250/{250}, 125/{125}, 100/{100}} {
+        \pgfmathsetmacro{\xpos}{6.2*(log10(2200)-log10(\lam))}
+        \draw[thick] (\xpos, 0) -- (\xpos, 0.12);
+        \node[below] at (\xpos, -0.02) {\lbl};
+    }
+    \node[below right] at (8.70, -0.02) {波长(nm)};
+
+    % 帕邢系 (m=3, n=4..12, inf)
+    \foreach \n/\lw in {4/1.5, 5/1.15, 6/0.9, 7/0.7, 8/0.55, 9/0.45, 10/0.35, 11/0.3, 12/0.25} {
+        \pgfmathsetmacro{\lam}{91.1763/(1/9-1/(\n*\n))}
+        \pgfmathsetmacro{\xpos}{6.2*(log10(2200)-log10(\lam))}
+        \draw[line width=\lw pt] (\xpos, 0) -- (\xpos, 1.05);
+    }
+    % 帕邢系限 (820.6 nm)
+    \pgfmathsetmacro{\xplim}{6.2*(log10(2200)-log10(820.6))}
+    \draw[line width=0.3pt, dashed] (\xplim, 0) -- (\xplim, 1.05);
+    \node[above] at (1.60, 1.08) {帕邢系};
+
+    % 巴耳末系 (m=2, n=3..14, inf)
+    \foreach \n/\lw in {3/1.6, 4/1.3, 5/1.0, 6/0.8, 7/0.65, 8/0.5, 9/0.4, 10/0.35, 11/0.3, 12/0.25} {
+        \pgfmathsetmacro{\lam}{91.1763/(1/4-1/(\n*\n))}
+        \pgfmathsetmacro{\xpos}{6.2*(log10(2200)-log10(\lam))}
+        \draw[line width=\lw pt] (\xpos, 0) -- (\xpos, 1.05);
+    }
+    % 巴耳末系限 (364.7 nm)
+    \pgfmathsetmacro{\xblim}{6.2*(log10(2200)-log10(364.7))}
+    \draw[line width=0.3pt, dashed] (\xblim, 0) -- (\xblim, 1.05);
+    \node[above] at (3.95, 1.08) {巴耳末系};
+
+    % 赖曼系 (m=1, n=2..12, inf)
+    \foreach \n/\lw in {2/1.6, 3/1.25, 4/0.95, 5/0.75, 6/0.6, 7/0.45, 8/0.38, 9/0.3, 10/0.25, 11/0.22} {
+        \pgfmathsetmacro{\lam}{91.1763/(1-1/(\n*\n))}
+        \pgfmathsetmacro{\xpos}{6.2*(log10(2200)-log10(\lam))}
+        \draw[line width=\lw pt] (\xpos, 0) -- (\xpos, 1.05);
+    }
+    % 赖曼系限 (91.18 nm)
+    \pgfmathsetmacro{\xllim}{6.2*(log10(2200)-log10(91.18))}
+    \draw[line width=0.3pt, dashed] (\xllim, 0) -- (\xllim, 1.05);
+    \node[above] at (8.18, 1.08) {赖曼系};
+\end{tikzpicture}

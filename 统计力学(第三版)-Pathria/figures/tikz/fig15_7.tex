@@ -1,0 +1,44 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Upper panel: K(s) = K(0) sin(as)/(as)
+  \begin{scope}[yshift=3.8cm]
+    \draw[->] (-4.6,0) -- (4.8,0) node[right, font=\small] {$s$};
+    \draw[->] (0,-0.65) -- (0,2.55) node[above, font=\small] {$K(s)$};
+
+    % a = 1 (pi mapped to x = 1.8)
+    \draw[thick, blue!75!black, domain=-4.4:4.4, samples=160]
+      plot (\x, {abs(\x) < 0.01 ? 2.1 : 2.1*sin(deg(\x*pi/1.8))/(\x*pi/1.8)});
+    \node[right, font=\footnotesize, blue!75!black] at (0.95,1.25) {$a=1$};
+
+    % a = 2
+    \draw[thick, red!75!black, domain=-4.4:4.4, samples=200]
+      plot (\x, {abs(\x) < 0.01 ? 2.1 : 2.1*sin(deg(2*\x*pi/1.8))/(2*\x*pi/1.8)});
+    \node[right, font=\footnotesize, red!75!black] at (0.78,0.22) {$a=2$};
+
+    % Ticks on s axis
+    \foreach \pos/\lbl in {-3.6/-2\pi, -1.8/-\pi, 1.8/\pi, 3.6/2\pi} {
+      \draw (\pos,0) -- (\pos,0.08);
+      \node[below, font=\scriptsize, fill=white, inner sep=0.5pt] at (\pos,-0.04) {$\lbl$};
+    }
+    \node[below left, font=\scriptsize] at (0,0) {$0$};
+  \end{scope}
+
+  % Lower panel: w(f)
+  \begin{scope}[xshift=-1.6cm, yshift=0cm]
+    \draw[->] (-0.4,0) -- (5.2,0);
+    \draw[->] (0,-0.25) -- (0,2.55);
+    \node[below, font=\small] at (2.2,-0.88) {$f \longrightarrow$};
+    \node[rotate=90, above, font=\small] at (-0.32,1.15) {$w(f) \longrightarrow$};
+
+    % a = 1: height 1.9 on [0, 2.0]
+    \draw[thick, blue!75!black] (0,1.9) -- (2.0,1.9) -- (2.0,0);
+    \node[above, font=\footnotesize, blue!75!black] at (1.0,1.92) {$a=1$};
+
+    % a = 2: height 0.95 on [0, 4.0]
+    \draw[thick, red!75!black] (0,0.95) -- (4.0,0.95) -- (4.0,0);
+    \node[above, font=\footnotesize, red!75!black] at (3.0,0.97) {$a=2$};
+
+    \node[below, font=\scriptsize] at (0,0) {$0$};
+    \node[below, font=\scriptsize] at (2.0,0) {$\dfrac{1}{2\pi}$};
+    \node[below, font=\scriptsize] at (4.0,0) {$\dfrac{1}{\pi}$};
+  \end{scope}
+\end{tikzpicture}

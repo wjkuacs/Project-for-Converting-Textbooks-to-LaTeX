@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % 玻璃板和背面镜面
+  \fill[blue!8] (-2.8,-0.8) rectangle (2.8,0);
+  \draw[thick] (-2.8,0) -- (2.8,0);
+  \draw[very thick] (-2.8,-0.8) -- (2.8,-0.8);
+  \foreach \x in {-2.6,-2.2,...,2.6} \draw (\x,-0.8) -- (\x-0.15,-1.0);
+  \node[right,font=\footnotesize] at (2.8,-0.4) {玻璃};
+  \node[right,font=\footnotesize] at (2.8,-0.8) {反射面};
+  % 散射微粒 S1 与镜像 S2
+  \fill (0,0) circle (2.2pt) node[above left] {$S_1$};
+  \fill[red!70!black] (0,-1.6) circle (2pt) node[below] {$S_2$};
+  \draw[dashed,gray] (0,0) -- (0,-1.6);
+  % 入射光
+  \draw[thick,->] (-2.2,1.6) -- (0,0);
+  % 直接散射波与反射散射波
+  \draw[blue!70!black,->] (0,0) -- (1.4,1.9);
+  \draw[blue!70!black,->] (0,0) -- (-0.8,1.9);
+  \draw[teal!70!black,->] (0,0) -- (0.7,-0.8) -- (2.1,1.9);
+  \draw[dashed,teal!50] (0,-1.6) -- (0.7,-0.8);
+  % 透镜和接收屏
+  \draw[thick,blue!50!black] (-1.2,1.95) to[out=25,in=155] (2.4,1.95) to[out=-155,in=-25] (-1.2,1.95);
+  \node[right,font=\footnotesize] at (2.4,1.95) {透镜};
+  \draw[very thick] (-1.5,2.9) -- (2.7,2.9) node[right] {屏};
+\end{tikzpicture}

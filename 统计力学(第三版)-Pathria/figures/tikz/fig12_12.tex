@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[
+    width=8.6cm,
+    height=6.0cm,
+    axis lines=middle,
+    xmin=-2.15, xmax=2.15,
+    ymin=-0.45, ymax=2.85,
+    xtick=\empty,
+    ytick=\empty,
+    xlabel={$m_0$},
+    ylabel={$\psi_0(t,m_0)$},
+    xlabel style={right},
+    ylabel style={above},
+    axis line style={->},
+    clip=false
+]
+    % t > 0: q0 + r1*t*m^2 + s0*m^4 (with q0=1.2, r1*t=1.2, s0=0.4)
+    \addplot[thick, domain=-1.25:1.25, samples=80, smooth] {1.2 + 1.2*x^2 + 0.4*x^4};
+    \node[right, font=\small] at (axis cs:1.15,2.55) {$t>0$};
+
+    % t = 0: q0 + s0*m^4 (with q0=0.65, s0=0.55)
+    \addplot[thick, domain=-1.45:1.45, samples=80, smooth] {0.65 + 0.55*x^4};
+    \node[right, font=\small] at (axis cs:1.42,2.45) {$t=0$};
+
+    % t < 0: q0 - |r1*t|*m^2 + s0*m^4 (with q0=0.55, r1*t=-0.85, s0=0.38 -> minima at ±ms = ±sqrt(0.85/0.76) ≈ ±1.057)
+    \addplot[thick, domain=-1.68:1.68, samples=100, smooth] {0.55 - 0.85*x^2 + 0.38*x^4};
+    \node[right, font=\small] at (axis cs:1.65,1.85) {$t<0$};
+
+    % Dashed central barrier for t < 0 (already drawn solid above; overlay white+dashed to match Fig 12.12)
+    \addplot[white, line width=2.2pt, domain=-1.057:1.057, samples=60, smooth] {0.55 - 0.85*x^2 + 0.38*x^4};
+    \addplot[dashed, thick, domain=-1.057:1.057, samples=60, smooth] {0.55 - 0.85*x^2 + 0.38*x^4};
+
+    % Horizontal Maxwell tie line connecting minima at (-1.057, 0.075) and (+1.057, 0.075)
+    \draw[thick] (axis cs:-1.057,0.075) -- (axis cs:1.057,0.075);
+
+    % Projections to -ms and +ms
+    \draw[dashed, thin] (axis cs:-1.057,0.075) -- (axis cs:-1.057,0.0) node[below] {$-m_s$};
+    \draw[dashed, thin] (axis cs:1.057,0.075) -- (axis cs:1.057,0.0) node[below] {$+m_s$};
+\end{axis}
+\end{tikzpicture}

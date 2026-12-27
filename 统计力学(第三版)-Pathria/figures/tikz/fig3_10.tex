@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.8cm,
+    height=5.6cm,
+    xmin=0, xmax=6,
+    ymin=0, ymax=1.02,
+    axis lines=left,
+    axis line style={-},
+    tick style={black, thin},
+    xtick={0,2,4,6},
+    ytick={0,0.5,1.0},
+    yticklabels={0,0.5,1.0},
+    xlabel={$kT/\varepsilon \longrightarrow$},
+    ylabel={$\dfrac{S}{Nk}$},
+    ylabel style={rotate=-90, at={(-0.14,0.45)}, anchor=south},
+    clip=false,
+    samples=160,
+  ]
+    % S/(Nk) = ln(2 cosh(1/x)) - (1/x) tanh(1/x)
+    \addplot[smooth, line width=0.95pt, black, domain=0.06:6]
+      {ln(exp(1/x)+exp(-1/x)) - (1/x)*tanh(1/x)};
+    % 渐近线 ln 2
+    \draw[dashed, line width=0.6pt] (axis cs:0,0.69315) -- (axis cs:6,0.69315);
+    \node[left, font=\footnotesize] at (axis cs:-0.08,0.69315) {$\ln 2$};
+  \end{axis}
+\end{tikzpicture}

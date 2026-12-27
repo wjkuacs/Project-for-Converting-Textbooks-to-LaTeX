@@ -1,0 +1,62 @@
+\begin{tikzpicture}[scale=0.95, >=Latex]
+  % Interface
+  \draw[thick] (-1.2,0) -- (4.8,0);
+  \node[above left, font=\small] at (-0.4,0) {$v_1$};
+  \node[below left, font=\small] at (-0.4,0) {$v_2$};
+
+  % Points on interface
+  \coordinate (A) at (0,0);
+  \coordinate (B0) at (1.8,0);
+  \coordinate (Cp) at (3.6,0);
+
+  % Incident rays (angle i1 = 42 deg from normal)
+  % Direction vector d1 = (sin 42, -cos 42) = (0.669, -0.743)
+  % Perpendicular wavefront from A: direction (0.743, 0.669)
+  \coordinate (B) at ({1.8*0.743*0.743},{1.8*0.743*0.669}); % wait simpler: C is foot of perpendicular from A onto ray through C'
+  % Let ray angle i1 = 40 deg => cos=0.766, sin=0.643
+  % AC' = 3.6 => CC' = 3.6*sin(40) = 2.314, AC = 3.6*cos(40) = 2.758
+  \coordinate (C) at ({3.6*0.766*0.766},{3.6*0.766*0.643});
+  \coordinate (B) at ($(A)!0.5!(C)$);
+
+  \draw[thick] (A) -- (C); % wavefront ABC
+  \draw[->] ($(A)+(-1.4*0.643,1.4*0.766)$) -- (A);
+  \draw[->] ($(B)+(-1.0*0.643,1.0*0.766)$) -- (B) -- (B0);
+  \draw[->] ($(C)+(-0.8*0.643,0.8*0.766)$) -- (C) -- (Cp);
+
+  % Normal at A
+  \draw[dashed, thin] (0,2.2) -- (0,-2.4);
+
+  % Refracted angle i2 = 22 deg => sin=0.375, cos=0.927
+  % rho_A = 3.6 * sin(22) = 1.349
+  \pgfmathsetmacro{\rhoA}{3.6*sin(22)}
+  \pgfmathsetmacro{\rhoB}{1.8*sin(22)}
+  \coordinate (Ap) at ({\rhoA*sin(22)},{-\rhoA*cos(22)});
+  \coordinate (Bp) at ({1.8+\rhoB*sin(22)},{-\rhoB*cos(22)});
+
+  % Secondary wavelets (lower semicircles)
+  \draw[thin] (A) ++(0:\rhoA) arc (0:-180:\rhoA);
+  \draw[thin] (B0) ++(0:\rhoB) arc (0:-180:\rhoB);
+
+  % Refracted wavefront A'B'C'
+  \draw[thick] (Ap) -- (Cp);
+
+  % Refracted rays
+  \draw[->] (A) -- (Ap) -- ++({0.8*sin(22)},{-0.8*cos(22)});
+  \draw[->] (B0) -- (Bp) -- ++({0.8*sin(22)},{-0.8*cos(22)});
+  \draw[->] (Cp) -- ++({0.8*sin(22)},{-0.8*cos(22)});
+
+  % Angles
+  \draw (0,0.65) arc (90:130:0.65);
+  \node[font=\small] at (-0.25,0.85) {$i_1$};
+  \draw (0,-0.8) arc (-90:-68:0.8);
+  \node[font=\small] at (0.22,-0.98) {$i_2$};
+
+  % Labels
+  \node[below left, font=\small] at (A) {$A$};
+  \node[above right, font=\small] at (B) {$B$};
+  \node[above, font=\small] at (C) {$C$};
+  \node[above right, font=\small] at (B0) {$B_0$};
+  \node[above right, font=\small] at (Cp) {$C'$};
+  \node[below left, font=\small] at (Ap) {$A'$};
+  \node[below, font=\small] at (Bp) {$B'$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \draw[dashed, gray] (-2.8,0) -- (2.8,0);
+  % Thin lens
+  \draw[thick, fill=cyan!10] (0,-1.2) .. controls (0.25,-0.4) and (0.25,0.4) .. (0,1.2)
+    .. controls (-0.25,0.4) and (-0.25,-0.4) .. (0,-1.2);
+  \node[above] at (0,1.25) {$\tilde{t}_{\mathrm{L}}$};
+
+  % Object Q and Image Q'
+  \fill (-2.1,0) circle (1.5pt) node[below] {$Q$};
+  \fill (2.1,0) circle (1.5pt) node[below] {$Q'$};
+
+  % Rays
+  \draw[blue!70!black] (-2.1,0) -- (0,0.85) -- (2.1,0);
+  \draw[blue!70!black] (-2.1,0) -- (0,-0.85) -- (2.1,0);
+
+  % Distances
+  \draw[<->] (-2.1,-0.95) -- (0,-0.95) node[midway, below] {$s$};
+  \draw[<->] (0,-0.95) -- (2.1,-0.95) node[midway, below] {$s'$};
+\end{tikzpicture}

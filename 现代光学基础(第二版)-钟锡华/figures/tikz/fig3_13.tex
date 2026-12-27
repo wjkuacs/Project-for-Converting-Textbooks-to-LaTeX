@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % 镜面
+  \fill[gray!25] (-2.2,0) rectangle (2.2,-0.22);
+  \draw[thick] (-2.2,0) -- (2.2,0);
+
+  % 45度入射与反射光束
+  \draw[thick,->] (-1.9,1.9) -- (0,0);
+  \draw[thick,->] (0,0) -- (1.9,1.9);
+  \node[above left,rotate=-45,font=\footnotesize] at (-1.15,1.2) {线偏振光};
+
+  % 入射 E1p, E1s, H1p, H1s
+  \draw[->] (-0.85,0.85) -- (-0.42,1.28) node[above right,inner sep=1pt,font=\footnotesize] {$E_{1\mathrm{p}}$};
+  \draw[->] (-1.05,1.05) -- (-1.48,0.62) node[below left,inner sep=1pt,font=\footnotesize] {$H_{1\mathrm{p}}$};
+  \fill (-0.95,0.95) circle (1.6pt) node[below left=1pt,font=\footnotesize] {$E_{1\mathrm{s}},H_{1\mathrm{s}}$};
+
+  % 反射 E1p', E1s', H1p', H1s'
+  \draw[->] (0.85,0.85) -- (0.42,1.28) node[above left,inner sep=1pt,font=\footnotesize] {$E_{1\mathrm{p}}'$};
+  \draw[->] (1.05,1.05) -- (1.48,0.62) node[below right,inner sep=1pt,font=\footnotesize] {$H_{1\mathrm{p}}'$};
+  \fill (0.95,0.95) circle (1.6pt) node[below right=1pt,font=\footnotesize] {$E_{1\mathrm{s}}',H_{1\mathrm{s}}'$};
+
+  % 虚线乳胶板
+  \draw[dashed,thick,blue!70!black] (-0.95,0.05) -- (0.95,0.95);
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 坐标轴
+  \draw[->, thick] (0,0) -- (4.2,0);
+  \draw[->, thick] (0,0) -- (0,3.2);
+
+  % 光滑曲线 \gamma (沿 q_1 方向)
+  \draw[->, very thick, blue!75!black] (0.5, 0.85) .. controls (1.5, 1.55) and (2.5, 1.95) .. (3.55, 2.25)
+    node[right=2pt, black] {$q_1$};
+  \node[below right=1pt, blue!75!black] at (1.55, 1.48) {$\gamma$};
+
+  % 沿法向坐标 q_2
+  \draw[->, thick, blue!75!black] (1.15, 1.26) -- (0.62, 2.25)
+    node[above left=-1pt, black] {$q_2$};
+
+  % 指向曲线 \gamma 的强力场箭头（上方）
+  \foreach \x/\y/\dx/\dy in {
+    1.55/1.50/-0.30/0.65,
+    1.95/1.69/-0.26/0.66,
+    2.35/1.86/-0.22/0.67,
+    2.75/2.00/-0.19/0.68,
+    3.12/2.12/-0.16/0.68
+  }{
+    \draw[->, semithick, red!70!black] ({\x+\dx},{\y+\dy}) -- (\x,\y);
+  }
+
+  % 指向曲线 \gamma 的强力场箭头（下方）
+  \foreach \x/\y/\dx/\dy in {
+    1.35/1.38/0.30/-0.60,
+    1.75/1.60/0.26/-0.62,
+    2.15/1.78/0.23/-0.64,
+    2.55/1.93/0.20/-0.65,
+    2.95/2.06/0.17/-0.65
+  }{
+    \draw[->, semithick, red!70!black] ({\x+\dx},{\y+\dy}) -- (\x,\y);
+  }
+\end{tikzpicture}

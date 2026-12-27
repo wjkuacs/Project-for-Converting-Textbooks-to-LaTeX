@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.0]
+  % Source point q_0
+  \fill (0,0) circle (1.8pt) node[below left] {$q_0$};
+
+  % Inner wave front \Phi_{q_0}(t)
+  \draw[very thick, blue!75!black] (0,0) ellipse (1.25 and 0.85);
+  \node[font=\small] at (0.35, 0.35) {$\Phi_{q_0}(t)$};
+
+  % Secondary wave fronts \Phi_q(s) centered on \Phi_{q_0}(t)
+  \foreach \ang in {10, 75, 145, 215, 290} {
+    \pgfmathsetmacro{\cx}{1.25*cos(\ang)}
+    \pgfmathsetmacro{\cy}{0.85*sin(\ang)}
+    \fill (\cx,\cy) circle (1.3pt);
+    \draw[thin, red!70!black] (\cx,\cy) ellipse (0.62 and 0.48);
+  }
+  \node[right, font=\small, red!75!black] at (1.85, 0.52) {$\Phi_q(s)$};
+
+  % Outer envelope wave front \Phi_{q_0}(t+s)
+  \draw[very thick] (0,0) ellipse (1.87 and 1.33);
+  \node[below right, font=\small] at (1.5, -0.95) {$\Phi_{q_0}(t+s)$};
+\end{tikzpicture}

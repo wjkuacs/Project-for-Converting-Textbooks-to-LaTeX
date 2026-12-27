@@ -1,0 +1,1060 @@
+% !TEX root = ../main.tex
+% 附录 A–I（对应原书 PDF 第 631–662 页，中译本第 615–646 页）
+
+\chapter{边界条件对量子态分布的影响}
+
+在本附录中，我们打算考查一下，在不同的边界条件下，有界连续区中单粒子态的渐近分布。为了简化起见，我们考虑边长为 $a, b$ 和 $c$ 的长方包壳。满足狄利克雷（Dirichlet）边界条件（即，边界上处处有 $\psi = 0$）的自由粒子的薛定谔方程为：
+\begin{equation}
+\nabla^2 \psi + k^2 \psi = 0, \quad (\bm{k} = \bm{p} \hbar^{-1}) \tag{A.1}
+\end{equation}
+其容许解因而由以下表达式给出：
+\begin{equation}
+\psi_{lmn}(\bm{r}) \propto \sin\left(\frac{l\pi x}{a}\right)\sin\left(\frac{m\pi y}{b}\right)\sin\left(\frac{n\pi z}{c}\right), \tag{A.2}
+\end{equation}
+并有
+\begin{equation}
+k = \pi\left(\frac{l^2}{a^2} + \frac{m^2}{b^2} + \frac{n^2}{c^2}\right)^{1/2}; \quad l, m, n = 1, 2, 3, \cdots. \tag{A.3}
+\end{equation}
+重要的是要注意到，在这种情况下量子数 $l, m$ 或 $n$ 都不能为零，因为否则波函数就会恒变为零。另一方面，如果我们加上诺伊曼（Neumann）边界条件（即，边界上处处有 $\partial\psi/\partial n = 0$）的话，则期望的解变为
+\begin{equation}
+\psi_{lmn}(\bm{r}) \propto \cos\left(\frac{l\pi x}{a}\right)\cos\left(\frac{m\pi y}{b}\right)\cos\left(\frac{n\pi z}{c}\right), \tag{A.4}
+\end{equation}
+并有
+\begin{equation}
+l, m, n = 0, 1, 2, \cdots. \tag{A.5}
+\end{equation}
+量子数等于零不再是不允许的了！然而，在每种情形中，量子数为负整数值并不导出任何新的波函数。
+
+波数 $k$ 不超过给定值 $K$ 的相异波函数 $\psi$ 的总数 $g(K)$ 可以写成：
+\begin{equation}
+g(K) = \sideset{}{'}\sum_{l,m,n} f(l, m, n), \tag{A.6}
+\end{equation}
+其中 $f(l,m,n)=1$，而 $(l,m,n)$ 取相应于 (A.3) 式或 (A.5) 式的值，视其情况而定；并且求和 $\sum'$ 由下列条件所约束：
+\begin{equation}
+\left(\frac{l^2}{a^2} + \frac{m^2}{b^2} + \frac{n^2}{c^2}\right) \leqslant \frac{K^2}{\pi^2}. \tag{A.7}
+\end{equation}
+我们现在定义一个数学和：
+\begin{equation}
+G(K) = \sideset{}{'}\sum_{l,m,n} f^*(l, m, n), \tag{A.8}
+\end{equation}
+这里对于 $l, m$ 和 $n$（正、负和零）的所有整数值，$f^*(l,m,n)=1$，对求和的约束条件形式上与 (A.7) 式相同。因而，通过建立起诸项之间的对应关系可以证明：
+\begin{equation}
+\begin{aligned}
+\sideset{}{'}\sum_{l,m,n} f(l, m, n) = \frac{1}{8}\bigg[ &\sideset{}{'}\sum_{l,m,n} f^*(l, m, n) \\
+&\mp \left\{\sideset{}{'}\sum_{l,m} f^*(l, m, 0) + \sideset{}{'}\sum_{l,n} f^*(l, 0, n) + \sideset{}{'}\sum_{m,n} f^*(0, m, n)\right\} \\
+&+ \left\{\sideset{}{'}\sum_{l} f^*(l, 0, 0) + \sideset{}{'}\sum_{m} f^*(0, m, 0) + \sideset{}{'}\sum_{n} f^*(0, 0, n)\right\} \mp 1 \bigg],
+\end{aligned} \tag{A.9}
+\end{equation}
+加减号的上、下符号分别对应于狄利克雷边界条件和诺伊曼边界条件。
+
+很明显，(A.9) 式右边的第一个和表示在椭球 $(X^2/a^2 + Y^2/b^2 + Z^2/c^2) = K^2/\pi^2$ 中的格点数目\footnote{即坐标均为整数的格点数目。}，其次三个和表示在椭圆（它是上述椭球与 $Z$ 平面、$Y$ 平面和 $X$ 平面的截面）中的格点数目，而最后三个和表示在椭球主轴上的格点数目。于是，如果 $a, b$ 和 $c$ 远比 $\pi/K$ 大，就可以用相应的体积、面积和长度来代替这些数目，其结果为：
+\begin{equation}
+g(K) = \frac{K^3}{6\pi^2}(abc) \mp \frac{K^2}{8\pi}(ab + ca + bc) + \frac{K}{4\pi}(a + b + c) \mp \frac{1}{8} + E(K), \tag{A.10}
+\end{equation}
+$E(K)$ 项表示由于使用（近似）替换所产生的净误差。我们因而发现：所得结果的主项与包壳所围的体积成正比，第一修正项与包壳的表面积成正比（因而表示“表面效应”），而下一阶项具有“边缘效应”的特性。
+
+现在，参考论述“在一个给定区域中的格点数目”的确定方法的数学文献，可知在 (A.10) 式中的误差项 $E(K)$ 为 $O(K^\alpha)$，其中 $1 < \alpha < 1.4$。因此，$g(K)$ 的表达式 (A.10) 只有把表面项计算在内才保险。考虑到这一点，我们可以写成：
+\begin{equation}
+g(K) = \frac{K^3}{6\pi^2}V \mp \frac{K^2}{16\pi}S + \text{更低阶余项}. \tag{A.11}
+\end{equation}
+利用 $\varepsilon^*$
+\begin{equation}
+\varepsilon^* = \frac{8mL^2}{h^2}\varepsilon = \frac{4L^2}{h^2}p^2 = \frac{L^2}{\pi^2}K^2, \tag{A.12}
+\end{equation}
+方程 (A.11) 化为方程 (1.4.15) 和方程 (1.4.16)。
+
+在周期边界条件下，即
+\begin{equation}
+\psi(x, y, z) = \psi(x+a, y, z) = \psi(x, y+b, z) = \psi(x, y, z+c), \tag{A.13}
+\end{equation}
+合适的波函数是：
+\begin{equation}
+\psi_{lmn}(\bm{r}) \propto \exp\{\mathrm{i}(\bm{k}\cdot\bm{r})\}, \tag{A.14}
+\end{equation}
+并有
+\begin{equation}
+\bm{k} = 2\pi\left(\frac{l}{a}, \frac{m}{b}, \frac{n}{c}\right), \quad l, m, n = 0, \pm 1, \pm 2, \cdots. \tag{A.15}
+\end{equation}
+因此，自由粒子态数 $g(K)$ 为：
+\begin{equation}
+g(K) = \sideset{}{'}\sum_{l,m,n} f^*(l, m, n), \tag{A.16}
+\end{equation}
+其中 $l, m, n$ 满足下列条件：
+\begin{equation}
+(l^2/a^2 + m^2/b^2 + n^2/c^2) \leqslant K^2/(4\pi^2). \tag{A.17}
+\end{equation}
+这就是具有半轴 $Ka/2\pi, Kb/2\pi$ 和 $Kc/2\pi$ 的椭球中的格点数，考虑到在早先情形中所作的近似，这正好就等于 (A.11) 式中的体积项。因此，在周期边界条件的情形下，我们在态密度的表达式中得不到表面项。
+
+这个课题的进一步信息请参考 Fedosov (1963, 1964), Pathria (1966), Chaba and Pathria (1973), 以及 Baltes and Hilf (1976)。
+
+
+\chapter{一些数学函数}
+
+在本附录中，我们拟概述一下对本教程的课题有重大意义的一些数学函数的主要性质。
+
+我们从 $\Gamma$ 函数 $\Gamma(\nu)$ 开始讨论，$\Gamma$ 函数与阶乘函数 $(\nu - 1)!$ 是相同的，并由以下积分定义：
+\begin{equation}
+\Gamma(\nu) \equiv (\nu - 1)! = \int_0^\infty \mathrm{e}^{-x} x^{\nu - 1} \mathrm{d}x; \quad \nu > 0. \tag{B.1}
+\end{equation}
+首先我们注意到，
+\begin{equation}
+\Gamma(1) \equiv 0! = 1. \tag{B.2}
+\end{equation}
+其次，由分部积分，我们求得递归公式：
+\begin{equation}
+\Gamma(\nu) = \frac{1}{\nu}\Gamma(\nu + 1), \tag{B.3}
+\end{equation}
+由此得出：
+\begin{equation}
+\Gamma(\nu + 1) = \nu(\nu - 1)\cdots(1 + p)p\,\Gamma(p), \quad 0 < p \leqslant 1, \tag{B.4}
+\end{equation}
+$p$ 是 $\nu$ 的分数部分。对于 $\nu$ 为整数值的情形（如 $\nu = n$），我们有最熟知的表达式，即
+\begin{equation}
+\Gamma(n + 1) \equiv n! = n(n - 1)\cdots 2\cdot 1; \tag{B.5}
+\end{equation}
+另一方面，如果 $\nu$ 是半奇整数，比如 $\nu = m + \frac{1}{2}$，则
+\begin{equation}
+\begin{aligned}
+\Gamma\left(m + \frac{1}{2}\right) &\equiv \left(m - \frac{1}{2}\right)! = \left(m - \frac{1}{2}\right)\left(m - \frac{3}{2}\right)\cdots\frac{3}{2}\cdot\left(\frac{1}{2}\right)\Gamma\left(\frac{1}{2}\right) \\
+&= \frac{(2m - 1)(2m - 3)\cdots 3\cdot 1}{2^m}\pi^{1/2},
+\end{aligned} \tag{B.6}
+\end{equation}
+其中已经利用了 (B.21) 式，于是
+\begin{equation}
+\Gamma\left(\frac{1}{2}\right) \equiv \left(-\frac{1}{2}\right)! = \pi^{1/2}. \tag{B.7}
+\end{equation}
+
+重复应用递归公式 (B.3)，我们能够把函数 $\Gamma(\nu)$ 的定义扩展到所有 $\nu$，除了 $\nu = 0, -1, -2, \cdots$ 这些函数存在奇异性的地方。在奇点附近 $\Gamma(\nu)$ 的行为可通过令 $\nu = -n + \varepsilon$ 来确定，其中 $n = 0, 1, 2, \cdots$，$|\varepsilon| \ll 1$。使用 (B.3) 式 $n + 1$ 次，我们得到
+\begin{equation}
+\Gamma(-n + \varepsilon) = \frac{1}{(-n + \varepsilon)(-n + 1 + \varepsilon)\cdots(-1 + \varepsilon)\varepsilon}\Gamma(1 + \varepsilon) \approx \frac{(-1)^n}{n!\,\varepsilon}. \tag{B.8}
+\end{equation}
+
+将 $\alpha y^2$ 用 $x$ 代换，(B.1) 式取以下形式
+\begin{equation}
+\Gamma(\nu) = 2\alpha^\nu \int_0^\infty \mathrm{e}^{-\alpha y^2} y^{2\nu - 1}\mathrm{d}y, \quad \nu > 0. \tag{B.9}
+\end{equation}
+这样，我们得到另一个密切相关的积分，即
+\begin{equation}
+I_{2\nu - 1} \equiv \int_0^\infty \mathrm{e}^{-\alpha y^2} y^{2\nu - 1}\mathrm{d}y = \frac{1}{2\alpha^\nu}\Gamma(\nu), \quad \nu > 0; \tag{B.10}
+\end{equation}
+通过改变记号，上式可以写成
+\begin{equation}
+I_\nu \equiv \int_0^\infty \mathrm{e}^{-\alpha y^2} y^\nu \mathrm{d}y = \frac{1}{2\alpha^{(\nu+1)/2}}\Gamma\left(\frac{\nu + 1}{2}\right), \quad \nu > -1. \tag{B.11}
+\end{equation}
+容易看到，这个积分满足以下关系
+\begin{equation}
+I_{\nu + 2} = -\frac{\partial}{\partial\alpha}I_\nu. \tag{B.12}
+\end{equation}
+在我们的研究中，积分 $I_\nu$ 出现得非常频繁，故而我们明确地写出某些积分的数值：
+\begin{equation}
+I_0 = \frac{1}{2}\left(\frac{\pi}{\alpha}\right)^{1/2}, \quad I_2 = \frac{1}{4}\left(\frac{\pi}{\alpha^3}\right)^{1/2}, \quad I_4 = \frac{3}{8}\left(\frac{\pi}{\alpha^5}\right)^{1/2}, \cdots, \tag{B.13a}
+\end{equation}
+而
+\begin{equation}
+I_1 = \frac{1}{2\alpha}, \quad I_3 = \frac{1}{2\alpha^2}, \quad I_5 = \frac{1}{\alpha^3}, \cdots. \tag{B.13b}
+\end{equation}
+关于这些积分，我们还注意到，
+\begin{equation}
+\int_{-\infty}^\infty \mathrm{e}^{-\alpha y^2} y^\nu \mathrm{d}y =
+\begin{cases}
+0 & \text{如果 $\nu$ 是奇数}, \\
+2I_\nu & \text{如果 $\nu$ 是偶数}.
+\end{cases} \tag{B.14}
+\end{equation}
+
+接下来，我们来讨论两个 gamma 函数（比如 $\Gamma(\mu)$ 和 $\Gamma(\nu)$）的乘积。使用表达式 (B.9)，取 $\alpha = 1$，我们有
+\begin{equation}
+\Gamma(\mu)\Gamma(\nu) = 4\int_0^\infty \int_0^\infty \mathrm{e}^{-(x^2 + y^2)} x^{2\mu - 1} y^{2\nu - 1}\mathrm{d}x\,\mathrm{d}y, \quad \mu > 0,\ \nu > 0. \tag{B.15}
+\end{equation}
+变换成极坐标 $(r, \theta)$，则 (B.15) 式变成：
+\begin{equation}
+\begin{aligned}
+\Gamma(\mu)\Gamma(\nu) &= 4\int_0^\infty \mathrm{e}^{-r^2} r^{2(\mu+\nu)-1}\mathrm{d}r \int_0^{\pi/2} \cos^{2\mu-1}\theta \sin^{2\nu-1}\theta\,\mathrm{d}\theta \\
+&= 2\Gamma(\mu + \nu)\int_0^{\pi/2} \cos^{2\mu-1}\theta \sin^{2\nu-1}\theta\,\mathrm{d}\theta.
+\end{aligned} \tag{B.16}
+\end{equation}
+现在，用如下积分定义 beta 函数 $B(\mu, \nu)$：
+\begin{equation}
+B(\mu, \nu) = 2\int_0^{\pi/2} \cos^{2\mu-1}\theta \sin^{2\nu-1}\theta\,\mathrm{d}\theta, \quad \mu > 0,\ \nu > 0, \tag{B.17}
+\end{equation}
+我们求得一个重要关系：
+\begin{equation}
+B(\mu, \nu) = \frac{\Gamma(\mu)\Gamma(\nu)}{\Gamma(\mu + \nu)} = B(\nu, \mu). \tag{B.18}
+\end{equation}
+作替换 $\cos^2\theta = \eta$ 后，(B.17) 式具有标准形式：
+\begin{equation}
+B(\mu, \nu) = \int_0^1 \eta^{\mu-1}(1 - \eta)^{\nu-1}\mathrm{d}\eta, \quad \mu > 0,\ \nu > 0, \tag{B.19}
+\end{equation}
+而对于特别情形 $\mu = \nu = \frac{1}{2}$，给出
+\begin{equation}
+B\left(\frac{1}{2}, \frac{1}{2}\right) = 2\int_0^{\pi/2} \mathrm{d}\theta = \pi. \tag{B.20}
+\end{equation}
+(B.20) 式结合 (B.2) 式和 (B.18) 式，给出
+\begin{equation}
+\Gamma\left(\frac{1}{2}\right) = \pi^{1/2}. \tag{B.21}
+\end{equation}
+
+\section*{$\nu!$ 的斯特林公式}
+
+我们现在来推导 $\nu \gg 1$ 时阶乘函数
+\begin{equation}
+\nu! = \int_0^\infty \mathrm{e}^{-x} x^\nu \mathrm{d}x \tag{B.22}
+\end{equation}
+的渐近表达式。不难看出，对于 $\nu \gg 1$ 情形，对这个积分的主要贡献来自于点 $x = \nu$ 附近的区域，这个区域的宽度的数量级是 $\sqrt{\nu}$。有鉴于此，我们自然引入以下变换，
+\begin{equation}
+x = \nu + (\sqrt{\nu})u, \tag{B.23}
+\end{equation}
+于是 (B.22) 式就有以下形式
+\begin{equation}
+\nu! = \sqrt{\nu}\left(\frac{\nu}{\mathrm{e}}\right)^\nu \int_{-\sqrt{\nu}}^\infty \mathrm{e}^{-(\sqrt{\nu})u}\left(1 + \frac{u}{\sqrt{\nu}}\right)^\nu \mathrm{d}u. \tag{B.24}
+\end{equation}
+(B.24) 式中的被积函数在 $u = 0$ 处达到其最大值 $1$，在最大值两侧，被积函数迅速降为零，这意味着我们可以将它近似为高斯函数。因此，我们可以将被积函数的对数在 $u = 0$ 附近展开，然后取最终表达式的指数形式重新构造被积函数；这就给出
+\begin{equation}
+\nu! = \sqrt{\nu}\left(\frac{\nu}{\mathrm{e}}\right)^\nu \int_{-\sqrt{\nu}}^\infty \exp\left\{-\frac{u^2}{2} + \frac{u^3}{3\sqrt{\nu}} - \frac{u^4}{4\nu} + \cdots\right\}\mathrm{d}u. \tag{B.25}
+\end{equation}
+如果 $\nu$ 足够大，(B.25) 式中的被积函数可以用单个因子 $\exp(-u^2/2)$ 代替。而且，由于对这个积分的主要贡献仅仅来自 $|u|$ 量级为 $1$ 的 $u$ 区域，积分的下限可以用 $-\infty$ 来替换，于是我们得到斯特林公式
+\begin{equation}
+\nu! \approx \sqrt{2\pi\nu}\left(\frac{\nu}{\mathrm{e}}\right)^\nu, \quad \nu \gg 1. \tag{B.26}
+\end{equation}
+更详细的分析可导出斯特林级数
+\begin{equation}
+\nu! = \sqrt{2\pi\nu}\left(\frac{\nu}{\mathrm{e}}\right)^\nu \left[1 + \frac{1}{12\nu} + \frac{1}{288\nu^2} - \frac{139}{51840\nu^3} - \frac{571}{2488320\nu^4} + \cdots\right]. \tag{B.27}
+\end{equation}
+
+其次，我们考虑函数 $\ln(\nu!)$。对于大 $\nu$ 的情形，相应于公式 (B.27)，我们有：
+\begin{equation}
+\ln(\nu!) = \left(\nu + \frac{1}{2}\right)\ln\nu - \nu + \frac{1}{2}\ln(2\pi) + \left[\frac{1}{12\nu} - \frac{1}{360\nu^3} + \frac{1}{1260\nu^5} - \frac{1}{1680\nu^7} + \cdots\right]. \tag{B.28}
+\end{equation}
+对于多数实际情形，我们可以写出：
+\begin{equation}
+\ln(\nu!) \approx (\nu\ln\nu - \nu). \tag{B.29}
+\end{equation}
+这里值得注意的是，公式 (B.29) 可以非常简单地运用欧拉--麦克劳林（Euler--Maclaurin）公式求得。因为 $\nu$ 是很大的，所以我们可以只考虑整数值。于是，根据定义，有：
+\[
+\ln(n!) = \sum_{i=1}^n (\ln i).
+\]
+用积分代替求和，我们求得：
+\[
+\ln(n!) \simeq \int_1^n (\ln x)\,\mathrm{d}x = (x\ln x - x)\Big|_{x=1}^{x=n} \approx (n\ln n - n),
+\]
+此式与 (B.29) 式是相同的。
+
+然而，我们必须提醒一下，虽然近似式 (B.29) 本身完全是正确的，但是取其指数然后写出 $\nu! \simeq (\nu/\mathrm{e})^\nu$ 则是错误的，因为这样对 $\nu!$ 的估算会相差量级为 $O(\nu^{1/2})$ 的一个因子，这种影响可以是很大的，见 (B.26) 式。在 $\ln(\nu!)$ 的表达式中，相应的项确实是可以忽略不计的。
+
+\section*{狄拉克 $\delta$ 函数}
+
+我们从高斯分布函数
+\begin{equation}
+p(x, x_0, \sigma) = \frac{1}{\sqrt{2\pi}\,\sigma}\mathrm{e}^{-(x-x_0)^2/(2\sigma^2)} \tag{B.30}
+\end{equation}
+开始，此式满足归一化条件：
+\begin{equation}
+\int_{-\infty}^\infty p(x, x_0, \sigma)\,\mathrm{d}x = 1. \tag{B.31}
+\end{equation}
+函数 $p(x)$ 对于 $x_0$ 是对称的，在 $x_0$ 处函数 $p(x)$ 有一个最大值。最大值的高度与参数 $\sigma$ 成反比，而最大值的宽度与 $\sigma$ 成正比，在曲线下的总面积是一个常数。当 $\sigma$ 变得越来越小时，函数 $p(x)$ 在宽度上就变得越来越窄，在中心点 $x_0$ 处高度则变得越来越高，对于 $\sigma$ 的所有值都满足条件 (B.31)（请参看图 B.1）。
+
+在极限 $\sigma \to 0$ 时，我们碰到一个函数，在 $x = x_0$ 处这个函数值为无限大，而在 $x \neq x_0$ 处该函数值小到变为零，而曲线下面的面积还是等于 $1$。函数 $p(x, x_0, \sigma)$ 的这个极限形式就定义为狄拉克的 $\delta$ 函数。我们能够将这个函数重新定义为满足以下条件的函数：
+
+\noindent (i) $\delta(x - x_0) = 0$，对于所有的 $x \neq x_0$ \hfill (B.32)
+
+\noindent 和
+
+\noindent (ii)
+\begin{equation}
+\int_{-\infty}^\infty \delta(x - x_0)\,\mathrm{d}x = 1. \tag{B.33}
+\end{equation}
+
+\begin{center}
+\input{figures/tikz/figB_1.tex}
+\captionof{figure}{对于不同 $\sigma$ 值时高斯分布函数 (B.30).}
+\label{fig:B.1}
+\end{center}
+
+考虑 (B.32) 和 (B.33) 内在地意味着，在 $x = x_0$ 处，$\delta(x - x_0) = \infty$ 以及在 (B.33) 式中的积分限无需远远扩展到从 $-\infty$ 至 $+\infty$。实际上，包括 $x = x_0$ 点的任何区域都是足够的。因而，我们可以将 (B.33) 式重写为：
+\begin{equation}
+\int_A^B \delta(x - x_0)\,\mathrm{d}x = 1, \quad \text{若 } A < x_0 < B. \tag{B.34}
+\end{equation}
+由此得出，对于任意性态良好的函数 $f(x)$，
+\begin{equation}
+\int_A^B f(x)\delta(x - x_0)\,\mathrm{d}x = f(x_0), \quad \text{若 } A < x_0 < B. \tag{B.35}
+\end{equation}
+
+还有另一种极限过程，它经常被用来表示 $\delta$ 函数，即
+\begin{equation}
+\delta(x - x_0) = \lim_{\gamma \to 0} \frac{\gamma}{\pi\{(x - x_0)^2 + \gamma^2\}}. \tag{B.36}
+\end{equation}
+为了弄清这个表示式的适用性，我们注意到，对于 $x \neq x_0$ 情形，这个函数变为零（像 $\gamma$ 一样），而对于 $x = x_0$，这个函数发散（像 $\gamma^{-1}$ 一样）。此外，对于所有的 $\gamma$，
+\begin{equation}
+\int_{-\infty}^\infty \frac{\gamma}{\pi\{(x - x_0)^2 + \gamma^2\}}\,\mathrm{d}x = \frac{1}{\pi}\left[\tan^{-1}\frac{(x - x_0)}{\gamma}\right]_{-\infty}^\infty = 1. \tag{B.37}
+\end{equation}
+
+$\delta$ 函数的积分表示为
+\begin{equation}
+\delta(x - x_0) = \frac{1}{2\pi}\int_{-\infty}^\infty \mathrm{e}^{\mathrm{i}k(x - x_0)}\mathrm{d}k, \tag{B.38}
+\end{equation}
+在这种表示式中，$\delta$ 函数是“一个常数的傅里叶变换”。我们在这里看到，对于 $x = x_0$，在 (B.38) 式中被积函数始终等于 $1$，从而函数发散。另一方面，对于 $x \neq x_0$ 情形，被积函数的振荡特性使得整个积分变为零。因而，最后，这个函数在包括 $x = x_0$ 在内的 $x$ 的区域内积分给出：
+\begin{equation}
+\begin{aligned}
+\frac{1}{2\pi}\int_{-\infty}^\infty \left[\int_{x_0-L}^{x_0+L} \mathrm{e}^{\mathrm{i}k(x-x_0)}\mathrm{d}x\right]\mathrm{d}k &= \int_{-\infty}^\infty \frac{\mathrm{e}^{\mathrm{i}kL} - \mathrm{e}^{-\mathrm{i}kL}}{2\pi(\mathrm{i}k)}\mathrm{d}k \\
+&= \frac{1}{\pi}\int_{-\infty}^\infty \frac{\sin(kL)}{k}\mathrm{d}k = 1,
+\end{aligned} \tag{B.39}
+\end{equation}
+此式与 $L$ 的选择无关。因而，人们确信表示式 (B.38) 是完全正确的。
+
+弄清楚 $\delta$ 函数的积分表示式与它以前的表示式有何关系是有启发性的。为了弄清这点，我们在 (B.38) 式的被积函数中引进一个因子 $\exp(-\gamma k^2)$，其中 $\gamma$ 是无限小的正数。最终函数在 $\gamma \to 0$ 极限时必须化为 $\delta$ 函数。相应地，我们必有：
+\begin{equation}
+\delta(x - x_0) = \frac{1}{2\pi}\lim_{\gamma \to 0}\int_{-\infty}^\infty \mathrm{e}^{\mathrm{i}k(x-x_0)-\gamma k^2}\mathrm{d}k. \tag{B.40}
+\end{equation}
+只要我们回想以下两个积分：
+\begin{equation}
+\int_{-\infty}^\infty \cos(kx)\mathrm{e}^{-\gamma k^2}\mathrm{d}k = 2\int_0^\infty \cos(kx)\mathrm{e}^{-\gamma k^2}\mathrm{d}k = \sqrt{\frac{\pi}{\gamma}}\,\mathrm{e}^{-x^2/(4\gamma)}, \tag{B.41}
+\end{equation}
+和
+\begin{equation}
+\int_{-\infty}^\infty \sin(kx)\mathrm{e}^{-\gamma k^2}\mathrm{d}k = 0, \tag{B.42}
+\end{equation}
+则我们可以很容易计算 (B.40) 式中的积分值。因此，(B.40) 式变为：
+\begin{equation}
+\delta(x - x_0) = \lim_{\gamma \to 0} \frac{1}{\sqrt{4\pi\gamma}}\,\mathrm{e}^{-(x-x_0)^2/(4\gamma)}. \tag{B.43}
+\end{equation}
+此式就是我们开始时给出的式子。\footnote{读者可以检验一下，在 (B.38) 式中引进收敛因子 $\exp(-\gamma|k|)$，而不是 $\exp(-\gamma k^2)$，即可导出表示式 (B.36)。}
+
+最后，$\delta$ 函数的记号能够很容易扩展到高于一维的空间。例如，在 $n$ 维中，
+\begin{equation}
+\delta(\bm{r}) = \delta(x_1)\cdots\delta(x_n), \tag{B.44}
+\end{equation}
+因此，
+
+\noindent (i) $\delta(\bm{r}) = 0$ 对所有 $r \neq 0$, \hfill (B.45)
+
+\noindent (ii)
+\begin{equation}
+\int_{-\infty}^\infty \cdots \int_{-\infty}^\infty \delta(\bm{r})\,\mathrm{d}x_1\cdots\mathrm{d}x_n = 1. \tag{B.46}
+\end{equation}
+$\delta(\bm{r})$ 的积分表示为
+\begin{equation}
+\delta(\bm{r}) = \frac{1}{(2\pi)^n}\int_{-\infty}^\infty \cdots \int_{-\infty}^\infty \mathrm{e}^{\mathrm{i}(\bm{k}\cdot\bm{r})}\mathrm{d}^n k. \tag{B.47}
+\end{equation}
+我们又一次可以写出
+\begin{align}
+\delta(\bm{r}) &= \frac{1}{(2\pi)^n}\lim_{\gamma \to 0}\int_{-\infty}^\infty \cdots \int_{-\infty}^\infty \mathrm{e}^{\mathrm{i}(\bm{k}\cdot\bm{r})-\gamma k^2}\mathrm{d}^n k \tag{B.48} \\
+&= \lim_{\gamma \to 0}\left(\frac{1}{4\pi\gamma}\right)^{n/2}\mathrm{e}^{-r^2/4\gamma}. \tag{B.49}
+\end{align}
+
+
+\chapter{半径为 $R$ 的 $n$ 维球的“体积”和“表面积”}
+
+考虑一个 $n$ 维空间，其中一个点的位置用矢量 $\bm{r}$ 来表示，$\bm{r}$ 的直角坐标分量为 $(x_1, x_2, \cdots, x_n)$。在这个空间中的体积元 $\mathrm{d}V_n$ 为：
+\[
+\mathrm{d}^n r = \prod_{i=1}^n (\mathrm{d}x_i).
+\]
+因此，半径为 $R$ 的一个球的“体积” $V_n$ 为：
+\begin{equation}
+V_n(R) = \idotsint\limits_{0 \leqslant \sum_{i=1}^n x_i^2 \leqslant R^2} \prod_{i=1}^n (\mathrm{d}x_i). \tag{C.1}
+\end{equation}
+很明显，$V_n$ 将正比于 $R^n$，所以把它写成：
+\begin{equation}
+V_n(R) = C_n R^n. \tag{C.2}
+\end{equation}
+这里，$C_n$ 是一个仅取决于空间维数的常数。很显然，体积元 $\mathrm{d}V_n$ 也能够写成：
+\begin{equation}
+\mathrm{d}V_n \equiv S_n(R)\,\mathrm{d}R = nC_n R^{n-1}\mathrm{d}R, \tag{C.3}
+\end{equation}
+其中 $S_n(R)$ 表示该球的“表面积”。
+
+为了计算 $C_n$，我们利用公式
+\begin{equation}
+\int_{-\infty}^\infty \exp(-x^2)\,\mathrm{d}x = \pi^{1/2}. \tag{C.4}
+\end{equation}
+将这样的积分作 $n$ 次，对每一个变量 $x_i$ 作一次积分，我们求得：
+\begin{equation}
+\begin{aligned}
+\pi^{n/2} &= \int_{x_i=-\infty}^{x_i=\infty} \cdots \int \exp\left(-\sum_{i=1}^n x_i^2\right)\prod_{i=1}^n (\mathrm{d}x_i) \\
+&= \int_0^\infty \exp(-R^2)\,nC_n R^{n-1}\mathrm{d}R \\
+&= nC_n \cdot \frac{1}{2}\Gamma\left(\frac{n}{2}\right) = \left(\frac{n}{2}\right)! C_n.
+\end{aligned} \tag{C.5}
+\end{equation}
+这里，已经利用了公式 (B.11)，且 $\alpha = 1$。因而
+\begin{equation}
+C_n = \pi^{n/2}\Big/\left(\frac{n}{2}\right)!. \tag{C.6}
+\end{equation}
+由此得出：
+\begin{equation}
+V_n(R) = \frac{\pi^{n/2}}{(n/2)!}R^n \quad \text{和} \quad S_n(R) = \frac{2\pi^{n/2}}{\Gamma(n/2)}R^{n-1}, \tag{C.7a,b}
+\end{equation}
+这是所要求的结果。
+
+有人会更愿意从一开始就使用球坐标形式，这也是一种选择——例如在计算傅里叶变换时
+\begin{equation}
+I(\bm{k}) = \int f(r)\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}\mathrm{d}^n r. \tag{C.8}
+\end{equation}
+如此情形中
+\begin{equation}
+\mathrm{d}^n r = r^{n-1}(\sin\theta_1)^{n-2}\cdots(\sin\theta_{n-2})^1\mathrm{d}r\,\mathrm{d}\theta_1\cdots\mathrm{d}\theta_{n-2}\mathrm{d}\phi, \tag{C.9}
+\end{equation}
+其中 $\theta_i$ 的范围是从 $0$ 到 $\pi$，而 $\phi$ 的范围是从 $0$ 到 $2\pi$。我们将极坐标轴方向选在 $\bm{k}$ 方向，(C.8) 式有如下形式
+\begin{equation}
+I(\bm{k}) = \int f(r)\mathrm{e}^{\mathrm{i}kr\cos\theta_1}r^{n-1}(\sin\theta_1)^{n-2}\cdots(\sin\theta_{n-2})^1\mathrm{d}r\,\mathrm{d}\theta_1\cdots\mathrm{d}\theta_{n-2}\mathrm{d}\phi. \tag{C.10}
+\end{equation}
+对角坐标 $\theta_1, \theta_2, \theta_3, \cdots, \theta_{n-2}$ 和 $\phi$ 积分，得到下面的因子
+\[
+\pi^{1/2}\Gamma\left(\frac{n-1}{2}\right)\left(\frac{2}{kr}\right)^{(n-2)/2} J_{(n-2)/2}(kr) \times B\left(\frac{n-2}{2}, \frac{1}{2}\right) B\left(\frac{n-3}{2}, \frac{1}{2}\right)\cdots B\left(1, \frac{1}{2}\right)\cdot 2\pi,
+\]
+其中 $J_\nu(x)$ 是第一类贝塞尔函数，$B(\mu, \nu)$ 是 beta 函数，参见 (B.17) 式和 (B.18) 式。(C.8) 式现在变为
+\begin{equation}
+I(k) = (2\pi)^{n/2}\int_0^\infty f(r)\left(\frac{1}{kr}\right)^{(n-2)/2} J_{(n-2)/2}(kr) r^{n-1}\mathrm{d}r, \tag{C.11}
+\end{equation}
+这是我们的主要结果。
+
+在极限 $k \to 0$ 下，$J_\nu(kr) \to \left(\frac{1}{2}kr\right)^\nu/\Gamma(\nu+1)$，于是有
+\begin{equation}
+I(0) = \frac{2\pi^{n/2}}{\Gamma(n/2)}\int_0^\infty f(r)r^{n-1}\mathrm{d}r, \tag{C.12}
+\end{equation}
+这与 (C.3) 和 (C.7b) 一致。另一方面，如果我们将 $f(r)$ 取为常数，比如 $1/(2\pi)^n$，我们应当得到 $n$ 维狄拉克 $\delta$ 函数的另一个表示式；见 (C.8) 式和 (B.47) 式。这样，我们从 (C.11) 式得到
+\begin{equation}
+\delta(\bm{k}) = \frac{1}{(2\pi)^{n/2}}\int_0^\infty \left(\frac{1}{kr}\right)^{(n-2)/2} J_{(n-2)/2}(kr) r^{n-1}\mathrm{d}r. \tag{C.13}
+\end{equation}
+作为检验，我们在 (C.13) 式的被积函数中引入一个因子 $\exp(-\alpha r^2)$，并求得
+\begin{equation}
+\begin{aligned}
+\delta(\bm{k}) &= \lim_{\alpha \to 0}\frac{1}{(2\pi)^{n/2}}\int_0^\infty \mathrm{e}^{-\alpha r^2}\left(\frac{1}{kr}\right)^{(n-2)/2} J_{(n-2)/2}(kr) r^{n-1}\mathrm{d}r \\
+&= \lim_{\alpha \to 0}\left(\frac{1}{4\pi\alpha}\right)^{n/2}\mathrm{e}^{-k^2/4\alpha},
+\end{aligned} \tag{C.14}
+\end{equation}
+它与 (B.49) 完全一致。另一方面，如果我们使用的因子是 $\exp(-\alpha r)$ 而非 $\exp(-\alpha r^2)$，我们得到
+\begin{equation}
+\delta(\bm{k}) = \lim_{\alpha \to 0}\Gamma\left(\frac{n+1}{2}\right)\frac{\alpha}{\{\pi(k^2 + \alpha^2)\}^{(n+1)/2}}, \tag{C.15}
+\end{equation}
+它是 (B.36) 式的推广。
+
+
+\chapter{玻色--爱因斯坦积分}
+
+在应用玻色--爱因斯坦统计法的理论中，我们遇到一类积分：
+\begin{equation}
+G_\nu(z) = \int_0^\infty \frac{x^{\nu-1}\mathrm{d}x}{z^{-1}\mathrm{e}^x - 1} \quad (0 \leqslant z < 1,\ \nu > 0;\ z = 1,\ \nu > 1). \tag{D.1}
+\end{equation}
+在本附录中，我们打算研究在所述及的参数 $z$ 的范围内 $G_\nu(z)$ 的性态。\footnote{克卢尼曾讨论过 $z > 1$ 情形下 $G_\nu(z)$ 的特性 (Clunie, 1954)。}首先，我们注意到，
+\begin{equation}
+\lim_{z \to 0} G_\nu(z) = \int_0^\infty z\mathrm{e}^{-x} x^{\nu-1}\mathrm{d}x = z\Gamma(\nu). \tag{D.2}
+\end{equation}
+因而，下列做法看来是有用的，引进另一个函数，比如 $g_\nu(z)$，使得对于 $z$ 的所有有关值，有：
+\begin{equation}
+g_\nu(z) \equiv \frac{1}{\Gamma(\nu)}G_\nu(z) = \frac{1}{\Gamma(\nu)}\int_0^\infty \frac{x^{\nu-1}\mathrm{d}x}{z^{-1}\mathrm{e}^x - 1}. \tag{D.3}
+\end{equation}
+
+对于 $z$ 较小的情形，(D.3) 式中的被积函数可以被展开成 $z$ 的幂级数，其结果为：
+\begin{equation}
+g_\nu(z) = \frac{1}{\Gamma(\nu)}\int_0^\infty x^{\nu-1}\sum_{l=1}^\infty (z\mathrm{e}^{-x})^l\mathrm{d}x = \sum_{l=1}^\infty \frac{z^l}{l^\nu} = z + \frac{z^2}{2^\nu} + \frac{z^3}{3^\nu} + \cdots; \tag{D.4}
+\end{equation}
+于是，在 $z \ll 1$ 的情形，对于所有的 $\nu$，函数 $g_\nu(z)$ 的特性就像 $z$ 本身一样。$g_\nu(z)$ 是 $z$ 的单调增函数。在物理上感兴趣的范围内，当 $z \to 1$ 时得到该函数的最大值；因而，对于所有 $\nu > 1$，该函数变成与黎曼（Riemann）$\zeta$ 函数 $\zeta(\nu)$ 完全相同：
+\begin{equation}
+g_\nu(1) = \sum_{l=1}^\infty \frac{1}{l^\nu} = \zeta(\nu) \quad (\nu > 1). \tag{D.5}
+\end{equation}
+一些 $\zeta(\nu)$ 的数值是：
+\begin{align*}
+\zeta(2) &= \frac{\pi^2}{6} \simeq 1.64493, & \zeta(4) &= \frac{\pi^4}{90} \simeq 1.08232, & \zeta(6) &= \frac{\pi^6}{945} \simeq 1.01734, \\
+\zeta\left(\frac{3}{2}\right) &\simeq 2.61238, & \zeta\left(\frac{5}{2}\right) &\simeq 1.34149, & \zeta\left(\frac{7}{2}\right) &\simeq 1.12673,
+\end{align*}
+以及
+\[
+\zeta(3) \simeq 1.20206, \qquad \zeta(5) \simeq 1.03693, \qquad \zeta(7) \simeq 1.00835.
+\]
+
+对于 $\nu \leqslant 1$，函数 $g_\nu(z)$ 当 $z \to 1$ 时发散。$\nu = 1$ 的情形更简单，假设 $g_\nu(z)$ 函数为封闭形式：
+\begin{equation}
+g_1(z) = \int_0^\infty \frac{\mathrm{d}x}{z^{-1}\mathrm{e}^x - 1} = \ln(1 - z\mathrm{e}^{-x})\Big|_0^\infty = -\ln(1 - z). \tag{D.6}
+\end{equation}
+当 $z \to 1$ 时，$g_1(z)$ 以对数发散。令 $z = \mathrm{e}^{-\alpha}$，得到
+\[
+g_1(\mathrm{e}^{-\alpha}) = -\ln(1 - \mathrm{e}^{-\alpha}) \xrightarrow[\alpha \to 0]{} \ln(1/\alpha).
+\]
+当 $\nu < 1$ 时，$g_\nu(\mathrm{e}^{-\alpha})$ 随着 $\alpha \to 0^+$ 的行为可确定如下：
+\begin{equation}
+g_\nu(\mathrm{e}^{-\alpha}) = \frac{1}{\Gamma(\nu)}\int_0^\infty \frac{x^{\nu-1}}{\mathrm{e}^{\alpha+x} - 1}\mathrm{d}x \sim \frac{1}{\Gamma(\nu)}\int_0^\infty \frac{x^{\nu-1}}{\alpha + x}\mathrm{d}x. \tag{D.7}
+\end{equation}
+令 $x = \alpha\tan^2\theta$ 并利用 (B.17) 式，我们求得
+\begin{equation}
+g_\nu(\mathrm{e}^{-\alpha}) \approx \frac{\Gamma(1 - \nu)}{\alpha^{1-\nu}} \quad (0 < \nu < 1). \tag{D.8}
+\end{equation}
+表达式 (D.8) 将函数 $g_\nu(\mathrm{e}^{-\alpha})$ 在 $\alpha = 0$ 的奇点分离出来；函数的其余部分可用 $\alpha$ 的幂次展开，其结果是（参见 Robinson, 1951）
+\begin{equation}
+g_\nu(\mathrm{e}^{-\alpha}) = \frac{\Gamma(1 - \nu)}{\alpha^{1-\nu}} + \sum_{i=0}^\infty \frac{(-1)^i}{i!}\zeta(\nu - i)\alpha^i, \tag{D.9}
+\end{equation}
+$\zeta(s)$ 是黎曼泽塔函数，对所有 $s \neq 1$，它都是解析连续的。
+
+对 $g_\nu(z)$ 做简单的求导便可得到递归关系式
+\begin{equation}
+z\frac{\partial}{\partial z}\bigl[g_\nu(z)\bigr] \equiv \frac{\partial}{\partial(\ln z)}g_\nu(z) = g_{\nu-1}(z). \tag{D.10}
+\end{equation}
+该关系式从级数展开式 (D.4) 很容易便能得到，但也可从定义积分式 (D.3) 推导出来。于是我们有
+\[
+z\frac{\partial}{\partial z}\bigl[g_\nu(z)\bigr] = \frac{z}{\Gamma(\nu)}\int_0^\infty \frac{\mathrm{e}^x x^{\nu-1}\mathrm{d}x}{(\mathrm{e}^x - z)^2}.
+\]
+分部积分后，我们得到
+\[
+z\frac{\partial}{\partial z}\bigl[g_\nu(z)\bigr] = \frac{z}{\Gamma(\nu)}\left[-\frac{x^{\nu-1}}{\mathrm{e}^x - z}\Big|_0^\infty + (\nu - 1)\int_0^\infty \frac{x^{\nu-2}\mathrm{d}x}{\mathrm{e}^x - z}\right].
+\]
+已积分部分在上下限均为零（只要 $\nu > 1$），而未积分部分正好给出 $g_{\nu-1}(z)$。于是递归关系式 (D.10) 对所有 $\nu > 1$ 都成立。
+
+若要让 (D.10) 式成为函数 $g_\nu(z)$ 定义的一部分，我们应将该函数的概念延拓到所有 $\nu$，包括 $\nu \leqslant 0$。按照这样的方法，Robinson 证明 (D.9) 式对所有 $\nu < 1$ 和所有非整 $\nu > 1$ 都适用。对于正整数 $\nu = m$，我们则有
+\begin{equation}
+g_m(\mathrm{e}^{-\alpha}) = \frac{(-1)^{m-1}}{(m - 1)!}\left[\sum_{i=1}^{m-1}\frac{1}{i} - \ln\alpha\right]\alpha^{m-1} + \sum_{\substack{i=0 \\ i \neq m-1}}^\infty \frac{(-1)^i}{i!}\zeta(m - i)\alpha^i. \tag{D.11}
+\end{equation}
+(D.9) 式和 (D.10) 式合在一起，给出了当 $\alpha$ 很小时，函数 $g_\nu(\mathrm{e}^{-\alpha})$ 的完整描述；我们可以检验这两个表达式都符合递归关系式
+\begin{equation}
+\frac{\partial}{\partial\alpha}g_\nu(\mathrm{e}^{-\alpha}) = -g_{\nu-1}(\mathrm{e}^{-\alpha}). \tag{D.12}
+\end{equation}
+
+对于 $\nu = \frac{5}{2}, \frac{3}{2}$ 和 $\frac{1}{2}$ 这些特殊值，我们从 (D.9) 式求得：
+\begin{align}
+g_{5/2}(\alpha) &= 2.36\alpha^{3/2} + 1.34 - 2.61\alpha - 0.730\alpha^2 + 0.0347\alpha^3 + \cdots, \tag{D.13a} \\
+g_{3/2}(\alpha) &= -3.54\alpha^{1/2} + 2.61 + 1.46\alpha - 0.104\alpha^2 + 0.00425\alpha^3 + \cdots, \tag{D.13b} \\
+g_{1/2}(\alpha) &= 1.77\alpha^{-1/2} - 1.46 + 0.208\alpha - 0.0128\alpha^2 + \cdots. \tag{D.13c}
+\end{align}
+这里所引用的诸项在所有的 $\alpha \leqslant 1$ 情形得到的精度好于百分之一。伦敦已经将这些函数在 $0 \leqslant \alpha \leqslant 2$ 范围内的数值列成表格 (London, 1954)。
+
+第 7 章和第 9 章中，相对论性玻色子所涉及的若干重要积分值如下：
+\begin{align}
+\int_0^\infty x^2\ln(1 - \mathrm{e}^{-x})\,\mathrm{d}x &= -2\zeta(4) = -\frac{\pi^4}{45}, \tag{D.14a} \\
+\int_0^\infty \frac{x^2}{\mathrm{e}^x - 1}\,\mathrm{d}x &= 2\zeta(3) \simeq 2.40411, \tag{D.14b} \\
+\int_0^\infty \frac{x^3}{\mathrm{e}^x - 1}\,\mathrm{d}x &= 6\zeta(4) = \frac{\pi^4}{15}. \tag{D.14c}
+\end{align}
+
+
+\chapter{费米--狄拉克积分}
+
+在应用费米--狄拉克统计法的理论中，我们遇到一类积分：
+\begin{equation}
+F_\nu(z) = \int_0^\infty \frac{x^{\nu-1}\mathrm{d}x}{z^{-1}\mathrm{e}^x + 1} \quad (0 \leqslant z < \infty,\ \nu > 0). \tag{E.1}
+\end{equation}
+在本附录中，我们打算研究在参数 $z$ 的整个区域内 $F_\nu(z)$ 的性态。根据与玻色--爱因斯坦积分的情形中相同的理由，我们在这里引进另一个函数 $f_\nu(z)$，以使对于所有的 $z$，有：
+\begin{equation}
+f_\nu(z) \equiv \frac{1}{\Gamma(\nu)}F_\nu(z) = \frac{1}{\Gamma(\nu)}\int_0^\infty \frac{x^{\nu-1}\mathrm{d}x}{z^{-1}\mathrm{e}^x + 1}. \tag{E.2}
+\end{equation}
+对于 $z$ 较小的情形，(E.2) 式中的被积函数可以展开成 $z$ 的幂级数形式，其结果为：
+\begin{equation}
+f_\nu(z) = \frac{1}{\Gamma(\nu)}\int_0^\infty x^{\nu-1}\sum_{l=1}^\infty (-1)^{l-1}(z\mathrm{e}^{-x})^l\mathrm{d}x = \sum_{l=1}^\infty (-1)^{l-1}\frac{z^l}{l^\nu} = z - \frac{z^2}{2^\nu} + \frac{z^3}{3^\nu} - \cdots; \tag{E.3}
+\end{equation}
+因而，在 $z \ll 1$ 时，对于所有的 $\nu$，函数 $f_\nu(z)$ 的特性就像 $z$ 本身一样。
+
+函数 $f_\nu(z)$ 与玻色--爱因斯坦函数 $g_\nu(z)$ 的关系如下：
+\begin{equation}
+f_\nu(z) = g_\nu(z) - 2^{1-\nu}g_\nu(z^2) \quad (0 \leqslant z < 1,\ \nu > 0;\ z = 1,\ \nu > 1). \tag{E.4}
+\end{equation}
+在第 9 章中我们需要确定相对论性费米--狄拉克积分的数值，此时便要用到上面的关系式：
+\begin{align}
+\int_0^\infty x^2\ln(1 + \mathrm{e}^{-x})\,\mathrm{d}x &= \frac{7\pi^4}{360}, \tag{E.5a} \\
+\int_0^\infty \frac{x^2}{\mathrm{e}^x + 1}\,\mathrm{d}x &= \frac{3\zeta(3)}{2} \simeq 1.80309, \tag{E.5b} \\
+\int_0^\infty \frac{x^3}{\mathrm{e}^x + 1}\,\mathrm{d}x &= \frac{7\pi^4}{120}. \tag{E.5c}
+\end{align}
+
+$f_\nu(z)$ 和 $f_{\nu-1}(z)$ 通过递归公式
+\begin{equation}
+z\frac{\partial}{\partial z}\bigl[f_\nu(z)\bigr] \equiv \frac{\partial}{\partial(\ln z)}f_\nu(z) = f_{\nu-1}(z) \tag{E.6}
+\end{equation}
+相联系，这个关系很容易从级数展开 (E.3) 得到，但也能够从积分定义 (E.2) 得到。
+
+为了研究大 $z$ 情形的费米--狄拉克积分的行为，我们引入变量
+\begin{equation}
+\xi = \ln z, \tag{E.7}
+\end{equation}
+因此有
+\begin{equation}
+F_\nu(\mathrm{e}^\xi) \equiv \Gamma(\nu)f_\nu(\mathrm{e}^\xi) = \int_0^\infty \frac{x^{\nu-1}\mathrm{d}x}{\mathrm{e}^{x-\xi} + 1}. \tag{E.8}
+\end{equation}
+对于 $\xi$ 值较大的情形，主要由因子 $(\mathrm{e}^{x-\xi} + 1)^{-1}$ 所控制。该因子与它的极限值，即零（当 $x \to \infty$ 时）和几乎是 $1$（当 $x \to 0$ 时）之间只有在 $x = \xi$ 点邻近有显著偏差（请参看图 E.1）。这个“显著变化区域”的宽度为 $O(1)$，因而远比量级为 $O(\xi)$ 的总有效积分区域小得多。因此，在最低阶近似下，可以用一个阶跃函数代替图 E.1 的实际曲线，阶跃函数如图上的虚线所示。(E.8) 式于是化为：
+\begin{equation}
+F_\nu(\mathrm{e}^\xi) \approx \int_0^\xi x^{\nu-1}\mathrm{d}x = \frac{\xi^\nu}{\nu}, \tag{E.9}
+\end{equation}
+
+\begin{center}
+\input{figures/tikz/figE_1.tex}
+\captionof{figure}{}
+\label{fig:E.1}
+\end{center}
+
+\noindent 因而，相应地
+\begin{equation}
+f_\nu(\mathrm{e}^\xi) \approx \frac{\xi^\nu}{\Gamma(\nu + 1)}. \tag{E.10}
+\end{equation}
+
+为了发展一种更好的近似，我们将 (E.8) 式改写为：
+\begin{equation}
+F_\nu(\mathrm{e}^\xi) = \int_0^\xi x^{\nu-1}\left[1 - \frac{1}{\mathrm{e}^{\xi-x} + 1}\right]\mathrm{d}x + \int_\xi^\infty x^{\nu-1}\frac{1}{\mathrm{e}^{x-\xi} + 1}\mathrm{d}x, \tag{E.11}
+\end{equation}
+并在两个积分中分别作以下代换
+\begin{equation}
+x = \xi - \eta_1 \quad \text{和} \quad x = \xi + \eta_2, \tag{E.12}
+\end{equation}
+其结果为：
+\begin{equation}
+F_\nu(\mathrm{e}^\xi) = \frac{\xi^\nu}{\nu} - \int_0^\xi \frac{(\xi - \eta_1)^{\nu-1}\mathrm{d}\eta_1}{\mathrm{e}^{\eta_1} + 1} + \int_0^\infty \frac{(\xi + \eta_2)^{\nu-1}\mathrm{d}\eta_2}{\mathrm{e}^{\eta_2} + 1}. \tag{E.13}
+\end{equation}
+因为 $\xi \gg 1$，同时仅当 $\eta$ 数量级为 $1$ 时被积函数才是显著的，所以第一个积分中的上限可以用 $\infty$ 代替。而且，可以在两个积分中使用相同的变量 $\eta$，其结果为：
+\begin{align}
+F_\nu(\mathrm{e}^\xi) &\approx \frac{\xi^\nu}{\nu} + \int_0^\infty \frac{(\xi + \eta)^{\nu-1} - (\xi - \eta)^{\nu-1}}{\mathrm{e}^\eta + 1}\mathrm{d}\eta \tag{E.14} \\
+&= \frac{\xi^\nu}{\nu} + 2\sum_{j=1,3,5,\cdots}\binom{\nu - 1}{j}\left[\xi^{\nu-1-j}\int_0^\infty \frac{\eta^j}{\mathrm{e}^\eta + 1}\mathrm{d}\eta\right]; \tag{E.15}
+\end{align}
+在最后一步 (E.15) 式中被积函数中的分子已被展成 $\eta$ 的幂级数。现在
+\begin{equation}
+\frac{1}{\Gamma(j + 1)}\int_0^\infty \frac{\eta^j}{\mathrm{e}^\eta + 1}\mathrm{d}\eta = 1 - \frac{1}{2^{j+1}} + \frac{1}{3^{j+1}} - \cdots = \left(1 - \frac{1}{2^j}\right)\zeta(j + 1); \tag{E.16}
+\end{equation}
+参看 (E.2) 式和 (E.3) 式，其中 $\nu = j + 1$ 和 $z = 1$。将 (E.16) 式代入 (E.15) 式之后，我们求得
+\begin{equation}
+\begin{aligned}
+f_\nu(\mathrm{e}^\xi) &= \frac{\xi^\nu}{\Gamma(\nu + 1)}\left[1 + 2\nu\sum_{j=1,3,5,\cdots}\left\{(\nu - 1)\cdots(\nu - j)\left(1 - \frac{1}{2^j}\right)\frac{\zeta(j + 1)}{\xi^{j+1}}\right\}\right] \\
+&= \frac{\xi^\nu}{\Gamma(\nu + 1)}\left[1 + \nu(\nu - 1)\frac{\pi^2}{6}\frac{1}{\xi^2} + \nu(\nu - 1)(\nu - 2)(\nu - 3)\frac{7\pi^4}{360}\frac{1}{\xi^4} + \cdots\right],
+\end{aligned} \tag{E.17}
+\end{equation}
+此式是所要求的渐近公式——通常称为索末菲引理（请看 Sommerfeld, 1928）。\footnote{罗兹对渐近展开式做了更加细致的研究 (Rhodes, 1950)，后来丁格尔也做了跟进 (Dingle, 1956)，他们证明从 (E.13) 式到 (E.14) 式的过程忽略了一项，对于 $\xi$ 较大的情形，所忽略项的量级为 $\mathrm{e}^{-\xi}$。这项结果就是 $\cos\{(\nu-1)\pi\}F_\nu(\mathrm{e}^{-\xi}) \equiv \cos\{(\nu-1)\pi\}F_\nu(1/z)$。对于 $z$ 较大情形，这项基本上等于 $\cos\{(\nu-1)\pi\}/z$，并且与展开式 (E.17) 中任何诸项比较，它都是可以略而不计的。当然，对于 $\nu = \frac{1}{2}, \frac{3}{2}, \frac{5}{2}, \cdots$，这些都是在费米--狄拉克统计法的大多数重要应用中出现的值，忽略的项是恒等于零的。
+
+对于 $\nu = 2$ 的情形，将忽略项包括进来就可得到恒等式
+\[
+f_2(\mathrm{e}^\xi) + f_2(\mathrm{e}^{-\xi}) = \frac{1}{2}\xi^2 + \frac{\pi^2}{6},
+\]
+此式与 8.3.B 节的内容相关。}
+
+通过相同处理过程，可以导出以下渐近结果：
+\begin{equation}
+\begin{aligned}
+\int_0^\infty \frac{\phi(x)\mathrm{d}x}{\mathrm{e}^{x-\xi} + 1} = &\int_0^\xi \phi(x)\mathrm{d}x + \frac{\pi^2}{6}\left(\frac{\mathrm{d}\phi}{\mathrm{d}x}\right)_{x=\xi} + \frac{7\pi^4}{360}\left(\frac{\mathrm{d}^3\phi}{\mathrm{d}x^3}\right)_{x=\xi} \\
+&+ \frac{31\pi^6}{15120}\left(\frac{\mathrm{d}^5\phi}{\mathrm{d}x^5}\right)_{x=\xi} + \cdots,
+\end{aligned} \tag{E.18}
+\end{equation}
+这个结果很显然是 (E.17) 式的推广。其中，$\phi(x)$ 是 $x$ 的任意品优函数。可以指出，在这个展开式中的数值系数趋于极限值 $2$。
+
+布莱克莫尔 (Blakemore, 1962) 已经将函数 $f_\nu(\mathrm{e}^\xi)$ 在 $-4 \leqslant \xi \leqslant +10$ 范围内的数值列成表格，他的表格涵盖了从 $0$ 到 $+5$ 的所有整数阶和从 $-\frac{1}{2}$ 到 $+\frac{9}{2}$ 的所有半整数阶。
+
+
+\chapter{理想玻色气体的严格分析和玻色--爱因斯坦凝聚的发端}
+
+我们在这个附录中研究理想玻色气体问题，但这里我们不再武断地把 (7.1.2) 式中 $N$ 的初始求和式里面的凝聚项 ($\varepsilon = 0$) 去掉，并把剩余部分近似为从 $\varepsilon = 0$ 到 $\varepsilon = \infty$ 的积分。我们将转而借助一些数学恒等式来直接计算初始求和式，这些恒等式可追溯到泊松和雅可比在 19 世纪早期的工作。很幸运，这些恒等式让我们不再必须用积分近似代替求和，而得到的结果则对任意 $N$ 值都有效（不过对于所有实用性目的而言，我们可以假定 $N \gg 1$）。有关这个方法的相应细节，参见 Pathria (1983) 及其中列举的参考文献。
+
+我们考虑由质量为 $m$ 的粒子构成的理想玻色气体，它囚禁在 $L \times L \times L$ 的立方几何内，并附加周期性边界条件，这样的话单粒子能量本征值是
+\begin{equation}
+\varepsilon = \frac{h^2}{2mL^2}(n_1^2 + n_2^2 + n_3^2), \quad (n_i = 0, \pm 1, \pm 2, \cdots). \tag{F.1}
+\end{equation}
+于是 (7.1.2) 式的求和就有如下形式
+\begin{equation}
+\begin{aligned}
+N &= \sum_\varepsilon (\mathrm{e}^{\alpha+\beta\varepsilon} - 1)^{-1} = \sum_\varepsilon \sum_{j=1}^\infty \mathrm{e}^{-j(\alpha+\beta\varepsilon)} \\
+&= \sum_{j=1}^\infty \mathrm{e}^{-j\alpha}\left[\sum_{n_1}\mathrm{e}^{-jwn_1^2}\sum_{n_2}\mathrm{e}^{-jwn_2^2}\sum_{n_3}\mathrm{e}^{-jwn_3^2}\right],
+\end{aligned} \tag{F.2}
+\end{equation}
+其中 $\alpha = -\mu/kT$，$\beta = 1/kT$，以及
+\begin{equation}
+w = \frac{\beta h^2}{2mL^2} = \pi\left(\frac{\lambda}{L}\right)^2, \tag{F.3}
+\end{equation}
+$\lambda (= h/\sqrt{2\pi mkT})$ 是粒子的平均热波长。
+
+为了计算 (F.2) 中的求和，我们利用泊松求和公式（参考 Schwartz, 1966）：
+\begin{equation}
+\sum_{n=-\infty}^\infty f(n) = \sum_{q=-\infty}^\infty F(q); \quad F(q) = \int_{-\infty}^\infty f(x)\mathrm{e}^{2\pi\mathrm{i}qx}\mathrm{d}x. \tag{F.4}
+\end{equation}
+函数 $F(q)$ 自然而然是初始函数 $f(n)$ 的傅里叶变换。选择 $f(n) = \mathrm{e}^{-jwn^2}$，我们求得重要的恒等式
+\begin{equation}
+\sum_{n=-\infty}^\infty \mathrm{e}^{-jwn^2} = \sqrt{\frac{\pi}{jw}}\sum_{q=-\infty}^\infty \mathrm{e}^{-\pi^2 q^2/jw}. \tag{F.5}
+\end{equation}
+(F.5) 式中 $q = 0$ 的项，假如按照这个问题的通常处理方法，把对 $n$ 的求和换成积分，求得的结果就正好等于这一项。注意到这一点会给我们带来启迪。因此，$q \neq 0$ 的项就表示由于单粒子态的离散性而导致的修正。对 (F.2) 式中三个求和的每一个都利用 (F.5) 式，我们求得
+\begin{equation}
+\begin{aligned}
+N &= \sum_{j=1}^\infty \mathrm{e}^{-j\alpha}\prod_{i=1}^3\left[\sqrt{\frac{\pi}{jw}}\sum_{q_i}\mathrm{e}^{-\pi^2 q_i^2/jw}\right] \\
+&= \left(\frac{\pi}{w}\right)^{3/2}\sum_{\bm{q}}\sum_{j=1}^\infty \frac{\mathrm{e}^{-j\alpha}}{j^{3/2}}\exp\left[-\frac{\pi^2}{jw}(q_1^2 + q_2^2 + q_3^2)\right] \\
+&= \frac{L^3}{\lambda^3}\sum_{j=1}^\infty \left[\frac{\mathrm{e}^{-j\alpha}}{j^{3/2}} + \sideset{}{'}\sum_{\bm{q}}\frac{\mathrm{e}^{-j\alpha}}{j^{3/2}}\exp\left(-\frac{\pi^2}{jw}(q_1^2 + q_2^2 + q_3^2)\right)\right],
+\end{aligned} \tag{F.6}
+\end{equation}
+其中第二个求和项中带撇的求和号表示 $q = 0$ 这一项已从这个求和中取出。
+
+(F.6) 式中 $q = 0$ 的项正是系统中处于激发态的总粒子数的大体积结果，即 $Vg_{3/2}(\mathrm{e}^{-\alpha})/\lambda^3$。在第二个求和项中，对 $j$ 的求和可借助恒等式 (F.4) 的直接推广，即
+\begin{equation}
+\sum_{n=a}^b f(n) = \frac{1}{2}f(a) + \frac{1}{2}f(b) + \sum_{l=-\infty}^\infty F_{a,b}(l); \quad F_{a,b}(l) = \int_a^b f(x)\mathrm{e}^{2\pi\mathrm{i}lx}\mathrm{d}x \tag{F.7}
+\end{equation}
+求出，(F.7) 式中 $a$ 和 $b$ 是满足 $b > a$ 的整数。将 (F.7) 式应用于 (F.6) 式中的带撇求和，我们求得
+\[
+\begin{aligned}
+\sum_{j=1}^\infty j^{-3/2}\mathrm{e}^{-j\alpha}\mathrm{e}^{-\gamma(\bm{q})/j} &= \sum_{j=0}^\infty j^{-3/2}\mathrm{e}^{-j\alpha}\mathrm{e}^{-\gamma(\bm{q})/j} \\
+&= \sqrt{\frac{\pi}{\gamma(\bm{q})}}\sum_{l=-\infty}^\infty \exp\bigl[-2\sqrt{\gamma(\bm{q})}(\alpha + 2\pi\mathrm{i}l)^{1/2}\bigr],
+\end{aligned}
+\]
+其中
+\begin{equation}
+\gamma(\bm{q}) = \frac{\pi^2 q^2}{w} = \frac{\pi L^2 q^2}{\lambda^2} > 0. \tag{F.8}
+\end{equation}
+我们容易注意到，无论 $\alpha$ 取何值，$l \neq 0$ 的项最多是 $\exp(-L/\lambda)$ 数量级，当 $L \gg \lambda$ 时，这些项统统可以忽略。这样的话，如果我们只保留 $l = 0$ 的项，并不会产生出 $(\lambda/L)^n$ 数量级的误差。于是我们求得
+\begin{equation}
+N \approx \frac{L^3}{\lambda^3}\bigl[g_{3/2}(\mathrm{e}^{-\alpha}) + \pi^{1/2}\alpha^{1/2}S(y)\bigr], \tag{F.9}
+\end{equation}
+其中
+\begin{equation}
+S(y) = \sideset{}{'}\sum_{\bm{q}}\frac{\mathrm{e}^{-2R(\bm{q})}}{R(\bm{q})}; \quad R(\bm{q}) = y\sqrt{q_1^2 + q_2^2 + q_3^2}, \tag{F.10}
+\end{equation}
+而 $y$ 则由下式给出
+\begin{equation}
+y = \pi^{1/2}\alpha^{1/2}\frac{L}{\lambda}. \tag{F.11}
+\end{equation}
+从 (13.6.36) 式可以看到，参量 $y$ 是以关联长度 $\xi$ 表示的系统横向维度 $L$ 的测度——确切而言，$y = L/2\xi$。于是我们预期，随着我们降低系统温度并且进入到相变区域，在相变点附近的一个极小温度范围之内，这个参量会从非常大的值变到非常小的值。稍后我们就会考查本问题的这一方面。
+
+在这里，值得注意一下如果把 (F.10) 式中出现的对 $\bm{q}$ 的求和换成积分——这只在 $y \to 0$ 极限下是合理的——由 (F.9) 式我们求得
+\begin{equation}
+N \approx \frac{L^3}{\lambda^3}\left[g_{3/2}(\mathrm{e}^{-\alpha}) + \pi^{1/2}\alpha^{1/2}\left(\frac{\pi}{y^3}\right)\right] = \frac{L^3}{\lambda^3}g_{3/2}(\mathrm{e}^{-\alpha}) + \frac{1}{\alpha}, \tag{F.12}
+\end{equation}
+与 7.1 节中我们求得的大体积结果完美吻合。为了了解做此替换所产生的“误差度”，我们必须更精确地计算这个求和。为此，我们利用另一个数学恒等式，该式由 Chaba 和 Pathria 最先建立 (Chaba and Pathria, 1975)，如下
+\begin{equation}
+\sideset{}{'}\sum_{\bm{q}}\left[\frac{y^2}{q^2(y^2 + \pi^2 q^2)} + \frac{\pi}{q}\mathrm{e}^{-2yq}\right] = 2\pi y + \frac{\pi^2}{y^2} + C_3, \tag{F.13}
+\end{equation}
+其中
+\begin{equation}
+C_3 = \pi\lim_{y\to 0}\left(\sideset{}{'}\sum_{\bm{q}}\frac{\mathrm{e}^{-2yq}}{q} - \int_{\text{所有}\bm{q}}\frac{\mathrm{e}^{-2yq}}{q}\mathrm{d}\bm{q}\right) \simeq -8.9136. \tag{F.14}
+\end{equation}
+有必要注意到常数 $C_3$ 与简单立方晶格的马德隆常数直接相关；参考文献举例而言可看 Harris and Monkhorst (1970)。现在，由于 (F.13) 式等号左边的求和式的第二部分直接正比于 $S(y)$，我们可将 (F.9) 式重写为如下形式
+\begin{equation}
+N \approx \frac{L^3}{\lambda^3}g_{3/2}(\mathrm{e}^{-\alpha}) + \frac{L^2}{\lambda^2}\frac{\pi}{y^2} + \frac{L^2}{\lambda^2}\left(\frac{C_3}{\pi} + 2y - \frac{y^2}{\pi}\sideset{}{'}\sum_{\bm{q}}\frac{1}{q^2(y^2 + \pi^2 q^2)}\right). \tag{F.15}
+\end{equation}
+我们观察到 (F.15) 式等号右边的第二项等于 $1/\alpha$——当 $\alpha \ll 1$ 时它正好是 $N_0$。这样一来，我们的分析中自然而然地产生出了凝聚，而不用像通常的处理那样早早地抽取出来。
+
+现在，鉴于对于小 $\alpha$，
+\begin{equation}
+g_{3/2}(\mathrm{e}^{-\alpha}) \approx \zeta\left(\frac{3}{2}\right) - 2\pi^{1/2}\alpha^{1/2}, \tag{F.16}
+\end{equation}
+(F.15) 式可进一步简化为
+\begin{equation}
+N \approx \frac{L^3}{\lambda^3}\zeta(3/2) + N_0 + \frac{L^2}{\lambda^2}\left(\frac{C_3}{\pi} - \frac{y^2}{\pi}\sideset{}{'}\sum_{\bm{q}}\frac{1}{q^2(y^2 + \pi^2 q^2)}\right). \tag{F.17}
+\end{equation}
+引入大体积临界温度 $T_{\mathrm{c}}(\infty)$，就如 (7.1.24) 式所定义的那样，
+\begin{equation}
+T_{\mathrm{c}}(\infty) = \frac{h^2}{2\pi mk}\left[\frac{N}{L^3\zeta\left(\frac{3}{2}\right)}\right]^{2/3} = T\frac{\lambda^2}{L^2}\left[\frac{N}{\zeta\left(\frac{3}{2}\right)}\right]^{2/3}, \tag{F.18}
+\end{equation}
+我们从 (F.17) 式求得想要的结果，即
+\begin{equation}
+N_0 = N\left[1 - \left(\frac{T}{T_{\mathrm{c}}(\infty)}\right)^{3/2}\right] + \frac{L^2}{\lambda^2}\left(-\frac{C_3}{\pi} + \frac{y^2}{\pi}\sideset{}{'}\sum_{\bm{q}}\frac{1}{q^2(y^2 + \pi^2 q^2)}\right). \tag{F.19}
+\end{equation}
+这个表达式的第一部分是 $N_0$ 的标准大体积结果，而第二部分表示这个量的“有限尺度修正”。更重要的是，这里的主体项是 $N$ 量级，而修正项是 $N^{2/3}$ 量级。在热力学极限下，修正项全然失去了重要性，于是我们就剩下通常处理方法得到的传统结果。
+
+最后，我们研究作为 $T$ 的函数的标度参量 $y$ 的变化；这也使我们能够考查随着温度从高于 $T_{\mathrm{c}}(\infty)$ 降到低于 $T_{\mathrm{c}}(\infty)$，关联长度 $\xi$ 和凝聚分数 $f (= N_0/N)$ 是以何种方式增进的。为此，我们引入标度化温度，定义为 $t = [T - T_{\mathrm{c}}(\infty)]/T_{\mathrm{c}}(\infty)$，并在三个不同的区域中研究该问题：
+
+(a) 对于 $t > 0$，且满足 $1 \gg t \gg N^{-1/3}$，我们利用习题 7.3 所给出的 $\alpha$ 的结果。将该结果结合 (F.11) 式，我们得到
+\begin{align}
+y &\approx \frac{3}{4}\left[\zeta\left(\frac{3}{2}\right)\right]^{2/3} N^{1/3} t, \tag{F.20a} \\
+\xi &\approx \frac{2}{3}\left[\zeta\left(\frac{3}{2}\right)\right]^{-2/3} \ell t^{-1}, \tag{F.20b} \\
+f &\approx \frac{16\pi}{9}\left[\zeta\left(\frac{3}{2}\right)\right]^{-2} N^{-1} t^{-2}, \tag{F.20c}
+\end{align}
+其中 $\ell (= L/N^{1/3})$ 是系统中平均原子间距。
+
+(b) 对于 $|t| = O(N^{-1/3})$，参量 $y = O(1)$，其值必须通过数值方法确定。当 $t = 0$ 时，其值可由方程 $S(y_0) = 2$ 确定；参见 (F.9) 式和 (F.16) 式。我们这就得到：$y_0 \simeq 0.973$。在这个区域中关联长度 $\xi$ 是 $O(L)$，凝聚分数是 $O(N^{-1/3})$。
+
+(c) 对于 $t < 0$，且满足 $1 \gg |t| \gg N^{-1/3}$，我们得到
+\begin{align}
+y &\approx \sqrt{\frac{2\pi}{3}}\left[\zeta\left(\frac{3}{2}\right)\right]^{-1/3} N^{-1/6} |t|^{-1/2}, \tag{F.21a} \\
+\xi &\approx \sqrt{\frac{3}{8\pi}}\left[\zeta\left(\frac{3}{2}\right)\right]^{1/3} \frac{L^{3/2}}{\ell^{1/2}} |t|^{1/2}, \tag{F.21b} \\
+f &\approx \frac{3}{2}|t|. \tag{F.21c}
+\end{align}
+这样我们就看到了在 $t = 0$ 附近的极小温度范围 $O(N^{-1/3})$ 内，参量 $y$ 是如何从 $O(N^{1/3})$ 的值降到 $O(N^{-1/6})$ 的值的，与此同时关联长度 $\xi$ 从 $O(\ell)$ 的值升至 $O(L^{3/2}/\ell^{1/2})$ 的值，以及凝聚分数从 $O(N^{-1})$ 的值升至 $O(1)$ 的值。随着 $N \to \infty$，相变区域塌缩到奇点 $t = 0$，并且玻色--爱因斯坦凝聚现象成为一个临界现象。
+
+
+\chapter{Watson 函数}
+
+在本附录中我们考查函数
+\begin{equation}
+W_d(\phi) = \int_0^\infty \mathrm{e}^{-\phi x}\bigl[\mathrm{e}^{-x}I_0(x)\bigr]^d\mathrm{d}x \tag{G.1}
+\end{equation}
+的渐近行为，其中 $0 \leqslant \phi \ll 1$。首先，我们注意到如果我们令 $\phi = 0$，则积分结果只有在 $d > 2$ 的情况下才是收敛的。为了看清这一点，我们观察到当取 $\phi = 0$ 时，收敛与否主要取决于 $x$ 很大时的情况，在大 $x$ 极限下，被积函数
+\begin{equation}
+\bigl[\mathrm{e}^{-x}I_0(x)\bigr]^d \approx (2\pi x)^{-d/2} \quad (x \gg 1). \tag{G.2}
+\end{equation}
+很清楚，当 $d > 2$ 时，这个积分就将是收敛的；否则就会发散。由此我们得出结论，
+\begin{equation}
+W_d(0) = \int_0^\infty \bigl[\mathrm{e}^{-x}I_0(x)\bigr]^d\mathrm{d}x \tag{G.3}
+\end{equation}
+当 $d > 2$ 时存在。
+
+然后我们再来看导数
+\begin{equation}
+W'_d(\phi) = -\int_0^\infty \mathrm{e}^{-\phi x}\bigl[\mathrm{e}^{-x}I_0(x)\bigr]^d x\,\mathrm{d}x. \tag{G.4}
+\end{equation}
+通过和上面一样的论证，我们可以得出结论，
+\begin{equation}
+W'_d(0) = -\int_0^\infty \bigl[\mathrm{e}^{-x}I_0(x)\bigr]^d x\,\mathrm{d}x \tag{G.5}
+\end{equation}
+当 $d > 4$ 时存在。当 $d < 4$ 时，$W'_d(\phi)$ 随 $\phi \to 0$ 发散的方式如下：
+\begin{equation}
+\begin{aligned}
+W'_d(\phi) &= -\int_0^\infty \mathrm{e}^{-y}\bigl[\mathrm{e}^{-y/\phi}I_0(y/\phi)\bigr]^d \frac{1}{\phi^2}y\,\mathrm{d}y \\
+&\sim -\frac{1}{(2\pi)^{d/2}\phi^{(4-d)/2}}\int_0^\infty \mathrm{e}^{-y}y^{(2-d)/2}\mathrm{d}y \quad (\phi \ll 1) \\
+&= -\frac{\Gamma\{(4 - d)/2\}}{(2\pi)^{d/2}\phi^{(4-d)/2}}.
+\end{aligned} \tag{G.6}
+\end{equation}
+将 (G.6) 式对 $\phi$ 进行积分，同时忆及先前关于 $W_d(0)$ 的评论，我们就能求得想要的结果：
+\begin{equation}
+W_d(\phi) \approx
+\begin{cases}
+(2\pi)^{-d/2}\Gamma\{(2 - d)/2\}\phi^{-(2-d)/2} + \text{常数} & \text{当 } d < 2, \\
+(2\pi)^{-1}\ln(1/\phi) + \text{常数} & \text{当 } d = 2, \\
+W_d(0) - (2\pi)^{-d/2}|\Gamma\{(2 - d)/2\}|\phi^{(d-2)/2} & \text{当 } 2 < d < 4.
+\end{cases} \tag{G.7}
+\end{equation}
+对于 $d > 4$，由于此时 $W_d(0)$ 和 $W'_d(0)$ 均存在，因而我们有较为简单的结果：
+\begin{equation}
+W_d(\phi) \approx W_d(0) - |W'_d(0)|\phi. \tag{G.8}
+\end{equation}
+中间情形 $d = 4$ 所出现的一些问题可通过将积分 (G.4) 拆分为两个部分而得到简化：
+\begin{equation}
+\int_0^\infty = \int_0^1 + \int_1^\infty. \tag{G.9}
+\end{equation}
+第一部分显然是有限的；函数 $W'_4(\phi)$ 随着 $\phi \to 0$ 而呈现出的发散性源于第二部分，当 $\phi \ll 1$ 时，这部分可写作
+\begin{equation}
+\approx -\int_1^\infty \mathrm{e}^{-\phi x}(2\pi x)^{-2} x\,\mathrm{d}x = -\frac{1}{4\pi^2}E_1(\phi), \tag{G.10}
+\end{equation}
+其中 $E_1(\phi)$ 是指数积分；参阅 Abramowitz and Stegun (1964)，第五章。由于当 $\phi \ll 1$ 时，$E_1(\phi) \approx -\ln\phi$，我们可以得出结论
+\begin{equation}
+W'_4(\phi) \approx \frac{1}{4\pi^2}\ln\phi. \tag{G.11}
+\end{equation}
+将 (G.11) 式对 $\phi$ 进行积分，我们求得
+\begin{equation}
+W_4(\phi) \approx W_4(0) - \frac{1}{4\pi^2}\phi\ln(1/\phi). \tag{G.12}
+\end{equation}
+(G.7) 式、(G.8) 式以及 (G.12) 式就是本附录的主要结果。
+
+作为记录，我们在此写出以下两个数：
+\begin{equation}
+W_3(0) = 0.50546, \quad W_4(0) = 0.30987. \tag{G.13}
+\end{equation}
+
+
+\chapter{热力学关系式}
+
+下面四个方程有时被称作为“四大著名公式”，它们给出了偏导数之间的关系。借助它们，我们可以轻而易举地推导出任意一个系集中的热力学关系，也可以得到不同系集之间的变换关系；“系集（assembly）”意指系统所依赖的一组热力学参量。如果 $x, y, z$ 这几个量是互为关联的，那么
+\begin{align}
+\left(\frac{\partial x}{\partial y}\right)_z &= 1\Big/\left(\frac{\partial y}{\partial x}\right)_z, \tag{H.1a} \\
+\left(\frac{\partial}{\partial z}\left(\frac{\partial y}{\partial x}\right)_z\right)_x &= \left(\frac{\partial}{\partial x}\left(\frac{\partial y}{\partial z}\right)_x\right)_z, \tag{H.1b} \\
+\left(\frac{\partial x}{\partial y}\right)_z \left(\frac{\partial y}{\partial z}\right)_x \left(\frac{\partial z}{\partial x}\right)_y &= -1, \tag{H.1c} \\
+\left(\frac{\partial x}{\partial y}\right)_w &= \left(\frac{\partial x}{\partial y}\right)_z + \left(\frac{\partial x}{\partial z}\right)_y \left(\frac{\partial z}{\partial y}\right)_w. \tag{H.1d}
+\end{align}
+
+\section*{熵 $S(N, V, U)$ 和微正则系综}
+
+我们用熵来描述一个封闭、等容、绝热系集，因此它是内能、体积、分子数的函数：
+\begin{align}
+\mathrm{d}S &= \frac{1}{T}\mathrm{d}U + \frac{P}{T}\mathrm{d}V - \frac{\mu}{T}\mathrm{d}N, \tag{H.2a} \\
+\frac{1}{T} &= \left(\frac{\partial S}{\partial U}\right)_{V,N}, \tag{H.2b} \\
+\frac{P}{T} &= \left(\frac{\partial S}{\partial V}\right)_{U,N}, \tag{H.2c} \\
+\frac{\mu}{T} &= -\left(\frac{\partial S}{\partial N}\right)_{U,V}. \tag{H.2d}
+\end{align}
+有关熵的麦克斯韦关系式是
+\begin{align}
+\left(\frac{\partial(1/T)}{\partial V}\right)_{U,N} &= \left(\frac{\partial(P/T)}{\partial U}\right)_{V,N}, \tag{H.3a} \\
+\left(\frac{\partial(1/T)}{\partial N}\right)_{U,V} &= -\left(\frac{\partial(\mu/T)}{\partial U}\right)_{V,N}, \tag{H.3b} \\
+\left(\frac{\partial(P/T)}{\partial N}\right)_{U,V} &= -\left(\frac{\partial(\mu/T)}{\partial V}\right)_{U,N}. \tag{H.3c}
+\end{align}
+熵可通过微正则系综中微观态的数目
+\begin{equation}
+\Gamma(N, V, U; \Delta U) = \operatorname{Tr}\bigl(\Delta_{\Delta U}(U - \mathcal{H})\bigr) \tag{H.4}
+\end{equation}
+来确定，其中 $\mathcal{H}$ 是系统的哈密顿量，而 $\Delta_{\Delta U}(x)$ 则是阶跃函数，在 $0$ 到 $\Delta U$ 区间内它等于 $1$，其他范围内等于零。这里的量 $\Gamma(N, V, U; \Delta U)$ 表示能量处于 $U$ 和 $U + \Delta U$ 之间的离散量子态数目。于是熵就由下式给出
+\begin{equation}
+S(N, V, U) = k\ln\Gamma(N, V, U; \Delta U). \tag{H.5}
+\end{equation}
+大体积系统的熵值并不依赖于 $\Delta U$ 的取值。
+
+\section*{亥姆霍兹自由能 $A(N, V, T) = U - TS$ 和正则系综}
+
+我们用亥姆霍兹自由能来描述一个封闭、等容、等温系集，因此它是温度、体积、分子数的函数：
+\begin{align}
+\mathrm{d}A &= -S\mathrm{d}T - P\mathrm{d}V + \mu\mathrm{d}N, \tag{H.6a} \\
+S &= -\left(\frac{\partial A}{\partial T}\right)_{V,N}, \tag{H.6b} \\
+P &= -\left(\frac{\partial A}{\partial V}\right)_{T,N}, \tag{H.6c} \\
+\mu &= \left(\frac{\partial A}{\partial N}\right)_{T,V}. \tag{H.6d}
+\end{align}
+有关亥姆霍兹自由能的麦克斯韦关系式是
+\begin{align}
+\left(\frac{\partial S}{\partial V}\right)_{T,N} &= \left(\frac{\partial P}{\partial T}\right)_{V,N}, \tag{H.7a} \\
+\left(\frac{\partial S}{\partial N}\right)_{T,V} &= -\left(\frac{\partial\mu}{\partial T}\right)_{V,N}, \tag{H.7b} \\
+\left(\frac{\partial P}{\partial N}\right)_{T,V} &= -\left(\frac{\partial\mu}{\partial V}\right)_{T,N}. \tag{H.7c}
+\end{align}
+通过正则配分函数
+\begin{equation}
+Q_N(V, T) = \operatorname{Tr}\bigl(\exp(-\beta\mathcal{H})\bigr) = \int \mathrm{e}^{-\beta U}\left\{\frac{1}{\Delta U}\Gamma(N, V, U; \Delta U)\right\}\mathrm{d}U, \tag{H.8}
+\end{equation}
+我们可以确定亥姆霍兹自由能
+\begin{equation}
+A(N, V, T) = -kT\ln Q_N(V, T). \tag{H.9}
+\end{equation}
+
+\section*{热力学势 $\Pi(\mu, V, T) = -A + \mu N = PV$ 和巨正则系综}
+
+我们用热力学势来描述一个开放、等容、等温系集，因此它是温度、体积、化学势的函数：
+\begin{align}
+\mathrm{d}\Pi &= S\mathrm{d}T + P\mathrm{d}V + N\mathrm{d}\mu, \tag{H.10a} \\
+S &= \left(\frac{\partial\Pi}{\partial T}\right)_{V,\mu}, \tag{H.10b} \\
+P &= \left(\frac{\partial\Pi}{\partial V}\right)_{T,\mu}, \tag{H.10c} \\
+N &= \left(\frac{\partial\Pi}{\partial\mu}\right)_{T,V}. \tag{H.10d}
+\end{align}
+有关热力学势的麦克斯韦关系式是
+\begin{align}
+\left(\frac{\partial S}{\partial V}\right)_{T,\mu} &= \left(\frac{\partial P}{\partial T}\right)_{V,\mu}, \tag{H.11a} \\
+\left(\frac{\partial S}{\partial\mu}\right)_{T,V} &= \left(\frac{\partial N}{\partial T}\right)_{V,\mu}, \tag{H.11b} \\
+\left(\frac{\partial P}{\partial\mu}\right)_{T,V} &= \left(\frac{\partial N}{\partial V}\right)_{T,\mu}. \tag{H.11c}
+\end{align}
+热力学势的宗量中只有 $V$ 是广延量，因此我们可以这样写：$\Pi(\mu, V, T) = P(\mu, T)V$，这就是说，压强是每单位体积的热力学势。因此，我们可以用压强 $P$、熵密度 $s = S/V$、数密度 $n = N/V$ 写出更简单的热力学关系式：
+\begin{align}
+\mathrm{d}P &= s\mathrm{d}T + n\mathrm{d}\mu, \tag{H.12a} \\
+s &= \left(\frac{\partial P}{\partial T}\right)_\mu, \tag{H.12b} \\
+n &= \left(\frac{\partial P}{\partial\mu}\right)_T, \tag{H.12c} \\
+\left(\frac{\partial s}{\partial\mu}\right)_T &= \left(\frac{\partial n}{\partial T}\right)_\mu. \tag{H.12d}
+\end{align}
+通过巨正则配分函数
+\begin{equation}
+\mathcal{Q}(\mu, V, T) = \operatorname{Tr}\bigl(\exp(-\beta\mathcal{H} + \beta\mu N)\bigr) = \sum_{N=0}^\infty \mathrm{e}^{\beta\mu N} Q_N(V, T), \tag{H.13}
+\end{equation}
+我们可以确定热力学势和压强
+\begin{equation}
+P(\mu, T) = \frac{\Pi(\mu, V, T)}{V} = \frac{kT}{V}\ln\mathcal{Q}(\mu, V, T). \tag{H.14}
+\end{equation}
+
+\section*{吉布斯自由能 $G(N, P, T) = A + PV = U - TS + PV = \mu N$ 和等压系综}
+
+我们用吉布斯自由能来描述一个封闭、等压、等温系集，因此它是温度、压强、分子数的函数：
+\begin{align}
+\mathrm{d}G &= -S\mathrm{d}T + V\mathrm{d}P + \mu\mathrm{d}N, \tag{H.15a} \\
+S &= -\left(\frac{\partial G}{\partial T}\right)_{P,N}, \tag{H.15b} \\
+V &= \left(\frac{\partial G}{\partial P}\right)_{T,N}, \tag{H.15c} \\
+\mu &= \left(\frac{\partial G}{\partial N}\right)_{T,P}. \tag{H.15d}
+\end{align}
+有关吉布斯自由能的麦克斯韦关系式是
+\begin{align}
+\left(\frac{\partial S}{\partial P}\right)_{T,N} &= -\left(\frac{\partial V}{\partial T}\right)_{P,N}, \tag{H.16a} \\
+\left(\frac{\partial S}{\partial N}\right)_{T,P} &= -\left(\frac{\partial\mu}{\partial T}\right)_{P,N}, \tag{H.16b} \\
+\left(\frac{\partial V}{\partial N}\right)_{T,P} &= \left(\frac{\partial\mu}{\partial P}\right)_{T,N}. \tag{H.16c}
+\end{align}
+吉布斯自由能的宗量中只有 $N$ 是广延量，因此我们可以这样写：$G(N, P, T) = N\mu(P, T)$，这就是说，化学势是每个粒子的吉布斯自由能。因此，我们可以用压强 $P$、每个粒子的熵 $s = S/N$、比体积 $v = V/N$ 写出更简单的热力学关系式：
+\begin{align}
+\mathrm{d}\mu &= -s\mathrm{d}T + v\mathrm{d}P, \tag{H.17a} \\
+s &= -\left(\frac{\partial\mu}{\partial T}\right)_P, \tag{H.17b} \\
+v &= \left(\frac{\partial\mu}{\partial P}\right)_T, \tag{H.17c} \\
+\left(\frac{\partial s}{\partial P}\right)_T &= -\left(\frac{\partial v}{\partial T}\right)_P. \tag{H.17d}
+\end{align}
+通过等压配分函数
+\begin{equation}
+Y_N(P, T) = \operatorname{Tr}\bigl(\exp(-\beta\mathcal{H} - \beta PV)\bigr) = \frac{1}{\lambda^3}\int_0^\infty \mathrm{e}^{-\beta PV} Q_N(V, T)\,\mathrm{d}V, \tag{H.18}
+\end{equation}
+我们可以确定吉布斯自由能和化学势；这里出现了热德布罗意波长的 $3$ 次方，目的是使得配分函数无量纲化，它在经典热力学极限下是无关紧要的。于是我们有如下结果
+\begin{equation}
+G(N, P, T) = N\mu(P, T) = -kT\ln Y_N(P, T). \tag{H.19}
+\end{equation}
+人们常在计算机模拟中使用等压系综，这样可以避开一级相变中出现的二相共存区域。
+
+\section*{内能 $U(N, V, S)$}
+
+我们用内能来描述一个封闭、等容、绝热系集，因此它是熵、体积、分子数的函数：
+\begin{align}
+\mathrm{d}U &= T\mathrm{d}S - P\mathrm{d}V + \mu\mathrm{d}N, \tag{H.20a} \\
+T &= \left(\frac{\partial U}{\partial S}\right)_{V,N}, \tag{H.20b} \\
+P &= -\left(\frac{\partial U}{\partial V}\right)_{S,N}, \tag{H.20c} \\
+\mu &= \left(\frac{\partial U}{\partial N}\right)_{S,V}. \tag{H.20d}
+\end{align}
+有关内能的麦克斯韦关系式是
+\begin{align}
+\left(\frac{\partial T}{\partial V}\right)_{S,N} &= -\left(\frac{\partial P}{\partial S}\right)_{V,N}, \tag{H.21a} \\
+\left(\frac{\partial T}{\partial N}\right)_{S,V} &= \left(\frac{\partial\mu}{\partial S}\right)_{V,N}, \tag{H.21b} \\
+\left(\frac{\partial P}{\partial N}\right)_{S,V} &= -\left(\frac{\partial\mu}{\partial V}\right)_{S,N}. \tag{H.21c}
+\end{align}
+
+\section*{焓 $H(N, P, S) = U + PV$}
+
+我们用焓来描述一个封闭、等压、绝热系集，因此它是熵、压强、分子数的函数：
+\begin{align}
+\mathrm{d}H &= T\mathrm{d}S + V\mathrm{d}P + \mu\mathrm{d}N, \tag{H.22a} \\
+T &= \left(\frac{\partial H}{\partial S}\right)_{P,N}, \tag{H.22b} \\
+V &= \left(\frac{\partial H}{\partial P}\right)_{S,N}, \tag{H.22c} \\
+\mu &= \left(\frac{\partial H}{\partial N}\right)_{S,P}. \tag{H.22d}
+\end{align}
+有关焓的麦克斯韦关系式是
+\begin{align}
+\left(\frac{\partial T}{\partial P}\right)_{S,N} &= \left(\frac{\partial V}{\partial S}\right)_{P,N}, \tag{H.23a} \\
+\left(\frac{\partial T}{\partial N}\right)_{S,P} &= \left(\frac{\partial\mu}{\partial S}\right)_{P,N}, \tag{H.23b} \\
+\left(\frac{\partial V}{\partial N}\right)_{S,P} &= \left(\frac{\partial\mu}{\partial P}\right)_{S,N}. \tag{H.23c}
+\end{align}
+化学家常使用这个系集来描述在实验室固定压强环境中发生的化学反应，反应速度非常之快，因此系统与环境之间来不及有大量热能交换。
+
+\section*{磁自由能 $F(T, B) = U(S, M) - TS - BM$}
+
+我们用磁自由能来描述处于温度 $T$ 和磁场 $B$ 环境中，具有固定数目磁偶极子的系统。热力学关系式和麦克斯韦关系式是
+\begin{align}
+\mathrm{d}F &= -S\mathrm{d}T - M\mathrm{d}B, \tag{H.24a} \\
+S &= -\left(\frac{\partial F}{\partial T}\right)_B, \tag{H.24b} \\
+M &= -\left(\frac{\partial F}{\partial B}\right)_T, \tag{H.24c} \\
+\left(\frac{\partial S}{\partial B}\right)_T &= \left(\frac{\partial M}{\partial T}\right)_B. \tag{H.24d}
+\end{align}
+这一系集是用定场正则系综来定义的，对于自旋为 $\{\bm{s}_i\}$、偶极矩 $\mu$、交换能 $J_{ij}$ 的系统，正则配分函数是
+\begin{equation}
+Q_N(T, B) = \operatorname{Tr}\bigl(\exp(-\beta\mathcal{H})\bigr) = \sum_{\{\bm{s}\}} \exp\left(\sum_{(i,j)} K_{ij}\bm{s}_i\cdot\bm{s}_j + b\sum_i s_{z,i}\right), \tag{H.25}
+\end{equation}
+其中耦合常数 $K_{ij} = J_{ij}/kT$，外场耦合是 $b = \mu B/kT$。于是磁自由能由下式给出
+\begin{equation}
+F(T, B) = -kT\ln Q_N(T, B). \tag{H.26}
+\end{equation}
+
+\section*{下凸性和方差}
+
+熵 $S$ 的下凸性（convexity）（可由热力学第二定律得出）要求自由能的所有二阶导数的符号都相同。这些导数全都与一些统计量的方差成正比。重要的例子有比热、等温压缩率和磁化率：
+\begin{align}
+C_V &= T\left(\frac{\partial S}{\partial T}\right)_{V,N} = -T\left(\frac{\partial^2 A}{\partial T^2}\right)_{V,N} = \frac{\langle\mathcal{H}^2\rangle - \langle\mathcal{H}\rangle^2}{kT^2} \geqslant 0, \tag{H.27} \\
+\kappa_T &= \frac{1}{n^2}\left(\frac{\partial n}{\partial\mu}\right)_T = \frac{1}{n^2}\left(\frac{\partial^2 P}{\partial\mu^2}\right)_T = \left(\frac{1}{nkT}\right)\frac{\langle N^2\rangle - \langle N\rangle^2}{\langle N\rangle} \geqslant 0, \tag{H.28} \\
+\chi_T &= \left(\frac{\partial M}{\partial H}\right)_T = -\left(\frac{\partial^2 F}{\partial H^2}\right)_T = \frac{\langle M^2\rangle - \langle M\rangle^2}{kT} \geqslant 0. \tag{H.29}
+\end{align}
+
+
+\chapter{伪随机数}
+
+计算机模拟运算中所使用到的随机数其实并不是真正随机的，它们实际上都是伪随机数。伪随机数尽可能地表现出随机数列的特征，但它们是用简单的整数算法生成的。“任何设想用算术方法生成随机数字的人无疑都是走火入魔了，我们已经多次指出过这样是产生不了随机数的——有一些方法能够生成随机数，但是严格的算术方法是不行的。” (von Neumann, 1951) 冯·诺伊曼的这句名言并非意在阻止人们使用伪随机数，而是要促使伪随机数的使用者们去了解伪随机数是如何生成的、它们的统计性质、还有它们潜在的缺陷。在许多领域的计算机模拟计算中，伪随机数生成器都是必不可少的，但我们在对其进行充分的测试之前不应该盲目地信任它。有大量文献从理论角度阐述了创建及通过实际操作检测伪随机数生成器的方法，读者可以参阅 Knuth (1997), L'Ecuyer (1988, 1999)，以及 Press et al. (2007)。
+
+最常使用、也经过了最多测试的一类伪随机数生成器，基于大数（通常是素数）的整数算术模。最简单的一类生成器使用素数模线性同余方法，它们（伪）随机地生成 $[1, 2, \cdots, m - 1]$ 范围内的数字，其中 $m$ 是一个素数。新数字的产生基于先前的数字，公式是
+\begin{equation}
+r_j = a r_{j-1} \bmod m, \tag{I.1}
+\end{equation}
+其中乘子 $a$ 是一个小于 $m$ 的整数，我们谨慎地选择它，并通过实际操作来检测它。如果 $a$ 选得合适，那么在调用 $m - 1$ 次生成器之后，所生成的整数序列应当包含 $[1, 2, \cdots, m - 1]$ 中的所有整数，每个整数都严格出现一次；在这之后序列才会出现重复数字。用 $m^{-1}$ 对所得序列做浮点乘法，我们就能得到开区间 $(0, 1)$ 范围内的伪随机浮点数。这样能够生成 $0$ 到 $1$ 之间均匀分布的 $m - 1$ 个浮点数，而浮点数 $0.0$ 和 $1.0$ 则不会出现在序列中。操作中所选用的模数一般小于 $2^{31}$，这样我们就能用 $4$ 个字节来表示它。这种形式的生成器会在大约 $20$ 亿次调用后重复。在某些应用中，这可能是没问题的，但对于用作科研的代码而言，往往是不合适的。即使是并不复杂的模拟也会耗尽这一简单的生成器。不过，我们可以组合不同模和不同乘子的线性同余生成器，这样给出的周期就会长得多，统计关联性也更小 (L'Ecuyer, 1988)。下面的算法，是组合使用两个线性同余生成器来生成均匀分布伪随机浮点数 $r$，相比起使用单个生成器，这个算法所得到的不重复数字序列要长得多。
+
+\medskip
+\noindent\textbf{算法}
+\begin{align*}
+&q_j = a_1 q_{j-1} \bmod m_1 \\
+&s_j = a_2 s_{j-1} \bmod m_2 \\
+&z = (q_j - s_j) \\
+&\text{if } z \leqslant 0,\ \text{then } z = z + m_1 - 1 \\
+&r = z m_1^{-1}
+\end{align*}
+\medskip
+
+组合生成器的周期长度等于素数因子 $m_1 - 1$ 和 $m_2 - 1$（两者不相等）的乘积。L'Ecuyer 推荐如下乘子和模 (L'Ecuyer, 1988)：$m_1 = 2147483563 = 2^{31} - 85$，$a_1 = 40014$，$m_2 = 2147483399 = 2^{31} - 249$，$a_2 = 40692$。这两个生成器的每一个都在谱测试以及其他关联测试中表现得很好 (Knuth, 1997)，另外 $(m_1 - 1)/2$ 和 $(m_2 - 1)/2$ 是互质的，因此这个生成器的周期是 $2.3 \times 10^{18}$。由于 $a_i m_i < 2^{53}$，我们可以很容易地在使用 IEEE 双精度浮点数计算的高级语言中实现它。L'Ecuyer 和 Press 等人也展示了如何通过 $4$ 字节整数计算来实现这个生成器 (L'Ecuyer, 1988 和 Press et al., 2007)。我们也可以打乱伪随机数字的实际次序，这样就能提高统计性 (Bays and Durham, 1976)。
+
+还有一些其他种类的随机数算法以及许多可用的优秀生成器，它们在计算机领域经过了大量的测试，在科研领域得到了广泛的应用；相关总结见 Newman and Barkema (1999)、Gentle (2003)，以及 Landau and Binder (2009)。然而，注意到伪随机数序列中微乎其微的关联能够产生极大的偏差（相较于严格解而言），因此使用生成器时必须多加小心；参见 Ferrenberg, Landau and Wong (1992), Beale (1996)，以及图 I.1。不同种类的生成器具有不同的关联性质，因此，在测试计算代码时，改用一下基于不同算法的生成器有时候会是一个管用的策略。
+
+\section*{高斯分布伪随机数}
+
+人们经常需要从高斯分布中抽取伪随机数，这个高斯分布中心在原点，方差为 $1$：$P(g) = \exp(-g^2/2)/\sqrt{2\pi}$。以下算法基于 Box 和 Muller 的算法 (Box and Muller, 1958)，可以从一对对均匀伪随机数生成高斯分布伪随机数。
+
+\medskip
+\noindent\textbf{算法}
+
+从均匀分布伪随机数 $x$ 和 $y$ 生成一对高斯分布伪随机数 $g_1$ 和 $g_2$。
+\begin{align*}
+&\text{REPEAT} \\
+&\quad x = 2\,\operatorname{rand}() - 1.0 \\
+&\quad y = 2\,\operatorname{rand}() - 1.0 \\
+&\quad s = x^2 + y^2 \\
+&\text{UNTIL } s < 1 \\
+&\quad w = \sqrt{\frac{-2\ln s}{s}} \\
+&\quad g_1 = xw \\
+&\quad g_2 = yw
+\end{align*}
+\medskip
+
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\input{figures/tikz/figI_1.tex}
+\captionof{figure}{(a) $32 \times 32$ 伊辛晶格在临界温度上能量的严格分布（实线表示）和使用 Wolff 蒙特卡罗算法从 $10^7$ 个位形计算出的分布，后者所用的伪随机数生成器基于 R250 反馈移位寄存器（误差棒表示）。\protect\footnotemark 图中也给出了使用 Wolff 蒙特卡罗算法、结合《数值分析方法库》(Press et al., 2007) 的 \texttt{ran2()} 计算得到的分布，不过在图示的尺度下，这个分布难以与严格分布的实线区分开来。(b) 蒙特卡罗结果与严格分布的偏差，单位是每个点的统计不确定性。$+$ 号表示 \texttt{ran2()} 的结果，$\times$ 号表示反馈移位寄存器的结果。这两种情形的 $\chi^2$ 值，一者有 $210$ 个非零点，给出 $\chi^2 = 190$，另一者有 $217$ 个非零点，给出 $\chi^2 = 2.8 \times 10^4$，算出的偏差分别是 $-0.95\sigma$ 和 $1300\sigma$；参见 13.4.A 节和 Beale (1996)。}
+\label{fig:I.1}
+\end{minipage}
+\end{center}
+\footnotetext{即使是被广泛使用且深得信赖的伪随机数生成器也有可能被证明存在一些细微的关联，以致于对某些蒙特卡罗模拟的结果产生不利影响。R250 反馈移位寄存器就是这样一个例子。R250 可生成四字节正伪随机整数 $0 \leqslant r_i < 2^{31}$，其方法是记录下先前的 $250$ 个随机整数，通过对其中的两个数做“异或”运算来生成新伪随机数：$r_i = r_{i-103} \wedge r_{j-250}$。和其他生成器一样，我们也可通过将伪随机整数除以 $2^{31}$ 来产生 $[0, 1]$ 范围内的浮点数。这一反馈移位寄存器算法速度非常快，并且伪随机数对之间的非关联性是相当好的：$\langle r_k r_{k-i}\rangle = 1/4$，其中 $i \neq 0$。三个伪随机数之间也是非关联的，$\langle r_k r_{k-i} r_{k-j}\rangle = 1/8$，唯有这样一组数的关联是例外：$\langle r_k r_{k-103} r_{k-250}\rangle$，可以证明它给出 $(6/7)(1/8)$，而非正确值 $1/8$；参见 Heuer, Dunweg, and Ferrenberg (1997)。所有包含这样三个数的高阶关联都受到类似的影响。这里三个数之间的关联偏差了 $14\%$，这会大大影响到蒙特卡罗的结果 (Ferrenberg, Landau and Wong, 1992; Beale, 1996)。}

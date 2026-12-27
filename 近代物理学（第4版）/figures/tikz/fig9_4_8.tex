@@ -1,0 +1,56 @@
+\begin{tikzpicture}
+% ===== (a) 大统一理论预言 =====
+\begin{scope}[xshift=0cm]
+\begin{axis}[
+    width=0.45\textwidth,
+    height=5.2cm,
+    xmin=0, xmax=20,
+    ymin=0, ymax=85,
+    xtick={2, 6, 10, 14, 18},
+    xticklabels={$10^2$, $10^6$, $10^{10}$, $10^{14}$, $10^{18}$},
+    ytick={0, 20, 40, 60, 80},
+    ylabel={$\alpha^{-1}$},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+]
+% α1^-1 (U(1))
+\addplot[line width=0.9pt, blue!75!black] coordinates {(2, 60) (15, 38) (19, 32)};
+% α2^-1 (SU(2))
+\addplot[line width=0.9pt, red!75!black] coordinates {(2, 30) (15, 45) (19, 49)};
+% α3^-1 (SU(3))
+\addplot[line width=0.9pt, green!55!black] coordinates {(2, 10) (15, 42) (19, 52)};
+
+\node[font=\scriptsize, anchor=south] at (axis cs:2.2, 61) {$\alpha_1^{-1}$};
+\node[font=\scriptsize, anchor=south] at (axis cs:2.2, 31) {$\alpha_2^{-1}$};
+\node[font=\scriptsize, anchor=south] at (axis cs:2.2, 11) {$\alpha_3^{-1}$};
+\node[font=\footnotesize] at (axis cs:10, 72) {(a)};
+\end{axis}
+\end{scope}
+
+% ===== (b) 超对称理论预言 =====
+\begin{scope}[xshift=6.4cm]
+\begin{axis}[
+    width=0.45\textwidth,
+    height=5.2cm,
+    xmin=0, xmax=20,
+    ymin=0, ymax=85,
+    xtick={2, 6, 10, 14, 18},
+    xticklabels={$10^2$, $10^6$, $10^{10}$, $10^{14}$, $10^{18}$},
+    ytick={0, 20, 40, 60, 80},
+    tick label style={font=\scriptsize},
+    label style={font=\footnotesize},
+]
+% 三条线在 10^16 GeV 处精确交汇于 α^-1 ≈ 25
+\addplot[line width=0.9pt, blue!75!black] coordinates {(2, 60) (16, 25) (19, 17.5)};
+\addplot[line width=0.9pt, red!75!black] coordinates {(2, 30) (16, 25) (19, 23.9)};
+\addplot[line width=0.9pt, green!55!black] coordinates {(2, 10) (16, 25) (19, 28.2)};
+
+\node[font=\scriptsize, anchor=south] at (axis cs:2.2, 61) {$\alpha_1^{-1}$};
+\node[font=\scriptsize, anchor=south] at (axis cs:2.2, 31) {$\alpha_2^{-1}$};
+\node[font=\scriptsize, anchor=south] at (axis cs:2.2, 11) {$\alpha_3^{-1}$};
+\node[font=\footnotesize] at (axis cs:10, 72) {(b)};
+\end{axis}
+\end{scope}
+
+\node[font=\footnotesize] at (5.6, -0.88) {$\lg Q$ (GeV)};
+\end{tikzpicture}

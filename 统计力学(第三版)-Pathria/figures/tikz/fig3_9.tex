@@ -1,0 +1,72 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=7.8cm,
+    height=7.8cm,
+    xmin=0, xmax=42,
+    ymin=0, ymax=7.1,
+    axis lines=left,
+    axis line style={-},
+    tick style={black, thin},
+    xtick={0,10,20,30,40},
+    ytick={0,1,2,3,4,5,6,7},
+    yticklabels={0,1.00,2.00,3.00,4.00,5.00,6.00,7.00},
+    xlabel={$(10^{-3}H/T)/(\mathrm{Gs/K})\longrightarrow$},
+    ylabel={$\dfrac{\bar{\mu}_z}{\mu_{\mathrm{B}}}\longrightarrow$},
+    ylabel style={at={(-0.14,0.5)}, anchor=south},
+    clip=true,
+    samples=160,
+  ]
+    % mu_B / k = 6.717e-5 K/Gs => for x_axis u = 10^-3 H/T (Gs/K), alpha = 0.06717*u
+    % Curve I: 钾铬矾 (J=3/2, g=2), g*J = 3, x = 3*alpha = 0.2015*u
+    \addplot[smooth, line width=0.9pt, black, domain=0.05:40]
+      {3*((4/3)*(exp(4*(0.2015*x)/3)+exp(-4*(0.2015*x)/3))/(exp(4*(0.2015*x)/3)-exp(-4*(0.2015*x)/3))
+          -(1/3)*(exp((0.2015*x)/3)+exp(-(0.2015*x)/3))/(exp((0.2015*x)/3)-exp(-(0.2015*x)/3)))};
+    % Curve II: 铁铵矾 (J=5/2, g=2), g*J = 5, x = 5*alpha = 0.3359*u
+    \addplot[smooth, line width=0.9pt, black, domain=0.05:40]
+      {5*((6/5)*(exp(6*(0.3359*x)/5)+exp(-6*(0.3359*x)/5))/(exp(6*(0.3359*x)/5)-exp(-6*(0.3359*x)/5))
+          -(1/5)*(exp((0.3359*x)/5)+exp(-(0.3359*x)/5))/(exp((0.3359*x)/5)-exp(-(0.3359*x)/5)))};
+    % Curve III: 八水硫酸钆 (J=7/2, g=2), g*J = 7, x = 7*alpha = 0.4702*u
+    \addplot[smooth, line width=0.9pt, black, domain=0.05:40]
+      {7*((8/7)*(exp(8*(0.4702*x)/7)+exp(-8*(0.4702*x)/7))/(exp(8*(0.4702*x)/7)-exp(-8*(0.4702*x)/7))
+          -(1/7)*(exp((0.4702*x)/7)+exp(-(0.4702*x)/7))/(exp((0.4702*x)/7)-exp(-(0.4702*x)/7)))};
+
+    % 实验数据点示意 (Henry, 1952)
+    % 1.30 K (o)
+    \addplot[only marks, mark=o, mark size=1.4pt, black] coordinates {
+      (16, 2.74) (22, 2.90) (28, 2.95) (33, 2.97)
+      (18, 4.78) (25, 4.92) (34, 4.97)
+      (18, 6.82) (25, 6.92) (35, 6.97)
+    };
+    % 2.00 K (*)
+    \addplot[only marks, mark=*, mark size=1.2pt, black] coordinates {
+      (10, 2.38) (15, 2.70) (20, 2.86)
+      (12, 4.45) (18, 4.78) (24, 4.91)
+      (12, 6.45) (18, 6.82) (24, 6.92)
+    };
+    % 3.00 K (triangle)
+    \addplot[only marks, mark=triangle, mark size=1.5pt, black] coordinates {
+      (5, 1.50) (10, 2.38) (14, 2.65)
+      (6, 3.12) (10, 4.18) (14, 4.62)
+      (6, 4.82) (10, 6.18) (14, 6.62)
+    };
+    % 4.21 K (square)
+    \addplot[only marks, mark=square, mark size=1.3pt, black] coordinates {
+      (2.5, 0.82) (5, 1.50) (8, 2.10)
+      (3, 1.75) (6, 3.12) (9, 4.00)
+      (3, 2.85) (6, 4.82) (9, 5.95)
+    };
+
+    % 曲线编号
+    \node[font=\small] at (axis cs:38.5,2.60) {I};
+    \node[font=\small] at (axis cs:38.5,4.58) {II};
+    \node[font=\small] at (axis cs:38.5,6.55) {III};
+
+    % 温度图例
+    \node[draw=none, fill=white, inner sep=2pt, anchor=south east, align=left, font=\scriptsize]
+      at (axis cs:38,0.35)
+      {$\circ\ 1.30\ \mathrm{K}$\\
+       $\bullet\ 2.00\ \mathrm{K}$\\
+       $\triangle\ 3.00\ \mathrm{K}$\\
+       $\square\ 4.21\ \mathrm{K}$};
+  \end{axis}
+\end{tikzpicture}

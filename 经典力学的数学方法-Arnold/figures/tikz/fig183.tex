@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % 3D axes (p, q, t)
+  \draw[->] (0,0) -- (6.2,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,3.2) node[above] {$q$};
+  \draw[->] (0,0) -- (-1.4,-1.25) node[below left] {$p$};
+
+  % Plane t = t_0
+  \coordinate (A0) at (1.5,-0.8);
+  \coordinate (B0) at (2.4,0.2);
+  \coordinate (C0) at (2.4,2.8);
+  \coordinate (D0) at (1.5,1.8);
+  \fill[gray!10, opacity=0.7] (A0) -- (B0) -- (C0) -- (D0) -- cycle;
+  \draw[thin, gray!70] (A0) -- (B0) -- (C0) -- (D0) -- cycle;
+  \node[below] at (1.8,-0.85) {$t_0$};
+
+  % Plane t = t_1
+  \coordinate (A1) at (4.3,-0.8);
+  \coordinate (B1) at (5.2,0.2);
+  \coordinate (C1) at (5.2,2.8);
+  \coordinate (D1) at (4.3,1.8);
+  \fill[gray!10, opacity=0.7] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+  \draw[thin, gray!70] (A1) -- (B1) -- (C1) -- (D1) -- cycle;
+  \node[below] at (4.6,-0.85) {$t_1$};
+
+  % Tube streamlines between gamma and g_{t_0}^{t_1} gamma
+  \draw[thick] (1.95, 1.9) .. controls (3.0, 2.15) and (3.8, 2.05) .. (4.75, 2.2);
+  \draw[thick] (1.95, 0.35) .. controls (3.0, 0.5) and (3.8, 0.4) .. (4.75, 0.65);
+  \draw[thin, gray!75] (1.72, 1.15) .. controls (2.9, 1.35) and (3.7, 1.25) .. (4.5, 1.45);
+  \draw[thin, dashed, gray!65] (2.18, 1.1) .. controls (3.1, 1.25) and (3.9, 1.18) .. (4.98, 1.4);
+
+  % Loop gamma in t_0 plane
+  \draw[very thick, blue!75!black] (1.95, 1.12) ellipse [x radius=0.25, y radius=0.78];
+  \draw[->, very thick, blue!75!black] (1.71, 1.25) -- (1.71, 1.05);
+  \node[left] at (1.65, 1.15) {$\gamma$};
+
+  % Loop g_{t_0}^{t_1} gamma in t_1 plane
+  \draw[very thick, blue!75!black] (4.75, 1.42) ellipse [x radius=0.25, y radius=0.78];
+  \draw[->, very thick, blue!75!black] (4.51, 1.55) -- (4.51, 1.35);
+  \node[right] at (5.05, 1.42) {$g_{t_0}^{t_1}\gamma$};
+\end{tikzpicture}

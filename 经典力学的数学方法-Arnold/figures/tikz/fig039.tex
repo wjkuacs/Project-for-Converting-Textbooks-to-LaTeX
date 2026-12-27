@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % System I (left oval/blob)
+  \draw[thick, fill=blue!6] (-1.8,0) ellipse (1.55 and 1.15);
+  \node[font=\small] at (-2.75,0.65) {$\mathrm{I}$};
+
+  % System II (right oval/blob)
+  \draw[thick, fill=gray!8] (1.9,0.1) ellipse (1.25 and 1.0);
+  \node[font=\small] at (2.65,0.65) {$\mathrm{II}$};
+
+  % Points inside System I
+  \coordinate (A) at (-2.3,-0.35);
+  \coordinate (B) at (-1.1,0.30);
+  \fill (A) circle (1.8pt);
+  \fill (B) circle (1.8pt);
+
+  % Internal interaction forces inside I
+  \draw[thin, gray] (A) -- (B);
+  \draw[->, thick, blue!75!black] (A) -- ($(A)!0.38!(B)$);
+  \draw[->, thick, blue!75!black] (B) -- ($(B)!0.38!(A)$);
+
+  % Point inside System II exerting external force on B in I
+  \coordinate (C) at (1.55,-0.15);
+  \fill (C) circle (1.8pt);
+  \draw[dashed, gray] (B) -- (C);
+  \draw[->, very thick, red!75!black] (B) -- ($(B)!0.32!(C)$) node[above right, font=\footnotesize] {$\boldsymbol{F}_i'$};
+
+  % Another point in II
+  \fill (2.25,-0.35) circle (1.8pt);
+\end{tikzpicture}

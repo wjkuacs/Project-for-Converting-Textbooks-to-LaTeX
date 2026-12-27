@@ -1,0 +1,35 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+% ===== 左旋中微子 =====
+\begin{scope}[xshift=0cm]
+    % 后半圆弧（绕行方向）
+    \draw[line width=1.1pt, blue!70!black] (0, -0.55) arc (-90:90:0.28 and 0.55);
+    % 动量轴线
+    \draw[->, line width=1.2pt, black] (1.05, 0) -- (-1.35, 0) node[left] {动量 $\bm{p}$};
+    % 自旋箭头（与动量反向）
+    \draw[->, line width=0.9pt, red!75!black] (0.0, -0.78) -- (1.05, -0.78) node[right] {自旋 $\bm{s}$};
+    % 前半圆弧 + 箭头（左旋）
+    \draw[->, line width=1.1pt, blue!70!black] (0, 0.55) arc (90:255:0.28 and 0.55);
+    % 粒子中心
+    \filldraw[fill=blue!75!black, draw=white, line width=0.6pt] (0, 0) circle (3.5pt);
+    \node[above=2pt] at (0.05, 0.55) {$\nu$};
+    % 底部说明
+    \node[align=center, font=\small] at (0, -1.45) {中微子\\[-1pt]左旋 ($H=-1$)};
+\end{scope}
+
+% ===== 右旋反中微子 =====
+\begin{scope}[xshift=5.6cm]
+    % 后半圆弧
+    \draw[line width=1.1pt, blue!70!black] (0, -0.55) arc (-90:90:0.28 and 0.55);
+    % 动量轴线
+    \draw[->, line width=1.2pt, black] (-1.05, 0) -- (1.35, 0) node[right] {动量 $\bm{p}$};
+    % 自旋箭头（与动量同向）
+    \draw[->, line width=0.9pt, red!75!black] (0.0, -0.78) -- (1.05, -0.78) node[right] {自旋 $\bm{s}$};
+    % 前半圆弧 + 箭头（右旋）
+    \draw[->, line width=1.1pt, blue!70!black] (0, 0.55) arc (90:255:0.28 and 0.55);
+    % 粒子中心
+    \filldraw[fill=blue!75!black, draw=white, line width=0.6pt] (0, 0) circle (3.5pt);
+    \node[above=2pt] at (0.05, 0.55) {$\bar{\nu}$};
+    % 底部说明
+    \node[align=center, font=\small] at (0, -1.45) {反中微子\\[-1pt]右旋 ($H=+1$)};
+\end{scope}
+\end{tikzpicture}

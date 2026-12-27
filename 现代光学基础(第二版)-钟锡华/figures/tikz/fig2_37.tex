@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth]
+  % (a) Circular aperture Fresnel diffraction
+  \begin{scope}[shift={(0,0)}]
+    \fill (-2.2,0) circle (1.8pt) node[below, font=\scriptsize] {$S$};
+    \draw[very thick] (0,-1.1) -- (0,-0.45);
+    \draw[very thick] (0,0.45) -- (0,1.1);
+    \draw[thick, blue!70!black] (2.4,-1.1) -- (2.4,1.1);
+    \draw[dashed, gray] (-2.2,0) -- (2.4,0);
+    \draw[->, thin, red!75!black] (-2.2,0) -- (0,0.45) -- (2.4,0);
+    \draw[->, thin, red!75!black] (-2.2,0) -- (0,-0.45) -- (2.4,0);
+    \fill (2.4,0) circle (1.5pt) node[right, font=\scriptsize] {$P_0$};
+    \draw[<->, thin] (-2.2,-1.25) -- (0,-1.25) node[midway, below, font=\scriptsize] {$R$};
+    \draw[<->, thin] (0,-1.25) -- (2.4,-1.25) node[midway, below, font=\scriptsize] {$b$};
+    \node[font=\scriptsize] at (0.1,-1.85) {(a) 圆孔菲涅耳衍射};
+  \end{scope}
+  % (b) Circular disk Fresnel diffraction
+  \begin{scope}[shift={(6.2,0)}]
+    \fill (-2.2,0) circle (1.8pt) node[below, font=\scriptsize] {$S$};
+    \draw[very thick] (0,-0.45) -- (0,0.45);
+    \draw[thick, blue!70!black] (2.4,-1.1) -- (2.4,1.1);
+    \draw[dashed, gray] (-2.2,0) -- (2.4,0);
+    \draw[->, thin, red!75!black] (-2.2,0) -- (0,0.45) -- (2.4,0);
+    \draw[->, thin, red!75!black] (-2.2,0) -- (0,-0.45) -- (2.4,0);
+    \fill (2.4,0) circle (1.5pt) node[right, font=\scriptsize] {$P_0$};
+    \draw[<->, thin] (-2.2,-1.25) -- (0,-1.25) node[midway, below, font=\scriptsize] {$R$};
+    \draw[<->, thin] (0,-1.25) -- (2.4,-1.25) node[midway, below, font=\scriptsize] {$b$};
+    \node[font=\scriptsize] at (0.1,-1.85) {(b) 圆屏菲涅耳衍射};
+  \end{scope}
+\end{tikzpicture}

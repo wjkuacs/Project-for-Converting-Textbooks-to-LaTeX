@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % 双孔屏
+  \draw[very thick] (0,-1.8) -- (0,-0.85);
+  \draw[very thick] (0,-0.55) -- (0,0.55);
+  \draw[very thick] (0,0.85) -- (0,1.8);
+  \node[left] at (0,0.7) {$S_1$};
+  \node[left] at (0,-0.7) {$S_2$};
+  % 透明试管
+  \draw[thick,fill=cyan!12] (0.8,0.45) rectangle (3.0,0.95);
+  \node[above,font=\footnotesize] at (1.9,0.95) {待测气体 $n$};
+  \draw[<->] (0.8,0.28) -- (3.0,0.28) node[midway,below,font=\footnotesize] {$l$};
+  % 接收屏
+  \draw[very thick] (5.5,-1.8) -- (5.5,1.8) node[above] {屏};
+  % 光线到达 P
+  \draw[blue!70!black,->] (0,0.7) -- (5.5,0.2);
+  \draw[teal!70!black,->] (0,-0.7) -- (5.5,0.2);
+  \fill (5.5,0.2) circle (1.6pt) node[right] {$P$};
+  \draw[dashed,gray] (0,0) -- (5.5,0);
+  \node[right,font=\footnotesize] at (5.5,-0.15) {$O$};
+\end{tikzpicture}

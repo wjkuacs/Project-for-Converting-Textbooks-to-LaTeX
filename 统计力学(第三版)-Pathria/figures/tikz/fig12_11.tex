@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[
+    width=8.2cm,
+    height=5.6cm,
+    axis lines=middle,
+    xmin=-0.4, xmax=3.6,
+    ymin=-1.8, ymax=2.2,
+    xtick=\empty,
+    ytick=\empty,
+    xlabel={$T$},
+    ylabel={$A^*(T)$},
+    xlabel style={right},
+    ylabel style={above},
+    axis line style={->},
+    clip=false
+]
+    % Concave curve A*(T) = -0.32*(T - 2.35)^2 + 0.52 (maximum at Tc = 2.35)
+    \addplot[thick, domain=0.2:2.35, samples=80, smooth] {-0.32*(x - 2.35)^2 + 0.52};
+    % Tangent line at T_1 = 1.0: slope = -0.64*(1.0 - 2.35) = 0.864, y(1.0) = -0.063
+    \addplot[dashed, thick, domain=0.1:2.25, samples=2] {0.864*(x - 1.0) - 0.063};
+
+    % Markers and labels
+    \fill (axis cs:1.0,-0.063) circle (1.5pt);
+    \node[below right] at (axis cs:1.0,0.0) {$T_1$};
+    \node[below] at (axis cs:2.35,0.0) {$T_{\mathrm{c}}$};
+    \draw[thin] (axis cs:2.35,0.06) -- (axis cs:2.35,-0.06);
+    \node[right, font=\small] at (axis cs:2.35,-0.65) {$M = M_1$};
+\end{axis}
+\end{tikzpicture}

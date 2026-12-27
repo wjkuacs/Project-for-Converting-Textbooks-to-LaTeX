@@ -1,0 +1,87 @@
+\begin{tikzpicture}[font=\small]
+  % (a) n1 < n2: delta_p' and delta_s'
+  \begin{axis}[
+    name=a1,
+    width=4.0cm, height=3.8cm,
+    xmin=0, xmax=92, ymin=-0.1, ymax=3.4,
+    xlabel={$i_1$},
+    ylabel={$|\delta_{\mathrm{p}}'|$},
+    ylabel style={rotate=-90,at={(axis description cs:-0.12,0.9)}},
+    xtick={0,56.31,90},
+    xticklabels={$O$,$i_{\mathrm{B}}$,$\pi/2$},
+    ytick={0,3.1416},
+    yticklabels={$0$,$\pi$},
+    axis lines=left, clip=false,
+  ]
+    \draw[very thick,red!75!black] (axis cs:0,0) -- (axis cs:56.31,0);
+    \draw[very thick,red!75!black] (axis cs:56.31,0) -- (axis cs:56.31,3.1416);
+    \draw[very thick,red!75!black] (axis cs:56.31,3.1416) -- (axis cs:90,3.1416);
+    \draw[dashed,gray] (axis cs:0,3.1416) -- (axis cs:56.31,3.1416);
+  \end{axis}
+
+  \begin{axis}[
+    name=a2,
+    at={(a1.east)}, anchor=west, xshift=1.0cm,
+    width=4.0cm, height=3.8cm,
+    xmin=0, xmax=92, ymin=-0.1, ymax=3.4,
+    xlabel={$i_1$},
+    ylabel={$|\delta_{\mathrm{s}}'|$},
+    ylabel style={rotate=-90,at={(axis description cs:-0.12,0.9)}},
+    xtick={0,90},
+    xticklabels={$O$,$\pi/2$},
+    ytick={0,3.1416},
+    yticklabels={$0$,$\pi$},
+    axis lines=left, clip=false,
+  ]
+    \draw[very thick,blue!75!black] (axis cs:0,3.1416) -- (axis cs:90,3.1416);
+  \end{axis}
+  \node[font=\footnotesize] at ($(a1.south)!0.5!(a2.south)+(0,-0.85cm)$) {(a) $n_1<n_2$};
+
+  % (b) n1 = 1.5, n2 = 1.0: delta_p' and delta_s'
+  \begin{axis}[
+    name=b1,
+    at={(a1.south)}, anchor=north, yshift=-1.65cm,
+    width=4.0cm, height=3.8cm,
+    xmin=0, xmax=92, ymin=-0.1, ymax=3.4,
+    xlabel={$i_1$},
+    ylabel={$|\delta_{\mathrm{p}}'|$},
+    ylabel style={rotate=-90,at={(axis description cs:-0.12,0.9)}},
+    xtick={0,33.69,41.81,90},
+    xticklabels={$O$,$i_{\mathrm{B}}$,$i_{\mathrm{c}}$,$\pi/2$},
+    ytick={0,3.1416},
+    yticklabels={$0$,$\pi$},
+    axis lines=left, clip=false,
+    samples=120,
+  ]
+    \draw[very thick,red!75!black] (axis cs:0,3.1416) -- (axis cs:33.69,3.1416);
+    \draw[very thick,red!75!black] (axis cs:33.69,3.1416) -- (axis cs:33.69,0);
+    \draw[very thick,red!75!black] (axis cs:33.69,0) -- (axis cs:41.81,0);
+    % tan(delta_p'/2) = (n1/n2) * sqrt((n1/n2 * sin x)^2 - 1) / cos x, in radians
+    \addplot[very thick,red!75!black,domain=41.82:89.5] {2*rad(atan(1.5*sqrt((1.5*sin(x))^2-1)/cos(x)))};
+    \draw[dashed,gray] (axis cs:41.81,3.1416) -- (axis cs:90,3.1416);
+    \draw[dashed,gray] (axis cs:41.81,0) -- (axis cs:41.81,3.1416);
+  \end{axis}
+
+  \begin{axis}[
+    name=b2,
+    at={(b1.east)}, anchor=west, xshift=1.0cm,
+    width=4.0cm, height=3.8cm,
+    xmin=0, xmax=92, ymin=-0.1, ymax=3.4,
+    xlabel={$i_1$},
+    ylabel={$|\delta_{\mathrm{s}}'|$},
+    ylabel style={rotate=-90,at={(axis description cs:-0.12,0.9)}},
+    xtick={0,41.81,90},
+    xticklabels={$O$,$i_{\mathrm{c}}$,$\pi/2$},
+    ytick={0,3.1416},
+    yticklabels={$0$,$\pi$},
+    axis lines=left, clip=false,
+    samples=120,
+  ]
+    \draw[very thick,blue!75!black] (axis cs:0,0) -- (axis cs:41.81,0);
+    % tan(delta_s'/2) = (n2/n1) * sqrt((n1/n2 * sin x)^2 - 1) / cos x, in radians
+    \addplot[very thick,blue!75!black,domain=41.82:89.5] {2*rad(atan((1/1.5)*sqrt((1.5*sin(x))^2-1)/cos(x)))};
+    \draw[dashed,gray] (axis cs:0,3.1416) -- (axis cs:90,3.1416);
+    \draw[dashed,gray] (axis cs:41.81,0) -- (axis cs:41.81,3.1416);
+  \end{axis}
+  \node[font=\footnotesize] at ($(b1.south)!0.5!(b2.south)+(0,-0.85cm)$) {(b) $n_1>n_2,\,n_1=1.5,\,n_2=1.0$};
+\end{tikzpicture}

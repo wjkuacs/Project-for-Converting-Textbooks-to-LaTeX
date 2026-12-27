@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Latex, scale=1.0, font=\small]
+  % 棱镜等腰截面，照明光束刚好充满棱镜
+  \coordinate (A) at (0,2.8);
+  \coordinate (B) at (-2.0,0);
+  \coordinate (C) at (2.0,0);
+  \fill[cyan!10] (A) -- (B) -- (C) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- cycle;
+
+  % 顶角
+  \draw ($(A)+(-125:0.5)$) arc (-125:-55:0.5);
+  \node at ($(A)+(0,-0.8)$) {$\alpha$};
+
+  % 底边长度 B
+  \draw[<->] (-2.0,-0.42) -- (2.0,-0.42) node[midway, below] {$B$};
+
+  % 腰长 S
+  \node[above left] at (-1.05,1.45) {$S$};
+
+  % 平行光束上下边缘 (出射侧垂线形成光束宽度 b)
+  \draw[->, blue!75!black, thick] (-3.5,1.75) -- (A);
+  \draw[->, blue!75!black, thick] (-3.5,-1.05) -- (B);
+
+  \draw[->, blue!75!black, thick] (A) -- (3.2,1.6);
+  \draw[->, blue!75!black, thick] (C) -- (3.2,-1.2);
+  \draw[blue!75!black, thick] (B) -- (C);
+
+  % 垂直于出射光束的宽度 b
+  \coordinate (D) at (1.58,2.30);
+  \draw[red!75!black, thick] (C) -- (D);
+  \node[right, red!75!black] at (1.82,1.2) {$b$};
+  \node[left] at (-0.65,0.22) {$\beta_2$};
+  \node[above right, font=\scriptsize] at (1.42,2.08) {$\perp$};
+\end{tikzpicture}

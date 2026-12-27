@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % 等边三角形的三个固定顶点
+  \coordinate (A) at (90:1.75);
+  \coordinate (B) at (210:1.75);
+  \coordinate (C) at (330:1.75);
+  \coordinate (P) at (0.18,-0.08);
+
+  % 等边三角形外框（虚线）
+  \draw[dashed, gray!75!black] (A) -- (B) -- (C) -- cycle;
+
+  % 三根相同弹簧
+  \draw[thick, blue!70!black, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=2.8pt}]
+    (A) -- (P);
+  \draw[thick, blue!70!black, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=2.8pt}]
+    (B) -- (P);
+  \draw[thick, blue!70!black, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=2.8pt}]
+    (C) -- (P);
+
+  % 固定顶点标记
+  \foreach \V in {A,B,C} {
+    \fill[black] (\V) circle (2.2pt);
+  }
+
+  % 内部质点
+  \filldraw[fill=red!75!black, draw=black] (P) circle (3.5pt);
+\end{tikzpicture}

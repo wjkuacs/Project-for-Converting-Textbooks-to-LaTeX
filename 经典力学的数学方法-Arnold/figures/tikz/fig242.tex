@@ -1,0 +1,194 @@
+% 图242 在一个三维等能集中的不变环面（嵌套同心不变环面族及其上的条件周期螺线）
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  scale=1.12
+]
+  % 3D 正交投影参数：绕 X 轴倾角 alpha = 36 deg
+  % x(u,v,r) = (R + r*cos(v))*cos(u)
+  % y(u,v,r) = (R + r*cos(v))*sin(u)*sin(alpha) + r*sin(v)*cos(alpha)
+  \pgfmathsetmacro{\R}{1.75}
+  \pgfmathsetmacro{\rOut}{0.86}
+  \pgfmathsetmacro{\rMid}{0.60}
+  \pgfmathsetmacro{\rInn}{0.34}
+  \pgfmathsetmacro{\sA}{sin(38)}
+  \pgfmathsetmacro{\cA}{cos(38)}
+
+  % 环面截口角度：保留 u in [-18, 222]（留出右前下方切口，两个截面均朝向读者）
+  \pgfmathsetmacro{\uStart}{-18}
+  \pgfmathsetmacro{\uEnd}{222}
+
+  % 1. 外环面主体着色（使用外轮廓闭合路径，保证干净柔和的立体感）
+  % 先绘制后半及左前部外表面背景填充
+  \begin{scope}
+    \fill[blue!6]
+      plot[domain=\uStart:\uEnd, samples=90, smooth]
+        ({(\R + \rOut)*cos(\x)}, {(\R + \rOut)*sin(\x)*\sA})
+      --
+      plot[domain=0:-180, samples=40, smooth]
+        ({(\R + \rOut*cos(\x))*cos(\uEnd)},
+         {(\R + \rOut*cos(\x))*sin(\uEnd)*\sA + \rOut*sin(\x)*\cA})
+      --
+      plot[domain=\uEnd:\uStart, samples=90, smooth]
+        ({(\R - \rOut)*cos(\x)}, {(\R - \rOut)*sin(\x)*\sA})
+      --
+      plot[domain=-180:0, samples=40, smooth]
+        ({(\R + \rOut*cos(\x))*cos(\uStart)},
+         {(\R + \rOut*cos(\x))*sin(\uStart)*\sA + \rOut*sin(\x)*\cA})
+      -- cycle;
+
+    % 上半环面轮廓填充（顶部隆起部分，v around 90 deg）
+    \fill[blue!8]
+      plot[domain=\uStart:\uEnd, samples=90, smooth]
+        ({(\R + \rOut*cos(52))*cos(\x)},
+         {(\R + \rOut*cos(52))*sin(\x)*\sA + \rOut*sin(52)*\cA})
+      --
+      plot[domain=\uEnd:\uStart, samples=90, smooth]
+        ({(\R + \rOut*cos(-52))*cos(\x)},
+         {(\R + \rOut*cos(-52))*sin(\x)*\sA + \rOut*sin(-52)*\cA})
+      -- cycle;
+
+    % 用更精确的外包络线填充整个环面主壳（沿上、下剪影线）
+    % 外缘剪影近似 v = atan2(cA, sA*sin(u))，此处通过分片精确覆盖
+    \fill[blue!7]
+      plot[domain=0:180, samples=70, smooth]
+        ({(\R + \rOut*cos(58))*cos(\x)},
+         {(\R + \rOut*cos(58))*sin(\x)*\sA + \rOut*sin(58)*\cA})
+      --
+      plot[domain=180:0, samples=70, smooth]
+        ({(\R - \rOut*cos(32))*cos(\x)},
+         {(\R - \rOut*cos(32))*sin(\x)*\sA - \rOut*sin(32)*\cA})
+      -- cycle;
+  \end{scope}
+
+  % 2. 精确绘制外环面可见边界与内孔剪影
+  % 外围轮廓线（u in [-18, 222]）
+  % 上半圈外部轮廓（u in [-18, 198]，偏上外缘）
+  \draw[line width=0.85pt, black!85]
+    plot[domain=\uStart:195, samples=80, smooth]
+      ({(\R + \rOut*cos(22*sin(\x)))*cos(\x)},
+       {(\R + \rOut*cos(22*sin(\x)))*sin(\x)*\sA + \rOut*sin(22*sin(\x))*\cA});
+  % 左侧前下半外部轮廓（u in [195, 222]）
+  \draw[line width=0.85pt, black!85]
+    plot[domain=195:\uEnd, samples=30, smooth]
+      ({(\R + \rOut*cos(-40))*cos(\x)},
+       {(\R + \rOut*cos(-40))*sin(\x)*\sA + \rOut*sin(-40)*\cA});
+  % 环面下方剪影弧（从左前截面底缘绕后上方到右截面底缘——不可见部分不画，仅画内孔可见弧）
+  % 内孔（中心洞）的上下可见剪影曲线
+  % 内孔下沿（靠近观察者，在后半环的内侧，v ~ -125 deg, u in [28, 152]）
+  \draw[line width=0.8pt, black!80]
+    plot[domain=22:158, samples=50, smooth]
+      ({(\R + \rOut*cos(180-52))*cos(\x)},
+       {(\R + \rOut*cos(180-52))*sin(\x)*\sA + \rOut*sin(180-52)*\cA});
+  % 内孔上沿（背景可见边界，u in [12, 168], v ~ -150 deg）
+  \draw[line width=0.8pt, black!80]
+    plot[domain=10:170, samples=50, smooth]
+      ({(\R + \rOut*cos(-145))*cos(\x)},
+       {(\R + \rOut*cos(-145))*sin(\x)*\sA + \rOut*sin(-145)*\cA});
+
+  % 用白色清空中心孔洞区域，保证通透立体感
+  \fill[white]
+    plot[domain=22:158, samples=50, smooth]
+      ({(\R + \rOut*cos(128))*cos(\x)},
+       {(\R + \rOut*cos(128))*sin(\x)*\sA + \rOut*sin(128)*\cA})
+    --
+    plot[domain=158:22, samples=50, smooth]
+      ({(\R + \rOut*cos(-145))*cos(\x)},
+       {(\R + \rOut*cos(-145))*sin(\x)*\sA + \rOut*sin(-145)*\cA})
+    -- cycle;
+  % 重描内孔边缘线使其锐利
+  \draw[line width=0.8pt, black!85]
+    plot[domain=22:158, samples=50, smooth]
+      ({(\R + \rOut*cos(128))*cos(\x)},
+       {(\R + \rOut*cos(128))*sin(\x)*\sA + \rOut*sin(128)*\cA});
+  \draw[line width=0.8pt, black!85]
+    plot[domain=12:168, samples=50, smooth]
+      ({(\R + \rOut*cos(-145))*cos(\x)},
+       {(\R + \rOut*cos(-145))*sin(\x)*\sA + \rOut*sin(-145)*\cA});
+
+  % 3. 外环面上的条件周期螺线（仅绘制朝向观察者的可见段，v in [-32, 152]）
+  % 螺线方程：v(u) = 4.5*u + phi0，取多条可见枝表现稠密缠绕感
+  \foreach \k in {0,1,2,3,4,5,6} {
+    \pgfmathsetmacro{\uA}{max(\uStart, (60*\k - 45)/1.0)}
+    % 更简洁：参数化为沿每一圈 t in [-30, 150]，u(t) = u0 + t/4.2
+    \pgfmathsetmacro{\uZero}{-10 + 36*\k}
+    \draw[line width=0.55pt, blue!65!black,
+          postaction={decorate},
+          decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=3.2pt, width=2.4pt]}}}]
+      plot[domain=-25:145, samples=36]
+        ({(\R + \rOut*cos(\x))*cos(\uZero + \x/4.2)},
+         {(\R + \rOut*cos(\x))*sin(\uZero + \x/4.2)*\sA + \rOut*sin(\x)*\cA});
+  }
+  % 补一条靠近左侧切口边缘的可见螺线段
+  \draw[line width=0.55pt, blue!65!black]
+    plot[domain=-20:65, samples=22, smooth]
+      ({(\R + \rOut*cos(\x))*cos(206 + \x/4.2)},
+       {(\R + \rOut*cos(\x))*sin(206 + \x/4.2)*\sA + \rOut*sin(\x)*\cA});
+
+  % 4. 切口间露出的中心闭轨（r = 0 退化核心圆周，用细虚线示意环面闭合结构）
+  \draw[line width=0.7pt, dashed, black!55]
+    plot[domain=\uEnd:360+\uStart, samples=40, smooth]
+      ({\R*cos(\x)}, {\R*sin(\x)*\sA});
+
+  % 5. 右侧切面（u = \uStart = -18 deg）：同心嵌套子午圆族
+  \begin{scope}
+    \fill[blue!10]
+      plot[domain=0:360, samples=60, smooth]
+        ({(\R + \rOut*cos(\x))*cos(\uStart)},
+         {(\R + \rOut*cos(\x))*sin(\uStart)*\sA + \rOut*sin(\x)*\cA}) -- cycle;
+    \fill[blue!18]
+      plot[domain=0:360, samples=50, smooth]
+        ({(\R + \rMid*cos(\x))*cos(\uStart)},
+         {(\R + \rMid*cos(\x))*sin(\uStart)*\sA + \rMid*sin(\x)*\cA}) -- cycle;
+    \fill[blue!28]
+      plot[domain=0:360, samples=40, smooth]
+        ({(\R + \rInn*cos(\x))*cos(\uStart)},
+         {(\R + \rInn*cos(\x))*sin(\uStart)*\sA + \rInn*sin(\x)*\cA}) -- cycle;
+
+    \draw[line width=0.85pt, black!90]
+      plot[domain=0:360, samples=60, smooth]
+        ({(\R + \rOut*cos(\x))*cos(\uStart)},
+         {(\R + \rOut*cos(\x))*sin(\uStart)*\sA + \rOut*sin(\x)*\cA}) -- cycle;
+    \draw[line width=0.7pt, black!80]
+      plot[domain=0:360, samples=50, smooth]
+        ({(\R + \rMid*cos(\x))*cos(\uStart)},
+         {(\R + \rMid*cos(\x))*sin(\uStart)*\sA + \rMid*sin(\x)*\cA}) -- cycle;
+    \draw[line width=0.65pt, black!75]
+      plot[domain=0:360, samples=40, smooth]
+        ({(\R + \rInn*cos(\x))*cos(\uStart)},
+         {(\R + \rInn*cos(\x))*sin(\uStart)*\sA + \rInn*sin(\x)*\cA}) -- cycle;
+    % 中心点（核心闭轨交点）
+    \fill[black!85] ({\R*cos(\uStart)}, {\R*sin(\uStart)*\sA}) circle (1.4pt);
+  \end{scope}
+
+  % 6. 左侧切面（u = \uEnd = 222 deg）：同心嵌套子午圆族
+  \begin{scope}
+    \fill[blue!10]
+      plot[domain=0:360, samples=60, smooth]
+        ({(\R + \rOut*cos(\x))*cos(\uEnd)},
+         {(\R + \rOut*cos(\x))*sin(\uEnd)*\sA + \rOut*sin(\x)*\cA}) -- cycle;
+    \fill[blue!18]
+      plot[domain=0:360, samples=50, smooth]
+        ({(\R + \rMid*cos(\x))*cos(\uEnd)},
+         {(\R + \rMid*cos(\x))*sin(\uEnd)*\sA + \rMid*sin(\x)*\cA}) -- cycle;
+    \fill[blue!28]
+      plot[domain=0:360, samples=40, smooth]
+        ({(\R + \rInn*cos(\x))*cos(\uEnd)},
+         {(\R + \rInn*cos(\x))*sin(\uEnd)*\sA + \rInn*sin(\x)*\cA}) -- cycle;
+
+    \draw[line width=0.85pt, black!90]
+      plot[domain=0:360, samples=60, smooth]
+        ({(\R + \rOut*cos(\x))*cos(\uEnd)},
+         {(\R + \rOut*cos(\x))*sin(\uEnd)*\sA + \rOut*sin(\x)*\cA}) -- cycle;
+    \draw[line width=0.7pt, black!80]
+      plot[domain=0:360, samples=50, smooth]
+        ({(\R + \rMid*cos(\x))*cos(\uEnd)},
+         {(\R + \rMid*cos(\x))*sin(\uEnd)*\sA + \rMid*sin(\x)*\cA}) -- cycle;
+    \draw[line width=0.65pt, black!75]
+      plot[domain=0:360, samples=40, smooth]
+        ({(\R + \rInn*cos(\x))*cos(\uEnd)},
+         {(\R + \rInn*cos(\x))*sin(\uEnd)*\sA + \rInn*sin(\x)*\cA}) -- cycle;
+    % 中心点（核心闭轨交点）
+    \fill[black!85] ({\R*cos(\uEnd)}, {\R*sin(\uEnd)*\sA}) circle (1.4pt);
+  \end{scope}
+\end{tikzpicture}

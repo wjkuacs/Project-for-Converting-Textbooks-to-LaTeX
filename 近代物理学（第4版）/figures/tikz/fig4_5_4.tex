@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Concentric shells K, L, M
+  \draw[thick] (0,0) circle (0.75);
+  \draw[thick] (0,0) circle (1.20);
+  \draw[thick] (0,0) circle (1.65);
+
+  % Nucleus
+  \fill (0,0) circle (2.2pt);
+  \node[right=2pt] at (0,0) {核};
+
+  % Shell labels
+  \node[above, fill=white, inner sep=0.8pt] at (0,0.75) {K};
+  \node[above, fill=white, inner sep=0.8pt] at (0,1.20) {L};
+  \node[above, fill=white, inner sep=0.8pt] at (0,1.65) {M};
+
+  % K-shell vacancy (open circle)
+  \coordinate (vk) at (0.68,-0.32);
+  \draw[thick, fill=white] (vk) circle (2.6pt);
+
+  % Incident electron knocking out K electron
+  \coordinate (e_hit) at (0.62,-0.36);
+  \draw[->, thick] (-1.85,-1.55) -- (e_hit);
+  \node[below=1pt] at (-1.55,-1.6) {入射电子};
+  \draw[->, thick] (0.76,-0.32) -- (2.15,-0.32);
+  \node[right, align=left] at (2.15,-0.32) {K壳层\\电离的\\电子};
+
+  % Transition L -> K (K_alpha)
+  \coordinate (el) at (0.98,0.69);
+  \fill (el) circle (2pt);
+  \draw[->, thick] (el) -- (0.71,-0.22);
+  \draw[->, thick, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=3pt}]
+    (1.05,0.28) -- (2.20,0.72) node[right] {$\mathrm{K}_\alpha$ X射线};
+
+  % Transition M -> K (K_beta)
+  \coordinate (em) at (0.28,1.62);
+  \fill (em) circle (2pt);
+  \draw[->, thick] (em) -- (0.65,-0.21);
+  \draw[->, thick, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=3pt}]
+    (0.85,1.10) -- (2.05,1.55) node[right] {$\mathrm{K}_\beta$ X射线};
+\end{tikzpicture}

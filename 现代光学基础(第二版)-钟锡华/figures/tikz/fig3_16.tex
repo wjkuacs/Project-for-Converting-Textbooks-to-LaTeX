@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % 界面与坐标轴
+  \draw[thick,->] (-2.4,0) -- (2.6,0) node[right] {$x$};
+  \draw[thick,->] (-2.0,0) -- (-2.0,-2.4) node[below] {$z$};
+  \node[left] at (-2.1,0.22) {$n_1$};
+  \node[left] at (-2.1,-0.25) {$n_2$};
+
+  % 入射平行波线与全反射平行波线
+  \foreach \dx in {-1.2,-0.6,0,0.6} {
+    \draw[thick,->] (\dx-1.4,1.25) -- (\dx,0);
+    \draw[thick,->] (\dx,0) -- (\dx+1.4,1.25);
+  }
+
+  % 等相面 (竖直虚线)
+  \foreach \x in {-1.2,-0.4,0.4,1.2} {
+    \draw[dashed,blue!70!black] (\x,0) -- (\x,-2.2);
+  }
+  \node[below,blue!70!black,font=\footnotesize] at (0,-2.22) {等相面};
+
+  % 等幅面 (水平线) 与衰减简谐波
+  \foreach \y/\amp in {-0.45/0.32, -1.05/0.18, -1.65/0.09} {
+    \draw[gray] (-1.9,\y) -- (2.1,\y);
+    \draw[thick,red!75!black,domain=-1.8:2.0,samples=80] plot (\x,{\y+\amp*sin(225*\x)});
+  }
+  \node[right,font=\footnotesize] at (2.12,-0.45) {等幅面};
+\end{tikzpicture}

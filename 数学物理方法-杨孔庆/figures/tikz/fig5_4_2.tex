@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 左侧：z 平面
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-0.25, 0) -- (3.25, 0) node[below, inner sep=2pt] {$x$};
+    \draw[->] (0, -0.25) -- (0, 2.35) node[left, inner sep=2pt] {$\mathrm{i}y$};
+    \node[below left, inner sep=1.5pt] at (0,0) {$O$};
+
+    \coordinate (Z0) at (0.55, 0.42);
+    \draw[line width=0.85pt] (Z0) to[out=22,in=215] (2.05, 1.32) node[right, inner sep=1pt] {$l_1$};
+    \draw[line width=0.85pt] (Z0) to[out=62,in=235] (1.28, 1.98) node[above right, inner sep=1pt] {$l_2$};
+    \draw[thin] (1.02, 0.61) arc (22:62:0.51);
+    \node[font=\footnotesize, right, fill=white, inner sep=0.6pt] at (1.05, 0.68) {$\arg l_2(z_0)-\arg l_1(z_0)$};
+    \node[left, inner sep=1.5pt] at (Z0) {$z_0$};
+  \end{scope}
+
+  % 映射箭头
+  \draw[->, line width=0.8pt] (3.85, 1.15) -- (4.95, 1.15) node[midway, above, inner sep=2pt] {$f(z)$};
+
+  % 右侧：w 平面
+  \begin{scope}[shift={(5.45, 0)}]
+    \draw[->] (-0.25, 0) -- (3.35, 0) node[below, inner sep=2pt] {$u$};
+    \draw[->] (0, -0.25) -- (0, 2.35) node[left, inner sep=2pt] {$\mathrm{i}v$};
+    \node[below left, inner sep=1.5pt] at (0,0) {$O$};
+
+    \coordinate (W0) at (0.60, 0.42);
+    \draw[line width=0.85pt] (W0) to[out=16,in=215] (2.15, 1.25) node[right, inner sep=1pt] {$C_1$};
+    \draw[line width=0.85pt] (W0) to[out=56,in=235] (1.35, 1.98) node[above right, inner sep=1pt] {$C_2$};
+    \draw[thin] (1.08, 0.56) arc (16:56:0.50);
+    \node[font=\footnotesize, right, fill=white, inner sep=0.6pt] at (1.08, 0.65) {$\arg C_2(w_0)-\arg C_1(w_0)$};
+    \node[left, inner sep=1.5pt] at (W0) {$w_0$};
+  \end{scope}
+\end{tikzpicture}

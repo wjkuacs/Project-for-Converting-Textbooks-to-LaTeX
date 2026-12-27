@@ -1,0 +1,706 @@
+\chapter{量子统计学的表述形式}
+
+在第二至四章中所发展的系综理论虽是非常一般性的，但是迄今为止我们所考虑过的应用仅限于经典系统，或由可分辨实体组成的量子力学系统。当我们将系综理论应用于由不可分辨实体组成的量子系统（大多数的物理系统正是这样的系统）时，就必须相当小心地应用前几章的考虑。人们发现，在这种情况下，可行的方法自然就是用更适合于量子力学的语言，即算符和波函数的语言来改写系综理论。就统计学而言，这种改写本身似乎不可能引进任何新的物理概念，然而，它却能为我们提供一个非常适宜于研究典型的量子力学系统的有力工具，而且，一旦着手细致地研究这些系统时，我们就遇到了一连串新的和完全不同的物理概念。特别是，我们发现，甚至一个无相互作用的系统的行为，比如理想气体，都与所谓经典处理所给出的图像相差很大。当存在相互作用时，图像还要变得更加复杂化。当然，在高温和低密度的极限下，所有物理系统的行为都渐近地趋向于我们所期望的经典范围的情况。在阐明这点的过程中，我们自然地得到一个判据，它告诉我们一个给定的物理系统是否可能按经典方式来处理。同时，我们获得了严密的证据，用以肯定前几章采用过的计算所研究系统的（相对于给定宏观态的）微观态数 $\Gamma$ 的方法步骤，即 $\Gamma \approx \omega/h^{f}$，这里 $\omega$ 为系统的相空间相应区域的体积，$f$ 为“自由度”的数目。
+
+\section{量子力学系综理论：密度矩阵}
+
+我们来讨论由 $\mathcal{N}$ 个全同系统组成的系综，这里 $\mathcal{N} \gg 1$。这些系统的特性可以用一个（共同的）哈密顿算符 $\hat{H}$ 来表征。在时刻 $t$ 各个系统的物理状态将用波函数 $\psi(\bm{r}_{i}, t)$ 来表征，其中 $\bm{r}_{i}$ 表示与所研究的系统有关的位置坐标。令 $\psi^{k}(\bm{r}_{i}, t)$ 表示（归一化）波函数，它表征系综内第 $k$ 个系统在 $t$ 时刻的物理状态，显然，$k = 1, 2, \dots, \mathcal{N}$。波函数随时间的变化由如下薛定谔方程\footnote{为了简便，我们在波函数 $\psi^{k}$ 的自变量中省略坐标 $\bm{r}_{i}$。}来确定：
+\begin{equation}
+  \hat{H}\psi^{k}(t) = \mathrm{i}\hbar\dot{\psi}^{k}(t). \tag{1}
+\end{equation}
+
+引进一个正交函数 $\varphi_{n}$ 的完全集合，波函数 $\psi^{k}(t)$ 就可以写成：
+\begin{equation}
+  \psi^{k}(t) = \sum_{n} a_{n}^{k}(t)\varphi_{n}, \tag{2}
+\end{equation}
+其中
+\begin{equation}
+  a_{n}^{k}(t) = \int \varphi_{n}^{*}\psi^{k}(t)\,\mathrm{d}\tau, \tag{3}
+\end{equation}
+这里 $\varphi_{n}^{*}$ 表示 $\varphi_{n}$ 的复共轭，$\mathrm{d}\tau$ 代表该给定系统坐标空间的体积元。很显然，第 $k$ 个系统的物理状态能够同样好地用系数 $a_{n}^{k}(t)$ 来描述。这些系数随时间的变化为：
+\begin{equation}
+  \begin{aligned}
+    \mathrm{i}\hbar\dot{a}_{n}^{k}(t) &= \mathrm{i}\hbar\int \varphi_{n}^{*}\dot{\psi}^{k}(t)\,\mathrm{d}\tau = \int \varphi_{n}^{*}\hat{H}\psi^{k}(t)\,\mathrm{d}\tau \\
+    &= \int \varphi_{n}^{*}\hat{H}\left\{\sum_{m} a_{m}^{k}(t)\varphi_{m}\right\}\mathrm{d}\tau \\
+    &= \sum_{m} H_{nm} a_{m}^{k}(t),
+  \end{aligned} \tag{4}
+\end{equation}
+这里
+\begin{equation}
+  H_{nm} = \int \varphi_{n}^{*}\hat{H}\varphi_{m}\,\mathrm{d}\tau. \tag{5}
+\end{equation}
+
+根据公式~(2)，系数 $a_{n}^{k}(t)$ 的物理意义是很显然的。它们就是系综的第 $k$ 个系统处在各自状态 $\varphi_{n}$ 时的概率幅。实际上，数 $|a_{n}^{k}(t)|^{2}$ 表示时刻 $t$ 发现系综的第 $k$ 个系统处在特定态 $\varphi_{n}$ 的概率。很显然，我们必然有：
+\begin{equation}
+  \sum_{n} |a_{n}^{k}(t)|^{2} = 1 \quad \text{（对于所有的 } k\text{）}. \tag{6}
+\end{equation}
+
+我们现在引入由下列矩阵元确定的密度算符 $\hat{\rho}(t)$：
+\begin{equation}
+  \rho_{mn}(t) = \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} \bigl\{a_{m}^{k}(t)a_{n}^{k*}(t)\bigr\}. \tag{7}
+\end{equation}
+显然，矩阵元 $\rho_{mn}(t)$ 是 $a_{m}(t)a_{n}^{*}(t)$ 这个量的系综平均，通常，它对系综里的各个成员是不同的。特别是，对角元素 $\rho_{nn}(t)$ 是概率 $|a_{n}(t)|^{2}$ 的系综平均，后者本身就是一个（量子力学的）平均。因此，我们这里关心双重平均过程——一个是由于波函数的概率方面引起的，另一个是由于系综统计方面所引起的！现在，$\rho_{nn}(t)$ 这个量表示从系综内随机选出的一个系统，在时刻 $t$ 处于 $\varphi_{n}$ 态的概率。鉴于~(6) 式和~(7) 式，我们有：
+\begin{equation}
+  \sum_{n} \rho_{nn} = 1. \tag{8}
+\end{equation}
+
+我们现在来确定密度矩阵 $\rho_{mn}(t)$ 的运动方程。借助于上述方程，我们求得：
+\begin{equation}
+  \begin{aligned}
+    \mathrm{i}\hbar\dot{\rho}_{mn}(t) &= \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} \left[\mathrm{i}\hbar\bigl\{\dot{a}_{m}^{k}(t)a_{n}^{k*}(t) + a_{m}^{k}(t)\dot{a}_{n}^{k*}(t)\bigr\}\right] \\
+    &= \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} \left[\left\{\sum_{l} H_{ml}a_{l}^{k}(t)\right\}a_{n}^{k*}(t) - a_{m}^{k}(t)\left\{\sum_{l} H_{nl}^{*}a_{l}^{k*}(t)\right\}\right] \\
+    &= \sum_{l} \bigl\{H_{ml}\rho_{ln}(t) - \rho_{ml}(t)H_{ln}\bigr\} \\
+    &= (\hat{H}\hat{\rho} - \hat{\rho}\hat{H})_{mn}.
+  \end{aligned} \tag{9}
+\end{equation}
+这里利用了算符 $\hat{H}$ 的厄米特性，$H_{nl}^{*} = H_{ln}$。利用对易子符号，方程~(9) 可以写成：
+\begin{equation}
+  \mathrm{i}\hbar\dot{\hat{\rho}} = [\hat{H}, \hat{\rho}]_{-}. \tag{10}
+\end{equation}
+方程~(10) 是经典刘维尔方程的量子力学比拟（参见方程~(2.2.10) 式）。正如从经典的运动方程变到它的量子力学所对应的方程所期望的那样，泊松括号 $[\rho, H]$ 由对易子符号 $(\hat{\rho}\hat{H} - \hat{H}\hat{\rho})/\mathrm{i}\hbar$ 所取代。
+
+倘若已知给定系统处在平衡态中，则相对应的系综自然应该是稳定的，即 $\dot{\rho}_{mn} = 0$。那么方程~(9) 式和~(10) 式就告诉我们，为了达到这一点，(i) 密度算符 $\hat{\rho}$ 必须是哈密顿算符 $\hat{H}$ 的显函数（因为这样两个算符必将可对易），和 (ii) 哈密顿算符不得明显地依赖于时间；用符号表示则必须有 (i) $\hat{\rho} = \hat{\rho}(\hat{H})$ 和 (ii) $\dot{H} = 0$。现在，若基函数 $\varphi_{n}$ 是哈密顿算符自身的本征函数，则矩阵 $H$ 和 $\rho$ 应该是对角的：
+\begin{equation}
+  H_{mn} = E_{n}\delta_{mn}, \quad \rho_{mn} = \rho_{n}\delta_{mn}. \tag{11}
+\end{equation}
+对角元 $\rho_{n}$ 是（在任一时刻）从系综里随机选择的一个系统处于本征态 $\varphi_{n}$ 的概率\footnote{可以指出，在这种（所谓的能量）表象中，密度算符 $\hat{\rho}$ 可以写成：
+\begin{equation}
+  \hat{\rho} = \sum_{n} |\varphi_{n}\rangle \rho_{n} \langle\varphi_{n}|, \tag{12}
+\end{equation}
+从而
+\[
+  \rho_{kl} = \sum_{n} \langle\varphi_{k}|\varphi_{n}\rangle \rho_{n} \langle\varphi_{n}|\varphi_{l}\rangle = \sum_{n} \delta_{kn}\rho_{n}\delta_{nl} = \rho_{k}\delta_{kl}.
+\]}的一种量度，它很自然地取决于相应的哈密顿算符的本征值 $E_{n}$。不过，这种依赖性的精确性质由我们期望构造的系综的“类型”来确定。
+
+在任何其他表象中，密度矩阵可能是对角的，也可能不是对角的。但是，一般地说，密度矩阵是对称的：
+\begin{equation}
+  \rho_{mn} = \rho_{nm}. \tag{13}
+\end{equation}
+这种对称性的根本物理原因在于，在统计平衡下，物理系统从一个状态（在新的表象中）转变到另一个状态的倾向，必须由在相同的两个状态之间发生逆转变的同等强的倾向所平衡。这个细致平衡条件对于在系综里维持平衡分布是很重要的。
+
+最后，我们来讨论一个物理量 $G$（它在动力学上由算符 $\hat{G}$ 来表示）的期望值。自然这将由双重平均过程来确定，即
+\begin{equation}
+  \langle G \rangle = \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} \int \psi^{k*}\hat{G}\psi^{k}\,\mathrm{d}\tau. \tag{14}
+\end{equation}
+用系数 $a_{n}^{k}$ 来表示，它就变为：
+\begin{equation}
+  \langle G \rangle = \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} \left[\sum_{m,n} a_{n}^{k*}a_{m}^{k}G_{nm}\right], \tag{15}
+\end{equation}
+其中，
+\begin{equation}
+  G_{nm} = \int \varphi_{n}^{*}\hat{G}\varphi_{m}\,\mathrm{d}\tau. \tag{16}
+\end{equation}
+由于引进了密度矩阵 $\rho_{mn}$，方程~(15) 取一种特别简洁的形式：
+\begin{equation}
+  \langle G \rangle = \sum_{m,n} \rho_{mn}G_{nm} = \sum_{m} (\hat{\rho}\hat{G})_{mm} = \mathrm{Tr}(\hat{\rho}\hat{G}). \tag{17}
+\end{equation}
+取 $\hat{G} = \hat{1}$，其中 $\hat{1}$ 是单位算符，我们就有：
+\begin{equation}
+  \mathrm{Tr}(\hat{\rho}) = 1, \tag{18}
+\end{equation}
+这与~(8) 式等同。这里必须注意到，倘若初始的波函数 $\psi^{k}$ 不是归一化的，则期望值 $\langle G \rangle$ 由下列公式代替：
+\begin{equation}
+  \langle G \rangle = \frac{\mathrm{Tr}(\hat{\rho}\hat{G})}{\mathrm{Tr}(\hat{\rho})}. \tag{19}
+\end{equation}
+考虑到公式~(17) 和~(19) 的数学结构，任意物理量 $G$ 的期望值显然是与基函数 $\{\varphi_{n}\}$ 的选择无关的。确实，我们要求物理量的期望值无论如何要具有这个性质！
+
+\section{各种统计系综}
+
+\subsection*{5.2.A \quad 微正则系综}
+
+微正则系综的构造是基于这样的前提，即组成系综的系统由固定的粒子数 $N$、固定的体积 $V$ 和处于 $\left(E - \frac{1}{2}\Delta,\, E + \frac{1}{2}\Delta\right)$ 之间的能量来表征，其中 $\Delta \ll E$。一个系统可能具有的不同微观态总数用符号 $\Gamma(N, V, E; \Delta)$ 来表示，以及根据假设，这些微观态中任何一个态出现的概率，恰好与任何其他态出现的概率完全相同。这个假设是以公设的性质引入我们的理论。通常把它称为对于各种可及态的等先验概率公设。
+
+因此，密度矩阵 $\rho_{mn}$（在能量表象中，它应该是一个对角矩阵）将具有以下形式：
+\begin{equation}
+  \rho_{mn} = \rho_{n}\delta_{mn}, \tag{1}
+\end{equation}
+其中，
+\begin{equation}
+  \rho_{n} = \begin{cases}
+    1/\Gamma & \text{对每个可及态，} \\
+    0        & \text{对所有其余状态。}
+  \end{cases} \tag{2}
+\end{equation}
+很显然，归一化条件~(5.1.18) 是满足的。正如我们已经知道的，系统的热力学性质可完全由其熵的表达式所确定，而熵又是由
+\begin{equation}
+  S = k\ln \Gamma \tag{3}
+\end{equation}
+所给出的。因为假定不同的可及态总数 $\Gamma$ 是由量子力学方法算出的，即一开始就考虑到粒子的不可分辨性，所以我们预料这里不会发生吉布斯佯谬。不仅如此，倘若系统只有唯一的量子态（$\Gamma = 1$），则其熵应恒为零。这个结果对于迄今还是经验性的能斯特定理（也叫热力学第三定律）提供了一个很好的理论基础。
+
+对应于 $\Gamma = 1$ 的情况，常称为纯态情况。在这样的一种情况下，系综的结构实际上是多余的，因为系综中每个系统都必须处于同一个状态。因此，仅存在一个非零（实际等于 $1$）对角元 $\rho_{nn}$，而所有其他的矩阵元都等于零。因而密度矩阵满足条件：
+\begin{equation}
+  \rho^{2} = \rho. \tag{4}
+\end{equation}
+在不同的表象中，纯态情况将对应于：
+\begin{equation}
+  \rho_{mn} = \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} a_{m}^{k}a_{n}^{k*} \equiv a_{m}a_{n}^{*}, \tag{5}
+\end{equation}
+因为对所有 $k$ 值现在都是完全等值的。于是我们就有：
+\begin{equation}
+  \begin{aligned}
+    \rho_{mn}^{2} &= \sum_{l} \rho_{ml}\rho_{ln} = \sum_{l} a_{m}a_{l}^{*}a_{l}a_{n}^{*} \\
+    &= a_{m}a_{n}^{*}\quad \left(\text{因为 } \sum_{l} a_{l}^{*}a_{l} = 1\right) \\
+    &= \rho_{mn}.
+  \end{aligned} \tag{6}
+\end{equation}
+因此，条件~(4) 在所有表象中都是成立的。
+
+$\Gamma > 1$ 的情况常称为混合态情况。在能量表象中，密度矩阵则是由方程~(1) 和~(2) 式给出的。倘若我们现在变换到任何其他表象，密度矩阵的普遍形式将保持相同，即 (i) 非对角元素将继续为零，(ii) 对角元素（在所允许的范围内）将继续彼此相等。现在，倘若我们除了能量表象以外已经在另一种表象中建造了系综，那么，试问我们如何从一开始就可能预料密度矩阵的性质 (i) 呢？虽然性质 (ii) 很容易通过等概率的假设达到。为了保证性质 (i) 和 (ii) 在每一个表象中都是成立的，我们还需求助于另一个假设——它被称为对于概率幅 $a_{n}^{k}$ 的无规相位假设，而此假设又意味着，对于所有 $k$，波函数 $\psi^{k}$ 是基集 $\{\varphi_{n}\}$ 的非相干叠加。由于等概率假设和无规相位假设结合的结果，在任何表象中我们会有：
+\begin{equation}
+  \begin{aligned}
+    \rho_{mn} &\equiv \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} a_{m}^{k}a_{n}^{k*} = \frac{1}{\mathcal{N}}\sum_{k=1}^{\mathcal{N}} |a|^{2}\exp\bigl[\mathrm{i}(\theta_{m}^{k} - \theta_{n}^{k})\bigr] \\
+    &= c\bigl\langle\exp\bigl[\mathrm{i}(\theta_{m}^{k} - \theta_{n}^{k})\bigr]\bigr\rangle \\
+    &= c\delta_{mn},
+  \end{aligned} \tag{7}
+\end{equation}
+正如对于微正则系综应有的结果那样。
+
+这样，或许与习惯想法所期望的相反，为了保证与微正则系综相应的物理情况，我们一般需要用两个假设而不是一个假设！第二个假设完全是由于量子力学产生的，意在保证在成员系统中间的无干涉现象（因而保证完全没有关联）；这又使我们能够对系综中的各个系统都形成一个思维图像，一次只要去想一个系统，与其他系统完全没有纠缠。
+
+\subsection*{5.2.B \quad 正则系综}
+
+在这个系综里一个成员系统的宏观态是通过参量 $N$、$V$ 和 $T$ 来确定的；能量 $E$ 现在成了一个变量。从该系综中随机地选出的一个系统，具有能量为 $E_{r}$ 的概率是由玻尔兹曼因子 $\exp(-\beta E_{r})$ 来确定的，其中 $\beta = 1/kT$（参看第~3.1 节和第~3.2 节）。因此，能量表象中的密度矩阵取为：
+\begin{equation}
+  \rho_{mn} = \rho_{n}\delta_{mn}, \tag{8}
+\end{equation}
+其中，
+\begin{equation}
+  \rho_{n} = C\exp(-\beta E_{n}); \quad n = 0, 1, 2, \dots. \tag{9}
+\end{equation}
+常数 $C$ 由归一化条件~(5.1.18) 确定。由此得出：
+\begin{equation}
+  C = \frac{1}{\sum_{n}\exp(-\beta E_{n})} = \frac{1}{Q_{N}(\beta)}, \tag{10}
+\end{equation}
+这里 $Q_{N}(\beta)$ 是该系统的配分函数。鉴于~(5.1.12) 式，正则系综中的密度算符可以写为：
+\begin{equation}
+  \begin{aligned}
+    \hat{\rho} &= \sum_{n} |\varphi_{n}\rangle \frac{1}{Q_{N}(\beta)}\mathrm{e}^{-\beta E_{n}} \langle\varphi_{n}| \\
+    &= \frac{1}{Q_{N}(\beta)}\mathrm{e}^{-\beta\hat{H}}\sum_{n} |\varphi_{n}\rangle\langle\varphi_{n}| \\
+    &= \frac{1}{Q_{N}(\beta)}\mathrm{e}^{-\beta\hat{H}} = \frac{\mathrm{e}^{-\beta\hat{H}}}{\mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}})},
+  \end{aligned} \tag{11}
+\end{equation}
+因为算符 $\sum_{n} |\varphi_{n}\rangle\langle\varphi_{n}|$ 恒等于单位算符。当然，(11) 式中的算符 $\exp(-\beta\hat{H})$ 表示下述求和值：
+\begin{equation}
+  \sum_{j=0}^{\infty} (-1)^{j}\frac{(\beta\hat{H})^{j}}{j!}. \tag{12}
+\end{equation}
+
+用算符 $\hat{G}$ 表示的物理量 $G$ 的期望值 $\langle G \rangle_{N}$，现在给出为：
+\begin{equation}
+  \begin{aligned}
+    \langle G \rangle_{N} &= \mathrm{Tr}(\hat{\rho}\hat{G}) = \frac{1}{Q_{N}(\beta)}\mathrm{Tr}(\hat{G}\mathrm{e}^{-\beta\hat{H}}) \\
+    &= \frac{\mathrm{Tr}(\hat{G}\mathrm{e}^{-\beta\hat{H}})}{\mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}})},
+  \end{aligned} \tag{13}
+\end{equation}
+下标 $N$ 在这里强调已经对具有固定 $N$ 的系统求过平均值这一事实。
+
+\subsection*{5.2.C \quad 巨正则系综}
+
+在这个系综里密度算符 $\hat{\rho}$ 在具有不定粒子数的希尔伯特空间中运算。密度算符 $\hat{\rho}$ 因此不仅必须与哈密顿算符 $\hat{H}$ 可对易，而且也必须与其本征值为 $0, 1, 2, \dots$ 的粒子数算符 $\hat{n}$ 可对易。现在可以直接推广上述情况来求相应密度算符的精确形式，其结果为：
+\begin{equation}
+  \hat{\rho} = \frac{1}{\mathcal{Q}(\mu, V, T)}\mathrm{e}^{-\beta(\hat{H} - \mu\hat{n})}, \tag{14}
+\end{equation}
+这里，
+\begin{equation}
+  \mathcal{Q}(\mu, V, T) = \sum_{r,s} \mathrm{e}^{-\beta(E_{r} - \mu N_{s})} = \mathrm{Tr}\bigl\{\mathrm{e}^{-\beta(\hat{H} - \mu\hat{n})}\bigr\}. \tag{15}
+\end{equation}
+系综平均 $\langle G \rangle$ 现在为：
+\begin{equation}
+  \begin{aligned}
+    \langle G \rangle &= \frac{1}{\mathcal{Q}(\mu, V, T)}\mathrm{Tr}(\hat{G}\mathrm{e}^{-\beta\hat{H}}\mathrm{e}^{\beta\mu\hat{n}}) \\
+    &= \frac{\sum_{N=0}^{\infty} z^{N}\langle G \rangle_{N} Q_{N}(\beta)}{\sum_{N=0}^{\infty} z^{N}Q_{N}(\beta)},
+  \end{aligned} \tag{16}
+\end{equation}
+这里 $z(\equiv \mathrm{e}^{\beta\mu})$ 是系统的逸度，而 $\langle G \rangle_{N}$ 是方程~(13) 所给出的正则系综平均值。很显然，在这些公式中出现的 $\mathcal{Q}(\mu, V, T)$ 就是该系统的巨配分函数。
+
+\section{实例}
+
+\subsection*{5.3.A \quad 磁场中的一个电子}
+
+为了说明上述理论的应用，让我们来讨论具有内禀自旋为 $\frac{1}{2}\hbar\hat{\bm{\sigma}}$ 和磁矩为 $\mu_{\mathrm{B}}$ 的单个电子的情况（$\hat{\bm{\sigma}}$ 为泡利自旋算符，$\mu_{\mathrm{B}} = e\hbar/2mc$ 为玻尔磁子）。电子的自旋相对于外加磁场 $\bm{B}$ 有两个可能的取向，$\uparrow$ 或 $\downarrow$。倘若外加磁场处在 $z$ 轴方向，则电子自旋的位形哈密顿算符形式为：
+\begin{equation}
+  \hat{H} = -\mu_{\mathrm{B}}(\hat{\bm{\sigma}}\cdot\bm{B}) = -\mu_{\mathrm{B}}B\hat{\sigma}_{z}. \tag{1}
+\end{equation}
+在取 $\hat{\sigma}_{z}$ 为对角的表象中，即
+\begin{equation}
+  \hat{\sigma}_{x} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
+  \hat{\sigma}_{y} = \begin{pmatrix} 0 & -\mathrm{i} \\ \mathrm{i} & 0 \end{pmatrix}, \quad
+  \hat{\sigma}_{z} = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \tag{2}
+\end{equation}
+正则系综的密度矩阵为：
+\begin{equation}
+  \begin{aligned}
+    (\hat{\rho}) &= \frac{(\mathrm{e}^{-\beta\hat{H}})}{\mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}})} \\
+    &= \frac{1}{\mathrm{e}^{\beta\mu_{\mathrm{B}}B} + \mathrm{e}^{-\beta\mu_{\mathrm{B}}B}}
+    \begin{pmatrix}
+      \mathrm{e}^{\beta\mu_{\mathrm{B}}B} & 0 \\
+      0 & \mathrm{e}^{-\beta\mu_{\mathrm{B}}B}
+    \end{pmatrix}.
+  \end{aligned} \tag{3}
+\end{equation}
+我们很容易求得 $\sigma_{z}$ 的期望值：
+\begin{equation}
+  \langle \sigma_{z} \rangle = \mathrm{Tr}(\hat{\rho}\hat{\sigma}_{z}) = \frac{\mathrm{e}^{\beta\mu_{\mathrm{B}}B} - \mathrm{e}^{-\beta\mu_{\mathrm{B}}B}}{\mathrm{e}^{\beta\mu_{\mathrm{B}}B} + \mathrm{e}^{-\beta\mu_{\mathrm{B}}B}} = \tanh(\beta\mu_{\mathrm{B}}B). \tag{4}
+\end{equation}
+此式与第~3.9 节和第~3.10 节所得到的结果是一致的。
+
+\subsection*{5.3.B \quad 盒子中的一个自由粒子}
+
+我们现在来讨论在边长为 $L$ 的立方盒子中的质量为 $m$ 的一个自由粒子的情况。该粒子的哈密顿算符为：
+\begin{equation}
+  \hat{H} = -\frac{\hbar^{2}}{2m}\nabla^{2} \equiv -\frac{\hbar^{2}}{2m}\left(\frac{\partial^{2}}{\partial x^{2}} + \frac{\partial^{2}}{\partial y^{2}} + \frac{\partial^{2}}{\partial z^{2}}\right), \tag{5}
+\end{equation}
+而满足周期性边界条件
+\begin{equation}
+  \varphi(x + L, y, z) = \varphi(x, y + L, z) = \varphi(x, y, z + L) = \varphi(x, y, z) \tag{6}
+\end{equation}
+的哈密顿算符的本征函数为：
+\begin{equation}
+  \varphi_{E}(\bm{r}) = \frac{1}{L^{3/2}}\exp(\mathrm{i}\bm{k}\cdot\bm{r}), \tag{7}
+\end{equation}
+相应的本征值 $E$ 为：
+\begin{equation}
+  E = \frac{\hbar^{2}k^{2}}{2m}, \tag{8}
+\end{equation}
+而相应的波矢 $\bm{k}$ 为
+\begin{equation}
+  \bm{k} \equiv (k_{x}, k_{y}, k_{z}) = \frac{2\pi}{L}(n_{x}, n_{y}, n_{z}). \tag{9}
+\end{equation}
+量子数 $n_{x}$、$n_{y}$ 和 $n_{z}$ 必是整数（正整数、负整数或零）。使用符号表示，我们可以将波矢写成：
+\begin{equation}
+  \bm{k} = \frac{2\pi}{L}\bm{n}, \tag{10}
+\end{equation}
+这里 $\bm{n}$ 是具有整数分量 $0, \pm 1, \pm 2, \dots$ 的一个矢量。
+
+我们现在来计算一下这个系统的正则密度矩阵 $(\hat{\rho})$。我们将在坐标表象中进行。考虑到方程~(5.2.11)，我们有
+\begin{equation}
+  \begin{aligned}
+    \langle\bm{r}|\mathrm{e}^{-\beta\hat{H}}|\bm{r}'\rangle &= \sum_{E} \langle\bm{r}|E\rangle \mathrm{e}^{-\beta E} \langle E|\bm{r}'\rangle \\
+    &= \sum_{E} \mathrm{e}^{-\beta E}\varphi_{E}(\bm{r})\varphi_{E}^{*}(\bm{r}').
+  \end{aligned} \tag{11}
+\end{equation}
+代入~(7) 式并利用~(8) 式和~(10) 式，我们得到：
+\begin{equation}
+  \begin{aligned}
+    \langle\bm{r}|\mathrm{e}^{-\beta\hat{H}}|\bm{r}'\rangle &= \frac{1}{L^{3}}\sum_{\bm{k}} \exp\left[-\frac{\beta\hbar^{2}}{2m}k^{2} + \mathrm{i}\bm{k}\cdot(\bm{r} - \bm{r}')\right] \\
+    &\simeq \left(\frac{1}{2\pi}\right)^{3} \int \exp\left[-\frac{\beta\hbar^{2}}{2m}k^{2} + \mathrm{i}\bm{k}\cdot(\bm{r} - \bm{r}')\right]\mathrm{d}^{3}k \\
+    &= \left(\frac{m}{2\pi\beta\hbar^{2}}\right)^{3/2} \exp\left[-\frac{m}{2\beta\hbar^{2}}(\bm{r} - \bm{r}')^{2}\right],
+  \end{aligned} \tag{12}
+\end{equation}
+见附录~B 的~(B.41) 式和~(B.42) 式。由此导出：
+\begin{equation}
+  \begin{aligned}
+    \mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}}) &= \int \langle\bm{r}|\mathrm{e}^{-\beta\hat{H}}|\bm{r}\rangle\,\mathrm{d}^{3}r \\
+    &= V\left(\frac{m}{2\pi\beta\hbar^{2}}\right)^{3/2}.
+  \end{aligned} \tag{13}
+\end{equation}
+表达式~(13) 确实是禁闭在体积为 $V$ 的盒子中一个单粒子的配分函数 $Q_{1}(\beta)$，参看方程~(3.5.19)。将~(12) 式除以~(13) 式，我们求得坐标表象中的密度矩阵：
+\begin{equation}
+  \langle\bm{r}|\hat{\rho}|\bm{r}'\rangle = \frac{1}{V}\exp\left[-\frac{m}{2\beta\hbar^{2}}|\bm{r} - \bm{r}'|^{2}\right]. \tag{14}
+\end{equation}
+
+正如所预期的那样，矩阵 $\rho_{\bm{r},\bm{r}'}$ 在 $\bm{r}$ 态和 $\bm{r}'$ 态之间是对称的。而且，代表粒子处在 $\bm{r}$ 点邻近处的概率密度的对角元 $\langle\bm{r}|\hat{\rho}|\bm{r}\rangle$ 是与 $\bm{r}$ 无关的。这意味着，在单个自由粒子的情况下，粒子可以等概率地占据盒子中所有的位置。另一方面，一个非对角元素 $\langle\bm{r}|\hat{\rho}|\bm{r}'\rangle$ 是位置坐标 $\bm{r}$ 和 $\bm{r}'$ 之间发生“自发跃迁”概率的一种量度，因而也是离开（与粒子相联系的）波包中心距离为 $|\bm{r} - \bm{r}'|$ 处波包相对“强度”的一种量度。波包的空间范围又是涉及确定粒子位置的测不准量的一种量度，它的数量级显然为 $\hbar/(mkT)^{1/2}$；后者也是粒子的平均热波长的一种量度。这里所遇到的空间扩展是一个单纯的量子力学效应。恰如所料，它在高温下趋于零。实际上，当 $\beta \to 0$ 时，矩阵元~(14) 式趋近于一个 $\delta$ 函数，即意味着又回到了经典的点粒子图像。
+
+最后，我们来确定哈密顿算符本身的期望值。从方程~(5) 式和~(14) 式，我们求得：
+\begin{equation}
+  \begin{aligned}
+    \langle H \rangle &= \mathrm{Tr}(\hat{\rho}\hat{H}) = -\frac{\hbar^{2}}{2mV}\int \left\{\nabla^{2}\exp\left[-\frac{m}{2\beta\hbar^{2}}(\bm{r} - \bm{r}')^{2}\right]\right\}_{\bm{r}=\bm{r}'}\mathrm{d}^{3}r \\
+    &= \frac{1}{2\beta V}\int \left\{\left[3 - \frac{m}{\beta\hbar^{2}}(\bm{r} - \bm{r}')^{2}\right]\exp\left[-\frac{m}{2\beta\hbar^{2}}(\bm{r} - \bm{r}')^{2}\right]\right\}_{\bm{r}=\bm{r}'}\mathrm{d}^{3}r \\
+    &= \frac{3}{2\beta} = \frac{3}{2}kT,
+  \end{aligned} \tag{15}
+\end{equation}
+这确实是我们所期望的。另一种方法是通过下式来求得：
+\begin{equation}
+  \langle H \rangle = \frac{\mathrm{Tr}(\hat{H}\mathrm{e}^{-\beta\hat{H}})}{\mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}})} = -\frac{\partial}{\partial\beta}\ln\mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}}), \tag{16}
+\end{equation}
+此式与~(13) 式合并，则导出相同的结果。
+
+\subsection*{5.3.C \quad 一个线性谐振子}
+
+下面我们来讨论一个线性谐振子的情形，它的哈密顿算符为：
+\begin{equation}
+  \hat{H} = -\frac{\hbar^{2}}{2m}\frac{\partial^{2}}{\partial q^{2}} + \frac{1}{2}m\omega^{2}q^{2}. \tag{17}
+\end{equation}
+这个哈密顿算符的本征值是众所周知的，即
+\begin{equation}
+  E_{n} = \left(n + \frac{1}{2}\right)\hbar\omega, \quad n = 0, 1, 2, \dots. \tag{18}
+\end{equation}
+相应的本征函数为：
+\begin{equation}
+  \varphi_{n}(q) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{H_{n}(\xi)}{(2^{n}n!)^{1/2}}\mathrm{e}^{-(1/2)\xi^{2}}, \tag{19}
+\end{equation}
+这里，
+\begin{equation}
+  \xi = \left(\frac{m\omega}{\hbar}\right)^{1/2} q, \tag{20}
+\end{equation}
+和
+\begin{equation}
+  H_{n}(\xi) = (-1)^{n}\mathrm{e}^{\xi^{2}}\left(\frac{\mathrm{d}}{\mathrm{d}\xi}\right)^{n}\mathrm{e}^{-\xi^{2}}. \tag{21}
+\end{equation}
+
+在 $q$ 表象中算符 $\exp(-\beta\hat{H})$ 的矩阵元为：
+\begin{equation}
+  \begin{aligned}
+    \langle q|\mathrm{e}^{-\beta\hat{H}}|q'\rangle &= \sum_{n=0}^{\infty} \mathrm{e}^{-\beta E_{n}}\varphi_{n}(q)\varphi_{n}(q') \\
+    &= \left(\frac{m\omega}{\pi\hbar}\right)^{1/2}\mathrm{e}^{-(1/2)(\xi^{2}+\xi'^{2})}\sum_{n=0}^{\infty} \left\{\mathrm{e}^{-(n+1/2)\beta\hbar\omega}\frac{H_{n}(\xi)H_{n}(\xi')}{2^{n}n!}\right\}.
+  \end{aligned} \tag{22}
+\end{equation}
+对 $n$ 求和的计算是有些困难的，虽然如此，其最后结果为\footnote{这个结果的详细数学推导见久保的著作（R.~Kubo, 1965）第~175--177 页。}：
+\begin{equation}
+  \begin{aligned}
+    \langle q|\mathrm{e}^{-\beta\hat{H}}|q'\rangle &= \left[\frac{m\omega}{2\pi\hbar\sinh(\beta\hbar\omega)}\right]^{1/2} \\
+    &\quad \times \exp\left[-\frac{m\omega}{4\hbar}\left\{(q + q')^{2}\tanh\left(\frac{\beta\hbar\omega}{2}\right) + (q - q')^{2}\coth\left(\frac{\beta\hbar\omega}{2}\right)\right\}\right].
+  \end{aligned} \tag{23}
+\end{equation}
+从这里，我们容易求得：
+\begin{equation}
+  \begin{aligned}
+    \mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}}) &= \int_{-\infty}^{\infty} \langle q|\mathrm{e}^{-\beta\hat{H}}|q\rangle\,\mathrm{d}q \\
+    &= \left[\frac{m\omega}{2\pi\hbar\sinh(\beta\hbar\omega)}\right]^{1/2}\int_{-\infty}^{\infty} \exp\left[-\frac{m\omega q^{2}}{\hbar}\tanh\left(\frac{\beta\hbar\omega}{2}\right)\right]\mathrm{d}q \\
+    &= \frac{1}{2\sinh\left(\frac{1}{2}\beta\hbar\omega\right)} = \frac{\mathrm{e}^{-(1/2)\beta\hbar\omega}}{1 - \mathrm{e}^{-\beta\hbar\omega}},
+  \end{aligned} \tag{24}
+\end{equation}
+方程~(24) 确实是一个线性谐振子的配分函数，参看方程~(3.8.14)。同时，我们求得处在特定值 $q$ 附近的振子坐标的概率密度为：
+\begin{equation}
+  \langle q|\hat{\rho}|q\rangle = \left[\frac{m\omega\tanh\left(\frac{1}{2}\beta\hbar\omega\right)}{\pi\hbar}\right]^{1/2}\exp\left[-\frac{m\omega q^{2}}{\hbar}\tanh\left(\frac{\beta\hbar\omega}{2}\right)\right]. \tag{25}
+\end{equation}
+我们注意到，这是变量 $q$ 的一个高斯型分布，其平均值为零，而方均根偏差为：
+\begin{equation}
+  q_{\text{方均根}} = \left[\frac{\hbar}{2m\omega\tanh\left(\frac{1}{2}\beta\hbar\omega\right)}\right]^{1/2}. \tag{26}
+\end{equation}
+概率分布~(25) 式最早是由布洛赫在 1932 年求出的。在经典极限（$\beta\hbar\omega \ll 1$）下，分布变成没有量子效应的单纯的热分布：
+\begin{equation}
+  \langle q|\hat{\rho}|q\rangle \simeq \left(\frac{m\omega^{2}}{2\pi kT}\right)^{1/2}\exp\left[-\frac{m\omega^{2}q^{2}}{2kT}\right], \tag{27}
+\end{equation}
+其方差为 $(kT/m\omega^{2})^{1/2}$。在另一个极限（$\beta\hbar\omega \gg 1$）下，分布变成没有热效应的单纯量子力学的分布：
+\begin{equation}
+  \langle q|\hat{\rho}|q\rangle \simeq \left(\frac{m\omega}{\pi\hbar}\right)^{1/2}\exp\left[-\frac{m\omega q^{2}}{\hbar}\right]; \tag{28}
+\end{equation}
+其方差为 $(\hbar/2m\omega)^{1/2}$。我们再次注意到，极限分布~(28) 式正好就是一个振子在其基态（$n = 0$）时我们所期望的分布，即具有概率密度为 $\varphi_{0}^{2}(q)$ 的一种分布（参看方程~(19) $\sim$ (21) 式）。
+
+鉴于振子的平均能量是由
+\begin{equation}
+  \langle H \rangle = -\frac{\partial}{\partial\beta}\ln\mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}}) = \frac{1}{2}\hbar\omega\coth\left(\frac{1}{2}\beta\hbar\omega\right) \tag{29}
+\end{equation}
+给定的这一事实，我们观测到~(25) 式的分布对温度的关系完全是通过期望值 $\langle H \rangle$ 来确定的。实际上，我们可以写出：
+\begin{equation}
+  \langle q|\hat{\rho}|q\rangle = \left(\frac{m\omega^{2}}{2\pi\langle H \rangle}\right)^{1/2}\exp\left[-\frac{m\omega^{2}q^{2}}{2\langle H \rangle}\right], \tag{30}
+\end{equation}
+并有
+\begin{equation}
+  q_{\text{方均根}} = \left(\frac{\langle H \rangle}{m\omega^{2}}\right)^{1/2}. \tag{31}
+\end{equation}
+现在我们明确地求得振子的势能 $\left(\frac{1}{2}m\omega^{2}q^{2}\right)$ 的平均值为 $\frac{1}{2}\langle H \rangle$。相应地，动能 $(p^{2}/2m)$ 的平均值也是相同的。
+
+\section{不可分辨粒子所组成的系统}
+
+我们现在来阐明 $N$ 个全同粒子系统的量子力学的描述方法。为了确定一些概念，让我们来研究一个简单的物理系统，例如一个无相互作用的气体系统，看来是较适当的。这个研究所得的结果也将同样地适用于其他系统。
+
+现在，$N$ 个无相互作用粒子系统的哈密顿算符完全是个别的单粒子哈密顿算符之和，即
+\begin{equation}
+  \hat{H}(\bm{q}, \bm{p}) = \sum_{i=1}^{N} \hat{H}_{i}(q_{i}, p_{i}), \tag{1}
+\end{equation}
+这里 $(q_{i}, p_{i})$ 为第 $i$ 个粒子的坐标和动量，而 $\hat{H}_{i}$ 是它的哈密顿算符\footnote{这里我们研究“无自旋”粒子所组成的单元系统。推广到有自旋的粒子所组成的系统和推广到更多组元组成的系统，也是十分简捷方便的。}。因为粒子是全同的，哈密顿算符 $\hat{H}_{i}$ $(i = 1, 2, \dots, N)$ 在形式上也都是相同的，它们仅在其自变量的数值上有差别。该系统的定态薛定谔方程为：
+\begin{equation}
+  \hat{H}\psi_{E}(\bm{q}) = E\psi_{E}(\bm{q}), \tag{2}
+\end{equation}
+其中 $E$ 是系统哈密顿算符的本征值，$\psi_{E}(\bm{q})$ 是相应的本征函数。鉴于~(1) 式，我们可以写出薛定谔方程的一个简单解，即
+\begin{equation}
+  \psi_{E}(\bm{q}) = \prod_{i=1}^{N} u_{\varepsilon_{i}}(q_{i}), \tag{3}
+\end{equation}
+并有
+\begin{equation}
+  E = \sum_{i=1}^{N} \varepsilon_{i}. \tag{4}
+\end{equation}
+(3) 式中的因子 $u_{\varepsilon_{i}}(q_{i})$ 是单粒子哈密顿算符 $\hat{H}_{i}(q_{i}, p_{i})$ 的本征函数，具有本征值为 $\varepsilon_{i}$：
+\begin{equation}
+  \hat{H}_{i}u_{\varepsilon_{i}}(q_{i}) = \varepsilon_{i}u_{\varepsilon_{i}}(q_{i}). \tag{5}
+\end{equation}
+
+因此，给定系统的定态可以根据组成粒子系统的单粒子态来描述。一般地说，我们可以用特定的分布集合 $\{n_{i}\}$ 来表示该系统的一个粒子态。这意味着，在由能量值 $\varepsilon_{i}$ $(i = 0, 1, 2, \dots)$ 表征的能态中存在 $n_{i}$ 个粒子。很显然，分布集合 $\{n_{i}\}$ 应该符合条件：
+\begin{equation}
+  \sum_{i} n_{i} = N, \tag{6}
+\end{equation}
+和
+\begin{equation}
+  \sum_{i} n_{i}\varepsilon_{i} = E. \tag{7}
+\end{equation}
+相应地，这个状态的波函数可以写成：
+\begin{equation}
+  \psi_{E}(\bm{q}) = \prod_{m=1}^{n_{1}} u_{1}(m) \prod_{m=n_{1}+1}^{n_{1}+n_{2}} u_{2}(m) \cdots, \tag{8}
+\end{equation}
+这里符号 $u_{i}(m)$ 表示单粒子的波函数 $u_{\varepsilon_{i}}(q_{m})$。
+
+让我们对出现在~(8) 式右边的 $N$ 个坐标进行排列；结果，比如说，用 $(P1, P2, \dots, PN)$ 这组数来代换 $(1, 2, \dots, N)$ 这组数。最终的波函数（我们称为 $P\psi_{E}(\bm{q})$）将为：
+\begin{equation}
+  P\psi_{E}(\bm{q}) = \prod_{m=1}^{n_{1}} u_{1}(Pm) \prod_{m=n_{1}+1}^{n_{1}+n_{2}} u_{2}(Pm) \cdots. \tag{9}
+\end{equation}
+给定系统的粒子虽然是全同的，但在经典物理学中我们把它们看作是相互可分辨的，在两个不同的单粒子态中由交换粒子所得到的任何排列，都被认为导致了一种新的、物理上性质不同的微观态。例如，经典物理学把所谓的第 5 粒子处在 $u_{i}$ 态和所谓的第 7 粒子处在 $u_{j}$ 态（$j \neq i$）的微观态，看成是与所谓的第 7 粒子处于 $u_{i}$ 态和所谓的第 5 粒子处在 $u_{j}$ 态的微观态性质不同的。这就导出相应于 $\{n_{i}\}$ 分布的一种给定的模式，系统的（假定性质不同的）微观态数为：
+\begin{equation}
+  \frac{N!}{n_{1}!n_{2}!\cdots}. \tag{10}
+\end{equation}
+于是，(10) 式的数将当作对分布集合 $\{n_{i}\}$ 的“统计权重因子”。当然，人们不应忘记吉布斯所采用的“修正”（在第~1.5 节和第~1.6 节已经讨论过），把这个权重因子缩减至：
+\begin{equation}
+  W_{C}\{n_{i}\} = \frac{1}{n_{1}!n_{2}!\cdots}. \tag{11}
+\end{equation}
+而理解这个“修正”的物理基础的唯一途径就是根据粒子固有的不可分辨性。
+
+然而，根据量子物理学，甚至在吉布斯的修正加上之后，情况仍然是不满意的。因为严格来讲，在全同粒子中间相互交换，即使在不同的单粒子态中进行交换，都不应得到系统的任何新的微观态！因此，倘若我们恰当地考虑粒子的不可分辨性，则我们就不应该把第 5 粒子在 $u_{i}$ 态和第 7 粒子在 $u_{j}$ 态的这种微观态，与第 7 粒子在 $u_{i}$ 态和第 5 粒子在 $u_{j}$ 态的那种微观态看成是性质不同的两种微观态，即使 $i \neq j$ 也不能看作是两种性质不同的微观态，因为采用序号 1 号，2 号，$\dots$ 等来标志粒子（这是人们通常采用的），只不过是为了讨论方便而已，而决非是实际情况。换句话说，在给定系统粒子状态的描述中，事关紧要的是那数组 $\{n_{i}\}$，正是它告诉我们“有多少粒子处于各种单粒子态 $u_{i}$”；所以关于“哪个粒子处于哪个单粒子态”的问题是毫无意义的。
+
+因此，由于在 $N$ 个粒子中间任意排列 $P$ 所导出的微观态（只要 $n_{i}$ 数保持相同），应该被认为只是一个而且是相同的微观态。根据同一理由，只要分布集合 $\{n_{i}\}$ 并无其他物理原因不允许的话，则无论数组 $\{n_{i}\}$ 的值如何，与这个集合相应的权重因子应恒等于 $1$：
+\begin{equation}
+  W_{q}\{n_{i}\} \equiv 1. \tag{12}
+\end{equation}
+\footnote{这里不妨提醒一下，早在 1905 年埃伦费斯特（Ehrenfest）就曾指出，为了求得普朗克的黑体辐射公式，人们必须对各种状态 $\{n_{i}\}$ 赋以一个相等的先验概率。}的确，如果由于某些其他原因 $\{n_{i}\}$ 集合在物理上不允许的话，则权重因子 $W_{q}$ 将恒等于零（参看方程~(19) 式）。
+
+同时，(8) 式类型的波函数（我们可以称为玻尔兹曼波函数并用 $\psi_{\text{玻}}(\bm{q})$ 符号来表示）对描述不可分辨粒子组成的系统的状态是不合适的，因为在因子 $u_{i}$ 和 $u_{j}$ 之间（$i \neq j$）进行自变量的交换会得出一个波函数，与我们原先的波函数在物理上是不同的。现在，因为仅仅交换粒子的坐标不应该导致该系统的一个新的微观态，所以，必须以这样一种方式来构造波函数 $\psi_{E}(\bm{q})$，使得对于所有实际的目的，波函数在自变量中间进行任何的交换都是不敏感的。做到这一点的最简单方法，就是建立~(9) 式类型的所有 $N!$ 个函数的线性组合，而~(9) 式是由~(8) 式的自变量中间进行所有可能的排列求得的。当然，这个组合应该是这样的，即如果其中按坐标进行排列，则波函数 $\psi$ 和 $P\psi$ 必须满足下列性质：
+\begin{equation}
+  |P\psi|^{2} = |\psi|^{2}. \tag{13}
+\end{equation}
+这就导致以下可能性：
+\begin{equation}
+  P\psi = \psi, \quad \text{对于所有的 } P. \tag{14}
+\end{equation}
+这意味着该波函数对所有的自变量是对称的，或
+\begin{equation}
+  P\psi = \begin{cases}
+    +\psi & \text{若 } P \text{ 为偶排列，} \\
+    -\psi & \text{若 } P \text{ 为奇排列，}
+  \end{cases} \tag{15}
+\end{equation}
+这意味着该波函数对所有的自变量是反对称的\footnote{一个偶（奇）排列就是这种排列，即从原先的顺序出发，通过在自变量中间进行偶（奇）数次“成对交换”所得到的排列。例如，自变量 $1, 2, 3$ 的六个排列为：$(1, 2, 3)$，$(2, 3, 1)$，$(3, 1, 2)$，$(1, 3, 2)$，$(3, 2, 1)$ 和 $(2, 1, 3)$。前三个是偶排列，后三个为奇排列。在任何两个自变量中间的一次互换，很显然就是一个奇排列。}。我们把这些波函数分别称为 $\psi_{S}$ 和 $\psi_{A}$；它们的数学结构为：
+\begin{equation}
+  \psi_{S}(\bm{q}) = \text{常数} \times \sum_{P} P\psi_{\text{玻}}(\bm{q}), \tag{16}
+\end{equation}
+和
+\begin{equation}
+  \psi_{A}(\bm{q}) = \text{常数} \times \sum_{P} \delta_{P} P\psi_{\text{玻}}(\bm{q}), \tag{17}
+\end{equation}
+在 $\psi_{A}$ 的表达式中的 $\delta_{P}$，根据 $P$ 是偶排列还是奇排列，分别等于 $+1$ 或 $-1$。
+
+我们注意到，波函数 $\psi_{A}(\bm{q})$ 可写成斯莱特（Slater）行列式的形式：
+\begin{equation}
+  \psi_{A}(\bm{q}) = \text{常数} \times
+  \begin{vmatrix}
+    u_{i}(1) & u_{i}(2) & \cdots & u_{i}(N) \\
+    u_{j}(1) & u_{j}(2) & \cdots & u_{j}(N) \\
+    \vdots   & \vdots   & \ddots & \vdots   \\
+    u_{l}(1) & u_{l}(2) & \cdots & u_{l}(N)
+  \end{vmatrix}, \tag{18}
+\end{equation}
+这里，行列式展开中的主对角线恰好就是玻尔兹曼波函数，而其余项都是它的各种可能的排列。当我们将行列式展开时，在~(17) 式组合中会自动地出现正负号。当互换一对自变量（这相当于将斯莱特行列式的列互换）时，波函数仅变更其符号。确实就是如此。不过，倘若两个或多个的粒子恰处在同一个单粒子态，则行列式相应的行就变成相同的，而波函数应恒等于零\footnote{这与下述事实直接相关，即若我们让在同一单粒子态上的两个粒子互换，则 $P\psi_{A}$ 显然应该与 $\psi_{A}$ 相同。同时，若我们还有：$P\psi_{A} = -\psi_{A}$，则 $\psi_{A}$ 必恒为零。}。这样的一个物理态在物理上是不可能实现的。因此，我们断定：若由不可分辨粒子组成的系统是由一个反对称波函数表征的话，则该系统的诸粒子必须全部处在不同的单粒子态中——对于电子，等效于泡利不相容原理的结果。
+
+反之，由遵循不相容原理的粒子所组成的统计系统应该用对所有的自变量都是反对称的波函数来描写。支配这类粒子行为的统计法称之为费米--狄拉克统计法，或简称费米统计法；并把它们的粒子称为费米子。只要在分布集合中的 $n_{i}$ 不是 $0$ 就是 $1$，则这种系统的统计权重因子 $W_{\mathrm{F.D.}}\{n_{i}\}$ 就等于 $1$，否则权重因子都为零：
+\begin{equation}
+  W_{\mathrm{F.D.}}\{n_{i}\} = \begin{cases}
+    1, & \text{若 } \sum_{i} n_{i}^{2} = N, \\
+    0, & \text{若 } \sum_{i} n_{i}^{2} > N.
+  \end{cases} \tag{19}
+\end{equation}
+\footnote{我们注意到，条件 $\sum_{i} n_{i}^{2} = N$ 必然意味着所有的 $n_{i}$ 或者为 $0$ 或者为 $1$。另一方面，如果任何 $n_{i}$ 比 $1$ 大的话，则 $\sum n_{i}^{2}$ 必然大于 $N$。}
+
+在用对称波函数表征的系统中，就不会出现这样的问题。特别是，关于 $n_{i}$ 数的值，我们根本没有任何限制。支配这类粒子行为的统计法称之为玻色--爱因斯坦统计法，或简称为玻色统计法，而把遵循这种统计法的粒子称为玻色子\footnote{除了玻色--爱因斯坦统计和费米--狄拉克统计，还有一种可能，就是当粒子交换时，波函数改变一个复数相位因子 $\mathrm{e}^{\mathrm{i}\theta}$。由于拓扑原因，这只能发生在二维情形。具有这般属性的准粒子激发被称作任意子，如果 $\theta$ 是 $2\pi$ 的有理分数（$1$ 或 $1/2$ 之外的），我们就称它具有分数统计。这种激发在分数量子霍尔效应理论中扮演了重要的角色；参见 Wilczek (1990) 和 Ezawa (2000)。}。在这种情形下，无论 $n_{i}$ 数的值如何，权重因子 $W_{\mathrm{B.E.}}\{n_{i}\}$ 恒等于 $1$：
+\begin{equation}
+  W_{\mathrm{B.E.}}\{n_{i}\} = 1, \quad n_{i} = 0, 1, 2, \dots. \tag{20}
+\end{equation}
+
+这里应指出，在特定种类的粒子所遵循的统计法和粒子的内禀自旋之间有着密切的联系。例如，具有整数自旋（当然以 $\hbar$ 为单位）的粒子服从玻色--爱因斯坦统计法，而具有半奇整数自旋的粒子则服从费米--狄拉克统计法。在第一类范畴内的例子有光子、声子、$\pi$ 介子、引力子、$^{4}\mathrm{He}$ 原子等，而在第二类范畴内的例子有电子、核子（质子和中子）、$\mu$ 介子、中微子、$^{3}\mathrm{He}$ 原子等。
+
+最后，应强调指出，虽然我们在研究无相互作用系统的基础上导出了许多结果，但是这些基本结果对于有相互作用的系统同样也是成立的。一般说来，所期望的波函数 $\psi(\bm{q})$ 或许不能从单粒子波函数来得出。虽然如此，它仍然应该或者是满足方程~(14) 的 $\psi_{S}(\bm{q})$ 型的波函数，或者是满足方程~(15) 的 $\psi_{A}(\bm{q})$ 型的波函数。
+
+\section{自由粒子系统的密度矩阵和配分函数}
+
+假设给定系统是用温度参量 $\beta$ 表征的正则系综的一个成员，它是由禁闭在体积为 $V$ 的立方盒内的 $N$ 个不可分辨的、无相互作用的粒子所组成的系统。在坐标表象中该系统的密度矩阵为\footnote{要一般地了解密度矩阵及其应用，参阅德哈尔的著作（ter Haar, 1961）。}：
+\begin{equation}
+  \langle\bm{r}_{1}, \dots, \bm{r}_{N}|\hat{\rho}|\bm{r}_{1}', \dots, \bm{r}_{N}'\rangle = \frac{1}{Q_{N}(\beta)}\langle\bm{r}_{1}, \dots, \bm{r}_{N}|\mathrm{e}^{-\beta\hat{H}}|\bm{r}_{1}', \dots, \bm{r}_{N}'\rangle, \tag{1}
+\end{equation}
+这里，$Q_{N}(\beta)$ 是该系统的配分函数：
+\begin{equation}
+  Q_{N}(\beta) = \mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}}) = \int \langle\bm{r}_{1}, \dots, \bm{r}_{N}|\mathrm{e}^{-\beta\hat{H}}|\bm{r}_{1}, \dots, \bm{r}_{N}\rangle\,\mathrm{d}^{3N}r. \tag{2}
+\end{equation}
+为了简单起见，我们用字母 $i$ 表示矢量 $\bm{r}_{i}$，用 $i'$ 表示矢量 $\bm{r}_{i}'$；而且，令 $\psi_{E}(1, \dots, N)$ 表示哈密顿算符的本征函数，下标 $E$ 表示相应的本征值。于是我们就有：
+\begin{equation}
+  \langle 1, \dots, N|\mathrm{e}^{-\beta\hat{H}}|1', \dots, N'\rangle = \sum_{E} \mathrm{e}^{-\beta E}\bigl[\psi_{E}(1, \dots, N)\psi_{E}^{*}(1', \dots, N')\bigr], \tag{3}
+\end{equation}
+其中，求和遍及 $E$ 的所有可能值；参见方程~(5.3.11)。
+
+因为组成该给定系统的粒子是无相互作用的，所以我们可以根据单粒子波函数 $u_{i}(m)$ 和单粒子能量 $\varepsilon_{i}$ 来表示本征函数 $\psi_{E}(1, \dots, N)$ 和本征值 $E$。另外，我们发现用波矢 $\bm{k}_{i}$ 来研究比用能量 $\varepsilon_{i}$ 更好些。因此，我们写成：
+\begin{equation}
+  E = \frac{\hbar^{2}K^{2}}{2m} = \frac{\hbar^{2}}{2m}(k_{1}^{2} + k_{2}^{2} + \dots + k_{N}^{2}), \tag{4}
+\end{equation}
+其中右边的这些 $\bm{k}_{i}$ 都是个别粒子的波矢。利用周期性边界条件，我们得出归一化的单粒子波函数：
+\begin{equation}
+  u_{\bm{k}}(\bm{r}) = V^{-1/2}\exp\{\mathrm{i}(\bm{k}\cdot\bm{r})\}, \tag{5}
+\end{equation}
+其中，
+\begin{equation}
+  \bm{k} = 2\pi V^{-1/3}\bm{n}. \tag{6}
+\end{equation}
+这里 $\bm{n}$ 表示分量可以为 $0, \pm 1, \pm 2, \dots$ 值的一个三维矢量。系统总波函数 $\psi$ 则为（参阅方程组~(5.4.16) 和~(5.4.17)）：
+\begin{equation}
+  \psi_{\bm{K}}(1, \dots, N) = (N!)^{-1/2}\sum_{P} \delta_{P}P\{u_{\bm{k}_{1}}(1)\cdots u_{\bm{k}_{N}}(N)\}. \tag{7}
+\end{equation}
+这里，各个 $\bm{k}_{i}$ 的大小满足
+\begin{equation}
+  (k_{1}^{2} + \dots + k_{N}^{2}) = K^{2}. \tag{8}
+\end{equation}
+
+倘若粒子都是玻色子，则 $\psi_{\bm{K}}$ 表达式中的 $\delta_{P}$ 数恒等于 $1$。另一方面，倘若是费米子，根据排列 $P$ 是偶数或奇数，$\delta_{P}$ 等于 $+1$ 或 $-1$。因此，不失一般性，我们可写出：
+\begin{equation}
+  \delta_{P} = (\pm 1)^{[P]}, \tag{9}
+\end{equation}
+这里 $[P]$ 表示排列的阶。应注意，在这个方程中上符号对玻色子成立，下符号对费米子成立。在此引进了因子 $(N!)^{-1/2}$ 是为了保证总波函数的归一化。
+
+现在，无论排列 $P$ 是按坐标 $1, \dots, N$ 来进行，或者按波矢 $\bm{k}_{1}, \dots, \bm{k}_{N}$ 来进行，对波函数~(7) 式都毫无差别，因为反正我们都要对所有的 $N!$ 个排列求和。用 $P1, \dots, PN$ 表示排列坐标，用 $P\bm{k}_{1}, \dots, P\bm{k}_{N}$ 表示排列波矢，则方程式~(7) 可以写成：
+\begin{align}
+  \psi_{\bm{K}}(1, \dots, N) &= (N!)^{-1/2}\sum_{P} \delta_{P}\{u_{\bm{k}_{1}}(P1)\cdots u_{\bm{k}_{N}}(PN)\} \tag{10a} \\
+  &= (N!)^{-1/2}\sum_{P} \delta_{P}\{u_{P\bm{k}_{1}}(1)\cdots u_{P\bm{k}_{N}}(N)\}. \tag{10b}
+\end{align}
+现在可以将方程式~(10a) 和~(10b) 代入~(3) 式，我们求得：
+\begin{equation}
+  \begin{aligned}
+    \langle 1, \dots, N|\mathrm{e}^{-\beta\hat{H}}|1', \dots, N'\rangle &= (N!)^{-1}\sum_{\bm{K}} \mathrm{e}^{-\beta\hbar^{2}K^{2}/2m} \\
+    &\quad \times \left[\sum_{P} \delta_{P}\{u_{\bm{k}_{1}}(P1)\cdots u_{\bm{k}_{N}}(PN)\}\sum_{\widetilde{P}} \delta_{\widetilde{P}}\{u_{\widetilde{P}\bm{k}_{1}}^{*}(1')\cdots u_{\widetilde{P}\bm{k}_{N}}^{*}(N')\}\right],
+  \end{aligned} \tag{11}
+\end{equation}
+这里 $P$ 和 $\widetilde{P}$ 是 $N!$ 个可能排列中任何一个。现在，因为在 $\bm{k}_{i}$ 中的排列至多不过改变波函数的符号，所以在~(11) 式中 $[\psi\psi^{*}]$ 量对此排列是不灵敏的，对于指数因子也同样如此。因此，对 $\bm{K}$ 求和相当于对彼此无关的所有矢量 $\bm{k}_{1}, \dots, \bm{k}_{N}$ 求和再乘以 $(1/N!)$。
+
+其次，鉴于对 $\bm{k}_{i}$ 求 $N$ 重之和，所有排列 $\widetilde{P}$ 将对总和给出相等的贡献（因为它们仅在 $\bm{k}_{i}$ 的次序上彼此不同）。因此，我们可以只考虑这些排列中的一个，比如 $\widetilde{P}\bm{k}_{1} = \bm{k}_{1}, \dots, \widetilde{P}\bm{k}_{N} = \bm{k}_{N}$（从而对两个统计法都有 $\delta_{\widetilde{P}} = 1$），并且均含有一个因子 $(N!)$。这个因子正好消去前面的因子 $(1/N!)$，其结果为：
+\begin{equation}
+  \begin{aligned}
+    \langle 1, \dots, N|\mathrm{e}^{-\beta\hat{H}}|1', \dots, N'\rangle &= (N!)^{-1}\sum_{\bm{k}_{1},\dots,\bm{k}_{N}} \mathrm{e}^{-\beta\hbar^{2}(k_{1}^{2}+\dots+k_{N}^{2})/2m} \\
+    &\quad \times \left[\sum_{P} \delta_{P}\{u_{\bm{k}_{1}}(P1)u_{\bm{k}_{1}}^{*}(1')\}\cdots\{u_{\bm{k}_{N}}(PN)u_{\bm{k}_{N}}^{*}(N')\}\right].
+  \end{aligned} \tag{12}
+\end{equation}
+把~(5) 式代入并注意到由于 $V$ 是很大的量，则对 $\bm{k}_{i}$ 的求和可用相应的积分来代换，方程~(12) 就变成：
+\begin{align}
+  \langle 1, \dots, N|\mathrm{e}^{-\beta\hat{H}}|1', \dots, N'\rangle &= \frac{1}{N!(2\pi)^{3N}}\sum_{P} \delta_{P}\left[\int \mathrm{e}^{-\beta\hbar^{2}k_{1}^{2}/2m + \mathrm{i}\bm{k}_{1}\cdot(P1-1')}\,\mathrm{d}^{3}k_{1}\right. \nonumber \\
+  &\quad \left.\cdots \int \mathrm{e}^{-\beta\hbar^{2}k_{N}^{2}/2m + \mathrm{i}\bm{k}_{N}\cdot(PN-N')}\,\mathrm{d}^{3}k_{N}\right] \tag{13} \\
+  &= \frac{1}{N!}\left(\frac{m}{2\pi\beta\hbar^{2}}\right)^{3N/2}\sum_{P} \delta_{P}\bigl[f(P1 - 1')\cdots f(PN - N')\bigr], \tag{14}
+\end{align}
+其中
+\begin{equation}
+  f(\xi) = \exp\left(-\frac{m}{2\beta\hbar^{2}}\xi^{2}\right). \tag{15}
+\end{equation}
+这里已经利用了~(5.3.12) 式的数学结果，它也是本公式的一种特殊情形，即对于 $N = 1$ 的情形。
+
+引进平均热波长，通常称为热德布罗意波长：
+\begin{equation}
+  \lambda = \frac{h}{(2\pi mkT)^{1/2}} = \hbar\left(\frac{2\pi\beta}{m}\right)^{1/2}, \tag{16}
+\end{equation}
+并把坐标重写为 $\bm{r}_{1}, \dots, \bm{r}_{N}$ 之后，在~(14) 式中的对角元便取形式：
+\begin{equation}
+  \langle\bm{r}_{1}, \dots, \bm{r}_{N}|\mathrm{e}^{-\beta\hat{H}}|\bm{r}_{1}, \dots, \bm{r}_{N}\rangle = \frac{1}{N!\lambda^{3N}}\sum_{P} \delta_{P}\bigl[f(P\bm{r}_{1} - \bm{r}_{1})\cdots f(P\bm{r}_{N} - \bm{r}_{N})\bigr], \tag{17}
+\end{equation}
+其中
+\begin{equation}
+  f(\bm{r}) = \exp(-\pi r^{2}/\lambda^{2}). \tag{18}
+\end{equation}
+
+为了求得该系统的配分函数，我们必须对所涉及的所有的空间坐标来积分~(17) 式。但是，在我们这样做之前，我们想对总和 $\sum_{P}$ 作一些讨论。首先，我们注意到，在这个总和中的头项，即 $P\bm{r}_{i} = \bm{r}_{i}$ 的项恒等于 $1$（因为 $f(0) = 1$）。接着是发生过一次成对（坐标之间）互换的一组项，这组的典型项是 $f(\bm{r}_{j} - \bm{r}_{i})f(\bm{r}_{i} - \bm{r}_{j})$，这里 $i \neq j$。再接下去是发生过多次成对（坐标之间）互换的其他各组项。因此，我们可以写出：
+\begin{equation}
+  \sum_{P} = 1 \pm \sum_{i<j} f_{ij}f_{ji} + \sum_{i<j<k} f_{ij}f_{jk}f_{ki} \pm \dots, \tag{19}
+\end{equation}
+这里 $f_{ij} \equiv f(\bm{r}_{i} - \bm{r}_{j})$。再次请注意，在这个展开式中上（下）面符号对应于玻色子（费米子）系统。现在，当距离 $r_{ij}$ 变成比平均热波长大得多时，函数 $f_{ij}$ 迅速地变为零。由此得出，如果系统中粒子间的平均距离 $(V/N)^{1/3}$ 比平均热波长大得多的话，即倘若
+\begin{equation}
+  n\lambda^{3} = \frac{nh^{3}}{(2\pi mkT)^{3/2}} \ll 1 \tag{20}
+\end{equation}
+（其中 $n$ 是系统中粒子的数密度），则求和 $\sum_{P}$ 可用 $1$ 来近似表示。因此，参见~(17) 式，系统的配分函数变为：
+\begin{equation}
+  Q_{N}(V, T) \equiv \mathrm{Tr}(\mathrm{e}^{-\beta\hat{H}}) \simeq \frac{1}{N!\lambda^{3N}}\int 1\,(\mathrm{d}^{3N}r) = \frac{1}{N!}\left(\frac{V}{\lambda^{3}}\right)^{N}. \tag{21}
+\end{equation}
+这正是经典理想气体早先所得出的结果（参看~(3.5.9) 式）。从而，从我们的量子力学处理出发，我们求得了配分函数 $Q_{N}(V, T)$ 的精确的经典极限。附带地，我们还得到一些其他结果。第一，我们在此自动地重新得出吉布斯修正因子 $(1/N!)$，这个因子原是在一种特别的、半经验的基础上引入经典处理中的。当然，我们曾企图根据粒子固有的不可分辨性去理解它的根源。另一方面，我们在这里却看到它以非常自然的方式出现，而其根源确实就在于该系统的波函数的对称性上（最终与粒子的不可分辨性有关）（参考习题~5.4）。
+
+第二，关于按以下的方式计算经典系统的微观态数的正确性，这里找到了一种形式的、严格的证明。计算方法是将系统所对应的相空间给定区域，将其体积划分成许多“适当”大小的单元体积，然后计算这些单元的数目以求得系统的微观态数。如果我们注意到，公式~(21) 完全等同于经典表达式
+\begin{equation}
+  Q_{N}(V, T) = \frac{1}{N!}\int \mathrm{e}^{-\beta(p_{1}^{2}+\dots+p_{N}^{2})/2m}\left(\frac{\mathrm{d}^{3N}q\,\mathrm{d}^{3N}p}{\omega_{0}}\right), \tag{22}
+\end{equation}
+则这个对应关系就变得更明显了，式中 $\omega_{0} = h^{3N}$。第三，在推导经典极限时，我们还发展了一个判据，它使我们能够确定一个给定的物理系统是否可以按照经典方法处理。从数学上看，这个判据是由条件~(20) 式给出的。现在，在统计力学的研究中，一个不能用经典方法处理的系统称为是简并性的；从而量 $(n\lambda^{3})$ 称为简并性判别式。因此，经典考虑可以应用于物理系统的条件就是，“系统的简并性判别式的值必须远小于 $1$”。
+
+其次，我们注意到，在经典极限内，密度矩阵的对角元素为：
+\begin{equation}
+  \langle\bm{r}_{1}, \dots, \bm{r}_{N}|\hat{\rho}|\bm{r}_{1}, \dots, \bm{r}_{N}\rangle \simeq \left(\frac{1}{V}\right)^{N}, \tag{23}
+\end{equation}
+它简单地是 $N$ 个因子的一个乘积，每个因子等于 $(1/V)$。只要回忆一下对于处于体积为 $V$ 的容器中的一个粒子，$\langle\bm{r}|\hat{\rho}|\bm{r}\rangle = (1/V)$（参看~(5.3.14) 式），我们断定，在经典极限下，系统中粒子之间根本不存在空间相关。不过，在一般情况下，即使假定粒子间无相互作用，空间相关也仍然存在的。空间相关的产生是因为波函数的对称性质，并且倘若系统中粒子间的距离与粒子的热波长可以比拟时，其量值是相当大的。为了更明白地看出此点，我们可以来研究最简单的、即 $N = 2$ 的情况。在这种情况下，求和 $\sum_{P}$ 正好等于 $1 \pm [f(r_{12})]^{2}$。因此，
+\begin{equation}
+  \langle\bm{r}_{1}, \bm{r}_{2}|\mathrm{e}^{-\beta\hat{H}}|\bm{r}_{1}, \bm{r}_{2}\rangle = \frac{1}{2\lambda^{6}}\bigl[1 \pm \exp(-2\pi r_{12}^{2}/\lambda^{2})\bigr], \tag{24}
+\end{equation}
+因而
+\begin{equation}
+  \begin{aligned}
+    Q_{2}(V, T) &= \frac{1}{2\lambda^{6}}\iint \bigl[1 \pm \exp(-2\pi r_{12}^{2}/\lambda^{2})\bigr]\mathrm{d}^{3}r_{1}\,\mathrm{d}^{3}r_{2} \\
+    &= \frac{1}{2}\left(\frac{V}{\lambda^{3}}\right)^{2}\left[1 \pm \frac{1}{V}\int_{0}^{\infty} \exp(-2\pi r^{2}/\lambda^{2})\,4\pi r^{2}\,\mathrm{d}r\right] \\
+    &= \frac{1}{2}\left(\frac{V}{\lambda^{3}}\right)^{2}\left[1 \pm \frac{1}{2^{3/2}}\left(\frac{\lambda^{3}}{V}\right)\right].
+  \end{aligned} \tag{25}
+\end{equation}
+含有 $(\lambda^{3}/V)$ 的项一般是可忽略不计的，因此我们可以写出：
+\begin{equation}
+  Q_{2}(V, T) \simeq \frac{1}{2}\left(\frac{V}{\lambda^{3}}\right)^{2}. \tag{26}
+\end{equation}
+合并~(24) 式和~(26) 式，我们求得：
+\begin{equation}
+  \langle\bm{r}_{1}, \bm{r}_{2}|\hat{\rho}|\bm{r}_{1}, \bm{r}_{2}\rangle \approx \frac{1}{V^{2}}\bigl[1 \pm \exp(-2\pi r_{12}^{2}/\lambda^{2})\bigr]. \tag{27}
+\end{equation}
+因此，倘若 $r_{12}$ 与 $\lambda$ 可以比拟时，则概率密度~(27) 式可以与经典值 $(1/V)^{2}$ 有很大差别。特别是，处在相距为 $r$ 的一对玻色子的概率密度要比经典的、独立于 $r$ 的概率密度大 $[1 + \exp(-2\pi r^{2}/\lambda^{2})]$ 倍（当 $r \to 0$ 时，这个因子高达 $2$）。一对费米子的相应结果要比经典的数值小，因子为 $[1 - \exp(-2\pi r^{2}/\lambda^{2})]$，当 $r \to 0$ 时，这个因子低到零。因此，我们在服从玻色统计法的粒子中得到一个正的空间相关，而在服从费米统计法的粒子中得到一个负的空间相关（也参看第~6.3 节）。
+
+表示相关的另一种方式（在其他方面无相互作用的粒子中间）就是引进一个统计的粒子间势 $v_{s}(r)$，然后按经典方式来处理粒子（参见 Uhlenbeck and Gropper, 1932）。势 $v_{s}(r)$ 必须是这样的，使得玻尔兹曼因子 $\exp(-\beta v_{s})$ 精确地等于~(27) 式中的相关因子 $[\cdots]$，即
+\begin{equation}
+  v_{s}(r) = -kT\ln\bigl[1 \pm \exp(-2\pi r^{2}/\lambda^{2})\bigr]. \tag{28}
+\end{equation}
+
+图~\ref{fig:5.1} 显示服从玻色--爱因斯坦统计法或服从费米--狄拉克统计法的一对粒子的统计势 $v_{s}(r)$ 的图形。在玻色子情形下，势始终是吸引的，因此在玻色子之间产生“统计吸引力”；在费米子情形下，势始终是排斥的，因此在费米子之间产生“统计排斥力”。无论在何种情形下，当 $r$ 变得比 $\lambda$ 大时，这个势就迅速地变为零。因此，当系统的温度升高时，统计势的影响就变成次要的了。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_1.tex}
+  \caption{服从玻色--爱因斯坦统计法（B.E.）或费米--狄拉克统计法（F.D.）的一对粒子间的统计势 $v_{s}(r)$ 的变化图}
+  \label{fig:5.1}
+\end{figure}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[5.1.] 试计算在取 $\sigma_{x}$ 为对角元的表象中一个电子自旋的密度矩阵 $\rho_{mn}$。其次，试证明由此表象所得到的 $\langle\sigma_{z}\rangle$ 值恰好与第~5.3 节得到的结果相同。
+
+  提示：这里所需的表象，是第~5.3 节中使用过的那个表象借助于幺正算符
+  \[
+    \hat{U} = \begin{pmatrix}
+      1/\sqrt{2} & 1/\sqrt{2} \\
+      -1/\sqrt{2} & 1/\sqrt{2}
+    \end{pmatrix}
+  \]
+  实行转换而得到的。
+
+  \item[5.2.] 试求证
+  \[
+    \langle q|\mathrm{e}^{-\beta\hat{H}}|q'\rangle \equiv \exp\left[-\beta\hat{H}\left(-\mathrm{i}\hbar\frac{\partial}{\partial q}, q\right)\right]\delta(q - q'),
+  \]
+  其中 $\hat{H}\left(-\mathrm{i}\hbar\frac{\partial}{\partial q}, q\right)$ 是 $q$ 表象中系统的哈密顿算符，在 $q$ 表象中，它形式地作用于狄拉克 $\delta$ 函数 $\delta(q - q')$ 上。试以适宜的形式写出 $\delta$ 函数并利用这个结果到以下两种情形：(i) 一个自由粒子和 (ii) 一个线性谐振子。
+
+  \item[5.3.] 对于下列情形：(i) 一个自由粒子和 (ii) 一个线性谐振子，试推导在动量表象中的密度矩阵 $\rho$；并按照第~5.3 节的思路研究密度矩阵的主要性质。
+
+  \item[5.4.] 试用非对称波函数~(5.4.3) 式，去代换对称波函数~(5.5.7) 式，来研究一个自由粒子系统的密度矩阵与配分函数。并证明上述做法既得不出吉布斯修正因子 $(1/N!)$，也得不出粒子间的空间相关。
+
+  \item[5.5.] 试证在一级近似的情况下，$N$ 个无相互作用的、不可分辨的粒子系统的配分函数为：
+  \[
+    Q_{N}(V, T) = \frac{1}{N!\lambda^{3N}}Z_{N}(V, T),
+  \]
+  这里，
+  \[
+    Z_{N}(V, T) = \int \exp\left\{-\beta\sum_{i<j} v_{s}(r_{ij})\right\}\mathrm{d}^{3N}r,
+  \]
+  $v_{s}(r)$ 为~(5.5.28) 式中的统计势，并由此求出该系统物态方程的一级修正。
+
+  \item[5.6.] 试求在标准压强与温度下氢、氦和氧的简并性判别式 $(n\lambda^{3})$ 的值。对于使此值变成近于 $1$ 从而量子效应变得重要的相应温度范围作出估计。
+
+  \item[5.7.] 试证明，当平均热波长 $\lambda$ 比 (i) 粒子间平均距离 $(V/N)^{1/3}$ 和 (ii) 粒子间势的特征长度 $r_{0}$\footnote{参阅黄克孙论著（K.~Huang, 1963）第~10.2 节。}小得多时，$N$ 个相互作用粒子系统的量子力学配分函数趋于经典的形式：
+  \[
+    Q_{N}(V, T) = \frac{1}{N!h^{3N}}\int \mathrm{e}^{-\beta E(\bm{q},\bm{p})}(\mathrm{d}^{3N}q\,\mathrm{d}^{3N}p).
+  \]
+
+  \item[5.8.] 试证明佩尔斯提出的下列定理\footnote{参阅 R.~E.~Peierls (1938), \emph{Phys.\ Rev.}\ \textbf{54}, 918；以及 K.~Huang (1963)，第~10.3 节。}：“倘若 $\hat{H}$ 是一给定物理系统的厄米哈密顿算符，$\{\varphi_{n}\}$ 是满足问题的对称要求和边界条件的任意正交化波函数集合，则系统的配分函数满足以下不等式：
+  \[
+    Q(\beta) \geqslant \sum_{n} \exp\{-\beta\langle\varphi_{n}|\hat{H}|\varphi_{n}\rangle\},
+  \]
+  当 $\{\varphi_{n}\}$ 是哈密顿算符本身的本征函数的一个完全正交归一化集合时，等式成立。”
+\end{enumerate}

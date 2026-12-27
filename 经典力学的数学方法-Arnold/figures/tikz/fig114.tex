@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt) node[below] {$O$};
+
+  % Vertical angular velocity axis
+  \draw[->, thick, blue!75!black] (O) -- (0,2.85) node[right] {$\bm{\omega}$};
+  \draw[->, thick, blue!75!black] (-0.34,2.25) arc[start angle=160, end angle=380, x radius=0.36, y radius=0.12];
+
+  % Horizontal circle
+  \draw[dashed, gray] (0,1.45) ellipse [x radius=1.55, y radius=0.42];
+
+  % Point P and radius vector q
+  \coordinate (P) at (1.42,1.28);
+  \fill (P) circle (1.6pt);
+  \draw[->, thick] (O) -- (P) node[midway, below right, inner sep=1.5pt] {$\bm{q}$};
+
+  % Velocity vector v = [\omega, q]
+  \draw[->, thick, green!50!black] (P) -- ++(0.68,0.52) node[right] {$\bm{v} = [\bm{\omega}, \bm{q}]$};
+
+  % Angular momentum vector m perpendicular to q (in plane of omega and q)
+  \draw[->, thick, red!75!black] (O) -- (-1.35,1.50) node[above left, inner sep=1.5pt] {$\bm{m}$};
+
+  % Right-angle marker between q and m
+  \draw[gray] (-0.18,0.20) -- (0.02,0.38) -- (0.20,0.18);
+\end{tikzpicture}

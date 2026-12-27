@@ -1,0 +1,48 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \def\R{2.4}
+  \def\d{1.2}
+  % 两球圆心：(-d/2, 0) 为 1，(d/2, 0) 为 2
+  \coordinate (C1) at (-\d/2, 0);
+  \coordinate (C2) at (\d/2, 0);
+
+  % 裁剪填充公共透镜区域（阴影）
+  \begin{scope}
+    \clip (C1) circle (\R);
+    \fill[pattern=north east lines, pattern color=gray!65] (C2) circle (\R);
+    \fill[gray!20, opacity=0.45] (C2) circle (\R);
+  \end{scope}
+
+  % 水平积分细条（在高度 y 处，厚度 dy）
+  \def\yy{0.92}
+  \pgfmathsetmacro{\xhalf}{sqrt(\R*\R - \yy*\yy) - \d/2}
+  \fill[white] (-\xhalf, \yy) rectangle (\xhalf, \yy+0.18);
+  \draw[thin] (-\xhalf, \yy) rectangle (\xhalf, \yy+0.18);
+  \node[fill=white, inner sep=1pt, font=\footnotesize] at (0, \yy+0.09) {$\mathrm{d}y$};
+
+  % y 标记箭头
+  \draw[<->, thin] (0, 0) -- (0, \yy) node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$y$};
+
+  % 两球外弧
+  \begin{scope}
+    \clip (-2.6, -2.5) rectangle (2.6, 2.5);
+    \draw[thick] (C1) circle (\R);
+    \draw[thick] (C2) circle (\R);
+  \end{scope}
+
+  % 中心水平轴与间距标记
+  \draw[thin] (-\R+\d/2, 0) -- (\R-\d/2, 0);
+  \draw[thin] (C1) -- ++(0,-0.25);
+  \draw[thin] (C2) -- ++(0,-0.25);
+  \draw[thin] (-\R+\d/2, 0) -- ++(0,-0.25);
+  \draw[thin] (\R-\d/2, 0) -- ++(0,-0.25);
+
+  \node[below=2pt] at (C1) {$1$};
+  \node[below=2pt] at (C2) {$2$};
+
+  \draw[<->, thin] (-\R+\d/2, -0.15) -- (-\d/2, -0.15)
+    node[midway, fill=white, inner sep=0.8pt, font=\scriptsize] {$D{-}r_{12}$};
+  \draw[<->, thin] (-\d/2, -0.15) -- (\d/2, -0.15)
+    node[midway, fill=white, inner sep=0.8pt, font=\scriptsize] {$r_{12}$};
+  \draw[<->, thin] (\d/2, -0.15) -- (\R-\d/2, -0.15)
+    node[midway, fill=white, inner sep=0.8pt, font=\scriptsize] {$D{-}r_{12}$};
+\end{tikzpicture}

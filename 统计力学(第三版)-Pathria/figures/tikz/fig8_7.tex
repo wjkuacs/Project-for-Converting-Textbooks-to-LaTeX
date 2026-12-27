@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=1.0, font=\small]
+  % 金属表面与内部阴影
+  \fill[gray!18] (-2.2,-1.6) rectangle (2.2,0);
+  \draw[very thick] (-2.2,0) -- (2.2,0);
+
+  % 虚线：镜像电荷连线
+  \draw[dashed, thick] (0,-1.35) -- (0,1.35);
+
+  % 逸出电子 -e 和镜像电荷 +e
+  \fill[black] (0,1.35) circle (3.2pt) node[right=5pt] {$-e$};
+  \fill[black] (0,-1.35) circle (3.2pt) node[right=5pt] {$+e$};
+
+  % 距离标注 x
+  \node[left=4pt] at (0,0.68) {$x$};
+  \node[left=4pt] at (0,-0.68) {$x$};
+
+  % 均匀外电场 F（垂直向下/向上箭头，按原书箭头向上）
+  \foreach \x in {-1.25, 1.25} {
+    \draw[-{Stealth[length=2.2mm]}, thick] (\x,0.05) -- (\x,2.15)
+      node[above=2pt] {$F$};
+  }
+\end{tikzpicture}

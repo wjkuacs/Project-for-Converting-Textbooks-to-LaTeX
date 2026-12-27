@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+\draw[->] (-2.2,0) -- (2.4,0) node[right] {$y$};
+\draw[->] (0,-1.6) -- (0,1.8) node[above] {$x$};
+\fill[blue!60!black] (0,0) ellipse (0.20 and 0.10);
+\node[below left,font=\footnotesize] at (0,0) {$0$};
+\foreach \x/\y/\lbl in {0.95/0.85/1, -1.05/0.65/2, -0.75/-0.95/3, 1.15/-0.75/4, 1.7/0.25/5, -1.55/-0.25/6} {
+  \begin{scope}[shift={(\x,\y)}]
+    \fill[blue!60!black] (0,0) ellipse (0.20 and 0.10);
+  \end{scope}
+  \draw[->,thin,red!70!black] (0,0) -- (\x,\y);
+}
+\node[above right,font=\footnotesize] at (0.95,0.85) {$\bm{r}_1(x_1,y_1)$};
+\node[above left,font=\footnotesize] at (-1.05,0.65) {$\bm{r}_2$};
+\node[below left,font=\footnotesize] at (-0.75,-0.95) {$\bm{r}_3$};
+\node[below right,font=\footnotesize] at (1.15,-0.75) {$\bm{r}_4$};
+\end{tikzpicture}

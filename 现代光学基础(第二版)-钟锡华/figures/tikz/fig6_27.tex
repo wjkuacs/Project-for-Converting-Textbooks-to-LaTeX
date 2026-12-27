@@ -1,0 +1,53 @@
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  % Column 1: a:d = 1:3
+  \node at (-2.3,2.75) {$a:d=1:3$};
+  % (a) rectangular wave
+  \begin{scope}[shift={(-3.9,1.9)}]
+    \node[left] at (-0.15,0.25) {(a)};
+    \draw[thick, blue!70!black] (0,0) -- (0.2,0) -- (0.2,0.5) -- (0.55,0.5) -- (0.55,0) -- (1.2,0) -- (1.2,0.5) -- (1.55,0.5) -- (1.55,0) -- (2.2,0) -- (2.2,0.5) -- (2.55,0.5) -- (2.55,0) -- (3.0,0);
+  \end{scope}
+  % (b) DC only
+  \begin{scope}[shift={(-3.9,1.1)}]
+    \node[left] at (-0.15,0.2) {(b)};
+    \draw[thick, blue!70!black] (0,0.22) -- (3.0,0.22);
+  \end{scope}
+  % (c) 0 and +-1 orders
+  \begin{scope}[shift={(-3.9,0.2)}]
+    \node[left] at (-0.15,0.2) {(c)};
+    \draw[dashed, gray] (0,0) -- (3.0,0);
+    \draw[thick, blue!70!black, domain=0:3.0, samples=120] plot (\x, {0.18 + 0.28*cos(deg(2*pi*(\x-0.375)/1.0))});
+  \end{scope}
+  % (d) 0, +-1, +-2 orders
+  \begin{scope}[shift={(-3.9,-0.7)}]
+    \node[left] at (-0.15,0.2) {(d)};
+    \draw[dashed, gray] (0,0) -- (3.0,0);
+    \draw[thick, blue!70!black, domain=0:3.0, samples=150] plot (\x, {0.18 + 0.28*cos(deg(2*pi*(\x-0.375)/1.0)) + 0.14*cos(deg(4*pi*(\x-0.375)/1.0))});
+  \end{scope}
+  % (e) block 0 order (inverse contrast intensity)
+  \begin{scope}[shift={(-3.9,-1.6)}]
+    \node[left] at (-0.15,0.2) {(e)};
+    \draw[dashed, gray] (0,0) -- (3.0,0);
+    \draw[thick, red!70!black, domain=0:3.0, samples=180] plot (\x, {(0.28*cos(deg(2*pi*(\x-0.375)/1.0)) + 0.14*cos(deg(4*pi*(\x-0.375)/1.0)))^2*2.2});
+  \end{scope}
+
+  % Column 2: a:d = 2:3
+  \node at (2.1,2.75) {$a:d=2:3$};
+  \begin{scope}[shift={(0.6,1.9)}]
+    \draw[thick, blue!70!black] (0,0) -- (0.1,0) -- (0.1,0.5) -- (0.78,0.5) -- (0.78,0) -- (1.1,0) -- (1.1,0.5) -- (1.78,0.5) -- (1.78,0) -- (2.1,0) -- (2.1,0.5) -- (2.78,0.5) -- (2.78,0) -- (3.0,0);
+  \end{scope}
+  \begin{scope}[shift={(0.6,1.1)}]
+    \draw[thick, blue!70!black] (0,0.34) -- (3.0,0.34);
+  \end{scope}
+  \begin{scope}[shift={(0.6,0.2)}]
+    \draw[dashed, gray] (0,0) -- (3.0,0);
+    \draw[thick, blue!70!black, domain=0:3.0, samples=120] plot (\x, {0.3 + 0.22*cos(deg(2*pi*(\x-0.44)/1.0))});
+  \end{scope}
+  \begin{scope}[shift={(0.6,-0.7)}]
+    \draw[dashed, gray] (0,0) -- (3.0,0);
+    \draw[thick, blue!70!black, domain=0:3.0, samples=150] plot (\x, {0.3 + 0.22*cos(deg(2*pi*(\x-0.44)/1.0)) - 0.11*cos(deg(4*pi*(\x-0.44)/1.0))});
+  \end{scope}
+  \begin{scope}[shift={(0.6,-1.6)}]
+    \draw[dashed, gray] (0,0) -- (3.0,0);
+    \draw[thick, red!70!black, domain=0:3.0, samples=180] plot (\x, {(0.26*cos(deg(2*pi*(\x-0.44)/1.0)) - 0.13*cos(deg(4*pi*(\x-0.44)/1.0)))^2*2.2});
+  \end{scope}
+\end{tikzpicture}

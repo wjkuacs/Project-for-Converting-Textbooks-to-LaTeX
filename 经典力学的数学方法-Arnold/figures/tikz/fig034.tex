@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=0.82, >=Stealth]
+  \draw[->] (0,0) -- (4.8,0) node[right] {$r$};
+  \draw[->] (0,-1.45) -- (0,2.45) node[above] {$V$};
+
+  % V(r) = -2.2/r + 1.1/r^2: zero at r=0.5, min at r=1.0 (V=-1.1), -> 0^- as r->inf
+  \draw[thick, blue!75!black, domain=0.35:4.55, samples=110]
+    plot (\x, {-2.2/\x + 1.1/(\x*\x)});
+\end{tikzpicture}

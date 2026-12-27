@@ -1,0 +1,9 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.92,
+  box/.style={draw,thick,rounded corners=2pt,fill=blue!8,minimum height=0.85cm,minimum width=2.2cm,align=center}]
+  \node[box,fill=orange!15] (P) at (0,1.4) {激励能源\\（泵浦）};
+  \node[box,fill=red!12] (M) at (0,0) {激活介质\\（光放大）};
+  \node[box,fill=teal!12] (R) at (3.6,0) {光学谐振腔\\（选频与定向）};
+  \draw[->,thick] (P) -- (M);
+  \draw[<->,thick] (M) -- (R);
+  \draw[->,very thick,red!75!black] (R.east) -- ++(1.6,0) node[right] {激光束};
+\end{tikzpicture}

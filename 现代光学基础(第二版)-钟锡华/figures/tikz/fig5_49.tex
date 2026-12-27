@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=9.2cm, height=4.2cm,
+  axis lines=left,
+  xlabel={$\nu$},
+  ylabel={$i(\nu)$},
+  xmin=-6.5, xmax=6.5,
+  ymin=0, ymax=1.18,
+  xtick={-1,0,1},
+  xticklabels={$k-1$,$k$,$k+1$},
+  ytick=\empty,
+  samples=200,
+  domain=-6.5:6.5,
+]
+% Gain envelope
+\addplot[dashed,thick,red!70!black] {exp(-x*x/14)};
+% Longitudinal mode spikes
+\addplot[ycomb,very thick,blue!75!black,samples=13,domain=-6:6] {exp(-x*x/14)};
+\draw[<->,thin] (axis cs:0,1.08) -- (axis cs:1,1.08) node[midway,above,font=\scriptsize] {$\Delta\nu=\frac{c}{2L}$};
+\end{axis}
+\end{tikzpicture}

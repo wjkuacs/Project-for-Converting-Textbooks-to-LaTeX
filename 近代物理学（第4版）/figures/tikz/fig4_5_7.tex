@@ -1,0 +1,40 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.72\textwidth,
+    height=5.6cm,
+    xlabel={能量 $(\mathrm{eV})$},
+    ylabel={相对强度},
+    xmin=200, xmax=210,
+    ymin=0, ymax=1600,
+    xtick={200,202,204,206,208,210},
+    ytick={0,500,1000,1500},
+    yticklabels={$0$,$500$,$1\,000$,$1\,500$},
+    tick align=inside,
+    axis line style={thick},
+    major tick style={thick, black},
+    font=\small
+  ]
+    % Smooth rising background
+    \addplot[densely dashed, black!70, samples=60, domain=200:210] {95 + 14*(x-200)};
+
+    % Approximate Lorentzian/Gaussian envelope of Ar LMM Auger spectrum (E0 = 600 eV)
+    \addplot[thick, black, samples=260, domain=200:210] {
+      95 + 14*(x-200)
+      + 480*exp(-((x-201.05)/0.22)^2)
+      + 1310*exp(-((x-203.35)/0.22)^2)
+      + 1280*exp(-((x-205.10)/0.22)^2)
+      + 980*exp(-((x-205.60)/0.22)^2)
+      + 1050*exp(-((x-207.10)/0.24)^2)
+      + 150*exp(-((x-208.15)/0.30)^2)
+    };
+
+    % Sub-peaks dotted lines
+    \addplot[densely dotted, black!60, samples=80, domain=200:210] {95 + 14*(x-200) + 480*exp(-((x-201.05)/0.22)^2)};
+    \addplot[densely dotted, black!60, samples=80, domain=200:210] {95 + 14*(x-200) + 1310*exp(-((x-203.35)/0.22)^2)};
+    \addplot[densely dotted, black!60, samples=80, domain=200:210] {95 + 14*(x-200) + 1280*exp(-((x-205.10)/0.22)^2)};
+    \addplot[densely dotted, black!60, samples=80, domain=200:210] {95 + 14*(x-200) + 980*exp(-((x-205.60)/0.22)^2)};
+    \addplot[densely dotted, black!60, samples=80, domain=200:210] {95 + 14*(x-200) + 1050*exp(-((x-207.10)/0.24)^2)};
+
+    \node[font=\footnotesize] at (axis cs:207.8,1400) {$E_0 = 600\,\mathrm{eV}$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % 坐标轴 q_1, q_2
+  \draw[->] (-2.2,0) -- (2.3,0) node[right] {$q_1$};
+  \draw[->] (0,-2.2) -- (0,2.3) node[above] {$q_2$};
+  % 包络菱形（对应 |Q_1| <= v/\sqrt{2}, |Q_2| <= v/\sqrt{2}）
+  \draw[dashed, gray!80!black] (1.8,0) -- (0,1.8) -- (-1.8,0) -- (0,-1.8) -- cycle;
+  % 精确的拍轨迹（李萨茹曲线）
+  % Q_1 = 0.9*sin(t), Q_2 = 0.9*sin(1.125*t), 旋转45度得到 q_1, q_2
+  \draw[blue!75!black, line width=0.65pt, variable=\t, domain=0:16*pi, samples=420]
+    plot (
+      {0.9*(sin(\t r) + sin(1.125*\t r))},
+      {0.9*(sin(\t r) - sin(1.125*\t r))}
+    );
+\end{tikzpicture}

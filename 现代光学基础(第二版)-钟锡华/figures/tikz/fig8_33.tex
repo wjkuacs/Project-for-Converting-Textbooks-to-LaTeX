@@ -1,0 +1,47 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth, line cap=round, line join=round]
+  % (a) Interference fringes from a quartz wedge between P_1 and P_2
+  \begin{scope}[xshift=0cm]
+    \draw[thick, fill=gray!10] (-1.8,-1.1) rectangle (-1.65,1.1);
+    \node[above, font=\scriptsize] at (-1.72,1.12) {$P_1$};
+    % Wedge prism
+    \fill[blue!6] (-0.35,-1.05) -- (0.35,-1.05) -- (-0.2,1.05) -- (-0.35,1.05) -- cycle;
+    \draw[thick] (-0.35,-1.05) -- (0.35,-1.05) -- (-0.2,1.05) -- (-0.35,1.05) -- cycle;
+    \node[above, font=\scriptsize] at (-0.25,1.08) {$\alpha$};
+    % Analyzer P_2
+    \draw[thick, fill=gray!10] (1.3,-1.1) rectangle (1.45,1.1);
+    \node[above, font=\scriptsize] at (1.38,1.12) {$P_2$};
+    % Screen
+    \draw[very thick] (2.65,-1.15) -- (2.65,1.15);
+    \node[above, font=\scriptsize] at (2.65,1.17) {屏幕};
+    % Beams
+    \foreach \y in {0.6, 0, -0.6} {
+      \draw[->, thick] (-2.75,\y) -- (-1.8,\y);
+      \draw[thick] (-1.65,\y) -- (-0.35,\y);
+      \draw[thick] (0.05,\y) -- (1.3,\y);
+      \draw[->, thick] (1.45,\y) -- (2.62,\y);
+    }
+    % Fringes on screen
+    \foreach \y in {0.75, 0.25, -0.25, -0.75} {
+      \draw[very thick, blue!70!black] (2.65,\y-0.08) -- (2.65,\y+0.08);
+    }
+    \draw[<->, thin] (2.95,0.25) -- (2.95,-0.25) node[midway, right, font=\scriptsize] {$\Delta x$};
+    \node[below, font=\small] at (0.45,-1.45) {(a)};
+  \end{scope}
+
+  % (b) Angular splitting of o and e rays leaving the wedge
+  \begin{scope}[xshift=6.5cm]
+    \draw[thick, fill=gray!10] (-1.3,-1.0) rectangle (-1.15,1.0);
+    \node[above, font=\scriptsize] at (-1.22,1.02) {$P_1$};
+    \fill[blue!6] (-0.2,-0.95) -- (0.45,-0.95) -- (-0.05,0.95) -- (-0.2,0.95) -- cycle;
+    \draw[thick] (-0.2,-0.95) -- (0.45,-0.95) -- (-0.05,0.95) -- (-0.2,0.95) -- cycle;
+    \node[above, font=\scriptsize] at (-0.1,0.98) {$\alpha$};
+    \draw[->, thick] (-2.1,0) -- (-1.3,0);
+    \draw[thick] (-1.15,0) -- (-0.2,0);
+    % Split o and e rays
+    \draw[->, thick, blue!70!black] (0.2,0) -- (2.15,-0.28) node[right, font=\scriptsize] {o光};
+    \draw[->, thick, red!70!black] (0.2,0) -- (2.15,-0.65) node[right, font=\scriptsize] {e光};
+    \node[above, font=\scriptsize] at (1.15,0.12) {$\Delta\theta$};
+    \node[below, font=\scriptsize] at (0.15,-1.05) {($n_{\mathrm{e}}>n_{\mathrm{o}}$)};
+    \node[below, font=\small] at (0.35,-1.45) {(b)};
+  \end{scope}
+\end{tikzpicture}

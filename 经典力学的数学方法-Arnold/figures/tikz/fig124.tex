@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % Invariable plane pi
+  \coordinate (A) at (-3.0,-1.55);
+  \coordinate (B) at (2.4,-1.55);
+  \coordinate (C) at (3.3,-0.45);
+  \coordinate (D) at (-2.1,-0.45);
+  \fill[gray!10] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \node[above left] at (3.0,-1.45) {$\pi$};
+
+  % Fixed point O and projection O' on pi
+  \coordinate (O) at (0,0.95);
+  \coordinate (Op) at (0,-1.05);
+
+  % Space cone base circle on plane pi (centered at O')
+  \draw[thick, red!75!black] (Op) ellipse [x radius=1.15, y radius=0.32];
+  % Space cone edges
+  \draw[dashed, red!60] (O) -- (-1.15,-1.05);
+  \draw[thick, red!75!black] (O) -- (1.15,-1.05);
+
+  % Symmetric ellipsoid of revolution centered at O, tilted along B_t e_1
+  \begin{scope}[shift={(O)}, rotate=-32]
+    \draw[thick, fill=blue!7, fill opacity=0.82] (0,0) ellipse [x radius=1.95, y radius=1.12];
+    % Body cone circle on ellipsoid around symmetry axis
+    \draw[thick, blue!75!black] (0.95,0) ellipse [x radius=0.22, y radius=0.95];
+  \end{scope}
+
+  % Symmetry axis B_t e_1 through O
+  \draw[->, thick, blue!75!black] ($(O)+(-1.9,1.18)$) -- ($(O)+(2.15,-1.35)$) node[right] {$B_t\bm{e}_1$};
+
+  % Cone traced by B_t e_1 around m (upper circle)
+  \draw[dashed, blue!60] (0,2.13) ellipse [x radius=1.9, y radius=0.35];
+
+  % Angular momentum vector m downward from O to O'
+  \draw[->, thick, green!50!black] (O) -- (Op) node[midway, left, fill=white, inner sep=1pt] {$\bm{m}$};
+  \fill (O) circle (1.7pt) node[above left, inner sep=1.5pt] {$O$};
+  \fill (Op) circle (1.4pt) node[below, inner sep=1.5pt] {$O'$};
+
+  % Contact point and \omega
+  \coordinate (Xi) at (1.15,-1.05);
+  \fill[red!75!black] (Xi) circle (1.8pt);
+  \node[right, red!75!black] at (0.68,-0.15) {$\bm{\omega}$};
+\end{tikzpicture}

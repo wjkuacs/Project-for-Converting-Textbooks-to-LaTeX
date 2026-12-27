@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.2cm, height=5.8cm,
+    xmin=0, xmax=3.2,
+    ymin=0, ymax=1.7,
+    axis lines=left,
+    axis line style={-{Stealth[length=2.2mm]}, thick},
+    xlabel={$(T/T_F) \longrightarrow$},
+    ylabel={$\dfrac{C_V}{Nk} \longrightarrow$},
+    ylabel style={rotate=-90},
+    xtick={0,1,2,3},
+    ytick={0,0.5,1.0,1.5},
+    yticklabels={0,0.5,1.0,1.5},
+    tick style={thick},
+    font=\small,
+    clip=true
+  ]
+    % 高温经典极限 C_V/Nk = 3/2
+    \addplot[dashed, thick, domain=0:3.1] {1.5};
+    % 低温线性趋势 (pi^2 / 2) * (T/TF)
+    \addplot[dashed, thick, domain=0:0.32] {4.9348*x};
+    % 精确数值曲线
+    \addplot[very thick, blue!75!black, smooth] coordinates {
+      (0.000,0.0000) (0.020,0.0986) (0.040,0.1964) (0.060,0.2928) (0.080,0.3868)
+      (0.100,0.4772) (0.120,0.5627) (0.150,0.6793) (0.180,0.7807) (0.220,0.8930)
+      (0.260,0.9828) (0.300,1.0546) (0.350,1.1251) (0.400,1.1798) (0.450,1.2230)
+      (0.500,1.2576) (0.600,1.3090) (0.700,1.3449) (0.800,1.3709) (0.900,1.3905)
+      (1.000,1.4056) (1.200,1.4273) (1.400,1.4418) (1.600,1.4521) (1.800,1.4596)
+      (2.000,1.4654) (2.300,1.4719) (2.600,1.4765) (3.000,1.4810)
+    };
+  \end{axis}
+\end{tikzpicture}

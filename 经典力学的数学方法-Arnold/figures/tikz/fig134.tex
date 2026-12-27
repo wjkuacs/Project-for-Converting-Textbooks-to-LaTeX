@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % Unit sphere
+  \draw[thick] (0,0) circle (1.65);
+  \draw[->, thin, gray] (0,-1.85) -- (0,2.15) node[above, black] {$z$};
+
+  % Upper parallel theta_0 (y = 0.72, rx = 1.485)
+  \draw[dashed, gray] (-1.485,0.72) arc[start angle=180, end angle=0, x radius=1.485, y radius=0.28];
+  \draw[gray] (-1.485,0.72) arc[start angle=180, end angle=360, x radius=1.485, y radius=0.28];
+
+  % Middle average parallel theta_g (y = 0.42, rx = 1.595)
+  \draw[dotted, red!70!black] (-1.595,0.42) arc[start angle=180, end angle=360, x radius=1.595, y radius=0.30];
+
+  % Lower parallel theta_0 + 2x_g (y = 0.12, rx = 1.645)
+  \draw[dashed, gray] (-1.645,0.12) arc[start angle=180, end angle=0, x radius=1.645, y radius=0.31];
+  \draw[gray] (-1.645,0.12) arc[start angle=180, end angle=360, x radius=1.645, y radius=0.31];
+
+  % Cusped fast-top trajectory clipped neatly to sphere interior
+  \begin{scope}
+    \clip (0,0) circle (1.64);
+    \draw[very thick, blue!75!black, domain=-13.2:13.2, samples=320, variable=\t]
+      plot ({0.105*(\t - sin(\t r))},
+            {0.42 - 0.30*sqrt(max(0,1-((0.105*(\t - sin(\t r)))/1.65)^2)) + 0.29*cos(\t r)});
+  \end{scope}
+
+  % Labels
+  \node[right, inner sep=2pt] at (1.52,0.76) {$\theta_0$};
+  \node[right, red!70!black, inner sep=2pt] at (1.63,0.40) {$\theta_g$};
+  \node[right, inner sep=2pt] at (1.68,0.06) {$\theta_0 + 2x_g$};
+\end{tikzpicture}

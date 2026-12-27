@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.1]
+  % Parallelogram spanned by r and eta
+  \coordinate (O) at (0,0);
+  \coordinate (R) at (0,2.2);
+  \coordinate (E) at (2.0,-0.45);
+  \coordinate (RE) at (2.0,1.75);
+
+  \fill[pattern=north east lines, pattern color=blue!35] (O) -- (E) -- (RE) -- (R) -- cycle;
+
+  % Axis line along r
+  \draw[dashed, gray] (0,-0.8) -- (O);
+  \draw[dashed, gray] (R) -- (0,2.9);
+
+  % Boundary of parallelogram
+  \draw[->, very thick, blue!75!black] (O) -- (R) node[left, midway] {$\bm{r}$};
+  \draw[->, very thick] (O) -- (E) node[below, midway] {$\bm{\eta}$};
+  \draw[thick] (E) -- (RE) -- (R);
+
+  % Small orientation arrows on opposite sides to indicate boundary circulation
+  \draw[->] (1.0,-0.225) -- (1.15,-0.26);
+  \draw[->] (2.0,0.6) -- (2.0,0.85);
+  \draw[->] (1.0,1.975) -- (0.85,2.01);
+\end{tikzpicture}

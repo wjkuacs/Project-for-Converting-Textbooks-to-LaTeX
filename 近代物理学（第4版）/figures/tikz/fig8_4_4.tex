@@ -1,0 +1,35 @@
+% 图 8.4.4  电子的吸收曲线 (A: 单能电子, B: beta 连续谱)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=8.8cm,
+    height=5.4cm,
+    xmin=0, xmax=1.15,
+    ymin=0, ymax=1.15,
+    xlabel={质量吸收厚度 $\rho t$（相对单位）},
+    ylabel={相对计数率 $N/N_0$},
+    xtick={0,0.2,0.4,0.6,0.8,1.0},
+    ytick={0,0.2,0.4,0.6,0.8,1.0},
+    axis x line=bottom,
+    axis y line=left,
+    tick align=inside,
+    clip=false,
+  ]
+    % 曲线 A: 单能电子
+    \addplot[smooth, thick, blue!75!black] coordinates {
+      (0,1.0) (0.15,0.96) (0.30,0.86) (0.45,0.70) (0.60,0.50) (0.75,0.28) (0.88,0.11) (0.98,0.03) (1.06,0.01)
+    };
+    \node[above right, font=\scriptsize, blue!75!black] at (axis cs:0.42,0.72) {$A$（单能电子）};
+
+    % 外推射程 R_p
+    \draw[densely dashed, blue!60!black] (axis cs:0.25,1.0) -- (axis cs:0.96,0);
+    \node[below, font=\scriptsize, blue!75!black] at (axis cs:0.96,-0.02) {$R_{\mathrm{p}}$};
+
+    % 平均射程 R_bar
+    \draw[densely dotted] (axis cs:0,0.5) -- (axis cs:0.60,0.5) -- (axis cs:0.60,0);
+    \node[below, font=\scriptsize] at (axis cs:0.60,-0.02) {$\bar{R}$};
+
+    % 曲线 B: beta 射线（近似指数下降）
+    \addplot[domain=0:1.05, samples=80, thick, red!75!black, dashed] {exp(-4.2*x)};
+    \node[below left, font=\scriptsize, red!75!black] at (axis cs:0.32,0.32) {$B$（$\beta$ 射线）};
+  \end{axis}
+\end{tikzpicture}

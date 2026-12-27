@@ -1,0 +1,66 @@
+\begin{tikzpicture}[font=\footnotesize]
+  \def\xA{0.0} \def\xB{2.0} \def\xC{4.0} \def\xD{6.0}
+  \def\w{1.1}
+
+  % Top labels
+  \node at (0.55,4.95) {$LS$耦合};
+  \node at (6.55,4.95) {$jj$耦合};
+
+  % Level coordinates for 3p4s, 3p5s, 3p6s, 3p7s
+  % Top: ^1P_1 -> (1/2,3/2)_1
+  \def\tA{4.45} \def\tB{3.65} \def\tC{3.35} \def\tD{3.20}
+  % ^3P_2 -> (1/2,3/2)_2
+  \def\uA{1.90} \def\uB{2.35} \def\uC{2.55} \def\uD{2.65}
+  % ^3P_1 -> (1/2,1/2)_1
+  \def\vA{0.95} \def\vB{0.95} \def\vC{0.95} \def\vD{0.95}
+  % ^3P_0 -> (1/2,1/2)_0
+  \def\wA{0.42} \def\wB{0.58} \def\wC{0.66} \def\wD{0.70}
+
+  % Draw solid level segments
+  \foreach \x/\yT/\yU/\yV/\yW in {
+    0.0/\tA/\uA/\vA/\wA,
+    2.0/\tB/\uB/\vB/\wB,
+    4.0/\tC/\uC/\vC/\wC,
+    6.0/\tD/\uD/\vD/\wD
+  } {
+    \draw[thick] (\x,\yT) -- (\x+\w,\yT);
+    \draw[thick] (\x,\yU) -- (\x+\w,\yU);
+    \draw[thick] (\x,\yV) -- (\x+\w,\yV);
+    \draw[thick] (\x,\yW) -- (\x+\w,\yW);
+  }
+
+  % Dashed connecting lines
+  \draw[densely dashed] (\xA+\w,\tA) -- (\xB,\tB);
+  \draw[densely dashed] (\xB+\w,\tB) -- (\xC,\tC);
+  \draw[densely dashed] (\xC+\w,\tC) -- (\xD,\tD);
+
+  \draw[densely dashed] (\xA+\w,\uA) -- (\xB,\uB);
+  \draw[densely dashed] (\xB+\w,\uB) -- (\xC,\uC);
+  \draw[densely dashed] (\xC+\w,\uC) -- (\xD,\uD);
+
+  \draw[densely dashed] (\xA+\w,\vA) -- (\xB,\vB);
+  \draw[densely dashed] (\xB+\w,\vB) -- (\xC,\vC);
+  \draw[densely dashed] (\xC+\w,\vC) -- (\xD,\vD);
+
+  \draw[densely dashed] (\xA+\w,\wA) -- (\xB,\wB);
+  \draw[densely dashed] (\xB+\w,\wB) -- (\xC,\wC);
+  \draw[densely dashed] (\xC+\w,\wC) -- (\xD,\wD);
+
+  % Left labels
+  \node[left] at (\xA,\tA) {$^1\mathrm{P}_1$};
+  \node[left] at (\xA,\uA) {$^3\mathrm{P}_2$};
+  \node[left] at (\xA,\vA) {$^3\mathrm{P}_1$};
+  \node[left] at (\xA,\wA) {$^3\mathrm{P}_0$};
+
+  % Right labels
+  \node[right] at (\xD+\w,\tD) {$(1/2,\,3/2)_1$};
+  \node[right] at (\xD+\w,\uD) {$(1/2,\,3/2)_2$};
+  \node[right] at (\xD+\w,\vD) {$(1/2,\,1/2)_1$};
+  \node[right] at (\xD+\w,\wD) {$(1/2,\,1/2)_0$};
+
+  % Bottom labels
+  \node at (\xA+0.55,0.0) {$3\mathrm{p}4\mathrm{s}$};
+  \node at (\xB+0.55,0.0) {$3\mathrm{p}5\mathrm{s}$};
+  \node at (\xC+0.55,0.0) {$3\mathrm{p}6\mathrm{s}$};
+  \node at (\xD+0.55,0.0) {$3\mathrm{p}7\mathrm{s}$};
+\end{tikzpicture}

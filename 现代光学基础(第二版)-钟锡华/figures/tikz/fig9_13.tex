@@ -1,0 +1,55 @@
+\begin{tikzpicture}[font=\small]
+  % (a) 方垒型谱密度函数
+  \begin{axis}[
+    name=boxspec,
+    width=0.36\linewidth,
+    height=4.2cm,
+    axis lines=left,
+    xlabel={$k$},
+    ylabel={$a(k)$},
+    xmin=0, xmax=6,
+    ymin=0, ymax=1.4,
+    xtick={2.0, 3.0, 4.0},
+    xticklabels={$k_0-\Delta k$, $k_0$, $k_0+\Delta k$},
+    xticklabel style={font=\scriptsize},
+    ytick={1.0},
+    yticklabels={$a_0$},
+    title={(a) 方垒型谱密度函数},
+    title style={yshift=2pt},
+    thick
+  ]
+    \fill[blue!15] (axis cs:2.0,0) rectangle (axis cs:4.0,1.0);
+    \draw[blue!75!black, very thick] (axis cs:0.1,0) -- (axis cs:2.0,0) -- (axis cs:2.0,1.0) -- (axis cs:4.0,1.0) -- (axis cs:4.0,0) -- (axis cs:5.8,0);
+    \draw[dashed, gray] (axis cs:3.0,0) -- (axis cs:3.0,1.0);
+  \end{axis}
+
+  % (b) sinc 包络波包
+  \begin{axis}[
+    name=pkt,
+    at={(boxspec.east)}, anchor=west, xshift=1.1cm,
+    width=0.58\linewidth,
+    height=4.2cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$U$},
+    xmin=-14, xmax=14,
+    ymin=-1.25, ymax=1.35,
+    xtick={-3.1416, 3.1416},
+    xticklabels={$x_-$, $x_+$},
+    ytick=\empty,
+    title={(b) 准单色波包（sinc 包络）},
+    title style={yshift=2pt},
+    thick
+  ]
+    % 包络线
+    \addplot[red!75!black, dashed, thick, domain=-13.5:13.5, samples=220]
+      {abs(x) < 0.02 ? 1.0 : sin(deg(x))/x};
+    \addplot[red!75!black, dashed, thick, domain=-13.5:13.5, samples=220]
+      {abs(x) < 0.02 ? -1.0 : -sin(deg(x))/x};
+    % 载波
+    \addplot[blue!75!black, thick, domain=-13.5:13.5, samples=420]
+      {(abs(x) < 0.02 ? 1.0 : sin(deg(x))/x)*cos(deg(5.5*x))};
+    % 有效宽度标注
+    \draw[<->, >=Latex, teal!75!black, thick] (axis cs:-3.14,0.35) -- (axis cs:3.14,0.35) node[midway, above, fill=white, inner sep=1pt, font=\scriptsize] {$\Delta x = \pi/\Delta k$};
+  \end{axis}
+\end{tikzpicture}

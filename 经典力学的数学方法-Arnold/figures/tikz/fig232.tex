@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, scale=1.1]
+  % 坐标轴
+  \draw[->, thick] (-1.2, 0) -- (5.4, 0) node[below] {$x$};
+  \draw[->, thick] (0, 0) -- (0, 2.75) node[left] {$y$};
+
+  % 水平线 y = 1（比例：1 单位 = 1.35 cm）
+  \def\yunit{1.35}
+  \draw[thick] (-0.9, \yunit) -- (4.9, \yunit);
+  \node[above left, inner sep=2pt] at (0, \yunit) {$i$};
+
+  % 一族以 x 轴为圆心的半圆测地线（逼近水平线 y=1）
+  \begin{scope}
+    \clip (-1.1, 0) rectangle (5.2, 2.5);
+    \foreach \xc in {0.35, 1.05, 1.75, 2.45, 3.15, 3.85}{
+      \draw[thin, gray!75] (\xc, 0) ++(0:1.42) arc (0:180:1.42);
+    }
+  \end{scope}
+
+  % 沿水平线 y=1 平行移动的矢量：移动 t 后，由 y 轴向 x 轴顺时针转过 t 弧度
+  % 这里 x = t * \yunit，矢量长度 0.72
+  \foreach \t in {0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0}{
+    \pgfmathsetmacro{\xpos}{\t*\yunit}
+    \pgfmathsetmacro{\ang}{90 - \t*57.29578}
+    \fill (\xpos, \yunit) circle (1.2pt);
+    \draw[->, thick, blue!75!black] (\xpos, \yunit) -- ++(\ang:0.72);
+  }
+\end{tikzpicture}

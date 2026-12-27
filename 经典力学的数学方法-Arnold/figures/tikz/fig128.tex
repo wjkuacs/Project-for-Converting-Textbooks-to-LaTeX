@@ -1,0 +1,66 @@
+\begin{tikzpicture}[>=Stealth, scale=0.92, font=\small]
+  % Three unit spheres side by side: (a) wavy, (b) looping, (c) cusped
+  % Note: u = cos(theta), u_1 < u_2 => theta_1 > theta_2, so upper parallel is theta_2, lower is theta_1.
+
+  % --- (a) Monotonic precession (wavy curve) ---
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) circle (1.45);
+    \draw[->, thin, gray] (0,-1.65) -- (0,1.9) node[above, black] {$z$};
+    \draw[dashed, gray] (-1.26,0.72) arc[start angle=180, end angle=0, x radius=1.26, y radius=0.26];
+    \draw[gray] (-1.26,0.72) arc[start angle=180, end angle=360, x radius=1.26, y radius=0.26];
+    \draw[dashed, gray] (-1.445,0.08) arc[start angle=180, end angle=0, x radius=1.445, y radius=0.30];
+    \draw[gray] (-1.445,0.08) arc[start angle=180, end angle=360, x radius=1.445, y radius=0.30];
+
+    \begin{scope}
+      \clip (0,0) circle (1.44);
+      \draw[very thick, blue!75!black, domain=-1.26:1.26, samples=140, variable=\x]
+        plot (\x, {0.40 - 0.28*sqrt(max(0,1-(\x/1.45)^2)) + 0.31*cos(6.8*\x r)});
+    \end{scope}
+
+    \node[right, inner sep=2pt] at (1.30,0.76) {$\theta_2$};
+    \node[right, inner sep=2pt] at (1.48,0.05) {$\theta_1$};
+    \node[below] at (0,-1.75) {(a)};
+  \end{scope}
+
+  % --- (b) Looping precession (trochoid with loops) ---
+  \begin{scope}[shift={(4.25,0)}]
+    \draw[thick] (0,0) circle (1.45);
+    \draw[->, thin, gray] (0,-1.65) -- (0,1.9) node[above, black] {$z$};
+    \draw[dashed, gray] (-1.26,0.72) arc[start angle=180, end angle=0, x radius=1.26, y radius=0.26];
+    \draw[gray] (-1.26,0.72) arc[start angle=180, end angle=360, x radius=1.26, y radius=0.26];
+    \draw[dashed, gray] (-1.445,0.08) arc[start angle=180, end angle=0, x radius=1.445, y radius=0.30];
+    \draw[gray] (-1.445,0.08) arc[start angle=180, end angle=360, x radius=1.445, y radius=0.30];
+
+    \begin{scope}
+      \clip (0,0) circle (1.44);
+      \draw[very thick, blue!75!black, domain=-4.2:4.2, samples=220, variable=\t]
+        plot ({0.25*\t - 0.26*sin(2.2*\t r)},
+              {0.40 - 0.28*sqrt(max(0,1-((0.25*\t - 0.26*sin(2.2*\t r))/1.45)^2)) + 0.31*cos(2.2*\t r)});
+    \end{scope}
+
+    \node[right, inner sep=2pt] at (1.30,0.76) {$\theta_2$};
+    \node[right, inner sep=2pt] at (1.48,0.05) {$\theta_1$};
+    \node[below] at (0,-1.75) {(b)};
+  \end{scope}
+
+  % --- (c) Cusped precession (cycloid with cusps at theta_2) ---
+  \begin{scope}[shift={(8.5,0)}]
+    \draw[thick] (0,0) circle (1.45);
+    \draw[->, thin, gray] (0,-1.65) -- (0,1.9) node[above, black] {$z$};
+    \draw[dashed, gray] (-1.26,0.72) arc[start angle=180, end angle=0, x radius=1.26, y radius=0.26];
+    \draw[gray] (-1.26,0.72) arc[start angle=180, end angle=360, x radius=1.26, y radius=0.26];
+    \draw[dashed, gray] (-1.445,0.08) arc[start angle=180, end angle=0, x radius=1.445, y radius=0.30];
+    \draw[gray] (-1.445,0.08) arc[start angle=180, end angle=360, x radius=1.445, y radius=0.30];
+
+    \begin{scope}
+      \clip (0,0) circle (1.44);
+      \draw[very thick, blue!75!black, domain=-8.0:8.0, samples=240, variable=\t]
+        plot ({0.14*(\t - sin(\t r))},
+              {0.40 - 0.28*sqrt(max(0,1-((0.14*(\t - sin(\t r)))/1.45)^2)) + 0.31*cos(\t r)});
+    \end{scope}
+
+    \node[right, inner sep=2pt] at (1.30,0.76) {$\theta_2$};
+    \node[right, inner sep=2pt] at (1.48,0.05) {$\theta_1$};
+    \node[below] at (0,-1.75) {(c)};
+  \end{scope}
+\end{tikzpicture}

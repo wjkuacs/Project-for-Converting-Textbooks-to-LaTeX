@@ -1,0 +1,797 @@
+\chapter{变分原理}
+\label{ch:03}
+
+\begin{tcolorbox}[colback=blue!4!white, colframe=blue!45!black, title={第二部分导言：拉格朗日力学}]
+  拉格朗日力学用构形空间来描述力学系的运动。力学系的构形空间具有微分流形构造，而微分同胚群作用于其上。拉格朗日力学的基本概念和定理在此群\footnotemark{}下不变，即令用局部坐标表示也是这样。
+
+  一个拉格朗日力学系由一流形（“构形空间”）和其切丛上一个函数（“拉格朗日函数”）给出。
+
+  构形空间的每一个单参数微分同胚群，若使拉格朗日函数不变，就给出一个守恒律（即运动方程的一个首次积分）。
+
+  牛顿有势力学系\footnotemark{}是拉格朗日力学系的特例（构形空间这时是欧氏空间，而拉格朗日函数即动能与位能之差）。
+
+  拉格朗日的观点使我们能完全地解决一系列重要的力学问题，包括小振动理论和刚体动力学中的问题。
+\end{tcolorbox}
+\addtocounter{footnote}{-1}
+\footnotetext{甚至在一些涉及时间的更大的群下也不变。}
+\stepcounter{footnote}
+\footnotetext{即指有位能的力学系——中译者注。}
+
+我们将在本章中证明，牛顿有势力学系的运动是一个变分原理“哈密尔顿最小作用原理”中的驻定曲线。
+
+这一事实有许多重要推论，包括写出曲线坐标系下运动方程的一种快速方法，还有一系列定性的推论——如一个关于回归到初始点附近的定理。
+
+我们将在本章中使用 $n$ 维坐标空间。在这空间中，一个矢量即一个数组 $\bm{x} = (x_1, \cdots, x_n)$。类似地，$\partial f / \partial \bm{x}$ 意味着 $(\partial f / \partial x_1, \cdots, \partial f / \partial x_n)$，而 $(\bm{a}, \bm{b}) = a_1 b_1 + \cdots + a_n b_n$。
+
+\section{\S 12\quad 变分法}
+\label{sec:12}
+
+下面我们会用到变分法中的一些事实。更详尽的叙述可以在以下各书中找到：M.~A.~Lavrentiev 和 L.~A.~Lyusternik [1] 以及 G.~E.~Shilov [1]。
+
+变分法是讨论函数的极值的，但这些函数的定义域是一个无限维空间：曲线的空间。这种函数叫做泛函。
+
+欧氏平面中曲线的长是泛函的一个例子：如 $\gamma = \{(t, x);\, x = x(t),\, t_0 \leqslant t \leqslant t_1\}$，则 $\Phi(\gamma) = \int_{t_0}^{t_1} \sqrt{1 + \dot{x}^2}\,\dd t$。
+
+一般地说，泛函就是从曲线空间到实数集的任意一个映射。
+
+\subsection*{A\quad 变分}
+
+考虑 $\gamma$ 的一个“近似” $\gamma'$，$\gamma' = \{(t, x);\, x = x(t) + h(t)\}$。我们将把它记作 $\gamma' = \gamma + h$。考虑 $\Phi$ 的增量 $\Phi(\gamma + h) - \Phi(\gamma)$（图~\ref{fig:041}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig041.tex}
+  \caption{曲线的变分}
+  \label{fig:041}
+\end{figure}
+
+\begin{definition}{可微泛函与变分}{ch03-variation}
+  一个泛函 $\Phi$ 如果有 $\Phi(\gamma + h) - \Phi(\gamma) = F + R$，其中 $F$ 线性依赖于 $h$（即对固定的 $\gamma$，$F(h_1 + h_2) = F(h_1) + F(h_2)$，且 $F(ch) = c F(h)$），而 $R(h, \gamma) = O(h^2)$，即指当 $|h| < \varepsilon$，$\left|\frac{\dd h}{\dd t}\right| < \varepsilon$ 时 $|R| < C\varepsilon^2$，我们说 $\Phi$ 是可微的。增量的线性部分 $F(h)$ 称为其微分。
+\end{definition}
+
+可以证明，若 $\Phi$ 是可微的，则其微分是唯一的。泛函的微分又称为其变分，$h$ 则称为曲线的变分。
+
+\par\medskip\noindent\textbf{例}\quad 令 $\gamma = \{(t, x) : x = x(t),\, t_0 \leqslant t \leqslant t_1\}$ 是 $(t, x)$ 平面上的曲线；$\dot{x} = \frac{\dd x}{\dd t}$，$L = L(a, b, c)$ 是其三个变元的可微函数。我们定义一个泛函 $\Phi$ 如下：
+\[
+  \Phi(\gamma) = \int_{t_0}^{t_1} L(x(t), \dot{x}(t), t)\,\dd t.
+\]
+$L = \sqrt{1 + b^2}$ 的情况下，我们得到 $\gamma$ 的长度。
+
+\begin{theorem}{积分泛函的微分}{ch03-functional-diff}
+  泛函 $\Phi(\gamma) = \int_{t_0}^{t_1} L(x, \dot{x}, t)\,\dd t$ 是可微的，其微分是
+  \[
+    F(h) = \int_{t_0}^{t_1} \left[\frac{\partial L}{\partial x} - \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{x}}\right] h\,\dd t + \left.\left(\frac{\partial L}{\partial \dot{x}} h\right)\right|_{t_0}^{t_1}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  \[
+    \begin{aligned}
+      \Phi(\gamma + h) - \Phi(\gamma)
+      &= \int_{t_0}^{t_1} \bigl[L(x + h, \dot{x} + \dot{h}, t) - L(x, \dot{x}, t)\bigr]\,\dd t \\
+      &= \int_{t_0}^{t_1} \left[\frac{\partial L}{\partial x} h + \frac{\partial L}{\partial \dot{x}} \dot{h}\right]\dd t + O(h^2) = F(h) + R,
+    \end{aligned}
+  \]
+  这里
+  \[
+    F(h) = \int_{t_0}^{t_1} \left(\frac{\partial L}{\partial x} h + \frac{\partial L}{\partial \dot{x}} \dot{h}\right)\dd t, \qquad R = O(h^2).
+  \]
+  分部积分即得
+  \[
+    \int_{t_0}^{t_1} \frac{\partial L}{\partial \dot{x}} \dot{h}\,\dd t = -\int_{t_0}^{t_1} h \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{x}}\right)\dd t + \left.\left(h \frac{\partial L}{\partial \dot{x}}\right)\right|_{t_0}^{t_1}.
+  \]
+\end{proof}
+
+\subsection*{B\quad 驻定曲线}
+
+\begin{definition}{驻定曲线}{ch03-extremal}
+  可微泛函 $\Phi(\gamma)$ 的驻定曲线 $\gamma$ 即使得对一切 $h$ 均有 $F(h, \gamma) = 0$ 的曲线。
+\end{definition}
+
+（这和以下事实完全一样：若一函数在某点的微分为零，则该点为其驻点。）
+
+\begin{theorem}{驻定曲线的充要条件}{ch03-extremal-cond}
+  曲线 $\gamma: x = x(t)$ 是泛函 $\Phi(\gamma) = \int_{t_0}^{t_1} L(x, \dot{x}, t)\,\dd t$ 在过 $x(t_0) = x_0$ 与 $x(t_1) = x_1$ 两点的曲线之空间的驻定曲线，当且仅当沿曲线 $x(t)$，
+  \[
+    \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x} = 0.
+  \]
+\end{theorem}
+
+\begin{lemma}{变分法基本引理}{ch03-fund-lemma}
+  若连续函数 $f(t)$，$t_0 \leqslant t \leqslant t_1$ 对一切适合 $h(t_0) = h(t_1) = 0$ 的连续函数\footnote{仅需对无穷可微函数 $h(t)$ 即可。} $h(t)$ 均有 $\int_{t_0}^{t_1} f(t) h(t)\,\dd t = 0$，则 $f(t) \equiv 0$。
+\end{lemma}
+
+\par\medskip\noindent\textbf{引理的证明}\quad 设对某 $t^*$，$t_0 < t^* < t_1$ 有 $f(t^*) > 0$。因 $f$ 连续，则在 $t^*$ 的某邻域 $\Delta: t_0 < t^* - d < t < t^* + d < t_1$ 中 $f(t) > c > 0$。令 $h(t)$ 是这样的：在 $\Delta$ 之外 $h(t) = 0$，在 $\Delta$ 内 $h(t) > 0$ 而在 $\Delta/2$ 中（即对适合 $t^* - \frac{d}{2} < t < t^* + \frac{d}{2}$ 的 $t$），$h(t) = 1/2$。于是显然有 $\int_{t_0}^{t_1} f(t) h(t)\,\dd t \geqslant dc > 0$（图~\ref{fig:042}）。这矛盾说明对于一切 $t^*$，$t_0 < t^* < t_1$，$f(t^*) = 0$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig042.tex}
+  \caption{函数 $h$ 的作法}
+  \label{fig:042}
+\end{figure}
+
+\par\medskip\noindent\textbf{定理的证明}\quad 由上一段的定理，
+\[
+  F(h) = \int_{t_0}^{t_1} \left[-\frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{x}}\right) + \frac{\partial L}{\partial x}\right] h\,\dd t + \left.\left(\frac{\partial L}{\partial \dot{x}} h\right)\right|_{t_0}^{t_1}.
+\]
+因为 $h(t_0) = h(t_1) = 0$，所以后面一项为零。若 $\gamma$ 是一驻定曲线，则对适合 $h(t_0) = h(t_1) = 0$ 的一切连续可微的 $h$，$F(h) = 0$。因此对一切如上的 $h(t)$，
+\[
+  \int_{t_0}^{t_1} f(t) h(t)\,\dd t = 0,
+\]
+这里
+\[
+  f(t) = \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x},
+\]
+故由引理 $f(t) \equiv 0$\footnote{见上文引理脚注——中译者注。}。反之，若 $f(t) \equiv 0$，显然有 $F(h) \equiv 0$。
+
+\par\medskip\noindent\textbf{例}\quad 我们验证一下长度的驻定曲线是直线。
+\[
+  L = \sqrt{1 + \dot{x}^2}, \qquad \frac{\partial L}{\partial x} = 0, \qquad \frac{\partial L}{\partial \dot{x}} = \frac{\dot{x}}{\sqrt{1 + \dot{x}^2}},
+\]
+\[
+  \frac{\dd}{\dd t}\left(\frac{\dot{x}}{\sqrt{1 + \dot{x}^2}}\right) = 0, \qquad \frac{\dot{x}}{\sqrt{1 + \dot{x}^2}} = c, \qquad \dot{x} = c_1,
+\]
+\[
+  x = c_1 t + c_2.
+\]
+
+\subsection*{C\quad 欧拉-拉格朗日方程}
+
+\begin{definition}{欧拉-拉格朗日方程}{ch03-el-eq}
+  方程
+  \[
+    \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{x}}\right) - \frac{\partial L}{\partial x} = 0
+  \]
+  称为泛函 $\Phi = \int_{t_0}^{t_1} L(x, \dot{x}, t)\,\dd t$ 的欧拉-拉格朗日方程。
+\end{definition}
+
+今设 $\bm{x}$ 是 $n$ 维坐标空间 $\R^n$ 的一矢量，$\gamma = \{(t, \bm{x});\, \bm{x} = \bm{x}(t),\, t_0 \leqslant t \leqslant t_1\}$ 是 $n + 1$ 维空间 $\R \times \R^n$ 中的一条曲线，$L: \R \times \R^n \times \R^n \to \R$ 是一个 $2n + 1$ 个变量的函数。我们将和前面一样证明：
+
+\begin{theorem}{多维欧拉-拉格朗日方程}{ch03-el-nd}
+  曲线 $\gamma$ 是泛函 $\Phi(\gamma) = \int_{t_0}^{t_1} L(\bm{x}, \dot{\bm{x}}, t)\,\dd t$ 在连结点 $(t_0, \bm{x}_0)$ 与 $(t_1, \bm{x}_1)$ 的曲线之空间中的驻定曲线当且仅当 $\gamma$ 能满足欧拉-拉格朗日方程。
+\end{theorem}
+
+这是一组 $n$ 个二阶方程，其解依赖于 $2n$ 个任意常数。由 $2n$ 个条件 $\bm{x}(t_0) = \bm{x}_0$，$\bm{x}(t_1) = \bm{x}_1$ 来决定它们。
+
+\begin{arnoldprob}
+  举一些有若干驻定曲线连结两点的例子，以及不存在驻定曲线连结两点的例子。
+\end{arnoldprob}
+
+\subsection*{D\quad 一个重要的说明}
+
+曲线 $\gamma$ 为某个泛函的驻定曲线的条件与坐标系的选取无关。
+
+例如，同一泛函——曲线之长——在笛卡尔坐标系与极坐标系中有不同的表示：
+\[
+  \Phi_{\mathrm{cart}} = \int_{t_0}^{t_1} \sqrt{\dot{x}_1^2 + \dot{x}_2^2}\,\dd t, \qquad
+  \Phi_{\mathrm{pol}} = \int_{t_0}^{t_1} \sqrt{\dot{r}^2 + r^2 \dot{\varphi}^2}\,\dd t.
+\]
+驻定曲线是相同的——平面上的直线。在笛卡尔坐标和极坐标下，直线方程由不同的函数给出：$x_1 = x_1(t),\, x_2 = x_2(t)$ 以及 $r = r(t),\, \varphi = \varphi(t)$。
+
+然而它们及其它函数都适合欧拉-拉格朗日方程
+\[
+  \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{\bm{x}}} - \frac{\partial L}{\partial \bm{x}} = 0,
+\]
+只不过在前一情况下，$\bm{x}_{\mathrm{cart}} = (x_1, x_2)$，而 $L_{\mathrm{cart}} = \sqrt{\dot{x}_1^2 + \dot{x}_2^2}$，而在后一情况下，$\bm{x}_{\mathrm{pol}} = (r, \varphi)$，$L_{\mathrm{pol}} = \sqrt{\dot{r}^2 + r^2 \dot{\varphi}^2}$。
+
+这样我们就很容易写出这族直线在任意坐标下的微分方程。
+
+\begin{arnoldprob}
+  求平面极坐标系下一切直线所成的直线族的微分方程。
+\end{arnoldprob}
+
+\section{\S 13\quad 拉格朗日方程组}
+\label{sec:13}
+
+这里我们要给出一个变分原理，其驻定曲线即有势力学系的牛顿运动方程的解。
+
+我们将把牛顿动力学方程
+\begin{equation}
+  \label{eq:ch03-13-1}
+  \frac{\dd}{\dd t}(m_i \dot{\bm{r}}_i) + \frac{\partial U}{\partial \bm{r}_i} = 0
+\end{equation}
+与欧拉-拉格朗日方程
+\[
+  \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{\bm{x}}} - \frac{\partial L}{\partial \bm{x}} = 0
+\]
+相比较。
+
+\subsection*{A\quad 哈密尔顿最小作用原理}
+
+\begin{theorem}{哈密尔顿最小作用原理}{ch03-hamilton-principle}
+  力学系~\eqref{eq:ch03-13-1} 的运动即以下泛函的驻定曲线
+  \[
+    \Phi(\gamma) = \int_{t_0}^{t_1} L\,\dd t,
+  \]
+  其中 $L = T - U$ 是动能与位能之差。
+\end{theorem}
+
+\begin{proof}
+  因 $U = U(\bm{r})$，$T = \sum m_i \dot{\bm{r}}_i^2 / 2$，有
+  \[
+    \frac{\partial L}{\partial \dot{\bm{r}}_i} = \frac{\partial T}{\partial \dot{\bm{r}}_i} = m_i \dot{\bm{r}}_i, \qquad
+    \frac{\partial L}{\partial \bm{r}_i} = -\frac{\partial U}{\partial \bm{r}_i}.
+  \]
+\end{proof}
+
+\begin{corollary}{任意坐标下的拉格朗日方程组}{ch03-lagrange-eqs}
+  令 $(q_1, \cdots, q_n)$ 是力学系之构形空间中的任意坐标。$\bm{q}$ 随时间的演化服从欧拉-拉格朗日方程
+  \[
+    \frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{\bm{q}}}\right) - \frac{\partial L}{\partial \bm{q}} = 0, \qquad \text{这里 } L = T - U.
+  \]
+\end{corollary}
+
+\begin{proof}
+  由定理，运动应为泛函 $\int L\,\dd t$ 之驻定曲线。因此，在任意坐标系中都要满足该坐标系下的欧拉-拉格朗日方程。
+\end{proof}
+
+\begin{definition}{拉格朗日力学基本名词}{ch03-lagrange-terms}
+  我们在力学中采用以下名词：$L(\bm{q}, \dot{\bm{q}}, t) = T - U$ 为拉格朗日函数，$q_i$ 为广义坐标，$\dot{q}_i$ 为广义速度，$\frac{\partial L}{\partial \dot{q}_i} = p_i$ 为广义动量，$\frac{\partial L}{\partial q_i}$ 为广义力，$\int_{t_0}^{t_1} L(\bm{q}, \dot{\bm{q}}, t)\,\dd t$ 为作用量，$\frac{\dd}{\dd t}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0$ 为拉格朗日方程组。
+\end{definition}
+
+上面的定理称为“最小作用原理的哈密尔顿形式”，因为在许多情况下，解 $\bm{q}(t)$ 不只是作用量 $\int_{t_0}^{t_1} L\,\dd t$ 的驻定曲线，而且使之达到最小值。
+
+\subsection*{B\quad 最简单的例}
+
+\par\medskip\noindent\textbf{例 1}\quad $E^3$ 中的自由质点在笛卡尔坐标下 $q_i = r_i$，得
+\[
+  L = T = \frac{m \dot{\bm{r}}^2}{2} = \frac{m}{2}\bigl(\dot{q}_1^2 + \dot{q}_2^2 + \dot{q}_3^2\bigr).
+\]
+这时，广义速度即速度矢量分量，广义动量 $p_i = m\dot{q}_i$ 即动量矢量分量，拉格朗日方程组即牛顿方程组 $\dd\bm{p}/\dd t = 0$。驻定曲线为直线。由哈密尔顿原理，直线不仅是最短的（即长度 $\int_{t_0}^{t_1} \sqrt{\dot{q}_1^2 + \dot{q}_2^2 + \dot{q}_3^2}\,\dd t$ 之驻定曲线），而且也是作用量 $\int_{t_0}^{t_1} (\dot{q}_1^2 + \dot{q}_2^2 + \dot{q}_3^2)\,\dd t$ 之驻定曲线。
+
+\begin{arnoldprob}
+  证明这个驻定值也是最小值。
+\end{arnoldprob}
+
+\par\medskip\noindent\textbf{例 2}\quad 我们用极坐标考虑有心场中的平面运动 $q_1 = r,\, q_2 = \varphi$。
+
+由 $\dot{\bm{r}} = \dot{r}\bm{e}_r + r\dot{\varphi}\bm{e}_\varphi$ 可知动能 $T = \frac{1}{2} m \dot{\bm{r}}^2 = \frac{1}{2} m (\dot{r}^2 + r^2 \dot{\varphi}^2)$，而拉格朗日函数 $L(\bm{q}, \dot{\bm{q}}) = T(\bm{q}, \dot{\bm{q}}) - U(\bm{q})$，$U = U(q_1)$。
+
+广义动量为 $\bm{p} = \partial L / \partial \dot{\bm{q}}$，即
+\[
+  p_1 = m\dot{r}, \qquad p_2 = m r^2 \dot{\varphi}.
+\]
+第一个拉格朗日方程 $\dot{p}_1 = \partial L / \partial q_1$ 是
+\[
+  m\ddot{r} = m r \dot{\varphi}^2 - \frac{\partial U}{\partial r},
+\]
+我们已在节~8 中得出过它了。
+
+因为 $L$ 中不出现 $q_2 = \varphi$，我们有 $\partial L / \partial q_2 = 0$。因此第二个拉格朗日方程是 $\dot{p}_2 = 0$，$p_2 = \const$。这正是角动量守恒定律。
+
+一般地说，若场不是有心场（$U = U(r, \varphi)$），我们得到 $\dot{p}_2 = -\partial U / \partial \varphi$。
+
+这个方程可以重写为 $\dd(\bm{M}, \bm{e}_z)/\dd t = N_z$，$N_z = ([\bm{r}, \bm{F}], \bm{e}_z)$，$\bm{F} = -\partial U / \partial \bm{r}$。（即关于 $z$ 轴的动量矩的变化率等于力 $\bm{F}$ 关于 $z$ 轴之矩。）
+
+事实上我们有 $\dd U = (\partial U / \partial r)\,\dd r + (\partial U / \partial \varphi)\,\dd\varphi = -(\bm{F}, \dd\bm{r}) = -(\bm{F}, \bm{e}_r)\,\dd r - r(\bm{F}, \bm{e}_\varphi)\,\dd\varphi$，所以 $-\partial U / \partial \varphi = r(\bm{F}, \bm{e}_\varphi) = r([\bm{e}_r, \bm{F}], \bm{e}_z) = ([\bm{r}, \bm{F}], \bm{e}_z)$。
+
+这个例子启示我们把角动量守恒定律推广如下。
+
+\begin{definition}{循环坐标}{ch03-cyclic}
+  不进入拉格朗日函数 $L$ 的坐标 $q_i$（即使 $\frac{\partial L}{\partial q_i} = 0$ 的坐标 $q_i$）称为循环坐标。
+\end{definition}
+
+\begin{theorem}{循环坐标对应的动量守恒}{ch03-cyclic-cons}
+  对应于循环坐标的广义动量守恒：$p_i = \const$。
+\end{theorem}
+
+\begin{proof}
+  由拉格朗日方程组，$\dd p_i / \dd t = \partial L / \partial q_i = 0$。
+\end{proof}
+
+\section{\S 14\quad 勒让德变换}
+\label{sec:14}
+
+勒让德变换是一个很有用的数学工具：它把一个矢量空间上的函数变成其对偶空间上的函数。勒让德变换与代数几何中的投影对偶性和切线坐标以及分析中的对偶巴拿赫空间的构造都有关。在物理学中（例如在热力学量的定义中）时常会遇到它们。
+
+\subsection*{A\quad 定义}
+
+令 $y = f(x)$ 是一凸函数，$f''(x) > 0$。
+
+函数 $f$ 的勒让德变换是一个新变量 $p$ 的函数 $g$，作法如下（图~\ref{fig:043}）。在 $x, y$ 平面上作 $f$ 的图象。令 $p$ 为已知数。考虑直线 $y = px$。取使得曲线在铅直方向上离此直线最远之点 $x = x(p)$：对每个 $p$ 值，函数 $px - f(x) = F(p, x)$ 在 $x = x(p)$ 时对 $x$ 有最大值。现定义 $g(p) = F(p, x(p))$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig043.tex}
+  \caption{勒让德变换}
+  \label{fig:043}
+\end{figure}
+
+点 $x(p)$ 是由驻定条件 $\partial F / \partial x = 0$ 即 $p = f'(x)$ 决定的。因为 $f$ 为凸，它是唯一的\footnote{当然要它存在才行。}。
+
+\begin{arnoldprob}
+  证明当 $f$ 定义在整个 $x$ 轴上时，$g$ 的定义域可能是一点，一个闭区间或半射线。证明如果 $f$ 定义在一个闭区间上，则 $g$ 定义在整个 $p$ 轴上。
+\end{arnoldprob}
+
+\subsection*{B\quad 例子}
+
+\par\medskip\noindent\textbf{例 1}\quad 令 $f(x) = x^2$，则 $F(p, x) = px - x^2$，$x(p) = \frac{1}{2} p$，$g(p) = \frac{1}{4} p^2$。
+
+\par\medskip\noindent\textbf{例 2}\quad 令 $f(x) = m x^2 / 2$，则 $g(p) = p^2 / 2m$。
+
+\par\medskip\noindent\textbf{例 3}\quad 令 $f(x) = x^\alpha / \alpha$，则 $g(p) = p^\beta / \beta$，这里 $(1/\alpha) + (1/\beta) = 1$（$\alpha > 1, \beta > 1$）。
+
+\par\medskip\noindent\textbf{例 4}\quad 令 $f(x)$ 为一凸折线。这时 $g(p)$ 也是凸折线，$f(x)$ 之顶点对应于 $g(p)$ 之边，$f(x)$ 之边则对应于 $g(p)$ 之顶点。例如图~\ref{fig:044} 中画的角在勒让德变换下变成线段。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig044.tex}
+  \caption{将角变为线段的勒让德变换}
+  \label{fig:044}
+\end{figure}
+
+\subsection*{C\quad 对合性}
+
+考虑一个可以微分任意次的函数 $f$ 且 $f''(x) > 0$。容易验证，勒让德变换变凸函数为凸函数。所以我们可以再次作勒让德变换。
+
+\begin{theorem}{勒让德变换的对合性}{ch03-legendre-involution}
+  勒让德变换是对合的，即再次施行可得恒等变换；若 $f$ 在勒让德变换下变为 $g$，则 $g$ 之勒让德变换即是 $f$。
+\end{theorem}
+
+\begin{proof}
+  为了对 $g$ 就变量 $p$ 施行勒让德变换，由定义必须取一个新变量（仍记为 $x$）并作函数
+  \[
+    G(x, p) = xp - g(p),
+  \]
+  然后求使 $G$ 达到最大值的点 $p(x)$：$\partial G / \partial p = 0$ 现在成了 $g'(p) = x$。于是 $g(p)$ 的勒让德变换将是 $x$ 的函数 $G(x, p(x))$。
+
+  我们来证明 $G(x, p(x)) = f(x)$。为此要注意对 $G(x, p) = xp - g(p)$ 有一个简单的几何解释：它是 $f(x)$ 的图象的斜率为 $p$ 的切线在横坐标 $x$ 处的纵坐标（图~\ref{fig:045}）。对固定的 $p$，函数 $G(x, p)$ 是 $x$ 的线性函数，而且 $\partial G / \partial x = p$，而当 $x = x(p)$ 时，由 $g(p)$ 的定义 $G(x, p) = xp - g(p) = f(x)$。
+
+  \begin{center}
+    \input{figures/tikz/fig045.tex}
+    \captionof{figure}{勒让德变换的对合性}
+    \label{fig:045}
+  \end{center}
+
+  现在固定 $x = x_0$ 而让 $p$ 变化，$G(x_0, p)$ 之值将是直线 $x = x_0$ 与 $f(x)$ 的具有各个斜率 $p$ 的切线之交点的纵坐标。由图象的凸性可知，所有这些切线都在 $f(x)$ 图象的下方，因此 $G(x_0, p)$ 对于固定的 $x_0$ 的最大值等于 $f(x_0)$（而且在 $p = p(x_0) = f'(x_0)$ 处达到）。
+\end{proof}
+
+\begin{corollary}{直线族的包络}{ch03-clairaut}
+  考虑一族直线 $y = xp - g(p)$。则其包络的方程是 $y = f(x)$，$f$ 是 $g$ 的勒让德变换\footnote{容易看到，这就是克莱罗方程的理论。}。
+\end{corollary}
+
+\subsection*{D\quad 杨氏不等式}
+
+\begin{definition}{杨氏对偶}{ch03-young-dual}
+  两个互为勒让德变换的函数 $f$ 与 $g$ 称为在杨（Young）的意义下对偶。
+\end{definition}
+
+由勒让德变换之定义，$F(x, p) = px - f(x)$ 对任意 $x$ 和 $p$ 不大于 $g(p)$，由此即有杨氏不等式
+\[
+  px \leqslant f(x) + g(p).
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig046.tex}
+  \caption{二次型的勒让德变换}
+  \label{fig:046}
+\end{figure}
+
+\par\medskip\noindent\textbf{例 1}\quad 若 $f(x) = \frac{1}{2} x^2$，则 $g(p) = \frac{1}{2} p^2$，即得熟知的不等式：对一切 $x$ 和 $p$ 有 $px \leqslant \frac{1}{2} x^2 + \frac{1}{2} p^2$。
+
+\par\medskip\noindent\textbf{例 2}\quad 若 $f(x) = x^\alpha / \alpha$，则 $g(p) = p^\beta / \beta$，且 $(1/\alpha) + (1/\beta) = 1$，故得杨氏不等式：对一切 $x > 0$，$p > 0$，$\alpha > 1$，$\beta > 1$ 且 $\frac{1}{\alpha} + \frac{1}{\beta} = 1$ 有 $px \leqslant \frac{x^\alpha}{\alpha} + \frac{p^\beta}{\beta}$。
+
+\subsection*{E\quad 多变量情况}
+
+现在令 $f(\bm{x})$ 是矢量变元 $\bm{x} = (x_1, \cdots, x_n)$ 的凸函数（即二次型 $((\partial^2 f / \partial \bm{x}^2)\dd\bm{x}, \dd\bm{x})$ 为正定）。这时勒让德变换是矢量变元 $\bm{p} = (p_1, \cdots, p_n)$ 的函数 $g(\bm{p})$，定义为 $g(\bm{p}) = F(\bm{p}, \bm{x}(\bm{p})) = \max_{\bm{x}} F(\bm{p}, \bm{x})$；这里 $F(\bm{p}, \bm{x}) = (\bm{p}, \bm{x}) - f(\bm{x})$，$\bm{p} = \partial f / \partial \bm{x}$。
+
+前面的全部论证，包括杨氏不等式都可以不加改动地照搬到这种情况。
+
+\begin{arnoldprob}
+  令 $f: \R^n \to \R$ 为凸函数，$\R^{n*}$ 为对偶空间，证明上面的公式完全地定义了一个映射\footnote{原中译本误植作“线性映射”，按俄文及英文原著为函数（映射）$g: \R^{n*} \to \R$。} $g: \R^{n*} \to \R$（只要当 $\bm{x}$ 遍取 $\R^n$ 时线性形式 $\dd f|_{\bm{x}}$ 遍取 $\R^{n*}$）。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  令 $f$ 为二次型 $f(\bm{x}) = \sum f_{ij} x_i x_j$。证明其勒让德变换仍为一个二次型 $g(\bm{p}) = \sum g_{ij} p_i p_j$，二者在相应点之值相等：
+  \[
+    f(\bm{x}(\bm{p})) = g(\bm{p}), \qquad g(\bm{p}(\bm{x})) = f(\bm{x}).
+  \]
+\end{arnoldprob}
+
+\section{\S 15\quad 哈密尔顿方程组}
+\label{sec:15}
+
+拉格朗日二阶微分方程组可以用勒让德变换变为非常对称的 $2n$ 个一阶方程的方程组，称为哈密尔顿方程组（或典则方程组）。
+
+\subsection*{A\quad 拉格朗日方程组和哈密尔顿方程组的等价性}
+
+我们考虑拉格朗日方程组 $\dot{\bm{p}} = \partial L / \partial \bm{q}$，这里 $\bm{p} = \partial L / \partial \dot{\bm{q}}$，拉格朗日函数是已知的 $L: \R^n \times \R^n \times \R \to \R$，我们设它对第二组变量 $\dot{\bm{q}}$ 是凸的\footnote{在应用中，这个凸函数时常是一个正定二次型。}。
+
+\begin{theorem}{拉格朗日方程组与哈密尔顿方程组的等价性}{ch03-hamilton-equiv}
+  拉格朗日方程组等价于 $2n$ 个一阶方程的方程组（哈密尔顿方程组）
+  \[
+    \dot{\bm{p}} = -\frac{\partial H}{\partial \bm{q}}, \qquad \dot{\bm{q}} = \frac{\partial H}{\partial \bm{p}},
+  \]
+  $H(\bm{p}, \bm{q}, t) = \bm{p}\dot{\bm{q}} - L(\bm{q}, \dot{\bm{q}}, t)$ 是拉格朗日函数作为 $\dot{\bm{q}}$ 之函数的勒让德变换。
+\end{theorem}
+
+\begin{proof}
+  由定义，$L(\bm{q}, \dot{\bm{q}}, t)$ 对于 $\dot{\bm{q}}$ 的勒让德变换是函数 $H(\bm{p}) = \bm{p}\dot{\bm{q}} - L(\dot{\bm{q}})$，其中 $\dot{\bm{q}}$ 应按以下公式表为 $\bm{p}$ 的函数：$\bm{p} = \partial L / \partial \dot{\bm{q}}$，而且 $H$ 依赖于参数 $\bm{q}$ 和 $t$。这个函数 $H$ 称为哈密尔顿函数。
+
+  哈密尔顿函数的全微分
+  \[
+    \dd H = \frac{\partial H}{\partial \bm{p}}\,\dd\bm{p} + \frac{\partial H}{\partial \bm{q}}\,\dd\bm{q} + \frac{\partial H}{\partial t}\,\dd t
+  \]
+  应等于 $\bm{p}\dot{\bm{q}} - L$ 的全微分，其中 $\bm{p} = \partial L / \partial \dot{\bm{q}}$：
+  \[
+    \dd H = \dot{\bm{q}}\,\dd\bm{p} - \frac{\partial L}{\partial \bm{q}}\,\dd\bm{q} - \frac{\partial L}{\partial t}\,\dd t.
+  \]
+  $\dd H$ 的这两个表达式应该相同，所以
+  \[
+    \dot{\bm{q}} = \frac{\partial H}{\partial \bm{p}}, \qquad
+    \frac{\partial H}{\partial \bm{q}} = -\frac{\partial L}{\partial \bm{q}}, \qquad
+    \frac{\partial H}{\partial t} = -\frac{\partial L}{\partial t}.
+  \]
+  应用拉格朗日方程组 $\dot{\bm{p}} = \frac{\partial L}{\partial \bm{q}}$，即得哈密尔顿方程组。
+
+  我们已经看到若 $\bm{q}(t)$ 适合拉格朗日方程组，则 $(\bm{p}(t), \bm{q}(t))$ 适合哈密尔顿方程组。其逆可以类似地证明。因此拉格朗日方程组与哈密尔顿方程组是等价的。
+\end{proof}
+
+\begin{note}
+  上述定理适用于一切变分问题而不只是力学中的拉格朗日方程组。
+\end{note}
+
+\subsection*{B\quad 哈密尔顿函数与能量}
+
+\par\medskip\noindent\textbf{例}\quad 对于力学系方程组，拉格朗日函数具有通常的形状 $L = T - U$，动能 $T$ 是 $\dot{\bm{q}}$ 的二次型：
+\[
+  T = \frac{1}{2} \sum a_{ij} \dot{q}_i \dot{q}_j, \qquad a_{ij} = a_{ij}(\bm{q}, t), \qquad \text{而 } U = U(\bm{q}).
+\]
+
+\begin{theorem}{哈密尔顿函数即总能量}{ch03-hamilton-energy}
+  在上述假设下哈密尔顿函数即总能量
+  \[
+    H = T + U.
+  \]
+\end{theorem}
+
+证明基于下述关于二次型的勒让德变换的引理。
+
+\begin{lemma}{二次型的勒让德变换}{ch03-quad-legendre}
+  二次型 $f(\bm{x})$ 与其勒让德变换 $g(\bm{p})$ 在对应点之值相等：
+  \[
+    f(\bm{x}) = g(\bm{p}).
+  \]
+\end{lemma}
+
+\par\medskip\noindent\textbf{例}\quad 对于 $f(x) = x^2$，这是抛物线切线的熟知的性质（图~\ref{fig:046}）。对于 $f(x) = \frac{1}{2} m x^2$ 我们有 $p = mx$，而 $g(p) = p^2 / 2m = \frac{1}{2} m x^2 = f(x)$。
+
+\par\medskip\noindent\textbf{引理的证明}\quad 由关于齐次函数的欧拉定理，$\frac{\partial f}{\partial \bm{x}} \bm{x} = 2f$。所以
+\[
+  g(\bm{p}(\bm{x})) = \bm{p}\bm{x} - f(\bm{x}) = \left(\frac{\partial f}{\partial \bm{x}}\right)\bm{x} - f(\bm{x}) = 2f(\bm{x}) - f(\bm{x}) = f(\bm{x}).
+\]
+
+\par\medskip\noindent\textbf{定理的证明}\quad 用和引理相同的推理，有
+\[
+  H = \bm{p}\dot{\bm{q}} - L = 2T - (T - U) = T + U.
+\]
+
+\par\medskip\noindent\textbf{例}\quad 对于一维运动
+\[
+  \ddot{q} = -\frac{\partial U}{\partial q}.
+\]
+这时 $T = \frac{1}{2} \dot{q}^2$，$U = U(q)$，$p = \dot{q}$，$H = \frac{1}{2} p^2 + U(q)$ 而哈密尔顿方程组成为
+\[
+  \dot{q} = p, \qquad \dot{p} = -\frac{\partial U}{\partial q}.
+\]
+这个例子使人们容易记住，哈密尔顿方程组中有一些是带负号的。
+
+由运动方程和哈密尔顿方程组的等价性定理可得到几个重要的推论。例如能量守恒定律得到了很简单的形式：
+
+\begin{corollary}{能量守恒定律}{ch03-energy-cons}
+  $\frac{\dd H}{\dd t} = \frac{\partial H}{\partial t}$。特别，若一个力学系的哈密尔顿函数不显含时间（$\frac{\partial H}{\partial t} = 0$），则能量守恒定律成立：$H(\bm{p}(t), \bm{q}(t)) = \const$。
+\end{corollary}
+
+\begin{proof}
+  考虑沿运动轨道的变化：$H(\bm{p}(t), \bm{q}(t), t)$，由哈密尔顿方程组即有
+  \[
+    \frac{\dd H}{\dd t} = \frac{\partial H}{\partial \bm{p}}\left(-\frac{\partial H}{\partial \bm{q}}\right) + \frac{\partial H}{\partial \bm{q}}\frac{\partial H}{\partial \bm{p}} + \frac{\partial H}{\partial t} = \frac{\partial H}{\partial t}.
+  \]
+\end{proof}
+
+\subsection*{C\quad 循环坐标}
+
+在考虑有心场时，我们看到，引入极坐标可将一个问题化为一维问题。事实是已知一个问题的对称性就能选择一个坐标系 $\bm{q}$ 使得哈密尔顿函数不依赖于某些坐标，我们即可找到一些首次积分，从而化为具有较少坐标的问题。
+
+\begin{definition}{哈密尔顿函数中的循环坐标}{ch03-cyclic-H}
+  若哈密尔顿函数 $H(p_1, \cdots, p_n;\, q_1, \cdots, q_n;\, t)$ 不显含 $q_1$，即 $\partial H / \partial q_1 = 0$，则称 $q_1$ 为循环坐标（这个名词来自有心场的角坐标这个特例）。
+\end{definition}
+
+显然 $q_1$ 是循环的当且仅当它不显含于拉格朗日函数 $L$ 中（$\partial L / \partial q_1 = 0$）。由运动方程的哈密尔顿形式有：
+
+\begin{corollary}{循环坐标降维}{ch03-cyclic-reduce}
+  令 $q_1$ 为循环坐标。则 $p_1$ 是首次积分。这时其余坐标随时间的变化与一个具有 $n - 1$ 个独立坐标 $q_2, \cdots, q_n$ 以及一个依赖于参数 $c = p_1$ 的哈密尔顿函数
+  \[
+    H(p_2, \cdots, p_n,\, q_2, \cdots, q_n,\, t,\, c)
+  \]
+  的力学系一样。
+\end{corollary}
+
+\begin{proof}
+  令 $\bm{p}' = (p_2, \cdots, p_n)$，$\bm{q}' = (q_2, \cdots, q_n)$，这时哈密尔顿方程组成为
+  \[
+    \frac{\dd}{\dd t}\bm{q}' = \frac{\partial H}{\partial \bm{p}'}, \qquad \frac{\dd}{\dd t}\bm{p}' = -\frac{\partial H}{\partial \bm{q}'},
+  \]
+  \[
+    \frac{\dd}{\dd t}q_1 = \frac{\partial H}{\partial p_1}, \qquad \frac{\dd}{\dd t}p_1 = 0.
+  \]
+  最后的方程给出 $p_1 = \const$。因此在 $\bm{p}'$ 和 $\bm{q}'$ 的方程组中 $p_1$ 之值只作为参数出现在哈密尔顿函数中。解出这 $2n - 2$ 个方程的方程组后，$q_1$ 的方程成为
+  \[
+    \frac{\dd}{\dd t}q_1 = f(t), \qquad f(t) = \frac{\partial}{\partial p_1} H\bigl(p_1, \bm{p}'(t), \bm{q}'(t), t\bigr),
+  \]
+  因而容易积出。
+\end{proof}
+
+\begin{corollary}{两自由度带循环坐标系统的可积性}{ch03-2dof-integrable}
+  每个两自由度（$n = 2$）的力学系，若有循环坐标，则是可积的。
+\end{corollary}
+
+\begin{proof}
+  这时，$\bm{p}'$ 和 $\bm{q}'$ 的方程组各是 $1$ 维的，而可以用首次积分 $H(p', q') = c$ 立即积出。
+\end{proof}
+
+\section{\S 16\quad 刘维尔定理}
+\label{sec:16}
+
+哈密尔顿方程的相流保持相体积不变。由此可得，哈密尔顿方程组不可能渐近稳定。
+
+为简单起见，我们只看哈密尔顿函数不显含时间的情况：$H = H(\bm{p}, \bm{q})$。
+
+\subsection*{A\quad 相流}
+
+\begin{definition}{相空间}{ch03-phase-space}
+  坐标为 $p_1, \cdots, p_n, q_1, \cdots, q_n$ 的 $2n$ 维空间称为相空间。
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad $n = 1$ 的情况就是第~4 节中考虑过的力学系 $\ddot{x} = -\partial U / \partial x$ 的相平面。
+
+象这个最简单的例子一样，哈密尔顿方程组右方给出一个矢量场：在相空间的各点 $(\bm{p}, \bm{q})$ 有一个 $2n$ 维矢量 $(-\partial H / \partial \bm{q}, \partial H / \partial \bm{p})$。我们设哈密尔顿方程组的每个解均可拓展到整个时间轴\footnote{为此，只需设 $H$ 之等值集为紧就够了。}。
+
+\begin{definition}{相流}{ch03-phase-flow}
+  相流即相空间中的单参数变换群
+  \[
+    g^t : (\bm{p}(0), \bm{q}(0)) \to (\bm{p}(t), \bm{q}(t)),
+  \]
+  $\bm{p}(t)$ 与 $\bm{q}(t)$ 是哈密尔顿方程组的解（图~\ref{fig:047}）。
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig047.tex}
+  \caption{相流}
+  \label{fig:047}
+\end{figure}
+
+\begin{arnoldprob}
+  证明 $\{g^t\}$ 是群。
+\end{arnoldprob}
+
+\subsection*{B\quad 刘维尔定理}
+
+\begin{theorem}{刘维尔定理}{ch03-liouville-1}
+  相流保持体积不变：即对任意区域 $D$ 我们有（图~\ref{fig:048}）
+  \[
+    g^t D \text{ 之体积} = D \text{ 之体积}.
+  \]
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig048.tex}
+  \caption{体积的守恒}
+  \label{fig:048}
+\end{figure}
+
+我们要证明下面的更广泛些的命题，它也是属于刘维尔的。
+
+设有一组常微分方程 $\dot{\bm{x}} = \bm{f}(\bm{x})$，$\bm{x} = (x_1, \cdots, x_n)$，其解可以拓展到整个时间轴。令 $\{g^t\}$ 为相应的变换群：
+\begin{equation}
+  \label{eq:ch03-16-1}
+  g^t(\bm{x}) = \bm{x} + \bm{f}(\bm{x}) t + O(t^2) \qquad (t \to 0).
+\end{equation}
+令 $D(0)$ 是 $\bm{x}$ 空间中一个区域，$v(0)$ 为其体积，而
+\[
+  v(t) = D(t) \text{ 之体积}, \qquad D(t) = g^t D(0).
+\]
+
+\begin{theorem}{无散矢量场保体积定理}{ch03-liouville-2}
+  若 $\divg \bm{f} \equiv 0$，则 $g^t$ 保持体积不变：$v(t) = v(0)$。
+\end{theorem}
+
+\subsection*{C\quad 证明}
+
+\begin{lemma}{体积变化率公式}{ch03-vol-deriv}
+  $\left.\left(\frac{\dd v}{\dd t}\right)\right|_{t=0} = \int_{D(0)} \divg \bm{f}\,\dd\bm{x} \quad (\dd\bm{x} = \dd x_1 \cdots \dd x_n)$。
+\end{lemma}
+
+\begin{proof}
+  对任意 $t$，由重积分变量替换公式有
+  \[
+    v(t) = \int_{D(0)} \det\frac{\partial g^t \bm{x}}{\partial \bm{x}}\,\dd\bm{x}.
+  \]
+  用公式~\eqref{eq:ch03-16-1} 计算 $\partial g^t \bm{x} / \partial \bm{x}$，我们即有
+  \[
+    \frac{\partial g^t \bm{x}}{\partial \bm{x}} = E + \frac{\partial \bm{f}}{\partial \bm{x}} t + O(t^2) \qquad (t \to 0).
+  \]
+
+  我们要用一个熟知的代数事实：
+
+  \begin{lemma}{行列式的一阶展开}{ch03-det-trace}
+    对任一矩阵 $A = (a_{ij})$ 有
+    \[
+      \det|E + At| = 1 + t \tr A + O(t^2) \qquad (t \to 0),
+    \]
+    $\tr A = \sum_{i=1}^n a_{ii}$ 是 $A$ 的迹（即主对角线上元素之和）。
+  \end{lemma}
+
+  （将行列式直接展开就可证明引理~2：我们会得出 $1$ 和 $n$ 个 $t$ 的一次项，其余项含 $t^2$，$t^3$，等等。）
+
+  应用它，我们有
+  \[
+    \det\frac{\partial g^t \bm{x}}{\partial \bm{x}} = 1 + t \tr \frac{\partial \bm{f}}{\partial \bm{x}} + O(t^2).
+  \]
+  但 $\tr \partial \bm{f} / \partial \bm{x} = \sum_{i=1}^n \partial f_i / \partial x_i = \divg \bm{f}$。所以得引理~1 之证明：
+  \[
+    v(t) = \int_{D(0)} \bigl[1 + t \divg \bm{f} + O(t^2)\bigr]\,\dd\bm{x}.
+  \]
+\end{proof}
+
+\par\medskip\noindent\textbf{定理~2 之证明}\quad 因为 $t = t_0$ 并不比 $t = 0$ 更差，引理~1 可写为
+\[
+  \left.\frac{\dd v(t)}{\dd t}\right|_{t=t_0} = \int_{D(t_0)} \divg \bm{f}\,\dd\bm{x},
+\]
+而若 $\divg \bm{f} \equiv 0$ 即有 $\dd v / \dd t = 0$。
+
+特别是，对于哈密尔顿方程组我们有
+\[
+  \divg \bm{f} = \frac{\partial}{\partial \bm{p}}\left(-\frac{\partial H}{\partial \bm{q}}\right) + \frac{\partial}{\partial \bm{q}}\left(\frac{\partial H}{\partial \bm{p}}\right) \equiv 0.
+\]
+因此，刘维尔定理（定理~1）得证。
+
+\begin{arnoldprob}
+  将刘维尔定理推广到非自治系（即 $H = H(\bm{p}, \bm{q}, t)$ 或 $\bm{f} = \bm{f}(\bm{x}, t)$）的情况。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  对线性方程组 $\dot{\bm{x}} = A(t)\bm{x}$ 之朗斯基行列式证明刘维尔公式
+  \[
+    W = W_0 e^{\int \tr A\,\dd t}.
+  \]
+\end{arnoldprob}
+
+刘维尔定理有许多应用。
+
+\begin{arnoldprob}
+  证明哈密尔顿方程组在相空间中不可能有渐近稳定点与渐近稳定的极限环。
+\end{arnoldprob}
+
+刘维尔定理在统计力学中有特别重要的应用。
+
+刘维尔定理使我们能应用遍历理论\footnote{例如参看：Halmos [1]。}的方法来研究力学。我们将只考虑最简单的例子：
+
+\subsection*{D\quad 庞加莱回归定理}
+
+\begin{theorem}{庞加莱回归定理}{ch03-poincare-recurrence}
+  令 $g$ 是保持体积的连续的一对一映射，它将欧氏空间的有界区域 $D$ 映到其自身上：$gD = D$。
+
+  这时在 $D$ 的任一点的任一邻域 $U$ 中都有一点 $\bm{x} \in U$ 将会回到 $U$ 中，即对某个 $n > 0$ 有 $g^n \bm{x} \in U$。
+\end{theorem}
+
+这个定理例如可以用于一个二维力学系的相流 $g^t$，这个力学系的位能 $U(x_1, x_2)$ 当 $(x_1, x_2) \to \infty$ 时趋近无穷；这时相空间中的不变有界区域由以下条件给出（图~\ref{fig:049}）：
+\[
+  D = \{\bm{p}, \bm{q} : T + U \leqslant E\}.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig049.tex}
+  \caption{球在非对称杯中的运动方式是不知道的；然而庞加莱定理预计到它会回到初始位置附近}
+  \label{fig:049}
+\end{figure}
+
+庞加莱定理可以加强，证明几乎每个动点都会反复地回到初始位置附近。这是关于运动的特性所已知的仅有的几个一般结论之一。运动的细节完全不知道，甚至在
+\[
+  \ddot{\bm{x}} = -\frac{\partial U}{\partial \bm{x}}, \qquad \bm{x} = (x_1, x_2)
+\]
+这样的情况下也如此。
+
+由庞加莱定理和刘维尔定理得到的以下预测是一个悖论性质的结论：如果你打开一个把充满气体的室和真空室隔开的隔板，过了一会儿，气体分子又会回到第一个室内（图~\ref{fig:050}）。
+
+这个悖论的解释是：所谓“一会儿”可能比太阳系的存在时间还长。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig050.tex}
+  \caption{分子回到第一个室内}
+  \label{fig:050}
+\end{figure}
+
+\par\medskip\noindent\textbf{庞加莱定理的证明}\quad 考虑邻域 $U$ 的像（图~\ref{fig:051}）：
+\[
+  U,\ gU,\ g^2 U,\ \cdots,\ g^n U,\ \cdots.
+\]
+它们都有相同体积。若它们不相交，$D$ 将有无限体积。因此对某个 $k \geqslant 0$，$l \geqslant 0$，$k > l$，
+\[
+  g^k U \cap g^l U \neq \varnothing.
+\]
+于是，$g^{k-l} U \cap U \neq \varnothing$。令 $g^{k-l}\bm{x} = \bm{y}$。则 $\bm{x} \in U$ 且 $g^n \bm{x} \in U$（$n = k - l$）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig051.tex}
+  \caption{回归定理}
+  \label{fig:051}
+\end{figure}
+
+\subsection*{E\quad 庞加莱定理的应用}
+
+\par\medskip\noindent\textbf{例 1}\quad 令 $D$ 为一圆周，$g$ 是旋转 $\alpha$ 角。若 $\alpha = 2\pi(m/n)$，则 $g^n$ 是恒等映射而定理自明。若 $\alpha$ 与 $2\pi$ 不可公约，庞加莱定理给出：
+\[
+  \forall \delta > 0,\ \exists n : |g^n x - x| < \delta \qquad \text{（图~\ref{fig:052}）}.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig052.tex}
+  \caption{圆周上的稠密集}
+  \label{fig:052}
+\end{figure}
+
+由此易得
+
+\begin{theorem}{无理旋转的稠密性}{ch03-circle-dense}
+  若 $\alpha \neq 2\pi(m/n)$，则点 $g^k x$ 之集在圆周上稠密\footnote{集 $A$ 在 $B$ 中稠密即 $B$ 中每一点的每个邻域中都有 $A$ 中的点。}（$k = 1, 2, \cdots$）。
+\end{theorem}
+
+\begin{arnoldprob}
+  证明在 $U = r^4$ 的有心场中每个轨道或为闭或稠密地填满两圆周间的环。
+\end{arnoldprob}
+
+\par\medskip\noindent\textbf{例 2}\quad 令 $D$ 为二维环面，$\varphi_1$ 与 $\varphi_2$ 为其上的角坐标（经度和纬度）（图~\ref{fig:053}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig053.tex}
+  \caption{环面}
+  \label{fig:053}
+\end{figure}
+
+考虑环面上的常微分方程组
+\[
+  \dot{\varphi}_1 = \alpha_1, \qquad \dot{\varphi}_2 = \alpha_2.
+\]
+显然，$\divg \bm{f} = 0$ 而相应的运动
+\[
+  g^t : (\varphi_1, \varphi_2) \to (\varphi_1 + \alpha_1 t,\ \varphi_2 + \alpha_2 t)
+\]
+保持体积 $\dd\varphi_1\,\dd\varphi_2$。由庞加莱定理容易得出
+
+\begin{theorem}{环面无理流的稠密性}{ch03-torus-dense}
+  若 $\alpha_1 / \alpha_2$ 是无理数，则环面上的“螺旋线” $g^t(\varphi_1, \varphi_2)$ 在环面上稠密。
+\end{theorem}
+
+\begin{arnoldprob}
+  证明若 $\omega$ 是无理数，则李萨茹图形（$x = \cos t$，$y = \cos \omega t$）在正方形 $|x| \leqslant 1$，$|y| \leqslant 1$ 中稠密。
+\end{arnoldprob}
+
+\par\medskip\noindent\textbf{例 3}\quad 令 $D$ 为 $n$ 维环面 $T^n$，即 $n$ 个圆周之直积\footnote{集 $A, B, \cdots$ 之直积即点 $(a, b, \cdots)$ 之集，这里 $a \in A, b \in B, \cdots$。}：
+\[
+  D = \underbrace{S^1 \times S^1 \times \cdots \times S^1}_{n\text{ 个}} = T^n.
+\]
+$n$ 维环面上的一点由 $n$ 个角坐标 $\bm{\varphi} = (\varphi_1, \cdots, \varphi_n)$ 给出。令 $\bm{\alpha} = (\alpha_1, \cdots, \alpha_n)$，$g^t$ 是保持体积的变换
+\[
+  g^t : T^n \to T^n, \qquad \bm{\varphi} \to \bm{\varphi} + \bm{\alpha} t.
+\]
+
+\begin{arnoldprob}
+  在关于 $\bm{\alpha}$ 的什么条件下，以下的集稠密？（a）$g^t \bm{\varphi}$ 的轨道；（b）$g^k \bm{\varphi}$ 之轨道（$t$ 属于实数群 $\R$，$k$ 属于整数群 $\Z$）。
+\end{arnoldprob}
+
+例~1 到例~3 中的变换都与力学有密切关系。但因庞加莱定理是抽象的，它也有与力学无关的应用。
+
+\par\medskip\noindent\textbf{例 4}\quad 考虑数 $2^n$ 的第一位数 $1, 2, 4, 8, 1, 3, 6, 1, 2, 5, 1, 2, 4, \cdots$。
+
+\begin{arnoldprob}
+  数字 $7$ 是否会出现在上面的这个序列中？在 $7$ 和 $8$ 中哪一个出现得更经常？频繁多少倍？（参见第十章节~51）
+\end{arnoldprob}

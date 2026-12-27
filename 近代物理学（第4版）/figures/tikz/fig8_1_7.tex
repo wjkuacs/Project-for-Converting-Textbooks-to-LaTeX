@@ -1,0 +1,53 @@
+% 图 8.1.7  几种物质的总吸收系数与光子能量的关系
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{loglogaxis}[
+    width=9.5cm,
+    height=6.4cm,
+    xmin=1e-2, xmax=1e2,
+    ymin=1e-2, ymax=1e3,
+    xlabel={光子能量 $h\nu\text{ (MeV)}$},
+    ylabel={总质量吸收系数 $\mu/\rho\;(\mathrm{cm}^2/\mathrm{g})$},
+    xtick={1e-2,1e-1,1,10,100},
+    xticklabels={$10^{-2}$,$10^{-1}$,$1$,$10$,$10^{2}$},
+    ytick={1e-2,1e-1,1,10,100,1000},
+    yticklabels={$10^{-2}$,$10^{-1}$,$1$,$10$,$10^{2}$,$10^{3}$},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+    legend pos=north east,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+  ]
+    % 铅 Pb (含 L 边 ~0.015 MeV 和 K 边 0.088 MeV)
+    \addplot[thick, blue!75!black] coordinates {
+      (0.01, 130) (0.013, 67) (0.016, 115) (0.03, 30) (0.06, 5.0)
+      (0.088, 1.9) (0.0885, 7.6) (0.15, 2.0) (0.3, 0.40)
+      (0.5, 0.16) (1.0, 0.071) (2.0, 0.046) (3.0, 0.042)
+      (5.0, 0.043) (10, 0.050) (20, 0.062) (50, 0.082) (100, 0.098)
+    };
+    \addlegendentry{Pb ($Z=82$)}
+
+    % 铁 Fe (K 边 7.1 keV 在 xmin 左侧)
+    \addplot[thick, dashed, red!75!black] coordinates {
+      (0.01, 170) (0.02, 26) (0.05, 1.95) (0.1, 0.37) (0.2, 0.145)
+      (0.5, 0.084) (1.0, 0.060) (2.0, 0.043) (5.0, 0.031)
+      (10, 0.030) (20, 0.032) (50, 0.038) (100, 0.044)
+    };
+    \addlegendentry{Fe ($Z=26$)}
+
+    % 铝 Al
+    \addplot[thick, dashdotted, green!55!black] coordinates {
+      (0.01, 26) (0.02, 3.4) (0.05, 0.37) (0.1, 0.17) (0.2, 0.122)
+      (0.5, 0.084) (1.0, 0.061) (2.0, 0.043) (5.0, 0.028)
+      (10, 0.023) (20, 0.022) (50, 0.023) (100, 0.025)
+    };
+    \addlegendentry{Al ($Z=13$)}
+
+    % 水 H2O
+    \addplot[thick, dotted, purple!75!black] coordinates {
+      (0.01, 5.3) (0.02, 0.81) (0.05, 0.23) (0.1, 0.171) (0.2, 0.137)
+      (0.5, 0.097) (1.0, 0.071) (2.0, 0.049) (5.0, 0.030)
+      (10, 0.022) (20, 0.018) (50, 0.017) (100, 0.017)
+    };
+    \addlegendentry{H$_2$O}
+  \end{loglogaxis}
+\end{tikzpicture}

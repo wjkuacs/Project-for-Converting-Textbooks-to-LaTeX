@@ -1,0 +1,63 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth, every node/.style={font=\small}]
+  % Axes
+  \draw[->, line width=0.65pt] (-2.8, 0) -- (3.0, 0) node[right] {$r$};
+  \draw[->, line width=0.65pt] (0, -0.3) -- (0, 3.6) node[above] {$u$};
+
+  % Fixed points
+  \coordinate (G)  at (0, 0);
+  \coordinate (NG) at (-0.95, 1.85);
+  \node[below=2pt] at (0, 0) {$(0,0)$};
+  \node at (NG) {$\times$};
+  \node[left, fill=white, inner sep=1pt] (NGLabel) at (-1.95, 2.25) {$(r^*, u^*)$};
+  \draw[->, line width=0.4pt] (NGLabel.east) -- (NG);
+
+  % Dashed coordinate guides for r* and u*
+  \draw[dashed, line width=0.45pt] (NG) -- (-0.95, 0) node[below] {$r^*$};
+  \draw[dashed, line width=0.45pt] (NG) -- (0, 1.85) node[above right=1pt, fill=white, inner sep=0.8pt] {$u^*$};
+
+  % Critical line (vertical/steeply tilted straight line to order epsilon)
+  \draw[line width=0.75pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (-1.45, 3.35) -- (NG);
+  \draw[line width=0.75pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (-0.42, 0.0) -- (NG);
+
+  % Flow along u = u* (horizontal)
+  \draw[line width=0.65pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (NG) -- (-2.6, 1.85);
+  \draw[line width=0.65pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (NG) -- (1.8, 1.85);
+
+  % Flow along u = 0 (Gaussian fixed point)
+  \draw[line width=0.65pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (G) -- (-2.4, 0);
+  \draw[line width=0.65pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (G) -- (2.4, 0);
+
+  % Flows above u = u*
+  \draw[line width=0.55pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (-1.75, 3.1) .. controls (-1.4, 2.25) and (-1.65, 2.05) .. (-2.6, 2.0);
+  \draw[line width=0.55pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (-1.15, 3.25) .. controls (-0.75, 2.25) and (-0.25, 2.1) .. (2.1, 2.02);
+
+  % Flows between u = 0 and u = u*
+  \draw[line width=0.55pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (-0.2, 0.25) .. controls (-0.55, 1.0) and (-0.85, 1.5) .. (-2.5, 1.55);
+  \draw[line width=0.55pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (0.45, 0.2) .. controls (-0.15, 0.95) and (0.2, 1.45) .. (2.3, 1.52);
+  \draw[line width=0.55pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (1.2, 0.2) .. controls (0.6, 0.7) and (0.85, 1.05) .. (2.5, 1.15);
+  \draw[line width=0.55pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+    (-1.0, 0.2) .. controls (-1.2, 0.85) and (-1.55, 1.15) .. (-2.6, 1.2);
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 左侧仿射空间中的图形与点 a
+  \begin{scope}[shift={(0,0)}]
+    \path[
+      draw=blue!70!black,
+      thick,
+      fill=blue!6!white,
+      postaction={pattern=north east lines, pattern color=blue!55!black}
+    ]
+      (-0.62, 0.30)
+      .. controls (-0.72, -0.22) and (-0.42, -0.58) .. (0.00, -0.58)
+      .. controls (0.42, -0.58) and (0.72, -0.22) .. (0.62, 0.30)
+      .. controls (0.68, 0.56) and (0.74, 0.78) .. (0.70, 0.90)
+      .. controls (0.54, 0.76) and (0.38, 0.56) .. (0.26, 0.48)
+      .. controls (0.10, 0.52) and (-0.10, 0.52) .. (-0.26, 0.48)
+      .. controls (-0.38, 0.56) and (-0.54, 0.76) .. (-0.70, 0.90)
+      .. controls (-0.74, 0.78) and (-0.68, 0.56) .. (-0.62, 0.30) -- cycle;
+    \node[circle, draw=blue!75!black, thick, fill=white, inner sep=1.3pt] (ptA) at (0.70, 0.90) {};
+    \node[above right=1pt of ptA] {$a$};
+  \end{scope}
+
+  % 平移矢量 b
+  \draw[->, very thick, blue!75!black] (1.10, 0.16) -- (2.35, 0.16)
+    node[midway, above=2pt] {$\bm{b}$};
+
+  % 右侧平移后的图形与点 a+b
+  \begin{scope}[shift={(3.45,0)}]
+    \path[
+      draw=blue!70!black,
+      thick,
+      fill=blue!6!white,
+      postaction={pattern=north east lines, pattern color=blue!55!black}
+    ]
+      (-0.62, 0.30)
+      .. controls (-0.72, -0.22) and (-0.42, -0.58) .. (0.00, -0.58)
+      .. controls (0.42, -0.58) and (0.72, -0.22) .. (0.62, 0.30)
+      .. controls (0.68, 0.56) and (0.74, 0.78) .. (0.70, 0.90)
+      .. controls (0.54, 0.76) and (0.38, 0.56) .. (0.26, 0.48)
+      .. controls (0.10, 0.52) and (-0.10, 0.52) .. (-0.26, 0.48)
+      .. controls (-0.38, 0.56) and (-0.54, 0.76) .. (-0.70, 0.90)
+      .. controls (-0.74, 0.78) and (-0.68, 0.56) .. (-0.62, 0.30) -- cycle;
+    \node[circle, draw=blue!75!black, thick, fill=white, inner sep=1.3pt] (ptAB) at (0.70, 0.90) {};
+    \node[above right=1pt of ptAB] {$a+\bm{b}$};
+  \end{scope}
+  \path (0, -0.72);
+\end{tikzpicture}

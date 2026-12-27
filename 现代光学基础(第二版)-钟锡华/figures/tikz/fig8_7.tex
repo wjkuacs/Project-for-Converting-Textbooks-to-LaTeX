@@ -1,0 +1,58 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth, line cap=round, line join=round]
+  % (a) Normal incidence, oblique optic axis
+  \begin{scope}[xshift=0cm]
+    \fill[blue!5] (0,-1.35) rectangle (1.8,1.35);
+    \draw[thick] (0,-1.35) -- (0,1.35);
+    \draw[thick] (1.8,-1.35) -- (1.8,1.35);
+    \draw[dashed, thick, gray!70!black] (0.15,-1.35) -- (1.55,1.35);
+    \node[below, font=\scriptsize] at (0.9,-1.4) {光轴};
+    % Incident rays
+    \foreach \y in {0.55,-0.55} {
+      \draw[->, thick] (-0.95,\y) -- (0,\y);
+      \draw[thin] (-0.45,\y-0.12) -- (-0.45,\y+0.12);
+      \fill (-0.45,\y) circle (0.04);
+      % o-ray straight
+      \draw[thick, blue!70!black] (0,\y) -- (1.8,\y);
+      \draw[->, thick, blue!70!black] (1.8,\y) -- (2.55,\y);
+      \fill[blue!70!black] (2.1,\y) circle (0.04);
+      % e-ray slanted downward
+      \draw[thick, red!70!black] (0,\y) -- (1.8,\y-0.42);
+      \draw[->, thick, red!70!black] (1.8,\y-0.42) -- (2.55,\y-0.42);
+      \draw[red!70!black, thin] (2.1,\y-0.54) -- (2.1,\y-0.30);
+    }
+    % Wavefront Sigma_e
+    \draw[dashed, red!70!black] (1.15,-1.25) -- (1.15,1.25);
+    \node[above, font=\scriptsize, red!70!black] at (1.15,1.25) {$\Sigma_{\mathrm{e}}$};
+    \node[right, font=\scriptsize, blue!70!black] at (2.55,0.55) {$r_{\mathrm{o}}$};
+    \node[right, font=\scriptsize, red!70!black] at (2.55,0.13) {$r_{\mathrm{e}}$};
+    \node[below, font=\small] at (0.9,-1.95) {(a)};
+  \end{scope}
+
+  % (b) Separated o and e rays
+  \begin{scope}[xshift=4.2cm]
+    \fill[blue!5] (0,-0.85) rectangle (1.45,0.85);
+    \draw[thick] (0,-0.85) rectangle (1.45,0.85);
+    \draw[->, thick] (-0.75,0.2) -- (0,0.2);
+    \draw[->, thick, blue!70!black] (0,0.2) -- (1.95,0.2) node[right, font=\scriptsize] {o光};
+    \draw[thick, red!70!black] (0,0.2) -- (1.45,-0.25);
+    \draw[->, thick, red!70!black] (1.45,-0.25) -- (1.95,-0.25) node[right, font=\scriptsize] {e光};
+    \draw[thin, dashed, gray!60] (0.25,-0.85) -- (1.25,0.85);
+    \node[below, font=\small] at (0.72,-1.95) {(b)};
+  \end{scope}
+
+  % (c) Wavefront progression and angle definitions
+  \begin{scope}[xshift=8.2cm]
+    \draw[thick, red!70!black] (-0.4,0) ellipse (0.72 and 1.15);
+    \draw[dashed, thick, gray!70!black] (-0.4,0) -- (1.05,1.45) node[above right, font=\scriptsize] {$z$};
+    \draw[->, thick] (-0.4,0) -- (1.65,0) node[right, font=\scriptsize] {$N_{\mathrm{e}}$};
+    \draw[->, thick, red!70!black] (-0.4,0) -- (1.35,-0.85) node[right, font=\scriptsize] {$r_{\mathrm{e}}$};
+    \draw[thin] (0.3,0) arc[start angle=0, end angle=45, radius=0.7];
+    \node[font=\scriptsize] at (0.48,0.3) {$\theta$};
+    \draw[thin] (0.2,-0.28) arc[start angle=-26, end angle=45, radius=0.6];
+    \node[font=\scriptsize] at (0.68,0.18) {$\xi$};
+    \draw[thin] (0.6,0) arc[start angle=0, end angle=-26, radius=1.0];
+    \node[font=\scriptsize] at (0.8,-0.25) {$\alpha$};
+    \draw[thick, red!70!black] (0.35,-1.05) -- (0.35,1.05) node[below right, font=\scriptsize] {$\Sigma_{\mathrm{e}}(t)$};
+    \node[below, font=\small] at (0.5,-1.95) {(c)};
+  \end{scope}
+\end{tikzpicture}

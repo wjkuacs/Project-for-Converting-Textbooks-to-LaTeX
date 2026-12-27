@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % 点源 S
+  \fill (0,0) circle (2pt) node[left] {$S$};
+  % 波前弧线
+  \draw[dashed,blue!70!black] (0,0) ++(-25:1.5) arc (-25:25:1.5);
+  % 光学系统 I 与 II
+  \draw[fill=blue!8,rounded corners=2pt] (2.4,0.35) rectangle (3.8,1.55) node[midway] {系统 I};
+  \draw[fill=blue!8,rounded corners=2pt] (2.4,-1.55) rectangle (3.8,-0.35) node[midway] {系统 II};
+  % 分波前射线
+  \draw[->] (0,0) -- (2.4,1.35);
+  \draw[->] (0,0) -- (2.4,0.55);
+  \draw[->] (0,0) -- (2.4,-0.55);
+  \draw[->] (0,0) -- (2.4,-1.35);
+  % 虚/实相干像点 S1, S2
+  \fill[red!70!black] (4.9,0.75) circle (1.8pt) node[above] {$S_1$};
+  \fill[red!70!black] (4.9,-0.75) circle (1.8pt) node[below] {$S_2$};
+  % 从系统到屏幕的交叠区
+  \draw[blue!70!black] (3.8,1.35) -- (8.0,-0.3);
+  \draw[blue!70!black] (3.8,0.55) -- (8.0,1.45);
+  \draw[teal!70!black] (3.8,-0.55) -- (8.0,-1.45);
+  \draw[teal!70!black] (3.8,-1.35) -- (8.0,0.3);
+  % 交叠区阴影
+  \fill[orange!20,opacity=0.6] (5.5,0) -- (8.0,0.3) -- (8.0,-0.3) -- cycle;
+  \node[font=\footnotesize,right] at (5.9,0) {交叠区};
+  % 接收屏
+  \draw[very thick] (8.0,-1.7) -- (8.0,1.7) node[above] {屏};
+  % D 与 d 标注
+  \draw[<->] (4.7,-0.75) -- (4.7,0.75) node[midway,left,fill=white,inner sep=1pt] {$d$};
+  \draw[<->] (4.9,-1.85) -- (8.0,-1.85) node[midway,below] {$D$};
+  \draw[dashed,gray] (4.9,-0.75) -- (4.9,-1.95);
+\end{tikzpicture}

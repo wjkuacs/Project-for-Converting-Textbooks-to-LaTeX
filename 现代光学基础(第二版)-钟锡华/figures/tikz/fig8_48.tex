@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth, line cap=round, line join=round]
+  % (a) Doubled rotation angle
+  \begin{scope}[xshift=0cm]
+    \draw[thick] (0,0) circle (0.9);
+    \draw[->, very thick, blue!70!black] (0,0) -- (0,0.9) node[above, font=\scriptsize] {$\bm{E}_a$};
+    \draw[->, very thick, red!70!black] (0,0) -- ({0.9*cos(122)},{0.9*sin(122)}) node[above left, font=\scriptsize] {$\bm{E}_b$};
+    \draw[->, very thick, teal!70!black] (0,0) -- ({0.9*cos(154)},{0.9*sin(154)}) node[left, font=\scriptsize] {$\bm{E}_a'$};
+    \draw[thin] (0,0.42) arc[start angle=90, end angle=122, radius=0.42];
+    \node[font=\tiny] at (-0.14,0.52) {$\psi_1$};
+    \draw[thin] ({0.52*cos(122)},{0.52*sin(122)}) arc[start angle=122, end angle=154, radius=0.52];
+    \node[font=\tiny] at (-0.42,0.42) {$\psi_1$};
+    \node[below, font=\small] at (0,-1.25) {(a) 旋转角度加倍};
+  \end{scope}
+
+  % (b) Faraday isolator
+  \begin{scope}[xshift=5.6cm]
+    \draw[thick, fill=gray!10] (-1.6,-0.8) rectangle (-1.45,0.8);
+    \node[above, font=\scriptsize] at (-1.52,0.82) {$P$};
+    \draw[thick, fill=cyan!10] (-0.5,-0.55) rectangle (0.8,0.55);
+    \node[above, font=\scriptsize] at (-0.5,0.58) {$a$};
+    \node[above, font=\scriptsize] at (0.8,0.58) {$b$};
+    \draw[->, thick, blue!70!black] (-0.35,-0.32) -- (0.65,-0.32) node[right, font=\scriptsize] {$\bm{B}$};
+    \draw[very thick] (1.6,-0.75) -- (1.6,0.75);
+    \node[above, font=\scriptsize] at (1.6,0.78) {$M$};
+    \draw[->, thick] (-2.6,0.22) -- (1.58,0.22);
+    \draw[->, thick, red!70!black] (1.58,-0.15) -- (-1.45,-0.15);
+    \node[below, font=\scriptsize] at (-2.1,-0.25) {前级};
+    \node[below, font=\scriptsize] at (2.1,-0.25) {后级};
+    \node[below, font=\small] at (0.1,-1.25) {(b) 磁光隔离器};
+  \end{scope}
+\end{tikzpicture}

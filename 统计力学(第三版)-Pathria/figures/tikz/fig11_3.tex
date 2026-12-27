@@ -1,0 +1,37 @@
+% 图 11.3：置换流体中的原子排列成环状示意
+\begin{tikzpicture}[>=Stealth, scale=0.88]
+  % 外框
+  \draw[thick] (-2.25,-1.95) rectangle (2.25,1.95);
+
+  % 环状置换的原子位置（9 个原子大致围成圆环）
+  \coordinate (a1) at (1.02, 0.36);
+  \coordinate (a2) at (0.68, 1.06);
+  \coordinate (a3) at (-0.12, 1.24);
+  \coordinate (a4) at (-0.86, 0.88);
+  \coordinate (a5) at (-1.18, 0.08);
+  \coordinate (a6) at (-0.90, -0.74);
+  \coordinate (a7) at (-0.16, -1.20);
+  \coordinate (a8) at (0.58, -0.94);
+  \coordinate (a9) at (0.98, -0.34);
+
+  % 其余背景原子
+  \foreach \x/\y in {
+    -1.78/1.44, -0.92/1.55, 1.46/1.42, 1.72/0.86,
+    -1.76/0.68, -0.38/0.52, 0.25/0.56, 1.72/0.14,
+    -1.78/-0.12, -0.45/-0.16, 0.24/-0.12, 1.72/-0.62,
+    -1.74/-1.02, -1.04/-1.48, 0.20/-0.64, 1.48/-1.42,
+    0.72/-1.55, 1.78/-1.38
+  }{
+    \draw[semithick] (\x,\y) circle (0.24);
+  }
+
+  % 环上的原子
+  \foreach \k in {1,...,9}{
+    \draw[semithick, fill=white] (a\k) circle (0.24);
+  }
+
+  % 环上相邻原子之间的置换箭头（逆时针）
+  \foreach \i/\j in {1/2, 2/3, 3/4, 4/5, 5/6, 6/7, 7/8, 8/9, 9/1}{
+    \draw[->, thick, blue!75!black] (a\i) -- (a\j);
+  }
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+% 图 8.5.2  汞的无辐射退激发实验装置
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % 真空管外壳（充 Hg 蒸气）
+  \draw[thick, rounded corners=8pt, fill=gray!8] (0,-1.1) rectangle (5.6,1.1);
+  \node[above, font=\scriptsize] at (2.8,1.12) {真空容器（充少量汞蒸气）};
+
+  % 阴极 K
+  \draw[very thick, red!75!black] (0.55,-0.55) -- (0.55,0.55);
+  \node[left, font=\scriptsize] at (0.52,0) {$K$};
+
+  % 栅极 G1, G2
+  \foreach \x/\lbl in {1.75/$G_1$, 3.85/$G_2$} {
+    \draw[thick, dashed, blue!75!black] (\x,-0.75) -- (\x,0.75);
+    \node[above, font=\scriptsize] at (\x,0.75) {\lbl};
+  }
+  % G1 与 G2 相连
+  \draw[thick] (1.75,-0.75) -- (1.75,-1.55) -- (3.85,-1.55) -- (3.85,-0.75);
+
+  % 阳极 A
+  \draw[very thick, black!80] (5.05,-0.65) -- (5.05,0.65);
+  \node[right, font=\scriptsize] at (5.08,0) {$A$};
+
+  % 253.65 nm 光入射示意
+  \draw[->, thick, violet!80!black, decorate, decoration={snake, amplitude=1.4pt, segment length=5pt, post length=4pt}]
+    (2.8,1.95) -- (2.8,0.45);
+  \node[right, font=\scriptsize, violet!80!black] at (2.9,1.55) {$253.65\text{ nm}$ 光};
+
+  % 电子束
+  \draw[->, thick, orange!85!black] (0.65,0) -- (4.9,0);
+  \node[below, font=\scriptsize, orange!85!black] at (2.8,-0.05) {$\mathrm{e}^-$};
+
+  % 电源 V1 (K 与 G1 之间)
+  \draw[thick] (0.55,-0.55) -- (0.55,-1.55) -- (1.0,-1.55);
+  \draw[thick] (1.3,-1.55) -- (1.75,-1.55);
+  \draw[thick] (1.0,-1.75) -- (1.0,-1.35);
+  \draw[very thick] (1.3,-1.65) -- (1.3,-1.45);
+  \node[below, font=\scriptsize] at (1.15,-1.78) {$V_1$};
+
+  % 反电压 V 与电流计 I (G2 与 A 之间)
+  \draw[thick] (3.85,-1.55) -- (4.15,-1.55);
+  \draw[very thick] (4.15,-1.65) -- (4.15,-1.45);
+  \draw[thick] (4.35,-1.75) -- (4.35,-1.35);
+  \draw[thick] (4.35,-1.55) -- (5.05,-1.55) -- (5.05,-0.65);
+  \node[below, font=\scriptsize] at (4.25,-1.78) {$V$};
+  \draw[fill=white, thick] (5.05,-1.15) circle (0.20);
+  \node[font=\scriptsize] at (5.05,-1.15) {$I$};
+\end{tikzpicture}

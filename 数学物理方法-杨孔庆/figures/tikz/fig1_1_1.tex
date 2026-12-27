@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, thick, font=\small]
+  % 左侧：独立向量 A 与 B
+  \draw[->] (0, 0.85) -- (0.85, 0) node[midway, below left, inner sep=1.5pt] {$\bm{A}$};
+  \draw[->] (1.6, 0) -- (2.75, 0.85) node[midway, below right, inner sep=1.5pt] {$\bm{B}$};
+
+  % 中间空心箭头
+  \draw[double distance=2.2pt, -{Implies}, line width=0.5pt] (3.3, 0.42) -- (4.0, 0.42);
+
+  % 右侧：三角形法则 A + B
+  \begin{scope}[shift={(4.45, 0)}]
+    \draw[->] (0.75, 0) -- (0, 0.85) node[midway, below left, inner sep=1.5pt] {$\bm{A}$};
+    \draw[->] (0, 0.85) -- (2.2, 0.85) node[midway, above, inner sep=2pt] {$\bm{A}+\bm{B}$};
+    \draw[->] (0.75, 0) -- (2.2, 0.85) node[midway, below right, inner sep=1.5pt] {$\bm{B}$};
+  \end{scope}
+\end{tikzpicture}

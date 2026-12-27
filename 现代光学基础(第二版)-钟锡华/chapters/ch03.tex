@@ -1,0 +1,964 @@
+\chapter{介质界面光学与近场光学显微镜}
+\label{ch:ch03}
+
+\begin{itemize}
+  \item 3.1 菲涅耳公式 \quad 3.2 反射率和透射率 \quad 3.3 反射光的相位变化
+  \item 3.4 反射光的偏振态 \quad 3.5 全反射时的透射场——隐失波
+  \item 3.6 近场扫描光学显微镜 \quad 习题10道
+\end{itemize}
+
+\section{菲涅耳公式}
+
+\subsection*{引言}
+
+光波遇到两种介质分界面时，将发生反射和折射。作为一种横波，光波带有振幅、相位、频率、传播方向和偏振结构等诸多特性。因此，全面考察光在界面反射和折射时的传播规律，应包括传播方向、能流分配、相位变更和偏振态变化等几个方面的内容。这正是本章的主题。根据光的电磁理论，由麦克斯韦电磁场方程组提供的边值关系，可以给出这些问题的全面解答。在麦克斯韦建立光的电磁理论之前，菲涅耳已由光的弹性以太论回答了这些问题。两者在形式上稍有不同，但结论是一致的。本章的重点在于正确理解菲涅耳公式，进而应用菲涅耳公式，以获悉光在介质界面反射和折射的主要性质。
+
+\subsection*{三列基元波函数}
+
+选择入射光的基元成分为线偏振单色平面波，其波函数为
+\begin{equation}
+  \bm{E}_1(\bm{r},t) = \bm{E}_{10}\mathrm{e}^{\mathrm{i}(\bm{k}_1\cdot\bm{r}-\omega t+\varphi_{10})}
+  = \widetilde{\bm{E}}_{10}\mathrm{e}^{\mathrm{i}\bm{k}_1\cdot\bm{r}}\cdot\mathrm{e}^{-\mathrm{i}\omega t},
+  \quad \widetilde{\bm{E}}_{10} = \bm{E}_{10}\mathrm{e}^{\mathrm{i}\varphi_{10}}. \tag{3.1}
+\end{equation}
+其中，复振幅矢量 $\widetilde{\bm{E}}_{10}$ 概括了光矢量的振幅矢量和可能存在的初相位。相应的反射光和折射光也是线偏振单色平面波，其波函数和复振幅矢量分别为
+\begin{align}
+  \bm{E}_1' &= \widetilde{\bm{E}}_{10}'\mathrm{e}^{\mathrm{i}\bm{k}_1'\cdot\bm{r}}\cdot\mathrm{e}^{-\mathrm{i}\omega t},
+  \quad \widetilde{\bm{E}}_{10}' = \bm{E}_{10}'\mathrm{e}^{\mathrm{i}\varphi_{10}'}; \tag{3.2} \\
+  \bm{E}_2 &= \widetilde{\bm{E}}_{20}\mathrm{e}^{\mathrm{i}\bm{k}_2\cdot\bm{r}}\cdot\mathrm{e}^{-\mathrm{i}\omega t},
+  \quad \widetilde{\bm{E}}_{20} = \bm{E}_{20}\mathrm{e}^{\mathrm{i}\varphi_{20}}. \tag{3.3}
+\end{align}
+
+对于其他任意复杂的入射光波比如非线偏振、非单色或非平面波情形，均可以将它们视作线偏振单色平面波的某种集合。如果揭示了上述三列基元波之间的关系，那也就解决了其他类型的光波遇到介质界面而发生反射和折射的问题。其实，这三列基元波的关系集中地体现于三个复振幅矢量的关系，即 $\widetilde{\bm{E}}_{10}$、$\widetilde{\bm{E}}_{10}'$ 和 $\widetilde{\bm{E}}_{20}$ 之间的关系，它包含着振幅数值关系、偏振方向关系和相位关系。至于时间圆频率 $\omega$，则为三者相等，这是线性介质所应有的性质；三个波矢 $\bm{k}_1$、$\bm{k}_1'$ 与 $\bm{k}_2$，其方向关系也可由反射定律与折射定律给出，其数值关系也可由介质中的光速关系式给出。
+
+\subsection*{满足电磁场边值关系}
+
+电磁场的运动变化规律由麦克斯韦方程组所反映。麦克斯韦积分方程组是普遍的，将其应用于均匀介质体内得到麦克斯韦微分方程组，将其应用于两种介质分界面处得到电磁场边值关系——分界面两侧无限靠近的那两点的电磁场，相互之间有一个必然的确定的联系。在宏观电磁理论看来，经过界面，介质的电磁性能参数有了突变，从而使得电磁场一般地也发生突变。电磁场边值关系反映了这种场突变的规律。电磁场边值关系有四条：
+\begin{equation}
+  \begin{cases}
+    \varepsilon_1 E_{1n} = \varepsilon_2 E_{2n} & \text{——电位移矢量法线分量连续，}\\
+    E_{1t} = E_{2t} & \text{——电场强度矢量切线分量连续，}\\
+    \mu_1 H_{1n} = \mu_2 H_{2n} & \text{——磁感应强度矢量法线分量连续，}\\
+    H_{1t} = H_{2t} & \text{——磁场强度矢量切线分量连续。}
+  \end{cases} \tag{3.4}
+\end{equation}
+它们在绝缘介质分界面情形下成立，即界面上无自由电荷，因而也无传导电流。上述边值关系的数学形式，突出了场分量的连续性，其实这正反映了场的突变性。电位移矢量法线分量的连续，正反映了电场强度矢量法线分量的不连续，虽然其切线分量是连续的，两方面合起来导致电场强度矢量 $\bm{E}$ 的突变；同理，其他三个场量 $\bm{D}$、$\bm{B}$ 和 $\bm{H}$ 也有类似的突变。光是电磁波，它在界面两侧的三列基元波即三个复振幅矢量 $\widetilde{\bm{E}}_{10}$、$\widetilde{\bm{E}}_{10}'$ 与 $\widetilde{\bm{E}}_{20}$，应当满足上述边值关系。推导具体过程在此从略，对其感兴趣的读者可参阅一般电动力学教程。
+
+\subsection*{特征振动方向与局部坐标架}
+
+图~\ref{fig:3.1}显示了光在介质界面反射折射的基本物理图像，它是理解菲涅耳公式的基础。图中，$\bm{k}_1$、$\bm{k}_1'$ 和 $\bm{k}_2$ 分别表示三列基元波的光传播方向， $\bm{E}_1$ 为入射光的线偏振电矢量，它分解为两个正交分量 $(E_{1\mathrm{p}}, E_{1\mathrm{s}})$：$E_{1\mathrm{p}}$ 平行入射面，称其为 $\mathrm{p}$ 振动；$E_{1\mathrm{s}}$ 垂直入射面，称其为 $\mathrm{s}$ 振动。同样地，反射光电矢量 $\bm{E}_1'$ 可表示为 $(E_{1\mathrm{p}}', E_{1\mathrm{s}}')$，折射光电矢量 $\bm{E}_2$ 可表示为 $(E_{2\mathrm{p}}, E_{2\mathrm{s}})$。与 $E_{1\mathrm{p}}$、$E_{1\mathrm{p}}'$、$E_{2\mathrm{p}}$ 相联系的光波称为 $\mathrm{p}$ 光，与 $E_{1\mathrm{s}}$、$E_{1\mathrm{s}}'$、$E_{2\mathrm{s}}$ 相联系的光波称为 $\mathrm{s}$ 光。在表达或比较两个振动的相位关系时，必须首先明确描述光波的空间传播方向，尤其在于三个 $\mathrm{p}$ 振动有两个不同的传播方向。我们约定：
+\begin{align*}
+  (\bm{p}_1,\bm{s}_1,\bm{k}_1) &\text{ 构成一个局部正交坐标系，且 } (\bm{p}_1\times\bm{s}_1)\parallel\bm{k}_1; \\
+  (\bm{p}_1',\bm{s}_1',\bm{k}_1') &\text{ 构成一个局部正交坐标系，且 } (\bm{p}_1'\times\bm{s}_1')\parallel\bm{k}_1'; \\
+  (\bm{p}_2,\bm{s}_2,\bm{k}_2) &\text{ 构成一个局部正交坐标系，且 } (\bm{p}_2\times\bm{s}_2)\parallel\bm{k}_2;
+\end{align*}
+其中，各自的正方向如箭头所示，或如黑点所示垂直纸面向上。图~\ref{fig:3.1}中出现的三个圆圈内的矢量图，表示 $\mathrm{p}$ 振动再被分解为两个分量，一个平行分界面即 $\mathrm{p}$ 振动的切向分量，另一个垂直分界面即 $\mathrm{p}$ 振动的法向分量，前者用 $(t)$ 示意，后者用 $(n)$ 示意。在利用边值关系推导菲涅耳公式时，要用到这三个矢量图。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_1.tex}
+  \caption{光在介质界面反射折射的基本物理图像}
+  \label{fig:3.1}
+\end{figure}
+
+将任意线偏振电矢量分解为 $\mathrm{p}$ 振动与 $\mathrm{s}$ 振动，这有深刻的寓意——在光波遇到界面发生反射和折射的物理过程中，$\mathrm{p}$ 振动与 $\mathrm{s}$ 振动是两个特征振动。如果入射光的电矢量只有 $\mathrm{p}$ 振动，则反射光和折射光中也只有 $\mathrm{p}$ 振动；如果入射光的电矢量只有 $\mathrm{s}$ 振动，则反射光和折射光中也只有 $\mathrm{s}$ 振动。换句话说，$\mathrm{p}$ 振动与 $\mathrm{s}$ 振动之间互不交混，彼此独立，各有自己不同的传播特性，这是电磁场边值关系所要求的。不妨设想一种情况：当入射光只是 $\mathrm{p}$ 光，而反射光和折射光中不仅有 $\mathrm{p}$ 光，还有 $\mathrm{s}$ 光成分，那会怎样？与反射光 $E_{1\mathrm{s}}'$ 振动相联系的磁场成分是 $H_{1\mathrm{p}}'$，两者矢积 $(\bm{E}_{1\mathrm{s}}'\times\bm{H}_{1\mathrm{p}}')\parallel\bm{k}_1'$，故 $\bm{H}_{1\mathrm{p}}'$ 指向右下方；与折射光 $E_{2\mathrm{s}}$ 相联系的磁场成分是 $H_{2\mathrm{p}}$，两者矢积 $(\bm{E}_{2\mathrm{s}}\times\bm{H}_{2\mathrm{p}})\parallel\bm{k}_2$，故 $\bm{H}_{2\mathrm{p}}$ 指向左下方。作图显示，$\bm{H}_{1\mathrm{p}}'$、$\bm{H}_{2\mathrm{p}}$ 这两个磁场在界面的切向分量是反向的，这显然违背了边值关系中的第四条。结论是，若入射光为 $\mathrm{p}$ 光，则反射光或折射光只可能有 $\mathrm{p}$ 光；若入射光为 $\mathrm{s}$ 光，则反射光或折射光只可能有 $\mathrm{s}$ 光。这就是 $\mathrm{p}$ 振动与 $\mathrm{s}$ 振动，作为光在介质界面发生反射折射这一物理过程中的特征振动的基本含义。特征振动的确定，不是人为任意选择的一个数学技巧问题，而是由光与物质相互作用的规律所支配下的一个物理问题。
+
+\subsection*{菲涅耳公式}
+
+\begin{equation}
+  \begin{cases}
+    \widetilde{E}_{1\mathrm{p}}' = \dfrac{n_2\cos i_1 - n_1\cos i_2}{n_2\cos i_1 + n_1\cos i_2}\widetilde{E}_{1\mathrm{p}}
+      = \dfrac{\tan(i_1 - i_2)}{\tan(i_1 + i_2)}\widetilde{E}_{1\mathrm{p}}, & \text{(3.5)}\\[10pt]
+    \widetilde{E}_{2\mathrm{p}} = \dfrac{2n_1\cos i_1}{n_2\cos i_1 + n_1\cos i_2}\widetilde{E}_{1\mathrm{p}}, & \text{(3.6)}\\[10pt]
+    \widetilde{E}_{1\mathrm{s}}' = \dfrac{n_1\cos i_1 - n_2\cos i_2}{n_1\cos i_1 + n_2\cos i_2}\widetilde{E}_{1\mathrm{s}}
+      = \dfrac{\sin(i_2 - i_1)}{\sin(i_2 + i_1)}\widetilde{E}_{1\mathrm{s}}, & \text{(3.7)}\\[10pt]
+    \widetilde{E}_{2\mathrm{s}} = \dfrac{2n_1\cos i_1}{n_1\cos i_1 + n_2\cos i_2}\widetilde{E}_{1\mathrm{s}}
+      = \dfrac{2\cos i_1\sin i_2}{\sin(i_2 + i_1)}\widetilde{E}_{1\mathrm{s}}. & \text{(3.8)}
+  \end{cases}
+\end{equation}
+以上菲涅耳公式表明，三个 $\mathrm{p}$ 振动 $(\widetilde{E}_{1\mathrm{p}},\widetilde{E}_{1\mathrm{p}}',\widetilde{E}_{2\mathrm{p}})$ 联系一起，三个 $\mathrm{s}$ 振动 $(\widetilde{E}_{1\mathrm{s}},\widetilde{E}_{1\mathrm{s}}',\widetilde{E}_{2\mathrm{s}})$ 联系一起，即 $\mathrm{p}$ 振动与 $\mathrm{s}$ 振动互不交混。
+
+\subsection*{菲涅耳公式成立条件}
+
+从电磁场边值关系出发的理论推演，直到最后得到上述形式的菲涅耳公式，其间先后引用了若干条件，现归结如下。
+\begin{enumerate}
+  \item 适用于绝缘介质，这是相对于导电介质而言的。若是光波入射于金属表面，则情况就大为不同。由于金属存在大量的自由电子，致使金属表面有很高的反射率和强吸收，这归属于金属光学所研究的内容。
+  \item 适用于各向同性介质，这是相对于各向异性介质而言的。若是光波入射于晶体表面，其情况不同于目前，理论上要以介电张量代替目前的介电常数 $\varepsilon$，得到形式上更为复杂的类菲涅耳公式。
+  \item 适用于弱场或线性介质，这是相对于强场或非线性介质而言的。若是在强电场作用下，介质极化出现了非线性项，则 $\bm{D}=\varepsilon\varepsilon_0\bm{E}$ 线性关系就不成立了。
+  \item 适用于光频段，在如此高的频率条件下，介质的磁化机制几乎冻结，故磁导率 $\mu\approx 1$，于是介质光学折射率 $n=\sqrt{\varepsilon\mu}\approx\sqrt{\varepsilon}$。若是计及磁导率，则可得到包含 $(\varepsilon_1,\mu_1)$、$(\varepsilon_2,\mu_2)$ 形式的菲涅耳公式。
+\end{enumerate}
+
+\section{反射率和透射率}
+
+\subsection*{复振幅反射率和透射率}
+
+由菲涅耳公式导出复振幅反射率 $\widetilde{r}_{\mathrm{p}}$、$\widetilde{r}_{\mathrm{s}}$ 和复振幅透射率 $\widetilde{t}_{\mathrm{p}}$、$\widetilde{t}_{\mathrm{s}}$，它们均含实振幅比值和相位差值：
+\begin{align}
+  \widetilde{r}_{\mathrm{p}} &\equiv \frac{\widetilde{E}_{1\mathrm{p}}'}{\widetilde{E}_{1\mathrm{p}}}
+    = \frac{n_2\cos i_1 - n_1\cos i_2}{n_2\cos i_1 + n_1\cos i_2}, \tag{3.9} \\
+  \widetilde{r}_{\mathrm{s}} &\equiv \frac{\widetilde{E}_{1\mathrm{s}}'}{\widetilde{E}_{1\mathrm{s}}}
+    = \frac{n_1\cos i_1 - n_2\cos i_2}{n_1\cos i_1 + n_2\cos i_2}; \tag{3.10} \\
+  \widetilde{t}_{\mathrm{p}} &\equiv \frac{\widetilde{E}_{2\mathrm{p}}}{\widetilde{E}_{1\mathrm{p}}}
+    = \frac{2n_1\cos i_1}{n_2\cos i_1 + n_1\cos i_2}, \tag{3.11} \\
+  \widetilde{t}_{\mathrm{s}} &\equiv \frac{\widetilde{E}_{2\mathrm{s}}}{\widetilde{E}_{1\mathrm{s}}}
+    = \frac{2n_1\cos i_1}{n_1\cos i_1 + n_2\cos i_2}. \tag{3.12}
+\end{align}
+
+\begin{example}[导出正入射时的复振幅反射率和透射率]
+令 $i_1=i_2=0$，代入 (3.9)—(3.12) 各式，得正入射时：
+\begin{align}
+  \widetilde{r}_{\mathrm{p}} &= \frac{n_2 - n_1}{n_2 + n_1}, \quad
+  \widetilde{r}_{\mathrm{s}} = \frac{n_1 - n_2}{n_2 + n_1}, \tag{3.13} \\
+  \widetilde{t}_{\mathrm{p}} &= \widetilde{t}_{\mathrm{s}} = \frac{2n_1}{n_2 + n_1}. \tag{3.14}
+\end{align}
+据此，讨论两个典型情况：
+\begin{enumerate}
+  \item 空气/玻璃，即 $n_1=1.0$，$n_2=1.5$，得 $\widetilde{r}_{\mathrm{p}}=0.20$，$\widetilde{r}_{\mathrm{s}}=-0.20$，$\widetilde{t}_{\mathrm{p}}=\widetilde{t}_{\mathrm{s}}=0.80$。
+  \item 玻璃/空气，即 $n_1=1.5$，$n_2=1.0$，得 $\widetilde{r}_{\mathrm{p}}=-0.20$，$\widetilde{r}_{\mathrm{s}}=0.20$，$\widetilde{t}_{\mathrm{p}}=\widetilde{t}_{\mathrm{s}}=1.20$。
+\end{enumerate}
+\end{example}
+
+由这些数值结果，不免引出两点疑问。其一，复振幅反射率出现负值，应当怎样理解，尤其是在正入射条件下，入射面已失去确定意义，系统具有轴对称性，$\mathrm{p}$ 振动与 $\mathrm{s}$ 振动的区别不复存在，却出现了 $\widetilde{r}_{\mathrm{p}}$、$\widetilde{r}_{\mathrm{s}}$ 一正一负的结果，这是怎么回事？其二，出现复振幅透射率 $\widetilde{t}_{\mathrm{p}}>1$、$\widetilde{t}_{\mathrm{s}}>1$，这不违背光能流守恒律吗？
+
+对于第一个问题的说明如下：当复振幅反射率 $\widetilde{r}$ 为正实数，意味着反射振动状态与反射局部坐标架正方向一致；当 $\widetilde{r}$ 为负实数，意味着反射振动状态与反射局部坐标架正方向相反。当然，我们这样认定，是以入射振动状态与入射局部坐标架正方向一致为参考的。如图~\ref{fig:3.2}所示，那里 $B$ 点是入射点，也是反射点，左侧的两条图线表示入射线和反射线以及设定的 $\mathrm{p}$ 振动、$\mathrm{s}$ 振动的坐标架正方向，右侧的一条图线在 (a) 反映了 $\widetilde{r}_{\mathrm{p}}>0,\widetilde{r}_{\mathrm{s}}<0$；在 (b) 反映了 $\widetilde{r}_{\mathrm{p}}<0,\widetilde{r}_{\mathrm{s}}>0$。按照以上原则确定了反射光 $\mathrm{p}$ 振动状态与 $\mathrm{s}$ 振动状态以后，再回到现实空间去与入射光的振动状态作比较，引出实际结论——当 $n_1<n_2$，即光从光疏介质射向光密介质且正入射时，反射振动态与入射振动态恰好相反，实际相位差为 $\pi$；当 $n_1>n_2$，即光从光密介质射向光疏介质且正入射时，反射振动态与入射振动态恰好一致，实际相位差为零。关于第二点疑问，随后便可消释。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_2.tex}
+  \caption{说明复振幅反射率正负号的含义}
+  \label{fig:3.2}
+\end{figure}
+
+\subsection*{光强反射率和透射率}
+
+光在界面的反射和折射，涉及两种介质两个折射率，因此在考量折射光强与入射光强的比值时，应当依据 (2.10$'$) 式 $I=nE_0^2$。光强反射率 $R_{\mathrm{p}},R_{\mathrm{s}}$，光强透射率 $T_{\mathrm{p}},T_{\mathrm{s}}$ 的定义式，及其与振幅反射率和透射率 $r_{\mathrm{p}},r_{\mathrm{s}},t_{\mathrm{p}},t_{\mathrm{s}}$ 的关系式表示如下：
+\begin{align}
+  R_{\mathrm{p}} &\equiv \frac{I_{1\mathrm{p}}'}{I_{1\mathrm{p}}} = r_{\mathrm{p}}^2, \quad
+  R_{\mathrm{s}} \equiv \frac{I_{1\mathrm{s}}'}{I_{1\mathrm{s}}} = r_{\mathrm{s}}^2; \tag{3.15} \\
+  T_{\mathrm{p}} &\equiv \frac{I_{2\mathrm{p}}}{I_{1\mathrm{p}}} = \frac{n_2}{n_1}t_{\mathrm{p}}^2, \quad
+  T_{\mathrm{s}} \equiv \frac{I_{2\mathrm{s}}}{I_{1\mathrm{s}}} = \frac{n_2}{n_1}t_{\mathrm{s}}^2. \tag{3.16}
+\end{align}
+其中，$r_{\mathrm{p}}=|\widetilde{r}_{\mathrm{p}}|$，其他依次类推。
+
+\begin{example}[试由例题1的数据计算出光强反射率和透射率]
+\begin{enumerate}
+  \item 正入射，$n_1=1.0$，$n_2=1.5$。据 (3.15) 和 (3.16) 式得
+  \[R_{\mathrm{p}} = R_{\mathrm{s}} = (0.20)^2 = 0.04, \quad T_{\mathrm{p}} = T_{\mathrm{s}} = \frac{1.5}{1.0}\times(0.80)^2 = 0.96.\]
+  \item 正入射，$n_1=1.5$，$n_2=1.0$。据 (3.15) 和 (3.16) 式得
+  \[R_{\mathrm{p}} = R_{\mathrm{s}} = (0.20)^2 = 0.04, \quad T_{\mathrm{p}} = T_{\mathrm{s}} = \frac{1.0}{1.5}\times(1.20)^2 = 0.96.\]
+\end{enumerate}
+可见，虽然振幅透射率可以大于 $1$，而光强透射率却小于 $1$，且它与光强反射率之和等于 $100\%$，这后一个结论只在正入射时成立。
+\end{example}
+
+\subsection*{光强反射率曲线与布儒斯特角}
+
+在给定折射率 $n_1,n_2$ 条件下，可根据菲涅耳公式，描绘出光强反射率随入射角变化曲线，图~\ref{fig:3.3}(a)、(b) 分别是这样的一条典型曲线。可见，反射光束中 $\mathrm{s}$ 光强反射率随入射角增大而单调上升，而 $\mathrm{p}$ 光强反射率先下降直至为零，然后很快地上升。这个使 $R_{\mathrm{p}}=0$ 的特殊入射角 $i_{\mathrm{B}}$ 称作\textbf{布儒斯特角}（Brewster angle）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_3.tex}
+  \caption{光强反射率曲线 $R_{\mathrm{p}}(i_1)$ 和 $R_{\mathrm{s}}(i_1)$}
+  \label{fig:3.3}
+\end{figure}
+
+根据菲涅耳公式 (3.5)，当 $(i_1+i_2)=\pi/2$ 时，分母趋于无穷大，以致 $r_{\mathrm{p}}=0$ 或 $R_{\mathrm{p}}=0$。据此可以从理论上导出 $i_{\mathrm{B}}$ 公式：
+\[n_1\sin i_{\mathrm{B}} = n_2\sin i_2, \quad \sin i_2 = \cos i_{\mathrm{B}},\]
+最后得
+\begin{equation}
+  \tan i_{\mathrm{B}} = \frac{n_2}{n_1}. \tag{3.17}
+\end{equation}
+例如，空气/玻璃界面，$n_1=1.0$，$n_2=1.5$，则 $i_{\mathrm{B}}\approx 56^\circ 18'$。反过来，玻璃/空气界面，$n_1=1.5$，$n_2=1.0$，则 $i_{\mathrm{B}}'\approx 33^\circ 42'$，如图~\ref{fig:3.3}(a)、(b) 所示。由 (3.17) 式可推知，在布儒斯特角入射的情况下，反射光线与折射光线之间将成一直角，见图~\ref{fig:3.4}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig3_4.tex}
+    \caption{布儒斯特角入射时的反射线与折射线恰好正交}
+    \label{fig:3.4}
+  \end{minipage}\hfill
+  \begin{minipage}{0.52\textwidth}
+    \centering
+    \input{figures/tikz/fig3_5.tex}
+    \caption{一玻片组成为透射起偏器}
+    \label{fig:3.5}
+  \end{minipage}
+\end{figure}
+
+由界面反射存在一个布儒斯特角 $i_{\mathrm{B}}$ 的事实，我们得到一个重要结论——任何偏振态的光，若以 $i_{\mathrm{B}}$ 角入射则反射光皆为线偏振光，其偏振方向为垂直入射面的 $\mathrm{s}$ 振动。据此可以开发出若干实际应用，比如，用于起偏器，借助反射而产生线偏振光；用以标定偏振片透振方向；也为消反射提供一种简易的方法，因为平滑的路面、冰面、水面或玻璃面，其反射光的主要成分是 $\mathrm{s}$ 光，为了减弱强反射光的刺眼和干扰，可以在接收器上加一偏振片并作适当旋转，以有效地减弱反射光。图~\ref{fig:3.5} 是一玻片组，它利用了反射全偏振性质，获得一束偏振度近似为 $1$ 的透射线偏振光——透射起偏器，它比反射线偏光有更大的光强，等于入射自然光强度的一半。
+
+\subsection*{玻片组透射光的偏振度}
+
+设一玻片组由 $8$ 个玻璃片叠成，试求最后透射光的偏振度，参见图~\ref{fig:3.5}。设玻璃折射率为 $1.5$，忽略玻璃对光的吸收损耗。
+
+对一片平行平面玻璃板而言，不难证明若上表面反射发生全偏振，则下表面反射也必将发生全偏振。$8$ 个玻璃片夹有 $7$ 个空气层，共有 $16$ 个界面。当自然光以全偏角 $i_{\mathrm{B}}$ 入射时，先后发生 $16$ 次全偏振反射，致使入射光中的 $\mathrm{s}$ 光将一次次部分地被反射，而使最后透射出来的光基本上是 $\mathrm{p}$ 光。
+
+(1) 先算经空气-玻璃一次折射时的透射光偏振度。根据偏振度的定义，
+\[p_1 = \frac{I_{\mathrm{M}} - I_{\mathrm{m}}}{I_{\mathrm{M}} + I_{\mathrm{m}}}
+  = \frac{I_{2\mathrm{p}} - I_{2\mathrm{s}}}{I_{2\mathrm{p}} + I_{2\mathrm{s}}}
+  = \frac{1 - I_{2\mathrm{s}}/I_{2\mathrm{p}}}{1 + I_{2\mathrm{s}}/I_{2\mathrm{p}}},\]
+这里，透射光中 $\mathrm{p}$ 光强度 $I_{2\mathrm{p}}$ 与 $\mathrm{s}$ 光强度 $I_{2\mathrm{s}}$ 正是极大光强 $I_{\mathrm{M}}$ 与极小光强 $I_{\mathrm{m}}$。由公式 (3.16) 得
+\[\frac{I_{2\mathrm{s}}}{I_{2\mathrm{p}}} = \frac{t_{\mathrm{s}}^2}{t_{\mathrm{p}}^2}\cdot\frac{I_{1\mathrm{s}}}{I_{1\mathrm{p}}},\]
+对于自然光入射且入射角为布儒斯特角 $i_{\mathrm{B}}$ 时，有
+\[I_{1\mathrm{s}} = I_{1\mathrm{p}}, \quad
+  t_{\mathrm{s}} = \frac{2n_1^2}{n_1^2 + n_2^2}, \quad
+  t_{\mathrm{p}} = \frac{n_1}{n_2},\]
+于是
+\[\frac{I_{2\mathrm{s}}}{I_{2\mathrm{p}}}
+  = \left(\frac{2n_1^2}{n_1^2 + n_2^2}\cdot\frac{n_2}{n_1}\right)^2
+  = \frac{4n_1^2 n_2^2}{(n_1^2 + n_2^2)^2},\]
+最后得一次折射时透射光的偏振度公式为
+\begin{equation}
+  p_1 = \frac{1 - 4n_1^2 n_2^2(n_1^2 + n_2^2)^{-2}}{1 + 4n_1^2 n_2^2(n_1^2 + n_2^2)^{-2}}
+      = \frac{(n_1^2 - n_2^2)^2}{(n_1^2 + n_2^2)^2 + 4n_1^2 n_2^2}. \tag{3.18}
+\end{equation}
+% 注：原书(3.18)分母第一项漏印平方，此处已按代数恒等式修正。
+代入 $n_1=1.0$，$n_2=1.5$，得
+\[p_1 = \frac{(1.25)^2}{(3.25)^2 + 4\times 2.25} \approx 0.08.\]
+
+(2) 接着再计算这束光经玻璃-空气界面折射时的透射光偏振度，
+\[p_2 = \frac{I_{2\mathrm{p}}' - I_{2\mathrm{s}}'}{I_{2\mathrm{p}}' + I_{2\mathrm{s}}'}
+  = \frac{1 - I_{2\mathrm{s}}'/I_{2\mathrm{p}}'}{1 + I_{2\mathrm{s}}'/I_{2\mathrm{p}}'},\]
+这里，$I_{2\mathrm{p}}',I_{2\mathrm{s}}'$ 表示这透射光中 $\mathrm{p}$ 光强度与 $\mathrm{s}$ 光强度，它们与最初从玻片组上方入射的自然光强度 $I_{1\mathrm{p}},I_{1\mathrm{s}}$ 的关系为
+\[I_{2\mathrm{p}}' = I_{1\mathrm{p}}, \quad
+  I_{2\mathrm{s}}' = \frac{n_1}{n_2}(t_{\mathrm{s}}')^2 I_{2\mathrm{s}}
+  = \frac{n_1}{n_2}(t_{\mathrm{s}}')^2\cdot\frac{n_2}{n_1}(t_{\mathrm{s}})^2 I_{1\mathrm{s}}
+  = (t_{\mathrm{s}}' t_{\mathrm{s}})^2 I_{1\mathrm{s}},\]
+并注意到
+\begin{equation}
+  I_{1\mathrm{p}} = I_{1\mathrm{s}}, \quad
+  t_{\mathrm{s}} = \frac{2n_1^2}{n_1^2 + n_2^2}, \quad
+  t_{\mathrm{s}}' = \frac{2n_2^2}{n_1^2 + n_2^2}, \tag{3.19}
+\end{equation}
+于是
+\begin{equation}
+  p_2 = \frac{1 - (t_{\mathrm{s}} t_{\mathrm{s}}')^2}{1 + (t_{\mathrm{s}} t_{\mathrm{s}}')^2}
+      = \frac{1 - \bigl(4n_1^2 n_2^2(n_1^2 + n_2^2)^{-2}\bigr)^2}{1 + \bigl(4n_1^2 n_2^2(n_1^2 + n_2^2)^{-2}\bigr)^2}. \tag{3.20}
+\end{equation}
+代入 $n_1=1.0$，$n_2=1.5$，得
+\[t_{\mathrm{s}} = \frac{2}{1 + 2.25} \approx 0.615, \quad
+  t_{\mathrm{s}}' = \frac{2\times 2.25}{1 + 2.25} \approx 1.38,\]
+\[p_2 = \frac{1 - (0.615\times 1.38)^2}{1 + (0.615\times 1.38)^2} \approx 0.16.\]
+
+(3) 从一次折射偏振度公式 (3.18)，到第二次折射偏振度公式 (3.20)，可归纳出一个递推公式——玻片组中第 $N$ 次折射时透射光偏振度公式为
+\begin{equation}
+  p_N = \frac{1 - (t_{\mathrm{s}} t_{\mathrm{s}}')^N}{1 + (t_{\mathrm{s}} t_{\mathrm{s}}')^N}
+      = \frac{1 - \bigl(4n_1^2 n_2^2(n_1^2 + n_2^2)^{-2}\bigr)^N}{1 + \bigl(4n_1^2 n_2^2(n_1^2 + n_2^2)^{-2}\bigr)^N}. \tag{3.21}
+\end{equation}
+对于由 $8$ 个玻璃片叠成的玻片组，应令 $N=16$，得最终出射光的偏振度为
+\[p_{16} = \frac{1 - (0.615\times 1.38)^{16}}{1 + (0.615\times 1.38)^{16}} \approx \frac{1 - 0.07}{1 + 0.07} \approx 0.87.\]
+可见，该玻片组最后透射光的偏振度还是蛮高的，虽然它还不是一理想的线偏振光。
+
+\begin{example}
+一束光以入射角 $i_1=60^\circ$ 从空气射向玻璃界面，折射率 $n_1=1.0$，$n_2=1.5$，求 $\mathrm{s}$ 和 $\mathrm{p}$ 光的光强反射率 $R_{\mathrm{s}},R_{\mathrm{p}}$ 和光强透射率 $T_{\mathrm{s}},T_{\mathrm{p}}$。
+
+由 $\sin i_1=\sin 60^\circ=\sqrt{3}/2$，算出
+\[\cos i_2 = \sqrt{1 - \sin^2 i_2} = \sqrt{1 - \left(\frac{n_1}{n_2}\sin i_1\right)^2} = \frac{\sqrt{6}}{3} \approx 0.82,\]
+代入 (3.9)—(3.12) 和 (3.15)、(3.16) 各式，算得
+\[R_{\mathrm{s}} = r_{\mathrm{s}}^2 \approx 0.178, \quad R_{\mathrm{p}} = r_{\mathrm{p}}^2 \approx 0.002,\]
+\[T_{\mathrm{s}} = \frac{n_2}{n_1}t_{\mathrm{s}}^2 \approx 0.501, \quad T_{\mathrm{p}} = \frac{n_2}{n_1}t_{\mathrm{p}}^2 \approx 0.609.\]
+由此可见，
+\begin{align*}
+  \text{对于 }\mathrm{s}\text{ 光，} & (R_{\mathrm{s}} + T_{\mathrm{s}}) < 1, \quad \text{即 } (I_{1\mathrm{s}}' + I_{2\mathrm{s}}) < I_{1\mathrm{s}}; \\
+  \text{对于 }\mathrm{p}\text{ 光，} & (R_{\mathrm{p}} + T_{\mathrm{p}}) < 1, \quad \text{即 } (I_{1\mathrm{p}}' + I_{2\mathrm{p}}) < I_{1\mathrm{p}}.
+\end{align*}
+\end{example}
+
+这就是说，反射光强与透射光强之和不等于入射光强，在斜入射条件下总是如此。这并不违背“能量守恒律”，且看下面分析。
+
+\subsection*{光功率反射率和透射率}
+
+须知，光强 $I$ 乃是光功率面密度，其单位为瓦/米$^2$（$\mathrm{W/m^2}$）。若考量光功率应该计及光强和正截面这两个因素。参见图~\ref{fig:3.6}，设入射光束、反射光束、折射光束的光功率分别为 $\mathcal{W}_1$、$\mathcal{W}_1'$、$\mathcal{W}_2$，普遍的能量守恒在目前体现为光功率守恒，即
+\[\mathcal{W}_1' + \mathcal{W}_2 = \mathcal{W}_1,\]
+分别对 $\mathrm{p}$ 光与 $\mathrm{s}$ 光而言为
+\begin{equation}
+  \mathcal{W}_{1\mathrm{p}}' + \mathcal{W}_{2\mathrm{p}} = \mathcal{W}_{1\mathrm{p}}, \quad
+  \mathcal{W}_{1\mathrm{s}}' + \mathcal{W}_{2\mathrm{s}} = \mathcal{W}_{1\mathrm{s}}. \tag{3.22}
+\end{equation}
+定义光功率反射率 $\mathcal{R}_{\mathrm{p}},\mathcal{R}_{\mathrm{s}}$ 和光功率透射率 $\mathcal{T}_{\mathrm{p}},\mathcal{T}_{\mathrm{s}}$ 分别为
+\begin{align}
+  \mathcal{R}_{\mathrm{p}} &= \frac{\mathcal{W}_{1\mathrm{p}}'}{\mathcal{W}_{1\mathrm{p}}}, \quad
+  \mathcal{R}_{\mathrm{s}} = \frac{\mathcal{W}_{1\mathrm{s}}'}{\mathcal{W}_{1\mathrm{s}}}, \tag{3.23} \\
+  \mathcal{T}_{\mathrm{p}} &= \frac{\mathcal{W}_{2\mathrm{p}}}{\mathcal{W}_{1\mathrm{p}}}, \quad
+  \mathcal{T}_{\mathrm{s}} = \frac{\mathcal{W}_{2\mathrm{s}}}{\mathcal{W}_{1\mathrm{s}}}. \tag{3.24}
+\end{align}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_6.tex}
+  \caption{考察光功率的分配}
+  \label{fig:3.6}
+\end{figure}
+
+我们注意到，斜入射时折射光束正截面 $\Delta S_2$ 不等于入射光束正截面 $\Delta S_1$，
+\[\frac{\Delta S_2}{\Delta S_1} = \frac{\cos i_2}{\cos i_1}, \quad
+  \mathcal{W}_2 = I_2\Delta S_2, \quad \mathcal{W}_1 = I_1\Delta S_1,\]
+故光功率透射率与光强透射率的关系为
+\begin{equation}
+  \mathcal{T}_{\mathrm{p}} = \frac{\cos i_2}{\cos i_1}T_{\mathrm{p}}, \quad
+  \mathcal{T}_{\mathrm{s}} = \frac{\cos i_2}{\cos i_1}T_{\mathrm{s}}. \tag{3.25}
+\end{equation}
+而对于反射光束而言，其正截面与入射光束的相等，故无以上面积因子，即
+\begin{equation}
+  \mathcal{R}_{\mathrm{p}} = R_{\mathrm{p}}, \quad
+  \mathcal{R}_{\mathrm{s}} = R_{\mathrm{s}}. \tag{3.26}
+\end{equation}
+于是，用 $\mathcal{R},\mathcal{T}$ 表达的光功率守恒方程 (3.22) 式成为
+\begin{equation}
+  \mathcal{R}_{\mathrm{p}} + \mathcal{T}_{\mathrm{p}} = 1, \quad
+  \mathcal{R}_{\mathrm{s}} + \mathcal{T}_{\mathrm{s}} = 1. \tag{3.27}
+\end{equation}
+用 $R,T$ 表达的光功率守恒方程为
+\begin{equation}
+  R_{\mathrm{p}} + \frac{\cos i_2}{\cos i_1}T_{\mathrm{p}} = 1, \quad
+  R_{\mathrm{s}} + \frac{\cos i_2}{\cos i_1}T_{\mathrm{s}} = 1. \tag{3.28}
+\end{equation}
+
+\begin{example}[以实例（例题3）验证菲涅耳公式满足光功率守恒]
+基于例题 3 已有数据：
+\[i_1 = 60^\circ, \quad \cos i_1 = 0.5, \quad \cos i_2 \approx 0.82,\]
+\[R_{\mathrm{s}} \approx 0.178, \quad R_{\mathrm{p}} \approx 0.002, \quad
+  T_{\mathrm{s}} \approx 0.501, \quad T_{\mathrm{p}} \approx 0.609,\]
+再根据 (3.25)、(3.26) 式，分别算出：
+\[\mathcal{T}_{\mathrm{p}} = \frac{\cos i_2}{\cos i_1}T_{\mathrm{p}} = 1.64\times 0.609 \approx 99.9\%, \quad
+  \mathcal{R}_{\mathrm{p}} = R_{\mathrm{p}} = 0.2\%;\]
+\[\mathcal{T}_{\mathrm{s}} = \frac{\cos i_2}{\cos i_1}T_{\mathrm{s}} = 1.64\times 0.501 \approx 82.2\%, \quad
+  \mathcal{R}_{\mathrm{s}} = R_{\mathrm{s}} \approx 17.8\%.\]
+可见，$\mathcal{T}_{\mathrm{p}}+\mathcal{R}_{\mathrm{p}}\approx 100\%$，$\mathcal{T}_{\mathrm{s}}+\mathcal{R}_{\mathrm{s}}\approx 100\%$，可能出现与 $1$ 的微小偏离来自数值计算的误差。以上，我们用一个任意特例说明了菲涅耳公式与光功率守恒律一致。
+\end{example}
+
+\subsection*{斯托克斯倒逆关系}
+
+参见图~\ref{fig:3.7}(a)，一束光入射于一块平行平面介质板，在上表面的复振幅反射率和透射率为 $\widetilde{r}$ 和 $\widetilde{t}$，相应的折射光束在下表面的复振幅反射率和透射率为 $\widetilde{r}'$ 和 $\widetilde{t}'$，即 $n_1/n_2$ 界面反射折射时有 $(\widetilde{r},\widetilde{t})$，$n_2/n_1$ 界面反射折射时有 $(\widetilde{r}',\widetilde{t}')$，两者之关系可采取斯托克斯可逆光路方法巧妙地导出。如图~\ref{fig:3.7}(b) 所示，设入射光束振幅为 $1$，相应的反射光束振幅为 $r$，折射光束振幅为 $t$；再设一振幅 $r$ 的光束逆向传播射向界面，相应的反射光束振幅为 $rr$，折射光束振幅为 $rt$；又设一振幅为 $t$ 的光束逆向传播射向界面，相应的反射光束振幅为 $r't$，折射光束振幅为 $t't$。既然最初的两列光行波——反射光行波和折射光行波均被抵消，那么图上显示的另外两列光行波 $(1,rr,t't)$ 和 $(rt,r't)$ 不复存在，即
+\begin{align*}
+  rt + r't &= 0, \\
+  1 - (tt' + r^2) &= 0,
+\end{align*}
+解出
+\begin{equation}
+  \begin{cases}
+    r' = -r, \\
+    tt' + r^2 = 1.
+  \end{cases} \tag{3.29}
+\end{equation}
+上式称作\textbf{斯托克斯倒逆关系}（Stokes' reversible relation），它们将在讨论多光束干涉或多层介质膜中用到。虽然上述导出过程中避开了菲涅耳公式，其结果是与菲涅耳公式一致的。注意 (3.29) 式中省略了复数符号表示，也省略了下脚标 $\mathrm{p},\mathrm{s}$ 表示，即它对 $\mathrm{p}$ 光或 $\mathrm{s}$ 光均成立。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_7.tex}
+  \caption{导出斯托克斯倒逆关系}
+  \label{fig:3.7}
+\end{figure}
+
+\subsection*{小结}
+
+本节从菲涅耳公式出发，研究了光在界面反射折射时的光能量分配规律，先后引进了三个反射率和三个透射率以及它们之间的各种关系，现已集中列出于表~\ref{tab:3.1} 和表~\ref{tab:3.2} 以备查考。顺便讲一点，在以往绝大多数中外文书刊中，对以上几种反射率或透射率的名称，使用得相当混乱。就以反射为例，外文有 reflectance、reflectivity、reflection coefficient、reflecting power 等，中文有反射率、反射比、反射系数、反射本领等，各自含义既不明通又不统一。大致时间一长，谁都不免混淆。采用直接命名方式，将振幅或光强或功率作为定语，点明于反射率或透射率之前，这对明确含义、方便记忆是有好处的。
+
+\begin{table}[htbp]
+  \centering
+  \caption{定义反射率和透射率}
+  \label{tab:3.1}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    定义 $\backslash$ 分别 & 复振幅 & 光强 & 光功率 \\
+    \midrule
+    反射率 & $\widetilde{r}_{\mathrm{p}}=\dfrac{\widetilde{E}_{1\mathrm{p}}'}{\widetilde{E}_{1\mathrm{p}}}=r_{\mathrm{p}}\mathrm{e}^{\mathrm{i}\delta_{\mathrm{p}}'}$,\ $\widetilde{r}_{\mathrm{s}}=\dfrac{\widetilde{E}_{1\mathrm{s}}'}{\widetilde{E}_{1\mathrm{s}}}=r_{\mathrm{s}}\mathrm{e}^{\mathrm{i}\delta_{\mathrm{s}}'}$ & $R_{\mathrm{p}}=\dfrac{I_{1\mathrm{p}}'}{I_{1\mathrm{p}}}$,\ $R_{\mathrm{s}}=\dfrac{I_{1\mathrm{s}}'}{I_{1\mathrm{s}}}$ & $\mathcal{R}_{\mathrm{p}}=\dfrac{\mathcal{W}_{1\mathrm{p}}'}{\mathcal{W}_{1\mathrm{p}}}$,\ $\mathcal{R}_{\mathrm{s}}=\dfrac{\mathcal{W}_{1\mathrm{s}}'}{\mathcal{W}_{1\mathrm{s}}}$ \\[10pt]
+    透射率 & $\widetilde{t}_{\mathrm{p}}=\dfrac{\widetilde{E}_{2\mathrm{p}}}{\widetilde{E}_{1\mathrm{p}}}=t_{\mathrm{p}}\mathrm{e}^{\mathrm{i}\delta_{\mathrm{p}}}$,\ $\widetilde{t}_{\mathrm{s}}=\dfrac{\widetilde{E}_{2\mathrm{s}}}{\widetilde{E}_{1\mathrm{s}}}=t_{\mathrm{s}}\mathrm{e}^{\mathrm{i}\delta_{\mathrm{s}}}$ & $T_{\mathrm{p}}=\dfrac{I_{2\mathrm{p}}}{I_{1\mathrm{p}}}$,\ $T_{\mathrm{s}}=\dfrac{I_{2\mathrm{s}}}{I_{1\mathrm{s}}}$ & $\mathcal{T}_{\mathrm{p}}=\dfrac{\mathcal{W}_{2\mathrm{p}}}{\mathcal{W}_{1\mathrm{p}}}$,\ $\mathcal{T}_{\mathrm{s}}=\dfrac{\mathcal{W}_{2\mathrm{s}}}{\mathcal{W}_{1\mathrm{s}}}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{各个反射率与透射率之间的关系}
+  \label{tab:3.2}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    反射率之间 & $\mathcal{R}_{\mathrm{p}} = R_{\mathrm{p}} = r_{\mathrm{p}}^2$, \quad $\mathcal{R}_{\mathrm{s}} = R_{\mathrm{s}} = r_{\mathrm{s}}^2$ \\
+    \midrule
+    透射率之间 & $\mathcal{T}_{\mathrm{p},\mathrm{s}} = \dfrac{\cos i_2}{\cos i_1}T_{\mathrm{p},\mathrm{s}}$, \quad $T_{\mathrm{p},\mathrm{s}} = \dfrac{n_2}{n_1}t_{\mathrm{p},\mathrm{s}}^2$ \\[8pt]
+    \midrule
+    反射率与透射率之间 & \begin{tabular}[t]{@{}l@{}}
+      光功率守恒 $\begin{cases} \mathcal{W}_{1\mathrm{p}}'+\mathcal{W}_{2\mathrm{p}}=\mathcal{W}_{1\mathrm{p}} \\ \mathcal{W}_{1\mathrm{s}}'+\mathcal{W}_{2\mathrm{s}}=\mathcal{W}_{1\mathrm{s}} \end{cases}$ \\[10pt]
+      有 $\mathcal{R}_{\mathrm{p},\mathrm{s}}+\mathcal{T}_{\mathrm{p},\mathrm{s}}=1$ \\[6pt]
+      或 $R_{\mathrm{p},\mathrm{s}}+\dfrac{\cos i_2}{\cos i_1}T_{\mathrm{p},\mathrm{s}}=1$, \quad $r_{\mathrm{p},\mathrm{s}}^2+\dfrac{n_2}{n_1}\dfrac{\cos i_2}{\cos i_1}t_{\mathrm{p},\mathrm{s}}^2=1$
+    \end{tabular} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{example}
+一束 $\mathrm{s}$ 光自空气射向一透明液体界面，入射角为 $60^\circ$ 时，测得光强反射率为 $14\%$，试求出：（1）液体折射率；（2）光功率透射率；（3）光强透射率。
+
+由光强反射率 $R_{\mathrm{s}}$，得到实振幅反射率 $r_{\mathrm{s}}$，并注意到目前条件下复振幅反射率 $\widetilde{r}_{\mathrm{s}}$ 为负值，即
+\[r_{\mathrm{s}} = \sqrt{R_{\mathrm{s}}} = \sqrt{0.14} \approx 0.374, \quad \widetilde{r}_{\mathrm{s}} = -r_{\mathrm{s}} \approx -0.374,\]
+根据 (3.10) 式，求出 $n_2\cos i_2$：
+\[(n_1\cos i_1 + n_2\cos i_2)\widetilde{r}_{\mathrm{s}} = n_1\cos i_1 - n_2\cos i_2,\]
+\[n_2\cos i_2 = \frac{1-\widetilde{r}_{\mathrm{s}}}{1+\widetilde{r}_{\mathrm{s}}}n_1\cos i_1
+  = \left(\frac{1+0.374}{1-0.374}\right)\times 1.00\times\cos 60^\circ \approx 1.10,\]
+再联系折射定律，
+\[n_2\sin i_2 = n_1\sin i_1 = 1.00\times\sin 60^\circ \approx 0.866,\]
+得
+\[\tan i_2 = \frac{n_2\sin i_2}{n_2\cos i_2} = \frac{0.866}{1.10} \approx 0.787, \quad i_2 \approx 38.2^\circ.\]
+于是该液体介质折射率为
+\[n_2 = \frac{n_1\sin i_1}{\sin i_2} = \frac{\sin 60^\circ}{\sin 38.2^\circ} \approx 1.40.\]
+根据光功率守恒公式 (3.27)，求得光功率透射率
+\[\mathcal{T}_{\mathrm{s}} = 1 - \mathcal{R}_{\mathrm{s}} = 1 - R_{\mathrm{s}} = 1 - 0.14 = 86\%.\]
+再考量斜入射引起的面积因子 (3.28) 式，求得光强透射率为
+\[T_{\mathrm{s}} = \frac{\cos i_1}{\cos i_2}\mathcal{T}_{\mathrm{s}} = \frac{\cos 60^\circ}{\cos 38.2^\circ}\times 86\% \approx 55\%.\]
+\end{example}
+
+\section{反射光的相位变化}
+
+\subsection*{概述}
+
+介质界面光学性能参数的突变，将导致光波场的突变，这一点在反射光的相位变化上表现得尤为突出。其理论出发点还是由菲涅耳公式导出的复振幅反射率公式，我们的目标是从中揭示关于反射光相位变化的若干典型特性。现重抄复振幅反射率公式如下：
+\[\widetilde{r}_{\mathrm{p}} = r_{\mathrm{p}}\mathrm{e}^{\mathrm{i}\delta_{\mathrm{p}}'} = \frac{n_2\cos i_1 - n_1\cos i_2}{n_2\cos i_1 + n_1\cos i_2}, \quad
+  \widetilde{r}_{\mathrm{s}} = r_{\mathrm{s}}\mathrm{e}^{\mathrm{i}\delta_{\mathrm{s}}'} = \frac{n_1\cos i_1 - n_2\cos i_2}{n_1\cos i_1 + n_2\cos i_2},\]
+其中，相移因子 $\delta_{\mathrm{p}}',\delta_{\mathrm{s}}'$ 的原始含义是
+\[\delta_{\mathrm{p}}' = \varphi_{1\mathrm{p}}' - \varphi_{1\mathrm{p}}, \quad \delta_{\mathrm{s}}' = \varphi_{1\mathrm{s}}' - \varphi_{1\mathrm{s}}.\]
+在这里，我们先将判断相位变化的一般性概念或结论明确如下。设 $\varphi_{1\mathrm{p}}=\varphi_{1\mathrm{s}}=0$，则
+\begin{enumerate}
+  \item 当 $\delta_{\mathrm{p},\mathrm{s}}'=0$，即 $\widetilde{r}_{\mathrm{p},\mathrm{s}}$ 为正实数，这表明反射光振动态与局部坐标架 $(\bm{p}_1',\bm{s}_1')$ 方向一致，但这并不意味着反射振动态与入射振动态必定同相位。
+  \item 当 $\delta_{\mathrm{p},\mathrm{s}}'=\pi$，即 $\widetilde{r}_{\mathrm{p},\mathrm{s}}$ 为负实数，这表明反射光振动态与局部坐标架 $(\bm{p}_1',\bm{s}_1')$ 方向相反，当然这也并不意味着反射振动态与入射振动态必定反相位。
+  \item 当 $\delta_{\mathrm{p},\mathrm{s}}'\neq 0$ 或 $\pi$，即 $\widetilde{r}_{\mathrm{p},\mathrm{s}}$ 为复数，则反射振动态在局部坐标架 $(\bm{p}_1',\bm{s}_1')$ 看来介于上述两者之间。若入射光为线偏振光，则此时的反射光为椭圆偏振光。
+\end{enumerate}
+
+\subsection*{相移变化曲线}
+
+反射相移因子随入射角变化曲线显示于图~\ref{fig:3.8}。对于 $n_1<n_2$，即光由光疏介质到光密介质，情况比较简单，$\delta_{\mathrm{p}}',\delta_{\mathrm{s}}'$ 取值为 $0$ 或 $\pi$。对于 $n_1>n_2$，即光从光密介质到光疏介质，情况较为复杂。当入射角 $i_1$ 大于全反射临界角 $i_{\mathrm{c}}$ 时，相移因子 $\delta_{\mathrm{p}}',\delta_{\mathrm{s}}'$ 取值由 $0$ 连续变化直至 $\pi$，其数值由以下公式给出：
+\begin{align}
+  \tan\frac{\delta_{\mathrm{p}}'}{2} &= \frac{n_1}{n_2}\cdot\frac{\sqrt{\left(\frac{n_1}{n_2}\sin i_1\right)^2 - 1}}{\cos i_1}, \tag{3.30} \\
+  \tan\frac{\delta_{\mathrm{s}}'}{2} &= \frac{n_2}{n_1}\cdot\frac{\sqrt{\left(\frac{n_1}{n_2}\sin i_1\right)^2 - 1}}{\cos i_1}, \quad
+  \tan\frac{\delta_{\mathrm{p}}'}{2} = \left(\frac{n_1}{n_2}\right)^2\tan\frac{\delta_{\mathrm{s}}'}{2}. \tag{3.31}
+\end{align}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_8.tex}
+  \caption{相移变化曲线 $\delta_{\mathrm{p}}'(i_1),\delta_{\mathrm{s}}'(i_1)$}
+  \label{fig:3.8}
+\end{figure}
+
+\begin{proof}
+当 $n_1>n_2$，存在全反射临界角 $i_{\mathrm{c}}$，满足
+\begin{equation}
+  n_1\sin i_{\mathrm{c}} = n_2\sin\frac{\pi}{2}, \quad \text{即} \quad \sin i_{\mathrm{c}} = \frac{n_2}{n_1}. \tag{3.32}
+\end{equation}
+当入射角 $i_1>i_{\mathrm{c}}$ 时，按折射定律在形式上出现
+\begin{equation}
+  \sin i_2 = \frac{n_1}{n_2}\sin i_1 > 1, \tag{3.33}
+\end{equation}
+这对确定折射角 $i_2$ 而言颇为费解。但是，在 $\widetilde{r}_{\mathrm{p}},\widetilde{r}_{\mathrm{s}}$ 表达式中，直接涉及的是 $\cos i_2$，
+\[\cos i_2 = \sqrt{1 - \sin^2 i_2} = \sqrt{-1}\cdot\sqrt{\left(\frac{n_1}{n_2}\sin i_1\right)^2 - 1},\]
+将虚数单位 $\sqrt{-1}$ 写作 $\mathrm{i}$，并用实数 $a_1,b_1,a_2,b_2$ 分别表示
+\begin{align*}
+  n_2\cos i_1 &= a_1, & n_1\cos i_2 &= \mathrm{i}b_1, & \frac{b_1}{a_1} &= \frac{n_1}{n_2}\cdot\frac{\sqrt{\left(\frac{n_1}{n_2}\sin i_1\right)^2 - 1}}{\cos i_1}; \\
+  n_1\cos i_1 &= a_2, & n_2\cos i_2 &= \mathrm{i}b_2, & \frac{b_2}{a_2} &= \frac{n_2}{n_1}\cdot\frac{\sqrt{\left(\frac{n_1}{n_2}\sin i_1\right)^2 - 1}}{\cos i_1}.
+\end{align*}
+于是，
+\begin{equation}
+  \widetilde{r}_{\mathrm{p}} = \frac{a_1 - \mathrm{i}b_1}{a_1 + \mathrm{i}b_1} = 1\cdot\mathrm{e}^{\mathrm{i}\delta_{\mathrm{p}}'}, \quad
+  \widetilde{r}_{\mathrm{s}} = \frac{a_2 - \mathrm{i}b_2}{a_2 + \mathrm{i}b_2} = 1\cdot\mathrm{e}^{\mathrm{i}\delta_{\mathrm{s}}'}. \tag{3.34}
+\end{equation}
+其辐角即反射相移因子为
+\begin{align*}
+  \delta_{\mathrm{p}}' &= \arctan\left(-\frac{b_1}{a_1}\right) - \arctan\left(\frac{b_1}{a_1}\right) = -2\arctan\left(\frac{b_1}{a_1}\right), \\
+  \delta_{\mathrm{s}}' &= \arctan\left(-\frac{b_2}{a_2}\right) - \arctan\left(\frac{b_2}{a_2}\right) = -2\arctan\left(\frac{b_2}{a_2}\right).
+\end{align*}
+这里我们要注意到，从基元波函数复数形式表示开始，我们对相位正负号的约定原则——实际相位超前取负号，落后取正号，这均源于我们选用了 $\mathrm{e}^{-\mathrm{i}\omega t}$，故实际相位差 $(\varphi_{1\mathrm{p}}'-\varphi_{1\mathrm{p}})$ 应是上述 $\delta_{\mathrm{p}}'$ 值的负值，同理，实际相位差 $(\varphi_{1\mathrm{s}}'-\varphi_{1\mathrm{s}})$ 应是上述 $\delta_{\mathrm{s}}'$ 值的负值。简言之，实际相位差公式应当是
+\[\delta_{\mathrm{p}}' = 2\arctan\left(\frac{b_1}{a_1}\right), \quad \delta_{\mathrm{s}}' = 2\arctan\left(\frac{b_2}{a_2}\right),\]
+代入 $b_1/a_1,b_2/a_2$ 表示式便得到相移公式 (3.30) 式和 (3.31) 式。
+\end{proof}
+
+回过头来看，对于原先曾讨论过的 $\delta_{\mathrm{p},\mathrm{s}}'=0$ 或 $\pi$，为什么不强调指出这一正负号问题，这是因为 $0$ 的反号依然为 $0$，$\pi$ 的反号为 $-\pi$ 其实等价于 $\pi$。我们如此较真 $\delta_{\mathrm{p}}',\delta_{\mathrm{s}}'$ 的正负号，旨在正确判定反射光的偏振态，尤其是判断反射光的左旋或右旋。
+
+\begin{example}[菲涅耳棱镜产生圆偏振光]
+设玻璃折射率 $n_1=1.51$，空气折射率 $n_2=1.0$，以入射角 $i_1=51^\circ 20'$ 射入一线偏振光，且其偏振方向与入射面夹角 $\alpha=45^\circ$，相位 $(\varphi_{1\mathrm{p}}-\varphi_{1\mathrm{s}})=0$，即在入射光局部坐标架 $(\bm{p}_1,\bm{s}_1)$ 看来，入射光是两个等振幅同相位的正交振动的合成。试分析反射光的偏振态。
+
+先看该入射角是否过全反射临界角 $i_{\mathrm{c}}$：
+\[i_{\mathrm{c}} = \arcsin\frac{n_2}{n_1} = \arcsin\frac{1.0}{1.51} \approx 41^\circ 47',\]
+显然，目前 $i_1=51^\circ 20'$ 是过临界角，应按 (3.30)、(3.31) 计算相移量：
+\begin{align*}
+  \delta_{\mathrm{p}}' &= 2\arctan\left(1.51\times\frac{\sqrt{(1.51\times\sin 51^\circ 20')^2 - 1}}{\cos 51^\circ 20'}\right) \approx 111^\circ 18', \\
+  \delta_{\mathrm{s}}' &= 2\arctan\left(\frac{1}{1.51}\times\frac{\sqrt{(1.51\times\sin 51^\circ 20')^2 - 1}}{\cos 51^\circ 20'}\right) \approx 66^\circ 5', \\
+  \Delta &= (\delta_{\mathrm{p}}' - \delta_{\mathrm{s}}') \approx 45^\circ 13',
+\end{align*}
+该值已经接近目前折射率条件下两者的最大差值。于是，反射光 $\mathrm{p}$ 振动与 $\mathrm{s}$ 振动之间的相位差，应根据下式
+\begin{equation}
+  (\varphi_{1\mathrm{p}}' - \varphi_{1\mathrm{s}}') = (\varphi_{1\mathrm{p}} - \varphi_{1\mathrm{s}}) + (\delta_{\mathrm{p}}' - \delta_{\mathrm{s}}'), \tag{3.35}
+\end{equation}
+令 $(\varphi_{1\mathrm{p}}-\varphi_{1\mathrm{s}})=0$，而 $(\delta_{\mathrm{p}}'-\delta_{\mathrm{s}}')=\Delta\approx 45^\circ 13'$，算出目前条件下，
+\[(\varphi_{1\mathrm{p}}' - \varphi_{1\mathrm{s}}') \approx 45^\circ 13'.\]
+又按 (3.34) 式，知悉在过临界角时，实振幅反射率 $r_{\mathrm{p}},r_{\mathrm{s}}$ 均等于 $1$。故此时反射光是一个内切于正方形边框的斜椭圆左旋偏振光。若适当调整入射角，可以实现 $\Delta=45^\circ$，这样接连两次内反射，就可以获得 $\Delta=90^\circ$，出射光就是一个左旋圆偏振光。当年菲涅耳基于以上考量，制成了一个棱镜，如图~\ref{fig:3.9} 所示，在线偏振光入射且偏振取向为 $45^\circ$ 的条件下，获得一束左旋圆偏振光。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_9.tex}
+  \caption{菲涅耳棱镜内全反射两次以获得圆偏振光}
+  \label{fig:3.9}
+\end{figure}
+
+\subsection*{反射相位突变问题}
+
+其实，有了复振幅反射公式和反射相移曲线，关于反射光的一切性质均已了然。不过，有时要将反射光线偏振态与入射光线偏振态直接地作比较，以便确定反射光和入射光叠加的干涉场，由此提出反射相位是否突变的问题。光在界面的入射点也是反射点。当反射光在入射点的线偏振态与入射光的线偏振态恰恰相反，这表明界面反射有了相位突变 $\pi$，也称之为有半波损（half-wave loss）；若两者的线偏振态恰巧一致，这表明界面反射无相位突变，即没有半波损。这一表述本身已隐含着这样一个事实——反射光 $\mathrm{p}(\mathrm{s})$ 振动与入射光 $\mathrm{p}(\mathrm{s})$ 振动方向是在一条直线上，这只有两种情况，正入射和掠入射，否则像斜入射那样，虽然两者的 $\mathrm{s}$ 振动是在一条直线上，但两者的 $\mathrm{p}$ 振动不在一条直线上，所谓“相反”或“一致”已经失去意义，这时应按实际需要作具体的针对性分析。现将反射相位是否突变的分析所得结论明确如下。
+
+\begin{enumerate}
+  \item \textbf{正入射时}。$n_1<n_2$，界面反射相位突变 $\pi$，有半波损；$n_1>n_2$，界面反射无相位突变，没有半波损。
+  \item \textbf{掠入射时}。$n_1<n_2$ 或 $n_1>n_2$，界面反射均有半波损。
+  \item \textbf{斜入射时}。参见图~\ref{fig:3.10}，人们关心的是，经薄膜上下界面反射的两束光 $1,2$ 之间的相位差，是否要添加 $\pi$ 的问题。以 $n_1<n_2>n_3$ 为例，设 $i_1<i_{\mathrm{B}}$，查相移曲线，对于上界面反射而言，$\delta_{\mathrm{p}}'=0$，这意味着反射 $\mathrm{p}$ 振动方向与设定的一致；$\delta_{\mathrm{s}}'=\pi$，这意味着反射 $\mathrm{s}$ 振动方向与设定的相反，见图；对于光束 $2$，经历两次透射和一次下界面反射，凡透射，$\delta_{\mathrm{p}}=\delta_{\mathrm{s}}=0$，$\mathrm{p},\mathrm{s}$ 振动均与设定的透射局部坐标架方向一致。而在下界面反射时，查相移曲线知悉 $\delta_{\mathrm{p}}'=\pi$，$\delta_{\mathrm{s}}'=0$，故标出实际振动方向如图所示。最后比较射向同一方向的两束光的线偏振态，发现两个 $\mathrm{p}$ 振动之间或两个 $\mathrm{s}$ 振动之间，方向恰巧相反。结论是，在 $n_1<n_2>n_3$ 且 $i_1<i_{\mathrm{B}}$ 条件下，经上下界面反射的两束光之间的实际相位差，应等于表观光程差 $\Delta L_0$ 带来的相位差，再加上因相位突变带来的 $\pi$，后者在膜厚 $h\to 0$ 时依然存在。仿照类似分析而获得的结论概括如下（限于 $i_1<i_{\mathrm{B}}$ 情形）：
+  \begin{enumerate}
+    \item 当 $n_1<n_2>n_3$，或 $n_1>n_2<n_3$，要计及相位突变 $\pi$，即实际光程差
+    \begin{equation}
+      \Delta L_{12} = \Delta L_0 \pm \frac{\lambda_0}{2}. \tag{3.36}
+    \end{equation}
+    \item 当 $n_1<n_2<n_3$，或 $n_1>n_2>n_3$，无相位突变，即实际光程差
+    \begin{equation}
+      \Delta L_{12} = \Delta L_0. \tag{3.37}
+    \end{equation}
+  \end{enumerate}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig3_10.tex}
+    \caption{分析薄膜上下界面反射的相位变化}
+    \label{fig:3.10}
+  \end{minipage}\hfill
+  \begin{minipage}{0.52\textwidth}
+    \centering
+    \input{figures/tikz/fig3_11.tex}
+    \caption{微波检测器测量射电星体仰角}
+    \label{fig:3.11}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+如图~\ref{fig:3.11} 所示，一微波检测器安装在湖滨高出水面 $0.5\,\mathrm{m}$ 处。一颗射电星体发射微波，其波长为 $21\,\mathrm{cm}$，自地平线徐徐升起，于是检测器先后指示出一系列讯号强度极大和极小。当第一个讯号极大出现时，射电星体相对地平线的仰角 $\theta$ 为多少？
+
+检测器接收的讯号是直射微波与水面反射微波的叠加和干涉，随着星体上升，仰角 $\theta$ 增大，表观波程差 $\Delta L_0$ 逐渐增加，使干涉强度显示周期性变化，$\Delta L_0=\overline{AC'}=2h\sin\theta$；由于仰角很小，接近掠入射，应当考虑水面反射引来的相位突变 $\pi$，故实际波程差
+\[\Delta L = \Delta L_0 + \frac{\lambda}{2} = 2h\sin\theta + \frac{\lambda}{2}.\]
+检测器讯号出现第一次极大时，$\Delta L=\lambda$，于是
+\[2h\sin\theta = \frac{\lambda}{2}, \quad \text{即} \quad
+  \theta = \arcsin\left(\frac{\lambda}{4h}\right) = \arcsin\left(\frac{21\times 10^{-2}}{4\times 0.5}\right) \approx 6^\circ.\]
+\end{example}
+
+\subsection*{维纳实验}
+
+光与物质的相互作用，本质上是光与电子的相互作用。光是电磁波，而运动电子既有电荷又有磁矩。在两者相互作用过程中，是光波中的电场起主要作用，还是磁场起主要作用，抑或电场磁场均起同等程度作用，能否从实验上对此作出令人信服的判决？著名的\textbf{维纳实验}对此作出了历史性的贡献。
+
+如图~\ref{fig:3.12}(a) 所示，让一束光正入射于一介质表面，产生一反射光波。这两列对头碰的行波，相干叠加而产生一驻波场，在表面上方空间产生一系列等间距的暗场（波节）与一系列等间距的亮场（波腹）。究竟表面是暗或亮，取决于反射光是否有半波损。实验上用一块乳胶干板置于界面上方，两者交棱为 $a_0$ 处，于是乳胶面上呈现一组明暗相间的干涉条纹。实验上发现 $a_0$ 处是一暗纹，从而确证了在乳胶照相这类光化学过程中，起作用的是光波中的电矢量，而不是磁矢量。因为按照菲涅耳公式，我们已经说明了 $n_1<n_2$、正入射时的反射光电矢量有半波损，即 $\bm{E}_1'$ 与 $\bm{E}_1$ 反向；而此时，按照电磁波的基本性质，有 $(\bm{E}_1\times\bm{H}_1)\parallel\bm{k}_1$，$(\bm{E}_1'\times\bm{H}_1')\parallel\bm{k}_1'$，于是确定 $\bm{H}_1'$ 与 $\bm{H}_1$ 同方向，即磁矢量无半波损，参见图~\ref{fig:3.12}(b)。实验上实际采用的介质板是一块经良好抛光的镜面，以增加反射率，从而提高了干涉条纹的衬比度，或者说，这增强了暗纹的黑度，使交棱处是否为暗纹的判断更为准确。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_12.tex}
+  \caption{维纳实验}
+  \label{fig:3.12}
+\end{figure}
+
+维纳（O. Wiener）进一步作了一个更加令人信服的实验，如图~\ref{fig:3.13} 所示，一束线偏振光以 $45^\circ$ 角入射于镜面，故入射光束与反射光束在空间正交。这样便出现电矢量之间、磁矢量之间，二者恰巧正交而另者恰巧平行的情况，即 $(\bm{E}_{1\mathrm{p}}\perp\bm{E}_{1\mathrm{p}}',\,\bm{H}_{1\mathrm{s}}\parallel\bm{H}_{1\mathrm{s}}')$，或 $(\bm{E}_{1\mathrm{s}}\parallel\bm{E}_{1\mathrm{s}}',\,\bm{H}_{1\mathrm{p}}\perp\bm{H}_{1\mathrm{p}}')$。正交者产生非相干叠加，平行者产生相干叠加。实验时，让入射光为 $\mathrm{s}$ 光，则电矢量 $\bm{E}_{1\mathrm{s}}$ 与 $\bm{E}_{1\mathrm{s}}'$ 平行，产生相干叠加，这时置于交叠区中的乳胶面板（图中以虚线表示），果然记录下明暗相间的条纹。这说明乳胶感光是电场所致。接着让入射光变为 $\mathrm{p}$ 光，则磁矢量 $\bm{H}_{1\mathrm{s}}$ 与 $\bm{H}_{1\mathrm{s}}'$ 同向产生相干叠加，这时乳胶面板上却没有显示明暗相间的条纹，而是一片均匀黑度，这说明乳胶感光对磁场无反应。这个实验中的入射线偏振光，可以来自左上方的一块镜面（图中未画出），让自然光以布儒斯特角入射于那块镜面，获得反射线偏振光，供本实验使用。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_13.tex}
+  \caption{进一步的维纳实验}
+  \label{fig:3.13}
+\end{figure}
+
+原子物理学可以估算出，光波中作用于电子电荷上的电场力，远大于作用于电子磁矩上的磁场力，这就从理论上解释了光与物质的相互作用，诸如乳胶感光、植物光合作用、动物视觉效应、光照皮肤发热和变色，等等，起主要作用的是光波场中的电场矢量。
+
+\section{反射光的偏振态}
+
+\subsection*{自然光入射时}
+
+反射光的偏振态，取决于入射光的偏振态和入射角，当然它也与折射率有关。分析反射光偏振态的依据，依然是复振幅反射率 $\widetilde{r}_{\mathrm{p}}$ 和 $\widetilde{r}_{\mathrm{s}}$，因为它们既含实振幅比，又含相位关系。
+
+图~\ref{fig:3.14} 显示了当 $n_1<n_2$、自然光入射时，反射光偏振态随入射角变化的景象。若 $n_1>n_2$，将会出现怎样景象，留给读者自己练习，显然，这时必须注意到又一个特殊的入射角，即全反射临界角 $i_{\mathrm{c}}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_14.tex}
+  \caption{自然光入射时反射光偏振态变化图像}
+  \label{fig:3.14}
+\end{figure}
+
+\subsection*{几个常用结果}
+
+\begin{enumerate}
+  \item 正入射时，若入射光为右旋偏振光，则反射光为左旋偏振光，$n_1>n_2$ 或 $n_1<n_2$ 均如此，这可从轴对称性分析而得以确认。
+  \item 当入射角为布儒斯特角 $i_{\mathrm{B}}$ 时，则反射光为线偏振 $\mathrm{s}$ 光，且线偏振方向垂直入射面，这与入射光的偏振态无关。
+  \item 当入射角大于全反射临界角 $i_{\mathrm{c}}$，若入射光为线偏振光，则反射光为椭圆偏振光，当然，这要求入射线偏振方向与入射面之夹角 $\alpha$ 既非 $0$ 又非 $\pi/2$，以使电矢量 $\mathrm{p}$ 分量和 $\mathrm{s}$ 分量同时存在。
+\end{enumerate}
+
+\section{全反射时的透射场——隐失波}
+
+\subsection*{问题提出}
+
+参见图~\ref{fig:3.15}，当入射角大于临界角，即 $\sin i_1>n_2/n_1$ 时，将出现全反射现象，实验观测和理论计算均证认，此时反射光强 $I_1'$ 等于入射光强 $I_1$，即光强全反射确实成立。这是否意味着，此时透射光场为零？如是，显然不能满足光波场（电磁场）的边值关系。究竟在全反射时的透射区间中出现了什么场景，这正是本节主题。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_15.tex}
+  \caption{全反射时的透射场问题}
+  \label{fig:3.15}
+\end{figure}
+
+\subsection*{导出隐失波函数}
+
+本章一开始就设定了三列基元波函数，其中折射波函数为
+\begin{align*}
+  \bm{E}(\bm{r},t) &= \widetilde{\bm{E}}_{20}\mathrm{e}^{\mathrm{i}(\bm{k}_2\cdot\bm{r}-\omega t)}, \\
+  \bm{k}_2\cdot\bm{r} &= k_{2x}x + k_{2y}y + k_{2z}z,
+\end{align*}
+在这之前，我们一直专注于讨论界面两侧且无限靠近界面，即 $z=0$ 时的两边光波场关系（菲涅耳公式），因而未曾涉及波矢分量 $k_{2z}$，现在我们关注透射区三维空间中的光场，这就必须考量 $k_{2z}$。
+
+为了满足波动方程给定的波速要求，有
+\[\frac{\omega}{k_2} = \frac{c}{n_2}, \quad \text{即} \quad k_2 = n_2 k_0, \quad k_0 = \frac{\omega}{c};\]
+为了满足电磁场边值关系，有
+\[\begin{cases}
+  k_{2x} = k_{1x}, \quad \text{而} \quad k_{1x} = k_1\sin i_1 = n_1 k_0\sin i_1, \\
+  k_{2y} = k_{1y} = 0.
+\end{cases}\]
+于是，波矢 $\bm{k}_2$ 的第三个分量 $k_{2z}$ 由下式决定\footnote{单从数学上算，根号前可取 $\pm$ 号两种结果，我们舍弃一负号取值，是因为它将导致振幅发散，这不符合物理实情。}：
+\begin{equation}
+  k_{2z} = \sqrt{k_2^2 - (k_{2x}^2 + k_{2y}^2)} = \sqrt{n_2^2 - (n_1\sin i_1)^2}\,k_0. \tag{3.38}
+\end{equation}
+当 $n_1\sin i_1<n_2$，即入射角小于全反射临界角时，$k_{2z}$ 为实数，此为正常情形，意味着透射区间中有一列折射行波；当 $n_1\sin i_1>n_2$，即过临界角入射时，$k_{2z}$ 为虚数，这是异常情况。引入虚数单位 $\mathrm{i}$ 改写 $k_{2z}$，
+\begin{equation}
+  k_{2z} = \mathrm{i}k_{2z}', \quad k_{2z}' = \sqrt{(n_1\sin i_1)^2 - n_2^2}\,k_0, \tag{3.39}
+\end{equation}
+这里，$k_{2z}'$ 为实数。最终导致过临界角时透射场波函数为
+\begin{equation}
+  \bm{E}_2(\bm{r},t) = \widetilde{\bm{E}}_{20}\cdot\mathrm{e}^{-k_{2z}' z}\cdot\mathrm{e}^{\mathrm{i}(k_{2x}x - \omega t)}. \tag{3.40}
+\end{equation}
+其中，第一个因子是复振幅矢量，可由菲涅耳公式给出；第二个因子表示振幅沿 $z$ 方向急剧衰减，且失去空间周期性，也就失去了波动性；第三个因子具有通常行波的时空周期性，它表示一列沿 $x$ 方向传播的行波。这一特质的波被称作 evanescent wave，它的中文译名先后出现过：倏逝波、衰逝波、急衰波和隐失波等，目前倾向于译作\textbf{隐失波}，以示该波振幅随空间急剧衰减而消失的性质。
+
+\subsection*{隐失波的穿透深度}
+
+综上所述，过临界角入射时，一方面是全反射，一方面是隐失波存在于第二种介质。这就是说，在第二种介质中仍有光波场存在，依然满足电磁场边值关系。隐失波的穿透深度 $d$ 定义为使振幅衰减为原来的 $1/\mathrm{e}$ 的空间距离，据此，
+\begin{equation}
+  d = \frac{1}{k_{2z}'} = \frac{\lambda_0}{2\pi\sqrt{(n_1\sin i_1)^2 - n_2^2}}. \tag{3.41}
+\end{equation}
+下面给出一组典型数据：
+\[n_1 = 1.5, \quad n_2 = 1.0, \quad i_{\mathrm{c}} \approx 42^\circ;\]
+$i_1=45^\circ$ 时，$d\approx\lambda_0/2$；$i_1=60^\circ$ 时，$d\approx\lambda_0/5$；$i_1=90^\circ$ 时，$d\approx\lambda_0/7$。
+
+粗略地看，隐失波的穿透深度为一波长量级。
+
+\subsection*{隐失波的特点}
+
+与通常行波作比较，隐失波具有以下特点。
+
+(1) 其波矢一个分量为实数，另一个分量为虚数。与此相对应，波矢分量 $k_{2x}$ 数值大于波矢总量 $k_2$，即
+\[k_{2x} = \sqrt{k_2^2 - k_{2z}^2} > k_2.\]
+
+(2) 其波动性，仅体现在沿界面 $x$ 方向为行波，而沿纵深 $z$ 方向无波动性。隐失波的等幅面与等相面并不一致，两者恰巧正交，如图~\ref{fig:3.16} 所示。凡是等相面与等幅面不重合一致的波，通称为非均匀波（inhomogeneous wave）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_16.tex}
+  \caption{隐失波图像}
+  \label{fig:3.16}
+\end{figure}
+
+(3) 沿界面 $x$ 方向行波的传播速度，由传播因子 $(k_{2x}x-\omega t)$ 给出，
+\[v_x = \frac{\omega}{k_{2x}} < v_2 = \frac{\omega}{k_2},\]
+注意到 $k_{2x}=k_{1x}=k_1\sin i_1$，$\omega/k_1=v_1$，得到沿界面行波的波速和波长为
+\begin{equation}
+  v_x = \frac{v_1}{\sin i_1}, \quad \lambda_x = \frac{2\pi}{k_{2x}} = \frac{\lambda_1}{\sin i_1}, \tag{3.42}
+\end{equation}
+这是一个蛮有意思的结果，介质 $2$ 中存在的隐失波，其速度和波长竟决定于介质 $1$ 中的行波速度和波长，而且还与入射角有关。当然，$\sin i_1$ 必须满足过临界条件，即 $\sin i_1>n_2/n_1$。
+
+(4) 隐失波的能流特征。过临界角全反射时的实振幅反射率已由 (3.34) 式证认为 $1$，因而光强反射率或光功率反射率也等于 $1$。这表明入射光能流，此时并未穿过界面进入第二介质。另一方面，在第二介质中又确实存在光波场即隐失波，但这并不违背能量守恒。的确，伴随着 $x$ 方向的行波，确有能量传输，其能流来自左侧无穷远，传至右侧无穷远，沿界面流动，自我循环，这是定态波建立之初所提供的。进一步理论分析表明，由 $E_x(t)\times H_y(t)$ 给出的能流 $S_z(t)$ 与 $E_y(t)\times H_x(t)$ 给出的能流 $S_z(t)$，各自时间平均值皆为零，即 $\langle S_z(t)\rangle=0$，沿纵深方向无电磁能流。总之，隐失波场中存在电磁场，却无能流从第一种介质通过界面输入第二种介质。
+
+(5) 由电磁场边值关系还可以断定，在第二种介质中 $E_x$ 不为零，这意味着沿界面行波方向存在电场分量，隐失波不是单纯的横波。对此数学描写如下。隐失波函数（略写下脚标 $2$）为
+\[\bm{E}(\bm{r},t) = \widetilde{\bm{E}}_0\mathrm{e}^{-k_z' z}\cdot\mathrm{e}^{\mathrm{i}(k_x x - \omega t)},\]
+其中复振幅矢量含三个分量，即 $\widetilde{\bm{E}}_0(\widetilde{E}_{0x},\widetilde{E}_{0y},\widetilde{E}_{0z})$。根据电磁场麦克斯韦方程组之一——均匀介质空间中电场散度为零，即
+\[\nabla\cdot\bm{E} = 0, \quad \text{或} \quad \frac{\partial E_x}{\partial x} + \frac{\partial E_y}{\partial y} + \frac{\partial E_z}{\partial z} = 0,\]
+于是
+\[(\mathrm{i}k_x\widetilde{E}_{0x} - k_z'\widetilde{E}_{0z})\mathrm{e}^{-k_z' z}\cdot\mathrm{e}^{\mathrm{i}(k_x x - \omega t)} = 0,\]
+这是对任何时空变量 $(\bm{r},t)$ 都必须满足的方程，其解应是系数恒为零，
+\begin{equation}
+  \mathrm{i}k_x\widetilde{E}_{0x} - k_z'\widetilde{E}_{0z} = 0, \quad
+  \frac{\widetilde{E}_{0x}}{\widetilde{E}_{0z}} = -\mathrm{i}\frac{k_z'}{k_x}
+  = -\mathrm{i}\frac{\sqrt{(n_1\sin i_1)^2 - n_2^2}}{n_1\sin i_1}. \tag{3.43}
+\end{equation}
+这表明，由 (3.40) 式描述的沿 $x$ 方向传播的隐失波，既有纵波成分 $E_{0x}\mathrm{e}^{-k_z' z}\mathrm{e}^{\mathrm{i}(k_x x-\omega t)}$，又含横波成分 $E_{0z}\mathrm{e}^{-k_z' z}\mathrm{e}^{\mathrm{i}(k_x x-\omega t)}$，两者之间相位差 $\pi/2$。
+
+\subsection*{隐失波场的能流分析}
+
+为了弄清楚隐失波场中能流图像，就必须考量电场 $\bm{E}$ 与磁场 $\bm{H}$ 的数值关系，尤其是两者的相位关系。为此，我们回忆起第 2 章 2.1 节，根据旋度方程 $\nabla\times\bm{E}=-\mu\mu_0\partial\bm{H}/\partial t$ 导出的 (2.7) 式，
+\[\mu\mu_0\bm{H} = \frac{1}{\omega}\bm{k}\times\bm{E}, \quad \text{即} \quad
+  \bm{H} = b\,\bm{k}\times\bm{E}, \quad b = \frac{1}{\mu\mu_0\omega}\text{（常数）},\]
+按叉乘运算规则将其展开为分量形式：
+\[\begin{cases}
+  H_x = b(k_y E_z - k_z E_y) = -bk_z E_y = -b\mathrm{i}k_z' E_y, & (k_y=0); \\[4pt]
+  H_y = b(k_z E_x - k_x E_z) = -b\dfrac{k^2}{k_x}E_z = -b\mathrm{i}\dfrac{k^2}{k_z'}E_x, & \text{（用了 (3.43) 式）}; \\[8pt]
+  H_z = b(k_x E_y - k_y E_x) = bk_x E_y, & (k_y=0).
+\end{cases}\]
+在上式中，我们注意到 $H_x$ 与 $E_y$ 之间相位差 $\pi/2$，$H_y$ 与 $E_x$ 之间相位差也是 $\pi/2$；而 $H_y$ 与 $E_z$ 之间相位差 $\pi$，$H_z$ 与 $E_y$ 之间相位一致。从而导致能流 $\bm{S}$ 有如下景象：
+\begin{equation}
+  \left.\begin{aligned}
+    H_z &= bk_x E_y \xrightarrow{(E_y\times H_z)} S_x \parallel x\text{ 轴向}, \\
+    H_y &= -b\frac{k^2}{k_x}E_z \xrightarrow{(E_z\times H_y)} S_x \parallel x\text{ 轴向}; \\
+    H_x &= -b\mathrm{i}k_z' E_y \xrightarrow{(E_y\times H_x)} S_z(t), \quad \langle S_z(t)\rangle = 0, \\
+    H_y &= -b\mathrm{i}\frac{k^2}{k_z'}E_x \xrightarrow{(E_x\times H_y)} S_z(t), \quad \langle S_z(t)\rangle = 0.
+  \end{aligned}\right\} \tag{3.44}
+\end{equation}
+我们以往曾有过这样的计算经验，凡是两个同频简谐量，相位差为 $\pm\pi/2$ 时，则其乘积的时间平均值为零。比如，交流电路中的纯电感元件或电容元件，其电压与电流之间有 $\pi/2$ 相位差，以致其平均消耗功率为零，或者说它们不是耗能元件而是储能元件。目前，由于 $E_x$ 与 $H_y$ 之间，或 $E_y$ 与 $H_x$ 之间均有相位差 $\pi/2$，致使沿纵深 $z$ 方向的平均电磁能流密度为零，虽然瞬时能流密度并非时时为零。这 $\pi/2$ 的相位差根源于波矢分量 $k_z=\mathrm{i}k_z'$ 为一虚数。沿 $z$ 方向平均能流为零与沿 $z$ 方向失去波动性是一致的，均表明隐失波不具有辐射场性质，是一种局域性的特殊波场。
+
+\subsection*{隐失波实验现象与应用}
+
+图~\ref{fig:3.17} 所示的实验可用来说明隐失波的存在和作用。让一束光射入一棱镜发生内全反射；再取另一个棱镜逐渐接近但不接触第一个棱镜界面，于是出现原全反射方向光强下降，而在入射直进方向生成一束光，从第二个棱镜射出；这时，再小心地让第二个棱镜更靠近一点第一个棱镜，发现原全反射方向光强进一步减弱，而直射光强随之增强。这一现象称作\textbf{受抑全反射}，它是一种光学隧道效应。这一现象根源于内全反射时在界面外侧空气中存在一隐失波场。当第二个棱镜界面接近第一个棱镜界面而进入这隐失波场时，便在第二个棱镜中生发出一行波。简言之，通过隐失波场的耦合而改变了行波的能流分配。图~\ref{fig:3.18} 显示，当一金属刀口逐渐接近棱镜全反射界面，到十分接近时，刀口倏地发出亮光，这一现象同样是隐失场耦合所致。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.66\textwidth}
+    \centering
+    \input{figures/tikz/fig3_17.tex}
+    \caption{受抑全反射现象——光学隧道效应}
+    \label{fig:3.17}
+  \end{minipage}\hfill
+  \begin{minipage}{0.30\textwidth}
+    \centering
+    \input{figures/tikz/fig3_18.tex}
+    \caption{金属刀口进入隐失场}
+    \label{fig:3.18}
+  \end{minipage}
+\end{figure}
+
+通过全反射时透射区中隐失场的耦合，而实现能流的转移和传输，目前已应用于导波光学。参见图~\ref{fig:3.19}，一衬底上敷有一层薄薄的介质膜，旨在传输光讯号。可以设想，如果在介质膜端面直接输入光讯号，由于端面很薄以致有明显的衍射效应，而使这种输入的效率很低，或者说其衍射损耗很大。若采用如图~\ref{fig:3.19} 所示的方式，通过棱镜全反射生成的隐失场的耦合，诱发出一列行波沿膜层方向传输，耦合效率便大大提高，可达 $80\%$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_19.tex}
+  \caption{利用隐失波耦合而实现光波导}
+  \label{fig:3.19}
+\end{figure}
+
+\subsection*{古斯-哈恩森位移}
+
+以上关于隐失波性质的研究，是以平面波的基元函数而展开的。实际上入射光束的波前总是有限的。理论上是将有限截面的均匀波前，看为一系列不同方向的平面波的叠加，因而以平面波为基元函数所得结论，依旧具有普遍适用性，只不过在具体性质上却可能表现出更加丰富的内容，其中一典型现象就是\textbf{古斯-哈恩森位移}（Goos-Haenchen displacement）。如图~\ref{fig:3.20} 所示，当一窄光束过临界角入射时，反射点与入射点不在同一处，全反射光束有了一个位移量 $\Delta$；进一步的实验还表明，$\mathrm{p}$ 光位移量 $\Delta_{\mathrm{p}}$ 与 $\mathrm{s}$ 光位移量 $\Delta_{\mathrm{s}}$ 并不相等。这一光束位移现象表明，入射光束似乎穿过界面，透入第二种介质一薄层，尔后再全反射回到第一种介质。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_20.tex}
+  \caption{窄光束过临界角入射时的位移现象}
+  \label{fig:3.20}
+\end{figure}
+
+对古斯-哈恩森位移可作如下定性解释。窄光束含一系列不同方向的平面波，其中有一些平面波成分，其入射方向小于临界角，按通常折射定律和反射定律产生折射光波和反射光波；另有一些平面波成分，其入射角大于临界角，产生隐失波于第二种介质，还产生一系列全反射波于第一种介质，尤其后者有着复杂的相位关系；当然，其中最强的平面波成分还是沿原光束入射方向的，它相当于零级衍射波。将这些成分的反射波再合成，就得到实验上观测到的反射光束。由于这些反射光成分之间的振幅关系和相位关系发生了变化，导致合成结果仍是窄光束却有了位移。对此仔细的理论推演本书从略。
+
+\section{近场扫描光学显微镜}
+
+\subsection*{工作原理}
+
+近场扫描光学显微镜（near scanning optical microscope，缩写符号为 NSOM），它兴起于 20 世纪的 80 年代初，这几乎与电子扫描隧道显微镜诞生于同时期。由于它具有若干独特功能，立即引起科技界的极大兴趣，在 20 世纪 90 年代取得了长足的进展，并由此出现了一个新的研究领域——近场科学与近场技术。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_21.tex}
+  \caption{NSOM 工作原理示意图}
+  \label{fig:3.21}
+\end{figure}
+
+NSOM 工作原理如图~\ref{fig:3.21} 所示。一个表面微结构的样品，紧贴于棱镜上界面，光束从棱镜一侧入射，在上界面发生内全反射，因而在样品及其邻近区域存在一隐失场；一光纤探针接近样品表面，通过隐失场耦合，针尖响应了一光强信号输出；接着，由光电倍增管、$(xyz)$ 三维运动机构、反馈和压电晶体管，构成了一个横向 $(xy)$ 扫描和纵距 $z$ 测距系统，以保证在二维扫描过程中针尖与样品表面的距离精确地维持不变。由于隐失场振幅随纵向距离 $z$ 按指数衰减，反应相当敏感，当样品表面有精微起伏，测控系统便产生一控制信号，使针尖适时升降。于是，我们从控制信号中获得了全反射界面上样品的图像。
+
+\subsection*{独特功能}
+
+NSOM 的优点可以概括为四条：
+\begin{enumerate}
+  \item \textbf{高分辨}。传统光学显微镜的分辨本领极限为 $\frac{\lambda}{2}\sim 200\text{—}300\,\mathrm{nm}$，而目前 NSOM 的分辨本领已达 $12\text{—}50\,\mathrm{nm}$。从上述工作原理的介绍中，可以看到决定 NSOM 分辨本领的要素是针尖尺寸、扫描位移精度和纵距测控精度。
+  \item \textbf{样品宽容}。用于 NSOM 的样品可以是固体或液体，可以是绝缘介质、磁性材料、金属或半导体，且无需对样品作特殊加工或处理。NSOM 具有的这种无损和多样化的样品宽容性，明显地优于电子显微镜。
+  \item \textbf{环境宽松}。NSOM 可在大气环境下直接运作，也可以在设定的特殊环境下工作，它自身对测量环境无特别要求，更不苛求真空条件，像电子显微镜那样。
+  \item \textbf{衬度多样}。NSOM 针尖提取光信号的方式也是多样的，除图~\ref{fig:3.21} 所示的全内反射造成的隐失场耦合方式外，还有其他几种方式，比如光的吸收、反射和荧光，参见图~\ref{fig:3.22}。多样化的衬度机制，大大扩展了 NSOM 的应用范围。在这几种衬度机制中，似乎看不出有隐失场，其实它是存在的，因为超精细结构的衍射将产生隐失场，从而限制了衍射用于结构分析的精度，其分辨本领极限为波长 $\lambda$ 量级，这就更能体现出 NSOM 高分辨（达 $\lambda/10$）的优越性。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_22.tex}
+  \caption{适用于 NSOM 的其他几种衬度机制}
+  \label{fig:3.22}
+\end{figure}
+
+目前在 NSOM 上开展的研究有：检测材料纳米尺度光学性质的非均匀性，比如观察半导体微腔激光器发光的均匀性，观察 $\mathrm{Si}$ 分形结构和 $\mathrm{Si}$ 单晶的结构与荧光；观测生物样品荧光性质以及单分子检测，期望用于对生物大分子光合过程的动态观察；观测纳米材料的近场光谱，因为现行的所有光谱仪测量的皆是远场光谱，而理论和实验均已证认，传播过程中光场的光谱将发生变化，即使光波传播于自由空间，NSOM 提供了一种近场光谱的测量手段，这无疑对分析纳米材料结构和性能大有帮助（见图~\ref{fig:3.23}）。研制性能更为优越的或不同工作机制的 NSOM，自然也是这一领域的研究课题。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_23.tex}
+  \caption{近场光谱不同于远场光谱}
+  \label{fig:3.23}
+\end{figure}
+
+总之，近场扫描光学显微镜将光学探测手段深入到纳米尺度亦即分子尺度，开辟了纳米尺度微结构研究和纳米尺度材料光学性质研究的新领域，它的无损和多样化的样品种类与衬度机制，也为生物、化学和医学提供了新的研究手段。
+
+\subsection*{申奇的构想}
+
+英国人申奇（E. H. Synge）致力于研究如何提高显微镜的分辨本领，并就此与爱因斯坦多次书信往来，论述自己的设想。在爱因斯坦的大力鼓励下，他终于在 1928 年正式发表论文，题为 \textit{Suggested Method for Extending Microscope Resolution into the Ultra-Microscopic Region}——《将显微镜的分辨本领扩展到超显微区的建议》。文中认为，该新型显微镜的分辨率极限可达 $100\,\text{\AA}$ 即 $10\,\mathrm{nm}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_24.tex}
+  \caption{申奇构想的新型显微镜结构}
+  \label{fig:3.24}
+\end{figure}
+
+申奇构想的新型显微镜的结构如图~\ref{fig:3.24} 所示，他归纳的设计方案和技术要点如下：
+\begin{enumerate}
+  \item 在不透明的平板或薄膜上，制备出一个近乎 $10\,\mathrm{nm}$ 的小孔，置于生物样品切片正下方，两者间隔近 $10\,\mathrm{nm}$。
+  \item 入射光通过平板小孔照明样品，透过样品的光被显微镜聚焦到光电池上。
+  \item 保持入射光源强度不变，通过 $10\,\mathrm{nm}$ 的步距，在两个横方向上移动样品，使入射光点沿样品平面网格状扫描样品。
+\end{enumerate}
+
+今天人们惊奇地发掘出，70 多年前申奇先生的论文实际上已完整地提出了当今近场扫描光学显微镜的设计要求和技术关键，那就是 $3$ 个 $10\,\mathrm{nm}$ 技艺——小孔或探针尺寸约 $10\,\mathrm{nm}$，扫描位移精度约 $10\,\mathrm{nm}$，针尖与样品距离约 $10\,\mathrm{nm}$。可以想见，申奇提出的这种新型显微镜的实现，有赖于光、机、电三方面高精尖技术的成熟，只有到了 20 世纪下半叶才具备这一客观的技术条件。
+
+\subsection*{性能比较}
+
+为什么近场扫描光学显微镜能够突破传统显微镜的分辨率极限？尤其是看到了在申奇的构图中，依然有一传统显微镜将样品信息聚焦于记录介质上，便更令人深思去探究这一问题。其实，两者的根本区别在于测量原理或测量制式上，现将由此引起的一系列特点列于表~\ref{tab:3.3} 一览。
+
+\begin{table}[htbp]
+  \centering
+  \caption{近场扫描光学显微镜与传统光学显微镜的比较}
+  \label{tab:3.3}
+  \small
+  \begin{tabular}{p{3.0cm}p{4.6cm}p{4.6cm}}
+    \toprule
+    性能比较 & 传统光学显微镜 & 近场扫描光学显微镜 \\
+    \midrule
+    样品信息采集方式 & 物像共轭关系——成像 & 探针近场逐点扫描 \\
+    测量制式 & 同时制 & 循序制 \\
+    总响应与像元之关系 & 叠加$\cdot$卷积 & 无叠加$\cdot$不卷积 \\
+    分辨率受限因素 & 镜头衍射（艾里斑） & 针尖尺寸、扫描位移精度 \\
+    分辨率极限量级 & $\dfrac{\lambda}{2}\sim 300\,\mathrm{nm}$ & 目前水平 $10\text{—}50\,\mathrm{nm}$ \\
+    技术要点 & 镜头设计（消像差）、高像质、高数值孔径 & 精细的针尖、精密的位移、对近场距离的高灵敏测控 \\
+    涉及的光波场 & 夫琅禾费衍射场 & 过临界角的透射隐失场、超精细结构的衍射隐失场 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+人类发明放大镜、望远镜和显微镜，旨在增长视觉识别客体结构细节的能力。二百多年以来，人类一直为不断提高显微镜分辨本领而努力创新，图~\ref{fig:3.25} 粗略地显示这一领域的历史进程和目前水平。虽然近场扫描光学显微镜的分辨本领目前还弱于场离子显微镜和电子扫描隧道显微镜，它仍以具有多方面的优点而成为显微技术领域中一个颇为人们青睐的新工具。图~\ref{fig:3.26} 是生命科学中近场扫描光学显微镜实测的几幅图像。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_25.tex}
+  \caption{为提高显微镜分辨率的历史概况}
+  \label{fig:3.25}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_26.tex}
+  \caption{(a) 为剪切力形貌图，(b)、(c) 分别为双光子和三光子荧光图。图取自：Attila Jenei, Achim K. Kirsch, Vinod Subramaniam, etc. \textit{Biophysical Society}, Vol.~76, 1092 (1999).}
+  \label{fig:3.26}
+\end{figure}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+\textbf{3.1} 光矢量与入射面之夹角被简称为振动的方位角或偏振角。设入射的线偏振光的方位角为 $\alpha_1$，而入射角为 $i_1$。试证明，反射线偏振光的方位角 $\alpha_1'$ 和折射线偏振光的方位角 $\alpha_2$ 分别由以下两式给出：
+\[\tan\alpha_1' = -\frac{\cos(i_2 - i_1)}{\cos(i_2 + i_1)}\tan\alpha_1, \quad
+  \tan\alpha_2 = \frac{n_2\cos i_1 + n_1\cos i_2}{n_1\cos i_1 + n_2\cos i_2}\tan\alpha_1.\]
+% TODO: 原书习题3.1第二式右端印作 \tan\alpha_1'，核对物理推导应为 \tan\alpha_1。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.2} 一束线偏振光从空气入射到玻璃表面上，其入射角恰巧为布儒斯特角，而方位角为 $20^\circ$，试求反射线偏振和折射线偏振的方位角 $\alpha_1'$ 和 $\alpha_2$。设玻璃折射率为 $1.56$。
+
+\noindent$\cdot$ 答 $\cdot$ $\alpha_1' = 90^\circ$，$\alpha_2 \approx 18^\circ 18'$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.3} 试计算：
+\begin{enumerate}
+  \item 光从空气入射于水面的布儒斯特角 $i_{\mathrm{B}}$，水的折射率为 $4/3$。
+  \item 一束自然光从水入射于某种玻璃表面上，当入射角为 $50.82^\circ$ 时反射光成为线偏振光，该玻璃的折射率为多少？
+\end{enumerate}
+
+\noindent$\cdot$ 答 $\cdot$ (1) $i_{\mathrm{B}}\approx 53^\circ 8'$，(2) $n\approx 1.636$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.4} 设入射光、反射光和折射光的总光功率分别为 $\mathcal{W}_1,\mathcal{W}_1'$ 和 $\mathcal{W}_2$，则总光功率的反射率 $\mathcal{R}$ 和透射率 $\mathcal{T}$ 定义为
+\[\mathcal{R} = \frac{\mathcal{W}_1'}{\mathcal{W}_1}, \quad \mathcal{T} = \frac{\mathcal{W}_2}{\mathcal{W}_1}.\]
+下面的问题均系 $(\mathcal{R},\mathcal{T})$ 与 $(\mathcal{R}_{\mathrm{p}},\mathcal{T}_{\mathrm{p}}),(\mathcal{R}_{\mathrm{s}},\mathcal{T}_{\mathrm{s}})$ 的关系。
+\begin{enumerate}
+  \item 当入射光为线偏振光且其方位角为 $\alpha$ 时，试证明
+  \[\mathcal{R} = \mathcal{R}_{\mathrm{p}}\cos^2\alpha + \mathcal{R}_{\mathrm{s}}\sin^2\alpha, \quad
+    \mathcal{T} = \mathcal{T}_{\mathrm{p}}\cos^2\alpha + \mathcal{T}_{\mathrm{s}}\sin^2\alpha.\]
+  \item 当入射光为自然光时，试证明 $\mathcal{R}=\frac{1}{2}(\mathcal{R}_{\mathrm{p}}+\mathcal{R}_{\mathrm{s}})$，$\mathcal{T}=\frac{1}{2}(\mathcal{T}_{\mathrm{p}}+\mathcal{T}_{\mathrm{s}})$。
+  \item 当入射光为圆偏振光时，试证明 $\mathcal{R}=\frac{1}{2}(\mathcal{R}_{\mathrm{p}}+\mathcal{R}_{\mathrm{s}})$，$\mathcal{T}=\frac{1}{2}(\mathcal{T}_{\mathrm{p}}+\mathcal{T}_{\mathrm{s}})$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.5} 一线偏振光以 $45^\circ$ 角入射于一玻璃面，其方位角为 $60^\circ$，玻璃折射率为 $1.50$。求：
+\begin{enumerate}
+  \item 光功率反射率 $\mathcal{R}$ 和透射率 $\mathcal{T}$。
+  \item 若改为自然光入射，$\mathcal{R}$ 和 $\mathcal{T}$ 变为多少？
+\end{enumerate}
+
+\noindent$\cdot$ 答 $\cdot$ (1) $\mathcal{R}\approx 7\%$，$\mathcal{T}\approx 93\%$；(2) $\mathcal{R}\approx 5\%$，$\mathcal{T}\approx 95\%$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.6} 如图所示，一束自然光入射于一平板玻璃，现观测到反射光强 $I_1=0.1I_0$。求：
+\begin{enumerate}
+  \item 图中标出的各光束 $2,3,4$ 其光功率 $\mathcal{W}_2,\mathcal{W}_3,\mathcal{W}_4$ 为多少？设最初入射光功率为 $\mathcal{W}_0$，并忽略吸收。
+  \item 若要求出光强比 $I_2/I_0$，还应当给出什么条件？
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig3_ex6.tex}
+  \captionof{figure}{习题 3.6 图}
+\end{center}
+
+\noindent$\cdot$ 答 $\cdot$ (1) $\mathcal{W}_2=0.90\mathcal{W}_0$，$\mathcal{W}_3\approx 0.09\mathcal{W}_0$，$\mathcal{W}_4\approx 0.81\mathcal{W}_0$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.7} 在光于介质表面的反射和折射实验中，获得以下测量数据：入射角 $i_1\approx 75^\circ$，折射角 $i_2\approx 40^\circ$，总光强反射率 $R\approx 30\%$，试求出：
+\begin{enumerate}
+  \item 总振幅反射率 $r$，总光功率反射率 $\mathcal{R}$；
+  \item 总光功率透射率 $\mathcal{T}$，总光强透射率 $T$ 和总振幅透射率 $t$；
+  \item 这入射光是自然光吗？它可能是何种偏振态？
+\end{enumerate}
+
+\noindent$\cdot$ 答 $\cdot$ (1) $r\approx 55\%$，$\mathcal{R}\approx 30\%$；(2) $\mathcal{T}\approx 70\%$，$T\approx 24\%$，$t\approx 40\%$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.8} 如图所示，它是一个由半导体材料砷化镓（GaAs）制成的发光管，其管芯（$AB$）为发光区，直径 $d$ 约 $3\,\mathrm{mm}$。为了避免全反射，发光管上部被研磨成半球形，以使管芯发出的光有最大的透射率向外发射。若要求发光区周边 $A,B$ 发的光不发生全反射，那半球的半径 $r$ 应当为多少？已知 GaAs 的折射率为 $3.4$，对其发光的光波波长为 $0.9\,\mu\mathrm{m}$。
+\begin{center}
+  \input{figures/tikz/fig3_ex8.tex}
+  \captionof{figure}{习题 3.8 图}
+\end{center}
+
+\noindent$\cdot$ 答 $\cdot$ $r>n\frac{d}{2}\approx 5.1\,\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.9} 计算玻片组的偏振度。取用三块平板玻璃叠放一起，其折射率为 $1.64$。当一束自然光以布儒斯特角 $i_{\mathrm{B}}$ 入射时，
+\begin{enumerate}
+  \item 最终从这玻片组透射出来的光其偏振度 $p$ 为多少？
+  \item 其中所含 $\mathrm{s}$ 光的强度 $I_{\mathrm{s}}$ 与强度 $I_{\mathrm{p}}$ 之比值为多少？
+\end{enumerate}
+
+\noindent$\cdot$ 答 $\cdot$ (1) $p\approx 60\%$，(2) $I_{\mathrm{s}}/I_{\mathrm{p}}\approx 25\%$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{3.10} 考察过临界角时全反射光的相位变化情况。设一光束由玻璃入射于空气，且入射角已超过临界角 $i_{\mathrm{c}}$，玻璃折射率为 $1.68$。
+\begin{enumerate}
+  \item 取用一张坐标纸来绘制反射 $\mathrm{s}$ 光和 $\mathrm{p}$ 光的相移 $\delta_{\mathrm{s}}'(i)$ 曲线和 $\delta_{\mathrm{p}}'(i)$ 曲线，要求横坐标即入射角 $i$ 在 $i_{\mathrm{c}}\text{—}\pi/2$ 范围中至少选取 $6$ 个数据点。
+  \item 利用这两条曲线找出相移差值 $\delta(i)=\delta_{\mathrm{p}}'(i)-\delta_{\mathrm{s}}'(i)$ 的最大值 $\delta_{\mathrm{M}}$ 和相应的入射角 $i_{\mathrm{M}}$。
+  \item 设入射光为一线偏振光，其方位角在一、三象限即 $\varphi_{1\mathrm{s}}=\varphi_{1\mathrm{p}}=0$，当入射角为 $60^\circ$ 时，问反射光的两个正交振动之间的相位差 $\delta=\varphi_{1\mathrm{s}}'-\varphi_{1\mathrm{p}}'$ 为多少？其合成的椭圆偏振光是左旋的还是右旋的？
+  \item 当入射角为 $45^\circ$ 或 $75^\circ$ 时，在透射区即空气中存在的隐失波的穿透深度 $d_1$ 或 $d_2$ 为多少？设光波长为 $633\,\mathrm{nm}$。
+\end{enumerate}
+
+\noindent$\cdot$ 答 $\cdot$ (4) $d_1\approx\lambda/4$，$d_2\approx\lambda/8$。
+\end{exercise}

@@ -1,0 +1,74 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Column headers
+  \node[font=\small] at (-0.6, 5.1) {$n$};
+  \node[font=\small] at (0.6, 5.1) {$l=0$};
+  \node[font=\small] at (2.1, 5.1) {$l=1$};
+  \node[font=\small] at (3.6, 5.1) {$l=2$};
+  \node[font=\small] at (5.1, 5.1) {$l=3$};
+
+  % n = infinity (ionization limit)
+  \node[font=\small] at (-0.6, 4.7) {$\infty$};
+  \draw[thick, densely dashed] (0, 4.7) -- (5.8, 4.7);
+  \node[above right, font=\small] at (5.65, 4.7) {电离极限};
+
+  % n = 4
+  \node[font=\small] at (-0.6, 4.35) {$4$};
+  \draw[thick] (0.1, 4.35) -- (1.1, 4.35) node[midway, below, font=\small] {$4\mathrm{s}$};
+  \draw[thick] (1.6, 4.35) -- (2.6, 4.35) node[midway, below, font=\small] {$4\mathrm{p}$};
+  \draw[thick] (3.1, 4.35) -- (4.1, 4.35) node[midway, below, font=\small] {$4\mathrm{d}$};
+  \draw[thick] (4.6, 4.35) -- (5.6, 4.35) node[midway, below, font=\small] {$4\mathrm{f}$};
+
+  % n = 5 (thin line close to inf)
+  \draw[thin] (0.1, 4.53) -- (1.1, 4.53);
+  \draw[thin] (1.6, 4.53) -- (2.6, 4.53);
+  \draw[thin] (3.1, 4.53) -- (4.1, 4.53);
+  \draw[thin] (4.6, 4.53) -- (5.6, 4.53);
+
+  % n = 3
+  \node[font=\small] at (-0.6, 3.7) {$3$};
+  \draw[thick] (0.1, 3.7) -- (1.1, 3.7) node[midway, below, font=\small, fill=white, inner sep=0.5pt] {$3\mathrm{s}$};
+  \draw[thick] (1.6, 3.7) -- (2.6, 3.7) node[midway, below, font=\small] {$3\mathrm{p}$};
+  \draw[thick] (3.1, 3.7) -- (4.1, 3.7) node[midway, below, font=\small] {$3\mathrm{d}$};
+
+  % n = 2
+  \node[font=\small] at (-0.6, 2.7) {$2$};
+  \draw[thick] (0.1, 2.7) -- (1.1, 2.7) node[midway, below, font=\small] {$2\mathrm{s}$};
+  \draw[thick] (1.6, 2.7) -- (2.6, 2.7) node[midway, below, font=\small] {$2\mathrm{p}$};
+
+  % n = 1
+  \node[font=\small] at (-0.6, 0.0) {$1$};
+  \draw[thick] (0.1, 0.0) -- (1.1, 0.0) node[midway, below, font=\small] {$1\mathrm{s}$};
+
+  % H_alpha transitions
+  \draw[thick, ->] (0.7, 3.7) -- (1.9, 2.7);
+  \node[left, font=\footnotesize] at (1.15, 3.18) {$\mathrm{H}_\alpha$};
+  \draw[thick, ->] (2.0, 3.7) -- (0.75, 2.7);
+  \node[right, font=\footnotesize] at (1.45, 3.18) {$\mathrm{H}_\alpha$};
+  \draw[thick, ->] (3.45, 3.7) -- (2.35, 2.7);
+  \node[right, font=\footnotesize] at (2.95, 3.18) {$\mathrm{H}_\alpha$};
+
+  % Lower inset: Balmer series and zoomed H_alpha doublet
+  \begin{scope}[shift={(3.2, 0.35)}]
+    % Balmer series stick spectrum
+    \node[above, font=\small] at (0.85, 1.85) {氢原子的巴耳末线系};
+    \draw[thick] (0.2, 1.25) -- (0.2, 1.80) node[left, font=\small] {$\mathrm{H}_\alpha$};
+    \draw[thick] (1.05, 1.25) -- (1.05, 1.78);
+    \draw[thick] (1.45, 1.25) -- (1.45, 1.78);
+    \draw[thick] (1.68, 1.25) -- (1.68, 1.78);
+    \draw[thick] (1.82, 1.25) -- (1.82, 1.78);
+    \draw[thick] (1.92, 1.25) -- (1.92, 1.78);
+
+    % Zoom lines
+    \draw[thin] (0.2, 1.25) -- (-1.65, 0.3);
+    \draw[thin] (0.2, 1.25) -- (1.45, 0.3);
+    \node[font=\footnotesize] at (0.2, 0.90) {$\times 40\,000$};
+
+    % Doublet profile
+    \draw[thick, ->] (-2.8, 0.0) -- (2.8, 0.0) node[right] {$\tilde{\nu}$};
+    \draw[thick, smooth, domain=-1.9:1.9, samples=100]
+      plot (\x, {0.55*exp(-(\x+0.42)^2/0.16) + 0.42*exp(-(\x-0.45)^2/0.16)});
+    \draw[thin, <-] (-0.52, 0.32) -- (-1.1, -0.02);
+    \draw[thin, <-] (0.40, 0.25) -- (-1.1, -0.02);
+    \node[left, font=\small, align=center] at (-1.05, 0.15) {$\mathrm{H}_\alpha$线的\\[-2pt]双重结构};
+  \end{scope}
+\end{tikzpicture}

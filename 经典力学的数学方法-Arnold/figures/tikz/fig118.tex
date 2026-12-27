@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Clip a 3D-like grid inside a smooth rigid body contour
+  \begin{scope}
+    \clip plot[smooth cycle, tension=0.78] coordinates {
+      (-1.9,-0.5) (-1.7,0.9) (-0.5,1.5) (1.2,1.35) (2.0,0.3) (1.6,-1.0) (0.2,-1.35) (-1.1,-1.1)
+    };
+    \fill[blue!6] (-2.2,-1.6) rectangle (2.2,1.8);
+    \draw[gray!55, very thin, step=0.42] (-2.2,-1.6) grid (2.2,1.8);
+    % Highlight one small volume element \Delta Q_i
+    \fill[blue!35, draw=blue!75!black, thick] (0.42,0.0) rectangle (0.84,0.42);
+  \end{scope}
+
+  % Outer contour of the rigid body
+  \draw[thick] plot[smooth cycle, tension=0.78] coordinates {
+    (-1.9,-0.5) (-1.7,0.9) (-0.5,1.5) (1.2,1.35) (2.0,0.3) (1.6,-1.0) (0.2,-1.35) (-1.1,-1.1)
+  };
+
+  % Callout for \Delta Q_i
+  \node[blue!75!black] (lbl) at (2.55,1.05) {$\Delta \bm{Q}_i$};
+  \draw[->, thick, blue!75!black] (lbl) -- (0.86,0.32);
+
+  % Origin / axis e
+  \coordinate (O) at (-2.45,-1.25);
+  \draw[->, thick, red!75!black] (O) -- (-0.95,1.85) node[above left, inner sep=1.5pt] {$\bm{e}$};
+  \draw[dashed, red!75!black] (-1.62,0.46) -- (0.63,0.21) node[midway, above, fill=white, inner sep=1pt] {$r(\bm{Q}_i)$};
+\end{tikzpicture}

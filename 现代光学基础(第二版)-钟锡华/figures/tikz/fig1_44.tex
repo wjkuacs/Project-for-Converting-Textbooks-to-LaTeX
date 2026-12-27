@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.88, >=Latex]
+  \draw[very thick] (-2.8,0) -- (2.8,0);
+  \coordinate (S) at (-2.0,1.6);
+  \coordinate (P) at (2.0,1.25);
+  \coordinate (A) at (-2.4,0);
+  \coordinate (G) at (0.15,0);
+  \draw[fill=gray!30, thick] (-0.1,1.3) rectangle (0.1,1.9);
+  \node[above, font=\scriptsize] at (0,1.9) {$Q$};
+  \fill (S) circle (1.6pt) node[above left, font=\scriptsize] {$S$};
+  \fill (P) circle (1.6pt) node[above right, font=\scriptsize] {$P$};
+
+  % Longer path S-A-P
+  \draw[thick] (S) -- (A) -- (P);
+  \node[below, font=\scriptsize] at (A) {$A$};
+  \node[above, font=\scriptsize, sloped] at ($(A)!0.52!(P)$) {费时较长的路径};
+
+  % Shorter path S-G-P
+  \draw[thick] (S) -- (G) -- (P);
+  \node[below, font=\scriptsize] at (G) {$G$};
+  \node[below, font=\scriptsize, sloped] at ($(G)!0.55!(P)$) {费时较短的路径};
+\end{tikzpicture}

@@ -1,0 +1,60 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Source box (left)
+  \draw[thick] (-5.3, -0.40) rectangle (-4.85, 0.40);
+  \draw[thick] (-4.85, 0.10) -- (-4.70, 0.10);
+  \draw[thick] (-4.85, -0.10) -- (-4.70, -0.10);
+
+  % Axis / baseline
+  \draw[thin] (-4.70, 0) -- (4.85, 0);
+
+  % Slit S1
+  \draw[thick] (-4.70, 0.45) -- (-4.70, 0.08);
+  \draw[thick] (-4.70, -0.45) -- (-4.70, -0.08);
+  \node[below right=-1pt, font=\small] at (-4.68, -0.05) {$\mathrm{S}_1$};
+
+  % Slit S2 (center)
+  \draw[thick] (-0.50, 0.65) -- (-0.50, 0.10);
+  \draw[thick] (-0.50, -0.65) -- (-0.50, -0.10);
+  \node[below, font=\small] at (-0.50, -0.08) {$\mathrm{S}_2$};
+
+  % Slit S3 (right)
+  \draw[thick] (4.85, 0.65) -- (4.85, 0.10);
+  \draw[thick] (4.85, -0.65) -- (4.85, -0.10);
+  \node[below left=-1pt, font=\small] at (4.85, -0.08) {$\mathrm{S}_3$};
+
+  % Detector D
+  \draw[thick] (4.95, -0.25) rectangle (5.12, 0.25);
+  \node[above, font=\small] at (5.05, 0.28) {D};
+
+  % Magnet A poles (top and bottom brackets)
+  \draw[thick] (-4.55, 1.35) -- (-4.55, 0.95) -- (-0.70, 0.95) -- (-0.70, 1.35);
+  \draw[thick] (-4.55, -1.35) -- (-4.55, -0.95) -- (-0.70, -0.95) -- (-0.70, -1.35);
+  \node[below, font=\small] at (-2.62, -1.00) {A};
+
+  % Magnet C poles (narrow center)
+  \draw[thick] (-0.28, 1.35) -- (-0.28, 0.95) -- (0.28, 0.95) -- (0.28, 1.35);
+  \draw[thick] (-0.28, -1.35) -- (-0.28, -0.95) -- (0.28, -0.95) -- (0.28, -1.35);
+  \node[below, font=\small] at (0.0, -1.00) {C};
+
+  % Magnet B poles
+  \draw[thick] (0.50, 1.35) -- (0.50, 0.95) -- (4.65, 0.95) -- (4.65, 1.35);
+  \draw[thick] (0.50, -1.35) -- (0.50, -0.95) -- (4.65, -0.95) -- (4.65, -1.35);
+  \node[below, font=\small] at (2.58, -1.00) {B};
+
+  % Beam trajectories: Region A (dB/dz down)
+  \draw[thick, ->] (-4.70, 0) to[out=25, in=155] (-0.50, 0);
+  \draw[thick, ->] (-4.70, 0) to[out=-25, in=-155] (-0.50, 0);
+  % Gradient arrow in A
+  \draw[thick, ->] (-2.62, 0.25) -- (-2.62, -0.22);
+  \node[right, font=\small] at (-2.55, 0.14) {$\mathrm{d}B/\mathrm{d}z$};
+
+  % Beam trajectories: Region B (dB/dz up) — refocusing (solid)
+  \draw[thick] (-0.50, 0) to[out=35, in=145] (4.85, 0);
+  \draw[thick] (-0.50, 0) to[out=-35, in=-145] (4.85, 0);
+  % Deflected (resonated) trajectories (thin lines missing S3)
+  \draw[thin] (-0.50, 0) to[out=42, in=170] (4.85, 0.58);
+  \draw[thin] (-0.50, 0) to[out=-42, in=-170] (4.85, -0.58);
+  % Gradient arrow in B
+  \draw[thick, ->] (2.15, -0.22) -- (2.15, 0.25);
+  \node[right, font=\small] at (2.22, 0.14) {$\mathrm{d}B/\mathrm{d}z$};
+\end{tikzpicture}

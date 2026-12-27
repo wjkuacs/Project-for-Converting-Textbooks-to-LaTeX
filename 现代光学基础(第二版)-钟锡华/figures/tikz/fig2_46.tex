@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  % Parallel incoming rays
+  \foreach \y in {-1.0,-0.5,0.5,1.0} {
+    \draw[->, thin, red!75!black] (-2.9,\y) -- (0,\y);
+  }
+  % Zone plate at x=0
+  \draw[very thick, dashed] (0,-1.45) -- (0,1.45);
+  \node[above, font=\scriptsize] at (0,1.48) {波带片};
+  % Optical axis
+  \draw[->, thin] (-3.1,0) -- (3.9,0) node[right, font=\scriptsize] {$z$};
+  % Real foci F1, F2, F3
+  \fill[red!80!black] (2.8,0) circle (1.8pt) node[below, font=\scriptsize] {$F_1(f_1)$};
+  \fill[red!80!black] (0.93,0) circle (1.6pt) node[below, font=\scriptsize] {$F_2(\frac{f_1}{3})$};
+  \fill[red!80!black] (0.56,0) circle (1.4pt) node[above, font=\scriptsize] {$F_3$};
+  \draw[thin, red!75!black] (0,1.0) -- (2.8,0);
+  \draw[thin, red!75!black] (0,-1.0) -- (2.8,0);
+  \draw[thin, red!75!black, dashed] (0,1.0) -- (0.93,0);
+  \draw[thin, red!75!black, dashed] (0,-1.0) -- (0.93,0);
+  % Virtual foci F1', F2'
+  \fill[blue!80!black] (-2.8,0) circle (1.8pt) node[below, font=\scriptsize] {$F_1'(-f_1)$};
+  \fill[blue!80!black] (-0.93,0) circle (1.6pt) node[below, font=\scriptsize] {$F_2'(-\frac{f_1}{3})$};
+  \draw[thin, blue!75!black, dotted] (-2.8,0) -- (0,1.0) -- (1.1,1.39);
+  \draw[thin, blue!75!black, dotted] (-2.8,0) -- (0,-1.0) -- (1.1,-1.39);
+\end{tikzpicture}

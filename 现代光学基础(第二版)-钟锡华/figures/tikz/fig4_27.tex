@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % 下平板
+  \fill[gray!18] (0,-0.45) rectangle (4.8,0);
+  \draw[thick] (0,0) -- (4.8,0);
+  % 细丝
+  \fill[red!75!black] (4.2,0.2) circle (0.2);
+  \node[right,font=\footnotesize] at (4.45,0.2) {$d$};
+  % 上平板
+  \draw[thick,fill=blue!10] (0,0) -- (4.8,0.46) -- (4.76,0.88) -- (-0.04,0.42) -- cycle;
+  % 入射平行光
+  \foreach \x in {0.8,1.6,2.4,3.2,4.0} {
+    \draw[blue!70!black,->] (\x,1.7) -- (\x,0.9);
+  }
+\end{tikzpicture}

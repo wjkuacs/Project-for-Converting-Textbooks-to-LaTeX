@@ -1,0 +1,58 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.6cm,
+    height=5.8cm,
+    xmin=-1.04, xmax=1.04,
+    ymin=0, ymax=1.02,
+    axis lines=left,
+    axis line style={-},
+    tick style={black, thin},
+    xtick={-1,0,1},
+    ytick={0,0.5,1.0},
+    yticklabels={0,0.5,1.0},
+    xlabel={$\dfrac{U}{N\varepsilon} \longrightarrow$},
+    ylabel={$\dfrac{S}{Nk}$},
+    ylabel style={rotate=-90, at={(-0.10,0.50)}, anchor=south},
+    clip=false,
+    samples=200,
+  ]
+    % S/(Nk) = -((1+u)/2) ln((1+u)/2) - ((1-u)/2) ln((1-u)/2)
+    \addplot[smooth, line width=0.95pt, black, domain=-0.999:0.999]
+      {-((1+x)/2)*ln((1+x)/2) - ((1-x)/2)*ln((1-x)/2)};
+
+    % 最大值 ln 2 水平虚线与标记
+    \draw[dashed, line width=0.55pt] (axis cs:-1.04,0.69315) -- (axis cs:0,0.69315);
+    \node[left, font=\footnotesize] at (axis cs:-1.06,0.69315) {$\ln 2$};
+
+    % 标示 kT/eps 的若干值: u = -tanh(1/t)
+    \fill (axis cs:-0.9640,0.1462) circle (1.2pt);
+    \node[right, font=\scriptsize, inner sep=2pt] at (axis cs:-0.9640,0.1462) {$+0.5$};
+
+    \fill (axis cs:-0.7616,0.4338) circle (1.2pt);
+    \node[below right, font=\scriptsize, inner sep=2pt] at (axis cs:-0.7616,0.4338) {$+1$};
+
+    \fill (axis cs:-0.4621,0.6251) circle (1.2pt);
+    \node[below right, font=\scriptsize, inner sep=2pt] at (axis cs:-0.4621,0.6251) {$+2$};
+
+    \fill (axis cs:-0.1974,0.6801) circle (1.2pt);
+    \node[below left, font=\scriptsize, inner sep=2pt] at (axis cs:-0.1974,0.6801) {$+5$};
+
+    \fill (axis cs:0.0000,0.6931) circle (1.2pt);
+    \node[below, font=\scriptsize, inner sep=3pt] at (axis cs:0.0000,0.6931) {$+\infty$};
+    \node[above, font=\scriptsize, inner sep=3pt] at (axis cs:0.0000,0.6931) {$-\infty$};
+
+    \fill (axis cs:0.1974,0.6801) circle (1.2pt);
+    \node[above right, font=\scriptsize, inner sep=2pt] at (axis cs:0.1974,0.6801) {$-5$};
+
+    \fill (axis cs:0.4621,0.6251) circle (1.2pt);
+    \node[above right, font=\scriptsize, inner sep=2pt] at (axis cs:0.4621,0.6251) {$-2$};
+
+    \fill (axis cs:0.7616,0.4338) circle (1.2pt);
+    \node[above right, font=\scriptsize, inner sep=2pt] at (axis cs:0.7616,0.4338) {$-1$};
+
+    \fill (axis cs:0.9640,0.1462) circle (1.2pt);
+    \node[right, font=\scriptsize, inner sep=2pt] at (axis cs:0.9640,0.1462) {$-0.5$};
+
+    \node[rotate=58, font=\scriptsize] at (axis cs:-0.87,0.33) {$kT/\varepsilon$};
+  \end{axis}
+\end{tikzpicture}

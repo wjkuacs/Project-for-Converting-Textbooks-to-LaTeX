@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Left frame K
+  \coordinate (OK) at (0,0);
+  \draw[->, thick] (OK) -- (0,1.4);
+  \draw[->, thick] (OK) -- (1.3,0);
+  \draw[->, thick] (OK) -- (-0.65,-0.55);
+  \node[below right] at (0.05,-0.15) {$K$};
+
+  % Right fixed frame k
+  \coordinate (Ok) at (4.4,-0.1);
+  \draw[->, thick] (Ok) -- ++(0,1.4);
+  \draw[->, thick] (Ok) -- ++(1.3,0);
+  \draw[->, thick] (Ok) -- ++(-0.65,-0.55);
+  \node[below] at ($(Ok)+(0.15,-0.35)$) {$k$};
+
+  % Rotated frame B_t(K) at Ok
+  \draw[->, thick, blue!75!black] (Ok) -- ++(-0.45,1.25);
+  \draw[->, thick, blue!75!black] (Ok) -- ++(1.15,0.45);
+  \draw[->, thick, blue!75!black] (Ok) -- ++(-0.3,-0.65);
+
+  % Translated + rotated frame D_t(K) = C_t B_t(K)
+  \coordinate (OD) at (6.0,1.25);
+  \draw[->, thick, blue!75!black] (OD) -- ++(-0.45,1.25);
+  \draw[->, thick, blue!75!black] (OD) -- ++(1.15,0.45);
+  \draw[->, thick, blue!75!black] (OD) -- ++(-0.3,-0.65);
+
+  % Translation vector r(t)
+  \draw[->, dashed, red!75!black, thick] (Ok) -- (OD) node[midway, below right, inner sep=1.5pt] {$\bm{r}(t)$};
+
+  % Mapping arrows B_t, C_t, D_t
+  \draw[->, thick, bend right=18] (1.45,0.15) to node[below] {$B_t$} (3.65,0.05);
+  \draw[->, thick, bend left=22] (1.15,1.25) to node[above] {$D_t$} (5.15,1.95);
+  \draw[->, thick, bend left=22] (4.35,0.95) to node[above left, inner sep=1.5pt] {$C_t$} (5.35,1.55);
+\end{tikzpicture}

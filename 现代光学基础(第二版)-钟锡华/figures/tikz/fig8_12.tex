@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  \draw[->] (-1.1,0) -- (2.1,0) node[right] {$x$};
+  \draw[->] (0,-0.25) -- (0,2.35) node[above] {$z$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+  % Reference horizontal line V(theta) = v_o / cos(theta)
+  \draw[dashed, thick, gray!70!black] (-0.9,1.5) -- (1.85,1.5) node[right, font=\scriptsize] {$V(\theta)$};
+  % Dimpled normal velocity curve near z-axis
+  \draw[thick, red!70!black] (-0.85,1.88) .. controls (-0.35,1.52) and (-0.15,1.5) .. (0,1.5)
+    .. controls (0.15,1.5) and (0.35,1.52) .. (0.85,1.88);
+  % Ray to curve
+  \draw[->, thick] (0,0) -- (0.62,1.69);
+  \node[right, font=\scriptsize] at (0.45,1.05) {$v_N(\theta)$};
+  \node[left, font=\scriptsize] at (0,1.15) {$v_{\mathrm{o}}$};
+  \draw[thin] (0,0.55) arc[start angle=90, end angle=70, radius=0.55];
+  \node[font=\scriptsize] at (0.13,0.7) {$\theta$};
+\end{tikzpicture}

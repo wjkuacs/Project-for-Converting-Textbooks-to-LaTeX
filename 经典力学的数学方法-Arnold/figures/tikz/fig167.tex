@@ -1,0 +1,54 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Left: k = 2 (solid/hollow 3D tube swept by 2-chain c to g^tau c)
+  \begin{scope}[xshift=-2.3cm]
+    % Left end-cap c (ellipse)
+    \draw[thick, fill=blue!10] (-1.35,0) ellipse (0.28cm and 0.62cm);
+    % Right end-cap g^tau c (ellipse)
+    \draw[thick, dashed, gray!70] (1.35,0.62) arc (90:270:0.28cm and 0.62cm);
+    \draw[thick] (1.35,-0.62) arc (-90:90:0.28cm and 0.62cm);
+
+    % Top and bottom curved cylinder edges
+    \draw[thick] (-1.35,0.62) .. controls (-0.4,0.48) and (0.4,0.48) .. (1.35,0.62);
+    \draw[thick] (-1.35,-0.62) .. controls (-0.4,-0.74) and (0.4,-0.74) .. (1.35,-0.62);
+
+    % Intermediate cross-section rings for 3D depth
+    \draw[thin, gray!65] (-0.65,-0.67) arc (-90:90:0.22cm and 0.61cm);
+    \draw[thin, gray!65] (0.05,-0.68) arc (-90:90:0.22cm and 0.60cm);
+    \draw[thin, gray!65] (0.72,-0.66) arc (-90:90:0.22cm and 0.60cm);
+
+    % Orientation arrow on left end-cap c
+    \draw[thick, blue!75!black, ->] (-1.35,-0.32) arc (-90:180:0.14cm and 0.30cm);
+    \node[left=2pt] at (-1.62,0) {$c$};
+    \node[above right=1pt] at (1.52,0.48) {$g^\tau c$};
+
+    % Orientation arrow on lateral surface J(\partial c)
+    \draw[thick, red!75!black, ->] (0.25,-0.38) -- (0.98,-0.36);
+    \draw[thick, red!75!black, ->] (0.92,-0.32) arc (-35:35:0.25cm and 0.55cm);
+    \node[fill=white, inner sep=1pt] at (0.35,-0.02) {$J\partial c$};
+
+    \node[below] at (0,-1.05) {$k=2$};
+  \end{scope}
+
+  % Right: k = 1 (2D curved rectangle Jc between 1-chains c and g^tau c)
+  \begin{scope}[xshift=2.2cm]
+    % Curved 4 sides with orientation arrows
+    % Top: g^tau c
+    \draw[thick, blue!75!black, ->] (-0.82,0.68) .. controls (-0.25,0.52) and (0.25,0.52) .. (0.82,0.68);
+    \node[above=2pt] at (0,0.62) {$g^\tau c$};
+    % Bottom: c
+    \draw[thick, blue!75!black, ->] (-0.82,-0.62) .. controls (-0.25,-0.80) and (0.25,-0.80) .. (0.82,-0.62);
+    \node[below=2pt] at (0,-0.78) {$c$};
+    % Left: J partial c (downward)
+    \draw[thick, red!75!black, ->] (-0.88,0.60) .. controls (-0.72,0.18) and (-0.72,-0.18) .. (-0.88,-0.55);
+    \node[left=2pt] at (-0.84,0.02) {$J\partial c$};
+    % Right: J partial c (upward)
+    \draw[thick, red!75!black, ->] (0.88,-0.55) .. controls (1.02,-0.18) and (1.02,0.18) .. (0.88,0.60);
+    \node[right=2pt] at (0.98,0.02) {$J\partial c$};
+
+    % Interior orientation loop Jc
+    \draw[thick, ->] (0.28,0.28) arc (45:340:0.42cm);
+    \node at (0,0.02) {$Jc$};
+
+    \node[below] at (0,-1.25) {$k=1$};
+  \end{scope}
+\end{tikzpicture}

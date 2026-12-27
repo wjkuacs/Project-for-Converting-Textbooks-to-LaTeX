@@ -1,0 +1,42 @@
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\footnotesize}]
+    % r = 4: one flipped spin at (1,2) in 5x5 grid
+    \begin{scope}[xshift=0cm]
+        \foreach \x in {0,...,4}
+            \foreach \y in {0,...,4} {
+                \ifnum\x=1 \ifnum\y=2 \node at (\x,\y) {$-$}; \else \node at (\x,\y) {$+$}; \fi
+                \else \node at (\x,\y) {$+$}; \fi
+            }
+        \draw[thick] (0.5,1.5) rectangle (1.5,2.5);
+        \node[font=\small] at (2,-0.85) {$r=4$};
+    \end{scope}
+
+    % r = 6: two vertically adjacent flipped spins at (2,2) and (2,3)
+    \begin{scope}[xshift=6.2cm]
+        \foreach \x in {0,...,4}
+            \foreach \y in {0,...,4} {
+                \ifnum\x=2
+                    \ifnum\y=2 \node at (\x,\y) {$-$};
+                    \else\ifnum\y=3 \node at (\x,\y) {$-$};
+                    \else \node at (\x,\y) {$+$}; \fi\fi
+                \else \node at (\x,\y) {$+$}; \fi
+            }
+        \draw[thick] (1.5,1.5) rectangle (2.5,3.5);
+        \node[font=\small] at (2,-0.85) {$r=6$};
+    \end{scope}
+
+    % r = 8: L-shaped three flipped spins at (1,2), (2,2), (2,3)
+    \begin{scope}[xshift=12.4cm]
+        \foreach \x in {0,...,4}
+            \foreach \y in {0,...,4} {
+                \ifnum\x=1
+                    \ifnum\y=2 \node at (\x,\y) {$-$}; \else \node at (\x,\y) {$+$}; \fi
+                \else\ifnum\x=2
+                    \ifnum\y=2 \node at (\x,\y) {$-$};
+                    \else\ifnum\y=3 \node at (\x,\y) {$-$};
+                    \else \node at (\x,\y) {$+$}; \fi\fi
+                \else \node at (\x,\y) {$+$}; \fi\fi
+            }
+        \draw[thick] (0.5,1.5) -- (2.5,1.5) -- (2.5,3.5) -- (1.5,3.5) -- (1.5,2.5) -- (0.5,2.5) -- cycle;
+        \node[font=\small] at (2,-0.85) {$r=8$};
+    \end{scope}
+\end{tikzpicture}

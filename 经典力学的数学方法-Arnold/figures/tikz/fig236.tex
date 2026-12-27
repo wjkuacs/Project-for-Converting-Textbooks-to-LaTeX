@@ -1,0 +1,47 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  scale=1.05
+]
+  % Base parallelogram vertices in horizontal plane
+  \coordinate (O)  at (0, 0);
+  \coordinate (A)  at (1.55, -0.42);   % front-right vector tip
+  \coordinate (B)  at (0.95,  0.52);   % back-left vector tip
+  \coordinate (C)  at (2.50,  0.10);   % opposite vertex A + B
+
+  % Lifted points on integral curves (z-direction = +y)
+  \coordinate (A1) at (1.55, -0.22);   % above A (slight rise)
+  \coordinate (B1) at (0.95,  0.88);   % above B (gentle rise)
+  \coordinate (C1) at (2.50,  0.82);   % endpoint via O -> A -> C (lower)
+  \coordinate (C2) at (2.50,  1.22);   % endpoint via O -> B -> C (higher)
+
+  % Vertical coordinate axis at origin
+  \draw[->, line width=0.75pt] (O) -- (0, 2.25);
+
+  % Base parallelogram (two spanning vectors from O + closing edges)
+  \draw[->, line width=0.75pt] (O) -- (A);
+  \draw[->, line width=0.75pt] (O) -- (B);
+  \draw[line width=0.65pt] (A) -- (C);
+  \draw[line width=0.65pt] (B) -- (C);
+
+  % Vertical projection lines above A, B, C
+  \draw[line width=0.45pt, gray!75] (A) -- (A1);
+  \draw[line width=0.45pt, gray!75] (B) -- (B1);
+  \draw[line width=0.55pt] (C) -- (C2);
+
+  % Integral curve path 1: O -> B1 -> C2 (tangent to OB at O)
+  \draw[line width=1.15pt, blue!75!black]
+    (O) .. controls (0.42, 0.23) and (0.72, 0.56) .. (B1)
+        .. controls (1.45, 0.92) and (2.05, 1.06) .. (C2);
+
+  % Integral curve path 2: O -> A1 -> C1 (tangent to OA at O)
+  \draw[line width=1.15pt, black]
+    (O) .. controls (0.65, -0.18) and (1.15, -0.24) .. (A1)
+        .. controls (1.92, 0.06) and (2.25, 0.45) .. (C1);
+
+  % Emphasize endpoints above opposite vertex C and origin
+  \fill (O)  circle (1.3pt);
+  \fill (C1) circle (1.5pt);
+  \fill[blue!75!black] (C2) circle (1.5pt);
+\end{tikzpicture}

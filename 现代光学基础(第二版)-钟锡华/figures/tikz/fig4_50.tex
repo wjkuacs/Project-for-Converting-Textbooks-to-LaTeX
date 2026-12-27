@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.88]
+  % (a) 平行厚膜
+  \begin{scope}
+    \draw[very thick] (0,0.9) -- (2.2,0.9) node[right,font=\footnotesize] {$M_1$};
+    \draw[dashed,very thick,teal!70!black] (0,0.1) -- (2.2,0.1) node[right,font=\footnotesize] {$M_2'$};
+    \draw[<->] (1.1,0.1) -- (1.1,0.9) node[midway,right,font=\footnotesize] {$h$};
+    \node at (1.1,-0.5) {(a) 平行(较厚)};
+  \end{scope}
+  % (b) 平行薄膜
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[very thick] (0,0.65) -- (2.2,0.65) node[right,font=\footnotesize] {$M_1$};
+    \draw[dashed,very thick,teal!70!black] (0,0.35) -- (2.2,0.35) node[right,font=\footnotesize] {$M_2'$};
+    \node at (1.1,-0.5) {(b) 平行(较薄)};
+  \end{scope}
+  % (c) 重合
+  \begin{scope}[shift={(8.4,0)}]
+    \draw[very thick] (0,0.5) -- (2.2,0.5) node[right,font=\footnotesize] {$M_1,M_2'$};
+    \node at (1.1,-0.5) {(c) 重合 ($h=0$)};
+  \end{scope}
+  % (d) 楔形
+  \begin{scope}[shift={(12.6,0)}]
+    \draw[very thick] (0,0.75) -- (2.2,0.25) node[right,font=\footnotesize] {$M_1$};
+    \draw[dashed,very thick,teal!70!black] (0,0.3) -- (2.2,0.7) node[right,font=\footnotesize] {$M_2'$};
+    \node at (1.1,-0.5) {(d) 楔形交叠};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.95]
+  \begin{axis}[
+    width=8.8cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-{Stealth[length=2.2mm]}},
+    xmin=0, xmax=4.2,
+    ymin=0, ymax=3.2,
+    xlabel={$\dfrac{t}{\tau}$},
+    ylabel={$\dfrac{\langle r^2(t)\rangle}{6BkT\tau}$},
+    xlabel style={at={(ticklabel* cs:0.5)}, below=8pt, font=\small},
+    ylabel style={rotate=-90, at={(ticklabel* cs:0.5)}, left=8pt, font=\small},
+    xtick={0,1,2,3,4},
+    ytick={0,1,2,3},
+    ticklabel style={font=\footnotesize},
+    clip=false,
+  ]
+    % Curve 1: v^2(0) = 6kT/M (y0=2)
+    \addplot[thick, blue!75!black, domain=0:3.55, samples=100]
+      {(1 - exp(-x))^2 - 0.5*(1 - exp(-x))*(3 - exp(-x)) + x};
+    \node[above left, font=\footnotesize] at (axis cs:2.1,1.62) {1};
+
+    % Curve 2: v^2(0) = 3kT/M (y0=1)
+    \addplot[thick, red!75!black, domain=0:4.0, samples=100]
+      {x - (1 - exp(-x))};
+    \node[above left, font=\footnotesize, fill=white, inner sep=0.5pt] at (axis cs:2.15,1.26) {2};
+
+    % Curve 3: v^2(0) = 0 (y0=0)
+    \addplot[thick, black, domain=0:4.0, samples=100]
+      {-0.5*(1 - exp(-x))*(3 - exp(-x)) + x};
+    \node[below right, font=\footnotesize] at (axis cs:2.25,0.88) {3};
+  \end{axis}
+\end{tikzpicture}

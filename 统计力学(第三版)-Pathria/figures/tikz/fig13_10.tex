@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.9]
+    % Original square lattice (solid)
+    \foreach \y in {0,1,2,3}
+        \draw[thick] (-0.45,\y) -- (4.45,\y);
+    \foreach \x in {0,1,2,3,4}
+        \draw[thick] (\x,-0.45) -- (\x,3.45);
+    \foreach \x in {0,1,2,3,4}
+        \foreach \y in {0,1,2,3}
+            \fill (\x,\y) circle (1.5pt);
+
+    % Dual square lattice (dashed, shifted by 0.5, 0.5)
+    \foreach \y in {-0.5,0.5,1.5,2.5,3.5}
+        \draw[dashed, thin] (-0.45,\y) -- (4.45,\y);
+    \foreach \x in {0.5,1.5,2.5,3.5}
+        \draw[dashed, thin] (\x,-0.65) -- (\x,3.65);
+    \foreach \x in {0.5,1.5,2.5,3.5}
+        \foreach \y in {0.5,1.5,2.5}
+            \fill[white, draw=black, thin] (\x,\y) circle (1.5pt);
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % 3D coordinate axes
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-1.45,-0.85) node[below left] {$x$};
+  \draw[->] (O) -- (2.2,0) node[right] {$y$};
+  \draw[->] (O) -- (0,2.45) node[above] {$z$};
+
+  % Point P and projection Q on xy-plane
+  \coordinate (Q) at (0.85,-0.95);
+  \coordinate (P) at (0.85,1.45);
+  \draw[blue!75!black, very thick] (O) -- (P) node[midway, above left=-2pt] {$R$};
+  \draw[thin, dashed, gray!70!black] (P) -- (Q) node[midway, right, black] {$z$};
+  \draw[blue!60!black, thick] (O) -- (Q) node[pos=0.62, below left=-2pt] {$r$};
+  \fill (P) circle (1.6pt);
+
+  % Angle phi from +x axis to OQ
+  \draw[->, thin, red!70!black] (-0.52,-0.30) arc (210:312:0.58);
+  \node[red!70!black, font=\small] at (-0.18,-0.78) {$\varphi$};
+
+  % Angle theta from OQ up to OP (latitude)
+  \draw[->, thin, red!70!black] (0.48,-0.54) arc (-48:58:0.62);
+  \node[red!70!black, font=\small] at (0.58,0.18) {$\theta$};
+\end{tikzpicture}

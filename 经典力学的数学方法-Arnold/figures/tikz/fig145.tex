@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % 3D coordinate axes
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-1.45,-0.85) node[below left] {$x$};
+  \draw[->] (O) -- (2.3,0) node[right] {$y$};
+  \draw[->] (O) -- (0,2.5) node[above] {$z$};
+
+  % Projection Q in xy-plane and point P above it
+  \coordinate (Q) at (0.85,-0.85);
+  \coordinate (P) at (0.85,1.15);
+  \draw[thin, blue!60!black] (O) -- (Q) node[midway, below left=-2pt] {$r$};
+  \draw[thin, dashed, gray!70!black] (Q) -- (P);
+  \draw[->, thin, red!70!black] (-0.48,-0.28) arc (210:315:0.54);
+  \node[red!70!black, font=\small] at (-0.12,-0.70) {$\varphi$};
+
+  % Orthonormal basis vectors e_r, e_phi, e_z at P
+  \fill (P) circle (1.6pt);
+  \draw[->, very thick, blue!75!black] (P) -- ++(0.75,-0.75) node[below right=-2pt] {$\bm{e}_r$};
+  \draw[->, very thick, red!75!black] (P) -- ++(0.95,0.42) node[right] {$\bm{e}_\varphi$};
+  \draw[->, very thick, teal!75!black] (P) -- ++(0,0.95) node[above] {$\bm{e}_z$};
+\end{tikzpicture}

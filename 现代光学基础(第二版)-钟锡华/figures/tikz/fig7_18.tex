@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.95, line cap=round, line join=round]
+  % 原书为小提琴表面振型时间平均法干涉全息实验照片；此处以矢量示意其典型轮廓与等振幅驻波条纹
+  % 琴身外轮廓
+  \draw[very thick, fill=gray!12]
+    (-0.25,2.2) -- (0.25,2.2) -- (0.28,1.55)
+    .. controls (0.85,1.5) and (1.15,1.0) .. (1.0,0.45)
+    .. controls (0.85,0.1) and (0.65,0.0) .. (0.68,-0.25)
+    .. controls (0.72,-0.5) and (1.15,-0.55) .. (1.28,-1.05)
+    .. controls (1.4,-1.65) and (0.95,-2.15) .. (0.0,-2.18)
+    .. controls (-0.95,-2.15) and (-1.4,-1.65) .. (-1.28,-1.05)
+    .. controls (-1.15,-0.55) and (-0.72,-0.5) .. (-0.68,-0.25)
+    .. controls (-0.65,0.0) and (-0.85,0.1) .. (-1.0,0.45)
+    .. controls (-1.15,1.0) and (-0.85,1.5) .. (-0.28,1.55) -- cycle;
+
+  % 典型驻波干涉暗纹（Chladni/时间平均 Bessel J0 条纹示意）
+  \draw[thick, gray!75!black] (0.0,0.92) ellipse (0.58 and 0.42);
+  \draw[thick, gray!75!black] (0.0,0.92) ellipse (0.36 and 0.25);
+  \draw[thick, gray!75!black] (0.0,0.92) ellipse (0.16 and 0.11);
+
+  \draw[thick, gray!75!black] (-0.52,-1.25) ellipse (0.48 and 0.58);
+  \draw[thick, gray!75!black] (-0.52,-1.25) ellipse (0.30 and 0.36);
+  \draw[thick, gray!75!black] (-0.52,-1.25) ellipse (0.14 and 0.16);
+
+  \draw[thick, gray!75!black] (0.52,-1.25) ellipse (0.48 and 0.58);
+  \draw[thick, gray!75!black] (0.52,-1.25) ellipse (0.30 and 0.36);
+  \draw[thick, gray!75!black] (0.52,-1.25) ellipse (0.14 and 0.16);
+
+  % 中央琴马与 f 孔示意
+  \draw[very thick, black] (-0.28,-0.55) -- (0.28,-0.55);
+  \draw[thick, black] (-0.42,-0.1) .. controls (-0.52,-0.3) and (-0.38,-0.6) .. (-0.48,-0.82);
+  \draw[thick, black] (0.42,-0.1) .. controls (0.52,-0.3) and (0.38,-0.6) .. (0.48,-0.82);
+
+  % 琴弦示意
+  \foreach \x in {-0.12,-0.04,0.04,0.12} {
+    \draw[very thin, black!70] (\x,2.2) -- (\x,-2.05);
+  }
+\end{tikzpicture}

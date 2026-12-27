@@ -1,0 +1,95 @@
+\begin{tikzpicture}[
+  x=1.36cm, y=1.24cm,
+  >=Stealth,
+  nucl/.style={draw=black!80, line width=0.55pt, minimum width=1.36cm, minimum height=1.24cm, anchor=south west, inner sep=0pt},
+  stable/.style={draw=black!80, line width=0.55pt, pattern=north east lines, pattern color=black!38, minimum width=1.36cm, minimum height=1.24cm, anchor=south west, inner sep=0pt},
+  lbl/.style={font=\fontsize{5.6}{6.5}\selectfont, align=center, inner sep=0.8pt, fill=white, fill opacity=0.78, text opacity=1},
+  slbl/.style={font=\fontsize{5.6}{6.5}\selectfont, align=center, inner sep=0.6pt}
+]
+  % 定义方格宏: \nucbox{N}{Z}{content} (不稳定), \stabbox{N}{Z}{content} (稳定)
+  \newcommand{\nucbox}[3]{
+    \draw[black!80, line width=0.55pt] (#1,#2) rectangle ++(1,1);
+    \node[slbl] at (#1+0.5, #2+0.5) {#3};
+  }
+  \newcommand{\stabbox}[3]{
+    \draw[black!80, line width=0.55pt, pattern=north east lines, pattern color=black!35] (#1,#2) rectangle ++(1,1);
+    \node[lbl] at (#1+0.5, #2+0.5) {#3};
+  }
+
+  % Z = 0
+  \nucbox{1}{0}{$\mathrm{n}$(中子)\\$\beta^-$\\$881.5\,\mathrm{s}$}
+
+  % Z = 1
+  \stabbox{0}{1}{$^1\mathrm{H}$\\(氢)\\$99.988\%$}
+  \stabbox{1}{1}{$^2\mathrm{H}$\\(氘)\\$0.0115\%$}
+  \nucbox{2}{1}{$^3\mathrm{H}$\\(氚)\\$\beta^-$\\$12.31\,\mathrm{a}$}
+
+  % Z = 2
+  \stabbox{1}{2}{$^3\mathrm{He}$\\$1.34\times$\\$10^{-6}$}
+  \stabbox{2}{2}{$^4\mathrm{He}$\\$100\%$}
+  \nucbox{3}{2}{$^5\mathrm{He}$\\$\alpha+\mathrm{n}$\\$2\times10^{-21}\,\mathrm{s}$}
+  \nucbox{4}{2}{$^6\mathrm{He}$\\$\beta^-$\\$0.802\,\mathrm{s}$}
+  \nucbox{6}{2}{$^8\mathrm{He}$\\$\beta^-$\\$0.122\,\mathrm{s}$}
+
+  % Z = 3
+  \nucbox{2}{3}{$^5\mathrm{Li}$\\$\alpha+\mathrm{p}$\\$10^{-21}\,\mathrm{s}$}
+  \stabbox{3}{3}{$^6\mathrm{Li}$\\$7.5\%$}
+  \stabbox{4}{3}{$^7\mathrm{Li}$\\$92.5\%$}
+  \nucbox{5}{3}{$^8\mathrm{Li}$\\$\beta^-$\\$0.85\,\mathrm{s}$}
+  \nucbox{6}{3}{$^9\mathrm{Li}$\\$\beta^-$\\$0.175\,\mathrm{s}$}
+  \nucbox{8}{3}{$^{11}\mathrm{Li}$\\$\beta^-$\\$0.009\,\mathrm{s}$}
+
+  % Z = 4
+  \nucbox{2}{4}{$^6\mathrm{Be}$\\$^5\mathrm{Li}+\mathrm{p}$\\$0.4\,\mathrm{s}$}
+  \nucbox{3}{4}{$^7\mathrm{Be}$\\EC\\$53.2\,\mathrm{d}$}
+  \nucbox{4}{4}{$^8\mathrm{Be}$\\$\alpha$\\$10^{-16}\,\mathrm{s}$}
+  \stabbox{5}{4}{$^9\mathrm{Be}$\\$100\%$}
+  \nucbox{6}{4}{$^{10}\mathrm{Be}$\\$\beta^-$\\$1.6\times10^6\,\mathrm{a}$}
+  \nucbox{7}{4}{$^{11}\mathrm{Be}$\\$\beta^-$\\$13.8\,\mathrm{s}$}
+  \nucbox{8}{4}{$^{12}\mathrm{Be}$\\$\beta^-$\\$0.011\,\mathrm{s}$}
+
+  % Z = 5
+  \nucbox{3}{5}{$^8\mathrm{B}$\\$\beta^+$\\$0.774\,\mathrm{s}$}
+  \nucbox{4}{5}{$^9\mathrm{B}$\\$\alpha$\\$\approx 8\times10^{-19}\,\mathrm{s}$}
+  \stabbox{5}{5}{$^{10}\mathrm{B}$\\$19.8\%$}
+  \stabbox{6}{5}{$^{11}\mathrm{B}$\\$80.2\%$}
+  \nucbox{7}{5}{$^{12}\mathrm{B}$\\$\beta^-$\\$0.020\,\mathrm{s}$}
+  \nucbox{8}{5}{$^{13}\mathrm{B}$\\$\beta^-$\\$0.017\,\mathrm{s}$}
+
+  % Z = 6
+  \nucbox{3}{6}{$^9\mathrm{C}$\\$\beta^+$\\$0.127\,\mathrm{s}$}
+  \nucbox{4}{6}{$^{10}\mathrm{C}$\\$\beta^+$\\$19.4\,\mathrm{s}$}
+  \nucbox{5}{6}{$^{11}\mathrm{C}$\\$\beta^+$\\$20.4\,\mathrm{m}$}
+  \stabbox{6}{6}{$^{12}\mathrm{C}$\\$98.89\%$}
+  \stabbox{7}{6}{$^{13}\mathrm{C}$\\$1.11\%$}
+  \nucbox{8}{6}{$^{14}\mathrm{C}$\\$\beta^-$\\$5\,730\,\mathrm{a}$}
+
+  % 衰变箭头（指向子核，示意常见 beta- / beta+ / EC / alpha 方向）
+  \draw[->, line width=0.5pt] (1.12, 0.88) -- (0.88, 1.12); % n -> 1H
+  \draw[->, line width=0.5pt] (2.12, 1.88) -- (1.88, 2.12); % 3H -> 3He
+  \draw[->, line width=0.5pt] (3.12, 2.48) -- (2.92, 2.48); % 5He -> 4He+n
+  \draw[->, line width=0.5pt] (4.12, 2.88) -- (3.88, 3.12); % 6He -> 6Li
+  \draw[->, line width=0.5pt] (2.12, 3.48) -- (1.92, 3.48); % 5Li
+  \draw[->, line width=0.5pt] (3.88, 4.12) -- (4.12, 3.88); % 7Be -> 7Li
+  \draw[->, line width=0.5pt] (5.12, 3.88) -- (4.88, 4.12); % 8Li -> 8Be
+  \draw[->, line width=0.5pt] (6.12, 4.88) -- (5.88, 5.12); % 10Be -> 10B
+  \draw[->, line width=0.5pt] (7.12, 5.88) -- (6.88, 6.12); % 12B -> 12C
+  \draw[->, line width=0.5pt] (8.12, 6.88) -- (7.88, 7.12); % 14C -> 14N (short)
+  \draw[->, line width=0.5pt] (5.88, 6.12) -- (6.12, 5.88); % 11C -> 11B
+
+  % 坐标轴
+  \draw[->, line width=0.7pt] (0,0) -- (9.35,0);
+  \draw[->, line width=0.7pt] (0,0) -- (0,7.25);
+
+  % X 轴刻度和标签 (N)
+  \foreach \n in {0,...,8} {
+    \node[below, font=\scriptsize] at (\n+0.5, -0.05) {$\n$};
+  }
+  \node[below, font=\footnotesize] at (4.5, -0.45) {$N$};
+
+  % Y 轴刻度和标签 (Z)
+  \foreach \z in {0,...,6} {
+    \node[left, font=\scriptsize] at (-0.08, \z+0.5) {$\z$};
+  }
+  \node[left, font=\footnotesize] at (-0.42, 3.5) {$Z$};
+\end{tikzpicture}

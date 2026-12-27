@@ -1,0 +1,58 @@
+\begin{tikzpicture}[>=Stealth, font=\small, line cap=round, line join=round]
+  % 上部：三维空间中的惠特尼皱折曲面 x = y z - z^3
+  \begin{scope}[shift={(0, 2.85)}]
+    % 后缘与下叶左缘
+    \draw[line width=0.85pt, blue!75!black] (-2.2, 0.85) -- (1.4, 1.55);
+    \draw[line width=0.85pt, blue!75!black] (-2.2, 0.85) -- (-2.6, -0.55);
+    % 底部前缘
+    \draw[line width=0.85pt, blue!75!black] (-2.6, -0.55) -- (0.95, -0.82);
+
+    % 右前剖面 S 形折叠曲线（三次曲线 z -> x = y z - z^3）
+    \draw[line width=1.0pt, blue!75!black]
+      (1.4, 1.55) .. controls (0.95, 1.00) and (0.95, 0.55) .. (1.55, 0.42)
+      .. controls (1.95, 0.34) and (1.92, -0.25) .. (0.95, -0.82);
+
+    % 曲面上的两条折痕（奇点曲线 3z^2 = y），交于后方尖点
+    \coordinate (Cusp3D) at (-0.45, 0.52);
+    % 上折痕（可见）
+    \draw[line width=0.9pt, blue!75!black]
+      (Cusp3D) .. controls (0.15, 0.65) and (0.60, 0.60) .. (1.20, 0.50);
+    % 下折痕（部分被上叶遮挡，用虚线+实线）
+    \draw[line width=0.85pt, blue!75!black]
+      (Cusp3D) .. controls (0.15, 0.18) and (0.85, 0.08) .. (1.76, 0.15);
+
+    % 中间横截面线，增强皱折三维感
+    \draw[line width=0.55pt, blue!55!black] (-1.2, 1.05) -- (-1.6, -0.62);
+    \draw[line width=0.55pt, blue!55!black]
+      (-0.15, 1.25) .. controls (-0.45, 0.88) and (-0.52, 0.68) .. (Cusp3D)
+      .. controls (-0.62, 0.18) and (-0.65, -0.25) .. (-0.55, -0.70);
+    \draw[line width=0.55pt, blue!55!black]
+      (0.65, 1.40) .. controls (0.28, 0.95) and (0.28, 0.65) .. (0.62, 0.57);
+    \draw[dashed, line width=0.45pt, blue!50!black]
+      (0.62, 0.57) .. controls (0.82, 0.52) and (0.78, 0.25) .. (0.38, 0.15);
+    \draw[line width=0.55pt, blue!55!black]
+      (0.38, 0.15) .. controls (0.25, -0.15) and (0.20, -0.45) .. (0.25, -0.76);
+  \end{scope}
+
+  % 下部：投影平面 (x, y) 及半立方抛物线尖点 27 x^2 = 4 y^3
+  \begin{scope}[shift={(0, 0)}]
+    % 投影平面平行四边形
+    \draw[line width=0.8pt, fill=blue!3!white] (-2.6, -0.45) -- (1.1, -0.65) -- (1.95, 1.10) -- (-1.75, 1.00) -- cycle;
+
+    % y 轴（向右）与 x 轴（向下偏左）
+    \draw[->, line width=0.7pt] (-2.35, 0.22) -- (2.35, 0.22) node[right] {$y$};
+    \draw[->, line width=0.7pt] (-0.25, 1.05) -- (-0.82, -0.95) node[below] {$x$};
+
+    % 半立方抛物线尖点 27 x^2 = 4 y^3，尖点在 (-0.48, 0.22)
+    \coordinate (O2D) at (-0.48, 0.22);
+    \draw[line width=1.15pt, blue!75!black]
+      (O2D) .. controls (0.25, 0.22) and (0.95, 0.45) .. (1.68, 0.85);
+    \draw[line width=1.15pt, blue!75!black]
+      (O2D) .. controls (0.25, 0.22) and (0.88, -0.05) .. (1.42, -0.35);
+
+    % 辅助投影线
+    \draw[line width=0.5pt, black!60] (-1.15, 1.02) -- (-1.65, -0.50);
+    \draw[line width=0.5pt, black!60] (0.55, 1.07) -- (0.05, -0.58);
+    \fill[blue!75!black] (O2D) circle (1.5pt);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Axes
+  \draw[->, thin, gray!70!black] (-0.3,0) -- (3.8,0) node[right, black] {$x_1$};
+  \draw[->, thin, gray!70!black] (0,-0.3) -- (0,2.9) node[above, black] {$x_2$};
+
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.4,0.45);
+  \coordinate (B) at (0.85,1.75);
+  \coordinate (AB) at ($(A)+(B)$);
+
+  % Straight parallelogram Pi
+  \draw[blue!75!black, thick] (O) -- (A) -- (AB) -- (B) -- cycle;
+  % Slightly curved curvilinear parallelogram Pi' tangent to xi and eta at O
+  \coordinate (A2) at (2.55,0.78);
+  \coordinate (B2) at (1.15,1.95);
+  \coordinate (AB2) at (3.65,2.52);
+  \draw[red!75!black, thick, dashed]
+    (O) .. controls (1.2,0.22) and (2.0,0.48) .. (A2)
+        .. controls (3.0,1.4) and (3.4,1.95) .. (AB2)
+        .. controls (2.5,2.38) and (1.7,2.18) .. (B2)
+        .. controls (0.6,1.3) and (0.35,0.75) .. (O);
+
+  \fill (O) circle (1.5pt) node[below left] {$0$};
+  \node[blue!75!black] at (1.55,1.05) {$\Pi$};
+  \node[red!75!black] at (3.05,2.05) {$\Pi'$};
+\end{tikzpicture}

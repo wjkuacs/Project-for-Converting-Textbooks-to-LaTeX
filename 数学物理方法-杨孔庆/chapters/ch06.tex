@@ -1,0 +1,200 @@
+\chapter{复变函数积分}
+
+\section{复变函数的积分}
+
+复变函数的积分是指复变函数 $f(z)$ 在其有定义的区域 $\Omega$ 中，沿某一曲线 $C$ 的有向的线积分，记为 $\int_C f(z)\,\mathrm{d}z$，其定义为
+\begin{equation}
+  \int_C f(z)\,\mathrm{d}z = \lim_{\substack{n \to \infty \\ |z_j - z_{j-1}| \to 0}} \sum_{j=1}^n f(\xi_j)(z_j - z_{j-1}) \label{eq:6.1.1}
+\end{equation}
+其中 $C$ 是由 $a \to b$ 的一条曲线（如图~\ref{fig:6.1.1}），把 $C$ 分成 $n$ 段，$a$ 点为 $z_0$，$b$ 点为 $z_n$，当 $n \to \infty$ 时每一段的长度 $|z_j - z_{j-1}| \to 0$，$\xi_j$ 是第 $j$ 段 $(z_j - z_{j-1})$ 中的某一点。
+
+注意在这一定义中，积分沿曲线 $C$ 是有方向性的，沿曲线 $C$：从 $a \to b$ 和从 $b \to a$ 其积分值是反号的。由 $f(z) = u(x,y) + \mathrm{i}v(x,y)$ 有
+\begin{align}
+  \int_C f(z)\,\mathrm{d}z &= \int_C [u(x,y) + \mathrm{i}v(x,y)]\,\mathrm{d}(x + \mathrm{i}y) \nonumber \\
+  &= \int_C (u\,\mathrm{d}x - v\,\mathrm{d}y) + \mathrm{i}\int_C (u\,\mathrm{d}y + v\,\mathrm{d}x) \label{eq:6.1.2}
+\end{align}
+即复变函数 $f(z)$ 的积分与两个实函数的线积分等价。一般说来 $\int_C f(z)\,\mathrm{d}z$ 与积分的起点和终点位置有关，也与路线 $C$ 的选取有关。
+
+\begin{center}
+  \input{figures/tikz/fig6_1_1.tex}
+  \captionof{figure}{复平面上沿曲线 $C$ 的有向积分}
+  \label{fig:6.1.1}
+\end{center}
+
+由复变函数积分的定义可以得到如下几个主要的性质：
+\begin{align}
+  \text{(1)}\quad & \int_C (f(z) \pm g(z))\,\mathrm{d}z = \int_C f(z)\,\mathrm{d}z \pm \int_C g(z)\,\mathrm{d}z \label{eq:6.1.3} \\
+  \text{(2)}\quad & \int_C f(z)\,\mathrm{d}z = -\int_{-C} f(z)\,\mathrm{d}z \qquad (-C\text{ 为 } C \text{ 的反向路径}) \label{eq:6.1.4} \\
+  \text{(3)}\quad & \int_{C_1} f(z)\,\mathrm{d}z + \int_{C_2} f(z)\,\mathrm{d}z = \int_C f(z)\,\mathrm{d}z \label{eq:6.1.5}
+\end{align}
+其中 $C = C_1 + C_2$ 是指 $C_1$ 和 $C_2$ 顺路径的方向头尾连接构成了总的路径 $C$，其方向与 $C_1, C_2$ 相同。
+\begin{equation}
+  \text{(4)}\quad \left|\int_C f(z)\,\mathrm{d}z\right| \leqslant \int_C |f(z)|\,|\mathrm{d}z| \label{eq:6.1.6}
+\end{equation}
+这些主要性质在复变函数积分的理论和计算中经常用到。
+
+\section{Cauchy（柯西）积分定理}
+
+\subsection*{一、单连通区域的 Cauchy（柯西）积分定理}
+
+\begin{theorem}[Cauchy（柯西）积分定理]
+在单连通区域 $\Omega$ 上解析的函数 $f(z)$，当积分路径为 $\Omega$ 内的任一闭合曲线 $C$ 时，有
+\begin{equation}
+  \oint_C f(z)\,\mathrm{d}z = 0 \label{eq:6.2.1}
+\end{equation}
+（注：其中闭合回路 $C$ 沿顺时针或逆时针方向均有此结论。）
+\end{theorem}
+\begin{proof}
+由于 $\Omega$ 为单连通区域，故其内的任一闭合曲线 $C$ 所包围的点都在 $\Omega$ 内，即 $f(z)$ 在 $C$ 所包围的区域上是解析的。
+\begin{equation}
+  \oint_C f(z)\,\mathrm{d}z = \oint_C (u\,\mathrm{d}x - v\,\mathrm{d}y) + \mathrm{i}\oint_C (u\,\mathrm{d}y + v\,\mathrm{d}x) \label{eq:6.2.2}
+\end{equation}
+由二维实积分中的 Green 公式：
+\begin{equation}
+  \oint_C [P(x,y)\,\mathrm{d}x + Q(x,y)\,\mathrm{d}y] = \iint_\Sigma \left(-\frac{\partial P}{\partial y} + \frac{\partial Q}{\partial x}\right)\mathrm{d}\sigma \label{eq:6.2.3}
+\end{equation}
+其中 $\Sigma$ 为闭合曲线 $C$ 所包围的面积，即 $C = \partial\Sigma$，$\mathrm{d}\sigma$ 为 $\Sigma$ 的面元，\eqref{eq:6.2.2} 式可变为
+\begin{equation}
+  \oint_C f(z)\,\mathrm{d}z = \iint_\Sigma \left(-\frac{\partial u}{\partial y} - \frac{\partial v}{\partial x}\right)\mathrm{d}\sigma + \mathrm{i}\iint_\Sigma \left(-\frac{\partial v}{\partial y} + \frac{\partial u}{\partial x}\right)\mathrm{d}\sigma \label{eq:6.2.4}
+\end{equation}
+由 C-R 条件可以看出等式右边两个被积函数都为零，即得 $\oint_C f(z)\,\mathrm{d}z = 0$。
+\end{proof}
+
+Cauchy 积分定理的一个等价的表述：在单连通的区域上解析函数的积分与路径无关，只与路径的起点和终点有关。解析函数积分的这一性质是一个整体性质，区域内各点之间的关系由 C-R 条件联系着，区域内任意两点之间连线的复积分是与路径无关的，因此我们可选取一条对积分简单的路径来计算。
+
+\subsection*{二、多连通区域的 Cauchy 积分定理}
+
+我们利用单连通区域的 Cauchy 积分定理计算多连通区域上的解析函数的积分，主要是把多连通区域中的回路重新构造成一个单连通区域的回路，使得在这一新的单连通回路中被积函数解析，再利用 Cauchy 定理进行计算。设 $f(z)$ 在具有 $k$ 个内边界 $C_1, C_2, C_3, \dots, C_k$ 的回路 $C$ 内的复连通区域内解析，如图~\ref{fig:6.2.1}，我们要计算积分 $\oint_C f(z)\,\mathrm{d}z$。
+
+\begin{center}
+  \input{figures/tikz/fig6_2_1.tex}
+  \captionof{figure}{多连通区域化为单连通区域的割线构造}
+  \label{fig:6.2.1}
+\end{center}
+
+设回路 $C$ 的方向为逆时针方向（如设顺时针方向也可同样进行分析），对于每一个内边界 $C_1, C_2, \dots, C_k$，在各内边界上任选一点与回路 $C$ 上的点连接作割线，如图所示 $C$ 与 $C_1$ 间的割线上沿为 $A_1 A'_1$，下沿为 $B_1 B'_1$；……；$C$ 与 $C_k$ 的割线上沿为 $A_k A'_k$，下沿为 $B_k B'_k$。这样重新构成一个闭合回路：从 $C$ 上的 $P$ 点开始沿逆时针方向走到 $A_1$ 点，顺 $A_1 A'_1$ 再顺时针绕 $C_1$ 后沿 $B'_1 B_1$ 回到 $C$ 上，再沿 $C$ 上的 $B_1 A_2$ 段……同样的方法绕完各个内边界后再回到 $P$ 点，构成了包含内边界与割线在内的新的闭合回路 $l$：
+\[
+  l = PA_1 + A_1 A'_1 + C_1 + B'_1 B_1 + B_1 A_2 + A_2 A'_2 + C_2 + B'_2 B_2 + \cdots + A_k A'_k + C_k + B'_k B_k + B_k P
+\]
+则 $f(z)$ 在新的 $l$ 回路所包围的区域中解析。应注意到
+\[
+  \int_{A_1}^{A'_1} f(z)\,\mathrm{d}z + \int_{B'_1}^{B_1} f(z)\,\mathrm{d}z = 0,\quad
+  \int_{A_2}^{A'_2} f(z)\,\mathrm{d}z + \int_{B'_2}^{B_2} f(z)\,\mathrm{d}z = 0,\quad \dots,\quad
+  \int_{A_k}^{A'_k} f(z)\,\mathrm{d}z + \int_{B'_k}^{B_k} f(z)\,\mathrm{d}z = 0,
+\]
+且 $PA_1 + B_1 A_2 + \cdots + B_k P = C$，故在 $l$ 所包围的区域中应用 Cauchy 定理：
+\begin{equation}
+  \oint_l f(z)\,\mathrm{d}z = 0 \label{eq:6.2.5}
+\end{equation}
+再由上面的分析可得：
+\begin{equation}
+  \oint_C f(z)\,\mathrm{d}z + \oint_{C_1} f(z)\,\mathrm{d}z + \oint_{C_2} f(z)\,\mathrm{d}z + \cdots + \oint_{C_k} f(z)\,\mathrm{d}z = 0 \label{eq:6.2.6}
+\end{equation}
+注意到此时 $C$ 为逆时针方向，而 $C_1, C_2, \dots, C_k$ 为顺时针方向，由复积分与路径方向相关的性质，可得
+\begin{equation}
+  \oint_C f(z)\,\mathrm{d}z = \oint_{C_1} f(z)\,\mathrm{d}z + \oint_{C_2} f(z)\,\mathrm{d}z + \cdots + \oint_{C_k} f(z)\,\mathrm{d}z \label{eq:6.2.7}
+\end{equation}
+此时回路 $C, C_1, C_2, \dots, C_k$ 的方向都为逆时针方向，这就是复连通区域的 Cauchy 积分定理。
+
+它说明在此类区域中的回路积分的值等于该回路中所包含的内边界积分值之和，也说明内边界的积分对整个回路积分的影响。
+
+\section{Cauchy（柯西）积分公式}
+
+\begin{theorem}[Cauchy（柯西）积分公式]
+如果 $f(z)$ 在闭合回路 $C$ 所包围的区域上解析，$z_0$ 是此区域中的一点，则
+\begin{equation}
+  \oint_C \frac{f(z)\,\mathrm{d}z}{z - z_0} = 2\pi\mathrm{i} f(z_0) \label{eq:6.3.1}
+\end{equation}
+\end{theorem}
+\begin{proof}
+被积函数 $\dfrac{f(z)}{z - z_0}$ 在 $C$ 内的区域上不解析，在 $z_0$ 点奇异。我们要构造一个新的回路，把奇异的 $z_0$ 点排除在外，使被积函数在新回路所包围的区域中解析，再应用 Cauchy 定理，要注意所构造的新回路要便于计算。
+
+我们做以 $z_0$ 为圆心，以 $r$ 为半径的一个小圆周 $C'$，在 $C'$ 与 $C$ 之间作一割线，如图~\ref{fig:6.3.1} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig6_3_1.tex}
+  \captionof{figure}{Cauchy 积分公式的挖孔围道}
+  \label{fig:6.3.1}
+\end{center}
+
+新的回路 $l$ 为 $l = C + AA' + C' + B'B$，则在 $l$ 所包围的区域中 $\dfrac{f(z)}{z - z_0}$ 解析，同时考虑到
+\[
+  \int_A^{A'} \frac{f(z)}{z - z_0}\,\mathrm{d}z + \int_{B'}^B \frac{f(z)}{z - z_0}\,\mathrm{d}z = 0,
+\]
+由 Cauchy 定理可得
+\begin{equation}
+  \oint_C \frac{f(z)}{z - z_0}\,\mathrm{d}z + \oint_{C'} \frac{f(z)}{z - z_0}\,\mathrm{d}z = 0 \label{eq:6.3.2}
+\end{equation}
+其中 $C'$ 为顺时针方向，当取 $C'$ 为逆时针方向时有
+\begin{equation}
+  \oint_C \frac{f(z)}{z - z_0}\,\mathrm{d}z = \oint_{C'} \frac{f(z)}{z - z_0}\,\mathrm{d}z \label{eq:6.3.3}
+\end{equation}
+下面计算等式右边 $C'$ 回路积分。对 $C'$ 上的点：有 $|z - z_0| = r$，则回路 $C'$ 上的点为 $z - z_0 = r\mathrm{e}^{\mathrm{i}\theta}$，即 $z = z_0 + r\mathrm{e}^{\mathrm{i}\theta}$，$\mathrm{d}z = \mathrm{i}r\mathrm{e}^{\mathrm{i}\theta}\,\mathrm{d}\theta$，故
+\[
+  \oint_{C'} \frac{f(z)}{z - z_0}\,\mathrm{d}z
+  = \int_0^{2\pi} \frac{f(z_0 + r\mathrm{e}^{\mathrm{i}\theta})}{r\mathrm{e}^{\mathrm{i}\theta}}(\mathrm{i}r\mathrm{e}^{\mathrm{i}\theta}\,\mathrm{d}\theta)
+  = \mathrm{i}\int_0^{2\pi} f(z_0 + r\mathrm{e}^{\mathrm{i}\theta})\,\mathrm{d}\theta.
+\]
+此积分与 $r$ 无关，故当取 $r \to 0$ 时，有 $\lim_{r\to 0} f(z_0 + r\mathrm{e}^{\mathrm{i}\theta}) = f(z_0)$，故可得
+\[
+  \oint_C \frac{f(z)}{z - z_0}\,\mathrm{d}z = \mathrm{i}\int_0^{2\pi} f(z_0)\,\mathrm{d}\theta = 2\pi\mathrm{i} f(z_0),
+\]
+即可得 Cauchy 积分公式。
+\end{proof}
+
+作为 Cauchy 积分公式的特例，当 $f(z) = 1$ 时，有
+\begin{equation}
+  \frac{1}{2\pi\mathrm{i}} \oint_C \frac{1}{z - z_0}\,\mathrm{d}z = \begin{cases}
+    1, & \text{当 } z_0 \text{ 在 } C \text{ 内}, \\
+    0, & \text{当 } z_0 \text{ 在 } C \text{ 外}.
+  \end{cases} \label{eq:6.3.4}
+\end{equation}
+
+Cauchy 积分公式给出了存在有 $\dfrac{1}{z - z_0}$ 奇异性的被积函数的回路积分的计算，给出了函数的回路积分与奇异点的性质的关系。更重要的是说明了解析区域中任一点 $z_0$ 的值 $f(z_0)$ 可由边界 $C$ 上对 $\dfrac{f(z)}{z - z_0}$ 的积分给出。
+
+\section{解析函数高阶导数的积分表达式}
+
+设 $f(z)$ 在区域 $\Omega$ 内解析，$C$ 为 $\Omega$ 内的任一闭合回路，对于 $C$ 所包围的区域内的任一点 $z$，由 Cauchy 积分公式 $f(z)$ 可表成
+\begin{equation}
+  f(z) = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(\zeta)}{\zeta - z}\,\mathrm{d}\zeta \label{eq:6.4.1}
+\end{equation}
+其中 $\zeta$ 在回路 $C$ 上。
+
+在这一表达式的基础上，解析函数 $f(z)$ 的导数 $f'(z)$ 可以写成
+\begin{align}
+  f'(z) &= \lim_{\Delta z \to 0} \frac{1}{\Delta z}[f(z+\Delta z) - f(z)] \nonumber \\
+  &= \frac{1}{2\pi\mathrm{i}} \lim_{\Delta z \to 0} \frac{1}{\Delta z} \oint_C \frac{f(\zeta)\Delta z}{(\zeta - (z+\Delta z))(\zeta - z)}\,\mathrm{d}\zeta \nonumber \\
+  &= \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(\zeta)}{(\zeta - z)^2}\,\mathrm{d}\zeta \label{eq:6.4.2}
+\end{align}
+这一表达式与解析函数用 Cauchy 积分公式的表达式直接在积分号下求导等价：
+\[
+  f'(z) = \frac{\mathrm{d}f(z)}{\mathrm{d}z} = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{\mathrm{d}}{\mathrm{d}z}\left[\frac{f(\zeta)}{\zeta - z}\right]\mathrm{d}\zeta = \frac{1}{2\pi\mathrm{i}} \oint_C \frac{f(\zeta)}{(\zeta - z)^2}\,\mathrm{d}\zeta.
+\]
+依此类推有
+\begin{equation}
+  f^{(n)}(z) = \frac{\mathrm{d}^n}{\mathrm{d}z^n} f(z) = \frac{n!}{2\pi\mathrm{i}} \oint_C \frac{f(\zeta)}{(\zeta - z)^{n+1}}\,\mathrm{d}\zeta \label{eq:6.4.3}
+\end{equation}
+
+因此我们可以得到解析函数的一个很重要的性质：解析函数存在任意阶导数，且任意阶导数都为解析函数。复变函数中的解析函数与实变函数中的可微性有很大的区别，存在一阶导数的实变函数是不能保证其高阶导数的存在的。
+
+另一方面我们也看到，被积函数存在有 $\dfrac{f(z)}{(z - z_0)^{n+1}}$ 的奇异性时，其回路积分存在，它等于 $\dfrac{2\pi\mathrm{i}}{n!} f^{(n)}(z_0)$。
+
+\section*{第六章习题}
+\addcontentsline{toc}{section}{第六章习题}
+
+\begin{exercise}
+\textbf{6.1}\quad 请计算 $f(z) = z^*$ 的回路积分
+\[
+  \oint_{|z|=1} z^*\,\mathrm{d}z
+\]
+所得的结果说明了什么问题？
+\end{exercise}
+
+\begin{exercise}
+\textbf{6.2}\quad 请计算 $f(z) = \dfrac{1}{z^2 - 1}$ 的如下回路积分：
+\begin{enumerate}
+  \item[(1)] $\displaystyle\oint_{C_1} \frac{1}{z^2 - 1}\,\mathrm{d}z$，$C_1$ 为 $|z| < 1$ 的以原点为圆心的圆周；
+  \item[(2)] $\displaystyle\oint_{C_2} \frac{1}{z^2 - 1}\,\mathrm{d}z$，$C_2$ 为 $|z| > 1$ 的以原点为圆心的圆周。
+\end{enumerate}
+这两个积分的结果说明了什么问题？
+\end{exercise}

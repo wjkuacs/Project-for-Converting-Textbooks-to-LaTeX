@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.05]
+  % 圆周 S^1
+  \draw[very thick, blue!75!black] (0, 0) circle (1.45);
+
+  % 圆周上的轨道点刻度
+  \foreach \ang in {80, 36, -8, -52, 108}{
+    \draw[thick, black!85] (\ang:1.36) -- (\ang:1.54);
+  }
+
+  % 轨道点标注（显式锚点避免 pgfkeys 大括号问题及重叠）
+  \node[above=2pt, font=\small]       at (80:1.54)  {$x$};
+  \node[above right=1pt, font=\small] at (36:1.54)  {$gx$};
+  \node[right=2pt, font=\small]       at (-8:1.54)  {$g^2 x$};
+  \node[below right=1pt, font=\small] at (-52:1.54) {$g^3 x$};
+  \node[above left=1pt, font=\small]  at (108:1.54) {$g^n x$};
+
+  % 省略号
+  \node[font=\large] at (-95:1.68) {$\cdots$};
+
+  % 小于 \delta 的弧距标注（位于圆内 80 到 108 度之间）
+  \draw[<->, thick, red!75!black, >=Stealth]
+    (80:1.22) arc (80:108:1.22);
+  \node[below=2pt, font=\small, red!75!black] at (94:1.14) {$<\delta$};
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.85]
+  % Clip box
+  \clip (-3.6,-2.5) rectangle (3.6,2.5);
+
+  % Foci O_1 (-c,0), O_2 (c,0) with c = 1.4
+  % Confocal ellipses: x = c cosh(u) cos(v), y = c sinh(u) sin(v)
+  \foreach \u in {0.45, 0.75, 1.05, 1.35} {
+    \pgfmathsetmacro{\a}{1.4*cosh(\u)}
+    \pgfmathsetmacro{\b}{1.4*sinh(\u)}
+    \draw[thick, blue!75!black] (0,0) ellipse (\a cm and \b cm);
+  }
+
+  % Confocal hyperbolas: x = +- c cos(v) cosh(u), y = c sin(v) sinh(u)
+  \foreach \ang in {25, 50, 72} {
+    \pgfmathsetmacro{\hx}{1.4*cos(\ang)}
+    \pgfmathsetmacro{\hy}{1.4*sin(\ang)}
+    \draw[thick, red!70!black]
+      plot[domain=-1.75:1.75, samples=50] ({\hx*cosh(\x)}, {\hy*sinh(\x)});
+    \draw[thick, red!70!black]
+      plot[domain=-1.75:1.75, samples=50] ({-\hx*cosh(\x)}, {\hy*sinh(\x)});
+  }
+
+  % Axes and foci
+  \draw[thin, gray] (-3.5,0) -- (3.5,0);
+  \draw[thin, gray] (0,-2.4) -- (0,2.4);
+  \fill (-1.4,0) circle (2pt) node[below left, fill=white, inner sep=1pt, font=\small] {$O_1$};
+  \fill (1.4,0) circle (2pt) node[below right, fill=white, inner sep=1pt, font=\small] {$O_2$};
+\end{tikzpicture}

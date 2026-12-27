@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \fill (-1.8,0) circle (1.8pt) node[below, font=\scriptsize] {$S$};
+  \fill (2.6,0) circle (1.8pt) node[below, font=\scriptsize] {$P_0$};
+  \draw[dashed, gray] (-1.8,0) -- (2.6,0);
+  % Wavefront arc
+  \draw[blue!75!black, thick] (-1.8,0) ++(-45:1.9) arc (-45:45:1.9);
+  % Highlighted zone element between alpha and alpha+dalpha
+  \draw[red!80!black, line width=2.2pt] (-1.8,0) ++(28:1.9) arc (28:35:1.9);
+  \draw[thin] (-1.8,0) -- ({-1.8+1.9*cos(28)},{1.9*sin(28)});
+  \draw[thin] (-1.8,0) -- ({-1.8+1.9*cos(35)},{1.9*sin(35)});
+  \draw[thin] (2.6,0) -- ({-1.8+1.9*cos(31.5)},{1.9*sin(31.5)}) node[midway, above right, font=\scriptsize] {$r$};
+  \draw (-1.05,0) arc (0:28:0.75);
+  \node[font=\scriptsize] at (-0.85,0.22) {$\alpha$};
+  \node[font=\scriptsize, above left, red!80!black] at ({-1.8+1.9*cos(35)},{1.9*sin(35)}) {$\mathrm{d}\Sigma$};
+  \node[font=\scriptsize] at (-1.0,0.9) {$R$};
+\end{tikzpicture}

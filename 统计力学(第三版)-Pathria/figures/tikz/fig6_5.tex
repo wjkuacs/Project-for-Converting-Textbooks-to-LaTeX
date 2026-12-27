@@ -1,0 +1,31 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.2cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0.0, xmax=2.05,
+    ymin=0.0, ymax=1.28,
+    xtick={0,0.5,1.0,1.5,2.0},
+    ytick={0,0.2,0.4,0.6,0.8,1.0,1.2},
+    xlabel={$(T/\Theta_r)\longrightarrow$},
+    ylabel={$(C_{\mathrm{rot}}/Nk)\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.13)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.12,0.5)}, anchor=south},
+    tick style={black, semithick},
+    no markers,
+  ]
+    % Classical equipartition limit
+    \draw[black!70, densely dashed, thick] (axis cs:0,1.0) -- (axis cs:2.05,1.0);
+
+    % Exact rotational specific heat from discrete rigid-rotor sum
+    \addplot[blue!75!black, thick, smooth] coordinates {
+      (0.00,0.0000) (0.02,0.0000) (0.08,0.0000) (0.12,0.0000) (0.16,0.0017)
+      (0.20,0.0136) (0.25,0.0643) (0.30,0.1684) (0.35,0.3169) (0.40,0.4859)
+      (0.45,0.6507) (0.50,0.7940) (0.55,0.9072) (0.60,0.9893) (0.65,1.0438)
+      (0.70,1.0763) (0.75,1.0925) (0.81,1.0976) (0.88,1.0923) (0.95,1.0816)
+      (1.05,1.0644) (1.15,1.0495) (1.25,1.0380) (1.40,1.0262) (1.60,1.0171)
+      (1.80,1.0121) (2.00,1.0091)
+    };
+  \end{axis}
+\end{tikzpicture}

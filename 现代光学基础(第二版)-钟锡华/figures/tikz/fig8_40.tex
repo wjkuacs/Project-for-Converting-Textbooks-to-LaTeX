@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  \draw[->] (-1.35,0) -- (1.55,0);
+  \draw[->] (0,-1.15) -- (0,1.45) node[above, font=\scriptsize] {A};
+  % Color rotation vectors (1 mm quartz): R~14 deg, Y~22 deg, G~25 deg, B~33 deg, V~49 deg
+  \foreach \ang/\lbl/\col in {14/R/red!80!black, 22/Y/orange!80!black, 25/G/green!60!black, 33/B/blue!70!black, 49/V/violet!80!black} {
+    \draw[->, thick, \col] (0,0) -- ({1.25*sin(\ang)},{1.25*cos(\ang)});
+    \node[font=\scriptsize, \col] at ({1.42*sin(\ang)},{1.42*cos(\ang)}) {\lbl};
+  }
+  % Wavelength labels
+  \node[above right, font=\tiny] at (0.35,1.45) {728 nm};
+  \node[above right, font=\tiny] at (0.72,1.28) {589 nm};
+  \node[right, font=\tiny] at (0.88,1.02) {546 nm};
+  \node[right, font=\tiny] at (1.02,0.78) {486 nm};
+  \node[right, font=\tiny] at (1.12,0.52) {405 nm};
+\end{tikzpicture}

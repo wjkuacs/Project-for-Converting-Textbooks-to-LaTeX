@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  \draw[ultra thick,orange!80!black] (0,-1.0) -- (0,1.0);
+  \fill (0,0.8) circle (1.6pt) node[left] {$A$};
+  \fill (0,0) circle (1.6pt) node[left] {$O$};
+  \fill (0,-0.8) circle (1.6pt) node[left] {$B$};
+  % S1, S2
+  \fill[blue!75!black] (3.8,0.55) circle (2pt) node[right] {$S_1:\,\widetilde{U}_1=\sum\tilde{u}_i$};
+  \fill[teal!75!black] (3.8,-0.55) circle (2pt) node[right] {$S_2:\,\widetilde{U}_2=\sum\tilde{u}_i'$};
+  % 箭头
+  \foreach \y/\lab in {0.8/A,0/O,-0.8/B} {
+    \draw[->,blue!65!black] (0,\y) -- (3.72,0.55);
+    \draw[->,teal!65!black] (0,\y) -- (3.72,-0.55);
+  }
+\end{tikzpicture}

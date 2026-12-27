@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % (a) 菲涅耳双棱镜光路
+  \begin{scope}
+    % 光轴
+    \draw[dashed,gray] (-0.4,0) -- (7.6,0);
+    % 点源 S 和双像 S1, S2
+    \fill (0.2,0) circle (1.8pt) node[above] {$S$};
+    \fill[red!70!black] (0.2,0.55) circle (1.6pt) node[above] {$S_1$};
+    \fill[red!70!black] (0.2,-0.55) circle (1.6pt) node[below] {$S_2$};
+    % 双棱镜
+    \fill[blue!10,draw=black,thick] (2.2,-1.5) -- (2.2,1.5) -- (2.75,0) -- cycle;
+    \node[above,font=\footnotesize] at (2.45,1.45) {$\alpha$};
+    % 上光线
+    \draw[blue!70!black] (0.2,0) -- (2.2,1.2) -- (7.1,-0.95);
+    \draw[blue!70!black] (0.2,0) -- (2.2,0.05) -- (7.1,1.35);
+    % 下光线
+    \draw[teal!70!black] (0.2,0) -- (2.2,-1.2) -- (7.1,0.95);
+    \draw[teal!70!black] (0.2,0) -- (2.2,-0.05) -- (7.1,-1.35);
+    % 虚反向延长线
+    \draw[dashed,blue!50] (0.2,0.55) -- (2.2,1.2);
+    \draw[dashed,teal!50] (0.2,-0.55) -- (2.2,-1.2);
+    % 交叠区
+    \fill[orange!20,opacity=0.6] (4.3,0) -- (7.1,0.95) -- (7.1,-0.95) -- cycle;
+    % 屏幕
+    \draw[very thick] (7.1,-1.6) -- (7.1,1.6) node[above] {屏};
+    % 标注 B, C, d
+    \draw[<->] (0.2,-1.8) -- (2.2,-1.8) node[midway,below] {$B$};
+    \draw[<->] (2.2,-1.8) -- (7.1,-1.8) node[midway,below] {$C$};
+    \draw[<->] (-0.1,-0.55) -- (-0.1,0.55) node[midway,left] {$d$};
+    \node at (3.6,-2.4) {(a) 光路};
+  \end{scope}
+  % (b) 条纹示意图
+  \begin{scope}[shift={(9.2,0)}]
+    \draw[thick] (-0.85,-1.2) rectangle (0.85,1.2);
+    \foreach \x in {-0.68,-0.45,-0.22,0,0.22,0.45,0.68} {
+      \fill[blue!60!black,opacity=0.8] (\x-0.055,-1.18) rectangle (\x+0.055,1.18);
+    }
+    \node at (0,-2.4) {(b) 条纹};
+  \end{scope}
+\end{tikzpicture}

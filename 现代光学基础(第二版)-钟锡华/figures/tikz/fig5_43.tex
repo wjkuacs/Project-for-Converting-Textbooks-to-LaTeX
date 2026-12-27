@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% Three-branch self-similar displacement skeleton
+\newcommand{\tribranch}[4]{% x, y, len, depth
+  \ifnum#4>0
+    \pgfmathtruncatemacro{\d}{#4-1}
+    \pgfmathsetmacro{\nl}{0.5*#3}
+    \foreach \ang in {90,210,330} {
+      \pgfmathsetmacro{\nx}{#1+#3*cos(\ang)}
+      \pgfmathsetmacro{\ny}{#2+#3*sin(\ang)}
+      \draw[thick,blue!75!black] (#1,#2) -- (\nx,\ny);
+      \fill[black] (\nx,\ny) circle (1.3pt);
+      \tribranch{\nx}{\ny}{\nl}{\d}
+    }
+  \fi
+}
+\fill[red!75!black] (0,0) circle (2.2pt);
+\tribranch{0}{0}{1.2}{3}
+\end{tikzpicture}

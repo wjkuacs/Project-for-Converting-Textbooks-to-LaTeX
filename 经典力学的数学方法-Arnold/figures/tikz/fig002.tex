@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 宇宙 A^4 外框
+  \fill[blue!3!white] (0, 0) rectangle (3.4, 2.7);
+  \draw[thick, blue!65!black] (0, 0) rectangle (3.4, 2.7);
+  \node[right=4pt] at (3.4, 1.35) {$A^4$};
+
+  % 两个同时事件空间 A^3
+  \draw[thick, blue!55!black] (1.05, 0) -- (1.05, 2.7);
+  \draw[thick, blue!55!black] (2.45, 0) -- (2.45, 2.7);
+  \node[right=2pt, fill=blue!3!white, inner sep=1pt] at (1.08, 2.35) {$A^3$};
+
+  % 事件 a 与事件 b
+  \node[circle, draw=blue!75!black, thick, fill=white, inner sep=1.4pt] (evA) at (1.05, 0.72) {};
+  \node[left=3pt of evA] {$a$};
+  \node[circle, draw=blue!75!black, thick, fill=white, inner sep=1.4pt] (evB) at (2.45, 2.02) {};
+  \node[right=3pt of evB] {$b$};
+
+  % 事件间平移矢量
+  \draw[->, thick, blue!80!black] (evA) -- (evB);
+
+  % 投影辅助线
+  \draw[densely dotted, black!45] (1.05, 0) -- (1.05, -0.68);
+  \draw[densely dotted, black!45] (2.45, 0) -- (2.45, -0.68);
+
+  % 时间轴与时间间隔 t
+  \draw[->, thick, black!80] (-0.25, -0.68) -- (3.85, -0.68);
+  \draw[thick, black!80] (1.05, -0.80) -- (1.05, -0.56);
+  \draw[thick, black!80] (2.45, -0.80) -- (2.45, -0.56);
+  \node[above=2pt] at (1.75, -0.68) {$t$};
+  \path (0, -0.95);
+\end{tikzpicture}

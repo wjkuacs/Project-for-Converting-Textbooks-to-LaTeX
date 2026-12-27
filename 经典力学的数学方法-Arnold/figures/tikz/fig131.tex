@@ -1,0 +1,53 @@
+\begin{tikzpicture}[>=Stealth, scale=0.98, font=\small]
+  % Left panel: Poinsot description (top axis e_3 tracing circle around fixed angular momentum m)
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (O) at (0,0);
+    \fill (O) circle (1.6pt) node[below] {$O$};
+
+    % Fixed angular momentum vector m
+    \draw[->, thick, green!50!black] (O) -- (0,2.7) node[above] {$\bm{m}$};
+
+    % Circle traced by top axis e_3 around m
+    \draw[thick, red!75!black] (0,2.05) ellipse [x radius=0.85, y radius=0.25];
+    \draw[->, thick, red!75!black] (0.25,1.81) -- (0.45,1.84);
+
+    % Cone generators
+    \draw[dashed, gray] (O) -- (-0.85,2.05);
+    \draw[dashed, gray] (O) -- (0.85,2.05);
+
+    % Spinning top tilted along e_3 (to right edge of circle)
+    \begin{scope}[rotate=-22]
+      \filldraw[fill=blue!12, draw=black, thick]
+        (0,0) -- (-0.52,1.25) arc[start angle=180, end angle=360, x radius=0.52, y radius=0.14] -- (0,0);
+      \draw[thick, fill=blue!18] (0,1.25) ellipse [x radius=0.52, y radius=0.14];
+      \draw[->, thick, blue!75!black] (0,1.25) -- (0,2.35) node[right, inner sep=1.5pt] {$\bm{e}_3$};
+    \end{scope}
+
+    \node[below] at (0,-0.65) {波安索描述};
+  \end{scope}
+
+  % Right panel: Lagrange description on unit sphere (same small circle bounded by parallels theta_1, theta_2)
+  \begin{scope}[shift={(5.0,1.1)}]
+    \draw[thick] (0,0) circle (1.55);
+    \draw[->, thick] (0,-1.75) -- (0,2.0) node[above] {$z$};
+
+    % Bounding latitude circles
+    \draw[dashed, gray] (-1.15,1.04) arc[start angle=180, end angle=0, x radius=1.15, y radius=0.22];
+    \draw[gray] (-1.15,1.04) arc[start angle=180, end angle=360, x radius=1.15, y radius=0.22];
+    \draw[dashed, gray] (-1.51,0.34) arc[start angle=180, end angle=0, x radius=1.51, y radius=0.28];
+    \draw[gray] (-1.51,0.34) arc[start angle=180, end angle=360, x radius=1.51, y radius=0.28];
+
+    % Direction of m on the sphere
+    \coordinate (Mpt) at (0.62,0.52);
+    \draw[->, thick, green!50!black] (0,0) -- (Mpt);
+    \fill[green!50!black] (Mpt) circle (1.6pt) node[right, inner sep=2pt] {$\bm{m}$};
+
+    % Small circle on sphere centered around m, tangent to both latitude circles
+    \draw[very thick, red!75!black] (Mpt) ellipse [x radius=0.38, y radius=0.36];
+    \draw[->, thick, red!75!black] (0.62,0.88) -- (0.76,0.86);
+
+    \node[left, inner sep=2pt] at (-1.18,1.04) {$\theta_2$};
+    \node[left, inner sep=2pt] at (-1.53,0.34) {$\theta_1$};
+    \node[below] at (0,-1.85) {拉格朗日描述};
+  \end{scope}
+\end{tikzpicture}

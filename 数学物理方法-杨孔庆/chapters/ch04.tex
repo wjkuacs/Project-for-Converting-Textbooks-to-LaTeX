@@ -1,0 +1,361 @@
+\chapter{复变函数的概念}
+
+\section{映射}
+
+设 $X$ 和 $Y$ 是两个集合，映射 $f$ 是这两个集合之间的一种对应关系，在 $f$ 的作用下，使 $X$ 中的每一个元素对应 $Y$ 中的唯一的一个元素，我们称 $f$ 是一个从 $X$ 到 $Y$ 的映射，记为
+\begin{equation}
+  f : X \to Y \label{eq:4.1.1}
+\end{equation}
+或记为，$\forall x \in X$，有
+\begin{equation}
+  f : x \mapsto y, \qquad y \in Y \label{eq:4.1.2}
+\end{equation}
+我们称 $y$ 为在 $f$ 映射下 $x$ 的像，亦可写为 $f(x) = y$。
+
+从映射的定义可以看出，两个集合间的映射，只能是“一对一”或是“多对一”的映射，而不能是“一对多”的映射。
+
+“函数”关系是映射的一种，映射比函数关系更广泛，它可以表示一种变换，一种算子的运算、泛函等等的映射关系，我们也可把这一切映射关系看做一种广义的“函数”关系，因此在通常情况下，“函数”将作为映射的一个同义词来使用。
+
+对于映射 $f: X \to Y$，集合 $X$ 称为 $f$ 的定义域，集合 $Y$ 称为 $f$ 的值域。对于 $\forall x \in X$，有 $f: x \mapsto y, y \in Y$，每个 $x$ 有一个唯一的 $y$，即不同的 $x$ 可以对应相同的 $y$，但不能对给定的一个 $x$，有多个 $y$ 与之对应，这是因为我们通常所说的函数关系，要从分析学的角度来研究函数的连续性及解析性（即可微的性质）。例如，如图~\ref{fig:4.1.1} 中的实函数 $y = f(x)$。
+
+如果一个 $x$ 对应两个 $y$ 的值，如图~\ref{fig:4.1.1}，$f(x_0) = y_1$，$f(x_0) = y_2$，则由分析学中函数连续性的定义，这类“多值”函数的连续性无法定义，更无法去定义这类“多值”函数的可微性。因此所谓的“多值”函数，它不是通常分析学意义下的函数，除非把它的值域或定义域做分区处理，使其变成单值的函数。在上面的例子中，要把值域分区。这方面的例子，读者可以自己例举很多。
+
+\begin{center}
+  \input{figures/tikz/fig4_1_1.tex}
+  \captionof{figure}{双值对应关系示意图}
+  \label{fig:4.1.1}
+\end{center}
+
+当然，要定义变量为复数域的函数，就要研究复数域及映射的特性，否则一般地定义复变函数是复数域到复数域的映射是不严格的。
+
+\section{复数}
+
+当我们对实数域加以扩充，定义了虚数单位 $\mathrm{i}$，即 $\mathrm{i}^2 = -1$，我们对一个有序的实数对 $(x, y)$，$x, y \in \mathbf{R}$，定义了复数 $z = x + \mathrm{i}y$。所有的复数 $z$ 构成复数域，记为 $\mathbf{C}$。我们称 $x$ 为复数 $z$ 的实部，记为 $x = \operatorname{Re} z$，称 $y$ 为复数 $z$ 的虚部，记为 $y = \operatorname{Im} z$。
+
+由定义可知，$z = 0$，当且仅当 $x = 0, y = 0$。
+
+我们可定义复数 $z$ 的共轭复数 $z^* : z^* = x - \mathrm{i}y$，或称 $z^*$ 为 $z$ 的复共轭，显然有 $(z^*)^* = z$。（复数 $z$ 的共轭复数，也可记为 $\bar{z}$。）
+
+在定义了 $z$ 与 $z^*$ 后，我们可定义复数 $z$ 的模 $|z|$：
+\begin{equation}
+  |z|^2 = z \cdot z^* = x^2 + y^2 \in \mathbf{R} \quad \text{且} \quad |z|^2 \geqslant 0 \label{eq:4.2.1}
+\end{equation}
+或写成 $|z| = (z\cdot z^*)^{1/2} = (x^2 + y^2)^{1/2} \geqslant 0$。
+
+注意 $|z|^2$ 与 $z^2$ 是不同的，其意义全然不同。
+
+由复数域 $\mathbf{C}$ 构成的复数空间是个线性空间，可定义复数的代数运算，设 $z_1 = x_1 + \mathrm{i}y_1,\ z_2 = x_2 + \mathrm{i}y_2$：
+
+\subsection*{1. 加法}
+\begin{equation}
+  z_1 + z_2 = (x_1 + x_2) + \mathrm{i}(y_1 + y_2) \label{eq:4.2.2}
+\end{equation}
+容易证明，加法满足交换律与结合律：
+\begin{align*}
+  z_1 + z_2 &= z_2 + z_1 \\
+  (z_1 + z_2) + z_3 &= z_1 + (z_2 + z_3)
+\end{align*}
+
+\subsection*{2. 乘法}
+\begin{equation}
+  z_1 \cdot z_2 = (x_1 + \mathrm{i}y_1)\cdot(x_2 + \mathrm{i}y_2) = (x_1 x_2 - y_1 y_2) + \mathrm{i}(x_1 y_2 + x_2 y_1) \label{eq:4.2.3}
+\end{equation}
+容易证明，乘法满足交换律与结合律：
+\begin{align*}
+  z_1 \cdot z_2 &= z_2 \cdot z_1 \\
+  (z_1 \cdot z_2)\cdot z_3 &= z_1 \cdot (z_2 \cdot z_3)
+\end{align*}
+
+\subsection*{3. 除法}
+当 $z_2 \neq 0$ 时有
+\begin{equation}
+  \frac{z_1}{z_2} = \frac{x_1 + \mathrm{i}y_1}{x_2 + \mathrm{i}y_2} = \frac{x_1 x_2 + y_1 y_2}{x_2^2 + y_2^2} + \frac{\mathrm{i}(x_2 y_1 - x_1 y_2)}{x_2^2 + y_2^2} \label{eq:4.2.4}
+\end{equation}
+对于复数的乘法和加法，满足分配律：
+\[
+  z_1 \cdot (z_2 + z_3) = z_1 \cdot z_2 + z_1 \cdot z_3
+\]
+
+由于复数的定义 $z = x + \mathrm{i}y$，且 $(x, y)$ 为有序的实数对，因此复数域 $\mathbf{C}$ 可用复平面来表示（如图~\ref{fig:4.2.1}）。
+
+复平面是在平面上做一直角坐标系，原点为 $O$，取横坐标为实轴即 $x$ 轴，取纵坐标为虚轴即 $\mathrm{i}y$ 轴，其单位为 $\mathrm{i}$，$y$ 为实数，则所有的复数 $z$ 都与复平面上的点相对应。对于点 $z = x + \mathrm{i}y$，可用从 $O$ 点到该点的连线作一向量来表示，如图~\ref{fig:4.2.1}，该向量与 $x$ 轴的夹角为 $\theta$，称为复数 $z$ 的幅角，记为 $\theta = \operatorname{Arg} z$，半径 $r$ 为复数 $z$ 的模，即该向量的长度，$r = |z|$。
+
+\begin{center}
+  \input{figures/tikz/fig4_2_1.tex}
+  \captionof{figure}{复平面与复数的几何表示}
+  \label{fig:4.2.1}
+\end{center}
+
+在复平面上，所有的复数都可以用 $(r, \theta)$ 来表示：
+\begin{equation}
+  z = x + \mathrm{i}y = r\cos\theta + \mathrm{i}r\sin\theta = r(\cos\theta + \mathrm{i}\sin\theta) \label{eq:4.2.5}
+\end{equation}
+
+由复平面上的点表示的复数，只能看出点（或向量）的几何位置，不能比较两个复数的大小，因而不能对复数大小进行排序，只有两个复数的模才能比较大小。
+
+从复数的这种几何表示法可看出复数的另一个重要性质，即幅角的多值性。一般对幅角 $\theta$ 而言，$\theta = \arg z$ 是指 $\theta$ 在主值范围 $-\pi \leqslant \theta \leqslant \pi$ 或 $0 \leqslant \theta \leqslant 2\pi$ 内取值，但由于 $\theta$ 的周期性，它是以 $2\pi$ 为周期的，由 \eqref{eq:4.2.5} 式亦可看出。对于 $\theta' = \theta + 2k\pi$，$k$ 为整数时，都表示同一个复数 $z$。即
+\begin{equation}
+  z = x + \mathrm{i}y = r[\cos(\theta + 2k\pi) + \mathrm{i}\sin(\theta + 2k\pi)] \label{eq:4.2.6}
+\end{equation}
+$k$ 就表示幅角绕原点的圈数，不管 $k$ 为任何整数值，总是表示同一个复数 $z$。
+
+对于一般幅角的表示为
+\[
+  \operatorname{Arg} z = \arg z + 2k\pi = \theta + 2k\pi, \qquad k\text{ 为整数。}
+\]
+
+与实平面 $\mathbf{R}^2$ 不同，复平面中 $x$ 轴是实轴，而 $y$ 轴是虚轴，其单位为 $\mathrm{i}$，这两轴的性质是不同的，这就决定了复平面中点的表示是不一样的，其运算也不同。
+
+\noindent\textbf{Euler（欧拉）公式}\quad 对 $\theta \in \mathbf{R}$，我们有：
+\begin{align*}
+  \sin\theta &= \theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \frac{\theta^7}{7!} + \cdots \\
+  \cos\theta &= 1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \frac{\theta^6}{6!} + \cdots
+\end{align*}
+由 $\mathrm{e}^\theta = \sum_{n=0}^{\infty} \dfrac{\theta^n}{n!}$，可得
+\begin{align*}
+  \mathrm{e}^{\mathrm{i}\theta} &= \sum_{n=0}^{\infty} \frac{(\mathrm{i}\theta)^n}{n!} \\
+  &= \left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \frac{\theta^6}{6!} + \cdots\right) + \mathrm{i}\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \frac{\theta^7}{7!} + \cdots\right) \\
+  &= \cos\theta + \mathrm{i}\sin\theta
+\end{align*}
+即
+\begin{equation}
+  \mathrm{e}^{\mathrm{i}\theta} = \cos\theta + \mathrm{i}\sin\theta \label{eq:4.2.7}
+\end{equation}
+此关系式称为 Euler 公式。
+
+由 Euler 公式，我们可以把复数 $z$ 表成
+\begin{equation}
+  z = x + \mathrm{i}y = r(\cos\theta + \mathrm{i}\sin\theta) = r\mathrm{e}^{\mathrm{i}\theta} \label{eq:4.2.8}
+\end{equation}
+Euler 公式在复数的运算中具有十分重要的地位。由 Euler 公式，我们很容易得到如下的运算公式：
+\begin{align}
+  z_1 \cdot z_2 &= r_1 \cdot r_2 \mathrm{e}^{\mathrm{i}(\theta_1 + \theta_2)} \label{eq:4.2.9} \\
+  z^n &= r^n \mathrm{e}^{\mathrm{i}n\theta} \label{eq:4.2.10} \\
+  z^{1/n} &= r^{1/n} \mathrm{e}^{\mathrm{i}\theta/n} \label{eq:4.2.11} \\
+  |z_1 \cdot z_2| &= |z_1| \cdot |z_2| \label{eq:4.2.12} \\
+  \arg(z_1 \cdot z_2) &= \arg z_1 + \arg z_2 \label{eq:4.2.13} \\
+  \arg\left(\frac{z_1}{z_2}\right) &= \arg z_1 - \arg z_2 \label{eq:4.2.14}
+\end{align}
+
+\subsection*{* 复数球面的概念}
+
+在 $x\text{-}\mathrm{i}y$ 复平面 $\mathbf{C}$ 上，以原点 $O$ 为南极，以 $N$ 为北极作一直径为 $1$ 的球面（如图~\ref{fig:4.2.2}）。
+
+\begin{center}
+  \input{figures/tikz/fig4_2_2.tex}
+  \captionof{figure}{复数球面与球极投影}
+  \label{fig:4.2.2}
+\end{center}
+
+在直角坐标系 $(\xi, \eta, \zeta)$ 中，$\xi$ 轴与 $x$ 轴重合，$\eta$ 轴与 $\mathrm{i}y$ 轴重合，$O\zeta$ 垂直于 $\xi\text{-}\eta$ 平面，在 $(\xi, \eta, \zeta)$ 坐标中，球面的球心坐标为 $\left(0, 0, \dfrac{1}{2}\right)$。我们确定如下的法则使球面上的点与 $\mathbf{C}$ 平面上的点构成一一对应关系：即取 $\mathbf{C}$ 平面上的点 $z = x + \mathrm{i}y$ 与球面的北极 $N$ 以直线相连，交于球面的 $p$ 点，则 $\mathbf{C}$ 平面上的每一点都与球面上唯一的一点 $p$ 相对应。如果把球面的北极 $N$ 点挖掉，则没有北极 $N$ 点的开球面与 $\mathbf{C}$ 平面完全同构，即可用此开球面上的点来描述复平面上的点。这两组坐标有如下的对应关系：
+\begin{align}
+  \xi &= \frac{1}{2}\frac{z + z^*}{1 + zz^*}, \qquad
+  \eta = \frac{1}{2\mathrm{i}}\frac{z - z^*}{1 + zz^*}, \qquad
+  \zeta = \frac{zz^*}{1 + zz^*} \label{eq:4.2.15} \\
+  x &= \frac{\xi}{1 - \zeta}, \qquad y = \frac{\eta}{1 - \zeta} \label{eq:4.2.16}
+\end{align}
+
+从上面的对应关系也可看出，$N$ 点的坐标为 $(0, 0, 1)$，即当 $\zeta = 1$ 时，则有 $|z|^2 = z\cdot z^* \to \infty$。我们从几何上可理解此关系：当 $z$ 点从 $\mathbf{C}$ 平面的原点 $O$ 出发沿着任一条 $\mathbf{C}$ 平面上的射线趋于 $\infty$ 时，球面上的点 $p$ 将沿着一条经线趋于北极 $N$ 点。因此我们把在复平面 $\mathbf{C}$ 上任何 $|z| \to \infty$ 的点与球面的 $N$ 点对应，我们也称 $N$ 点为球面所对应的复平面 $\mathbf{C}$ 的无穷远点，通常我们把这一球面称为复数球面。
+
+\begin{note}
+复数球面与复平面有着完全不同的拓扑结构，其差异就在球面的北极 $N$ 点上，因此把 $N$ 点看成是复平面上沿各方向趋于模为无穷大的点，这只是对复平面上无穷大点的一种理解。
+\end{note}
+
+\section{复变函数}
+
+如果我们把复变函数定义为复平面 $\mathbf{C}$ 到复平面 $\mathbf{C}$ 的映射 $f : \mathbf{C} \to \mathbf{C}$，$f$ 具有一般的形式为
+\begin{equation}
+  f(z) = u(x, y) + \mathrm{i}v(x, y) \label{eq:4.3.1}
+\end{equation}
+其中 $u(x, y)$ 和 $v(x, y)$ 是 $x, y$ 的实函数，即 $u, v : \mathbf{R}^2 \to \mathbf{R}$，这就要求 $f$ 把定义域 $\mathbf{C}$（以 $x$ 和 $\mathrm{i}y$ 为轴的复平面）上的点映射到值域 $\mathbf{C}$（以 $u$ 和 $\mathrm{i}v$ 为轴的复平面）上唯一的点上，这才是具有分析意义上的函数。但作为定义域的复数，由于幅角的多值性，使得一些函数的映射关系不能满足单值性要求，因此不能把复变函数简单地定义为复平面到复平面的映射。
+
+例如，$f(z) = \sqrt{z}$，这是一个开方运算的映射，由于 $z = r\mathrm{e}^{\mathrm{i}\theta} = r\mathrm{e}^{\mathrm{i}(\theta+2k\pi)}$，$k \in \mathbf{Z}$（$\mathbf{Z}$ 为整数的集合）。当 $0 \leqslant \theta < 2\pi$，取 $k = 0$，有
+\[
+  f(z) = \sqrt{z} = \sqrt{r}\,\mathrm{e}^{\mathrm{i}\theta/2}
+\]
+当取 $k = 1$ 时，$z = r\mathrm{e}^{\mathrm{i}(\theta+2\pi)}$，有
+\[
+  f(z) = \sqrt{z} = \sqrt{r}\,\mathrm{e}^{\mathrm{i}(\theta/2+\pi)}
+\]
+因此 $f(z) = \sqrt{z}$ 把同一 $z$ 点映射到值域 $\mathbf{C}$ 平面上的两个不同的像点 $\sqrt{r}\,\mathrm{e}^{\mathrm{i}\theta/2}$ 和 $\sqrt{r}\,\mathrm{e}^{\mathrm{i}(\theta/2+\pi)}$（如图~\ref{fig:4.3.1}）。
+
+\begin{center}
+  \input{figures/tikz/fig4_3_1.tex}
+  \captionof{figure}{$f(z) = \sqrt{z}$ 的双值映射示意}
+  \label{fig:4.3.1}
+\end{center}
+
+因此 $f(z) = \sqrt{z}$ 就不是 $\mathbf{C} \to \mathbf{C}$ 的映射，而是一个所谓的“多值函数”。当然我们通常遇到的“多值”性的问题，除自变量的分数幂运算外，还有自变量的对数运算 $\ln z$ 等。要定义这一类映射，必须把自变量 $z$ 的复平面重新构造，把幅角所构成的多值性定义域分开，使得每个定义域都构成一个单值映射的区域，这里我们引入 Riemann（黎曼）面的概念。
+
+我们以 $f(z) = \sqrt{z}$ 的映射为例来构造 Riemann 面。由于 $z = r\mathrm{e}^{\mathrm{i}(\theta+2k\pi)}$，我们把 $z$ 的定义域分成两个可构成单值映射的区域 $C_1$ 和 $C_2$，即
+\begin{align*}
+  C_1 &: k = 0,\quad 0 \leqslant \theta < 2\pi,\quad z = r\mathrm{e}^{\mathrm{i}\theta} \\
+  C_2 &: k = 1,\quad 2\pi \leqslant \theta + 2\pi < 4\pi,\quad z = r\mathrm{e}^{\mathrm{i}(\theta+2\pi)}
+\end{align*}
+则 $f(z)$ 的映射变成定义域的两个单值分支到值域 $\mathbf{C}$ 的映射：
+\begin{align*}
+  f(z) &= \sqrt{z} = \sqrt{r}\,\mathrm{e}^{\mathrm{i}\theta/2} : C_1 \to \mathbf{C}\text{ 的上半平面} \\
+  f(z) &= \sqrt{z} = \sqrt{r}\,\mathrm{e}^{\mathrm{i}(\theta/2+\pi)} : C_2 \to \mathbf{C}\text{ 的下半平面}
+\end{align*}
+如图~\ref{fig:4.3.2} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig4_3_2.tex}
+  \captionof{figure}{$f(z)=\sqrt{z}$ 的两个单值分支映射}
+  \label{fig:4.3.2}
+\end{center}
+
+如何把定义域的两个单值分支粘起来构成一个新的自变量的单值映射的定义域呢？Riemann 构造了这样一个总的自变量 $z$ 的单值区域——称为 Riemann 面，我们记为 $C^R$，使得 $C^R = C_1 \cup C_2$（此符号表示 $C_1$ 与 $C_2$ 的并集），对于这样的 $C^R$，则有 $f(z) = \sqrt{z} : C^R \to \mathbf{C}$ 为单值映射。
+
+下面介绍如何构造 Riemann 面。首先要研究 $f(z)$ 在定义域 $\mathbf{C}$ 中出现“多值性”的某些点的性质。对于 $f(z)$ 的定义域 $\mathbf{C}$，若存在 $z_0 \in \mathbf{C}$，当自变量 $z$ 绕 $z_0$ 转一圈回到原来位置时，$f(z)$ 的值不还原，则称 $z_0$ 为 $f(z)$ 的枝点；当 $z$ 绕 $z_0$ 转 $n$ 圈（最少的圈数）后，$f(z)$ 的值还原了，则称 $z_0$ 为 $f(z)$ 的 $n-1$ 阶枝点。
+
+那么什么样的点是 $f(z)$ 的枝点呢？一般说来，使 $f(z) = 0$ 的点或使 $f(z) = \infty$ 的点可能是 $f(z)$ 的枝点，而且枝点是成对出现的，即枝点的个数为偶数。
+
+具体对于 $f(z) = \sqrt{z}$，取 $z_0 = 0$ 点时，当 $z$ 绕其转一圈时，$f(z) = \sqrt{z}$ 的值不还原，而绕两圈时，$f(z)$ 的值还原了，则 $z_0 = 0$ 点是 $f(z) = \sqrt{z}$ 的一阶枝点。同时，我们可以看出，除 $z_0 = 0$ 点外，其他的 $\mathbf{C}$ 上的有限远点都不是 $f(z) = \sqrt{z}$ 的枝点，因为 $z$ 绕这些点一圈后 $f(z)$ 的值还原了。我们再考虑 $z$ 为 $\infty$ 的点，此时我们作一变量代换，令 $\zeta = \dfrac{1}{z}$，则 $\zeta_0 = 0$ 时，$z = \infty$，对 $f(z) = \sqrt{z} = \dfrac{1}{\sqrt{\zeta}}$，当 $\zeta$ 绕 $\zeta_0 = 0$ 一圈时 $f$ 的数值不还原，而绕两圈时 $f$ 的值还原了，因此可看出，$\zeta_0 = 0$ 亦是 $f(z) = \sqrt{z}$ 的一个一阶枝点。因此 $f(z) = \sqrt{z}$ 在 $\mathbf{C}$ 上有两个一阶枝点，即 $z_0 = 0, \infty$。
+
+确定了一个 $f(z)$ 的枝点后，如何构造 Riemann 面呢？我们把两个枝点之间用一条直线或曲线连起来（一般情况下尽可能取直线），自变量 $z$ 不能通过（越过）此线作连续变化，即把原来自变量的定义域用线割开了。我们把这种连接两个枝点间的连线称为割线。用割线割开的自变量定义域就变成了一个单值分支的定义域 $C_i$，如果我们把这些单值分支的定义域的割线的上下沿互相粘接起来，就构成了 Riemann 面，记为 $C^R$。
+
+对于 $f(z) = \sqrt{z}$ 的两个一阶枝点 $z_0 = 0, \infty$，我们一般取 $x$ 轴从 $0 \to \infty$（或沿负 $x$ 轴到无穷远点）为割线。这样自变量就分成了 $C_1 : \arg z : 0 \to 2\pi,\ C_2 : \operatorname{Arg} z : 2\pi \to 4\pi$。把 $C_1$ 的割线下沿 $\arg z = 2\pi$ 与 $C_2$ 的上沿 $\arg z = 2\pi$ 粘接（注意这种粘接不是物理意义上的粘接，而是有如“崂山道士穿墙术”的数学构造意义上的粘接）。当 $z$ 从 $C_1$ 的上沿一点开始绕 $z_0 = 0$ 转时，到 $C_1$ 的下沿时就顺利地转到 $C_2$ 的上沿，再继续绕 $z_0 = 0$ 点转到 $C_2$ 的下沿时，顺利地回到 $C_1$ 的上沿的起始点，这样粘接而成的 Riemann 面（图~\ref{fig:4.3.3}），就是 $f(z) = \sqrt{z}$ 的单值映射的定义域了。\footnote{关于 Riemann 面构造的问题，是一个很复杂的问题。像我们例子 $f(z)=\sqrt{z}$ 的 Riemann 面，它有整体的结构，即如果我们把 $\infty$ 点看成一点时，此时如图~\ref{fig:4.3.3} 的 Riemann 面就与一个二维环面 $T^2$（游泳圈面）同胚，有整体的空间结构，但复杂的 Riemann 面一般没有整体的结构，只能分析局域的结构性质。}
+
+\begin{center}
+  \input{figures/tikz/fig4_3_3.tex}
+  \captionof{figure}{$f(z)=\sqrt{z}$ 的 Riemann 面示意图}
+  \label{fig:4.3.3}
+\end{center}
+
+在本课程中，所涉及的 Riemann 面的构造即简单开方型的函数（如 $f(z) = \sqrt{z-a},\ f(z) = \sqrt{(z-a)(z-b)}$，并含非整数幂型）、简单对数函数（即 $\ln z$）等的 Riemann 面。
+
+对一般无多值性问题的函数，其 Riemann 面即复平面 $\mathbf{C}$ 本身。在完成了对 Riemann 面的构成的讨论后，我们可以给复变函数一个严格的定义：
+
+\begin{definition}[复变函数]
+复变函数是 Riemann 面到复平面上的映射，即：
+\[
+  f(z) : C^R \to \mathbf{C}
+\]
+\end{definition}
+
+下面给出几种简单常见的复变函数：
+
+\subsection*{1. 有理函数}
+\begin{equation}
+  f(z) = \frac{a_0 + a_1 z + \cdots + a_n z^n}{b_0 + b_1 z + \cdots + b_m z^m}, \qquad a_i, b_i \in \mathbf{C},\ m, n \in \mathbf{Z} \label{eq:4.3.2}
+\end{equation}
+
+\subsection*{2. 指数函数}
+\begin{equation}
+  f(z) = \mathrm{e}^z \label{eq:4.3.3}
+\end{equation}
+它有如下性质：$\mathrm{e}^z \neq 0,\ \mathrm{e}^{z_1+z_2} = \mathrm{e}^{z_1}\mathrm{e}^{z_2},\ \mathrm{e}^{z+2\pi\mathrm{i}} = \mathrm{e}^z$。
+
+\subsection*{3. 对数函数}
+\begin{equation}
+  f(z) = \ln z \label{eq:4.3.4}
+\end{equation}
+由 $f(z) = \ln z = u + \mathrm{i}v$，有
+\[
+  \mathrm{e}^{f(z)} = \mathrm{e}^u \cdot \mathrm{e}^{\mathrm{i}v} = z = |z|\mathrm{e}^{\mathrm{i}(\theta+2k\pi)}
+\]
+两边取对数，可得
+\begin{equation}
+  \ln z = \ln|z| + \mathrm{i}(\theta + 2k\pi) \label{eq:4.3.5}
+\end{equation}
+即 $u = \ln|z|,\ v = \theta + 2k\pi$。
+
+对数函数的特点是其虚部随自变量幅角的变化而变化，呈现出典型的多值性（无穷多值）问题。
+
+\subsection*{4. 幂函数}
+\begin{equation}
+  f(z) = z^a \label{eq:4.3.6}
+\end{equation}
+当 $a$ 取整数时，即为整数幂函数，是单值函数。当 $a = \frac{1}{2}$ 时，即我们前面介绍的 $\sqrt{z}$；当 $a$ 取其他分数时或是取为复数时可能出现很复杂的多值情况。
+
+\subsection*{5. 三角函数}
+\begin{equation}
+  \cos z = \frac{\mathrm{e}^{\mathrm{i}z} + \mathrm{e}^{-\mathrm{i}z}}{2}, \qquad
+  \sin z = \frac{\mathrm{e}^{\mathrm{i}z} - \mathrm{e}^{-\mathrm{i}z}}{2\mathrm{i}} \label{eq:4.3.7}
+\end{equation}
+三角函数具有如下的性质：
+\begin{enumerate}
+  \item[(1)] $\cos z$ 为偶函数 $\cos(-z) = \cos z$；$\sin z$ 为奇函数 $\sin(-z) = -\sin z$；
+  \item[(2)] 它们的周期为 $2\pi$；
+  \item[(3)] 满足关系式 $\sin^2 z + \cos^2 z = 1$；
+  \item[(4)] 它们的模 $|\cos z|$ 和 $|\sin z|$ 可大于 $1$，这是与实三角函数的最大区别。
+\end{enumerate}
+
+\subsection*{6. 双曲函数}
+\begin{equation}
+  \operatorname{sh} z = \frac{\mathrm{e}^z - \mathrm{e}^{-z}}{2}, \qquad
+  \operatorname{ch} z = \frac{\mathrm{e}^z + \mathrm{e}^{-z}}{2} \label{eq:4.3.8}
+\end{equation}
+\[
+  \operatorname{th} z = \frac{\operatorname{sh} z}{\operatorname{ch} z}, \qquad
+  \operatorname{cth} z = \frac{\operatorname{ch} z}{\operatorname{sh} z}
+\]
+很容易得到它们与三角函数的关系为
+\begin{equation}
+  \operatorname{sh} z = -\mathrm{i}\sin\mathrm{i}z, \qquad
+  \operatorname{ch} z = \cos\mathrm{i}z \label{eq:4.3.9}
+\end{equation}
+同时可得双曲函数的性质：
+\begin{align}
+  \operatorname{sh}(z + \mathrm{i}2\pi) &= \operatorname{sh} z, \qquad \operatorname{ch}(z + \mathrm{i}2\pi) = \operatorname{ch} z \label{eq:4.3.10} \\
+  \operatorname{ch}(-z) &= \operatorname{ch} z, \qquad \operatorname{sh}(-z) = -\operatorname{sh} z \label{eq:4.3.11} \\
+  \operatorname{ch}^2 z - \operatorname{sh}^2 z &= 1 \label{eq:4.3.12}
+\end{align}
+
+\section*{第四章习题}
+\addcontentsline{toc}{section}{第四章习题}
+
+\begin{exercise}
+\textbf{4.1}\quad 写出下列复数的实部、虚部、模和幅角：
+\begin{enumerate}
+  \item[(1)] $1 - \mathrm{i}\sqrt{3}$ \qquad (2) $\ln\mathrm{i}$ \qquad (3) $(1+\mathrm{i})^{1-\mathrm{i}}$ \qquad (4) $\sqrt[\mathrm{i}]{\mathrm{i}}$
+  \item[(5)] $\sin(a + \mathrm{i}b),\ a,b\in\mathbf{R}$ \qquad (6) $\sqrt{a + \mathrm{i}b},\ a,b\in\mathbf{R}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{4.2}\quad 写出下列复变函数 $W = f(z) = u(x,y) + \mathrm{i}v(x,y)$ 的实部 $u(x,y)$、虚部 $v(x,y)$、模 $|f(z)|$ 和幅角 $\arg f(z)$：
+\begin{enumerate}
+  \item[(1)] $\mathrm{e}^z$ \qquad (2) $\mathrm{e}^{\mathrm{i}z}$ \qquad (3) $\mathrm{e}^{\mathrm{i}\sin x},\ x\in\mathbf{R}$
+  \item[(4)] $z^3$ \qquad (5) $\sqrt{\mathrm{i} + 2\mathrm{i}x\sqrt{x^2-1}},\ x\in\mathbf{R}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{4.3}\quad 求下列方程的解，并把解在复平面上用图形表示出来，说明它们的几何意义：
+\begin{enumerate}
+  \item[(1)] $|z| = 1$ \qquad (2) $|z| < 1$ \qquad (3) $|z| \geqslant 1$ \qquad (4) $1 < |z| < 2$
+  \item[(5)] $|z + \mathrm{i}| \leqslant |z - \mathrm{i}|$ \qquad (6) $|z - a| = |z - b|$（$a, b$ 为复平面上的点）
+  \item[(7)] $0 < \arg(z - 1) < \dfrac{\pi}{4}$ \qquad (8) $\operatorname{Re}\left(\dfrac{1}{z}\right) = \dfrac{1}{2}$
+  \item[(9)] $|z_1 + z_2|^2 + |z_1 - z_2|^2 = 2|z_1|^2 + 2|z_2|^2$
+  \item[(10)] $\sin z = 0$ \qquad (11) $\cos z = 0$ \qquad (12) $\operatorname{sh} z = 0$ \qquad (13) $\operatorname{ch} z = 0$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{4.4}\quad 试证明：
+\begin{enumerate}
+  \item[(1)] $|\sin z| \geqslant |\sin x|$ \qquad (2) $|\cos z| \geqslant |\cos x|$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{4.5}\quad 对于在实变量 $x$ 中成立的关系式
+\[
+  \sin(x_1 + x_2) = \sin x_1 \cos x_2 + \sin x_2 \cos x_1
+\]
+请证明这一关系在复变量的情况下也成立，即
+\[
+  \sin(z_1 + z_2) = \sin z_1 \cos z_2 + \sin z_2 \cos z_1
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{4.6}\quad 对下列复变函数作出 Riemann 面的示意图，指出枝点及其阶数，同时说明你所作的 Riemann 面的割线的取法：
+\begin{enumerate}
+  \item[(1)] $\sqrt{(z-a)(z-b)}$ \qquad (2) $\sqrt[3]{(z-a)(z-b)}$
+  \item[(3)] $\ln(z-a)$ \qquad (4) $\sqrt{(z-a)(z-b)(z-c)}$
+\end{enumerate}
+其中 $a, b, c$ 为互不相等的复常数。
+\end{exercise}

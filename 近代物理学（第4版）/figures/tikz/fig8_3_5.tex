@@ -1,0 +1,30 @@
+% 图 8.3.5  钠的电子碰撞 3s-3p 共振激发微分散射截面 (E0 = 100 eV)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{semilogyaxis}[
+    width=9.2cm,
+    height=5.8cm,
+    xmin=0, xmax=160,
+    ymin=1e-3, ymax=3e2,
+    xlabel={散射角 $\theta\;(^\circ)$},
+    ylabel={$\mathrm{d}\sigma/\mathrm{d}\Omega\;(a_0^2/\mathrm{sr})$},
+    xtick={0,20,40,60,80,100,120,140,160},
+    ytick={1e-3,1e-2,1e-1,1,10,1e2},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+    legend pos=north east,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+  ]
+    % 一级玻恩近似（实线，随角度单调急剧下降）
+    \addplot[smooth, thick, blue!75!black] coordinates {
+      (2,180) (5,65) (10,16) (15,5.5) (20,2.2) (30,0.45) (45,0.08) (60,0.022) (80,0.0065) (100,0.003) (120,0.0019) (140,0.0014) (160,0.0012)
+    };
+    \addlegendentry{玻恩近似}
+
+    % 实验值（点，大角散射明显高于玻恩近似）
+    \addplot[only marks, mark=*, mark size=1.8pt, red!75!black] coordinates {
+      (5,62) (10,15) (15,5.0) (20,2.1) (30,0.52) (45,0.16) (60,0.11) (75,0.085) (90,0.075) (105,0.068) (120,0.072) (140,0.090) (155,0.115)
+    };
+    \addlegendentry{实验值}
+  \end{semilogyaxis}
+\end{tikzpicture}

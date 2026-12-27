@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\small]
+% (a) Unlocked: random phases of 3 modes
+\begin{scope}[shift={(0,2.8)}]
+  \begin{axis}[
+    width=9.8cm, height=3.0cm,
+    axis lines=left,
+    xmin=0, xmax=12.56,
+    ymin=-3.2, ymax=3.2,
+    xtick=\empty, ytick={0},
+    xlabel={$t$}, ylabel={$u(t)$},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+    samples=250, domain=0:12.56,
+  ]
+  \addplot[thick,red!70!black] {
+    cos(deg(4*x+0.4)) + cos(deg(5*x+2.1)) + cos(deg(6*x+4.2))
+  };
+  \end{axis}
+  \node[below,font=\footnotesize] at (4.2,-0.35) {(a) 未锁模（三纵模随机相位叠加）};
+\end{scope}
+
+% (b) Mode-locked: coherent in-phase superposition of 3 modes
+\begin{scope}[shift={(0,0)}]
+  \begin{axis}[
+    width=9.8cm, height=3.0cm,
+    axis lines=left,
+    xmin=0, xmax=12.56,
+    ymin=-3.2, ymax=3.2,
+    xtick=\empty, ytick={0},
+    xlabel={$t$}, ylabel={$u(t)$},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+    samples=250, domain=0:12.56,
+  ]
+  \addplot[thick,blue!75!black] {
+    cos(deg(4*x)) + cos(deg(5*x)) + cos(deg(6*x))
+  };
+  \end{axis}
+  \node[below,font=\footnotesize] at (4.2,-0.35) {(b) 锁模（三纵模同相锁相叠加）};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=1.05, >=stealth]
+  \def\R{1.6}
+  % Sphere outline
+  \draw[line width=0.8pt] (0,0) circle (\R);
+  % Equator ellipse
+  \draw[dashed, gray!70, line width=0.6pt] (\R,0) arc (0:180:{\R} and 0.42);
+  \draw[line width=0.7pt] (-\R,0) arc (180:360:{\R} and 0.42);
+
+  % Axes
+  \draw[->, line width=0.7pt] (0, -\R-0.35) -- (0, \R+0.55) node[left] {$z$};
+  \draw[->, line width=0.7pt] (0, 0) -- (\R+0.55, 0) node[below] {$y$};
+  \draw[->, line width=0.7pt] (0, 0) -- (-1.35, -1.25) node[below left] {$x$};
+
+  % Labels 1, -1, N, O
+  \fill (0, \R) circle (1.3pt);
+  \node[left, font=\small] at (-0.06, \R) {$N$};
+  \node[right, font=\small] at (0.04, \R+0.04) {$1$};
+  \node[below right, font=\small] at (0.02, -\R-0.02) {$-1$};
+  \node[above right, font=\small] at (\R-0.02, 0.02) {$1$};
+  \node[below left, font=\small] at (-0.02, 0.02) {$O$};
+
+  % Point r inside sphere and vectors r, r'
+  \coordinate (P) at (0.65, 0.58);
+  \fill (P) circle (1.2pt);
+  \draw[->, thick, color=blue!75!black] (0,0) -- (P) node[midway, below right, font=\small] {$\boldsymbol{r}$};
+  \draw[line width=0.7pt, color=red!75!black] (0,\R) -- (P) node[midway, right, font=\small] {$\boldsymbol{r}'$};
+
+  % Angle theta
+  \draw[->, thin] (0, 0.42) arc (90:41.7:0.42);
+  \node[font=\small] at (0.20, 0.52) {$\theta$};
+\end{tikzpicture}

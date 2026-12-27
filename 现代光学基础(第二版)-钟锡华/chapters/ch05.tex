@@ -1,0 +1,1340 @@
+\chapter{多元多维结构衍射与分形光学}
+
+\section{位移-相移定理}
+
+\subsection{概述}
+
+我们已经在第2章光波衍射引论部分（2.8—2.13节）学习了有关光波衍射的基本规律和数理方法，及其典型现象和重要应用，这包括：次波相干叠加原理，衍射巴比涅原理，菲涅耳-基尔霍夫衍射积分，圆孔菲涅耳衍射和半波带法，波带片的聚焦成像功能，单缝夫琅禾费衍射和矢量图解法，矩孔、圆孔夫琅禾费衍射和像分辨本领，等等。其中还论及衍射结构分析学——衍射反比律蕴含了一种放大原理，从而可以凭借大的衍射图样而揭示衍射物的微结构。不过，那里的衍射屏除波带片外，均是单一的光孔，而在自然界，尤其在凝聚态物质中，存在着由众多全同单元组成的结构，这类结构的衍射表现出许多新的特点。这 $N$ 个全同单元的分布状况，按排列是否规则、取向是否有序，而被划分为四种类型，如图\ref{fig:5.1}所示，其中（a）为规则有序结构（regular array, ordered orientation），（b）为规则无序结构（regular array, disordered orientation），（c）为无规有序结构（random array, ordered orientation），（d）为无规无序结构（random array, disordered orientation）。这些不同类型的多元微结构，使材料表现出不同的物性，而其衍射图样也将表现出显著的差异。此外，人工制作的光栅就是一种规则有序的一维周期结构，而晶体则是一个天然的三维光栅。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_1.tex}
+  \caption{含 $N$ 个全同单元的结构的类型}
+  \label{fig:5.1}
+\end{figure}
+
+本章将深入广泛地讨论多元结构或多维结构的夫琅禾费衍射，以及自相似分形结构的衍射。这一研究可以丰富我们对衍射性质的认识，并可望导致更多的衍射应用方向。处理多元结构夫琅禾费衍射的数理基础，乃是下面介绍的位移-相移定理。
+
+\begin{remark}
+原书此处附有单细胞组织及其夫琅禾费衍射图样照片（图5.2：（a）规则有序组织，（b）规则无序组织，（c）无规有序组织）及自相似康托尔地毯及其夫琅禾费衍射图样照片（图5.3）。相关分形结构的几何构造与衍射性质将在5.7节详细讨论（参见图\ref{fig:5.38}和图\ref{fig:5.42}）。
+\end{remark}
+
+\subsection{位移-相移定理}
+
+\begin{theorem}[位移-相移定理]
+在一个夫琅禾费衍射系统中，当一图像位移时，其夫琅禾费衍射场将响应一个相移，两者的定量关系为
+\[
+\text{位移}\,(x_0, y_0) \rightleftharpoons \text{相移}\,(\delta_1, \delta_2),
+\]
+这里
+\begin{equation}
+\begin{cases}
+\delta_1 = -k x_0 \sin\theta_1, \\
+\delta_2 = -k y_0 \sin\theta_2.
+\end{cases}
+\end{equation}
+其中，衍射角 $(\theta_1, \theta_2)$ 标定了夫琅禾费衍射场点的位置。
+\end{theorem}
+
+下面对该定理给予说明和证明。
+
+\textbf{(1) 点源位移。} 衍射屏上的任何图像，都是大量次波点源的集合。让我们先看一个点源位移的情形，参见图\ref{fig:5.4}(a)。一点源处于原点 $O$ 处，它在透镜后焦面 $\mathscr{F}'$ 上产生一光场 $\tilde{u}(\theta)$；若将该点源移位到 $x_0$ 处，相应地产生另一光场 $\tilde{u}'(\theta)$ 于后焦面上。$\tilde{u}'(\theta)$ 与 $\tilde{u}(\theta)$ 的区别仅在于到达同一场点 $P(\theta)$ 的光程不等，光程差为 $\Delta L = x_0 \sin\theta$，参见图\ref{fig:5.4}(b)。于是，
+\[
+\begin{aligned}
+\text{点源}\,(O) &\longrightarrow \tilde{u}(\theta), \\
+\text{点源}\,(x_0) &\longrightarrow \tilde{u}'(\theta) = \mathrm{e}^{-\mathrm{i} k x_0 \sin\theta} \cdot \tilde{u}(\theta).
+\end{aligned}
+\]
+当前我们关注的是两个光场之关系，并不在乎 $\tilde{u}(\theta)$ 或 $\tilde{u}'(\theta)$ 的具体函数形式。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_4.tex}
+  \caption{对位移-相移定理的说明和证明}
+  \label{fig:5.4}
+\end{figure}
+
+\textbf{(2) 图像位移。} 衍射屏 $(xy)$ 平面上的任何一个图像，均可以用一个透过率函数 $\tilde{t}(x,y)$ 给以描述。比如，孔型衍射屏，则 $\tilde{t}$ 函数取值为 $0$ 或 $1$，非 $0$ 即 $1$；其他各种复杂的图像，则有相应的比较复杂的透过率 $\tilde{t}(x,y)$ 函数形式。当前我们关注的是，图像位移后产生的夫琅禾费衍射场 $\tilde{U}'(\theta_1,\theta_2)$ 与原图像产生的场 $\tilde{U}(\theta_1,\theta_2)$ 之关系，参见图\ref{fig:5.4}(c)。我们知道，图像平移时，其上各点源的平移矢量彼此都是相同的。因此，可以选择图像上任一点作为代表，考察它经平移矢量 $\bm{r}_0(x_0, y_0)$ 后引起的光程变化。对同一场点 $P(\theta_1,\theta_2)$ 而言，通常选参考点源位于坐标原点，借助2.12节矩孔夫琅禾费衍射中的程差公式 $(2.91')$，
+\[
+\Delta r = x_0 \sin\theta_1 + y_0 \sin\theta_2,
+\]
+我们得到以下结论：原图像 $\tilde{t}(x,y) \longrightarrow \tilde{U}(\theta_1,\theta_2)$，位移后图像 $\tilde{t}(x-x_0,y-y_0) \longrightarrow \tilde{U}'(\theta_1,\theta_2)$，
+\[
+\tilde{U}'(\theta_1, \theta_2) = \tilde{U}(\theta_1, \theta_2) \cdot \mathrm{e}^{-\mathrm{i} k (x_0 \sin\theta_1 + y_0 \sin\theta_2)},
+\]
+或
+\begin{equation}
+\tilde{U}'(\theta_1, \theta_2) = \tilde{U}(\theta_1, \theta_2) \cdot \mathrm{e}^{\mathrm{i}(\delta_1 + \delta_2)},
+\end{equation}
+这里
+\[
+\delta_1 = -k x_0 \sin\theta_1, \qquad \delta_2 = -k y_0 \sin\theta_2.
+\]
+
+\textbf{(3) 说明两点。} 该定理只适用于夫琅禾费衍射场，或者说，对夫琅禾费衍射场而言，相移量与位移量之间才是简单的线性关系——线性相移因子；对于菲涅耳衍射，这两者之间就是比较复杂的非线性关系。在上述对该定理的证明过程中，隐含了“系统具有空间不变性”——图像位移后，次波源沿 $(\theta_1,\theta_2)$ 方向的次波线与原点发出的沿该方向的次波线一样，也能进入透镜而在后焦面贡献次波，这在透镜孔径有限的实际条件下，并不是总能实现的，尤其对于大角衍射。然而，在傍轴小角衍射时，只要透镜孔径足够大，系统空间不变性是基本成立的。
+
+\begin{example}[五方孔的夫琅禾费衍射场]
+一衍射屏含五个正方孔，其尺寸和位置如图\ref{fig:5.5}(a)所示。对于单一正方孔的夫琅禾费衍射场，我们是熟悉的，已由 $(2.93)$ 式给出。但是，对于中央大方孔四周的那四个小方孔的衍射场，必须计及因位移带来的相移因子。为此，先明确各小方孔的位移矢量，参见图\ref{fig:5.5}(c)：
+\[
+\bm{r}_1\!\left(\frac{3a}{2}, \frac{3a}{2}\right), \quad
+\bm{r}_2\!\left(\frac{3a}{2}, -\frac{3a}{2}\right), \quad
+\bm{r}_3\!\left(-\frac{3a}{2}, -\frac{3a}{2}\right), \quad
+\bm{r}_4\!\left(-\frac{3a}{2}, \frac{3a}{2}\right);
+\]
+相应的相移因子 $\tilde{P}_1, \tilde{P}_2, \tilde{P}_3$ 和 $\tilde{P}_4$，可按式(5.1)予以确定。于是，如图\ref{fig:5.5}(b)，这五方孔的夫琅禾费衍射场是五部分的相干叠加：
+\[
+\text{大方孔} \longrightarrow \tilde{U}_0(\theta_1, \theta_2) = \tilde{c}_0 \left(\frac{\sin\alpha_0}{\alpha_0}\cdot\frac{\sin\beta_0}{\beta_0}\right),
+\]
+小方孔 $1 \longrightarrow \tilde{U}_1 = \tilde{u}\cdot\tilde{P}_1$，小方孔 $2 \longrightarrow \tilde{U}_2 = \tilde{u}\cdot\tilde{P}_2$，小方孔 $3 \longrightarrow \tilde{U}_3 = \tilde{u}\cdot\tilde{P}_3$，小方孔 $4 \longrightarrow \tilde{U}_4 = \tilde{u}\cdot\tilde{P}_4$。其中，$\tilde{u}(\theta_1,\theta_2)$ 表示小方孔中心位于原点时的夫琅禾费衍射场，
+\[
+\tilde{u}(\theta_1, \theta_2) = \tilde{c}_1 \left(\frac{\sin\alpha_1}{\alpha_1}\cdot\frac{\sin\beta_1}{\beta_1}\right),
+\]
+\[
+\alpha_0 = \frac{\pi 2a \sin\theta_1}{\lambda}, \quad \beta_0 = \frac{\pi 2a \sin\theta_2}{\lambda}; \qquad
+\alpha_1 = \frac{\pi a \sin\theta_1}{\lambda}, \quad \beta_1 = \frac{\pi a \sin\theta_2}{\lambda}.
+\]
+
+\begin{center}
+  \input{figures/tikz/fig5_5.tex}
+  \captionof{figure}{试求五方孔的夫琅禾费衍射场}
+  \label{fig:5.5}
+\end{center}
+
+总的衍射场为
+\[
+\tilde{U}(\theta_1, \theta_2) = \tilde{U}_0 + \tilde{U}_1 + \tilde{U}_2 + \tilde{U}_3 + \tilde{U}_4 = \tilde{U}_0 + \tilde{u}(\tilde{P}_1 + \tilde{P}_2 + \tilde{P}_3 + \tilde{P}_4).
+\]
+注意到相移因子 $\tilde{P}_1$ 与 $\tilde{P}_3$ 互为共轭，$\tilde{P}_2$ 与 $\tilde{P}_4$ 互为共轭，故可将上式作如下简并：
+\[
+\begin{aligned}
+\tilde{U}_1 + \tilde{U}_3 &= \tilde{u}\cdot 2\operatorname{Re}\tilde{P}_1 = \tilde{u}\cdot 2\cos\!\left(k\frac{3a}{2}(\sin\theta_1 + \sin\theta_2)\right), \\
+\tilde{U}_2 + \tilde{U}_4 &= \tilde{u}\cdot 2\operatorname{Re}\tilde{P}_2 = \tilde{u}\cdot 2\cos\!\left(k\frac{3a}{2}(\sin\theta_1 - \sin\theta_2)\right).
+\end{aligned}
+\]
+最后，这个含五个正方孔的衍射屏所产生的夫琅禾费衍射场显示为
+\[
+\tilde{U}(\theta_1, \theta_2) = \tilde{c}_0 \left(\frac{\sin\alpha_0}{\alpha_0}\frac{\sin\beta_0}{\beta_0}\right) + \tilde{c}_1 \left(\frac{\sin\alpha_1}{\alpha_1}\frac{\sin\beta_1}{\beta_1}\right)\cdot 2\big(\cos(\delta_1 + \delta_2) + \cos(\delta_1 - \delta_2)\big),
+\]
+其中
+\[
+\delta_1 = k\frac{3a}{2}\sin\theta_1, \qquad \delta_2 = k\frac{3a}{2}\sin\theta_2.
+\]
+当然，还可以利用 $\tilde{c}_0$ 与 $\tilde{c}_1$ 之关系、$(\alpha_0,\beta_0)$ 与 $(\alpha_1,\beta_1)$ 之关系，对上式作进一步简化：
+\[
+\frac{\tilde{c}_0}{\tilde{c}_1} = \frac{2a \times 2a}{a \times a} = 4, \qquad \alpha_0 = 2\alpha_1, \qquad \beta_0 = 2\beta_1,
+\]
+于是
+\begin{equation}
+\tilde{U}(\theta_1, \theta_2) = 2\tilde{c}_1 \left(\frac{\sin\alpha_1}{\alpha_1}\cdot\frac{\sin\beta_1}{\beta_1}\right)\cdot \big(2\cos\alpha_1\cos\beta_1 + 2\cos\delta_1\cos\delta_2\big),
+\end{equation}
+或
+\begin{equation}
+\tilde{U}(\theta_1, \theta_2) = 4\tilde{c}_1 \left(\frac{\sin\alpha_1}{\alpha_1}\cdot\frac{\sin\beta_1}{\beta_1}\right)\cdot \left(\cos\frac{\pi a\sin\theta_1}{\lambda}\cos\frac{\pi a\sin\theta_2}{\lambda} + \cos\frac{\pi 3a\sin\theta_1}{\lambda}\cos\frac{\pi 3a\sin\theta_2}{\lambda}\right).
+\end{equation}
+\end{example}
+
+\section{有序结构\quad 一维光栅的衍射}
+
+\subsection{有序结构的夫琅禾费衍射场}
+
+一衍射屏含 $N$ 个全同单元，它们取向有序但不一定规则排列，如图\ref{fig:5.6}所示。设其中心单元产生的 $\mathscr{F}$ 场（本书中用 $\mathscr{F}$ 场简称夫琅禾费衍射场）为 $\tilde{u}_0(\theta_1,\theta_2)$，其他单元相对中心单元的位移矢量分别为 $\bm{r}_j(x_j,y_j)$，相应的 $\mathscr{F}$ 场相移量分别为 $(\delta_{1j},\delta_{2j}) = -k(x_j\sin\theta_1 + y_j\sin\theta_2)$，即这有序结构所产生的 $\mathscr{F}$ 场的组成为
+\begin{equation}
+\begin{cases}
+\tilde{u}_0(\theta_1, \theta_2), \\
+\tilde{u}_1(\theta_1, \theta_2) = \tilde{u}_0 \cdot \mathrm{e}^{\mathrm{i}(\delta_{11} + \delta_{21})}, \\
+\tilde{u}_2(\theta_1, \theta_2) = \tilde{u}_0 \cdot \mathrm{e}^{\mathrm{i}(\delta_{12} + \delta_{22})}, \\
+\tilde{u}_3(\theta_1, \theta_2) = \tilde{u}_0 \cdot \mathrm{e}^{\mathrm{i}(\delta_{13} + \delta_{23})}, \\
+\qquad\vdots
+\end{cases}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_6.tex}
+  \caption{有序结构}
+  \label{fig:5.6}
+\end{figure}
+
+于是，我们得到含 $N$ 个全同单元的有序结构产生的夫琅禾费衍射场的一般表达式为
+\begin{equation}
+\tilde{U}(\theta_1, \theta_2) = \sum_{j=0}^{N-1} \tilde{u}_j = \tilde{u}_0 \cdot \left(\sum_{j=0}^{N-1} \mathrm{e}^{\mathrm{i}(\delta_{1j} + \delta_{2j})}\right).
+\end{equation}
+
+\subsection{单元因子和结构因子}
+
+改写式(5.6)为以下形式：
+\begin{equation}
+\tilde{U}(\theta_1, \theta_2) = \tilde{u}_0(\theta_1, \theta_2) \cdot \tilde{S}(\theta_1, \theta_2),
+\end{equation}
+\begin{equation}
+\tilde{S}(\theta_1, \theta_2) = \sum_{j=0}^{N-1} \mathrm{e}^{\mathrm{i}(\delta_{1j} + \delta_{2j})}.
+\end{equation}
+其中，$\tilde{u}_0$ 为\textbf{单元衍射因子}，其具体函数形式取决于单元的形貌，简称其为\textbf{单元因子}或\textbf{形状因子}。而 $\tilde{S}(\theta_1,\theta_2)$ 为\textbf{单元之间干涉因子}，其具体函数形式取决于各单元位置的空间分布，它是个量纲一的函数，简称其为\textbf{结构因子}或\textbf{分布因子}。有序结构所产生的夫琅禾费衍射场，其主要特征分别决定于这两个因子；尤其对于光栅的 $\mathscr{F}$ 场，其特征的主要方面决定于结构因子，而单元因子也许可能复杂甚至尚未明了。
+
+\subsection{一维光栅}
+
+\textbf{(1) 光栅。} 凡含众多全同单元，且排列规则、取向有序的周期结构，统称为\textbf{光栅}（grating）。一维多缝光栅是一个最简单也是最早被制成的光栅，如图\ref{fig:5.7}(a)所示，其透光的缝宽为 $a$，挡光的宽度为 $b$，即这光栅的空间周期为 $d = (a + b)$，亦称其为\textbf{光栅常数}。单元（单缝）密度为 $1/d$，比如 $100/\mathrm{mm}$、$600/\mathrm{mm}$ 或 $1200/\mathrm{mm}$；光栅的有效宽度为 $D$，比如 $D \sim 5\,\mathrm{cm}$、$10\,\mathrm{cm}$，甚而高达 $30\,\mathrm{cm}$。例如，一块光栅，$D \sim 6\,\mathrm{cm}$，$1/d \sim 500/\mathrm{mm}$，则这块光栅含单元（单缝）总数达
+\[
+N = D \cdot \frac{1}{d} = 6\,\mathrm{cm} \times 500/\mathrm{mm} = 3 \times 10^4.
+\]
+不难想象，制备如此众多的单缝，且严格地保持平行和等距，这在技术工艺上是一项何等精微和巨大的工作。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_7.tex}
+  \caption{一维多缝光栅}
+  \label{fig:5.7}
+\end{figure}
+
+\textbf{(2) 一维光栅的结构因子。} 参见图\ref{fig:5.7}(b)，为简单起见我们不设处于中心的单元为 $1$ 号，而是自上而下将 $N$ 个单元的编号依次设为 $1, 2, 3, \dots, N$。对于一维光栅，单元的位移仅沿 $x$ 方向，故相邻单元之间的位移量恒为 $d$，相应地 $\mathscr{F}$ 场的相移量依次为 $\delta = k d \sin\theta$。于是，一维光栅夫琅禾费衍射场的结构因子为
+\[
+\tilde{S}(\theta) = \sum_{j=0}^{N-1} \mathrm{e}^{\mathrm{i} j \delta} = 1 + \mathrm{e}^{\mathrm{i}\delta} + \mathrm{e}^{\mathrm{i}(2\delta)} + \dots + \mathrm{e}^{\mathrm{i}(N-1)\delta},
+\]
+它恰巧为一等比级数之和，结果为
+\begin{equation}
+\tilde{S}(\theta) = \frac{1 - \mathrm{e}^{\mathrm{i} N \delta}}{1 - \mathrm{e}^{\mathrm{i}\delta}},
+\end{equation}
+该式还可以进一步显示为
+\begin{equation}
+\tilde{S}(\theta) = \mathrm{e}^{\mathrm{i}(N-1)\beta} \cdot \left(\frac{\sin N\beta}{\sin\beta}\right), \qquad \beta = \frac{\delta}{2} = \frac{\pi d \sin\theta}{\lambda}.
+\end{equation}
+这里顺便推荐一个有用的公式，正是凭借它而将式(5.9)转化为式(5.10)：
+\begin{equation}
+1 - \mathrm{e}^{\mathrm{i}\Phi} = -2\mathrm{i}\sin(\Phi/2)\cdot\mathrm{e}^{\mathrm{i}\Phi/2}.
+\end{equation}
+借助矢量图解\ref{fig:5.7}(c)就可以导出上式。
+
+复数形式的等比级数求和，也可以通过矢量图解法来完成，如图\ref{fig:5.7}(d)所示，这 $N$ 个小矢量的长度均为 $1$，方向依次转动 $\delta$ 角度。因此，这 $N$ 个小矢量恰巧构成了一个正多边形，其合成矢量 $S(\theta)$ 正是欲求的结构因子 $\tilde{S}(\theta)$。按矢量图所显示的几何关系求得 $S(\theta)$，包括它的长度和方向角，均与式(5.10)给出的结果一致。其实，这里介绍的矢量图解法除了有着形象化优点外，并不比复数解法显得简明。
+
+无论复数法展现的等比级数，还是矢量法展示的正多边形，均表明衍射场的结构因子反映了 $N$ 个单缝衍射场之间的相干叠加，这也属于一种多光束干涉，是众多衍射光束之间的干涉，故类似于法布里-珀罗干涉条纹那样细锐的特征，也将由结构因子体现出来。
+
+\textbf{(3) 一维多缝光栅的夫琅禾费衍射场。} 通式(5.7)中的单元衍射因子 $\tilde{u}_0$，在目前它便是单缝衍射因子，已由 $(2.87)$ 式给出，故一维多缝 $\mathscr{F}$ 场就应当是
+\begin{equation}
+\tilde{U}(\theta) = \tilde{u}_0(\theta)\cdot\tilde{S}(\theta) = \tilde{c}\left(\frac{\sin\alpha}{\alpha}\right)\cdot\left(\frac{\sin N\beta}{\sin\beta}\right)\mathrm{e}^{\mathrm{i}(N-1)\beta}, \qquad
+\alpha = \frac{\pi a\sin\theta}{\lambda}, \quad \beta = \frac{\pi d\sin\theta}{\lambda},
+\end{equation}
+相应的衍射强度分布为
+\begin{equation}
+I(\theta) = |\tilde{u}_0|^2 \cdot |\tilde{S}|^2 = i_0 \left(\frac{\sin\alpha}{\alpha}\right)^2 \cdot \left(\frac{\sin N\beta}{\sin\beta}\right)^2.
+\end{equation}
+这里，$(\sin\alpha/\alpha)^2$ 可称作\textbf{强度单元因子}，$(\sin N\beta/\sin\beta)^2$ 可称作\textbf{强度结构因子}，而 $i_0$ 是单缝衍射零级中心即几何像点处的衍射光强。
+
+\subsection{一维光栅强度结构因子的主要特征}
+
+从图\ref{fig:5.8}一组强度分布曲线中可以看到，随多缝数目 $N$ 的增加，若干强度主峰的衍射方向角并不发生变化，但主峰高度却显著增加，与此同时，主峰宽度反而显著减少，两主峰之间出现的若干次峰的个数也随之增加。这一切特征均源于结构因子 $(\sin N\beta/\sin\beta)^2$。兹分述如下。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_8.tex}
+  \caption{多缝夫琅禾费衍射强度分布曲线（$d/a=4$，对比 $N=2,4,6$ 及包络线）}
+  \label{fig:5.8}
+\end{figure}
+
+\textbf{(1) 主峰（主极强）位置。} 当 $\beta = k\pi$，即
+\begin{equation}
+d\sin\theta_k = k\lambda, \qquad k = 0, \pm 1, \pm 2, \dots
+\end{equation}
+有极限值
+\[
+\left(\frac{\sin N\beta}{\sin\beta}\right)^2 = N^2,
+\]
+此时
+\begin{equation}
+I(\theta_k) = N^2 \cdot i(\theta_k).
+\end{equation}
+这表明，多缝衍射主峰强度 $N^2$ 倍于单缝衍射在该方向上的强度 $i(\theta_k)$。如果 $N$ 是一个很大的数，比如 $N = 10^3$，那么入射光通量（光功率）便是一单缝光通量的 $10^3$ 倍，此时多缝光栅衍射主峰强度竟是单缝的 $10^6$ 倍。
+
+\textbf{(2) 主峰的半角宽度。} 第 $k$ 级主峰，其左右第一个零点即暗点的位置 $(\theta_k \pm \Delta\theta)$，应当满足
+\[
+d\sin(\theta_k \pm \Delta\theta) = \left(k \pm \frac{1}{N}\right)\lambda,
+\]
+此时结构因子的分子值为零，而分母值为非零。由此式不难导出
+\[
+d\cos\theta_k \cdot \Delta\theta = \frac{\lambda}{N},
+\]
+从而求得 $k$ 级主峰的半角宽度公式
+\begin{equation}
+\Delta\theta_k = \frac{\lambda}{N d \cos\theta_k}, \qquad \text{或} \qquad \Delta\theta_k = \frac{\lambda}{D\cos\theta_k}.
+\end{equation}
+这表明，光栅尺寸越大，主峰半角宽度越小，两者呈反比关系。
+
+\textbf{(3) 两个主峰之间。} 不难从结构因子推算出，两个相邻主峰之间有 $(N-1)$ 个零点值，即出现 $(N-1)$ 个暗点或暗纹；有 $(N-2)$ 个次极大值，即出现 $(N-2)$ 个次亮点或次亮纹。不过，随 $N$ 数增加，次极强的高度反而下降；对于光栅，$N$ 数如此巨大，以致理论上出现的次峰强度非常之弱，实际上几乎为零，于是光栅衍射图样照片上仅仅显示有若干非常细锐的条纹，离散地突现于甚黑暗场中。
+
+\textbf{(4) 单元因子的作用。} 式(5.15)表明，光栅衍射主峰强度被单元因子所调制。换句话说，单元因子 $(\sin\alpha/\alpha)^2$ 决定了入射光功率在各主峰之间的分配；在某些特殊情况下，还可能使个别主峰消失——\textbf{缺级}（missing order）。这是因为
+\[
+\begin{aligned}
+\text{多缝 } k \text{ 级主峰位置：}\quad & d\sin\theta_k = k\lambda, \quad k = 0, \pm 1, \pm 2, \dots \\
+\text{单缝 } k' \text{ 级零点位置：}\quad & a\sin\theta_{k'} = k'\lambda, \quad k' = \pm 1, \pm 2, \dots
+\end{aligned}
+\]
+当 $\theta_k = \theta_{k'}$ 得以满足，则意味着 $k$ 级主峰位置恰巧落在单缝第 $k'$ 个零点值位置，即 $i(\theta_k) = i(\theta_{k'}) = 0$，于是 $I(\theta_k) = 0$，第 $k$ 级主峰消失。由此得
+\begin{equation}
+\frac{d}{a} = \frac{k}{k'}.
+\end{equation}
+比如，设 $d/a = 3$，则有 $k/k' = 3/1 = 6/2 = 9/3$，即此时第 $3$ 级、第 $6$ 级、第 $9$ 级主峰缺失。又比如，若 $d/a = 2.5$，则有 $k/k' = 5/2 = 10/4$，即此时第 $5$ 级、第 $10$ 级主峰缺失。不过，在光栅场合，缺级现象无多大实际价值。
+
+\textbf{(5) 小结。} 综上所述，对于光栅衍射场，人们最关注的是两点：一是主峰（主极强）的位置，二是主峰的半角宽度。这两个特征均决定于结构因子，说得更明确，是决定于一维光栅的两个结构参量 $(d, N)$，分别由式(5.14)和式(5.16)体现出来，其中式(5.14)特称为\textbf{光栅公式}。
+
+\begin{example}
+一块一维光栅，其刻缝密度为 $600/\mathrm{mm}$，有效尺寸为 $5\,\mathrm{cm}$；入射光为氦氖激光，波长为 $633\,\mathrm{nm}$。试求其衍射第 $1$ 级主峰和第 $2$ 级主峰的角方位以及半角宽度。
+
+\textbf{解}\quad 根据光栅公式(5.14)，$d\sin\theta_1 = \lambda$，$d\sin\theta_2 = 2\lambda$，得
+\[
+\sin\theta_1 = \frac{\lambda}{d} = 633\,\mathrm{nm} \times 600/\mathrm{mm} \approx 0.38, \qquad \theta_1 \approx 22^\circ 20';
+\]
+\[
+\sin\theta_2 = 2\frac{\lambda}{d} \approx 0.76, \qquad \theta_2 \approx 49^\circ 28'.
+\]
+根据半角宽度公式(5.16)，
+\[
+\Delta\theta_1 = \frac{\lambda}{D\cos\theta_1} = \frac{633\,\mathrm{nm}}{5\,\mathrm{cm}\times\cos 22^\circ 20'} \approx 1.37 \times 10^{-5}\,\mathrm{rad};
+\]
+\[
+\Delta\theta_2 = \frac{\lambda}{D\cos\theta_2} = \frac{633\,\mathrm{nm}}{5\,\mathrm{cm}\times\cos 49^\circ 28'} \approx 1.95 \times 10^{-5}\,\mathrm{rad}.
+\]
+可以说，这个半角宽度值是非常小的，它相当于宽度为 $D\cos\theta$ 的一单缝的夫琅禾费衍射的半角宽度，即
+\[
+D_1^* = D\cos\theta_1 = 5\,\mathrm{cm}\times\cos 22^\circ 20' \approx 4.6\,\mathrm{cm}, \qquad
+D_2^* = D\cos\theta_2 = 5\,\mathrm{cm}\times\cos 49^\circ 28' \approx 3.2\,\mathrm{cm}.
+\]
+其实，将半角宽度公式(5.16)改写为以下反比形式，更能体现物理图像也便于记忆：
+\begin{equation}
+D^* \cdot \Delta\theta_k \approx \lambda.
+\end{equation}
+这里，$D^* = D\cos\theta_k$，它正是迎着 $k$ 级主峰方位所见到的光栅有效宽度。
+\end{example}
+
+\subsection{一维周期结构的其他样式}
+
+图\ref{fig:5.11}显示的五种结构，均系一维周期结构。与一维多缝光栅相比较，它们各自有着不同的单元形貌，而却有相同的结构特征——均在一维 $x$ 方向呈现周期性。因此，它们所产生的 $\mathscr{F}$ 场，具有相同的结构因子
+\begin{equation}
+\tilde{S}(\theta_1) = \mathrm{e}^{\mathrm{i}(N-1)\beta_1}\cdot\frac{\sin N\beta_1}{\sin\beta_1}, \qquad \beta_1 = \frac{\pi d\sin\theta_1}{\lambda};
+\end{equation}
+同时，有各自不同的单元因子 $\tilde{u}_a(\theta_1,\theta_2), \tilde{u}_b(\theta_1,\theta_2), \tilde{u}_c(\theta_1,\theta_2), \tilde{u}_d(\theta_1,\theta_2), \tilde{u}_e(\theta_1,\theta_2)$。
+
+显然，孔型单元所产生的 $\mathscr{F}$ 场是二维的，其衍射图样铺展于后焦面的二维平面上，而结构因子 $\tilde{S}(\theta_1)$ 是一元函数，与变量 $\theta_2$ 无关。我们称图\ref{fig:5.11}中的几种结构为一维周期结构，其根据就在于此。换言之，\textbf{周期结构的维数等于结构因子的维数}。最后，我们可以将上述一维周期结构的夫琅禾费衍射场表达为（用 $m$ 表示下标 $a,b,c,d,e$）
+\begin{equation}
+\tilde{U}_m(\theta_1, \theta_2) = \tilde{u}_m(\theta_1, \theta_2)\cdot\tilde{S}(\theta_1),
+\end{equation}
+\begin{equation}
+I_m(\theta_1, \theta_2) = |\tilde{u}_m(\theta_1, \theta_2)|^2 \cdot \left(\frac{\sin N\beta_1}{\sin\beta_1}\right)^2.
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_11.tex}
+  \caption{一维周期结构几种样式}
+  \label{fig:5.11}
+\end{figure}
+
+\section{光栅光谱仪\quad 闪耀光栅}
+
+\subsection{光栅分光原理}
+
+一维光栅的一个重要应用是制成光谱仪，用以分析光谱和测定光谱曲线。根据光栅公式 $d\sin\theta_k = k\lambda$，不同波长的同级主极强出现于不同的方位角 $\theta$，从而形成光谱，如图\ref{fig:5.12}所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_12.tex}
+  \caption{光栅分光示意}
+  \label{fig:5.12}
+\end{figure}
+
+我们注意到，透射式多缝光栅将出现多序光谱，凡不同波长的 $1$ 级主极强形成I序光谱，不同波长的 $2$ 级主极强形成II序光谱，等等，而光谱分析只需要其中一序光谱；不同波长的零级主极强是重合的，并不分离，即所谓“零级无色散”。显然，以上两点都是对光能量的一种浪费，不利于光谱测量。为消除透射式多缝光栅的这两个缺陷，光栅光谱仪中实际使用的是反射式闪耀光栅，这将在本节第3小节详述。
+
+一台光栅光谱仪（grating spectroscope），如图\ref{fig:5.13}所示，其核心元件是一块光栅，此外，整机的主要部件还包括：入射狭缝、出射狭缝、光路转换镜面、转动鼓轮、读数系统和输出记录系统。将待测光聚焦于入射狭缝 $S_1$ 而成为一缝光源；采用凹面镜以产生平行光束照射光栅，又用凹面镜接收衍射光束并聚焦于出射狭缝 $S_2$ 而输出；通常是保持其他部件不动，而让光栅转动，使不同波长的主极强依次通过出射狭缝，为此光谱仪装配有转动鼓轮及相应的读数系统。光谱仪的输出响应或采取光电记录或采用胶片摄谱，若是后者则应当移走出射狭缝，好让全部光谱同时呈现于记录介质上，这时光谱仪就成为一台光栅摄谱仪（grating spectrograph）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_13.tex}
+  \caption{光栅光谱仪内部光路结构示意图}
+  \label{fig:5.13}
+\end{figure}
+
+值得指出的是，用于光谱仪中的光路转换元件常常是反射镜而不是透镜，这是因为反射无色散，且可以缩短整机长度，还可以扩大可测量的光谱范围，从紫外到红外（ultraviolet \& infrared）。
+
+\subsection{光栅光谱仪性能指标}
+
+光栅光谱仪系色散型光谱仪，它有三个基本性能指标——角色散本领、线色散本领和色分辨本领，兹分述如下。
+
+\textbf{(1) 角色散本领}（angular dispersion power）。设波长为 $\lambda, \lambda'$ 的光经光栅衍射后，$k$ 级主极强的角方位分别为 $\theta_k, \theta'_k$，即波长差 $\delta\lambda = \lambda' - \lambda$ 引起的衍射角之差为 $\delta\theta = \theta'_k - \theta_k$。角色散本领定义为
+\begin{equation}
+D_\theta = \frac{\delta\theta}{\delta\lambda} \qquad \text{（单位：$(^\circ)/\mathrm{nm}$ 或 $\mathrm{rad/nm}$）},
+\end{equation}
+或者说，角色散本领是在 $k$ 级、波长 $\lambda$ 邻近单位波长差所产生的衍射角间隔。对于光栅，根据 $d\sin\theta_k = k\lambda$，微分得 $d\cos\theta_k\,\delta\theta = k\,\delta\lambda$，于是
+\begin{equation}
+D_\theta = \frac{k}{d\cos\theta_k}.
+\end{equation}
+这表明，光栅周期 $d$ 越小，则角色散越大；然而，光栅角色散与光栅单元总数 $N$ 无关；II序光谱的角色散要比I序光谱的高一倍多。
+
+\begin{example}
+光栅刻槽密度 $1/d \sim 800\,\text{线}/\mathrm{mm}$，分析波段在 $\lambda \sim 600\,\mathrm{nm}$ 附近，估算其 $1$ 级光谱的角色散本领。
+
+\textbf{解}\quad 取 $\cos\theta_1 \approx 1$，根据式(5.23)，
+\[
+D_\theta \approx 1 \times \frac{800}{10^6\,\mathrm{nm}} = 0.8 \times 10^{-3}\,\mathrm{rad/nm} \approx 3'/\mathrm{nm} \approx 0.3'/\text{\AA}.
+\]
+注意，波长 $\lambda$ 值的影响隐含于 $\cos\theta_1$ 之中，由于近似处理了 $\cos\theta_1 \approx 1$，故不显 $\lambda$ 的作用。
+\end{example}
+
+\textbf{(2) 线色散本领}（linear dispersion power）。在光谱测量中，人们还关注被光栅分离的两条谱线 $\lambda, \lambda' = \lambda + \delta\lambda$ 在出射狭缝处究竟分开的线度 $\delta l$ 为多少，这也关系到摄谱时记录介质的空间分辨率问题。光谱仪线色散本领定义为
+\begin{equation}
+D_l = \frac{\delta l}{\delta\lambda} \qquad \text{（单位：$\mathrm{mm/nm}$）}.
+\end{equation}
+若聚焦衍射光束的凹面镜（或凸透镜）的焦距为 $f$，则线间隔 $\delta l$ 与角间隔 $\delta\theta$ 之关系近似为 $\delta l \approx f\delta\theta$，于是光栅的线色散本领公式表达为
+\begin{equation}
+D_l = f D_\theta = f \frac{k}{d\cos\theta_k}.
+\end{equation}
+显然，在同样的角色散条件下，反射镜的焦距越长，则线色散越大。
+
+\begin{example}
+设光栅 $1/d \sim 800\,\text{线}/\mathrm{mm}$，$\lambda \sim 600\,\mathrm{nm}$，$f \sim 10^3\,\mathrm{mm}$，则该光栅的线色散本领为
+\[
+D_l = f D_\theta \approx 10^3\,\mathrm{mm} \times (0.8 \times 10^{-3}\,\mathrm{rad/nm}) \approx 0.8\,\mathrm{mm/nm} \approx 0.1\,\mathrm{mm}/\text{\AA}.
+\]
+在光谱学中，习惯上喜欢用倒数表示，即约 $10\,\text{\AA}/\mathrm{mm}$。如果这台光谱仪的出射狭缝宽度被调节在 $1\,\mathrm{mm}$ 左右，则其输出光谱宽度为 $10\,\text{\AA}$；若出射狭缝窄至 $0.1\,\mathrm{mm}$，则输出单色光的线宽为 $1\,\text{\AA}$。通常作为单色仪使用，输出单色光的谱线宽度 $\Delta\lambda$ 决定于光谱仪的线色散 $D_l$ 和出射狭缝宽度 $\delta s$：
+\begin{equation}
+\Delta\lambda \approx \frac{\delta s}{D_l}.
+\end{equation}
+\end{example}
+
+\textbf{(3) 色分辨本领}（colour resolving power）。考虑到每个主极强自身有个半角宽度 $\Delta\theta_k$（已由式(5.16)给出），故角间隔为 $\delta\theta$ 的两个主极强之间便发生强度分布的重叠现象，如图\ref{fig:5.14}所示。按瑞利判据（详见2.13节），当 $\delta\theta > \Delta\theta_k$ 时，可分辨出两条谱线；$\delta\theta < \Delta\theta_k$ 时，不能分辨出两条谱线；以 $\delta\theta = \Delta\theta_k$ 作为可分辨出两条谱线的界限。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_14.tex}
+  \caption{考察色分辨本领}
+  \label{fig:5.14}
+\end{figure}
+
+由此求得可分辨的最小波长间隔 $\delta\lambda_{\mathrm{m}}$：根据
+\[
+\delta\theta = D_\theta \delta\lambda = \frac{k}{d\cos\theta_k}\delta\lambda, \qquad \Delta\theta_k = \frac{\lambda}{N d \cos\theta_k},
+\]
+令 $\delta\theta = \Delta\theta_k$，得
+\begin{equation}
+\delta\lambda_{\mathrm{m}} = \frac{\lambda}{k N}.
+\end{equation}
+色分辨本领定义为
+\begin{equation}
+R = \frac{\lambda}{\delta\lambda_{\mathrm{m}}},
+\end{equation}
+代入式(5.27)，得光栅的色分辨本领公式
+\begin{equation}
+R = k N.
+\end{equation}
+这表明，光栅的分辨本领正比于光栅所包含的单元总数 $N$，而与光栅的空间周期 $d$ 无关。
+
+\begin{example}
+光栅的刻槽密度为 $1/d \sim 600\,\text{线}/\mathrm{mm}$，有效宽度 $D \sim 10\,\mathrm{cm}$，试求其I序光谱的分辨本领，并估算在波长 $\lambda \sim 550\,\mathrm{nm}$ 附近可分辨的最小波长间隔 $\delta\lambda_{\mathrm{m}}$。
+
+\textbf{解}\quad 该光栅的单元总数
+\[
+N = \frac{D}{d} = 10\,\mathrm{cm} \times 600/\mathrm{mm} = 6 \times 10^4,
+\]
+代入式(5.29)，得I序光谱的分辨本领为 $R = 1 \times (6 \times 10^4) = 6 \times 10^4$。相应于 $\lambda \sim 550\,\mathrm{nm}$ 附近可分辨的最小波长间隔为
+\[
+\delta\lambda_{\mathrm{m}} = \frac{\lambda}{R} = \frac{550\,\mathrm{nm}}{6 \times 10^4} \approx 9 \times 10^{-3}\,\mathrm{nm}.
+\]
+这数值远不如 FP 分光仪精细，比后者大了两个数量级。但是，光栅光谱仪的量程大，适宜于测定宽波段的光谱曲线。比如，待测谱范围的最小波长 $\lambda_{\mathrm{m}} \sim 500\,\mathrm{nm}$，则光栅可测量的谱范围在 $500$—$1000\,\mathrm{nm}$，即 $\lambda_{\mathrm{m}}$—$2\lambda_{\mathrm{m}}$，也不至于造成II序光谱与I序光谱的交叉重叠。
+\end{example}
+
+\textbf{(4) 说明两点。} (i) 光栅光谱仪的三个性能指标 $D_\theta$、$D_l$ 和 $R$ 各有独立功能，彼此不能替代。在设计和使用光栅光谱仪时，要考量三者的协调一致。比如，大光栅应当配置长焦距的反射镜，使后者有足够大的线色散，以与大光栅的高分辨相匹配。(ii) 一台光栅光谱仪常配备有几块不同周期的光栅，供使用者根据待测谱范围作出恰当选择，这时绝不能选择 $d \le \lambda$。因为按光栅方程 $d\sin\theta_k = k\lambda$，当 $d < \lambda$ 时，该方程在角范围 $(-\pi/2, \pi/2)$ 中无解，不可能出现该波长的光谱，即人们得不到夫琅禾费远场光谱。例如，若用以分析的光谱范围在 $4$—$8\,\mu\mathrm{m}$ 的红外波段，在 $1200\,\text{线}/\mathrm{mm}$、$600\,\text{线}/\mathrm{mm}$ 和 $90\,\text{线}/\mathrm{mm}$ 三块光栅中，只能选用 $90\,\text{线}/\mathrm{mm}$ 的那块（$d \approx 11\,\mu\mathrm{m} > 8\,\mu\mathrm{m}$）。
+
+待分析的光谱范围与选用的光栅刻槽密度之间的匹配，可大致参照表\ref{tab:5.1}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{待分析光谱范围与光栅刻槽密度匹配参考}
+  \label{tab:5.1}
+  \begin{tabular}{lc}
+    \toprule
+    光谱区域 & 刻槽密度 / ($\text{线}/\mathrm{mm}$) \\
+    \midrule
+    真空紫外区 & $1200$—$1300$ \\
+    可见区 & $600$—$1200$ \\
+    近红外 & $200$—$300$ \\
+    中红外 & $50$—$100$ \\
+    远红外 & $1$—$50$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{example}
+一光栅的有效宽度 $D$ 为 $15\,\mathrm{cm}$，刻槽密度 $1/d \sim 1200\,\text{线}/\mathrm{mm}$，待分析的光谱范围在可见光波段的中部 $550\,\mathrm{nm}$。如果用照相底片摄谱，设乳胶颗粒的空间分辨率为 $200\,\text{线}/\mathrm{mm}$。为了充分利用该光栅的分辨本领，试问这台光谱仪中配置的反射凹面镜的焦距至少要有多长。
+
+\textbf{解}\quad 首先计算该光栅的色分辨本领 $R$ 和可分辨的最小波长间隔 $\delta\lambda_{\mathrm{m}}$（I序光谱）：
+\[
+R = k N = 1 \times (15\,\mathrm{cm} \times 1200/\mathrm{mm}) = 1.8 \times 10^5, \qquad
+\delta\lambda_{\mathrm{m}} = \frac{\lambda}{R} = \frac{550\,\mathrm{nm}}{1.8 \times 10^5} \approx 3 \times 10^{-3}\,\mathrm{nm}.
+\]
+相应在焦面上的线间隔为
+\[
+\delta l_{\mathrm{m}} = D_l \delta\lambda_{\mathrm{m}} = f\frac{1}{d\cos\theta_1}\delta\lambda_{\mathrm{m}}.
+\]
+为了充分利用分辨率，应使 $\delta l_{\mathrm{m}} \ge d_0$，这里 $d_0$ 是乳胶底片可分辨的最小距离，于是
+\[
+f \ge \frac{d\cos\theta_1 \cdot d_0}{\delta\lambda_{\mathrm{m}}} = \frac{1\,\mathrm{mm}}{1200}\cdot\cos 41^\circ 18'\cdot\frac{1\,\mathrm{mm}}{200}\cdot\frac{1}{3\times 10^{-3}\,\mathrm{nm}} \approx 10^3\,\mathrm{mm},
+\]
+即光谱仪配置的聚焦镜的焦距要在 $1\,\mathrm{m}$ 以上。
+\end{example}
+
+\subsection{闪耀光栅（blazed grating）}
+
+\textbf{(1) 结构。} 反射式闪耀光栅的刻制大致是这样的：先在玻璃坯板上镀上一金属膜层（通常为铝膜），金属表面在很宽的光波段里均有极高的反射率；尔后用刀口呈楔形的金刚石刀刻压膜层，形成一条有特定倾角的槽面；通过精密机械位移和控制系统，一次次刻压出彼此平行且等距的槽条，成为母光栅，再复制出大量实用光栅，如图\ref{fig:5.15}所示。
+
+反射式闪耀光栅在结构上有两个特征方向：一是光栅宏观平面的法线方向 $N$，二是单元槽面的法线方向 $n$，两者之夹角为 $\theta_{\mathrm{b}}$，被称为\textbf{闪耀角}（blazing angle），其大小取决于金刚石刀口的劈角。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_15.tex}
+  \caption{反射式闪耀光栅}
+  \label{fig:5.15}
+\end{figure}
+
+\textbf{(2) 两种照明方式和闪耀波长。}
+\begin{enumerate}
+  \item[(i)] 入射光束垂直宏观平面入射，即入射光沿 $N$ 方向射向光栅，如图\ref{fig:5.15}(a)所示。这时，对单元槽面而言，按反射定律给出的反射方向正是单槽衍射零级方向，该方向与入射方向之夹角为 $2\theta_{\mathrm{b}}$；而对槽间干涉而言，沿单槽零级方向相邻槽面衍射线之间的光程差为 $\Delta L = d\sin 2\theta_{\mathrm{b}}$，于是满足
+  \begin{equation}
+  d\sin 2\theta_{\mathrm{b}} = \lambda_{1\mathrm{b}}, \qquad d\sin 2\theta_{\mathrm{b}} = 2\lambda_{2\mathrm{b}}
+  \end{equation}
+  的波长 $\lambda_{1\mathrm{b}}$ 或 $\lambda_{2\mathrm{b}}$ 的光便在 $2\theta_{\mathrm{b}}$ 方向出现主极强，称 $\lambda_{1\mathrm{b}}$ 为 $1$ 级闪耀波长，$\lambda_{2\mathrm{b}}$ 为 $2$ 级闪耀波长。
+  \item[(ii)] 入射光束垂直单元槽面入射，即入射光沿 $n$ 方向射向光栅，如图\ref{fig:5.15}(b)所示。这时，单槽衍射零级方向便在入射方向的逆方向（利特罗装架），相邻槽间干涉的光程差为 $\Delta L = 2d\sin\theta_{\mathrm{b}}$，据此确认该照明方式的 $1$ 级、$2$ 级闪耀波长分别为
+  \begin{equation}
+  2d\sin\theta_{\mathrm{b}} = \lambda'_{1\mathrm{b}}, \qquad 2d\sin\theta_{\mathrm{b}} = 2\lambda'_{2\mathrm{b}}.
+  \end{equation}
+\end{enumerate}
+总之，这两种照明方式下的闪耀光栅，均使单槽衍射零级方向成为槽间干涉的非零级方向，从而产生高衍射效率的色散，克服了多缝光栅“零级无色散、浪费能量”的缺点。
+
+\textbf{(3) 仅有一序光谱。} 由于闪耀光栅的单槽宽度 $a$ 值与光栅周期 $d$ 值相近（$a \approx d$），使得 $1$ 级闪耀波长的其他级别的主极强方向，正好分别落到单元衍射的零点位置，从而全部消失（缺级）。如图\ref{fig:5.16}所示，仅保留了 $1$ 级主极强，闪耀光栅仅有一序光谱。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_16.tex}
+  \caption{反射式闪耀光栅仅有一序光谱}
+  \label{fig:5.16}
+\end{figure}
+
+\textbf{(4) 衍射场。} 闪耀光栅的强度分布函数 $I(\theta)$ 不难从一维光栅普遍表达式(5.13)得出，参见图\ref{fig:5.17}：
+\[
+I(\theta) = i_0\left(\frac{\sin\alpha}{\alpha}\right)^2 \cdot \left(\frac{\sin N\beta}{\sin\beta}\right)^2.
+\]
+现针对第一种照明方式，取光栅宏观平面法线方向 $N$ 为参考轴，用以标定衍射角 $\theta$。单槽衍射的宗量 $\alpha$ 表示为
+\begin{equation}
+\alpha = \frac{\pi}{\lambda} a\big(\sin(\theta - \theta_{\mathrm{b}}) - \sin\theta_{\mathrm{b}}\big),
+\end{equation}
+而强度结构因子中的宗量 $\beta$ 依然是 $\beta = \frac{\pi}{\lambda} d\sin\theta$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_17.tex}
+  \caption{导出闪耀光栅的衍射场}
+  \label{fig:5.17}
+\end{figure}
+
+据此，当 $\theta = 2\theta_{\mathrm{b}}$ 时，$\alpha = 0$，单元因子取极大值；此时若 $\lambda = \lambda_{1\mathrm{b}} = d\sin 2\theta_{\mathrm{b}}$，则 $\beta = \pi$，结构因子亦取极大值，便得到 $1$ 级闪耀波长的 $1$ 级主极强。通常闪耀角 $\theta_{\mathrm{b}}$ 为小角（$\theta_{\mathrm{b}} \le 20^\circ$），衍射角 $\theta$ 也不大，于是
+\[
+\sin(\theta - \theta_{\mathrm{b}}) - \sin\theta_{\mathrm{b}} \approx \theta - 2\theta_{\mathrm{b}},
+\]
+由 $d\sin\theta = k\lambda_{1\mathrm{b}}$ 及 $\lambda_{1\mathrm{b}} = d\sin 2\theta_{\mathrm{b}}$ 得 $\theta \approx k\cdot 2\theta_{\mathrm{b}}$，故 $\theta - 2\theta_{\mathrm{b}} \approx (k-1)2\theta_{\mathrm{b}} \approx (k-1)\lambda_{1\mathrm{b}}/d$，因此（取 $a \approx d$）
+\[
+\alpha = \frac{\pi}{\lambda_{1\mathrm{b}}} a(k-1)\frac{\lambda_{1\mathrm{b}}}{d} \approx (k-1)\pi.
+\]
+这表明当 $k \neq 1$ 时，$\sin\alpha/\alpha \approx 0$，相应的槽间干涉主极强均缺失。
+
+\begin{example}
+一反射式闪耀光栅的闪耀角为 $\theta_{\mathrm{b}} \sim 15^\circ$，刻槽密度为 $1/d \sim 1000\,\text{线}/\mathrm{mm}$，试求其 $1$ 级闪耀波长。
+
+\textbf{解}\quad 根据式(5.30)，
+\[
+\lambda_{1\mathrm{b}} = d\sin 2\theta_{\mathrm{b}} = \frac{1\,\mathrm{mm}}{1000}\sin(2\times 15^\circ) = 500\,\mathrm{nm},
+\]
+其 $1$ 级主极强的衍射角为 $\theta = 2\theta_{\mathrm{b}} = 30^\circ$。
+\end{example}
+
+\begin{example}
+采用现代光蚀刻和模压技术可制成一微棱镜列阵，如图\ref{fig:5.18}所示，它可以看作是一块透射式闪耀光栅，试求其 $1$ 级闪耀波长。
+
+\begin{center}
+  \input{figures/tikz/fig5_18.tex}
+  \captionof{figure}{微棱镜阵列——透射式闪耀光栅}
+  \label{fig:5.18}
+\end{center}
+
+\textbf{解}\quad 列阵中每个小棱镜衍射零级方向就在几何光学给出的折射方向。当棱镜劈角 $\alpha$ 较小时，折射光线的偏向角 $\theta_0 \approx (n-1)\alpha$，其中 $n$ 为棱镜材料的折射率。在该方向，相邻棱镜衍射线之间的光程差为
+\[
+\Delta L = d\sin\theta_0 = d\sin\big((n-1)\alpha\big),
+\]
+它给出了 $1$ 级闪耀波长 $\lambda_{1\mathrm{b}} = d\sin\big((n-1)\alpha\big)$。比如，$n \sim 1.5$，$\alpha \sim 20^\circ$，$1/d \sim 400/\mathrm{mm}$，则 $\lambda_{1\mathrm{b}} \approx 425\,\mathrm{nm}$。
+\end{example}
+
+\section{二维周期结构的衍射}
+
+\subsection{二维周期结构}
+
+图\ref{fig:5.19}显示了三种不同的二维周期屏结构，其沿 $x$ 方向的空间周期为 $d_1$、单元数为 $N_1$，沿 $y$ 方向的空间周期为 $d_2$、单元数为 $N_2$。这块二维周期屏包含了 $N_1 \times N_2$ 个单元，排列规则且取向有序，在凝聚态物理中可称其为\textbf{二维晶片}。图\ref{fig:5.19}(a)为正交网格；图(b)的单元为异形孔；图(c)的单元为一个点，它是所有二维周期屏的集中代表。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_19.tex}
+  \caption{二维周期结构}
+  \label{fig:5.19}
+\end{figure}
+
+\subsection{二维晶片的夫琅禾费衍射场}
+
+设一波长为 $\lambda$ 的平行光束正入射于这二维晶片，其结构因子 $\tilde{S}(\theta_1,\theta_2)$ 具有共性，适用所有二维晶片。下面我们以“编组思想”解析求和运算：
+
+\textbf{(1) 排内元间干涉。} 将 $N_1 \cdot N_2$ 个单元编组为 $N_2$ 排，每排含 $N_1$ 个单元。针对第一排，沿 $x$ 方向作周期排列形成一维晶丝，其结构因子由式(5.10)给出：
+\begin{equation}
+\tilde{S}_x(\theta_1) = \mathrm{e}^{\mathrm{i}(N_1 - 1)\beta_1}\cdot\left(\frac{\sin N_1\beta_1}{\sin\beta_1}\right), \qquad \beta_1 = \frac{\pi d_1\sin\theta_1}{\lambda}.
+\end{equation}
+
+\textbf{(2) 面内排间干涉。} 再以排为大单元，沿 $y$ 方向作周期性排列形成二维晶片，由此带来的结构因子为
+\begin{equation}
+\tilde{S}_y(\theta_2) = \mathrm{e}^{\mathrm{i}(N_2 - 1)\beta_2}\cdot\left(\frac{\sin N_2\beta_2}{\sin\beta_2}\right), \qquad \beta_2 = \frac{\pi d_2\sin\theta_2}{\lambda}.
+\end{equation}
+
+\textbf{(3) 总结构因子与强度分布。} 因此，二维晶片产生的 $\mathscr{F}$ 场结构因子为
+\begin{equation}
+\tilde{S}(\theta_1, \theta_2) = \tilde{S}_x(\theta_1)\cdot\tilde{S}_y(\theta_2),
+\end{equation}
+相应的 $\mathscr{F}$ 场强度分布为
+\begin{equation}
+I(\theta_1, \theta_2) = |\tilde{u}_0(\theta_1, \theta_2)|^2 \cdot \left(\frac{\sin N_1\beta_1}{\sin\beta_1}\right)^2 \cdot \left(\frac{\sin N_2\beta_2}{\sin\beta_2}\right)^2.
+\end{equation}
+如果单元为矩孔 $(a \times b)$，则其衍射强度单元因子为
+\begin{equation}
+|\tilde{u}_0(\theta_1, \theta_2)|^2 = i_0 \left(\frac{\sin\alpha_1}{\alpha_1}\right)^2 \cdot \left(\frac{\sin\alpha_2}{\alpha_2}\right)^2, \qquad
+\alpha_1 = \frac{\pi a\sin\theta_1}{\lambda}, \quad \alpha_2 = \frac{\pi b\sin\theta_2}{\lambda}.
+\end{equation}
+如果单元为点（小孔），则其衍射强度单元因子近似为一常数。
+
+强度结构因子决定了主极强的方位角 $(\theta_1,\theta_2)$：
+\begin{equation}
+\begin{cases}
+d_1\sin\theta_1 = k_1\lambda, & k_1 = 0, \pm 1, \pm 2, \dots \\
+d_2\sin\theta_2 = k_2\lambda, & k_2 = 0, \pm 1, \pm 2, \dots
+\end{cases}
+\end{equation}
+相应的主极强半角宽度为
+\begin{equation}
+\begin{cases}
+\Delta\theta_1 \approx \dfrac{\lambda}{N_1 d_1\cos\theta_1}, \\[1ex]
+\Delta\theta_2 \approx \dfrac{\lambda}{N_2 d_2\cos\theta_2}.
+\end{cases}
+\end{equation}
+至于各主极强的相对强度则被强度单元因子所调制。图\ref{fig:5.20}描绘了纯粹由结构因子给出的主极强点分布，它近乎一个二维点阵。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_20.tex}
+  \caption{二维晶面产生的夫琅禾费衍射强度的结构因子}
+  \label{fig:5.20}
+\end{figure}
+
+\begin{example}[二维晶片的共面衍射]
+如图\ref{fig:5.21}(a)所示，二维晶片所在平面为 $(xz)$，其沿 $x$ 轴的空间周期为 $d_1$，沿 $z$ 轴的空间周期为 $d_2$，一准单色平行光束的入射方向与二维晶片共面。试确定光在 $(xz)$ 平面内可能存在的夫琅禾费衍射主极强及其方位。设 $d_1 = d_2 = d = 10\lambda$。
+
+\begin{center}
+  \input{figures/tikz/fig5_21.tex}
+  \captionof{figure}{二维晶片的共面衍射}
+  \label{fig:5.21}
+\end{center}
+
+\textbf{解}\quad 整个衍射场所可能存在的主极强方向，既要满足排内点间干涉的主极强条件，又要满足排间干涉的主极强条件：
+\begin{align*}
+d_1\sin\theta &= k_1\lambda, \qquad k_1 = 0, \pm 1, \pm 2, \dots \tag{5.40a}\\
+d_2 - d_2\cos\theta &= k_2\lambda, \qquad k_2 = 0, +1, +2, \dots \tag{5.40b}
+\end{align*}
+当 $d_1 = d_2 = 10\lambda$ 时，满足式(5.40a)的 $k_1$ 值受限为 $|k_1| \le 10$，且 $\sin\theta = k_1/10$。将这些离散值代入式(5.40b)，要求
+\[
+k_2 = \frac{d_2}{\lambda}(1 - \cos\theta) = 10 - \sqrt{100 - k_1^2}
+\]
+为整数，解得
+\[
+\begin{aligned}
+k_1 &= 0,\ \pm 6,\ \pm 8,\ \pm 10; \\
+k_2 &= 0,\ 2,\ 4,\ 10; \\
+\theta &= 0^\circ,\ \pm 36^\circ 52',\ \pm 53^\circ 8',\ \pm 90^\circ.
+\end{aligned}
+\]
+由此可见，在 $d_1 = d_2 = 10\lambda$ 条件下，排内点间干涉出现了 $21$ 个主极强，而经面内排间干涉的进一步挑选，最终仅保留下 $7$ 个主极强。零级主极强出现在 $\theta = 0$ 方向，它在任何条件下都存在，不带有关于物质结构的任何信息。凡周期结构的衍射均具有方向选择性的功能，这一功能在下一节三维晶体的衍射中将表现得更为突出。
+\end{example}
+
+\section{三维周期结构\quad X射线晶体衍射}
+
+\subsection{晶体和X射线}
+
+晶体外形具有规则性，是其内部原子排列具有周期性的一种体现。氯化钠（$\mathrm{NaCl}$）晶体由 $\mathrm{Na}^+$ 与 $\mathrm{Cl}^-$ 相互规则排列而构成立方点阵，如图\ref{fig:5.22}所示，其相邻 $\mathrm{Na}^+$、$\mathrm{Cl}^-$ 的间隔即晶格常数为 $a_0 = 5.627\,\text{\AA}$。在三维空间里，这种三维周期结构在晶体学上被称为\textbf{晶格}，或晶体的\textbf{空间点阵}。相邻格点的最小间隔称作\textbf{晶格常数}，一般在 $10^{-8}\,\mathrm{cm}$（即 $1\,\text{\AA}$ 或 $0.1\,\mathrm{nm}$）数量级。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_22.tex}
+  \caption{氯化钠（$\mathrm{NaCl}$）晶体立方点阵结构示意}
+  \label{fig:5.22}
+\end{figure}
+
+X射线又称伦琴射线，其波长范围一般认定为 $10^2$—$10^{-2}\,\text{\AA}$，居中波长在 $\text{\AA}$ 量级，与原子线度及晶格常数相近。X射线管示意图见图\ref{fig:5.23}：阴极发射的热电子在高压加速下冲击阳极靶，动能转化为X射线辐射。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_23.tex}
+  \caption{X射线管和晶体X射线衍射实验示意图}
+  \label{fig:5.23}
+\end{figure}
+
+波长为 $1\,\text{\AA}$ 的X射线光子能量为
+\[
+E = h\nu = \frac{hc}{\lambda} \approx \frac{(6.6\times 10^{-34})\times(3\times 10^8)}{10^{-10}}\,\mathrm{J} \approx 2\times 10^{-15}\,\mathrm{J} \approx 10^4\,\mathrm{eV}.
+\]
+要使X射线产生有效衍射，按 $d < 10^2\lambda \approx 10^2\,\text{\AA}$ 估算，光栅刻槽密度需达 $10^5\,\text{线}/\mathrm{mm}$ 以上，远超人工机械刻划能力；而晶体的晶格常数恰为X射线波长的几倍到十几倍，为X射线的有效衍射提供了一个天然的理想三维光栅。
+
+\subsection{布拉格条件}
+
+在X射线照射下，晶体中每个原胞受激成为相干散射源，晶体的衍射场是单元因子与三维周期结构因子的乘积，如图\ref{fig:5.24}所示。我们利用“编组思想”从低维到高维逐级确定衍射主极强方向：
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_24.tex}
+  \caption{晶体的空间点阵．（a）每个格点代表一散射源，（b）晶体点阵具有三维周期性}
+  \label{fig:5.24}
+\end{figure}
+
+\textbf{(1) 线内点间干涉的零级衍射方向。} 如图\ref{fig:5.24}(b)，取正交坐标架 $(xyz)$，将入射光束的等相面与晶面 $(xy)$ 的交线选为 $y$ 轴，则一晶面可看为一系列平行于 $y$ 轴的晶线的集合。对入射线而言，晶线上各格点 $(A_1, A_2, A_3, A_4)$ 同相位，只要衍射线 $(1', 2', 3', 4')$ 与 $y$ 轴正交，便是等光程的（图\ref{fig:5.25}(a)）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_25.tex}
+  \caption{确定零级衍射方向．（a）线内点间干涉的零级方向，（b）面内线间干涉的零级方向——反射定理}
+  \label{fig:5.25}
+\end{figure}
+
+\textbf{(2) 面内线间干涉的零级衍射方向——反射定理。} 如图\ref{fig:5.25}(b)，要求衍射线间光程差恰巧补偿入射线间光程差，即 $\Delta L = \Delta L'$，由此导出 $\theta' = \theta$。这就是说，晶面如同镜面一样，按反射定律给出的方向正是面内干涉的零级衍射方向。
+
+\textbf{(3) 体内面间干涉的非零级衍射方向。} 如图\ref{fig:5.26}(a)所示，晶体可看作一系列间距为 $d$ 的平行晶面I、II、III……相邻晶面间沿反射方向的衍射线之光程差为 $\Delta L = \overline{MP_2} + \overline{P_2N} = 2d\sin\theta$。当满足
+\begin{equation}
+2d\sin\theta = k\lambda, \qquad k = 1, 2, 3, \dots
+\end{equation}
+时，波长为 $\lambda$ 的X射线便在 $\theta$ 方向出现 $k$ 级衍射主极强。式(5.41)就是著名的\textbf{布拉格条件}（Bragg condition），由英国物理学家 W. L. Bragg 于1913年提出，他与其父 W. H. Bragg 共获1915年诺贝尔物理学奖。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_26.tex}
+  \caption{体内面间干涉——布拉格条件．（a）光程差分析，（b）晶面族的不同选择}
+  \label{fig:5.26}
+\end{figure}
+
+\textbf{(4) 布拉格条件的内涵。} 对一晶体的晶面族可以有不同的选择（图\ref{fig:5.26}(b)），如 $(100)$、$(110)$、$(111)$ 等，每一晶面族对应特定的晶面间距 $d_i$ 和掠射角 $\theta_i$，它们成对出现 $(d_1,\theta_1)$、$(d_2,\theta_2)$、$(d_3,\theta_3)$，彼此并不独立（图\ref{fig:5.27}）。因此，当单色X射线以确定方向入射单晶体时，布拉格条件往往难以满足，通常需要放宽对波长或入射方向的限制。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_27.tex}
+  \caption{晶面间距 $d$ 与掠射角 $\theta$ 一一对应}
+  \label{fig:5.27}
+\end{figure}
+
+\subsection{劳厄相和德拜相}
+
+\textbf{(1) 劳厄相。} 多色连续谱X射线 $\longrightarrow$ 单晶体 $\longrightarrow$ 劳厄斑（Laue spots），如图\ref{fig:5.28}(a)(b)所示。入射的连续谱让各晶面族挑选自己中意的波长以满足布拉格条件：$2d_1\sin\theta_1 = k_1\lambda_1$，$2d_2\sin\theta_2 = k_2\lambda_2$，$\dots$。
+
+\textbf{(2) 德拜相。} 单色X射线 $\longrightarrow$ 多晶粉末 $\longrightarrow$ 德拜环（Debye rings），如图\ref{fig:5.28}(c)所示。大量无序取向的小晶粒对任一晶面族提供了很宽的角范围，让入射波长 $\lambda$ 挑选满足布拉格条件的掠射角，形成一系列同心衍射环。在单色X射线照射下的\textbf{旋转单晶法}所获得的衍射图也是德拜相。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_28.tex}
+  \caption{晶体衍射图样——劳厄相和德拜相}
+  \label{fig:5.28}
+\end{figure}
+
+\textbf{(3) 三维光栅衍射的选择性。} 上述事实说明三维光栅相比二维光栅具有更强的波长选择性和方向选择性。第7章7.2节论述的体全息图及其白光再现原理，正是基于三维光栅衍射的这两种选择性。
+
+\subsection{释疑——不选取面内线间干涉非零级的理由}
+
+某一晶面族面内干涉非零级衍射方向，必定是另一晶面族的零级衍射方向且满足布拉格条件，参见图\ref{fig:5.29}。对实线所示晶面族：
+\[
+\text{面内：}\ a(\cos\theta - \cos\theta') = m\lambda \ (m\neq 0), \qquad
+\text{面间：}\ b(\sin\theta + \sin\theta') = n\lambda \ (n\neq 0).
+\]
+改写为 $(\cos\theta-\cos\theta')/\lambda = m/a$，$(\sin\theta+\sin\theta')/\lambda = n/b$，平方相加得
+\[
+\frac{1}{\lambda^2}\cdot 4\sin^2\!\left(\frac{\theta+\theta'}{2}\right) = \left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2,
+\]
+开平方得
+\begin{equation}
+2d\sin\theta_1 = \lambda, \qquad \theta_1 \equiv \frac{\theta+\theta'}{2}, \qquad d \equiv \frac{1}{\sqrt{\left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2}}.
+\end{equation}
+这表明，如果对某一晶面族确实出现 $(m,n)$ 级衍射方向，则必定存在间距为 $d$ 的另一晶面族（图\ref{fig:5.29}虚线），使该衍射方向成为其零级反射方向且满足布拉格条件。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_29.tex}
+  \caption{一晶面族的非零级是另一晶面族的零级}
+  \label{fig:5.29}
+\end{figure}
+
+\subsection{晶体衍射的劳厄方程}
+
+考察两个相干散射源 $O$ 和 $P$（位矢为 $\bm{r}$），入射波矢 $\bm{k}_0 = k\bm{n}_0$，衍射波矢 $\bm{k} = k\bm{n}$，如图\ref{fig:5.30}(a)所示。光程差 $\Delta L$ 及相位差 $\delta$ 分别为
+\begin{align}
+\Delta L &= \overline{AO} + \overline{OB} = \bm{r}\cdot(\bm{n}-\bm{n}_0) = \bm{r}\cdot\bm{N}, \qquad \bm{N} \equiv \bm{n}-\bm{n}_0; \\
+\delta &= k\Delta L = \bm{r}\cdot(\bm{k}-\bm{k}_0) = \bm{r}\cdot\bm{K}, \qquad \bm{K} \equiv \bm{k}-\bm{k}_0.
+\end{align}
+相对方向矢量 $\bm{N}$ 的几何意义见图\ref{fig:5.30}(b)，其大小 $N = 2\sin\theta$。通过 $O$ 和 $P$ 的平行晶面间距 $d = r_N$，故
+\begin{equation}
+\Delta L = r_N N = 2d\sin\theta.
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_30.tex}
+  \caption{导出劳厄方程．$\Sigma$ 表示以 $\bm{N}$ 为法线的平面}
+  \label{fig:5.30}
+\end{figure}
+
+设晶体点阵的三个基矢为 $\bm{a}, \bm{b}, \bm{c}$，则晶体点阵衍射出现主极强的方向条件为
+\begin{equation}
+\begin{cases}
+\bm{a}\cdot\bm{N} = h\lambda, \\
+\bm{b}\cdot\bm{N} = k\lambda, \\
+\bm{c}\cdot\bm{N} = l\lambda,
+\end{cases}
+\qquad (h,k,l)\text{ 为整数}.
+\end{equation}
+它被称为晶体衍射的\textbf{劳厄（Laue）方程}，与布拉格条件等价，彼此可以互推。
+
+精确测定晶格常数 $d$ 后，利用立方晶体的单位体积摩尔数 $\rho$（$\mathrm{mol}\cdot\mathrm{m}^{-3}$），可由
+\begin{equation}
+N_{\mathrm{A}}\rho d^3 = 1
+\end{equation}
+测定阿伏伽德罗常量，国际公认值为
+\begin{equation}
+N_{\mathrm{A}} = (6.0221367 \pm 0.0000036)\times 10^{23}\,\mathrm{mol}^{-1}.
+\end{equation}
+
+\begin{example}[微波布拉格衍射实验]
+用波长 $\lambda \sim 3\,\mathrm{cm}$ 的微波替代X射线，用 $5\times 5\times 5$ 个铝球构成的立方阵列替代晶体，模拟布拉格衍射。试问阵列常数 $d$ 应选在什么范围合适？对于 $d = 4.5\,\mathrm{cm}$ 和 $d' = d/\sqrt{2} = 3.18\,\mathrm{cm}$ 的晶面族，满足布拉格条件的掠射角分别为多少？
+
+\textbf{解}\quad 根据布拉格条件 $d = k\lambda/(2\sin\theta) > k\lambda/2$，取 $k = 3$ 较为合适，则
+\[
+d \approx 3\frac{\lambda}{2} = 3\times\frac{3\,\mathrm{cm}}{2} = 4.5\,\mathrm{cm}.
+\]
+对间距 $d = 4.5\,\mathrm{cm}$ 的晶面族，$\sin\theta = k\frac{3\,\mathrm{cm}}{2\times 4.5\,\mathrm{cm}} = \frac{k}{3}$：
+\[
+k=1:\ \sin\theta = \tfrac{1}{3},\ \theta = 19.5^\circ; \qquad
+k=2:\ \sin\theta = \tfrac{2}{3},\ \theta = 41.8^\circ.
+\]
+对间距 $d' = d/\sqrt{2} = 3.18\,\mathrm{cm}$ 的晶面族，$\sin\theta' = k'\frac{3\,\mathrm{cm}}{2\times 3.18\,\mathrm{cm}} \approx 0.47 k'$：
+\[
+k'=1:\ \sin\theta' \approx 0.47,\ \theta' \approx 28.1^\circ; \qquad
+k'=2:\ \sin\theta' \approx 0.94,\ \theta' \approx 70.6^\circ.
+\]
+\end{example}
+
+\subsection{布拉格衍射的光学模拟}
+
+使可见光波段出现有效衍射的三维光栅空间周期应在 $1\,\mu\mathrm{m}$ 左右。利用三束平行光在光折变材料中干涉交叠（图\ref{fig:5.31}），可形成三维周期性光强分布并记录为折射率调制 $n(x,y,z)$，从而获得与可见光波段匹配的三维光栅，产生光学劳厄相。这一研究方向被称为\textbf{光子学}（photonics）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_31.tex}
+  \caption{三光束干涉生成一个三维周期场}
+  \label{fig:5.31}
+\end{figure}
+
+\section{无规分布的衍射}
+
+\subsection{受抑无规行走}
+
+与周期结构相对立的是无规结构，如图\ref{fig:5.32}所示。大数目全同单元、取向有序但分布无规，其夫琅禾费衍射场的一般表达式仍由式(5.7)、(5.8)给出：
+\[
+\tilde{U}(\theta_1, \theta_2) = \tilde{u}_0(\theta_1, \theta_2)\cdot\tilde{S}(\theta_1, \theta_2), \qquad
+\tilde{S}(\theta_1, \theta_2) = \sum_{j=0}^{N-1}\mathrm{e}^{\mathrm{i}(\delta_{1j}+\delta_{2j})},
+\]
+其中 $\delta_{1j} = -k x_j \sin\theta_1$，$\delta_{2j} = -k y_j \sin\theta_2$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_32.tex}
+  \caption{无规分布的衍射屏}
+  \label{fig:5.32}
+\end{figure}
+
+我们关注 $\mathscr{F}$ 衍射总强度与单元衍射强度的比值——强度结构因子（倍率函数）：
+\begin{equation}
+F(\theta_1, \theta_2) = \frac{I(\theta_1,\theta_2)}{i_0(\theta_1,\theta_2)} = \sum_{m=1}^{N}\sum_{n=1}^{N} \tilde{P}_m \tilde{P}_n^* = \sum_{m=1}^{N}\sum_{n=1}^{N} \cos\!\big(k(x_m - x_n)\sin\theta_1 + k(y_m - y_n)\sin\theta_2\big),
+\end{equation}
+其中 $\tilde{P}_{m(n)} = \mathrm{e}^{-\mathrm{i}k(x_{m(n)}\sin\theta_1 + y_{m(n)}\sin\theta_2)}$。
+
+由于各单元横向位置 $(x_m, y_m)$ 随机变化，在矢量图解上呈现无规行走图像。粗略看，$m \neq n$ 的项在 $[-1, 1]$ 之间无规起落而相互抵消，其余 $m=n$ 项之和为 $N$，故除局部涨落外，大角度区域的倍率函数 $F(\theta_1,\theta_2) \approx N$。然而在零级中心 $(\theta_1,\theta_2)=(0,0)$ 处，各单元次波等光程相干叠加，倍率达 $F(0,0) = N^2$。在近轴小角区域，矢量取向的无规性受到 $\sin\theta_1, \sin\theta_2$ 的抑制，呈现“\textbf{受抑无规行走}”（inhibited random walk），如图\ref{fig:5.33}所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_33.tex}
+  \caption{受抑无规行走图像示意}
+  \label{fig:5.33}
+\end{figure}
+
+\subsection{统计数据实验——有序孔径角}
+
+考虑一组无规分布于 $x$ 轴区间 $D$ 内的 $N$ 个相干点源（图\ref{fig:5.34}(a)），此时倍率函数简化为一元函数：
+\begin{equation}
+F(\theta) = N + \sum_{m=1}^{N}\sum_{\substack{n=1\\n\neq m}}^{N}\cos\!\big(k(x_m - x_n)\sin\theta\big) \approx
+\begin{cases}
+N^2, & \theta = 0; \\
+N^2 \sim N, & \theta < \theta_0; \\
+\sim N, & \theta > \theta_0.
+\end{cases}
+\end{equation}
+这里 $\theta_0$ 称为\textbf{有序孔径角}。在 $D = 10^3\lambda$ 内分别取 $N=200, 400, 800$ 的随机点源分布进行数值实验，近轴倍率曲线示意如图\ref{fig:5.34}(b)所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_34.tex}
+  \caption{确定有序孔径角}
+  \label{fig:5.34}
+\end{figure}
+
+\subsection{讨论}
+
+\textbf{(1) 有序孔径角。} 从实验曲线估算出 $2\pi\sin\theta_0 \approx 0.02\,\mathrm{rad}$，$\theta_0 \approx 0.003\,\mathrm{rad}$。$\theta_0$ 与分布区间 $D$ 近似成反比：
+\begin{equation}
+\theta_0 \cdot D \approx 3\lambda.
+\end{equation}
+相比于规则排列的零级斑半角宽度 $\Delta\theta_0 \approx \lambda/D$，无规结构的有序孔径角约为周期结构角宽度的数倍。
+
+\textbf{(2) 涨落。} 在有序孔径角以外的广阔衍射角范围内，$F(\theta)$ 围绕均值 $N$ 快涨快落，且随着单元总数 $N$ 的增加，相对涨落程度逐渐减弱。
+
+\begin{remark}
+原书本节末尾附有大角范围倍率函数涨落曲线（图5.35）以及圆孔规则列阵/无规分布（图5.36）和矩孔规则列阵/无规分布（图5.37）的夫琅禾费衍射实验照片。
+\end{remark}
+
+\section{分形光学——自相似结构的衍射}
+
+\subsection{自相似分形结构}
+
+\textbf{自相似分形结构}（self-similar fractal structure）是一种介于周期结构与无规排列之间的新型结构。图\ref{fig:5.38}(b)是基于康托尔（Cantor）集合（图\ref{fig:5.38}(a)）制成的\textbf{康托尔条幅}：每一较宽条幅两侧，在位移值等于宽度的位置生成两条宽度为前者 $1/3$ 的较窄条幅，逐代繁衍。按分数维（fractal dimension）的定义，康托尔条幅的维数为
+\begin{equation}
+D = \frac{\ln 6}{\ln 3} \approx 1.63.
+\end{equation}
+图\ref{fig:5.38}(c)为\textbf{康托尔地毯}：在一较大方块四周生成 $8$ 个边长为前者 $1/3$ 的小方块，逐代繁衍。其分数维为
+\begin{equation}
+D = \frac{\ln 8}{\ln 3} \approx 1.89.
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_38.tex}
+  \caption{康托尔分形衍射屏}
+  \label{fig:5.38}
+\end{figure}
+
+\subsection{逐代繁衍——位移和缩放}
+
+采取逐代繁衍的观点，通过位移-相移定理和缩放定理，自相似分形结构产生的 $\mathscr{F}$ 场普遍表达式为
+\begin{equation}
+\tilde{U}(\theta_1, \theta_2) = \tilde{U}_0 + \sum_j \left\{ \tilde{U}_j + \sum_k \left[ \tilde{U}_{jk} + \sum_l \left( \tilde{U}_{jkl} + \dots \right) \right] \right\},
+\end{equation}
+简化下标后可改写为
+\begin{equation}
+\tilde{U}(\theta_1, \theta_2) = \tilde{U}_0 + \sum_J \tilde{U}_J^{(1)} + \sum_K \tilde{U}_K^{(2)} + \sum_L \tilde{U}_L^{(3)} + \sum_M \tilde{U}_M^{(4)} + \dots,
+\end{equation}
+其中 $J, K, L, M$ 分别遍及第 $1, 2, 3, 4$ 代的全部单元。
+
+\subsection{康托尔条幅的衍射场}
+
+为简便起见，本小节略去复振幅 $U$ 上的波纹符号。$1.63$ 维康托尔条幅中心母代是宽为 $a$、长为 $b$ 的矩孔，其 $\mathscr{F}$ 场为
+\begin{equation}
+U_0 = c_0 \left(\frac{\sin\alpha_0}{\alpha_0}\frac{\sin\beta_0}{\beta_0}\right), \quad
+\alpha_0 = \frac{\pi a\sin\theta_1}{\lambda}, \quad
+\beta_0 = \frac{\pi b\sin\theta_2}{\lambda}, \quad
+c_0 = \frac{A(ab)}{\lambda F}.
+\end{equation}
+第 $1$ 代含 $2$ 个宽 $a/3$ 的矩孔，位移为 $\pm a$，合成场为
+\begin{equation}
+U^{(1)} = \sum_{J=1}^{2} U_J^{(1)} = \frac{2}{3} c_0 \cos(ka\sin\theta_1)\left(\frac{\sin\alpha_1}{\alpha_1}\frac{\sin\beta}{\beta}\right), \qquad \alpha_1 = \frac{\alpha_0}{3}, \ \beta = \beta_0.
+\end{equation}
+第 $2$ 代含 $4$ 个宽 $a/9$ 的矩孔，简并得
+\begin{equation}
+U^{(2)} = \sum_{K=1}^{4} U_K^{(2)} = \left(\frac{2}{3}\right)^2 c_0 \cos(ka\sin\theta_1)\cos\!\left(\frac{ka\sin\theta_1}{3}\right)\left(\frac{\sin\alpha_2}{\alpha_2}\frac{\sin\beta}{\beta}\right), \qquad \alpha_2 = \frac{\alpha_1}{3}.
+\end{equation}
+依此归纳，第 $3$ 代和第 $4$ 代分别为
+\begin{equation}
+U^{(3)} = \left(\frac{2}{3}\right)^3 c_0 \cos(ka\sin\theta_1)\cos\!\left(\frac{ka\sin\theta_1}{3}\right)\cos\!\left(\frac{ka\sin\theta_1}{3^2}\right)\left(\frac{\sin\alpha_3}{\alpha_3}\frac{\sin\beta}{\beta}\right),
+\end{equation}
+\begin{equation}
+U^{(4)} = \left(\frac{2}{3}\right)^4 c_0 \cos(ka\sin\theta_1)\cos\!\left(\frac{ka\sin\theta_1}{3}\right)\cos\!\left(\frac{ka\sin\theta_1}{3^2}\right)\cos\!\left(\frac{ka\sin\theta_1}{3^3}\right)\left(\frac{\sin\alpha_4}{\alpha_4}\frac{\sin\beta}{\beta}\right).
+\end{equation}
+写成便于计算机编程的递推形式（$\operatorname{sinc}x = \sin x/x$）：
+\begin{equation}
+\begin{cases}
+U_0 = V_0 \operatorname{sinc}\alpha_0, & V_0 = c_0\operatorname{sinc}\beta_0, \\
+U^{(1)} = V_1 \operatorname{sinc}\alpha_1, & V_1 = \frac{2}{3}\cos(ka\sin\theta_1)\,V_0, \quad \alpha_1 = \alpha_0/3, \\
+\qquad\vdots & \\
+U^{(N)} = V_N \operatorname{sinc}\alpha_N, & V_N = \frac{2}{3}\cos\!\left(\frac{ka\sin\theta_1}{3^{N-1}}\right)V_{N-1}, \quad \alpha_N = \alpha_{N-1}/3.
+\end{cases}
+\end{equation}
+于是 $N$ 代共存时的总 $\mathscr{F}$ 场为
+\begin{equation}
+U(\theta_1, \theta_2) = U_0 + U^{(1)} + U^{(2)} + \dots + U^{(N-1)}.
+\end{equation}
+
+\subsection{康托尔地毯的衍射场}
+
+仿照上述方法，通过位移和缩减两步操作，可以求得 $1.89$ 维康托尔地毯的 $\mathscr{F}$ 场递推公式。在1995年东京国际光学会议上，\textbf{分形光学}（Fractal Optics）作为新主题词被正式提出。
+
+\subsection{谢尔宾斯基垫片的衍射场}
+
+\textbf{谢尔宾斯基垫片}（Sierpinski gasket）又称角型分形（angular fractals），其原型如图\ref{fig:5.42}(a)所示：将一个大正三角形切分为 $4$ 个全同小三角形并镂空中央倒三角形，对保留的 $3$ 个小三角形逐代重复操作。其分数维为
+\begin{equation}
+D = \frac{\ln 3}{\ln 2} \approx 1.58.
+\end{equation}
+改变单元形状而保持三分叉自相似骨架不变（图\ref{fig:5.42}(b)及图\ref{fig:5.43}），可导出各类角型分形的 $\mathscr{F}$ 场结构因子递推公式。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_42.tex}
+  \caption{谢尔宾斯基垫片（a）及圆孔角型分形示意（b）}
+  \label{fig:5.42}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_43.tex}
+  \caption{角型分形的骨架——三分叉位移自相似结构}
+  \label{fig:5.43}
+\end{figure}
+
+\section{光栅自成像}
+
+\subsection{塔尔博特效应}
+
+如图\ref{fig:5.44}所示，波长为 $\lambda$ 的平行光束正入射于周期为 $d$ 的光栅，在光栅后方的衍射空间中出现光栅自成像和自重复现象，对应的轴向距离满足
+\begin{equation}
+z_m \approx m\frac{2d^2}{\lambda}, \qquad m = 1, 2, \dots
+\end{equation}
+例如，设 $\lambda \approx 600\,\mathrm{nm}$，$d = 50\lambda = 30\,\mu\mathrm{m}$，则 $z_1 \approx 3\,\mathrm{mm}$，$z_2 \approx 6\,\mathrm{mm}$，$z_3 \approx 9\,\mathrm{mm}$。这一现象于1836年由 Fox Talbot 发现，称为\textbf{塔尔博特效应}（Talbot effect）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_44.tex}
+  \caption{塔尔博特效应——光栅自成像}
+  \label{fig:5.44}
+\end{figure}
+
+\subsection{理论说明——基于衍射平面波理论}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_45.tex}
+  \caption{用衍射平面波理论说明塔尔博特效应}
+  \label{fig:5.45}
+\end{figure}
+
+光栅衍射场可分解为一系列沿主极强方向传播的平面衍射波的叠加（图\ref{fig:5.45}(a)）。各平面波在传播中振幅不变，因此只需考察它们在不同 $z$ 横平面上的相位关系（图\ref{fig:5.45}(b)）。在 $(xOy)$ 面和 $(xO'y)$ 面上，零级波 $\tilde{U}_0$ 与 $\theta$ 方向非零级波 $\tilde{U}$ 的相位满足
+\[
+\varphi'_0 = \varphi_0 + kz, \qquad \varphi' = \varphi + kz\cos\theta,
+\]
+故 $(\varphi'_0 - \varphi') = (\varphi_0 - \varphi) + kz(1 - \cos\theta)$。满足“自重复”要求相位差增量为 $2\pi$ 的整数倍：
+\begin{equation}
+kz(1 - \cos\theta) = 2\pi m, \qquad m = 1, 2, \dots
+\end{equation}
+得纵向距离
+\begin{equation}
+z_m = m\frac{\lambda}{1 - \cos\theta}, \qquad m = 1, 2, \dots
+\end{equation}
+代入光栅公式 $\sin\theta_k = k\lambda/d$，在傍轴小角近似（$\theta_k \le 0.3\,\mathrm{rad}$）下 $\sqrt{1-\sin^2\theta_k} \approx 1 - \frac{1}{2}(k\lambda/d)^2$，得
+\begin{equation}
+z_{m,k} \approx m\frac{2d^2}{k^2\lambda}.
+\end{equation}
+列出若干值可见：$z_{1,1} = z_{4,2} = z_{9,3} \approx 2d^2/\lambda$。即凡是使 $0$ 级和 $\pm 1$ 级衍射波自重复的横平面，也必定使所有高级衍射波同时自重复，完整地实现光栅自成像。
+
+\subsection{意义和应用}
+
+塔尔博特效应揭示了横向周期性波前与纵向周期性波场之间的内在联系，其纵向周期为
+\begin{equation}
+\tilde{z} = z_m - z_{m-1} \approx \frac{2d^2}{\lambda}.
+\end{equation}
+当光栅周期 $d$ 给定时，$\tilde{z}$ 与波长 $\lambda$ 一一对应，沿纵向探测场分布并作傅里叶变换可得入射光谱，这就是\textbf{塔尔博特光谱仪}；反之，当入射光准单色时，纵向场的傅里叶变换反映横向结构的空间频谱，这就是\textbf{塔尔博特空间频谱仪}。
+
+\section{超短光脉冲和锁模}
+
+\subsection{多光束干涉导致空域尖脉冲}
+
+法布里-珀罗干涉条纹与光栅衍射条纹均在空间呈现十分尖锐的主极强——空域尖脉冲，如图\ref{fig:5.46}所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_46.tex}
+  \caption{空域尖脉冲}
+  \label{fig:5.46}
+\end{figure}
+
+利用矢量图解法（图\ref{fig:5.47}）可以直观看到：$N$ 个等振幅矢量闭合为正多边形时合成振幅为零，相邻矢量相位差改变量满足
+\begin{equation}
+\Delta\delta = \frac{2\pi}{N}.
+\end{equation}
+结合相邻光束相位差改变量 $\Delta\delta = \frac{2\pi}{\lambda}d\cos\theta_k\cdot\Delta\theta_k$，即得 $\Delta\theta_k = \frac{\lambda}{Nd\cos\theta_k} = \frac{\lambda}{D\cos\theta_k}$，与式(5.16)一致。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_47.tex}
+  \caption{矢量图解法形象地显示脉冲角宽度 $\propto \frac{1}{N}$}
+  \label{fig:5.47}
+\end{figure}
+
+\subsection{从空域尖脉冲到时域超短脉冲}
+
+考虑 $N$ 个等振幅、相位依次延迟 $\delta_0$ 的同频振动叠加：
+\begin{equation}
+A(\delta_0) = a_0\left[\frac{\sin(N\delta_0/2)}{\sin(\delta_0/2)}\right],
+\end{equation}
+其极大值位于 $\delta_k = 2\pi k$（$A_{\mathrm{M}} = Na_0$），半相位宽度 $\Delta\delta = 2\pi/N$。
+
+受空域情形启发，若令相位差随时间线性变化：
+\begin{equation}
+\delta_0(t) = P t,
+\end{equation}
+则脉冲峰值时刻、脉冲宽度和脉冲间隔分别为
+\begin{equation}
+t_k = \frac{2\pi k}{P}, \qquad \Delta t = \frac{2\pi}{NP}, \qquad \tau = \frac{2\pi}{P}.
+\end{equation}
+此时 $N$ 个振动的频率依次相差常数 $P$，合成振动为
+\begin{equation}
+u(t) = \sum_{i=1}^{N} a_0\cos\big(\omega + (i-1)P\big)t = a_0\left(\frac{\sin\frac{NP}{2}t}{\sin\frac{P}{2}t}\right)\cos\!\left(\omega + \frac{N-1}{2}P\right)t.
+\end{equation}
+不同域中的脉冲信号对比如图\ref{fig:5.48}所示，且满足反比关系：
+\begin{equation}
+\Delta t \cdot (NP) = 2\pi, \qquad \tau \cdot P = 2\pi.
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_48.tex}
+  \caption{不同域中的脉冲信号}
+  \label{fig:5.48}
+\end{figure}
+
+\subsection{激光锁模技术（laser mode-locking）}
+
+FP 腔输出一系列等间距纵模（图\ref{fig:5.49}），纵模间隔为
+\[
+\Delta\nu = \nu_{k+1} - \nu_k = \frac{c}{2L}, \qquad P = \Delta\omega = 2\pi\frac{c}{2L}.
+\]
+未锁模时各纵模相位随机，叠加为杂乱起伏的信号（图\ref{fig:5.50}(a)）。在腔内引入调制频率 $\nu' = \Delta\nu$ 的声光或电光损耗调制元件，使单一纵模振动派生出落在相邻纵模位置上的边频：
+\[
+(\bar{a} + b\cos\omega' t)\cos(\omega_k t + \tilde{\varphi}) = \bar{a}\cos(\omega_k t + \tilde{\varphi}) + \frac{b}{2}\cos\big((\omega_k + \omega')t + \tilde{\varphi}\big) + \frac{b}{2}\cos\big((\omega_k - \omega')t + \tilde{\varphi}\big).
+\]
+如此逐级耦合，实现所有纵模之间的相位锁定，从而输出规则的超短脉冲序列（图\ref{fig:5.50}(b)）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_49.tex}
+  \caption{FP 腔输出一系列纵模}
+  \label{fig:5.49}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_50.tex}
+  \caption{激光锁模振荡工作原理示意图}
+  \label{fig:5.50}
+\end{figure}
+
+\begin{example}[估算激光超短脉冲宽度]
+设激光器腔长 $L \approx 1\,\mathrm{m}$，输出中心波长 $\lambda_0 \sim 600\,\mathrm{nm}$，增益带宽 $\Delta\lambda_{\mathrm{G}} \sim 1.5\,\text{\AA}$。试估算经锁模技术输出的激光脉冲特性。
+
+\textbf{解}\quad 先算差频：
+\[
+P = \Delta\omega = 2\pi\frac{c}{2L} = \pi\frac{3\times 10^8}{1}\,\mathrm{Hz} \approx 10^9\,\mathrm{Hz} \approx 10^3\,\mathrm{MHz}.
+\]
+相应的纵模波长间隔为
+\[
+\Delta\lambda \approx \frac{\lambda_0^2}{2\pi c}\Delta\omega = \frac{(6\times 10^{-7})^2}{2\pi\times 3\times 10^8}\times 10^9\,\mathrm{m} \approx 2\times 10^{-13}\,\mathrm{m} = 2\times 10^{-3}\,\text{\AA}.
+\]
+增益带宽内包含的纵模个数为
+\[
+N = \frac{\Delta\lambda_{\mathrm{G}}}{\Delta\lambda} \approx \frac{1.5}{2\times 10^{-3}} \approx 750.
+\]
+锁模输出的脉冲宽度 $\Delta t$ 和脉冲间隔 $\tau$ 为
+\[
+\Delta t = \frac{2\pi}{NP} \approx \frac{2\times 3}{750\times 10^9}\,\mathrm{s} \approx 8\times 10^{-12}\,\mathrm{s} = 8\,\mathrm{ps}, \qquad
+\tau = \frac{2\pi}{P} \approx \frac{2\times 3}{10^9}\,\mathrm{s} = 6\,\mathrm{ns}.
+\]
+\end{example}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+如图\ref{fig:ex5.1}所示，有三个不同字符的孔型衍射屏，试分别导出其夫琅禾费衍射场 $\tilde{U}_a(\theta_1,\theta_2)$、$\tilde{U}_b(\theta_1,\theta_2)$ 和 $\tilde{U}_c(\theta_1,\theta_2)$。设入射光为正入射，其振幅为 $A$，波长为 $\lambda$；字符尺寸已标在图上。提示：字符(a)和(c)可以看为一个大方孔减去若干个小方孔，这也许能简化推导。
+\begin{center}
+  \input{figures/tikz/fig5_ex1.tex}
+  \captionof{figure}{习题5.1图}
+  \label{fig:ex5.1}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+有 $5$ 个正方孔斜向排列如图\ref{fig:ex5.2}所示，试求其夫琅禾费衍射场 $\tilde{U}(\theta_1,\theta_2)$ 及其强度分布 $I(\theta_1,\theta_2)$，并要求在坐标纸上粗略地描画出衍射花样，注意到它与正方孔衍射图样的主要区别。
+\begin{center}
+  \input{figures/tikz/fig5_ex2.tex}
+  \captionof{figure}{习题5.2图}
+  \label{fig:ex5.2}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图\ref{fig:ex5.3}所示，有三条平行狭缝，宽度均为 $a$，缝距分别为 $d$ 和 $2d$，试证明：平行光正入射时其夫琅禾费衍射强度公式为
+\[
+I(\theta) = I_0\left(\frac{\sin\alpha}{\alpha}\right)^2\cdot\big(3 + 2(\cos 2\beta + \cos 4\beta + \cos 6\beta)\big), \qquad \alpha = \frac{\pi a\sin\theta}{\lambda}, \quad \beta = \frac{\pi d\sin\theta}{\lambda}.
+\]
+\begin{center}
+  \input{figures/tikz/fig5_ex3.tex}
+  \captionof{figure}{习题5.3图}
+  \label{fig:ex5.3}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图\ref{fig:ex5.4}所示，有两个宽度分别为 $a$ 和 $2a$ 的狭缝，其缝距为 $d = 3a$，试导出平行光正入射时其夫琅禾费
+衍射强度公式为
+\[
+I(\theta) = I_0\left(\frac{\sin\alpha}{\alpha}\right)^2\cdot\big(3 + 2(\cos 2\alpha + \cos 5\alpha + \cos 7\alpha)\big), \qquad \alpha = \frac{\pi a\sin\theta}{\lambda},
+\]
+$I_0$ 为宽度 $a$ 的单缝衍射零级斑中心强度。
+\begin{center}
+  \input{figures/tikz/fig5_ex4.tex}
+  \captionof{figure}{习题5.4图}
+  \label{fig:ex5.4}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图\ref{fig:ex5.5}所示，有 $2N$ 条狭缝且缝宽均为 $a$，而缝间不透明部位的宽度作周期性变化，$a, 3a, a, 3a, \dots$。试导出平行光正入射时其夫琅禾费
+衍射强度公式为
+\[
+I(\theta) = 4I_0(\cos 2\alpha)^2\cdot\left(\frac{\sin\alpha}{\alpha}\cdot\frac{\sin 6N\alpha}{\sin 6\alpha}\right)^2, \qquad \alpha = \frac{\pi a\sin\theta}{\lambda},
+\]
+$I_0$ 为单缝衍射零级斑中心强度。
+\begin{center}
+  \input{figures/tikz/fig5_ex5.tex}
+  \captionof{figure}{习题5.5图}
+  \label{fig:ex5.5}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+试导出平行光斜入射时多缝夫琅禾费衍射强度公式为
+\[
+I(\theta) = i_0\left(\frac{\sin\alpha}{\alpha}\right)^2\cdot\left(\frac{\sin N\beta}{\sin\beta}\right)^2, \qquad \alpha = \frac{\pi a}{\lambda}(\sin\theta - \sin\theta_0), \quad \beta = \frac{\pi d}{\lambda}(\sin\theta - \sin\theta_0),
+\]
+这里 $\theta_0$ 为入射光束与多缝平面法线之夹角。并据此给出：
+\begin{enumerate}
+  \item 斜入射时多缝衍射主极强位置公式；
+  \item 第 $k$ 级主极强半角宽度公式，且与正入射时相比较。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+如果要求一个 $50\,\text{线}/\mathrm{mm}$ 的低频光栅在其第 $2$ 级光谱中，能分辨钠黄光双线 $5890\,\text{\AA}$ 和 $5896\,\text{\AA}$，问此光栅的有效宽度 $D$ 至少多少？\hfill （答：$D \ge 10\,\mathrm{mm}$）
+\end{exercise}
+
+\begin{exercise}
+某光源发射波长为 $650\,\mathrm{nm}$ 的红光谱线，经观测发现它是双线。如果在 $10^5$ 条刻线光栅的第 $3$ 级光谱中刚好能分辨开此双线，求其波长差 $\delta\lambda$。\hfill （答：$\delta\lambda \approx 2.2\times 10^{-3}\,\mathrm{nm}$）
+\end{exercise}
+
+\begin{exercise}
+用一光栅常数 $d$ 为 $2.5\times 10^{-3}\,\mathrm{mm}$、宽度 $D$ 为 $30\,\mathrm{mm}$ 的光栅，试图分析绿光 $500\,\mathrm{nm}$ 附近的光谱。
+\begin{enumerate}
+  \item 求其第 $1$ 级光谱的角色散 $D_\theta$；
+  \item 求其第 $1$ 级光谱的线色散 $D_l$，设聚光镜的焦距为 $50\,\mathrm{cm}$；
+  \item 求其第 $1$ 级光谱中能分辨的最小波长差 $\delta\lambda$；
+  \item 若将此光栅当作一单色仪使用，问在绿光谱区该单色仪输出的准单色光其线宽 $\Delta\lambda$ 为多少？设出射狭缝宽度 $\delta s$ 被调节为 $0.1\,\mathrm{mm}$ 为最佳。
+\end{enumerate}
+（答：(1) $D_\theta \approx 4\times 10^{-4}\,\mathrm{rad}/\text{\AA}$；(2) $D_l \approx 0.2\,\mathrm{mm}/\text{\AA}$；(3) $\delta\lambda \approx 0.42\,\text{\AA}$；(4) $\Delta\lambda \approx 5\,\text{\AA}$）
+\end{exercise}
+
+\begin{exercise}
+一束白光（$380$—$760\,\mathrm{nm}$）正入射于一块 $600\,\text{线}/\mathrm{mm}$ 的多缝透射光栅上。试求其第 $1$ 序光谱末端与其第 $2$ 序光谱始端之角间隔 $\Delta\theta$。\hfill （答：$\Delta\theta = 0$）
+\end{exercise}
+
+\begin{exercise}
+一光栅摄谱仪的说明书中所列数据如下：物镜焦距 $1050\,\mathrm{mm}$，刻划面积 $60\,\mathrm{mm}\times 40\,\mathrm{mm}$，闪耀波长 $3650\,\text{\AA}$（$1$ 级），刻线密度 $1200\,\text{线}/\mathrm{mm}$，倒色散 $8\,\text{\AA}/\mathrm{mm}$，理论分辨率 $7.2\times 10^4$（$1$ 级）。试从以上所给数据求出：
+\begin{enumerate}
+  \item 该摄谱仪能分辨的最小波长间隔 $\delta\lambda_{\mathrm{m}}$ 为多少？
+  \item 该摄谱仪的角色散本领 $D_\theta$ 为多少？
+  \item 该光栅的闪耀角 $\theta_{\mathrm{b}}$ 为多少？闪耀方向与光栅平面法线之夹角 $\Delta\theta$ 为多少？
+  \item 与该摄谱仪匹配的记录介质的空间分辨率 $N$ 至少为多少（$\text{线}/\mathrm{mm}$）？
+\end{enumerate}
+（答：(1) $\delta\lambda_{\mathrm{m}} \approx 0.05\,\text{\AA}$；(2) $D_\theta \approx 0.4'/\text{\AA}$；(3) $\theta_{\mathrm{b}} = \Delta\theta = 12^\circ 39'$；(4) $N > 160\,\text{线}/\mathrm{mm}$）
+\end{exercise}
+
+\begin{exercise}
+一光栅摄谱仪用以分析波段在 $600\,\mathrm{nm}$、相隔约 $5\times 10^{-2}\,\mathrm{nm}$ 的若干谱线。设此光栅刻痕密度为 $300\,\text{线}/\mathrm{mm}$，而摄谱仪的焦距为 $30\,\mathrm{cm}$。
+\begin{enumerate}
+  \item 要求其I序光谱可被分辨，该光栅的有效宽度 $D$ 至少为多少？
+  \item 与之匹配的记录介质的空间分辨率 $N$ 应至少取多大（$\text{线}/\mathrm{mm}$）？
+\end{enumerate}
+（答：(1) $D > 4\,\mathrm{cm}$；(2) $N > 222\,\text{线}/\mathrm{mm}$）
+\end{exercise}
+
+\begin{exercise}
+关于光栅的最小偏向角。如图\ref{fig:ex5.13}所示，当光束以倾角 $\theta_0$ 斜入射于光栅时，在倾斜向下的衍射方向上出现的第一个主极强角方位 $\theta$ 应满足条件 $d(\sin\theta + \sin\theta_0) = k\lambda$，于是出现了一个偏向角 $\delta = \theta + \theta_0$；上式可转化为 $d(\sin(\delta - \theta_0) + \sin\theta_0) = k\lambda$。试证明：当入射角 $\theta_0$ 为一特定值 $\theta_{\mathrm{m}}$ 时，出现的偏向角 $\delta_{\mathrm{m}}$ 为最小，两者由下式给出：
+\[
+2d\sin\theta_{\mathrm{m}} = k\lambda, \qquad \delta_{\mathrm{m}} = 2\theta_{\mathrm{m}}.
+\]
+\begin{center}
+  \input{figures/tikz/fig5_ex13.tex}
+  \captionof{figure}{习题5.13图}
+  \label{fig:ex5.13}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+二维晶片的共面衍射，参见正文图\ref{fig:5.21}。单色光沿 $z$ 轴方向入射于二维晶片，试确定与晶片共面的 $(xz)$ 平面内，可能出现的夫琅禾费衍射主峰的数目 $N$ 及其方位角，设：
+\begin{enumerate}
+  \item $d_1 = 5\lambda,\ d_2 = 10\lambda$；
+  \item $d_1 = 8\lambda,\ d_2 = 6\lambda$。
+\end{enumerate}
+（答：(1) $N = 7,\ \theta = 0^\circ, \pm 37^\circ, \pm 53^\circ, \pm 90^\circ$；(2) $N = 3,\ \theta = 0^\circ, \pm 90^\circ$）
+\end{exercise}
+
+\begin{exercise}
+利用二元光学蚀刻技术，获得一长条沟槽形薄膜样品如图\ref{fig:ex5.15}所示，现将其作为衍射屏置于一透镜前方，在后焦面上接收其夫琅禾费衍射场。设样品沟槽深度 $h = 5\lambda/2$，沟槽宽度分别为 $a, 3a, a$，样品长度 $b \gg a$，以至于它可以近似地看作一维衍射；膜层明胶的折射率 $n$ 为 $1.5$。
+\begin{enumerate}
+  \item 从图中虚线所示的衍射物平面看，作为次波源的中间宽条与上下两个窄条的相位差 $\delta_0$ 为多少？
+  \item 导出该样品的夫琅禾费衍射场 $\tilde{U}(\theta)$。
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig5_ex15.tex}
+  \captionof{figure}{习题5.15图}
+  \label{fig:ex5.15}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+\textbf{讨论题——光栅光谱的鬼线（Rowland ghosts）。} 它源于刻划光栅过程中机械位移装置出现的不可避免的周期性误差。现以多缝透射光栅为对象，考量这周期性误差对光栅光谱的影响。如图\ref{fig:ex5.16}所示，一块大光栅被分断为 $M$ 个小光栅，每个小光栅内部保持了严格的周期性，其单元数目为 $N$，周期为 $d$；两个相邻小光栅的间隔均为 $\Delta$，它是由机械位移的误差所带来的，倒也具有周期性；一般说 $\Delta$ 值与 $d$ 同量级，比如 $\Delta \approx 1.6d$ 或 $2.3d$；如果以小光栅为一个衍射单元，则这一块大光栅所包含的单元总数为 $M$，周期为 $d' = (Nd + \Delta)$。兹展开讨论如下：
+\begin{enumerate}
+  \item 试导出这块光栅的夫琅禾费衍射场为
+  \[
+  \tilde{U}(\theta) = \tilde{u}_0(\theta)\cdot\tilde{S}_N(\theta)\cdot\tilde{S}_M(\theta) = \tilde{u}_0\cdot\frac{\sin N\beta}{\sin\beta}\cdot\frac{\sin M\beta'}{\sin\beta'},
+  \]
+  \[
+  \beta = \frac{\pi d\sin\theta}{\lambda}, \qquad \beta' = \frac{\pi d'\sin\theta}{\lambda} = \frac{\pi(Nd + \Delta)\sin\theta}{\lambda}.
+  \]
+  这里 $\tilde{u}_0(\theta)$ 为单元即单缝 $\mathscr{F}$ 衍射场。
+  \item 试给出由结构因子 $\tilde{S}_N(\theta)$ 所决定的 $k$ 级主峰方位角 $\theta_k$ 公式和半角宽度 $\Delta\theta_k$ 公式；试给出由结构因子 $\tilde{S}_M(\theta)$ 所决定的 $k'$ 级主峰方位角 $\theta'_{k'}$ 公式和半角宽度 $\Delta\theta'_{k'}$ 公式；并注意到 $\Delta\theta_k > \delta\theta'$，$\delta\theta'$ 是由 $\tilde{S}_M$ 决定的主峰角间隔。
+  \item 用一张坐标纸分别绘制 $\tilde{S}_N(\theta)$ 曲线、$\tilde{S}_M(\theta)$ 曲线以及 $\tilde{S}_N\cdot\tilde{S}_M$ 乘积曲线，横坐标表示 $\sin\theta$。可取用典型数据如下：$1/d \approx 600\,\text{线}/\mathrm{mm}$，$N \approx 2\,\mathrm{mm}\times 600/\mathrm{mm} = 1200$，$M \approx 5\,\mathrm{cm}/2\,\mathrm{mm} = 25$。
+  \item 分别就 $\Delta = 1.5d,\ 2.0d,\ 3.3d$ 三种情况回答：
+  \begin{enumerate}
+    \item[(i)] 小光栅衍射而出现的主峰是否最终被保留下来？
+    \item[(ii)] 在小光栅所产生的主（峰）谱线两侧是否可能出现较弱的伴线（鬼线）？
+  \end{enumerate}
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig5_ex16.tex}
+  \captionof{figure}{讨论题5.16图}
+  \label{fig:ex5.16}
+\end{center}
+\end{exercise}

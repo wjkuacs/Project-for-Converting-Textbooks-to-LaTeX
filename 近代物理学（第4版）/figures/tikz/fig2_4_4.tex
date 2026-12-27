@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.95]
+  % 坐标轴
+  \draw[->, thick] (-0.2,0) -- (6.3,0) node[right] {$x$};
+  \draw[->, thick] (0,-1.35) -- (0,1.75) node[left] {$\psi(x)$};
+
+  % 势垒边界虚线
+  \draw[dashed, thin] (1.9,-1.35) -- (1.9,1.65);
+  \draw[dashed, thin] (3.15,-1.35) -- (3.15,1.65);
+  \node[below right=1pt] at (1.9,0) {$0$};
+  \node[below left=1pt] at (3.15,0) {$D$};
+
+  % 区域标识
+  \node at (0.95,1.5) {I};
+  \node at (2.52,1.5) {II};
+  \node at (4.5,1.5) {III};
+
+  % 区域 I：入射与反射叠加驻波状衰减振荡（在 x=0 处接续值为 0.92）
+  \draw[thick, blue!80!black, smooth, domain=0.05:1.9, samples=120]
+    plot (\x, {0.92*cos(deg(7.5*(\x-1.9))) + 0.14*sin(deg(7.5*(\x-1.9)))});
+
+  % 区域 II：势垒内指数衰减（在 x=0 处接续 0.92，斜率平滑）
+  \draw[thick, blue!80!black, smooth, domain=1.9:3.15, samples=60]
+    plot (\x, {0.92*exp(-1.55*(\x-1.9)) + 0.05*exp(0.9*(\x-3.15)) - 0.05*exp(-1.55*1.25)});
+
+  % 区域 III：透射平面波（振幅明显变小，波长与区域 I 相同）
+  \draw[thick, blue!80!black, smooth, domain=3.15:6.0, samples=120]
+    plot (\x, {0.16*cos(deg(7.5*(\x-3.15))) - 0.08*sin(deg(7.5*(\x-3.15)))});
+\end{tikzpicture}

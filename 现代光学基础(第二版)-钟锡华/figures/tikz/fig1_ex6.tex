@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Axes
+  \draw[->] (-0.8,0) -- (2.8,0) node[right, font=\small] {$x$};
+  \draw[->] (0,-0.3) -- (0,2.8) node[above, font=\small] {$y$};
+
+  % Glass block of width d
+  \draw[thick] (0,0) rectangle (1.4,2.4);
+  % Curved ray trajectory (circular arc centered at (0, r0), r0=2.8)
+  \draw[thick, blue!70!black] (0,0) arc (-90:-60:2.8);
+  \coordinate (A) at (1.4, {2.8*(1-cos(30))});
+  \draw[thick, ->, blue!70!black] (A) -- ($(A)+(30:1.1)$);
+  \draw[dashed, thin] (A) -- ($(A)+(0.8,0)$);
+  \draw (A) ++(0.45,0) arc (0:30:0.45);
+  \node[font=\scriptsize] at ($(A)+(0.58,0.18)$) {$\alpha$};
+  \node[below right, font=\small] at (A) {$A$};
+  \node[below left, font=\small] at (0,0) {$O$};
+  % Width d dimension
+  \draw[|<->|, thin] (0,-0.32) -- (1.4,-0.32) node[midway, fill=white, inner sep=1pt, font=\small] {$d$};
+\end{tikzpicture}

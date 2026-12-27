@@ -1,0 +1,567 @@
+\chapter{$\mathbf{R}^3$ 空间曲线坐标系中的向量分析}
+
+\noindent 上一章中我们引入的空间中的微分算符是不依赖于坐标系的选择的，它们之间的运算也是不依赖于坐标系选择的。但是我们要解决具体问题时，却要根据物理问题所具有的对称性与物体的形状等特征选取适当的坐标系进行运算，以得到具体的结果。例如点电荷的电场是球对称的，如果我们选取笛卡儿坐标系，解起来会非常繁琐，我们应该选取球坐标系。通常物理学中常用的坐标系，除笛卡儿坐标系外，还有柱坐标系和球坐标系。在本章中我们除给出一般正交曲线坐标系的表达式外，也具体地给出柱坐标系和球坐标系的形式。
+
+\section{$\mathbf{R}^3$ 空间中的曲线坐标系}
+
+在 $\mathbf{R}^3$ 空间中，当我们给定原点后，空间任意点位置向量 $\bm{r}$ 在笛卡儿坐标系 $(\bm{e}_1, \bm{e}_2, \bm{e}_3)$ 下用 $\bm{r} = x_1\bm{e}_1 + x_2\bm{e}_2 + x_3\bm{e}_3 \equiv \bm{r}(x_1, x_2, x_3)$ 描述，即以笛卡儿坐标 $(x_1, x_2, x_3)$ 为参数来描述空间点的位置。但我们也可以用其他参数 $(u_1, u_2, u_3)$ 来描述空间点的位置，所选取的 $(u_1, u_2, u_3)$ 与笛卡儿坐标参数 $(x_1, x_2, x_3)$ 之间存在单值的变换函数，即
+\begin{equation}
+  \begin{aligned}
+    u_1 &= u^1(x_1, x_2, x_3) \\
+    u_2 &= u^2(x_1, x_2, x_3) \\
+    u_3 &= u^3(x_1, x_2, x_3)
+  \end{aligned} \label{eq:2.1.1}
+\end{equation}
+及其逆变换也为
+\begin{equation}
+  \begin{aligned}
+    x_1 &= x^1(u_1, u_2, u_3) \\
+    x_2 &= x^2(u_1, u_2, u_3) \\
+    x_3 &= x^3(u_1, u_2, u_3)
+  \end{aligned} \label{eq:2.1.2}
+\end{equation}
+都为单值函数。\footnote{$u_i, x_i\ (i=1,2,3)$ 代表坐标参数，而 $u^i, x^i$ 表示函数关系，此处的 $u_i, u^i$ 和 $x_i, x^i$ 不表示几何学中的不同空间的协变和逆变坐标，在本章所讨论的坐标参数及其微分皆用下指标表示。}不同的函数关系 $u^1, u^2, u^3$，所对应的坐标参数 $(u_1, u_2, u_3)$ 就形成不同的坐标系。
+
+在 \eqref{eq:2.1.1} 式中当等式左边的 $u_1, u_2, u_3$ 分别为常数时，就得到用 $(x_1, x_2, x_3)$ 表示的三个曲面，称为坐标曲面，这三个坐标曲面由方程
+\begin{equation}
+  \begin{aligned}
+    u^1(x_1, x_2, x_3) &= c_1 \\
+    u^2(x_1, x_2, x_3) &= c_2 \\
+    u^3(x_1, x_2, x_3) &= c_3
+  \end{aligned} \label{eq:2.1.3}
+\end{equation}
+描述，其中 $c_1, c_2, c_3$ 为常数。
+
+每两个坐标曲面相交的曲线称为坐标曲线。过空间中的每一点都有三条坐标曲线，因此空间中的点可用这三个参数 $(u_1, u_2, u_3)$ 来描述，这样的坐标系称为曲线坐标系，而参数 $u_1, u_2, u_3$ 称为曲线坐标。如果我们选取的参数 $(u_1, u_2, u_3)$ 使得空间中的每一点的三条坐标曲线相互正交，则称此曲线坐标系为正交曲线坐标系。我们在本课程中讨论的曲线坐标系皆为正交曲线坐标系。
+
+例如球坐标系 $(r, \theta, \varphi)$，三种坐标曲面为：$r = c_1$，表示以笛卡儿坐标系 $(x, y, z)$ 的原点为圆心，半径为 $c_1$ 的球面；$\theta = c_2$，表示顶点在原点，矢量 $\bm{r}$ 与 $z$ 轴的夹角 $\theta$ 的值为 $c_2$ 的锥面；$\varphi = c_3$，表示以 $z$ 轴为边，垂直于 $x\text{-}y$ 平面且 $\varphi$ 角的值为 $c_3$ 的半平面。
+
+坐标曲线如图~\ref{fig:2.1.1} 所示，过空间点 $P$ 的三条坐标曲线为由 $\begin{cases}\theta = c_2\\ \varphi = c_3\end{cases}$ 决定的坐标曲线是描述 $r$ 变化的，它是以 $O$ 点出发过 $P$ 点的一条射线；由 $\begin{cases}r = c_1\\ \varphi = c_3\end{cases}$ 决定的坐标曲线是描述 $\theta$ 变化的，它是过 $P$ 点终止于球面南北极的半大圆周；由 $\begin{cases}r = c_1\\ \theta = c_2\end{cases}$ 决定的坐标曲线是描述 $\varphi$ 变化的，它是过 $P$ 点的一个小圆的圆周，圆所在的平面与 $z$ 轴垂直。过 $P$ 点的这三条曲线的单位长度切向量 $\bm{e}_r, \bm{e}_\theta, \bm{e}_\varphi$ 构成了球坐标系在 $P$ 点的正交坐标基矢 $(\bm{e}_r, \bm{e}_\theta, \bm{e}_\varphi)$。同笛卡儿坐标系中的固定基矢不同，正交曲线坐标系中各点的基矢 $(\bm{e}_r, \bm{e}_\theta, \bm{e}_\varphi)$ 一般是随位置变化的，是一种局部标架，这种数学描述在物理的分析描述中是常见的。
+
+\begin{center}
+  \input{figures/tikz/fig2_1_1.tex}
+  \captionof{figure}{球坐标系中的坐标曲线与局部正交基矢}
+  \label{fig:2.1.1}
+\end{center}
+
+\section{曲线坐标系中的度量}
+
+在 $\mathbf{R}^3$ 空间中的线元，即邻近两点无限小线段长度的平方，在笛卡儿坐标系中表示为
+\begin{equation}
+  \mathrm{d}r^2 = \mathrm{d}\bm{r} \cdot \mathrm{d}\bm{r} = \mathrm{d}x_i \mathrm{d}x_i = \mathrm{d}x_1^2 + \mathrm{d}x_2^2 + \mathrm{d}x_3^2 \label{eq:2.2.1}
+\end{equation}
+其中 $(x_1, x_2, x_3) = (x, y, z)$。
+
+用另一种等价的表达方式可写成
+\begin{equation}
+  \mathrm{d}r^2 = \delta_{ij} \mathrm{d}x_i \mathrm{d}x_j \label{eq:2.2.2}
+\end{equation}
+其中 $\delta_{ij}$ 称为 $\mathbf{R}^3$ 中的度量分量，其矩阵表示形式为 $(\delta_{ij}) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$，具体可用矩阵运算表示：
+\[
+  \mathrm{d}r^2 = (\mathrm{d}x_1, \mathrm{d}x_2, \mathrm{d}x_3)
+  \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+  \begin{pmatrix} \mathrm{d}x_1 \\ \mathrm{d}x_2 \\ \mathrm{d}x_3 \end{pmatrix}
+  = \mathrm{d}x_1^2 + \mathrm{d}x_2^2 + \mathrm{d}x_3^2.
+\]
+通常我们把线元 $\mathrm{d}r^2$ 记为 $\mathrm{d}s^2$，即位移的平方，以后这两个符号是通用的。
+
+由笛卡儿坐标用曲线坐标参数表示的变换表达式 \eqref{eq:2.1.2}，当空间点位移时，对应有
+\begin{equation}
+  \mathrm{d}x_i = \frac{\partial x^i}{\partial u_j} \mathrm{d}u_j \label{eq:2.2.3}
+\end{equation}
+则有
+\begin{align}
+  \mathrm{d}r^2 &= \mathrm{d}x_i \mathrm{d}x_i \nonumber \\
+  &= \frac{\partial x^i}{\partial u_j} \mathrm{d}u_j \frac{\partial x^i}{\partial u_k} \mathrm{d}u_k \nonumber \\
+  &= \frac{\partial x^i}{\partial u_j} \frac{\partial x^i}{\partial u_k} \mathrm{d}u_j \mathrm{d}u_k \label{eq:2.2.4}
+\end{align}
+
+\begin{definition}[曲线坐标系中的度量系数 $g_{ij}$]
+\begin{equation}
+  g_{ij} = \frac{\partial x^k}{\partial u_i} \frac{\partial x^k}{\partial u_j} \label{eq:2.2.5}
+\end{equation}
+\end{definition}
+
+则 $\mathbf{R}^3$ 空间中的线元用曲线坐标系描述的表达式为
+\begin{equation}
+  \mathrm{d}r^2 = g_{ij} \mathrm{d}u_i \mathrm{d}u_j \label{eq:2.2.6}
+\end{equation}
+对正交曲线坐标系有：
+\begin{equation}
+  g_{ij} = \begin{cases}
+    g_{ii}, & i = j, \\
+    0, & i \neq j.
+  \end{cases} \label{eq:2.2.7}
+\end{equation}
+则线元可表示为
+\begin{equation}
+  \mathrm{d}r^2 = g_{11}(\mathrm{d}u_1)^2 + g_{22}(\mathrm{d}u_2)^2 + g_{33}(\mathrm{d}u_3)^2 \label{eq:2.2.8}
+\end{equation}
+
+下面我们看一下度量系数的几何意义。在曲线坐标系中，对空间点位置矢量的描述为
+\[
+  \mathrm{d}\bm{r} = \frac{\partial\bm{r}}{\partial u_i} \mathrm{d}u_i,
+\]
+即有
+\[
+  \mathrm{d}r^2 = \mathrm{d}\bm{r} \cdot \mathrm{d}\bm{r} = \frac{\partial\bm{r}}{\partial u_i} \cdot \frac{\partial\bm{r}}{\partial u_j} \mathrm{d}u_i \mathrm{d}u_j.
+\]
+此时，记 $\bm{a}_i = \dfrac{\partial\bm{r}}{\partial u_i}$，则 $\bm{a}_i$ 表示 $\bm{r}(u_1, u_2, u_3)$ 对第 $i$ 个坐标参数的变化率，其方向正是沿 $u_i$ 坐标曲线的切线方向。一般情况下
+\[
+  \mathrm{d}r^2 = \mathrm{d}\bm{r}\cdot\mathrm{d}\bm{r} = \bm{a}_i \cdot \bm{a}_j \, \mathrm{d}u_i \mathrm{d}u_j
+\]
+可定义
+\[
+  g_{ij} = \bm{a}_i \cdot \bm{a}_j = \frac{\partial\bm{r}}{\partial u_i} \cdot \frac{\partial\bm{r}}{\partial u_j},
+\]
+此定义与 \eqref{eq:2.2.5} 式的定义是等价的，这一表达式是直接由 $\bm{r}$ 用曲线坐标系的描述得到的，而 \eqref{eq:2.2.5} 式是由笛卡儿坐标系与曲线坐标系的坐标变换关系来定义的。
+
+对于正交曲线坐标系，三个 $\bm{a}_i\ (i=1,2,3)$ 是相互正交的，即
+\[
+  \bm{a}_i \cdot \bm{a}_j = \begin{cases}
+    |\bm{a}_i|^2, & i = j, \\
+    0, & i \neq j.
+  \end{cases}
+\]
+因此对 $g_{ij}$ 而言，交叉项为 $0$，即 $g_{ij} = 0\ (i \neq j)$。
+
+在正交曲线坐标系 $(u_1, u_2, u_3)$ 的线元表达式 \eqref{eq:2.2.6} 中，当线元只沿 $u_1$ 参数变化时（即 $\mathrm{d}u_2 = \mathrm{d}u_3 = 0$），即为沿 $u_1$ 曲线的微小弧长，记为 $\mathrm{d}s_1$，即
+\[
+  \mathrm{d}s_1 = \sqrt{g_{11}}\,\mathrm{d}u_1 \equiv h_1\,\mathrm{d}u_1
+\]
+同样有
+\begin{align*}
+  \mathrm{d}s_2 &= \sqrt{g_{22}}\,\mathrm{d}u_2 \equiv h_2\,\mathrm{d}u_2, \\
+  \mathrm{d}s_3 &= \sqrt{g_{33}}\,\mathrm{d}u_3 \equiv h_3\,\mathrm{d}u_3,
+\end{align*}
+其中 $h_i \equiv \sqrt{g_{ii}}$（$i$ 不求和），也称为坐标曲线的度量分量，一般简称为度量分量：
+\begin{equation}
+  \mathrm{d}s_i = h_i\,\mathrm{d}u_i \quad (i\text{ 不求和}) \label{eq:2.2.9}
+\end{equation}
+在笛卡儿坐标系中 $h_i = 1$，而在曲线坐标系中，$h_i$ 在通常情况下是坐标参数的函数，即用曲线坐标系对空间点进行度量时，“尺子”的单位随空间点的变化而变化。
+
+因此由 $\mathrm{d}s_i$ 和 $\mathrm{d}s_j\ (i \neq j)$ 构成曲线坐标系下的面元 $\mathrm{d}\sigma_{ij}$：
+\begin{equation}
+  \mathrm{d}\sigma_{ij} = \mathrm{d}s_i \mathrm{d}s_j = h_i h_j \,\mathrm{d}u_i \mathrm{d}u_j \quad (i, j\text{ 不求和}) \label{eq:2.2.10}
+\end{equation}
+曲线坐标系下的体积元 $\mathrm{d}V$：
+\begin{equation}
+  \mathrm{d}V = \mathrm{d}s_1 \mathrm{d}s_2 \mathrm{d}s_3 = h_1 h_2 h_3 \,\mathrm{d}u_1 \mathrm{d}u_2 \mathrm{d}u_3 \label{eq:2.2.11}
+\end{equation}
+
+综上所述，我们很容易求得在物理学中常用的柱坐标系和球坐标系中的度量系数，从而给出这两种坐标系中的面积元和体积元。
+
+对于柱坐标系 $\bm{r}(\rho, \varphi, z)$，如图~\ref{fig:2.2.1}：$x_1 = x, x_2 = y, x_3 = z, u_1 = \rho, u_2 = \varphi, u_3 = z$，有
+\begin{equation}
+  \begin{cases}
+    x = \rho\cos\varphi \\
+    y = \rho\sin\varphi \\
+    z = z
+  \end{cases}
+  \qquad
+  \begin{cases}
+    \rho = \sqrt{x^2 + y^2} \\
+    \tan\varphi = \dfrac{y}{x} \\
+    z = z
+  \end{cases} \label{eq:2.2.12}
+\end{equation}
+其中 $0 \leqslant \rho < +\infty,\ 0 \leqslant \varphi \leqslant 2\pi,\ -\infty < z < +\infty$。
+
+\begin{center}
+  \input{figures/tikz/fig2_2_1.tex}
+  \captionof{figure}{柱坐标系 $(\rho, \varphi, z)$ 及其局部正交基矢}
+  \label{fig:2.2.1}
+\end{center}
+
+由于 $\dfrac{\partial x}{\partial z} = \dfrac{\partial y}{\partial z} = 0$，可得柱坐标系下的线元
+\begin{align}
+  \mathrm{d}s^2 &= \frac{\partial x^i}{\partial u_j}\mathrm{d}u_j \cdot \frac{\partial x^i}{\partial u_k}\mathrm{d}u_k \nonumber \\
+  &= \left(\frac{\partial x}{\partial\rho}\mathrm{d}\rho + \frac{\partial x}{\partial\varphi}\mathrm{d}\varphi\right)\left(\frac{\partial x}{\partial\rho}\mathrm{d}\rho + \frac{\partial x}{\partial\varphi}\mathrm{d}\varphi\right) \nonumber \\
+  &\quad + \left(\frac{\partial y}{\partial\rho}\mathrm{d}\rho + \frac{\partial y}{\partial\varphi}\mathrm{d}\varphi\right)\left(\frac{\partial y}{\partial\rho}\mathrm{d}\rho + \frac{\partial y}{\partial\varphi}\mathrm{d}\varphi\right) + \frac{\partial z}{\partial z}\mathrm{d}z \cdot \frac{\partial z}{\partial z}\mathrm{d}z \nonumber \\
+  &= \mathrm{d}\rho^2 + \rho^2\mathrm{d}\varphi^2 + \mathrm{d}z^2 \label{eq:2.2.13}
+\end{align}
+柱坐标系的度量系数：
+\begin{equation}
+  g_{\rho\rho} = 1, \quad g_{\varphi\varphi} = \rho^2, \quad g_{zz} = 1 \label{eq:2.2.14}
+\end{equation}
+其他分量为零。同时可得
+\begin{equation}
+  \mathrm{d}s_\rho = \mathrm{d}\rho, \quad \mathrm{d}s_\varphi = \rho\,\mathrm{d}\varphi, \quad \mathrm{d}s_z = \mathrm{d}z \label{eq:2.2.15}
+\end{equation}
+则坐标曲线的度量分量为
+\begin{equation}
+  h_\rho = 1, \quad h_\varphi = \rho, \quad h_z = 1 \label{eq:2.2.16}
+\end{equation}
+柱坐标系中的面元，由 $\mathrm{d}\sigma_{ij} = \mathrm{d}s_i \mathrm{d}s_j$ 可得
+\begin{equation}
+  \mathrm{d}\sigma_{\rho\varphi} = \rho\,\mathrm{d}\rho\mathrm{d}\varphi, \quad \mathrm{d}\sigma_{\rho z} = \mathrm{d}\rho\mathrm{d}z, \quad \mathrm{d}\sigma_{\varphi z} = \rho\,\mathrm{d}\varphi\mathrm{d}z \label{eq:2.2.17}
+\end{equation}
+柱坐标系中的体积元，由 $\mathrm{d}V = \mathrm{d}s_\rho \mathrm{d}s_\varphi \mathrm{d}s_z$ 可得
+\begin{equation}
+  \mathrm{d}V = \rho\,\mathrm{d}\rho\mathrm{d}\varphi\mathrm{d}z \label{eq:2.2.18}
+\end{equation}
+
+对于球坐标系 $\bm{r}(r, \theta, \varphi)$，如图~\ref{fig:2.2.2}，$x_1 = x, x_2 = y, x_3 = z, u_1 = r, u_2 = \theta, u_3 = \varphi$，有
+\begin{equation}
+  \begin{cases}
+    x = r\sin\theta\cos\varphi \\
+    y = r\sin\theta\sin\varphi \\
+    z = r\cos\theta
+  \end{cases}
+  \qquad
+  \begin{cases}
+    r = \sqrt{x^2 + y^2 + z^2} \\
+    \cos\theta = \dfrac{z}{\sqrt{x^2 + y^2 + z^2}} \\
+    \tan\varphi = \dfrac{y}{x}
+  \end{cases} \label{eq:2.2.19}
+\end{equation}
+其中 $0 \leqslant r < +\infty,\ 0 \leqslant \theta \leqslant \pi,\ 0 \leqslant \varphi \leqslant 2\pi$。
+
+\begin{center}
+  \input{figures/tikz/fig2_2_2.tex}
+  \captionof{figure}{球坐标系 $(r, \theta, \varphi)$ 及其局部正交基矢}
+  \label{fig:2.2.2}
+\end{center}
+
+类似柱坐标系的运算，可得球坐标系下的线元
+\begin{equation}
+  \mathrm{d}s^2 = \mathrm{d}r^2 + r^2\mathrm{d}\theta^2 + r^2\sin^2\theta\,\mathrm{d}\varphi^2 \label{eq:2.2.20}
+\end{equation}
+球坐标系下的度量系数
+\begin{equation}
+  g_{rr} = 1, \quad g_{\theta\theta} = r^2, \quad g_{\varphi\varphi} = r^2\sin^2\theta \label{eq:2.2.21}
+\end{equation}
+其他分量为零。同时可得
+\begin{equation}
+  \mathrm{d}s_r = \mathrm{d}r, \quad \mathrm{d}s_\theta = r\,\mathrm{d}\theta, \quad \mathrm{d}s_\varphi = r\sin\theta\,\mathrm{d}\varphi \label{eq:2.2.22}
+\end{equation}
+则坐标曲线的度量分量为
+\begin{equation}
+  h_r = 1, \quad h_\theta = r, \quad h_\varphi = r\sin\theta \label{eq:2.2.23}
+\end{equation}
+球坐标系中的面元
+\begin{equation}
+  \mathrm{d}\sigma_{r\theta} = r\,\mathrm{d}r\mathrm{d}\theta, \quad \mathrm{d}\sigma_{r\varphi} = r\sin\theta\,\mathrm{d}r\mathrm{d}\varphi, \quad \mathrm{d}\sigma_{\theta\varphi} = r^2\sin\theta\,\mathrm{d}\theta\mathrm{d}\varphi \label{eq:2.2.24}
+\end{equation}
+球坐标系中的体积元：$\mathrm{d}V = \mathrm{d}s_r \mathrm{d}s_\theta \mathrm{d}s_\varphi$
+\begin{equation}
+  \mathrm{d}V = r^2\sin\theta\,\mathrm{d}r\mathrm{d}\theta\mathrm{d}\varphi \label{eq:2.2.25}
+\end{equation}
+
+\section{曲线坐标系中标量场梯度的表达式}
+
+定义在 $\mathbf{R}^3$ 空间中的标量场函数 $\psi$，其梯度为不依赖于坐标的算符表达式为 $\nabla\psi$，由 $\nabla\psi$ 的定义可知
+\begin{equation}
+  (\nabla\psi) \cdot \mathrm{d}\bm{s} = \mathrm{d}\psi \quad \text{即} \quad (\nabla\psi)_i \mathrm{d}s_i = \mathrm{d}\psi \label{eq:2.3.1}
+\end{equation}
+在曲线坐标系中，$\mathrm{d}s_i = h_i\mathrm{d}u_i$（$i$ 不求和），$\psi = \psi(u_1, u_2, u_3)$，$\mathrm{d}\psi = \dfrac{\partial\psi}{\partial u_i}\mathrm{d}u_i$，即可得 $\nabla\psi$ 的第 $i$ 个分量表达式为
+\begin{equation}
+  (\nabla\psi)_i = \frac{1}{h_i} \frac{\partial\psi}{\partial u_i} \quad (i\text{ 不求和}) \label{eq:2.3.2}
+\end{equation}
+因此在曲线坐标系中，标量场 $\psi$ 的梯度表达式为
+\begin{equation}
+  \nabla\psi = \frac{1}{h_1}\left(\frac{\partial}{\partial u_1}\psi\right)\bm{e}_1 + \frac{1}{h_2}\left(\frac{\partial}{\partial u_2}\psi\right)\bm{e}_2 + \frac{1}{h_3}\left(\frac{\partial}{\partial u_3}\psi\right)\bm{e}_3 \label{eq:2.3.3}
+\end{equation}
+梯度算符的表达式为
+\begin{equation}
+  \nabla = \frac{1}{h_1}\frac{\partial}{\partial u_1}\bm{e}_1 + \frac{1}{h_2}\frac{\partial}{\partial u_2}\bm{e}_2 + \frac{1}{h_3}\frac{\partial}{\partial u_3}\bm{e}_3 = \sum_{i=1}^3 \frac{1}{h_i}\frac{\partial}{\partial u_i}\bm{e}_i \label{eq:2.3.4}
+\end{equation}
+其中 $\bm{e}_i$ 为曲线坐标 $u_i$ 的坐标基向量。当我们选取 $\psi$ 为某个坐标函数 $u_j$ 时，由 $\dfrac{\partial u_j}{\partial u_i} = \delta_{ij}$ 可得
+\[
+  \nabla u_j = \sum_{i=1}^3 \frac{1}{h_i}\frac{\partial u_j}{\partial u_i}\bm{e}_i = \frac{1}{h_j}\bm{e}_j \quad (j\text{ 不求和})
+\]
+即得坐标基的具体表达式
+\begin{equation}
+  \bm{e}_j = h_j \nabla u_j \quad (j\text{ 不求和}) \label{eq:2.3.5}
+\end{equation}
+
+由曲线坐标系中的梯度算符的表达式，我们可得柱坐标系和球坐标系中的标量场梯度的表达。
+
+在柱坐标系中：
+\begin{equation}
+  \nabla\psi = \frac{\partial\psi}{\partial\rho}\bm{e}_\rho + \frac{1}{\rho}\frac{\partial\psi}{\partial\varphi}\bm{e}_\varphi + \frac{\partial\psi}{\partial z}\bm{e}_z \label{eq:2.3.6}
+\end{equation}
+梯度算符的表达式为：
+\begin{equation}
+  \nabla = \bm{e}_\rho\frac{\partial}{\partial\rho} + \bm{e}_\varphi\frac{1}{\rho}\frac{\partial}{\partial\varphi} + \bm{e}_z\frac{\partial}{\partial z} \label{eq:2.3.7}
+\end{equation}
+
+在球坐标系中：
+\begin{equation}
+  \nabla\psi = \frac{\partial\psi}{\partial r}\bm{e}_r + \frac{1}{r}\frac{\partial\psi}{\partial\theta}\bm{e}_\theta + \frac{1}{r\sin\theta}\frac{\partial\psi}{\partial\varphi}\bm{e}_\varphi \label{eq:2.3.8}
+\end{equation}
+梯度算符的表达式为：
+\begin{equation}
+  \nabla = \bm{e}_r\frac{\partial}{\partial r} + \bm{e}_\theta\frac{1}{r}\frac{\partial}{\partial\theta} + \bm{e}_\varphi\frac{1}{r\sin\theta}\frac{\partial}{\partial\varphi} \label{eq:2.3.9}
+\end{equation}
+
+\section{曲线坐标系中向量场散度的表达式}
+
+下面我们由散度的定义直接求出向量场 $\bm{A}$ 的散度 $\nabla\cdot\bm{A}$ 在曲线坐标系 $(u_1, u_2, u_3)$ 中的表达式。
+
+在空间中取一小体积元 $\mathrm{d}V$，$\mathrm{d}V$ 的边是坐标曲线，构成一个曲边六面体。$\mathrm{d}V$ 的八个顶点以 $ABCDA'B'C'D'$ 表征，如图~\ref{fig:2.4.1}。其坐标如下：$A(u_1, u_2, u_3)$，$A'(u_1+\mathrm{d}u_1, u_2, u_3)$，$B(u_1, u_2+\mathrm{d}u_2, u_3)$，$D(u_1, u_2, u_3+\mathrm{d}u_3)$，其他点的坐标亦可一一写出。$AA'$ 沿 $u_1$ 坐标曲线，其长度记为 $AA' = \mathrm{d}s_1 = h_1\mathrm{d}u_1$；$AB$ 沿 $u_2$ 坐标曲线，$AB = \mathrm{d}s_2 = h_2\mathrm{d}u_2$；$AD$ 沿 $u_3$ 坐标曲线，$AD = \mathrm{d}s_3 = h_3\mathrm{d}u_3$。
+
+\begin{center}
+  \input{figures/tikz/fig2_4_1.tex}
+  \captionof{figure}{曲线坐标系中的曲边六面体体积元}
+  \label{fig:2.4.1}
+\end{center}
+
+这一曲边六面体的六个曲面都是某一坐标的等值曲面。曲面 $\Sigma_{ABCD}$ 是 $u_1$ 的等值面，记 $\Sigma_{ABCD} = \mathrm{d}\sigma_1$；$\Sigma_{AA'D'D}$ 是 $u_2$ 的等值面，记 $\Sigma_{AA'D'D} = \mathrm{d}\sigma_2$；$\Sigma_{AA'B'B}$ 是 $u_3$ 的等值面，记 $\Sigma_{AA'B'B} = \mathrm{d}\sigma_3$。同理记 $\Sigma_{A'B'C'D'} = \mathrm{d}\sigma'_1$，是 $u_1+\mathrm{d}u_1$ 的等值面；$\Sigma_{BB'C'C} = \mathrm{d}\sigma'_2$，$\Sigma_{DD'C'C} = \mathrm{d}\sigma'_3$。则这些面元的表达式为
+\begin{align*}
+  \mathrm{d}\sigma_1 &= \mathrm{d}s_2 \mathrm{d}s_3 = h_2(u_1, u_2, u_3) h_3(u_1, u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3 \\
+  \mathrm{d}\sigma'_1 &= h_2(u_1+\mathrm{d}u_1, u_2, u_3) h_3(u_1+\mathrm{d}u_1, u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3
+\end{align*}
+同理可以写出其他面元的表达式。
+
+$\mathrm{d}V$ 体积元的表达式为 $\mathrm{d}V = h_1 h_2 h_3\,\mathrm{d}u_1\mathrm{d}u_2\mathrm{d}u_3$（无特殊标明时，$h_i = h_i(u_1, u_2, u_3), i=1,2,3$，不再说明）。
+
+由向量场 $\bm{A}$ 的散度 $\nabla\cdot\bm{A}$ 的定义
+\begin{equation}
+  \nabla\cdot\bm{A} = \lim_{\Delta V \to 0} \frac{1}{\Delta V} \oint_\Sigma \bm{A}\cdot\mathrm{d}\bm{\sigma}, \label{eq:2.4.1}
+\end{equation}
+其中 $\Sigma$ 为小体积 $\Delta V$ 的边界，而 $\Sigma$ 上的面元 $\mathrm{d}\bm{\sigma}$ 的正向为外法向。我们取的 $\Delta V$ 为上述的体积元 $\mathrm{d}V$，$\bm{A}$ 在 $\bm{e}_1, \bm{e}_2, \bm{e}_3$ 上的分量分别为 $A_1, A_2, A_3$。我们把等式右边的积分化为直接计算 $A_i$ 分量在 $\mathrm{d}\sigma_i$ 和 $\mathrm{d}\sigma'_i$ 上的通量。考虑到取外法向为正向，设 $\bm{A}$ 沿 $\bm{e}_1$ 的分量 $A_1$ 流入 $\mathrm{d}\sigma_1$ 而流出 $\mathrm{d}\sigma'_1$，则在 $\mathrm{d}\sigma_1$ 上的通量为
+\[
+  -A_1(u_1, u_2, u_3) h_2(u_1, u_2, u_3) h_3(u_1, u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3
+\]
+在 $\mathrm{d}\sigma'_1$ 上的通量为
+\[
+  A_1(u_1+\mathrm{d}u_1, u_2, u_3) h_2(u_1+\mathrm{d}u_1, u_2, u_3) h_3(u_1+\mathrm{d}u_1, u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3
+\]
+$A_2, A_3$ 对此通量则无贡献，故 $\bm{A}$ 流经 $\mathrm{d}\sigma_1$ 和 $\mathrm{d}\sigma'_1$ 的通量差为
+\begin{align*}
+  & A_1(u_1+\mathrm{d}u_1, u_2, u_3) h_2(u_1+\mathrm{d}u_1, u_2, u_3) h_3(u_1+\mathrm{d}u_1, u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3 \\
+  & \quad - A_1(u_1, u_2, u_3) h_2(u_1, u_2, u_3) h_3(u_1, u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3 \\
+  &= \frac{\partial}{\partial u_1}(A_1 h_2 h_3)\,\mathrm{d}u_1\mathrm{d}u_2\mathrm{d}u_3
+\end{align*}
+同理 $\bm{A}$ 流经 $\bm{e}_2$ 和 $\bm{e}_3$ 两个方向上的界面的通量差分别为
+\begin{align*}
+  &\frac{\partial}{\partial u_2}(A_2 h_3 h_1)\,\mathrm{d}u_1\mathrm{d}u_2\mathrm{d}u_3 \\
+  &\frac{\partial}{\partial u_3}(A_3 h_1 h_2)\,\mathrm{d}u_1\mathrm{d}u_2\mathrm{d}u_3
+\end{align*}
+故可得向量场 $\bm{A}$ 的散度在曲线坐标系中的表达式：
+\begin{equation}
+  \nabla\cdot\bm{A} = \frac{1}{h_1 h_2 h_3} \left[ \frac{\partial}{\partial u_1}(A_1 h_2 h_3) + \frac{\partial}{\partial u_2}(A_2 h_3 h_1) + \frac{\partial}{\partial u_3}(A_3 h_1 h_2) \right] \label{eq:2.4.2}
+\end{equation}
+当 $h_1 = h_2 = h_3 = 1$ 时，曲线坐标系退化成笛卡儿坐标系，上式就变成了笛卡儿坐标系中的表达式。
+
+对柱坐标系，$\bm{A} = A_\rho\bm{e}_\rho + A_\varphi\bm{e}_\varphi + A_z\bm{e}_z$，且 $h_\rho = 1, h_\varphi = \rho, h_z = 1$。向量场 $\bm{A}$ 的散度在柱坐标系中的表达式为
+\begin{align}
+  \nabla\cdot\bm{A} &= \frac{1}{\rho}\left[\frac{\partial}{\partial\rho}(A_\rho \rho) + \frac{\partial}{\partial\varphi}A_\varphi + \frac{\partial}{\partial z}(A_z \rho)\right] \nonumber \\
+  &= \frac{1}{\rho}A_\rho + \frac{\partial}{\partial\rho}A_\rho + \frac{1}{\rho}\frac{\partial}{\partial\varphi}A_\varphi + \frac{\partial}{\partial z}A_z \label{eq:2.4.3}
+\end{align}
+
+在球坐标系中，$\bm{A} = A_r\bm{e}_r + A_\theta\bm{e}_\theta + A_\varphi\bm{e}_\varphi$，且 $h_r = 1, h_\theta = r, h_\varphi = r\sin\theta$。向量场 $\bm{A}$ 的散度在球坐标系中的表达式为
+\begin{equation}
+  \nabla\cdot\bm{A} = \frac{1}{r^2\sin\theta}\left[\frac{\partial}{\partial r}(A_r r^2\sin\theta) + \frac{\partial}{\partial\theta}(A_\theta r\sin\theta) + \frac{\partial}{\partial\varphi}(A_\varphi r)\right] \label{eq:2.4.4}
+\end{equation}
+
+\section{曲线坐标系中向量场旋度的表达式}
+
+由于向量场的旋度是描述有旋场 $\bm{A}$ 的空间性质，$\bm{A}$ 的旋度 $\nabla\times\bm{A}$ 的定义式是
+\begin{equation}
+  (\nabla\times\bm{A})\cdot\bm{n} = \lim_{\Delta\sigma \to 0} \frac{1}{\Delta\sigma} \oint_l \bm{A}\cdot\mathrm{d}\bm{l} \label{eq:2.5.1}
+\end{equation}
+其中 $\bm{n}$ 是小面元 $\Delta\sigma$ 的单位法向量，其方向由 \eqref{eq:1.3.20} 式的说明所规定，$l$ 为 $\Delta\sigma$ 的边界为一闭合曲线，即沿 $l$ 的正向走时，使 $\Delta\sigma$ 的区域保持在自己的左边，此 $l$ 的方向和由右手螺旋法则定出 $\bm{n}$ 的正向自洽。
+
+$\nabla\times\bm{A}$ 是一个向量，我们要求写出其在曲线坐标系 $(u_1, u_2, u_3)$ 中的表达式，就要先算出其在 $\bm{e}_1, \bm{e}_2, \bm{e}_3$ 方向上的投影分量。我们仍取图~\ref{fig:2.4.1}，对于空间点 $A$ 的坐标基向量 $\bm{e}_1, \bm{e}_2, \bm{e}_3$，我们只取其局部如图~\ref{fig:2.5.1}。
+
+\begin{center}
+  \input{figures/tikz/fig2_5_1.tex}
+  \captionof{figure}{曲线坐标系中局部面元 $ABCD$ 的环路定向}
+  \label{fig:2.5.1}
+\end{center}
+
+对于 $\nabla\times\bm{A}$ 的定义式 \eqref{eq:2.5.1} 的左边，当我们取 $\bm{n}$ 为 $\bm{e}_1$ 时，则 $(\nabla\times\bm{A})\cdot\bm{e}_1 = (\nabla\times\bm{A})_1$ 为 $\bm{A}$ 的旋度在 $\bm{e}_1$ 上的投影即为坐标 $u_1$ 上的分量，此时我们对等式右边的 $\Delta\sigma$ 取为 $\Sigma_{ABCD} = \mathrm{d}\sigma_1$，而 \eqref{eq:2.5.1} 式右边的积分式变为 $\bm{A}$ 在 $\mathrm{d}\sigma_1$ 的边界 $\overline{AB}+\overline{BC}+\overline{CD}+\overline{DA}$ 上的投影环流值之和。注意当取 $\bm{n}$ 为 $\bm{e}_1$ 时，边界的方向按右手螺旋法则定，即其正向为 $A \to B \to C \to D \to A$，由此 $A, B, C, D$ 坐标为：$A(u_1, u_2, u_3), B(u_1, u_2+\mathrm{d}u_2, u_3), C(u_1, u_2+\mathrm{d}u_2, u_3+\mathrm{d}u_3), D(u_1, u_2, u_3+\mathrm{d}u_3)$。同时向量 $\bm{A}$ 也取其在三个坐标方向上的投影值，由于 $\mathrm{d}\sigma_1$ 是 $u_1$ 的等值面，为书写方便，我们把各点的 $u_1$ 的坐标省略掉，$\mathrm{d}\sigma_1 = h_2(u_2, u_3)h_3(u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3$。对于
+\[
+  \overline{AB} \equiv \mathrm{d}s_2 = h_2(u_2, u_3)\,\mathrm{d}u_2,
+\]
+其中线长的度量取 $\mathrm{d}s_2$ 的正向起点 $A$ 点的度量值。同理 $\overline{BC} \equiv \mathrm{d}s'_3 = h_3(u_2+\mathrm{d}u_2, u_3)\,\mathrm{d}u_3$，以 $B$ 点的 $h_3$ 的值；$\overline{CD} \equiv -\mathrm{d}s'_2 = -h_2(u_2, u_3+\mathrm{d}u_3)\,\mathrm{d}u_2$，以 $D$ 点的 $h_2$ 的值；$\overline{DA} \equiv -\mathrm{d}s_3 = -h_3(u_2, u_3)\,\mathrm{d}u_3$，以 $A$ 点的 $h_3$ 的值。式中的“$+$”、“$-$”号是依环路的方向与 $\mathrm{d}s_i$ 的正方向是相同或相反而定。
+
+对向量 $\bm{A}$ 在各段边界曲线上 $h$ 的取值原则与各段曲线上度量 $h$ 的取值原则相同，因此我们得到
+\begin{align*}
+  (\nabla\times\bm{A})_1 &= \frac{1}{h_2(u_2, u_3)h_3(u_2, u_3)\,\mathrm{d}u_2\mathrm{d}u_3}\bigl[ A_2(u_2, u_3)h_2(u_2, u_3)\,\mathrm{d}u_2 \\
+  &\quad + A_3(u_2+\mathrm{d}u_2, u_3)h_3(u_2+\mathrm{d}u_2, u_3)\,\mathrm{d}u_3 \\
+  &\quad - A_2(u_2, u_3+\mathrm{d}u_3)h_2(u_2, u_3+\mathrm{d}u_3)\,\mathrm{d}u_2 \\
+  &\quad - A_3(u_2, u_3)h_3(u_2, u_3)\,\mathrm{d}u_3 \bigr] \\
+  &= \frac{1}{h_2 h_3\,\mathrm{d}u_2\mathrm{d}u_3}\left[\frac{\partial}{\partial u_2}(A_3 h_3) - \frac{\partial}{\partial u_3}(A_2 h_2)\right]\mathrm{d}u_2\mathrm{d}u_3
+\end{align*}
+因此，可得到 $\nabla\times\bm{A}$ 在 $\bm{e}_1$ 上的投影分量为
+\[
+  (\nabla\times\bm{A})_1 = \frac{1}{h_2 h_3}\left[\frac{\partial}{\partial u_2}(A_3 h_3) - \frac{\partial}{\partial u_3}(A_2 h_2)\right]
+\]
+同理
+\begin{align*}
+  (\nabla\times\bm{A})_2 &= \frac{1}{h_3 h_1}\left[\frac{\partial}{\partial u_3}(A_1 h_1) - \frac{\partial}{\partial u_1}(A_3 h_3)\right] \\
+  (\nabla\times\bm{A})_3 &= \frac{1}{h_1 h_2}\left[\frac{\partial}{\partial u_1}(A_2 h_2) - \frac{\partial}{\partial u_2}(A_1 h_1)\right]
+\end{align*}
+因此，向量场 $\bm{A}$ 的旋度在曲线坐标系中的表达式为
+\begin{align}
+  \nabla\times\bm{A} &= \frac{1}{h_2 h_3}\left[\frac{\partial}{\partial u_2}(A_3 h_3) - \frac{\partial}{\partial u_3}(A_2 h_2)\right]\bm{e}_1 \nonumber \\
+  &\quad + \frac{1}{h_3 h_1}\left[\frac{\partial}{\partial u_3}(A_1 h_1) - \frac{\partial}{\partial u_1}(A_3 h_3)\right]\bm{e}_2 \nonumber \\
+  &\quad + \frac{1}{h_1 h_2}\left[\frac{\partial}{\partial u_1}(A_2 h_2) - \frac{\partial}{\partial u_2}(A_1 h_1)\right]\bm{e}_3 \label{eq:2.5.2}
+\end{align}
+当 $h_1 = h_2 = h_3 = 1$ 时，曲线坐标系 $(u_1, u_2, u_3)$ 退化成笛卡儿坐标系 $(x_1, x_2, x_3)$，则 $\nabla\times\bm{A}$ 的表达式就退化成 $\nabla\times\bm{A} = \bm{e}_i \varepsilon_{ijk} \partial_j A_k$。
+
+对特殊的曲线坐标系 $\nabla\times\bm{A}$ 的表达式如下。
+
+对柱坐标系 $(\rho, \varphi, z)$：
+\begin{align}
+  \nabla\times\bm{A} &= \frac{1}{\rho}\left[\frac{\partial}{\partial\varphi}A_z - \frac{\partial}{\partial z}(\rho A_\varphi)\right]\bm{e}_\rho + \left[\frac{\partial}{\partial z}A_\rho - \frac{\partial}{\partial\rho}A_z\right]\bm{e}_\varphi \nonumber \\
+  &\quad + \frac{1}{\rho}\left[\frac{\partial}{\partial\rho}(\rho A_\varphi) - \frac{\partial}{\partial\varphi}A_\rho\right]\bm{e}_z \label{eq:2.5.3}
+\end{align}
+% TODO: 原书勘误 (PDF p.42)：(2.5.3) 式最后一项原书误印为 \frac{\partial}{\partial\varphi} A_\varphi，此处已按 (2.5.2) 式修正为 A_\rho
+
+对球坐标系 $(r, \theta, \varphi)$：
+\begin{align}
+  \nabla\times\bm{A} &= \frac{1}{r^2\sin\theta}\left[\frac{\partial}{\partial\theta}(r\sin\theta\, A_\varphi) - \frac{\partial}{\partial\varphi}(r A_\theta)\right]\bm{e}_r \nonumber \\
+  &\quad + \frac{1}{r\sin\theta}\left[\frac{\partial}{\partial\varphi}A_r - \frac{\partial}{\partial r}(r\sin\theta\, A_\varphi)\right]\bm{e}_\theta \nonumber \\
+  &\quad + \frac{1}{r}\left[\frac{\partial}{\partial r}(r A_\theta) - \frac{\partial}{\partial\theta}A_r\right]\bm{e}_\varphi \label{eq:2.5.4}
+\end{align}
+
+\section{曲线坐标系中 Laplace（拉普拉斯）算符 $\nabla^2$ 的表达式}
+
+由拉普拉斯算符的定义 $\nabla^2 = \nabla\cdot\nabla$，算符作用在标量函数 $\psi$ 上有
+\begin{equation}
+  \nabla^2\psi = \frac{1}{h_1 h_2 h_3}\left[
+    \frac{\partial}{\partial u_1}\left(\frac{h_2 h_3}{h_1}\frac{\partial\psi}{\partial u_1}\right)
+    + \frac{\partial}{\partial u_2}\left(\frac{h_3 h_1}{h_2}\frac{\partial\psi}{\partial u_2}\right)
+    + \frac{\partial}{\partial u_3}\left(\frac{h_1 h_2}{h_3}\frac{\partial\psi}{\partial u_3}\right)
+  \right] \label{eq:2.6.1}
+\end{equation}
+作用的结果仍然是个标量，可看作 $\psi$ 的梯度这一向量的散度。
+
+在柱坐标系中：
+\begin{equation}
+  \nabla^2\psi = \frac{1}{\rho}\left[
+    \frac{\partial}{\partial\rho}\left(\rho\frac{\partial\psi}{\partial\rho}\right)
+    + \frac{\partial}{\partial\varphi}\left(\frac{1}{\rho}\frac{\partial\psi}{\partial\varphi}\right)
+    + \frac{\partial}{\partial z}\left(\rho\frac{\partial\psi}{\partial z}\right)
+  \right] \label{eq:2.6.2}
+\end{equation}
+
+在球坐标系中：
+\begin{equation}
+  \nabla^2\psi = \frac{1}{r^2\sin\theta}\left[
+    \frac{\partial}{\partial r}\left(r^2\sin\theta\frac{\partial\psi}{\partial r}\right)
+    + \frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial\psi}{\partial\theta}\right)
+    + \frac{\partial}{\partial\varphi}\left(\frac{1}{\sin\theta}\frac{\partial\psi}{\partial\varphi}\right)
+  \right] \label{eq:2.6.3}
+\end{equation}
+或写成
+\begin{equation}
+  \nabla^2\psi = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial\psi}{\partial r}\right)
+  + \frac{1}{r^2\sin\theta}\left[
+    \frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial\psi}{\partial\theta}\right)
+    + \frac{1}{\sin\theta}\frac{\partial^2\psi}{\partial\varphi^2}
+  \right] \label{eq:2.6.4}
+\end{equation}
+
+拉普拉斯算子 $\nabla^2$ 作用在向量函数 $\bm{A}(\bm{x})$ 上，其结果仍然是个向量函数。由于 $\bm{A}(\bm{x}) = A_i(\bm{x})\bm{e}_i$，$\bm{A}(\bm{x})$ 的每个分量 $A_i$ 仍是个标量函数，因此 $\nabla^2$ 作用在 $A_i$ 上满足 \eqref{eq:2.6.1} 式：
+\begin{equation}
+  \nabla^2 A_i = \frac{1}{h_1 h_2 h_3}\left[
+    \frac{\partial}{\partial u_1}\left(\frac{h_2 h_3}{h_1}\frac{\partial A_i}{\partial u_1}\right)
+    + \frac{\partial}{\partial u_2}\left(\frac{h_3 h_1}{h_2}\frac{\partial A_i}{\partial u_2}\right)
+    + \frac{\partial}{\partial u_3}\left(\frac{h_1 h_2}{h_3}\frac{\partial A_i}{\partial u_3}\right)
+  \right] \label{eq:2.6.5}
+\end{equation}
+则有
+\begin{equation}
+  \nabla^2\bm{A} = (\nabla^2 A_i)\bm{e}_i \label{eq:2.6.6}
+\end{equation}
+
+拉普拉斯算符在物理学中具有十分重要的地位，物理学中很多物理量（场）的运动变化都是由包含有 $\nabla^2$ 的微分方程来描述的，如：
+
+拉普拉斯方程：
+\begin{equation}
+  \nabla^2\psi = 0 \label{eq:2.6.7}
+\end{equation}
+
+泊松（Poisson）方程：
+\begin{equation}
+  \nabla^2\psi = \rho \label{eq:2.6.8}
+\end{equation}
+
+输运方程：
+\begin{equation}
+  \frac{\partial\psi}{\partial t} - a^2\nabla^2\psi = f \label{eq:2.6.9}
+\end{equation}
+
+波动方程：
+\begin{equation}
+  \frac{\partial^2\psi}{\partial t^2} - a^2\nabla^2\psi = f \label{eq:2.6.10}
+\end{equation}
+
+亥姆赫兹（Helmholtz）方程：
+\begin{equation}
+  \nabla^2\psi + k^2\psi = 0 \label{eq:2.6.11}
+\end{equation}
+
+在量子物理学中，有薛定谔（Schr\"odinger）方程：
+\begin{equation}
+  \mathrm{i}\hbar\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi \label{eq:2.6.12}
+\end{equation}
+这是把 $\nabla^2$ 算符与微观物理体系的动能联系在一起。
+
+以上所列举的物理学中常遇到的方程，在各种坐标系中，加上其边界条件和初始条件，形成了对缤纷物理世界的数学描述，是本课程的重要内容。
+
+\section*{第二章习题}
+\addcontentsline{toc}{section}{第二章习题}
+
+\begin{exercise}
+\textbf{2.1}\quad 在柱坐标 $(\rho, \varphi, z)$ 下，试计算其坐标基 $\bm{e}_\rho, \bm{e}_\varphi, \bm{e}_z$（可称为空间中的标架场）的散度和旋度，即
+\[
+  \nabla\cdot\bm{e}_\rho,\quad \nabla\cdot\bm{e}_\varphi,\quad \nabla\cdot\bm{e}_z \quad \text{和} \quad \nabla\times\bm{e}_\rho,\quad \nabla\times\bm{e}_\varphi,\quad \nabla\times\bm{e}_z
+\]
+所得的计算结果，能否说明它们的物理意义？
+\end{exercise}
+
+\begin{exercise}
+\textbf{2.2}\quad 在球坐标 $(r, \theta, \varphi)$ 下，试计算其坐标基矢 $\bm{e}_r, \bm{e}_\theta, \bm{e}_\varphi$ 所构成的标架场的散度和旋度，即
+\[
+  \nabla\cdot\bm{e}_r,\quad \nabla\cdot\bm{e}_\theta,\quad \nabla\cdot\bm{e}_\varphi \quad \text{和} \quad \nabla\times\bm{e}_r,\quad \nabla\times\bm{e}_\theta,\quad \nabla\times\bm{e}_\varphi
+\]
+所得的计算结果能否用物理学中的某些场景给予恰当的解释？
+\end{exercise}
+
+\begin{exercise}
+\textbf{2.3}\quad 若有一个力场在直角坐标系下的表达式为
+\[
+  \bm{F} = -\frac{y}{x^2+y^2}\bm{e}_x + \frac{x}{x^2+y^2}\bm{e}_y,
+\]
+\begin{enumerate}
+  \item[(1)] 请用柱坐标系把此力场表示出来；
+  \item[(2)] 在柱坐标系下计算此力场的散度和旋度；
+  \item[(3)] 若一物体在此力场中沿 $\bm{e}_\rho$ 方向运动一单位长度时，求此力场 $\bm{F}$ 所做的功；
+  \item[(4)] 若有一物体在此力场的作用下，沿 $x\text{-}y$ 平面的一单位圆顺时针运动一圈，求此力场 $\bm{F}$ 所做的功，并分析此功与力场 $\bm{F}$ 的旋度的关系。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{2.4}\quad 请证明：
+\begin{enumerate}
+  \item[(1)] $\nabla r^n = n r^{n-2}\bm{r}$；
+  \item[(2)] $\nabla^2 r^n = n(n+1)r^{n-2}$；
+\end{enumerate}
+其中 $r = |\bm{r}|$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{2.5}\quad 假设点电荷 $q$ 的势为
+\[
+  \psi(r) = \frac{q}{r^{1+\varepsilon}}, \qquad 0 < \varepsilon < 1
+\]
+在球坐标系下，计算此势（在 $r \neq 0$ 处）的场强 $\bm{E}\ (\bm{E}=-\nabla\psi)$ 并计算：
+\begin{enumerate}
+  \item[(1)] $\nabla\cdot\bm{E}$； \qquad (2) $\nabla\times\bm{E}$；
+  \item[(3)] 对半径为 $R$ 的球形区域，推导类似 Gauss 定律的结果，对于此结果，检验当 $\varepsilon\to 0$ 时的极限情况，并同点电荷的 Coulomb 势 $\psi(r) = \dfrac{q}{r}$ 做比较，说明这一电势的改变所引起的物理结果的变化。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{2.6}\quad 在球坐标系下，已知向量场 $\bm{A}(\bm{r})$ 的旋度为
+\[
+  \nabla\times\bm{A} = \frac{1}{r^2}\bm{e}_r,
+\]
+求此向量场 $\bm{A}$。所得的场 $\bm{A}$ 是唯一的吗？如果不唯一，请说明理由。
+\end{exercise}

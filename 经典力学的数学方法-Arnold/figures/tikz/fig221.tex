@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Square [0, 2pi] x [0, 2pi]
+  \draw[->] (-0.25, 0) -- (3.35, 0) node[right] {$\varphi_1$};
+  \draw[->] (0, -0.25) -- (0, 3.35) node[above] {$\varphi_2$};
+  \draw[thick] (0,0) rectangle (2.8, 2.8);
+
+  \node[below left=1pt] at (0,0) {$O$};
+  \node[below=2pt] at (2.8, 0) {$2\pi$};
+  \node[left=2pt] at (0, 2.8) {$2\pi$};
+
+  % Winding lines with slope m = 0.62
+  % Segment 1: (0, 0.3) -> (2.8, 2.036)
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}}
+  ] (0, 0.30) -- (2.8, 2.036);
+  % Segment 2: (0, 2.036) -> (1.232, 2.8)
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}}
+  ] (0, 2.036) -- (1.232, 2.8);
+  % Segment 3: (1.232, 0) -> (2.8, 0.972)
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}}
+  ] (1.232, 0) -- (2.8, 0.972);
+  % Segment 4: (0, 0.972) -> (2.8, 2.708)
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}}
+  ] (0, 0.972) -- (2.8, 2.708);
+  % Segment 5: (0, 2.708) -> (0.148, 2.8)
+  \draw[thick, blue!70!black] (0, 2.708) -- (0.148, 2.8);
+  % Segment 6: (0.148, 0) -> (2.8, 1.644)
+  \draw[thick, blue!70!black,
+    postaction={decorate, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}}
+  ] (0.148, 0) -- (2.8, 1.644);
+\end{tikzpicture}

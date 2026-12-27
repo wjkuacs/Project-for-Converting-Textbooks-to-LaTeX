@@ -1,0 +1,45 @@
+\begin{tikzpicture}[>=Stealth, font=\small, line cap=round, line join=round]
+  % 坐标轴 p, q
+  \draw[->, line width=0.75pt] (0,0) -- (6.0,0) node[right] {$q$};
+  \draw[->, line width=0.75pt] (0,0) -- (0,4.2) node[above] {$p$};
+
+  % 初始拉格朗日流形 M（左上方光滑单调曲线）
+  \draw[line width=1.1pt, blue!75!black]
+    (0.18, 3.65) .. controls (0.42, 2.35) and (1.10, 0.95) .. (2.15, 0.18);
+  \node[above right] at (0.22, 3.25) {$M$};
+
+  % 中间时刻 g^\theta M
+  \draw[line width=0.95pt, blue!60!black]
+    (2.35, 3.35) .. controls (1.95, 2.10) and (2.25, 1.05) .. (3.25, 0.22);
+  \node[right] at (2.38, 3.18) {$g^\theta M$};
+
+  % 时刻 t 后的折叠流形 g^t M（出现折叠，多点投影到 Q）
+  \draw[line width=1.15pt, blue!75!black]
+    (5.10, 2.85) .. controls (3.20, 2.00) and (3.20, 0.95) .. (5.05, 0.20);
+  \node[right] at (5.12, 2.82) {$g^t M$};
+
+  % 两条特征相流轨线（从 M 经 g^\theta M 到 g^t M 上投影到同一点 Q 的两点）
+  % 上方轨线
+  \coordinate (A0) at (0.50, 2.48);
+  \coordinate (At) at (4.02, 2.26);
+  \draw[line width=0.8pt, black!80]
+    (A0) .. controls (1.80, 2.45) and (3.00, 2.40) .. (At);
+  \fill (A0) circle (1.8pt);
+  \fill (At) circle (1.8pt);
+
+  % 下方轨线
+  \coordinate (B0) at (1.12, 1.18);
+  \coordinate (Bt) at (4.02, 0.78);
+  \draw[line width=0.8pt, black!80]
+    (B0) .. controls (2.25, 1.05) and (3.20, 0.92) .. (Bt);
+  \fill (B0) circle (1.8pt);
+  \fill (Bt) circle (1.8pt);
+
+  % 投影虚线：q_j, p_j 以及 Q
+  \draw[dashed, line width=0.6pt, black!65] (0, 1.18) -- (B0) -- (1.12, 0);
+  \node[left] at (0, 1.18) {$p_j$};
+  \node[below] at (1.12, 0) {$q_j$};
+
+  \draw[dashed, line width=0.6pt, black!65] (At) -- (4.02, 0);
+  \node[below] at (4.02, 0) {$Q$};
+\end{tikzpicture}

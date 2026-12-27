@@ -1,0 +1,29 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.2cm, height=5.2cm,
+    xlabel={$\lambda/\mathrm{nm}$},
+    ylabel={$n$},
+    xmin=0, xmax=1600,
+    ymin=1.48, ymax=1.66,
+    xtick={0,200,400,600,800,1000,1200,1400,1600},
+    ytick={1.48,1.52,1.56,1.60,1.64},
+    grid=major,
+    grid style={thin, gray!35},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    yticklabel style={/pgf/number format/.cd, fixed, precision=2},
+  ]
+    % Approximate fused quartz dispersion curve matching Fig 1.9
+    \addplot[thick, blue!70!black, smooth] coordinates {
+      (200,1.65) (240,1.61) (300,1.58) (380,1.56) (450,1.552)
+      (550,1.546) (650,1.542) (760,1.539) (900,1.537)
+      (1100,1.534) (1300,1.531) (1500,1.528) (1600,1.526)
+    };
+    % Region separators at 380 nm and 760 nm
+    \draw[thin, dashed] (axis cs:380,1.48) -- (axis cs:380,1.66);
+    \draw[thin, dashed] (axis cs:760,1.48) -- (axis cs:760,1.66);
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:190,1.505) {紫外};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:570,1.505) {可见};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:1000,1.505) {红外};
+  \end{axis}
+\end{tikzpicture}

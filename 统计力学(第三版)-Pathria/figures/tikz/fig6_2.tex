@@ -1,0 +1,36 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.2cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=-2.0, xmax=3.2,
+    ymin=0.0, ymax=2.55,
+    xtick={-2,-1,0,1,2,3},
+    ytick={0,1,2},
+    xlabel={$\left(\dfrac{\varepsilon-\mu}{kT}\right)\longrightarrow$},
+    ylabel={$\langle n_\varepsilon\rangle \longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.16)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.10,0.5)}, anchor=south},
+    tick style={black, semithick},
+    clip=true,
+    domain=-2.0:3.1,
+    samples=200,
+    no markers,
+  ]
+    % Vertical asymptote at x=0
+    \draw[dashed, black!70, line width=0.7pt] (axis cs:0,0) -- (axis cs:0,2.55);
+
+    % Curve 1: Fermi-Dirac (a=+1)
+    \addplot[blue!75!black, thick] {1/(exp(x)+1)};
+    \node[above right, font=\small, text=blue!75!black] at (axis cs:-1.15,0.77) {$1$};
+
+    % Curve 2: Bose-Einstein (a=-1), x > 0
+    \addplot[red!75!black, thick, domain=0.33:3.1] {1/(exp(x)-1)};
+    \node[right, font=\small, text=red!75!black] at (axis cs:0.62,1.45) {$2$};
+
+    % Curve 3: Maxwell-Boltzmann (a=0)
+    \addplot[black, thick, densely dashed, domain=-0.92:3.1] {exp(-x)};
+    \node[left, font=\small] at (axis cs:-0.25,1.25) {$3$};
+  \end{axis}
+\end{tikzpicture}

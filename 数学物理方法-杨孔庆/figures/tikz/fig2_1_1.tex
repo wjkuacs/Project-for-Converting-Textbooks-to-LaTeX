@@ -1,0 +1,39 @@
+\begin{tikzpicture}[>=Stealth, line width=0.65pt, font=\small]
+  % 球面外框
+  \draw[line width=0.8pt] (0,0) circle (1.95cm);
+
+  % 纬线（赤道与过 P 点的纬圆）
+  \draw[dashed, thin] (1.95,0) arc (0:180:1.95 and 0.48);
+  \draw[line width=0.7pt] (-1.95,0) arc (180:360:1.95 and 0.48);
+
+  \draw[dashed, thin] (1.42,1.33) arc (0:180:1.42 and 0.30);
+  \draw[line width=0.7pt] (-1.42,1.33) arc (180:360:1.42 and 0.30);
+
+  % 经线（过 P 点的半大圆）
+  \draw[line width=0.75pt] (0,1.95) to[out=-10,in=112] (0.72,1.08) to[out=-68,in=15] (0,-1.95);
+
+  % 坐标轴
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-2.15, -1.32) node[left] {$x$};
+  \draw[->] (O) -- (2.75, 0) node[right] {$y$};
+  \draw[->] (O) -- (0, 2.55) node[left] {$z$};
+
+  % P 点与投影
+  \coordinate (P) at (0.72, 1.08);
+  \coordinate (Pxy) at (0.72, -0.45);
+  \draw[line width=0.8pt] (O) -- (P) node[midway, right, inner sep=1.5pt] {$r$};
+  \draw[dashed, thin] (P) -- (Pxy) -- (O);
+  \fill (P) circle (1.4pt) node[left, inner sep=2pt] {$P$};
+  \node[left, inner sep=1.5pt] at (O) {$O$};
+
+  % 角度 theta 与 phi
+  \draw[thin] (0, 0.55) arc (90:56.3:0.55);
+  \node[font=\footnotesize] at (0.18, 0.68) {$\theta$};
+  \draw[thin] (-0.34, -0.21) arc (211.5:328:0.40);
+  \node[font=\footnotesize] at (0.04, -0.44) {$\varphi$};
+
+  % P 点局部正交基矢 e_r, e_theta, e_varphi
+  \draw[->, line width=0.95pt] (P) -- ++(0.38, 0.57) node[above right, inner sep=1pt] {$\bm{e}_r$};
+  \draw[->, line width=0.95pt] (P) -- ++(0.28, -0.62) node[below right, inner sep=1pt] {$\bm{e}_\theta$};
+  \draw[->, line width=0.95pt] (P) -- ++(0.62, 0.08) node[right, inner sep=1pt] {$\bm{e}_\varphi$};
+\end{tikzpicture}

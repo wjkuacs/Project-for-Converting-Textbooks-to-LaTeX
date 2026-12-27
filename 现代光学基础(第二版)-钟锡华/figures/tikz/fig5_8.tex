@@ -1,0 +1,44 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=12.5cm,
+  height=6.0cm,
+  axis lines=left,
+  xlabel={$\beta / \pi = \frac{d\sin\theta}{\lambda}$},
+  ylabel={$I(\theta)/i_0$},
+  xmin=-2.2, xmax=2.2,
+  ymin=0, ymax=38,
+  xtick={-2,-1,0,1,2},
+  ytick={0,1,4,9,16,25,36},
+  samples=400,
+  domain=-2.2:2.2,
+  legend pos=north east,
+  legend style={font=\footnotesize,draw=none,fill=white},
+  grid=major,
+  grid style={gray!20},
+]
+% d/a = 4 => alpha = beta/4
+% N=6
+\addplot[thick,blue!75!black] {
+  (abs(x)<1e-4 ? 1 : (sin(deg(pi*x/4))/(pi*x/4))^2) *
+  (abs(sin(deg(pi*x)))<1e-4 ? 36 : (sin(deg(6*pi*x))/sin(deg(pi*x)))^2)
+};
+\addlegendentry{$N=6$}
+% N=4
+\addplot[thick,red!70!black,dashed] {
+  (abs(x)<1e-4 ? 1 : (sin(deg(pi*x/4))/(pi*x/4))^2) *
+  (abs(sin(deg(pi*x)))<1e-4 ? 16 : (sin(deg(4*pi*x))/sin(deg(pi*x)))^2)
+};
+\addlegendentry{$N=4$}
+% N=2
+\addplot[thick,green!55!black,dotted] {
+  (abs(x)<1e-4 ? 1 : (sin(deg(pi*x/4))/(pi*x/4))^2) *
+  (abs(sin(deg(pi*x)))<1e-4 ? 4 : (sin(deg(2*pi*x))/sin(deg(pi*x)))^2)
+};
+\addlegendentry{$N=2$}
+% Envelope 36*(sinc(alpha))^2
+\addplot[thin,gray!80,dash dot] {
+  36*(abs(x)<1e-4 ? 1 : (sin(deg(pi*x/4))/(pi*x/4))^2)
+};
+\addlegendentry{$N^2\operatorname{sinc}^2\alpha$ ($N=6$)}
+\end{axis}
+\end{tikzpicture}

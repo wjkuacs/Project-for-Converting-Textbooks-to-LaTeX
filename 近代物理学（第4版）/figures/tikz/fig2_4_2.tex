@@ -1,0 +1,51 @@
+\begin{tikzpicture}[font=\small, scale=0.95]
+  % 左图：波函数 psi_n
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) rectangle (3.0,5.2);
+    \node[below=2pt] at (0.12,0) {$x=0$};
+    \node[below=2pt] at (2.85,0) {$x=a$};
+
+    % n=1
+    \draw[dashed, thin] (0,0.85) -- (3.0,0.85);
+    \node[left=2pt] at (0,0.85) {$\psi_1$};
+    \draw[thick, blue!80!black, smooth, domain=0:3.0, samples=80]
+      plot (\x, {0.85 + 0.55*sin(deg(pi*\x/3.0))});
+
+    % n=2
+    \draw[dashed, thin] (0,2.55) -- (3.0,2.55);
+    \node[left=2pt] at (0,2.55) {$\psi_2$};
+    \draw[thick, blue!80!black, smooth, domain=0:3.0, samples=80]
+      plot (\x, {2.55 + 0.55*sin(deg(2*pi*\x/3.0))});
+
+    % n=3
+    \draw[dashed, thin] (0,4.25) -- (3.0,4.25);
+    \node[left=2pt] at (0,4.25) {$\psi_3$};
+    \draw[thick, blue!80!black, smooth, domain=0:3.0, samples=80]
+      plot (\x, {4.25 + 0.55*sin(deg(3*pi*\x/3.0))});
+  \end{scope}
+
+  % 右图：概率密度 |psi_n|^2
+  \begin{scope}[shift={(4.8,0)}]
+    \draw[thick] (0,0) rectangle (3.0,5.2);
+    \node[below=2pt] at (0.12,0) {$x=0$};
+    \node[below=2pt] at (2.85,0) {$x=a$};
+
+    % |psi_1|^2
+    \draw[dashed, thin] (0,0.85) -- (3.0,0.85);
+    \node[left=2pt] at (0,0.85) {$|\psi_1|^2$};
+    \draw[thick, red!75!black, smooth, domain=0:3.0, samples=80]
+      plot (\x, {0.85 + 0.65*sin(deg(pi*\x/3.0))^2});
+
+    % |psi_2|^2
+    \draw[dashed, thin] (0,2.55) -- (3.0,2.55);
+    \node[left=2pt] at (0,2.55) {$|\psi_2|^2$};
+    \draw[thick, red!75!black, smooth, domain=0:3.0, samples=80]
+      plot (\x, {2.55 + 0.65*sin(deg(2*pi*\x/3.0))^2});
+
+    % |psi_3|^2
+    \draw[dashed, thin] (0,4.25) -- (3.0,4.25);
+    \node[left=2pt] at (0,4.25) {$|\psi_3|^2$};
+    \draw[thick, red!75!black, smooth, domain=0:3.0, samples=100]
+      plot (\x, {4.25 + 0.65*sin(deg(3*pi*\x/3.0))^2});
+  \end{scope}
+\end{tikzpicture}

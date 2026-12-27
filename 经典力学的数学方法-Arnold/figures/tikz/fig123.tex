@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  \def\rmin{0.85}
+  \def\rmax{1.75}
+
+  % Concentric bounding circles around O'
+  \draw[dashed, gray] (0,0) circle (\rmin);
+  \draw[dashed, gray] (0,0) circle (\rmax);
+  \fill (0,0) circle (1.5pt) node[below right, inner sep=1.5pt] {$O'$};
+
+  % Herpolhode curve bouncing smoothly between rmin and rmax with incommensurable frequency
+  \draw[thick, blue!75!black, domain=0:26.5, samples=500, variable=\t]
+    plot ({(1.30 + 0.45*cos(2.37*\t r))*cos(\t r)},
+          {(1.30 + 0.45*cos(2.37*\t r))*sin(\t r)});
+
+  % Angle alpha indicator between two consecutive outer tangency points
+  \draw[thin, gray] (0,0) -- (1.75,0);
+  \draw[thin, gray] (0,0) -- ({1.75*cos(152)},{1.75*sin(152)});
+  \draw[->, red!75!black] (0.42,0) arc[start angle=0, end angle=152, radius=0.42];
+  \node[red!75!black] at (0.12,0.56) {$\alpha$};
+\end{tikzpicture}

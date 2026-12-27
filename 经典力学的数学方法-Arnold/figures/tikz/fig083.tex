@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95, font=\small]
+  % 左图：q_1(t) = v cos(\varepsilon t) sin(\omega' t)
+  \begin{scope}
+    \draw[->] (-0.2,0) -- (5.1,0) node[right] {$t$};
+    \draw[->] (0,-1.45) -- (0,1.5) node[above] {$q_1$};
+    % 慢变包络线
+    \draw[dashed, red!75!black, domain=0:4.7, samples=80]
+      plot (\x, {1.15*cos(deg(\x*pi/3.6))});
+    \draw[dashed, red!75!black, domain=0:4.7, samples=80]
+      plot (\x, {-1.15*cos(deg(\x*pi/3.6))});
+    % 快振荡曲线
+    \draw[blue!75!black, line width=0.75pt, domain=0:4.7, samples=260]
+      plot (\x, {1.15*cos(deg(\x*pi/3.6))*sin(deg(\x*13.0))});
+    % 时刻刻度 T 和 2T
+    \draw (1.8,0.08) -- (1.8,-0.08) node[below] {$T$};
+    \draw (3.6,0.08) -- (3.6,-0.08) node[below] {$2T$};
+  \end{scope}
+
+  % 右图：q_2(t) = -v sin(\varepsilon t) cos(\omega' t)
+  \begin{scope}[xshift=6.4cm]
+    \draw[->] (-0.2,0) -- (5.1,0) node[right] {$t$};
+    \draw[->] (0,-1.45) -- (0,1.5) node[above] {$q_2$};
+    % 慢变包络线
+    \draw[dashed, red!75!black, domain=0:4.7, samples=80]
+      plot (\x, {1.15*sin(deg(\x*pi/3.6))});
+    \draw[dashed, red!75!black, domain=0:4.7, samples=80]
+      plot (\x, {-1.15*sin(deg(\x*pi/3.6))});
+    % 快振荡曲线
+    \draw[blue!75!black, line width=0.75pt, domain=0:4.7, samples=260]
+      plot (\x, {-1.15*sin(deg(\x*pi/3.6))*cos(deg(\x*13.0))});
+    % 时刻刻度 T 和 2T
+    \draw (1.8,0.08) -- (1.8,-0.08) node[below] {$T$};
+    \draw (3.6,0.08) -- (3.6,-0.08) node[below] {$2T$};
+  \end{scope}
+\end{tikzpicture}

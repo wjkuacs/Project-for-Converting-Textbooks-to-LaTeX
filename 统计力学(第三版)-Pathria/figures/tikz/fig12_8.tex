@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[
+    width=7.8cm,
+    height=5.6cm,
+    axis lines=left,
+    xmin=0, xmax=2.55,
+    ymin=0, ymax=2.25,
+    xtick={1, 2},
+    ytick={0, 0.5, 1.0, 1.5, 2.0},
+    xlabel={$(T/T_{\mathrm{c}}) \longrightarrow$},
+    ylabel={$C_0(T)/Nk \longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.14,0.5)}, anchor=south, rotate=0},
+    clip=false
+]
+    % Exact Bragg-Williams specific heat curve for T < Tc:
+    % Parametrized by x = L_0 * Tc / T from 0.05 to 6.0
+    % T/Tc = tanh(x)/x, C_0/Nk = x^2 / (cosh(x)^2 - x*coth(x))
+    \addplot[thick, domain=0.05:6.0, samples=120, smooth]
+        ({tanh(x)/x}, {x*x / (cosh(x)*cosh(x) - x*cosh(x)/sinh(x))});
+    % Jump discontinuity at T/Tc = 1 from 1.5 to 0
+    \draw[thick] (axis cs:1.0,1.5) -- (axis cs:1.0,0.0);
+    % C_0 = 0 for T > Tc
+    \draw[thick] (axis cs:1.0,0.0) -- (axis cs:2.45,0.0);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,105 @@
+\begin{tikzpicture}[
+    x=1.18cm, y=0.72cm,
+    >=Stealth,
+    axislabel/.style={font=\scriptsize, inner sep=1pt},
+    bandlabel/.style={font=\scriptsize, fill=white, inner sep=1.5pt},
+    tick/.style={line width=0.5pt}
+]
+    % Horizontal main axis
+    \draw[line width=0.75pt] (-0.35, 0) -- (11.55, 0);
+
+    % Left row titles
+    \node[axislabel, anchor=east] at (-0.62, 1.48) {能量 $h\nu\,(\mathrm{eV})$};
+    \node[axislabel, anchor=east] at (-0.62, 0.72) {波长 $\lambda\,(\mathrm{m})$};
+    \node[axislabel, anchor=east] at (-0.62, -0.72) {频率 $\nu\,(\mathrm{Hz})$};
+
+    % Ticks and labels (step = 2 orders of magnitude per unit)
+    \foreach \i/\eexp/\lexp/\fexp in {
+        0/{-12}/{6}/{2},
+        1/{-10}/{4}/{4},
+        2/{-8}/{2}/{6},
+        3/{-6}/{0}/{8},
+        4/{-4}/{-2}/{10},
+        5/{-2}/{-4}/{12},
+        6/{0}/{-6}/{14},
+        7/{2}/{-8}/{16},
+        8/{4}/{-10}/{18},
+        9/{6}/{-12}/{20},
+        10/{8}/{-14}/{22},
+        11/{10}/{-16}/{24}
+    } {
+        \draw[tick] (\i, 0) -- (\i, 0.16);
+        \node[axislabel, font=\tiny, scale=0.84] at (\i, 1.48) {$1.2{\times}10^{\eexp}$};
+        \node[axislabel, font=\tiny] at (\i, 0.72) {$10^{\lexp}$};
+        \node[axislabel, font=\tiny] at (\i, -0.72) {$3{\times}10^{\fexp}$};
+    }
+
+    % ===== Top band row: 无线电 | 红外线 | 紫外线 | γ射线 =====
+    \def\yA{-1.55}
+    % 无线电: left edge to 1 mm (x = 4.5)
+    \draw[line width=0.55pt] (4.5, \yA-0.25) -- (4.5, \yA+0.25);
+    \draw[->, line width=0.55pt] (4.5, \yA) -- (-0.25, \yA);
+    \node[bandlabel] at (2.15, \yA) {无线电波};
+
+    % 红外线: 1 mm (x=4.5) to ~780 nm (x=6.05)
+    \draw[<->, line width=0.55pt] (4.5, \yA) -- (6.05, \yA);
+    \node[bandlabel] at (5.28, \yA) {红外线};
+    \draw[line width=0.55pt] (6.05, \yA-0.25) -- (6.05, \yA+0.25);
+
+    % 紫外线: ~380 nm (x=6.21) to 10 nm (x=7.0)
+    \draw[line width=0.55pt] (6.21, \yA-0.25) -- (6.21, \yA+0.25);
+    \draw[line width=0.55pt] (7.0, \yA-0.25) -- (7.0, \yA+0.25);
+    \node[bandlabel, inner sep=1pt] at (6.605, \yA) {紫外线};
+
+    % γ射线: 10^-10 m (x=8.0) rightward
+    \draw[line width=0.55pt] (8.0, \yA-0.25) -- (8.0, \yA+0.25);
+    \draw[->, line width=0.55pt] (8.0, \yA) -- (11.50, \yA);
+    \node[bandlabel] at (9.45, \yA) {$\gamma$射线};
+
+    % ===== Second band row: 射频 | X射线 | 可见光 =====
+    \def\yB{-2.40}
+    % 射频: 300 kHz (x=1.5) to 300 GHz (x=4.5)
+    \draw[line width=0.55pt] (1.5, \yB-0.25) -- (1.5, \yB+0.25);
+    \draw[line width=0.55pt] (4.5, \yB-0.25) -- (4.5, \yB+0.25);
+    \draw[<->, line width=0.55pt] (1.5, \yB) -- (4.5, \yB);
+    \node[bandlabel] at (3.0, \yB) {射频};
+
+    % 可见光 callout from gap between 6.05 and 6.21
+    \draw[<-, line width=0.55pt] (6.13, \yA-0.15) -- (6.13, -3.15) -- (6.52, -3.15);
+    \node[axislabel, anchor=west] at (6.56, -3.15) {可见光};
+
+    % X射线: 10 nm (x=7.0) to 0.01 nm (x=8.5)
+    \draw[line width=0.55pt] (7.0, \yB-0.25) -- (7.0, \yB+0.25);
+    \draw[line width=0.55pt] (8.5, \yB-0.25) -- (8.5, \yB+0.25);
+    \draw[<->, line width=0.55pt] (7.0, \yB) -- (8.5, \yB);
+    \node[bandlabel] at (7.75, \yB) {X射线};
+
+    % ===== Third band row: 微波 =====
+    \def\yC{-3.20}
+    % 微波: 300 MHz (x=3.0) to 300 GHz (x=4.5)
+    \draw[line width=0.55pt] (3.0, \yC-0.25) -- (3.0, \yC+0.25);
+    \draw[line width=0.55pt] (4.5, \yC-0.25) -- (4.5, \yC+0.25);
+    \draw[<->, line width=0.55pt] (3.0, \yC) -- (4.5, \yC);
+    \node[bandlabel] at (3.75, \yC) {微波};
+
+    % ===== Fourth band row: 广播电视 / 调幅 / 调频 =====
+    \def\yD{-4.05}
+    \draw[line width=0.55pt] (1.15, \yD-0.25) -- (1.15, \yD+0.25);
+    \draw[->, line width=0.55pt] (0.55, \yD) -- (1.15, \yD);
+    \node[axislabel, anchor=east] at (0.50, \yD) {广播电视};
+
+    \node[axislabel] at (1.82, \yD) {调幅};
+    \draw[line width=0.55pt] (2.48, \yD-0.25) -- (2.48, \yD+0.25);
+
+    \node[axislabel] at (2.96, \yD) {调频};
+    \draw[line width=0.55pt] (3.44, \yD-0.25) -- (3.44, \yD+0.25);
+    \draw[->, line width=0.55pt] (3.92, \yD) -- (3.44, \yD);
+
+    % ===== Fifth band row: 移动通信 =====
+    \def\yE{-4.95}
+    \draw[line width=0.55pt] (2.72, \yE-0.25) -- (2.72, \yE+0.25);
+    \draw[->, line width=0.55pt] (2.25, \yE) -- (2.72, \yE);
+    \node[axislabel, align=center] at (3.08, \yE) {移动\\通信};
+    \draw[line width=0.55pt] (3.44, \yE-0.25) -- (3.44, \yE+0.25);
+    \draw[->, line width=0.55pt] (3.92, \yE) -- (3.44, \yE);
+\end{tikzpicture}

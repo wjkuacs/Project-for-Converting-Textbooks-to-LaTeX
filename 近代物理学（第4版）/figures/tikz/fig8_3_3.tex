@@ -1,0 +1,36 @@
+% 图 8.3.3  拉姆绍尔-汤生效应 (Ar, Kr, Xe 低能电子总散射截面)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=9.2cm,
+    height=5.8cm,
+    xmin=0, xmax=35,
+    ymin=0, ymax=38,
+    xlabel={电子能量 $E\text{ (eV)}$},
+    ylabel={总散射截面 $\sigma\;(10^{-16}\,\mathrm{cm}^2)$},
+    xtick={0,5,10,15,20,25,30,35},
+    ytick={0,10,20,30},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+    legend pos=north east,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+  ]
+    % Xe
+    \addplot[smooth, thick, red!75!black] coordinates {
+      (0.1, 22) (0.3, 8) (0.65, 2.2) (1.2, 4.5) (2.5, 13) (4.5, 27) (6.5, 34.5) (9, 32) (13, 25) (20, 18) (30, 13) (35, 11.5)
+    };
+    \addlegendentry{Xe}
+
+    % Kr
+    \addplot[smooth, thick, dashed, blue!75!black] coordinates {
+      (0.1, 14) (0.35, 5) (0.7, 1.8) (1.5, 3.8) (3.5, 12) (6.5, 21) (10, 24.5) (14, 22) (20, 17) (30, 12) (35, 10.5)
+    };
+    \addlegendentry{Kr}
+
+    % Ar
+    \addplot[smooth, thick, dashdotted, green!55!black] coordinates {
+      (0.1, 8) (0.35, 2.5) (0.6, 0.9) (1.5, 2.2) (4, 6.5) (8, 13) (12.5, 17.5) (16, 16) (22, 12.5) (30, 9.5) (35, 8.5)
+    };
+    \addlegendentry{Ar}
+  \end{axis}
+\end{tikzpicture}

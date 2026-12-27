@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % 平行四边形干涉回路 ABCD
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2.8,0);
+  \coordinate (D) at (1.2,1.9);
+  \coordinate (C) at (4.0,1.9);
+  % 三块单晶硅片
+  \draw[line width=3pt,cyan!50!black] (-0.3,-0.25) -- (0.3,0.25);
+  \draw[line width=3pt,cyan!50!black] (2.5,-0.25) -- (3.1,0.25);
+  \draw[line width=3pt,cyan!50!black] (0.9,1.65) -- (1.5,2.15);
+  \draw[line width=3pt,cyan!50!black] (3.7,1.65) -- (4.3,2.15);
+  % 中子束路径
+  \draw[->,very thick,orange!85!black] (-1.2,0) -- (A);
+  \node[left,font=\footnotesize] at (-1.2,0) {热中子束};
+  \draw[->,very thick,blue!75!black] (A) -- (B) node[midway,below,font=\footnotesize] {$l$};
+  \draw[->,very thick,blue!75!black] (B) -- (C);
+  \draw[->,very thick,teal!75!black] (A) -- (D);
+  \draw[->,very thick,teal!75!black] (D) -- (C) node[midway,above,font=\footnotesize] {$l$};
+  \draw[->,very thick,red!75!black] (C) -- (5.1,1.9) node[right,font=\footnotesize] {探测器};
+  \node[below left] at (A) {$A$};
+  \node[below right] at (B) {$B$};
+  \node[above left] at (D) {$D$};
+  \node[above right] at (C) {$C$};
+  % 绕 AB 轴转动提示
+  \draw[dashed,gray] (-0.5,0) -- (3.5,0);
+  \node[right,font=\footnotesize,gray!80!black] at (3.5,0) {转轴};
+  \node[font=\footnotesize] at (2.0,0.95) {面积 $S$};
+\end{tikzpicture}

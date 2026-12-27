@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  % Helper macro for 9 discrete diffraction spots
+  \foreach \shift/\lbl/\w in {-3.0/(a)/0.14, -1.2/(b)/0.38, 0.6/(c)/0.68, 2.4/(d)/0.0} {
+    \begin{scope}[shift={(\shift,0)}]
+      \foreach \y in {-0.8,-0.6,-0.4,-0.2,0,0.2,0.4,0.6,0.8} {
+        \fill[black!70] (0,\y) circle (1.2pt);
+      }
+      \ifdim \w pt > 0pt
+        \fill[black!85] (-0.35,-1.0) rectangle (0.35,-\w);
+        \fill[black!85] (-0.35,\w) rectangle (0.35,1.0);
+      \else
+        % (d) block only 0 order
+        \fill[black!85] (-0.28,-0.1) rectangle (0.28,0.1);
+      \fi
+      \node at (0,-1.25) {\lbl};
+    \end{scope}
+  }
+  % Order labels on the right
+  \foreach \y/\t in {0.8/+4, 0.6/+3, 0.4/+2, 0.2/+1, 0/0, -0.2/-1, -0.4/-2, -0.6/-3, -0.8/-4} {
+    \node[right] at (2.82,\y) {$\t$};
+  }
+\end{tikzpicture}

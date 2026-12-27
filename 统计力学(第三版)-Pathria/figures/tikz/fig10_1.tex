@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % 上半图：二体势函数 u_ij(r_ij)
+  \begin{scope}[yshift=3.4cm]
+    \draw[->] (0,0) -- (4.8,0) node[right] {$r_{ij}$};
+    \draw[->] (0,-1.45) -- (0,2.2) node[left=2pt,pos=0.397] {$0$};
+    \draw[->,thick] (-0.55,-0.55) -- (-0.55,0.65);
+    \node[left=1pt] at (-0.55,0.05) {$u_{ij}$};
+    % u_ij 曲线 (Lennard-Jones 示意图，裁剪到坐标轴范围内)
+    \begin{scope}
+      \clip (0,-1.45) rectangle (4.6,2.15);
+      \draw[thick,blue!75!black,smooth,samples=120,domain=0.96:4.5]
+        plot (\x, {0.81*((1.15/\x)^12 - 2*(1.15/\x)^6)});
+    \end{scope}
+    % 标注 r_0
+    \draw[dashed,gray!80] (1.15,0) -- (1.15,-0.81);
+    \node[below right=-1pt,inner sep=1pt] at (1.15,-0.02) {$r_{0}$};
+  \end{scope}
+
+  % 竖直对齐虚线（连接两图 r_0 与零点）
+  \draw[dashed,gray!65] (1.02,2.59) -- (1.02,-0.65);
+  \draw[dashed,gray!65] (1.15,2.59) -- (1.15,-0.05);
+
+  % 下半图：迈耶函数 f_ij(r_ij) = exp(-beta u_ij) - 1
+  \begin{scope}
+    \draw[->] (0,0) -- (4.8,0) node[right] {$r_{ij}$};
+    \draw[->] (0,-1.5) -- (0,1.45);
+    \node[left=2pt] at (0,0.9) {$+1$};
+    \node[left=2pt] at (0,0) {$0$};
+    \node[left=2pt] at (0,-1.0) {$-1$};
+    \draw[->,thick] (-0.55,-0.55) -- (-0.55,0.65);
+    \node[left=1pt] at (-0.55,0.05) {$f_{ij}$};
+    % f_ij 曲线 (beta*eps = 0.45 示意，避免小 x 时幂次溢出)
+    \draw[thick,red!75!black] (0.05,-1.0) -- (0.88,-1.0);
+    \draw[thick,red!75!black,smooth,samples=100,domain=0.88:4.5]
+      plot (\x, {exp(-0.45*((1.15/\x)^12 - 2*(1.15/\x)^6)) - 1});
+    \node[below right=-1pt,inner sep=1pt] at (1.15,-0.02) {$r_{0}$};
+  \end{scope}
+\end{tikzpicture}

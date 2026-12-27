@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  % Lower electronic state v=0..5
+  \foreach \v/\y in {0/0.0, 1/0.46, 2/0.89, 3/1.28, 4/1.64, 5/1.96} {
+    \draw[thick] (0.1, \y) -- (6.0, \y);
+    \node[anchor=west, font=\scriptsize] at (6.05, \y) {\v};
+  }
+  \node[above, font=\scriptsize] at (6.15, 2.08) {$v$};
+
+  % Upper electronic state v'=0..5 (anharmonic, converging spacing)
+  \foreach \v/\y in {0/3.0, 1/3.70, 2/4.32, 3/4.85, 4/5.28, 5/5.60} {
+    \draw[thick] (0.1, \y) -- (6.0, \y);
+    \node[anchor=west, font=\scriptsize] at (6.05, \y) {\v};
+  }
+  \node[above, font=\scriptsize] at (6.15, 5.72) {$v'$};
+
+  % Transitions v' <- 0
+  \foreach \x/\yt in {0.8/3.0, 1.85/3.70, 2.75/4.32, 3.55/4.85, 4.22/5.28, 4.78/5.60} {
+    \draw[-Latex, thick, blue!75!black] (\x, 0.0) -- (\x, \yt);
+    \draw[dashed, gray] (\x, 0.0) -- (\x, -0.45);
+  }
+
+  % Absorption spectrum strip (converging bands -> continuum)
+  \fill[black!55] (0.1, -1.2) rectangle (6.0, -0.45);
+  \foreach \x in {0.8, 1.85, 2.75, 3.55, 4.22, 4.78} {
+    \draw[line width=1.1pt, white] (\x, -1.2) -- (\x, -0.45);
+  }
+  \foreach \x in {5.15, 5.38, 5.56, 5.70, 5.82, 5.91} {
+    \draw[line width=0.6pt, white!85!black] (\x, -1.2) -- (\x, -0.45);
+  }
+  \draw[-Latex, thin] (2.4, -1.5) -- (3.8, -1.5) node[right] {$\tilde{\nu}$};
+\end{tikzpicture}

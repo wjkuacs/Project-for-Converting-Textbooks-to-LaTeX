@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.88]
+  % (a) 结构与光路
+  \begin{scope}
+    % 四面反射镜 M1, M2, M3, M4
+    \draw[ultra thick] (-0.3,2.2) -- (0.3,2.8) node[above] {$M_1$};
+    \draw[ultra thick] (-0.3,-2.2) -- (0.3,-2.8) node[below] {$M_4$};
+    \draw[ultra thick] (1.7,0.4) -- (2.3,1.0) node[above] {$M_2$};
+    \draw[ultra thick] (1.7,-0.4) -- (2.3,-1.0) node[below] {$M_3$};
+    % 入射平行光
+    \draw[blue!70!black,->] (-2.2,2.5) -- (0,2.5) -- (2.0,0.7) -- (2.7,0.7);
+    \draw[teal!70!black,->] (-2.2,-2.5) -- (0,-2.5) -- (2.0,-0.7) -- (2.7,-0.7);
+    % 双孔屏 S1, S2
+    \draw[very thick] (2.7,-1.4) -- (2.7,-0.85);
+    \draw[very thick] (2.7,-0.55) -- (2.7,0.55);
+    \draw[very thick] (2.7,0.85) -- (2.7,1.4);
+    \node[above right,font=\footnotesize] at (2.7,0.7) {$S_1$};
+    \node[below right,font=\footnotesize] at (2.7,-0.7) {$S_2$};
+    % 透镜与像面
+    \draw[thick,blue!50!black] (3.6,-1.2) to[out=75,in=-75] (3.6,1.2) to[out=-105,in=105] (3.6,-1.2);
+    \draw[very thick] (5.4,-1.2) -- (5.4,1.2) node[above] {像面};
+    \draw[blue!70!black,->] (2.7,0.7) -- (3.6,0.7) -- (5.4,0);
+    \draw[teal!70!black,->] (2.7,-0.7) -- (3.6,-0.7) -- (5.4,0);
+    % 基线 h 与间隔 d
+    \draw[<->] (-0.6,-2.5) -- (-0.6,2.5) node[midway,left,fill=white,inner sep=1pt] {$h$};
+    \draw[<->] (3.0,-0.7) -- (3.0,0.7) node[midway,right,fill=white,inner sep=1pt] {$d$};
+    \node at (1.5,-3.2) {(a) 结构与光路};
+  \end{scope}
+  % (b) 等效光程差分析
+  \begin{scope}[shift={(8.8,0)}]
+    \fill[red!70!black] (0,1.4) circle (2pt) node[right] {$S_1'$};
+    \fill[red!70!black] (0,-1.4) circle (2pt) node[right] {$S_2'$};
+    \draw[<->] (0.35,-1.4) -- (0.35,1.4) node[midway,right] {$h$};
+    \draw[blue!70!black,->] (-2.2,1.9) -- (0,1.4);
+    \draw[blue!70!black,->] (-2.2,-0.9) -- (0,-1.4);
+    \draw[dashed,gray] (-2.2,0) -- (0,0);
+    \draw[red!70!black] (-0.35,-1.31) -- (0,1.4);
+    \node[below left,font=\footnotesize] at (-1.0,-1.2) {$\delta(\Delta L)=h\Delta\theta'$};
+    \node at (-0.6,-3.2) {(b) 分析光程差之差};
+  \end{scope}
+\end{tikzpicture}

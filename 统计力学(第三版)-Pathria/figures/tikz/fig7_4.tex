@@ -1,0 +1,39 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.2cm,
+    height=6.0cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0, xmax=3.15,
+    ymin=0, ymax=2.25,
+    xtick={0,1,2,3},
+    ytick={0,0.5,1.0,1.5,1.925},
+    yticklabels={$0$,$0.5$,$1.0$,$1.5$,$1.925$},
+    xlabel={$(T/T_{\mathrm{c}})\longrightarrow$},
+    ylabel={$(C_{V}/Nk)\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.14,0.5)}, anchor=south},
+    tick style={black, semithick},
+    no markers,
+  ]
+    \addplot[blue!75!black, thick, smooth] coordinates {
+      (0.0000,0.0000) (0.0400,0.0154) (0.0800,0.0436) (0.1200,0.0800) (0.1600,0.1232)
+      (0.2000,0.1722) (0.2400,0.2264) (0.2800,0.2853) (0.3200,0.3486) (0.3600,0.4159)
+      (0.4000,0.4872) (0.4400,0.5620) (0.4800,0.6404) (0.5200,0.7221) (0.5600,0.8070)
+      (0.6000,0.8950) (0.6400,0.9859) (0.6800,1.0798) (0.7200,1.1765) (0.7600,1.2759)
+      (0.8000,1.3779) (0.8400,1.4825) (0.8800,1.5897) (0.9200,1.6993) (0.9600,1.8113)
+      (1.0000,1.9257)
+    };
+    \addplot[blue!75!black, thick, smooth] coordinates {
+      (1.0000,1.9257) (1.0050,1.9218) (1.0100,1.9180) (1.0200,1.9106) (1.0400,1.8964)
+      (1.0700,1.8766) (1.1000,1.8585) (1.1500,1.8314) (1.2000,1.8076) (1.2800,1.7751)
+      (1.3600,1.7481) (1.4500,1.7226) (1.5500,1.6992) (1.6800,1.6744) (1.8200,1.6530)
+      (2.0000,1.6314) (2.2000,1.6128) (2.4000,1.5983) (2.6000,1.5866) (2.8000,1.5771)
+      (3.0000,1.5692)
+    };
+    \draw[black!55, densely dashed] (axis cs:0,1.5) -- (axis cs:3.05,1.5);
+    \draw[black!55, densely dashed] (axis cs:0,1.9257) -- (axis cs:1.0,1.9257);
+    \draw[black!55, densely dotted] (axis cs:1.0,0) -- (axis cs:1.0,1.9257);
+    \node[font=\small, rotate=58] at (axis cs:0.62,0.82) {$C_{V} \propto T^{3/2}$};
+  \end{axis}
+\end{tikzpicture}

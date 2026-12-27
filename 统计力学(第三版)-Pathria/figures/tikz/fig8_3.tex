@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.95, font=\small]
+  % 左侧 B=0 连续能级矩形
+  \fill[pattern=north east lines, pattern color=gray!65] (0,0) rectangle (1.3,4.2);
+  \draw[thick] (0,0) rectangle (1.3,4.2);
+  \node[above=4pt] at (0.65,4.2) {$B=0$};
+
+  % 右侧 B>0 朗道能级
+  \node[above=4pt] at (4.4,4.2) {$B>0$};
+  \foreach \j/\y in {0/0.42, 1/1.26, 2/2.10, 3/2.94, 4/3.78} {
+    \draw[very thick] (3.4,\y) -- (5.4,\y) node[right=3pt] {$j=\j$};
+  }
+
+  % 从 B=0 区域汇集到朗道能级
+  \foreach \j/\ylow/\yhigh/\ymid in {0/0/0.84/0.42, 1/0.84/1.68/1.26, 2/1.68/2.52/2.10, 3/2.52/3.36/2.94, 4/3.36/4.20/3.78} {
+    \draw[thin] (1.3,\ylow) -- (3.4,\ymid);
+    \draw[thin] (1.3,\yhigh) -- (3.4,\ymid);
+    \draw[thin] (0,\yhigh) -- (1.3,\yhigh);
+  }
+
+  % 左侧间距标注
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thin] (0.65,0) -- (0.65,0.84)
+    node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$\dfrac{e\hbar}{mc}B$};
+
+  % 右侧间距标注
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, thin] (4.85,0.42) -- (4.85,1.26)
+    node[midway, left=2pt, fill=white, inner sep=1pt, font=\footnotesize] {$\dfrac{e\hbar}{mc}B$};
+\end{tikzpicture}

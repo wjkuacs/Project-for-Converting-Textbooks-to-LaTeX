@@ -1,0 +1,633 @@
+% 第一篇导语（对应原书 PDF p.14）
+\noindent 物理学的规律是一种客观存在，它不依赖我们所采用的不同数学描述手段或采用的不同坐标系而改变。选取恰当的数学方法来描述物理体系，对我们深入了解和掌握物理学的规律是十分重要的。
+
+在经典物理学中，对一个物理体系的运动学及动力学的研究就是把物理系统进行理想化、线性化。在一般情况下，对已线性化的物理体系的研究，已能满足人们分析该系统行为规律的要求。因此线性空间及其上的分析是用来描述这一大类物理体系的强有力的手段，它是经典物理学中数学方法的基础。只有掌握了线性空间的分析方法，才能进一步去学习研究更为复杂的非线性物理系统的数学描述，进而去探索更为复杂的物理世界。
+
+\chapter{$\mathbf{R}^3$ 空间的向量分析}
+
+\section{向量的概念}
+
+回顾经典力学中所熟悉的向量的概念，即在二维平面上或三维欧氏空间中，我们定义了有方向和大小（即长度，这需要在空间中引入度量）的一种量，称为向量，记为 $\bm{A}, \bm{B}, \bm{C}, \cdots$ 等，其长度记为 $|\bm{A}|, |\bm{B}|, |\bm{C}|, \cdots$，称为向量的模。同时引入了向量的加法运算规则，即三角形法则，或称为平行四边形法则，如图~\ref{fig:1.1.1} 和图~\ref{fig:1.1.2} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig1_1_1.tex}
+  \captionof{figure}{向量的三角形法则}
+  \label{fig:1.1.1}
+\end{center}
+
+\begin{center}
+  \input{figures/tikz/fig1_1_2.tex}
+  \captionof{figure}{多个向量相加的多边形法则}
+  \label{fig:1.1.2}
+\end{center}
+
+由几何作图易验证：$\bm{A}+\bm{B}+\bm{C}=(\bm{A}+\bm{B})+\bm{C}=\bm{A}+(\bm{B}+\bm{C})$。同时我们可以定义向量 $\bm{A}$ 的逆向量 $-\bm{A}$，它与向量 $\bm{A}$ 的长度相等即 $|-\bm{A}|=|\bm{A}|$，但方向相反。因此有 $\bm{A}-\bm{B}=\bm{A}+(-\bm{B})$。
+
+我们还可以进一步定义任意两个向量 $\bm{A}, \bm{B}$ 的标量积即“$\cdot$”乘和向量积即“$\times$”乘：
+\begin{align}
+  \bm{A} \cdot \bm{B} &= |\bm{A}| \cdot |\bm{B}| \cos\theta \label{eq:1.1.1} \\
+  \bm{A} \times \bm{B} &= \bm{e} |\bm{A}| |\bm{B}| \sin\theta \label{eq:1.1.2}
+\end{align}
+其中 $\theta$ 为 $\bm{A}$ 和 $\bm{B}$ 的夹角，$\bm{e}$ 为单位向量，它垂直于 $\bm{A}$ 和 $\bm{B}$ 所在的平面，方向由 $\bm{A}$ 到 $\bm{B}$ 以右手螺旋法则而定。
+
+从上面的向量的定义及运算，我们可以看出：不需要引入任何坐标系，就可以对向量进行我们所定义的运算。例如，我们并不需要引入坐标系，即可证明 Schwarz 不等式
+\begin{equation}
+  (\bm{A}\cdot\bm{B})^2 \leqslant |\bm{A}|^2 \cdot |\bm{B}|^2 \label{eq:1.1.3}
+\end{equation}
+\begin{proof}
+\begin{align*}
+  (\bm{A}\cdot\bm{B})^2 &= (\bm{A}\cdot\bm{B})(\bm{A}\cdot\bm{B}) \\
+  &= |\bm{A}||\bm{B}|\cos\theta \, |\bm{A}||\bm{B}|\cos\theta \\
+  &= |\bm{A}|^2 |\bm{B}|^2 \cos^2\theta \\
+  &\leqslant |\bm{A}|^2 |\bm{B}|^2
+\end{align*}
+\end{proof}
+
+因此向量是几何空间中客观存在的量，它是不依赖于坐标系而客观存在的，正如我们物理世界中的物理规律也是不依赖于坐标系选取的。正是这种“不依赖坐标系选择”的共同特征，使得我们用向量空间及其上的分析来描述物理学的规律成为可能，这也是我们学习向量分析的重要性所在。
+
+当我们用向量分析的方法来定量地研究物理系统的变化规律时，例如向量的大小和方向随时间和空间是如何变化时，我们必须在空间中引入坐标系（度量已自然包含在引入的坐标系中，时间可作为空间中的一个参数引入）。由于引入的坐标系不同，对向量的描述也不一样，但对于同一个向量，由于它是空间中客观存在的量，在不同的坐标系下的描述是等价的。
+
+\section{$\mathbf{R}^3$ 空间的向量代数}
+
+$\mathbf{R}^3$ 空间就是三维 Euclidean（欧几里得）空间，即三维正交实向量空间，简称三维欧氏空间。我们研究物理规律往往是在这一空间中研究物理客体位形的变化及其动力学问题。当我们用分析的手段来研究时，首先我们在这 $\mathbf{R}^3$ 空间中给定一个单位长度的度量，其次要选定一个原点和通过该原点按右手螺旋法则给出的三个正交的固定的单位向量 $\bm{e}_x, \bm{e}_y, \bm{e}_z$，并以单位向量为坐标轴的方向建立起三个正交的无穷长的刚性坐标轴，这就在 $\mathbf{R}^3$ 空间中引入了 Descartes（笛卡儿）坐标系，或称为 Cartesian 坐标系。因此 $\mathbf{R}^3$ 空间中的每一点都是位置向量，用 $\bm{r} = x\bm{e}_x + y\bm{e}_y + z\bm{e}_z$ 来表征，其中 $x, y, z \in \mathbf{R}$，为 $\bm{r}$ 在三个轴上的投影，如图~\ref{fig:1.2.1} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig1_2_1.tex}
+  \captionof{figure}{右手笛卡儿坐标系中的位置向量}
+  \label{fig:1.2.1}
+\end{center}
+
+$\bm{r}$ 也可以用这三个投影参数来表示，即 $\bm{r} = (x, y, z)$。因此 $\mathbf{R}^3$ 空间也就是所有 $\bm{r}$ 向量的集合，其中包含了特殊的原点向量 $\bm{0} = 0\bm{e}_x + 0\bm{e}_y + 0\bm{e}_z$，它是个无方向性无长度的特殊向量，是个奇异向量。
+
+代数——就是指代数系统，所谓代数系统是指在元素间定义了合成法则的元素的集合。下面我们将给出 $\mathbf{R}^3$ 空间的向量代数——即给出 $\mathbf{R}^3$ 中向量间的合成法则，并在 Descartes（笛卡儿）坐标系下给出向量代数的具体运算。\footnote{向量代数的结合运算，正如上节所定义的向量的“$+$”、“$\cdot$”、“$\times$”运算，是不需要引入坐标系的，但要得到具体的数值结果，就需要引入坐标系。}
+
+我们对 $\mathbf{R}^3$ 中的向量可定义如下的合成法则：
+
+\subsection*{1. 加法}
+
+对于 $\mathbf{R}^3$ 中的任意的两个向量 $\bm{A} = A_1\bm{e}_1 + A_2\bm{e}_2 + A_3\bm{e}_3$，$\bm{B} = B_1\bm{e}_1 + B_2\bm{e}_2 + B_3\bm{e}_3$，其中 $\bm{e}_1 = \bm{e}_x, \bm{e}_2 = \bm{e}_y, \bm{e}_3 = \bm{e}_z$ 是 $x, y, z$ 三个坐标轴上的单位向量（以下皆同）。则其加法定义为：
+\begin{equation}
+  \bm{A} + \bm{B} = (A_1 + B_1)\bm{e}_1 + (A_2 + B_2)\bm{e}_2 + (A_3 + B_3)\bm{e}_3 \label{eq:1.2.1}
+\end{equation}
+由定义可以看出：
+\begin{equation}
+  \bm{A} + \bm{B} = \bm{B} + \bm{A} \label{eq:1.2.2}
+\end{equation}
+作为零向量 $\bm{0}$，它与任何向量相加都等于该向量本身，即
+\begin{equation}
+  \bm{0} + \bm{A} = \bm{A} \label{eq:1.2.3}
+\end{equation}
+同时有 $\bm{A} - \bm{A} = \bm{A} + (-\bm{A}) = \bm{0}$，一般 $\bm{0}$ 记为 $0$ 即可，可得
+\begin{equation}
+  \bm{A} - \bm{B} = (A_1 - B_1)\bm{e}_1 + (A_2 - B_2)\bm{e}_2 + (A_3 - B_3)\bm{e}_3 \label{eq:1.2.4}
+\end{equation}
+
+\subsection*{2. 数乘向量}
+
+对于任何一个实数 $\alpha \in \mathbf{R}$，有
+\begin{equation}
+  \alpha \bm{A} = \alpha A_1 \bm{e}_1 + \alpha A_2 \bm{e}_2 + \alpha A_3 \bm{e}_3 \label{eq:1.2.5}
+\end{equation}
+即 $\alpha$ 把 $\bm{A}$ 的模 $|\bm{A}|$ 扩大了 $|\alpha|$ 倍，即 $|\alpha\bm{A}| = |\alpha||\bm{A}|$，这一结论很容易从 Descartes（笛卡儿）坐标系中向量 $\bm{A}$ 的模为 $|\bm{A}| = \sqrt{A_1^2 + A_2^2 + A_3^2}$ 的运算得证。
+
+由上面加法和数乘的定义，我们很容易证明 $\mathbf{R}^3$ 中的元素即向量满足以下的分配律：
+\begin{align}
+  \alpha(\bm{A} + \bm{B}) &= \alpha\bm{A} + \alpha\bm{B} \label{eq:1.2.6} \\
+  (\alpha + \beta)\bm{A} &= \alpha\bm{A} + \beta\bm{A} \label{eq:1.2.7} \\
+  (\alpha\beta)\bm{A} &= \alpha(\beta\bm{A}) \label{eq:1.2.8}
+\end{align}
+其中 $\alpha, \beta \in \mathbf{R}$。一般来讲，定义了加法和数乘运算且满足以上规律的元素集合称为线性向量空间或简称线性空间（这在第三章一般线性空间中将给出严格定义）。
+
+\subsection*{3. 向量的标量积}
+
+由 \eqref{eq:1.1.1} 式所定义的 $\bm{A}$ 和 $\bm{B}$ 的标量积，当 $\bm{A}$ 和 $\bm{B}$ 相互垂直时，其标量积 $\bm{A}\cdot\bm{B} = 0$，故在 Descartes（笛卡儿）坐标系中，基向量满足 $\bm{e}_1\cdot\bm{e}_2 = \bm{e}_2\cdot\bm{e}_3 = \bm{e}_3\cdot\bm{e}_1 = 0$，而 $\bm{e}_1\cdot\bm{e}_1 = \bm{e}_2\cdot\bm{e}_2 = \bm{e}_3\cdot\bm{e}_3 = 1$，则 $\bm{A}$ 和 $\bm{B}$ 的标量积为：
+\begin{align}
+  \bm{A}\cdot\bm{B} &= (A_1\bm{e}_1 + A_2\bm{e}_2 + A_3\bm{e}_3)\cdot(B_1\bm{e}_1 + B_2\bm{e}_2 + B_3\bm{e}_3) \nonumber \\
+  &= A_1 B_1 \bm{e}_1\cdot\bm{e}_1 + A_1 B_2 \bm{e}_1\cdot\bm{e}_2 + A_1 B_3 \bm{e}_1\cdot\bm{e}_3 \nonumber \\
+  &\quad + A_2 B_1 \bm{e}_2\cdot\bm{e}_1 + A_2 B_2 \bm{e}_2\cdot\bm{e}_2 + A_2 B_3 \bm{e}_2\cdot\bm{e}_3 \nonumber \\
+  &\quad + A_3 B_1 \bm{e}_3\cdot\bm{e}_1 + A_3 B_2 \bm{e}_3\cdot\bm{e}_2 + A_3 B_3 \bm{e}_3\cdot\bm{e}_3 \nonumber \\
+  &= A_1 B_1 + A_2 B_2 + A_3 B_3 \nonumber \\
+  &= \sum_{i=1}^3 A_i B_i \label{eq:1.2.9}
+\end{align}
+
+为了方便复杂的运算，我们先介绍两种运算规则符号：
+
+\noindent\textbf{(1) Einstein（爱因斯坦）求和约定}\quad
+对于一个向量 $\bm{A}$ 记为
+\begin{equation}
+  \bm{A} = A_i \bm{e}_i \quad (i = 1, 2, 3) = \sum_{i=1}^3 A_i \bm{e}_i = A_1\bm{e}_1 + A_2\bm{e}_2 + A_3\bm{e}_3 \label{eq:1.2.10}
+\end{equation}
+此约定为：在同一代数项中见到两个重复指标 $i$ 就自动进行求和（除非特别指出该重复指标不求和）。我们称求和指标“$i$”为“哑标”，因为对一个 $\bm{A}$，它可表示为 $\bm{A} = A_i\bm{e}_i$，也可表示为 $\bm{A} = A_j\bm{e}_j = \sum_{j=1}^3 A_j\bm{e}_j$，即 $A_i\bm{e}_i = A_j\bm{e}_j$ 与求和指标的具体字母 $i, j$ 无关，故称“哑标”。
+
+对求和指标有严格的规定：即任一代数项中同一求和指标不能超过 2 个，例如
+\[
+  A_i B_j C_i D_j = \sum_{i=1}^3 A_i C_i \sum_{j=1}^3 B_j D_j
+\]
+而 $A_i B_i C_i D_j$ 则是一种错误的求和表示，这一项中出现三个相同的 $i$ 指标，它无法在 Einstein（爱因斯坦）求和约定规则中进行运算。
+
+\noindent\textbf{(2) Kronecker delta（克罗内克 $\delta$）符号}\quad
+定义
+\begin{equation}
+  \delta_{ij} = \begin{cases}
+    0, & i \neq j, \\
+    1, & i = j.
+  \end{cases} \label{eq:1.2.11}
+\end{equation}
+这一符号很方便地表示向量内积的正交性，并在很复杂的 Einstein（爱因斯坦）求和规则中起着“挑选”指标简化运算的作用。
+
+\begin{example}
+对于坐标系基向量 $\bm{e}_1, \bm{e}_2, \bm{e}_3$，有
+\[
+  \bm{e}_i \cdot \bm{e}_j = \delta_{ij}, \qquad i, j = 1, 2, 3.
+\]
+\end{example}
+
+\begin{example}
+\[
+  A_i \delta_{ij} = A_1 \delta_{1j} + A_2 \delta_{2j} + A_3 \delta_{3j} = A_j,
+\]
+因为只有 $A_i$ 的指标为 $j$ 时才不为零。
+\end{example}
+
+\begin{example}
+两向量 $\bm{A}, \bm{B}$ 的标量积可简化为
+\begin{align*}
+  \bm{A} \cdot \bm{B} &= (A_i \bm{e}_i) \cdot (B_j \bm{e}_j) \\
+  &= A_i B_j \bm{e}_i \cdot \bm{e}_j \\
+  &= A_i B_j \delta_{ij} \\
+  &= A_i B_i.
+\end{align*}
+\end{example}
+
+可看出，两个向量的标量积是可对易的，即
+\[
+  \bm{A} \cdot \bm{B} = \bm{B} \cdot \bm{A}
+\]
+同时可以证明
+\begin{equation}
+  \bm{A} \cdot (\bm{B} + \bm{C}) = \bm{A} \cdot \bm{B} + \bm{A} \cdot \bm{C} \label{eq:1.2.12}
+\end{equation}
+
+\subsection*{4. 向量的向量积}
+
+由向量的向量积的定义 \eqref{eq:1.1.2} 式可知
+\begin{equation}
+  \bm{A} \times \bm{B} = -\bm{B} \times \bm{A} \label{eq:1.2.13}
+\end{equation}
+及
+\begin{equation}
+  \bm{A} \times \bm{A} = 0 \label{eq:1.2.14}
+\end{equation}
+且在 Descartes（笛卡儿）坐标系中，三个坐标基向量（图~\ref{fig:1.2.2}）的向量积为
+\begin{gather*}
+  \bm{e}_1 \times \bm{e}_1 = \bm{e}_2 \times \bm{e}_2 = \bm{e}_3 \times \bm{e}_3 = 0, \\
+  \bm{e}_1 \times \bm{e}_2 = \bm{e}_3, \quad \bm{e}_2 \times \bm{e}_3 = \bm{e}_1, \quad \bm{e}_3 \times \bm{e}_1 = \bm{e}_2.
+\end{gather*}
+
+\begin{center}
+  \input{figures/tikz/fig1_2_2.tex}
+  \captionof{figure}{右手坐标基向量 $\bm{e}_1, \bm{e}_2, \bm{e}_3$}
+  \label{fig:1.2.2}
+\end{center}
+
+即向量积的方向遵从右手螺旋法则。
+
+在 Descartes（笛卡儿）坐标系中，$\bm{A}\times\bm{B}$ 的具体计算为
+\begin{align}
+  \bm{A} \times \bm{B} &= (A_1\bm{e}_1 + A_2\bm{e}_2 + A_3\bm{e}_3) \times (B_1\bm{e}_1 + B_2\bm{e}_2 + B_3\bm{e}_3) \nonumber \\
+  &= (A_2 B_3 - A_3 B_2)\bm{e}_1 + (A_3 B_1 - A_1 B_3)\bm{e}_2 + (A_1 B_2 - A_2 B_1)\bm{e}_3 \nonumber \\
+  &= \begin{vmatrix}
+    \bm{e}_1 & \bm{e}_2 & \bm{e}_3 \\
+    A_1 & A_2 & A_3 \\
+    B_1 & B_2 & B_3
+  \end{vmatrix} \label{eq:1.2.15}
+\end{align}
+
+为了计算方便，我们引入三阶单位全反对称张量或称为三阶 Levi-Civita（勒维--契维塔）符号 $\varepsilon_{ijk}$，$i, j, k = 1, 2, 3$：
+\begin{equation}
+  \varepsilon_{ijk} = \begin{cases}
+    1, & i,j,k = 1,2,3;\, 2,3,1;\, 3,1,2 \quad (\text{即相邻两指标经过偶次对换}), \\
+    -1, & i,j,k = 2,1,3;\, 1,3,2;\, 3,2,1 \quad (\text{即相邻两指标经过奇次对换}), \\
+    0, & i,j,k \text{ 中有两个指标相同}.
+  \end{cases} \label{eq:1.2.16}
+\end{equation}
+
+引入此符号，任何一个三阶行列式都可以用它简单地表示出来：
+\begin{equation}
+  \Delta = \begin{vmatrix}
+    a_1 & a_2 & a_3 \\
+    b_1 & b_2 & b_3 \\
+    c_1 & c_2 & c_3
+  \end{vmatrix} = \varepsilon_{ijk} a_i b_j c_k \label{eq:1.2.17}
+\end{equation}
+这一表示 $\Delta = \varepsilon_{ijk} a_i b_j c_k$ 给复杂的运算带来方便，且只需指标的运算，不必展开中间求和的过程。要提醒初学者注意，对 $\varepsilon_{ijk}$ 指标及后面各个元素的重复指标的求和顺序不能改变，而与 $i, j, k$ 具体的字母无关（因为求和指标是哑标），即
+\[
+  \Delta = \varepsilon_{ijk} a_i b_j c_k = \varepsilon_{jik} a_j b_i c_k = \varepsilon_{kij} a_k b_i c_j = \varepsilon_{ikj} a_i b_k c_j \text{ 等等}.
+\]
+为了让读者了解求和运算过程，我们把求和过程详细展开，以验证 \eqref{eq:1.2.17} 式的正确性：
+\begin{align*}
+  \Delta &= \varepsilon_{ijk} a_i b_j c_k \\
+  &= \sum_{j,k=1}^3 \bigl( \varepsilon_{1jk} a_1 b_j c_k + \varepsilon_{2jk} a_2 b_j c_k + \varepsilon_{3jk} a_3 b_j c_k \bigr) \\
+  &= \sum_{k=1}^3 \begin{cases}
+    \varepsilon_{11k} a_1 b_1 c_k + \varepsilon_{12k} a_1 b_2 c_k + \varepsilon_{13k} a_1 b_3 c_k + \\
+    \varepsilon_{21k} a_2 b_1 c_k + \varepsilon_{22k} a_2 b_2 c_k + \varepsilon_{23k} a_2 b_3 c_k + \\
+    \varepsilon_{31k} a_3 b_1 c_k + \varepsilon_{32k} a_3 b_2 c_k + \varepsilon_{33k} a_3 b_3 c_k
+  \end{cases} \\
+  &= \varepsilon_{123} a_1 b_2 c_3 + \varepsilon_{132} a_1 b_3 c_2 + \varepsilon_{213} a_2 b_1 c_3 + \varepsilon_{231} a_2 b_3 c_1 + \varepsilon_{312} a_3 b_1 c_2 + \varepsilon_{321} a_3 b_2 c_1 \\
+  &= a_1 b_2 c_3 - a_1 b_3 c_2 - a_2 b_1 c_3 + a_2 b_3 c_1 + a_3 b_1 c_2 - a_3 b_2 c_1,
+\end{align*}
+即得验证，其中 $\varepsilon_{11k} = 0, \varepsilon_{22k} = 0, \varepsilon_{33k} = 0$ 和后面的 $\varepsilon_{121} = \varepsilon_{122} = 0$ 等项没再表出。
+
+\begin{note}
+单位全反对称张量符号可推广到 $n$ 维线性空间中，记为 $n$ 阶单位全反对称张量 $\varepsilon_{i,j,\dots,k}$，$i,j,\dots,k = 1,2,\dots,n$。
+\end{note}
+
+用符号 $\varepsilon_{ijk}$，$\mathbf{R}^3$ 中的向量积可写成
+\begin{equation}
+  \bm{A} \times \bm{B} = \bm{e}_i \varepsilon_{ijk} A_j B_k \label{eq:1.2.18}
+\end{equation}
+或写成分量的表示形式
+\begin{equation}
+  (\bm{A} \times \bm{B})_i = \varepsilon_{ijk} A_j B_k \label{eq:1.2.19}
+\end{equation}
+容易看出各分量为
+\begin{align*}
+  (\bm{A} \times \bm{B})_1 &= A_2 B_3 - A_3 B_2, \\
+  (\bm{A} \times \bm{B})_2 &= A_3 B_1 - A_1 B_3, \\
+  (\bm{A} \times \bm{B})_3 &= A_1 B_2 - A_2 B_1.
+\end{align*}
+
+本节所介绍的 $\mathbf{R}^3$ 中元素的四种结合运算连同 $\mathbf{R}^3$ 空间的所有元素构成了物理学中常用的 $\mathbf{R}^3$ 中的一种向量代数。
+
+\section{$\mathbf{R}^3$ 空间的向量分析}
+
+在物理学中，对于我们所研究的物理系统的物理量，例如温度、电势、电场强度等，通常用定义在 $\mathbf{R}^3$ 空间中（或 $\mathbf{R}^3$ 的某一区域 $\Omega$ 中）的标量场（标量函数）$\varphi(\bm{x})$ 或向量场（向量函数）$\bm{A}(\bm{x})$ 来描述，其中 $\bm{x}$ 即为 $\bm{r}$（更为复杂的物理量可用二阶或二阶以上的张量场描述）。为研究这些场的空间分布即这些标量函数和向量函数如何随空间点的变化而改变的规律，我们必须引入空间的分析运算，即引入空间的微分算子。在物理学中一个最基本的最重要的微分算子是“$\nabla$”——称为 del 算子，或称 Hamilton（哈密顿）算子，也称为向量算子。
+
+在 Descartes（笛卡儿）坐标系中，$\nabla$ 算子可表示为：
+\begin{equation}
+  \nabla = \bm{e}_i \partial_i \label{eq:1.3.1}
+\end{equation}
+其中 $\partial_i = \dfrac{\partial}{\partial x_i}$。
+
+可以看出此算子像向量，但不是向量，其分量不是数（即算子本身没有模长），而是微商算符，它只有对标量函数或向量函数进行运算才显出自身的意义。
+
+\subsection*{一、标量场的梯度}
+
+标量场的梯度是描述一个标量场沿空间方向的变化率问题，标量场在空间某点的梯度的方向是在该点方向导数最大的方向。标量场（即标量函数）$\varphi(\bm{x})$ 的梯度 $\operatorname{grad}\varphi$ 是一个向量场。
+
+\begin{definition}[标量场的梯度]
+在我们考察点 $\bm{x}$ 的邻域中有任一空间方向的位移向量 $\mathrm{d}\bm{S}$，标量场 $\varphi(\bm{x})$ 在该点的梯度 $\operatorname{grad}\varphi$ 满足下式：
+\begin{equation}
+  \operatorname{grad}\varphi \cdot \mathrm{d}\bm{S} = \mathrm{d}\varphi \label{eq:1.3.2}
+\end{equation}
+其中 $\mathrm{d}\varphi$ 为 $\varphi(\bm{x})$ 在空间移动了 $\mathrm{d}\bm{S}$ 的微分变化。因此
+\begin{equation}
+  \mathrm{d}\varphi = |\operatorname{grad}\varphi| \cdot |\mathrm{d}\bm{S}| \cos\theta \label{eq:1.3.3}
+\end{equation}
+\end{definition}
+
+$\theta$ 为 $\operatorname{grad}\varphi$ 与 $\mathrm{d}\bm{S}$ 的夹角。可以看出当 $\theta = 0$ 时，即我们所取的 $\mathrm{d}\bm{S}$ 的方向与 $\operatorname{grad}\varphi$ 的方向一致时，此时的 $\mathrm{d}\varphi$ 达到最大。该定义给出了 $\operatorname{grad}\varphi$ 明确的意义：标量场 $\varphi(\bm{x})$ 在某一空间点邻域内的梯度为该点的一向量，其方向为 $\varphi(\bm{x})$ 场的改变率最大的方向，即 $\dfrac{\mathrm{d}\varphi}{\mathrm{d}s}$ 为最大的方向，其数值就是这一方向上的改变率 $\dfrac{\mathrm{d}\varphi}{\mathrm{d}s}$。
+
+在笛卡儿坐标系中，位移 $\mathrm{d}\bm{S}$ 可以表示为
+\begin{equation}
+  \mathrm{d}\bm{S} = \bm{e}_1 \mathrm{d}s_1 + \bm{e}_2 \mathrm{d}s_2 + \bm{e}_3 \mathrm{d}s_3 \label{eq:1.3.4}
+\end{equation}
+$\mathrm{d}s_1, \mathrm{d}s_2, \mathrm{d}s_3$ 为 $\mathrm{d}\bm{S}$ 在三个轴上的投影。由 $\operatorname{grad}\varphi$ 的定义我们有
+\begin{equation}
+  (\operatorname{grad}\varphi) \cdot \mathrm{d}\bm{S} = \mathrm{d}\varphi \label{eq:1.3.5}
+\end{equation}
+当考虑 $\mathrm{d}\bm{S}$ 只沿 $\bm{e}_1$ 方向变化而其他轴上无变化时：$\mathrm{d}s_1 = \mathrm{d}x_1$，有 $(\operatorname{grad}\varphi)_1 \mathrm{d}s_1 = (\operatorname{grad}\varphi)_1 \mathrm{d}x_1 = \mathrm{d}\varphi$，即 $(\operatorname{grad}\varphi)_1 = \dfrac{\partial\varphi}{\partial x_1} = \partial_1\varphi$，同样有 $(\operatorname{grad}\varphi)_2 = \partial_2\varphi$，$(\operatorname{grad}\varphi)_3 = \partial_3\varphi$，即在笛卡儿坐标系下
+\begin{equation}
+  \operatorname{grad}\varphi = \bm{e}_i \frac{\partial\varphi}{\partial x_i} = \bm{e}_i \partial_i \varphi \label{eq:1.3.6}
+\end{equation}
+在第 $i$ 轴上的分量为 $\partial_i\varphi$。
+
+由微分算子在笛卡儿坐标系中的表达式 $\nabla = \bm{e}_i \partial_i$ 可知，标量场 $\varphi(\bm{x})$ 的梯度可表示为
+\begin{equation}
+  \operatorname{grad}\varphi = \nabla\varphi \label{eq:1.3.7}
+\end{equation}
+$\nabla\varphi$ 是一个不依赖于坐标系的几何空间场量，它就是表示标量场 $\varphi$ 的梯度场，故以后 $\varphi$ 的梯度就一般写成 $\nabla\varphi$，它是不依赖于坐标系的向量场。而在 Descartes（笛卡儿）坐标系中有其明确的坐标表达式 $\nabla\varphi = \bm{e}_i \partial_i \varphi$。
+
+对于所考察的整个空间，$\varphi$ 的梯度 $\nabla\varphi$ 是一个梯度场，而 $\varphi$ 在某点的梯度是 $\varphi$ 场在某一空间点邻域内那一点的梯度，我们通常讲 $\varphi$ 的梯度是指 $\varphi$ 的梯度场。
+
+对于标量场的梯度场，物理上有许多实例，如一个静电场，某点 $p$ 的电势 $\varphi_p$ 的梯度为该点的电场强度 $\bm{E}_p$，而对于我们考察的区域中，电势场 $\varphi(\bm{x})$ 的梯度为该区域中的电场强度 $\bm{E}(\bm{x})$，有 $\bm{E}(\bm{x}) = -\nabla\varphi(\bm{x})$，其中“$-$”号是因为场强增加的方向是电势场减小的方向。
+
+\subsection*{二、向量场的散度}
+
+向量场的散度是研究在所考察的区域 $\Omega$ 内，是否存在产生（或汇集）此向量场的源（或阱）这一类奇点的问题。为了便于数学上的描述，我们引入通量 $\Phi$ 的概念：在向量场 $\bm{A}(\bm{x})$（即向量函数）所定义的区域 $\Omega$ 内，我们任取一截面 $S$，则向量场 $\bm{A}(\bm{x})$ 通过此截面 $S$ 的通量 $\Phi$ 定义为：
+\begin{equation}
+  \Phi = \int_S \bm{A} \cdot \mathrm{d}\bm{\sigma} \label{eq:1.3.8}
+\end{equation}
+其中 $\mathrm{d}\bm{\sigma}$ 为 $S$ 上的面元，其方向为截面 $S$ 的法向 $\bm{n}$，因为 $S$ 的法向有两个，因此 $\bm{n}$ 的方向在 $S$ 取定时做了规定。
+
+我们取向量场 $\bm{A}$ 所定义的空间 $\Omega$ 中的一点 $p$，$p$ 点的小邻域的体积为 $V$，$V$ 包含在 $\Omega$ 内，表示为 $V \subset \Omega$，$V$ 的边界 $\partial V$ 为闭合曲面。取 $\partial V$ 的外法向为正向，则我们可定义向量场 $\bm{A}$ 在此点的散度 $\operatorname{div}\bm{A}$ 为
+\begin{equation}
+  \operatorname{div}\bm{A} = \lim_{V \to 0} \frac{1}{V} \oint_{\partial V} \bm{A} \cdot \mathrm{d}\bm{\sigma} \label{eq:1.3.9}
+\end{equation}
+其中 $\mathrm{d}\bm{\sigma}$ 为 $\partial V$ 的面元。此定义的物理意义很明确，即流经包围考察点 $p$ 的单位体积的闭合边界的通量定义为该点的向量场的散度。显然，当流进该边界的通量与流出该边界的通量相等时，即流经该闭合边界的通量为零，即该点 $p$ 的向量场的散度为零，也就是说在 $p$ 的邻域 $V$ 内没有源（或阱）这类奇点。当流经 $\partial V$ 的通量不为零则说明 $V$ 中有源（或阱），当 $V \to 0$ 时即为 $p$ 点。由 $\bm{A}$ 的散度 $\operatorname{div}\bm{A}$ 的定义式可看出，右边的积分是个标量，它是 $p$ 点的源（或阱）数量的大小，因此 $\operatorname{div}\bm{A}$ 是标量。
+
+由散度 $\operatorname{div}\bm{A}$ 的定义式可得笛卡儿坐标系中向量场散度的表达式
+\begin{equation}
+  \operatorname{div}\bm{A} = \partial_i A_i \label{eq:1.3.10}
+\end{equation}
+在笛卡儿坐标系中，$\nabla = \bm{e}_i \partial_i$，$\bm{A} = A_j \bm{e}_j$，故容易计算 $\nabla \cdot \bm{A}$：
+\begin{align}
+  \nabla \cdot \bm{A} &= (\bm{e}_i \partial_i) \cdot (A_j \bm{e}_j) \nonumber \\
+  &= \bm{e}_i \cdot \bm{e}_j \, \partial_i A_j \nonumber \\
+  &= \delta_{ij} \partial_i A_j \nonumber \\
+  &= \partial_i A_i \label{eq:1.3.11}
+\end{align}
+而 $\nabla \cdot \bm{A}$ 是一个不依赖于坐标的表达式，因此我们将在曲线坐标系中导出标量场的梯度、向量场的散度和旋度的一般表达式，在直角坐标系中的表达式只是它们的特例，就不予推导了。我们常把向量场的散度就记为 $\nabla \cdot \bm{A}$，即 $\operatorname{div}\bm{A} \equiv \nabla \cdot \bm{A}$。
+
+由向量场的散度的定义，我们很容易导出数学上的 Gauss（高斯）公式。\footnote{数学中的 Gauss 公式是对空间中任何向量场都成立的，而在物理学中静电学的高斯公式仅对静电场和电荷成立，且电荷产生的电场满足距离平方反比定律。}当我们有一个有限的区域 $V$ 及其边界 $\partial V$，我们把 $V$ 分成无穷多个任意小的区域 $\Delta V$，每个 $\Delta V$ 其边界为 $\Delta\Sigma$，则由向量场的散度定义，在每个小体积元 $\Delta V$ 中，有
+\begin{equation}
+  \nabla \cdot \bm{A} = \lim_{\Delta V \to 0} \frac{1}{\Delta V} \oint_{\Delta\Sigma} \bm{A} \cdot \mathrm{d}\bm{\sigma} \label{eq:1.3.12}
+\end{equation}
+其中 $\mathrm{d}\bm{\sigma}$ 为 $\Delta\Sigma$ 的面元，取 $\Delta\Sigma$ 的外法向为正向，则我们可得
+\begin{equation}
+  \lim_{\Delta V \to 0} (\nabla \cdot \bm{A}) \Delta V = \oint_{\Delta\Sigma} \bm{A} \cdot \mathrm{d}\bm{\sigma} \label{eq:1.3.13}
+\end{equation}
+当我们对每一点的 $\bm{A}$ 的散度在 $V$ 中求积分时，同时考虑到每相邻的两个小体积元的公共边界上，$\bm{A}$ 穿过此公共边界的通量之和为零，则我们即可得到数学上的 Gauss 公式
+\begin{equation}
+  \int_V \nabla \cdot \bm{A} \, \mathrm{d}V = \oint_{\partial V} \bm{A} \cdot \mathrm{d}\bm{\sigma} \label{eq:1.3.14}
+\end{equation}
+此公式给出了 $V$ 中向量场的散度与其边界上的通量的关系，即可用 $V$ 的边界上的通量来研究 $V$ 中的源（或阱）的整体性质。
+
+\begin{example}[Gauss 公式的应用——电荷守恒方程的微分形式]
+在空间一体积 $V$ 中有电荷流动，电荷密度为 $\rho(\bm{x}, t)$，以速度 $\bm{v}(\bm{x})$ 运动，则电流密度 $\bm{J}(\bm{x}, t) = \rho(\bm{x}, t)\bm{v}(\bm{x})$。体积 $V$ 中的电荷量为 $\int_V \rho(\bm{x}, t)\,\mathrm{d}V$，它对时间的改变率为 $\dfrac{\partial}{\partial t}\int_V \rho(\bm{x}, t)\,\mathrm{d}V$（即单位时间流入 $V$ 内的电荷量），而单位时间内从 $V$ 的边界 $\partial V$ 中流出的电荷量为 $\oint_{\partial V} \rho(\bm{x}, t)\bm{v}(\bm{x})\cdot\mathrm{d}\bm{\sigma}$，其中 $\mathrm{d}\bm{\sigma}$ 为 $\partial V$ 的面积元，以 $\partial V$ 的外法线为正向，则由电荷守恒有
+\begin{equation}
+  \frac{\partial}{\partial t} \int_V \rho(\bm{x}, t) \, \mathrm{d}V + \oint_{\partial V} \rho(\bm{x}, t)\bm{v}(\bm{x}) \cdot \mathrm{d}\bm{\sigma} = 0 \label{eq:1.3.15}
+\end{equation}
+由 Gauss 公式
+\[
+  \oint_{\partial V} \rho\bm{v} \cdot \mathrm{d}\bm{\sigma} = \int_V \nabla \cdot (\rho\bm{v}) \, \mathrm{d}V = \int_V \nabla \cdot \bm{J} \, \mathrm{d}V
+\]
+即可得出
+\[
+  \int_V \frac{\partial \rho}{\partial t} \, \mathrm{d}V + \int_V \nabla \cdot \bm{J} \, \mathrm{d}V = 0
+\]
+即对空间某点的邻域有电荷守恒方程的微分形式——电荷连续性方程
+\begin{equation}
+  \frac{\partial \rho}{\partial t} + \nabla \cdot \bm{J} = 0 \label{eq:1.3.16}
+\end{equation}
+\end{example}
+
+\begin{example}[由 Gauss 公式导出 Green（格林）公式]
+对于定义在体积 $V$ 及其边界 $\partial V$ 上的两个标量场 $\psi(\bm{x}), \varphi(\bm{x})$，有 Green 公式，它是 Gauss 公式的直接结果，即
+\begin{align}
+  \oint_{\partial V} \psi \nabla\varphi \cdot \mathrm{d}\bm{\sigma} &= \int_V \nabla \cdot (\psi \nabla\varphi) \, \mathrm{d}V \nonumber \\
+  &= \int_V \bigl(\psi \nabla^2\varphi + \nabla\psi \cdot \nabla\varphi\bigr) \, \mathrm{d}V \label{eq:1.3.17}
+\end{align}
+若 $\bm{n}$ 为 $\mathrm{d}\bm{\sigma}$ 上的单位法向量，则
+\[
+  \nabla\varphi \cdot \mathrm{d}\bm{\sigma} = \nabla\varphi \cdot \bm{n} \, \mathrm{d}\sigma \equiv \frac{\partial\varphi}{\partial n} \, \mathrm{d}\sigma
+\]
+Green 公式可表为：
+\begin{equation}
+  \oint_{\partial V} \psi \frac{\partial\varphi}{\partial n} \, \mathrm{d}\sigma = \int_V \bigl(\psi \nabla^2\varphi + \nabla\psi \cdot \nabla\varphi\bigr) \, \mathrm{d}V \label{eq:1.3.18}
+\end{equation}
+Green 公式的另一种表述为
+\begin{equation}
+  \oint_{\partial V} (\psi \nabla\varphi - \varphi \nabla\psi) \cdot \mathrm{d}\bm{\sigma} = \int_V (\psi \nabla^2\varphi - \varphi \nabla^2\psi) \, \mathrm{d}V \label{eq:1.3.19}
+\end{equation}
+上式亦很容易由 Gauss 公式得到。
+\end{example}
+
+由向量场的散度运算得到的 Gauss 公式和 Green 公式在物理学中都有广泛的应用。
+
+\subsection*{三、向量场的旋度}
+
+与向量场的散度所研究的向量场空间是否存在奇异点不同，向量场的旋度是研究我们考察的空间中是否存在产生向量场的线源（或线汇）的这一类奇异线的问题。一个很简单的例子，一稳恒电流会产生磁场，这一磁场就是有旋场，稳恒电流就是此有旋场的线源。
+
+我们用向量场的旋度来描述这一类有旋场空间的性质：向量场 $\bm{A}$ 在其所定义的空间 $\Omega$ 中的某一点 $P$ 的小邻域内，考虑一包含 $P$ 点的小曲面 $\sigma$，$\sigma \subset \Omega$，$\sigma$ 的边界 $\partial\sigma$ 为一闭合曲线。则向量场 $\bm{A}$ 在此观察点 $P$ 的旋度 $\operatorname{Curl}\bm{A}$ 定义为
+\begin{equation}
+  (\operatorname{Curl}\bm{A}) \cdot \bm{n} = \lim_{\sigma \to 0} \frac{1}{\sigma} \oint_{\partial\sigma} \bm{A} \cdot \mathrm{d}\bm{l} \label{eq:1.3.20}
+\end{equation}
+其中 $\bm{n}$ 为 $\sigma$ 的单位法向量，其方向是对 $\partial\sigma$ 的积分路线用右手法则而定，即沿 $\partial\sigma$ 走时使 $\sigma$ 的区域保持在自己的左侧，此时的路线用右手螺旋法则定出的方向为正向，即 $\bm{n}$ 的方向。$\mathrm{d}\bm{l}$ 为 $\partial\sigma$ 上的线元，其方向为 $\partial\sigma$ 上的点的切向，与 $\bm{n}$ 的方向按右手螺旋法则自洽。
+
+当 $\sigma \to 0$ 时，我们可把此曲面近似看成一平面，因此 $\bm{n}$ 与 $\sigma$ 平面垂直。由 $\operatorname{Curl}\bm{A}$ 的定义式我们还可以看出，右边的积分为一标量，故 $\operatorname{Curl}\bm{A}$ 必是个向量。
+
+$\operatorname{Curl}\bm{A}$ 的定义可在笛卡儿坐标系下直接计算得到
+\begin{equation}
+  \operatorname{Curl}\bm{A} = \varepsilon_{ijk} \bm{e}_i \partial_j A_k \label{eq:1.3.21}
+\end{equation}
+而由 $\nabla \times \bm{A}$ 在笛卡儿坐标系下的表达式为
+\[
+  \nabla \times \bm{A} = \varepsilon_{ijk} \bm{e}_i \partial_j A_k
+\]
+故可得：
+\begin{equation}
+  \operatorname{Curl}\bm{A} = \nabla \times \bm{A} \label{eq:1.3.22}
+\end{equation}
+这是一个不依赖于坐标的算符表达式，在任何坐标系中皆成立。因此一般向量场 $\bm{A}$ 的旋度就直接写成 $\nabla \times \bm{A}$。若向量场 $\bm{A}$ 在 $P$ 点的无穷小邻域内有 $\nabla \times \bm{A}$ 不为零，说明在 $P$ 点存在产生有旋度的向量场 $\bm{A}$ 的线源（或线汇）穿过。
+
+由 $\nabla \times \bm{A}$ 的定义式可得
+\[
+  \lim_{\sigma \to 0} (\nabla \times \bm{A}) \cdot \bm{n}\sigma = \oint_{\partial\sigma} \bm{A} \cdot \mathrm{d}\bm{l}
+\]
+把这一关系应用到有限面积的曲面 $\Sigma$ 的积分中，只要把 $\Sigma$ 分割成无穷多个无穷小区域 $\mathrm{d}\bm{\sigma}$，而 $\mathrm{d}\bm{\sigma} = \bm{n}\,\mathrm{d}\sigma$。考虑到相邻两个子曲面的边界上的回路积分在重复的边界上积分相抵消，最后只剩下 $\Sigma$ 的边界 $\partial\Sigma$ 的回路积分，即可得有限面积曲面 $\Sigma$ 中的 Stokes（斯托克斯）积分公式：
+\begin{equation}
+  \int_\Sigma (\nabla \times \bm{A}) \cdot \mathrm{d}\bm{\sigma} = \oint_{\partial\Sigma} \bm{A} \cdot \mathrm{d}\bm{l} \label{eq:1.3.23}
+\end{equation}
+其中 $\mathrm{d}\bm{l}$ 为 $\partial\Sigma$ 上的线元，其方向为与 $\Sigma$ 上的法向 $\bm{n}$ 自洽的右手法则确定（图~\ref{fig:1.3.1}）。
+
+\begin{center}
+  \input{figures/tikz/fig1_3_1.tex}
+  \captionof{figure}{Stokes 公式的曲面定向与边界回路}
+  \label{fig:1.3.1}
+\end{center}
+
+\section{$\mathbf{R}^3$ 空间中向量分析的一些重要公式}
+
+$\mathbf{R}^3$ 空间的向量分析中关于梯度、散度和旋度的运算，在物理学中有着最广泛的应用。例如我们所熟悉的 Maxwell 方程：
+\begin{gather*}
+  \nabla \times \bm{E} = -\frac{\partial\bm{B}}{\partial t}, \qquad \nabla \times \bm{H} = \bm{J}_0 + \frac{\partial\bm{D}}{\partial t}, \\
+  \nabla \cdot \bm{D} = \rho_0, \qquad \nabla \cdot \bm{B} = 0,
+\end{gather*}
+是一组与坐标无关的方程，它描述了电磁学中各物理量之间的关系。下面我们介绍在物理学中经常用到的 $\mathbf{R}^3$ 空间中的一些分析的公式：
+\begin{align}
+  \text{(1)}\quad & \nabla \cdot \bm{r} = 3 \label{eq:1.4.1} \\
+  \text{(2)}\quad & \nabla \times \bm{r} = 0 \label{eq:1.4.2} \\
+  \text{(3)}\quad & \nabla(\varphi + \psi) = \nabla\varphi + \nabla\psi \label{eq:1.4.3} \\
+  \text{(4)}\quad & \nabla(\varphi\psi) = \varphi\nabla\psi + \psi\nabla\varphi \label{eq:1.4.4} \\
+  \text{(5)}\quad & \nabla \cdot (\bm{A} + \bm{B}) = \nabla \cdot \bm{A} + \nabla \cdot \bm{B} \label{eq:1.4.5} \\
+  \text{(6)}\quad & \nabla \times (\bm{A} + \bm{B}) = \nabla \times \bm{A} + \nabla \times \bm{B} \label{eq:1.4.6} \\
+  \text{(7)}\quad & \nabla \cdot (\varphi\bm{A}) = \bm{A} \cdot (\nabla\varphi) + \varphi \nabla \cdot \bm{A} \label{eq:1.4.7} \\
+  \text{(8)}\quad & \nabla \times (\varphi\bm{A}) = \nabla\varphi \times \bm{A} + \varphi \nabla \times \bm{A} \label{eq:1.4.8} \\
+  \text{(9)}\quad & \nabla \cdot (\bm{A} \times \bm{B}) = \bm{B} \cdot (\nabla \times \bm{A}) - \bm{A} \cdot (\nabla \times \bm{B}) \label{eq:1.4.9} \\
+  \text{(10)}\quad & \nabla \times (\bm{A} \times \bm{B}) = (\bm{B} \cdot \nabla)\bm{A} - \bm{B}(\nabla \cdot \bm{A}) - (\bm{A} \cdot \nabla)\bm{B} + \bm{A}(\nabla \cdot \bm{B}) \label{eq:1.4.10} \\
+  \text{(11)}\quad & \nabla(\bm{A} \cdot \bm{B}) = (\bm{B} \cdot \nabla)\bm{A} + (\bm{A} \cdot \nabla)\bm{B} + \bm{B} \times \nabla \times \bm{A} + \bm{A} \times \nabla \times \bm{B} \label{eq:1.4.11} \\
+  \text{(12)}\quad & \nabla \times \nabla\varphi = 0 \label{eq:1.4.12} \\
+  \text{(13)}\quad & \nabla \cdot (\nabla \times \bm{A}) = 0 \label{eq:1.4.13} \\
+  \text{(14)}\quad & \nabla \times \nabla \times \bm{A} = \nabla(\nabla \cdot \bm{A}) - \nabla^2\bm{A} \label{eq:1.4.14}
+\end{align}
+
+作为例子，我们在笛卡儿坐标系中证明上面的 \eqref{eq:1.4.9} 式与 \eqref{eq:1.4.14} 式，其他公式的证明留作自证。
+
+\begin{example}[\eqref{eq:1.4.9} 式的证明]
+\begin{align*}
+  \nabla \cdot (\bm{A} \times \bm{B}) &= \partial_i (\bm{A} \times \bm{B})_i \\
+  &= \partial_i (\varepsilon_{ijk} A_j B_k) \\
+  &= \varepsilon_{ijk} \bigl[(\partial_i A_j) B_k + A_j (\partial_i B_k)\bigr] \\
+  &= B_k \varepsilon_{kij} \partial_i A_j - A_j \varepsilon_{jik} \partial_i B_k \\
+  &= B_k (\nabla \times \bm{A})_k - A_j (\nabla \times \bm{B})_j \\
+  &= \bm{B} \cdot (\nabla \times \bm{A}) - \bm{A} \cdot (\nabla \times \bm{B}).
+\end{align*}
+\end{example}
+
+\begin{example}[\eqref{eq:1.4.14} 式的证明]
+\begin{align*}
+  \nabla \times (\nabla \times \bm{A}) &= \varepsilon_{ijk} \bm{e}_i \partial_j (\nabla \times \bm{A})_k \\
+  &= \bm{e}_i \varepsilon_{ijk} \partial_j \varepsilon_{klm} \partial_l A_m \\
+  &= \bm{e}_i \varepsilon_{kij} \varepsilon_{klm} \partial_j \partial_l A_m \\
+  &= \bm{e}_i (\delta_{il}\delta_{jm} - \delta_{im}\delta_{jl}) \partial_j \partial_l A_m \\
+  &= \bm{e}_i \partial_i \partial_j A_j - \bm{e}_i \partial_j \partial_j A_i \\
+  &= \nabla(\nabla \cdot \bm{A}) - \nabla^2\bm{A}.
+\end{align*}
+$\nabla^2$ 为 Laplace 算子 $\nabla^2 = \nabla \cdot \nabla = \partial_i \partial_i$。
+\end{example}
+
+在证明过程中用到的一个常用公式：
+\begin{equation}
+  \varepsilon_{ijk} \varepsilon_{ilm} = \delta_{jl}\delta_{km} - \delta_{jm}\delta_{kl} \label{eq:1.4.15}
+\end{equation}
+此公式为 $\mathbf{R}^3$ 空间中单位全反对称张量的一个乘积公式，读者可以自行从下面的普通的公式中得证：
+\begin{equation}
+  \varepsilon_{ijk} \varepsilon_{lmn} = \begin{vmatrix}
+    \delta_{il} & \delta_{im} & \delta_{in} \\
+    \delta_{jl} & \delta_{jm} & \delta_{jn} \\
+    \delta_{kl} & \delta_{km} & \delta_{kn}
+  \end{vmatrix} \label{eq:1.4.16}
+\end{equation}
+\eqref{eq:1.4.15} 式和 \eqref{eq:1.4.16} 式皆只是在 $\mathbf{R}^3$ 中的笛卡儿坐标系下的公式。
+
+\section*{第一章习题}
+\addcontentsline{toc}{section}{第一章习题}
+
+\begin{exercise}
+\textbf{1.1}\quad $\bm{C}$ 为 $\mathbf{R}^3$ 空间的已知向量，若有向量 $\bm{A}$ 和 $\bm{B}$，且 $\bm{A}+\bm{B}=\bm{C}$ 和 $\bm{A}-\bm{B}=\bm{C}$，求 $\bm{A}, \bm{B}$ 向量。
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.2}\quad $\bm{C}$ 和 $\bm{D}$ 为 $\mathbf{R}^3$ 空间的已知向量，若有向量 $\bm{A}$ 和 $\bm{B}$，且 $\bm{A}+\bm{B}=\bm{C}$ 和 $\bm{A}-\bm{B}=\bm{D}$，求 $\bm{A}, \bm{B}$ 向量。
+
+如果在笛卡儿坐标系中 $\bm{C}=c_i\bm{e}_i,\ \bm{D}=d_i\bm{e}_i\ (i=1,2,3)$，写出 $\bm{A}, \bm{B}$ 向量的具体表达式。
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.3}\quad 有向量 $\bm{r}_1$、$\bm{r}_2$ 和 $\bm{r}_3$ 如习题 1.3 图所示，请证明余弦定理
+\[
+  r_3^2 = r_1^2 + r_2^2 - 2 r_1 r_2 \cos\theta
+\]
+其中 $|\bm{r}_1|=r_1, |\bm{r}_2|=r_2, |\bm{r}_3|=r_3$。
+\begin{center}
+  \input{figures/tikz/fig1_ex1_3.tex}
+  \captionof{figure}{习题 1.3 图}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.4}\quad 请用向量运算（不用坐标系）直接证明
+\[
+  (\bm{A}+\bm{B})\cdot(\bm{A}-\bm{B}) = \bm{A}^2 - \bm{B}^2
+\]
+请用 Cartesian 坐标系再证明一遍上述结论。
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.5}\quad 在 $\mathbf{R}^3$ 空间中，在空间转动 $\bm{A}$ 的变换下（即直角坐标系的转动变换），向量 $\bm{X}$ 变为 $\bm{X}'$：
+\[
+  \bm{X}' = \bm{A}\bm{X}
+\]
+且满足 $\bm{A}\cdot\bm{A}^{\mathsf{T}}=\bm{I}$，$\bm{A}^{\mathsf{T}}$ 为 $\bm{A}$ 的转置，$\bm{I}$ 为单位矩阵。请证明：两个向量 $\bm{X}$ 和 $\bm{Y}$ 的标量积 $\bm{X}\cdot\bm{Y}$ 在此转动变换下为不变量。
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.6}\quad 请证明，在 $\mathbf{R}^3$ 空间中向量 $\bm{A}$ 和 $\bm{B}$ 满足
+\[
+  (\bm{A}\times\bm{B})\cdot(\bm{A}\times\bm{B}) = \bm{A}^2\bm{B}^2 - (\bm{A}\cdot\bm{B})^2
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.7}\quad 在 $\mathbf{R}^3$ 空间中证明：
+\begin{enumerate}
+  \item[(1)] $\nabla\cdot\bm{r} = 3$；
+  \item[(2)] $\nabla\times\bm{r} = 0$；
+  \item[(3)] $\nabla\cdot(\bm{A}+\bm{B}) = \nabla\cdot\bm{A} + \nabla\cdot\bm{B}$；
+  \item[(4)] $\nabla\times(\bm{A}+\bm{B}) = \nabla\times\bm{A} + \nabla\times\bm{B}$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.8}\quad 请证明：静电场是一个无旋场，静磁场是一个无源（点源）场。
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.9}\quad 若 $\varphi(\bm{r})$ 为 $\mathbf{R}^3$ 空间中的标量函数，$\bm{A}(\bm{r})$ 和 $\bm{B}(\bm{r})$ 为此空间中的向量函数，请证明：
+\begin{enumerate}
+  \item[(1)] $\nabla\cdot(\varphi\bm{A}) = \bm{A}\cdot(\nabla\varphi) + \varphi\nabla\cdot\bm{A}$；
+  \item[(2)] $\nabla\times(\varphi\bm{A}) = \varphi\nabla\times\bm{A} - \bm{A}\times(\nabla\varphi)$；
+  \item[(3)] $\nabla\times(\bm{A}\times\bm{B}) = (\bm{B}\cdot\nabla)\bm{A} - \bm{B}(\nabla\cdot\bm{A}) - (\bm{A}\cdot\nabla)\bm{B} + \bm{A}(\nabla\cdot\bm{B})$；
+  \item[(4)] $\nabla(\bm{A}\cdot\bm{B}) = (\bm{B}\cdot\nabla)\bm{A} + (\bm{A}\cdot\nabla)\bm{B} + \bm{B}\times\nabla\times\bm{A} + \bm{A}\times\nabla\times\bm{B}$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.10}\quad 请计算：
+\[
+  \nabla^2 \frac{1}{r}
+\]
+其中 $r = |\bm{r}|$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.11}\quad 在 $\mathbf{R}^3$ 空间中，对于定义在单连通区域 $\Omega$ 上的向量场 $\bm{A}(\bm{r})$，若 $\bm{A}$ 在 $\Omega$ 的边界 $\partial\Omega$ 上的法向值完全确定，且 $\bm{A}$ 在 $\Omega$ 上的散度和旋度存在
+\begin{align*}
+  \nabla\cdot\bm{A} &= q \\
+  \nabla\times\bm{A} &= \bm{H}
+\end{align*}
+请证明，在 $\Omega$ 上这样的向量场 $\bm{A}$ 是唯一的。这一结论被称为 Helmholtz 定理。（提示：设另一个与 $\bm{A}$ 完全满足相同条件的向量场 $\bm{B}$，证明 $\bm{B}=\bm{A}$。）
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.12}\quad 若刚体以恒定角速度 $\bm{\omega}$ 转动，有一粒子固定于刚体以速度 $\bm{v}$ 运动，求证
+\[
+  \nabla\times\bm{v} = 2\bm{\omega}
+\]
+（提示：由 $\bm{v} = \bm{v}_c + \bm{\omega}\times\bm{r}$，取质心 $C$ 为参考点，建立坐标系，在此坐标系中 $\bm{v}_c = 0$，进行运算。）
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.13}\quad 由 Ampere（安培）定律
+\[
+  \int_S \bm{J}\cdot\mathrm{d}\bm{\sigma} = \oint_{\partial S} \bm{H}\cdot\mathrm{d}\bm{l}
+\]
+其中 $\bm{J}$ 为穿过空间曲面 $S$ 的电流密度向量，$\mathrm{d}\bm{\sigma}$ 为 $S$ 的有向面元，其法向正向由右手定则确定，$\bm{H}$ 为磁场强度向量，$\mathrm{d}\bm{l}$ 为 $S$ 的边界 $\partial S$ 的线元，其方向由右手定则确定，它与 $\mathrm{d}\bm{\sigma}$ 的定向自洽。
+
+请证明：$\nabla\times\bm{H} = \bm{J}$。（提示：应用 Stokes 公式证明。）
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.14}\quad 有一物理体系，它由三个向量场 $\bm{E}, \bm{H}, \bm{A}$ 和一个实标量场 $V$ 来描述，并且 $\bm{E}, \bm{H}, \bm{A}$ 和 $V$ 满足如下关系：
+\begin{align*}
+  \nabla\cdot\bm{E} &= -\mu^2 V \\
+  \bm{E} &= \frac{\partial\bm{A}}{\partial t} - \nabla V \\
+  \bm{H} &= \nabla\times\bm{A} \\
+  \nabla\times\bm{H} &= \frac{\partial\bm{E}}{\partial t} - \mu^2\bm{A}
+\end{align*}
+其中 $\mu$ 为正的常数。求证：
+\begin{enumerate}
+  \item[(1)] $\nabla\cdot\bm{A} + \dfrac{\partial V}{\partial t} = 0$；
+  \item[(2)] $\nabla^2 V - \mu^2 V + \dfrac{\partial^2 V}{\partial t^2} = 0$；
+  \item[(3)] 当我们考虑在区域 $\Omega$ 中，$V$ 与时间无关，且在 $\Omega$ 的边界 $\partial\Omega$ 上有 $V|_{\partial\Omega} = 0$ 时，请证明：在 $\Omega$ 中 $V = 0$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{1.15}\quad 若定义算符 $\hat{\bm{p}} = -\mathrm{i}\hbar\nabla,\ \hat{\bm{B}} = \nabla\times\bm{A}$，其中 $\mathrm{i}$ 为虚数单位，$\hbar$ 为常数，$\bm{A}$ 为向量场。请证明：
+\[
+  (\hat{\bm{p}} - e\bm{A})\times(\hat{\bm{p}} - e\bm{A}) = \mathrm{i}e\hbar\hat{\bm{B}}
+\]
+其中 $e$ 为常数。
+\end{exercise}

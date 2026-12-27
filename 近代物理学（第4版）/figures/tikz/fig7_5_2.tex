@@ -1,0 +1,34 @@
+% 图 7.5.2  中子与 12C 的反应截面
+\begin{tikzpicture}[font=\footnotesize]
+  \begin{loglogaxis}[
+    width=7.4cm,
+    height=4.8cm,
+    xmin=0.01, xmax=100,
+    ymin=0.1, ymax=12,
+    xlabel={$E_{\mathrm{n}}\text{ (MeV)}$},
+    ylabel={$\sigma\text{ (b)}$},
+    xtick={0.01,0.1,1,10,100},
+    xticklabels={0,0.1,1,10,100},
+    ytick={0.1,1,10},
+    yticklabels={0,1.0,10},
+    tick align=inside,
+    clip=false,
+  ]
+    % 总截面 sigma_t (近似曲线含共振峰)
+    \addplot[thick, blue!75!black] coordinates {
+      (0.01, 4.7) (0.05, 4.6) (0.1, 4.5) (0.2, 4.2) (0.4, 3.8) (0.7, 3.2)
+      (1.0, 2.7) (1.5, 2.0) (2.0, 1.8) (2.1, 3.6) (2.3, 1.5) (2.8, 1.7)
+      (3.0, 2.4) (3.3, 1.6) (3.6, 2.8) (3.9, 1.3) (4.3, 2.1) (4.8, 1.2)
+      (5.4, 1.6) (6.2, 1.9) (7.0, 1.1) (7.8, 1.8) (8.5, 1.2) (10, 1.4)
+      (14, 1.35) (20, 1.25) (30, 1.1) (50, 0.9) (80, 0.72) (100, 0.65)
+    };
+    % 弹性散射截面 sigma_s
+    \addplot[thick, dashed, red!75!black] coordinates {
+      (4.8, 1.2) (6.0, 1.0) (8.0, 0.85) (10, 0.78) (15, 0.72) (25, 0.62)
+      (40, 0.50) (60, 0.42) (100, 0.35)
+    };
+    \node[font=\scriptsize] at (axis cs:0.35,0.65) {$\mathrm{n}+{}^{12}\mathrm{C}$};
+    \node[above right, font=\scriptsize] at (axis cs:18,1.3) {$\sigma_{\mathrm{t}}$};
+    \node[below, font=\scriptsize] at (axis cs:28,0.55) {$\sigma_{\mathrm{s}}$};
+  \end{loglogaxis}
+\end{tikzpicture}

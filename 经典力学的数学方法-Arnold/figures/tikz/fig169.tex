@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  \coordinate (x) at (0,0);
+  \coordinate (Ax) at (2.5,0.18);
+  \coordinate (Bx) at (0.55,1.85);
+  \coordinate (ABx) at (2.85,2.25);
+  \coordinate (BAx) at (3.25,1.72);
+
+  % Flow curves
+  \draw[thick, ->, blue!75!black] (x) .. controls (0.18,0.65) and (0.35,1.25) .. (Bx);
+  \draw[thick, ->, blue!75!black] (Bx) .. controls (1.35,2.08) and (2.15,2.22) .. (ABx);
+  \draw[thick, ->, red!75!black] (x) .. controls (0.85,0.02) and (1.7,0.08) .. (Ax);
+  \draw[thick, ->, red!75!black] (Ax) .. controls (2.85,0.68) and (3.1,1.22) .. (BAx);
+
+  % Points and labels
+  \fill (x) circle (1.8pt) node[below left=1pt] {$\bm{x}$};
+  \fill (Bx) circle (1.8pt) node[above left=1pt] {$B^s\bm{x}$};
+  \fill (Ax) circle (1.8pt) node[below right=1pt] {$A^t\bm{x}$};
+  \fill (ABx) circle (1.8pt) node[above=2pt] {$A^t B^s\bm{x}$};
+  \fill (BAx) circle (1.8pt) node[right=2pt] {$B^s A^t\bm{x}$};
+\end{tikzpicture}

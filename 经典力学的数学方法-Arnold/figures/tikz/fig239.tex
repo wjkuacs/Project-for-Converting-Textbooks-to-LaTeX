@@ -1,0 +1,119 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  sep/.style={thick, black},
+  orb/.style={semithick, black!85},
+  arr/.style={
+    postaction={decorate},
+    decoration={
+      markings,
+      mark=at position #1 with {\arrow[scale=0.8]{Stealth}}
+    }
+  }
+]
+
+% ============================================================
+% Panel 1: \varepsilon < 0 (upward-pointing triangle)
+% ============================================================
+\begin{scope}[shift={(-4.15,0)}, scale=0.95]
+  \begin{scope}
+    \clip (-1.55,-1.40) rectangle (1.55,1.45);
+    % Three straight separatrix lines (3-fold symmetry)
+    % Bottom horizontal line y = -0.36, vertices at (-0.6235,-0.36), (0.6235,-0.36), (0,0.72)
+    \foreach \ang in {0,120,240}{
+      \begin{scope}[rotate=\ang]
+        \draw[sep] (-1.8,-0.36) -- (1.8,-0.36);
+        % Curve in outer 60-deg wedge opposite vertex (top wedge for ang=0, rotated)
+        \draw[orb] (-0.52,1.58) .. controls (-0.12,0.92) and (0.12,0.92) .. (0.52,1.58);
+        % Curve in trapezoidal edge region below bottom horizontal line y = -0.36
+        \draw[orb] (-1.38,-0.55) .. controls (-0.60,-0.45) and (0.60,-0.45) .. (1.38,-0.55);
+      \end{scope}
+    }
+    % Directional arrows sitting directly on the outer curves
+    \draw[orb, arr=0.32] (-1.38,-0.55) .. controls (-0.60,-0.45) and (0.60,-0.45) .. (1.38,-0.55);
+    \begin{scope}[rotate=120]
+      \draw[orb, arr=0.22] (-0.52,1.58) .. controls (-0.12,0.92) and (0.12,0.92) .. (0.52,1.58);
+    \end{scope}
+    \begin{scope}[rotate=240]
+      \draw[orb, arr=0.78] (-0.52,1.58) .. controls (-0.12,0.92) and (0.12,0.92) .. (0.52,1.58);
+    \end{scope}
+    % Closed rounded-triangle orbit inside (avoid duplicate 0/360 endpoint)
+    \draw[orb] plot[smooth cycle, samples=72, domain=0:355]
+      ({\x}:{0.25 - 0.055*sin(3*\x)});
+    % Saddle vertices & origin
+    \foreach \ang in {90,210,330}{
+      \fill (\ang:0.72) circle (1.3pt);
+    }
+    \draw[fill=white, semithick] (0,0) circle (1.6pt);
+  \end{scope}
+  \node[font=\small] at (0,-1.68) {$\varepsilon < 0$};
+\end{scope}
+
+% ============================================================
+% Panel 2: \varepsilon = 0 (three lines through origin at 60 deg)
+% ============================================================
+\begin{scope}[shift={(0,0)}, scale=0.95]
+  \begin{scope}
+    \clip (-1.55,-1.40) rectangle (1.55,1.45);
+    \foreach \ang in {0,60,120}{
+      \draw[sep] (\ang:-1.75) -- (\ang:1.75);
+    }
+    \foreach \ang in {0,60,120,180,240,300}{
+      \begin{scope}[rotate=\ang]
+        \draw[orb] (12:1.52) .. controls (30:0.42) .. (48:1.52);
+        \draw[orb] (18:1.58) .. controls (30:0.78) .. (42:1.58);
+      \end{scope}
+    }
+    \fill (0,0) circle (1.4pt);
+  \end{scope}
+  \node[font=\small] at (0,-1.68) {$\varepsilon = 0$};
+\end{scope}
+
+% ============================================================
+% Panel 3: \varepsilon > 0 (downward-pointing triangle, N_0 and M_0)
+% ============================================================
+\begin{scope}[shift={(4.15,0)}, scale=0.95]
+  \begin{scope}
+    \clip (-1.55,-1.40) rectangle (1.55,1.45);
+    \foreach \ang in {0,120,240}{
+      \begin{scope}[rotate=\ang]
+        % Top horizontal line y = +0.36
+        \draw[sep] (-1.8,0.36) -- (1.8,0.36);
+        % Curve in outer 60-deg wedge below bottom vertex (0, -0.72)
+        \draw[orb] (-0.52,-1.58) .. controls (-0.12,-0.92) and (0.12,-0.92) .. (0.52,-1.58);
+        % Curve in trapezoidal edge region above top horizontal line y = 0.36
+        \draw[orb] (-1.38,0.55) .. controls (-0.60,0.45) and (0.60,0.45) .. (1.38,0.55);
+      \end{scope}
+    }
+    % Flow arrows on top horizontal line: left ext <-, N_0->M_0 ->, right ext <-
+    \draw[->, sep] (-1.08,0.36) -- (-1.30,0.36);
+    \draw[->, sep] (-0.12,0.36) -- (0.14,0.36);
+    \draw[->, sep] (1.30,0.36) -- (1.06,0.36);
+    % Flow arrows sitting directly on the outer curves
+    \draw[orb, arr=0.35] (1.38,0.55) .. controls (0.60,0.45) and (-0.60,0.45) .. (-1.38,0.55);
+    \draw[orb, arr=0.35] (0.52,-1.58) .. controls (0.12,-0.92) and (-0.12,-0.92) .. (-0.52,-1.58);
+    \begin{scope}[rotate=120]
+      \draw[orb, arr=0.68] (-0.52,-1.58) .. controls (-0.12,-0.92) and (0.12,-0.92) .. (0.52,-1.58);
+    \end{scope}
+    \begin{scope}[rotate=240]
+      \draw[orb, arr=0.32] (-0.52,-1.58) .. controls (-0.12,-0.92) and (0.12,-0.92) .. (0.52,-1.58);
+    \end{scope}
+    % Closed rounded-triangle orbit inside (clockwise, avoid duplicate 0/360 endpoint)
+    \draw[orb] plot[smooth cycle, samples=72, domain=0:355]
+      ({\x}:{0.25 + 0.055*sin(3*\x)});
+    \draw[->, orb] (-0.06,0.20) -- (0.09,0.20);
+    % Saddle vertices & origin
+    \foreach \ang in {30,150,270}{
+      \fill (\ang:0.72) circle (1.3pt);
+    }
+    \draw[fill=white, semithick] (0,0) circle (1.6pt);
+    % Labels N_0 and M_0 with direction arrow between them, clear of curves
+    \node[font=\footnotesize, fill=white, inner sep=0.8pt] at (-0.62,0.92) {$N_0$};
+    \node[font=\footnotesize, fill=white, inner sep=0.8pt] at (0.62,0.92) {$M_0$};
+    \draw[->, thin] (-0.30,0.92) -- (0.28,0.92);
+  \end{scope}
+  \node[font=\small] at (0,-1.68) {$\varepsilon > 0$};
+\end{scope}
+
+\end{tikzpicture}

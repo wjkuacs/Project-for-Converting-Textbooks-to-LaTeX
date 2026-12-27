@@ -1,0 +1,1012 @@
+\chapter{振动}
+\label{ch:05}
+
+因为线性方程是最容易求解和研究的，所以线性振动的理论是力学中发展最好的领域。在许多非线性问题中，线性化会产生令人满意的近似解。即使并不如此，研究一个问题的线性部分时常是第一步，以后再研究非线性系统与其线性模型中的运动之关系。
+
+\section{\S 22\quad 线性化}
+\label{sec:22}
+
+我们将在此给出小振动的定义。
+
+\subsection*{A\quad 平衡位置}
+
+\begin{definition}{平衡位置}{ch05-equilibrium}
+  若 $\bm{x} = \bm{x}_0$ 是方程组
+  \begin{equation}
+    \label{eq:22-1}
+    \frac{\dd \bm{x}}{\dd t} = \bm{f}(\bm{x}), \qquad \bm{x} \in \R^n
+  \end{equation}
+  的解，则称 $\bm{x}_0$ 为其平衡位置。换言之亦即若 $\bm{f}(\bm{x}_0) = 0$，亦即矢量场 $\bm{f}(\bm{x})$ 在 $\bm{x}_0$ 处为零。
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad 考虑具有拉格朗日函数 $L(\bm{q}, \dot{\bm{q}}) = T - U$ 的自然动力系统，其中 $T = \frac{1}{2}\sum a_{ij}(\bm{q})\dot{q}_i \dot{q}_j \geqslant 0$ 而 $U = U(\bm{q})$；
+\begin{equation}
+  \label{eq:22-2}
+  \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{\bm{q}}} = \frac{\partial L}{\partial \bm{q}}, \qquad \bm{q} = (q_1, \dots, q_n).
+\end{equation}
+拉格朗日方程组可写成 $2n$ 个一阶方程如~\eqref{eq:22-1}。我们试着来找它的一个平衡位置：
+
+\begin{theorem}{自然动力系统的平衡位置}{ch05-lag-eq}
+  点 $\bm{q} = \bm{q}_0$，$\dot{\bm{q}} = \dot{\bm{q}}_0$ 是平衡位置的充分必要条件是 $\dot{\bm{q}}_0 = 0$，而 $\bm{q}_0$ 是位能的临界点，即
+  \begin{equation}
+    \label{eq:22-3}
+    \left.\frac{\partial U}{\partial \bm{q}}\right|_{\bm{q}_0} = 0.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  将拉格朗日方程组写为
+  \[
+    \frac{\dd}{\dd t}\frac{\partial T}{\partial \dot{\bm{q}}} = \frac{\partial T}{\partial \bm{q}} - \frac{\partial U}{\partial \bm{q}}.
+  \]
+  但由动能的形状即知当 $\dot{\bm{q}} = 0$ 时 $\frac{\partial T}{\partial \bm{q}} = 0$，$\frac{\partial T}{\partial \dot{\bm{q}}} = 0$。因此当且仅当~\eqref{eq:22-3} 成立时，$\bm{q} = \bm{q}_0$ 才是一个解。
+\end{proof}
+
+\subsection*{B\quad 平衡位置的稳定性}
+
+现在我们将在初始位置近于平衡位置时来研究运动。
+
+\begin{theorem}{拉格朗日-狄利克雷稳定性定理}{ch05-lyapunov}
+  若点 $\bm{q}_0$ 是位能 $U$ 的严格局部极小，则平衡位置 $\bm{q} = \bm{q}_0$ 是在李雅普诺夫意义下稳定的。
+\end{theorem}
+
+\begin{proof}
+  设 $U(\bm{q}_0) = h$。对充分小的 $\varepsilon > 0$，集 $\{\bm{q} : U(\bm{q}) \leqslant h + \varepsilon\}$ 之含 $\bm{q}_0$ 的连通分支是 $\bm{q}_0$ 的任意小邻域（图~\ref{fig:075}）。此外，在相空间 $(\bm{p}, \bm{q})$ 中的相应区域 $\{\bm{p}, \bm{q} : E(\bm{p}, \bm{q}) \leqslant h + \varepsilon\}$ 的连通分支将是点 $\bm{p} = 0$，$\bm{q} = \bm{q}_0$ 的任意小邻域。这里 $\bm{p} = \frac{\partial T}{\partial \dot{\bm{q}}}$ 是动量，$E = T + U$ 是总能量。
+
+  但由能量守恒定律，区域 $\{\bm{p}, \bm{q} : E \leqslant h + \varepsilon\}$ 对相流不变。所以当初始条件 $\bm{p}(0), \bm{q}(0)$ 充分接近 $(0, \bm{q}_0)$ 时，每个相轨道 $(\bm{p}(t), \bm{q}(t))$ 都接近于 $(0, \bm{q}_0)$。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig075.tex}
+  \caption{稳定平衡位置}
+  \label{fig:075}
+\end{figure}
+
+\begin{arnoldprob}
+  平衡位置 $\bm{q} = \bm{q}_0$，$\bm{p} = 0$ 可能渐近稳定吗？
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  证明对于一个自由度的解析方程组，平衡位置 $q_0$ 若非位能的严格局部极小，则在李雅普诺夫意义下必是不稳定的。作一个无限可微方程组而使上述不真的例子。
+\end{arnoldprob}
+
+\begin{remark}
+  很可能在 $n$ 个自由度的解析方程组中，非极小的平衡位置是不稳定的。但当 $n > 2$ 时从来没有人证明过\footnotemark{}。
+\end{remark}
+\footnotetext{日译本作“$n > 1$ 时没有证明过”——中译者注}
+
+\subsection*{C\quad 微分方程的线性化}
+
+我们现在转到一般的方程组~\eqref{eq:22-1}。在研究~\eqref{eq:22-1} 的近于平衡位置 $\bm{x}_0$ 的解时，常用线性化。设 $\bm{x}_0 = 0$（一般情况经过坐标的平移也可化为它）。于是 $\bm{f}$ 的泰勒级数的第一项是线性的：
+\[
+  \bm{f}(\bm{x}) = A\bm{x} + \bm{R}_2(\bm{x}), \qquad A = \left.\frac{\partial \bm{f}}{\partial \bm{x}}\right|_0 \quad \text{而} \quad \bm{R}_2(\bm{x}) = O(\bm{x}^2).
+\]
+在坐标 $x_1, \dots, x_n$ 中，线性算子 $A$ 可以表示为矩阵 $(a_{ij})$：
+\[
+  (A\bm{x})_i = \sum a_{ij} x_j, \qquad a_{ij} = \left.\frac{\partial f_i}{\partial x_j}\right|_0.
+\]
+
+\begin{definition}{线性化}{ch05-linearization}
+  由一般的方程组~\eqref{eq:22-1} 过渡到方程组
+  \begin{equation}
+    \label{eq:22-4}
+    \frac{\dd \bm{y}}{\dd t} = A\bm{y} \qquad (\bm{x} \in \R^n,\ \bm{y} \in T\R^n_0)
+  \end{equation}
+  称为~\eqref{eq:22-1} 的线性化。
+\end{definition}
+
+\begin{arnoldprob}
+  证明线性化是一个适当定义的运算：即算子 $A$ 不依赖于坐标系。
+\end{arnoldprob}
+
+线性化方程组的优点在于它是线性的，因此容易解出：
+\[
+  \bm{y}(t) = e^{At}\bm{y}(0), \qquad e^{At} = E + At + \frac{A^2 t^2}{2!} + \cdots
+\]
+知道了线性化方程组~\eqref{eq:22-4} 的解以后，就对原方程组~\eqref{eq:22-1} 的解也多少有所知道。对于充分小的 $\bm{x}$，线性化方程组与原方程组之差 $\bm{R}_2(\bm{x})$，与 $\bm{x}$ 比较是很小的。因此这两个方程组在同样初始条件 $\bm{y}(0) = \bm{x}(0) = \bm{x}_0$ 下的解 $\bm{y}(t)$，$\bm{x}(t)$，在很长一段时间里是很接近的。更明确地说，我们可以证明下面的
+
+\begin{theorem}{线性化近似的精度估计}{ch05-lin-approx}
+  对任意的 $T > 0$ 及任意的 $\varepsilon > 0$，必有 $\delta > 0$ 使得若 $|\bm{x}(0)| < \delta$，则在区间 $0 \leqslant t \leqslant T$ 中 $|\bm{x}(t) - \bm{y}(t)| < \varepsilon\delta$。
+\end{theorem}
+
+\subsection*{D\quad 拉格朗日方程组的线性化}
+
+我们再回到拉格朗日方程组~\eqref{eq:22-2} 并试在平衡位置 $\bm{q} = \bm{q}_0$ 附近将它线性化。为使式子简单，我们选一个坐标系使得 $\bm{q}_0 = 0$。
+
+\begin{theorem}{拉格朗日方程组的线性化}{ch05-lag-lin}
+  为将拉格朗日方程组~\eqref{eq:22-2} 在平衡位置 $\bm{q} = 0$ 附近线性化，只需将动能 $T = \frac{1}{2}\sum a_{ij}(\bm{q})\dot{q}_i \dot{q}_j$ 代以其在 $\bm{q} = 0$ 时之值
+  \[
+    T_2 = \frac{1}{2}\sum a_{ij}\dot{q}_i \dot{q}_j, \qquad a_{ij} = a_{ij}(0),
+  \]
+  而将位能 $U(\bm{q})$ 代以其二次部分
+  \[
+    U_2 = \frac{1}{2}\sum b_{ij} q_i q_j, \qquad b_{ij} = \left.\frac{\partial^2 U}{\partial q_i \partial q_j}\right|_{\bm{q}=0}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  用典则变量 $\bm{p}, \bm{q}$ 将拉格朗日方程组化为~\eqref{eq:22-1} 那样的形状：
+  \[
+    \dot{\bm{p}} = -\frac{\partial H}{\partial \bm{q}}, \qquad \dot{\bm{q}} = \frac{\partial H}{\partial \bm{p}}, \qquad H(\bm{p}, \bm{q}) = T + U.
+  \]
+  因 $\bm{p} = \bm{q} = 0$ 是平衡位置，右方在零处的泰勒级数展开式将由 $\bm{p}$ 与 $\bm{q}$ 的线性项开始。又因右方是偏导数，这些线性项是由 $H(\bm{p}, \bm{q})$ 展开式的二次项 $H_2$ 决定的。但 $H_2$ 正是以 $L_2 = T_2 - U_2$ 为拉格朗日函数的力学系之哈密尔顿函数，因为显然有 $H_2 = T_2(\bm{p}) + U_2(\bm{q})$。因此线性化的运动方程正是定理中所说的 $L_2 = T_2 - U_2$ 的拉格朗日方程组。
+\end{proof}
+
+\par\medskip\noindent\textbf{例}\quad 考虑一个自由度的力学系
+\[
+  T = \frac{1}{2}a(q)\dot{q}^2, \qquad U = U(q).
+\]
+令 $q = q_0$ 为稳定平衡位置，$\left.\frac{\partial U}{\partial q}\right|_{q=q_0} = 0$，$\left.\left(\frac{\partial^2 U}{\partial q^2}\right)\right|_{q=q_0} > 0$（图~\ref{fig:076}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig076.tex}
+  \caption{线性化}
+  \label{fig:076}
+\end{figure}
+
+由相图可知，对接近于 $q = q_0$，$p = 0$ 的初值，解是周期的，周期 $\tau$，一般说来，依赖于初值。由以上两个定理可知系接近于平衡位置 $q_0$ 的振动的周期 $\tau$ 当振动的振幅减小时，趋向于极限 $\tau_0 = 2\pi/\omega_0$（$\omega_0^2 = b/a$，$b = \left.\left(\partial^2 U/\partial q^2\right)\right|_{q=q_0}$，$a = a(q_0)$）。
+
+\begin{proof}
+  对线性化方程组 $T_2 = \frac{1}{2}a\dot{q}^2$，$U_2 = \frac{1}{2}bq^2$（取 $q_0 = 0$）。拉格朗日方程组 $\ddot{q} = -\omega_0^2 q$ 对任意初始振幅周期为 $\tau_0 = 2\pi/\omega_0$：
+  \[
+    q = c_1 \cos\omega_0 t + c_2 \sin\omega_0 t.
+  \]
+\end{proof}
+
+\subsection*{E\quad 小振动}
+
+\begin{definition}{小振动}{ch05-small-osc}
+  线性化方程组（$L_2 = T_2 - U_2$）描述的运动称为平衡位置 $\bm{q} = \bm{q}_0$ 的小振动\footnotemark{}。在一维问题中，数 $\tau_0$ 和 $\omega_0$ 称为小振动的周期和频率。
+\end{definition}
+\footnotetext{若平衡位置是不稳定的，我们将会遇到“不稳定小振动”，尽管这些运动可能并不具有振荡性质。}
+
+\begin{arnoldprob}
+  求位于弦 $y = U(x)$ 上的质量为 $m$（$m = 1$）的珠子在 $g = 1$ 的重力场中在平衡位置 $x = x_0$（图~\ref{fig:077}）附近的小振动的周期。
+\end{arnoldprob}
+
+\begin{center}
+  \input{figures/tikz/fig077.tex}
+  \captionof{figure}{弦上的珠子}
+  \label{fig:077}
+\end{center}
+
+\begin{arnoldsol}
+  我们有
+  \[
+    U = mgy = U(x), \qquad T = \frac{1}{2}mv^2 = \frac{1}{2}\left[1 + \left(\frac{\partial U}{\partial x}\right)^2\right]\dot{x}^2.
+  \]
+  令 $x_0$ 为稳定平衡位置：$\left.(\partial U/\partial x)\right|_{x_0} = 0$；$\left.(\partial^2 U/\partial x^2)\right|_{x_0} > 0$；则小振动的频率 $\omega$ 由下式确定：
+  \[
+    \omega^2 = \left.\left(\frac{\partial^2 U}{\partial x^2}\right)\right|_{x_0},
+  \]
+  因为对于线性化方程组 $T_2 = \frac{1}{2}\dot{q}^2$，而 $U_2 = \frac{1}{2}\omega^2 q^2$（$q = x - x_0$）。
+\end{arnoldsol}
+
+\begin{arnoldprob}
+  证明珠子的任意运动而不仅是小振动都等价于一个拉格朗日函数为 $L = \frac{1}{2}\dot{q}^2 - V(q)$ 的一维力学系的运动。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  取弦的长为 $q$。
+\end{arnoldhint}
+
+\section{\S 23\quad 小振动}
+\label{sec:23}
+
+我们在这里要证明，正在作小振动的拉格朗日动力系统可以分解为 $n$ 个一自由度系统的直积。
+
+\subsection*{A\quad 关于一对二次型的问题}
+
+我们要更详细地讨论小振动问题。换言之，我们考虑一个动力系统，其中动能位能均为二次型，且动能是正定二次型。
+\begin{equation}
+  \label{eq:23-1}
+  T = \frac{1}{2}(A\dot{\bm{q}}, \dot{\bm{q}}), \qquad U = \frac{1}{2}(B\bm{q}, \bm{q}), \qquad \bm{q} \in \R^n,\ \dot{\bm{q}} \in \R^n.
+\end{equation}
+为了求积拉格朗日方程组，我们将对坐标作特殊的选择。
+
+从线性代数中知道，一对二次型 $(A\bm{q}, \bm{q})$，$(B\bm{q}, \bm{q})$ 若第一个是正定的，可以用线性变换同时化到主轴\footnote{如果你愿意，也可以引入一个欧氏构造而以第一个二次型为其数量积，再用一个变换把第二个二次型化到主轴，这个变换关于这个欧氏构造是正交的。}：
+\[
+  \bm{Q} = C\bm{q}, \qquad \bm{Q} = (Q_1, \dots, Q_n).
+\]
+此外，$\bm{Q}$ 还可以选得使 $(A\bm{q}, \bm{q})$ 成为平方和 $(\bm{Q}, \bm{Q})$。如果 $\bm{Q}$ 是这样一个坐标，则因 $\dot{\bm{Q}} = C\dot{\bm{q}}$，我们有
+\begin{equation}
+  \label{eq:23-2}
+  T = \frac{1}{2}\sum_{i=1}^n \dot{Q}_i^2, \qquad U = \frac{1}{2}\sum_{i=1}^n \lambda_i Q_i^2.
+\end{equation}
+$\lambda_i$ 称为 $B$ 关于 $A$ 的固有值。
+
+\begin{arnoldprob}
+  证明 $B$ 关于 $A$ 的固有值满足特征方程
+  \begin{equation}
+    \label{eq:23-3}
+    \det|B - \lambda A| = 0,
+  \end{equation}
+  它的根因此都是实的（矩阵 $A, B$ 对称而且 $A > 0$）。
+\end{arnoldprob}
+
+\subsection*{B\quad 本征振动}
+
+在坐标 $\bm{Q}$ 下，拉格朗日方程分解为 $n$ 个独立的方程
+\begin{equation}
+  \label{eq:23-4}
+  \ddot{Q}_i = -\lambda_i Q_i.
+\end{equation}
+因此，我们证明了以下的
+
+\begin{theorem}{小振动的分解}{ch05-small-osc-decomp}
+  一个作小振动的动力系统是 $n$ 个作小振动的一维动力系统的直积。
+\end{theorem}
+
+对于一维动力系统有三种可能的情况：
+\begin{itemize}
+  \item 第一种情况：$\lambda = \omega^2 > 0$；解是 $Q = C_1 \cos\omega t + C_2 \sin\omega t$（振动）。
+  \item 第二种情况：$\lambda = 0$；解是 $Q = C_1 + C_2 t$（中立平衡）。
+  \item 第三种情况：$\lambda = -k^2 < 0$；解是 $Q = C_1 \cosh kt + C_2 \sinh kt$（不稳定）。
+\end{itemize}
+
+\begin{corollary}{正固有值对应的本征振动}{ch05-eigen-osc}
+  设~\eqref{eq:23-3} 有一个固有值为正：$\lambda = \omega^2 > 0$。则动力系统可作以下形状的小振动
+  \begin{equation}
+    \label{eq:23-5}
+    \bm{q}(t) = (C_1 \cos\omega t + C_2 \sin\omega t)\bm{\xi},
+  \end{equation}
+  $\bm{\xi}$ 是相应于 $\lambda$ 的固有矢量（图~\ref{fig:078}）：
+  \[
+    B\bm{\xi} = \lambda A\bm{\xi}.
+  \]
+  这个振动是一维运动 $Q_i = C_1 \cos\omega t + C_2 \sin\omega t$ 和平凡运动 $Q_j = 0$（$j \neq i$）的积。
+\end{corollary}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig078.tex}
+  \caption{本征振动}
+  \label{fig:078}
+\end{figure}
+
+\begin{definition}{本征振动与本征频率}{ch05-eigenfreq}
+  周期运动~\eqref{eq:23-5} 称为动力系统~\eqref{eq:23-1} 的本征振动，数 $\omega$ 称为本征频率。
+\end{definition}
+
+\begin{remark}
+  本征振动也称为主振动或标准模式。非正固有值 $\lambda$ 也相应有固有矢量；我们也把相应的运动称为“本征振动”，尽管它们并不是周期的；相应的“本征频率”是纯虚的。
+\end{remark}
+
+\begin{arnoldprob}
+  证明独立的实本征振动的数目等于位能 $\frac{1}{2}(B\bm{q}, \bm{q})$ 的最大正定子空间的维数。
+\end{arnoldprob}
+
+现在可以把结果陈述如下：
+
+\begin{theorem}{本征振动的正交性}{ch05-ortho-modes}
+  动力系统~\eqref{eq:23-1} 有 $n$ 个本征振动，其方向关于由动能给出的数量积两两正交。
+\end{theorem}
+
+\begin{proof}
+  由~\eqref{eq:23-2}，坐标系 $\bm{Q}$ 关于数量积 $(A\bm{q}, \bm{q})$ 是正交的。
+\end{proof}
+
+\subsection*{C\quad 分解为本征振动}
+
+由以上定理即知
+
+\begin{corollary}{小振动的叠加分解}{ch05-superposition}
+  每个小振动都是本征振动的和。
+\end{corollary}
+
+本征振动的和一般是非周期的（回忆李萨茹图形！）。
+
+为将一个运动分解为本征振动的和，只需把初始条件 $\bm{q}, \dot{\bm{q}}$ 投影到本征方向上再解出相应的一维问题~\eqref{eq:23-4}。
+
+因此，动力系统~\eqref{eq:23-1} 的拉格朗日方程组可以如下解出。先求形如 $\bm{q} = e^{i\omega t}\bm{\xi}$ 的本征振动。把它们代入拉格朗日方程组
+% 注：中译本原书印刷遗漏右方负号，按拉格朗日方程 L = T - U 补正为 -B\bm{q}
+\[
+  \frac{\dd}{\dd t} A\dot{\bm{q}} = -B\bm{q},
+\]
+即得
+\[
+  (B - \omega^2 A)\bm{\xi} = 0.
+\]
+由特征方程~\eqref{eq:23-3} 可找到 $n$ 个固有值 $\lambda_k = \omega_k^2$。相应于它们有 $n$ 个两两正交的固有矢量 $\bm{\xi}_k$，$\lambda \neq 0$ 时的通解的形状是
+\[
+  \bm{q}(t) = \operatorname{Re}\sum_{k=1}^n C_k e^{i\omega_k t}\bm{\xi}_k.
+\]
+
+\begin{remark}
+  这个结果当某些 $\lambda$ 为重固有值时也对。
+
+  因此，在一个拉格朗日动力系统中，与一般的线性微分方程组不同，不出现形如 $t\sin\omega t$ 的共振项，即使对重固有值也如此。
+\end{remark}
+
+% 注：原书小节标题由 C 直接跳至 E（无 D）
+\subsection*{E\quad 例子}
+
+\par\medskip\noindent\textbf{例 1}\quad 考虑重力场中的两个全同的数学摆，长为 $l_1 = l_2 = 1$，质量为 $m_1 = m_2 = 1$，又设 $g = 1$。设将摆用无重量的弹簧连接起来，其长为悬挂点间的距离（图~\ref{fig:079}）。用 $q_1, q_2$ 表示摆的偏角，这时对于小摆动有 $T = \frac{1}{2}(\dot{q}_1^2 + \dot{q}_2^2)$，$U = \frac{1}{2}\bigl(q_1^2 + q_2^2 + \alpha(q_1 - q_2)^2\bigr)$，其中 $\frac{1}{2}\alpha(q_1 - q_2)^2$ 是弹簧的弹性位能。
+
+令
+\[
+  Q_1 = \frac{q_1 + q_2}{\sqrt{2}}, \qquad Q_2 = \frac{q_1 - q_2}{\sqrt{2}},
+\]
+则
+\[
+  q_1 = \frac{Q_1 + Q_2}{\sqrt{2}}, \qquad q_2 = \frac{Q_1 - Q_2}{\sqrt{2}},
+\]
+于是两个二次型都化到了主轴：
+\[
+  T = \frac{1}{2}(\dot{Q}_1^2 + \dot{Q}_2^2), \qquad U = \frac{1}{2}(\omega_1^2 Q_1^2 + \omega_2^2 Q_2^2),
+\]
+$\omega_1 = 1$，$\omega_2 = \sqrt{1 + 2\alpha}$（图~\ref{fig:080}）。所以两个本征振动如下（图~\ref{fig:081}）：
+\begin{enumerate}
+  \item $Q_2 = 0$，即 $q_1 = q_2$：两个摆以原有频率 $1$ 作同相位的振动；弹簧不产生效应。
+  \item $Q_1 = 0$，即 $q_1 = -q_2$：这两个摆作反相位的振动而频率由于弹簧的作用而变大为 $\omega_2 > 1$。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig079.tex}
+    \caption{连接的全同摆}
+    \label{fig:079}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.50\textwidth}
+    \centering
+    \input{figures/tikz/fig080.tex}
+    \caption{连接摆的构形空间}
+    \label{fig:080}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig081.tex}
+  \caption{连接摆的本征振动}
+  \label{fig:081}
+\end{figure}
+
+现令弹簧很软：$\alpha \ll 1$，这时会发生一个有趣的效应，称为能量的交换。
+
+\par\medskip\noindent\textbf{例 2}\quad 设在初始时刻前这两个摆都静止而只对其中之一给以初速 $\dot{q}_1 = v$。我们要证明在一段时间 $T$ 以后这个摆会变得几乎静止而所有能量都到了另一个摆上。
+
+由初始条件知 $Q_1(0) = Q_2(0) = 0$。所以，$Q_1 = C_1 \sin t$ 而 $Q_2 = C_2 \sin\omega t$，$\omega = \sqrt{1 + 2\alpha} \approx 1 + \alpha$（$\alpha \ll 1$）。但 $\dot{Q}_1(0) = \dot{Q}_2(0) = v/\sqrt{2}$。所以 $C_1 = v/\sqrt{2}$，$C_2 = v/(\omega\sqrt{2})$，而我们的解形状为
+\[
+  q_1 = \frac{v}{2}\left(\sin t + \frac{1}{\omega}\sin\omega t\right), \qquad q_2 = \frac{v}{2}\left(\sin t - \frac{1}{\omega}\sin\omega t\right).
+\]
+但因 $\alpha$ 很小，所以 $v\bigl(1 - (1/\omega)\bigr)\sin\omega t$ 很小，略去它，
+\begin{align*}
+  q_1 &\approx \frac{v}{2}(\sin t + \sin\omega t) = v\cos\varepsilon t \sin\omega' t, \\
+  q_2 &\approx \frac{v}{2}(\sin t - \sin\omega t) = -v\cos\omega' t \sin\varepsilon t,
+\end{align*}
+\[
+  \varepsilon = \frac{\omega - 1}{2} \approx \frac{\alpha}{2}, \qquad \omega' = \frac{\omega + 1}{2} \approx 1.
+\]
+因为 $\alpha$ 很小，量 $\varepsilon \approx \alpha/2$ 也很小，所以 $q_1$ 作频率为 $\omega' \approx 1$ 的振动而振幅 $v\cos\varepsilon t$ 缓慢地变化（图~\ref{fig:082}）。
+
+在时间 $T = \pi/(2\varepsilon) \approx \pi/\alpha$ 以后，基本上只有第二个摆在振动；在 $2T$ 时间后又只有第一个摆在振动，仿此以往（这叫做“拍”）（图~\ref{fig:083}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig082.tex}
+  \caption{拍：构形空间中的轨迹}
+  \label{fig:082}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig083.tex}
+  \caption{拍}
+  \label{fig:083}
+\end{figure}
+
+\par\medskip\noindent\textbf{例 3}\quad 考虑用弹性位能为 $\frac{1}{2}\alpha(q_1 - q_2)^2$ 的弹簧连接起来的两个不同的摆（$m_1 \neq m_2$，$l_1 \neq l_2$，$g = 1$）的本征振动（图~\ref{fig:084}）。当 $\alpha \to 0$ 或 $\alpha \to \infty$ 时本征频率的性状如何？
+
+我们有
+\[
+  T = \frac{1}{2}\bigl(m_1 l_1^2 \dot{q}_1^2 + m_2 l_2^2 \dot{q}_2^2\bigr),
+\]
+\[
+  U = m_1 l_1 \frac{q_1^2}{2} + m_2 l_2 \frac{q_2^2}{2} + \frac{\alpha}{2}(q_1 - q_2)^2.
+\]
+因此（图~\ref{fig:085}），
+\[
+  A = \begin{pmatrix} m_1 l_1^2 & 0 \\ 0 & m_2 l_2^2 \end{pmatrix}, \qquad B = \begin{pmatrix} m_1 l_1 + \alpha & -\alpha \\ -\alpha & m_2 l_2 + \alpha \end{pmatrix},
+\]
+而特征方程的形状是
+\[
+  \det|B - \lambda A| = \det\begin{vmatrix} m_1 l_1 + \alpha - \lambda m_1 l_1^2 & -\alpha \\ -\alpha & m_2 l_2 + \alpha - \lambda m_2 l_2^2 \end{vmatrix} = 0,
+\]
+亦即
+\[
+  a\lambda^2 - (b_0 + b_1\alpha)\lambda + (c_0 + c_1\alpha) = 0,
+\]
+其中
+\begin{align*}
+  a &= m_1 m_2 l_1^2 l_2^2, \\
+  b_0 &= m_1 l_1 m_2 l_2 (l_1 + l_2), & b_1 &= m_1 l_1^2 + m_2 l_2^2, \\
+  c_0 &= m_1 m_2 l_1 l_2, & c_1 &= m_1 l_1 + m_2 l_2.
+\end{align*}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig084.tex}
+    \caption{连接的摆}
+    \label{fig:084}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig085.tex}
+    \caption{强连接摆的位能}
+    \label{fig:085}
+  \end{minipage}
+\end{figure}
+
+这是 $(\alpha, \lambda)$ 平面上的一个双曲线（图~\ref{fig:086}）。当 $\alpha \to 0$ 时（软弹簧），频率趋于自由摆的频率（$\omega_{1,2}^2 = l_{1,2}^{-1}$）；而当 $\alpha \to \infty$ 时，有一个频率趋于 $\infty$，而另一个则趋于两个质量在同一杆上的摆（图~\ref{fig:087}）的本征频率 $\omega_\infty$：
+\[
+  \omega_\infty^2 = \frac{m_1 l_1 + m_2 l_2}{m_1 l_1^2 + m_2 l_2^2}.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.52\textwidth}
+    \centering
+    \input{figures/tikz/fig086.tex}
+    \caption{本征频率对弹簧硬度的依赖性}
+    \label{fig:086}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig087.tex}
+    \caption{由无限硬弹簧连接的摆的极限情况}
+    \label{fig:087}
+  \end{minipage}
+\end{figure}
+
+\begin{arnoldprob}
+  研究平面双摆的振动之本征频率（图~\ref{fig:088}）。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  求平面上一个质点小振动轨迹的形状，此质点位于一个等边三角形内部，并用相同的弹簧连接在顶点上（图~\ref{fig:089}）。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  这个力学系旋转 $120^\circ$ 后仍变成其自身。因此，所有方向都是本征方向，而两个本征频率相同：$U = \frac{1}{2}\omega^2(x^2 + y^2)$。所以，轨迹是椭圆（参照图~20）。
+\end{arnoldsol}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig088.tex}
+    \caption{双摆}
+    \label{fig:088}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.50\textwidth}
+    \centering
+    \input{figures/tikz/fig089.tex}
+    \caption{有无限多本征振动的力学系}
+    \label{fig:089}
+  \end{minipage}
+\end{figure}
+
+\section{\S 24\quad 本征频率的性态}
+\label{sec:24}
+
+我们在这里要证明关于力学系的本征频率在刚度增加并且有约束时的性态的瑞利-柯朗特-菲舍\allowbreak（Rayleigh-Courant-Fisher）定理。
+
+\subsection*{A\quad 刚度变化时本征频率的性态}
+
+考虑一个作小振动的力学系，其动能位能为
+\[
+  T = \frac{1}{2}(A\dot{\bm{q}}, \dot{\bm{q}}) > 0, \qquad U = \frac{1}{2}(B\bm{q}, \bm{q}) > 0 \quad \text{对一切}\ \bm{q}, \dot{\bm{q}} \neq 0.
+\]
+
+\begin{definition}{刚度更大}{ch05-stiffer}
+  一个具有同样动能但有新的位能 $U'$ 的力学系，如果对一切 $\bm{q}$ 均有 $U' = \frac{1}{2}(B'\bm{q}, \bm{q}) \geqslant \frac{1}{2}(B\bm{q}, \bm{q}) = U$，称为刚度更大。
+\end{definition}
+
+我们希望弄清楚一个力学系当刚度增加时本征频率怎样变化。
+
+\begin{arnoldprob}
+  讨论一维情况。
+\end{arnoldprob}
+
+\begin{theorem}{定理 1}{ch05-stiff-freq}
+  刚度增加时，所有本征频率都增加，即是说，若 $\omega_1 \leqslant \omega_2 \leqslant \cdots \leqslant \omega_n$ 是刚度较低的力学系之本征频率，而 $\omega_1' \leqslant \omega_2' \leqslant \cdots \leqslant \omega_n'$ 是刚度较大的力学系之本征频率，则 $\omega_1 \leqslant \omega_1'$，$\omega_2 \leqslant \omega_2'$，$\cdots$，$\omega_n \leqslant \omega_n'$。
+\end{theorem}
+
+这定理几何意义很简单。不失一般性可设 $A = E$，即考虑由动能 $T = \frac{1}{2}(\dot{\bm{q}}, \dot{\bm{q}})$ 给出的欧氏构造。于是对每个力学系都将有一个椭球：$E : (B\bm{q}, \bm{q}) = 1$ 和 $E' : (B'\bm{q}, \bm{q}) = 1$。
+
+很明显有：
+
+\begin{lemma}{引理 1}{ch05-ellipsoid-inc}
+  若力学系 $U'$ 比 $U$ 刚度更大，则相应的椭球 $E'$ 位于 $E$ 内。
+\end{lemma}
+
+很明显还有：
+
+\begin{lemma}{引理 2}{ch05-semiaxis-freq}
+  椭球的主半轴即本征频率之倒数：$\omega_i = 1/a_i$。
+\end{lemma}
+
+所以定理~1 等价于以下的几何命题（图~\ref{fig:090}）。
+
+\begin{theorem}{定理 2}{ch05-ellipsoid-axes}
+  若主半轴为 $a_1 \geqslant a_2 \geqslant \cdots \geqslant a_n$ 的椭球含主半轴为 $a_1' \geqslant a_2' \geqslant \cdots \geqslant a_n'$ 的椭球，而且二者的中心相同，则里面的椭球主半轴较小：
+  \[
+    a_1 \geqslant a_1', \qquad a_2 \geqslant a_2', \qquad \dots, \qquad a_n \geqslant a_n'.
+  \]
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig090.tex}
+  \caption{里面的椭球主半轴较小}
+  \label{fig:090}
+\end{figure}
+
+\par\medskip\noindent\textbf{例}\quad 节~23 例~3 中连接两摆的弹簧刚度 $\alpha$ 增加时，其位能也增加，由定理~1，本征频率也增加：$\dd\omega_i/\dd\alpha > 0$。
+
+现在考虑弹簧刚度 $\alpha \to \infty$ 的情况。在极限情况下，两摆是刚性地连接而成为具有一个自由度的力学系；极限本征频率 $\omega_\infty$ 满足 $\omega_1 < \omega_\infty < \omega_2$。
+
+\subsection*{B\quad 附加约束时本征频率的性态}
+
+回到具有 $n$ 个自由度的一般力学系，并令 $T = \frac{1}{2}(\dot{\bm{q}}, \dot{\bm{q}})$，$U = \frac{1}{2}(B\bm{q}, \bm{q})$（$\bm{q} \in \R^n$）为一力学系的动能和位能，这个力学系在作小振动。
+
+令 $\R^{n-1} \subset \R^n$ 是 $\R^n$ 的一个 $(n-1)$ 维子空间（图~\ref{fig:091}）。考虑一个具有 $n-1$ 个自由度（$\bm{q} \in \R^{n-1}$）的力学系，其动能和位能即 $T$ 和 $U$ 在 $\R^{n-1}$ 上的限制。我们说这个力学系是由原力学系附加线性约束而得的。
+
+令 $\omega_1 \leqslant \omega_2 \leqslant \cdots \leqslant \omega_n$ 是原力学系的 $n$ 个本征频率，
+\[
+  \omega_1' \leqslant \omega_2' \leqslant \cdots \leqslant \omega_{n-1}'
+\]
+是具有约束的力学系的 $n-1$ 个本征频率。
+
+\begin{theorem}{定理 3}{ch05-interlacing}
+  具有约束的力学系的本征频率分隔原力学系的本征频率（图~\ref{fig:092}）：
+  \[
+    \omega_1 \leqslant \omega_1' \leqslant \omega_2 \leqslant \omega_2' \leqslant \cdots \leqslant \omega_{n-1} \leqslant \omega_{n-1}' \leqslant \omega_n.
+  \]
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig091.tex}
+  \caption{线性约束}
+  \label{fig:091}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig092.tex}
+  \caption{频率的分隔}
+  \label{fig:092}
+\end{figure}
+
+由引理~2，这个定理等价于以下的几何命题：
+
+\begin{theorem}{定理 4}{ch05-section-axes}
+  考虑主半轴为 $a_1 \geqslant a_2 \geqslant \cdots \geqslant a_n$ 的 $n$ 维椭球 $E = \{\bm{q} : (B\bm{q}, \bm{q}) = 1\}$ 在过其中心的超平面 $\R^{n-1}$ 上的截面。这个 $n-1$ 维椭球——即截面 $E'$——的主半轴分隔椭球 $E$ 的主半轴（图~\ref{fig:093}）：
+  \[
+    a_1 \geqslant a_1' \geqslant a_2 \geqslant a_2' \geqslant \cdots \geqslant a_{n-1} \geqslant a_{n-1}' \geqslant a_n.
+  \]
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig093.tex}
+  \caption{截面的主半轴分隔椭球的主半轴}
+  \label{fig:093}
+\end{figure}
+
+\subsection*{C\quad 固有值的极值性质}
+
+\begin{theorem}{定理 5}{ch05-minmax}
+  主半轴为 $a_1 \geqslant a_2 \geqslant \cdots \geqslant a_n$ 的椭球 $E$ 在任意 $k$ 维子空间 $\R^k$ 上的截面之最小主半轴不大于 $a_k$：
+  \[
+    a_k = \max_{\{\R^k\}} \min_{\bm{x} \in \R^k \cap E} \|\bm{x}\|.
+  \]
+  （最大值在主半轴 $a_1 \geqslant a_2 \geqslant \cdots \geqslant a_k$ 所张的子空间上达到）。
+\end{theorem}
+
+\begin{proof}
+  \footnotemark{}考虑主轴 $a_k \geqslant a_{k+1} \geqslant \cdots \geqslant a_n$ 所张的子空间 $\R^{n-k+1}$。其维数为 $n-k+1$。因此它与任意 $\R^k$ 相交。令 $\bm{x}$ 为位于椭球 $E$ 上的一个交点，则 $\|\bm{x}\| \leqslant a_k$，因为 $\bm{x} \in \R^{n-k+1}$。又因椭球 $E \cap \R^k$ 的最小主半轴之长 $l \leqslant \|\bm{x}\|$，$l$ 必不大于 $a_k$。
+\end{proof}
+\footnotetext{想一想 $n = 3, k = 2$ 的情形是有用的。}
+
+\par\medskip\noindent\textbf{定理 2 的证明}\quad 里面的椭球的任一 $k$ 维截面 $\R^k \cap E'$ 之最小主半轴不大于 $\R^k \cap E$ 的最小主半轴。由定理~5，
+\[
+  a_k' = \max_{\{\R^k\}} \min_{\bm{x} \in \R^k \cap E'} \|\bm{x}\| \leqslant \max_{\{\R^k\}} \min_{\bm{x} \in \R^k \cap E} \|\bm{x}\| = a_k.
+\]
+
+\par\medskip\noindent\textbf{定理 4 的证明}\quad 不等式 $a_k' \leqslant a_k$ 可由定理~5 得出，因为在计算 $a_k$ 时是在一个更大的集上取最大值。为了证明 $a_k' \geqslant a_{k+1}$，用任一 $k+1$ 维子空间 $\R^{k+1}$ 去截 $\R^{n-1}$。截面的维数大于或等于 $k$。椭球 $E' \cap \R^{k+1}$ 的最小主半轴大于或等于 $E \cap \R^{k+1}$ 的最小主半轴。由定理~5，
+\[
+  a_k' = \max_{\{\R^k \subset \R^{n-1}\}} \min_{\bm{x} \in \R^k \cap E'} \|\bm{x}\| \geqslant \max_{\{\R^{k+1} \subset \R^n\}} \min_{\bm{x} \in \R^{k+1} \cap E'} \|\bm{x}\| \geqslant \max_{\{\R^{k+1} \subset \R^n\}} \min_{\bm{x} \in \R^{k+1} \cap E} \|\bm{x}\| = a_{k+1}.
+\]
+
+定理~1 至~3 可直接由上证得出。
+
+\begin{arnoldprob}
+  证明若增加动能而不减少位能（例如加大已给弹簧的质量），则每个本征频率均减少。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  证明欧氏空间的一个子空间上的椭球在正交投影到另一子空间上时所有主半轴减小。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  设欧氏空间 $\R^n$ 上的二次型 $A(\varepsilon)$ 是参数 $\varepsilon$ 的连续可微函数。证明每个本征频率均可微地依赖于 $\varepsilon$，求其导数。
+
+  \par\smallskip\noindent\textbf{答}\quad 令 $\lambda_1, \dots, \lambda_k$ 为 $A(0)$ 的固有值。对每个重数为 $\nu_i$ 的固有值 $\lambda_i$ 有一个子空间 $\R^{\nu_i}$。$A(\varepsilon)$ 之固有值在 $\varepsilon = 0$ 处的导数等于限制在 $\R^{\nu_i}$ 上的二次型 $B = \left.(\dd A/\dd\varepsilon)\right|_{\varepsilon=0}$ 之固有值。
+
+  特别是，若 $A(0)$ 之每个固有值均为单重的，则其导数等于矩阵 $B$ 在 $A(0)$ 之特征基底下的对角线元素。
+
+  由这个问题可得，当一个二次型增加时，其固有值也上升。这样可以得到定理~1、2 的新证明。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  若钟上出现了裂纹，其音调怎样变化？
+\end{arnoldprob}
+
+\section{\S 25\quad 参数共振}
+\label{sec:25}
+
+若一力学系中的参数随时间作周期变化，则其平衡位置尽管对参数的每一个固定值是稳定的，也可能不稳定。使我们能够荡秋千的就是这种不稳定性。
+
+\subsection*{A\quad 参数随时间周期变化的动力系统}
+
+\par\medskip\noindent\textbf{例 1}\quad 秋千：相应的数学摆长度随时间周期地变化：$l(t + T) = l(t)$（图~\ref{fig:094}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig094.tex}
+  \caption{秋千}
+  \label{fig:094}
+\end{figure}
+
+\par\medskip\noindent\textbf{例 2}\quad 在周期变化重力场（例如由于月球的潮汐作用）中的摆可由希尔（Hill）方程描述：
+\begin{equation}
+  \label{eq:25-1}
+  \ddot{q} = -\omega^2(t) q, \qquad \omega(t + T) = \omega(t).
+\end{equation}
+
+\par\medskip\noindent\textbf{例 3}\quad 悬挂在一点上的摆而该点铅直地周期振荡，也可由形状如~\eqref{eq:25-1} 那样的方程来描述。
+
+对具有周期变化参数的力学系，其运动方程右方是 $t$ 的周期函数。运动方程可化为具有周期右方的一阶常微分方程组
+\begin{equation}
+  \label{eq:25-2}
+  \dot{\bm{x}} = \bm{f}(\bm{x}, t), \qquad \bm{f}(\bm{x}, t + T) = \bm{f}(\bm{x}, t), \qquad \bm{x} \in \R^n.
+\end{equation}
+例如方程~\eqref{eq:25-1} 可化为方程组
+\begin{equation}
+  \label{eq:25-3}
+  \left.\begin{aligned}
+    \dot{x}_1 &= x_2, \\
+    \dot{x}_2 &= -\omega^2 x_1,
+  \end{aligned}\right\} \qquad \omega(t + T) = \omega(t).
+\end{equation}
+
+\subsection*{B\quad 在一周期时的映射}
+
+回顾一下方程组~\eqref{eq:25-2} 的一般性质。用 $g^t : \R^n \to \R^n$ 记将一点 $\bm{x} \in \R^n$ 变为方程组~\eqref{eq:25-2} 的具有初始条件 $\bm{\varphi}(0) = \bm{x}$ 的解 $\bm{\varphi}$ 在 $t$ 时刻之值，$g^t \bm{x} = \bm{\varphi}(t)$ 的映射（图~\ref{fig:095}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig095.tex}
+  \caption{一周期时的映射}
+  \label{fig:095}
+\end{figure}
+
+映射 $g^t$ 一般并不成群：
+\[
+  g^{t_1 + t_2} \neq g^{t_1} g^{t_2} \neq g^{t_2} g^{t_1}.
+\]
+
+\begin{arnoldprob}
+  证明 $g^t$ 当且仅当右方的 $\bm{f}$ 不含 $t$ 时才成群。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  若 $T$ 是 $\bm{f}$ 的周期，证明 $g^{T + t} = g^t \cdot g^T$，特别有 $g^{nT} = (g^T)^n$。因此映射 $(g^T)^n$（$n$ 为整数）成群。
+\end{arnoldprob}
+
+映射 $g^T : \R^n \to \R^n$ 以下会起重要作用，我们称它为一周期时的映射，并记作
+\[
+  A : \R^n \to \R^n, \qquad A\bm{x}(0) = \bm{x}(T).
+\]
+
+\par\medskip\noindent\textbf{例}\quad 方程组
+\[
+  \begin{cases}
+    \dot{x}_1 = x_2, \\
+    \dot{x}_2 = -x_1
+  \end{cases}
+  \quad\text{与}\quad
+  \begin{cases}
+    \dot{x}_1 = x_1, \\
+    \dot{x}_2 = -x_2
+  \end{cases}
+\]
+可以认为是具有任意周期 $T$ 的，映射 $A$ 是一旋转或一双曲旋转（图~\ref{fig:096}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig096.tex}
+  \caption{旋转和双曲旋转}
+  \label{fig:096}
+\end{figure}
+
+\begin{theorem}{一周期映射的性质}{ch05-monodromy}
+  \begin{enumerate}
+    \item 点 $\bm{x}_0$ 为映射 $A$ 下的不动点（$A\bm{x}_0 = \bm{x}_0$）当且仅当具有初始条件 $\bm{x}(0) = \bm{x}_0$ 的解是周期 $T$ 的周期解。
+    \item 周期解 $\bm{x}(t)$ 为李雅普诺夫稳定（渐近稳定）当且仅当映射 $A$ 的不动点 $\bm{x}_0$ 为李雅普诺夫稳定（渐近稳定）\footnotemark{}。
+    \item 若方程组~\eqref{eq:25-2} 是线性的，即 $\bm{f}(\bm{x}, t) = f(t)\bm{x}$ 是 $\bm{x}$ 的线性函数，则 $A$ 是线性映射。
+    \item 若~\eqref{eq:25-2} 是哈密尔顿方程组，则 $A$ 保持体积：$\det A = 1$。
+  \end{enumerate}
+\end{theorem}
+\footnotetext{$A$ 的不动点 $\bm{x}_0$ 是李雅普诺夫稳定（或渐近稳定）是指：$\forall \varepsilon > 0, \exists \delta > 0$ 使若 $|\bm{x} - \bm{x}_0| < \delta$，则对一切 $n$，$0 < n < \infty$，$|A^n \bm{x} - A^n \bm{x}_0| < \varepsilon$（或当 $n \to \infty$ 时，$A^n \bm{x} - A^n \bm{x}_0 \to 0$）。}
+
+\begin{proof}
+  (1)，(2) 可由关系式 $g^{nT + t} = g^t A^n$ 得出。(3) 可由线性方程组的解之和仍为其解得出。(4) 可由刘维尔定理得出。
+\end{proof}
+
+我们将把这个定理用于对应方程~\eqref{eq:25-1} 或方程组~\eqref{eq:25-3} 的相平面 $\{(x_1, x_2)\}$ 到其自身的映射 $A$。因为~\eqref{eq:25-3} 是线性的哈密尔顿方程组（$H = \frac{1}{2}x_2^2 + \frac{1}{2}\omega^2 x_1^2$），我们得出：
+
+\begin{corollary}{希尔方程平凡解的稳定性判据}{ch05-hill-stab}
+  映射 $A$ 是线性的而且保持面积（$\det A = 1$）。方程~\eqref{eq:25-1} 的平凡解当且仅当 $A$ 为稳定时才是稳定的。
+\end{corollary}
+
+\begin{arnoldprob}
+  证明平面的旋转是稳定的映射，而双曲旋转是不稳定的。
+\end{arnoldprob}
+
+\subsection*{C\quad 将平面映到自身且保持面积的线性映射}
+
+\begin{theorem}{平面保面积线性映射的稳定性判据}{ch05-trace-crit}
+  令 $A$ 为平面到其自身的线性映射之矩阵而且保持面积（$\det A = 1$）。若 $|\tr A| < 2$，映射 $A$ 是稳定的，若 $|\tr A| > 2$ 则它是不稳定的（$\tr A = a_{11} + a_{22}$）。
+\end{theorem}
+
+\begin{proof}
+  令 $\lambda_1, \lambda_2$ 为 $A$ 的固有值。它们满足特征方程 $\lambda^2 - (\tr A)\lambda + 1 = 0$，其系数是实的，而且 $\lambda_1 + \lambda_2 = \tr A$，$\lambda_1 \cdot \lambda_2 = \det A = 1$。当 $|\tr A| > 2$ 时这个实二次方程的根 $\lambda_1, \lambda_2$ 是实的，而当 $|\tr A| < 2$ 时是复共轭的。
+
+  在第一个情况下一个固有值绝对值大于 $1$，另一个绝对值小于 $1$；映射 $A$ 是双曲旋转从而是不稳定的（图~\ref{fig:097}）。
+
+  在第二个情况下，固有值都在单位圆周上（图~\ref{fig:097}）：
+  \[
+    1 = \lambda_1 \cdot \lambda_2 = \lambda_1 \cdot \overline{\lambda_1} = |\lambda_1|^2,
+  \]
+  映射 $A$ 等价于旋转角 $\alpha$（这里 $\lambda_{1,2} = e^{\pm i\alpha}$），即可通过适当选择平面坐标系而化为旋转。故为稳定的。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig097.tex}
+  \caption{映射 $A$ 的固有值}
+  \label{fig:097}
+\end{figure}
+
+这样，关于形状如~\eqref{eq:25-1} 的方程之平凡解稳定性的每个问题都化为计算矩阵 $A$ 的迹的问题。不幸的是，只有在一些特殊情况下才能把迹显式地算出来。通过在区间 $0 \leqslant t \leqslant T$ 上对方程作数值积分总可以近似地找到迹。在 $\omega(t)$ 接近于常数这个重要的情况下，一些一般的论证是有助的。
+
+\subsection*{D\quad 强稳定性}
+
+\begin{definition}{强稳定性}{ch05-strong-stab}
+  一线性哈密尔顿方程组的平凡解称为强稳定的，若不但它自己是稳定的，而且每一个充分接近的线性哈密尔顿方程组之平凡解也是稳定的。\footnotemark{}
+\end{definition}
+\footnotetext{两个具有周期系数的线性方程组 $\dot{\bm{x}} = B_1(t)\bm{x}$，$\dot{\bm{x}} = B_2(t)\bm{x}$ 的距离定义为算子 $B_1(t)$ 和 $B_2(t)$ 之距离对 $t$ 的最大值。}
+
+由上面的两个定理即得
+
+\begin{corollary}{强稳定性充分条件}{ch05-strong-stab-cor}
+  若 $|\tr A| < 2$，则平凡解是强稳定的。
+\end{corollary}
+
+\begin{proof}
+  若 $|\tr A| < 2$，则相应于充分接近的方程组的映射 $A'$ 也有 $|\tr A'| < 2$。
+\end{proof}
+
+现在将它应用于具有几乎常系数（系数只有微小变化）的方程组。例如考虑方程
+\begin{equation}
+  \label{eq:25-4}
+  \ddot{x} = -\omega^2\bigl(1 + \varepsilon a(t)\bigr)x, \qquad \varepsilon \ll 1,
+\end{equation}
+其中 $a(t + 2\pi) = a(t)$，例如，$a(t) = \cos t$（图~\ref{fig:098}）（这是一个摆，其频率在 $\omega$ 附近作振幅很小而周期为 $2\pi$ 的振动）\footnote{$a(t) = \cos t$ 时，方程~\eqref{eq:25-4} 称为马蒂厄（Mathieu）方程。}。
+
+我们把每一个~\eqref{eq:25-4} 这样的方程组用参数 $\varepsilon, \omega > 0$ 的平面上之一点来表示。很清楚，具有 $|\tr A| < 2$ 的稳定方程组构成 $(\omega, \varepsilon)$ 平面上的一个开集；具有 $|\tr A| > 2$ 的不稳定方程组亦然（图~\ref{fig:099}）。稳定性区域边界的方程是 $|\tr A| = 2$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig098.tex}
+    \caption{瞬时频率作为时间的函数}
+    \label{fig:098}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.50\textwidth}
+    \centering
+    \input{figures/tikz/fig099.tex}
+    \caption{参数共振带}
+    \label{fig:099}
+  \end{minipage}
+\end{figure}
+
+\begin{theorem}{强稳定点分布定理}{ch05-resonance-pts}
+  $\omega$ 轴上所有的点，除整数与半整数 $\omega = k/2$，$k = 0, 1, 2, \cdots$ 外，都对应于强稳定方程组~\eqref{eq:25-4}。
+\end{theorem}
+
+所以不稳定方程组只有在点 $\omega = k/2$ 处趋近 $\omega$ 轴。换言之，通过使长度作周期性的小变化来荡秋千只有在长度变化的周期接近于半整数个本征振动周期时才可能——人们对这件事早就有了经验了。
+
+以上定理的证明基于这样一件事：当 $\varepsilon = 0$ 时，方程~\eqref{eq:25-4} 具有常系数因此显然可解。
+
+\begin{arnoldprob}
+  对于方程~\eqref{eq:25-4} 当 $\varepsilon = 0$ 时在周期 $T = 2\pi$ 处计算变换 $A$ 的矩阵，以 $x$ 和 $\dot{x}$ 为基底。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  通解是
+  \[
+    x = c_1 \cos\omega t + c_2 \sin\omega t.
+  \]
+  具有初始条件 $x = 1, \dot{x} = 0$ 的解是
+  \[
+    x = \cos\omega t, \qquad \dot{x} = -\omega\sin\omega t.
+  \]
+  具有初始条件 $x = 0, \dot{x} = 1$ 的解是
+  \[
+    x = \frac{1}{\omega}\sin\omega t, \qquad \dot{x} = \cos\omega t.
+  \]
+  答：
+  \[
+    A = \begin{pmatrix} \cos 2\pi\omega & \dfrac{1}{\omega}\sin 2\pi\omega \\[8pt] -\omega\sin 2\pi\omega & \cos 2\pi\omega \end{pmatrix}.
+  \]
+\end{arnoldsol}
+
+因此，若 $\omega \neq k/2$，$k = 0, 1, \cdots$，$|\tr A| = |2\cos 2\pi\omega| < 2$，而由前定理之系即得定理之证。
+
+经过更仔细的分析\footnote{例如参看下面分析的问题。}可证，一般说来（包括 $a(t) = \cos t$ 在内），不稳定区域（图~\ref{fig:099} 上之阴影区域）事实上只能在 $\omega = k/2$，$k = 1, 2, \cdots$ 处接近 $\omega$ 轴。
+
+这样，当 $\omega \approx k/2$，$k = 1, 2, \cdots$ 时理想秋千~\eqref{eq:25-4} 的最低平衡位置是不稳定的，对其长度作周期性的任意小变化就能使它荡起来。这个现象叫参数共振。它的一个特征性质是，当参数变化频率 $\nu$（在方程~\eqref{eq:25-4} 中 $\nu = 1$）二倍于本征频率时共振最强。
+
+\begin{remark}
+  理论上说，可以在无穷多个情况下，即 $\omega/\nu \approx k/2$，$k = 1, 2, \cdots$ 观察到参数共振。但在实践上，通常只在 $k$ 很小时才能观察到（$k = 1, 2$，$k = 3$ 时就少见了）。其理由如次：
+  \begin{enumerate}
+    \item 对于大的 $k$，不稳定区域在一个很窄的“舌头”上趋向 $\omega$ 轴，共振频率必须适合很严的界限（对~\eqref{eq:25-4} 中光滑的 $a(t)$，$\sim \varepsilon^k$）。
+    \item 因为 $|\tr A| - 2$ 很小而固有值对大的 $k$ 又很接近于 $1$，所以不稳定性本身就很弱。
+    \item 只要有任意小的摩擦，则振幅必须达到某个最小值 $\varepsilon_1$，参数共振才会开始（若 $\varepsilon$ 小于它，振动将会衰减至 $0$）。当 $k$ 增加时，$\varepsilon_1$ 迅速增加（图~\ref{fig:100}）。
+  \end{enumerate}
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig100.tex}
+  \caption{摩擦对参数共振的影响}
+  \label{fig:100}
+\end{figure}
+
+我们也要注意，对于方程~\eqref{eq:25-4}，$x$ 的大小在不稳定情况下会无限增大。
+
+在实在的力学系中，振动只能达到有限振幅，因为对大的 $x$，线性方程~\eqref{eq:25-4} 本身已失去作用，必须考虑非线性效应。
+
+\begin{arnoldprob}
+  求以下方程所描述的力学系在 $(\varepsilon, \omega)$ 平面上的不稳定区域：
+  \[
+    \ddot{x} = -f^2(t)x, \qquad f(t) = \begin{cases} \omega + \varepsilon, & 0 < t < \pi, \\ \omega - \varepsilon, & \pi < t < 2\pi, \end{cases} \qquad \varepsilon \ll 1, \quad f(t + 2\pi) = f(t).
+  \]
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  由前一个问题之解知 $A = A_2 A_1$，其中
+  \[
+    A_k = \begin{pmatrix} c_k & \dfrac{1}{\omega_k} s_k \\[8pt] -\omega_k s_k & c_k \end{pmatrix},
+  \]
+  \[
+    c_k = \cos\pi\omega_k, \qquad s_k = \sin\pi\omega_k, \qquad \omega_{1,2} = \omega \pm \varepsilon.
+  \]
+  因此，不稳定区域的边界方程为
+  \begin{equation}
+    \label{eq:25-5}
+    |\tr A| = \left|2 c_1 c_2 - \left(\frac{\omega_1}{\omega_2} + \frac{\omega_2}{\omega_1}\right) s_1 s_2\right| = 2.
+  \end{equation}
+  因 $\varepsilon \ll 1$，我们有 $\omega_1/\omega_2 = \frac{\omega + \varepsilon}{\omega - \varepsilon} \approx 1$。引入记号
+  \[
+    \frac{\omega_1}{\omega_2} + \frac{\omega_2}{\omega_1} = 2(1 + \Delta).
+  \]
+  于是，容易算出 $\Delta = (2\varepsilon^2/\omega^2) + O(\varepsilon^4) \ll 1$。利用关系式 $2c_1 c_2 = \cos 2\pi\varepsilon + \cos 2\pi\omega$，$2s_1 s_2 = \cos 2\pi\varepsilon - \cos 2\pi\omega$，可将方程~\eqref{eq:25-5} 重写为
+  \[
+    -\Delta\cos 2\pi\varepsilon + (2 + \Delta)\cos 2\pi\omega = \pm 2,
+  \]
+  亦即
+  \begin{align}
+    \cos 2\pi\omega &= \frac{2 + \Delta\cos 2\pi\varepsilon}{2 + \Delta}, \tag{6a}\label{eq:25-6a} \\
+    \cos 2\pi\omega &= \frac{-2 + \Delta\cos 2\pi\varepsilon}{2 + \Delta}. \tag{6b}\label{eq:25-6b}
+  \end{align}
+  在第一个情况下 $\cos 2\pi\omega \approx 1$，因此我们令
+  \[
+    \omega = k + a, \qquad |a| \ll 1, \qquad \cos 2\pi\omega = \cos 2\pi a = 1 - 2\pi^2 a^2 + O(a^4).
+  \]
+  我们可将方程~\eqref{eq:25-6a} 重写为
+  \[
+    \cos 2\pi\omega = 1 - \frac{\Delta}{2 + \Delta}(1 - \cos 2\pi\varepsilon),
+  \]
+  故有 $2\pi^2 a^2 + O(a^4) = \Delta\pi^2\varepsilon^2 + O(\varepsilon^4)$。
+
+  以 $\Delta = (2\varepsilon^2/\omega^2) + O(\varepsilon^4)$ 代入上式，我们得到
+  \[
+    a = \pm\frac{\varepsilon^2}{\omega^2} + o(\varepsilon^2), \qquad \text{即}\quad \omega = k \pm \frac{\varepsilon^2}{k^2} + o(\varepsilon^2).
+  \]
+  方程~\eqref{eq:25-6b} 可以类似解出，结果是
+  \[
+    \omega = k + \frac{1}{2} \pm \frac{\varepsilon}{\pi\left(k + \dfrac{1}{2}\right)} + o(\varepsilon).
+  \]
+  所以解答如图~\ref{fig:101} 所示。
+\end{arnoldsol}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig101.tex}
+  \caption{$f = \omega \pm \varepsilon$ 时的参数共振区域}
+  \label{fig:101}
+\end{figure}
+
+\subsection*{E\quad 具有铅直振动的悬挂点的倒立摆的稳定性}
+
+\begin{arnoldprob}
+  一个摆的最高平衡位置通常是不稳定的，若悬挂点在铅直方向上振动，能否变得稳定（图~\ref{fig:102}）？
+
+  令摆长为 $l$，悬挂点振动之振幅 $a \ll l$，悬挂点振动周期为 $2\tau$，再设在每一个半周期中悬挂点的加速度为常数 $\pm c$（于是 $c = 8a/\tau^2$）。结果是若悬挂点振动足够快（$\tau \ll 1$），最高的平衡位置变成稳定的。
+\end{arnoldprob}
+
+\begin{center}
+  \input{figures/tikz/fig102.tex}
+  \captionof{figure}{具有振动悬挂点的倒立摆}
+  \label{fig:102}
+\end{center}
+
+\begin{arnoldsol}
+  运动方程可以写成 $\ddot{x} = (\omega^2 \pm d^2)x$（每过了一段时间 $\tau$，符号就变一次），其中 $\omega^2 = g/l$，$d^2 = c/l$。若悬挂点振动足够快，则 $d^2 > \omega^2$（$d^2 = 8a/(l\tau^2)$）。
+
+  和上题一样，$A = A_2 A_1$，其中
+  \[
+    A_1 = \begin{pmatrix} \operatorname{ch} k\tau & \dfrac{1}{k}\operatorname{sh} k\tau \\[8pt] k\operatorname{sh} k\tau & \operatorname{ch} k\tau \end{pmatrix}, \qquad A_2 = \begin{pmatrix} \cos\Omega\tau & \dfrac{1}{\Omega}\sin\Omega\tau \\[8pt] -\Omega\sin\Omega\tau & \cos\Omega\tau \end{pmatrix},
+  \]
+  \[
+    k^2 = d^2 + \omega^2, \qquad \Omega^2 = d^2 - \omega^2.
+  \]
+  于是稳定性条件 $|\tr A| < 2$ 现在成为
+  \begin{equation}
+    \label{eq:25-7}
+    \left|2\operatorname{ch} k\tau \cos\Omega\tau + \left(\frac{k}{\Omega} - \frac{\Omega}{k}\right)\operatorname{sh} k\tau \sin\Omega\tau\right| < 2.
+  \end{equation}
+  我们将证明，若悬挂点振动充分快，即若 $c \gg g$，则此条件是满足的。引入无量纲变量 $\varepsilon, \mu$：
+  \[
+    \frac{a}{l} = \varepsilon^2 \ll 1, \qquad \frac{g}{c} = \mu^2 \ll 1.
+  \]
+  于是
+  \[
+    k\tau = 2\sqrt{2}\,\varepsilon\sqrt{1 + \mu^2}, \qquad \Omega\tau = 2\sqrt{2}\,\varepsilon\sqrt{1 - \mu^2},
+  \]
+  \[
+    \frac{k}{\Omega} - \frac{\Omega}{k} = \sqrt{\frac{1 + \mu^2}{1 - \mu^2}} - \sqrt{\frac{1 - \mu^2}{1 + \mu^2}} = 2\mu^2 + O(\mu^4).
+  \]
+  因此，对于小的 $\varepsilon$ 和 $\mu$ 我们有以下的展开式，而误差为 $o(\varepsilon^4 + \mu^4)$：
+  \begin{align*}
+    \operatorname{ch} k\tau &= 1 + 4\varepsilon^2(1 + \mu^2) + \frac{8}{3}\varepsilon^4 + \cdots, \\
+    \cos\Omega\tau &= 1 - 4\varepsilon^2(1 - \mu^2) + \frac{8}{3}\varepsilon^4 + \cdots, \\
+    \left(\frac{k}{\Omega} - \frac{\Omega}{k}\right)\operatorname{sh} k\tau \sin\Omega\tau &= 16\varepsilon^2\mu^2 + \cdots.
+  \end{align*}
+  于是稳定性条件~\eqref{eq:25-7} 的形状成为
+  \[
+    2\left(1 - 16\varepsilon^4 + \frac{16}{3}\varepsilon^4 + 8\varepsilon^2\mu^2 + \cdots\right) + 16\varepsilon^2\mu^2 < 2.
+  \]
+  略去高阶项即得 $\frac{4}{3}\cdot 16\varepsilon^4 > 32\varepsilon^2\mu^2$，即 $\mu < \sqrt{\frac{2}{3}}\,\varepsilon$，亦即 $g/c < \frac{2a}{3l}$。这个条件可以重写为
+  \[
+    N > \sqrt{\frac{3}{64}}\,\omega\frac{l}{a} \approx 0.22\,\omega\frac{l}{a}, \qquad \left(\sqrt{\frac{3}{64}} \approx 0.22\right).
+  \]
+  这里 $N = 1/(2\tau)$ 是悬挂点在一个单位时间里的振动次数。例如若摆长 $l$ 为 $20\,\mathrm{cm}$，悬挂点的振幅为 $1\,\mathrm{cm}$，则
+  \[
+    N > 0.22\sqrt{\frac{980}{20}} \times 20 \approx 31\text{（次/秒）}.
+  \]
+  例如，若悬挂点的振动频率大于每秒 $50$ 次，则摆的最高位置是稳定的。
+\end{arnoldsol}

@@ -1,0 +1,60 @@
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=1.5pt, align=center, font=\scriptsize, inner sep=3pt, fill=white},
+  vbox/.style={draw, align=center, font=\scriptsize, inner sep=2.5pt, fill=white, minimum width=0.58cm, minimum height=1.35cm},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+  % Top node
+  \node[box, minimum width=3.2cm, fill=blue!6] (ft) at (0,5.2) {傅里叶变换光学};
+
+  % Second row
+  \node[box, minimum width=1.4cm] (fs) at (-2.0,3.8) {傅里叶\\光谱仪};
+  \node[box, minimum width=1.8cm] (sf) at (0,3.8) {空间滤波与\\信息处理};
+  \node[box, minimum width=1.8cm] (otf) at (2.1,3.8) {像质评价与\\传递函数};
+
+  % Third row (vertical boxes)
+  \node[vbox] (g1) at (-2.0,1.9) {光\\栅\\光\\谱\\仪};
+  \node[vbox] (g2) at (-1.1,1.9) {晶\\体\\衍\\射\\图};
+  \node[vbox] (g3) at (-0.35,1.9) {阿\\贝\\成\\像};
+  \node[vbox] (g4) at (0.4,1.9) {点\\扩\\展\\函\\数};
+  \node[vbox, minimum height=1.2cm, minimum width=1.15cm] (g5) at (1.85,1.9) {全息术\\原理};
+
+  % Fourth row labels
+  \node[font=\scriptsize, align=center] (l1) at (-2.0,0.4) {衍\\射\\分\\光};
+  \node[font=\scriptsize, align=center] (l2) at (-1.1,0.4) {结\\构\\分\\析};
+  \node[font=\scriptsize, align=center] (l3) at (0.02,0.4) {衍\\射\\成\\像};
+  \node[font=\scriptsize, align=center] (l4) at (1.1,0.4) {波\\前\\再\\现};
+
+  % Bottom hierarchy
+  \node[box, minimum width=3.8cm] (app) at (-0.25,-0.55) {衍射应用};
+  \node[box, minimum width=1.7cm] (fr) at (-1.3,-1.3) {菲涅耳衍射};
+  \node[box, minimum width=1.7cm] (fa) at (0.8,-1.3) {夫琅禾费衍射};
+  \node[box, minimum width=2.4cm] (wd) at (-0.25,-2.0) {光波衍射};
+  \node[box, minimum width=3.6cm, fill=blue!6] (hfk) at (-0.25,-2.7) {惠更斯-菲涅耳原理};
+
+  % Connections top to mid
+  \draw[arr] (ft) -- (fs);
+  \draw[arr] (ft) -- (sf);
+  \draw[arr] (ft) -- (otf);
+  \draw[arr] (fs) -- (g1);
+  \draw[arr] (sf) -- (g3);
+  \draw[arr] (otf) -- (g4);
+  \draw[thick] (ft.east) -| (2.95,1.9) -- (g5.east);
+  \draw[arr] (g5.west) -- ++(-0.18,0) |- (l4.east);
+
+  % Connections bottom to top
+  \draw[arr] (hfk) -- (wd);
+  \draw[arr] (wd) -- (fr.south);
+  \draw[arr] (wd) -- (fa.south);
+  \draw[arr] (fr.north) -- (app.south -| fr.north);
+  \draw[arr] (fa.north) -- (app.south -| fa.north);
+  \draw[arr] (app.north -| l1) -- (l1.south);
+  \draw[arr] (app.north -| l2) -- (l2.south);
+  \draw[arr] (app.north -| l3) -- (l3.south);
+  \draw[arr] (app.north -| l4) -- (l4.south);
+  \draw[arr] (l1) -- (g1);
+  \draw[arr] (l2) -- (g2);
+  \draw[arr] (l3) -- (g3);
+  \draw[arr] (l3) -- (g4);
+  \draw[arr] (g1.north) |- (fs.south);
+  \draw[arr] (g2.north) |- (-0.5,3.1) -| (ft.south);
+\end{tikzpicture}

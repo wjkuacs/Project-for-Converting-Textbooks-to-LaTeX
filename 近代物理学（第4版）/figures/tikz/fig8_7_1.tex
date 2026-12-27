@@ -1,0 +1,34 @@
+% 图 8.7.1  一种磁泡薄膜的卢瑟福背散射能谱 (示意: Sm, Y, Ga, Fe, O)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=9.6cm,
+    height=5.4cm,
+    xmin=100, xmax=500,
+    ymin=0, ymax=1.18,
+    xlabel={道数（散射粒子能量）},
+    ylabel={计数（相对值）},
+    xtick={150,200,250,300,350,400,450,500},
+    ytick={0,0.2,0.4,0.6,0.8,1.0},
+    axis x line=bottom,
+    axis y line=left,
+    tick align=inside,
+  ]
+    % 磁泡薄膜 RBS 阶梯能谱示意 (O, Fe, Ga, Y, Sm 从低能到高能叠加平台)
+    \addplot[thick, blue!75!black] coordinates {
+      (100,0.92) (160,0.90) (175,0.72) (285,0.68) (300,0.45)
+      (340,0.42) (355,0.28) (385,0.26) (398,0.12) (435,0.11)
+      (448,0.01) (500,0.01)
+    };
+    % 各元素前沿标注
+    \draw[->, thin] (axis cs:442,0.25) -- (axis cs:442,0.12);
+    \node[above, font=\scriptsize] at (axis cs:442,0.25) {Sm};
+    \draw[->, thin] (axis cs:392,0.40) -- (axis cs:392,0.27);
+    \node[above, font=\scriptsize] at (axis cs:392,0.40) {Y};
+    \draw[->, thin] (axis cs:348,0.56) -- (axis cs:348,0.43);
+    \node[above, font=\scriptsize] at (axis cs:348,0.56) {Ga};
+    \draw[->, thin] (axis cs:292,0.82) -- (axis cs:292,0.69);
+    \node[above, font=\scriptsize] at (axis cs:292,0.82) {Fe};
+    \draw[->, thin] (axis cs:168,1.02) -- (axis cs:168,0.90);
+    \node[above, font=\scriptsize] at (axis cs:168,1.02) {O};
+  \end{axis}
+\end{tikzpicture}

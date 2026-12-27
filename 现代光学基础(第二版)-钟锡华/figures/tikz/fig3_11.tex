@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % 水面与湖岸
+  \draw[thick] (-3.2,0) -- (3.0,0);
+  \foreach \x in {-3.0,-2.6,...,2.6} {
+    \draw[blue!60!black] (\x,-0.08) -- (\x+0.22,-0.08);
+  }
+  \draw[thick] (2.6,0) -- (2.6,1.1) -- (3.2,1.1);
+
+  % 检测器 C 及其像 C'
+  \fill (2.6,0.9) circle (2.2pt) node[above right] {$C$};
+  \fill (2.6,-0.9) circle (1.8pt) node[right] {$C'$};
+  \draw[dashed] (2.6,0) -- (2.6,-0.9);
+  \draw[<->] (2.95,0) -- (2.95,0.9) node[midway,right,font=\footnotesize] {$h$};
+  \draw[<->] (2.95,0) -- (2.95,-0.9) node[midway,right,font=\footnotesize] {$h$};
+
+  % 来自射电星体的两条平行射线
+  \draw[thick,->] (-2.8,1.5) -- (2.6,0.9);
+  \draw[thick,->] (-2.8,0.6) -- (0.3,0);
+  \draw[thick,->] (0.3,0) -- (2.6,0.9);
+  \draw[dashed] (0.3,0) -- (2.6,-0.9);
+  \draw[dashed] (2.2,0.94) -- (2.45,-0.78);
+  \node[above right,font=\footnotesize] at (2.25,-0.72) {$A$};
+  \node[below,font=\footnotesize] at (2.6,-1.05) {$\Delta L_0$};
+  \node[above] at (0.3,0.12) {$B$};
+  \node[left,align=center,font=\footnotesize] at (-2.8,1.05) {射电\\星体};
+
+  % 仰角 theta
+  \draw (0.3,0) ++(-0.7,0) arc (180:168:0.7);
+  \node[left,font=\footnotesize] at (-0.35,0.16) {$\theta$};
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 下切平面 U_1 (切于南极)
+  \draw[thick, fill=blue!5!white] (-2.2, -1.75) -- (1.75, -1.75) -- (2.45, -0.75) -- (-1.50, -0.75) -- cycle;
+  \node at (-1.55, -1.45) {$U_1$};
+
+  % 球面 S^2 (圆轮廓)
+  \fill[white] (0,0) circle (1.25);
+  \draw[thick] (0,0) circle (1.25);
+  % 赤道示意虚弧
+  \draw[densely dotted, gray!70] (-1.25,0) arc (180:360:1.25 and 0.32);
+
+  % 上切平面 U_2 (切于北极)
+  \draw[thick, fill=blue!5!white, fill opacity=0.65] (-2.2, 0.75) -- (1.75, 0.75) -- (2.45, 1.75) -- (-1.50, 1.75) -- cycle;
+  \node at (-1.55, 1.05) {$U_2$};
+
+  % 重绘球面上半部分可见轮廓
+  \draw[thick] (-1.25, 0) arc (180:0:1.25);
+
+  % 北极 N 与南极 S
+  \coordinate (N) at (0, 1.25);
+  \coordinate (S) at (0, -1.25);
+  \node[circle, draw=black, fill=white, inner sep=1.5pt] at (N) {};
+  \node[circle, draw=black, fill=white, inner sep=1.5pt] at (S) {};
+
+  % 球极投影 1 (从北极 N 投射至下平面 U_1)
+  \coordinate (P1) at (1.08, -0.625);
+  \coordinate (Q1) at (1.44, -1.25);
+  \draw[densely dashed, blue!75!black] (N) -- (Q1);
+  \fill[blue!75!black] (P1) circle (1.8pt);
+  \node[circle, draw=blue!75!black, fill=white, inner sep=1.4pt] at (Q1) {};
+  \draw[->, thick, red!70!black] (Q1) to[bend right=38] node[right=2pt, fill=white, inner sep=0.8pt, black] {$\varphi_1$} (P1);
+
+  % 球极投影 2 (从南极 S 投射至上平面 U_2)
+  \coordinate (P2) at (1.08, 0.625);
+  \coordinate (Q2) at (1.44, 1.25);
+  \draw[densely dashed, blue!75!black] (S) -- (Q2);
+  \fill[blue!75!black] (P2) circle (1.8pt);
+  \node[circle, draw=blue!75!black, fill=white, inner sep=1.4pt] at (Q2) {};
+  \draw[->, thick, red!70!black] (Q2) to[bend left=38] node[right=2pt, fill=white, inner sep=0.8pt, black] {$\varphi_2$} (P2);
+\end{tikzpicture}

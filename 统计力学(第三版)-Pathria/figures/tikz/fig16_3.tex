@@ -1,0 +1,44 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=8.2cm,
+  height=5.6cm,
+  xlabel={$\eta$},
+  ylabel={$P^*$},
+  xmin=0, xmax=0.8,
+  ymin=0, ymax=30,
+  xtick={0,0.2,0.4,0.6,0.8},
+  ytick={0,10,20,30},
+  minor x tick num=3,
+  minor y tick num=4,
+  tick align=inside,
+  tick style={black, thin},
+  axis line style={black, semithick},
+  label style={font=\small},
+  tick label style={font=\footnotesize},
+  extra x ticks={0.491,0.543,0.7405},
+  extra x tick labels={$\eta_l$,$\eta_s$,$\eta_{\mathrm{cp}}$},
+  extra x tick style={tick style={black, thin}, tick label style={font=\footnotesize, yshift=-1pt}},
+  extra y ticks={11.55},
+  extra y tick labels={$P_{ls}^*$},
+  extra y tick style={tick style={black, thin}, tick label style={font=\footnotesize, xshift=-1pt, yshift=5pt}},
+  clip=false,
+]
+  % Fluid branch (Carnahan-Starling)
+  \addplot[black, solid, line width=1.0pt] coordinates {
+    (0.0000,0.0000) (0.0112,0.0223) (0.0223,0.0467) (0.0335,0.0733) (0.0446,0.1023) (0.0558,0.1340) (0.0670,0.1686) (0.0781,0.2064) (0.0893,0.2475) (0.1004,0.2923) (0.1116,0.3412) (0.1227,0.3945) (0.1339,0.4525) (0.1451,0.5157) (0.1562,0.5845) (0.1674,0.6595) (0.1785,0.7411) (0.1897,0.8301) (0.2009,0.9269) (0.2120,1.0324) (0.2232,1.1474) (0.2343,1.2727) (0.2455,1.4093) (0.2567,1.5582) (0.2678,1.7206) (0.2790,1.8977) (0.2901,2.0911) (0.3013,2.3023) (0.3125,2.5330) (0.3236,2.7851) (0.3348,3.0609) (0.3459,3.3628) (0.3571,3.6933) (0.3682,4.0555) (0.3794,4.4529) (0.3906,4.8890) (0.4017,5.3682) (0.4129,5.8952) (0.4240,6.4753) (0.4352,7.1147) (0.4464,7.8201) (0.4575,8.5994) (0.4687,9.4613) (0.4798,10.4161) (0.4910,11.4751)
+  };
+  % Coexistence tie-line
+  \addplot[black, solid, line width=1.0pt] coordinates {
+    (0.491,11.55) (0.543,11.55)
+  };
+  % Solid branch (Speedy)
+  \addplot[black, solid, line width=1.0pt] coordinates {
+    (0.5430,11.5446) (0.5455,11.7392) (0.5481,11.9398) (0.5506,12.1466) (0.5532,12.3598) (0.5557,12.5796) (0.5583,12.8063) (0.5608,13.0400) (0.5634,13.2811) (0.5659,13.5298) (0.5685,13.7864) (0.5710,14.0513) (0.5735,14.3249) (0.5761,14.6074) (0.5786,14.8994) (0.5812,15.2011) (0.5837,15.5132) (0.5863,15.8360) (0.5888,16.1701) (0.5914,16.5160) (0.5939,16.8744) (0.5965,17.2458) (0.5990,17.6311) (0.6015,18.0308) (0.6041,18.4459) (0.6066,18.8772) (0.6092,19.3256) (0.6117,19.7920) (0.6143,20.2777) (0.6168,20.7838) (0.6194,21.3114) (0.6219,21.8621) (0.6245,22.4373) (0.6270,23.0387) (0.6295,23.6681) (0.6321,24.3273) (0.6346,25.0187) (0.6372,25.7444) (0.6397,26.5072) (0.6423,27.3099) (0.6448,28.1556) (0.6474,29.0480) (0.6499,29.9909)
+  };
+  % Dashed reference lines
+  \draw[black, dashed, line width=0.5pt] (axis cs:0.491,0) -- (axis cs:0.491,11.55);
+  \draw[black, dashed, line width=0.5pt] (axis cs:0.543,0) -- (axis cs:0.543,11.55);
+  \draw[black, dashed, line width=0.5pt] (axis cs:0,11.55) -- (axis cs:0.491,11.55);
+  \draw[black, dashed, line width=0.5pt] (axis cs:0.7405,0) -- (axis cs:0.7405,30);
+\end{axis}
+\end{tikzpicture}

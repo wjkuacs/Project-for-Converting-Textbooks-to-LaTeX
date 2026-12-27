@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt) node[below] {$O$};
+
+  % Axis omega
+  \draw[->, thick, blue!75!black] (O) -- (0,2.8) node[left] {$\bm{\omega}$};
+  \draw[->, thick, blue!75!black] (-0.35,2.2) arc[start angle=160, end angle=380, x radius=0.38, y radius=0.13];
+
+  % Point P
+  \coordinate (P) at (1.65,1.15);
+  \fill (P) circle (1.6pt);
+  \draw[->, thick] (O) -- (P) node[midway, below right, inner sep=1.5pt] {$\bm{q}$};
+
+  % Trajectory arc
+  \draw[dashed, gray!70] (0,1.25) ellipse [x radius=1.7, y radius=0.42];
+
+  % Relative velocity v' and transport velocity v_e
+  \coordinate (Ve) at ($(P)+(1.15,0.45)$);
+  \coordinate (Vp) at ($(P)+(0.35,1.25)$);
+  \coordinate (V)  at ($(P)+(1.50,1.70)$);
+
+  \draw[->, thick, blue!75!black] (P) -- (Ve) node[below right, inner sep=1.5pt] {$\bm{v}_e$};
+  \draw[->, thick, green!50!black] (P) -- (Vp) node[above left, inner sep=1.5pt] {$\bm{v}'$};
+  \draw[->, thick, red!75!black] (P) -- (V) node[above right, inner sep=1.5pt] {$\bm{v}$};
+
+  % Parallelogram dashed lines
+  \draw[dashed, gray] (Ve) -- (V) -- (Vp);
+\end{tikzpicture}

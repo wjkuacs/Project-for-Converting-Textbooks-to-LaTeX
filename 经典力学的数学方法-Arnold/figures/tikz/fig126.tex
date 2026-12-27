@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Stealth, scale=1.1, font=\small]
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt);
+
+  % Horizontal plane (ellipse)
+  \draw[thick, fill=blue!5, fill opacity=0.6] (O) ellipse [x radius=2.3, y radius=0.82];
+  \node[below right, gray!80!black] at (1.55,-0.58) {水平平面};
+
+  % Tilted equatorial plane of the top (rotated ellipse)
+  \begin{scope}[rotate=24]
+    \draw[thick, red!70!black, fill=red!6, fill opacity=0.45] (O) ellipse [x radius=2.25, y radius=0.78];
+  \end{scope}
+  \node[above left, red!70!black] at (-1.55,0.75) {陀螺轴的赤道};
+
+  % Fixed vertical axis e_z (铅直)
+  \draw[->, thick] (O) -- (0,2.55) node[above] {$\bm{e}_z$（铅直）};
+  % Fixed horizontal axes e_x and e_y
+  \draw[->, thick] (O) -- (-1.65,-0.58) node[below left, inner sep=1pt] {$\bm{e}_x$};
+  \draw[->, thick] (O) -- (2.15,-0.22) node[right, inner sep=1pt] {$\bm{e}_y$};
+
+  % Line of nodes e_N (交线) in horizontal plane
+  \draw[->, very thick, green!50!black] (O) -- (1.18,-0.70) node[below, inner sep=2pt] {$\bm{e}_N$（交线）};
+  \draw[dashed, green!50!black] (O) -- (-1.18,0.70);
+
+  % Tilted top axis e_3 (陀螺轴)
+  \draw[->, thick, blue!75!black] (O) -- (-0.98,2.25) node[above left, inner sep=1pt] {$\bm{e}_3$（陀螺轴）};
+
+  % Moving equatorial axes e_1 and e_2
+  \draw[->, thick, blue!75!black] (O) -- (1.95,0.48) node[above right, inner sep=1pt] {$\bm{e}_1$};
+  \draw[->, thick, blue!75!black] (O) -- (-0.95,0.52) node[left, inner sep=1.5pt] {$\bm{e}_2$};
+
+  % Angle phi: from e_x to e_N in horizontal plane
+  \draw[->, thick, red!75!black] (-0.88,-0.31) arc[start angle=200, end angle=328, x radius=0.95, y radius=0.35];
+  \node[red!75!black] at (-0.05,-0.54) {$\varphi$};
+
+  % Angle theta: from e_z to e_3
+  \draw[->, thick, red!75!black] (0,1.35) arc[start angle=90, end angle=114, radius=1.35];
+  \node[red!75!black] at (-0.34,1.52) {$\theta$};
+
+  % Angle psi: from e_N to e_1 in tilted equatorial plane
+  \draw[->, thick, red!75!black] (0.72,-0.42) .. controls (1.15,-0.20) and (1.28,0.08) .. (1.12,0.28);
+  \node[red!75!black] at (1.35,-0.02) {$\psi$};
+\end{tikzpicture}

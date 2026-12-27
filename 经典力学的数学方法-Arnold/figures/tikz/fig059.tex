@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 坐标轴
+  \draw[->, thick] (0,0) -- (3.8,0) node[above=2pt] {$q_1$};
+  \draw[->, thick] (0,0) -- (0,2.6) node[right=2pt] {$q_2$};
+
+  % 端点 (q_1, q_2)
+  \coordinate (P) at (1.55, 1.15);
+  \coordinate (Q) at (3.15, 2.05);
+
+  % 坐标投影线
+  \draw[dashed, gray!80] (P) -- (1.55, 0);
+  \draw[dashed, gray!80] (P) -- (0, 1.15);
+
+  % 水平参考射线与转角 q_3
+  \draw[semithick, gray!80] (P) -- (3.25, 1.15);
+  \draw[->, thick, red!70!black] (2.45, 1.15) arc (0:29.4:0.90);
+  \node at (2.78, 1.42) {$q_3$};
+
+  % 刚性直线段
+  \draw[line width=2pt, blue!75!black] (P) -- (Q);
+  \fill[blue!75!black] (P) circle (2.2pt);
+  \fill[blue!75!black] (Q) circle (2.2pt);
+\end{tikzpicture}

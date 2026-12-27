@@ -1,0 +1,110 @@
+\begin{tikzpicture}[xscale=0.95, yscale=0.95, >=Stealth]
+  % === Column labels on right ===
+  \node[above, font=\small] at (5.6, 4.95) {$m_l$};
+  \node[above, font=\small] at (6.7, 4.95) {$m_s$};
+  \node[above, font=\small] at (8.3, 4.95) {$\Delta E_{ls}$};
+
+  % === np level ===
+  \node[left, font=\small] at (0.0, 3.90) {$n\mathrm{p}$};
+  \draw[thick] (0.0, 3.90) -- (0.7, 3.90);
+  \draw[thin, densely dashed] (0.7, 3.90) -- (5.2, 3.90);
+
+  % Branching lines to 5 strong-field levels (m_l+2m_s = +2,+1,0,-1,-2)
+  \draw[thin, dashed] (0.7, 3.90) -- (1.6, 4.82);
+  \draw[thin, dashed] (0.7, 3.90) -- (1.6, 4.36);
+  \draw[thin, dashed] (0.7, 3.90) -- (1.6, 3.90);
+  \draw[thin, dashed] (0.7, 3.90) -- (1.6, 3.44);
+  \draw[thin, dashed] (0.7, 3.90) -- (1.6, 2.98);
+
+  % Strong field (b) levels: solid (dashed in c)
+  \foreach \y in {4.82, 4.36, 3.90, 3.44, 2.98} {
+    \draw[thick] (1.6, \y) -- (3.1, \y);
+    \draw[thin, densely dashed] (3.1, \y) -- (5.2, \y);
+  }
+  % Spin-orbit corrected (c) levels
+  \draw[thick] (3.6, 4.92) -- (5.2, 4.92); % +2 + xi/2
+  \draw[thick] (3.6, 4.36) -- (5.2, 4.36); % +1
+  \draw[thick] (3.6, 3.80) -- (5.2, 3.80); % 0 - xi/2
+  \draw[thick] (3.6, 3.44) -- (5.2, 3.44); % -1
+  \draw[thick] (3.6, 3.08) -- (5.2, 3.08); % -2 + xi/2
+
+  % Right-hand labels for np
+  \node[right, font=\footnotesize] at (5.35, 4.92) {$+1$};
+  \node[right, font=\footnotesize] at (6.35, 4.92) {$+1/2$};
+  \node[right, font=\footnotesize] at (7.50, 4.92) {$2\mu_{\mathrm{B}}B+\xi_{n\mathrm{p}}/2$};
+
+  \node[right, font=\footnotesize] at (5.35, 4.36) {$0$};
+  \node[right, font=\footnotesize] at (6.35, 4.36) {$+1/2$};
+  \node[right, font=\footnotesize] at (7.50, 4.36) {$\mu_{\mathrm{B}}B$};
+
+  \node[right, font=\footnotesize] at (5.35, 3.80) {$\pm 1$};
+  \node[right, font=\footnotesize] at (6.35, 3.80) {$\mp 1/2$};
+  \node[right, font=\footnotesize] at (7.50, 3.80) {$-\xi_{n\mathrm{p}}/2$};
+
+  \node[right, font=\footnotesize] at (5.35, 3.44) {$0$};
+  \node[right, font=\footnotesize] at (6.35, 3.44) {$-1/2$};
+  \node[right, font=\footnotesize] at (7.50, 3.44) {$-\mu_{\mathrm{B}}B$};
+
+  \node[right, font=\footnotesize] at (5.35, 3.08) {$-1$};
+  \node[right, font=\footnotesize] at (6.35, 3.08) {$-1/2$};
+  \node[right, font=\footnotesize] at (7.50, 3.08) {$-2\mu_{\mathrm{B}}B+\xi_{n\mathrm{p}}/2$};
+
+  % mu_B B bracket on left of np
+  \draw[thin, <->] (0.90, 3.90) -- (0.90, 4.36) node[midway, left, font=\footnotesize] {$\mu_{\mathrm{B}}B$};
+
+  % === 3s level ===
+  \node[left, font=\small] at (0.0, 0.90) {$3\mathrm{s}$};
+  \draw[thick] (0.0, 0.90) -- (0.7, 0.90);
+  \draw[thin, densely dashed] (0.7, 0.90) -- (5.2, 0.90);
+  \draw[thin, dashed] (0.7, 0.90) -- (1.6, 1.36);
+  \draw[thin, dashed] (0.7, 0.90) -- (1.6, 0.44);
+  \draw[thick] (1.6, 1.36) -- (5.2, 1.36);
+  \draw[thick] (1.6, 0.44) -- (5.2, 0.44);
+  \node[right, font=\footnotesize] at (5.35, 1.36) {$0$};
+  \node[right, font=\footnotesize] at (6.35, 1.36) {$+1/2$};
+  \node[right, font=\footnotesize] at (7.50, 1.36) {$\mu_{\mathrm{B}}B$};
+  \node[right, font=\footnotesize] at (5.35, 0.44) {$0$};
+  \node[right, font=\footnotesize] at (6.35, 0.44) {$-1/2$};
+  \node[right, font=\footnotesize] at (7.50, 0.44) {$-\mu_{\mathrm{B}}B$};
+  \draw[thin, <->] (0.90, 0.90) -- (0.90, 1.36) node[midway, left, font=\footnotesize] {$\mu_{\mathrm{B}}B$};
+
+  % === Transitions (b): strong field without L-S ===
+  \draw[thick, ->] (1.80, 3.90) -- (1.80, 1.36); % sigma-
+  \draw[thick, ->] (2.05, 2.98) -- (2.05, 0.44); % sigma-
+  \draw[thick, ->] (2.30, 4.36) -- (2.30, 1.36); % pi
+  \draw[thick, ->] (2.55, 3.44) -- (2.55, 0.44); % pi
+  \draw[thick, ->] (2.80, 4.82) -- (2.80, 1.36); % sigma+
+  \draw[thick, ->] (3.05, 3.90) -- (3.05, 0.44); % sigma+
+
+  % === Transitions (c): strong field with L-S ===
+  \draw[thick, ->] (3.80, 3.80) -- (3.80, 1.36); % sigma-
+  \draw[thick, ->] (4.05, 3.08) -- (4.05, 0.44); % sigma-
+  \draw[thick, ->] (4.30, 4.36) -- (4.30, 1.36); % pi
+  \draw[thick, ->] (4.55, 3.44) -- (4.55, 0.44); % pi
+  \draw[thick, ->] (4.80, 4.92) -- (4.80, 1.36); % sigma+
+  \draw[thick, ->] (5.05, 3.80) -- (5.05, 0.44); % sigma+
+
+  % === Spectrum below ===
+  \begin{scope}[shift={(0, -0.85)}]
+    % (b) spectrum: 3 lines
+    \draw[thick, ->] (1.5, 0) -- (3.25, 0) node[right, font=\footnotesize] {$\nu$};
+    \draw[thick] (1.85, 0) -- (1.85, 0.35) node[above, font=\footnotesize] {$\sigma^-$};
+    \draw[thick] (2.35, 0) -- (2.35, 0.35) node[above, font=\footnotesize] {$\pi$};
+    \draw[thick] (2.85, 0) -- (2.85, 0.35) node[above, font=\footnotesize] {$\sigma^+$};
+
+    % (c) spectrum: 5 lines
+    \draw[thick, ->] (3.6, 0) -- (5.35, 0) node[right, font=\footnotesize] {$\nu$};
+    \draw[thick] (3.82, 0) -- (3.82, 0.35);
+    \draw[thick] (4.02, 0) -- (4.02, 0.35);
+    \node[above, font=\footnotesize] at (3.92, 0.35) {$\sigma^-$};
+    \draw[thick] (4.42, 0) -- (4.42, 0.35) node[above, font=\footnotesize] {$\pi$};
+    \draw[thick] (4.82, 0) -- (4.82, 0.35);
+    \draw[thick] (5.02, 0) -- (5.02, 0.35);
+    \node[above, font=\footnotesize] at (4.92, 0.35) {$\sigma^+$};
+  \end{scope}
+
+  % Sub-labels (a), (b), (c)
+  \node[font=\footnotesize] at (0.05, -1.45) {(a) $3\mathrm{s}$和$3\mathrm{p}$能级};
+  \node[font=\footnotesize] at (2.40, -1.45) {(b) 强场下分裂};
+  \node[font=\footnotesize] at (5.05, -1.45) {(c) 自旋-轨道耦合影响};
+\end{tikzpicture}

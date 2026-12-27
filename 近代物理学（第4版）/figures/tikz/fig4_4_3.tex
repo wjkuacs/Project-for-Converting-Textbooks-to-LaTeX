@@ -1,0 +1,73 @@
+\begin{tikzpicture}[font=\footnotesize]
+  % x positions for C, Si, Ge, Sn, Pb
+  \def\xC{0.0}  \def\xSi{2.0}  \def\xGe{4.0}  \def\xSn{6.0}  \def\xPb{8.0}
+  \def\w{0.9} % level segment width
+
+  % Top headers
+  \foreach \x/\elem/\conf in {
+    0.0/C/{2\mathrm{p}3\mathrm{s}},
+    2.0/Si/{3\mathrm{p}4\mathrm{s}},
+    4.0/Ge/{4\mathrm{p}5\mathrm{s}},
+    6.0/Sn/{5\mathrm{p}6\mathrm{s}},
+    8.0/Pb/{6\mathrm{p}7\mathrm{s}}
+  } {
+    \node[align=center] at (\x+0.45,5.4) {\elem\\$\conf$};
+  }
+  \node at (0.45,4.7) {$LS$耦合};
+  \node at (8.45,4.7) {$jj$耦合};
+
+  % Level heights (C, Si, Ge, Sn, Pb)
+  % Top level: ^1P_1 -> (1/2,3/2)_1
+  \def\yCC{2.95} \def\yCSi{2.30} \def\yCGe{2.85} \def\yCSn{3.55} \def\yCPb{4.25}
+  % ^3P_2 -> (1/2,3/2)_2
+  \def\yBC{2.25} \def\yBSi{1.65} \def\yBGe{2.25} \def\yBSn{3.10} \def\yBPb{3.85}
+  % ^3P_1 -> (1/2,1/2)_1
+  \def\yAC{2.10} \def\yASi{1.35} \def\yAGe{1.15} \def\yASn{0.85} \def\yAPb{0.70}
+  % ^3P_0 -> (1/2,1/2)_0
+  \def\yZC{1.98} \def\yZSi{1.22} \def\yZGe{1.00} \def\yZSn{0.62} \def\yZPb{0.42}
+
+  % Draw solid level segments
+  \foreach \x/\yA/\yB/\yC/\yD in {
+    0.0/\yCC/\yBC/\yAC/\yZC,
+    2.0/\yCSi/\yBSi/\yASi/\yZSi,
+    4.0/\yCGe/\yBGe/\yAGe/\yZGe,
+    6.0/\yCSn/\yBSn/\yASn/\yZSn,
+    8.0/\yCPb/\yBPb/\yAPb/\yZPb
+  } {
+    \draw[thick] (\x,\yA) -- (\x+\w,\yA);
+    \draw[thick] (\x,\yB) -- (\x+\w,\yB);
+    \draw[thick] (\x,\yC) -- (\x+\w,\yC);
+    \draw[thick] (\x,\yD) -- (\x+\w,\yD);
+  }
+
+  % Dashed connecting lines
+  \draw[densely dashed] (\xC+\w,\yCC) -- (\xSi,\yCSi);
+  \draw[densely dashed] (\xSi+\w,\yCSi) -- (\xGe,\yCGe);
+  \draw[densely dashed] (\xGe+\w,\yCGe) -- (\xSn,\yCSn);
+  \draw[densely dashed] (\xSn+\w,\yCSn) -- (\xPb,\yCPb);
+
+  \draw[densely dashed] (\xC+\w,\yBC) -- (\xSi,\yBSi);
+  \draw[densely dashed] (\xSi+\w,\yBSi) -- (\xGe,\yBGe);
+  \draw[densely dashed] (\xGe+\w,\yBGe) -- (\xSn,\yBSn);
+  \draw[densely dashed] (\xSn+\w,\yBSn) -- (\xPb,\yBPb);
+
+  \draw[densely dashed] (\xC+\w,\yAC) -- (\xSi,\yASi);
+  \draw[densely dashed] (\xSi+\w,\yASi) -- (\xGe,\yAGe);
+  \draw[densely dashed] (\xGe+\w,\yAGe) -- (\xSn,\yASn);
+  \draw[densely dashed] (\xSn+\w,\yASn) -- (\xPb,\yAPb);
+
+  \draw[densely dashed] (\xC+\w,\yZC) -- (\xSi,\yZSi);
+  \draw[densely dashed] (\xSi+\w,\yZSi) -- (\xGe,\yZGe);
+  \draw[densely dashed] (\xGe+\w,\yZGe) -- (\xSn,\yZSn);
+  \draw[densely dashed] (\xSn+\w,\yZSn) -- (\xPb,\yZPb);
+
+  % Left labels (LS coupling)
+  \node[left] at (\xC,\yCC) {$^1\mathrm{P}_1$};
+  \node[left] at (\xC,2.11) {$^3\mathrm{P}_{2,1,0}$};
+
+  % Right labels (jj coupling)
+  \node[right] at (\xPb+\w,\yCPb) {$(1/2,\,3/2)_1$};
+  \node[right] at (\xPb+\w,\yBPb) {$(1/2,\,3/2)_2$};
+  \node[right] at (\xPb+\w,\yAPb) {$(1/2,\,1/2)_1$};
+  \node[right] at (\xPb+\w,\yZPb) {$(1/2,\,1/2)_0$};
+\end{tikzpicture}

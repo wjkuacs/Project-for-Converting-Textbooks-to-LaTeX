@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % 入射平面波波前（竖直平行虚线）
+  \foreach \x in {-3.4,-3.1,...,1.8}{
+    \draw[gray!65, dotted, thick] (\x,-0.9) -- (\x,0.9);
+  }
+  % 入射波矢 k_0
+  \draw[->, thick, blue!75!black] (-2.9,0) -- (-0.45,0)
+    node[midway, above=3pt, fill=white, inner sep=1pt] {$\bm{k}_{0}$};
+
+  % 散射波波前（斜向平行实线，沿 theta=40 度传播）
+  \begin{scope}[rotate=40]
+    \foreach \x in {0.45,0.75,...,4.0}{
+      \draw[gray!75, thin] (\x,-0.65) -- (\x,0.65);
+    }
+    % 散射波矢 k_1
+    \draw[->, thick, red!75!black] (0.35,0) -- (3.85,0)
+      node[pos=0.42, above left=2pt, fill=white, inner sep=1pt] {$\bm{k}_{1}$};
+  \end{scope}
+
+  % 散射样品（立方体示意）
+  \begin{scope}[shift={(-0.35,-0.32)}]
+    \fill[gray!18] (0,0) rectangle (0.62,0.62);
+    \fill[gray!32] (0.62,0) -- (0.84,0.22) -- (0.84,0.84) -- (0.62,0.62) -- cycle;
+    \fill[gray!10] (0,0.62) -- (0.22,0.84) -- (0.84,0.84) -- (0.62,0.62) -- cycle;
+    \draw[thick] (0,0) rectangle (0.62,0.62);
+    \draw[thick] (0.62,0) -- (0.84,0.22) -- (0.84,0.84) -- (0.62,0.62);
+    \draw[thick] (0,0.62) -- (0.22,0.84) -- (0.84,0.84);
+  \end{scope}
+
+  % 散射角 theta 标记
+  \draw[dashed, gray!80] (0.45,0) -- (2.1,0);
+  \draw[->, thin] (1.45,0) arc (0:40:1.45);
+  \node[right=1pt] at (1.52,0.48) {$\theta$};
+\end{tikzpicture}

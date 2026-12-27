@@ -1,0 +1,1234 @@
+\chapter{球函数}
+
+\section{Legendre（勒让德）多项式}
+
+上一章中 Laplace 方程在球坐标系下的分离变量，其角度部分球函数 $Y(\theta,\varphi)$ 满足球函数方程。当这一稳定场的分布具有轴对称性时，即场 $Y(\theta,\varphi)$ 与 $\varphi$ 角无关时，此时 $\Theta(\theta)$ 满足的连带 Legendre 方程退化成 Legendre 方程：
+\begin{equation}
+  (1 - x^2)\frac{\mathrm{d}^2 y}{\mathrm{d}x^2} - 2x\frac{\mathrm{d}y}{\mathrm{d}x} + l(l+1)y = 0
+\end{equation}
+其中 $|x| \leqslant 1$。
+
+我们考察 Legendre 方程的奇点，它有两个正则奇点 $x = \pm 1$。当然，当定义域扩大到 $-\infty < x < \infty$ 时，$x = \pm\infty$ 也是该方程的正则奇点，但由于我们所研究的 Legendre 方程是从具体的物理问题得到的，它是由 Laplace 方程分离变量而得的，变量 $x = \cos\theta$，故有 $|x| \leqslant 1$，我们将在此定义域中讨论问题。
+
+由于物理上的考虑，在 $0 \leqslant \theta \leqslant \pi$ 的一切方向上，我们所求的物理量的场的值均为有限值，即要求 $|y(x)|$ 在 $-1 \leqslant x \leqslant 1$ 上为有限值，这种要求是一种自然的边界条件，它与 Legendre 方程一起构成了 S-L 本征值问题：
+\begin{equation}
+  \begin{cases}
+    (1 - x^2)\dfrac{\mathrm{d}^2 y}{\mathrm{d}x^2} - 2x\dfrac{\mathrm{d}y}{\mathrm{d}x} + l(l+1)y = 0, & -1 \leqslant x \leqslant 1, \\
+    |y(x)| < \infty, & -1 \leqslant x \leqslant 1.
+  \end{cases}
+\end{equation}
+由于方程的奇点为 $x = \pm 1$，问题可能出在 $x = \pm 1$ 点上，我们首先要求出 $x$ 的正常点的解。由上一章常微分方程级数解的定理可知，我们在方程的正常点 $x = 0$ 的解有级数形式
+\begin{equation}
+  y(x) = \sum_{k=0}^{\infty} C_k x^k
+\end{equation}
+代入方程 (16.1.2) 式有
+\[
+  (1 - x^2)\sum_{k=0}^{\infty} k(k - 1)C_k x^{k-2} - 2x\sum_{k=0}^{\infty} k C_k x^{k-1} + l(l+1)\sum_{k=0}^{\infty} C_k x^k = 0
+\]
+可写成
+\begin{equation}
+  \sum_{k=0}^{\infty} k(k - 1)C_k x^{k-2} - \sum_{k=0}^{\infty} \bigl[k(k+1) - l(l+1)\bigr]C_k x^k = 0
+\end{equation}
+对此方程从 $x$ 的零次幂项开始，各幂次项的系数都要为零。对 $x$ 的零次幂项，其系数为零，有
+\[
+  2C_2 + l(l+1)C_0 = 0 \implies C_2 = -\frac{1}{2}l(l+1)C_0
+\]
+由 $x$ 的一次幂项的系数为零，有
+\[
+  6C_3 - \bigl[2 - l(l+1)\bigr]C_1 = 0 \implies C_3 = \frac{1}{6}\bigl[2 - l(l+1)\bigr]C_1
+\]
+由一般 $x^k$ 项的系数为零，有
+\[
+  (k + 2)(k + 1)C_{k+2} - \bigl[k(k+1) - l(l+1)\bigr]C_k = 0
+\]
+即
+\begin{equation}
+  C_{k+2} = -\frac{(l - k)(l + k + 1)}{(k + 2)(k + 1)}C_k
+\end{equation}
+这就是 Legendre 方程在 $x = 0$ 点邻域内级数解的系数的递推关系。由于 $C_{k+2}$ 与 $C_k$ 系数指标为 $k+2$ 和 $k$，相差为 $2$，故系数的递推关系可分为两组：一组是以 $C_0$ 为开始的偶次幂项的系数的递推关系，一组是以 $C_1$ 为开始的奇次幂项的系数的递推关系。
+
+当 $k$ 为偶数时，设 $k = 2n$，$n = 0, 1, 2, \cdots$，有
+\begin{equation}
+  C_{2n+2} = \frac{2n(2n+1) - l(l+1)}{(2n+2)(2n+1)}C_{2n}
+\end{equation}
+则有
+\begin{align}
+  C_2 &= -\frac{l(l+1)}{2!}C_0, \nonumber \\
+  C_4 &= \frac{l(l-2)(l+1)(l+3)}{4!}C_0, \nonumber \\
+  &\;\;\vdots \nonumber \\
+  C_{2n} &= \frac{(-1)^n l(l-2)(l-4)\cdots(l-2n+2)(l+1)(l+3)\cdots(l+2n-1)}{(2n)!}C_0, \quad n = 1, 2, 3, \dots
+\end{align}
+当 $k$ 为奇数时，设 $k = 2n+1$，$n = 0, 1, 2, \cdots$，有
+\begin{equation}
+  C_{2n+3} = \frac{(2n+1)(2n+2) - l(l+1)}{(2n+3)(2n+2)}C_{2n+1}
+\end{equation}
+则有
+\begin{align}
+  C_3 &= -\frac{(l-1)(l+2)}{3!}C_1, \nonumber \\
+  C_5 &= \frac{(l-1)(l-3)(l+2)(l+4)}{5!}C_1, \nonumber \\
+  &\;\;\vdots \nonumber \\
+  C_{2n+1} &= \frac{(-1)^n (l-1)(l-3)\cdots(l-2n+1)(l+2)(l+4)\cdots(l+2n)}{(2n+1)!}C_1, \quad n = 1, 2, 3, \dots
+\end{align}
+由这些系数的递推关系，我们可以用 $C_0$ 和 $C_1$ 表示组成解 $y = \sum_{k=0}^{\infty} C_k x^k$ 的所有系数 $C_k$，即分为偶幂次项的级数 $y_0 = C_0 + C_2 x^2 + C_4 x^4 + \cdots$ 和奇幂次项的级数 $y_1 = C_1 x + C_3 x^3 + C_5 x^5 + \cdots$，即可写成
+\begin{align}
+  y(x) &= y_0(x) + y_1(x) \nonumber \\
+       &= C_0 + C_0\sum_{n=1}^{\infty} \frac{(-1)^n l(l-2)\cdots(l-2n+2)(l+1)(l+3)\cdots(l+2n-1)}{(2n)!}x^{2n} \nonumber \\
+       &\quad + C_1 x + C_1\sum_{n=1}^{\infty} \frac{(-1)^n (l-1)(l-3)\cdots(l-2n+1)(l+2)(l+4)\cdots(l+2n)}{(2n+1)!}x^{2n+1}
+\end{align}
+由系数的递推关系式 (16.1.5) 式，我们很容易得到级数解的收敛半径 $R$：
+\begin{equation}
+  R = \lim_{k\to\infty}\left|\frac{C_k}{C_{k+2}}\right| = \lim_{k\to\infty}\left|\frac{(k+2)(k+1)}{k(k+1) - l(l+1)}\right| = 1
+\end{equation}
+即级数解在 $|x| < 1$ 时收敛，而在 $x = \pm 1$ 时级数解 $y = \sum_{k=0}^{\infty} C_k(\pm 1)^k$ 是发散的。
+
+为了使级数解 $y = \sum_{k=0}^{\infty} C_k x^k$ 满足方程的定解问题 (16.1.2) 式，即 $y(x)$ 在 $x = \pm 1$ 时要有有限值，也就是要满足这一定解条件的 S-L 本征值问题。我们要讨论：本征参数 $l$ 在取何值时能满足方程的定解问题，这是求解本征值 $l(l+1)$ 的根本问题。
+
+我们考察解的系数递推关系 (16.1.5) 式，可以看出，当本征参数 $l$ 取零或正整数时，只要 $k = l$，有 $C_{k+2} = 0$，由此递推关系所得的大于 $k+2$ 以后的项的系数均为零。
+
+由 (16.1.10) 式可知，$y = y_0 + y_1$，$y_0$ 为偶次幂项的级数，$y_1$ 为奇次幂项的级数。若 $l$ 为奇数，当 $k = l$ 时，$y_1(x)$ 就退化为最高次幂为 $l$ 的奇次幂多项式，而 $y_0$ 仍为发散的无穷级数。此时我们应选取 $C_0 = 0$，即让偶次幂的级数为零，则解 $y(x)$ 就退化成 $y(x) = y_1(x)$ 的奇次幂项的多项式。即我们得到的本征参数 $l$ 为奇数时，相应的本征函数为最高幂次为 $l$ 的奇次幂的多项式；同样的，若 $l$ 为偶数，当 $k = l$ 时，$y_0(x)$ 退化为最高次幂为 $l$ 的偶次幂项的多项式。此时取 $C_1 = 0$，则整个级数解 $y(x)$ 就退化成 $y(x) = y_0(x)$ 的偶次幂项的多项式，即得到了相应于本征参数 $l$ 为偶数的本征函数 $y_0(x)$。
+
+因此我们得到满足边界条件 $|y(x)| < \infty$，$|x| \leqslant 1$ 的 Legendre 方程的 S-L 本征值问题，当本征参数 $l = 0, 1, 2, \cdots$ 时，本征值为 $l(l+1)$，其相应的本征函数是以 $x^l$ 为最高幂次项的多项式 $y_l(x)$：
+\begin{equation}
+  y_l(x) = \begin{cases}
+    C_0 + C_2 x^2 + \dots + C_l x^l, & l = 0, 2, 4, \dots, \\
+    C_1 x + C_3 x^3 + \dots + C_l x^l, & l = 1, 3, 5, \dots.
+  \end{cases}
+\end{equation}
+为了求出 $y_l(x)$ 的具体表达式，我们把系数递推关系式 (16.1.5) 式写成
+\begin{equation}
+  C_k = -\frac{(k+2)(k+1)}{(l-k)(l+k+1)}C_{k+2}
+\end{equation}
+当 $k = l - 2$ 时有
+\[
+  C_{l-2} = -\frac{l(l-1)}{2(2l-1)}C_l, \qquad C_{l-4} = \frac{l(l-1)(l-2)(l-3)}{2\cdot 4\cdot(2l-1)(2l-3)}C_l
+\]
+当 $n = 1, 2, 3, \cdots$ 时有
+\begin{align}
+  C_{l-2n} &= \frac{(-1)^n l(l-1)(l-2)\cdots(l-2n+1)}{2\cdot 4\cdots 2n\,(2l-1)\cdots(2l-2n+1)}C_l \nonumber \\
+           &= (-1)^n \frac{(l!)^2 (2l-2n)!}{(2l)!\,n!\,(l-2n)!\,(l-n)!}C_l
+\end{align}
+其中用到
+\begin{align}
+  l(l-1)(l-2)\cdots(l-2n+1) &= \frac{l!}{(l-2n)!} \\
+  2\cdot 4\cdots(2n) &= 2^n n! \\
+  (2l-1)(2l-3)\cdots(2l-2n+1)
+  &= \frac{2l(2l-1)(2l-2)(2l-3)\cdots(2l-2n+1)(2l-2n)!}{2l(2l-2)(2l-4)\cdots(2l-2n+2)(2l-2n)!} \nonumber \\
+  &= \frac{(2l)!}{2^n\cdot l(l-1)\cdots(l-n+1)(2l-2n)!} \nonumber \\
+  &= \frac{(2l)!(l-n)!}{2^n(2l-2n)!l!}
+\end{align}
+到此，我们可以把相应于本征值 $l(l+1)$ 的本征函数 $y_l(x)$ 写成
+\begin{equation}
+  y_l(x) = C_l \sum_{n=0}^{N} \frac{(-1)^n (l!)^2 (2l-2n)!}{(2l)!\,n!\,(l-2n)!\,(l-n)!} x^{l-2n}
+\end{equation}
+其中
+\[
+  N = \begin{cases}
+    \dfrac{l}{2}, & l\text{ 为偶数}, \\[6pt]
+    \dfrac{l-1}{2}, & l\text{ 为奇数}.
+  \end{cases}
+\]
+若我们取 $C_l$ 的值为
+\begin{equation}
+  C_l = \frac{(2l)!}{2^l (l!)^2}
+\end{equation}
+则相应的 $y_l(x)$ 记为 $\mathrm{P}_l(x)$：
+\begin{equation}
+  \mathrm{P}_l(x) = \sum_{n=0}^{N} \frac{(-1)^n (2l-2n)!}{2^l\,n!\,(l-n)!\,(l-2n)!} x^{l-2n}
+\end{equation}
+其中
+\[
+  N = \begin{cases}
+    \dfrac{l}{2}, & l\text{ 为偶数}, \\[6pt]
+    \dfrac{l-1}{2}, & l\text{ 为奇数}.
+  \end{cases}
+\]
+$\mathrm{P}_l(x)$ 称为 Legendre 多项式（也称为 Legendre 函数，满足 Legendre 方程的解统称为 Legendre 函数），通常称为第一类 Legendre 多项式，它是 Legendre 方程在 $|x| \leqslant 1$ 时，在自然边界条件下对应于本征值为 $l(l+1)$（$l = 0, 1, 2, \cdots$）的本征解。
+
+由表达式 (16.1.20) 式可得到经常用到的 $\mathrm{P}_l(x)$ 的前几项，特别是 $\mathrm{P}_0(x)$ 和 $\mathrm{P}_1(x)$：
+\begin{align*}
+  \mathrm{P}_0(x) &= 1, \quad \mathrm{P}_1(x) = x, \quad \mathrm{P}_2(x) = \frac{1}{2}(3x^2 - 1), \\
+  \mathrm{P}_3(x) &= \frac{1}{2}(5x^3 - 3x), \quad \mathrm{P}_4(x) = \frac{1}{8}(35x^4 - 30x^2 + 3), \\
+  \mathrm{P}_5(x) &= \frac{1}{8}(63x^5 - 70x^3 + 15x).
+\end{align*}
+% TODO: 原书此处 P_3(x) 误印作 \frac{1}{2}(5x^2 - 3x)，已更正为 \frac{1}{2}(5x^3 - 3x)
+
+由 $\mathrm{P}_l(x)$ 的表达式，我们可以给出 $\mathrm{P}_l(x)$ 的图像，这里我们给出 $\mathrm{P}_l(x)$（$l = 0, 1, 2, 3, 4, 5$）的图像（如图 16.1.1）。同时由 $\mathrm{P}_l(x)$ 的表达式 (16.1.20) 式，我们可得到 $\mathrm{P}_l(x)$ 常用到的两个基本性质：
+\begin{align}
+  \mathrm{P}_l(1) &= 1 \\
+  \mathrm{P}_l(-x) &= (-1)^l \mathrm{P}_l(x)
+\end{align}
+这两个性质在 $\mathrm{P}_l(x)$ 的图像（图 16.1.1）也表现得很清晰。所有的 $\mathrm{P}_l(x)$ 曲线都汇聚到 $(1,1)$ 这一点，正是性质 (16.1.21) 式的体现，对 $x$ 反演的奇偶性遵从性质 (16.1.22) 式。
+
+\begin{center}
+  \input{figures/tikz/fig16_1_1.tex}
+  \captionof{figure}{Legendre 多项式 $\mathrm{P}_l(x)$（$l=0,1,2,3,4,5$）的图像}
+\end{center}
+
+第一类 Legendre 多项式是我们对 Legendre 方程在自然边界条件下所构成的 S-L 本征值问题，用级数解法所求得的一个本征解。
+
+从二阶线性常微分方程的理论可知，Legendre 方程还存在与 $\mathrm{P}_l(x)$ 线性无关的另一个解。
+
+对 Legendre 方程的级数解，由指数方程 (15.3.20) 式的求法可得 Legendre 方程在其正则奇点 $x = 1$，或 $x = -1$ 的邻域内的级数解的指数方程为
+\begin{equation}
+  \rho(\rho - 1) + \rho = 0
+\end{equation}
+即 $\rho = 0$ 是重根。
+
+我们可以求得 Legendre 方程与 $\mathrm{P}_l(x)$ 线性无关的另一个解 $Q_l(x)$，$|x| > 1$，称为第二类 Legendre 函数，$Q_l(x)$ 的具体表达式为
+\begin{equation}
+  Q_l(x) = \mathrm{P}_l(x) \int_x^{\infty} \frac{1}{(x^2 - 1)\bigl[\mathrm{P}_l(x)\bigr]^2}\,\mathrm{d}x, \quad |x| > 1
+\end{equation}
+由 $\mathrm{P}_l(x)$ 的表达式代入，积分可得
+\[
+  Q_l(x) = \frac{2^l (l!)^2}{(2l+1)!} x^{-l-1} \left[1 + \sum_{k=1}^{\infty} a_k x^{-2k}\right]
+\]
+其中 $a_k$ 为待定系数，代入 Legendre 方程可求出 $a_k$，得
+\begin{align}
+  a_1 &= \frac{(l+1)(l+2)}{2(2l+3)}, \nonumber \\
+  a_k &= \frac{(l+2k-1)(l+2k)}{2k(2l+2k+1)} a_{k-1}, \quad k \geqslant 2.
+\end{align}
+由 $Q_l(x)$ 的积分表达式 (16.1.24) 式可得
+\begin{equation}
+  Q_l(x) = \frac{1}{2}\mathrm{P}_l(x)\ln\frac{1+x}{1-x} + \frac{1}{2^l}\sum_{k=0}^{[\frac{l-1}{2}]} x^{l-1-2k} \sum_{n=0}^{k} \frac{(-1)^{n+1}}{2k-2n+1}\cdot\frac{(2l-2n)!}{n!\,(l-n)!\,(l-2n)!}
+\end{equation}
+其中求和号中的 $l \geqslant 1$，而 $\left[\dfrac{l-1}{2}\right]$ 的记号为
+\[
+  \left[\frac{l-1}{2}\right] = \begin{cases}
+    \dfrac{l-1}{2}, & l\text{ 为奇数}, \\[6pt]
+    \dfrac{l-2}{2}, & l\text{ 为偶数}.
+  \end{cases}
+\]
+由于我们研究的物理问题所涉及的 Legendre 方程，是由球坐标分离变量而得的，其变量 $x = \cos\theta$，即 $|x| \leqslant 1$，这类问题得到的解，只是第一类 Legendre 多项式 $\mathrm{P}_l(x)$，因此我们对第二类 Legendre 函数 $Q_l(x)$ 只作简单的介绍，不加以研究。
+
+后面我们所提及的 Legendre 多项式，都是指第一类 Legendre 多项式 $\mathrm{P}_l(x)$，就不再特别指出了。
+
+\section{Legendre 多项式的主要性质}
+
+在本节中主要介绍 Legendre 多项式的递推关系及 Legendre 多项式的正交性。在介绍这些性质之前，我们要先介绍 Legendre 多项式的微分表达式及其生成函数，这些表示式在 Legendre 多项式的计算和性质的证明中经常要用到。
+
+\subsection{Legendre 多项式的微分表达式}
+
+$\mathrm{P}_l(x)$ 的微分表达式为
+\begin{equation}
+  \mathrm{P}_l(x) = \frac{1}{2^l l!}\frac{\mathrm{d}^l}{\mathrm{d}x^l}(x^2 - 1)^l
+\end{equation}
+此表达式称为 Rodrigues（罗德里格斯）公式，其正确性可由等式右边直接进行微商而得到验证。由二项式展开定理
+\begin{equation}
+  (x^2 - 1)^l = \sum_{n=0}^{l} \frac{(-1)^n l!}{n!\,(l-n)!} x^{2l-2n}
+\end{equation}
+对 $(x^2 - 1)^l$ 进行 $l$ 次求导后，凡是 $2l - 2n < l$ 的项都为零，因此只剩下 $2l - 2n \geqslant l$ 的项，即 $n \leqslant \dfrac{l}{2}$ 的项，因此我们可得
+\begin{align*}
+  \frac{1}{2^l l!}\frac{\mathrm{d}^l}{\mathrm{d}x^l}(x^2 - 1)^l
+  &= \sum_{n=0}^{N} \frac{(-1)^n (2l-2n)\cdots(l-2n+1)}{2^l (l-n)!\,n!} x^{l-2n} \\
+  &= \sum_{n=0}^{N} \frac{(-1)^n (2l-2n)!}{2^l (l-n)!\,n!\,(l-2n)!} x^{l-2n}
+\end{align*}
+其中
+\[
+  N = \begin{cases}
+    \dfrac{l}{2}, & l\text{ 为偶数}, \\[6pt]
+    \dfrac{l-1}{2}, & l\text{ 为奇数}.
+  \end{cases}
+\]
+此表达式与 $\mathrm{P}_l(x)$ 的表达式 (16.1.20) 式一致。
+
+\subsection{Legendre 多项式的生成函数}
+
+考虑函数 $f(r)$：
+\begin{equation}
+  f(r) = \frac{1}{\sqrt{1 + r^2 - 2r\cos\theta}} = \frac{1}{\sqrt{1 + r^2 - 2rx}}, \quad r < 1
+\end{equation}
+其中 $r = |\boldsymbol{r}|$，$x = \cos\theta$，$|x| \leqslant 1$。
+
+我们在 $r = 0$ 点对 $f(r)$ 进行 Taylor 展开，得到
+\begin{equation}
+  \frac{1}{\sqrt{1 + r^2 - 2rx}} = \sum_{l=0}^{\infty} \mathrm{P}_l(x) r^l
+\end{equation}
+即 $f(r)$ 的展开系数为 Legendre 多项式 $\mathrm{P}_l(x)$。
+
+因此通常把函数 $f(r) = \dfrac{1}{\sqrt{1 + r^2 - 2rx}}$（$r < 1,\ |x| \leqslant 1$）称为 Legendre 多项式的生成函数（或称为母函数）。
+
+我们来看 Legendre 多项式生成函数的物理意义：它表示一个球心在原点的单位球的极轴上坐标为 $1$ 的点（即单位球的北极点）上，放置一个电荷量为 $4\pi\varepsilon_0$ 的点电荷，则在单位球内任一点 $\boldsymbol{r} = (r,\theta,\varphi)$（$r < 1$），此点的电势就是 $f(r) = \dfrac{1}{\sqrt{1 + r^2 - 2r\cos\theta}}$。这是一个处在北极上的电荷量为 $4\pi\varepsilon_0$ 的点电荷产生的静电场的稳定分布问题，可通过轴对称的 Laplace 方程来求解（在下一节中，我们将给出），这一稳定分布电场在球内 $\boldsymbol{r}$ 点的解正是 (16.2.4) 式的右端。这一物理问题验证了 Legendre 多项式生成函数的正确性。
+
+\subsection{Legendre 多项式的递推公式}
+
+由 Legendre 多项式的生成函数 (16.2.4) 式，两边对变量 $r$ 求微商，得
+\begin{equation}
+  -\frac{r - x}{(1 + r^2 - 2rx)^{3/2}} = \sum_{l=0}^{\infty} l\,\mathrm{P}_l(x) r^{l-1}
+\end{equation}
+两边同乘 $(1 + r^2 - 2rx)$ 可得
+\[
+  (x - r)\sum_{l=0}^{\infty} \mathrm{P}_l(x) r^l = (1 + r^2 - 2rx)\sum_{l=0}^{\infty} l\,\mathrm{P}_l(x) r^{l-1}
+\]
+即
+\begin{equation}
+  \sum_{l=0}^{\infty} x\,\mathrm{P}_l(x) r^l - \sum_{l=0}^{\infty} \mathrm{P}_l(x) r^{l+1} = \sum_{l=0}^{\infty} l\,\mathrm{P}_l(x) r^{l-1} + \sum_{l=0}^{\infty} l\,\mathrm{P}_l(x) r^{l+1} - \sum_{l=0}^{\infty} 2xl\,\mathrm{P}_l(x) r^l
+\end{equation}
+比较两边的 $r^l$ 项的系数，可得
+\[
+  x\,\mathrm{P}_l(x) - \mathrm{P}_{l-1}(x) = (l+1)\mathrm{P}_{l+1}(x) + (l-1)\mathrm{P}_{l-1}(x) - 2xl\,\mathrm{P}_l(x)
+\]
+即
+\begin{equation}
+  x(1 + 2l)\mathrm{P}_l(x) - (l+1)\mathrm{P}_{l+1}(x) - l\,\mathrm{P}_{l-1}(x) = 0
+\end{equation}
+这就是 Legendre 多项式 $\mathrm{P}_l(x)$ 的一个基本的递推关系式。
+
+Legendre 多项式的另一个基本递推关系式，是对 $\mathrm{P}_l(x)$ 的生成函数 (16.2.4) 式的两边，对变量 $x$ 求微商而得到。由 (16.2.4) 式两边对 $x$ 求导，有
+\begin{equation}
+  \frac{r}{(1 + r^2 - 2rx)^{3/2}} = \sum_{l=0}^{\infty} \mathrm{P}_l'(x) r^l
+\end{equation}
+两边同乘 $(1 + r^2 - 2rx)$ 可得
+\begin{equation}
+  \sum_{l=0}^{\infty} \mathrm{P}_l(x) r^{l+1} = \sum_{l=0}^{\infty} \mathrm{P}_l'(x) r^l + \sum_{l=0}^{\infty} \mathrm{P}_l'(x) r^{l+2} - \sum_{l=0}^{\infty} 2x\,\mathrm{P}_l'(x) r^{l+1}
+\end{equation}
+两边比较第 $r^{l+1}$ 项系数，得
+\begin{equation}
+  \mathrm{P}_l(x) = \mathrm{P}_{l+1}'(x) + \mathrm{P}_{l-1}'(x) - 2x\,\mathrm{P}_l'(x)
+\end{equation}
+这就是 Legendre 多项式 $\mathrm{P}_l(x)$ 的另一个基本递推关系式。
+
+由上面这两个基本递推关系式 (16.2.7) 式和 (16.2.10) 式，我们可得到 $\mathrm{P}_l(x)$ 的几个常用的递推关系式：
+\begin{align}
+  (2l + 1)\mathrm{P}_l(x) &= \mathrm{P}_{l+1}'(x) - \mathrm{P}_{l-1}'(x) \\
+  (l + 1)\mathrm{P}_l(x) &= \mathrm{P}_{l+1}'(x) - x\,\mathrm{P}_l'(x) \\
+  l\,\mathrm{P}_l(x) &= x\,\mathrm{P}_l'(x) - \mathrm{P}_{l-1}'(x) \\
+  (x^2 - 1)\mathrm{P}_l'(x) &= lx\,\mathrm{P}_l(x) - l\,\mathrm{P}_{l-1}(x)
+\end{align}
+以上四个递推关系式的推导留给读者作为练习。
+
+\subsection{Legendre 多项式 $\mathrm{P}_l(x)$ 的正交性}
+
+为了得到 Legendre 多项式 $\mathrm{P}_l(x)$ 的正交性，我们先证明一个命题。
+
+\begin{proposition}
+设 $f_k(x)$ 为 $x$ 的 $k$ 次多项式，$\mathrm{P}_l(x)$ 是 Legendre 多项式，当 $k < l$ 时，有
+\begin{equation}
+  \int_{-1}^{1} f_k(x)\mathrm{P}_l(x)\,\mathrm{d}x = 0
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由 $\mathrm{P}_l(x)$ 的微分表达式 (16.2.1) 式，有
+\begin{equation}
+  \int_{-1}^{1} f_k(x)\mathrm{P}_l(x)\,\mathrm{d}x = \frac{1}{2^l l!}\int_{-1}^{1} f_k(x)\frac{\mathrm{d}^l}{\mathrm{d}x^l}(x^2 - 1)^l\,\mathrm{d}x
+\end{equation}
+对等式右边的积分进行 $k$ 次分部积分，由于 $k < l$ 可得
+\begin{align}
+  \int_{-1}^{1} f_k(x)\mathrm{P}_l(x)\,\mathrm{d}x
+  &= \frac{(-1)^k}{2^l l!}\int_{-1}^{1} f_k^{(k)}(x)\frac{\mathrm{d}^{l-k}}{\mathrm{d}x^{l-k}}(x^2 - 1)^l\,\mathrm{d}x \nonumber \\
+  &= \frac{(-1)^k}{2^l l!} f_k^{(k)}(x)\left.\frac{\mathrm{d}^{l-k-1}}{\mathrm{d}x^{l-k-1}}(x^2 - 1)^l\right|_{-1}^{1} = 0
+\end{align}
+其中用到 $f_k^{(k)}(x)$ 为常数，和
+\begin{equation}
+  \left.\frac{\mathrm{d}^{l-n}}{\mathrm{d}x^{l-n}}(x^2 - 1)^l\right|_{-1}^{1} = 0, \quad 1 \leqslant n \leqslant l
+\end{equation}
+即此微商所得的每一项都保留有 $(x^2 - 1)$ 的因子，故当 $x = \pm 1$ 时，该因子都为零。又 $k < l$，即 $1 \leqslant k + 1 \leqslant l$，故可得 (16.2.17) 式的结果。
+\end{proof}
+
+由此命题 16.2.1，我们令 $f_k(x) = \mathrm{P}_k(x)$，即可得当 $k \neq l$ 时，$\mathrm{P}_l(x)$ 的正交关系式：
+\begin{equation}
+  \int_{-1}^{1} \mathrm{P}_k(x)\mathrm{P}_l(x)\,\mathrm{d}x = 0, \quad k \neq l
+\end{equation}
+当 $k = l$ 时，我们计算 $\bigl[\mathrm{P}_l(x)\bigr]^2$ 的积分，由 $\mathrm{P}_l(x)$ 的微分表达式可得
+\begin{equation}
+  \int_{-1}^{1} \mathrm{P}_l(x)\mathrm{P}_l(x)\,\mathrm{d}x = \frac{(-1)^l}{2^l l!}\int_{-1}^{1} \mathrm{P}_l^{(l)}(x)(x^2 - 1)^l\,\mathrm{d}x
+\end{equation}
+由于 $\mathrm{P}_l^{(l)}(x)$ 为常数，先计算积分
+\begin{align}
+  \int_{-1}^{1} (x^2 - 1)^l\,\mathrm{d}x &= \int_{-1}^{1} (x + 1)^l (x - 1)^l\,\mathrm{d}x \nonumber \\
+  &= \left.\frac{1}{l+1}(x - 1)^l (x + 1)^{l+1}\right|_{-1}^{1} - \frac{l}{l+1}\int_{-1}^{1} (x - 1)^{l-1}(x + 1)^{l+1}\,\mathrm{d}x \nonumber \\
+  &= -\frac{l}{l+1}\left.\left[\frac{1}{l+2}(x - 1)^{l-1}(x + 1)^{l+2}\right]\right|_{-1}^{1} + \frac{l(l-1)}{(l+1)(l+2)}\int_{-1}^{1} (x - 1)^{l-2}(x + 1)^{l+2}\,\mathrm{d}x \nonumber \\
+  &\;\;\vdots \nonumber \\
+  &= (-1)^l \cdot \frac{l(l-1)\cdots 2\cdot 1}{(l+1)(l+2)\cdots 2l}\int_{-1}^{1} (x + 1)^{2l}\,\mathrm{d}x \nonumber \\
+  &= \frac{(-1)^l (l!)^2 2^{2l+1}}{(2l)!(2l+1)}
+\end{align}
+由 $\mathrm{P}_l(x)$ 的微分表达式可得
+\begin{equation}
+  \mathrm{P}_l^{(l)}(x) = \frac{1}{2^l l!}\frac{\mathrm{d}^l}{\mathrm{d}x^l}\cdot\frac{\mathrm{d}^l}{\mathrm{d}x^l}(x^2 - 1)^l = \frac{1}{2^l l!}\frac{\mathrm{d}^{2l}}{\mathrm{d}x^{2l}}\bigl[x^{2l} - \dots\bigr] = \frac{(2l)!}{2^l l!}
+\end{equation}
+因此由 (16.2.20) 式可得
+\begin{equation}
+  \int_{-1}^{1} \bigl[\mathrm{P}_l(x)\bigr]^2\,\mathrm{d}x = \frac{2}{2l+1}
+\end{equation}
+我们得到 $\mathrm{P}_l(x)$ 的归一化系数为 $\sqrt{\dfrac{2l+1}{2}}$，即可以把归一化后的 Legendre 多项式的正交关系写成标准的形式：
+\begin{equation}
+  \int_{-1}^{1} \sqrt{\frac{2k+1}{2}}\,\mathrm{P}_k(x)\sqrt{\frac{2l+1}{2}}\,\mathrm{P}_l(x)\,\mathrm{d}x = \delta_{kl}
+\end{equation}
+因此
+\begin{equation}
+  \left\{\sqrt{\frac{2l+1}{2}}\,\mathrm{P}_l(x), \quad l = 0, 1, 2, \dots\right\}
+\end{equation}
+构成了正交归一的函数系，这是 Legendre 方程的 Sturm-Liouville 本征值问题的本征解。由 S-L 本征值问题的理论可知，(16.2.25) 式中的正交归一的 Legendre 多项式构成了正交归一的完备的函数系，这函数系可作为 Hilbert 空间的基向量，张成一个 Hilbert 空间。
+
+在我们所求解的 Legendre 方程中，定义在 $[-1, 1]$ 区间中的函数，都可以在这组正交归一的完备基中展开，即广义 Fourier 展开。这是我们在解这类物理问题中经常要用到的数学手段。
+
+\section{具有轴对称的 Laplace 方程的求解}
+
+Laplace 方程
+\begin{equation}
+  \nabla^2 u = 0
+\end{equation}
+是描述一个无源区域中的稳定场分布的方程，在球坐标下此方程的表达式为
+\begin{equation}
+  \frac{1}{r^2}\frac{\partial}{\partial r}\!\left(r^2\frac{\partial u}{\partial r}\right) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial u}{\partial\theta}\right) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2 u}{\partial\varphi^2} = 0
+\end{equation}
+对场函数 $u$ 进行分离变量：
+\[
+  u(r,\theta,\varphi) = R(r)\Theta(\theta)\Phi(\varphi)
+\]
+可得方程（考虑对 $\varphi$ 角具有周期边界条件时）：
+\begin{align}
+  \frac{\mathrm{d}^2 R(r)}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}R(r)}{\mathrm{d}r} - \frac{l(l+1)}{r^2}R(r) &= 0 \\
+  \frac{\mathrm{d}^2 \Phi(\varphi)}{\mathrm{d}\varphi^2} + m^2\Phi(\varphi) &= 0, \quad m = 0, \pm 1, \pm 2, \dots \\
+  (1 - x^2)\frac{\mathrm{d}^2 y(x)}{\mathrm{d}x^2} - 2x\frac{\mathrm{d}y(x)}{\mathrm{d}x} + \left[l(l+1) - \frac{m^2}{1 - x^2}\right]y(x) &= 0
+\end{align}
+其中 $y(x) = \Theta(\theta)$，$x = \cos\theta$。
+
+以上方程是径向方程 (16.3.3) 式、关于 $\varphi$ 的方程 (16.3.4) 式和关于 $\theta$ 的方程即连带 Legendre 方程 (16.3.5) 式。
+
+当我们的定解问题是轴对称的时，我们取对称轴为坐标系的 $z$ 轴，此时的问题就变成与 $\varphi$ 角无关的方程，因为其对 $z$ 轴的对称性对于任意 $\varphi$ 的 $u(r,\theta,\varphi)$ 都是同一个函数，故 $u$ 只依赖于 $(r,\theta)$，即 $u(r,\theta)$，它表现出方程 (16.3.4) 式、(16.3.5) 式中的 $m = 0$，即 $\Phi(\varphi)$ 为常数，不失普遍性我们取 $\Phi(\varphi) = 1$，这样轴对称问题的 Laplace 方程的求解，就变成求解径向方程和 Legendre 方程：
+\begin{align*}
+  \frac{\mathrm{d}^2 R}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}R}{\mathrm{d}r} - \frac{l(l+1)}{r^2}R &= 0 \\
+  (1 - x^2)\frac{\mathrm{d}^2 y}{\mathrm{d}x^2} - 2x\frac{\mathrm{d}y}{\mathrm{d}x} + l(l+1)y &= 0
+\end{align*}
+Legendre 方程在自然边界条件 $|y(x)| < \infty$ 的要求下，得到的解为 Legendre 多项式 $y(x) = \mathrm{P}_l(x)$，$l = 0, 1, 2, \cdots$。
+
+我们知道径向方程 (16.3.3) 式为 Euler 型方程，对标准的 Euler 型方程
+\begin{equation}
+  a_0 x^n\frac{\mathrm{d}^n y}{\mathrm{d}x^n} + a_1 x^{n-1}\frac{\mathrm{d}^{n-1} y}{\mathrm{d}x^{n-1}} + \dots + a_{n-1} x\frac{\mathrm{d}y}{\mathrm{d}x} + a_n y = 0
+\end{equation}
+其通常的解法可令 $x = \mathrm{e}^t$ 作变量变换解出。
+
+径向方程 (16.3.3) 式只是二阶的 Euler 型方程，此方程的奇点为 $r = 0, \infty$ 两点。很容易判定 $r = 0$ 为方程的正则奇点；当 $r \to \infty$ 时，作变量代换 $t = \dfrac{1}{r}$，则方程变为
+\[
+  \frac{\mathrm{d}^2 R}{\mathrm{d}t^2} - \frac{l(l+1)}{t^2}R = 0
+\]
+故 $r \to \infty$ 即 $t \to 0$ 也是方程的正则奇点（一般方程的 $\infty$ 点的奇异性都可通过作此变换加以判断）。
+
+分析了径向方程的奇异性，可用级数解的方法将此二阶的径向方程解出。但如果我们认真观察此径向方程，可看出当 $R(r)$ 仅为 $r$ 的某一幂次项（注意不是所有的幂次项之和），则方程中的各项都为同一幂次的，因此我们用简单的待定幂次法来求解此方程。
+
+对径向方程 (16.3.3) 式
+\[
+  \frac{\mathrm{d}^2 R}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}R}{\mathrm{d}r} - \frac{l(l+1)}{r^2}R = 0
+\]
+令 $R(r) = r^k$，$k$ 为一待定幂次，代入上述方程可得
+\begin{equation}
+  k(k - 1)r^{k-2} + 2k r^{k-2} - l(l+1)r^{k-2} = 0
+\end{equation}
+即可得系数方程：$k(k - 1) + 2k - l(l+1) = 0$，即
+\begin{equation}
+  k(k + 1) - l(l+1) = 0
+\end{equation}
+此方程的解为 $k = l$，$k = -(l+1)$。
+
+故径向方程的解为两个线性无关的解 $R(r) \sim r^l$ 和 $R(r) \sim r^{-(l+1)}$ 的线性组合，即
+\begin{equation}
+  R(r) = C_l r^l + D_l r^{-(l+1)}
+\end{equation}
+其中待定系数 $C_l, D_l$ 由方程的定解条件确定。
+
+因此，轴对称问题的 Laplace 方程在自然边界条件要求下的解的形式为
+\begin{equation}
+  u(r,\theta) = \sum_{l=0}^{\infty} \bigl(C_l r^l + D_l r^{-(l+1)}\bigr)\mathrm{P}_l(\cos\theta)
+\end{equation}
+由于求解轴对称的稳定场分布的问题广泛存在于物理问题中，下面我们举例说明此类问题的求解。
+
+\begin{example}
+在单位球的北极上放置一电荷量为 $4\pi\varepsilon_0$ 的点电荷，求单位球内任一点 $\boldsymbol{r}$ 的电势，并用 Legendre 多项式表示。
+\end{example}
+
+解：以单位球的球心为坐标原点，北极 $N$ 点为 $z$ 轴上 $z = 1$ 处，如图 16.3.1 所示。单位球内任一点 $\boldsymbol{r}$，$|\boldsymbol{r}| = r$，$\boldsymbol{r}$ 点离北极 $N$ 的距离为 $r' = |\boldsymbol{r}'|$，由几何关系知 $r'^2 = 1 + r^2 - 2r\cos\theta$，即
+\[
+  r' = \sqrt{1 + r^2 - 2r\cos\theta}
+\]
+由点电荷的电势表达式可知电势 $u(\boldsymbol{r})$ 为
+\begin{equation}
+  u(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\cdot\frac{q}{r'} = \frac{1}{\sqrt{1 + r^2 - 2r\cos\theta}}
+\end{equation}
+另一方面，点电荷在 $N$ 点产生的电势是以 $z$ 轴为对称轴的稳定场的分布问题，在除 $N$ 点外的空间满足 Laplace 方程
+\begin{equation}
+  \nabla^2 u(\boldsymbol{r}) = 0
+\end{equation}
+其解的形式为 (16.3.11) 式：
+\begin{equation}
+  u(r,\theta) = \sum_{l=0}^{\infty} \bigl(C_l r^l + D_l r^{-(l+1)}\bigr)\mathrm{P}_l(\cos\theta)
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig16_3_1.tex}
+  \captionof{figure}{单位球北极点电荷的几何关系}
+\end{center}
+
+由于我们限制在球内解，故 $r^{-(l+1)}$ 这一项在 $r \to 0$ 时发散，要去掉发散项，只能取 $D_l = 0$，因此球内 Laplace 方程在单位球内解的形式为
+\begin{equation}
+  u(r,\theta) = \sum_{l=0}^{\infty} C_l r^l \mathrm{P}_l(\cos\theta), \quad r < 1
+\end{equation}
+以上这两种形式的解是相等的，故有
+\begin{equation}
+  \frac{1}{\sqrt{1 + r^2 - 2r\cos\theta}} = \sum_{l=0}^{\infty} C_l \mathrm{P}_l(\cos\theta) r^l
+\end{equation}
+为了定出系数 $C_l$，取 $\theta = 0$，即 $\boldsymbol{r}$ 取在正 $z$ 轴上，由于 $r < 1$，$\cos\theta = 1$，且利用 $\mathrm{P}_l(1) = 1$，上式变为
+\begin{equation}
+  \frac{1}{1 - r} = \sum_{l=0}^{\infty} C_l r^l
+\end{equation}
+等式左边的 Taylor 展开式是大家所熟悉的：
+\[
+  \frac{1}{1 - r} = 1 + r + r^2 + r^3 + \dots, \quad r < 1
+\]
+故可得 $C_l = 1$，$l = 0, 1, 2, \cdots$。因此有
+\begin{equation}
+  \frac{1}{\sqrt{1 + r^2 - 2r\cos\theta}} = \sum_{l=0}^{\infty} \mathrm{P}_l(\cos\theta) r^l
+\end{equation}
+等式两边都是电势 $u(\boldsymbol{r})$ 的表达式。这正是 Legendre 多项式的生成函数的表达式。
+
+由于上述关系式在除北极点 $N$ 以外整个空间都成立，它们对 $r$ 并无限制，因此在 $r > 1$ 的区域中，利用这两个等式可得另一个有用的展式：
+\begin{equation}
+  \frac{1}{\sqrt{1 + r^2 - 2r\cos\theta}} = \sum_{l=0}^{\infty} \mathrm{P}_l(\cos\theta) r^{-(l+1)}, \quad r > 1
+\end{equation}
+这是 Legendre 多项式生成函数的另一表达式，此式的证明留给读者自己练习。
+
+\begin{example}
+在均匀电场 $\boldsymbol{E}_0$ 中放一半径为 $a$ 的接地导体球，求球外电场。
+\end{example}
+
+解：取球心 $O$ 为坐标原点，取电场 $\boldsymbol{E}_0$ 的方向为极轴 $z$ 轴的正方向，如图 16.3.2 所示。由于界面为球面，选取球坐标系。
+
+\begin{center}
+  \input{figures/tikz/fig16_3_2.tex}
+  \captionof{figure}{均匀电场中的接地导体球}
+\end{center}
+
+由于球外无电荷存在，故球外的电势 $u(r,\theta,\varphi)$ 满足 Laplace 方程，是个稳定场分布问题：
+\begin{equation}
+  \nabla^2 u(r,\theta,\varphi) = 0
+\end{equation}
+此问题的边界条件是：
+
+\noindent\textbf{(1)}\quad 在无穷远处，我们认为金属球感应电荷产生的势在 $r \to \infty$ 时可忽略，故只有原电场 $\boldsymbol{E}_0$，其方向为 $z$ 轴的正向，即 $\left.\dfrac{\partial u}{\partial z}\right|_{r\to\infty} = -E_0$（“$-$”号来自电势 $u$ 的梯度与电场反向，即 $E = -\dfrac{\partial u}{\partial z}$），故有
+\[
+  u\big|_{r\to\infty} = -E_0 z + u_0 = -E_0 r\cos\theta + u_0
+\]
+此处 $u_0$ 为一常数，它表示在没放进导体球前在 $O$ 点原来电势的取值。若 $u_0 = 0$，即电势的零点取为 $O$ 点，则放进导体球后，导体球接地后取接地为电势零点，则与此选择自洽。
+
+\noindent\textbf{(2)}\quad 导体球接地，球外区域的内界面为球面，即球面的电势为零，$u\big|_{r=a} = 0$。故球外区域电势的稳定分布的定解问题归结为
+\begin{align}
+  \nabla^2 u &= 0 \\
+  u\big|_{r=a} &= 0 \\
+  u\big|_{r\to\infty} &= -E_0 r\cos\theta + u_0
+\end{align}
+由于此问题为轴对称的，故 $u(r,\theta,\varphi)$ 与 $\varphi$ 变量无关，即 $u(r,\theta)$。由分离变量法，令 $u(r,\theta) = R(r)\Theta(\theta)$，并令 $x = \cos\theta$，$y(x) = \Theta(\theta)$，则方程化为 Legendre 方程和径向方程：
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}x}\!\left[(1 - x^2)\frac{\mathrm{d}y}{\mathrm{d}x}\right] + l(l+1)y &= 0, \quad |x| \leqslant 1 \\
+  \frac{\mathrm{d}}{\mathrm{d}r}\!\left(r^2\frac{\mathrm{d}R}{\mathrm{d}r}\right) - l(l+1)R &= 0, \quad r > a
+\end{align}
+Legendre 方程必须满足自然边界条件，即在球外有限区域内 $|y| < \infty$（$|x| \leqslant 1$），即要求本征值 $l(l+1)$ 中的 $l$ 必须为非负整数 $l = 0, 1, 2, \cdots$，其相应的本征解为 Legendre 多项式
+\begin{equation}
+  y(x) = \mathrm{P}_l(x), \quad l = 0, 1, 2, \dots
+\end{equation}
+径向方程的解为
+\begin{equation}
+  R_l(r) = A_l r^l + B_l r^{-(l+1)}
+\end{equation}
+$A_l, B_l$ 由边界条件确定。因此，相应于本征值 $l(l+1)$ 的本征解的形式为
+\begin{equation}
+  u_l(r,\theta) = \bigl(A_l r^l + B_l r^{-(l+1)}\bigr)\mathrm{P}_l(\cos\theta)
+\end{equation}
+方程的通解的形式为
+\begin{equation}
+  u(r,\theta) = \sum_{l=0}^{\infty} \bigl[A_l r^l + B_l r^{-(l+1)}\bigr]\mathrm{P}_l(\cos\theta)
+\end{equation}
+下一步由边界条件把待定系数 $A_l, B_l$ 定出。首先考虑 $r \to \infty$ 的情况，当 $r \to \infty$ 时，$B_l r^{-(l+1)} \to 0$，此时解的形式为
+\begin{equation}
+  u(r,\theta) = \sum_{l=0}^{\infty} A_l r^l \mathrm{P}_l(\cos\theta)
+\end{equation}
+与边界条件 (16.3.22) 式比较，并利用 $\mathrm{P}_0(\cos\theta) = 1$，$\mathrm{P}_1(\cos\theta) = \cos\theta$，我们即可得
+\begin{equation}
+  A_0 = u_0, \quad A_1 = -E_0, \quad A_2 = A_3 = \dots = 0
+\end{equation}
+至此，解的形式可写成
+\begin{equation}
+  u(r,\theta) = u_0 - E_0 r\cos\theta + \sum_{l=0}^{\infty} B_l r^{-(l+1)} \mathrm{P}_l(\cos\theta)
+\end{equation}
+再利用边界条件 $u\big|_{r=a} = 0$ 可得
+\begin{equation}
+  u_0 - E_0 a\cos\theta + \sum_{l=0}^{\infty} B_l a^{-(l+1)} \mathrm{P}_l(\cos\theta) = 0
+\end{equation}
+即
+\[
+  (B_0 a^{-1} + u_0)\mathrm{P}_0(\cos\theta) + (B_1 a^{-2} - E_0 a)\mathrm{P}_1(\cos\theta) + \sum_{l=2}^{\infty} B_l a^{-(l+1)}\mathrm{P}_l(\cos\theta) = 0
+\]
+可得
+\[
+  B_0 a^{-1} + u_0 = 0, \quad B_1 a^{-2} - E_0 a = 0, \quad B_l = 0\ (l \geqslant 2)
+\]
+即
+\begin{equation}
+  B_0 = -u_0 a, \quad B_1 = E_0 a^3, \quad B_l = 0\ (l \geqslant 2)
+\end{equation}
+我们得到整个定解问题的解即球外电势分布为
+\begin{equation}
+  u(r,\theta) = u_0 - E_0 r\cos\theta - \frac{u_0 a}{r} + E_0 a^3\frac{\cos\theta}{r^2}, \quad r \geqslant a
+\end{equation}
+当我们考虑到导体球是个等势体，其接地的电势取为零，即要求把原来坐标原点 $O$ 的电势取为零，$u_0 = 0$，此时的解变为
+\begin{equation}
+  u(r,\theta) = -E_0 r\cos\theta + E_0 a^3\frac{\cos\theta}{r^2}, \quad r \geqslant a
+\end{equation}
+等式右边第一项为当原点 $O$ 的电势取为零时，原来电场 $\boldsymbol{E}_0$ 的表达式，第二项为中心在坐标原点 $O$，在 $z$ 轴上的一个偶极子产生的电势。
+
+我们进一步分析电场的分布，由
+\begin{align}
+  \boldsymbol{E} &= -\nabla u = -\left(\frac{\partial u}{\partial r}\boldsymbol{e}_r + \frac{1}{r}\frac{\partial u}{\partial\theta}\boldsymbol{e}_\theta + \frac{1}{r\sin\theta}\frac{\partial u}{\partial\varphi}\boldsymbol{e}_\varphi\right) \nonumber \\
+  &= E_0\cos\theta\left(1 + \frac{2a^3}{r^3}\right)\boldsymbol{e}_r + E_0\sin\theta\left(\frac{a^3}{r^3} - 1\right)\boldsymbol{e}_\theta
+\end{align}
+可看出，当 $r = a$ 时，
+\begin{equation}
+  \boldsymbol{E}\big|_{r=a} = 3E_0\cos\theta\,\boldsymbol{e}_r
+\end{equation}
+即导体球表面的电场分布，电场的方向与球面垂直，电场分布是以 $z$ 轴为对称轴的，导体球的“赤道”电场为零，而两极的电场最强，但方向相反。由于导体表面的电场强度与电荷面密度成正比，因此感应出的轴对称的导体面电荷的分布，在球外区的场，等效于一个中心在原点的电偶极子在球外产生的场。
+
+\begin{example}
+在介电常数为 $\varepsilon$，半径为 $a$ 的介质球外，距介质球球心 $O$ 的距离为 $b$ 处，放置一电荷量为 $q$ 的点电荷，求介质球内外的电势分布。
+\end{example}
+
+解：取以 $O$ 点为原点的球坐标系，极轴 $z$ 轴在 $Oq$ 的连线方向上，如图 16.3.3。此问题是以 $z$ 轴为对称轴的轴对称问题，除了在点电荷 $q$ 所在的点和介质球表面（有极化束缚电荷）外，整个空间满足 Laplace 方程。
+
+\begin{center}
+  \input{figures/tikz/fig16_3_3.tex}
+  \captionof{figure}{介质球外点电荷的几何关系}
+\end{center}
+
+由于介质球表面极化电荷的存在，应把球面当成一个界面处理，因此整个空间的电势分布应分成球内区的电势分布 $u_{\mathrm{i}}$ 和球外区的电势分布 $u_{\mathrm{e}}$ 来求解，而球面这一边界有衔接条件：球内外的电势在球面上连续，即
+\begin{equation}
+  u_{\mathrm{i}}\big|_{r=a} = u_{\mathrm{e}}\big|_{r=a}
+\end{equation}
+且球内外的电位移矢量 $\boldsymbol{D}$ 在球面的法向 $\boldsymbol{n}$ 的分量是连续的（这是由于球面上无自由电荷）：
+\begin{equation}
+  (D_{\mathrm{i}})_n\big|_{r=a} = (D_{\mathrm{e}})_n\big|_{r=a}
+\end{equation}
+由于 $D_{\mathrm{i}} = \varepsilon E_{\mathrm{i}}$，$\varepsilon$ 为介质的介电常数，外部空间的介电常数取 $\varepsilon_0 = 1$（高斯单位制），且 $(D_{\mathrm{i}})_n = -\varepsilon\dfrac{\partial u_{\mathrm{i}}}{\partial r}$，故这一条件可写为
+\begin{equation}
+  \varepsilon\left.\frac{\partial u_{\mathrm{i}}}{\partial r}\right|_{r=a} = \left.\frac{\partial u_{\mathrm{e}}}{\partial r}\right|_{r=a}
+\end{equation}
+下面我们分球内外两区域来求解电势分布。先看球内区域，由于球内区没有自由电荷，故 $u_{\mathrm{i}}$ 满足 Laplace 方程
+\begin{equation}
+  \nabla^2 u_{\mathrm{i}} = 0, \quad r < a
+\end{equation}
+其通解为
+\begin{equation}
+  u_{\mathrm{i}}(r,\theta) = \sum_{l=0}^{\infty} \bigl(A_l r^l + B_l r^{-(l+1)}\bigr)\mathrm{P}_l(\cos\theta)
+\end{equation}
+由于 $u_{\mathrm{i}}$ 在球内有限，即 $|u_{\mathrm{i}}| < \infty$，故要求 $B_l = 0$，即 $u_{\mathrm{i}}$ 具有形式
+\begin{equation}
+  u_{\mathrm{i}}(r,\theta) = \sum_{l=0}^{\infty} A_l r^l \mathrm{P}_l(\cos\theta)
+\end{equation}
+对球外区域的电势 $u_{\mathrm{e}}$，它并不是处处都满足 Laplace 方程的，在点电荷 $q$ 处就不满足，因此我们可把 $u_{\mathrm{e}}$ 看成两部分组成：
+\begin{equation}
+  u_{\mathrm{e}} = u_r + u_q
+\end{equation}
+$u_q$ 为点电荷 $q$ 产生的势，$u_r$ 为球面上极化电荷产生的势。极化电荷产生的势 $u_r$ 在 $r > a$ 的区域仍满足 Laplace 方程
+\begin{equation}
+  \nabla^2 u_r = 0, \quad r > a
+\end{equation}
+由于当 $r \to \infty$ 时 $u_r \to 0$，这一自然边界条件的要求，我们由 Laplace 方程的通解形式可知，$u_r$ 具有如下的形式：
+\begin{equation}
+  u_r(r,\theta) = \sum_{l=0}^{\infty} B_l r^{-(l+1)} \mathrm{P}_l(\cos\theta)
+\end{equation}
+由图 16.3.3 可知，点电荷 $q$ 在球外任一点 $\boldsymbol{r}$ 所产生的势为
+\begin{equation}
+  u_q = \frac{q}{d} = \frac{q}{(r^2 + b^2 - 2rb\cos\theta)^{1/2}}
+\end{equation}
+$d$ 为 $\boldsymbol{r}$ 点到点电荷 $q$ 的距离，由 Legendre 多项式的生成函数可知（在 $r < b$ 的区域，如球面 $r = a < b$ 附近），$u_q$ 可表为
+\[
+  u_q = q\sum_{l=0}^{\infty} \frac{1}{b^{l+1}} r^l \mathrm{P}_l(\cos\theta)
+\]
+故球外区的电势 $u_{\mathrm{e}}$ 具有形式
+\begin{equation}
+  u_{\mathrm{e}} = \sum_{l=0}^{\infty} B_l r^{-(l+1)}\mathrm{P}_l(\cos\theta) + q\sum_{l=0}^{\infty} \frac{1}{b^{l+1}} r^l \mathrm{P}_l(\cos\theta)
+\end{equation}
+由球面的衔接条件 (16.3.38) 式和 (16.3.40) 式定出 $u_{\mathrm{i}}$ 和 $u_{\mathrm{e}}$ 中的待定系数 $A_l$ 和 $B_l$：
+\begin{equation}
+  \begin{cases}
+    \displaystyle\sum_{l=0}^{\infty} A_l a^l \mathrm{P}_l(\cos\theta) = \sum_{l=0}^{\infty} \left[B_l a^{-(l+1)} + \frac{q}{b^{l+1}}a^l\right]\mathrm{P}_l(\cos\theta), \\[10pt]
+    \displaystyle\varepsilon\sum_{l=0}^{\infty} A_l l a^{l-1} \mathrm{P}_l(\cos\theta) = \sum_{l=0}^{\infty} \left[-B_l(l+1)a^{-(l+2)} + \frac{ql}{b^{l+1}}a^{l-1}\right]\mathrm{P}_l(\cos\theta).
+  \end{cases}
+\end{equation}
+由此两式两边比较系数可得
+\[
+  \begin{cases}
+    A_l a^l = B_l a^{-(l+1)} + \dfrac{q}{b^{l+1}}a^l, \\[8pt]
+    \varepsilon A_l l a^{l-1} = -B_l(l+1)a^{-(l+2)} + \dfrac{ql}{b^{l+1}}a^{l-1}.
+  \end{cases}
+\]
+解得
+\begin{align}
+  A_l &= q\frac{2l+1}{\bigl[(\varepsilon + 1)l + 1\bigr]b^{l+1}} \\
+  B_l &= -q(\varepsilon - 1)\frac{l a^{2l+1}}{\bigl[(\varepsilon + 1)l + 1\bigr]b^{l+1}}
+\end{align}
+因此，我们得整个定解问题的解为
+\begin{equation}
+  \begin{cases}
+    \displaystyle u_{\mathrm{i}}(r,\theta) = \frac{q}{b}\sum_{l=0}^{\infty} \frac{2l+1}{(\varepsilon + 1)l + 1}\left(\frac{r}{b}\right)^l \mathrm{P}_l(\cos\theta), \quad r < a, \\[12pt]
+    \displaystyle u_{\mathrm{e}}(r,\theta) = \frac{q}{(r^2 + b^2 - 2rb\cos\theta)^{1/2}} - \frac{q(\varepsilon - 1)}{a}\sum_{l=0}^{\infty} \frac{l}{(\varepsilon + 1)l + 1}\left(\frac{a^2}{br}\right)^{l+1} \mathrm{P}_l(\cos\theta), \quad r > a.
+  \end{cases}
+\end{equation}
+
+\section{连带 Legendre 函数}
+
+当我们考虑的物理问题不具有极轴对称性时，而只是对角变量 $\varphi$ 的函数 $\Phi$ 要求具有单值性时，即对分离变量后的 $\Phi(\varphi)$ 要求具有周期性边界条件：$\Phi(\varphi) = \Phi(\varphi + 2n\pi)$，我们就必须求解连带 Legendre 方程：
+\begin{equation}
+  (1 - x^2)\frac{\mathrm{d}^2 y}{\mathrm{d}x^2} - 2x\frac{\mathrm{d}y}{\mathrm{d}x} + \left[l(l+1) - \frac{m^2}{1 - x^2}\right]y = 0
+\end{equation}
+其中 $m = 0, \pm 1, \pm 2, \cdots$。
+
+如同求解 Legendre 方程的本征值问题一样，连带 Legendre 方程也存在同样的本征值问题：
+\begin{equation}
+  \begin{cases}
+    (1 - x^2)\dfrac{\mathrm{d}^2 y}{\mathrm{d}x^2} - 2x\dfrac{\mathrm{d}y}{\mathrm{d}x} + \left[l(l+1) - \dfrac{m^2}{1 - x^2}\right]y = 0, \\
+    |y(x)| < \infty, \quad -1 \leqslant x \leqslant 1.
+  \end{cases}
+\end{equation}
+对于连带 Legendre 方程，仍有三个正则奇点：$x = \pm 1, \infty$。如果采用先前的级数解法，对这一本征值问题的求解是较复杂和繁琐的。
+
+由于连带 Legendre 方程与 Legendre 方程有着密切的联系，而且它们具有相同的自然边界条件，因此我们将借助原先已得到的 Legendre 方程本征值问题的本征解 $\mathrm{P}_l(x)$，寻求本征值问题 (16.4.2) 式的解与 $\mathrm{P}_l(x)$ 的关系。
+
+从 Legendre 方程出发：
+\begin{equation}
+  (1 - x^2)\frac{\mathrm{d}^2\mathrm{P}_l(x)}{\mathrm{d}x^2} - 2x\frac{\mathrm{d}\mathrm{P}_l(x)}{\mathrm{d}x} + l(l+1)\mathrm{P}_l(x) = 0
+\end{equation}
+将其对 $x$ 求 $m$ 次微商（设 $m > 0$）：
+\begin{equation}
+  \frac{\mathrm{d}^m}{\mathrm{d}x^m}\!\left[(1 - x^2)\frac{\mathrm{d}^2\mathrm{P}_l(x)}{\mathrm{d}x^2}\right] - \frac{\mathrm{d}^m}{\mathrm{d}x^m}\!\left[2x\frac{\mathrm{d}\mathrm{P}_l(x)}{\mathrm{d}x}\right] + l(l+1)\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l(x) = 0
+\end{equation}
+对前两项应用 Leibniz（莱布尼茨）公式
+\begin{equation}
+  (uv)^{(n)} = uv^{(n)} + nu'v^{(n-1)} + \frac{n(n-1)}{2}u''v^{(n-2)} + \dots + u^{(n)}v
+\end{equation}
+可得
+\begin{equation}
+  (1 - x^2)\frac{\mathrm{d}^2}{\mathrm{d}x^2}\!\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] - 2x(m+1)\frac{\mathrm{d}}{\mathrm{d}x}\!\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] + \bigl[l(l+1) - m(m+1)\bigr]\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l(x) = 0
+\end{equation}
+考察此方程与连带 Legendre 方程 (16.4.1) 式之间各项系数的关系，采用试探解的方法，我们选取 $y(x)$ 的形式为
+\begin{equation}
+  y(x) = (1 - x^2)^{\frac{m}{2}}\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l(x)
+\end{equation}
+对 $x$ 求导：
+\begin{align*}
+  \frac{\mathrm{d}y}{\mathrm{d}x} &= (1 - x^2)^{\frac{m}{2}}\frac{\mathrm{d}}{\mathrm{d}x}\!\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] - m(1 - x^2)^{\frac{m}{2}-1}\cdot x\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right], \\
+  \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} &= (1 - x^2)^{\frac{m}{2}}\frac{\mathrm{d}^2}{\mathrm{d}x^2}\!\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] - 2m(1 - x^2)^{\frac{m}{2}-1}\cdot x\frac{\mathrm{d}}{\mathrm{d}x}\!\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] \\
+  &\quad - m(1 - x^2)^{\frac{m}{2}-1}\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] + m(m-2)(1 - x^2)^{\frac{m}{2}-2} x^2\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l.
+\end{align*}
+将它们代入连带 Legendre 方程 (16.4.1) 式中，可得
+\begin{equation}
+  (1 - x^2)^{\frac{m}{2}}\left\{(1 - x^2)\frac{\mathrm{d}^2}{\mathrm{d}x^2}\!\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] - 2x(m+1)\frac{\mathrm{d}}{\mathrm{d}x}\!\left[\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right] + \bigl[l(l+1) - m(m+1)\bigr]\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l\right\} = 0
+\end{equation}
+等式左边的大括号中的式子正是方程 (16.4.6) 式中的左边，故等式 (16.4.8) 成立。说明解 $y(x)$ 的形式为 (16.4.7) 式满足连带 Legendre 方程，同时对于本征值 $l(l+1)$，$l = 0, 1, 2, \cdots$，有 $y(x)$ 亦满足自然边界条件 $|y(x)| < \infty$（$-1 \leqslant x \leqslant 1$）。因此这一 $y(x)$ 的形式就是我们所求的连带 Legendre 方程本征值问题 (16.4.2) 式的本征解，记 $y(x) \equiv \mathrm{P}_l^m(x)$，即
+\begin{equation}
+  \mathrm{P}_l^m(x) = (1 - x^2)^{\frac{m}{2}}\frac{\mathrm{d}^m}{\mathrm{d}x^m}\mathrm{P}_l(x)
+\end{equation}
+$\mathrm{P}_l^m(x)$ 称为连带 Legendre 函数，亦称为 $m$ 阶 $l$ 次连带 Legendre 函数。
+
+由于 $\mathrm{P}_l(x)$ 为 $x$ 的 $l$ 次多项式，因此对 $\mathrm{P}_l(x)$ 的求导高于 $l$ 次时就为零。因此由 $\mathrm{P}_l^m(x)$ 的表达式可看出，本征值 $m$ 有如下限制：
+\begin{equation}
+  m = 0, \pm 1, \pm 2, \dots, \pm l
+\end{equation}
+由于 $|m| \leqslant l$，我们下面看 $m$ 取负值，即 $m = -1, -2, \cdots, -l$ 的意义。
+
+由连带 Legendre 方程可看出，方程中只含有 $m^2$ 项，故当 $m \to -m$ 时，方程 (16.4.1) 式是不变的，即 $\mathrm{P}_l^{-m}(x)$ 亦是方程的解。
+
+由 $\mathrm{P}_l(x)$ 的微分表达式的 Rodrigues 公式，我们立即可写出 $\mathrm{P}_l^m(x)$ 的 Rodrigues 公式：
+\begin{equation}
+  \mathrm{P}_l^m(x) = \frac{(1 - x^2)^{\frac{m}{2}}}{2^l l!}\frac{\mathrm{d}^{l+m}}{\mathrm{d}x^{l+m}}(x^2 - 1)^l, \quad m > 0
+\end{equation}
+当 $m \to -m$ 时，有
+\begin{equation}
+  \mathrm{P}_l^{-m}(x) = \frac{(1 - x^2)^{-\frac{m}{2}}}{2^l l!}\frac{\mathrm{d}^{l-m}}{\mathrm{d}x^{l-m}}(x^2 - 1)^l, \quad m > 0
+\end{equation}
+很容易证明，$\mathrm{P}_l^{-m}(x)$ 与 $\mathrm{P}_l^m(x)$ 之间的关系为
+\begin{equation}
+  \mathrm{P}_l^{-m}(x) = (-1)^m \frac{(l-m)!}{(l+m)!}\mathrm{P}_l^m(x), \quad m > 0
+\end{equation}
+它们之间相差的常数，可由微分运算 $\dfrac{\mathrm{d}^{l+m}}{\mathrm{d}x^{l+m}}(x^2 - 1)^l$ 与 $\dfrac{\mathrm{d}^{l-m}}{\mathrm{d}x^{l-m}}(x^2 - 1)^l$ 的结果得到。
+
+下面我们讨论 $\mathrm{P}_l^m(x)$ 的正交关系。
+
+由于 $\mathrm{P}_l^m(x)$ 和 $\mathrm{P}_{l'}^{m'}(x)$ 分别满足连带 Legendre 方程：
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}x}\!\left[(1 - x^2)\frac{\mathrm{d}\mathrm{P}_l^m}{\mathrm{d}x}\right] - \frac{m^2}{1 - x^2}\mathrm{P}_l^m + l(l+1)\mathrm{P}_l^m &= 0 \\
+  \frac{\mathrm{d}}{\mathrm{d}x}\!\left[(1 - x^2)\frac{\mathrm{d}\mathrm{P}_{l'}^{m'}}{\mathrm{d}x}\right] - \frac{m'^2}{1 - x^2}\mathrm{P}_{l'}^{m'} + l'(l'+1)\mathrm{P}_{l'}^{m'} &= 0
+\end{align}
+以 $\mathrm{P}_l^m(x)$ 乘以 (16.4.15) 式减去 $\mathrm{P}_{l'}^{m'}(x)$ 乘以 (16.4.14) 式可得
+\[
+  \frac{\mathrm{d}}{\mathrm{d}x}\!\left[(1 - x^2)\left(\mathrm{P}_l^m\frac{\mathrm{d}\mathrm{P}_{l'}^{m'}}{\mathrm{d}x} - \mathrm{P}_{l'}^{m'}\frac{\mathrm{d}\mathrm{P}_l^m}{\mathrm{d}x}\right)\right] - \bigl[l(l+1) - l'(l'+1)\bigr]\mathrm{P}_l^m\mathrm{P}_{l'}^{m'} + \frac{m^2 - m'^2}{1 - x^2}\mathrm{P}_l^m\mathrm{P}_{l'}^{m'} = 0
+\]
+两边取定积分 $\int_{-1}^{1}\mathrm{d}x$，并注意到左边第一项定积分后含有 $(1 - x^2)$ 的因子，故此项的积分为零。因此可得
+\begin{equation}
+  \bigl[l(l+1) - l'(l'+1)\bigr]\int_{-1}^{1}\mathrm{P}_l^m\mathrm{P}_{l'}^{m'}\,\mathrm{d}x = (m^2 - m'^2)\int_{-1}^{1}\mathrm{P}_l^m\mathrm{P}_{l'}^{m'}\frac{1}{1 - x^2}\,\mathrm{d}x
+\end{equation}
+由此方程可看出：
+
+当 $m' = m$ 且 $l' \neq l$ 时，有
+\begin{equation}
+  \int_{-1}^{1} \mathrm{P}_l^m(x)\mathrm{P}_{l'}^m(x)\,\mathrm{d}x = 0 \quad (l' \neq l)
+\end{equation}
+当 $m' \neq m$ 且 $l' = l$ 时，有
+\begin{equation}
+  \int_{-1}^{1} \mathrm{P}_l^m(x)\mathrm{P}_l^{m'}(x)\frac{1}{1 - x^2}\,\mathrm{d}x = 0 \quad (m' \neq m)
+\end{equation}
+以上就是连带 Legendre 函数的正交关系。
+
+可以证明对于同一个 $m$ 的 $\mathrm{P}_l^m(x)$，$\{\mathrm{P}_l^m(x),\ |m| \leqslant l\}$ 构成一个完备的正交函数系（当 $l < |m|$ 时，由 $\mathrm{P}_l^m(x)$ 的微分表达式可知，$\mathrm{P}_l^m(x)$ 为零），因此 $\{\mathrm{P}_l^m(x),\ |m| \leqslant l\}$ 可构成 Hilbert 空间的基。为了求得这一空间的完备正交归一的基，我们要计算 $\mathrm{P}_l^m(x)$ 的模 $N_l^m$。考虑 $m > 0$ 时，由 $\mathrm{P}_l^m(x)$ 的微分表达式可得
+\begin{align*}
+  (N_l^m)^2 &= \int_{-1}^{1} \bigl[\mathrm{P}_l^m(x)\bigr]^2\,\mathrm{d}x \\
+            &= \frac{1}{2^{2l}(l!)^2}\int_{-1}^{1} (1 - x^2)^m \left[\left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^{l+m}(x^2 - 1)^l\right]^2\,\mathrm{d}x
+\end{align*}
+令 $f(x) = (1 - x^2)^m\left(\dfrac{\mathrm{d}}{\mathrm{d}x}\right)^{l+m}(x^2 - 1)^l$，$f(x)$ 为 $x$ 的 $l + m$ 次多项式，则上式可表为
+\[
+  (N_l^m)^2 = \frac{1}{2^{2l}(l!)^2}\int_{-1}^{1} f(x)\left[\left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^{l+m}(x^2 - 1)^l\right]\mathrm{d}x
+\]
+考虑到当 $k < m$ 时，$f^{(k)}(x)\big|_{-1}^{1} = 0$，对上式进行 $m$ 次分部积分可得
+\[
+  (N_l^m)^2 = \frac{(-1)^m}{2^{2l}(l!)^2}\int_{-1}^{1} f^{(m)}\left[\left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^l (x^2 - 1)^l\right]\mathrm{d}x
+\]
+再进行 $l$ 次分部积分可得
+\[
+  (N_l^m)^2 = \frac{(-1)^{l+m}}{2^{2l}(l!)^2} f^{(m+l)}(x)\int_{-1}^{1} (x^2 - 1)^l\,\mathrm{d}x
+\]
+计算可得
+\[
+  f^{(l+m)}(x) = \left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^{l+m}\left[(-1)^m\frac{(2l)!}{(l-m)!}x^{l+m} + \dots\right] = (-1)^m\frac{(2l)!(l+m)!}{(l-m)!}
+\]
+和
+\[
+  \int_{-1}^{1} (x^2 - 1)^l\,\mathrm{d}x = \frac{(-1)^l (l!)^2}{(2l)!}\cdot\frac{2^{2l+1}}{2l+1}
+\]
+故可得 $\mathrm{P}_l^m(x)$ 的模的平方 $(N_l^m)^2$ 为
+\begin{equation}
+  (N_l^m)^2 = \int_{-1}^{1} \bigl[\mathrm{P}_l^m(x)\bigr]^2\,\mathrm{d}x = \frac{2}{2l+1}\frac{(l+m)!}{(l-m)!}, \quad m > 0
+\end{equation}
+由 $\mathrm{P}_l^{-m}(x)$ 与 $\mathrm{P}_l^m(x)$ 的关系式
+\[
+  \mathrm{P}_l^{-m}(x) = (-1)^m\frac{(l-m)!}{(l+m)!}\mathrm{P}_l^m(x), \quad m > 0
+\]
+很容易得到 $\mathrm{P}_l^{-m}(x)$ 的模：
+\begin{equation}
+  (N_l^{-m})^2 = \int_{-1}^{1} \bigl[\mathrm{P}_l^{-m}(x)\bigr]^2\,\mathrm{d}x = \frac{2}{2l+1}\frac{(l-m)!}{(l+m)!}, \quad m > 0
+\end{equation}
+可以看出，即把 $\mathrm{P}_l^m(x)$ 模中 $m \to -m$，表达式是自洽的。
+
+因此我们把 $\mathrm{P}_l^m(x)$ 的正交关系 (16.4.17) 式写成
+\begin{equation}
+  \int_{-1}^{1} \mathrm{P}_l^m(x)\mathrm{P}_{l'}^m(x)\,\mathrm{d}x = \frac{2}{2l+1}\cdot\frac{(l+m)!}{(l-m)!}\delta_{ll'}, \quad m > 0
+\end{equation}
+亦可写成正交归一化的 $\mathrm{P}_l^m(x)$ 的正交关系式：
+\begin{equation}
+  \int_{-1}^{1} \left[\sqrt{\frac{2l+1}{2}\cdot\frac{(l-m)!}{(l+m)!}}\,\mathrm{P}_l^m(x)\right]\cdot\left[\sqrt{\frac{2l'+1}{2}\cdot\frac{(l'-m)!}{(l'+m)!}}\,\mathrm{P}_{l'}^m(x)\right]\mathrm{d}x = \delta_{ll'}, \quad m > 0
+\end{equation}
+当我们把 $x = \cos\theta$ 变量还原成 $\theta$ 角时，$\mathrm{P}_l^m(\cos\theta)$ 的正交关系式为
+\begin{equation}
+  \int_0^{\pi} \mathrm{P}_l^m(\cos\theta)\mathrm{P}_{l'}^m(\cos\theta)\sin\theta\,\mathrm{d}\theta = \frac{2}{2l+1}\cdot\frac{(l+m)!}{(l-m)!}\delta_{ll'}, \quad m > 0
+\end{equation}
+
+\section{球函数}
+
+球函数亦称为球谐函数或球面调和函数。前面我们由 Laplace 方程在球坐标下分离变量，分别得到径向方程和描述角度部分的球函数 $Y(\theta,\varphi)$ 所满足的方程：
+\begin{equation}
+  \frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial Y}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2 Y}{\partial\varphi^2} + l(l+1)Y = 0
+\end{equation}
+继而对球函数 $Y(\theta,\varphi)$ 进一步分离变量 $Y(\theta,\varphi) = \Theta(\theta)\Phi(\varphi)$，并分别讨论了 $\Phi(\varphi)$ 和 $\Theta(\theta)$ 所满足的方程及它们在物理问题中所满足的自然边界条件、周期性边界条件及本征值问题，分别得到关于函数 $\Phi(\varphi)$ 和 $\Theta(\theta)$ 的本征值及相应的本征函数：
+\[
+  \Phi(\varphi) \sim \mathrm{e}^{\mathrm{i}m\varphi}
+\]
+对应于周期边界条件，$m$ 为整数；
+\[
+  \Theta(\theta) \sim \mathrm{P}_l^m(\cos\theta)
+\]
+对应于自然边界条件 $|\Theta(\theta)| < \infty$，则 $l = 0, 1, 2, \cdots$，且 $m = 0, \pm 1, \pm 2, \cdots, \pm l$。
+
+因此我们得到球函数 $Y(\theta,\varphi)$ 在分离变量后 $Y(\theta,\varphi) = \Theta(\theta)\Phi(\varphi)$ 所满足的 S-L 本征值问题为
+\begin{equation}
+  \begin{cases}
+    \dfrac{1}{\sin\theta}\dfrac{\partial}{\partial\theta}\!\left(\sin\theta\dfrac{\partial Y}{\partial\theta}\right) + \dfrac{1}{\sin^2\theta}\dfrac{\partial^2 Y}{\partial\varphi^2} + l(l+1)Y = 0, \\[8pt]
+    |\Theta(\theta)| < \infty, & 0 \leqslant \theta \leqslant \pi, \\
+    \Phi(\varphi) = \Phi(\varphi + 2\pi), & 0 \leqslant \varphi \leqslant 2\pi.
+  \end{cases}
+\end{equation}
+我们得到了本征值为 $l(l+1)$，$l = 0, 1, 2, \cdots$，和对应每个 $l$ 有本征值 $m = 0, \pm 1, \pm 2, \cdots, \pm l$ 的本征函数 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的形式：
+\[
+  \mathrm{Y}_{l,m}(\theta,\varphi) \sim \mathrm{P}_l^m(\cos\theta)\mathrm{e}^{\mathrm{i}m\varphi}
+\]
+由 $\mathrm{P}_l^m$ 的正交性及 $\mathrm{e}^{\mathrm{i}m\varphi}$ 的正交性，我们可知 $\mathrm{Y}_{l,m}$ 亦是一组正交的函数族，由于 $|\mathrm{e}^{\mathrm{i}m\varphi}| = 1$，由 $\mathrm{P}_l^m$ 的模，我们很容易得到正交归一的球函数：
+\begin{equation}
+  \mathrm{Y}_{l,m}(\theta,\varphi) = \sqrt{\frac{(2l+1)(l-m)!}{4\pi(l+m)!}}\,\mathrm{P}_l^m(\cos\theta)\mathrm{e}^{\mathrm{i}m\varphi}
+\end{equation}
+其中 $l = 0, 1, 2, \cdots$，$m = 0, \pm 1, \pm 2, \cdots, \pm l$，并称 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 为 $l$ 阶球函数。
+
+当 $m \to -m$ 时，由
+\begin{equation}
+  \mathrm{P}_l^{-m}(\cos\theta) = (-1)^m\frac{(l-m)!}{(l+m)!}\mathrm{P}_l^m(\cos\theta), \quad m > 0
+\end{equation}
+我们有
+\begin{align}
+  \mathrm{Y}_{l,-m}(\theta,\varphi)
+  &= \sqrt{\frac{(2l+1)[l - (-m)]!}{4\pi[l + (-m)]!}}\,\mathrm{P}_l^{-m}(\cos\theta)\mathrm{e}^{-\mathrm{i}m\varphi} \nonumber \\
+  &= (-1)^m\sqrt{\frac{(2l+1)(l-m)!}{4\pi(l+m)!}}\,\mathrm{P}_l^m(\cos\theta)\mathrm{e}^{-\mathrm{i}m\varphi}, \quad m > 0
+\end{align}
+因此，我们定义 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的复共轭：
+\begin{equation}
+  \mathrm{Y}_{l,m}^*(\theta,\varphi) = (-1)^m \mathrm{Y}_{l,-m}(\theta,\varphi)
+\end{equation}
+由此定义，我们得到了球函数的正交关系：
+\begin{equation}
+  \int_0^{2\pi}\mathrm{d}\varphi\int_0^{\pi} \mathrm{Y}_{lm}^*(\theta,\varphi)\mathrm{Y}_{l'm'}(\theta,\varphi)\sin\theta\,\mathrm{d}\theta = \delta_{ll'}\delta_{mm'}, \quad m, m' > 0
+\end{equation}
+注意，这里要求 $m > 0$ 是与我们所定义的 $\mathrm{P}_l^m$ 的正交性和模长以及我们对球函数 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的定义式 (16.5.3) 式的结果相一致。否则当 $m < 0$ 时，且 $m' = m$，我们所求出的 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的模长与我们由 $\mathrm{P}_l^m$ 的模的定义及 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的定义所得的结果相差一个常数。
+
+因此对球函数有另一种等价的定义，正交归一的球函数定义为
+\begin{equation}
+  \mathrm{Y}_{l,m}(\theta,\varphi) = \sqrt{\frac{(2l+1)(l-|m|)!}{4\pi(l+|m|)!}}\,\mathrm{P}_l^{|m|}(\cos\theta)\mathrm{e}^{\mathrm{i}m\varphi}, \quad l = 0, 1, 2, \dots,\ m = 0, \pm 1, \dots, \pm l
+\end{equation}
+则 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的共轭定义为
+\begin{equation}
+  \mathrm{Y}_{l,m}^*(\theta,\varphi) = \sqrt{\frac{(2l+1)(l-|m|)!}{4\pi(l+|m|)!}}\,\mathrm{P}_l^{|m|}(\cos\theta)\mathrm{e}^{-\mathrm{i}m\varphi}
+\end{equation}
+在此定义下，球函数的正交关系为
+\begin{equation}
+  \int_0^{2\pi}\mathrm{d}\varphi\int_0^{\pi} \mathrm{Y}_{lm}^*(\theta,\varphi)\mathrm{Y}_{l'm'}(\theta,\varphi)\sin\theta\,\mathrm{d}\theta = \delta_{ll'}\delta_{mm'}, \quad l = 0, 1, 2, \dots,\ m = 0, \pm 1, \dots, \pm l
+\end{equation}
+从以上两种等价的定义中，我们可看出球函数可以构成正交归一完备空间的基向量：
+\[
+  \bigl\{\mathrm{Y}_{lm}(\theta,\varphi),\ l = 0, 1, 2, \dots,\ m = 0, \pm 1, \dots, \pm l\bigr\}
+\]
+这一组基向量张成了一个 Hilbert 空间。在这一 Hilbert 空间中，对于每个 $l$，有 $2l+1$ 个 $m$，即 $m = 0, \pm 1, \pm 2, \cdots, \pm l$，则对应有 $2l+1$ 个基向量
+\[
+  \mathrm{Y}_{l,-l},\ \mathrm{Y}_{l,-l+1},\ \dots,\ \mathrm{Y}_{l,0},\ \dots,\ \mathrm{Y}_{l,l-1},\ \mathrm{Y}_{l,l}
+\]
+构成了一个 $2l+1$ 维的子空间。
+
+由球函数 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 为基向量所张成的 Hilbert 空间，是一个无穷维的函数空间，任何一个球面上的函数 $f(\theta,\varphi)$（$0 \leqslant \theta \leqslant \pi,\ 0 \leqslant \varphi \leqslant 2\pi$），可在 $\{\mathrm{Y}_{l,m}(\theta,\varphi)\}$ 上展开：
+\begin{equation}
+  f(\theta,\varphi) = \sum_{l,m} f_{lm}\mathrm{Y}_{lm}(\theta,\varphi)
+\end{equation}
+其中 $f_{lm}$ 为展开系数，有
+\begin{equation}
+  f_{l,m} = \int_0^{2\pi}\mathrm{d}\varphi\int_0^{\pi} f(\theta,\varphi)\mathrm{Y}_{lm}^*(\theta,\varphi)\sin\theta\,\mathrm{d}\theta
+\end{equation}
+以 $\{\mathrm{Y}_{l,m}(\theta,\varphi)\}$ 构成的 Hilbert 空间，是物理学中很有用的数学描述的空间，它在电磁学、量子物理学和具有球对称的物理系统中都有广泛的应用。特别在量子物理学中，它是具有球对称性量子系统的角动量的本征函数空间，它描述了量子系统中当不考虑自旋时，电子在球对称的 Coulomb（库仑）势中处于每一种角动量下电子的角度分布的图像。
+
+下面给出 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的 $l = 0, 1, 2$ 时的函数形式，并以 $z$ 轴为极轴给出其在直角坐标系下的表达式，并给出 $l = 0, 1$ 的 $\mathrm{Y}_{l,m}$ 的图像（图 16.5.1，图 16.5.2，图 16.5.3）。
+
+当 $l = 0, m = 0$ 时，
+\[
+  \mathrm{Y}_{0,0} = \sqrt{\frac{1}{4\pi}}
+\]
+
+\begin{center}
+  \input{figures/tikz/fig16_5_1.tex}
+  \captionof{figure}{球函数 $\mathrm{Y}_{0,0}$ 的截面与三维示意图}
+\end{center}
+
+\begin{center}
+  \begin{minipage}{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig16_5_2.tex}
+    \captionof{figure}{球函数 $\mathrm{Y}_{1,0}$ 示意图}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig16_5_3.tex}
+    \captionof{figure}{球函数 $\mathrm{Y}_{1,\pm 1}$ 示意图}
+  \end{minipage}
+\end{center}
+
+$\mathrm{Y}_{0,0}$ 构成一个一维线性空间的基。
+
+当 $l = 1, m = 0, \pm 1$ 时，
+\begin{align*}
+  \mathrm{Y}_{1,0} &= \sqrt{\frac{3}{4\pi}}\cos\theta = \sqrt{\frac{3}{4\pi}}\frac{z}{r}, \\
+  \mathrm{Y}_{1,\pm 1} &= \sqrt{\frac{3}{8\pi}}\sin\theta\,\mathrm{e}^{\pm\mathrm{i}\varphi} = \sqrt{\frac{3}{8\pi}}\frac{x \pm \mathrm{i}y}{r}.
+\end{align*}
+$\mathrm{Y}_{1,0}, \mathrm{Y}_{1,\pm 1}$ 构成一个三维线性空间的基。
+
+当 $l = 2, m = 0, \pm 1, \pm 2$ 时，
+\begin{align*}
+  \mathrm{Y}_{2,0} &= \sqrt{\frac{5}{16\pi}}(3\cos^2\theta - 1) = \sqrt{\frac{5}{16\pi}}\frac{2z^2 - x^2 - y^2}{r^2}, \\
+  \mathrm{Y}_{2,\pm 1} &= \sqrt{\frac{15}{8\pi}}\sin\theta\cos\theta\,\mathrm{e}^{\pm\mathrm{i}\varphi} = \sqrt{\frac{15}{8\pi}}\frac{z(x \pm \mathrm{i}y)}{r^2}, \\
+  \mathrm{Y}_{2,\pm 2} &= \sqrt{\frac{15}{32\pi}}\sin^2\theta\,\mathrm{e}^{\pm\mathrm{i}2\varphi} = \sqrt{\frac{15}{32\pi}}\frac{(x \pm \mathrm{i}y)^2}{r^2}.
+\end{align*}
+% TODO: 原书 Y_{2,\pm 2} 末项误印作 (x \pm iy)/r^2，按 \sin^2\theta e^{\pm i2\varphi} 应为 (x \pm iy)^2/r^2
+$\mathrm{Y}_{2,0}, \mathrm{Y}_{2,\pm 1}, \mathrm{Y}_{2,\pm 2}$ 构成了一个五维线性空间的基。
+
+对于球函数 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的表达式，由 Euler 公式 $\mathrm{e}^{\mathrm{i}m\varphi} = \cos m\varphi + \mathrm{i}\sin m\varphi$，可以把球函数写成如下的表达式：
+\begin{equation}
+  \mathrm{Y}_{l,m}(\theta,\varphi) = \sqrt{\frac{(2l+1)(l-m)!}{4\pi(l+m)!}}\,\mathrm{P}_l^m(\cos\theta)\begin{cases}\sin m\varphi \\ \cos m\varphi\end{cases}, \quad \begin{pmatrix} m = 0, 1, 2, \dots, l \\ l = 0, 1, 2, 3, \dots \end{pmatrix}
+\end{equation}
+其中符号 $\begin{cases}\sin m\varphi \\ \cos m\varphi\end{cases}$ 表示任选 $\sin m\varphi$ 或是 $\cos m\varphi$ 皆可。这一表达式是球函数的实数表达式。
+
+\section*{*附录：球函数的加法公式}
+
+当我们处理物理问题时，时常遇到多于一个对称轴的系统，或是需要改变原来球坐标极轴方向的情况。如何把新坐标系的解与原坐标系的解联系起来，这就导致加法公式。
+
+如图 16.6.1 所示，当 $z$ 轴转过 $(\theta',\varphi')$ 到 $z'$ 轴的位置，即 $z'$ 轴与 $z$ 轴的夹角为 $\theta'$，观测点 $P$，其矢量 $\boldsymbol{OP} = \boldsymbol{r}(\theta,\varphi)$，$\boldsymbol{r}$ 与 $z'$ 轴的夹角为 $\gamma$，有
+\begin{equation}
+  \cos\gamma = \cos\theta\cos\theta' + \sin\theta\sin\theta'\cos(\varphi - \varphi')
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig16_6_1.tex}
+  \captionof{figure}{坐标系旋转与夹角 $\gamma$}
+\end{center}
+
+则有加法公式：
+\begin{equation}
+  \mathrm{P}_l(\cos\gamma) = \frac{4\pi}{2l+1}\sum_{m=-l}^{l} \mathrm{Y}_{l,m}^*(\theta',\varphi')\mathrm{Y}_{l,m}(\theta,\varphi)
+\end{equation}
+或可表示为
+\begin{equation}
+  \mathrm{P}_l(\cos\gamma) = \sum_{m=-l}^{l} \frac{(l-|m|)!}{(l+|m|)!}\mathrm{P}_l^{|m|}(\cos\theta')\mathrm{P}_l^{|m|}(\cos\theta)\mathrm{e}^{\mathrm{i}m(\varphi-\varphi')}
+\end{equation}
+由 $\mathrm{e}^{\mathrm{i}m(\varphi-\varphi')} = \cos m(\varphi - \varphi') + \mathrm{i}\sin m(\varphi - \varphi')$ 及 $\cos\gamma$ 为偶函数，加法公式可表示为
+\begin{equation}
+  \mathrm{P}_l(\cos\gamma) = \mathrm{P}_l(\cos\theta)\mathrm{P}_l(\cos\theta') + 2\sum_{m=1}^{l} \frac{(l-m)!}{(l+m)!}\mathrm{P}_l^m(\cos\theta)\mathrm{P}_l^m(\cos\theta')\cos m(\varphi - \varphi')
+\end{equation}
+下面我们给出加法公式 (16.6.2) 式的证明：
+
+\begin{proof}
+由 (16.6.1) 式可知 $\cos\gamma$ 是 $(\theta,\varphi,\theta',\varphi')$ 的函数，我们把 $\mathrm{P}_l(\cos\gamma)$ 看为 $(\theta,\varphi)$ 的函数，而 $(\theta',\varphi')$ 看成参数，可在球函数 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 上展开：
+\begin{equation}
+  \mathrm{P}_l(\cos\gamma) = \sum_{l'=0}^{\infty}\sum_{m=-l'}^{l'} C_{l',m}(\theta',\varphi')\mathrm{Y}_{l',m}(\theta,\varphi)
+\end{equation}
+在图 16.6.1 中，我们用极轴 $z$ 轴来标明坐标系，由于球面上的 Laplace 算子，在 $z$ 系中 $\nabla^2_{(\theta,\varphi)}$ 与 $z'$ 系中 $\nabla^2_{(\theta',\varphi')}$ 是相等的，即 $\nabla^2_{(\theta,\varphi)} = \nabla^2_{(\theta',\varphi')}$，且向量 $\boldsymbol{OP} = \boldsymbol{r}$ 在坐标系的变换下是不变量。$\mathrm{P}_l(\cos\gamma)$ 在 $z'$ 系中，当 $z'$ 与 $z$ 重合时，满足
+\begin{equation}
+  \nabla^2_{(\theta',\varphi')}\mathrm{P}_l(\cos\gamma) + \frac{l(l+1)}{r^2}\mathrm{P}_l(\cos\gamma) = 0
+\end{equation}
+此方程为球函数满足的方程，也就是说 $\mathrm{P}_l(\cos\gamma)$ 是 $l$ 阶的球函数，它只是 $l$ 阶球函数 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的线性组合，即
+\begin{equation}
+  \mathrm{P}_l(\cos\gamma) = \sum_{m=-l}^{l} C_{l,m}(\theta',\varphi')\mathrm{Y}_{l,m}(\theta,\varphi)
+\end{equation}
+由 $\mathrm{Y}_{l,m}(\theta,\varphi)$ 的正交关系，很容易得到系数 $C_{l,m}(\theta',\varphi')$ 的表达式：
+\begin{equation}
+  C_{l,m}(\theta',\varphi') = \int \mathrm{Y}_{l,m}^*(\theta,\varphi)\mathrm{P}_l(\cos\gamma)\,\mathrm{d}\Omega
+\end{equation}
+其中 $\mathrm{d}\Omega = \sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi$。
+
+$\boldsymbol{OP}$ 在 $z'$ 系中的方位角为 $(\gamma,\delta)$，故在 $z'$ 系中，$(\theta,\varphi) = (\theta(\gamma,\delta),\varphi(\gamma,\delta))$，故 $\mathrm{Y}_{l,m}^*(\theta,\varphi)$ 可在 $z'$ 系中展开为
+\begin{equation}
+  \mathrm{Y}_{l,m}^*(\theta,\varphi) = \sum_{m'=-l}^{l} B_{m'}\mathrm{P}_l^{m'}(\cos\gamma)\mathrm{e}^{\mathrm{i}m'\delta}
+\end{equation}
+故可得
+\begin{equation}
+  C_{l,m}(\theta',\varphi') = \sum_{m'=-l}^{l} B_{m'}\int \mathrm{P}_l^{m'}(\cos\gamma)\mathrm{P}_l(\cos\gamma)\mathrm{e}^{\mathrm{i}m'\delta}\,\mathrm{d}\Omega
+\end{equation}
+其中在 $z'$ 系中 $\mathrm{d}\Omega = \sin\gamma\,\mathrm{d}\gamma\,\mathrm{d}\delta$。
+
+由积分 $\int_0^{2\pi}\mathrm{e}^{\mathrm{i}m'\delta}\,\mathrm{d}\delta$ 可知，只有 $m' = 0$ 时此积分才不为零。因此我们即可得
+\begin{equation}
+  C_{l,m}(\theta',\varphi') = B_0\cdot\frac{4\pi}{2l+1}
+\end{equation}
+由 (16.6.9) 式可知，当 $\gamma = 0$ 时，$\theta = \theta'$，$\varphi = \varphi'$，且由 $\mathrm{P}_l(1) = 1$ 可得
+\begin{equation}
+  \mathrm{Y}_{l,m}^*(\theta',\varphi') = B_0 \mathrm{P}_l(1) \implies B_0 = \mathrm{Y}_{l,m}^*(\theta',\varphi')
+\end{equation}
+故
+\begin{equation}
+  C_{l,m}(\theta',\varphi') = \frac{4\pi}{2l+1}\mathrm{Y}_{l,m}^*(\theta',\varphi')
+\end{equation}
+将其代入 (16.6.7) 式，加法公式得证。
+\end{proof}
+
+\begin{example}
+在空间某一球形区域内（球的半径为 $R$），分布有电荷密度为 $\rho(\boldsymbol{r})$，求这一电荷分布在球外区域产生的电势并用球函数的展开式表示，说明这一展开式的物理意义。
+\end{example}
+
+解：以半径为 $R$ 的球的球心为坐标原点，建立坐标系，如图 16.6.2，球外区的电势满足 Laplace 方程，但本问题可采取更为简单的方法直接求解。
+
+设球内区的坐标为 $\boldsymbol{r}'$，球内区以 $\Omega_R$ 表示，对球内一点 $Q$，$\boldsymbol{OQ} = \boldsymbol{r}'$，$Q$ 点邻域微元 $\mathrm{d}\boldsymbol{r}'$ 的电荷量为 $\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'$，其在球外区观测点 $P$，$\boldsymbol{OP} = \boldsymbol{r}$，产生的电势 $U_q$：
+\begin{equation}
+  U_q = \frac{\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig16_6_2.tex}
+  \captionof{figure}{球形区域电荷分布与球外观测点}
+\end{center}
+
+设 $\boldsymbol{r}'$ 与 $z$ 轴的夹角为 $\alpha'$，$\boldsymbol{r}$ 与 $z$ 轴的夹角为 $\alpha$，$\boldsymbol{r}'$ 与 $\boldsymbol{r}$ 的夹角为 $\gamma$，上式改写为
+\begin{equation}
+  U_q = \frac{\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'}{r\sqrt{1 + \left(\dfrac{r'}{r}\right)^2 - 2\dfrac{r'}{r}\cos\gamma}}
+\end{equation}
+由 Legendre 函数的生成函数可得：
+\begin{equation}
+  U_q = \sum_{l=0}^{\infty} \frac{r'^l}{r^{l+1}}\mathrm{P}_l(\cos\gamma)\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'
+\end{equation}
+由加法公式 (16.6.2) 式可得：
+\begin{equation}
+  U_q = \sum_{l=0}^{\infty} \frac{4\pi}{2l+1}\sum_{m=-l}^{l} \frac{r'^l}{r^{l+1}}\mathrm{Y}_{l,m}^*(\theta',\varphi')\mathrm{Y}_{l,m}(\theta,\varphi)\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'
+\end{equation}
+因此整个 $\Omega_R$ 中电荷分布在空间任一 $P$ 点产生的电势：
+\begin{equation}
+  U(\boldsymbol{r}) = 4\pi\sum_{l=0}^{\infty} \frac{1}{2l+1}\sum_{m=-l}^{l} \left[\int_{\Omega_R} \mathrm{Y}_{l,m}^*(\theta',\varphi') r'^l \rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'\right]\frac{\mathrm{Y}_{l,m}(\theta,\varphi)}{r^{l+1}}
+\end{equation}
+可写成
+\begin{equation}
+  U(\boldsymbol{r}) = 4\pi\sum_{l=0}^{\infty} \frac{1}{2l+1}\sum_{m=-l}^{l} A_{l,m}\cdot\frac{\mathrm{Y}_{l,m}(\theta,\varphi)}{r^{l+1}}
+\end{equation}
+其中
+\begin{equation}
+  A_{l,m} = \int_{\Omega_R} \mathrm{Y}_{l,m}^*(\theta',\varphi') r'^l \rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'
+\end{equation}
+(16.6.20) 式即是 $\Omega_R$ 内电荷密度为 $\rho(\boldsymbol{r}')$ 产生的电势用球函数展开的表达式，这一表达式也称为多极子展开式。(16.6.21) 式展开系数 $A_{l,m}$ 称为多极矩。
+
+由电学中我们知道：
+\[
+  q = \int_{\Omega_R} \rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'
+\]
+当 $q$ 为点电荷时，称为单极矩。
+\[
+  \boldsymbol{P} = \int_{\Omega_R} \boldsymbol{r}'\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'
+\]
+$\boldsymbol{P}$ 称为电偶极矩，$\boldsymbol{r}' = (r_1', r_2', r_3') = (x', y', z')$，$\boldsymbol{P} = (P_x, P_y, P_z)$。
+\[
+  Q_{i,j} = \int_{\Omega_R} (3r_i' r_j' - r'^2\delta_{i,j})\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}'
+\]
+$Q_{i,j}$ 为零迹四极矩张量。
+
+我们看 $A_{l,m}$ 的 $l = 0, 1, 2$ 这三阶的表达式。
+
+当 $l = 0$ 时，
+\begin{equation}
+  A_{0,0} = \frac{1}{\sqrt{4\pi}}\int_{\Omega_R} \rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' = \frac{1}{\sqrt{4\pi}}q
+\end{equation}
+其对电势 $U(\boldsymbol{r})$ 的贡献为 $\sim \dfrac{q}{r}$，这正是单极子的电势。
+
+当 $l = 1,\ m = -1, 0, 1$ 时，
+\begin{align}
+  A_{1,1} &= -\sqrt{\frac{3}{8\pi}}\int_{\Omega_R} (x' - \mathrm{i}y')\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' = -\sqrt{\frac{3}{8\pi}}(P_x - \mathrm{i}P_y) \\
+  A_{1,0} &= \sqrt{\frac{3}{4\pi}}\int_{\Omega_R} z'\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' = \sqrt{\frac{3}{4\pi}}P_z \\
+  A_{1,-1} &= \sqrt{\frac{3}{8\pi}}(P_x + \mathrm{i}P_y)
+\end{align}
+以上三式表示偶极子各分量的线性组合，代入 (16.6.20) 式电势的表达式，其对势的贡献为 $\sim \dfrac{\boldsymbol{P}\cdot\boldsymbol{r}}{r^3}$，正是偶极子势。
+
+当 $l = 2,\ m = 2, 1, 0, -1, -2$ 时，
+\begin{align}
+  A_{2,2} &= \frac{1}{4}\sqrt{\frac{15}{2\pi}}\int_{\Omega_R} (x' - \mathrm{i}y')^2\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' = \frac{1}{12}\sqrt{\frac{15}{2\pi}}(Q_{1,1} - 2\mathrm{i}Q_{1,2} - Q_{2,2}) \\
+  A_{2,1} &= -\frac{1}{2}\sqrt{\frac{15}{2\pi}}\int_{\Omega_R} z'(x' - \mathrm{i}y')\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' = -\frac{1}{6}\sqrt{\frac{15}{2\pi}}(Q_{1,3} - \mathrm{i}Q_{2,3}) \\
+  A_{2,0} &= \frac{1}{4}\sqrt{\frac{5}{\pi}}\int_{\Omega_R} (3z'^2 - r'^2)\rho(\boldsymbol{r}')\,\mathrm{d}\boldsymbol{r}' = \frac{1}{4}\sqrt{\frac{5}{\pi}}Q_{3,3} \\
+  A_{2,-1} &= \frac{1}{6}\sqrt{\frac{15}{2\pi}}(Q_{1,3} + \mathrm{i}Q_{2,3}) \\
+  A_{2,-2} &= \frac{1}{12}\sqrt{\frac{15}{2\pi}}(Q_{1,1} + 2\mathrm{i}Q_{1,2} - Q_{2,2})
+\end{align}
+% TODO: 原书 A_{2,0} 系数印作 \frac{1}{4}\sqrt{\frac{15}{\pi}}，按 Y_{2,0} 应为 \frac{1}{4}\sqrt{\frac{5}{\pi}}
+以上五式正是四极矩张量分量的线性组合，代入 (16.6.20) 式电势的表达式，其对势的贡献为 $\sim \dfrac{1}{6}\sum_{i,j} Q_{ij}\dfrac{r_i r_j}{r^5}$，正是四极矩的势。
+
+以上计算由 $\mathrm{Y}_{l,m}^*$ 与 $\mathrm{Y}_{l,-m}^*$ 的关系可知，对于 $\rho(\boldsymbol{r}')$ 是实的电荷分布，则有当 $m > 0$，$A_{l,-m} = (-1)^m A_{l,m}^*$。
+
+对于 $l > 2$ 的更高多极子的系数，对应每一个 $l$ 又有 $2l+1$ 个系数，都是相应 $l$ 阶多极子的分量的线性组合，相应对势的贡献由势的总的表达式中相应的多极子势给出，其贡献的形式决定于 $\rho(\boldsymbol{r}')$ 分布的形式。
+
+\section*{第十六章习题}
+
+\begin{enumerate}[label=16.\arabic*]
+  \item 试证明 Legendre 多项式的生成函数
+  \[
+    f(r) = \frac{1}{\sqrt{1 + r^2 - 2rx}}
+  \]
+  在 $r = 0$ 点的 Taylor 展开式为
+  \[
+    f(r) = \sum_{l=0}^{\infty} \mathrm{P}_l(x) r^l
+  \]
+  其中 $r = |\boldsymbol{r}| < 1$，$x = \cos\theta$，$|x| \leqslant 1$。
+
+  \item 试证明 Legendre 多项式的递推公式：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $(2l+1)\mathrm{P}_l(x) = \mathrm{P}_{l+1}'(x) - \mathrm{P}_{l-1}'(x)$
+    \item $(l+1)\mathrm{P}_l(x) = \mathrm{P}_{l+1}'(x) - x\mathrm{P}_l'(x)$
+    \item $l\mathrm{P}_l(x) = x\mathrm{P}_l'(x) - \mathrm{P}_{l-1}'(x)$
+    \item $(x^2 - 1)\mathrm{P}_l'(x) = lx\mathrm{P}_l(x) - l\mathrm{P}_{l-1}(x)$
+  \end{enumerate}
+
+  \item 试证明：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\mathrm{P}_l(1) = 1$
+    \item $\mathrm{P}_l(-1) = (-1)^l$
+    \item $\mathrm{P}_l(0) = \begin{cases} 0, & l = 2n+1,\ n = 0, 1, 2, \dots, \\ (-1)^n \dfrac{(2n-1)!!}{(2n)!!}, & l = 2n,\ n = 0, 1, 2, \dots. \end{cases}$
+    \item $\mathrm{P}_l'(1) = \dfrac{l(l+1)}{2}$
+    \item $\mathrm{P}_l'(-1) = (-1)^{l+1}\dfrac{l(l+1)}{2}$
+    \item $\mathrm{P}_l'(0) = \begin{cases} (-1)^n \dfrac{(2n+1)!}{(2n)!!}, & l = 2n+1,\ n = 0, 1, 2, \dots, \\ 0, & l = 2n,\ n = 0, 1, 2, \dots. \end{cases}$
+    % TODO: 原书 (6) 式印作 (2n+1)!/(2n)!!，按导数结果应为 (2n+1)!!/(2n)!!
+  \end{enumerate}
+
+  \item 计算下列积分：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int_{-1}^{1} \mathrm{P}_l(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_{-1}^{1} x^2\mathrm{P}_l(x)\mathrm{P}_{l+2}(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_{-1}^{1} (1 - x^2)\bigl[\mathrm{P}_l'(x)\bigr]^2\,\mathrm{d}x$
+    \item $\displaystyle\int_{-1}^{1} x\mathrm{P}_l(x)\mathrm{P}_{l+1}(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_{0}^{1} \mathrm{P}_l(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_{0}^{1} \mathrm{P}_k(x)\mathrm{P}_l(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_{-1}^{1} x^k\mathrm{P}_l(x)\,\mathrm{d}x$，分别讨论 $k \geqslant l$ 和 $k < l$ 的情况。
+  \end{enumerate}
+
+  \item 在以 Legendre 多项式为基 $\{\mathrm{P}_l(x),\ l = 0, 1, 2, \cdots\}$ 的函数空间中，将下列函数展开：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $f(x) = |x|$，
+    \item $f(x) = 1 + x + x^2 + x^3$。
+  \end{enumerate}
+
+  \item 在点电荷 $4\pi\varepsilon_0 q$ 的电场中放置一半径为 $a$ 的导体球壳，球心距点电荷的距离为 $b$，且 $b > a$，求这体系所形成的电场。
+  % TODO: 原书印作 4\pi\varepsilon_0 p，疑为 q
+
+  \item 半径为 $a$ 的匀质半球，其半球面的温度保持恒定为 $T_0$，其底面温度保持零度，求球内温度的稳定分布。
+
+  \item 求以下两种均匀带电体在空间形成的稳定电场分布：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 均匀带电的薄圆盘，圆盘的半径为 $a$，总电荷量为 $4\pi\varepsilon_0 q$。
+    \item 均匀带电的细圆环，环的半径为 $a$，总电荷量为 $4\pi\varepsilon_0 q$。
+  \end{enumerate}
+
+  \item 求解半径为 $a$ 的空心球壳内的定解问题：
+  \[
+    \begin{cases}
+      \nabla^2 u = 0, & r < a, \\
+      u\big|_{r=a} = \cos^2\theta, & 0 \leqslant \theta \leqslant \pi.
+    \end{cases}
+  \]
+
+  \item 试证明：
+  \[
+    \mathrm{P}_l^{-m}(x) = (-1)^m\frac{(l-m)!}{(l+m)!}\mathrm{P}_l^m(x), \quad m > 0.
+  \]
+
+  \item 试证明：
+  \[
+    \mathrm{P}_l^m(0) = \begin{cases}
+      (-1)^{\frac{1}{2}(l-m)}\dfrac{(l+m-1)!!}{(l-m)!!}, & \text{当 } l + m\text{ 为偶数}, \\[8pt]
+      0, & \text{当 } l - m\text{ 为奇数}.
+    \end{cases}
+  \]
+
+  \item 试证明：
+  \[
+    \mathrm{P}_l^l(\cos\theta) = (2l-1)!!\sin^l\theta, \quad l = 0, 1, 2, \dots.
+  \]
+
+  \item 在以球函数为基 $\left\{\mathrm{Y}_{l,m}(\theta,\varphi),\ \begin{matrix} l = 0, 1, 2, \dots \\ m = 0, \pm 1, \dots, \pm l \end{matrix}\right\}$ 的函数空间中，将下列函数展开：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\sin^2\theta\cos^2\varphi$，
+    \item $(1 + 3\cos\theta)\sin\theta\cos\varphi$，
+    \item $\dfrac{1}{r^2}(x^2 + 2z^2 + 3xy + 4xy)$。% TODO: 原书此处印作 3xy + 4xy，疑为笔误
+  \end{enumerate}
+  其中 $r^2 = x^2 + y^2 + z^2$，$0 \leqslant \theta \leqslant \pi$，$0 \leqslant \varphi \leqslant 2\pi$。
+
+  \item 在半径为 $a$ 的球壳内外，分别求解下面定解问题的球外区域和球内区域的解：
+  \[
+    \begin{cases}
+      \nabla^2 u = 0, \\
+      u\big|_{r=a} = f(\theta,\varphi), \\
+      u\big|_{r=0} < \infty, \quad u\big|_{r\to\infty} < \infty,
+    \end{cases}
+  \]
+  并分别对以下两种 $f(\theta,\varphi)$ 的形式：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $f(\theta,\varphi) = \cos\theta$，
+    \item $f(\theta,\varphi) = \mathrm{P}_l^l(\cos\theta)\cos\varphi$，
+  \end{enumerate}
+  给出解的具体形式。
+\end{enumerate}

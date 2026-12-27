@@ -1,0 +1,55 @@
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    state/.style={circle, draw=black!80, line width=0.75pt, minimum size=1.0cm, inner sep=0pt, fill=white},
+]
+% 四个中微子/反中微子态位置
+\coordinate (LHnu)   at (-2.3,  1.6);
+\coordinate (RHnu)   at ( 2.3,  1.6);
+\coordinate (LHnubar) at (-2.3, -1.6);
+\coordinate (RHnubar) at ( 2.3, -1.6);
+
+% ===== 左上：LH 中微子 =====
+\begin{scope}[shift=(LHnu)]
+    \draw[line width=0.7pt, blue!70!black] (0, 0) circle (0.45);
+    \draw[->, line width=0.8pt] (-0.95, 0) -- (0.95, 0);
+    \node[right, font=\footnotesize] at (0.95, 0) {$P$};
+    \draw[->, line width=0.8pt, red!75!black] (-0.42, 0.42) -- (-0.42, 0.92);
+    \node[left, font=\footnotesize] at (-0.42, 0.85) {$\sigma_z$};
+    \node[align=center, font=\footnotesize] at (0, -0.95) {LH 中微子\\[-1pt]客观存在};
+\end{scope}
+
+% ===== 右上：RH 中微子 =====
+\begin{scope}[shift=(RHnu)]
+    \draw[line width=0.7pt, blue!70!black] (0, 0) circle (0.45);
+    \draw[->, line width=0.8pt] (0.95, 0) -- (-0.95, 0);
+    \node[left, font=\footnotesize] at (-0.95, 0) {$P$};
+    \draw[->, line width=0.8pt, red!75!black] (-0.42, 0.42) -- (-0.42, 0.92);
+    \node[left, font=\footnotesize] at (-0.42, 0.85) {$\sigma_z$};
+    \node[align=center, font=\footnotesize] at (0, -0.95) {RH 中微子\\[-1pt]自然界不存在};
+\end{scope}
+
+% ===== 左下：LH 反中微子 =====
+\begin{scope}[shift=(LHnubar)]
+    \draw[line width=0.7pt, orange!75!black] (0, 0) circle (0.45);
+    \draw[->, line width=0.8pt] (-0.95, 0) -- (0.95, 0);
+    \draw[->, line width=0.8pt, red!75!black] (-0.42, 0.42) -- (-0.42, 0.92);
+    \node[left, font=\footnotesize] at (-0.42, 0.85) {$\sigma_z$};
+    \node[align=center, font=\footnotesize] at (0, -0.95) {LH 反中微子\\[-1pt]自然界不存在};
+\end{scope}
+
+% ===== 右下：RH 反中微子 =====
+\begin{scope}[shift=(RHnubar)]
+    \draw[line width=0.7pt, orange!75!black] (0, 0) circle (0.45);
+    \draw[->, line width=0.8pt] (0.95, 0) -- (-0.95, 0);
+    \draw[->, line width=0.8pt, red!75!black] (-0.42, 0.42) -- (-0.42, 0.92);
+    \node[left, font=\footnotesize] at (-0.42, 0.85) {$\sigma_z$};
+    \node[align=center, font=\footnotesize] at (0, -0.95) {RH 反中微子\\[-1pt]客观存在};
+\end{scope}
+
+% ===== 变换箭头 =====
+\draw[->, line width=0.75pt] (-1.05, 1.6) -- (1.05, 1.6) node[midway, above, font=\footnotesize] {空间反演 $P$};
+\draw[->, line width=0.75pt] (-2.3, 0.25) -- (-2.3, -0.65) node[midway, left, font=\footnotesize] {$C$ 变换};
+\draw[->, line width=0.75pt] (2.3, 0.25) -- (2.3, -0.65) node[midway, right, font=\footnotesize] {$C$ 变换};
+\draw[->, line width=0.85pt, blue!70!black] (-1.35, 0.85) -- (1.35, -0.85) node[midway, above right=-1pt, font=\footnotesize, fill=white, inner sep=1pt] {$CP$ 变换};
+\end{tikzpicture}

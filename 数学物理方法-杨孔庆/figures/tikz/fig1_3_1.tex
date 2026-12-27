@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth, line width=0.75pt, font=\small]
+  % 曲面 Sigma（椭圆轮廓）
+  \draw[postaction={decorate},
+    decoration={markings, mark=at position 0.08 with {\arrow{Stealth}}, mark=at position 0.58 with {\arrow{Stealth}}}]
+    (0,0) ellipse (1.6cm and 0.95cm);
+
+  % 法向量 n
+  \draw[->, line width=0.9pt] (0,0) -- (0, 1.75) node[right, inner sep=2pt] {$\bm{n}$};
+  \fill (0,0) circle (1.1pt);
+
+  % 标签
+  \node at (-0.65, -0.05) {$\Sigma$};
+  \node[left] at (-1.62, -0.05) {$\partial\Sigma$};
+\end{tikzpicture}

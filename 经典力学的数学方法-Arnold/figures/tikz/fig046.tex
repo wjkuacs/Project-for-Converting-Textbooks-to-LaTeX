@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 坐标轴
+  \draw[->, thick, black!80] (0, 0) -- (4.2, 0) node[right=2pt] {$x$};
+  \draw[->, thick, black!80] (0, 0) -- (0, 3.6) node[above=2pt] {$y$};
+
+  % 抛物线 f(x) = 0.35 x^2
+  \draw[very thick, blue!75!black, domain=0:3.15, samples=60]
+    plot (\x, {0.35*\x*\x});
+
+  % 直线 y = p x (p = 0.98)，与抛物线交于 x = 2.80
+  \draw[thick, black!85] (0, 0) -- (3.45, {0.98*3.45});
+
+  % 切点 x(p) = 0.98 / 0.70 = 1.40，此时 f(x) = 0.686，px = 1.372，故 g(p) = f(x(p)) = 0.686
+  \pgfmathsetmacro{\xp}{1.40}
+  \pgfmathsetmacro{\yp}{0.35*\xp*\xp}
+  \pgfmathsetmacro{\lp}{0.98*\xp}
+
+  % 平行切线 y = 0.98*x - 0.686
+  \draw[thick, red!70!black] (0.50, {0.98*0.50-\yp}) -- (2.65, {0.98*2.65-\yp});
+
+  % 竖直两段等长线段：f(x)（下段）与 g(p)（上段）
+  \draw[very thick, blue!75!black] (\xp, 0) -- (\xp, \yp);
+  \draw[very thick, red!75!black] (\xp, \yp) -- (\xp, \lp);
+  \fill[blue!75!black] (\xp, \yp) circle (1.5pt);
+  \fill[black!85] (\xp, \lp) circle (1.5pt);
+
+  % 标注 g(p) 与 f(x)
+  \node[red!75!black, font=\small] (gp) at (0.62, 1.55) {$g(p)$};
+  \draw[->, thin, red!75!black, >={Stealth[length=4pt]}] (gp) -- (\xp-0.06, {0.5*(\yp+\lp)});
+
+  \node[blue!80!black, font=\small] at (1.92, 0.34) {$f(x)$};
+\end{tikzpicture}

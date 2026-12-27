@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
+  % 激光束
+  \draw[->, red!80!black, very thick] (-2.7,0.0) -- (-1.75,0.0);
+  \node[above, red!80!black, font=\small] at (-2.35,0.05) {激光束};
+
+  % 显微扩束镜
+  \draw[fill=cyan!20] (-1.75,0.0) ellipse (0.06 and 0.28);
+
+  % 扩束发散参考波 R 投射于干版 H 并穿过到达物体
+  \draw[->, blue!75!black, thick] (-1.68,0.0) -- (1.35,1.05);
+  \draw[->, blue!75!black, thick] (-1.68,0.0) -- (1.35,0.0);
+  \draw[->, blue!75!black, thick] (-1.68,0.0) -- (1.35,-1.05);
+
+  % 透射过 H 后打到物体
+  \draw[->, blue!60!black, thick] (1.5,0.85) -- (2.25,0.6);
+  \draw[->, blue!60!black, thick] (1.5,0.0) -- (2.25,0.0);
+  \draw[->, blue!60!black, thick] (1.5,-0.85) -- (2.25,-0.6);
+
+  % 全息干版 H
+  \draw[thick, fill=cyan!15] (1.35,-1.15) rectangle (1.52,1.15);
+  \node[above] at (1.44,1.2) {H};
+
+  % 物体（半圆/浮雕状）
+  \draw[thick, fill=orange!15] (2.25,-0.85) -- (2.45,-0.85) .. controls (2.85,-0.45) and (2.85,0.45) .. (2.45,0.85) -- (2.25,0.85) -- cycle;
+
+  % 物体反射回干版的物光波 O
+  \draw[->, red!75!black, thick] (2.25,0.45) -- (1.52,0.75);
+  \draw[->, red!75!black, thick] (2.25,-0.45) -- (1.52,-0.75);
+  \node[below, red!75!black] at (1.95,-0.95) {$\tilde{O}$};
+\end{tikzpicture}

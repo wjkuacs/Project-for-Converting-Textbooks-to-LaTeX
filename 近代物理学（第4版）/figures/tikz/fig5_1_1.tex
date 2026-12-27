@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  % (a) H2 molecular spectrum (band spectrum)
+  \node[anchor=east] at (-0.2, 1.35) {(a)};
+  \draw[thin, black!60] (0, 1.0) rectangle (10.5, 1.7);
+  % Simulate dense bands across the spectrum
+  \foreach \x in {0.10, 0.14, 0.19, 0.25, 0.30, 0.36, 0.42, 0.48, 0.54, 0.62, 0.70, 0.77, 0.85, 0.94, 1.02, 1.12, 1.25, 1.32, 1.41, 1.52, 1.65, 1.78, 1.90, 2.04, 2.20, 2.38, 2.55, 2.70, 2.86, 3.05, 3.22, 3.40, 3.60, 3.80, 4.02, 4.25, 4.50, 4.72, 4.95, 5.20, 5.45, 5.70, 5.96, 6.22, 6.48, 6.75, 7.02, 7.30, 7.58, 7.85, 8.12, 8.40, 8.68, 8.95, 9.22, 9.48, 9.75, 10.02, 10.28} {
+    \pgfmathsetmacro{\op}{0.25 + 0.65*abs(sin(\x*73))}
+    \pgfmathsetmacro{\lw}{0.25 + 0.35*abs(cos(\x*41))}
+    \draw[line width=\lw pt, black, opacity=\op] (\x, 1.0) -- (\x, 1.7);
+  }
+  % Denser band clusters
+  \foreach \c in {0.9, 1.7, 2.6, 3.3, 4.1, 4.8, 5.6, 6.6, 7.6, 8.7, 9.6} {
+    \foreach \d in {-0.18,-0.13,-0.08,-0.04,0.0,0.03,0.07,0.11,0.15} {
+      \draw[line width=0.45pt, black!80] ({\c+\d}, 1.0) -- ({\c+\d}, 1.7);
+    }
+  }
+  % Darkest molecular band regions
+  \foreach \c in {0.22, 1.45, 2.40, 3.10, 3.92, 4.65, 5.38, 6.32, 7.15, 8.05, 9.05, 9.85} {
+    \fill[black!75] (\c, 1.0) rectangle ({\c+0.12}, 1.7);
+    \draw[line width=0.9pt, black] ({\c+0.02}, 1.0) -- ({\c+0.02}, 1.7);
+  }
+  % Bright highlight stripes
+  \foreach \c in {1.15, 2.95, 5.05, 6.85, 8.55} {
+    \fill[white, opacity=0.75] (\c, 1.01) rectangle ({\c+0.08}, 1.69);
+  }
+
+  % (b) H atomic spectrum (Balmer series)
+  \node[anchor=east] at (-0.2, 0.05) {(b)};
+  \draw[line width=0.9pt, black] (0.20, -0.3) -- (0.20, 0.4);
+  \draw[line width=0.8pt, black!90] (6.15, -0.3) -- (6.15, 0.4);
+  \draw[line width=0.65pt, black!80] (8.10, -0.3) -- (8.10, 0.4);
+  \draw[line width=0.55pt, black!75] (9.10, -0.3) -- (9.10, 0.4);
+  \draw[line width=0.45pt, black!65] (9.62, -0.3) -- (9.62, 0.4);
+  \draw[line width=0.35pt, black!55] (9.95, -0.3) -- (9.95, 0.4);
+  \draw[line width=0.3pt, black!45] (10.18, -0.3) -- (10.18, 0.4);
+  \draw[line width=0.25pt, black!35] (10.34, -0.3) -- (10.34, 0.4);
+
+  \node[below] at (0.20, -0.35) {$\mathrm{H}_\alpha$};
+  \node[below] at (6.15, -0.35) {$\mathrm{H}_\beta$};
+  \node[below] at (8.10, -0.35) {$\mathrm{H}_\gamma$};
+  \node[below] at (9.10, -0.35) {$\mathrm{H}_\delta$};
+\end{tikzpicture}

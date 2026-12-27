@@ -1,0 +1,68 @@
+\begin{tikzpicture}[
+    font=\small,
+    gluon/.style={decorate, decoration={coil, aspect=0.65, segment length=4.5pt, amplitude=2.5pt}, draw=black!75, line width=0.65pt},
+    gluon_sm/.style={decorate, decoration={coil, aspect=0.6, segment length=3.5pt, amplitude=1.8pt}, draw=black!70, line width=0.55pt},
+    qval/.style={circle, fill=blue!55!black, text=white, inner sep=0pt, minimum size=12pt, font=\scriptsize\bfseries},
+    qsea/.style={circle, fill=orange!75!black, text=white, inner sep=0pt, minimum size=9pt, font=\tiny},
+    qbsea/.style={circle, fill=white, draw=orange!75!black, line width=0.6pt, inner sep=0pt, minimum size=9pt, font=\tiny},
+]
+% ===== (a) 质子结构的最简单表示 =====
+\begin{scope}[xshift=0cm]
+    % 质子边界（渐变圆形）
+    \shade[inner color=gray!12, outer color=gray!38] (0, 0) circle (1.75);
+    \draw[line width=0.6pt, gray!60] (0, 0) circle (1.75);
+
+    % 三个价夸克
+    \coordinate (u1) at (0, 1.0);
+    \coordinate (d1) at (-0.95, -0.7);
+    \coordinate (u2) at (0.95, -0.7);
+
+    % 胶子螺旋线连接
+    \draw[gluon] (u1) -- (d1);
+    \draw[gluon] (d1) -- (u2);
+    \draw[gluon] (u2) -- (u1);
+
+    % 价夸克节点
+    \node[qval] at (u1) {u};
+    \node[qval] at (d1) {d};
+    \node[qval] at (u2) {u};
+
+    \node[font=\small] at (0, -2.2) {(a)};
+\end{scope}
+
+% ===== (b) 质子的部分子模型 =====
+\begin{scope}[xshift=5.6cm]
+    % 质子边界
+    \shade[inner color=gray!10, outer color=gray!35] (0, 0) circle (1.75);
+    \draw[line width=0.6pt, gray!60] (0, 0) circle (1.75);
+
+    % 胶子云曲线
+    \draw[gluon_sm] (-0.9, 0.85) -- (-0.25, 1.15);
+    \draw[gluon_sm] (0.2, 1.1) -- (0.95, 0.75);
+    \draw[gluon_sm] (-1.2, 0.1) -- (-0.7, -0.35);
+    \draw[gluon_sm] (0.4, 0.2) -- (1.15, -0.15);
+    \draw[gluon_sm] (-0.55, -0.85) -- (0.2, -1.2);
+    \draw[gluon_sm] (0.35, -0.65) -- (0.95, -0.95);
+    \draw[gluon_sm] (-0.15, 0.4) -- (-0.55, 0.1);
+    \draw[gluon_sm] (-0.1, -0.25) -- (0.35, -0.15);
+    \draw[gluon_sm] (0.6, 0.55) -- (0.85, 0.15);
+    \draw[gluon_sm] (-0.85, -0.55) -- (-0.3, -0.5);
+
+    % 价夸克 (u, u, d)
+    \node[qval] at (0.05, 1.05) {u};
+    \node[qval] at (-0.9, -0.65) {d};
+    \node[qval] at (0.95, -0.55) {u};
+
+    % 海夸克对 (q, \bar{q})
+    \foreach \x/\y in {-0.55/0.85, 0.7/0.75, -0.95/0.25, -0.1/0.45, 0.3/0.25,
+                        -0.45/-0.1, 0.55/0.0, -0.2/-0.75, 0.35/-0.95, 0.0/-1.25} {
+        \node[qsea] at (\x, \y) {q};
+    }
+    \foreach \x/\y in {-0.3/0.68, 0.45/0.92, -0.65/0.45, 0.15/0.65, 0.8/0.3,
+                        -0.18/0.08, 0.25/-0.35, -0.55/-0.55, 0.65/-0.9, -0.35/-1.15} {
+        \node[qbsea] at (\x, \y) {$\bar{\mathrm{q}}$};
+    }
+
+    \node[font=\small] at (0, -2.2) {(b)};
+\end{scope}
+\end{tikzpicture}

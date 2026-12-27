@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.95]
+  \begin{axis}[
+    width=8.8cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-{Stealth[length=2.2mm]}},
+    xmin=0, xmax=3.2,
+    ymin=0, ymax=2.15,
+    xlabel={$\dfrac{t}{\tau}$},
+    ylabel={$\dfrac{\langle v^2(t)\rangle}{3kT/M}$},
+    xlabel style={at={(ticklabel* cs:0.5)}, below=8pt, font=\small},
+    ylabel style={rotate=-90, at={(ticklabel* cs:0.5)}, left=8pt, font=\small},
+    xtick={0,1,2,3},
+    ytick={0,1,2},
+    ticklabel style={font=\footnotesize},
+    clip=false,
+  ]
+    % Curve 1: v^2(0) = 6kT/M
+    \addplot[thick, blue!75!black, domain=0:3.0, samples=100] {1 + exp(-2*x)};
+    \node[above right, font=\footnotesize] at (axis cs:0.65,1.28) {1};
+
+    % Curve 2: v^2(0) = 3kT/M
+    \addplot[thick, red!75!black, domain=0:3.0, samples=2] {1};
+    \node[above, font=\footnotesize] at (axis cs:0.65,1.02) {2};
+
+    % Curve 3: v^2(0) = 0
+    \addplot[thick, black, domain=0:3.0, samples=100] {1 - exp(-2*x)};
+    \node[below right, font=\footnotesize] at (axis cs:0.65,0.72) {3};
+  \end{axis}
+\end{tikzpicture}

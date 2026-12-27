@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \draw[->] (-0.2, 0) -- (3.0, 0) node[below, inner sep=2pt] {$x$};
+  \draw[->] (0, -0.2) -- (0, 2.55) node[left, inner sep=2pt] {$\mathrm{i}y$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$O$};
+
+  \coordinate (Z) at (1.9, 1.45);
+  \fill (Z) circle (1.4pt) node[right, inner sep=2pt] {$z$};
+
+  % 沿 x 轴方向趋近
+  \draw[->, line width=0.8pt] (0.55, 1.45) -- (1.80, 1.45);
+  \node[above, font=\footnotesize, align=center] at (1.18, 1.50) {$\Delta x\to 0$\\$\mathrm{i}\Delta y=0$};
+
+  % 沿 y 轴方向趋近
+  \draw[->, line width=0.8pt] (1.9, 0.25) -- (1.9, 1.35);
+  \node[right, font=\footnotesize, align=left] at (1.95, 0.72) {$\Delta x=0$\\$\mathrm{i}\Delta y\to 0$};
+\end{tikzpicture}

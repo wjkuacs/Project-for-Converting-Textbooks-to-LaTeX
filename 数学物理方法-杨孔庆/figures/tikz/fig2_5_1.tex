@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, line width=0.75pt, font=\small]
+  % 局部面元 ABCD（u_1 = const）
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (-0.15, 1.85);
+  \coordinate (C) at (-1.55, 1.25);
+  \coordinate (D) at (-1.40, -0.60);
+
+  % 沿边方向箭头（右手定则 A->B->C->D->A）
+  \draw[postaction={decorate},
+    decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    (A) to[bend left=8] (B);
+  \draw[postaction={decorate},
+    decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    (B) to[bend right=8] (C);
+  \draw[postaction={decorate},
+    decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    (C) to[bend left=6] (D);
+  \draw[postaction={decorate},
+    decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    (D) to[bend right=6] (A);
+
+  % 沿 u_1 方向延伸的坐标曲线示意
+  \draw[line width=0.7pt] (A) to[bend right=15] (1.75, 0.35);
+
+  % 顶点标签
+  \node[below right, inner sep=1.5pt] at (A) {$A$};
+  \node[above, inner sep=1.5pt] at (B) {$B$};
+  \node[above left, inner sep=1.5pt] at (C) {$C$};
+  \node[below left, inner sep=1.5pt] at (D) {$D$};
+
+  % A 点基矢 e_1, e_2, e_3
+  \draw[->, line width=1.0pt] (A) -- ++(0.95, 0) node[below, inner sep=1.5pt] {$\bm{e}_1$};
+  \draw[->, line width=1.0pt] (A) -- ++(0, 0.92) node[right, inner sep=1.5pt] {$\bm{e}_2$};
+  \draw[->, line width=1.0pt] (A) -- ++(-0.62, -0.35) node[below, inner sep=1.5pt] {$\bm{e}_3$};
+\end{tikzpicture}

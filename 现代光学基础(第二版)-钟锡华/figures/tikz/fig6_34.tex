@@ -1,0 +1,58 @@
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  % Header boxes
+  \draw[thick] (-4.4,1.35) rectangle (-2.4,1.8);
+  \node at (-3.4,1.575) {输入图像};
+  \draw[thick] (-2.4,1.35) rectangle (2.4,1.8);
+  \node at (0,1.575) {频谱面};
+  \draw[thick] (2.4,1.35) rectangle (4.4,1.8);
+  \node at (3.4,1.575) {输出图像};
+
+  \draw[thick] (-4.4,-0.9) rectangle (-2.4,1.35);
+  \draw[thick] (-2.4,-0.9) rectangle (2.4,1.35);
+  \draw[thick] (2.4,-0.9) rectangle (4.4,1.35);
+
+  % Sublabels in spectrum box
+  \node at (-1.6,1.12) {$\tilde{U}_1$};
+  \node at (0,1.12) {滤波器};
+  \node at (1.6,1.12) {$\tilde{U}_2$};
+
+  % Input transparent duck schematic (different grating orientations)
+  \draw[thick] (-3.5,-0.05) ellipse (0.55 and 0.35);
+  \draw[thick] (-3.0,0.45) circle (0.24);
+  \draw[thick] (-2.8,0.45) -- (-2.55,0.4) -- (-2.8,0.34);
+  \fill (-2.94,0.5) circle (0.04);
+  \draw[blue!60!black, decorate, decoration={snake, amplitude=1pt, segment length=6pt}] (-4.2,-0.5) -- (-2.6,-0.5);
+  \node[font=\tiny] at (-3.4,-0.75) {透明$\theta$调制片};
+
+  % U1 spectrum spots
+  \fill (-1.6,0.1) circle (1.8pt);
+  \draw[red!75!black, thick] (-2.0,-0.3) -- (-1.2,0.5);
+  \draw[orange!85!black, thick] (-2.1,0.1) -- (-1.1,0.1);
+  \draw[blue!75!black, thick] (-2.0,0.5) -- (-1.2,-0.3);
+  \node[font=\tiny, above] at (-1.2,0.5) {红};
+  \node[font=\tiny, right] at (-1.1,0.1) {黄};
+  \node[font=\tiny, below] at (-1.2,-0.3) {蓝};
+
+  % Filter plate with selected pinholes
+  \fill[black!85] (-0.65,-0.55) rectangle (0.65,0.75);
+  \fill[white] (0,0.1) circle (0.09cm);
+  \fill[red!70] (0.35,0.45) circle (0.08cm);
+  \fill[yellow!85!orange] (-0.42,0.1) circle (0.08cm);
+  \fill[blue!65] (0.35,-0.25) circle (0.08cm);
+
+  % U2 filtered spots
+  \fill (1.6,0.1) circle (1.8pt);
+  \fill[red!75!black] (1.95,0.45) circle (2.2pt);
+  \fill[yellow!85!orange] (1.18,0.1) circle (2.2pt);
+  \fill[blue!75!black] (1.95,-0.25) circle (2.2pt);
+
+  % Output colored duck schematic
+  \fill[yellow!80!orange, opacity=0.75] (3.3,-0.05) ellipse (0.55 and 0.35);
+  \fill[yellow!80!orange, opacity=0.75] (3.8,0.45) circle (0.24);
+  \fill[red!80!black] (4.0,0.45) -- (4.25,0.4) -- (4.0,0.34) -- cycle;
+  \fill[black] (3.86,0.5) circle (0.04);
+  \draw[blue!75!black, thick, decorate, decoration={snake, amplitude=1pt, segment length=6pt}] (2.6,-0.5) -- (4.2,-0.5);
+  \node[font=\tiny, red!75!black] at (4.15,0.62) {红};
+  \node[font=\tiny, orange!75!black] at (3.3,-0.05) {黄};
+  \node[font=\tiny, blue!75!black] at (3.4,-0.75) {蓝};
+\end{tikzpicture}

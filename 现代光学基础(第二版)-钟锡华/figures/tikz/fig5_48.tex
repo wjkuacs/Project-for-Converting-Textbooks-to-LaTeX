@@ -1,0 +1,56 @@
+\begin{tikzpicture}[font=\small]
+% (a) Phase domain pulse
+\begin{scope}[shift={(0,4.6)}]
+  \begin{axis}[
+    width=8.6cm, height=2.5cm,
+    axis lines=left,
+    xmin=-0.5, xmax=3.5, ymin=0, ymax=1.18,
+    xtick={1,2}, xticklabels={$2\pi k$,$2\pi(k+1)$},
+    ytick=\empty,
+    xlabel={$\delta$}, ylabel={$I$},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+  ]
+  \addplot[very thick,blue!75!black,samples=300,domain=-0.5:3.5] {
+    abs(sin(deg(pi*x)))<1e-3 ? 1 : (sin(deg(14*pi*x))/(14*sin(deg(pi*x))))^2
+  };
+  \end{axis}
+  \node[below,font=\footnotesize] at (3.6,-0.45) {(a) 相域脉冲};
+\end{scope}
+
+% (b) Space domain pulse
+\begin{scope}[shift={(0,2.3)}]
+  \begin{axis}[
+    width=8.6cm, height=2.5cm,
+    axis lines=left,
+    xmin=-0.5, xmax=3.5, ymin=0, ymax=1.18,
+    xtick={1,2}, xticklabels={$\theta_k$,$\theta_{k+1}$},
+    ytick=\empty,
+    xlabel={$\theta$}, ylabel={$I$},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+  ]
+  \addplot[very thick,red!70!black,samples=300,domain=-0.5:3.5] {
+    abs(sin(deg(pi*x)))<1e-3 ? 1 : (sin(deg(14*pi*x))/(14*sin(deg(pi*x))))^2
+  };
+  \end{axis}
+  \node[below,font=\footnotesize] at (3.6,-0.45) {(b) 空域脉冲};
+\end{scope}
+
+% (c) Time domain pulse
+\begin{scope}[shift={(0,0)}]
+  \begin{axis}[
+    width=8.6cm, height=2.5cm,
+    axis lines=left,
+    xmin=-0.5, xmax=3.5, ymin=0, ymax=1.18,
+    xtick={1,2}, xticklabels={$t_k$,$t_{k+1}$},
+    ytick=\empty,
+    xlabel={$t$}, ylabel={$I$},
+    xlabel style={at={(ticklabel* cs:1.01)},anchor=west,font=\footnotesize},
+  ]
+  \addplot[very thick,green!55!black,samples=300,domain=-0.5:3.5] {
+    abs(sin(deg(pi*x)))<1e-3 ? 1 : (sin(deg(14*pi*x))/(14*sin(deg(pi*x))))^2
+  };
+  \draw[<->,thin] (axis cs:1,0.92) -- (axis cs:2,0.92) node[midway,above,font=\scriptsize] {$\tau$};
+  \end{axis}
+  \node[below,font=\footnotesize] at (3.6,-0.45) {(c) 时域脉冲};
+\end{scope}
+\end{tikzpicture}

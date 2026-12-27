@@ -1,0 +1,89 @@
+\begin{tikzpicture}[
+  scale=0.95, >=Stealth,
+  declare function={
+    U(\x) = 0.35*(0.25*(\x)^4 - (0.2/3)*(\x)^3 - 1.275*(\x)^2) + 1.60;
+  }
+]
+  % ===== Top panel: Potential U(x) =====
+  \begin{scope}[yshift=3.1cm]
+    \draw[->] (-3.0,0) -- (3.3,0) node[right] {$x$};
+    \draw[->] (-2.8,-0.2) -- (-2.8,2.8) node[above] {$U(x)$};
+
+    % Energy levels
+    \draw[dashed, gray!70] (-2.8,0.927) node[left, black, font=\footnotesize] {$E_0$} -- (2.9,0.927);
+    \draw[dashed, gray!70] (-2.8,1.118) node[left, black, font=\footnotesize] {$E_1$} -- (2.9,1.118);
+    \draw[dashed, gray!70] (-2.8,1.600) node[left, black, font=\footnotesize] {$E_2$} -- (2.9,1.600);
+    \draw[dashed, gray!70] (-2.8,2.050) node[left, black, font=\footnotesize] {$E_3$} -- (2.9,2.050);
+
+    % Potential curve
+    \draw[thick, blue!75!black, domain=-2.52:2.72, samples=120]
+      plot (\x, {U(\x)});
+
+    % Critical points markers
+    \fill (-1.5,1.118) circle (1.3pt);
+    \fill (0,1.600) circle (1.3pt);
+    \fill (1.7,0.927) circle (1.3pt);
+
+    % Vertical alignment lines down to phase plane
+    \draw[densely dotted, gray] (-1.5,1.118) -- (-1.5,-3.1);
+    \draw[densely dotted, gray] (0,1.600) -- (0,-3.1);
+    \draw[densely dotted, gray] (1.7,0.927) -- (1.7,-3.1);
+  \end{scope}
+
+  % ===== Bottom panel: Phase plane (x, y) =====
+  \begin{scope}
+    \draw[->] (-3.0,0) -- (3.3,0) node[right] {$x$};
+    \draw[->] (-2.8,-1.85) -- (-2.8,1.95) node[above] {$y$};
+
+    % Equilibrium points
+    \fill (-1.5,0) circle (1.6pt);
+    \fill (0,0) circle (1.6pt);
+    \fill (1.7,0) circle (1.6pt);
+
+    % Small closed loop around right minimum (E = 1.18)
+    \draw[blue!75!black, domain=0.995:2.185, samples=60]
+      plot (\x, {sqrt(max(0, 2*(1.18 - U(\x))))});
+    \draw[blue!75!black, domain=0.995:2.185, samples=60]
+      plot (\x, {-sqrt(max(0, 2*(1.18 - U(\x))))});
+
+    % Medium closed loop around right minimum (E = 1.40)
+    \draw[blue!75!black, domain=0.61:2.305, samples=60]
+      plot (\x, {sqrt(max(0, 2*(1.40 - U(\x))))});
+    \draw[blue!75!black, domain=0.61:2.305, samples=60]
+      plot (\x, {-sqrt(max(0, 2*(1.40 - U(\x))))});
+
+    % Small closed loop around left minimum (E = 1.35)
+    \draw[blue!75!black, domain=-1.995:-0.785, samples=60]
+      plot (\x, {sqrt(max(0, 2*(1.35 - U(\x))))});
+    \draw[blue!75!black, domain=-1.995:-0.785, samples=60]
+      plot (\x, {-sqrt(max(0, 2*(1.35 - U(\x))))});
+
+    % Figure-8 separatrix (E = E2 = 1.60)
+    \draw[thick, red!75!black, domain=-2.128:0, samples=80]
+      plot (\x, {sqrt(max(0, 2*(1.60 - U(\x))))});
+    \draw[thick, red!75!black, domain=-2.128:0, samples=80]
+      plot (\x, {-sqrt(max(0, 2*(1.60 - U(\x))))});
+    \draw[thick, red!75!black, domain=0:2.395, samples=80]
+      plot (\x, {sqrt(max(0, 2*(1.60 - U(\x))))});
+    \draw[thick, red!75!black, domain=0:2.395, samples=80]
+      plot (\x, {-sqrt(max(0, 2*(1.60 - U(\x))))});
+
+    % Outer closed curve (E = E3 = 2.05)
+    \draw[blue!75!black, domain=-2.333:2.567, samples=100]
+      plot (\x, {sqrt(max(0, 2*(2.05 - U(\x))))});
+    \draw[blue!75!black, domain=-2.333:2.567, samples=100]
+      plot (\x, {-sqrt(max(0, 2*(2.05 - U(\x))))});
+
+    % Direction arrows (clockwise: right on y>0, left on y<0)
+    \draw[->, thick, red!75!black] (-1.55, 0.98) -- (-1.35, 0.98);
+    \draw[->, thick, red!75!black] (-1.35,-0.98) -- (-1.55,-0.98);
+    \draw[->, thick, red!75!black] (1.60, 1.16) -- (1.80, 1.16);
+    \draw[->, thick, red!75!black] (1.80,-1.16) -- (1.60,-1.16);
+    \draw[->, blue!75!black] (-0.1, 0.948) -- (0.15, 0.948);
+    \draw[->, blue!75!black] (0.15,-0.948) -- (-0.1,-0.948);
+
+    % Labels
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (1.7, 1.35) {$E_2$};
+    \node[font=\footnotesize, fill=white, inner sep=1pt] at (1.7, 1.72) {$E_3$};
+  \end{scope}
+\end{tikzpicture}

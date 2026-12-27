@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.55]
+    % Helper: draw a 4x4 grid of dots shifted by (#1, 0)
+    % (i) r = 1
+    \begin{scope}[xshift=0cm]
+        \foreach \x in {0,1,2,3}
+            \foreach \y in {0,1,2,3}
+                \fill (\x,\y) circle (2.6pt);
+        \draw[very thick] (1,1) -- (1,2);
+        \node[below, font=\small] at (1.5,-0.55) {(i)};
+    \end{scope}
+
+    % (ii)a r = 2 disjoint
+    \begin{scope}[xshift=5.5cm]
+        \foreach \x in {0,1,2,3}
+            \foreach \y in {0,1,2,3}
+                \fill (\x,\y) circle (2.6pt);
+        \draw[very thick] (1,1) -- (1,2);
+        \draw[very thick] (2,2) -- (3,2);
+        \node[below, font=\small] at (1.5,-0.55) {(ii)a};
+    \end{scope}
+
+    % (ii)b r = 2 sharing a vertex
+    \begin{scope}[xshift=11cm]
+        \foreach \x in {0,1,2,3}
+            \foreach \y in {0,1,2,3}
+                \fill (\x,\y) circle (2.6pt);
+        \draw[very thick] (1,1) -- (1,2) -- (2,2);
+        \node[below, font=\small] at (1.5,-0.55) {(ii)b};
+    \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,51 @@
+\begin{tikzpicture}
+  % Analytical H2+ LCAO curves in atomic units: R in nm (a0 = 0.0529177 nm, Hartree = 27.2114 eV)
+  \begin{axis}[
+    width=7.8cm, height=5.8cm,
+    axis lines=left,
+    axis line style={-Latex},
+    xmin=0, xmax=0.55,
+    ymin=-16.5, ymax=1.2,
+    xtick={0.1, 0.2, 0.3, 0.4, 0.5},
+    ytick={-16, -12, -8, -4, 0},
+    xlabel={$R\,(\mathrm{nm})$},
+    ylabel={$E\,(\mathrm{eV})$},
+    xlabel style={at={(ticklabel* cs:1)}, anchor=south east, yshift=18pt},
+    ylabel style={at={(ticklabel* cs:0.5)}, anchor=south, yshift=4pt},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    clip=false,
+    samples=180
+  ]
+    % Horizontal axis at E=0
+    \draw[thin, -] (axis cs:0, 0) -- (axis cs:0.55, 0);
+    % Asymptote E_1s = -13.6 eV
+    \draw[dashed, gray] (axis cs:0, -13.6) -- (axis cs:0.55, -13.6);
+    \node[above, font=\footnotesize] at (axis cs:0.48, -13.5) {$\mathrm{H} + \mathrm{H}^+$};
+
+    % Exact LCAO formulas with r = R / a0 = x / 0.0529177
+    % Eg (bonding, + sign)
+    \addplot[thick, blue!75!black, domain=0.055:0.53] {
+      -13.6 + 27.2114/(x/0.0529177) * (
+        (1 + x/0.0529177)*exp(-2*x/0.0529177) + (1 - 2*(x/0.0529177)^2/3)*exp(-x/0.0529177)
+      ) / (
+        1 + (1 + x/0.0529177 + (x/0.0529177)^2/3)*exp(-x/0.0529177)
+      )
+    };
+    % Eu (antibonding, - sign)
+    \addplot[thick, red!75!black, domain=0.095:0.53] {
+      -13.6 + 27.2114/(x/0.0529177) * (
+        (1 + x/0.0529177)*exp(-2*x/0.0529177) - (1 - 2*(x/0.0529177)^2/3)*exp(-x/0.0529177)
+      ) / (
+        1 - (1 + x/0.0529177 + (x/0.0529177)^2/3)*exp(-x/0.0529177)
+      )
+    };
+
+    % Equilibrium distance R0 = 0.132 nm
+    \draw[dashed, gray] (axis cs:0.132, 0) -- (axis cs:0.132, -15.37);
+    \node[above, font=\footnotesize] at (axis cs:0.132, 0.05) {$R_0$};
+
+    \node[left, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.115, -7.8) {$E_{\mathrm{g}}(R)$};
+    \node[above right, font=\footnotesize] at (axis cs:0.21, -10.5) {$E_{\mathrm{u}}(R)$};
+  \end{axis}
+\end{tikzpicture}

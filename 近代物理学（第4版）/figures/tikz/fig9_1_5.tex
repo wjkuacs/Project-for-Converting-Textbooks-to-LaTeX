@@ -1,0 +1,48 @@
+\begin{tikzpicture}
+\begin{loglogaxis}[
+    width=0.78\textwidth,
+    height=6.2cm,
+    xmin=0.1, xmax=900,
+    ymin=1, ymax=300,
+    xlabel={$p_{\mathrm{lab}}$ ($\mathrm{GeV}/c$)},
+    ylabel={截面 (mb)},
+    xtick={0.1, 1, 10, 100},
+    ytick={10, 100},
+    grid=both,
+    grid style={line width=0.2pt, gray!25},
+    tick label style={font=\small},
+    label style={font=\small},
+    legend pos=north east,
+]
+% 总截面 π+p total（近似重现 Δ(1232)、Δ(1950) 共振峰与高能平台）
+\addplot[smooth, line width=1.1pt, blue!75!black] coordinates {
+    (0.10, 3) (0.14, 15) (0.18, 45) (0.22, 110) (0.26, 175) (0.30, 200)
+    (0.35, 155) (0.42, 78) (0.50, 35) (0.60, 18) (0.75, 13) (0.90, 20)
+    (1.10, 30) (1.35, 42) (1.60, 36) (2.00, 30) (2.80, 28) (4.00, 26)
+    (6.00, 24.5) (10.0, 23.5) (20.0, 22.8) (50.0, 22.2) (100, 22.5)
+    (200, 23.2) (500, 24.5) (800, 25.0)
+};
+% 弹性散射截面 π+p elastic（示意）
+\addplot[smooth, line width=0.9pt, dashed, red!75!black] coordinates {
+    (0.10, 3) (0.14, 15) (0.18, 45) (0.22, 110) (0.26, 175) (0.30, 200)
+    (0.35, 150) (0.42, 72) (0.50, 28) (0.60, 12) (0.75, 7) (0.90, 8)
+    (1.10, 11) (1.35, 14) (1.60, 10) (2.00, 7.5) (2.80, 6.0) (4.00, 5.2)
+    (6.00, 4.5) (10.0, 4.0) (20.0, 3.6) (50.0, 3.4) (100, 3.3)
+    (200, 3.3) (500, 3.4)
+};
+
+\node[font=\footnotesize, blue!75!black, anchor=south] at (axis cs:140, 27) {$\pi^+\mathrm{p}_{\mathrm{total}}$};
+\node[font=\footnotesize, red!75!black, anchor=north] at (axis cs:35, 3.0) {$\pi^+\mathrm{p}_{\mathrm{elastic}}$};
+\node[font=\footnotesize, anchor=south] at (axis cs:0.30, 205) {$\Delta^{++}$};
+\end{loglogaxis}
+
+% 下方附加质心能量 \sqrt{s} 刻度条
+\begin{scope}[yshift=-1.05cm]
+    \draw[line width=0.6pt] (0, 0) -- (10.2, 0);
+    \node[left, font=\footnotesize] at (0, 0) {$\sqrt{s}$ (GeV)};
+    \foreach \x/\lbl in {0.0/\pi\mathrm{p}, 1.0/1.2, 2.7/2, 4.0/3, 5.0/4, 5.7/5, 6.3/6, 6.8/7, 7.2/8, 7.6/10, 8.6/20, 9.4/30, 10.0/40} {
+        \draw (\x, 0) -- (\x, 0.14);
+        \node[below=1pt, font=\scriptsize] at (\x, 0) {$\lbl$};
+    }
+\end{scope}
+\end{tikzpicture}

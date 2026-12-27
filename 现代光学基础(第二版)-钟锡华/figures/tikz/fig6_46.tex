@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \draw[dashed, gray] (-3.0,0) -- (3.0,0);
+  % Image plane (exact)
+  \draw[thick] (0,-1.1) -- (0,1.1);
+  \node[above] at (0,1.12) {准确像面};
+  \fill (0,0.45) circle (1.3pt);
+  \fill (0,0) circle (1.3pt);
+  \fill (0,-0.45) circle (1.3pt);
+  % Defocused plane
+  \draw[thick, dashed, red!70!black] (1.35,-1.1) -- (1.35,1.1);
+  \node[above, red!70!black] at (1.35,1.12) {$(x'y')$};
+  \node[below, red!70!black, font=\scriptsize] at (1.35,-1.12) {离焦面};
+  % Spherical wavelets from image points overlapping on defocused plane
+  \foreach \y in {-0.45,0,0.45} {
+    \draw[blue!65!black] (0,\y) -- (1.35,\y+0.42);
+    \draw[blue!65!black] (0,\y) -- (1.35,\y-0.42);
+  }
+  \draw[<->] (0,-1.35) -- (1.35,-1.35) node[midway, below] {$\Delta$};
+\end{tikzpicture}

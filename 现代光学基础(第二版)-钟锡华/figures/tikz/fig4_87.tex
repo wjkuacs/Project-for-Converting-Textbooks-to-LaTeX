@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.92]
+  % 两面反射镜
+  \draw[ultra thick] (-1.2,0) -- (0.0,0.6);
+  \draw[ultra thick] (2.4,0) -- (3.6,0.6);
+  \draw[<->] (-0.6,-0.25) -- (3.0,-0.25) node[midway,below,font=\footnotesize] {基线 $h$};
+  % 入射平行光
+  \draw[blue!70!black,->] (-0.6,2.0) -- (-0.6,0.3) -- (-0.6,-1.1);
+  \draw[blue!70!black,->] (3.0,2.0) -- (3.0,0.3) -- (3.0,-1.1);
+  % 光电探测器 P1, P2
+  \node[draw,thick,fill=cyan!12,minimum width=0.9cm,minimum height=0.55cm] (P1) at (-0.6,-1.35) {$P_1$};
+  \node[draw,thick,fill=cyan!12,minimum width=0.9cm,minimum height=0.55cm] (P2) at (3.0,-1.35) {$P_2$};
+  % 放大器与延迟器
+  \node[draw,thick,fill=orange!12,minimum width=0.9cm,minimum height=0.5cm] (T) at (-0.6,-2.35) {延迟 $\tau$};
+  \node[draw,thick,fill=blue!10,minimum width=1.6cm,minimum height=0.7cm] (C) at (1.2,-3.25) {相关积分器};
+  \draw[->,thick] (P1) -- (T);
+  \draw[->,thick] (T) |- (C.west);
+  \draw[->,thick] (P2) |- (C.east);
+  \draw[->,thick,red!75!black] (C.south) -- ++(0,-0.75) node[below] {$\gamma_{12}(\tau)$};
+\end{tikzpicture}

@@ -1,0 +1,593 @@
+\chapter{巨正则系综}
+
+在上一章中，我们发展了正则系综的表述形式，并建立了用以推导一个给定物理系统的各种热力学性质的理论处理方案。这种理论处理方案的有效性，从已讨论过的许多例子就可以看得很清楚。而在本书以后的研究中它的有效性会更加生动地显示出来。但是，对于一些物理和化学问题，正则系综表述形式的适用性毕竟还是有所限制的，因此看来还需要进一步发展更普遍的表述形式。在物理上促进这个理论进一步推广的动力，与微正则系综向正则系综发展的推动力本质上是相同的，这只不过是这个理论发展进程中很自然的下一步罢了。从现实情况来看，不仅仅系统的能量难以“直接”测量得到，粒子数目同样如此。因此，从概念上我们可以把 $N$ 和 $E$ 两者都看成是系统的变量，并把它们的期望值 $\langle N\rangle$ 和 $\langle E\rangle$ 看成与相应的热力学量是等同的。
+
+研究变量 $N$ 和 $E$ 的统计学的方法是不言而喻的。我们可以或者 (i) 认为给定系统 $A$ 是浸没在一个大的粒子与能量库 $A'$ 中，系统与此库可以进行能量与粒子的交换；或者 (ii) 也可以把该系统 $A$ 看作是我们称之为巨正则系综中的一个成员，而巨正则系综是由这个给定系统 $A$ 及其大量的（思维）复本所组成的，系综的成员之间可以互相进行能量的交换和粒子的交换。两种情形的最终结果是渐近相同的。
+
+\section{系统与粒子-能量库之间的平衡}
+
+现在我们来考虑一个给定系统 $A$，它浸没在一个大的粒子与能量库 $A'$ 中，并且它们之间能够同时进行能量交换和粒子交换（参阅图~\ref{fig:4.1}）。经过一段时间之后，假定系统和库达到了相互平衡。然后，按照第 1.3 节讨论过的，这时系统和库将具有共同的温度 $T$ 和共同的化学势 $\mu$。然而，系统 $A$ 在任意时刻 $t$ 能够具有的粒子数和能量分别与总粒子数 $N^{(0)}$ 和总能量 $E^{(0)}$ 的比都是变化的（原则上，这些比值都能够处在 $0$ 和 $1$ 之间的任何值）。如果在某一特定时刻，系统恰处在由粒子数 $N_{r}$ 和能量 $E_{s}$ 所表征的一个状态，这时库中的粒子数为 $N_{r}'$，能量为 $E_{s}'$，于是必然有：
+\begin{equation}
+  N_{r} + N_{r}' = N^{(0)} = \text{常量}, \tag{1}
+\end{equation}
+和
+\begin{equation}
+  E_{s} + E_{s}' = E^{(0)} = \text{常量}. \tag{2}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_1.tex}
+  \caption{一个统计系统浸没在粒子-能量库中}
+  \label{fig:4.1}
+\end{figure}
+
+再则，因为假设库比给定系统大得多，所以具有实际意义的 $N_{r}$ 和 $E_{s}$ 值分别与总量 $N^{(0)}$ 和 $E^{(0)}$ 的比应该是很小的。因此，对于所有的实际场合，我们可以写出\footnote{注意到这里的 $A$ 完全可以是给定系统 $A^{(0)}$ 的一个相对来说很小的“部分”，而 $A'$ 则表示 $A^{(0)}$ 的“其余部分”。这样就能从一个真正实际的角度来理解巨正则系综。}：
+\begin{equation}
+  \frac{N_{r}}{N^{(0)}} = \left(1 - \frac{N_{r}'}{N^{(0)}}\right) \ll 1, \tag{3}
+\end{equation}
+和
+\begin{equation}
+  \frac{E_{s}}{E^{(0)}} = \left(1 - \frac{E_{s}'}{E^{(0)}}\right) \ll 1. \tag{4}
+\end{equation}
+
+现在，按照第 3.1 节中的方法，在任意时刻 $t$，系统 $A$ 处于 $(N_{r}, E_{s})$ 状态的概率 $P_{r,s}$ 将直接地正比于库处于相应的宏观态 $(N_{r}', E_{s}')$ 时能够具有的微观态数 $\Omega'(N_{r}', E_{s}')$。即，
+\begin{equation}
+  P_{r,s} \propto \Omega'(N^{(0)} - N_{r}, E^{(0)} - E_{s}). \tag{5}
+\end{equation}
+再考虑到~(3) 式和~(4) 式，我们可以写出：
+\begin{align}
+  \ln\Omega'(N^{(0)} - N_{r}, E^{(0)} - E_{s})
+  &= \ln\Omega'(N^{(0)}, E^{(0)}) + \left(\frac{\partial\ln\Omega'}{\partial N'}\right)_{N'=N^{(0)}}(-N_{r}) \nonumber\\
+  &\quad + \left(\frac{\partial\ln\Omega'}{\partial E'}\right)_{E'=E^{(0)}}(-E_{s}) + \cdots \nonumber\\
+  &\simeq \ln\Omega'(N^{(0)}, E^{(0)}) - \frac{\mu'}{kT'}N_{r} - \frac{1}{kT'}E_{s}. \tag{6}
+\end{align}
+
+忆及~(1.2.3) 式、(1.2.7) 式、(1.3.3) 式和~(1.3.5) 式，我们注意到，参量 $\mu'$ 和 $T'$ 分别是库的化学势和温度（因而也是该给定系统的化学势和温度）。因此，从~(5) 式和~(6) 式出发，我们求得所希望的结果：
+\begin{equation}
+  P_{r,s} \propto \exp(-\alpha N_{r} - \beta E_{s}). \tag{7}
+\end{equation}
+\begin{equation}
+  \text{这里 } \alpha = -\mu/kT,\quad \beta = 1/kT. \tag{8}
+\end{equation}
+按照归一化条件，它就变为：
+\begin{equation}
+  P_{r,s} = \frac{\exp(-\alpha N_{r} - \beta E_{s})}{\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})}, \tag{9}
+\end{equation}
+分母中的求和遍及系统 $A$ 所有可及的 $(N_{r}, E_{s})$ 状态。注意到我们最后得到的 $P_{r,s}$ 表达式与库的选择无关。
+
+下一节我们将从系综的观点出发来考查上述同一问题。
+
+\section{巨正则系综中的一个系统}
+
+我们现在想象由 $\mathcal{N}$ 个全同系统（这些系统自然可用 $1, 2, \cdots, \mathcal{N}$ 来标记）组成的一个系综，而系综的总粒子数 $\mathcal{N}\overline{N}$ 和总能量 $\mathcal{N}\overline{E}$ 是由这些系统共同分配的\footnote{为了简单起见，我们以下采用 $\overline{N}$ 和 $\overline{E}$ 来代替 $\langle N\rangle$ 和 $\langle E\rangle$。}。令 $n_{r,s}$ 表示在任意时刻 $t$ 具有粒子数 $N_{r}$ 和能量值 $E_{s}$（$r, s = 0, 1, 2, \cdots$）的系统的数目，这样，我们必有：
+\begin{align}
+  \sum_{r,s} n_{r,s} &= \mathcal{N}, \tag{1a}\\
+  \sum_{r,s} n_{r,s} N_{r} &= \mathcal{N}\overline{N}, \tag{1b}\\
+  \sum_{r,s} n_{r,s} E_{s} &= \mathcal{N}\overline{E}. \tag{1c}
+\end{align}
+$n_{r,s}$ 的集合 $\{n_{r,s}\}$ 满足限制条件~(1)，它表示在系综的成员中间粒子和能量分布的可能模式之一。进一步地说，可以有 $W\{n_{r,s}\}$ 种不同方式来实现任何这样的分布模式，这里
+\begin{equation}
+  W\{n_{r,s}\} = \frac{\mathcal{N}!}{\prod_{r,s}(n_{r,s}!)}. \tag{2}
+\end{equation}
+于是，我们就可以定义在同一时刻满足限制条件~(1) 的最概然分布方式 $\{n_{r,s}^{*}\}$，正如在同时满足限制条件~(1) 下求表达式~(2) 的最大值所得到的分布方式那样。经过有关的推导之后（见第 3.2 节），对于一个大系综，我们求得：
+\begin{equation}
+  \frac{n_{r,s}^{*}}{\mathcal{N}} = \frac{\exp(-\alpha N_{r} - \beta E_{s})}{\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})}, \tag{3}
+\end{equation}
+请将它与正则系综的相应表达式~(3.2.10) 作比较。或者我们也可以定义数 $n_{r,s}$ 的期望值（或平均值），即
+\begin{equation}
+  \langle n_{r,s} \rangle = \frac{\sum_{\{n_{r,s}\}}' n_{r,s} W\{n_{r,s}\}}{\sum_{\{n_{r,s}\}}' W\{n_{r,s}\}}, \tag{4}
+\end{equation}
+这里加撇的求和遍及所有遵循条件~(1) 的分布集合。$\langle n_{r,s}\rangle$ 的一个渐近表达式可由达尔文和福勒的方法推导出来——它与第 3.2 节中相应的推导方法唯一的差别在于，在这里我们必须用多个（复）变量来研究。然而推导过程是相类似的，其结果为：
+\begin{equation}
+  \lim_{\mathcal{N}\to\infty} \frac{\langle n_{r,s}\rangle}{\mathcal{N}} \simeq \frac{n_{r,s}^{*}}{\mathcal{N}} = \frac{\exp(-\alpha N_{r} - \beta E_{s})}{\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})}. \tag{5}
+\end{equation}
+此与方程~(4.1.9) 相一致。待定参量 $\alpha$ 和 $\beta$，最终由下列方程式给出：
+\begin{equation}
+  \overline{N} = \frac{\sum_{r,s} N_{r}\exp(-\alpha N_{r} - \beta E_{s})}{\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})} \equiv -\frac{\partial}{\partial\alpha}\left\{\ln\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})\right\}, \tag{6}
+\end{equation}
+和
+\begin{equation}
+  \overline{E} = \frac{\sum_{r,s} E_{s}\exp(-\alpha N_{r} - \beta E_{s})}{\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})} \equiv -\frac{\partial}{\partial\beta}\left\{\ln\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})\right\}, \tag{7}
+\end{equation}
+这里，假定 $\overline{N}$ 和 $\overline{E}$ 是预先赋值的。
+
+\section{统计量的物理意义}
+
+为了在巨正则系综的统计学和所研究系统的热力学之间建立起联系，我们引入一个量 $q$，其定义为：
+\begin{equation}
+  q = \ln\left\{\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})\right\}. \tag{1}
+\end{equation}
+量 $q$ 是参量 $\alpha$ 和 $\beta$ 的函数，且也是所有 $E_{s}$ 的函数\footnote{量 $q$ 是首先由克拉默斯（Kramers）引入的，他称这个量为 $q$ 势。}。取 $q$ 的微分，并利用公式~(4.2.5)、(4.2.6) 和~(4.2.7)，我们得到：
+\begin{equation}
+  \mathrm{d}q = -\overline{N}\,\mathrm{d}\alpha - \overline{E}\,\mathrm{d}\beta - \frac{\beta}{\mathcal{N}}\sum_{r,s}\langle n_{r,s}\rangle\,\mathrm{d}E_{s}, \tag{2}
+\end{equation}
+因此，
+\begin{equation}
+  \mathrm{d}(q + \alpha\overline{N} + \beta\overline{E}) = \beta\left(\frac{\alpha}{\beta}\,\mathrm{d}\overline{N} + \mathrm{d}\overline{E} - \frac{1}{\mathcal{N}}\sum_{r,s}\langle n_{r,s}\rangle\,\mathrm{d}E_{s}\right). \tag{3}
+\end{equation}
+
+为了解释上式右边的项，我们把圆括号内的诸项与热力学第一定律，即
+\begin{equation}
+  \delta Q = \mathrm{d}\overline{E} + \delta W - \mu\,\mathrm{d}\overline{N} \tag{4}
+\end{equation}
+进行比较，这里的各种符号具有它们通常的含义。因此，看来必然有以下对应关系：
+\begin{equation}
+  \delta W = -\frac{1}{\mathcal{N}}\sum_{r,s}\langle n_{r,s}\rangle\,\mathrm{d}E_{s}, \qquad \mu = -\alpha/\beta. \tag{5}
+\end{equation}
+由此我们求得：
+\begin{equation}
+  \mathrm{d}(q + \alpha\overline{N} + \beta\overline{E}) = \beta\,\delta Q. \tag{6}
+\end{equation}
+参量 $\beta$ 是热量 $\delta Q$ 的积分因子，它必等价于绝对温度 $T$ 的倒数。这样，我们可以写出：
+\begin{equation}
+  \beta = \frac{1}{kT}. \tag{7}
+\end{equation}
+因而，
+\begin{equation}
+  \alpha = -\frac{\mu}{kT}. \tag{8}
+\end{equation}
+因此，量 $(q + \alpha\overline{N} + \beta\overline{E})$ 必与热力学量 $S/k$ 是相同的。相应地，我们求得 $q$ 势为：
+\begin{equation}
+  q = \frac{S}{k} - \alpha\overline{N} - \beta\overline{E} = \frac{TS + \mu\overline{N} - \overline{E}}{kT}. \tag{9}
+\end{equation}
+但是，$\mu\overline{N}$ 恒等于吉布斯自由能 $G$，所以它必须等于 $(\overline{E} - TS + PV)$。由此，我们最后求得：
+\begin{equation}
+  q \equiv \ln\left\{\sum_{r,s}\exp(-\alpha N_{r} - \beta E_{s})\right\} = \frac{PV}{kT}. \tag{10}
+\end{equation}
+方程~(10) 是给定系统的热力学和相应的巨正则系综统计学之间的一个根本的纽带，因而它是本章所论述的表述形式中一个最重要的关系式。
+
+为了进一步推导热力学，我们愿引入一个参数 $z$，其定义为：
+\begin{equation}
+  z \equiv \mathrm{e}^{-\alpha} = \mathrm{e}^{\mu/kT}. \tag{11}
+\end{equation}
+一般称参数 $z$ 为系统的逸度。若用 $z$ 来表示时，$q$ 势将取以下形式：
+\begin{align}
+  q &\equiv \ln\left\{\sum_{r,s} z^{N_{r}}\mathrm{e}^{-\beta E_{s}}\right\} \tag{12}\\
+    &= \ln\left\{\sum_{N_{r}=0}^{\infty} z^{N_{r}} Q_{N_{r}}(V, T)\right\} \quad (Q_{0} \equiv 1). \tag{13}
+\end{align}
+因此，我们可以写出：
+\begin{equation}
+  q(z, V, T) \equiv \ln\mathscr{Q}(z, V, T), \tag{14}
+\end{equation}
+\begin{equation}
+  \mathscr{Q}(z, V, T) \equiv \sum_{N_{r}=0}^{\infty} z^{N_{r}} Q_{N_{r}}(V, T) \quad (Q_{0} \equiv 1). \tag{15}
+\end{equation}
+应注意，从~(12) 式推导到~(13) 式时，我们将 $N_{r}$ 保持固定不变，通过推算完成了对能量 $E_{s}$ 的求和，从而导出配分函数 $Q_{N_{r}}(V, T)$。当然，配分函数 $Q_{N_{r}}$ 对 $V$ 的关系是从 $E_{s}$ 对 $V$ 的关系推导出来的。从~(13) 式推导到~(14) 式时，我们（又通过推算）对所有的 $N_{r}$ 数，即 $0, 1, 2, \cdots, \infty$ 进行求和，由此导出系统的巨配分函数 $\mathscr{Q}(z, V, T)$。所以，我们视为与 $PV/kT$ 等同的 $q$ 势，可以由巨配分函数的对数给出。
+
+由此看来，为了计算巨配分函数 $\mathscr{Q}(z, V, T)$，我们必须经历求配分函数 $Q(N, V, T)$ 的整个计算过程。从原则上说，这确实是对的。然而，实际上我们却发现，在很多场合下，对配分函数 $Q$ 进行显式计算是异常困难的，而对巨配分函数 $\mathscr{Q}$ 进行计算却能取得重大的进展。当我们处理的系统中，量子统计学的影响和/或系统中粒子间的相互作用有重要影响时，这种做法就特别有效；见第 6.2 节和第 10.1 节。因而证明了巨正则系综的表述形式具有重大的价值。而且，如能够明确地计算出系统的配分函数的话，则追求巨配分函数的表述形式就没有多大意义了。
+
+我们现在能够来描述从系统的 $q$ 势出发推导给定系统的主要热力学量的整个处理方法。首先，对于系统的压强，我们有：
+\begin{equation}
+  P(z, V, T) = \frac{kT}{V}q(z, V, T) \equiv \frac{kT}{V}\ln\mathscr{Q}(z, V, T). \tag{16}
+\end{equation}
+其次，把 $\overline{N}$ 改写成 $N$，$\overline{E}$ 改写成 $U$，再利用~(4.2.6) 式、(4.2.7) 式和~(11) 式，我们得到：
+\begin{equation}
+  N(z, V, T) = z\left[\frac{\partial}{\partial z}q(z, V, T)\right]_{V,T} = kT\left[\frac{\partial}{\partial\mu}q(\mu, V, T)\right]_{V,T} \tag{17}
+\end{equation}
+和
+\begin{equation}
+  U(z, V, T) = -\left[\frac{\partial}{\partial\beta}q(z, V, T)\right]_{z,V} = kT^{2}\left[\frac{\partial}{\partial T}q(z, V, T)\right]_{z,V}. \tag{18}
+\end{equation}
+在~(16) 式和~(17) 式之间消去 $z$，我们就得到系统的物态方程，即系统的 $(P, V, T)$ 之间的关系。另一方面，在~(17) 式和~(18) 式之间消去 $z$，我们就求得 $U$ 与 $N, V$ 和 $T$ 的函数关系，从而我们很容易按 $(\partial U/\partial T)_{N,V}$ 的关系计算出定容比热。由下式给出亥姆霍兹自由能：
+\begin{align}
+  A &= N\mu - PV = NkT\ln z - kTq(z, V, T) \nonumber\\
+    &= -kT\ln\frac{\mathscr{Q}(z, V, T)}{z^{N}}, \tag{19}
+\end{align}
+这可以与正则系综的亥姆霍兹自由能公式 $[A = -kT\ln Q(N, V, T)]$ 进行比较，也可参见习题 4.2。最后，对于系统的熵，我们有：
+\begin{equation}
+  S = \frac{U - A}{T} = kT\left(\frac{\partial q}{\partial T}\right)_{z,V} - Nk\ln z + kq. \tag{20}
+\end{equation}
+
+\section{实例}
+
+现在我们来研究两个简单例子，其明确目的在于说明 $q$ 势的方法是怎样起作用的。这些例子并不是打算用来证明这个方法的威力，因为这些问题用上章的方法也能同样好地加以解决。只有当我们所研究的问题包含有量子统计效应和粒子间相互作用引起的效应时，这个新方法的真正威力才显示出来，许多这样的问题将在后面的章节中讨论。
+
+这里我们要讨论的第一个问题就是经典的理想气体问题。在第 3.5 节中我们证明过，这个系统的配分函数 $Q_{N}(V, T)$ 可以写成：
+\begin{equation}
+  Q_{N}(V, T) = \frac{[Q_{1}(V, T)]^{N}}{N!}, \tag{1}
+\end{equation}
+其中，$Q_{1}(V, T)$ 可以看成是系统中单粒子的配分函数。首先，我们应该注意到，(1) 式并不意味着对粒子具有内部运动自由度有任何限制；因为如果有内部运动自由度，那也只有通过 $Q_{1}$ 来影响结果。第二，我们应忆及，由于组成气体的粒子实际上是不可分辨的，导致分母中出现因子 $N!$。与粒子的不可分辨性紧密相关的情况，就是粒子都是非定域的这一事实，因为，否则我们就可以通过粒子的位置来分辨它们了。例如，我们可回忆一下在第 3.8 节中研究过的谐振子系统。现在，由于粒子是非定域的，粒子就可以处于可资用空间的任何地方；因此，函数 $Q_{1}$ 将直接地正比于 $V$：
+\begin{equation}
+  Q_{1}(V, T) = Vf(T), \tag{2}
+\end{equation}
+其中，$f(T)$ 仅是温度的函数。从而我们得到气体的巨配分函数：
+\begin{align}
+  \mathscr{Q}(z, V, T) &= \sum_{N_{r}=0}^{\infty} z^{N_{r}} Q_{N_{r}}(V, T) = \sum_{N_{r}=0}^{\infty} \frac{\{zVf(T)\}^{N_{r}}}{N_{r}!} \nonumber\\
+  &= \exp\{zVf(T)\}, \tag{3}
+\end{align}
+由此得出
+\begin{equation}
+  q(z, V, T) = zVf(T). \tag{4}
+\end{equation}
+
+由公式~(4.3.16)—(4.3.20) 导致以下结果：
+\begin{align}
+  P &= zkTf(T), \tag{5}\\
+  N &= zVf(T), \tag{6}\\
+  U &= zVkT^{2}f'(T), \tag{7}\\
+  A &= NkT\ln z - zVkTf(T) \tag{8}
+\end{align}
+和
+\begin{equation}
+  S = -Nk\ln z + zVk\{Tf'(T) + f(T)\}. \tag{9}
+\end{equation}
+在~(5) 式和~(6) 式之间消去 $z$，我们便求得该系统的物态方程：
+\begin{equation}
+  PV = NkT. \tag{10}
+\end{equation}
+我们注意到，不管函数 $f(T)$ 的形式如何，公式~(10) 总是成立的。其次，在~(6) 式和~(7) 式之间消去 $z$ 之后，我们求得：
+\begin{equation}
+  U = NkT^{2}f'(T)/f(T), \tag{11}
+\end{equation}
+由此得出
+\begin{equation}
+  C_{V} = Nk\frac{2Tf(T)f'(T) + T^{2}\{f(T)f''(T) - [f'(T)]^{2}\}}{[f(T)]^{2}}. \tag{12}
+\end{equation}
+在简单的情况下，函数 $f(T)$ 正比于 $T$ 的某一幂次。如果假定 $f(T) \propto T^{n}$，则方程式~(11) 和~(12) 将变为：
+\begin{equation}
+  U = n(NkT), \tag{11a}
+\end{equation}
+和
+\begin{equation}
+  C_{V} = n(Nk). \tag{12a}
+\end{equation}
+因此，在这种情形下，压强正比于气体的能量密度，其比例常数为 $1/n$。读者将记得，在 $n = 3/2$ 时对应于非相对论性气体，而 $n = 3$ 时对应于极端相对论性气体。
+
+最后，在公式~(6) 和~(8)、(9) 之间消去 $z$ 之后，我们就求得 $A$ 和 $S$ 是 $N, V$ 及 $T$ 的函数，这就实质上完成了我们对于经典理想气体的研究。
+
+本节中要研究的第二个问题，就是独立的定域粒子系统的问题。这个模型在某些方面可作为固体的近似。从数学上看，这个问题与谐振子的问题是相类似的。无论何种情形，组成系统的微观实体都是相互可分辨的，这样的一个系统的配分函数 $Q_{N}(V, T)$ 可以写成：
+\begin{equation}
+  Q_{N}(V, T) = [Q_{1}(V, T)]^{N}. \tag{13}
+\end{equation}
+其次，鉴于粒子的定域性质，单个粒子的配分函数 $Q_{1}(V, T)$ 从本质上与系统所占据的体积完全无关。从而我们可写出：
+\begin{equation}
+  Q_{1}(V, T) = \varphi(T), \tag{14}
+\end{equation}
+其中 $\varphi(T)$ 仅是温度的函数，然后，我们得出系统的巨配分函数为：
+\begin{equation}
+  \mathscr{Q}(z, V, T) = \sum_{N_{r}=0}^{\infty} [z\varphi(T)]^{N_{r}} = [1 - z\varphi(T)]^{-1}. \tag{15}
+\end{equation}
+很显然，量 $z\varphi(T)$ 必须保持小于 $1$，使得对 $N_{r}$ 的求和仍然是收敛的。
+
+从方程~(15) 可直截了当地导出系统的热力学特性。首先，我们有：
+\begin{equation}
+  P \equiv \frac{kT}{V}q(z, T) = -\frac{kT}{V}\ln\{1 - z\varphi(T)\}. \tag{16}
+\end{equation}
+因为 $z$ 和 $T$ 两者都是强度量，所以当 $V \to \infty$ 时，(16) 式右边就变成零。因此，在热力学极限情形下，$P = 0$\footnote{我们在后面将看到，$P$ 实际上就像 $\{(\ln N)/N\}$ 一样变为零。}。对于其他重要的热力学量，借助于公式~(4.3.17)—(4.3.20)，我们得到：
+\begin{align}
+  N &= \frac{z\varphi(T)}{1 - z\varphi(T)}, \tag{17}\\
+  U &= \frac{zkT^{2}\varphi'(T)}{1 - z\varphi(T)}, \tag{18}\\
+  A &= NkT\ln z + kT\ln\{1 - z\varphi(T)\}, \tag{19}
+\end{align}
+和
+\begin{equation}
+  S = -Nk\ln z - k\ln\{1 - z\varphi(T)\} + \frac{zkT\varphi'(T)}{1 - z\varphi(T)}. \tag{20}
+\end{equation}
+从~(17) 式，我们易求得：
+\begin{equation}
+  z\varphi(T) = \frac{N}{N + 1} \simeq 1 - \frac{1}{N} \quad (N \gg 1), \tag{21}
+\end{equation}
+因为 $N$ 必是一个大数。由此也得出：
+\begin{equation}
+  1 - z\varphi(T) = \frac{1}{N + 1} \simeq \frac{1}{N}. \tag{22}
+\end{equation}
+把~(21) 式和~(22) 式代入方程~(17)—(20) 后，我们得到：
+\begin{align}
+  U/N &= kT^{2}\varphi'(T)/\varphi(T), \tag{18a}\\
+  A/N &= -kT\ln\varphi(T) + O\left(\frac{\ln N}{N}\right), \tag{19a}
+\end{align}
+和
+\begin{equation}
+  S/Nk = \ln\varphi(T) + T\varphi'(T)/\varphi(T) + O\left(\frac{\ln N}{N}\right). \tag{20a}
+\end{equation}
+若以
+\begin{equation}
+  \varphi(T) = [2\sinh(\hbar\omega/2kT)]^{-1} \tag{23}
+\end{equation}
+代入上述一组公式中，我们就得到关于一维量子力学谐振子系统的结果。另一方面，若以
+\begin{equation}
+  \varphi(T) = kT/\hbar\omega \tag{24}
+\end{equation}
+代入上述一组公式，我们就得到关于一维经典谐振子系统的结果。
+
+作为推论，我们在此可以研究一下固汽平衡的问题。考虑一个具有固汽两相的单成分系统，封闭于体积为 $V$ 的容器中，处在平衡状态下，系统的温度为 $T$。因为两相可以自由地交换粒子，所以当系统达到平衡态时，则要求它们的化学势相等；这也就要求它们也具有一个共同的逸度。这样，方程~(6) 就给出了汽相的逸度 $z_{g}$：
+\begin{equation}
+  z_{g} = \frac{N_{g}}{V_{g}f(T)}, \tag{25}
+\end{equation}
+其中 $N_{g}$ 是汽相中的粒子数，$V_{g}$ 是汽相所占据的体积。在典型的情况下，$V_{g} \simeq V$。另一方面，固相的逸度 $z_{s}$ 是由方程~(21) 给出的，我们有：
+\begin{equation}
+  z_{s} \simeq \frac{1}{\varphi(T)}. \tag{26}
+\end{equation}
+只要使公式~(25) 和公式~(26) 相等，我们就得到汽相中的平衡粒子密度：
+\begin{equation}
+  N_{g}/V_{g} = f(T)/\varphi(T). \tag{27}
+\end{equation}
+这时，若汽相的密度足够低，而系统的温度又是足够高，则蒸汽压强就由下式给出：
+\begin{equation}
+  P_{\mathrm{vapor}} = \frac{N_{g}}{V_{g}}kT = kT\frac{f(T)}{\varphi(T)}. \tag{28}
+\end{equation}
+
+具体地说，我们可以假设汽相是单原子气体，则函数 $f(T)$ 为：
+\begin{equation}
+  f(T) = (2\pi mkT)^{3/2}/h^{3}. \tag{29}
+\end{equation}
+进一步让固相近似地看成是由单一频率 $\omega$ 表征的三维谐振子的集合（爱因斯坦模型），则函数 $\varphi(T)$ 为：
+\begin{equation}
+  \varphi(T) = [2\sinh(\hbar\omega/2kT)]^{-3}. \tag{30}
+\end{equation}
+然而，这里有一个重要的差异。固相中的一个原子比一个自由原子要稳定得多——这就是为什么把一个固体变成彼此分离的自由原子时总是需要一定阈能的理由。令 $\varepsilon$ 表示每个原子的阈能值，这在某种程度意味着分别由函数~(29) 和函数~(30) 导出的能谱 $\varepsilon_{g}$ 和 $\varepsilon_{s}$ 的零点，都要彼此相对位移 $\varepsilon$ 值。当把函数 $f(T)$ 和 $\varphi(T)$ 之间进行严格的比较时，就必须考虑这个差异。结果我们求得蒸汽压强为：
+\begin{equation}
+  P_{\mathrm{vapor}} = kT\left(\frac{2\pi mkT}{h^{2}}\right)^{3/2}[2\sinh(\hbar\omega/2kT)]^{3}\mathrm{e}^{-\varepsilon/kT}. \tag{31}
+\end{equation}
+
+顺便提一下，我们注意到方程~(27) 也给出了形成固相的必要条件。很显然，这个条件是：
+\begin{equation}
+  N > V\frac{f(T)}{\varphi(T)}, \tag{32}
+\end{equation}
+其中 $N$ 是系统中的粒子总数。换句话说，我们需要
+\begin{equation}
+  T \leqslant T_{\mathrm{c}}, \tag{33}
+\end{equation}
+这里 $T_{\mathrm{c}}$ 为特征温度，由下列隐式关系给出：
+\begin{equation}
+  \frac{f(T_{\mathrm{c}})}{\varphi(T_{\mathrm{c}})} = \frac{N}{V}. \tag{34}
+\end{equation}
+一旦出现两相，将由方程~(27) 确定汽相的粒子数 $N_{g}(T)$，而剩余的粒子 $N - N_{g}$ 将组成固相。
+
+\section{巨正则系综的密度涨落和能量涨落：与其他系综的对应关系}
+
+在巨正则系综里，对于系综的任何成员，变量 $N$ 和 $E$ 都可取零和无限大之间的任何值。因此，从表面上看来，巨正则系综与先前讨论的正则系综和微正则系综相比，有着很大的差别。然而，就其热力学而论，由巨正则系综所得的结果，与其他两个系综所得的结果是相同的。因此，不管其表面上的差别如何显著，一个给定物理系统的整个行为，不论该系统是否属于这一类系综或另一类系综，实际上都是相同的。其根本的原因与以下事实有关，即各个物理量随系综成员变化所引起的“相对涨落”实际上是可以忽略不计的。因此，尽管不同的系综对一个给定物理系统所提供的环境并不相同，但是系统的总的行为特性并不会受到显著的影响。
+
+为了更好地理解这一点，我们在此估算一下在巨正则系综里，一个给定物理系统的粒子数密度 $n$ 和能量 $E$ 的相对涨落。我们先回忆一下
+\begin{equation}
+  \overline{N} = \frac{\sum_{r,s} N_{r}\mathrm{e}^{-\alpha N_{r} - \beta E_{s}}}{\sum_{r,s}\mathrm{e}^{-\alpha N_{r} - \beta E_{s}}}, \tag{1}
+\end{equation}
+易得：
+\begin{equation}
+  \left(\frac{\partial\overline{N}}{\partial\alpha}\right)_{\beta, E_{s}} = -\overline{N^{2}} + \overline{N}^{2}. \tag{2}
+\end{equation}
+于是
+\begin{equation}
+  \overline{(\Delta N)^{2}} \equiv \overline{N^{2}} - \overline{N}^{2} = -\left(\frac{\partial\overline{N}}{\partial\alpha}\right)_{T,V} = kT\left(\frac{\partial\overline{N}}{\partial\mu}\right)_{T,V}. \tag{3}
+\end{equation}
+我们从~(3) 式求得粒子密度 $\bar{n}(= \overline{N}/V)$ 的相对方均涨落：
+\begin{equation}
+  \frac{\overline{(\Delta n)^{2}}}{\bar{n}^{2}} = \frac{\overline{(\Delta N)^{2}}}{\overline{N}^{2}} = \frac{kT}{\overline{N}^{2}}\left(\frac{\partial\overline{N}}{\partial\mu}\right)_{T,V}. \tag{4}
+\end{equation}
+使用变量 $v(= V/\overline{N})$，我们可以写作：
+\begin{equation}
+  \frac{\overline{(\Delta n)^{2}}}{\bar{n}^{2}} = \frac{kTv^{2}}{V^{2}}\left(\frac{\partial(V/v)}{\partial\mu}\right)_{T,V} = -\frac{kT}{V}\left(\frac{\partial v}{\partial\mu}\right)_{T}. \tag{5}
+\end{equation}
+为了把这个结果写成一个更常用的形式，我们回忆热力学关系
+\begin{equation}
+  \mathrm{d}\mu = v\,\mathrm{d}P - s\,\mathrm{d}T, \tag{6}
+\end{equation}
+由此 $\mathrm{d}\mu$（$T$ 恒定）$= v\,\mathrm{d}P$。于是~(5) 式可取以下形式：
+\begin{equation}
+  \frac{\overline{(\Delta n)^{2}}}{\bar{n}^{2}} = -\frac{kT}{V}\frac{1}{v}\left(\frac{\partial v}{\partial P}\right)_{T} = \frac{kT}{V}\kappa_{T}, \tag{7}
+\end{equation}
+其中 $\kappa_{T}$ 是系统的等温压缩率。
+
+因此，给定系统的粒子数密度的相对方均根涨落通常为 $O(N^{-1/2})$，因而它是可以忽略的。然而也有例外，如在伴随有相变的情形中我们就会遇到这种例外。在那些情况下，给定系统的压缩率可以变得异常的大，几乎“平坦”的等温线也佐证了这一点。例如，在临界点压缩率发散，因此它不再是强度量。第 1 章和第 14 章所讲述的有限尺度标度论表明，在临界点上，等温压缩率随系统尺度按照 $\kappa_{T}(T_{\mathrm{c}}) \sim N^{\gamma/d\nu}$ 变化，其中 $\gamma$ 和 $\nu$ 是某些临界指数，$d$ 是维度。对于汽液临界点，实验给出 $\kappa_{T}(T_{\mathrm{c}}) \sim N^{0.63}$。相应地，方均密度涨落比 $N^{1/2}$ 更快——在这种情形中大约是 $N^{0.82}$。因此，在相变区域中，特别在临界点处，我们会遭遇超大的系统粒子密度涨落。这样的现象确实存在，它会导致临界乳光现象。很显然，在这样的情况下，巨正则系综的表述形式给出的结果，与从正则系综的表述形式所得出的结果从原则上讲未必是相同的。在这样的情况下，我们将优先考虑巨正则系综表述形式，因为只有它能够提供实际物理情形的正确图像。
+
+我们现在来考查系统能量的涨落。遵循通常的方法步骤，我们求得：
+\begin{equation}
+  \overline{(\Delta E)^{2}} \equiv \overline{E^{2}} - \overline{E}^{2} = -\left(\frac{\partial\overline{E}}{\partial\beta}\right)_{z,V} = kT^{2}\left(\frac{\partial U}{\partial T}\right)_{z,V}. \tag{8}
+\end{equation}
+把~(8) 式表达成更容易理解的形式，我们写出：
+\begin{equation}
+  \left(\frac{\partial U}{\partial T}\right)_{z,V} = \left(\frac{\partial U}{\partial T}\right)_{N,V} + \left(\frac{\partial U}{\partial N}\right)_{T,V}\left(\frac{\partial N}{\partial T}\right)_{z,V}, \tag{9}
+\end{equation}
+其中符号 $N$ 可与符号 $\overline{N}$ 相互交换使用。现在，鉴于
+\begin{equation}
+  N = -\left(\frac{\partial}{\partial\alpha}\ln\mathscr{Q}\right)_{\beta,V}, \qquad U = -\left(\frac{\partial}{\partial\beta}\ln\mathscr{Q}\right)_{\alpha,V}, \tag{10}
+\end{equation}
+我们有
+\begin{equation}
+  \left(\frac{\partial N}{\partial\beta}\right)_{\alpha,V} = \left(\frac{\partial U}{\partial\alpha}\right)_{\beta,V}, \tag{11}
+\end{equation}
+以及因此有
+\begin{equation}
+  \left(\frac{\partial N}{\partial T}\right)_{z,V} = \frac{1}{T}\left(\frac{\partial U}{\partial\mu}\right)_{T,V}. \tag{12}
+\end{equation}
+将~(9) 式和~(12) 式代入~(8) 式，并忆及量 $(\partial U/\partial T)_{N,V}$ 是熟悉的 $C_{V}$，我们得到
+\begin{equation}
+  \overline{(\Delta E)^{2}} = kT^{2}C_{V} + kT\left(\frac{\partial U}{\partial N}\right)_{T,V}\left(\frac{\partial U}{\partial\mu}\right)_{T,V}. \tag{13}
+\end{equation}
+援引~(3.6.3) 式和~(3) 式，我们最终求得
+\begin{equation}
+  \overline{(\Delta E)^{2}} = \langle(\Delta E)^{2}\rangle_{\text{正则}} + \left\{\left(\frac{\partial U}{\partial N}\right)_{T,V}\right\}^{2}\overline{(\Delta N)^{2}}. \tag{14}
+\end{equation}
+
+公式~(14) 具有重要的指导意义，它告诉我们，在巨正则系综中，一个给定系统的能量 $E$ 的方均涨落就等于在正则系综中能量 $E$ 的方均涨落加上现在由于粒子数 $N$ 涨落所产生的贡献。再则，在通常情况下，该系统的能量密度的相对方均根涨落实际上可以忽略不计。然而，在相变区域，这个涨落的数值可以由于公式中的第二项引起异常大的涨落。
+
+\section{热力学相图}
+
+相变的研究是过去 150 年来热力学和统计力学的巨大成就之一。统计力学为材料的各种热力学相的精确模型提供了基础，使得我们能够详细了解相变和临界现象。
+
+凝聚态材料存在各种各样的相，它们依赖于热力学参量，诸如温度、压强、磁场等。我们可以用热力学和统计力学来确定单个相的性质，以及在这些相之间发生的相变的位置和特性。各热力学相对应于相图中的各个区域，在这些区域中，热力学性质是热力学参量的解析函数，而相变是热力学相图中的点、线，或面，在那里热力学性质是非解析的。在本书其余的许多章节中，我们将致力于利用统计力学来解释材料的各种相和相变的性质。
+
+考查相图的结构是有启发意义的。氩（18 号元素）提供了一个好的实例，因为它的相图结构与许多其他材料的相图结构具有相似性，参见图~\ref{fig:4.2}。在适当的温度和压强下，氩的稳定热力学相是固相、液相和汽相。在高温下，存在超临界流体相，它将液相和汽相光滑连接。大多数材料，包括氩，呈现多重固相，特别是在高压和低温下。图~\ref{fig:4.2}(a) 是 $P$-$T$ 平面的相图，其中画出了固液共存线、汽液共存线以及固汽共存线。三条线会合在三相点 $(T_{t}, P_{t})$，汽液共存线在临界点 $(T_{\mathrm{c}}, P_{\mathrm{c}})$ 终结。氩的三相点值和临界点值分别为 $T_{t} = 83.8\,\mathrm{K}, P_{t} = 68.9\,\mathrm{kPa}, T_{\mathrm{c}} = 150.7\,\mathrm{K}$ 和 $P_{\mathrm{c}} = 4.86\,\mathrm{MPa}$。
+
+图~\ref{fig:4.2}(b) 是 $P$-$V$ 平面的相图，画出了共存线上压强与比体积 $v(= V/N)$ 的关系。两图中的虚线指示出三相点压强和临界压强。水平结线是等温线的一些部分，它们跨过共存线，并表示出 $v$ 的不连续性。从底部到顶部结线的顺序依次是：连接固相与液相的升华结线\footnote{此处原书表述如此，物理上应指连接固相与汽相的升华结线。}，连接所有三个相的三相点结线，以及一系列固-液和汽-液结线。请注意：液相和汽相的比体积连续地趋近于对方，并且在临界点两者都等于临界比体积 $v_{\mathrm{c}}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_2.tex}
+  \caption{氩的 (a) $P$-$T$ 相图示意图；(b) $P$-$V$ 相图示意图（都没有按照比例描绘）。这个几何图形对于一大类材料具有一般性。字母 $\mathrm{S, L, V}$ 分别表示固相（solid phase）、液相（liquid phase）和汽相（vapor phase）。}
+  \label{fig:4.2}
+\end{figure}
+
+固相、液相和汽相的性质可以描述如下：
+\begin{itemize}
+  \item 汽相是低密度气体，可用理想气体物态方程 $P = nkT$ 对其做精确描述，修正则由位力展开来描述，请看第 6 章和第 10 章。
+
+  \item 液相是原子之间有强相互作用的稠密流体。流体表现出特有的短程对关联和散射结构，如第 10.7 节将讨论的。图 10.8 给出了通过中子散射确定的氩的结构因子和对关联函数。对于比临界温度 $T_{\mathrm{c}}$ 更高的温度，人们无法区别液相和汽相。在这个超临界相中，密度是温度和压强的光滑函数，从低密度气体光滑地过渡到高密度液体。我们在第 10.1 节到第 10.3 节所阐述的位力展开能够恰当地描述超临界区域。严格讲来，我们只能在汽液共存线上区分液相和汽相，因为我们可以做到不跨越相边界就从一个相光滑演变到另一个相。
+
+  \item 固相是具有长程序的面心立方（fcc）晶体结构，因此正如第 10.7.B 节所描述的那样，散射结构因子会显现布拉格峰。我们在第 7.3 节描述了固相的热力学性质。
+\end{itemize}
+
+在单个相中，所有平衡热力学性质都是热力学参量的解析函数，而相变被定义为相图中平衡热力学性质非解析的地方。共存线，或一级相变线，在 $P$-$T$ 相图中将不同的相分隔开来，就如图~\ref{fig:4.2}(a) 所示的那样。当穿越共存线时，热力学密度是不连续的，我们在图~\ref{fig:4.2}(b) 的 $P$-$V$ 相图中用水平结线来表示之，这些结线将两个相的比体积的不同值连接了起来。一般说来，所有密度，如比体积 $v = V/N$，单粒子的熵 $s = S/N$，内能密度 $u = U/V$ 等，都是不连续地穿越一级相变线的。$P$-$V$ 相图中的共存线的斜率取决于相变潜热和共存相的比体积，请参阅第 4.7 节。在三相点所有三个相共存。
+
+汽液共存线从三相点一直延伸到一级相变线终端的临界点。比体积在汽液共存线上是不连续的，但是在临界点不连续度变为零，此处比体积为 $v_{\mathrm{c}}$；参见图~\ref{fig:4.2}(b)。通过临界点时所有的密度都是 $T$ 和 $P$ 的连续函数。正是这个原因，临界点被称作连续相变，或者，有时被称作二级相变。尽管热力学密度是连续的，但是临界点上的热力学行为是非解析的，因为，例如，比热和等温压缩率两者在临界点上都是发散的。临界点的另一特性是关联长度发散，由此导致一大类材料在临界点上具有普适性质。我们将在第 12—14 章专门讨论临界点理论。
+
+经典统计力学提供了理解各种各样材料的相图和热力学性质的框架。然而，在低温下，当热德布罗意波长 $\lambda = h/\sqrt{2\pi mkT}$ 与分子的平均间距是同一量级时，量子力学和量子统计就扮演了重要的角色。当液氦的温度低于几 K 时，就是这样的情形。图~\ref{fig:4.3} 给出了氦 4 的相图。相图的某些方面和氩的相图相似。氦和氩两者都有汽液共存线，其终端在临界点，两者在低温下也都有结晶的固相。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_3.tex}
+  \caption{氦 4 的 $P$-$T$ 相图示意图。字母 $\mathrm{S, L, V}$ 分别表示固相、液相和汽相。临界点是 $T_{\mathrm{c}} = 5.19\,\mathrm{K}$ 和 $P_{\mathrm{c}} = 227\,\mathrm{kPa} = 2.24\,\mathrm{atm}$。固液共存线始于 $T = 0\,\mathrm{K}$ 的 $P_{s} = 2.5\,\mathrm{MPa} = 25\,\mathrm{atm}$，它并不与汽液共存线相交。$\lambda$ 线是正常液体和超流相之间的连续相变。在汽液共存线上的超流相变温度是 $T_{\lambda} = 2.18\,\mathrm{K}$。}
+  \label{fig:4.3}
+\end{figure}
+
+这两个相图的不同之处，有三点是最需要注意的：氦的固相仅仅存在于压强大于 $P_{s} = 2.5\,\mathrm{MPa} = 25\,\mathrm{atm}$ 的情形% 原书正文误印为 2.5 GPa = 25 atm，已按图 4.3 图注修正为 2.5 MPa
+，氦的液相一直延伸到零温，另外氦 4 在温度低于 $T_{\lambda} = 2.18\,\mathrm{K}$ 时展现超流相。超流相展示出非同寻常的性质：零黏性、量子化流动、传播热模式以及宏观量子相干性。这个超常行为源自于 $^{4}\mathrm{He}$ 原子的玻色-爱因斯坦统计，以及玻色-爱因斯坦凝聚到一个宏观量子态，我们将在第 7.1 节、第 11.2 节到第 11.6 节讨论之。甚至氦 4 的固相都表现出了宏观量子态的迹象：金恩成和陈鸿渭观察到了“超固体”相（Kim and Chan, 2004）。
+
+与之相反的是，$^{3}\mathrm{He}$ 原子遵循费米-狄拉克统计，其在低温下表现出来的行为与 $^{4}\mathrm{He}$ 非常不同。氦 3 相图与氦 4 相图几何上相似，不同点是它的临界温度较低（$T_{\mathrm{c}} = 3.35\,\mathrm{K}$，氦 4 为 $5.19\,\mathrm{K}$），另外形成固相的压强是 $30\,\mathrm{atm}$ 而不是 $25\,\mathrm{atm}$。引人注目的不同之处在于氦 3 在 $1\,\mathrm{K}$ 附近缺少超流相。氦 3 在一直低到大约 $10\,\mathrm{mK}$ 的温度仍然保持为正常流体。氦 3 正常液相的性质可用简并费米气体理论和费米液体理论来描述，我们将在第 8 章和第 11.7、11.8 两节建立这些理论。在 $\mathrm{mK}$ 的温度下，原子在费米面附近会发生 Bardeen, Cooper 和 Schrieffer（BCS）的 $p$ 波配对，由此导致了超流相的形成，我们将在第 11.9 节讨论这个配对理论。
+
+\section{相平衡和克劳修斯-克拉珀龙方程}
+
+材料的相的热力学性质决定了相图的几何。特别地，吉布斯自由能
+\begin{equation}
+  G(N, P, T) = U - TS + PV = A + PV = \mu(P, T)N \tag{1}
+\end{equation}
+确定了相边界的位置。注意到化学势是每个分子的吉布斯自由能，参见习题 4.6 和附录 H。考虑维持在恒定压强 $P$ 和恒定温度 $T$（即等温等压的系集），包含 $N$ 个分子的圆柱体。假设该圆柱体最初包含两个相：汽相（A）和液相（B），这样总的分子数目是 $N = N_{\mathrm{A}} + N_{\mathrm{B}}$，另外吉布斯自由能为 $G = G_{\mathrm{A}}(N_{\mathrm{A}}, P, T) + G_{\mathrm{B}}(N_{\mathrm{B}}, P, T)$。如果在这个压强和温度下这两个相并不共存，那么随着系统趋近于平衡，每相的分子数将发生变化。随着每相分子数的变化，吉布斯自由能的变化量为
+\begin{equation}
+  \mathrm{d}G = \left(\frac{\partial G_{\mathrm{A}}}{\partial N_{\mathrm{A}}}\right)_{T,P}\mathrm{d}N_{\mathrm{A}} + \left(\frac{\partial G_{\mathrm{B}}}{\partial N_{\mathrm{B}}}\right)_{T,P}\mathrm{d}N_{\mathrm{B}} = (\mu_{\mathrm{A}} - \mu_{\mathrm{B}})\,\mathrm{d}N_{\mathrm{A}}, \tag{2}
+\end{equation}
+这里 $\mathrm{d}N_{\mathrm{A}}$ 是处于 A 相的分子数的变化。
+
+达到平衡时吉布斯自由能最小，所以 $\mathrm{d}G \leqslant 0$。如果 $\mu_{\mathrm{A}} > \mu_{\mathrm{B}}$，则当系统趋近平衡时处于 B 相的分子数将增加，而处于 A 相的分子数将减少。如果 $\mu_{\mathrm{A}} < \mu_{\mathrm{B}}$，则处于 A 相的分子数将增加，而处于 B 相的分子数将减少。如果化学势是相等的，那么吉布斯自由能不依赖于两相的分子数。因此，在二相共存时，化学势是相等的：
+\begin{equation}
+  \mu_{\mathrm{A}} = \mu_{\mathrm{B}}. \tag{3}
+\end{equation}
+
+让我们考虑一个熟悉的例子，水。在正常压强和温度下，水有三相：液态水、固态冰，以及水蒸气，它的 $P$-$T$ 相图类似于图~\ref{fig:4.2}(a) 所示的氩的相图——而水的 $P$-$V$ 相图多少有点差异，这是因为水的液相密度大于固态冰的密度；参见习题 4.15 和 4.20。在 $1\,\mathrm{atm}$ 压强下，水和水蒸气在“沸点” $T = 100^{\circ}\mathrm{C}$ 共存——沸腾是一个非平衡过程，当温度所对应的平衡气压等于局部大气压时，就开始沸腾了。考虑一个 $T = 99^{\circ}\mathrm{C}$ 的水和水蒸气的二相样品。我们很容易在等容系集中制造出既包含水，也包含水蒸气的样品。如果体积足够大，那么液态水就会不断蒸发，直到水蒸气压强达到这个温度下的共存压强 $P_{\sigma}(99^{\circ}\mathrm{C}) = 0.965\,\mathrm{atm}$。如果令外加压强增加到 $P = 1\,\mathrm{atm}$，并保持在这个值上，同时保持温度 $T = 99^{\circ}\mathrm{C}$ 恒定，系统就会脱离平衡。在恒定压强下，随着水蒸气凝结为液相，系统的体积随之减小，最终水蒸气全部变为液态水，系统回到平衡。这一过程中吉布斯自由能不断减小，一直减小到平衡值，该值是由这个压强和温度下液态水的化学势决定的。
+
+另一方面，如果 $T = 100^{\circ}\mathrm{C}, P = 1\,\mathrm{atm}$，液相和汽相的化学势是相等的，因此水蒸气和液态水的任意组合都具有相同的吉布斯自由能，随着热量的增加或减少，水和蒸气的比例将会发生变化。水的蒸发潜热 $L_{v} = 540\,\mathrm{cal/g} = 2260\,\mathrm{kJ/kg}$，这是液体变成蒸气所需要的热量。
+
+共存压强 $P_{\sigma}(T)$ 勾勒出了 $P$-$T$ 平面上任意两相之间的相边界，就如图~\ref{fig:4.2}(a) 所示的那样。从~(3) 式可知，共存压强遵循：
+\begin{equation}
+  \mu_{\mathrm{A}}(P_{\sigma}(T), T) = \mu_{\mathrm{B}}(P_{\sigma}(T), T). \tag{4}
+\end{equation}
+下式给出了化学势导数的关系
+\begin{equation}
+  \left(\frac{\partial\mu_{\mathrm{A}}}{\partial T}\right)_{P} + \left(\frac{\partial\mu_{\mathrm{A}}}{\partial P}\right)_{T}\frac{\mathrm{d}P_{\sigma}}{\mathrm{d}T} = \left(\frac{\partial\mu_{\mathrm{B}}}{\partial T}\right)_{P} + \left(\frac{\partial\mu_{\mathrm{B}}}{\partial P}\right)_{T}\frac{\mathrm{d}P_{\sigma}}{\mathrm{d}T}, \tag{5}
+\end{equation}
+其中每个粒子的熵 $s = S/N$ 和比体积 $v = V/N$ 分别为
+\begin{align}
+  s &= -\left(\frac{\partial\mu}{\partial T}\right)_{P}, \tag{6a}\\
+  v &= \left(\frac{\partial\mu}{\partial P}\right)_{T}; \tag{6b}
+\end{align}
+参见~(4.5.6) 式。(5)、(6) 两式给出了克劳修斯-克拉珀龙方程
+\begin{equation}
+  \frac{\mathrm{d}P_{\sigma}}{\mathrm{d}T} = \frac{s_{\mathrm{B}} - s_{\mathrm{A}}}{v_{\mathrm{B}} - v_{\mathrm{A}}} = \frac{\Delta s}{\Delta v} = \frac{L}{T\Delta v}, \tag{7}
+\end{equation}
+其中 $L = T\Delta s$ 是每个粒子的潜热。共存曲线的斜率依赖于每粒子熵和每粒子体积的不连续性。(7) 式可广泛应用于所有一级相变，也可用它来确定共存曲线与温度的函数关系；参见第 4.4 节，习题 4.11 和 4.14 到 4.16。
+
+在三相点，三个相的化学势相等
+\begin{equation}
+  \mu_{\mathrm{A}} = \mu_{\mathrm{B}} = \mu_{\mathrm{C}}. \tag{8}
+\end{equation}
+三条共存线决定了三相点。由于 $\Delta s_{\mathrm{AB}} + \Delta s_{\mathrm{BC}} + \Delta s_{\mathrm{CA}} = 0$ 和 $\Delta v_{\mathrm{AB}} + \Delta v_{\mathrm{BC}} + \Delta v_{\mathrm{CA}} = 0$，这三条线的斜率是有联系的。这确保了每一条分隔两相的共存线都在三相点处“指向”第三个相；参见习题 4.17。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[4.1.] 试证明在巨正则系综中，一个系统的熵为：
+  \[
+    S = -k\sum_{r,s} P_{r,s}\ln P_{r,s},
+  \]
+  其中，$P_{r,s}$ 是由方程~(4.1.9) 所给定的。
+
+  \item[4.2.] 试证明下面论述的正确性，并解释其结果的物理意义，即“在热力学极限情况下（当系统的广延特性变成无限大，而其强度特性保持不变），只要考虑以下求和
+  \[
+    \sum_{N_{r}=0}^{\infty} z^{N_{r}} Q_{N_{r}}(V, T)
+  \]
+  中最大的项，就可以计算出系统的 $q$ 势。”
+
+  \item[4.3.] 已知在体积为 $V^{(0)}$ 的容器中包含 $N^{(0)}$ 个分子，假设各种分子的位置之间不存在任何关联，试计算在（位于容器任何地方）一个体积为 $V$ 的区域中精确地包含 $N$ 个分子的概率 $P(N, V)$。
+  \begin{enumerate}
+    \item[(a)] 试证明 $\overline{N} = N^{(0)}p$ 和 $(\Delta N)_{p}$ 的根 $\cong \{N^{(0)}p(1 - p)\}^{1/2}$，其中 $p = V/V^{(0)}$。
+    \item[(b)] 试证明，倘若 $N^{(0)}p$ 和 $N^{(0)}(1 - p)$ 两者都是大数，则函数 $P(N, V)$ 将采取高斯型分布。
+    \item[(c)] 最后，倘若 $p \ll 1$ 和 $N \ll N^{(0)}$，试证明，分布函数 $P(N, V)$ 将采用泊松型分布：
+    \[
+      P(N) = \mathrm{e}^{-\overline{N}}\frac{\overline{N}^{N}}{N!}.
+    \]
+  \end{enumerate}
+
+  \item[4.4.] 在巨正则系综里一个系统精确地具有 $N$ 个粒子的概率由
+  \[
+    p(N) = \frac{z^{N}Q_{N}(V, T)}{\mathscr{Q}(z, V, T)}
+  \]
+  所给出。
+
+  试证明这个论述是正确的，并求证在经典理想气体的情况，在巨正则系综中诸成员之间的粒子数分布为泊松型分布。试从一般公式~(4.5.3) 和从泊松型分布分别算出此系统的 $(\Delta N)$ 的方均根值。
+
+  \item[4.5.] 试证：巨正则系综中的系统，其熵的表达式~(4.3.20) 也可写作
+  \[
+    S = k\left[\frac{\partial}{\partial T}(Tq)\right]_{\mu, V}.
+  \]
+
+  \item[4.6.] 定义等压配分函数：
+  \[
+    Y_{N}(P, T) = \frac{1}{\lambda^{3}}\int_{0}^{\infty} Q_{N}(V, T)\mathrm{e}^{-\beta PV}\,\mathrm{d}V.
+  \]
+  试证明：在热力学极限下吉布斯自由能~(4.7.1) 正比于 $\ln Y_{N}(P, T)$。试估算经典理想气体的等压配分函数，并证明 $PV = NkT$。
+
+  [式中 $\lambda^{3}$ 是热德布罗意波长的立方，该因子只是使配分函数无量纲化，在热力学极限下对吉布斯自由能并没有贡献。]
+
+  \item[4.7.] 考虑一个无相互作用的双原子分子所组成的经典系统，整个系统处于温度为 $T$、体积为 $V$ 的盒子内。单个分子的哈密顿函数由下式给出：
+  \[
+    H(\bm{r}_{1}, \bm{r}_{2}, \bm{p}_{1}, \bm{p}_{2}) = \frac{1}{2m}(p_{1}^{2} + p_{2}^{2}) + \frac{1}{2}K|\bm{r}_{1} - \bm{r}_{2}|^{2},
+  \]
+  试研究这个系统的热力学特性，包括 $\langle r_{12}^{2}\rangle$ 对 $T$ 的依存关系。
+
+  \item[4.8.] 试确定“磁化”原子（具有 $J = \frac{1}{2}$ 和 $g = 2$）的一个汽相系统的巨正则配分函数，这些原子除了具有动能之外，还可以具有磁势能等于 $\mu_{\mathrm{B}}H$ 或 $-\mu_{\mathrm{B}}H$，视它们与外加磁场 $H$ 的取向而定。试推导该系统的磁化强度的表达式，并计算当磁场在恒定体积和恒定温度下从 $H$ 降为零时会释放出多少热量？
+
+  \item[4.9.] 通过建立系统的巨配分函数，试讨论固汽两相的平衡问题（参看第 4.4 节）。
+
+  \item[4.10.] 在有 $N_{0}$ 个吸附中心的表面上，有 $N(\leqslant N_{0})$ 个气体分子吸附在它上面，试证明吸附分子的化学势为：
+  \[
+    \mu = kT\ln\frac{N}{(N_{0} - N)a(T)},
+  \]
+  其中 $a(T)$ 为单个吸附分子的配分函数。试通过构造该系统的配分函数和巨配分函数来求解这个问题。
+
+  （忽略被吸附分子间的相互作用。）
+
+  \item[4.11.] 试讨论在一个单成分系统内汽相和吸附相之间的平衡状态。试证明在汽相中的压强由朗谬尔方程
+  \[
+    P_{g} = \frac{\theta}{1 - \theta} \times (\text{某一温度函数})
+  \]
+  给出，其中 $\theta$ 是在系统平衡时被吸附分子所占据的吸附位置的比例。
+
+  \item[4.12.] 试证明对于巨正则系综中的系统具有以下关系：
+  \[
+    \{\overline{(NE)} - \overline{N}\overline{E}\} = \left(\frac{\partial U}{\partial N}\right)_{T,V}\overline{(\Delta N)^{2}}.
+  \]
+
+  \item[4.13.] 量 $J$ 定义为：
+  \[
+    J = E - N\mu = TS - PV.
+  \]
+  试证明，对于巨正则系综中的系统，有以下结果：
+  \[
+    \overline{(\Delta J)^{2}} = kT^{2}C_{V} + \left\{\left(\frac{\partial U}{\partial N}\right)_{T,V} - \mu\right\}^{2}\overline{(\Delta N)^{2}}.
+  \]
+
+  \item[4.14.] 假设水的汽化潜热 $L_{v} = 2260\,\mathrm{kJ/kg}$ 与温度无关，另外液相的比体积与汽相的比体积 $v_{\text{汽}} = kT/P_{\sigma}(T)$ 相比可忽略不计，对克劳修斯-克拉珀龙方程~(4.7.7) 做积分，以求出共存压强与温度的函数关系。把你的结果与实验测得的水从三相点到 $200^{\circ}\mathrm{C}$ 的蒸气压做比较。$373\,\mathrm{K}$ 下的平衡蒸气压是 $101\,\mathrm{kPa} = 1\,\mathrm{atm}$。
+
+  \item[4.15.] 假设冰的升华潜热 $L_{s} = 2833\,\mathrm{kJ/kg}$ 与温度无关，另外固相的比体积与汽相的比体积 $v_{\text{汽}} = kT/P_{\sigma}(T)$ 相比可忽略不计，对克劳修斯-克拉珀龙方程~(4.7.7) 做积分，以求出共存压强与温度的函数关系。把你的结果与实验测得的冰从 $T = 0$ 到三相点的蒸气压做比较。在三相点的平衡蒸气压是 $612\,\mathrm{Pa}$。
+
+  \item[4.16.] 试计算水在三相点 $T = 273.16\,\mathrm{K}$ 附近的固液相变线的斜率，给定融化的潜热是 $80\,\mathrm{cal/g}$，水的密度为 $1.00\,\mathrm{g/cm}^{3}$，冰的密度为 $0.92\,\mathrm{g/cm}^{3}$。估算 $P = 100\,\mathrm{atm}$ 时的融化温度。
+
+  \item[4.17.] 试证明克劳修斯-克拉珀龙方程~(4.7.7) 确保了材料的每一根共存线都在三相点处“触及”第三个相；例如，固汽共存线的斜率值处于固液共存线和汽液共存线的斜率值之间。
+
+  \item[4.18.] 利用图~\ref{fig:4.3} 所示的 $P$-$T$ 相图示意图，试画出氦 4 的 $P$-$V$ 相图示意图。
+
+  \item[4.19.] 利用在共存线上不同的两个相的压强 $P(\mu, T)$ 相等这一事实，试推导共存化学势的斜率与温度之间的函数关系，它与克劳修斯-克拉珀龙方程~(4.7.7) 等价。
+
+  \item[4.20.] 考虑到水的液相质量密度大于固相质量密度这一事实，试作出其 $P$-$T$ 与 $P$-$V$ 相图示意图。
+\end{enumerate}

@@ -1,0 +1,45 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95, font=\small]
+  % 左图：同相位本征振动 Q_2 = 0 (q_1 = q_2)
+  \begin{scope}
+    \fill[pattern=north east lines, pattern color=gray!60] (-1.6,0) rectangle (1.6,0.2);
+    \draw[thick] (-1.6,0) -- (1.6,0);
+    \coordinate (A1) at (-0.75,0);
+    \coordinate (A2) at (0.75,0);
+    \fill (A1) circle (1.6pt) (A2) circle (1.6pt);
+    \draw[dashed, gray] (A1) -- ++(0,-2.1);
+    \draw[dashed, gray] (A2) -- ++(0,-2.1);
+    \coordinate (P1) at ($(A1)+(-70:2.0)$);
+    \coordinate (P2) at ($(A2)+(-70:2.0)$);
+    \draw[thick] (A1) -- (P1) (A2) -- (P2);
+    \draw[thick, blue!70!black, decorate, decoration={coil, aspect=0.45, segment length=4pt, amplitude=2.8pt}]
+      (P1) -- (P2);
+    \filldraw[fill=blue!75!black, draw=black] (P1) circle (3.2pt);
+    \filldraw[fill=blue!75!black, draw=black] (P2) circle (3.2pt);
+    % 运动方向箭头（同向）
+    \draw[<->, red!75!black, thick] ($(P1)+(-0.35,-0.32)$) -- ($(P1)+(0.35,-0.32)$);
+    \draw[<->, red!75!black, thick] ($(P2)+(-0.35,-0.32)$) -- ($(P2)+(0.35,-0.32)$);
+    \node[below] at (0,-2.45) {$q_1 = q_2\ (\omega_1 = 1)$};
+  \end{scope}
+
+  % 右图：反相位本征振动 Q_1 = 0 (q_1 = -q_2)
+  \begin{scope}[xshift=4.6cm]
+    \fill[pattern=north east lines, pattern color=gray!60] (-1.6,0) rectangle (1.6,0.2);
+    \draw[thick] (-1.6,0) -- (1.6,0);
+    \coordinate (B1) at (-0.75,0);
+    \coordinate (B2) at (0.75,0);
+    \fill (B1) circle (1.6pt) (B2) circle (1.6pt);
+    \draw[dashed, gray] (B1) -- ++(0,-2.1);
+    \draw[dashed, gray] (B2) -- ++(0,-2.1);
+    \coordinate (R1) at ($(B1)+(-110:2.0)$);
+    \coordinate (R2) at ($(B2)+(-70:2.0)$);
+    \draw[thick] (B1) -- (R1) (B2) -- (R2);
+    \draw[thick, blue!70!black, decorate, decoration={coil, aspect=0.45, segment length=5.2pt, amplitude=2.5pt}]
+      (R1) -- (R2);
+    \filldraw[fill=blue!75!black, draw=black] (R1) circle (3.2pt);
+    \filldraw[fill=blue!75!black, draw=black] (R2) circle (3.2pt);
+    % 运动方向箭头（反向）
+    \draw[->, red!75!black, thick] ($(R1)+(0.25,-0.32)$) -- ($(R1)+(-0.35,-0.32)$);
+    \draw[->, red!75!black, thick] ($(R2)+(-0.25,-0.32)$) -- ($(R2)+(0.35,-0.32)$);
+    \node[below] at (0,-2.45) {$q_1 = -q_2\ (\omega_2 = \sqrt{1+2\alpha})$};
+  \end{scope}
+\end{tikzpicture}

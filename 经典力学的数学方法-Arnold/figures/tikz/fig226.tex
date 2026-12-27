@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Outer domain G
+  \draw[thick] (0,0) circle (1.75);
+  \node at (1.62, -1.32) {$G$};
+
+  % Inner domain G - alpha
+  \draw[thick, dashed, blue!60!black] (0,0) circle (1.32);
+  \node[font=\small] at (-1.45, 1.45) {$G-\alpha$};
+  \draw[thin, gray!70!black] (-1.05, 1.32) -- (-0.82, 1.02);
+
+  % Averaged curve J(t)
+  \draw[thick, blue!75!black, domain=-0.9:0.9, samples=60]
+    plot (\x, {0.35*\x*\x + 0.48*\x - 0.35});
+  \node[fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt, text=blue!75!black, font=\small] at (0.55, -0.48) {$\bm{J}(t)$};
+
+  % Transformed smooth curve P(t)
+  \draw[thick, green!55!black, domain=-0.9:0.9, samples=60]
+    plot (\x, {0.38*\x*\x + 0.54*\x - 0.08});
+  \node[fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt, text=green!55!black, font=\small] at (0.48, 0.78) {$\bm{P}(t)$};
+
+  % Oscillating curve I(t) around P(t)
+  \draw[thick, red!75!black, domain=-0.9:0.9, samples=220]
+    plot (\x, {0.38*\x*\x + 0.54*\x - 0.08 + 0.11*sin(\x*1400)});
+  \node[fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt, text=red!75!black, font=\small] at (-0.52, 0.36) {$\bm{I}(t)$};
+\end{tikzpicture}

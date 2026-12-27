@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.82, >=Latex]
+  % (a) Refractive index profile n(y) over hot ground
+  \begin{scope}[shift={(-2.2,0)}]
+    \draw[->] (1.2,0) -- (0,0) node[below, font=\scriptsize] {$n$};
+    \draw[->] (0,0) -- (0,3.2) node[above, font=\scriptsize] {$y$};
+    \draw[thick, blue!70!black, domain=0:2.9, samples=50]
+      plot ({0.95*(1-exp(-1.1*\x))}, \x);
+    \node[below, font=\scriptsize] at (0.95,0) {$1.10$};
+    \node[below, font=\scriptsize] at (0,0) {$1.00$};
+    \node[font=\small] at (0.6,-1.6) {(a)};
+  \end{scope}
+
+  % (b) Ray trajectories for inferior mirage (desert oasis)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (0,0) -- (5.2,0) node[below, font=\scriptsize] {$x/\mathrm{m}$};
+    \draw[->] (0,-1.4) -- (0,3.2) node[above, font=\scriptsize] {$y/\mathrm{m}$};
+    \foreach \y/\lbl in {0.8/1, 1.6/2, 2.4/3} {
+      \draw[thin] (-0.08,\y) -- (0.08,\y) node[left, font=\scriptsize] {$\lbl$};
+    }
+    \foreach \x/\lbl in {1.2/5, 2.4/10, 3.6/15} {
+      \draw[thin] (\x,-0.08) -- (\x,0.08) node[below, font=\scriptsize] {$\lbl$};
+    }
+    % Object point P
+    \coordinate (P) at (0,2.2);
+    \fill (P) circle (1.6pt) node[left, font=\scriptsize] {$P$};
+    % Rays bending upward
+    \draw[thin] (P) .. controls (1.2,0.5) and (2.6,0.5) .. (4.4,2.45);
+    \draw[thin] (P) .. controls (1.6,1.1) and (3.0,1.4) .. (4.4,2.45);
+    \draw[thin] (P) .. controls (1.0,1.1) and (2.2,1.6) .. (4.0,2.6);
+    % Observer A & virtual inverted image P'
+    \coordinate (A) at (4.4,2.45);
+    \coordinate (Pp) at (1.8,-0.85);
+    \fill (A) circle (1.6pt) node[above left, font=\scriptsize] {$A$};
+    \fill (Pp) circle (1.6pt) node[below right, font=\scriptsize] {$P'$};
+    \draw[dashed, thick, red!70!black] (A) -- (Pp);
+    \node[font=\small] at (2.6,-1.6) {(b)};
+  \end{scope}
+\end{tikzpicture}

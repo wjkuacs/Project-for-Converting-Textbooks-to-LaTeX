@@ -1,0 +1,386 @@
+\chapter{实验事实}
+\label{ch:01}
+
+\begin{tcolorbox}[colback=blue!4!white, colframe=blue!45!black, title={第一部分导言：牛顿力学}]
+  牛顿力学研究质点组在三维欧氏空间中的运动。牛顿力学的基本概念和定理（甚至在用笛卡尔坐标表述时）对于这个空间的 6 维\footnotemark{}欧氏运动群都是不变的。
+
+  一个有势的牛顿力学系可以用质点的质量和力学系的位能来表述。保持位能不变的空间中的运动对应于各种守恒律。
+
+  牛顿运动方程使我们能完全解出一系列重要的力学问题，包括在有心力场中的运动问题。
+\end{tcolorbox}
+\footnotetext{对更大的伽里略时空变换群也是不变的。}
+
+我们将在本章中给出作为力学基础的实验事实：伽里略相对性原理和牛顿微分方程。我们要考查由相对性原理所加于运动方程上的限制，还要举出一些简单例子。
+
+\section{\S 1\quad 相对性原理和决定性原理}
+\label{sec:01}
+
+我们将在本节中介绍和讨论惯性参考系（坐标系）的概念。本节内容的数学提法将在下一节给出。
+
+经典力学的基础是一些实验事实\footnote{所有这些“实验事实”都只是近似为真，而可用更精确的实验推翻。为了避免叙述繁冗，以下我们不再讲这一点，讲到我们的数学模型时，都当它们是精确地描写了物理现象的。}。我们将列出其中的几个。
+
+\subsection*{A\quad 空间与时间}
+
+我们所在的空间是三维欧氏空间，时间则是一维的。
+
+\subsection*{B\quad 伽里略相对性原理}
+
+存在一些参考系（坐标系）称为惯性系，它们有以下两个性质：
+\begin{enumerate}
+  \item 在所有惯性系中，一切自然规律在任何时刻都相同。
+  \item 相对于一个惯性系作匀速直线运动的一切参考系也都是惯性系。
+\end{enumerate}
+
+换句话说，如果附着在地球上的参考系是惯性系，那么在一个相对地球作匀速直线运动的列车上，实验者完全在列车内作任何实验都不能使他觉察到列车的运动。
+
+事实上，附着在地球上的参考系只是近似的是惯性系。附着在太阳或其它恒星等上的参考系则更接近于惯性系。
+
+\subsection*{C\quad 牛顿的决定性原理}
+
+一个力学系的初始状态（即其中各点在某一时刻的位置与速度的总体）唯一地决定其运动。
+
+因为我们很早就认识到这一点，所以很难怀疑这个事实。可以想像这样一个世界，在其中为了决定一个系统的未来还需要知道其初始时刻的加速度，但是经验表明，我们的世界\textbf{并不是}这样。
+
+\section{\S 2\quad 伽里略群和牛顿方程}
+\label{sec:02}
+
+在本节中我们将定义和研究伽里略时空变换群，然后我们考虑牛顿方程以及它对于伽里略变换的不变性质对方程右方所加的最简单的限制\footnote{不需要第一节论断的数学表述的读者可以略去本节。}。
+
+\subsection*{A\quad 记号}
+
+我们用 $\R$ 记全体实数的集合。用 $\R^n$ 记 $n$ 维实矢量空间。
+
+$n$ 维仿射空间 $A^n$ 与 $\R^n$ 的区别在于它没有“固定原点”。群 $\R^n$ 可以作为平移群作用在 $A^n$ 上（图~\ref{fig:001}）：
+% 注：中译本原书印刷误作 a + b \in R^n，按英文原版 GTM 60 及下文校正为 a + b \in A^n
+\[
+  a \to a + \bm{b}, \qquad a \in A^n, \quad \bm{b} \in \R^n, \quad a + \bm{b} \in A^n.
+\]
+［所以 $A^n$ 中两点的和没有定义，但其差有定义而且是 $\R^n$ 中的一个矢量］。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig001.tex}
+  \caption{平移}
+  \label{fig:001}
+\end{figure}
+
+矢量空间 $\R^n$ 上的一个欧氏构造就是一个正定对称双线性形式，称为数量积。数量积使我们能定义相应的仿射空间 $A^n$ 中两点的距离：
+\[
+  \rho(x, y) = \|x - y\| = \sqrt{(x - y, x - y)}.
+\]
+仿射空间带上这个距离函数就叫做欧氏空间并记作 $E^n$。
+
+\subsection*{B\quad 伽里略构造}
+
+伽里略时空构造包含以下三要素：
+
+\begin{enumerate}
+  \item \textbf{宇宙}——这是一个四维仿射\footnote{以前，对宇宙并不赋以仿射构造而赋以线性构造（即宇宙的地心系统）。}空间 $A^4$。$A^4$ 中的点称为世界点或事件。宇宙 $A^4$ 中的平移构成一个矢量空间 $\R^4$。
+
+  \item \textbf{时间}——这是一个线性映射 $t: \R^4 \to \R$，由宇宙的平移矢量空间映到实的“时间轴”。由事件 $a \in A^4$ 到事件 $b \in A^4$ 的时间间隔即数 $t(b - a)$（图~\ref{fig:002}）。若 $t(b - a) = 0$，就说事件 $a$ 和 $b$ 是同时的。
+
+  与一个固定事件同时的事件之集合是 $A^4$ 的一个三维仿射子空间。它叫做同时事件空间 $A^3$。
+
+  映射 $t$ 的核由 $A^4$ 的这样一些平移构成，它们把某一事件（从而也将每个事件）变为与它同时的事件。这个核是矢量空间 $\R^4$ 的一个 $3$ 维线性子空间 $\R^3$。
+
+  \item \textbf{同时事件的距离}
+  \[
+    \rho(a, b) = \|a - b\| = \sqrt{(a - b, a - b)}, \qquad a, b \in A^3,
+  \]
+  由 $\R^3$ 上的数量积给出。这个距离使每个同时事件空间都成为 $3$ 维欧氏空间 $E^3$。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig002.tex}
+  \caption{时间 $t$ 的间隔}
+  \label{fig:002}
+\end{figure}
+
+具有伽里略时空构造的空间 $A^4$ 称为伽里略空间。
+
+可以谈到在不同位置同时发生的两个事件，但是“在三维空间同一位置上发生的不同时事件 $a, b \in A^4$”这种说法没有意义，因为我们没有选定一个坐标系。
+
+伽里略群就是伽里略空间中保持其构造的一切变换所成的群。这个群的元素称为伽里略变换。所以，伽里略变换就是 $A^4$ 中保持时间间隔和同时事件的距离不变的仿射变换。
+
+\par\medskip\noindent\textbf{例}\quad 考虑时间轴 $t$ 和一个三维矢量空间 $\R^3$ 的直积\footnote{提一下，两个集合 $A$ 和 $B$ 的直积就是有序对 $(a, b)$ 的集合，$a \in A, b \in B$。两个空间（矢量、仿射或欧氏空间）的直积仍有同类型空间的构造。} $\R \times \R^3$；设 $\R^3$ 有一固定的欧氏构造。这样的空间有自然的伽里略构造。我们称之为伽里略坐标空间。
+
+我们要举出这空间中伽里略变换的三个例子。首先是速度为 $\bm{v}$ 的匀速运动：
+\[
+  g_1(t, \bm{x}) = (t, \bm{x} + \bm{v}t), \qquad \forall t \in \R,\ \bm{x} \in \R^3.
+\]
+其次，原点的平移：
+\[
+  g_2(t, \bm{x}) = (t + s, \bm{x} + \bm{s}), \qquad \forall t \in \R,\ \bm{x} \in \R^3,
+\]
+最后，坐标轴的旋转：
+\[
+  g_3(t, \bm{x}) = (t, G\bm{x}), \qquad \forall t \in \R,\ \bm{x} \in \R^3,
+\]
+$G: \R^3 \to \R^3$ 是一个正交变换。
+
+\begin{arnoldprob}
+  证明空间 $\R \times \R^3$ 的每个伽里略变换都可唯一地表为一个旋转、一个平移和一个匀速运动的组合（$g = g_1 \circ g_2 \circ g_3$）（所以，伽里略群的维数是 $3 + 4 + 3 = 10$）。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  证明一切伽里略空间均互相同构\footnote{即存在相互之间的一个保持伽里略构造的 $1\text{-}1$ 映射。}，而特别是同构于坐标空间 $\R \times \R^3$。
+\end{arnoldprob}
+
+令 $M$ 为一集合。一个 $1\text{-}1$ 对应 $\varphi_1: M \to \R \times \R^3$ 称为集 $M$ 上的伽里略坐标系。坐标系 $\varphi_2$ 称为对 $\varphi_1$ 均匀地运动，若 $\varphi_1 \circ \varphi_2^{-1}: \R \times \R^3 \to \R \times \R^3$ 是一个伽里略变换。伽里略坐标系 $\varphi_1$ 和 $\varphi_2$ 给 $M$ 以相同的伽里略构造。
+
+\subsection*{C\quad 运动，速度，加速度}
+
+$\R^N$ 中的运动就是一个可微映射 $\bm{x}: I \to \R^N$，$I$ 是实轴上的一个区间。
+
+导数
+\[
+  \dot{\bm{x}}(t_0) = \left.\frac{\dd \bm{x}}{\dd t}\right|_{t=t_0} = \lim_{h \to 0} \frac{\bm{x}(t_0 + h) - \bm{x}(t_0)}{h} \in \R^N
+\]
+称为 $t_0 \in I$ 点的速度矢量。
+
+二阶导数
+\[
+  \ddot{\bm{x}}(t_0) = \left.\frac{\dd^2 \bm{x}}{\dd t^2}\right|_{t=t_0}
+\]
+称为 $t_0$ 点的加速度矢量。
+
+我们将假设遇到的函数都可以连续求导所需要的那么多次。以下除非另有声明，映射、函数等等都理解为可微映射、可微函数等等。映射 $\bm{x}: I \to \R^N$ 的象称为 $\R^N$ 中的一个轨迹或曲线。
+
+\begin{arnoldprob}
+  平面上一个可微运动的轨迹可否具有图~\ref{fig:003} 的形状？其加速度矢量可否有图上所示的值？
+
+  \par\smallskip\noindent\textbf{答}\quad 是。否。
+\end{arnoldprob}
+
+\begin{center}
+  \input{figures/tikz/fig003.tex}
+  \captionof{figure}{一点的运动轨迹}
+  \label{fig:003}
+\end{center}
+
+我们现在定义在三维欧氏空间中 $n$ 个动点的力学系。
+
+令 $\bm{x}: \R \to \R^3$ 为 $\R^3$ 中的运动。它的图象\footnote{映射 $f: A \to B$ 的图象是直积 $A \times B$ 中由 $(a, f(a))$，$a \in A$ 所成的子集。}是 $\R \times \R^3$ 中的曲线。
+
+伽里略空间中的曲线若是一个运动在某个（因此也在每个）伽里略坐标系下的图象，就称为世界线（图~\ref{fig:004}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig004.tex}
+  \caption{世界线}
+  \label{fig:004}
+\end{figure}
+
+$n$ 点系统的运动在伽里略空间中给出 $n$ 条世界线。在伽里略坐标系中，它们可用 $n$ 个映射 $\bm{x}_i: \R \to \R^3$（$i = 1, 2, \cdots, n$）来表示。
+
+$n$ 个 $\R^3$ 的直积称为 $n$ 点系统的构形空间。上述 $n$ 个映射 $\bm{x}_i: \R \to \R^3$ 构成了由时间轴到构形空间的一个映射：
+\[
+  \bm{x}: \R \to \R^N, \qquad N = 3n.
+\]
+这个映射也称为此 $n$ 点系统在伽里略坐标系 $\R \times \R^3$ 中的运动。
+
+\subsection*{D\quad 牛顿方程}
+
+根据牛顿的决定性原理（节~1C），一个系统的一切运动都由其初始位置（$\bm{x}(t_0) \in \R^N$）和初速度（$\dot{\bm{x}}(t_0) \in \R^N$）唯一地决定。
+
+特别是，初始位置和初速度决定了加速度。换言之，存在一个函数 $\bm{F}: \R^N \times \R^N \times \R \to \R^N$ 使得
+\begin{equation}
+  \label{eq:ch01-1}
+  \ddot{\bm{x}} = \bm{F}(\bm{x}, \dot{\bm{x}}, t).
+\end{equation}
+牛顿以方程~\eqref{eq:ch01-1} 作为力学的基础，它称为牛顿方程。
+
+由常微分方程解的存在与唯一性定理，函数 $\bm{F}$ 与初始条件 $\bm{x}(t_0)$ 和 $\dot{\bm{x}}(t_0)$ 唯一决定一个运动\footnote{需要在一定的光滑性条件下，这些条件我们假设是适合的。一般说来，方程~\eqref{eq:ch01-1} 只在时间轴的某区间上决定一个运动。为简单计，我们设此区间就是整个时间轴，而在大多数力学问题中都是如此。}。
+
+对每个特定的力学系，函数 $\bm{F}$ 的形状是由实验决定的。从数学观点来看，$\bm{F}$ 的形状构成该力学系的定义。
+
+\subsection*{E\quad 由相对性原理所加的限制}
+
+伽里略相对性原理指出：在物理时空中有一个特定的伽里略构造（“惯性参考系类”），具有以下性质。
+
+若对任一力学系\footnote{在叙述相对性原理时，必须记住，讲的只是封闭的物理系统（包括力学系统），即是说，在研究这个给定现象时，一切其相互作用对此现象有影响的物体，都必须包括在该系统内。严格说来，我们应该把宇宙中一切物体都包括在系统中。但是从经验中知道，可以忽略其中的许多。例如在研究行星绕日运动时，我们可以忽略行星之间的引力。另一方面，在研究地球附近的物体时，如果不把地球包括在内，这系统就不是封闭的；在研究飞机的运动时，如果不把飞机周围的空气包括在内，系统也不是封闭的，等等。将来，“力学系”一词在大多数情况下表示封闭系，如果有非封闭系的问题，将要明显地指出（例如见节~3）。}各点的世界线作同一伽里略变换，将得出同一系统的世界线（但有新初始条件）\allowbreak（图~\ref{fig:005}）。
+
+这就对在惯性系中写出的牛顿方程的右方加上了一系列限制：方程~\eqref{eq:ch01-1} 对伽里略变换群必须不变。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig005.tex}
+  \caption{伽里略相对性原理}
+  \label{fig:005}
+\end{figure}
+
+\par\medskip\noindent\textbf{例 1}\quad 时间平移是伽里略变换。对于时间平移的不变性意味着“自然界的法则是恒定的”，即，若 $\bm{x} = \bm{\varphi}(t)$ 是方程~\eqref{eq:ch01-1} 的解，则对任意 $s \in \R$，$\bm{\varphi}(t + s)$ 也是一个解。
+
+由此可知，在惯性参考系中~\eqref{eq:ch01-1} 式右方不含时间：
+\[
+  \ddot{\bm{x}} = \bm{\Phi}(\bm{x}, \dot{\bm{x}}).
+\]
+
+\par\medskip\noindent\textbf{注}\quad 右方含时间的微分方程，在以下情况下出现。
+
+设我们在研究力学系 $\mathrm{I} + \mathrm{II}$ 的部分 $\mathrm{I}$。部分 $\mathrm{II}$ 对部分 $\mathrm{I}$ 的影响有时可以用描述部分 $\mathrm{I}$ 的方程组中参数对时间的变化来代替。
+
+\par\smallskip\noindent\textbf{例}\quad 在研究地球上大多数现象时，月球对地球的影响可以不计。然而，在研究潮汐时，必须考虑到这个影响；但是，不必引入月球的引力，只要引入地球上重力大小的周期性变化就可以做到这一点。
+
+在求解一个问题时作形式运算的结果也会出现变系数方程。
+
+\par\medskip\noindent\textbf{例 2}\quad 三维空间中的平移也是伽里略变换。方程~\eqref{eq:ch01-1} 对于这种平移的不变性意味着空间是均匀的，即“空间各点有相同性质。”也就是说，若 $\bm{x}_i = \bm{\varphi}_i(t)$（$i = 1, \cdots, n$）是适合~\eqref{eq:ch01-1} 的 $n$ 个点的运动，则对任意 $\bm{r} \in \R^3$，运动 $\bm{\varphi}_i(t) + \bm{r}$（$i = 1, \cdots, n$）也满足方程~\eqref{eq:ch01-1}。
+
+由此可得，惯性参考系中的方程~\eqref{eq:ch01-1} 的右方只能依赖于“相对坐标” $\bm{x}_j - \bm{x}_k$。
+
+过渡到匀速运动的坐标系下也有不变性（这并不改变 $\ddot{\bm{x}}_i$ 和 $\bm{x}_j - \bm{x}_k$，但对每个 $\dot{\bm{x}}_j$ 都会加上一个定矢量 $\bm{v}$），由此可知，惯性参考系下的方程~\eqref{eq:ch01-1} 之右方只能依赖于相对速度：
+\[
+  \ddot{\bm{x}}_i = \bm{f}_i\bigl(\{\bm{x}_j - \bm{x}_k,\ \dot{\bm{x}}_j - \dot{\bm{x}}_k\}\bigr), \qquad i, j, k = 1, \cdots, n.
+\]
+
+\par\medskip\noindent\textbf{例 3}\quad 伽里略变换中还有三维空间的旋转。对这些旋转的不变性，意味着空间是各向同性的；没有什么特殊的方向。
+
+于是，如果 $\bm{\varphi}_i: \R \to \R^3$（$i = 1, \cdots, n$）是 $n$ 个点的系统的满足~\eqref{eq:ch01-1} 的运动，而 $G: \R^3 \to \R^3$ 是一个正交变换，则运动 $G\bm{\varphi}_i: \R \to \R^3$（$i = 1, \cdots, n$）也满足~\eqref{eq:ch01-1}。换言之
+\[
+  \bm{F}(G\bm{x}, G\dot{\bm{x}}) = G\bm{F}(\bm{x}, \dot{\bm{x}}).
+\]
+$G\bm{x}$ 表示 $(G\bm{x}_1, \cdots, G\bm{x}_n)$，$\bm{x}_i \in \R^3$。
+
+\begin{arnoldprob}
+  若一力学系只由一点组成，证明它在惯性参考系中的加速度为零（“牛顿第一定律”）。
+  \begin{arnoldhint}
+    由例~1，例~2，加速度矢量不依赖于 $\bm{x}$，$\dot{\bm{x}}$ 或 $t$，而由例~3，矢量 $\bm{F}$ 应对旋转不变。
+  \end{arnoldhint}
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  一个力学系由两点组成。在初始时刻其速度（在某惯性参考系中）均为零。证明它们将停留在初始时刻联结它们的直线上。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  一个力学系由三点组成。在初始时刻其速度（在某惯性参考系中）均为零。证明它们总位于初始时刻包含它们的平面上。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  一个力学系由两点组成。证明对任意初始条件都存在一个惯性参考系，使在其中这两点总位于一个固定平面上。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  证明“镜子里面”的力学和我们的力学是一样的。
+  \begin{arnoldhint}
+    在伽里略群中有一个反射变换，改变 $\R^3$ 的定向。
+  \end{arnoldhint}
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  惯性参考系类是否唯一？
+
+  \par\smallskip\noindent\textbf{答}\quad 否。改变长度和时间单位或时间的方向就可得出其它的惯性参考系类。
+\end{arnoldprob}
+
+\section{\S 3\quad 力学系的例子}
+\label{sec:03}
+
+我们已经提到对于每个力学系，牛顿方程~\eqref{eq:ch01-1} 中函数 $\bm{F}$ 的形状由实验确定。下面是些例子。
+
+在考查具体的力学系时，不把宇宙间一切物体都归入这个系统是合理的。例如，在研究发生在地球上的多数现象时，可以忽略月球的影响。此外，通常也可以不计所研究的过程对地球本身运动的效应；我们甚至可以把附着在地球上的一个坐标系看作“固定的”。很清楚，相对性原理不再把前述的限制加在用这样的坐标系写出的运动方程上。例如，在地球附近就有一个特殊的方向：铅直方向。
+
+\subsection*{A\quad 例 1：石块落向地球}
+
+若 $x$ 是石块在地面上方的高度，实验表明
+\begin{equation}
+  \label{eq:ch01-2}
+  \ddot{x} = -g, \qquad \text{这里}\, g \approx 9.8\,\mathrm{m/s^2}\,\text{（伽里略）}.
+\end{equation}
+若引入“位能” $U = gx$，则方程~\eqref{eq:ch01-2} 可以写为
+\[
+  \ddot{x} = -\frac{\dd U}{\dd x}.
+\]
+
+若 $U: E^N \to \R$ 是欧氏空间上的可微函数，则我们将用 $\partial U / \partial \bm{x}$ 表示函数 $U$ 的梯度。若 $E^N = E^{n_1} \times \cdots \times E^{n_k}$ 是欧氏空间的直积，则我们记一点 $\bm{x} \in E^N$ 为 $(\bm{x}_1, \cdots, \bm{x}_k)$，记矢量 $\partial U / \partial \bm{x}$ 为 $(\partial U / \partial \bm{x}_1, \cdots, \partial U / \partial \bm{x}_k)$。特别是，若 $x_1, \cdots, x_N$ 是 $E^N$ 中的笛卡尔坐标，则矢量 $\partial U / \partial \bm{x}$ 的分量是 $\partial U / \partial x_1, \cdots, \partial U / \partial x_N$。% 原书印刷末项误作 x_k
+
+实验表明石块对地球上某点 $O$ 的径矢量满足方程
+\begin{equation}
+  \label{eq:ch01-3}
+  \ddot{\bm{x}} = -\frac{\partial U}{\partial \bm{x}}, \qquad \text{其中}\, U = (\bm{g}, \bm{x}),
+\end{equation}
+右边的矢量指向地球。它称为重力加速度矢量 $\bm{g}$（图~\ref{fig:006}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig006.tex}
+  \caption{石块落向地球}
+  \label{fig:006}
+\end{figure}
+
+\subsection*{B\quad 例 2：从很大高度下落}
+
+和所有的实验事实一样，运动~\eqref{eq:ch01-2} 的规律适用范围是有限的。按照牛顿所发现的一个更精确的落体定律，加速度反比于距地心距离的平方：
+\[
+  \ddot{x} = -g \frac{r_0^2}{r^2},
+\]
+$r = r_0 + x$（图~\ref{fig:007}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig007.tex}
+  \caption{地球的重力场}
+  \label{fig:007}
+\end{figure}
+
+如果我们引入与到地心的距离成反比的位能
+\[
+  U = -\frac{k}{r}, \qquad k = g r_0^2,
+\]
+则这个方程也可以写成~\eqref{eq:ch01-3} 的形状。
+
+\begin{arnoldprob}
+  决定必须以什么速度掷出石头才能使它无限地远离地球表面\footnote{这就是所谓第二宇宙速度 $v_2$，我们的方程中并没有计入太阳的引力，如果石块对地球的速度小于 $16.6\,\mathrm{km/sec}$ 的话，太阳的引力会制止石块逸出太阳系。}。
+
+  \nopagebreak\par\smallskip\noindent\textbf{答}\quad $\geqslant 11.2\,\mathrm{km/sec}$，$r_0 = 6400\,\mathrm{km}$\footnote{日译本注。}。
+\end{arnoldprob}
+
+\subsection*{C\quad 例 3：物体在弹簧作用下沿直线的运动}
+
+实验表明，弹簧在小的拉伸下，其上物体运动的方程将是（图~\ref{fig:008}）
+\[
+  \ddot{x} = -\alpha^2 x.
+\]
+如果我们引入位能
+\[
+  U = \frac{\alpha^2 x^2}{2},
+\]
+这方程也可以写成~\eqref{eq:ch01-3} 的形状。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig008.tex}
+  \caption{弹簧上的物体}
+  \label{fig:008}
+\end{figure}
+
+如果把这一个物体换成两个与它相同的物体，则在弹簧同样的拉伸下，加速度只有一半大。
+
+已经在实验中证实，对于任意两个物体，在弹簧同样的拉伸下，加速度之比 $\ddot{x}_1 / \ddot{x}_2$ 是固定的（即不依赖于拉伸的程度或弹簧的特性，而只依赖于物体本身）。这个比的倒数定义为这两个物体的质量比：
+\[
+  \frac{\ddot{x}_1}{\ddot{x}_2} = \frac{m_2}{m_1}.
+\]
+
+我们取一固定物体，例如一升水\footnote{严格说，还应指出这升水所处的温度、压力等等——日译本注。}，作为质量单位。我们从经验中知道所有物体的质量都是正的。质量与加速度的乘积 $m\ddot{x}$ 不依赖于物体，而是弹簧拉伸的一个特征。这个值称为弹簧作用于物体的力。
+
+我们以“牛顿”作为力的单位。如果把一升水悬挂在地球表面上的一个弹簧上，弹簧的作用力是 $9.8$ 牛顿（$= 1\,\mathrm{kg}$）。
+
+\subsection*{D\quad 例 4：保守系}
+
+令 $E^{3n} = E^3 \times \cdots \times E^3$ 是欧氏空间 $E^3$ 中一个 $n$ 点系统的构形空间。令 $U: E^{3n} \to \R$ 为一可微函数，$m_1, \cdots, m_n$ 均为正数。
+
+\begin{definition}{保守系}{ch01-conservative}
+  质量为 $m_1, \cdots, m_n$ 的 $n$ 个点在位能为 $U$ 的势场中的运动由以下微分方程组给出：
+  \begin{equation}
+    \label{eq:ch01-4}
+    m_i \ddot{\bm{x}}_i = -\frac{\partial U}{\partial \bm{x}_i}, \qquad i = 1, \cdots, n.
+  \end{equation}
+\end{definition}
+
+例~1 到例~3 中的运动都有这样的形状。许多其它力学系的运动方程也有相同的形状。例如，天体力学中的三体问题就是一个~\eqref{eq:ch01-4} 那样的问题，其中
+\[
+  U = -\frac{m_1 m_2}{\|\bm{x}_1 - \bm{x}_2\|} - \frac{m_2 m_3}{\|\bm{x}_2 - \bm{x}_3\|} - \frac{m_3 m_1}{\|\bm{x}_3 - \bm{x}_1\|}.
+\]
+
+许多来源完全不同的方程也可以化成~\eqref{eq:ch01-4} 的形状，例如电振动的方程就是。在下一章里我们主要研究~\eqref{eq:ch01-4} 那样形式的微分方程组。

@@ -1,0 +1,53 @@
+\begin{tikzpicture}[font=\small]
+  % (a) 色散曲线 n^2 - 1 vs lambda/lambda_0
+  \begin{axis}[
+    name=disp,
+    width=0.46\linewidth,
+    height=5.2cm,
+    axis lines=middle,
+    xlabel={$\lambda / \lambda_0$},
+    ylabel={$n^2 - 1$},
+    xmin=0.75, xmax=1.25,
+    ymin=-2.6, ymax=2.6,
+    xtick={0.8, 0.9, 1.0, 1.1, 1.2},
+    ytick=\empty,
+    title={(a) 色散曲线},
+    title style={yshift=4pt},
+    thick
+  ]
+    % 精确洛伦兹振子色散曲线: g = 0.08
+    \addplot[blue!75!black, very thick, domain=0.76:1.24, samples=200]
+      {0.36*(x^2 - 1)/((x^2 - 1)^2 + (0.08*x)^2)};
+    % 标记半高点 (极值位置)
+    \draw[dashed, gray] (axis cs:0.96,-2.2) -- (axis cs:0.96,0);
+    \draw[dashed, gray] (axis cs:1.04,2.2) -- (axis cs:1.04,0);
+    \node[below, font=\scriptsize] at (axis cs:1.0,-0.08) {$1$};
+  \end{axis}
+
+  % (b) 吸收曲线 2n^2 kappa vs lambda/lambda_0
+  \begin{axis}[
+    name=absp,
+    at={(disp.east)}, anchor=west, xshift=1.2cm,
+    width=0.46\linewidth,
+    height=5.2cm,
+    axis lines=left,
+    xlabel={$\lambda / \lambda_0$},
+    ylabel={$2n^2\kappa$},
+    xmin=0.75, xmax=1.25,
+    ymin=0, ymax=5.2,
+    xtick={0.8, 0.9, 1.0, 1.1, 1.2},
+    ytick=\empty,
+    title={(b) 吸收曲线},
+    title style={yshift=4pt},
+    thick
+  ]
+    % 精确洛伦兹吸收曲线: g = 0.08
+    \addplot[red!75!black, very thick, domain=0.76:1.24, samples=200]
+      {0.36*(0.08*x)/((x^2 - 1)^2 + (0.08*x)^2)};
+    % 标注半高宽 Delta lambda ~ gamma
+    \draw[dashed, gray] (axis cs:1.0,0) -- (axis cs:1.0,4.5);
+    \draw[<->, thick, teal!75!black] (axis cs:0.96,2.25) -- (axis cs:1.04,2.25);
+    \node[above, font=\scriptsize, teal!75!black] at (axis cs:1.0,2.28) {$\Delta\lambda \propto \gamma$};
+    \node[right, font=\scriptsize, red!75!black] at (axis cs:1.02,4.45) {$\propto 1/\gamma$};
+  \end{axis}
+\end{tikzpicture}

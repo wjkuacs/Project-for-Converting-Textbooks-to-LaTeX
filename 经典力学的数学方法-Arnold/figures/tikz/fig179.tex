@@ -1,0 +1,45 @@
+\begin{tikzpicture}[>=Stealth, scale=1.08]
+  % Vertical hypersurface N^{2n-1} (tilted parallelogram)
+  \coordinate (Nbl) at (-1.45,-1.4);
+  \coordinate (Nbr) at (0.35,-0.35);
+  \coordinate (Ntr) at (0.35,2.4);
+  \coordinate (Ntl) at (-1.45,1.35);
+  \draw[thick, fill=blue!4] (Nbl) -- (Nbr) -- (Ntr) -- (Ntl) -- cycle;
+  \node at (-0.42,1.62) {$N^{2n-1}$};
+
+  % Horizontal-ish level surface p_1 = 0 extending right from line M^{2n-2}
+  \coordinate (M1) at (-0.98,-0.88);
+  \coordinate (M2) at (0.12,0.88);
+  \coordinate (P1r) at (1.2,-0.88);
+  \coordinate (P2r) at (2.3,0.88);
+
+  % Shaded sheet p_1 = 0 with horizontal flow lines of P_1^t
+  \fill[blue!10, fill opacity=0.75] (M1) -- (P1r) -- (P2r) -- (M2) -- cycle;
+  \foreach \f in {0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9} {
+    \draw[thin, gray!70] ($(M1)!\f!(M2)$) -- ($(P1r)!\f!(P2r)$);
+  }
+  \draw[thick] (M1) -- (P1r) -- (P2r) -- (M2);
+  % Bold intersection line M^{2n-2}
+  \draw[very thick, blue!75!black] (M1) -- (M2) node[above right=0pt] {$M^{2n-2}$};
+
+  % Vector P_1 along the flow on p_1 = 0
+  \draw[very thick, red!75!black, ->] ($(M1)+(0.25,0)$) -- ++(0.95,0) node[below=2pt, midway] {$\bm{P}_1$};
+
+  % Point x on M^{2n-2}
+  \coordinate (xpt) at ($(M1)!0.18!(M2)$);
+  \fill (xpt) circle (1.8pt) node[left=2pt] {$\bm{x}$};
+
+  % Point w on M^{2n-2}
+  \coordinate (wpt) at ($(M1)!0.58!(M2)$);
+  \fill (wpt) circle (1.8pt) node[below right=1pt, fill=white, inner sep=0.8pt] {$\bm{w}$};
+
+  % Point y on N^{2n-1} to the left, connected to w by flow Q_1^s inside N^{2n-1}
+  \coordinate (ypt) at (-1.08,0.82);
+  \draw[thick, blue!75!black] (wpt) .. controls (-0.65,0.32) and (-0.98,0.52) .. (ypt);
+  \draw[thick, fill=white] (ypt) circle (2pt) node[left=2pt] {$\bm{y}$};
+
+  % Horizontal flow line P_1^t from y to z (passes cleanly above w)
+  \coordinate (zpt) at (1.28,0.82);
+  \draw[thick, red!75!black, ->] (ypt) -- (zpt);
+  \draw[thick, fill=white] (zpt) circle (2pt) node[right=2pt] {$\bm{z}$};
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+\begin{tikzpicture}[scale=0.88, >=Latex]
+  % (a) Layered piecewise uniform medium
+  \begin{scope}[shift={(0,0)}]
+    \foreach \y/\lbl in {0/n_0, 0.55/n_1, 1.1/n_2, 1.65/n_3, 2.2/n_4} {
+      \draw[thin] (0,\y) -- (3.0,\y);
+      \node[right, font=\scriptsize] at (3.0,\y+0.25) {$\lbl$};
+    }
+    % Ray refracting through layers
+    \coordinate (P0) at (0.2,0);
+    \coordinate (P1) at (0.95,0.55);
+    \coordinate (P2) at (1.55,1.1);
+    \coordinate (P3) at (2.0,1.65);
+    \coordinate (P4) at (2.35,2.2);
+    \coordinate (P5) at (2.6,2.7);
+    \draw[thick] (P0) -- (P1) -- (P2) -- (P3) -- (P4) -- (P5);
+    \foreach \pt in {P0,P1,P2,P3,P4} {
+      \draw[dashed, thin] (\pt) -- ++(0,0.45);
+    }
+    \node[font=\scriptsize] at (0.35,0.32) {$\theta_0$};
+    \node[font=\scriptsize] at (1.08,0.88) {$\theta_1$};
+    \node[font=\scriptsize] at (1.68,1.42) {$\theta_2$};
+    \node[font=\scriptsize] at (2.10,1.95) {$\theta_3$};
+    \node[font=\scriptsize] at (2.42,2.45) {$\theta_4$};
+    \node[font=\small] at (1.5,-0.55) {(a)};
+  \end{scope}
+
+  % (b) Continuously varying medium n(y)
+  \begin{scope}[shift={(5.0,0)}]
+    \draw[->] (-0.2,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.9) node[above, font=\scriptsize] {$y$};
+    \draw[thick, blue!70!black, domain=0.6:2.65, samples=50] plot (\x, {0.25*(\x-0.6)^2 + 0.1*(\x-0.6)});
+    \draw[dashed, thin] (0.6,0) -- (0.6,0.9);
+    \node[font=\scriptsize] at (0.85,0.3) {$\theta_0$};
+    \node[left, font=\scriptsize] at (0,0) {$O$};
+    \node[below, font=\scriptsize] at (0.6,0) {$n_0$};
+    \node[font=\small] at (0.9,2.1) {$n(y)$};
+    % Differential triangle ds, dx, dy
+    \draw[thin] (2.0,0.63) -- (2.45,0.63) -- (2.45,1.08);
+    \draw[dashed, thin] (2.0,0.63) -- (2.0,1.35);
+    \node[below, font=\scriptsize] at (2.22,0.63) {$\Delta x$};
+    \node[right, font=\scriptsize] at (2.45,0.85) {$\Delta y$};
+    \node[above left, font=\scriptsize] at (2.22,0.92) {$\Delta s$};
+    \node[font=\scriptsize] at (2.12,1.18) {$\theta$};
+    \node[font=\small] at (1.7,-0.55) {(b)};
+  \end{scope}
+\end{tikzpicture}

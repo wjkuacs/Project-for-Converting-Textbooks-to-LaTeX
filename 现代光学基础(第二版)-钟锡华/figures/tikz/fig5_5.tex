@@ -1,0 +1,59 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% (a) Five-square aperture screen
+\begin{scope}[shift={(0,0)}]
+  \fill[black!85] (-1.25,-1.25) rectangle (1.25,1.25);
+  % Center large square 2a x 2a
+  \fill[white] (-0.5,-0.5) rectangle (0.5,0.5);
+  % Four small squares a x a at (+-1.5a, +-1.5a), here a=0.5
+  \fill[white] (0.5,0.5) rectangle (1.0,1.0);
+  \fill[white] (0.5,-1.0) rectangle (1.0,-0.5);
+  \fill[white] (-1.0,-1.0) rectangle (-0.5,-0.5);
+  \fill[white] (-1.0,0.5) rectangle (-0.5,1.0);
+  % Dimension labels
+  \draw[<->] (-1.45,-0.5) -- (-1.45,0.5) node[midway,fill=white,inner sep=1pt] {$2a$};
+  \draw[<->] (-1.45,0.5) -- (-1.45,1.0) node[midway,fill=white,inner sep=1pt] {$a$};
+  \node[below] at (0,-1.5) {(a)};
+\end{scope}
+
+% (b) Fraunhofer diffraction setup
+\begin{scope}[shift={(3.8,0)}]
+  % Aperture plane (tilted view)
+  \draw[fill=black!10] (-1.1,-0.9) -- (-0.5,-0.5) -- (-0.5,0.9) -- (-1.1,0.5) -- cycle;
+  \draw[fill=white] (-0.92,-0.18) -- (-0.68,-0.02) -- (-0.68,0.28) -- (-0.92,0.12) -- cycle;
+  % Lens
+  \draw[thick,blue!70!black] (0.6,-1.1) to[bend right=15] (0.6,1.1);
+  \draw[thick,blue!70!black] (0.6,-1.1) to[bend left=15] (0.6,1.1);
+  \draw[dash dot,gray] (-1.3,0) -- (2.9,0);
+  % Focal plane
+  \draw[fill=gray!10] (1.9,-1.0) -- (2.7,-0.5) -- (2.7,1.2) -- (1.9,0.7) -- cycle;
+  \draw[->] (2.3,0.1) -- (2.3,1.35) node[above] {$x'$};
+  \draw[->] (2.3,0.1) -- (2.9,0.48) node[right] {$y'$};
+  \fill (2.48,0.55) circle (1.6pt) node[right] {$P$};
+  \draw[->] (-0.8,0.05) -- (0.6,0.55) -- (2.48,0.55);
+  \draw[->] (-0.8,0.05) -- (0.6,-0.25) -- (2.48,0.55);
+  \node[above,font=\footnotesize] at (0.0,0.68) {$(\theta_1,\theta_2)$};
+  \node[below] at (0.8,-1.5) {(b)};
+\end{scope}
+
+% (c) Displacement vectors of the four small squares
+\begin{scope}[shift={(8.4,0)}]
+  \fill[black!85] (-1.25,-1.25) rectangle (1.25,1.25);
+  \fill[white] (-0.5,-0.5) rectangle (0.5,0.5);
+  \fill[white] (0.5,0.5) rectangle (1.0,1.0);
+  \fill[white] (0.5,-1.0) rectangle (1.0,-0.5);
+  \fill[white] (-1.0,-1.0) rectangle (-0.5,-0.5);
+  \fill[white] (-1.0,0.5) rectangle (-0.5,1.0);
+  % Displacement vectors
+  \draw[->,thick,red!75!black] (0,0) -- (0.75,0.75) node[midway,above left,inner sep=1pt,fill=white] {$\bm{r}_1$};
+  \draw[->,thick,red!75!black] (0,0) -- (0.75,-0.75) node[midway,below left,inner sep=1pt,fill=white] {$\bm{r}_2$};
+  \draw[->,thick,red!75!black] (0,0) -- (-0.75,-0.75) node[midway,below right,inner sep=1pt,fill=white] {$\bm{r}_3$};
+  \draw[->,thick,red!75!black] (0,0) -- (-0.75,0.75) node[midway,above right,inner sep=1pt,fill=white] {$\bm{r}_4$};
+  \node[below,font=\footnotesize] at (0.75,1.0) {1};
+  \node[above,font=\footnotesize] at (0.75,-1.0) {2};
+  \node[above,font=\footnotesize] at (-0.75,-1.0) {3};
+  \node[below,font=\footnotesize] at (-0.75,1.0) {4};
+  \draw[<->] (-1.45,-0.5) -- (-1.45,0.5) node[midway,fill=white,inner sep=1pt] {$2a$};
+  \draw[<->] (-1.45,0.5) -- (-1.45,1.0) node[midway,fill=white,inner sep=1pt] {$a$};
+  \node[below] at (0,-1.5) {(c)};
+\end{scope}
+\end{tikzpicture}

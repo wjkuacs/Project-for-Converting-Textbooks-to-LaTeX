@@ -1,0 +1,42 @@
+\begin{tikzpicture}
+  % (a) Amplitude distribution sinc(alpha)
+  \begin{axis}[
+    name=plotA,
+    width=7.6cm, height=4.4cm,
+    xmin=-11, xmax=11,
+    ymin=-0.35, ymax=1.18,
+    xlabel={$\alpha = \dfrac{\pi a \sin\theta}{\lambda}$},
+    ylabel={$A(\theta)/A_0$},
+    xtick={-9.4248,-6.2832,-3.1416,0,3.1416,6.2832,9.4248},
+    xticklabels={$-3\pi$,$-2\pi$,$-\pi$,$0$,$\pi$,$2\pi$,$3\pi$},
+    ytick={-0.22,0,1},
+    grid=major,
+    grid style={dashed, gray!30},
+    title={(a) 振幅分布},
+    title style={font=\footnotesize},
+    samples=250,
+    domain=-10.8:10.8
+  ]
+    \addplot[blue!75!black, thick] {abs(x)<0.001 ? 1 : sin(deg(x))/x};
+  \end{axis}
+  % (b) Intensity distribution sinc^2(alpha)
+  \begin{axis}[
+    at={(plotA.east)}, anchor=west, xshift=1.2cm,
+    width=7.6cm, height=4.4cm,
+    xmin=-11, xmax=11,
+    ymin=0, ymax=1.15,
+    xlabel={$\alpha = \dfrac{\pi a \sin\theta}{\lambda}$},
+    ylabel={$I(\theta)/I_0$},
+    xtick={-9.4248,-6.2832,-3.1416,0,3.1416,6.2832,9.4248},
+    xticklabels={$-3\pi$,$-2\pi$,$-\pi$,$0$,$\pi$,$2\pi$,$3\pi$},
+    ytick={0,0.047,0.5,1},
+    grid=major,
+    grid style={dashed, gray!30},
+    title={(b) 强度分布},
+    title style={font=\footnotesize},
+    samples=250,
+    domain=-10.8:10.8
+  ]
+    \addplot[red!75!black, thick] {abs(x)<0.001 ? 1 : (sin(deg(x))/x)^2};
+  \end{axis}
+\end{tikzpicture}

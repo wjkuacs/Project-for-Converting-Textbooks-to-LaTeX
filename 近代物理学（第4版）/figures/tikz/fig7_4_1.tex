@@ -1,0 +1,87 @@
+% 图 7.4.1  60Co 的衰变纲图和 60Ni 的 gamma 射线能谱
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % (a) 60Co 衰变纲图
+  \begin{scope}
+    % 60mCo 59 keV (2+, 10.5 min)
+    \draw[thick] (0,4.5) -- (1.0,4.5);
+    \node[above, font=\scriptsize] at (0.5,4.5) {$^{60\mathrm{m}}\mathrm{Co}$};
+    \node[left, font=\scriptsize] at (0,4.5) {$10.5\text{ min}$};
+    \node[right, font=\scriptsize] at (1.0,4.5) {$59\quad 2^+$};
+
+    % 60Co 0 (5+, 5.275 a)
+    \draw[thick] (0,4.0) -- (1.0,4.0);
+    \node[below, font=\scriptsize] at (0.5,4.0) {$^{60}\mathrm{Co}$};
+    \node[left, font=\scriptsize] at (0,4.0) {$5.275\text{ a}$};
+    \node[right, font=\scriptsize] at (1.0,4.0) {$0\quad 5^+$};
+
+    % M3 跃迁
+    \draw[->, thick] (0.5,4.5) -- (0.5,4.0);
+    \node[right, font=\scriptsize] at (0.52,4.25) {M3};
+
+    % 60Ni 能级
+    \draw[thick] (2.0,2.7) -- (3.3,2.7);
+    \node[right, font=\scriptsize] at (3.3,2.7) {$2\,506\quad 4^+$};
+
+    \draw[thick] (2.0,1.4) -- (3.3,1.4);
+    \node[right, font=\scriptsize] at (3.3,1.4) {$1\,333\quad 2^+$};
+
+    \draw[thick] (2.0,0.0) -- (3.3,0.0);
+    \node[right, font=\scriptsize] at (3.3,0.0) {$0\quad 0^+$};
+    \node[below, font=\scriptsize] at (2.65,-0.05) {$^{60}\mathrm{Ni}$};
+
+    % beta- 跃迁
+    \draw[->, thick, blue!75!black] (1.0,4.0) -- (2.7,2.7);
+    \node[above right, rotate=-37, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.18,3.78) {$\beta^-\,318,\text{约}100\%$};
+
+    \draw[->, thick, blue!75!black] (0.2,4.0) -- (2.3,1.4);
+    \node[below left, rotate=-51, font=\scriptsize, inner sep=1pt] at (1.6,2.2) {$\beta^-\,1\,550,\,0.2\%$};
+
+    % gamma 跃迁 (E2)
+    \draw[->, thick, red!75!black] (2.65,2.7) -- (2.65,1.4);
+    \node[left, font=\scriptsize] at (2.62,2.05) {E2};
+    \node[right, font=\scriptsize] at (2.68,2.05) {$1\,173$};
+
+    \draw[->, thick, red!75!black] (2.65,1.4) -- (2.65,0.0);
+    \node[left, font=\scriptsize] at (2.62,0.7) {E2};
+    \node[right, font=\scriptsize] at (2.68,0.7) {$1\,333\text{ keV}$};
+
+    \node[font=\footnotesize] at (1.7,-0.8) {(a) $^{60}\mathrm{Co}$ 的衰变纲图};
+  \end{scope}
+
+  % (b) 60Ni 的 gamma 射线能谱
+  \begin{scope}[xshift=5.8cm, yshift=0.1cm]
+    \begin{axis}[
+      width=6.6cm,
+      height=4.8cm,
+      xmin=0, xmax=2900,
+      ymin=0, ymax=1100,
+      axis lines=left,
+      axis line style={-},
+      xlabel={道数},
+      ylabel={每道计数},
+      xtick={400,800,1200,1600,2000,2400,2800},
+      xticklabels={400,800,1\,200,1\,600,2\,000,2\,400,2\,800},
+      xticklabel style={font=\tiny},
+      ytick={0,200,400,600,800,1000},
+      yticklabels={0,200,400,600,800,1\,000},
+      tick align=inside,
+      clip=false,
+    ]
+      % 康普顿连续谱 + 两条全能峰 (1.17 MeV 和 1.33 MeV)
+      \addplot[smooth, thick, blue!75!black] coordinates {
+        (0,0) (20,520) (60,650) (100,590) (180,450) (300,320)
+        (500,260) (750,240) (1000,220) (1250,210) (1500,205) (1650,200)
+        (1750,180) (1820,130) (1880,105) (1950,100) (2020,95) (2080,65)
+        (2100,55) (2115,480) (2125,990) (2135,450) (2150,40) (2220,25)
+        (2300,20) (2380,18) (2400,450) (2410,920) (2420,420) (2435,20)
+        (2600,10) (2850,5)
+      };
+      \node[align=left, font=\scriptsize] at (axis cs:1150,760) {Ge(Li)\quad $26\text{ cm}^3$\\[2pt]工作电压\quad $1\,000\text{ V}$};
+      \node[above, font=\scriptsize] at (axis cs:2125,1000) {$1.17\text{ MeV}$};
+      \node[above right, font=\scriptsize] at (axis cs:2410,880) {$1.33\text{ MeV}$};
+      \draw[<->] (axis cs:2150,460) -- (axis cs:2390,460);
+      \node[right, font=\scriptsize] at (axis cs:2425,460) {$5.1\text{ keV}$};
+      \node[font=\footnotesize] at (axis cs:1450,-320) {(b) $^{60}\mathrm{Ni}$ 的 $\gamma$ 射线能谱};
+    \end{axis}
+  \end{scope}
+\end{tikzpicture}

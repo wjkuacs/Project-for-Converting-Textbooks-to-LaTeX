@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % Manifold M region
+  \draw[thick, fill=blue!3] (0,0) .. controls (0.4,1.3) and (2.2,1.65) .. (3.3,1.2)
+    .. controls (4.3,0.75) and (4.3,-0.65) .. (3.1,-1.05)
+    .. controls (1.9,-1.45) and (-0.3,-1.0) .. (0,0);
+  \node at (0.55,0.65) {$M$};
+
+  % Integral curve
+  \draw[thick, blue!75!black] (0.9,-0.55) .. controls (1.5,-0.25) and (2.3,0.25) .. (3.25,0.65);
+
+  % Point x and tangent vector A(x)
+  \coordinate (xpt) at (1.45,-0.22);
+  \fill (xpt) circle (1.8pt) node[below right=1pt] {$\bm{x}$};
+  \draw[thick, ->, red!75!black] (xpt) -- ++(0.82,0.48) node[above left=-1pt] {$\bm{A}(\bm{x})$};
+
+  % Point A^t x
+  \coordinate (atx) at (2.82,0.45);
+  \fill (atx) circle (1.8pt) node[below right=1pt] {$A^t\bm{x}$};
+\end{tikzpicture}

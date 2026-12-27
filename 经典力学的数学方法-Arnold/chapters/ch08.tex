@@ -1,0 +1,1290 @@
+\chapter{辛流形}
+\label{ch:08}
+
+流形上的辛构造就是一个非蜕化的闭 2-微分形式。力学系的相空间有自然的辛构造。
+
+在辛流形上和在黎曼流形上一样，在矢量场和 1-形式之间有自然的同构。辛流形上对应于一函数之微分的矢量场称为哈密尔顿矢量场。流形上的一个矢量场定义一个相流，即一个单参数微分同胚群。辛流形上的哈密尔顿矢量场的相流保持相空间的辛构造。
+
+流形上的矢量场构成一个李代数。辛流形上的哈密尔顿矢量场也构成一个李代数。这个代数中的乘法运算称为波阿松括弧。
+
+\section{\S 37\quad 流形上的辛构造}
+\label{sec:37}
+
+我们在这里定义辛流形、哈密尔顿矢量场和余切丛上的标准辛构造。
+
+\subsection*{A\quad 定义}
+
+\begin{definition}{辛流形}{ch08-symplectic-manifold}
+  令 $M^{2n}$ 为一偶数维微分流形。$M^{2n}$ 上的一个\textbf{辛构造}即 $M^{2n}$ 上的一个闭的非蜕化的 2-微分形式 $\omega^2$：
+  \[
+    \dd\omega^2 = 0 \quad \text{且} \quad \forall\,\bm{\xi} \neq 0,\ \exists\,\bm{\eta} : \omega^2(\bm{\xi}, \bm{\eta}) \neq 0 \qquad (\bm{\xi}, \bm{\eta} \in TM_{\bm{x}}).
+  \]
+  $(M^{2n}, \omega^2)$ 称为一个\textbf{辛流形}。
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad 考虑坐标为 $p_i, q_i$ 的矢量空间 $\R^{2n}$，并令 $\omega^2 = \sum \dd p_i \wedge \dd q_i$。
+
+\begin{arnoldprob}
+  证明 $(\R^{2n}, \omega^2)$ 是辛流形。$n = 1$ 时它就是（平面，面积）。
+\end{arnoldprob}
+
+下面的例子可以解释辛流形何以出现在动力学中。和微分流形的切丛一起考虑其对偶——余切丛，时常是有用的。
+
+\subsection*{B\quad 余切丛及其辛构造}
+
+令 $V$ 为一 $n$ 维微分流形。$V$ 在 $\bm{x}$ 处的切空间上的 1-形式称为 $V$ 在 $\bm{x}$ 的\textbf{余切矢量}。$V$ 在 $\bm{x}$ 点的所有余切矢量之集形成一个 $n$ 维矢量空间而对偶于切空间 $TV_{\bm{x}}$。我们记此余切矢量的空间为 $T^*V_{\bm{x}}$，称为 $V$ 在 $\bm{x}$ 的\textbf{余切空间}。
+
+流形上各点的余切空间的并称为 $V$ 的\textbf{余切丛}，记作 $T^*V$。集 $T^*V$ 有一个自然的 $2n$ 维微分流形构造。$T^*V$ 之一点是 $V$ 在其某点 $\bm{x}$ 的切空间上的一个 1-形式。若 $\bm{q}$ 是选定了的 $V$ 上之局部坐标系，则此形式可用其 $n$ 个分量 $\bm{p}$ 来表示。$\bm{p}, \bm{q}$ 共 $2n$ 个数组成 $T^*V$ 上点的局部坐标。
+
+有一个自然的投影 $f : T^*V \to V$（将 $T^*V_{\bm{x}}$ 上的 1-形式投到 $\bm{x}$ 点）。投影 $f$ 是可微的满射。一点 $\bm{x} \in V$ 在 $f$ 下的原象就是余切空间 $T^*V_{\bm{x}}$。
+
+\begin{theorem}{余切丛的自然辛构造}{ch08-cotangent-symplectic}
+  余切丛 $T^*V$ 有自然的辛构造。在上述局部坐标下这个辛构造由下式给出：
+  \[
+    \omega^2 = \dd\bm{p} \wedge \dd\bm{q} = \dd p_1 \wedge \dd q_1 + \dots + \dd p_n \wedge \dd q_n.
+  \]
+\end{theorem}
+
+\begin{proof}
+  我们先在 $T^*V$ 上定义一个特定的 1-形式。令 $\bm{\xi} \in T(T^*V)_{\bm{p}}$ 是在 $\bm{p} \in T^*V_{\bm{x}}$ 处切于 $T^*V$ 的矢量（图~\ref{fig:166}）。自然投影 $f : T^*V \to V$ 的微分 $f_* : T(T^*V)_{\bm{p}} \to TV_{\bm{x}}$ 将 $\bm{\xi}$ 映为在 $\bm{x}$ 处切于 $V$ 的矢量 $f_*\bm{\xi}$。现用 $\omega^1(\bm{\xi}) = \bm{p}(f_*\bm{\xi})$ 定义 $T^*V$ 上的 1-形式。在上述局部坐标系下，$\omega^1 = \bm{p}\,\dd\bm{q}$。由 A 中之例，闭形式 $\omega^2 = \dd\omega^1$ 是非退化的。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig166.tex}
+  \caption{余切丛上的 1-形式 $\bm{p}\,\dd\bm{q}$}
+  \label{fig:166}
+\end{figure}
+
+\par\smallskip\noindent\textbf{注}\quad 考虑构形流形为 $M$、拉格朗日函数为 $L$ 的拉格朗日力学系。易见拉格朗日“广义速度” $\dot{\bm{q}}$ 是构形流形的切矢量，而“广义动量” $\bm{p} = \partial L / \partial \dot{\bm{q}}$ 是余切矢量。所以拉格朗日系统的“$\bm{p}, \bm{q}$”相空间是构形流形的余切丛。上面定理说明一个力学问题的相空间有自然的辛构造。
+
+\begin{arnoldprob}
+  证明勒让德变换与坐标系无关。它把切丛上的函数 $L : TV \to \R$ 变为余切丛上的函数 $H : T^*V \to \R$。
+\end{arnoldprob}
+
+\subsection*{C\quad 哈密尔顿矢量场}
+
+一个流形的黎曼构造可在切矢量空间与 1-形式空间中建立一个同构。一个辛构造可建立一个类似的同构。
+
+\begin{definition}{切矢量与 1-形式的同构}{ch08-symplectic-iso}
+  对于每一个在 $\bm{x}$ 处切于辛流形 $(M^{2n}, \omega^2)$ 的矢量 $\bm{\xi}$ 都有一个 $TM_{\bm{x}}$ 上的 1-形式 $\omega^1_{\bm{\xi}}$ 与之相关联如下：
+  \[
+    \omega^1_{\bm{\xi}}(\bm{\eta}) = \omega^2(\bm{\eta}, \bm{\xi}), \qquad \forall\,\bm{\eta} \in TM_{\bm{x}}.
+  \]
+\end{definition}
+
+\begin{arnoldprob}
+  证明对应关系 $\bm{\xi} \mapsto \omega^1_{\bm{\xi}}$ 是切矢量与 1-形式的两个 $2n$ 维空间的同构。
+\end{arnoldprob}
+
+\par\medskip\noindent\textbf{例}\quad 在 $\R^{2n} = \{(\bm{p}, \bm{q})\}$ 中我们用欧氏构造 $(\bm{x}, \bm{x}) = \bm{p}^2 + \bm{q}^2$ 把切矢量和 1-形式等同起来。这时对应 $\bm{\xi} \mapsto \omega^1_{\bm{\xi}}$ 是一个变换 $\R^{2n} \to \R^{2n}$。
+
+\begin{arnoldprob}
+  在基底 $\bm{p}, \bm{q}$ 下算出这个变换的矩阵。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $\begin{pmatrix} 0 & E \\ -E & 0 \end{pmatrix}$。
+
+我们将用 $I : T^*M_{\bm{x}} \to TM_{\bm{x}}$ 记上述同构的逆。现令 $H$ 为辛流形 $M^{2n}$ 上的一个函数。则 $\dd H$ 是 $M$ 上一个 1-微分形式，而在 $M$ 之每一点均有一个切矢量与之相联。这样我们得到了 $M$ 上的一个矢量场 $I\dd H$。
+
+\begin{definition}{哈密尔顿矢量场}{ch08-hamiltonian-field}
+  矢量场 $I\dd H$ 称为\textbf{哈密尔顿矢量场}；$H$ 称为\textbf{哈密尔顿函数}。
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad 若 $M^{2n} = \R^{2n} = \{(\bm{p}, \bm{q})\}$，我们就得到哈密尔顿典则方程的相速度矢量场：
+\[
+  \dot{\bm{x}} = I\dd H(\bm{x}) \Longleftrightarrow \dot{\bm{p}} = -\frac{\partial H}{\partial \bm{q}}, \quad \dot{\bm{q}} = \frac{\partial H}{\partial \bm{p}}.
+\]
+
+\section{\S 38\quad 哈密尔顿相流及其积分不变量}
+\label{sec:38}
+
+刘维尔定理断定了相流保持体积。庞加莱找到了为哈密尔顿相流所保持的一系列微分形式。
+
+\subsection*{A\quad 哈密尔顿相流保持辛构造}
+
+令 $(M^{2n}, \omega^2)$ 为一辛流形，$H : M^{2n} \to \R$ 是其上一函数。设相应于 $H$ 的矢量场 $I\dd H$ 给出一个单参数微分同胚群 $g^t : M^{2n} \to M^{2n}$：
+\[
+  \left.\frac{\dd}{\dd t}\right|_{t=0} g^t\bm{x} = I\dd H(\bm{x}).
+\]
+群 $g^t$ 称为具有哈密尔顿函数 $H$ 的\textbf{哈密尔顿相流}。
+
+\begin{theorem}{哈密尔顿相流保持辛构造}{ch08-flow-preserves-omega}
+  哈密尔顿相流保持辛构造：
+  \[
+    (g^t)^*\omega^2 = \omega^2.
+  \]
+\end{theorem}
+
+$n = 1$ 时 $M^{2n} = \R^2$，这定理指出相流保持面积（刘维尔定理）。为证此定理，引入以下记号很有用处（图~\ref{fig:167}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig167.tex}
+  \caption{循环在同伦下的迹}
+  \label{fig:167}
+\end{figure}
+
+令 $M$ 为一任意流形，$c$ 是 $M$ 上的 $k$-链，$g^t : M \to M$ 是单参数可微映射族。我们要在 $M$ 上作一个 $(k+1)$-链 $Jc$，称为链 $c$ 在同伦 $g^t$ ($0 \leqslant t \leqslant \tau$) 下的\textbf{迹}。
+
+令 $(D, f, \mathrm{Or})$ 是链 $c$ 中一个胞腔。对此在 $Jc$ 中有一个关联的胞腔 $(D', f', \mathrm{Or}')$。$D' = I \times D$ 是区间 $0 \leqslant t \leqslant \tau$ 与 $D$ 之直积；映射 $f' : D' \to M$ 可由 $f : D \to M$ 得出如下：$f'(t, \bm{x}) = g^t f(\bm{x})$，而包含 $D'$ 的空间 $\R^{k+1}$ 的定向 $\mathrm{Or}'$ 由标架 $\bm{e}_0, \bm{e}_1, \dots, \bm{e}_k$ 给出，$\bm{e}_0$ 是 $t$ 轴的单位矢量，$\bm{e}_1, \dots, \bm{e}_k$ 是 $D$ 的有向标架。
+
+我们可以说 $Jc$ 是 $c$ 在同伦 $g^t$ ($0 \leqslant t \leqslant \tau$) 下扫出的链。$Jc$ 的边缘包括 $c$ 的开始与终结位置所成的“端墙”以及由 $c$ 的边缘铺满的“侧面”。
+
+容易验证，在上面选的定向之下，
+\begin{equation}
+  \label{eq:38-1}
+  \partial(Jc_k) = g^\tau c_k - c_k - J\partial c_k.
+\end{equation}
+
+\begin{lemma}{}{}
+  令 $\gamma$ 为辛流形 $(M^{2n}, \omega^2)$ 上的 1-链，$g^t$ 为 $M$ 上具有哈密尔顿函数 $H$ 的相流。这时
+  \[
+    \frac{\dd}{\dd\tau}\int_{J\gamma} \omega^2 = \int_{g^\tau\gamma} \dd H.
+  \]
+\end{lemma}
+
+\begin{proof}
+  只需考虑具有一个胞腔 $f : [0, 1] \to M$ 的链就够了。我们引入记号
+  \[
+    f'(s, t) = g^t f(s), \qquad \bm{\xi} = \frac{\partial f'}{\partial s}, \qquad \bm{\eta} = \frac{\partial f'}{\partial t} \in TM_{f'(s, t)}.
+  \]
+  由积分的定义
+  \[
+    \int_{J\gamma} \omega^2 = \int_0^1 \int_0^\tau \omega^2(\bm{\eta}, \bm{\xi})\,\dd t\,\dd s.
+  \]
+  但由相流之定义，$\bm{\eta}$ 是具有哈密尔顿函数 $H$ 的哈密尔顿场（在 $f'(s, t)$ 处）的矢量。由哈密尔顿场的定义，$\omega^2(\bm{\eta}, \bm{\xi}) = \dd H(\bm{\xi})$。所以
+  \[
+    \int_{J\gamma} \omega^2 = \int_0^\tau \left(\int_{g^t\gamma} \dd H\right)\dd t.
+  \]
+\end{proof}
+
+\begin{corollary}{}{}
+  若链 $\gamma$ 是闭链（$\partial\gamma = 0$），则 $\int_{J\gamma}\omega^2 = 0$。
+\end{corollary}
+
+\begin{proof}
+  $\displaystyle\int_{g^t\gamma}\dd H = \int_{\partial(g^t\gamma)} H = 0$。
+\end{proof}
+
+\begin{proof}[定理的证明]
+  考虑任意的 2-链 $c$。我们有
+  \[
+    0 \stackrel{1}{=} \int_{Jc} \dd\omega^2 \stackrel{2}{=} \int_{\partial Jc} \omega^2 \stackrel{3}{=} \left(\int_{g^\tau c} - \int_c - \int_{J\partial c}\right)\omega^2 \stackrel{4}{=} \int_{g^\tau c} \omega^2 - \int_c \omega^2.
+  \]
+  （1 是由于 $\omega^2$ 为闭，2 由斯托克斯公式，3 由式~\eqref{eq:38-1}，4 由以上推论令 $\gamma = \partial c$。）所以 $\omega^2$ 在任意链 $c$ 及其象上的积分相同。
+\end{proof}
+
+\begin{arnoldprob}
+  是否 $M^{2n}$ 的每一个保持辛构造的单参数微分同胚群都是哈密尔顿相流？
+\end{arnoldprob}
+\begin{arnoldhint}
+  参看节~40。
+\end{arnoldhint}
+
+\subsection*{B\quad 积分不变量}
+
+令 $g : M \to M$ 是一可微映射。
+
+\begin{definition}{积分不变量}{ch08-integral-invariant}
+  $k$-微分形式 $\omega$ 称为映射 $g$ 的\textbf{积分不变量}，若它在任意 $k$-链 $c$ 及其象 $gc$ 上的积分相等：
+  \[
+    \int_{gc} \omega = \int_c \omega.
+  \]
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad 若 $M = \R^2$，$\omega^2 = \dd p \wedge \dd q$ 为面积元素，则 $\omega^2$ 是任意雅可比行列式等于 1 的映射之积分不变量。
+
+\begin{arnoldprob}
+  证明 $\omega^k$ 是映射 $g$ 的积分不变量当且仅当 $g^*\omega^k = \omega^k$。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  证明若 $\omega^k$ 和 $\omega^l$ 都是映射 $g$ 的积分不变量，则 $\omega^k \wedge \omega^l$ 也是 $g$ 的积分不变量。
+\end{arnoldprob}
+
+小节 A 中的定理现在可以改述如下：
+
+\begin{theorem}{}{}
+  给出辛构造的形式 $\omega^2$ 是哈密尔顿相流的积分不变量。
+\end{theorem}
+
+现在考虑 $\omega^2$ 的外幂：
+\[
+  (\omega^2)^2 = \omega^2 \wedge \omega^2, \qquad (\omega^2)^3 = \omega^2 \wedge \omega^2 \wedge \omega^2, \dots
+\]
+
+\begin{corollary}{}{}
+  $(\omega^2)^2, (\omega^2)^3, (\omega^2)^4, \dots$ 都是哈密尔顿相流的积分不变量。
+\end{corollary}
+
+\begin{arnoldprob}
+  设辛流形 $(M^{2n}, \omega^2)$ 的维数是 $2n$。证明当 $k > n$ 时 $(\omega^2)^k = 0$，而且 $(\omega^2)^n$ 是 $M^{2n}$ 上的一个非蜕化 $2n$-形式。
+\end{arnoldprob}
+
+我们用 $(\omega^2)^n$ 来定义 $M^{2n}$ 上的体积元素。于是哈密尔顿相流保持体积，这样从上面的系又得到了刘维尔定理。
+
+\par\medskip\noindent\textbf{例}\quad 考虑辛坐标空间 $M^{2n} = \R^{2n} = \{(\bm{p}, \bm{q})\}$，$\omega^2 = \dd\bm{p} \wedge \dd\bm{q} = \sum \dd p_i \wedge \dd q_i$。这时，$(\omega^2)^k$ 正比于形式
+\[
+  \omega^{2k} = \sum_{i_1 < \dots < i_k} \dd p_{i_1} \wedge \dots \wedge \dd p_{i_k} \wedge \dd q_{i_1} \wedge \dots \wedge \dd q_{i_k}.
+\]
+$\omega^{2k}$ 的积分等于到坐标平面 $(p_{i_1}, \dots, p_{i_k}, q_{i_1}, \dots, q_{i_k})$ 上的投影的有向体积之和。
+
+若映射 $g : \R^{2n} \to \R^{2n}$ 以 $\omega^2$ 为积分不变量，则称为\textbf{典则映射}。典则映射通常称为\textbf{典则变换}。$\omega^2, \omega^4, \dots, \omega^{2n}$ 在每个典则变换下都是积分不变量。所以，在典则变换下，在坐标平面 $(p_{i_1}, \dots, p_{i_k},\allowbreak q_{i_1}, \dots, q_{i_k})$，$1 \leqslant k \leqslant n$ 上的投影之有向面积之和不变。特别是，典则变换保持体积。
+
+由方程组 $\dot{\bm{p}} = -\frac{\partial H}{\partial \bm{q}},\ \dot{\bm{q}} = \frac{\partial H}{\partial \bm{p}}$ 给出的哈密尔顿相流全是由典则变换构成的。
+
+上面考虑的积分不变量也称为\textbf{绝对积分不变量}。
+
+\begin{definition}{相对积分不变量}{ch08-rel-integral-invariant}
+  $k$-微分形式 $\omega$ 称为映射 $g : M \to M$ 的\textbf{相对积分不变量}，若对任意闭的 $k$-链 $c$ 有 $\int_{gc}\omega = \int_c \omega$。
+\end{definition}
+
+\begin{theorem}{}{}
+  令 $\omega$ 为映射 $g$ 的相对积分不变量。则 $\dd\omega$ 是 $g$ 的绝对积分不变量。
+\end{theorem}
+
+\begin{proof}
+  令 $c$ 是一个 $(k+1)$-链。这时
+  \[
+    \int_c \dd\omega \stackrel{1}{=} \int_{\partial c} \omega \stackrel{2}{=} \int_{g\partial c} \omega \stackrel{3}{=} \int_{\partial gc} \omega \stackrel{4}{=} \int_{gc} \dd\omega.
+  \]
+  （1 和 4 是由斯托克斯公式而得，2 是相对积分不变量的定义，3 由边缘的定义而来。）
+\end{proof}
+
+\par\medskip\noindent\textbf{例}\quad 典则映射 $g : \R^{2n} \to \R^{2n}$ 以 1-形式 $\omega^1 = \bm{p}\,\dd\bm{q} = \sum_{i=1}^n p_i\,\dd q_i$ 为相对积分不变量。事实上，$\R^{2n}$ 的每一个闭链 $c$ 都是某个链 $\sigma$ 的边缘，于是我们有
+\[
+  \int_{gc}\omega^1 \stackrel{1}{=} \int_{g\partial\sigma}\omega^1 \stackrel{2}{=} \int_{\partial g\sigma}\omega^1 \stackrel{3}{=} \int_{g\sigma}\dd\omega^1 \stackrel{4}{=} \int_\sigma \dd\omega^1 \stackrel{5}{=} \int_{\partial\sigma}\omega^1 \stackrel{6}{=} \int_c \omega^1.
+\]
+（1 和 6 是由 $\sigma$ 之定义，2 由 $\partial$ 之定义，3、5 是由斯托克斯公式而来，4 则是由于 $g$ 为典则映射和 $\dd\omega^1 = \dd(\bm{p}\,\dd\bm{q}) = \dd\bm{p} \wedge \dd\bm{q} = \omega^2$。）
+
+\begin{arnoldprob}
+  若 $\dd\omega^k$ 是映射 $g : M \to M$ 的绝对积分不变量，$\omega^k$ 是否必为相对积分不变量？
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad 若 $M$ 上有一个闭 $k$-链不是边缘就不行。
+
+\subsection*{C\quad 能量守恒定律}
+
+\begin{theorem}{能量守恒定律}{ch08-energy-conservation}
+  具有哈密尔顿函数 $H$ 的哈密尔顿相流以 $H$ 为一个首次积分。
+\end{theorem}
+
+\begin{proof}
+  $H$ 在矢量 $\bm{\eta}$ 方向下的导数等于 $\dd H$ 在 $\bm{\eta}$ 上之值。由哈密尔顿场的定义，对 $\bm{\eta} = I\dd H$ 我们有
+  \[
+    \dd H(\bm{\eta}) = \omega^2(\bm{\eta}, I\dd H) = \omega^2(\bm{\eta}, \bm{\eta}) = 0.
+  \]
+\end{proof}
+
+\begin{arnoldprob}
+  证明 1-形式 $\dd H$ 是具有哈密尔顿函数 $H$ 的相流的积分不变量。
+\end{arnoldprob}
+
+\section{\S 39\quad 矢量场的李代数}
+\label{sec:39}
+
+流形上的每一对矢量场决定一个新的矢量场，称为它们的波阿松括弧\footnote{也叫李括弧（英译本注）。}。波阿松括弧运算使流形上的无穷可微矢量场所成的矢量空间变成了一个李代数。
+
+\subsection*{A\quad 李代数}
+
+李代数的一个例子是带有矢量积运算的三维有向欧氏空间。矢量积是双线性、斜对称的而且满足雅可比恒等式
+\[
+  [[\bm{A}, \bm{B}], \bm{C}] + [[\bm{B}, \bm{C}], \bm{A}] + [[\bm{C}, \bm{A}], \bm{B}] = 0.
+\]
+
+\begin{definition}{李代数}{ch08-lie-algebra}
+  \textbf{李代数} $L$ 就是具有一个双线性斜对称且满足雅可比恒等式的运算 $L \times L \to L$ 的矢量空间。
+\end{definition}
+
+这个运算通常用一个方括弧表示，并称为\textbf{交换子}。
+
+\begin{arnoldprob}
+  证明 $n \times n$ 矩阵之集成一个李代数，若我们定义其交换子为 $[A, B] = AB - BA$。
+\end{arnoldprob}
+
+\subsection*{B\quad 矢量场与微分算子}
+
+令 $M$ 为一光滑流形，$\bm{A}$ 为其上的光滑矢量场：即在每一点 $\bm{x} \in M$ 均有一个切矢量 $\bm{A}(\bm{x}) \in TM_{\bm{x}}$。利用这样一个矢量场可以作出两个东西来：
+
+1. 单参数微分同胚群即流 $A^t : M \to M$ 而 $\bm{A}$ 为其速度矢量场（图~\ref{fig:168}）\footnote{由常微分方程理论的存在、唯一性及可微性定理，当 $M$ 为紧时可以定义群 $A^t$。在一般情况下，映射 $A^t$ 只对接近 $0$ 的 $t$ 值的邻域内才有定义；但对下面的作法，这也就够了。}：
+\[
+  \left.\frac{\dd}{\dd t}\right|_{t=0} A^t\bm{x} = \bm{A}(\bm{x}).
+\]
+
+2. 一阶微分算子 $L_{\bm{A}}$。这里指的是沿场 $\bm{A}$ 方向对函数求导；对任意函数 $\varphi : M \to \R$，$\bm{A}$ 方向的导数是一个新函数 $L_{\bm{A}}\varphi$，它在 $\bm{x}$ 点之值是
+\[
+  (L_{\bm{A}}\varphi)(\bm{x}) = \left.\frac{\dd}{\dd t}\right|_{t=0} \varphi(A^t\bm{x}).
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig168.tex}
+  \caption{由矢量场给出的微分同胚群}
+  \label{fig:168}
+\end{figure}
+
+\begin{arnoldprob}
+  求证算子 $L_{\bm{A}}$ 是线性的，即
+  \[
+    L_{\bm{A}}(\lambda_1\varphi_1 + \lambda_2\varphi_2) = \lambda_1 L_{\bm{A}}\varphi_1 + \lambda_2 L_{\bm{A}}\varphi_2 \qquad (\lambda_1, \lambda_2 \in \R),
+  \]
+  再证莱布尼兹公式 $L_{\bm{A}}(\varphi_1\varphi_2) = \varphi_1 L_{\bm{A}}\varphi_2 + \varphi_2 L_{\bm{A}}\varphi_1$。
+\end{arnoldprob}
+
+\par\medskip\noindent\textbf{例}\quad 令 $(x_1, \dots, x_n)$ 为 $M$ 的局部坐标。在此坐标系中矢量 $\bm{A}(\bm{x})$ 由其分量 $(A_1(\bm{x}), \dots, A_n(\bm{x}))$ 给出；流 $A^t$ 由微分方程组
+\[
+  \dot{x}_1 = A_1(\bm{x}), \dots, \dot{x}_n = A_n(\bm{x})
+\]
+给出，所以函数 $\varphi = \varphi(x_1, \dots, x_n)$ 在 $\bm{A}$ 方向的导数是
+\[
+  L_{\bm{A}}\varphi = A_1\frac{\partial\varphi}{\partial x_1} + \dots + A_n\frac{\partial\varphi}{\partial x_n}.
+\]
+我们可以说，在坐标 $(x_1, \dots, x_n)$ 下，算子 $L_{\bm{A}}$ 之形状是
+\[
+  L_{\bm{A}} = A_1\frac{\partial}{\partial x_1} + \dots + A_n\frac{\partial}{\partial x_n},
+\]
+这正是坐标空间中一阶线性微分算子的一般形式。
+
+\begin{arnoldprob}
+  证明矢量场 $\bm{A}$、流 $A^t$ 和微分 $L_{\bm{A}}$ 之间的对应是 1--1 的。
+\end{arnoldprob}
+
+\subsection*{C\quad 二矢量场的波阿松括弧}
+
+设在流形 $M$ 上有两个矢量场 $\bm{A}$ 和 $\bm{B}$。它们相应的流 $A^t$ 与 $B^s$ 一般不可交换：$A^t B^s \neq B^s A^t$（图~\ref{fig:169}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig169.tex}
+  \caption{不可交换流}
+  \label{fig:169}
+\end{figure}
+
+\begin{arnoldprob}
+  找一个例子。
+\end{arnoldprob}
+\begin{arnoldsol}
+  $(x_1, x_2)$ 平面上的场 $\bm{A} = \bm{e}_1,\ \bm{B} = x_1\bm{e}_2$。
+\end{arnoldsol}
+
+为了量度流 $A^t$ 与 $B^s$ 不可交换的程度，考虑点 $A^t B^s\bm{x}$ 和 $B^s A^t\bm{x}$。为了估计它们的差，我们来比较流形 $M$ 上某光滑函数 $\varphi$ 在这两点之值。差
+\[
+  \Delta(t, s, \bm{x}) = \varphi(A^t B^s\bm{x}) - \varphi(B^s A^t\bm{x})
+\]
+显然是可微函数而当 $s = 0$ 或 $t = 0$ 时为零。因此 $\Delta$ 在 $0$ 处对 $s$ 和 $t$ 的泰勒展开式第一个非零项中含 $st$ 且其余二阶项全为零。我们将计算 $\Delta$ 在 $0$ 点的主要双线性项。
+
+\begin{lemma}{}{}
+  在 $0$ 处混合偏导数 $\partial^2\Delta / \partial s\partial t$ 等于 $\bm{A}, \bm{B}$ 方向导数的交换子：
+  \[
+    \left.\frac{\partial^2}{\partial s\partial t}\right|_{s=t=0} \bigl\{\varphi(A^t B^s\bm{x}) - \varphi(B^s A^t\bm{x})\bigr\} = (L_{\bm{B}}L_{\bm{A}}\varphi - L_{\bm{A}}L_{\bm{B}}\varphi)(\bm{x}).
+  \]
+\end{lemma}
+
+\begin{proof}
+  由 $L_{\bm{A}}$ 之定义，
+  \[
+    \left.\frac{\partial}{\partial t}\right|_{t=0} \varphi(A^t B^s\bm{x}) = (L_{\bm{A}}\varphi)(B^s\bm{x}).
+  \]
+  用 $\psi$ 记 $L_{\bm{A}}\varphi$，则由 $L_{\bm{B}}$ 之定义
+  \[
+    \left.\frac{\partial}{\partial s}\right|_{s=0} \psi(B^s\bm{x}) = (L_{\bm{B}}\psi)(\bm{x}).
+  \]
+  所以
+  \[
+    \left.\frac{\partial^2}{\partial s\partial t}\right|_{s=t=0} \varphi(A^t B^s\bm{x}) = (L_{\bm{B}}L_{\bm{A}}\varphi)(\bm{x}).
+  \]
+\end{proof}
+
+我们现在考查微分算子之交换子 $L_{\bm{B}}L_{\bm{A}} - L_{\bm{A}}L_{\bm{B}}$。初一看它是一个二阶微分算子，但其实我们有
+
+\begin{lemma}{}{}
+  算子 $L_{\bm{B}}L_{\bm{A}} - L_{\bm{A}}L_{\bm{B}}$ 是一阶线性微分算子。
+\end{lemma}
+
+\begin{proof}
+  令 $(A_1, \dots, A_n)$、$(B_1, \dots, B_n)$ 是矢量场 $\bm{A}$、$\bm{B}$ 在 $M$ 的局部坐标系 $(x_1, \dots, x_n)$ 下的分量。于是
+  \begin{align*}
+    L_{\bm{B}}L_{\bm{A}}\varphi &= \sum_{i=1}^n B_i\frac{\partial}{\partial x_i}\sum_{j=1}^n A_j\frac{\partial}{\partial x_j}\varphi \\
+    &= \sum_{i, j=1}^n B_i\frac{\partial A_j}{\partial x_i}\frac{\partial}{\partial x_j}\varphi + \sum_{i, j=1}^n B_i A_j\frac{\partial^2\varphi}{\partial x_i\partial x_j}.
+  \end{align*}
+  若减去 $L_{\bm{A}}L_{\bm{B}}\varphi$，则可看到 $\varphi$ 的二阶导数项消去，故
+  \[
+    (L_{\bm{B}}L_{\bm{A}} - L_{\bm{A}}L_{\bm{B}})\varphi = \sum_{i, j=1}^n \left(B_i\frac{\partial A_j}{\partial x_i} - A_i\frac{\partial B_j}{\partial x_i}\right)\frac{\partial\varphi}{\partial x_j}.
+  \]
+\end{proof}
+
+因为每个一阶线性微分算子都由一个矢量场给出，我们的算子 $L_{\bm{B}}L_{\bm{A}} - L_{\bm{A}}L_{\bm{B}}$ 也对应于某个场 $\bm{C}$。
+
+\begin{definition}{矢量场的波阿松括弧}{ch08-vf-bracket}
+  $M$ 上的两矢量场 $\bm{A}$ 与 $\bm{B}$ 的\textbf{波阿松括弧}或\textbf{交换子}\footnotemark{}是一矢量场 $\bm{C}$ 使得
+  \[
+    L_{\bm{C}} = L_{\bm{B}}L_{\bm{A}} - L_{\bm{A}}L_{\bm{B}}.
+  \]
+  两个矢量场的波阿松括弧记作
+  \[
+    \bm{C} = [\bm{A}, \bm{B}].
+  \]
+\end{definition}
+\footnotetext{许多书上波阿松括弧之定义与这里的定义符号相反。我们用的符号与李群理论中交换子的符号一致（参见 F）。}
+
+\begin{arnoldprob}
+  设矢量场 $\bm{A}, \bm{B}$ 由它们在坐标系 $(x_i)$ 下之分量 $A_i, B_i$ 给出。求波阿松括弧的分量。
+\end{arnoldprob}
+\begin{arnoldsol}
+  在证明引理 2 时我们已证得了公式
+  \[
+    [\bm{A}, \bm{B}]_j = \sum_{i=1}^n \left(B_i\frac{\partial A_j}{\partial x_i} - A_i\frac{\partial B_j}{\partial x_i}\right).
+  \]
+\end{arnoldsol}
+
+\begin{arnoldprob}
+  令 $\bm{A}_1$ 为刚体以角速度 $\bm{\omega}_1$ 绕 $O$ 旋转的速度的线性矢量场\footnote{由节 26 D 之例，$\dot{\bm{q}} = [\bm{\omega}_1, \bm{q}]$，$\dot{\bm{q}}$ 即所说的速度 $\bm{A}_1$，它对 $\bm{q}$ 是线性的。——日译本注}，$\bm{A}_2$ 相同但角速度为 $\bm{\omega}_2$。求波阿松括弧 $[\bm{A}_1, \bm{A}_2]$。
+\end{arnoldprob}
+
+\subsection*{D\quad 雅可比恒等式}
+
+\begin{theorem}{矢量场的李代数}{ch08-vf-lie-algebra}
+  波阿松括弧使流形 $M$ 上矢量场所成的矢量空间成为一个李代数。
+\end{theorem}
+
+\begin{proof}
+  波阿松括弧的线性与斜对称性是清楚的。我们要证明雅可比恒等式。由波阿松括弧之定义我们有
+  \begin{align*}
+    L_{[[\bm{A}, \bm{B}], \bm{C}]} &= L_{\bm{C}}L_{[\bm{A}, \bm{B}]} - L_{[\bm{A}, \bm{B}]}L_{\bm{C}} \\
+    &= L_{\bm{C}}L_{\bm{B}}L_{\bm{A}} - L_{\bm{C}}L_{\bm{A}}L_{\bm{B}} + L_{\bm{A}}L_{\bm{B}}L_{\bm{C}} - L_{\bm{B}}L_{\bm{A}}L_{\bm{C}}.
+  \end{align*}
+  所以在整个和 $L_{[[\bm{A}, \bm{B}], \bm{C}]} + L_{[[\bm{B}, \bm{C}], \bm{A}]} + L_{[[\bm{C}, \bm{A}], \bm{B}]}$ 中共 12 项，每一项均出现两次但符号相反。
+\end{proof}
+
+\subsection*{E\quad 流的可交换性的一个条件}
+
+令 $\bm{A}$ 与 $\bm{B}$ 是流形 $M$ 上的矢量场。
+
+\begin{theorem}{流的可交换性条件}{ch08-commuting-flows}
+  流 $A^t$ 与 $B^s$ 当且仅当相应矢量场的波阿松括弧 $[\bm{A}, \bm{B}]$ 为零时才是可交换的。
+\end{theorem}
+
+\begin{proof}
+  若 $A^t B^s = B^s A^t$，则由引理 1 有 $[\bm{A}, \bm{B}] = 0$。若 $[\bm{A}, \bm{B}] = 0$，则由引理 1，对任意函数 $\varphi$ 在任意点 $\bm{x}$ 均有
+  \[
+    \varphi(A^t B^s\bm{x}) - \varphi(B^s A^t\bm{x}) = o(s^2 + t^2), \qquad s \to 0 \text{ 与 } t \to 0.
+  \]
+  我们要证明这意味着对充分小的 $s$ 和 $t$ 有 $\varphi(A^t B^s\bm{x}) = \varphi(B^s A^t\bm{x})$。将此式应用到局部坐标（$\varphi = x_1, \dots, \varphi = x_n$）即有 $A^t B^s = B^s A^t$。
+
+  考虑 $(t, s)$ 平面上的矩形 $0 \leqslant t \leqslant t_0$，$0 \leqslant s \leqslant s_0$（图~\ref{fig:170}）。对每一个由有限多段坐标轴方向的区间组成的由 $(0, 0)$ 到 $(t_0, s_0)$ 的路径都相应有一个变换 $A^t$ 与 $B^s$ 之积。具体说来，对每个区间 $t_1 \leqslant t \leqslant t_2$ 有 $A^{t_2 - t_1}$，而对区间 $s_1 \leqslant s \leqslant s_2$ 则有 $B^{s_2 - s_1}$。依这些区间在始自 $(0, 0)$ 的路径中出现的次序施行这些变换。例如边 $(0 \leqslant t \leqslant t_0, s = 0)$ 和 $(t = t_0, 0 \leqslant s \leqslant s_0)$ 相应于积 $B^{s_0} A^{t_0}$，而边 $(t = 0, 0 \leqslant s \leqslant s_0)$ 和 $(0 \leqslant t \leqslant t_0, s = s_0)$ 则相应于 $A^{t_0} B^{s_0}$。
+
+  此外，对 $(t, s)$ 平面上每一个这样的路径都有流形 $M$ 上的一个路径，从 $\bm{x}$ 开始而由流 $A^t$ 和 $B^s$ 的轨道构成（图~\ref{fig:171}）。若 $(t, s)$ 平面上的路径相应于积 $A^{t_1} B^{s_1} \cdots A^{t_n} B^{s_n}$，则在流形 $M$ 上的路径终于点 $A^{t_1} B^{s_1} \cdots A^{t_n} B^{s_n}\bm{x}$。我们的目的是要证明，所有这些路径实际上终于同一点 $A^{t_0} B^{s_0}\bm{x} = B^{s_0} A^{t_0}\bm{x}$。
+
+  把区间 $0 \leqslant t \leqslant t_0$ 和 $0 \leqslant s \leqslant s_0$ 均 $N$ 等分，使整个矩形分为 $N^2$ 个小矩形。由边 $(0, 0)\text{--}(0, s_0)\text{--}(t_0, s_0)$ 过渡到边 $(0, 0)\text{--}(t_0, 0)\text{--}(t_0, s_0)$ 可以用 $N^2$ 个步骤完成，每一步都有一个小矩形的一对边变成了另一对边（图~\ref{fig:172}）。一般说来，这个小矩形相应于流形 $M$ 上的曲线四边形 $\beta\gamma\delta\varepsilon\alpha$（图~\ref{fig:171}）。考虑它的对应于 $s$ 和 $t$ 的最大值的顶点 $\alpha$ 和 $\beta$ 的距离\footnotemark{}。前已看到，$\rho(\alpha, \beta) \leqslant C_1 N^{-3}$（这里常数 $C_1 > 0$ 不依赖于 $N$）。用微分方程解对初始数据可微性定理可知，不难由此导出 $M$ 上两个路径 $\bm{x}\delta\gamma\beta\beta'$ 和 $\bm{x}\delta\varepsilon\alpha\alpha'$ 终点距离的一个上界：$\rho(\alpha', \beta') \leqslant C_2 N^{-3}$，$C_2$ 又与 $N$ 无关。但是可以把由 $B^{s_0} A^{t_0}\bm{x}$ 到 $A^{t_0} B^{s_0}\bm{x}$ 的整个路径分为 $N^2$ 个这样的小段。于是 $\rho(A^{t_0} B^{s_0}\bm{x}, B^{s_0} A^{t_0}\bm{x}) \leqslant N^2 C_2 N^{-3},\ \forall\,N$。所以 $A^{t_0} B^{s_0}\bm{x} = B^{s_0} A^{t_0}\bm{x}$。
+\end{proof}
+\footnotetext{按 $M$ 上某个黎曼度量计。}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig170.tex}
+  \caption{流的可交换性的证明}
+  \label{fig:170}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.52\textwidth}
+    \centering
+    \input{figures/tikz/fig171.tex}
+    \caption{曲线四边形 $\beta\gamma\delta\varepsilon\alpha$}
+    \label{fig:171}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig172.tex}
+    \caption{从一对边到另一对边}
+    \label{fig:172}
+  \end{minipage}
+\end{figure}
+
+\subsection*{F\quad 附录：李群的李代数}
+
+\textbf{李群}就是一个同时为微分流形的群 $G$，且群运算（积与逆）是可微映射：$G \times G \to G$ 与 $G \to G$。
+
+李群 $G$ 在单位元处的切空间 $TG_e$ 有自然的李代数构造如下：
+
+对每个切矢量 $\bm{A} \in TG_e$，均有一个单参数子群 $A^t \subset G$，其速度矢量 $\bm{A} = (\dd/\dd t)|_{t=0} A^t$。
+
+两个子群 $A^t$ 和 $B^s$ 的不可交换性由积 $A^t B^s A^{-t} B^{-s}$ 来量度。可以证明有唯一的子群 $C^\tau$ 使
+\[
+  \rho(A^t B^s A^{-t} B^{-s}, C^{st}) = o(s^2 + t^2) \qquad \text{当 } s, t \to 0 \text{ 时}.
+\]
+相应的矢量 $\bm{C} = (\dd/\dd\tau)|_{\tau=0} C^\tau$ 称为矢量 $\bm{A}$ 和 $\bm{B}$ 的\textbf{李括弧} $\bm{C} = [\bm{A}, \bm{B}]$。可以证明，这样引入的李括弧运算使空间 $TG_e$ 成为李代数（即此运算是双线性斜对称的且适合雅可比恒等式）。这个代数称为李群 $G$ 的\textbf{李代数}。
+
+\begin{arnoldprob}
+  计算 3 维欧氏空间的旋转群 $\SO(3)$ 的李代数中的括弧运算。
+\end{arnoldprob}
+
+引理 1 说明矢量场的波阿松括弧可以定义为流形 $M$ 的微分同胚群这个“无限维李群”之李括弧\footnote{我们在波阿松括弧的定义中符号的选择就是由这个对应关系决定的。}。
+
+另一方面，李括弧也可用李群 $G$ 上的矢量场之波阿松括弧来定义。令 $g \in G$，右平移 $R_g$ 即映射 $R_g : G \to G$，$R_g h = hg$。$R_g$ 在 $e$ 点的微分映 $TG_e$ 入 $TG_g$。这样，每个矢量 $\bm{A} \in TG_e$ 都对应于群上一个矢量场，即右平移 $(R_g)_*\bm{A}$，并称之为\textbf{右不变矢量场}。显然，群上的右不变矢量场由它在单位元处之值决定。
+
+\begin{arnoldprob}
+  证明李群 $G$ 上的右不变矢量场之波阿松括弧也是一个右不变矢量场，它在群的单位元上之值等于单位元处的原矢量场之值的李括弧。
+\end{arnoldprob}
+
+\section{\S 40\quad 哈密尔顿函数的李代数}
+\label{sec:40}
+
+辛流形上的哈密尔顿矢量场是其上一切矢量场的李代数之子代数。哈密尔顿函数也构成一个李代数：其中的运算称为函数的波阿松括弧。哈密尔顿相流的首次积分组成哈密尔顿函数的李代数的一个子代数。
+
+\subsection*{A\quad 两个函数的波阿松括弧}
+
+令 $(M^{2n}, \omega^2)$ 为一个辛流形。对于每个函数 $H : M^{2n} \to \R$ 对应 $M^{2n}$ 的典则变换的单参数群 $g_H^t : M^{2n} \to M^{2n}$——即哈密尔顿函数为 $H$ 的相流。令 $F$ 为 $M^{2n}$ 上的另一函数。
+
+\begin{definition}{函数的波阿松括弧}{ch08-func-poisson}
+  辛流形 $(M^{2n}, \omega^2)$ 上的函数 $F$ 和 $H$ 之\textbf{波阿松括弧} $(F, H)$ 即函数 $F$ 在哈密尔顿函数为 $H$ 的相流方向的导数：
+  \[
+    (F, H)(\bm{x}) = \left.\frac{\dd}{\dd t}\right|_{t=0} F(g_H^t(\bm{x})).
+  \]
+\end{definition}
+
+所以 $M$ 上两函数之波阿松括弧仍是 $M$ 上的一个函数。
+
+\begin{corollary}{}{}
+  函数 $F$ 是哈密尔顿函数为 $H$ 的相流之首次积分当且仅当其与 $H$ 之波阿松括弧恒为零：$(F, H) \equiv 0$。
+\end{corollary}
+
+若应用辛流形 $(M^{2n}, \omega^2)$ 上的 1-形式与矢量场间的同构 $I$，则可给波阿松括弧的定义稍微不同的形状。这个同构由以下关系定义（参见节~37）：
+\[
+  \omega^2(\bm{\eta}, I\omega^1) = \omega^1(\bm{\eta}).
+\]
+相流 $g_H^t$ 的速度矢量是 $I\dd H$，这意味着
+
+\begin{corollary}{}{}
+  函数 $F$ 和 $H$ 的波阿松括弧等于 1-形式 $\dd F$ 在 $I\dd H$ 上之值，后者是哈密尔顿函数为 $H$ 的相流的速度矢量：
+  \[
+    (F, H) = \dd F(I\dd H).
+  \]
+\end{corollary}
+
+再用一次前述公式，我们得到
+
+\begin{corollary}{}{}
+  函数 $F$ 和 $H$ 的波阿松括弧等于哈密尔顿函数为 $F$ 和 $H$ 的相流之速度矢量之“斜数量积”：
+  \[
+    (F, H) = \omega^2(I\dd H, I\dd F).
+  \]
+\end{corollary}
+
+现在清楚地有
+
+\begin{corollary}{}{}
+  函数 $F$ 和 $H$ 的波阿松括弧是函数 $F$ 和 $H$ 的斜对称双线性函数：
+  \[
+    (F, H) = -(H, F),
+  \]
+  \[
+    (H, \lambda_1 F_1 + \lambda_2 F_2) = \lambda_1(H, F_1) + \lambda_2(H, F_2) \qquad (\lambda_i \in \R).
+  \]
+\end{corollary}
+
+以上的论证虽然是明显的，却导致了不平凡的推论，其中包含诺特定理的一个推广如下：
+
+\begin{theorem}{}{}
+  若辛流形 $(M^{2n}, \omega^2)$ 上的哈密尔顿函数 $H$ 在以 $F$ 为哈密尔顿函数的典则变换的单参数群下不变，则 $F$ 是具有哈密尔顿函数 $H$ 的方程组之首次积分。
+\end{theorem}
+
+\begin{proof}
+  因 $H$ 是流 $g_F^t$ 的首次积分，$(H, F) = 0$（系 1）。因此 $(F, H) = 0$（系 4），而 $F$ 是一个首次积分（系 1）。
+\end{proof}
+
+\begin{arnoldprob}[1]
+  在典则坐标空间 $\R^{2n} = \{(\bm{p}, \bm{q})\},\ \omega^2(\bm{\xi}, \bm{\eta}) = [\bm{\xi}, \bm{\eta}] = (I\bm{\xi}, \bm{\eta})$ 中计算两函数 $F$ 和 $H$ 的波阿松括弧。
+\end{arnoldprob}
+\begin{arnoldsol}
+  由系 3 我们有
+  \begin{align*}
+    (F, H) &= [I\dd H, I\dd F] = [I\grad H, I\grad F] \\
+    &= \sum_{i=1}^n \left(\frac{\partial H}{\partial p_i}\frac{\partial F}{\partial q_i} - \frac{\partial H}{\partial q_i}\frac{\partial F}{\partial p_i}\right)
+  \end{align*}
+  （我们利用了在基底 $(\bm{p}, \bm{q})$ 下 $I$ 是辛的，而且可写为
+  \[
+    I = \begin{pmatrix} 0 & -E \\ E & 0 \end{pmatrix}
+  \]
+  这个事实）。
+\end{arnoldsol}
+
+\begin{arnoldprob}[2]
+  计算基底函数 $p_i$ 和 $q_j$ 的波阿松括弧。
+\end{arnoldprob}
+\begin{arnoldsol}
+  基底函数的梯度构成“辛基”：其斜数量积是 $(p_i, p_j) = (q_i, q_j) = 0$，$(p_i, q_j) = 0\ (i \neq j)$，$(q_i, p_i) = -(p_i, q_i) = 1$。
+\end{arnoldsol}
+
+\begin{arnoldprob}[3]
+  证明变换 $A : \R^{2n} \to \R^{2n},\ (\bm{p}, \bm{q}) \mapsto (\bm{P}(\bm{p}, \bm{q}), \bm{Q}(\bm{p}, \bm{q}))$ 为典则变换当且仅当任两个函数不论在变量 $(\bm{p}, \bm{q})$ 或 $(\bm{P}, \bm{Q})$ 中其波阿松括弧都相等：
+  \begin{align*}
+    (F, H)_{\bm{p}, \bm{q}} &= \frac{\partial H}{\partial \bm{p}}\frac{\partial F}{\partial \bm{q}} - \frac{\partial H}{\partial \bm{q}}\frac{\partial F}{\partial \bm{p}} \\
+    &= \frac{\partial H}{\partial \bm{P}}\frac{\partial F}{\partial \bm{Q}} - \frac{\partial H}{\partial \bm{Q}}\frac{\partial F}{\partial \bm{P}} = (F, H)_{\bm{P}, \bm{Q}}.
+  \end{align*}
+\end{arnoldprob}
+\begin{arnoldsol}
+  设 $A$ 是典则变换。辛构造 $\dd\bm{p} \wedge \dd\bm{q}$ 与 $\dd\bm{P} \wedge \dd\bm{Q}$ 相同。但是波阿松括弧 $(F, H)$ 的定义是用辛构造不变地给出的，它不涉及坐标。因此
+  \[
+    (F, H)_{\bm{p}, \bm{q}} = (F, H) = (F, H)_{\bm{P}, \bm{Q}}.
+  \]
+  反之，设波阿松括弧 $(P_i, Q_j)_{\bm{p}, \bm{q}}$ 有问题 2 所示的标准形式。这时显然 $\dd\bm{P} \wedge \dd\bm{Q} = \dd\bm{p} \wedge \dd\bm{q}$，即 $A$ 是典则的。
+\end{arnoldsol}
+
+\begin{arnoldprob}[4]
+  证明乘积的波阿松括弧可用莱布尼兹法则计算：
+  \[
+    (F_1 F_2, H) = F_1(F_2, H) + F_2(F_1, H).
+  \]
+\end{arnoldprob}
+\begin{arnoldhint}
+  波阿松括弧 $(F_1 F_2, H)$ 是积 $F_1 F_2$ 在场 $I\dd H$ 方向的导数。
+\end{arnoldhint}
+
+\subsection*{B\quad 雅可比恒等式}
+
+\begin{theorem}{波阿松括弧的雅可比恒等式}{ch08-poisson-jacobi}
+  三个函数 $A, B, C$ 的波阿松括弧满足雅可比恒等式：
+  \[
+    ((A, B), C) + ((B, C), A) + ((C, A), B) = 0.
+  \]
+\end{theorem}
+
+\begin{corollary}{波阿松定理}{ch08-poisson-thm}
+  具有哈密尔顿函数 $H$ 的方程组之两个首次积分 $F_1, F_2$ 的波阿松括弧仍为首次积分。
+\end{corollary}
+
+\begin{proof}[系的证明]
+  由雅可比恒等式即得所欲证明的
+  \begin{align*}
+    ((F_1, F_2), H) &= (F_1, (F_2, H)) + (F_2, (H, F_1)) \\
+    &= 0 + 0 = 0.
+  \end{align*}
+\end{proof}
+
+这样，知道了两个首次积分即可通过简单的计算求出第三个、第四个等等。当然并非所得的积分都是本质上新的，因为 $M^{2n}$ 上不可能有 $2n$ 个以上独立的函数。有时可能得出老积分的函数或常数，但有时也确会得出新积分。
+
+\begin{arnoldprob}
+  计算一个力学系的线动量与角动量矢量之分量 $p_1, p_2, p_3, M_1, M_2, M_3$ 的波阿松括弧。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $(M_1, M_2) = M_3,\ (M_1, p_1) = 0,\ (M_1, p_2) = p_3,\ (M_1, p_3) = -p_2$，等等。
+
+由此可得
+
+\begin{theorem}{}{}
+  若某力学问题的角动量有两个分量 $M_1, M_2$ 守恒，第三个分量也守恒。
+\end{theorem}
+
+\begin{proof}[雅可比恒等式的证明]
+  考虑和
+  \[
+    ((A, B), C) + ((B, C), A) + ((C, A), B).
+  \]
+  它是函数 $A, B$ 和 $C$ 的二阶偏导数的线性组合。我们来算其中含 $A$ 的二阶导数之项：
+  \[
+    ((A, B), C) + ((C, A), B) = (L_{\bm{C}}L_{\bm{B}} - L_{\bm{B}}L_{\bm{C}})A,
+  \]
+  这里 $L_{\bm{\xi}}$ 表示沿 $\bm{\xi}$ 方向的微分，$\bm{F}$ 表示以 $F$ 为哈密尔顿函数的哈密尔顿场。
+
+  但由节~39 引理 2，导数之交换子 $L_{\bm{C}}L_{\bm{B}} - L_{\bm{B}}L_{\bm{C}}$ 只是一阶微分算子。这意味着和中没有 $A$ 的任何二阶导数。对于 $B$ 和 $C$ 的二阶导数也一样。所以此和为零。
+\end{proof}
+
+\begin{corollary}{}{}
+  令 $\bm{B}, \bm{C}$ 为以 $B, C$ 为哈密尔顿函数的哈密尔顿场。考虑矢量场的波阿松括弧 $[\bm{B}, \bm{C}]$。它仍是哈密尔顿场，而其哈密尔顿函数是原来的两个哈密尔顿函数的波阿松括弧。
+\end{corollary}
+
+\begin{proof}
+  记 $(B, C) = D$。雅可比恒等式即可给出所求证者：
+  \[
+    (A, D) = ((A, B), C) - ((A, C), B),
+  \]
+  \[
+    L_{\bm{D}} = L_{\bm{C}}L_{\bm{B}} - L_{\bm{B}}L_{\bm{C}}, \qquad L_{\bm{D}} = L_{[\bm{B}, \bm{C}]}.
+  \]
+\end{proof}
+
+\subsection*{C\quad 哈密尔顿场的李代数、哈密尔顿函数和首次积分}
+
+李代数的线性子空间称为\textbf{子代数}，若其中任两个元素的交换子仍在其中。李代数的子代数仍是李代数。由上面的系特别可知有
+
+\begin{corollary}{}{}
+  辛流形上的哈密尔顿矢量场构成其上一切矢量场的李代数之子代数。
+\end{corollary}
+
+关于首次积分的波阿松定理则可改述为
+
+\begin{corollary}{}{}
+  哈密尔顿相流之首次积分构成所有函数的李代数之子代数。
+\end{corollary}
+
+哈密尔顿函数的李代数可以自然地映射到哈密尔顿矢量场的李代数上。为此，对每个函数 $H$ 都作以它为哈密尔顿函数的哈密尔顿矢量场与之相应。
+
+\begin{corollary}{}{}
+  函数的李代数到哈密尔顿场的李代数之映射是代数之同态。其核由局部常值函数构成。若 $M^{2n}$ 是连通的，则核为常数所成的一维子代数。
+\end{corollary}
+
+\begin{proof}
+  我们的映射是线性的。前面的系指出它变函数的波阿松括弧为矢量场的波阿松括弧。其核由适合 $I\dd H \equiv 0$ 的 $H$ 构成。因 $I$ 为同构，故 $\dd H \equiv 0$ 即在 $M^{2n}$ 的每个连通分支上 $H = \const$。
+\end{proof}
+
+\begin{corollary}{}{}
+  哈密尔顿函数 $H_1, H_2$ 之相流当且仅当 $H_1$ 与 $H_2$ 的波阿松括弧为（局部）常值时才是可交换的。
+\end{corollary}
+
+\begin{proof}
+  由节~39 E 之定理，其充要条件是 $[\bm{H}_1, \bm{H}_2] \equiv 0$，而由上面的系这条件等价于 $\dd(H_1, H_2) \equiv 0$。
+\end{proof}
+
+我们还可得到诺特定理的另一证明：给出一个与已知相流可交换的流，即有一首次积分。
+
+\subsection*{D\quad 局部哈密尔顿矢量场}
+
+令 $(M^{2n}, \omega^2)$ 为一辛流形而 $g^t : M^{2n} \to M^{2n}$ 是保持辛构造的微分同胚单参数群。$g^t$ 是否是哈密尔顿相流？
+
+\par\medskip\noindent\textbf{例}\quad 令 $M^2$ 是 2 维环面 $T^2$，其上一点由一对坐标 $(p, q) \bmod 1$ 给出。令 $\omega^2$ 为通常的面积单元 $\dd p \wedge \dd q$。考虑平移族 $g^t(p, q) = (p + t, q)$（图~\ref{fig:173}）。映射 $g^t$ 保持辛构造（即面积）。能否找到相应于此矢量场（$\dot{p} = 1, \dot{q} = 0$）的哈密尔顿函数？若 $\dot{p} = -\frac{\partial H}{\partial q},\ \dot{q} = \frac{\partial H}{\partial p}$，我们将有 $\frac{\partial H}{\partial p} = 0,\ \frac{\partial H}{\partial q} = -1$ 即 $H = -q + C$，但 $q$ 只是 $T^2$ 上的局部坐标；不存在函数 $H : T^2 \to \R$ 使 $\frac{\partial H}{\partial p} = 0,\ \frac{\partial H}{\partial q} = -1$。所以 $g^t$ 不是一个哈密尔顿相流。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig173.tex}
+  \caption{环面上的局部哈密尔顿场}
+  \label{fig:173}
+\end{figure}
+
+\begin{definition}{局部哈密尔顿矢量场}{ch08-local-ham-vf}
+  辛流形 $(M^{2n}, \omega^2)$ 上的\textbf{局部哈密尔顿场}即矢量场 $I\omega^1$，$\omega^1$ 是 $M^{2n}$ 上的一个闭 1-形式。
+\end{definition}
+
+局部地说来，一个闭 1-形式 $\omega^1$ 必是一函数的微分：$\omega^1 = \dd H$。然而要想把 $H$ 拓展到整个 $M^{2n}$ 上，就会得出“多值哈密尔顿函数”，因为非单连通流形上的闭 1-形式不一定是微分（例如 $T^2$ 上的 $\dd q$）。由局部哈密尔顿场给出的相流称为\textbf{局部哈密尔顿相流}。
+
+\begin{arnoldprob}
+  证明辛流形上的单参数微分同胚群当且仅当它是局部哈密尔顿相流时保持辛构造。
+\end{arnoldprob}
+\begin{arnoldhint}
+  参照节~38 A。
+\end{arnoldhint}
+
+\begin{arnoldprob}
+  证明在辛空间 $\R^{2n}$ 中每一个典则微分同胚（即保持 $\dd\bm{p} \wedge \dd\bm{q}$ 的微分同胚）的单参数群都是一个哈密尔顿相流。
+\end{arnoldprob}
+\begin{arnoldhint}
+  每一个 $\R^{2n}$ 上的闭 1-形式都是某函数的微分。
+\end{arnoldhint}
+
+\begin{arnoldprob}
+  证明局部哈密尔顿矢量场构成一切矢量场的李代数的子代数。此外，两个局部哈密尔顿场的波阿松括弧实际上是一个哈密尔顿场，其哈密尔顿函数由已知场 $\bm{\xi}, \bm{\eta}$ 通过公式 $H = \omega^2(\bm{\xi}, \bm{\eta})$ 唯一地决定\footnote{至多差一个常数。}。因此，哈密尔顿场构成局部哈密尔顿场的李代数的理想子环。
+\end{arnoldprob}
+
+\section{\S 41\quad 辛几何}
+\label{sec:41}
+
+矢量空间上的欧氏构造是由一个对称正定双线性型给出的，而辛构造则由斜对称双线性型给出。辛空间的几何学与欧氏空间的几何学不同，虽然二者有许多相似之处。
+
+\subsection*{A\quad 辛矢量空间}
+
+令 $\R^{2n}$ 为一个偶数维空间。
+
+\begin{definition}{辛矢量空间}{ch08-symplectic-vspace}
+  $\R^{2n}$ 上的\textbf{辛线性构造}就是其上的一个非退化的双线性斜对称 2-形式。这个形式称为\textbf{斜数量积}，并记作 $[\bm{\xi}, \bm{\eta}] = -[\bm{\eta}, \bm{\xi}]$。空间 $\R^{2n}$ 加上辛构造就称为\textbf{辛矢量空间}。
+\end{definition}
+
+\par\medskip\noindent\textbf{例}\quad 令 $(p_1, \dots, p_n, q_1, \dots, q_n)$ 为 $\R^{2n}$ 上之坐标函数，而 $\omega^2$ 为
+\[
+  \omega^2 = p_1 \wedge q_1 + \dots + p_n \wedge q_n.
+\]
+因为 $\omega^2$ 是非退化斜对称的，所以可以取它为斜数量积：$[\bm{\xi}, \bm{\eta}] = \omega^2(\bm{\xi}, \bm{\eta})$。坐标空间 $\R^{2n}$ 这样获得了辛构造。这构造称为\textbf{标准辛构造}。在标准辛构造中，矢量 $\bm{\xi}, \bm{\eta}$ 的斜数量积等于平行四边形 $(\bm{\xi}, \bm{\eta})$ 在 $n$ 个坐标平面 $(p_i, q_i)$ 上的投影的有向面积之和。
+
+辛空间中两矢量 $\bm{\xi}$ 与 $\bm{\eta}$ 若其斜数量积为零就称为\textbf{斜正交的}（记作 $\bm{\xi} \perp \bm{\eta}$）。
+
+\begin{arnoldprob}
+  证明 $\bm{\xi} \perp \bm{\xi}$，即每个矢量与自己斜正交。
+\end{arnoldprob}
+
+与一已给矢量 $\bm{\eta}$ 斜正交的一切矢量之集称为 $\bm{\eta}$ 之\textbf{斜正交补}。
+
+\begin{arnoldprob}
+  证明 $\bm{\eta}$ 的斜正交补是含 $\bm{\eta}$ 的 $2n - 1$ 维超平面。
+\end{arnoldprob}
+\begin{arnoldhint}
+  若一切矢量均与 $\bm{\eta}$ 斜正交，则形式 $[,]$ 成为退化的。
+\end{arnoldhint}
+
+\subsection*{B\quad 辛基底}
+
+欧氏构造在适当选定基底（必须是标准正交基）后，可用具有特定标准形式的数量积给出。完全同样，在适当的基底下辛构造可取上述的标准形式。
+
+\begin{arnoldprob}
+  求上例中的基底矢量 $\bm{e}_{p_i}, \bm{e}_{q_i}\ (i = 1, \dots, n)$ 的斜数量积。
+\end{arnoldprob}
+\begin{arnoldsol}
+  由 $p_1 \wedge q_1 + \dots + p_n \wedge q_n$ 的定义可得关系式
+  \begin{equation}
+    \label{eq:41-1}
+    [\bm{e}_{p_i}, \bm{e}_{p_j}] = [\bm{e}_{q_i}, \bm{e}_{q_j}] = 0, \qquad [\bm{e}_{p_i}, \bm{e}_{q_j}] = \delta_{ij}.
+  \end{equation}
+\end{arnoldsol}
+
+现在回到一般的辛空间。
+
+\begin{definition}{辛基底}{ch08-symplectic-basis}
+  \textbf{辛基底}就是斜数量积适合~\eqref{eq:41-1} 的 $2n$ 个矢量 $\bm{e}_{p_i}, \bm{e}_{q_i}\ (i = 1, \dots, n)$。
+\end{definition}
+
+换言之，每个基底矢量都斜正交于其它基底矢量，但有一个与它共轭的例外；它和这个共轭矢量的斜数量积等于 $\pm 1$。
+
+\begin{theorem}{辛基底的存在性}{ch08-symplectic-basis-exists}
+  每个辛空间都有辛基底。而且可取任一个非零矢量 $\bm{e}$ 为第一个基底矢量。
+\end{theorem}
+
+\begin{proof}
+  这个定理与欧氏几何的相应定理完全类似，证法也几乎相同。
+
+  因矢量 $\bm{e}$ 非零，故有矢量 $\bm{f}$ 与它不斜正交（$[,]$ 为非退化的）。取定 $\bm{f}$ 之长，可以保证它与 $\bm{e}$ 之斜数量积为 $1$。当 $n = 1$ 时定理已证。
+
+  若 $n > 1$，考虑这一对矢量 $\bm{e}, \bm{f}$ 的斜正交补 $D$（图~\ref{fig:174}）。$D$ 是 $\bm{e}, \bm{f}$ 的斜正交补之交。这两个 $2n - 1$ 维空间不会重合，因为 $\bm{e}$ 就不在 $\bm{f}$ 的斜正交补之内。所以它们的交具有偶数维 $2n - 2$，所以下面有时记 $D$ 为 $D^{2n-2}$。
+
+  我们要证明 $D$ 是 $\R^{2n}$ 的辛子空间，即斜数量积 $[,]$ 限制在 $D$ 上后仍为非退化。若矢量 $\bm{\xi} \in D$ 斜正交于整个子空间 $D$，则因它还斜正交于 $\bm{e}$ 和 $\bm{f}$，所以它斜正交于 $\R^{2n}$，而这与 $[,]$ 在 $\R^{2n}$ 上之非退化性矛盾。所以 $D^{2n-2}$ 是辛空间。
+
+  若将矢量 $\bm{e}, \bm{f}$ 加到 $D^{2n-2}$ 的辛基底上去，就会得到 $\R^{2n}$ 的辛基底，于是用对维数 $n$ 的归纳法即可证明定理。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig174.tex}
+  \caption{斜正交补}
+  \label{fig:174}
+\end{figure}
+
+\begin{corollary}{}{}
+  所有同维数的辛空间都是同构的。
+\end{corollary}
+
+若以辛基底的矢量为单位坐标矢量，即得一坐标系 $p_i, q_i$ 而 $[,]$ 取标准形式 $p_1 \wedge q_1 + \dots + p_n \wedge q_n$。这样一个坐标系称为\textbf{辛坐标系}。
+
+\subsection*{C\quad 辛群}
+
+与欧氏构造相联系，我们有保持欧氏构造的线性变换的正交群。在辛空间中辛群起类似作用。
+
+\begin{definition}{辛变换与辛群}{ch08-symplectic-group}
+  把辛空间 $\R^{2n}$ 映射到自身的线性变换 $S : \R^{2n} \to \R^{2n}$ 称为\textbf{辛变换}，如果它保持斜数量积不变：
+  \[
+    [S\bm{\xi}, S\bm{\eta}] = [\bm{\xi}, \bm{\eta}], \qquad \forall\,\bm{\xi}, \bm{\eta} \in \R^{2n}.
+  \]
+  $\R^{2n}$ 上所有辛变换之集称为\textbf{辛群}，记作 $\Sp(2n)$\footnotemark{}。
+\end{definition}
+\footnotetext{更多的时候记作 $\Sp(n, \R)$，所以问题中的 $\Sp(2)$ 时常记作 $\Sp(1, \R)$。——中译者注}
+
+很清楚，两个辛变换的复合仍是辛变换。为了说明辛群这个名词合理，我们只需证明辛变换是非异的；于是很清楚，其逆仍是辛变换。
+
+\begin{arnoldprob}
+  证明群 $\Sp(2)$ 同构于行列式为 1 的实 $2 \times 2$ 矩阵群，而且同胚于立体的三维环体的内域。
+\end{arnoldprob}
+
+\begin{theorem}{}{}
+  标准辛空间 $(\bm{p}, \bm{q})$ 的变换 $S : \R^{2n} \to \R^{2n}$ 为辛变换当且仅当它是线性的典则的，即保持 2-微分形式：
+  \[
+    \omega^2 = \dd p_1 \wedge \dd q_1 + \dots + \dd p_n \wedge \dd q_n.
+  \]
+\end{theorem}
+
+\begin{proof}
+  将 $\R^{2n}$ 与其切空间自然地等同起来即知，2-形式 $\omega^2$ 变成 $[,]$。
+\end{proof}
+
+\begin{corollary}{}{}
+  任意辛变换之行列式等于 1。
+\end{corollary}
+
+\begin{proof}
+  我们已经知道（节~38 B）典则变换保持 $\omega^2$ 的外幂，而其外幂 $(\omega^2)^n$（除差一个常数倍外）正是 $\R^{2n}$ 的体积形式。这意味着标准辛空间 $\R^{2n} = \{(\bm{p}, \bm{q})\}$ 之辛变换保持 $\R^{2n}$ 的体积元，故 $\det S = 1$。但因每个辛线性构造均可在辛坐标系下写成标准形式，所以任意辛空间的辛变换行列式等于 1。
+\end{proof}
+
+\begin{theorem}{}{}
+  线性变换 $S : \R^{2n} \to \R^{2n}$ 为辛变换当且仅当它将某一个（从而也将任一个）辛基底变为一个辛基底。
+\end{theorem}
+
+\begin{proof}
+  基底矢量的任意两个线性组合之斜数量积可以用基底矢量的斜数量积来表示。若此变换不改变基底矢量的斜数量积，则亦不改变任意矢量的斜数量积。
+\end{proof}
+
+\subsection*{D\quad 辛空间中的平面}
+
+欧氏空间中所有平面都是等价的：每一个都可通过一个运动变成另一个。我们现在要从这个观点来看辛空间。
+
+\begin{arnoldprob}
+  证明辛空间中任一非零矢量均可用一个辛变换变成另一非零矢量。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  证明辛空间 $\R^{2n}$ 中并非每个 2 维平面都能用辛变换从给定的 2 维平面变来。
+\end{arnoldprob}
+\begin{arnoldhint}
+  考虑平面 $(p_1, q_1)$ 与 $(p_1, p_2)$。
+\end{arnoldhint}
+
+\begin{definition}{零化平面}{ch08-isotropic-plane}
+  辛空间的一个 $k$ 维平面（即子空间）若斜正交于其自身，即若其上任意两个矢量的斜数量积均为零，则称为\textbf{零化平面}\footnotemark{}。
+\end{definition}
+\footnotetext{零化平面也称为迷向平面，$k = n$ 时称为拉格朗日平面。}
+
+\par\medskip\noindent\textbf{例}\quad 辛坐标系 $\bm{p}, \bm{q}$ 之坐标平面 $(p_1, \dots, p_n)$ 是零化的（请证明！）。
+
+\begin{arnoldprob}
+  证明任意非零化 2 维平面都可用辛变换变为任意另一个非零化 2 维平面。
+\end{arnoldprob}
+
+在辛几何中作计算时对辛空间加上某个欧氏构造可能是有用的。固定一个辛坐标系 $\bm{p}, \bm{q}$ 并用其数量积
+\[
+  (\bm{x}, \bm{x}) = \sum (p_i^2 + q_i^2), \qquad \bm{x} = \sum (p_i\bm{e}_{p_i} + q_i\bm{e}_{q_i})
+\]
+引入一个欧氏构造。
+
+在这个欧氏构造中辛基底 $\bm{e}_{p_i}, \bm{e}_{q_i}$ 是标准正交的。斜数量积和每一个双线性形式一样可以用数量积来表示：
+\begin{equation}
+  \label{eq:41-2}
+  [\bm{\xi}, \bm{\eta}] = (I\bm{\xi}, \bm{\eta}),
+\end{equation}
+这里 $I : \R^{2n} \to \R^{2n}$ 是一个算子。由斜数量积的斜对称性可知，算子 $I$ 也是斜对称的。
+
+\begin{arnoldprob}
+  计算算子 $I$ 在辛基底 $\bm{e}_{p_i}, \bm{e}_{q_i}$ 下的矩阵。
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $\begin{pmatrix} 0 & -E \\ E & 0 \end{pmatrix}$，$E$ 是 $n \times n$ 单位矩阵。
+
+于是 $n = 1$ 时（即在 $(p, q)$ 平面中）$I$ 就是旋转 $90^\circ$，而在一般情况下，$I$ 是在每个平面 $(p_i, q_i)$ 中都旋转 $90^\circ$。
+
+\begin{arnoldprob}
+  证明算子 $I$ 是辛变换且 $I^2 = -E$。
+\end{arnoldprob}
+
+虽然欧氏构造与算子 $I$ 并非不变地联系于一个辛空间，它们时常是很方便的。
+
+下面的定理可以由~\eqref{eq:41-2} 直接得出：
+
+\begin{theorem}{}{}
+  辛空间中的平面 $\pi$ 是零化的当且仅当平面 $I\pi$ 在欧氏意义下正交于 $\pi$。
+\end{theorem}
+
+注意，因为 $I$ 是非异的，平面 $\pi$ 与 $I\pi$ 维数相同。所以有
+
+\begin{corollary}{}{}
+  $\R^{2n}$ 的零化平面的维数小于或等于 $n$。
+\end{corollary}
+
+这是由于两个 $k$ 维平面 $\pi$ 和 $I\pi$ 当 $k > n$ 时不能正交。
+
+我们来更仔细地讨论辛坐标空间 $\R^{2n}$ 中的 $n$ 维零化平面。这种平面的一个例子是坐标 $\bm{p}$-平面。在 $\R^{2n} = \{(\bm{p}, \bm{q})\}$ 中共有 $C_{2n}^n$ 个 $n$ 维坐标平面。
+
+\begin{arnoldprob}
+  证明在 $C_{2n}^n$ 个 $n$ 维坐标平面中有 $2^n$ 个零化平面。对将 $(1, \dots, n)$ 分为 $(i_1, \dots, i_k)$、$(j_1, \dots, j_{n-k})$ 两部分的 $2^n$ 种分法，每一种都联系有一零化坐标平面 $(p_{i_1}, \dots, p_{i_k}; q_{j_1}, \dots, q_{j_{n-k}})$。
+\end{arnoldprob}
+
+为了讨论典则变换的生成函数，我们需要
+
+\begin{theorem}{}{}
+  辛坐标空间 $\R^{2n}$ 的每一个 $n$ 维零化平面都横截\footnotemark{}于 $2^n$ 个零化坐标平面中至少一个。
+\end{theorem}
+\footnotetext{矢量空间 $L$ 的两个子空间 $L_1$ 和 $L_2$ 若 $L_1 + L_2 = L$ 则称为横截的。$\R^{2n}$ 中的两个 $n$ 维平面当且仅当它们只相交于 $0$ 时是横截的。}
+
+\begin{proof}
+  令 $P$ 为零化平面 $(p_1, \dots, p_n)$（图~\ref{fig:175}）。考虑交集 $\tau = \pi \cap P$。设 $\tau$ 的维数为 $k$，$0 \leqslant k \leqslant n$。和 $n$ 维空间的任一个 $k$ 维子空间一样，平面 $\tau$ 至少横截 $P$ 中的一个 $(n - k)$ 维坐标平面，设此平面为
+  \[
+    \eta = (p_{i_1}, \dots, p_{i_{n-k}}), \qquad \tau + \eta = P, \qquad \tau \cap \eta = 0.
+  \]
+  我们现在考虑 $n$ 维零化坐标平面
+  \[
+    \sigma = (p_{i_1}, \dots, p_{i_{n-k}}, q_{j_1}, \dots, q_{j_k}), \qquad \eta = \sigma \cap P,
+  \]
+  并且来证明平面 $\pi$ 横截于 $\sigma$：
+  \[
+    \pi \cap \sigma = 0.
+  \]
+  我们有
+  \[
+    \left.\begin{aligned}
+      \tau \subset \pi,\ \pi \perp \pi &\Rightarrow \tau \perp \pi \\
+      \eta \subset \sigma,\ \sigma \perp \sigma &\Rightarrow \eta \perp \sigma
+    \end{aligned}\right\} \Rightarrow (\tau + \eta) \perp (\pi \cap \sigma) \Rightarrow P \perp (\pi \cap \sigma).
+  \]
+  但是 $P$ 是一个 $n$ 维零化平面。所以每一个斜正交于 $P$ 的矢量都属于 $P$（参见上系）。因此 $(\pi \cap \sigma) \subset P$。最后即得待证的
+  \[
+    \pi \cap \sigma = (\pi \cap P) \cap (\sigma \cap P) = \tau \cap \eta = 0.
+  \]
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig175.tex}
+  \caption{与已知平面 $\pi$ 横截的坐标平面的作法}
+  \label{fig:175}
+\end{figure}
+
+\begin{arnoldprob}
+  设 $\pi_1, \pi_2$ 是辛空间 $\R^{2n}$ 的两个 $k$ 维平面，是否总可以用辛变换变 $\pi_1$ 为 $\pi_2$？一共有多少类平面不能彼此互相用辛变换来变？
+\end{arnoldprob}
+\par\smallskip\noindent\textbf{答}\quad $[k/2] + 1$，若 $k \leqslant n$；$[(2n - k)/2] + 1$，若 $k \geqslant n$。
+
+\subsection*{E\quad 辛构造和复构造}
+
+因 $I^2 = -E$，我们不仅可在空间 $\R^{2n}$ 中引入辛构造 $[,]$ 和欧氏构造 $(,)$，还可引入复构造如下：定义以 $i = \sqrt{-1}$ 相乘即作用以 $I$。这样可把空间 $\R^{2n}$ 与复空间 $\C^n$（坐标为 $z_k = p_k + i q_k$ 的坐标空间）等同起来。$\R^{2n}$ 的保持欧氏构造的线性变换构成正交群 $O(2n)$；保持复构造的线性变换构成复线性群 $\GL(n, \C)$\footnote{$\GL(n, \C)$ 即 $n$ 阶非异复矩阵之群。在这里则指保持复构造 $I$ 的 $2n$ 阶实矩阵之群。二者只是实现的方法不同，作为群则是相同的。——日译本注}。
+
+\begin{arnoldprob}
+  证明既是辛变换又是正交变换的变换都是复变换，既是复变换又为正交变换的一定是辛变换，既是辛变换的又为复变换的一定是正交变换，所以三个群中任意两个的交都等于三者之交：
+  \[
+    O(2n) \cap \Sp(2n) = \Sp(2n) \cap \GL(n, \C) = \GL(n, \C) \cap O(2n).
+  \]
+\end{arnoldprob}
+
+这个交称为\textbf{酉群} $U(n)$。
+
+酉变换保持厄米特数量积 $(\bm{\xi}, \bm{\eta}) + i[\bm{\xi}, \bm{\eta}]$。$\R^{2n}$ 上的数量积和斜数量积分别为其实部和虚部。
+
+\section{\S 42\quad 具有多个自由度的力学系中的参数共振}
+\label{sec:42}
+
+当我们研究具有周期变化参数的振动力学系统时（参见节~25），我们解释过参数共振依赖于一个线性变换（“在一周期时的映射”）的固有值。这种依赖性在于以下事实：如果在一周期时的映射的固有值模小于 1，则这个具有周期变化的力学系统的一个平衡位置是稳定的，而只要有一个固有值的模大于 1，则是不稳定的。
+
+从一个具有周期系数的哈密尔顿方程组所得到的在一周期时的映射是辛变换。节~25 中关于单自由度的力学系的参数共振的研究依赖于我们对平面上的辛变换之固有值性态的分析。在这一节里，我们将以类似的方法分析任意维相空间中辛变换的固有值性态。这一分析的结果（属于克莱因（M. G. Krein））可用以研究多个自由度的力学系统中参数共振出现的条件。
+
+\subsection*{A\quad 辛矩阵}
+
+考虑辛空间中的线性变换 $S : \R^{2n} \to \R^{2n}$。令 $p_1, \dots, p_n, q_1, \dots, q_n$ 为辛坐标系。在这坐标系中，此变换由矩阵 $S$ 表示。
+
+\begin{theorem}{辛矩阵的充要条件}{ch08-symplectic-matrix}
+  一变换为辛变换当且仅当它在辛坐标系 $(\bm{p}, \bm{q})$ 中的矩阵 $S$ 满足关系式
+  \[
+    S'IS = I,
+  \]
+  这里
+  \[
+    I = \begin{pmatrix} O & -E \\ E & O \end{pmatrix},
+  \]
+  而 $S'$ 是 $S$ 的转置。
+\end{theorem}
+
+\begin{proof}
+  成为辛变换的条件（$[S\bm{\xi}, S\bm{\eta}] = [\bm{\xi}, \bm{\eta}]$）可以应用算子 $I$ 重写为数量积形式如下：
+  \[
+    (IS\bm{\xi}, S\bm{\eta}) = (I\bm{\xi}, \bm{\eta}), \qquad \forall\,\bm{\xi}, \bm{\eta},
+  \]
+  这就是希望求证的结果：
+  \[
+    (S'IS\bm{\xi}, \bm{\eta}) = (I\bm{\xi}, \bm{\eta}), \qquad \forall\,\bm{\xi}, \bm{\eta}.
+  \]
+\end{proof}
+
+\subsection*{B\quad 辛变换谱的对称性}
+
+\begin{theorem}{特征多项式的对称性}{ch08-char-poly-sym}
+  辛变换 $S$ 的特征多项式
+  \[
+    p(\lambda) = \det(S - \lambda E)
+  \]
+  是一个反商多项式\footnotemark{}，亦即 $p(\lambda) = \lambda^{2n} p(1/\lambda)$。
+\end{theorem}
+\footnotetext{一个多项式 $a_0 x^m + a_1 x^{m-1} + \dots + a_m$ 如果有对称的系数 $a_0 = a_m,\ a_1 = a_{m-1},\ \dots$ 就是一个反商多项式。}
+
+\begin{proof}
+  我们将用 $\det S = \det I = 1$、$I^2 = -E$ 和 $\det A' = \det A$ 这些事实。由上面的定理 $S = -IS'^{-1}I$。因此，
+  \begin{align*}
+    p(\lambda) &= \det(S - \lambda E) = \det(-IS'^{-1}I - \lambda E) \\
+    &= \det(-S'^{-1} + \lambda E) = \det(-E + \lambda S) \\
+    &= \lambda^{2n}\det\!\left(S - \frac{1}{\lambda}E\right) = \lambda^{2n} p\!\left(\frac{1}{\lambda}\right).
+  \end{align*}
+\end{proof}
+
+\begin{corollary}{}{}
+  若 $\lambda$ 是一辛变换的固有值，$1/\lambda$ 也是其固有值。
+\end{corollary}
+
+另一方面，这个特征多项式是实的，所以若 $\lambda$ 是一个复固有值，则 $\bar{\lambda}$ 也是一个异于 $\lambda$ 的固有值。于是这个特征多项式的根对于实轴和单位圆都是对称的（图~\ref{fig:176}）。它们总是四个一组地出现：
+\[
+  \lambda,\ \bar{\lambda},\ \frac{1}{\lambda},\ \frac{1}{\bar{\lambda}} \qquad (|\lambda| \neq 1,\ \operatorname{Im}\lambda \neq 0),
+\]
+或者两个一对地位于实轴上：
+\[
+  \lambda = \bar{\lambda},\ \frac{1}{\lambda} = \frac{1}{\bar{\lambda}},
+\]
+而在单位圆周上时也是成对的：
+\[
+  \lambda = \frac{1}{\bar{\lambda}},\ \bar{\lambda} = \frac{1}{\lambda}.
+\]
+不难验证每个四重组中的四个固有值（或每一对中的两个固有值）重数总是相同的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig176.tex}
+  \caption{辛变换固有值的分布}
+  \label{fig:176}
+\end{figure}
+
+\subsection*{C\quad 稳定性}
+
+\begin{definition}{辛变换的稳定性}{ch08-symplectic-stability}
+  变换 $S$ 称为\textbf{稳定的}，如果
+  \[
+    \forall\,\varepsilon > 0,\ \exists\,\delta > 0 : |\bm{x}| < \delta \Rightarrow |S^N\bm{x}| < \varepsilon,\ \forall\,N > 0.
+  \]
+\end{definition}
+
+\begin{arnoldprob}
+  证明只要辛变换 $S$ 有一个固有值不在单位圆周上，则 $S$ 是不稳定的。
+\end{arnoldprob}
+\begin{arnoldhint}
+  由已证的对称性，若有一个固有值不在单位圆周上，则必有一固有值在单位圆外 $|\lambda| > 1$；在相应的不变子空间中，$S$ 是“膨胀加旋转”。
+\end{arnoldhint}
+
+\begin{arnoldprob}
+  证明若一线性变换的所有固有值全异而且都在单位圆周上，则此变换是稳定的。
+\end{arnoldprob}
+\begin{arnoldhint}
+  变到固有矢量构成的基底上去。
+\end{arnoldhint}
+
+\begin{definition}{强稳定性}{ch08-strong-stability}
+  一个辛变换 $S$ 称为\textbf{强稳定的}，如果每一个充分靠近\footnotemark{} $S$ 的辛变换都是稳定的。
+\end{definition}
+\footnotetext{$S_1$“充分靠近”$S$，如果 $S_1$ 在某一基底下的矩阵元素与 $S$ 在同一基底下的矩阵元素之差小于一个充分小数 $\varepsilon$。}
+
+在节~25 中我们证明了：若 $\lambda_{1,2} = e^{\pm i\alpha}$ 而且 $\lambda_1 \neq \lambda_2$，则 $S : \R^2 \to \R^2$ 是强稳定的。
+
+\begin{theorem}{强稳定的充分条件}{ch08-strong-stability-cond}
+  若辛变换 $S$ 的 $2n$ 个固有值全异而且全在单位圆周上，则 $S$ 是强稳定的。
+\end{theorem}
+
+\begin{proof}
+  把 $2n$ 个固有值 $\lambda$ 分别包在 $2n$ 个不相交邻域中，且这些邻域对单位圆周和实轴都对称（图~\ref{fig:177}）。特征多项式的 $2n$ 个根将连续依赖于矩阵 $S$ 的元。因此若矩阵 $S_1$ 充分接近于 $S$，则在这 $2n$ 个 $\lambda$ 的 $2n$ 个邻域的每一个中恰有 $S_1$ 的一个固有值 $\lambda_1$。但若有一个 $\lambda_1$ 不在单位圆周上，例如位于其外，则由 B 中的定理，在 $\lambda_1$ 的同一邻域中将有另一个固有值 $\lambda_2,\ |\lambda_2| < 1$，于是根的总数将大于 $2n$，而这是不可能的。
+
+  故 $S_1$ 之一切固有值全在单位圆周上而且互异。所以 $S_1$ 是稳定的。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig177.tex}
+    \caption{辛变换有小的变动时单特征根的性态}
+    \label{fig:177}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig178.tex}
+    \caption{辛变换有小的变动时重特征根的性态}
+    \label{fig:178}
+  \end{minipage}
+\end{figure}
+
+我们可以这样说：辛变换的固有值 $\lambda$ 只有在撞上另一个固有值时才会离开单位圆周（图~\ref{fig:178}）；与此同时，共轭的固有值也会相撞。这样，从单位圆周上的两对根得出一个四重组（或者由一对根得出一对实 $\lambda$）。
+
+由节~25 的结果可知，具有周期变化的哈密尔顿函数的线性典则系统发生参数共振的条件恰好是相应的相空间之辛变换失稳。由上面定理知道，这只可能发生在单位圆周上的固有值碰撞以后。事实上，克莱因已经注意到，并不是所有这样的碰撞都是危险的。
+
+结果是 $|\lambda| = 1$ 的固有值 $\lambda$ 分成两类：正类和负类。同一类的两个根相撞时，“它们彼此跨过”而不离开圆周。另一方面，两个异类根相撞，则一般会离开单位圆周。
+
+克莱因\footnote{M. G. Krein。——日译本注}的理论已超出本书范围；我们把基本的结果以问题形式陈述于下。
+
+\begin{arnoldprob}
+  若 $\lambda$ 和 $\bar{\lambda}$ 是辛变换 $S$ 的单固有值（重数 1）且 $|\lambda| = 1$。证明对应于 $\lambda, \bar{\lambda}$ 的 2 维不变平面 $\pi_\lambda$ 是非零化的。
+\end{arnoldprob}
+\begin{arnoldhint}
+  令 $\bm{\xi}_1, \bm{\xi}_2$ 是 $S$ 相应于固有值 $\lambda_1, \lambda_2$ 的复固有矢量。若 $\lambda_1\lambda_2 \neq 1$，矢量 $\bm{\xi}_1, \bm{\xi}_2$ 是斜正交的：$[\bm{\xi}_1, \bm{\xi}_2] = 0$。
+\end{arnoldhint}
+
+令 $\bm{\xi}$ 是 $\pi_\lambda$ 中的实矢量而 $\operatorname{Im}\lambda > 0,\ |\lambda| = 1$。若 $[S\bm{\xi}, \bm{\xi}] > 0$ 则称固有值 $\lambda$ 是\textbf{正类的}。
+
+\begin{arnoldprob}
+  证明这个定义是正确的，即它不依赖于平面 $\pi_\lambda$ 中 $\bm{\xi} \neq 0$ 的选取。
+\end{arnoldprob}
+\begin{arnoldhint}
+  若 $\pi_\lambda$ 包含两个不共线的斜正交矢量，则它必是零化的。
+\end{arnoldhint}
+
+同样，一个 $k$ 重特征根 $\lambda,\ |\lambda| = 1$ 若使二次型 $[S\bm{\xi}, \bm{\xi}]$ 在相应于 $\lambda, \bar{\lambda}$ 的 $2k$ 维不变子空间上为正或负定的，就说它是\textbf{正类}或\textbf{负类}的。
+
+\begin{arnoldprob}
+  证明 $S$ 是强稳定的当且仅当其所有特征根都在单位圆周上而且属于同一类。
+\end{arnoldprob}
+\begin{arnoldhint}
+  二次形式 $[S\bm{\xi}, \bm{\xi}]$ 对 $S$ 是不变号的。
+\end{arnoldhint}
+
+\section{\S 43\quad 一个辛图册}
+\label{sec:43}
+
+我们将在本节中证明达布（Darboux）定理。它指出每个辛流形都有一个局部坐标，使辛构造可以写成最简单的形式：$\omega^2 = \dd\bm{p} \wedge \dd\bm{q}$。
+
+\subsection*{A\quad 辛坐标}
+
+回忆一下，流形的定义中包含了一个图册中各个区图的相容性条件。这是关于由一个区图到另一个区图的映射 $\varphi_i^{-1}\varphi_j$ 的条件。映射 $\varphi_i^{-1}\varphi_j$ 是坐标空间中一个区域的映射。
+
+\begin{definition}{辛图册}{ch08-symplectic-atlas}
+  流形 $M^{2n}$ 的一个图册称为\textbf{辛图册}，如果在坐标空间 $\R^{2n} = \{(\bm{p}, \bm{q})\}$ 上引入了标准辛构造 $\omega^2 = \dd\bm{p} \wedge \dd\bm{q}$，而由一个区图到另一个的变换是由典则（即保持 $\omega^2$ 的）变换\footnotemark{} $\varphi_i^{-1}\varphi_j$ 来实现的。
+\end{definition}
+\footnotetext{例如复解析流形也是类似定义的：在坐标空间上要有一个复构造，而由一个区图到另一个区图的变换必须是复解析的。}
+
+\begin{arnoldprob}
+  证明辛图册在 $M^{2n}$ 上定义一个辛构造。
+\end{arnoldprob}
+
+逆也总是成立的：每个辛流形都有一个辛图册。这是由以下定理得出的。
+
+\subsection*{B\quad 达布定理}
+
+\begin{theorem}{达布定理}{ch08-darboux}
+  令 $\omega^2$ 是 $\R^{2n}$ 的 $\bm{x}$ 点邻域中的闭的非退化 2-微分形式。则在 $\bm{x}$ 的某邻域中可以选一个坐标系 $(p_1, \dots, p_n; q_1, \dots, q_n)$ 使此微分形式有标准形式：
+  \[
+    \omega^2 = \dd\bm{p} \wedge \dd\bm{q} = \sum_{i=1}^n \dd p_i \wedge \dd q_i.
+  \]
+\end{theorem}
+
+这个定理使我们能把在典则变换下不变的而且在标准相空间 $(\R^{2n}, \omega^2 = \dd\bm{p} \wedge \dd\bm{q})$ 中证明了的一切论断推广到任何辛流形上去。
+
+\subsection*{C\quad 坐标 $p_1$ 和 $q_1$ 的作法}
+
+我们取非常值线性函数作第一个坐标 $p_1$（其实可取任一个微分在 $\bm{x}$ 处不为零的可微函数为 $p_1$）。为简单计可设 $p_1(\bm{x}) = 0$。
+
+用 $\bm{P}_1 = I\dd p_1$ 记相应于函数 $p_1$ 的哈密尔顿场（图~\ref{fig:179}）。注意 $\bm{P}_1(\bm{x}) \neq 0$，所以可以过 $\bm{x}$ 作一个超平面 $N^{2n-1}$ 使之不含矢量 $\bm{P}_1(\bm{x})$（其实可取任一横截于 $\bm{P}_1(\bm{x})$ 的曲面为 $N^{2n-1}$）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig179.tex}
+  \caption{辛坐标的作法}
+  \label{fig:179}
+\end{figure}
+
+考虑具有哈密尔顿函数 $p_1$ 的哈密尔顿相流 $P_1^t$。把在 $P_1^t$ 作用下由 $\bm{y} \in N^{2n-1}$ 到点 $\bm{z} = P_1^t(\bm{y})$ 所需的时间 $t$ 看作 $\bm{z}$ 的函数。由常微分方程理论的普通的定理知这函数定义在 $\bm{x} \in \R^{2n}$ 的邻域中而且可微。记此函数为 $q_1$。注意在 $N^{2n-1}$ 上 $q_1 = 0$ 而且 $q_1$ 在场 $\bm{P}_1$ 方向上的导数为 $1$。所以我们所作的函数 $q_1$ 和 $p_1$ 的波阿松括弧等于 $1$：
+\[
+  (q_1, p_1) \equiv 1.
+\]
+
+\subsection*{D\quad 对 $n$ 归纳作辛坐标的作法}
+
+若 $n = 1$，则已作完。令 $n > 1$。我们设达布定理已对 $\R^{2n-2}$ 证明。考虑由 $q_1 = p_1 = 0$ 给出的集 $M$。在 $\bm{x}$ 点微分 $\dd p_1, \dd q_1$ 线性无关，因为 $\omega^2(I\dd p_1, I\dd q_1) = (q_1, p_1) \equiv 1$，故由隐函数定理 $M$ 在点 $\bm{x}$ 附近是 $2n - 2$ 维流形；记作 $M^{2n-2}$。
+
+\begin{lemma}{}{}
+  $\R^{2n}$ 上的辛构造 $\omega^2$ 在 $M^{2n-2}$ 的点 $\bm{x}$ 之某邻域中诱导出一个辛构造。
+\end{lemma}
+
+\begin{proof}
+  只要证明 $\omega^2$ 在 $TM_{\bm{x}}$ 上非退化即可。考虑辛矢量空间 $T\R^{2n}_{\bm{x}}$。以 $p_1$ 和 $q_1$ 为哈密尔顿函数的哈密尔顿矢量场中的矢量 $\bm{P}_1(\bm{x}), \bm{Q}_1(\bm{x})$ 属于 $T\R^{2n}_{\bm{x}}$。令 $\bm{\xi} \in TM_{\bm{x}}$。$p_1$ 和 $q_1$ 沿 $\bm{\xi}$ 方向的导数等于零。这意味着 $\dd p_1(\bm{\xi}) = \omega^2(\bm{\xi}, \bm{P}_1) = 0$ 和 $\dd q_1(\bm{\xi}) = \omega^2(\bm{\xi}, \bm{Q}_1) = 0$。所以 $TM_{\bm{x}}$ 是 $\bm{P}_1(\bm{x})$ 和 $\bm{Q}_1(\bm{x})$ 的斜正交补。由节~41 B，$\omega^2$ 在 $TM_{\bm{x}}$ 上非退化。
+\end{proof}
+
+由归纳假设在辛流形 $(M^{2n-2}, \omega^2|_M)$ 上的点 $\bm{x}$ 附近有辛坐标系。记之为 $p_i, q_i\ (i = 2, \dots, n)$。我们将 $p_2, \dots, q_n$ 这些函数如下拓展到 $\R^{2n}$ 的 $\bm{x}$ 点附近。$\R^{2n}$ 之 $\bm{x}$ 点邻域中每一点 $\bm{z}$ 都可唯一地表为 $\bm{z} = P_1^t Q_1^s\bm{w}$，$\bm{w} \in M^{2n-2}$，而 $s$ 与 $t$ 是小数。令坐标 $p_2, \dots, q_n$ 在 $\bm{z}$ 点之值即它们在 $\bm{w}$ 点之值（图~\ref{fig:179}）。这样作出的 $2n$ 个函数 $p_1, \dots, p_n, q_1, \dots, q_n$ 构成 $\R^{2n}$ 中的 $\bm{x}$ 点附近的局部坐标系。
+
+\subsection*{E\quad 证明所得坐标为辛坐标}
+
+用 $P_i^t, Q_i^s\ (i = 1, \dots, n)$ 记哈密尔顿函数为 $p_i, q_i$ 的哈密尔顿相流，$\bm{P}_i, \bm{Q}_i$ 记相应的矢量场。我们要计算函数 $p_1, \dots, q_n$ 的波阿松括弧。我们已在 C 中看到 $(q_1, p_1) \equiv 1$。所以流 $P_1^t$ 与 $Q_1^s$ 可交换：$P_1^t Q_1^s = Q_1^s P_1^t$。
+
+回忆 $p_2, \dots, q_n$ 的定义，我们看到每一个这种函数在流 $P_1^t, Q_1^s$ 下都是不变的。所以 $p_1, q_1$ 与所有 $p_i, q_i\ (i > 1)$ 这 $2n - 2$ 个函数的波阿松括弧都等于零。
+
+所以映射 $P_1^t Q_1^s$ 与 $2n - 2$ 个流 $P_i^t, Q_i^s\ (i > 1)$ 都可交换。所以它使 $2n - 2$ 个矢量场 $\bm{P}_i, \bm{Q}_i\ (i > 1)$ 都不变。因为流 $P_1^t$ 和 $Q_1^s$ 是哈密尔顿流，所以 $P_1^t Q_1^s$ 保持辛构造 $\omega^2$；所以 $\omega^2$ 在 $2n - 2$ 个场 $\bm{P}_i, \bm{Q}_i\ (i > 1)$ 中任意两个的矢量上之值在 $\bm{z} = P_1^t Q_1^s\bm{w} \in \R^{2n}$ 与在 $\bm{w} \in M^{2n-2}$ 点一样。但这些值等于相应的哈密尔顿函数的波阿松括弧。这样，$2n - 2$ 个坐标 $p_i, q_i\ (i > 1)$ 中任意两个的波阿松括弧在点 $\bm{z}$ 与 $\bm{w}$ 处之值相等，只要 $\bm{z} = P_1^t Q_1^s\bm{w}$。
+
+函数 $p_1, q_1$ 是 $2n - 2$ 个流 $P_i^t, Q_i^s\ (i > 1)$ 的每一个的首次积分。所以，$2n - 2$ 个矢量场 $\bm{P}_i, \bm{Q}_i\ (i > 1)$ 的每一个都切于等值流形 $p_1 = q_1 = 0$。但这流形即 $M^{2n-2}$。所以这些场是辛流形 $(M^{2n-2}, \omega^2|_M)$ 的哈密尔顿场而相应的哈密尔顿函数是 $p_i|_M, q_i|_M\ (i > 1)$。所以在整个空间 $(\R^{2n}, \omega^2)$ 中，这 $2n - 2$ 个坐标 $p_i, q_i\ (i > 1)$ 中任意两个在 $M^{2n-2}$ 上考虑的波阿松括弧与在辛空间 $(M^{2n-2}, \omega^2|_M)$ 上考虑的波阿松括弧是同样的。
+
+但是，由归纳假设，$M^{2n-2}$ 上的坐标 $(p_i|_M, q_i|_M)\ (i > 1)$ 是辛坐标。所以在整个空间 $\R^{2n}$ 中，所作出的坐标的波阿松括弧有标准的值：
+\[
+  (p_i, p_j) \equiv (q_i, q_j) \equiv 0, \qquad (q_i, p_j) = \delta_{ij}.
+\]
+若 $\omega^2 = \sum \dd p_i \wedge \dd q_i$，则 $\R^{2n}$ 之坐标 $\bm{p}, \bm{q}$ 的波阿松括弧也有同样的值。但双线性形式 $\omega^2$ 由它在基底矢量上的值决定。因此，坐标函数的波阿松括弧唯一地决定了 $\omega^2$ 之值。所以
+\[
+  \omega^2 = \dd p_1 \wedge \dd q_1 + \dots + \dd p_n \wedge \dd q_n,
+\]
+而达布定理得证。\hfill$\square$

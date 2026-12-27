@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.92,
+  box/.style={draw,thick,rounded corners=2pt,fill=blue!8,minimum height=0.85cm,minimum width=1.65cm,align=center}]
+  \node[box,fill=orange!15] (MI) at (0,0) {迈克耳孙\\干涉仪};
+  \node[box] (D) at (2.5,0) {光电接收\\$D$};
+  \node[box] (AD) at (4.9,0) {A/D\\变换};
+  \node[box,fill=teal!12] (PC) at (7.4,0) {计算机\\FFT 余弦变换};
+  \node[box] (DA) at (9.9,0) {D/A\\输出};
+  \node[box,fill=red!10] (SP) at (12.2,0) {光谱图\\$i(k)$};
+  \draw[->,thick] (MI) -- (D) node[midway,above,font=\scriptsize] {$\widetilde{I}(x)$};
+  \draw[->,thick] (D) -- (AD);
+  \draw[->,thick] (AD) -- (PC);
+  \draw[->,thick] (PC) -- (DA);
+  \draw[->,thick] (DA) -- (SP);
+\end{tikzpicture}

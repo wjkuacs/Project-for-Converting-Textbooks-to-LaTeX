@@ -1,0 +1,45 @@
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[
+    width=7.8cm,
+    height=6.2cm,
+    axis lines=left,
+    xmin=0, xmax=1.08,
+    ymin=0, ymax=1.08,
+    xtick={0, 0.2, 0.4, 0.6, 0.8, 1.0},
+    ytick={0.2, 0.4, 0.6, 0.8, 1.0},
+    xlabel={$\dfrac{T}{T_{\mathrm{c}}} \longrightarrow$},
+    ylabel={$\dfrac{\overline{M}(0,T)}{\overline{M}(0,0)} \longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.16,0.5)}, anchor=south, rotate=0},
+    clip=false,
+    legend style={at={(0.22,0.32)}, anchor=west, draw=none, fill=none, font=\small}
+]
+    % J = 1/2: m = tanh(x), t = m / x (parametric in x from 0.05 to 5)
+    \addplot[thick, domain=0.05:5.5, samples=100, smooth] ({tanh(x)/x}, {tanh(x)});
+    \node[above right, font=\small] at (axis cs:0.60,0.92) {$J=1/2$};
+
+    % J = 1: B_1(x) = (3/2)*coth(3x/2) - (1/2)*coth(x/2), T/Tc = (3/2)*B_1(x)/x
+    \addplot[thick, domain=0.05:6.5, samples=100, smooth]
+        ({1.5*(1.5*cosh(1.5*x)/sinh(1.5*x) - 0.5*cosh(0.5*x)/sinh(0.5*x))/x},
+         {1.5*cosh(1.5*x)/sinh(1.5*x) - 0.5*cosh(0.5*x)/sinh(0.5*x)});
+    \node[left, font=\small] at (axis cs:0.57,0.82) {$J=1$};
+
+    % J = infinity: L(x) = coth(x) - 1/x, T/Tc = 3*L(x)/x
+    \addplot[thick, domain=0.05:14, samples=120, smooth]
+        ({3*(cosh(x)/sinh(x) - 1/x)/x},
+         {cosh(x)/sinh(x) - 1/x});
+    \node[left, font=\small] at (axis cs:0.55,0.72) {$J=\infty$};
+
+    % Schematic experimental data points for Fe, Ni, Co near J=1/2 curve
+    \addplot[only marks, mark=*, mark size=1.4pt] coordinates {
+        (0.08,1.00) (0.20,0.99) (0.35,0.96) (0.50,0.92) (0.65,0.86) (0.78,0.75) (0.88,0.58) (0.94,0.42) (0.98,0.22)
+    };
+    \addplot[only marks, mark=o, mark size=1.7pt] coordinates {
+        (0.12,1.00) (0.28,0.98) (0.43,0.95) (0.58,0.90) (0.72,0.82) (0.84,0.67) (0.91,0.51) (0.96,0.34)
+    };
+    \addplot[only marks, mark=x, mark size=2.0pt] coordinates {
+        (0.16,0.99) (0.32,0.97) (0.48,0.94) (0.62,0.88) (0.75,0.79) (0.86,0.63) (0.93,0.45) (0.97,0.30)
+    };
+    \legend{,,,Fe, Ni, Co}
+\end{axis}
+\end{tikzpicture}

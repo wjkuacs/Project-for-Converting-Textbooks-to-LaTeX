@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Upper panel: K(s) = K(0) cos(2 pi f* s)
+  \begin{scope}[yshift=3.8cm]
+    \draw[->] (-4.6,0) -- (4.8,0) node[right, font=\small] {$s$};
+    \draw[->] (0,-1.8) -- (0,2.2) node[above, font=\small] {$K(s)$};
+
+    % Period = 1.6 (so 1/f* corresponds to x = 1.6)
+    \draw[thick, blue!75!black, domain=-4.2:4.2, samples=180]
+      plot (\x, {1.55*cos(deg(2*pi*\x/1.6))});
+
+    \foreach \pos/\lbl in {-3.2/{\frac{-2}{f^*}}, -1.6/{\frac{-1}{f^*}}, 1.6/{\frac{1}{f^*}}, 3.2/{\frac{2}{f^*}}} {
+      \draw (\pos,0) -- (\pos,0.08);
+      \node[below, font=\scriptsize, fill=white, inner sep=0.5pt] at (\pos,-0.04) {$\lbl$};
+    }
+    \node[below right, font=\scriptsize] at (0.04,-0.02) {$0$};
+  \end{scope}
+
+  % Lower panel: w(f) = K(0) delta(f - f*)
+  \begin{scope}[xshift=-2.1cm, yshift=0cm]
+    \draw[->] (-0.4,0) -- (6.0,0);
+    \draw[->] (0,-0.2) -- (0,2.55);
+    \node[below, font=\small] at (2.8,-0.45) {$f \longrightarrow$};
+    \node[rotate=90, above, font=\small] at (-0.32,1.15) {$w(f) \longrightarrow$};
+
+    \node[below, font=\scriptsize] at (0,0) {$0$};
+    \node[below, font=\scriptsize] at (3.6,0) {$f^*$};
+
+    % Sharp delta-like spike at f*
+    \draw[thick, blue!75!black] (3.42,0) .. controls (3.55,0.02) and (3.56,0.9) .. (3.57,1.95);
+    \draw[thick, blue!75!black, densely dashed] (3.57,1.95) -- (3.57,2.45);
+    \draw[thick, blue!75!black] (3.78,0) .. controls (3.65,0.02) and (3.64,0.9) .. (3.63,1.95);
+    \draw[thick, blue!75!black, densely dashed] (3.63,1.95) -- (3.63,2.45);
+  \end{scope}
+\end{tikzpicture}

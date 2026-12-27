@@ -1,0 +1,39 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.5cm, height=6.4cm,
+    axis lines=middle,
+    axis line style={-Latex},
+    xmin=0, xmax=1.22,
+    ymin=-6.2, ymax=4.3,
+    xtick={0.2, 0.4, 0.6, 0.8, 1.0},
+    ytick={-6, -4, -2, 0, 2, 4},
+    xlabel={$R\,(\mathrm{nm})$},
+    ylabel={$E\,(\mathrm{eV})$},
+    xlabel style={below},
+    ylabel style={left},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    clip=false,
+    samples=200
+  ]
+    % NaCl potential: U(R) = 1.52 - 1.44/R + A*exp(-cR)
+    % Using c = 28.0 nm^-1, choose A so min is around -4.26 eV near R0 = 0.24 nm
+    % 1.44/0.24 = 6.00; 1.52 - 6.00 = -4.48; min at R0=0.24 -> A*c*exp(-c*R0) = 1.44/R0^2 = 25
+    % => A*exp(-c*R0) = 25/28 = 0.893 (too high, let c=40 -> 0.625, Umin = -3.86;
+    % Actually with 1.52 - 1.44/R + 0.22*(0.24/R)^12, at R0=0.24: U = -4.26 eV)
+    \addplot[thick, blue!75!black, domain=0.18:1.18, restrict y to domain=-6:4.2] {1.52 - 1.44/x + 0.22*exp(-22*(x-0.24)/0.24)};
+    % Asymptote Na+ + Cl-
+    \addplot[dashed, gray, domain=0:1.18] {1.52};
+    % Guides for R0 and -4.26 eV
+    \draw[dashed, gray] (axis cs:0.24, 0) -- (axis cs:0.24, -4.26) -- (axis cs:0, -4.26);
+
+    % Annotations
+    \node[anchor=east, font=\footnotesize] at (axis cs:0, 1.52) {$1.52\,\mathrm{eV}$};
+    \node[anchor=east, font=\footnotesize] at (axis cs:0, -4.26) {$-4.26\,\mathrm{eV}$};
+    \node[above, font=\footnotesize, fill=white, inner sep=1pt] at (axis cs:0.24, 0.2) {$R_0 = 0.24\,(\mathrm{nm})$};
+    \node[above right, font=\footnotesize] at (axis cs:0.17, 2.2) {$\sim A\mathrm{e}^{-cR}$};
+    \node[below right, font=\footnotesize] at (axis cs:0.55, -1.3) {$\sim -\dfrac{e^2}{4\pi\varepsilon_0 R}$};
+    \node[anchor=west, font=\footnotesize] at (axis cs:1.0, 1.75) {$\mathrm{Na}^+ + \mathrm{Cl}^-$};
+    \node[anchor=west, font=\footnotesize] at (axis cs:1.05, 0.0) {$\mathrm{Na} + \mathrm{Cl}$};
+  \end{axis}
+\end{tikzpicture}

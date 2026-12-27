@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \def\a{1.25}
+  % Circle C
+  \draw[fill=blue!5, line width=0.85pt] (0,0) circle (\a);
+  \node[below left, font=\small] at (0, -0.02) {$O$};
+
+  % Horizontal reference line
+  \draw[line width=0.65pt] (0,0) -- (2.95, 0);
+
+  % Interior source point P'(x',y') and exterior image point P''(x'',y'') on same ray
+  \coordinate (O) at (0,0);
+  \coordinate (Pp) at (0.68, 0.42);
+  \coordinate (Ppp) at (1.92, 1.18);
+  \coordinate (P) at ({\a*cos(68)}, {\a*sin(68)});
+
+  \draw[line width=0.7pt] (O) -- (Ppp);
+  \draw[line width=0.7pt] (O) -- (P) node[midway, left, font=\small] {$a$};
+  \draw[line width=0.7pt, color=blue!75!black] (P) -- (Pp);
+  \draw[line width=0.7pt, color=red!75!black] (P) -- (Ppp);
+
+  \fill (P) circle (1.3pt) node[above, font=\small] {$P(x,y)$};
+  \fill (Pp) circle (1.3pt) node[below right, font=\small, inner sep=0.8pt, fill=white, fill opacity=0.85, text opacity=1] {$P'(x',y')$};
+  \fill (Ppp) circle (1.3pt) node[right, font=\small] {$P''(x'',y'')$};
+
+  % Angles theta and theta'
+  \draw[->, thin] (0.48, 0) arc (0:31.7:0.48);
+  \node[font=\scriptsize, inner sep=0.4pt] at (0.62, 0.14) {$\theta'$};
+  \draw[->, thin] (0.34, 0.21) arc (31.7:68:0.40);
+  \node[font=\scriptsize, inner sep=0.4pt] at (0.29, 0.50) {$\theta$};
+\end{tikzpicture}

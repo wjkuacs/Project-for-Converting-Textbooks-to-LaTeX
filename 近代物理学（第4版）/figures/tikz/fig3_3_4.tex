@@ -1,0 +1,58 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % === n = 3 ===
+  \node[above, font=\small] at (0.2, 4.95) {$n=3$};
+  \draw[thick] (0.0, 4.85) -- (0.9, 4.85);
+  \draw[thin, dashed] (0.9, 4.85) -- (1.85, 5.15);
+  \draw[thin, dashed] (0.9, 4.85) -- (1.85, 4.78);
+  \draw[thin, dashed] (0.9, 4.85) -- (1.85, 4.28);
+  \draw[thin, dashed] (0.9, 4.85) -- (1.85, 3.92);
+
+  \draw[thick] (1.85, 5.15) -- (4.3, 5.15) node[right, font=\small] {$3\,{}^2\mathrm{D}_{5/2}$};
+  \draw[thick] (1.85, 4.78) -- (4.3, 4.78) node[right, font=\small] {$3\,{}^2\mathrm{P}_{3/2},\,3\,{}^2\mathrm{D}_{3/2}$};
+  \draw[thick] (1.85, 4.28) -- (4.3, 4.28) node[right, font=\small] {$3\,{}^2\mathrm{S}_{1/2}$};
+  \draw[thick] (1.85, 3.92) -- (4.3, 3.92) node[right, font=\small] {$3\,{}^2\mathrm{P}_{1/2}$};
+
+  % Lamb shift label for n=3
+  \draw[thin, ->] (3.5, 4.55) -- (3.5, 4.28);
+  \draw[thin, ->] (3.5, 3.65) -- (3.5, 3.92);
+  \node[left, font=\footnotesize] at (3.45, 3.74) {$0.010\,\mathrm{cm}^{-1}$};
+
+  % === n = 2 ===
+  \node[above, font=\small] at (0.2, 2.75) {$n=2$};
+  \draw[thick] (0.0, 2.65) -- (0.9, 2.65);
+  \draw[thin, dashed] (0.9, 2.65) -- (1.85, 2.95);
+  \draw[thin, dashed] (0.9, 2.65) -- (1.85, 1.98);
+  \draw[thin, dashed] (0.9, 2.65) -- (1.85, 1.48);
+
+  \draw[thick] (1.85, 2.95) -- (4.3, 2.95) node[right, font=\small] {$2\,{}^2\mathrm{P}_{3/2}$};
+  \draw[thick] (1.85, 1.98) -- (4.3, 1.98) node[right, font=\small] {$2\,{}^2\mathrm{S}_{1/2}$};
+  \draw[thick] (1.85, 1.48) -- (4.3, 1.48) node[right, font=\small] {$2\,{}^2\mathrm{P}_{1/2}$};
+
+  % Lamb shift label for n=2
+  \draw[thin, ->] (3.5, 1.98) -- (3.5, 1.48);
+  \draw[thin, ->] (3.5, 1.48) -- (3.5, 1.98);
+  \node[left, font=\footnotesize] at (3.42, 1.73) {$0.035\,\mathrm{cm}^{-1}$};
+
+  % === Stick spectrum with Lamb shift ===
+  \begin{scope}[shift={(0.2, 0.0)}]
+    \draw[thick, ->] (-0.2, 0) -- (4.9, 0) node[right] {$\tilde{\nu}$};
+    % (a)
+    \draw[thick] (0.45, 0) -- (0.45, 0.14);
+    \node[below=1pt, font=\footnotesize] at (0.45, 0) {(a)};
+    % (b), (c)
+    \draw[thick] (1.15, 0) -- (1.15, 0.25);
+    \draw[thick] (1.35, 0) -- (1.35, 0.85);
+    \node[below=1pt, font=\footnotesize] at (1.25, 0) {(b)(c)};
+    % (d), (e) split by Lamb shift
+    \draw[thick] (2.40, 0) -- (2.40, 0.20);
+    \draw[thick] (2.62, 0) -- (2.62, 0.10);
+    \draw[thin, dashed] (2.51, 0) -- (2.51, 0.26);
+    \node[below=1pt, font=\footnotesize] at (2.51, 0) {(d)(e)};
+    % (f) shifted left, (g) unchanged
+    \draw[thick] (3.42, 0) -- (3.42, 0.50);
+    \node[below=1pt, font=\footnotesize] at (3.42, 0) {(f)};
+    \draw[thin, dashed] (3.85, 0) -- (3.85, 0.50);
+    \draw[thick] (3.88, 0) -- (3.88, 0.90);
+    \node[below=1pt, font=\footnotesize] at (3.88, 0) {(g)};
+  \end{scope}
+\end{tikzpicture}

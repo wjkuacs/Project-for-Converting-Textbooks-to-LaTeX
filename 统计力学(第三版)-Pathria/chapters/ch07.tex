@@ -1,0 +1,1286 @@
+\chapter{理想玻色系统}
+
+本章作为~6.1～6.3 节的继续，我们将仔细地研究这样的一类系统的物理行为特性，在这类系统中分子间的相互作用仍然可忽略不计，与此同时认为由粒子的不可分辨性所产生的量子统计效应越来越起重要作用。这就意味着系统的温度 $T$ 和粒子密度 $n$ 并不满足判据：
+\begin{equation}
+  n\lambda^{3} \equiv \frac{nh^{3}}{(2\pi mkT)^{3/2}} \ll 1, \tag{5.5.20}
+\end{equation}
+这里 $\lambda\{= h/(2\pi mkT)^{1/2}\}$ 是粒子的平均热波长或热德布罗意波长。事实上，可以看到简并性判别式 $(n\lambda^{3})$ 是一个非常恰当的参数，通过这个参数可以适当地表示这类系统的各种物理性质。在 $n\lambda^{3} \to 0$ 的极限情形下，所有的物理性质光滑地过渡到它们的经典对应。对于一个小的但又不可忽略的 $(n\lambda^{3})$ 的值来说，可以将有关系统的各种量展开成这个参数的幂级数。人们从这些展开式得到解析形式的第一个印象，就是系统的物理性质开始违背经典的行为特性。当 $(n\lambda^{3})$ 的数量级变为~1 时，系统的行为变得与经典的行为大不相同，且由一些典型的量子效应来表征。研究这些情况下的系统将在我们面前展示出在经典统计学中尚未知道的一系列现象。
+
+很显然，当一个系统处在比较低的温度和（或）比较高的粒子密度时，系统将较好地表现出量子特性\footnote{关于量子特性条件的讨论，参见~5.5 节。}。而且，粒子质量越小，其量子效应越大。
+
+现在，当 $(n\lambda^{3})$ 的数量级为~1 时，则物理系统的行为不仅确实表现出大大地偏离典型的经典特性，而且还受组成该系统的粒子是服从玻色--爱因斯坦统计法、还是服从费米--狄拉克统计法的影响。在这些情形下，两类系统的性质是很不同的。本章打算研究属于第一种类型的系统，下章将研究属于第二种类型的系统。
+
+\section{理想玻色气体的热力学性质}
+
+在~6.1 节和~6.2 节中，我们曾得到过理想玻色气体的以下公式：
+\begin{equation}
+  \frac{PV}{kT} \equiv \ln \mathcal{Q} = -\sum_{\varepsilon} \ln(1 - z\mathrm{e}^{-\beta\varepsilon}) \tag{1}
+\end{equation}
+和
+\begin{equation}
+  N \equiv \sum_{\varepsilon} \langle n_{\varepsilon}\rangle = \sum_{\varepsilon} \frac{1}{z^{-1}\mathrm{e}^{\beta\varepsilon} - 1}, \tag{2}
+\end{equation}
+其中 $\beta = 1/kT$，而 $z$ 是理想玻色气体的逸度，它与化学势 $\mu$ 的关系为：
+\begin{equation}
+  z \equiv \exp(\mu/kT). \tag{3}
+\end{equation}
+如先前所注意到的，对任意 $\varepsilon$，$z\mathrm{e}^{-\beta\varepsilon}$ 都小于~1。鉴于对 $V$ 较大的情形，系统的单粒子态 $\varepsilon(p)$ 的能谱几乎就是连续谱，所以方程~(1) 和方程~(2) 右边的求和可以用积分来代替。为此，我们利用给定能量值 $\varepsilon$ 附近的非相对论性态密度 $a(\varepsilon)$ 的渐近表达式~(2.4.7)，即\footnote{此处假定粒子是无自旋的；若有自旋简并度 $g$，只需相应乘以因子 $g$。}
+\begin{equation}
+  a(\varepsilon)\mathrm{d}\varepsilon = \bigl\{(2\pi V/h^{3})(2m)^{3/2}\varepsilon^{1/2}\bigr\}\mathrm{d}\varepsilon. \tag{4}
+\end{equation}
+然而，我们注意到，当把上述公式代入积分中去时，我们无意中把权重零给予了 $\varepsilon = 0$ 的能级，这显然是错误的，因为在量子力学的处理中我们必须把统计权重~1 赋予系统中的任何非简并性的单粒子态。因此，合适的做法是，我们先从所讨论的求和式中去掉这个特殊的态，然后再来做积分；附录~F 严格论述了为什么可以采用这一（特别的）步骤。由此我们求得：
+\begin{equation}
+  \frac{P}{kT} = -\frac{2\pi}{h^{3}}(2m)^{3/2}\int_{0}^{\infty}\varepsilon^{1/2}\ln(1 - z\mathrm{e}^{-\beta\varepsilon})\mathrm{d}\varepsilon - \frac{1}{V}\ln(1 - z), \tag{5}
+\end{equation}
+和
+\begin{equation}
+  \frac{N}{V} = \frac{2\pi}{h^{3}}(2m)^{3/2}\int_{0}^{\infty}\frac{\varepsilon^{1/2}\mathrm{d}\varepsilon}{z^{-1}\mathrm{e}^{\beta\varepsilon} - 1} + \frac{1}{V}\frac{z}{1 - z}. \tag{6}
+\end{equation}
+当然，积分的下限仍可取为零，因为 $\varepsilon = 0$ 的态无论怎样也不再对该积分有任何贡献。
+
+在进一步深入研究之前，可以先来讨论一下方程~(5) 式和~(6) 式中最后一项的相对重要性。对于 $z \ll 1$ 来说，它对应于离经典极限不远的情形，它们每一项都具有 $1/N$ 的数量级，因此是可以忽略不计的。可是，当 $z$ 增加且接近于~1 时，方程~(6) 中的 $z/(1-z)V$ 项（它恒等于 $N_{0}/V$，$N_{0}$ 是处于基态即 $\varepsilon = 0$ 的粒子数）便可以占据量 $N/V$ 的主要分数。粒子的宏观分数积聚到单粒子态 $\varepsilon = 0$，这就导致了玻色--爱因斯坦凝聚现象。虽然如此，但是由于量 $z/(1-z) = N_{0}$，从而 $z = N_{0}/(N_{0}+1)$，方程式~(5) 中的 $\{-V^{-1}\ln(1-z)\}$ 项恒等于 $\{V^{-1}\ln(N_{0}+1)\}$，它至多是 $O(N^{-1}\ln N)$。因此，此项对于所有的 $z$ 值来说都是微不足道的，从而均可忽略。
+
+我们作了关于 $\beta\varepsilon = p^{2}/(2mkT) = x$ 的代换之后，现在从方程~(5) 和~(6) 式求得：
+\begin{equation}
+  \begin{aligned}
+    \frac{P}{kT} &= -\frac{2\pi(2mkT)^{3/2}}{h^{3}}\int_{0}^{\infty} x^{1/2}\ln(1 - z\mathrm{e}^{-x})\mathrm{d}x \\
+    &= \frac{1}{\lambda^{3}}g_{5/2}(z),
+  \end{aligned} \tag{7}
+\end{equation}
+和
+\begin{equation}
+  \frac{N - N_{0}}{V} = \frac{2\pi(2mkT)^{3/2}}{h^{3}}\int_{0}^{\infty}\frac{x^{1/2}\mathrm{d}x}{z^{-1}\mathrm{e}^{x} - 1} = \frac{1}{\lambda^{3}}g_{3/2}(z), \tag{8}
+\end{equation}
+其中
+\begin{equation}
+  \lambda = h/(2\pi mkT)^{1/2}, \tag{9}
+\end{equation}
+而 $g_{\nu}(z)$ 是玻色--爱因斯坦函数，其定义参见附录~D，如下：
+\begin{equation}
+  g_{\nu}(z) = \frac{1}{\Gamma(\nu)}\int_{0}^{\infty}\frac{x^{\nu - 1}\mathrm{d}x}{z^{-1}\mathrm{e}^{x} - 1} = z + \frac{z^{2}}{2^{\nu}} + \frac{z^{3}}{3^{\nu}} + \cdots; \tag{10}
+\end{equation}
+不妨请注意，为了通过函数 $g_{5/2}(z)$ 写出方程式~(7)，我们首先进行了分部积分。方程~(7) 式和~(8) 式是我们的基本结果。当消去 $z$ 后，我们就得到理想玻色气体的物态方程。
+
+这个系统的内能为：
+\begin{equation}
+  \begin{aligned}
+    U &\equiv -\left(\frac{\partial}{\partial\beta}\ln\mathcal{Q}\right)_{z,V} = kT^{2}\left\{\frac{\partial}{\partial T}\left(\frac{PV}{kT}\right)\right\}_{z,V} \\
+    &= kT^{2}Vg_{5/2}(z)\left\{\frac{3}{2T}\left(\frac{1}{\lambda^{3}}\right)\right\} = \frac{3}{2}kT\frac{V}{\lambda^{3}}g_{5/2}(z).
+  \end{aligned} \tag{11}
+\end{equation}
+这里利用了方程~(7) 和 $\lambda \propto T^{-1/2}$ 这一性质。因而，十分一般地说，我们的系统满足关系式：
+\begin{equation}
+  P = \frac{2}{3}(U/V). \tag{12}
+\end{equation}
+
+对于 $z$ 值较小的情形，我们可以利用展开式~(10)；同时，与 $N$ 相比较我们可忽略去 $N_{0}$。首先可将~(8) 式中出现的级数取逆而得出以 $(n\lambda^{3})$ 为幂次的 $z$ 的展开式，然后将这个展开式代入出现在~(7) 式中的级数，这样就可以将方程~(7) 和~(8) 式中的 $z$ 消去。因此，物态方程就取位力展开的形式，即
+\begin{equation}
+  \frac{PV}{NkT} = \sum_{l=1}^{\infty} a_{l}\left(\frac{\lambda^{3}}{v}\right)^{l-1}, \tag{13}
+\end{equation}
+其中 $v(\equiv 1/n)$ 是每个粒子的体积；系数 $a_{l}$ 称为该系统的位力系数，结果为：
+\begin{equation}
+  \left.
+  \begin{aligned}
+    a_{1} &= 1, \\
+    a_{2} &= -\frac{1}{4\sqrt{2}} = -0.176\,78, \\
+    a_{3} &= -\left(\frac{2}{9\sqrt{3}} - \frac{1}{8}\right) = -0.003\,30, \\
+    a_{4} &= -\left(\frac{3}{32} + \frac{5}{32\sqrt{2}} - \frac{1}{2\sqrt{6}}\right) = -0.000\,11,
+  \end{aligned}
+  \right\} \tag{14}
+\end{equation}
+等等。对于该气体的比热，我们求得：
+\begin{equation}
+  \begin{aligned}
+    \frac{C_{V}}{Nk} &\equiv \frac{1}{Nk}\left(\frac{\partial U}{\partial T}\right)_{N,V} = \frac{3}{2}\left\{\frac{\partial}{\partial T}\left(\frac{PV}{Nk}\right)\right\}_{v} \\
+    &= \frac{3}{2}\sum_{l=1}^{\infty} a_{l}\left(\frac{5}{2} - \frac{3l}{2}\right)\left(\frac{\lambda^{3}}{v}\right)^{l-1} \\
+    &= \frac{3}{2}\left[1 + 0.088\,4\left(\frac{\lambda^{3}}{v}\right) + 0.006\,6\left(\frac{\lambda^{3}}{v}\right)^{2} + 0.000\,4\left(\frac{\lambda^{3}}{v}\right)^{3} + \cdots\right].
+  \end{aligned} \tag{15}
+\end{equation}
+当 $T \to \infty$（从而 $\lambda \to 0$），则该气体的压强和比热两者各自接近于它们的经典值，即 $nkT$ 和 $\frac{3}{2}Nk$。我们还注意到，在（有限的）高温下，该气体的比热大于它的极限值；换句话说，$(C_{V}, T)$ 曲线在高温下具有一个负斜率。另一方面，当 $T \to 0$，比热必趋于零。因而，它必通过一个最大值。细致的研究表明，这个最大值具有尖点的性质，它出现在特征温度 $T_{\mathrm{c}}$ 处。在这个温度下发现比热的导数是不连续的（参看图~\ref{fig:7.4}）。
+
+当系统的温度降低时（因而参数 $\lambda^{3}/v$ 值增大），(13) 式和~(15) 式类型的展开式就并不适用了。因此我们必须用公式~(7)、(8) 和~(11) 来讨论。$z$ 的精确值则从方程~(8) 求得，方程~(8) 可以改写为：
+\begin{equation}
+  N_{\mathrm{e}} = V\frac{(2\pi mkT)^{3/2}}{h^{3}}g_{3/2}(z), \tag{16}
+\end{equation}
+其中 $N_{\mathrm{e}}$ 是激发态 $(\varepsilon \neq 0)$ 中的粒子数。当然，除非 $z$ 非常接近~1，否则 $N_{\mathrm{e}}$ 几乎是与总粒子数 $N$ 恒等的。很显然，对于 $0 \leqslant z \leqslant 1$ 来说，函数 $g_{3/2}(z)$ 随 $z$ 单调地增加，且是有限的，它的最大值为：
+\begin{equation}
+  g_{3/2}(1) = 1 + \frac{1}{2^{3/2}} + \frac{1}{3^{3/2}} + \cdots = \zeta\left(\frac{3}{2}\right) \simeq 2.612, \tag{17}
+\end{equation}
+参见附录~D 中的公式~(D.5)。因此，对于所有有意义的 $z$ 值来说，
+\begin{equation}
+  g_{3/2}(z) \leqslant \zeta\left(\frac{3}{2}\right). \tag{18}
+\end{equation}
+因此，对于给定的 $V$ 和 $T$，把所有激发态算在一起，其粒子总数也是有限的，即
+\begin{equation}
+  N_{\mathrm{e}} \leqslant V\frac{(2\pi mkT)^{3/2}}{h^{3}}\zeta\left(\frac{3}{2}\right). \tag{19}
+\end{equation}
+现在，只要在系统中粒子的实际数目比这个极限值小，则一切都蛮好；实际上，系统中所有的粒子都分布在激发态上，而当 $N_{\mathrm{e}} \simeq N$ 时，$z$ 的精确值由公式~(16) 所确定。另一方面，倘若粒子的实际数目超过了这个极限值，则很自然其激发态接受它们所能容纳的那么多粒子，即
+\begin{equation}
+  N_{\mathrm{e}} = V\frac{(2\pi mkT)^{3/2}}{h^{3}}\zeta\left(\frac{3}{2}\right), \tag{20}
+\end{equation}
+而其余粒子将全部地被推到基态 $\varepsilon = 0$ 上去（在该情况下，它的容量实质上是无限的）：
+\begin{equation}
+  N_{0} = N - \left\{V\frac{(2\pi mkT)^{3/2}}{h^{3}}\zeta\left(\frac{3}{2}\right)\right\}. \tag{21}
+\end{equation}
+$z$ 的精确值则由下式给出：
+\begin{equation}
+  z = \frac{N_{0}}{N_{0} + 1} \simeq 1 - \frac{1}{N_{0}}. \tag{22}
+\end{equation}
+实际上，上式就等于~1。在单个量子态 $(\varepsilon = 0)$ 中宏观地积累大量的粒子的这种奇异现象通常被称为玻色--爱因斯坦凝聚现象。从某种意义上说，这种现象与通常物理空间中发生的蒸气凝聚成液态的众所熟知的过程是相类似的。但是，在概念上两个过程是完全不同的。首先，玻色--爱因斯坦凝聚纯粹是量子起因（甚至发生在无分子相互作用的情况下）；其次，这种凝聚现象充其量只发生在动量空间里，而不发生在坐标空间里。
+
+出现玻色--爱因斯坦凝聚的条件就是：
+\begin{equation}
+  N > VT^{3/2}\frac{(2\pi mk)^{3/2}}{h^{3}}\zeta\left(\frac{3}{2}\right). \tag{23}
+\end{equation}
+或者，如果我们保持 $N$ 和 $V$ 为常数而改变 $T$，则条件变为：
+\begin{equation}
+  T < T_{\mathrm{c}} = \frac{h^{2}}{2\pi mk}\left\{\frac{N}{V\zeta(3/2)}\right\}^{2/3}.\tag{24}
+\end{equation}
+\footnote{关于玻色--爱因斯坦凝聚发端的严格讨论，请参看兰兹伯格（Landsberg, 1954b）的论文，他还对这个课题以前发表的大量论文作了归类整理。更多近期的研究，参看 Greenspoon and Pathria, 1974; Pathria, 1983 以及附录~E。}符号 $T_{\mathrm{c}}$ 表示特征温度，它取决于系统中的粒子质量 $m$ 和粒子密度 $N/V$ 的值。因此，对于 $T < T_{\mathrm{c}}$ 情形，系统可看成是一种``两''相混合物：
+\begin{enumerate}
+  \item[(i)] 一个是正常相，它由分布在激发态 $(\varepsilon \neq 0)$ 上的 $N_{\mathrm{e}}\{= N(T/T_{\mathrm{c}})^{3/2}\}$ 个粒子所组成。
+  \item[(ii)] 另一个是凝聚相，它是由积累在基态 $(\varepsilon = 0)$ 中的 $N_{0}\{= (N - N_{\mathrm{e}})\}$ 个粒子所组成。
+\end{enumerate}
+
+图~\ref{fig:7.1} 示出了互补分数 $(N_{\mathrm{e}}/N)$ 和 $(N_{0}/N)$ 随系统温度的变化方式。当 $T > T_{\mathrm{c}}$ 时，我们只有正常相。基态的粒子数，即 $z/(1-z)$ 则为 $O(1)$，它同总粒子数 $N$ 比较起来完全可以忽略不计。很显然，该情况在 $T = T_{\mathrm{c}}$ 处有奇异性。为了后面参考，我们注意到，当 $T$ 从下方接近 $T_{\mathrm{c}}$ 时，凝聚分数按下式变为零：
+\begin{equation}
+  \frac{N_{0}}{N} = 1 - \left(\frac{T}{T_{\mathrm{c}}}\right)^{3/2} \approx \frac{3}{2}\frac{T_{\mathrm{c}} - T}{T_{\mathrm{c}}}. \tag{25}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_1.tex}
+  \caption{理想玻色气体中，``正常''相和``凝聚''相的相对密度与温度参数 $(T/T_{\mathrm{c}})$ 的函数关系}
+  \label{fig:7.1}
+\end{figure}
+
+参数 $z$ 随温度 $T$ 的变化的知识也是很有意义的。不过，研究 $z$ 随 $(v/\lambda^{3})$ 的变化更加简洁，后者正比于 $T^{3/2}$。对于 $0 \leqslant (v/\lambda^{3}) \leqslant (2.612)^{-1}$（对应于 $0 \leqslant T \leqslant T_{\mathrm{c}}$）情形，参数 $z \simeq 1$（参看~(22) 式）。对于 $(v/\lambda^{3}) > (2.612)^{-1}$ 情形，$z < 1$，其值由下列关系\footnote{等价的关系是 $g_{3/2}(z)/g_{3/2}(1) = (T_{\mathrm{c}}/T)^{3/2} < 1$。}
+\begin{equation}
+  g_{3/2}(z) = (\lambda^{3}/v) < 2.612 \tag{26}
+\end{equation}
+确定，参看方程~(8)。对于 $(v/\lambda^{3}) > 1$ 情形，我们有：$g_{3/2}(z) \ll 1$，并因而 $z \ll 1$。在这些情况下，$g_{3/2}(z) \simeq z$（参看~(10) 式）。因此，在渐近区，$z \simeq (v/\lambda^{3})^{-1}$，这是同经典情况一致的\footnote{对于理想玻尔兹曼气体来说，(6.2.12) 式给出 $\ln\mathcal{Q} = zV/\lambda^{3}$。相应地，$N \equiv z(\partial\ln\mathcal{Q}/\partial z) = z(V/\lambda^{3})$，由此得出 $z = (\lambda^{3}/v)$。}。图~\ref{fig:7.2} 描绘了 $z$ 随 $(v/\lambda^{3})$ 的变化。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_2.tex}
+  \caption{理想玻色气体的逸度与 $(v/\lambda^{3})$ 量的函数关系}
+  \label{fig:7.2}
+\end{figure}
+
+其次，我们考查一下这个系统的 $(P, T)$ 图，即当保持 $v$ 固定时，压强随温度的变化。此时，对于 $T < T_{\mathrm{c}}$ 情形，压强由~(7) 式给定，而 $z$ 用~1 代换，即
+\begin{equation}
+  P(T) = \frac{kT}{\lambda^{3}}\zeta\left(\frac{5}{2}\right), \tag{27}
+\end{equation}
+它正比于 $T^{5/2}$，并且完全与 $v$ 无关。在相变点，其压强值为：
+\begin{equation}
+  P(T_{\mathrm{c}}) = \left(\frac{2\pi m}{h^{2}}\right)^{3/2}(kT_{\mathrm{c}})^{5/2}\zeta\left(\frac{5}{2}\right). \tag{28}
+\end{equation}
+借助于~(24) 式，上式可以写成：
+\begin{equation}
+  P(T_{\mathrm{c}}) = \frac{\zeta(5/2)}{\zeta(3/2)}\left(\frac{N}{V}kT_{\mathrm{c}}\right) \simeq 0.513\,4\left(\frac{N}{V}kT_{\mathrm{c}}\right). \tag{29}
+\end{equation}
+因此，在相变温度 $T_{\mathrm{c}}$ 处，理想玻色气体的（粒子所施加的）压强，大约是由等效的玻尔兹曼气体的（粒子所施加的）压强的一半\footnote{实际上，对所有的 $T \leqslant T_{\mathrm{c}}$ 情形，我们可以写出：$P(T) = P(T_{\mathrm{c}})\cdot(T/T_{\mathrm{c}})^{5/2} \simeq 0.513\,4(N_{\mathrm{e}}kT/V)$。因此我们可以说，有鉴于凝聚相中的粒子根本不施加任何压强，所以在激发态下的粒子只有玻尔兹曼气体情况下大约一半的作用。}。对于 $T > T_{\mathrm{c}}$ 情形，压强为：
+\begin{equation}
+  P(T) = \frac{N}{V}kT\frac{g_{5/2}(z)}{g_{3/2}(z)}, \tag{30}
+\end{equation}
+其中 $z(T)$ 由隐式关系：
+\begin{equation}
+  g_{3/2}(z) = \frac{\lambda^{3}}{v} = \frac{N}{V}\frac{h^{3}}{(2\pi mkT)^{3/2}} \tag{26a}
+\end{equation}
+确定。除非 $T$ 很大，否则 $P(T)$ 不能用任何简单的一些项来表示，但是对于 $T \gg T_{\mathrm{c}}$，可以利用位力展开式~(13)。最后，当 $T \to \infty$ 时，压强趋向于经典值 $NkT/V$。所有这些特征都表示在图~\ref{fig:7.3} 中。图中的相变线描绘了~(27) 式，实际的 $(P, T)$ 曲线遵循这条线从 $T = 0$ 变化到 $T = T_{\mathrm{c}}$，随后分开，渐近地趋向于经典极限。可以指出，相变线右边的区域属于纯粹的正常相，相变线本身属于混合相，而相变线的左边区域是系统不能达到的区域。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_3.tex}
+  \caption{理想玻色气体的压强和内能与温度参数 $(T/T_{\mathrm{c}})$ 的函数关系}
+  \label{fig:7.3}
+\end{figure}
+
+由于气体的内能和压强之间的直接关系（参见~(12) 式），图~\ref{fig:7.3} 同样描绘了 $U$ 随 $T$ 的变化（当然，是在 $v$ 固定的情况下）。因此，曲线的斜率应是气体比热 $C_{V}(T)$ 的量度。我们容易发现，在低温下比热小到近零，随 $T$ 的升高而增大直到它在 $T = T_{\mathrm{c}}$ 时达到最大值，随后又减少下来渐渐地趋向于恒定的经典值。解析地看，对于 $T \leqslant T_{\mathrm{c}}$ 情形，我们求得（请看方程~(15) 和~(27)）：
+\begin{equation}
+  \frac{C_{V}}{Nk} = \frac{3}{2}\frac{V}{N}\zeta\left(\frac{5}{2}\right)\frac{\mathrm{d}}{\mathrm{d}T}\left(\frac{T}{\lambda^{3}}\right) = \frac{15}{4}\zeta\left(\frac{5}{2}\right)\frac{v}{\lambda^{3}}, \tag{31}
+\end{equation}
+它正比于 $T^{3/2}$。在 $T = T_{\mathrm{c}}$ 处，上式的值为：
+\begin{equation}
+  \frac{C_{V}(T_{\mathrm{c}})}{Nk} = \frac{15}{4}\frac{\zeta\left(\frac{5}{2}\right)}{\zeta\left(\frac{3}{2}\right)} \simeq 1.925, \tag{32}
+\end{equation}
+这比经典值~1.5 大得多。对于 $T > T_{\mathrm{c}}$ 情形，我们得出一个隐公式。首先，
+\begin{equation}
+  \frac{C_{V}}{Nk} = \left[\frac{\partial}{\partial T}\left(\frac{3}{2}T\frac{g_{5/2}(z)}{g_{3/2}(z)}\right)\right]_{v}, \tag{33}
+\end{equation}
+参见~(11) 式和~(26) 式。为了进行微分，我们需要知道 $(\partial z/\partial T)_{v}$。借助于附录~D 的递归关系~(D.10)，这可以从~(26) 式求得。一方面，
+\begin{equation}
+  \left[\frac{\partial}{\partial T}g_{3/2}(z)\right]_{v} = -\frac{3}{2T}g_{3/2}(z); \tag{34}
+\end{equation}
+另一方面，
+\begin{equation}
+  z\frac{\partial}{\partial z}g_{3/2}(z) = g_{1/2}(z). \tag{35}
+\end{equation}
+将两式合并后，我们求得：
+\begin{equation}
+  \frac{1}{z}\left(\frac{\partial z}{\partial T}\right)_{v} = -\frac{3}{2T}\frac{g_{3/2}(z)}{g_{1/2}(z)}. \tag{36}
+\end{equation}
+借助于这个结果，(33) 式取形式：
+\begin{equation}
+  \frac{C_{V}}{Nk} = \frac{15}{4}\frac{g_{5/2}(z)}{g_{3/2}(z)} - \frac{9}{4}\frac{g_{3/2}(z)}{g_{1/2}(z)}. \tag{37}
+\end{equation}
+$z$ 值（作为 $T$ 的函数）再次由~(26) 式确定。在 $z \to 1$ 的极限情况下，由于 $g_{1/2}(1)$ 发散，(37) 式第二项就变为零。而第一项精确地给出与~(32) 式相同的结果。因此，比热在相变点是连续的。不过，它的微商是不连续的，其不连续性的大小为：
+\begin{equation}
+  \begin{aligned}
+    \left(\frac{\partial C_{V}}{\partial T}\right)_{T = T_{\mathrm{c}} - 0} - \left(\frac{\partial C_{V}}{\partial T}\right)_{T = T_{\mathrm{c}} + 0} &= \frac{27Nk}{16\pi T_{\mathrm{c}}}\left\{\zeta\left(\frac{3}{2}\right)\right\}^{2} = 3.665\frac{Nk}{T_{\mathrm{c}}},
+  \end{aligned} \tag{38}
+\end{equation}
+参看习题~7.6。超过 $T = T_{\mathrm{c}}$ 之后，比热平稳地减少而趋向于极限值：
+\begin{equation}
+  \left(\frac{C_{V}}{Nk}\right)_{z\to 0} = \frac{15}{4} - \frac{9}{4} = \frac{3}{2}. \tag{39}
+\end{equation}
+
+图~\ref{fig:7.4} 示出了 $(C_{V}, T)$ 关系的所有这些特征。可以指出，这条曲线类似于液态 $^{4}\mathrm{He}$ 的实验曲线（图~\ref{fig:7.5}），这种相似性促使伦敦（F.~London）在~1938 年提出，液态 $^{4}\mathrm{He}$ 在大约~$2.19\,\mathrm{K}$ 温度下发生的这种奇特的相变，或许就是液氦中发生的玻色--爱因斯坦凝聚的一种表现形式。的确，倘若在~(24) 式中代入液态 $^{4}\mathrm{He}$ 的数据，即 $m = 6.65 \times 10^{-24}\,\mathrm{g}$，$V = 27.6\,\mathrm{cm}^{3}/\mathrm{mol}$，我们求得 $T_{\mathrm{c}}$ 值大约为~$3.13\,\mathrm{K}$，此值与所测得的液体 $^{4}\mathrm{He}$ 的相变温度相差并不太远。不仅如此，将液态 $^{4}\mathrm{He}$ 中的相变解释为玻色--爱因斯坦凝聚，这就为这种液体的二流体模型提供了理论基础，此模型是蒂斯扎（Tisza, 1938a,b）为了解释在低于相变温度下液体的物理行为，根据经验提出来的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_4.tex}
+  \caption{理想玻色气体的比热与温度参数 $(T/T_{\mathrm{c}})$ 的函数关系}
+  \label{fig:7.4}
+\end{figure}
+
+按照伦敦的看法，占有单一零熵态 $(\varepsilon = 0)$ 的 $N_{0}$ 个粒子，可能就是液体的``超流部分''，而占据激发态 $(\varepsilon \neq 0)$ 的 $N_{\mathrm{e}}$ 个粒子可能就是``正常部分''\footnote{应当指出：把液体考虑为它的``正常''和``超流''两部分的``混合体''，只不过是适于描述在量子液体中所发生的现象的一种表达方法。实际上应当说：在量子液体中可以同时存在两种运动：一种是``正常运动''，另一种是``超流动''。在这里决不是把液体的实际粒子分成``正常的''粒子和``超流动性的''粒子。在一定的意义下，可以说液体的超流动性质和正常质量，但是这绝不意味着可以把液体真正分成两部分。——译者注}！这正如蒂斯扎的经验模型所要求的那样，超流部分在相变温度 $T_{\mathrm{c}}$ 处出现，且是通过消耗正常部分而建立起来的，直到 $T = 0$ 时整个流体变成超流态（参看图~\ref{fig:7.1}）。当然，这些部分的相应分数对温度的关系，以及有关液态 $^{4}\mathrm{He}$ 的其他物理量对温度的关系，与简单设想的理想玻色气体所提出的关系是不相同的。伦敦曾经期望把分子间的相互作用包括进去或许会改善定量的一致性。虽然这种期望曾部分地得到证明，但是，在该领域中研究氦的问题所提供的其他方法也取得了进展（参看第~7.6 节）。尽管如此，伦敦对这个现象的解释所提供的某些特点，仍然是有价值的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_5.tex}
+  \caption{在液态 $^{4}\mathrm{He}$ 本身的蒸气压下，液态 $^{4}\mathrm{He}$ 的比热按照基萨（Keesom）及其合作者的数据}
+  \label{fig:7.5}
+\end{figure}
+
+从历史上看，液态 $^{4}\mathrm{He}$ 比热的实验测定，导致了发现所谓的 He~I--He~II 转变，而第一个实验是由基萨（Keesom）在~1927—1928 年完成的。由于对 $(C_{V}, T)$ 曲线形状有深刻的印象，基萨将这个转变命名为 $\lambda$ 相变。因为这个缘故，相变温度（或相变点）这个名称也就开始以 $\lambda$ 温度（或 $\lambda$ 点）而著称。
+
+我们现在来研究理想玻色气体的等温过程，即当保持 $T$ 不变时，气体的压强随它的体积的变化过程。现在，开始发生玻色--爱因斯坦凝聚时有一个特征体积 $v_{\mathrm{c}}$，它由下式给出：
+\begin{equation}
+  v_{\mathrm{c}} = \frac{\lambda^{3}}{\zeta\left(\frac{3}{2}\right)}, \tag{40}
+\end{equation}
+参看~(23) 式。我们注意到，$v_{\mathrm{c}} \propto T^{-3/2}$。对于 $v < v_{\mathrm{c}}$ 情形，气体的压强与体积无关，为：
+\begin{equation}
+  P_{0} = \frac{kT}{\lambda^{3}}\zeta\left(\frac{5}{2}\right), \tag{41}
+\end{equation}
+请看~(27)。在 $(P, v)$ 图中混合相的区域由一条边界线（或相变线）来标志，而边界线由下式给出：
+\begin{equation}
+  P_{0}v_{\mathrm{c}}^{5/3} = \frac{h^{2}}{2\pi m}\frac{\zeta\left(\frac{5}{2}\right)}{\left\{\zeta\left(\frac{3}{2}\right)\right\}^{5/3}} = \text{常数}, \tag{42}
+\end{equation}
+参看图~\ref{fig:7.6}。很显然，相变线的左边区域属于混合相，其右边区域属于正常相。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_6.tex}
+  \caption{理想玻色气体的等温过程}
+  \label{fig:7.6}
+\end{figure}
+
+最后，我们来研究理想玻色气体的绝热曲线。为此，我们必须有系统的熵的表达式。利用热力学恒等式：
+\begin{equation}
+  U - TS + PV \equiv N\mu, \tag{43}
+\end{equation}
+和上面已求得的 $U$ 和 $P$ 的表达式，我们求得：
+\begin{equation}
+  \frac{S}{Nk} \equiv \frac{U + PV}{NkT} - \frac{\mu}{kT} = \begin{cases}
+    \dfrac{5}{2}\dfrac{g_{5/2}(z)}{g_{3/2}(z)} - \ln z, & \text{当 } T \geqslant T_{\mathrm{c}}, \\[8pt]
+    \dfrac{5}{2}\dfrac{v}{\lambda^{3}}\zeta\left(\frac{5}{2}\right), & \text{当 } T \leqslant T_{\mathrm{c}}.
+  \end{cases} \tag{44a,b}
+\end{equation}
+对于 $T > T_{\mathrm{c}}$，$z(T)$ 值将再次由~(26) 式求得。现在，绝热过程意指 $S$ 和 $N$ 为常数。对于 $T > T_{\mathrm{c}}$，这意指 $z$ 是常数，又由~(26) 式知，$(v/\lambda^{3})$ 也是常数。对于 $T \leqslant T_{\mathrm{c}}$，这也意味着，虽然更直接一些，$(v/\lambda^{3})$ 是常数。从而在很一般的情况下我们得到，当系统进行绝热过程时，系统的体积和温度之间有以下关系：
+\begin{equation}
+  vT^{3/2} = \text{常数}, \tag{45}
+\end{equation}
+压强和温度之间的相应关系为
+\begin{equation}
+  \frac{P}{T^{5/2}} = \text{常数}, \tag{46}
+\end{equation}
+参看~(7) 式和~(27) 式。消去 $T$ 后，我们求得：
+\begin{equation}
+  Pv^{5/3} = \text{常数}, \tag{47}
+\end{equation}
+这正如理想玻色气体的绝热方程所期望的那样。
+
+巧得很，上述结果与经典理想气体的结果恰好相同。但是，在两者之间有着重大的差别，即在经典理想气体情况中公式~(47) 中的指数 $\frac{5}{3}$ 恒等于比热 $C_{P}$ 和 $C_{V}$ 的比值，而在理想玻色气体的情况下并非如此。在理想玻色气体的情况下，比值 $\gamma$ 为：
+\begin{align}
+  \gamma = \frac{C_{P}}{C_{V}} &= 1 + \frac{4}{9}\frac{C_{V}}{Nk}\frac{g_{1/2}(z)}{g_{3/2}(z)} \tag{48a} \\
+  &= \frac{5}{3}\frac{g_{5/2}(z)g_{1/2}(z)}{\{g_{3/2}(z)\}^{2}}, \tag{48b}
+\end{align}
+参看习题~7.4 和~(7.5) 式。只有在 $T \gg T_{\mathrm{c}}$ 时，$\gamma \simeq 5/3$。在任何有限的温度下，$\gamma > 5/3$，且当 $T \to T_{\mathrm{c}}$ 时，$\gamma \to \infty$。另一方面，方程~(47) 式对所有的 $T$ 值都是成立的。
+
+再稍微考虑一下混合相 $(T \leqslant T_{\mathrm{c}})$ 的区域，我们求得气体的熵：
+\begin{equation}
+  S = N_{\mathrm{e}}\cdot\frac{5}{2}k\frac{\zeta\left(\frac{5}{2}\right)}{\zeta\left(\frac{3}{2}\right)} \propto N_{\mathrm{e}}, \tag{49}
+\end{equation}
+参看~(20) 和~(44b) 式。正如所期望的那样，（组成``凝聚体''）的 $N_{0}$ 个粒子对系统的熵并无贡献，而（组成正常相部分的）$N_{\mathrm{e}}$ 个粒子，每个粒子的贡献为 $\frac{5}{2}k\zeta(\frac{5}{2})/\zeta(\frac{3}{2})$。
+
+\section{超冷原子气体中的玻色--爱因斯坦凝聚（BEC）}
+
+\footnote{近年来，BEC 成为了物理研究中的热门课题，这是因为 BEC 在实验上取得了突破性进展。1989 年，Wieman 和 Chu 等人提出采用碱金属原子气体进行 BEC 实验。对于碱金属原子而言，如果要使其原子间的相互作用很弱，则原子的密度必须很小，温度必须足够低，这就需要寻求一种新的冷却方法——激光致冷与囚禁。正是由于激光致冷与囚禁中性原子技术的迅速发展，BEC 才有了合适的实验条件。1995 年终于在实验上实现了正常相原子的 BEC。美国科罗拉多大学实验天体物理联合研究所（JILA）和国家标准技术研究所（NIST）的 Wieman 小组于 1995 年 7 月首先报道了在实验上观察到了 $^{87}\mathrm{Rb}$ 原子的玻色--爱因斯坦凝聚现象；同年 8 月，美国 Rice 大学的 Bradley 小组报道了 $^{7}\mathrm{Li}$ 原子的玻色--爱因斯坦凝聚的结果；11 月，MIT 的 Davis 等人又报道了 $^{23}\mathrm{Na}$ 原子的玻色--爱因斯坦凝聚的实验结果。这三个实验宣告了实验实现了 BEC，在物理界引起了强烈反响，成为 BEC 研究历史上的一个重要里程碑。——译者注}1995 年，人们首次在超冷原子气体中证实了玻色--爱因斯坦凝聚（BEC）。Cornell 和 Wieman 小组实现了 $^{87}\mathrm{Rb}$ 的玻色凝聚（Anderson, Ensher, Matthews, Wieman, and Cornell, 1995），Ketterle 小组实现了 $^{23}\mathrm{Na}$ 的玻色凝聚（Davis, Mewes, Andrews, van Druten, Durfee, Kurn, and Ketterle, 1995）。他们利用磁光阱（MOT）和磁阱，把数万个原子组成的蒸气冷却到几个纳开尔文温度\footnote{1995 年以来，人们实现了包括 $^{7}\mathrm{Li}$、$^{23}\mathrm{Na}$、$^{41}\mathrm{K}$、$^{52}\mathrm{Cr}$、$^{84}\mathrm{Sr}$、$^{85}\mathrm{Rb}$、$^{87}\mathrm{Rb}$、$^{133}\mathrm{Cs}$ 在内的众多同位素的玻色凝聚。因斯布鲁克大学的 Rudolf Grimm 研究组、科罗拉多大学波尔得分校的 Deborah S.~Jin（金秀兰）研究组和麻省理工的 Wolfgang Ketterle 研究组在 2003 年率先实现了分子的玻色--爱因斯坦凝聚。}。关于 BEC 理论和实验方面的调研报告可在下述参考文献中找到：Pitaevskii and Stringari, 2003; Leggett, 2006; Pethick and Smith, 2008。
+
+冷却原子蒸气的第一步，是使用三组相向传播的激光束，让它们沿着直角坐标轴的三个方向，并将其频率调得略低于势阱中原子的共振频率。静止的原子刚好不发生共振，因此它们基本上不会吸收光子。运动原子会由于多普勒频移而与正对着原子速度矢量方向传播的激光束发生共振。这些原子优先从该方向吸收光子，然后朝着随机方向重新发射光子，如此净效果就是在运动的相反方向上产生动量反冲。于是我们就有了减缓原子运动的``光学黏团''。这一致冷方法受到``反冲极限''的约束：原子具有一个最小动量，其数量级为用于冷却气体的光子的动量。这给出一个极限温度 $(hf)^{2}/2mc^{2}k \approx 1\,\mu\mathrm{K}$，其中 $f$ 是用于冷却的谱线的频率，$m$ 是原子质量。
+
+在冷却过程的下一步骤中，我们关闭激光，并用随空间变化的磁场在磁阱中心附近产生一个各向异性的吸引谐振子势
+\begin{equation}
+  V(\bm{r}) = \frac{1}{2}m(\omega_{1}^{2}x^{2} + \omega_{2}^{2}y^{2} + \omega_{3}^{2}z^{2}). \tag{1}
+\end{equation}
+磁阱的频率 $\omega_{\alpha}$ 由施加的磁场控制。然后，我们可以利用共振跃迁来移除磁阱中能量最高的原子，如此便能降低势垒。如果蒸气中的原子是充分与另外的原子相耦合的，那么势阱里的其余原子便因蒸发而冷却了。
+
+假如气体中原子之间的相互作用可忽略不计，那么在谐振子势里每个原子的能量为
+\begin{equation}
+  \varepsilon_{l_{1},l_{2},l_{3}} = \hbar\omega_{1}l_{1} + \hbar\omega_{2}l_{2} + \hbar\omega_{3}l_{3} + \frac{1}{2}\hbar(\omega_{1} + \omega_{2} + \omega_{3}), \tag{2}
+\end{equation}
+其中 $l_{\alpha}(= 0, 1, 2, \cdots, \infty)$ 是谐振子的量子数。如果三个频率都是相同的，那么能量为 $\varepsilon = \hbar\omega(l + 3/2)$ 的能级的量子简并度是 $(l+1)(l+2)/2$；参见习题~3.26。
+
+对于一般的各向异性情形，在不计零点能并假定 $\varepsilon \gg \hbar\omega_{\alpha}$ 的情况下，作为能量函数的光滑态密度为
+\begin{equation}
+  a(\varepsilon) = \int_{0}^{\infty}\int_{0}^{\infty}\int_{0}^{\infty}\delta(\varepsilon - \hbar\omega_{1}l_{1} - \hbar\omega_{2}l_{2} - \hbar\omega_{3}l_{3})\mathrm{d}l_{1}\mathrm{d}l_{2}\mathrm{d}l_{3} = \frac{\varepsilon^{2}}{2(\hbar\omega_{0})^{3}}, \tag{3}
+\end{equation}
+其中 $\omega_{0} = (\omega_{1}\omega_{2}\omega_{3})^{1/3}$；这里假设每个原子都具有单个自旋态。势阱中玻色子的热力学势 $\Pi$ 是（参见附录~H）
+\begin{equation}
+  \Pi(\mu, T) = -\frac{(kT)^{4}}{2(\hbar\omega_{0})^{3}}\int_{0}^{\infty} x^{2}\ln(1 - \mathrm{e}^{-x}\mathrm{e}^{\beta\mu})\mathrm{d}x = \frac{(kT)^{4}}{(\hbar\omega_{0})^{3}}g_{4}(z), \tag{4}
+\end{equation}
+其中 $z = \exp(\beta\mu)$ 是逸度，$g_{\nu}(z)$ 的定义见附录~D。由于原子被囚禁在谐振势阱中，因此体积并不是热力学势的参量。势阱中处于激发态的平均原子数是
+\begin{equation}
+  N(\mu, T) = \left(\frac{\partial\Pi}{\partial\mu}\right)_{T} = \left(\frac{kT}{\hbar\omega_{0}}\right)^{3}g_{3}(z), \tag{5}
+\end{equation}
+对于固定的 $N$，随着温度降低，化学势单调增加，当发生玻色--爱因斯坦凝聚时有 $\mu = 0$（$z = 1$）。于是，$N$ 个被捕获原子的临界温度为
+\begin{equation}
+  \frac{kT_{\mathrm{c}}}{\hbar\omega_{0}} = \left(\frac{N}{\zeta(3)}\right)^{1/3}, \tag{6}
+\end{equation}
+其中 $\zeta(3) = g_{3}(1) \simeq 1.202$。能级间距是 $\hbar\omega_{0}$ 量级，凝聚体的临界温度在 $N \gg 1$ 时要远大于最低能级的间距。磁阱的典型振动频率为 $f \approx 100\,\mathrm{Hz}$。对于 $N = 2\times 10^{4}$（Cornell 和 Wieman 的原始实验即如此），$kT_{\mathrm{c}}/\hbar\omega_{0} \approx 25.5$。人们观察到的临界温度大约为~$170\,\mathrm{nK}$（Anderson et al., 1995）。
+
+对于 $T < T_{\mathrm{c}}$，处于激发态的原子数目为
+\begin{equation}
+  \frac{N_{\mathrm{excited}}}{N} = \frac{\zeta(3)}{N}\left(\frac{kT}{\hbar\omega_{0}}\right)^{3} = \left(\frac{T}{T_{\mathrm{c}}}\right)^{3}, \tag{7}
+\end{equation}
+因此凝聚到谐振子基态的原子分数是
+\begin{equation}
+  \frac{N_{0}}{N} = 1 - \left(\frac{T}{T_{\mathrm{c}}}\right)^{3}; \tag{8}
+\end{equation}
+参见 de Groot, Hooyman, and ten Seldam, 1950 和 Bagnato, Pritchard, and Kleppner, 1987。在热力学极限下，当 $T < T_{\mathrm{c}}$ 时，占据基态的原子分数是非零的。相比之下，只有 $N^{1/3}$ 数量级的原子占据第一激发态，因此在热力学极限下每个激发态的占有分数为零。实验测得的玻色凝聚分数与~(8) 式的比较见图~\ref{fig:7.7} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_7.tex}
+  \caption{实验测得的玻色凝聚分数与温度之间的关系，并将之与~(8) 式比较。水平轴上的标度化温度是温度除以~(6) 式所给出的依赖于 $N$ 的临界温度。内图给出了蒸发致冷之后势阱内的原子总数。获许可重印；copyright \copyright~1996, American Physical Society.}
+  \label{fig:7.7}
+\end{figure}
+
+\subsection*{7.2.A\quad 玻色--爱因斯坦凝聚的探测}
+
+基态波函数在直角坐标的 $\alpha$ 方向上的线性尺度是
+\begin{equation}
+  a_{\alpha} = \sqrt{\frac{\hbar}{m\omega_{\alpha}}}, \tag{9}
+\end{equation}
+而在该方向上，非凝聚原子的热力学分布的线性尺度是
+\begin{equation}
+  a_{\mathrm{thermal}} = \sqrt{\frac{kT}{m\omega_{\alpha}^{2}}} = a_{\alpha}\sqrt{\frac{kT}{\hbar\omega_{\alpha}}}. \tag{10}
+\end{equation}
+当势阱频率 $f = 100\,\mathrm{Hz}$，温度 $T = 100\,\mathrm{nK}$ 时，这些尺度分别约为~$1\,\mu\mathrm{m}$ 和~$5\,\mu\mathrm{m}$。实验者并不直接在势阱中测量原子，而是往往利用飞行时间实验来测量超冷气体的动量分布。在 $t = 0$ 时刻，实验者突然关闭磁场，消除势阱。于是原子云就依据简谐势阱中原子的动量分布而膨胀。实验者让原子云膨胀大约~$100\,\mathrm{ms}$ 时间。在这个温度下原子的速度是几个毫米每秒，因此在这段时间内原子云会膨胀到几百微米。随后，用激光脉冲照射原子，激光与原子发生共振，于是便在置于光学成像平面上的 CCD 上留下了一个阴影。光强度图案的大小和形状直接测量了 $t = 0$ 时势阱中原子的动量分布。膨胀的原子云可分成两个组成部分：$N_{0}$ 个原子玻色凝聚到基态，其余的 $N - N_{0}$ 个原子处于谐振子势的激发态。玻色凝聚原子的动量比起处于激发态的原子要来得小。在 $t$ 时间后，基态的量子演化具有如下空间数密度
+\begin{equation}
+  n_{0}(\bm{r}, t) = N_{0}|\psi_{0}(\bm{r}, t)|^{2} = \frac{N_{0}}{\pi^{3/2}}\prod_{\alpha=1}^{3}\left[\frac{1}{a_{\alpha}\sqrt{1 + \omega_{\alpha}^{2}t^{2}}}\exp\left(\frac{-r_{\alpha}^{2}}{a_{\alpha}^{2}(1 + \omega_{\alpha}^{2}t^{2})}\right)\right]; \tag{11}
+\end{equation}
+参见 Pitaevskii and Stringari, 2003; Pethick and Smith, 2008 以及习题~7.15。
+
+未凝聚到基态的原子可用半经典理论处理，即令密度遵循玻色--爱因斯坦分布函数
+\begin{equation}
+  f(\bm{r}, \bm{p}, 0) = \frac{1}{\exp\left(\frac{\beta p^{2}}{2m} + \frac{\beta m}{2}(\omega_{1}^{2}x^{2} + \omega_{2}^{2}y^{2} + \omega_{3}^{2}z^{2}) - \beta\mu\right) - 1}, \tag{12}
+\end{equation}
+用经典方法来处理位置--动量分布。当 $t = 0$ 时刻关闭势阱后，分布做弹道演化：
+% TODO: 原书 (7.2.13) 式印刷写作 r + pt/m（物理上自由膨胀反演应为 r - pt/m，因动量分布偶对称结果一致）
+\begin{equation}
+  f(\bm{r}, \bm{p}, t) = f\left(\bm{r} + \frac{\bm{p}t}{m}, \bm{p}, 0\right). \tag{13}
+\end{equation}
+激发态原子的空间数密度为
+\begin{equation}
+  n_{\mathrm{excited}}(\bm{r}, t) = \frac{1}{h^{3}}\int f\left(\bm{r} + \frac{\bm{p}t}{m}, \bm{p}, 0\right)\mathrm{d}\bm{p}, \tag{14}
+\end{equation}
+可对它做积分，给出
+\begin{equation}
+  n_{\mathrm{excited}}(\bm{r}, t) = \frac{1}{\lambda^{3}}\sum_{j=1}^{\infty}\frac{\mathrm{e}^{\beta\mu j}}{j^{3/2}}\left\{\prod_{\alpha=1}^{3}\left[\frac{1}{\sqrt{1 + \omega_{\alpha}^{2}t^{2}}}\exp\left(\frac{-\beta jm\omega_{\alpha}^{2}r_{\alpha}^{2}}{2(1 + \omega_{\alpha}^{2}t^{2})}\right)\right]\right\}, \tag{15}
+\end{equation}
+其中 $\lambda = h/\sqrt{2\pi mkT}$ 是热德布罗意波长；参见 Pethick and Smith, 2008 和习题~7.16。对凝聚态和激发态的积分正确地计及了所有原子：
+\begin{align}
+  N_{0} &= \int n_{0}(\bm{r}, t)\mathrm{d}\bm{r}, \tag{16a} \\
+  N - N_{0} &= \int n_{\mathrm{excited}}(\bm{r}, t)\mathrm{d}\bm{r} = N_{\mathrm{excited}}; \tag{16b}
+\end{align}
+参见习题~7.18。
+
+注意到由于势阱是各向异性的，因此凝聚态和激发态在早期 $(\omega_{\alpha}t \ll 1)$ 的分布都是各向异性的。不过，来自激发态的原子在晚期 $(\omega_{\alpha}t \gg 1)$ 会形成一个球对称云，这是因为 $t = 0$ 时的分布函数具有各向同性的动量依赖关系。相比之下，凝聚到基态的原子的膨胀是各向异性的，因为 $t = 0$ 时基态波函数在空间各方向上的范围是不同的。$\omega_{\alpha}$ 最大的方向上，$t = 0$ 时刻量子力学压缩最大；于是，根据测不准原理，这个方向上膨胀最快。这一重要特点可助我们用实验数据确认玻色--爱因斯坦凝聚的发生\footnote{原子之间的排斥相互作用会产生额外的力，从而改变飞行时间膨胀。这对于具有非常大原子数的凝聚体而言是非常重要的，如在一些实验中原子数是 $10^{7}$ 或更多；参见~11.2.A 节。}；参见图~\ref{fig:7.8} 和图~\ref{fig:7.9}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_8.tex}
+  \caption{当 $T/T_{\mathrm{c}} = 0.98$ 时，较晚时期 $(\omega_{0}t \gg 1)$ 的二维飞行时间数密度~(11) 式和~(15) 式，实验使用的参数参考 Anderson et al., 1995：势阱中原子数 $N = 2\times 10^{4}$，并有 $\omega_{2} = \sqrt{8}\omega_{1}$。图中画出了所有原子的密度，也画出了较小较宽的各向同性密度，它仅属于激发态原子。维度 $z$ 已被积分掉了。玻色凝聚峰是各向异性的：$y$ 方向上的范围要比 $x$ 方向大 $8^{1/4} = 1.68$ 倍，而由激发态导致的宽阔的峰则是各向同性的。距离尺度 $v_{0}t = t\sqrt{\hbar\omega_{1}/m}$ 确定了分布的宽度，它取决于较晚时期 $x$ 方向上的玻色凝聚峰；请与图~\ref{fig:7.9} 做比较。}
+  \label{fig:7.8}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_9.tex}
+  \caption{Anderson 等人在相变温度附近首次观测到了稀化 $^{87}\mathrm{Rb}$ 蒸气的玻色--爱因斯坦分布（Anderson et al., 1995），此为飞行时间图。玻色凝聚分数的各向异性图形是很明显的；请与图~\ref{fig:7.8} 做比较。惠蒙 NIST/JILA/University of Colorado 供图（此处为原生 TikZ 示意图重绘）。}
+  \label{fig:7.9}
+\end{figure}
+
+\subsection*{7.2.B\quad 玻色--爱因斯坦凝聚的热力学性质}
+
+温度、凝聚分数以及内能都可利用飞行时间测量来观测。内能也可通过函数 $g_{\nu}(z)$ 写作如下形式：
+\begin{equation}
+  U(\mu, T) = \int_{0}^{\infty}\frac{\varepsilon^{3}}{2(\hbar\omega_{0})^{3}}\frac{1}{\mathrm{e}^{\beta(\varepsilon - \mu)} - 1}\mathrm{d}\varepsilon = 3\frac{(kT)^{4}}{(\hbar\omega_{0})^{3}}g_{4}(z). \tag{17}
+\end{equation}
+恒定粒子数的热容量可以写成：
+\begin{equation}
+  \begin{aligned}
+    C_{N}(T) &= \left(\frac{\partial U}{\partial T}\right)_{N} = \left(\frac{\partial U}{\partial T}\right)_{\mu} + \left(\frac{\partial U}{\partial\mu}\right)_{T}\left(\frac{\partial\mu}{\partial T}\right)_{N} \\
+    &= \left(\frac{\partial U}{\partial T}\right)_{\mu} - \frac{\left(\frac{\partial U}{\partial\mu}\right)_{T}\left(\frac{\partial N}{\partial T}\right)_{\mu}}{\left(\frac{\partial N}{\partial\mu}\right)_{T}}.
+  \end{aligned} \tag{18}
+\end{equation}
+(5)、(6) 两式可用来数值确定逸度 $z$，如图~\ref{fig:7.10}(a) 所示。然后把逸度用到~(17) 式中，以求得标度化内能：
+\begin{equation}
+  \frac{U}{NkT_{\mathrm{c}}} = \begin{cases}
+    3\left(\dfrac{T}{T_{\mathrm{c}}}\right)^{4}\dfrac{\zeta(4)}{\zeta(3)}, & \text{当 } T \leqslant T_{\mathrm{c}}, \\[10pt]
+    3\left(\dfrac{T}{T_{\mathrm{c}}}\right)^{4}\dfrac{g_{4}(z)}{\zeta(3)}, & \text{当 } T \geqslant T_{\mathrm{c}};
+  \end{cases} \tag{19}
+\end{equation}
+参见图~\ref{fig:7.10}(b) 和图~\ref{fig:7.12}。标度化比热为：
+\begin{equation}
+  \frac{C_{N}}{Nk} = \begin{cases}
+    \dfrac{12\zeta(4)}{\zeta(3)}\left(\dfrac{T}{T_{\mathrm{c}}}\right)^{3}, & \text{当 } T < T_{\mathrm{c}}, \\[10pt]
+    \dfrac{1}{\zeta(3)}\left(\dfrac{T}{T_{\mathrm{c}}}\right)^{3}\left(12g_{4}(z) - \dfrac{9g_{3}^{2}(z)}{g_{2}(z)}\right), & \text{当 } T > T_{\mathrm{c}},
+  \end{cases} \tag{20}
+\end{equation}
+如图~\ref{fig:7.11} 所示。与盒子中自由粒子的玻色--爱因斯坦凝聚情形（图~\ref{fig:7.4}）不同，谐振势阱中凝聚体的比热在临界温度处表现出不连续性：
+\begin{equation}
+  \frac{C_{N}}{Nk} \to \begin{cases}
+    \dfrac{12\zeta(4)}{\zeta(3)} \simeq 10.805, & \text{随着 } T \to T_{\mathrm{c}}^{-}, \\[10pt]
+    \dfrac{12\zeta(4)}{\zeta(3)} - \dfrac{9\zeta(3)}{\zeta(2)} \simeq 4.228, & \text{随着 } T \to T_{\mathrm{c}}^{+}.
+  \end{cases} \tag{21}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_10.tex}
+  \caption{谐振势阱中玻色--爱因斯坦凝聚的逸度~(a) 和标度化内能~(b) 与标度化温度 $(T/T_{\mathrm{c}})$ 的关系。}
+  \label{fig:7.10}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_11.tex}
+  \caption{谐振势阱中玻色--爱因斯坦凝聚的标度化比热与标度化温度 $(T/T_{\mathrm{c}})$ 的函数关系；请将之与自由玻色气体的图~\ref{fig:7.4} 做比较。}
+  \label{fig:7.11}
+\end{figure}
+
+图~\ref{fig:7.12} 给出了 $^{87}\mathrm{Rb}$ 玻色--爱因斯坦凝聚的内能实验数据。斜率的突变表明比热存在不连续性。自然地，在粒子数有限的系统中，并不存在任何与相变有关的非解析性质。当 $N$ 为有限时，凝聚分数光滑地趋近于零，比热的不连续性变得圆滑。Pathria 推导出了依赖于 $N$ 的标记温度，标记温度用凝聚分数和比热来表达，可用它来表示发生玻色--爱因斯坦凝聚的温度，参见 Pathria, 1998，也见 Kirsten and Toms, 1996 和 Haugerud, Haugest, and Ravndal, 1997。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_12.tex}
+  \caption{以下这些数据的对比图：Ensher 等人的实验测量（菱形）（Ensher et al., 1996）；无相互作用内能结果——参见~(19) 式和图~\ref{fig:7.10}(b)——（点线）；计及相互作用的零级解（实线）；一阶微扰处理结果（虚线）；数值解（圆圈）。直线是经典的麦克斯韦--玻尔兹曼结果。嵌图是临界温度附近区域的放大图。斜率的突变是图~\ref{fig:7.11} 所示的热力学极限下比热不连续性的反映。本图取自 Minguzzi, Conti, and Tosi, 1997，获许可重印；copyright \copyright~1997, American Institute of Physics.}
+  \label{fig:7.12}
+\end{figure}
+
+\section{黑体辐射的热力学}
+
+玻色--爱因斯坦统计法最重要的应用之一，就是研究黑体辐射的平衡性质。我们来讨论温度为 $T$、体积为 $V$ 的辐射空腔。历史上，这个系统从两个实际上相同但概念上不同的观点来考虑：
+\begin{enumerate}
+  \item[(i)] 把系统看成是具有量子能量 $\left(n_{s} + \frac{1}{2}\right)\hbar\omega_{s}$ 的谐振子集合，其中 $n_{s} = 0, 1, 2, \cdots$，而 $\omega_{s}$ 是振子的（角）频率；或者
+  \item[(ii)] 把系统看成是全同的但不可分辨的量子——所谓光子构成的气体，光子的能量为 $\hbar\omega_{s}$，$\omega_{s}$ 为相应于辐射模式的（角）频率。
+\end{enumerate}
+
+除了我们这里把振子的零点能也包括在内之外，第一个观点与普朗克所采用的观点（Planck, 1900）在本质上是相同的；对于辐射的热力学特性，零点能并不很重要，从而可以忽略不计。正是由于频率值 $\omega_{s}$，振子彼此之间可分辨，它们组成的系统遵循麦克斯韦--玻尔兹曼统计法；然而，单个振子的配分函数 $Q_{1}(\omega, T)$ 的表达式是与经典的配分函数的表达式不同的，因为振子可达到的能量是离散的，而不是连续的（对照~(3.8.2) 式和~(3.8.14) 式）。除去零点项 $\frac{1}{2}\hbar\omega_{s}$，这时频率为 $\omega_{s}$ 的普朗克振子能量的期望值就由~(3.8.20) 式给出：
+\begin{equation}
+  \langle\varepsilon_{s}\rangle = \frac{\hbar\omega_{s}}{\exp(\hbar\omega_{s}/kT) - 1}. \tag{1}
+\end{equation}
+现在，每单位空腔体积内在频率区间 $(\omega, \omega + \mathrm{d}\omega)$ 的简正振动方式数由瑞利表达式给出：
+\begin{equation}
+  2 \cdot 4\pi\left(\frac{1}{\lambda}\right)^{2}\mathrm{d}\left(\frac{1}{\lambda}\right) = \frac{\omega^{2}\mathrm{d}\omega}{\pi^{2}c^{3}}, \tag{2}
+\end{equation}
+其中为了考虑横模的二重性乘上了因子~2；这里的 $c$ 表示光速。按方程~(1) 和~(2) 式，与频率区间 $(\omega, \omega + \mathrm{d}\omega)$ 相联系的能量密度于是为：
+\begin{equation}
+  u(\omega)\mathrm{d}\omega = \frac{\hbar}{\pi^{2}c^{3}}\frac{\omega^{3}\mathrm{d}\omega}{\mathrm{e}^{\hbar\omega/kT} - 1}, \tag{3}
+\end{equation}
+这就是著名的关于黑体辐射能谱分布的普朗克公式。对所有的 $\omega$ 求积分，我们就求得在辐射空腔中总能量密度的表达式。
+
+第二个观点是由玻色（Bose, 1924）和爱因斯坦（Einstein, 1924, 1925）提出的。玻色研究了系统中``光子在各种能级上的分布''问题；但是，他并不（如人们通常所做的那样）关心各个光子在各种能级上的分配问题，而是注意力集中在能级本身的统计上！他研究了诸如``同时由 $n_{s}$ 个光子占有能级 $\varepsilon_{s}(= \hbar\omega_{s})$ 的概率''，``$n_{s}$ 和 $\varepsilon_{s}$ 的平均值''等问题。能级的统计确实就是玻尔兹曼统计；然而，$n_{s}$ 和 $\varepsilon_{s}$ 的平均值结果为：
+\begin{equation}
+  \begin{aligned}
+    \langle n_{s}\rangle &= \frac{\sum_{n_{s}=0}^{\infty} n_{s}\exp(-n_{s}\hbar\omega_{s}/kT)}{\sum_{n_{s}=0}^{\infty}\exp(-n_{s}\hbar\omega_{s}/kT)} \\
+    &= \frac{1}{\exp(\hbar\omega_{s}/kT) - 1},
+  \end{aligned} \tag{4}
+\end{equation}
+和
+\begin{equation}
+  \langle\varepsilon_{s}\rangle = \hbar\omega_{s}\langle n_{s}\rangle = \frac{\hbar\omega_{s}}{\exp(\hbar\omega_{s}/kT) - 1}, \tag{5}
+\end{equation}
+这与我们早先的结果~(1) 式是一致的。为了求得动量处于 $\hbar\omega/c$ 和 $\hbar(\omega + \mathrm{d}\omega)/c$ 间的光子态数，玻色利用了这个数与``相空间相关区域的体积''之间的联系，其结果为\footnote{此式中的因子~2 与瑞利公式~(2) 引入的因子在本质上其原因是相同的。不过，在这里把它说成是光子自旋的两种取向状态更恰当一些。}：
+\begin{equation}
+  g(\omega)\mathrm{d}\omega \simeq 2 \cdot \frac{V}{h^{3}}\left\{4\pi\left(\frac{\hbar\omega}{c}\right)^{2}\cdot\left(\frac{\hbar\mathrm{d}\omega}{c}\right)\right\} = \frac{V\omega^{2}\mathrm{d}\omega}{\pi^{2}c^{3}}, \tag{6}
+\end{equation}
+这与我们早先的结果~(2) 式是相同的。因而，他最后求得了普朗克的分布公式。在此必须指出，虽然在别处还要强调，玻色推导最后结果的数学步骤同振子研究中所采用的数学步骤简直是一模一样的！
+
+另一方面，爱因斯坦对分布问题进行了较深入细致的研究工作，并且仔细地把光子和能级两者的统计一并考虑。他（从玻色的处理中）断定，将各个光子分布于各种能级的过程中，应记住的基本事实就是光子是不可分辨的——在玻色的处理中已经隐含地考虑了这个特点。关于所期望的分布，爱因斯坦的推导实质上与第~6.1 节中的推导是相同的，但有一个重要的差别，即由于在任何给定体积中光子总数是不确定的，固定一个 $N$ 值的约束条件已不再存在。由此结果，拉格朗日乘子 $\alpha$ 并不出现，于是 $\langle n_{\varepsilon}\rangle$ 的最后的公式是较简单的：
+\begin{equation}
+  \langle n_{\varepsilon}\rangle = \frac{1}{\mathrm{e}^{\varepsilon/kT} - 1}, \tag{7}
+\end{equation}
+比较~(6.1.18a) 式或~(6.2.22) 式。上述结果与 $\varepsilon = \hbar\omega_{s}$ 的~(4) 式是相同的。爱因斯坦推导的以后步骤都和玻色的相同。
+
+试看这两种推导方法，我们注意到它们之间有着完全的对应关系：在第一种推导方法中的``本征态 $n_{s}$ 上的振子具有能量 $\left(n_{s} + \frac{1}{2}\right)\hbar\omega_{s}$''，对应于在第二种推导方法中``由 $n_{s}$ 个光子占据能级 $\hbar\omega_{s}$''；``一个振子的平均能量 $\langle\varepsilon_{s}\rangle$''对应于``相应的能级的平均占有数''，如此等等\footnote{当与标准的玻色--爱因斯坦的结果（例如~(7.1.2) 式）比较时，公式~(7) 表明，我们这里研究的是 $z \equiv 1$ 的情况。不难看出，这仅仅是在本情况中粒子的总数不确定这一特点所引起的。因而，它们的平衡数 $\overline{N}$ 必须由系统的自由能是极小的这一条件，即由 $\{(\partial A/\partial N)_{V,T}\}_{N=\overline{N}} = 0$ 来确定。根据定义，这意味着 $\mu = 0$，因而 $z = 1$。}。
+
+图~\ref{fig:7.13} 示出分布函数~(3) 式的变化图，(3) 式也可以用无量纲的形式写出：
+\begin{equation}
+  u'(x)\mathrm{d}x = \frac{x^{3}\mathrm{d}x}{\mathrm{e}^{x} - 1}, \tag{8}
+\end{equation}
+这里，
+\begin{equation}
+  u'(x) = \frac{\pi^{2}\hbar^{3}c^{3}}{(kT)^{4}}u(\omega)\quad\text{和}\quad x = \frac{\hbar\omega}{kT}. \tag{9}
+\end{equation}
+对于长波 $(x \ll 1)$ 情形，公式~(8) 化为瑞利（Rayleigh, 1900）和金斯（Jeans, 1905）的经典近似公式，即\footnote{对于 $\langle\varepsilon_{s}\rangle$，我们若利用能量均分值 $(kT)$ 而不用量子理论值~(1)，则直接求得瑞利--金斯公式。}
+\begin{equation}
+  u'(x) \simeq x^{2}; \tag{10}
+\end{equation}
+而对于短波 $(x \gg 1)$ 情形，公式~(8) 化为对等的维恩公式（Wien, 1896），即
+\begin{equation}
+  u'(x) \simeq x^{3}\mathrm{e}^{-x}. \tag{11}
+\end{equation}
+为了比较，极限形式~(10) 和~(11) 也包含在图中。我们注意到，在普朗克曲线下的面积和维恩曲线下的面积分别为 $\pi^{4}/15(\simeq 6.49)$ 和~6。但是，瑞利--金斯曲线却遭受到了短波灾难！
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_13.tex}
+  \caption{黑体辐射中的能谱分布。实线表示普朗克量子理论公式的结果；图中也示出瑞利--金斯长波近似和维恩短波近似的结果。}
+  \label{fig:7.13}
+\end{figure}
+
+对于辐射空腔中总能量密度，我们从~(8) 式和~(9) 式求得\footnote{此处利用了定积分值 $6\zeta(4) = \pi^{4}/15$，参看附录~D。}：
+\begin{equation}
+  \frac{U}{V} = \int_{0}^{\infty} u(\omega)\mathrm{d}\omega = \frac{(kT)^{4}}{\pi^{2}\hbar^{3}c^{3}}\int_{0}^{\infty}\frac{x^{3}\mathrm{d}x}{\mathrm{e}^{x} - 1} = \frac{\pi^{2}k^{4}}{15\hbar^{3}c^{3}}T^{4}. \tag{12}
+\end{equation}
+如果在空腔壁上开个小孔，光子将通过小孔``泻出''。小孔每单位面积上总辐射流率为：
+\begin{equation}
+  \frac{1}{4}\frac{U}{V}c = \frac{\pi^{2}k^{4}}{60\hbar^{3}c^{2}}T^{4} = \sigma T^{4}, \tag{13}
+\end{equation}
+对照~(6.4.12) 式，上式中，
+\begin{equation}
+  \sigma = \frac{\pi^{2}k^{4}}{60\hbar^{3}c^{2}} = 5.670 \times 10^{-8}\,\mathrm{W}\cdot\mathrm{m}^{-2}\cdot\mathrm{K}^{-4}. \tag{14}
+\end{equation}
+(13) 式概括了黑体辐射的斯特藩--玻尔兹曼定律，$\sigma$ 是斯特藩常量。这个定律是斯特藩在~1879 年从实验观测中推演出来的；五年后，玻尔兹曼从热力学的研究中又推导出这个定律。
+
+为了进一步研究热力学特性，我们可以计算光子气体的巨配分函数。利用~(6.2.17) 式，并取 $z = 1$，我们求得：
+\begin{equation}
+  \ln\mathcal{Q}(V, T) \equiv \frac{PV}{kT} = -\sum_{\varepsilon}\ln(1 - \mathrm{e}^{-\varepsilon/kT}). \tag{15}
+\end{equation}
+用积分代替求和，并利用极端相对论性公式：
+\[
+  a(\varepsilon)\mathrm{d}\varepsilon = 2V\frac{4\pi p^{2}\mathrm{d}p}{h^{3}} = \frac{8\pi V}{h^{3}c^{3}}\varepsilon^{2}\mathrm{d}\varepsilon,
+\]
+在进行分部积分之后，我们求得：
+\begin{equation}
+  \ln\mathcal{Q}(V, T) \equiv \frac{PV}{kT} = \frac{8\pi V}{3h^{3}c^{3}}\frac{1}{kT}\int_{0}^{\infty}\frac{\varepsilon^{3}\mathrm{d}\varepsilon}{\mathrm{e}^{\varepsilon/kT} - 1}. \tag{16}
+\end{equation}
+通过变量变换之后，上式变成：
+\begin{equation}
+  \begin{aligned}
+    PV &= \frac{8\pi V}{3h^{3}c^{3}}(kT)^{4}\int_{0}^{\infty}\frac{x^{3}\mathrm{d}x}{\mathrm{e}^{x} - 1} \\
+    &= \frac{8\pi^{5}V}{45h^{3}c^{3}}(kT)^{4} = \frac{1}{3}U.
+  \end{aligned} \tag{17}
+\end{equation}
+从而我们求得了辐射理论的众所周知的结果，即辐射压强等于能量密度的三分之一（参见~(6.4.3) 式和~(6.4.4) 式）。其次，因为系统的化学势恒等于零，所以亥姆霍兹自由能恒等于 $-PV$：
+\begin{equation}
+  A = -PV = -\frac{1}{3}U. \tag{18}
+\end{equation}
+由此得出：
+\begin{equation}
+  S \equiv \frac{U - A}{T} = \frac{4}{3}\frac{U}{T} \propto VT^{3}, \tag{19}
+\end{equation}
+和
+\begin{equation}
+  C_{V} = T\left(\frac{\partial S}{\partial T}\right)_{V} = 3S. \tag{20}
+\end{equation}
+若辐射经历绝热变化，$T$ 随 $V$ 的变化所遵循的定律很容易从~(19) 式导出为：
+\begin{equation}
+  VT^{3} = \text{常数}. \tag{21}
+\end{equation}
+把~(21) 式同 $P \propto T^{4}$ 联系起来，我们就得到系统的绝热方程，即
+\begin{equation}
+  PV^{4/3} = \text{常数}. \tag{22}
+\end{equation}
+但是，必须注意到，光子气的比值 $C_{P}/C_{V}$ 并不是~$4/3$，而是无穷大！
+
+最后，我们来推导辐射空腔中平衡的光子数 $\overline{N}$ 的表达式。利用有关的表达式，我们求得：
+\begin{equation}
+  \begin{aligned}
+    \overline{N} &= \frac{V}{\pi^{2}c^{3}}\int_{0}^{\infty}\frac{\omega^{2}\mathrm{d}\omega}{\mathrm{e}^{\hbar\omega/kT} - 1} \\
+    &= V\frac{2\zeta(3)(kT)^{3}}{\pi^{2}\hbar^{3}c^{3}} \propto VT^{3}.
+  \end{aligned} \tag{23}
+\end{equation}
+虽然公式~(23) 是有启发性的，但是决不可仅仅从其表面价值来看待它，因为在这里变量 $N$ 的涨落大小由 $(\partial P/\partial V)^{-1}$ 这个量所确定，且为无限大，参看式~(4.5.7)。
+
+黑体辐射的最重要例子之一，是~$2.7\,\mathrm{K}$ 的宇宙微波背景辐射，它是大爆炸的残迹。当我们研究早期宇宙的热力学性质时，(12) 式和~(23) 式会起到非常重要的作用；参见习题~7.24 和第~9 章。
+
+\section{声波场}
+
+这里要讨论由宏观物体，特别是固体的振动模式所产生的声波场问题（数学上类似于第~7.3 节讨论过的）。如同黑体辐射中情形一样，通过把系统看成为谐振子的集合或把系统看成为包含声量子——所谓的声子气的一个封闭区域，我们可以同样很好地研究固体的振动方式问题。为了说明这一点，我们考虑一个空间位置由坐标 $(x_{1}, x_{2}, \cdots, x_{3N})$ 所规定的 $N$ 个原子所组成的经典固体的哈密顿函数。在最低能态时，这些坐标值可用 $(\overline{x}_{1}, \overline{x}_{2}, \cdots, \overline{x}_{3N})$ 来表示。原子偏离其平衡位置的位移 $(x_{i} - \overline{x}_{i})$ 用变量 $\xi_{i}(i = 1, 2, \cdots, 3N)$ 来表示，则系统在组态 $(x_{i})$ 下的动能为：
+\begin{equation}
+  K = \frac{1}{2}m\sum_{i=1}^{3N}\dot{x}_{i}^{2} = \frac{1}{2}m\sum_{i=1}^{3N}\dot{\xi}_{i}^{2}, \tag{1}
+\end{equation}
+而势能为：
+\begin{equation}
+  \begin{aligned}
+    \Phi \equiv \Phi(x_{i}) &= \Phi(\overline{x}_{i}) + \sum_{i}\left(\frac{\partial\Phi}{\partial x_{i}}\right)_{(x_{i})=(\overline{x}_{i})}(x_{i} - \overline{x}_{i}) \\
+    &\quad + \sum_{i,j}\frac{1}{2}\left(\frac{\partial^{2}\Phi}{\partial x_{i}\partial x_{j}}\right)_{(x_{i})=(\overline{x}_{i})}(x_{i} - \overline{x}_{i})(x_{j} - \overline{x}_{j}) + \cdots.
+  \end{aligned} \tag{2}
+\end{equation}
+当所有 $N$ 个原子都静止在其平衡位置 $\overline{x}_{i}$ 处时，上述展开式的主要项代表该固体的（最小）能量，这个能量可以用符号 $\Phi_{0}$ 来表示。展开式中的第二项恒等于零，因为函数 $\Phi(x_{i})$ 在 $(x_{i}) = (\overline{x}_{i})$ 处具有最小值，因而它的全部一阶导数在那里都应变为零。展开式的二阶项代表原子振动的谐分量。如果我们假设原子振动的全部振幅不是很大的话，则我们可以仅保留展开式的谐振项，而忽略掉所有后面的高阶项，从而，我们就在所谓的谐振近似下研究。于是，我们可以写出：
+\begin{equation}
+  H = \Phi_{0} + \left\{\sum_{i}\frac{1}{2}m\dot{\xi}_{i}^{2} + \sum_{i,j}\alpha_{ij}\xi_{i}\xi_{j}\right\}, \tag{3}
+\end{equation}
+其中，
+\begin{equation}
+  \alpha_{ij} = \frac{1}{2}\left(\frac{\partial^{2}\Phi}{\partial x_{i}\partial x_{j}}\right)_{(x_{i})=(\overline{x}_{i})}. \tag{4}
+\end{equation}
+
+我们现在引进一个线性变换，从坐标 $\xi_{i}$ 变换到所谓的简正坐标 $q_{i}$，并如此选择变换矩阵，以使哈密顿函数的新表达式中不包含任何交叉项，即
+\begin{equation}
+  H = \Phi_{0} + \sum_{i}\frac{1}{2}m(\dot{q}_{i}^{2} + \omega_{i}^{2}q_{i}^{2}), \tag{5}
+\end{equation}
+其中 $\omega_{i}(i = 1, 2, \cdots, 3N)$ 是该系统所谓的简正振动方式的特征频率，它本质上是由量 $\alpha_{ij}$ 确定的，或亦可由势能函数 $\Phi(x_{i})$ 的性质来确定。表达式~(5) 表明，超出（最小）值 $\Phi_{0}$ 之外的固体能量可以看成是由一组 $3N$ 个无相互作用的一维谐振子所引起的，这些振子的特征频率 $\omega_{i}$ 是由该系统中原子间相互作用的性质来确定的。
+
+从经典的观点来看，$3N$ 个简正振动方式中的任何一个都对应于晶格的畸变波，即声波。从量子力学的角度来看，这些模式产生称为声子的量子，很像电磁场的振动产生光子一样。但是，有一个重大的差别，即在电磁场的情况下，简正模式的数目是不确定的，而固体的简正模的数目（或声子能级数）却是由晶格格点的数目所确定的\footnote{当然，声子数仍然是不确定的。因而声子气的化学势也同样为零。}。这就引起声场热力学行为与辐射场热力学行为之间的一些差异。但是，在低温情况下，固体的高频振动方式不可能被激发，这种差异就变得相当小，从而在两组结果之间有着明显的相似性。
+
+固体的热力学行为现在可以按照第~3.8 节的思路来进行研究。首先，我们注意到，哈密顿函数~(5) 式的量子力学本征值为：
+\begin{equation}
+  E\{n_{i}\} = \Phi_{0} + \sum_{i}\left(n_{i} + \frac{1}{2}\right)\hbar\omega_{i}, \tag{6}
+\end{equation}
+其中 $n_{i}$ 表示各种振子的激发态数目（或等效地说，就是各种声子能级的占有数）。于是，系统的内能为：
+\begin{equation}
+  U(T) = \left\{\Phi_{0} + \sum_{i}\frac{1}{2}\hbar\omega_{i}\right\} + \sum_{i}\frac{\hbar\omega_{i}}{\exp(\hbar\omega_{i}/kT) - 1}. \tag{7}
+\end{equation}
+大括号内的表达式给出了在绝对零度时的固体能量。$\Phi_{0}$ 项必为负的，其数值大于振子的总零点能 $\sum_{i}\frac{1}{2}\hbar\omega_{i}$；它们共同确定了晶格的结合能。公式~(7) 中最后一项表示能量依赖于温度的部分\footnote{固体的热运动可写成 $\sum_{i}\langle n_{i}\rangle\hbar\omega_{i}$，其中 $\langle n_{i}\rangle\{= (\mathrm{e}^{\hbar\omega_{i}/kT} - 1)^{-1}\}$ 是声子能级 $\varepsilon_{i}$ 的平均占有数。显然，正如光子一样，声子是遵循玻色--爱因斯坦统计法的！}，它确定固体的比热：
+\begin{equation}
+  C_{V}(T) \equiv \left(\frac{\partial U}{\partial T}\right)_{V} = k\sum_{i}\frac{(\hbar\omega_{i}/kT)^{2}\mathrm{e}^{\hbar\omega_{i}/kT}}{(\mathrm{e}^{\hbar\omega_{i}/kT} - 1)^{2}}. \tag{8}
+\end{equation}
+
+为了作进一步处理，我们必须知道固体的频谱。从第一性原理出发得到这方面的知识，并不是一件容易的任务。因此，人们或者通过实验获得这个频谱，要不然就对它作某种表面上说得通的假设然后从理论上来推求。爱因斯坦首先把量子的概念应用于固体理论（1907 年）。为简单起见，他假设频率 $\omega_{i}$ 在数值上全部相等！用 $\omega_{E}$ 表示这个共同值，固体的比热为：
+\begin{equation}
+  C_{V}(T) = 3NkE(x), \tag{9}
+\end{equation}
+其中 $E(x)$ 就是所谓的爱因斯坦函数：
+\begin{equation}
+  E(x) = \frac{x^{2}\mathrm{e}^{x}}{(\mathrm{e}^{x} - 1)^{2}}, \tag{10}
+\end{equation}
+其中，
+\begin{equation}
+  x = \hbar\omega_{E}/kT = \Theta_{E}/T. \tag{11}
+\end{equation}
+图~\ref{fig:7.14} 中的虚线示出按爱因斯坦公式~(9) 所给出的比热随温度的变化。在足够高的温度下，即 $T \gg \Theta_{E}$，因而 $x \ll 1$ 时，爱因斯坦的结果趋向于经典结果，即 $C_{V} = 3Nk$\footnote{实际上，当温度足够高时，因而所有的 $(\hbar\omega_{i}/kT) \ll 1$，一般公式~(8) 本身退化为经典公式。这对应于 $3N$ 个振动方式的任何一个都具有热能为 $kT$ 的情况。}。在足够低的温度下，当 $T \ll \Theta_{E}$ 时，因而 $x \gg 1$ 时，比热以指数形式快速下降，而当 $T \to 0$ 时，比热趋于零。不过，我们发现理论的下降速率与观察到的实际下降速率比较起来，实在是太快了。尽管如此，爱因斯坦的处理确实至少对于理解观测到的固体比热同杜隆和珀蒂的经典定律的偏差，亦即和 $C_{V} = 3R \simeq 5.96\,\mathrm{cal/(mol\cdot K)}$ 的偏差，提供了一个理论基础。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_14.tex}
+  \caption{固体的比热。虚线：根据爱因斯坦模型的比热；实线：根据德拜模型的比热；圆圈表示铜的实验结果。}
+  \label{fig:7.14}
+\end{figure}
+
+另一方面，德拜（Debye, 1912）允许有连续频谱，并在上限 $\omega_{D}$ 处截断，以使振动的简正振动方式的总数等于 $3N$，那就是
+\begin{equation}
+  \int_{0}^{\omega_{D}} g(\omega)\mathrm{d}\omega = 3N, \tag{12}
+\end{equation}
+其中 $g(\omega)\mathrm{d}\omega$ 表示频率处于 $(\omega, \omega + \mathrm{d}\omega)$ 区域的振动方式数。对于 $g(\omega)$，德拜采用了瑞利表达式~(7.3.2)，并作了修正以适合于所研究的问题。令 $c_{L}$ 为纵模的传播速度，$c_{T}$ 为横模的传播速度（但请注意，对于任何频率 $\omega$，横模都是双重简并的），则~(12) 式变为：
+\begin{equation}
+  \int_{0}^{\omega_{D}} V\left(\frac{\omega^{2}\mathrm{d}\omega}{2\pi^{2}c_{L}^{3}} + \frac{\omega^{2}\mathrm{d}\omega}{\pi^{2}c_{T}^{3}}\right) = 3N, \tag{13}
+\end{equation}
+由此我们求得截断频率：
+\begin{equation}
+  \omega_{D}^{3} = 18\pi^{2}\frac{N}{V}\left(\frac{1}{c_{L}^{3}} + \frac{2}{c_{T}^{3}}\right)^{-1}. \tag{14}
+\end{equation}
+相应地，德拜频谱可以写成：
+\begin{equation}
+  g(\omega) = \begin{cases}
+    \dfrac{9N}{\omega_{D}^{3}}\omega^{2}, & \text{对于 } \omega \leqslant \omega_{D}, \\[8pt]
+    0, & \text{对于 } \omega > \omega_{D}.
+  \end{cases} \tag{15}
+\end{equation}
+
+在我们根据德拜频谱进一步计算固体的比热之前，注意以下两点看来是必要的。第一，德拜频谱仅是在固体中获得的实际情况的一种理想化的结果，可以把它与比如图~\ref{fig:7.15} 所示的典型频谱相比较。虽然德拜近似对于低频模（即所谓声学模）是相当准确的，但对于高频模（所谓光学模）就有严重的差错。无论如何，对于例如比热这样的``平均''量，频谱的精致细节并不是很重要的。第二，固体的纵模和横模应有它们各自的截断频率，比如说 $\omega_{D,L}$ 和 $\omega_{D,T}$，而决非只有一个共同的截断频率 $\omega_{D}$。理由很简单，因为在晶格的 $3N$ 个简正模中，有 $N$ 个是纵模，$2N$ 个是横模。因此，我们应有下式而不是~(13) 式：
+\begin{equation}
+  \int_{0}^{\omega_{D,L}} V\frac{\omega^{2}\mathrm{d}\omega}{2\pi^{2}c_{L}^{3}} = N\quad\text{和}\quad\int_{0}^{\omega_{D,T}} V\frac{\omega^{2}\mathrm{d}\omega}{\pi^{2}c_{T}^{3}} = 2N. \tag{16}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_15.tex}
+  \caption{铝的简正模频率分布 $g(\omega)$。实线为从 X 射线散射测量得出的（Walker, 1956）；虚线表示相应的德拜近似。}
+  \label{fig:7.15}
+\end{figure}
+
+我们注意到，两个截断频率 $\omega_{D,L}$ 和 $\omega_{D,T}$ 对应于一个共同的波长 $\lambda_{\min}\{= (4\pi V/3N)^{1/3}\}$，其大小可与固体中原子平均间距相比较。这是十分合理的，因为当波长比 $\lambda_{\min}$ 短的时候，谈论原子位移波是毫无意义的。
+
+在德拜近似下，固体比热的公式~(8) 变成：
+\begin{equation}
+  C_{V}(T) = 3NkD(x_{0}), \tag{17}
+\end{equation}
+其中 $D(x_{0})$ 称为德拜函数\footnote{国内文献一般把德拜函数定义为 $D(x) = \frac{3}{x^{3}}\int_{0}^{x}\frac{y^{3}\mathrm{d}y}{\mathrm{e}^{y}-1}$，而~(18) 式或~(20) 式的函数则表示为 $f(x_{0}) = 4D(x_{0}) - \frac{3x_{0}}{\mathrm{e}^{x_{0}}-1}$；国外文献很多情况下也是如此。——校者注}：
+\begin{equation}
+  D(x_{0}) = \frac{3}{x_{0}^{3}}\int_{0}^{x_{0}}\frac{x^{4}\mathrm{e}^{x}\mathrm{d}x}{(\mathrm{e}^{x} - 1)^{2}}, \tag{18}
+\end{equation}
+其中，
+\begin{equation}
+  x_{0} = \frac{\hbar\omega_{D}}{kT} = \frac{\Theta_{D}}{T}, \tag{19}
+\end{equation}
+$\Theta_{D}$ 称为固体的德拜温度。进行分部积分后，德拜函数的表达式就变为：
+\begin{equation}
+  D(x_{0}) \equiv -\frac{3x_{0}}{\mathrm{e}^{x_{0}} - 1} + \frac{12}{x_{0}^{3}}\int_{0}^{x_{0}}\frac{x^{3}\mathrm{d}x}{\mathrm{e}^{x} - 1}. \tag{20}
+\end{equation}
+
+对于 $T \gg \Theta_{D}$，这意指 $x_{0} \ll 1$，函数 $D(x_{0})$ 可以表示成 $x_{0}$ 的幂级数：
+\begin{equation}
+  D(x_{0}) = 1 - \frac{x_{0}^{2}}{20} + \cdots. \tag{21}
+\end{equation}
+因此，当 $T \to \infty$ 时，$C_{V} \to 3Nk$。而且，根据这个理论，只要 $T > 3\Theta_{D}$，则经典结果在 $0.5\%$ 的误差内应是适用的。对于 $T \ll \Theta_{D}$，这意指 $x_{0} \gg 1$，函数 $D(x_{0})$ 可写成：
+\[
+  D(x_{0}) = \frac{12}{x_{0}^{3}}\int_{0}^{\infty}\frac{x^{3}\mathrm{d}x}{\mathrm{e}^{x} - 1} + O(\mathrm{e}^{-x_{0}}),
+\]
+从而
+\begin{equation}
+  D(x_{0}) \simeq \frac{4\pi^{4}}{5x_{0}^{3}} = \frac{4\pi^{4}}{5}\left(\frac{T}{\Theta_{D}}\right)^{3}. \tag{22}
+\end{equation}
+因此，在低温下固体的比热遵循德拜 $T^{3}$ 定律：
+\begin{equation}
+  C_{V} = Nk\frac{12\pi^{4}}{5}\left(\frac{T}{\Theta_{D}}\right)^{3} = 464.4\left(\frac{T}{\Theta_{D}}\right)^{3}\,\mathrm{cal/(mol\cdot K)}. \tag{23}
+\end{equation}
+
+由公式~(23) 清楚地看出，固体低温比热的测量使我们不仅能验证 $T^{3}$ 定律，而且也可由这种测量而求得德拜温度的经验值\footnote{可以证明，按照这个理论，只要 $T < \Theta_{D}/10$，则与 $T^{3}$ 定律的偏离不会超过百分之二。但是，在金属情况下，我们很难达到真正的 $T^{3}$ 区域，因为远在此以前，电子气体的比热可能会变成一种主要贡献（参看第~8.3 节）。除非能把两种贡献适当地分开，否则，很可能从这些观测中得到的是一个相当压低了的 $\Theta_{D}$ 值。}。$\Theta_{D}$ 值也可根据参数 $N/V$、$c_{L}$ 和 $c_{T}$，计算截断频率 $\omega_{D}$ 而求得（参看公式~(14) 和~(19) 式）。这些估算值的彼此接近正是支持德拜理论的又一证据。一旦 $\Theta_{D}$ 为已知，就可利用函数 $D(x_{0})$ 的表列数值从理论上弄清包括整个温度区域的情况\footnote{例如，参看福勒和古根海姆（Fowler and Guggenheim, 1960）书中第~144 页。}。图~\ref{fig:7.14} 绘出了一种典型的情况。我们注意到，不仅是在低温下遵循 $T^{3}$ 定律，而且在整个观测范围内理论和实验之间都符合得较好。
+
+作为在低温区域内吻合的一个图解实例，我们这里画出另一个图，即图~\ref{fig:7.16}。它是根据氯化钾（KCl）晶体在温度~$5\,\mathrm{K}$ 以下所获得的数据画出的（参见 Keesom and Pearlman, 1953）。图上给出了 $C_{V}/T$ 的观测值与 $T^{2}$ 的关系曲线。很明显，这些数据很好地落在一条直线上，我们可以通过其斜率确定 $\Theta_{D}$ 的值。这样我们就得到 KCl 的 $\Theta_{D}$ 为 $(233 \pm 3)\,\mathrm{K}$，它与根据相关弹性常数的各种估算获得的值~$230 \sim 246\,\mathrm{K}$ 是相当一致的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_16.tex}
+  \caption{对于氯化钾，$C_{V}/T$ 与 $T^{2}$ 的关系，表明了德拜 $T^{3}$ 定律的正确性。实验点是 Keesom 和 Pearlman（1953）所测量的结果。}
+  \label{fig:7.16}
+\end{figure}
+
+表~\ref{tab:7.1} 列出了几种晶体的 $\Theta_{D}$ 值，这些值是由比热测量和弹性常数推出的。
+
+\begin{table}[htbp]
+  \centering
+  \caption{不同晶体的德拜温度 $\Theta_{D}$ 值（$\mathrm{K}$）\textsuperscript{*}}
+  \label{tab:7.1}
+  \begin{tabular}{lccccccccc}
+    \toprule
+    晶体 & Pb & Ag & Zn & Cu & Al & C & NaCl & KCl & MgO \\
+    \midrule
+    从比热测量所得到的 $\Theta_{D}$ & 88 & 215 & 308 & 345 & 398 & $\sim 1850$ & 308 & 233 & $\sim 850$ \\
+    从弹性常数所得到的 $\Theta_{D}$ & 73 & 214 & 305 & 332 & 402 & --- & 320 & 240 & $\sim 950$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \footnotesize \textsuperscript{*} 单位（$\mathrm{K}$）为译者所加。
+\end{table}
+
+一般地说，如果给定系统的比热的测量值服从 $T^{3}$ 定律的话，我们就可断定，只有声子才是产生系统的（热）激发的原因。我们预料在液体中也会是类似的，虽然它们之间有两个重要的差别。第一，因为液体不能经受切应力，它们不能承受横模振动；因而由 $N$ 个原子组成的液体将只有 $N$ 个纵模振动。其次，不能期望液体的简正模会是严格简谐的，因此除了声子之外，在液体中可能还有其他类型的激发，比如涡流、湍流（甚至有粒子激发的变种，比如液态 $^{4}\mathrm{He}$ 中的旋子）。
+
+现在，氦是在温度低到足以展现 $T^{3}$ 定律时，仍保留为液体的唯一物质。在较轻的同位素中，即 $^{3}\mathrm{He}$ 的情况下，我们的结果受到费米--狄拉克统计的强烈影响，由此，正比于 $T$ 的一次方的比热是占优势的（参看~8.1 节）。在较重的同位素中，即液态 $^{4}\mathrm{He}$ 的情况下，低温情况完全由声子所支配，因此，我们期望其比热为：
+\begin{equation}
+  C_{V} = Nk\frac{4\pi^{4}}{5}\left(\frac{kT}{\hbar\omega_{D}}\right)^{3}, \tag{24}
+\end{equation}
+参见~(16) 和~(23) 式，其中，
+\begin{equation}
+  \omega_{D} = \left(\frac{6\pi^{2}N}{V}\right)^{1/3}c, \tag{25}
+\end{equation}
+$c$ 是液体中的声速。于是，单位质量液体的比热为：
+\begin{equation}
+  c_{V} = \frac{2\pi^{2}k^{4}}{15\rho\hbar^{3}c^{3}}T^{3}, \tag{26}
+\end{equation}
+其中 $\rho$ 为质量密度，把 $\rho = 0.145\,5\,\mathrm{g/cm^{3}}$ 和 $c = 238\,\mathrm{m/s}$ 代入，上述结果变为：
+\begin{equation}
+  c_{V} = 0.020\,9\,T^{3}\,\mathrm{J/(g\cdot K)}. \tag{27}
+\end{equation}
+威贝斯等（Wiebes, 1957）的实验测量给出，在 $0 < T < 0.6\,\mathrm{K}$ 时服从以下公式：
+\begin{equation}
+  c_{V} = (0.020\,4 \pm 0.000\,4)\,T^{3}\,\mathrm{J/(g\cdot K)}. \tag{28}
+\end{equation}
+从声子理论所求得的结果，与低温液体的实验观测结果之间的吻合显然是好的。
+
+\section{声场的惯性密度}
+
+为了进一步理解液态 $^{4}\mathrm{He}$ 的低温行为，我们应确定涉及及处于热平衡时的声子气体的``惯性质量''。为做到这一点，我们可以考虑``作整体运动的声子气体''，因为通过确定该气体的动量 $\bm{P}$ 及其整体运动速度 $\bm{v}$ 之间的关系，我们就可轻而易举地计算出声子气体的``惯性质量''。现在，由于在任意给定系统中声子的总数是不确定的，所以该问题不受 $N$ 为固定的这一约束，因而待定乘子 $\alpha$ 可取为零。然而，我们现在对系统有一个新的约束，即固定总的动量 $\bm{P}$，它是对固定总能量 $E$ 这一约束之外的附加约束条件。在这些约束下，声子能级 $\varepsilon(\bm{p})$ 的平均占有数将为：
+\begin{equation}
+  \langle n(\bm{p})\rangle = \frac{1}{\exp(\beta\varepsilon + \bm{\gamma}\cdot\bm{p}) - 1}. \tag{1}
+\end{equation}
+与通常一样，参数 $\beta$ 恒等于 $1/kT$。为了确定 $\bm{\gamma}$ 的物理意义，计算气体的漂移速度是很自然的。选择 $z$ 轴处于整体运动的方向上，漂移速度量值 $v$ 将由``个别声子速度的 $z$ 分量 $u_{z}$ 的平均值''：
+\begin{equation}
+  v = \langle u\cos\theta\rangle \tag{2}
+\end{equation}
+所确定。现在，对于声子，
+\begin{equation}
+  \varepsilon = pc\quad\text{和}\quad u \equiv \frac{\mathrm{d}\varepsilon}{\mathrm{d}p} = c, \tag{3}
+\end{equation}
+其中 $c$ 是介质中的声速。另外，由于对称性的理由，我们期望未定矢量 $\bm{\gamma}$ 或者是平行于、或者是反平行于整体运动的方向。因此，我们可以写出：
+\begin{equation}
+  \bm{\gamma}\cdot\bm{p} = \gamma_{z}p_{z} = \gamma_{z}p\cos\theta. \tag{4}
+\end{equation}
+鉴于~(1) 式、(3) 式和~(4) 式，(2) 式变为：
+\begin{equation}
+  v = \frac{\displaystyle\int_{0}^{\infty}\int_{0}^{\pi}[\exp\{\beta pc(1 + (\gamma_{z}/\beta c)\cos\theta)\} - 1]^{-1}(c\cos\theta)(p^{2}\mathrm{d}p\,2\pi\sin\theta\mathrm{d}\theta)}{\displaystyle\int_{0}^{\infty}\int_{0}^{\pi}[\exp\{\beta pc(1 + (\gamma_{z}/\beta c)\cos\theta)\} - 1]^{-1}(p^{2}\mathrm{d}p\,2\pi\sin\theta\mathrm{d}\theta)}. \tag{5}
+\end{equation}
+进行代换：
+\[
+  \cos\theta = \eta,\qquad p(1 + (\gamma_{z}/\beta c)\eta) = p',
+\]
+并消去对 $p'$ 的积分，我们求得：
+\[
+  v = c\frac{\displaystyle\int_{-1}^{1}(1 + (\gamma_{z}/\beta c)\eta)^{-3}\eta\mathrm{d}\eta}{\displaystyle\int_{-1}^{1}(1 + (\gamma_{z}/\beta c)\eta)^{-3}\mathrm{d}\eta} = -\frac{\gamma_{z}}{\beta}.
+\]
+于是得出：
+\begin{equation}
+  \bm{\gamma} = -\beta\bm{v}. \tag{6}
+\end{equation}
+因此，平均占有数的表达式变为：
+\begin{equation}
+  \langle n(\bm{p})\rangle = \frac{1}{\exp\{\beta(\varepsilon - \bm{v}\cdot\bm{p})\} - 1}. \tag{7}
+\end{equation}
+将~(7) 式与气体静止坐标系中的对应结果，即
+\begin{equation}
+  \langle n_{0}(\bm{p}_{0})\rangle = \frac{1}{\exp(\beta\varepsilon_{0}) - 1} \tag{8}
+\end{equation}
+两者进行比较，我们发现施加于系统的整体运动所引起的形式的变化，只不过是在两个坐标系之间进行了伽利略变换而已。
+
+换句话说，(7) 式可写成：
+\begin{equation}
+  \langle n(\bm{p})\rangle = \frac{1}{\exp(\beta p'c) - 1} = \frac{1}{\exp\{\beta pc(1 - (v/c)\cos\theta)\} - 1}. \tag{9}
+\end{equation}
+由此，公式~(9) 就对漂移速度 $v$ 确定了一个严格的限制，即它不得超过声子的速度 $c$，因为否则有一些占有数必将为负值！实际上，正如以下结果将表明的，$v$ 一旦接近 $c$，本节所研究的表述形式就将不成立。因此，速度 $c$ 可看成为是声子气体流的一个临界速度：
+\begin{equation}
+  (v_{\mathrm{c}})_{\text{声子}} = c. \tag{10}
+\end{equation}
+上述结果与液氦~II 中的超流动性问题的关系，我们将在下一节中讨论。
+
+现在我们来计算声子气体的总动量 $\bm{P}$：
+\begin{equation}
+  \bm{P} = \sum_{\bm{p}}\langle n(\bm{p})\rangle\bm{p}. \tag{11}
+\end{equation}
+确实，矢量 $\bm{P}$ 将平行于矢量 $\bm{v}$，后者是处在 $z$ 轴方向上的。因此，我们仅须计算动量的 $z$ 分量：
+\begin{equation}
+  \begin{aligned}
+    P = P_{z} &= \sum_{\bm{p}}\langle n(\bm{p})\rangle p_{z} \\
+    &= \int_{0}^{\infty}\int_{0}^{\pi}\frac{p\cos\theta}{\exp\{\beta pc[1 - (v/c)\cos\theta]\} - 1}\left(\frac{Vp^{2}\mathrm{d}p\,2\pi\sin\theta\mathrm{d}\theta}{h^{3}}\right) \\
+    &= \frac{2\pi V}{h^{3}}\int_{0}^{\infty}\frac{p'^{3}\mathrm{d}p'}{\exp(\beta p'c) - 1}\int_{0}^{\pi}\{1 - (v/c)\cos\theta\}^{-4}\cos\theta\sin\theta\mathrm{d}\theta \\
+    &= V\frac{16\pi^{5}}{45h^{3}c^{3}\beta^{4}}\cdot\frac{v/c^{2}}{(1 - v^{2}/c^{2})^{3}}.
+  \end{aligned} \tag{12}
+\end{equation}
+气体的总能量 $E$ 为：
+\begin{equation}
+  \begin{aligned}
+    E &= \sum_{\bm{p}}\langle n(\bm{p})\rangle pc \\
+    &= \frac{2\pi Vc}{h^{3}}\int_{0}^{\infty}\frac{p'^{3}\mathrm{d}p'}{\exp(\beta p'c) - 1}\int_{0}^{\pi}\{1 - (v/c)\cos\theta\}^{-4}\sin\theta\mathrm{d}\theta \\
+    &= V\frac{4\pi^{5}}{15h^{3}c^{3}\beta^{4}}\cdot\frac{1 + \frac{1}{3}(v/c)^{2}}{(1 - v^{2}/c^{2})^{3}}.
+  \end{aligned} \tag{13}
+\end{equation}
+当然，把比值 $P/v$ 看成是气体的``惯性质量''那是很自然的。因此，相应的质量密度 $\rho$ 为：
+\begin{equation}
+  \rho = \frac{P}{vV} = \frac{16\pi^{5}k^{4}T^{4}}{45h^{3}c^{5}}\cdot\frac{1}{(1 - v^{2}/c^{2})^{3}}. \tag{14}
+\end{equation}
+对于 $(v/c) \ll 1$（这是很普遍成立的），声子气体的质量密度由下式给出：
+\begin{equation}
+  (\rho_{0})_{\text{声子}} = \frac{16\pi^{5}k^{4}}{45h^{3}c^{5}}T^{4} = \frac{4}{3c^{2}}(E_{0}/V). \tag{15}
+\end{equation}
+把液态 $^{4}\mathrm{He}$（处于低温下）的 $c$ 值代入上式，则声子质量密度作为液体实际密度的分数为：
+\begin{equation}
+  (\rho_{0})_{\text{声子}}/\rho_{\mathrm{He}} = 1.22 \times 10^{-4}\,T^{4}. \tag{16}
+\end{equation}
+因此，作为例子，在 $T = 0.3\,\mathrm{K}$ 处，这个分数值大约为 $9.9 \times 10^{-7}$。现在，在像 $0.3\,\mathrm{K}$ 这么低温下，声子就是我们需要研究的液态 $^{4}\mathrm{He}$ 中唯一的激发，因而，所计算的结果必须对应于``液体中正常流体密度 $\rho_{n}$ 与液体总密度 $\rho$ 的比值''。要直接测定如此小的声子密度分数，简直是不可能的，但是，利用由实验研究过的其他液体的性质作一些间接的估计，可为上述理论结果提供十分明显的证据（参看图~\ref{fig:7.17}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_17.tex}
+  \caption{``正常''液体密度与液体总密度之比 $(\rho_{n}/\rho)$，由下列实验数据求得：(i) 第二声速；(ii) 液态 He~II 的熵。[引自德克勒克、赫德森和佩拉姆（de Klerk, Hudson and Pellam, 1953）的数据]}
+  \label{fig:7.17}
+\end{figure}
+
+\section{液氦~II 中的元激发}
+
+朗道研究了一种简单的理论方案（Landau, 1941, 1947），用这个方案很好地解释了在温度不太接近 $\lambda$ 点时液氦~II 的性质。按照这个方案，液氦~II 被当作一种弱激发的量子系统来研究，其中对基态 $(T = 0\,\mathrm{K})$ 的偏离，用系统相对于静背景的``元激发气体''来描述。这种激发气体对应于``正常流体''，而静背景代表``超流体''。在 $T = 0\,\mathrm{K}$ 处，根本不存在激发 $(\rho_{n} = 0)$，而且整个流体成为超流体背景 $(\rho_{s} = \rho_{\mathrm{He}})$。在较高温度时，我们可以写出：
+\begin{equation}
+  \rho_{s}(T) = \rho_{\mathrm{He}}(T) - \rho_{n}(T), \tag{1}
+\end{equation}
+直到 $T = T_{\lambda}$，$\rho_{n} = \rho_{\mathrm{He}}$ 和 $\rho_{s} = 0$。$T > T_{\lambda}$ 后，液体的性质无论从哪方面来看，都像一种正常液体，后者的液相通常称之为液氦~I。
+
+在纯经验考虑的指引下，朗道也提出了液氦~II 中元激发的能量--动量关系式 $\varepsilon(p)$。在动量低时，$\varepsilon$ 和 $p$ 之间的关系是线性的（这是声子的特性），而在动量高时，它表现出非单调的特性。假设这种激发是玻色子，并且在低温时（当它们的数目不是很大时）无相互作用，于是，液体的宏观性质可按照直接的统计力学方法计算出来。结果发现，朗道的理论可以十分成功地解释液氦~II 在温度~$0 \sim 2\,\mathrm{K}$ 范围内观测到的特性。然而，在液体中的实际激发，在事实上是否确实与所提出的能谱相一致，仍有待于验证。
+
+根据科恩和费曼的建议（Cohen and Feynman, 1957），不少实验工作者开始用液氦~II 散射的长波中子 $(\lambda \gtrsim 4\,\text{\AA})$ 来研究它的激发能谱。在温度低于~$2\,\mathrm{K}$ 时，最重要的散射过程就是一个中子在液体中引起的单一激发过程。通过测量中子经过 $\phi$ 角散射后的波长 $\lambda_{f}$，就可以根据有关的守恒定律来决定在散射过程中所产生元激发的能量 $\varepsilon$ 和动量 $p$：
+\begin{align}
+  \varepsilon &= h^{2}(\lambda_{i}^{-2} - \lambda_{f}^{-2})/2m, \tag{2} \\
+  p^{2} &= h^{2}(\lambda_{i}^{-2} + \lambda_{f}^{-2} - 2\lambda_{i}^{-1}\lambda_{f}^{-1}\cos\phi), \tag{3}
+\end{align}
+其中 $\lambda_{i}$ 是中子的初始波长，$m$ 是中子质量。通过改变 $\phi$ 或 $\lambda_{i}$，我们可以将元激发的全部能谱测量出来。
+
+亚内尔等人（Yarnell et al., 1959）按照这些路线首先进行了最彻底的实验研究（如图~\ref{fig:7.18} 所示），他们的结果与朗道所提出的经验能谱极为相似。在~$1.1\,\mathrm{K}$ 温度处获得的能谱中最重要的特征如下：
+\begin{enumerate}
+  \item[(i)] 如果我们用线性的类声子谱 $(\varepsilon = pc)$ 去拟合在 $p/\hbar = 0.55\,\text{\AA}^{-1}$ 邻近的一些实验点，则我们得到 $c$ 值为 $(239 \pm 5)\,\mathrm{m/s}$。它与在液体中所测得的声速~$238\,\mathrm{m/s}$ 是符合得很好的。
+  \item[(ii)] 能谱在 $p/\hbar = (1.11 \pm 0.02)\,\text{\AA}^{-1}$ 处通过一个最大值 $\varepsilon/k = (13.92 \pm 0.10)\,\mathrm{K}$。
+  \item[(iii)] 接着在 $p/\hbar = (1.92 \pm 0.01)\,\text{\AA}^{-1}$ 处又给出最小值，它可以用朗道的旋子谱来表示：
+  \begin{equation}
+    \varepsilon(p) = \Delta + \frac{(p - p_{0})^{2}}{2\mu}, \tag{4}
+  \end{equation}
+  其中，
+  \begin{equation}
+    \left.
+    \begin{aligned}
+      \Delta/k &= (8.65 \pm 0.04)\,\mathrm{K}, \\
+      p_{0}/\hbar &= (1.92 \pm 0.01)\,\text{\AA}^{-1}, \\
+      \mu &= (0.16 \pm 0.01)\,m_{\mathrm{He}}.
+    \end{aligned}
+    \right\} \tag{5}
+  \end{equation}
+  \item[(iv)] 超过 $p/\hbar \simeq 2.18\,\text{\AA}^{-1}$，能谱再次以等于 $c$ 的斜率线性地上升。还求得了在温度为~$1.6\,\mathrm{K}$ 和~$1.8\,\mathrm{K}$ 时的一些数据，发现其能谱的一般形状都与~$1.1\,\mathrm{K}$ 时的形状相类似，仅仅是 $\Delta$ 值稍为低一些。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_18.tex}
+  \caption{当温度为 $1.1\,\mathrm{K}$ 时，在液 He~II 中的元激发能谱（Yarnell et al., 1959）。从原点发出的虚线具有斜率 $(239 \pm 5)\,\mathrm{m/s}$，对应于该液体中的声速。}
+  \label{fig:7.18}
+\end{figure}
+
+在稍后的研究中，亨肖和伍兹（Henshaw and Woods, 1961）把谱两端的观察区域扩展了，他们的结果如图~\ref{fig:7.19} 所示。在较低的一端，他们测量到低到 $p/\hbar = 0.26\,\text{\AA}^{-1}$，并发现实验点的确在一条直线上（斜率为~$237\,\mathrm{m/s}$）。在较高的一端，他们把测量一直推到 $p/\hbar = 2.68\,\text{\AA}^{-1}$，并发现在~$1.91\,\text{\AA}^{-1}$ 处通过一个极小值之后，曲线上升并且斜率也增加着，一直到~$2.4\,\text{\AA}^{-1}$，在此点二阶导数 $\partial^{2}\varepsilon/\partial p^{2}$ 改变符号。曲线以后的趋势表明，在能谱中可能存在第二个极大值。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_19.tex}
+  \caption{液 He~II 在 $1.12\,\mathrm{K}$ 时的元激发能谱（Henshaw and Woods, 1961）。虚线有一个共同的斜率，相应于液体中的声速，即~$237\,\mathrm{m/s}$；从原点出发上升的抛物线表示自由氦原子的能谱，$\varepsilon(p) = p^{2}/2m$。}
+  \label{fig:7.19}
+\end{figure}
+
+为了计算液氦~II 的热力学特性，我们首先注意到，在很低的温度下，我们仅仅有低能激发，即声子。液体的热力学性质由第~7.4 节和第~7.5 节中的公式来确定。在温度高于~$0.5\,\mathrm{K}$ 时，第二组激发，即旋子（具有动量在 $p_{0}$ 附近）也出现了。在~$0.5\,\mathrm{K}$ 和约~$1\,\mathrm{K}$ 之间，液体的性质由声子和旋子一起来确定。但是，在~$1\,\mathrm{K}$ 以上，声子对液体各种热力学特性的贡献相对地来说变得次要了，于是，旋子就是需要考虑的唯一激发了。
+
+现在我们来研究旋子对液体各种热力学特性贡献的温度依存。鉴于能谱的连续性，很自然地期望，正如声子那样，旋子也服从玻色--爱因斯坦统计法。另外，它们在系统中的总数 $N$ 是十分不确定的，因而它们的化学势 $\mu$ 恒等于零。于是，旋子的平均占有数为：
+\begin{equation}
+  \langle n(\bm{p})\rangle = \frac{1}{\exp\{\beta\varepsilon(p)\} - 1}, \tag{6}
+\end{equation}
+其中能量 $\varepsilon(p)$ 由公式~(4) 和~(5) 式所给定。现在，在所有感兴趣的温度（即 $T \lesssim 2\,\mathrm{K}$）下，$\exp\{\beta\varepsilon(p)\}$ 项的极小值，即 $\exp(\Delta/kT)$，是比~1 大得多的。因而，我们可写出：
+\begin{equation}
+  \langle n(\bm{p})\rangle \simeq \exp\{-\beta\varepsilon(p)\}. \tag{7}
+\end{equation}
+因此旋子系统的 $q$ 势为：
+\begin{equation}
+  q(V, T) \equiv \frac{PV}{kT} = -\sum_{\bm{p}}\ln[1 - \exp\{-\beta\varepsilon(p)\}] \simeq \sum_{\bm{p}}\exp\{-\beta\varepsilon(p)\} \simeq \overline{N}, \tag{8}
+\end{equation}
+其中 $\overline{N}$ 是系统中旋子数的``平衡''值。对 $\bm{p}$ 求和可用积分来代换，其结果为：
+\begin{equation}
+  \frac{PV}{kT} = \overline{N} = \frac{V}{h^{3}}\int_{0}^{\infty}\exp\left\{-\left[\Delta + \frac{(p - p_{0})^{2}}{2\mu}\right]/kT\right\}(4\pi p^{2}\mathrm{d}p). \tag{9}
+\end{equation}
+利用代换关系 $p = p_{0} + (2\mu kT)^{1/2}x$，我们求得：
+\begin{equation}
+  \frac{PV}{kT} = \overline{N} = \frac{4\pi p_{0}^{2}V}{h^{3}}\mathrm{e}^{-\Delta/kT}(2\mu kT)^{1/2}\int \mathrm{e}^{-x^{2}}\left\{1 + \frac{(2\mu kT)^{1/2}}{p_{0}}x\right\}^{2}\mathrm{d}x. \tag{10}
+\end{equation}
+变量 $x$ 的``相关''区域，亦即对积分有重要贡献的区域，是对 $x = 0$ 完全对称的。相应地，在被积函数中线性项的净效应几乎变成零。二次项也不重要，因为二次项的系数 $(2\mu kT)/p_{0}^{2} \ll 1$。因此，我们所必须考虑的只是 $\exp(-x^{2})$ 的积分。现在，很容易证明，在积分值不受严重影响的情况下，可取积分限为 $-\infty$ 到 $+\infty$；于是积分值简单地为 $\pi^{1/2}$。从而，我们求得：
+\begin{equation}
+  \frac{PV}{kT} = \overline{N} = \frac{4\pi p_{0}^{2}V}{h^{3}}(2\pi\mu kT)^{1/2}\mathrm{e}^{-\Delta/kT}. \tag{11}
+\end{equation}
+旋子气体的自由能为（因为化学势 $\mu$ 为零）：
+\begin{equation}
+  A(V, T) = -PV = -\overline{N}kT \propto T^{3/2}\mathrm{e}^{-\Delta/kT}, \tag{12}
+\end{equation}
+由此我们求得：
+\begin{align}
+  S &= -\left(\frac{\partial A}{\partial T}\right)_{V} = -A\left\{\frac{3}{2T} + \frac{\Delta}{kT^{2}}\right\} = \overline{N}k\left\{\frac{3}{2} + \frac{\Delta}{kT}\right\}, \tag{13} \\
+  U &= A + TS = \overline{N}\left(\Delta + \frac{1}{2}kT\right), \tag{14} \\
+  C_{V} &= \left(\frac{\partial U}{\partial T}\right)_{V} = \overline{N}k\left\{\frac{3}{4} + \frac{\Delta}{kT} + \left(\frac{\Delta}{kT}\right)^{2}\right\}. \tag{15}
+\end{align}
+很显然，当 $T \to 0$ 时，所有这些结果都（基本上按指数）趋向于零。
+
+现在我们来确定旋子气体的惯性。正如第~7.5 节中所处理的那样，我们得到对于具有能谱为 $\varepsilon(p)$ 的元激发气体：
+\begin{equation}
+  \rho_{0} = \frac{M_{0}}{V} = \lim_{v\to 0}\frac{1}{v}\int n(\varepsilon - \bm{v}\cdot\bm{p})\,\bm{p}\,\frac{\mathrm{d}^{3}p}{h^{3}}, \tag{16}
+\end{equation}
+其中 $n(\varepsilon - \bm{v}\cdot\bm{p})$ 是态 $\varepsilon(\bm{p})$ 的平均占有数，它是在参考坐标系 $K$ 中所观测到的，在此坐标系中，气体以漂移速度 $\bm{v}$ 作整体运动；对于 $v$ 值较小的情形，函数 $n(\varepsilon - \bm{v}\cdot\bm{p})$ 可以展开成 $\bm{v}$ 的泰勒级数，而且仅保留 $n(\varepsilon) - (\bm{v}\cdot\bm{p})\partial n(\varepsilon)/\partial\varepsilon$ 项。对第一部分积分表示系统静止坐标系 $K_{0}$ 所观察到的系统的动量密度，并且恒等于零。因此我们就得到：
+\begin{equation}
+  \begin{aligned}
+    \rho_{0} &= -\frac{1}{h^{3}}\int p^{2}\cos^{2}\theta\,\frac{\partial n(\varepsilon)}{\partial\varepsilon}(p^{2}\mathrm{d}p\,2\pi\sin\theta\mathrm{d}\theta) \\
+    &= -\frac{4\pi}{3h^{3}}\int_{0}^{\infty}\frac{\partial n(\varepsilon)}{\partial\varepsilon}p^{4}\mathrm{d}p,
+  \end{aligned} \tag{17}
+\end{equation}
+这个结果对于任何类型的能谱和任何类型的统计法都是成立的。
+
+对于声子，我们有：
+\begin{equation}
+  \begin{aligned}
+    (\rho_{0})_{\text{声子}} &= -\frac{4\pi}{3h^{3}c}\int_{0}^{\infty}\frac{\mathrm{d}n(p)}{\mathrm{d}p}p^{4}\mathrm{d}p \\
+    &= -\frac{4\pi}{3h^{3}c}\left[\left.n(p)\cdot p^{4}\right|_{0}^{\infty} - \int_{0}^{\infty}n(p)\cdot 4p^{3}\mathrm{d}p\right] \\
+    &= \frac{4}{3c^{2}}\int_{0}^{\infty}n(p)\cdot pc\left(\frac{4\pi p^{2}\mathrm{d}p}{h^{3}}\right) = \frac{4}{3c^{2}}(E_{0})_{\text{声子}}/V,
+  \end{aligned} \tag{18}
+\end{equation}
+这与我们早先的结果即~(7.5.15) 式是一致的。
+
+对于旋子来说，$n(\varepsilon) \simeq \exp(-\beta\varepsilon)$。因此，$\partial n(\varepsilon)/\partial\varepsilon \simeq -\beta n(\varepsilon)$。因此，(17) 式给出：
+\begin{align}
+  (\rho_{0})_{\text{旋子}} &= \frac{4\pi\beta}{3h^{3}}\int n(\varepsilon)p^{4}\mathrm{d}p \nonumber \\
+  &= \frac{\beta}{3}\langle p^{2}\rangle\frac{\overline{N}}{V} \simeq \frac{p_{0}^{2}}{3kT}\frac{\overline{N}}{V} \tag{19} \\
+  &= \frac{4\pi p_{0}^{4}}{3h^{3}}\left(\frac{2\pi\mu}{kT}\right)^{1/2}\mathrm{e}^{-\Delta/kT}. \tag{20}
+\end{align}
+在很低的温度 $(T < 0.3\,\mathrm{K})$ 下，旋子对流体惯性的贡献与声子的贡献比较起来，可忽略不计。在比较高的温度 $(T \simeq 0.6\,\mathrm{K})$ 下，两者的贡献差不多。在温度高于~$1\,\mathrm{K}$ 时，旋子的贡献远比声子的贡献大得多。在这样的温度下，单单旋子的密度就可说明正常流体的密度 $\rho_{n}$。
+
+确定临界温度 $T_{\mathrm{c}}$ 确实是有启发性的。在临界温度下，密度 $\rho_{n}$ 的理论值等于液体的实际密度 $\rho_{\mathrm{He}}$，这相应于液体中超流体组分的消失（也即相应于从液 He~II 转变到液 He~I）。用这种方法我们发现：$T_{\mathrm{c}} \simeq 2.5\,\mathrm{K}$，可与 $T_{\lambda} \simeq 2.19\,\mathrm{K}$ 的实验值相比较。考虑到在这里的计算中一直到相变点我们都假设旋子气体是无相互作用的系统，这个比较不算坏。然而，由于在高温下存在很大数目的激发，因此这个假设在高温时就不可能仍然是合理的了。
+
+(19) 式暗示，旋子激发具有有效质量，它由 $p_{0}^{2}/3kT$ 给出。数值上它大约为氦原子质量的~$10 \sim 15$ 倍（因而，比旋子能谱的参量 $\mu$ 大几个数量级）。不过，旋子有效质量的更重要的特点在于它反比于旋子气体的温度！从历史上看，是朗道在关于液 He~II 中第二声速及其比热的实验数据的基础之上首先经验地发现的（Landau, 1947）。在这里，既然这种激发的有效质量由 $\langle p^{2}\rangle/3kT$ 所确定，所以朗道断定，在液体中相应激发的 $\langle p^{2}\rangle$ 量必定是不依赖于温度的。这样一来，当液体的温度上升时，（元激发的）$p^{2}$ 平均值应保持不变，此值可用 $p_{0}^{2}$ 表示。另一方面，$\varepsilon$ 的平均值必随温度而上升。要把这两方面调和起来，唯一的办法，朗道只好求助于非单调的激发谱，正如我们在方程~(4) 中所得到的那样。
+
+最后，我们想讨论一下超流动的临界速度的问题。为此，我们考虑作整体运动的元激发超流体质量 $M$，其动能 $E$ 和动量 $\bm{P}$ 分别由 $\frac{1}{2}Mv^{2}$ 和 $M\bm{v}$ 给出。这些量的任何变化由下式给出：
+\begin{equation}
+  \delta E = (\bm{v}\cdot\delta\bm{P}). \tag{21}
+\end{equation}
+假设这些变化是由于在液体中产生一个 $\varepsilon(p)$ 的激发的结果引起的。根据守恒原理，我们应有：
+\begin{equation}
+  \delta E = -\varepsilon\quad\text{和}\quad\delta\bm{P} = -\bm{p}. \tag{22}
+\end{equation}
+(21) 和~(22) 式导出下列结果：
+\begin{equation}
+  \varepsilon = (\bm{v}\cdot\bm{p}) \leqslant vp. \tag{23}
+\end{equation}
+因此，除非液体的漂移速度 $v$ 比量 $(\varepsilon/p)$ 大，或至少等于它，否则在液体中产生 $\varepsilon(p)$ 的激发是不可能的。因而，如果 $v$ 甚至比 $\varepsilon/p$ 的最低值还小的话，在液体中根本不能产生任何激发，因而这将使液体继续保持其超流体特性。我们从而获得维持超流动性的条件：
+\begin{equation}
+  v < v_{\mathrm{c}} = (\varepsilon/p)_{\min}, \tag{24}
+\end{equation}
+此式被称为超流动的朗道判据。速度 $v_{\mathrm{c}}$ 被称为超流动的临界速度。它标志着流速的上限，在此上限以下流体显示出超流体的特性。临界速度的观测值随所用沟道的几何形状而有较大的变化；通常沟道越狭窄，其临界速度越大。可以提一下，$v_{\mathrm{c}}$ 的观测值的范围大约在~$0.1 \sim 70\,\mathrm{cm/s}$ 之间。
+
+$v_{\mathrm{c}}$ 的理论估计很显然是有意义的。一方面，我们发现，倘若激发遵循理想气体关系，即 $\varepsilon = p^{2}/2m$，则临界速度就恰好为零！这样，任何速度 $v$ 都会大于临界速度，因此，超流动是根本不可能的。这是一个非常重要的结果，因为它非常清楚地阐明了如下的事实，即液体中原子间的相互作用（导致激发能谱不同于理想气体的能谱特征）在产生超流动现象中起着很关键的作用。因而，虽然理想气体确实发生玻色--爱因斯坦凝聚，但是它不可能出现像这样的超流动性现象。另一方面，我们发现，(i) 对于声子来说，$v_{\mathrm{c}} = c \simeq 2.4 \times 10^{4}\,\mathrm{cm/s}$；(ii) 对于旋子来说，$v_{\mathrm{c}} = \{(p_{0}^{2} + 2\mu\Delta)^{1/2} - p_{0}\}/\mu \simeq \Delta/p_{0} \simeq 6.3 \times 10^{3}\,\mathrm{cm/s}$，它们比观察值 $v_{\mathrm{c}}$ 大多了。事实上，液氦~II 中还能出现另一种类型的集体激发，即具有形式为 $\varepsilon \propto p^{1/2}$ 的能量--动量关系的量子化涡环。涡环产生的临界速度在数值上与实验结果相一致；不仅如此，$v_{\mathrm{c}}$ 随沟道的几何形状的变化，也能根据所产生的涡环的物理尺寸来理解。
+
+有关这一课题的综述，特别是关于费曼的贡献，参见 Mehra and Pathria（1994）；也可参阅本书~11.4 节到~11.6 节。
+
+人们也在氦~4 的固相中观测到了量子化无耗散玻色流。金恩成和陈鸿渭在包含原子尺度孔隙的二氧化硅中注入固氦，并置于扭摆中，利用这样的装置观测到了``超固体''行为（Kim and Chan, 2004a, 2004b）。在 $P = 60\,\mathrm{atm}$ 压强下，当温度低于~$175\,\mathrm{mK}$ 时扭摆频率突然增加。论文作者将此结果诠释为孔隙中处于固相的氦原子发生无耗散的自由流动。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[7.1.] 通过考虑占有数 $\langle n_{\varepsilon}\rangle$ 的数量级，试证明：如果我们将求和~(7.1.2) 中有限的一些 $(\varepsilon \neq 0)$ 项与~(7.1.6) 式中的 $(\varepsilon = 0)$ 部分合并，或是将这些项包括到对 $\varepsilon$ 的积分中，两种做法不会造成~7.1 节最终结果的差异。
+
+  \item[7.2.] 试从~(7.1.7) 和~(7.1.8) 式推导出位力展开式~(7.1.13)，并验证所引用的位力系数的数值。
+
+  \item[7.3.] 比较~(7.1.24) 式和~(7.1.26) 式，并利用附录~D 中~(D.9) 式的头两项，试证明：当 $T$ 从上方趋近 $T_{\mathrm{c}}$ 时，理想玻色气体的参量 $\alpha(= -\ln z)$ 可采用如下形式：
+  \[
+    \alpha \approx \frac{1}{\pi}\left(\frac{3\zeta(3/2)}{4}\right)^{2}\left(\frac{T - T_{\mathrm{c}}}{T_{\mathrm{c}}}\right)^{2}.
+  \]
+
+  \item[7.4.] 试证明：对于理想玻色气体，
+  \[
+    \frac{1}{z}\left(\frac{\partial z}{\partial T}\right)_{P} = -\frac{5}{2T}\frac{g_{5/2}(z)}{g_{3/2}(z)};
+  \]
+  将这个结果与~(7.1.36) 式进行比较。然后证明：
+  \[
+    \gamma \equiv \frac{C_{P}}{C_{V}} = \frac{(\partial z/\partial T)_{P}}{(\partial z/\partial T)_{v}} = \frac{5}{3}\frac{g_{5/2}(z)g_{1/2}(z)}{\{g_{3/2}(z)\}^{2}},
+  \]
+  它与~(7.1.48b) 一致。并检验当 $T$ 从上方趋近 $T_{\mathrm{c}}$ 时，$\gamma$ 和 $C_{P}$ 两者都如 $(T - T_{\mathrm{c}})^{-1}$ 那样发散。
+
+  \item[7.5.] (a) 试证明：理想玻色气体的等温压缩率 $\kappa_{T}$ 和绝热压缩率 $\kappa_{S}$ 均为：
+  \[
+    \kappa_{T} = \frac{1}{nkT}\frac{g_{1/2}(z)}{g_{3/2}(z)},\qquad \kappa_{S} = \frac{3}{5nkT}\frac{g_{3/2}(z)}{g_{5/2}(z)},
+  \]
+  其中 $n(= N/V)$ 是气体中的粒子密度。注意到当 $z \to 0$ 时，$\kappa_{T}$ 和 $\kappa_{S}$ 趋近于它们各自的经典值，即 $1/P$ 和 $1/\gamma P$。当 $z \to 1$ 时它们的行为如何？
+
+  (b) 利用热力学关系
+  \[
+    C_{P} - C_{V} = T\left(\frac{\partial P}{\partial T}\right)_{V}\left(\frac{\partial V}{\partial T}\right)_{P} = TV\kappa_{T}\left(\frac{\partial P}{\partial T}\right)_{V}^{2}
+  \]
+  和 $C_{P}/C_{V} = \kappa_{T}/\kappa_{S}$，试导出~(7.1.48a) 式和~(7.1.48b) 式。
+
+  \item[7.6.] 试证明：对于理想玻色气体，比热 $C_{V}$ 对温度的导数由下式给出：
+  \[
+    \frac{1}{Nk}\left(\frac{\partial C_{V}}{\partial T}\right)_{V} = \begin{cases}
+      \dfrac{1}{T}\left[\dfrac{45}{8}\dfrac{g_{5/2}(z)}{g_{3/2}(z)} - \dfrac{9}{4}\dfrac{g_{3/2}(z)}{g_{1/2}(z)} - \dfrac{27}{8}\dfrac{\{g_{3/2}(z)\}^{2}g_{-1/2}(z)}{\{g_{1/2}(z)\}^{3}}\right], & \text{当 } T > T_{\mathrm{c}}, \\[10pt]
+      \dfrac{45}{8}\dfrac{v}{T\lambda^{3}}\zeta\left(\dfrac{5}{2}\right), & \text{当 } T < T_{\mathrm{c}}.
+    \end{cases}
+  \]
+  利用这个结果和~(D.9) 式，验证~(7.1.38) 式。
+
+  \item[7.7.] 试估算理想玻色气体的 $(\partial^{2}P/\partial T^{2})_{v}$、$(\partial^{2}\mu/\partial T^{2})_{v}$ 和 $(\partial^{2}\mu/\partial T^{2})_{P}$ 这些量，并检验你的结果符合热力学关系
+  \[
+    C_{V} = VT\left(\frac{\partial^{2}P}{\partial T^{2}}\right)_{v} - NT\left(\frac{\partial^{2}\mu}{\partial T^{2}}\right)_{v}
+  \]
+  和
+  \[
+    C_{P} = -NT\left(\frac{\partial^{2}\mu}{\partial T^{2}}\right)_{P}.
+  \]
+  考查当 $T$ 从上方和下方趋近 $T_{\mathrm{c}}$ 时这些量的行为特性。
+
+  \item[7.8.] 在流体中声速为
+  \[
+    w = \sqrt{(\partial P/\partial\rho)_{S}},
+  \]
+  其中 $\rho$ 是流体的质量密度。对于理想玻色气体，试证明：
+  \[
+    w^{2} = \frac{5kT}{3m}\frac{g_{5/2}(z)}{g_{3/2}(z)} = \frac{5}{9}\langle u^{2}\rangle,
+  \]
+  其中 $\langle u^{2}\rangle$ 是气体中粒子的均方速度。
+
+  \item[7.9.] 试证明：对于理想玻色气体，
+  \[
+    \langle u\rangle\left\langle\frac{1}{u}\right\rangle = \frac{4}{\pi}\frac{g_{1}(z)g_{2}(z)}{\{g_{3/2}(z)\}^{2}},
+  \]
+  $u$ 是一个粒子的速度，请考查并诠释极限情形 $z \to 0$ 和 $z \to 1$，并与习题~6.6 做比较。
+
+  \item[7.10.] 考虑加速度为 $g$ 的均匀重力场中的理想玻色气体，试证明该气体发生玻色--爱因斯坦凝聚现象的 $T_{\mathrm{c}}$ 为：
+  \[
+    T_{\mathrm{c}} \simeq T_{\mathrm{c}}^{0}\left[1 + \frac{8}{9}\frac{1}{\zeta\left(\frac{3}{2}\right)}\left(\frac{\pi mgL}{kT_{\mathrm{c}}^{0}}\right)^{1/2}\right],
+  \]
+  其中 $L$ 是容器的高度，并且 $mgL \ll kT_{\mathrm{c}}^{0}$。同时试证明这里的凝聚伴有气体比热 $C_{V}$ 的不连续性：
+  \[
+    (\Delta C_{V})_{T=T_{\mathrm{c}}} \simeq -\frac{9}{8\pi}\zeta\left(\frac{3}{2}\right)Nk\left(\frac{\pi mgL}{kT_{\mathrm{c}}^{0}}\right)^{1/2};
+  \]
+  参见 Eisenschitz（1958）。
+
+  \item[7.11.] 考虑由具有内部自由度分子组成的理想玻色气体。假定除了基态 $\varepsilon_{0} = 0$，只需要考虑内部谱的第一激发态 $\varepsilon_{1}$，试确定气体的凝聚温度（它是 $\varepsilon_{1}$ 的函数）。证明对于 $(\varepsilon_{1}/kT_{\mathrm{c}}^{0}) \gg 1$，有：
+  \[
+    \frac{T_{\mathrm{c}}}{T_{\mathrm{c}}^{0}} \simeq 1 - \frac{2/3}{\zeta\left(\frac{3}{2}\right)}\mathrm{e}^{-\varepsilon_{1}/kT_{\mathrm{c}}^{0}},
+  \]
+  而对于 $(\varepsilon_{1}/kT_{\mathrm{c}}^{0}) \ll 1$，有：
+  \[
+    \frac{T_{\mathrm{c}}}{T_{\mathrm{c}}^{0}} \simeq \left(\frac{1}{2}\right)^{2/3}\left[1 + \frac{2^{4/3}\sqrt{\pi}}{3\zeta\left(\frac{3}{2}\right)}\left(\frac{\varepsilon_{1}}{kT_{\mathrm{c}}^{0}}\right)^{1/2}\right].
+  \]
+  [提示：为了得到最后结果，需要用到附录~D 中~(D.9) 式的头两项。]
+
+  \item[7.12.] 考虑巨正则系综中的理想玻色气体，研究其总粒子数 $N$ 和总能量 $E$ 的涨落。特别讨论当气体变得高度简并时的情况。
+
+  \item[7.13.] 考虑二维中被囚禁在面积 $A$ 内的理想玻色气体。用 $z$、$T$ 和 $A$ 写出处于激发态的粒子数 $N_{\mathrm{e}}$ 和处于基态的粒子数 $N_{0}$，并证明只有当 $T \to 0\,\mathrm{K}$ 时系统才会发生玻色--爱因斯坦凝聚。
+
+  改进你的讨论，试证明：如果固定面积 $A$ 和总粒子数 $N$，并且我们要求 $N_{\mathrm{e}}$ 和 $N_{0}$ 都是 $N$ 量级，那么当
+  \[
+    T \sim \frac{h^{2}}{mkl^{2}}\frac{1}{\ln N}
+  \]
+  时，可以达到凝聚。式中 $l[\sim \sqrt{A/N}]$ 是系统中粒子间的平均距离。当然，保持 $l$ 固定，如果 $A$ 和 $N \to \infty$，则 $T$ 期望值趋向于零。
+
+  \item[7.14.] 试考虑 $n$ 维玻色气体，它的单粒子能量谱 $\varepsilon \propto p^{s}$，这里 $s$ 为某个正数。试讨论这个系统中玻色--爱因斯坦凝聚现象的发端，特别是该现象对 $n$ 和 $s$ 的依存关系。并研究这个系统的热力学特性的本质。试证明，在很一般的情形下，
+  \[
+    P = \frac{s}{n}\frac{U}{V},\qquad C_{V}(T \to \infty) = \frac{n}{s}Nk,\quad\text{以及}\quad C_{P}(T \to \infty) = \left(\frac{n}{s} + 1\right)Nk.
+  \]
+
+  \item[7.15.] 当时间 $t = 0$ 时，势能为 $V(x) = \frac{1}{2}m\omega_{0}^{2}x^{2}$ 的一维量子谐振子的基态波函数是
+  \[
+    \psi(x, 0) = \frac{1}{\pi^{1/4}\sqrt{a}}\exp\left(-\frac{x^{2}}{2a^{2}}\right),
+  \]
+  其中 $a = \sqrt{\hbar/(m\omega_{0})}$。当 $t = 0$ 时，突然移除谐振子势。试利用 $t = 0$ 时波函数的动量表示和含时薛定谔方程，以确定时间 $t > 0$ 时的空间波函数和密度；请与~(7.2.11) 式进行比较。
+
+  \item[7.16.] 当时间 $t = 0$ 时，三维谐振子势 $V(\bm{r}) = \frac{1}{2}m\omega_{0}^{2}|\bm{r}|^{2}$ 中一组经典粒子在温度 $T$ 下处于平衡态。当 $t = 0$ 时，突然移除谐振子势。利用 $t = 0$ 时的动量分布以确定当 $t > 0$ 时的空间密度。试证明这等价于~(7.2.15) 式的高温极限。
+
+  \item[7.17.] 如~7.1 节中所证，$n\lambda^{3}$ 是系统的量子特性的测度。试利用~(7.2.11) 式和~(7.2.15) 式，以确定 $T = T_{\mathrm{c}}/2$ 时凝聚和非凝聚部分在谐振子势中心处的 $n\lambda^{3}$。
+
+  \item[7.18.] 试证明~(7.2.15) 式中半经典空间密度的积分给出了未凝聚在基态的原子的正确计数。
+
+  \item[7.19.] 构建关于二维各向同性势阱中 $N$ 个玻色子的理论。它对应于这样一个势阱：其中由激发所致的 $z$ 方向上的能级间距比其他方向上的间距大得多。试确定这个系统的态密度 $a(\varepsilon)$。在这个势阱中是否能形成玻色--爱因斯坦凝聚？如果可以，试找出临界温度（它是势阱频率和 $N$ 的函数）。要让系统出现二维凝聚行为，在第三方向上频率至少要多大？
+
+  \item[7.20.] 黑体辐射的（正则）配分函数可写为
+  \[
+    Q(V, T) = \prod_{\omega} Q_{1}(\omega, T),
+  \]
+  因此，
+  \[
+    \ln Q(V, T) = \sum_{\omega}\ln Q_{1}(\omega, T) \approx \int_{0}^{\infty}\ln Q_{1}(\omega, T)g(\omega)\mathrm{d}\omega;
+  \]
+  这里 $Q_{1}(\omega, T)$ 是由~(3.8.14) 式给出的单个谐振子的配分函数，$g(\omega)$ 是由~(7.3.6) 式给出的态密度。利用这些信息，试估算系统的亥姆霍兹自由能，并推导其他热力学性质，例如压强 $P$，（热）能量密度 $U/V$。请把你的结果与~7.3 节从系统的 $q$ 势导出的结果进行比较。
+
+  \item[7.21.] 试证明在一个黑体辐射空腔中每个光子的平均能量差不多等于 $2.7\,kT$。
+
+  \item[7.22.] 考虑辐射场振动模式的频率 $\omega$ 对系统体积 $V$ 的依赖性后，试建立在压强 $P$ 和能量密度 $(U/V)$ 之间的关系式~(7.3.17)。
+
+  \item[7.23.] 可以把太阳看成处于温度为~$5\,800\,\mathrm{K}$ 下的一个黑体。它的直径大约为 $1.4 \times 10^{9}\,\mathrm{m}$，而它与地球之间的距离大约为 $1.5 \times 10^{11}\,\mathrm{m}$。
+  \begin{enumerate}
+    \item[(a)] 计算太阳光在地球表面的总辐射强度（以 $\mathrm{W/m^{2}}$ 为单位）。
+    \item[(b)] 太阳对于光线垂直方向放置的完全吸收表面施加多少压力？
+    \item[(c)] 如果面向太阳的卫星表面是一个理想吸收体和辐射体，那么它最终达到的平衡温度是多少？
+  \end{enumerate}
+
+  \item[7.24.] 在~$2.725\,\mathrm{K}$ 宇宙微波背景下，试计算光子数密度、熵密度和能量密度。
+
+  \item[7.25.] 图~\ref{fig:7.20} 示出一个固体的 $C_{V}(T)$ 与 $T$ 的函数关系，其极限值 $C_{V}(\infty)$ 是由杜隆和珀蒂所给出的经典结果 $3Nk$。试证明图中的阴影面积，即
+  \[
+    \int_{0}^{\infty}\{C_{V}(\infty) - C_{V}(T)\}\mathrm{d}T,
+  \]
+  精确地等于该固体的零点能量。并从物理上解释其结果。
+
+  \begin{center}
+    \input{figures/tikz/fig7_20.tex}
+    \captionof{figure}{}
+    \label{fig:7.20}
+  \end{center}
+
+  \item[7.26.] 试证德拜固体的总零点能等于 $\frac{9}{8}Nk\Theta_{D}$。[应注意，这意味着对于固体的每个振动方式，平均零点能为 $\frac{3}{8}k\Theta_{D}$，即 $\overline{\omega} \simeq \frac{3}{4}\omega_{D}$。]
+
+  \item[7.27.] 试证明，对于 $T \ll \Theta_{D}$ 情形，德拜固体的 $(C_{P} - C_{V})$ 随 $T^{7}$ 而变化，因而比值 $(C_{P}/C_{V}) \simeq 1$。
+
+  \item[7.28.] 试利用德拜温度 $\Theta_{D}$ 确定温度 $T$，在该温度下预期在德拜固体中会有一半振子处于受激态。
+
+  \item[7.29.] 试根据经验结果~(7.4.28) 式确定对于液 $^{4}\mathrm{He}$ 的参数 $\Theta_{D}$ 值。
+
+  \item[7.30.] (a) 试把典型室温下中子的``平均热波长'' $\lambda_{T}$ 与典型晶体中的``最小波长'' $\lambda_{\min}$ 相比较。
+
+  (b) 求证氯化钠晶体的频率 $\omega_{D}$ 与红外区内电磁波频率具有相同量级。
+
+  \item[7.31.] 在~(7.4.16) 式条件下（而不用~(7.4.13) 式条件）推导，求证：
+  \[
+    C_{V}(T) = Nk\{D(x_{0,L}) + 2D(x_{0,T})\},
+  \]
+  这里 $x_{0,L} = (\hbar\omega_{D,L}/kT)$ 和 $x_{0,T} = (\hbar\omega_{D,T}/kT)$。将这个结果与~(7.4.17) 式所给的结果进行比较，并计算后者所涉及的误差的性质和大小。
+
+  \item[7.32.] 用（刚度为 $K$）的全同弹簧把（质量为 $m$ 的）$n$ 个相同质量连结在一条直线上所组成的力学系统，其固有振动频率为：
+  \[
+    \omega_{r} = 2\sqrt{\frac{K}{m}}\sin\left(\frac{r}{n}\cdot\frac{\pi}{2}\right),\qquad r = 1, 2, \cdots, (n - 1).
+  \]
+  因此，可能期望由 $n$ 个相同原子所组成的线性分子具有的振动谱为：
+  \[
+    \nu_{r} = \nu_{\mathrm{c}}\sin\left(\frac{r}{n}\cdot\frac{\pi}{2}\right),\qquad r = 1, 2, \cdots, (n - 1).
+  \]
+  这里 $\nu_{\mathrm{c}}$ 是该分子的特征振动频率。试求证由此可导出每个分子的振动比热在低温下按 $T^{1}$ 变化，而在高温下趋向于极限值 $(n - 1)k$。
+
+  \item[7.33.] 假设固体中存在的波运动，其色散关系为 $\omega = Ak^{s}$（这里 $\omega$ 为角频率，$k$ 为波数），求证：在低温下对固体比热的相应贡献正比于 $T^{3/s}$。
+
+  [请注意，当 $s = 1$ 时相应于晶格中的弹性波，$s = 2$ 情形适用于在铁磁系统中传播的自旋波。]
+
+  \item[7.34.] 假设元激发为声子 $(\omega = Ak)$，试证声子对 $n$ 维德拜系统的比热的贡献正比于 $T^{n}$。
+
+  [应注意，元素硒和碲形成晶体，其原子链平行排列。在一定程度上，该系统的行为像一维的情形，因此在一定的温度范围内 $T^{1}$ 定律成立。然而，在很低温度下，则由 $T^{3}$ 定律来代替它。因为类似的原因，石墨在一定的温度范围内遵循 $T^{2}$ 定律。]
+
+  \item[7.35.] 当所有原子都在它们的平衡位置静止时，可以用符号 $\Phi_{0}(V)$ 来表示固体的最小势能，这里 $V$ 是固体的体积。类似地，可以用符号 $\omega_{i}(V)$ 来表示振动的简正频率 $\omega_{i}(i = 1, 2, \cdots, 3N - 6)$。试证明固体的压强为：
+  \[
+    P = -\frac{\partial\Phi_{0}}{\partial V} + \gamma\frac{U}{V},
+  \]
+  这里 $U$ 是固体的内能（由于原子振动而产生的），而 $\gamma$ 是格林艾森（Grüneisen）常数：
+  \[
+    \gamma = -\frac{\partial\ln\omega}{\partial\ln V} \approx \frac{1}{3}.
+  \]
+  假设对于 $V \simeq V_{0}$，
+  \[
+    \Phi_{0}(V) = \frac{(V - V_{0})^{2}}{2\kappa_{0}V_{0}},
+  \]
+  这里 $\kappa_{0}$ 和 $V_{0}$ 都是常数，且 $\kappa_{0}C_{V}T \ll V_{0}$。求证热膨胀系数（在定压 $P \simeq 0$ 下）为：
+  \[
+    \alpha \equiv \frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_{N,P} = \frac{\gamma\kappa_{0}C_{V}}{V_{0}}.
+  \]
+  并求证：
+  \[
+    C_{P} - C_{V} = \frac{\gamma^{2}\kappa_{0}C_{V}^{2}T}{V_{0}}.
+  \]
+
+  \item[7.36.] 将气体动力学压强的一般公式~(6.4.3)，即
+  \[
+    P = \frac{1}{3}n\langle pu\rangle,
+  \]
+  应用于旋子气体，并验证该结果与一般玻尔兹曼关系 $P = nkT$ 是一致的。
+
+  \item[7.37.] 求证作整体运动的旋子气体的自由能 $A$ 为：
+  \[
+    A(v) = A(0)\frac{\sinh x}{x},
+  \]
+  惯性密度 $\rho$ 为：
+  \[
+    \rho(v) = \rho(0)\frac{3(x\cosh x - \sinh x)}{x^{3}},
+  \]
+  这里 $x = vp_{0}/kT$。
+
+  \item[7.38.] 对~(7.6.17) 式用分部积分法，试求证以 $\varepsilon(p)$ 表示元激发的能量--动量关系时，元激发的有效质量为：
+  \[
+    m_{\text{有效}} = \left\langle\frac{1}{3p^{2}}\left\{\frac{\mathrm{d}}{\mathrm{d}p}\left(p^{4}\frac{\mathrm{d}p}{\mathrm{d}\varepsilon}\right)\right\}\right\rangle.
+  \]
+  试通过下列例子：(i) 理想气体粒子；(ii) 声子；(iii) 旋子，验证上述结果的正确性。
+\end{enumerate}

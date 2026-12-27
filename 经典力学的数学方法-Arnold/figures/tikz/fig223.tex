@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Left: Triangle with sides a_1, a_2, a_3 and opposite angles alpha_1, alpha_2, alpha_3
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (2.8, 0);
+    \coordinate (C) at (1.05, 1.55);
+
+    \draw[thick] (A) -- (B) -- (C) -- cycle;
+    \node[left=2pt] at ($(A)!0.5!(C)$) {$a_2$};
+    \node[below=2pt] at ($(A)!0.5!(B)$) {$a_3$};
+    \node[above right=1pt] at ($(B)!0.5!(C)$) {$a_1$};
+
+    % Angle arcs
+    \pic[draw, angle radius=0.42cm, angle eccentricity=1.45, font=\footnotesize] {angle=B--A--C};
+    \node[font=\footnotesize] at (0.58, 0.25) {$\alpha_1$};
+    \pic[draw, angle radius=0.45cm, angle eccentricity=1.45, font=\footnotesize] {angle=C--B--A};
+    \node[font=\footnotesize] at (2.15, 0.22) {$\alpha_2$};
+    \pic[draw, angle radius=0.38cm, angle eccentricity=1.45, font=\footnotesize] {angle=A--C--B};
+    \node[font=\footnotesize] at (1.08, 0.96) {$\alpha_3$};
+  \end{scope}
+
+  % Right: Vector sum a_1 e^{i w_1 t} + a_2 e^{i w_2 t} + a_3 e^{i w_3 t}
+  \begin{scope}[shift={(4.3, 0)}]
+    \coordinate (O) at (0, 0);
+    \coordinate (P1) at (1.35, 0.35);
+    \coordinate (P2) at (2.35, 1.25);
+    \coordinate (P3) at (3.25, 0.85);
+
+    \draw[->, thick, blue!75!black] (O) -- (P1) node[midway, below] {$a_1$};
+    \draw[->, thick, blue!75!black] (P1) -- (P2) node[midway, above left=-1pt] {$a_2$};
+    \draw[->, thick, blue!75!black] (P2) -- (P3) node[midway, above right=-1pt] {$a_3$};
+    \draw[->, dashed, red!70!black] (O) -- (P3);
+    \fill (O) circle (1.5pt);
+  \end{scope}
+\end{tikzpicture}

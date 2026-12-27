@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Interface
+  \draw[thick] (-2.4,0) -- (2.4,0);
+  % Normal
+  \draw[dashed, thin] (0,-2.4) -- (0,2.2);
+  % Incident white ray (40 deg)
+  \draw[thick, ->] (-1.68,2.0) -- (-0.84,1.0);
+  \draw[thick] (-0.84,1.0) -- (0,0);
+  % Reflected ray (no dispersion, 40 deg)
+  \draw[thick, ->] (0,0) -- (0.84,1.0);
+  \draw[thick] (0.84,1.0) -- (1.68,2.0);
+  % Refracted rays (dispersion: C red bends least, D yellow, F blue bends most)
+  \draw[thick, red!75!black, ->] (0,0) -- (1.28,-2.2) node[right, font=\small] {C};
+  \draw[thick, orange!85!black, ->] (0,0) -- (1.06,-2.25) node[below right, font=\small] {D};
+  \draw[thick, blue!75!black, ->] (0,0) -- (0.82,-2.3) node[below, font=\small] {F};
+  % Medium hatch marks
+  \foreach \x/\y in {-1.6/-0.6, -1.0/-1.6, -0.2/-1.8, 1.8/-0.7, 1.7/-1.7} {
+    \draw[thin, black!45] (\x,\y) -- ++(0.14,0.14) ++(-0.07,-0.20) -- ++(0.14,0.14);
+  }
+\end{tikzpicture}

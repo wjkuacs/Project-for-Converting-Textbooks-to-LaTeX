@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 空间截面 R^3 平行四边形
+  \fill[blue!5!white] (0, 0) -- (1.15, 0.78) -- (1.15, 2.88) -- (0, 2.10) -- cycle;
+  \draw[thick, blue!65!black] (0, 0) -- (1.15, 0.78) -- (1.15, 2.88) -- (0, 2.10) -- cycle;
+  \node[blue!80!black] at (0.32, 2.02) {$\R^3$};
+
+  % 时间轴 R
+  \draw[->, thick, black!80] (0, 0) -- (4.25, 0) node[right=2pt] {$\R$};
+
+  % 两条世界线（横跨时间轴并相交）
+  \draw[very thick, blue!75!black]
+    (0.68, 1.86) .. controls (1.65, 1.82) and (2.60, 1.04) .. (3.95, 1.06);
+  \fill[blue!75!black] (0.68, 1.86) circle (1.5pt);
+
+  \draw[very thick, blue!75!black]
+    (0.48, 0.96) .. controls (1.55, 1.02) and (2.55, 1.98) .. (3.95, 1.96);
+  \fill[blue!75!black] (0.48, 0.96) circle (1.5pt);
+\end{tikzpicture}

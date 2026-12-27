@@ -1,0 +1,170 @@
+\chapter{泛函的变分}
+
+\begin{remark}[第五篇引语]
+我们在前一篇介绍数学物理方程时曾指出，一个物理系统的物理量或场量，其满足的方程不仅可由实验定律得到，还可以通过另一途径，即从理论中根据物理系统所必须满足的物理规则（如在相对论的系统中必须满足 Lorentz（洛伦兹）不变性，在有规范变换的系统中要求满足规范不变性等）构造系统的 Lagrange 量（拉格朗日量，或简称拉氏量）或系统的 Hamilton 量（哈密顿量），由变分原理导出物理系统满足的运动方程。也可由此出发，根据系统的某些对称性，去研究与这些对称性相关的该物理系统的某些特性。这种研究方法，在复杂的物理系统和量子理论的研究中尤为重要，它是物理理论研究最基本的方法之一。在本篇中我们将介绍这一理论研究方法的数学基础——变分法。
+\end{remark}
+
+\section{泛函的概念}
+
+“泛函”这一概念是“函数”概念的推广。我们知道函数（单变量函数）是指由数域 $K$（通常是实数域 $\mathbb{R}$ 或复数域 $\mathbb{C}$）到 $K$ 上的映射。泛函从较广的意义上可定义为从线性空间 $L$ 到数域 $K$ 上的映射，记为 $F[L]$：
+\begin{equation}
+  F[L]\colon L \to K
+\end{equation}
+线性空间当然包含了 $\mathbb{R}^n, \mathbb{C}^n$ 和定义在它们上面的函数空间，例如 Hilbert 空间。
+
+在本课程中所介绍的泛函是狭义的泛函而且是实泛函，它是指实函数的集合到实数域上的映射。设定义在 $\mathbb{R}^n$ 上 $k$ 阶连续可微的实函数的集合记为 $C^k(\mathbb{R}^n)$，则此映射记为
+\begin{equation}
+  C^k(\mathbb{R}^n) \to \mathbb{R}
+\end{equation}
+若 $x \in \mathbb{R}^n$（$x$ 为浓缩写法，即 $x = (x_1, x_2, \cdots, x_n)$），$y(x)$ 为定义在 $n$ 维实空间中 $k$ 阶连续可微的实函数，$y(x) \in C^k(\mathbb{R}^n)$，则泛函 $F[y(x)]$ 为
+\begin{equation}
+  F[y(x)]\colon y(x) \mapsto a, \quad a \in \mathbb{R}
+\end{equation}
+$y(x)$ 称为泛函 $F[y(x)]$ 的宗量，泛函的定义域称为容许函数类。上式表示，对于容许函数类中的每一个确定的函数 $y(x)$，泛函 $F[y(x)]$ 有一确定的实数值 $a$。我们在本课程介绍的实泛函只是泛函中较为简单的一类。实际上泛函对我们并不陌生，我们在数学分析中所接触到的大量的定积分，就是泛函的例子，如一维空间中的函数 $y(x)$ 的定积分就是泛函 $F[y(x)]$：
+\begin{equation}
+  F[y(x)] = \int_a^b y(x)\,\mathrm{d}x
+\end{equation}
+对于不同的 $y(x)$，这一积分值不同，这一泛函 $F$ 就是定积分这种映射，它把 $y(x)$ 具体地映射到一个实数值，即定积分值上。
+
+通俗地讲，“泛函”就是以一类函数作为自变量的函数，或简单地说泛函就是函数的函数。
+
+\section{泛函的变分}
+
+类似在数学分析中用函数的微分来表示一个函数增量的线性主部一样，我们在这里要引入泛函变分的概念。
+
+首先，我们要对泛函 $F[y(x)]$ 的宗量（或称自变量）$y(x)$，引入“接近度”的概念。设宗量 $y(x)$ 都是定义在区域 $\Omega \subset \mathbb{R}^n$ 上的函数，对于某一宗量 $y_0(x)$，若有另一个宗量 $y(x)$ 非常地接近它，即在它们定义域 $\Omega$ 内，对于一切 $x \in \Omega$，存在着一个大于零的小量 $\delta$，使得 $y(x)$ 与 $y_0(x)$ 之差的模
+\[
+  |y(x) - y_0(x)| < \delta
+\]
+我们称宗量 $y(x)$ 与 $y_0(x)$ 有零阶的接近度。
+
+同样地，对于 $y(x)$ 和 $y_0(x)$ 的一阶微商，若
+\[
+  |y'(x) - y_0'(x)| < \delta
+\]
+（同时满足零阶接近度），我们称宗量 $y(x)$ 与 $y_0(x)$ 有一阶的接近度。
+
+若对 $y(x)$ 与 $y_0(x)$ 的各阶微商直至 $k$ 阶微商，有
+\[
+  |y^{(k)}(x) - y_0^{(k)}(x)| < \delta
+\]
+我们称 $y(x)$ 与 $y_0(x)$ 有 $k$ 阶的接近度。
+
+为什么要引入“接近度”的概念呢？回想数学分析中函数微分的概念，它要求一个定义在 $\mathbb{R}^n$ 上的函数 $f(x)$，$x \in \Omega \subset \mathbb{R}^n$，当 $f(x)$ 中的自变量 $x$ 趋于 $x_0$ 时，即 $|x - x_0| < \delta$（此处的 $\delta$ 是一个 $n$ 维球的半径），只要自变量在这个小球内，就可对函数 $f(x)$ 进行分析。但泛函 $F[y(x)]$ 比数学分析中的函数微分要复杂得多，它对泛函 $F$ 的宗量 $y(x)$ 的要求严格得多。根据泛函分析的需要，不但要求宗量的变化 $|y(x) - y_0(x)| < \delta$，即 $y(x)$ 与 $y_0(x)$ 的比较要落到 $\delta$ 的区间内，而且由于泛函的变分要涉及对 $y(x)$ 的微商（指对所有坐标 $x$ 的偏微商），即要求 $y(x)$ 的“形状”也要与 $y_0(x)$ 的“形状”“差不多”，才有一阶的接近度，否则 $y'(x)$ 的变化很大，与 $y_0'(x)$ 之差就超过 $\delta$。因此在泛函分析中对宗量 $y(x)$ 变化的要求是较高的。如果在运算中涉及高阶微商，就需要有高阶的接近度。
+
+下面我们以一维 $x$ 的宗量函数 $y(x)$ 为例，从图形看接近度的概念：图 21.2.1 表示 $y(x)$ 与 $y_0(x)$ 为零阶接近度，图 21.2.2 表示 $y(x)$ 与 $y_0(x)$ 有一阶接近度。
+
+\begin{center}
+  \begin{minipage}{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig21_2_1.tex}
+    \captionof{figure}{零阶接近度示意图}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig21_2_2.tex}
+    \captionof{figure}{一阶接近度示意图}
+  \end{minipage}
+\end{center}
+
+一般物理上对泛函变分宗量的要求只要有一阶或二阶接近度即可，当然有时也会涉及高阶接近度。但通常物理函数作为宗量，都是很“光滑”的函数，而且在容许函数类（即宗量的定义域）内，也都可满足变分分析的要求，因此就不再强调宗量变化的接近度问题。通常认为这些宗量的变分都存在，泛函对其宗量的连续偏微商也都存在。
+
+下面我们将给出泛函的连续性、线性泛函和泛函变分的概念。为讨论方便，下面我们仅讨论 $x \in \mathbb{R}$（一维实空间）的宗量 $y(x)$ 的情况。
+
+\begin{definition}
+如果对于一个任意给定的小正数 $\varepsilon$，可以找到这样的 $\delta$，当
+\begin{align*}
+  |y(x) - y_0(x)| &< \delta, \\
+  |y'(x) - y_0'(x)| &< \delta, \\
+  &\;\;\vdots \\
+  |y^{(k)}(x) - y_0^{(k)}(x)| &< \delta
+\end{align*}
+时，有
+\[
+  \bigl|F[y(x)] - F[y_0(x)]\bigr| < \varepsilon,
+\]
+我们称泛函 $F[y(x)]$ 在 $y(x) = y_0(x)$ 处是 $k$ 阶接近的连续泛函。其中 $y \in C^k(\Omega)$，$\Omega \subset \mathbb{R}$，以下讨论全属于这一条件。
+\end{definition}
+
+\begin{definition}
+如果泛函 $F[y(x)]$ 满足
+\begin{equation}
+  F\bigl[ay_1(x) + by_2(x)\bigr] = aF[y_1(x)] + bF[y_2(x)]
+\end{equation}
+我们称泛函 $F[y(x)]$ 为线性泛函。
+\end{definition}
+
+\begin{definition}
+泛函 $F[y(x)]$ 的宗量 $y(x)$ 的增量 $\Delta y(x)$ 是指两个函数之间的差：
+\begin{equation}
+  \Delta y = y(x) - y_0(x)
+\end{equation}
+当 $y(x)$ 与 $y_0(x)$ 是零阶或 $k$ 阶接近的，则
+\begin{equation}
+  \delta y = y(x) - y_0(x)
+\end{equation}
+称为泛函 $F[y(x)]$ 的宗量 $y(x)$ 的变分，$\delta y$ 仍为 $x$ 的函数，并且有
+\begin{equation}
+  (\delta y)^{(k)} = y^{(k)}(x) - y_0^{(k)}(x) = \delta y^{(k)}(x), \quad k = 1, 2, \dots
+\end{equation}
+\end{definition}
+
+\begin{definition}[泛函的变分]
+对泛函 $F[y(x)]$，
+\begin{equation}
+  \Delta F[y(x)] = F\bigl[y(x) + \Delta y\bigr] - F[y(x)]
+\end{equation}
+称为泛函的增量。
+
+若泛函的增量可表示为
+\begin{equation}
+  \Delta F[y(x)] = L\bigl[y(x), \delta y\bigr] + \beta\bigl(y(x), \delta y\bigr)\cdot\max|\delta y|
+\end{equation}
+其中 $L[y(x), \delta y]$ 对于 $\delta y$ 是线性泛函，且
+\[
+  \lim_{\max|\delta y|\to 0} \beta\bigl(y(x), \delta y\bigr) = 0,
+\]
+则 $L[y(x), \delta y]$ 称为对于 $\delta y$ 的泛函增量 $\Delta F$ 中的线性主部，我们称 $L[y(x), \delta y]$ 为泛函 $F[y(x)]$ 的变分，记为
+\begin{equation}
+  \delta F[y(x)] = L\bigl[y(x), \delta y\bigr]
+\end{equation}
+\end{definition}
+
+上面给出了泛函变分的定义，但如何来计算泛函的变分，就要考虑泛函的变分与函数微商之间的关系。
+
+首先我们考虑数学分析中函数 $y(x)$ 的微分，我们以单变量函数 $y(x)$ 为例，当自变量 $x$ 与其小增量 $\Delta x$ 固定时，我们引入参量 $\alpha$。考虑带参数 $\alpha$ 的函数 $y(x + \alpha\Delta x)$，有
+\begin{equation}
+  y(x + \alpha\Delta x)\big|_{\alpha=1} = y(x + \Delta x), \qquad y(x + \alpha\Delta x)\big|_{\alpha=0} = y(x)
+\end{equation}
+我们有
+\begin{equation}
+  \left.\frac{\partial}{\partial\alpha}y(x + \alpha\Delta x)\right|_{\alpha=0} = \left.\left[y'(x + \alpha\Delta x)\cdot\frac{\partial}{\partial\alpha}(x + \alpha\Delta x)\right]\right|_{\alpha=0} = y'(x)\cdot\mathrm{d}x = \mathrm{d}y
+\end{equation}
+这说明函数 $y(x)$ 的微分可看成带参数 $\alpha$ 的函数 $y(x + \alpha\Delta x)$ 对 $\alpha$ 的微商在 $\alpha = 0$ 点的值。
+
+根据这一思路，我们可以把泛函 $F[y(x)]$ 的变分 $\delta F$ 看成带参数 $\alpha$ 的泛函 $F[y(x) + \alpha\delta y]$ 对 $\alpha$ 的微商在 $\alpha = 0$ 点的值，$\alpha \in [0, 1]$：
+\begin{equation}
+  \delta F[y(x)] = \left.\frac{\partial}{\partial\alpha}F\bigl[y(x) + \alpha\delta y\bigr]\right|_{\alpha=0}
+\end{equation}
+
+\begin{proof}
+\begin{align*}
+  \left.\frac{\partial}{\partial\alpha}F\bigl[y(x) + \alpha\delta y\bigr]\right|_{\alpha=0}
+  &= \lim_{\alpha\to 0}\frac{F[y(x) + \alpha\delta y] - F[y(x)]}{\alpha} \\
+  &= \lim_{\alpha\to 0}\frac{1}{\alpha}\Bigl\{L[y(x), \alpha\delta y] + \beta(y(x), \alpha\delta y)\,\alpha\max|\delta y|\Bigr\} \\
+  &= \lim_{\alpha\to 0}\Bigl\{L[y(x), \delta y] + \beta(y(x), \alpha\delta y)\max|\delta y|\Bigr\} \\
+  &= L[y(x), \delta y] = \delta F[y(x)],
+\end{align*}
+其中用到线性泛函 $L[y(x), \alpha\delta y] = \alpha L[y(x), \delta y]$，且 $\lim_{\alpha\to 0}\beta(y(x), \alpha\delta y) = 0$ 等性质。
+\end{proof}
+
+由偏微商的运算，(21.2.10) 式的右端为
+\begin{equation}
+  \left.\frac{\partial}{\partial\alpha}F\bigl[y(x) + \alpha\delta y\bigr]\right|_{\alpha=0} = \left.\frac{\partial F[y(x) + \alpha\delta y]}{\partial(y(x) + \alpha\delta y)}\cdot\frac{\partial(y(x) + \alpha\delta y)}{\partial\alpha}\right|_{\alpha=0} = \frac{\partial F[y(x)]}{\partial y}\cdot\delta y
+\end{equation}
+因此我们可得泛函的变分与微商运算的关系：
+\begin{equation}
+  \delta F[y(x)] = \frac{\partial F[y(x)]}{\partial y}\cdot\delta y(x)
+\end{equation}
+这是泛函 $F[y(x)]$ 的小增量的线性主部 $L[y(x), \delta y]$ 的表达式，是泛函变分最基本的运算法则。

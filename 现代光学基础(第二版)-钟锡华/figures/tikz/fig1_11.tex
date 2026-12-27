@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Ray curve from Q through M, N to P
+  \draw[thick] (0,0) .. controls (1.0,0.4) and (1.5,1.8) .. (2.1,3.2);
+  % Superimposed wave oscillation along the curve
+  \draw[thin, blue!65!black, decorate, decoration={snake, amplitude=2.5pt, segment length=9pt}]
+    (0,0) .. controls (1.0,0.4) and (1.5,1.8) .. (2.1,3.2);
+  \fill (0,0) circle (1.6pt) node[below, font=\small] {$Q$};
+  \fill (1.05,1.0) circle (1.6pt) node[left, font=\small] {$M$};
+  \fill (1.62,2.15) circle (1.6pt) node[left, font=\small] {$N$};
+  \fill (2.1,3.2) circle (1.6pt) node[left, font=\small] {$P$};
+  \draw[->, thick] (1.92,2.8) -- (2.1,3.2);
+\end{tikzpicture}

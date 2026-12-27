@@ -1,0 +1,54 @@
+\begin{tikzpicture}[font=\small]
+  % (a) 双谱线
+  \begin{axis}[
+    name=spec,
+    width=0.33\linewidth,
+    height=4.0cm,
+    axis lines=left,
+    xlabel={$k$},
+    ylabel={$A$},
+    xmin=0, xmax=5,
+    ymin=0, ymax=1.35,
+    xtick={2.1, 2.9},
+    xticklabels={$k_1$, $k_2$},
+    ytick={1.0},
+    yticklabels={$A$},
+    title={(a) 双谱线},
+    title style={yshift=2pt},
+    thick
+  ]
+    \draw[blue!75!black, line width=2pt] (axis cs:2.1,0) -- (axis cs:2.1,1.0);
+    \draw[red!75!black, line width=2pt] (axis cs:2.9,0) -- (axis cs:2.9,1.0);
+    \draw[<->, gray, thick] (axis cs:2.1,0.5) -- (axis cs:2.9,0.5) node[midway, above, font=\scriptsize] {$\Delta k$};
+  \end{axis}
+
+  % (b) 波拍波形
+  \begin{axis}[
+    name=beat,
+    at={(spec.east)}, anchor=west, xshift=1.1cm,
+    width=0.60\linewidth,
+    height=4.0cm,
+    axis lines=middle,
+    xlabel={$x$},
+    ylabel={$U$},
+    xmin=0, xmax=26,
+    ymin=-2.4, ymax=2.4,
+    xtick=\empty,
+    ytick={-2, 2},
+    yticklabels={$-2A$, $2A$},
+    title={(b) 合成波形——波拍},
+    title style={yshift=2pt},
+    thick
+  ]
+    % 包络线
+    \addplot[red!75!black, dashed, thick, domain=0:25.5, samples=160]
+      {2*cos(deg(0.25*x))};
+    \addplot[red!75!black, dashed, thick, domain=0:25.5, samples=160]
+      {-2*cos(deg(0.25*x))};
+    % 高频载波调制
+    \addplot[blue!75!black, thick, domain=0:25.5, samples=400]
+      {2*cos(deg(0.25*x))*cos(deg(3.0*x))};
+    % 推进箭头 v_g
+    \draw[->, >=Latex, red!75!black, thick] (axis cs:1.5,1.95) -- (axis cs:4.0,1.95) node[midway, above, font=\scriptsize] {$v_{\mathrm{g}}$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Stealth, line width=0.65pt, font=\small]
+  % 坐标轴
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-1.45, -1.25) node[left] {$x$};
+  \draw[->] (O) -- (2.75, 0) node[right] {$y$};
+  \draw[->] (O) -- (0, 3.15) node[left] {$z$};
+
+  % 圆柱面
+  \draw[line width=0.75pt] (-1.35, 0) -- (-1.35, 2.05);
+  \draw[line width=0.75pt] (1.35, 0) -- (1.35, 2.05);
+  \draw[line width=0.75pt] (0, 2.05) ellipse (1.35cm and 0.42cm);
+  \draw[dashed, thin] (1.35, 0) arc (0:180:1.35 and 0.42);
+  \draw[line width=0.75pt] (-1.35, 0) arc (180:360:1.35 and 0.42);
+
+  % 顶面上的点 P（右前方）
+  \coordinate (P) at (1.05, 1.79);
+  \coordinate (Pz) at (0, 1.79);
+  \coordinate (Pxy) at (1.05, -0.26);
+
+  \draw[thin] (Pz) -- (P) node[midway, below, inner sep=1.5pt] {$\rho$};
+  \draw[dashed, thin] (P) -- (Pxy) -- (O);
+  \fill (P) circle (1.3pt);
+  \node[above left, inner sep=1.5pt] at (O) {$O$};
+
+  % 角度 phi
+  \draw[thin] (-0.34, -0.29) arc (220.6:346:0.45);
+  \node[font=\footnotesize] at (0.04, -0.58) {$\varphi$};
+
+  % 基矢 e_rho, e_varphi, e_z
+  \draw[->, line width=0.95pt] (P) -- ++(0.65, -0.18) node[below, inner sep=1.5pt] {$\bm{e}_\rho$};
+  \draw[->, line width=0.95pt] (P) -- ++(0.45, 0.35) node[right, inner sep=1.5pt] {$\bm{e}_\varphi$};
+  \draw[->, line width=0.95pt] (P) -- ++(0, 0.72) node[left, inner sep=1.5pt] {$\bm{e}_z$};
+\end{tikzpicture}

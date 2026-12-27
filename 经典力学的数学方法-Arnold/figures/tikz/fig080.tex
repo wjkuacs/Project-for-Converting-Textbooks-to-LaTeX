@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  % 坐标轴 q_1, q_2
+  \draw[->] (-2.1,0) -- (2.2,0) node[right] {$q_1$};
+  \draw[->] (0,-2.1) -- (0,2.2) node[above] {$q_2$};
+
+  % 主轴 Q_1 (45°), Q_2 (135°)
+  \begin{scope}[rotate=45]
+    \draw[->] (-2.0,0) -- (2.15,0) node[above right=-1pt] {$Q_1$};
+    \draw[->] (0,-1.65) -- (0,1.75) node[above left=-1pt] {$Q_2$};
+    % 等位能椭圆：半轴 1 与 1/\sqrt{1+2\alpha}
+    \draw[thick, blue!70!black] (0,0) ellipse [x radius=1.45, y radius=0.72];
+    \draw[thin, blue!45!black] (0,0) ellipse [x radius=0.85, y radius=0.42];
+    % 半轴刻度与标注
+    \fill[blue!70!black] (1.45,0) circle (1.5pt) (0,-0.72) circle (1.5pt);
+    \node[below right=1pt] at (1.45,0) {$1$};
+    \coordinate (B) at (0,-0.72);
+    \coordinate (Ept) at (-1.15,0.44);
+  \end{scope}
+
+  % 椭圆方程与短半轴标注
+  \draw[<-, thin] (B) -- ++(0.65,-0.55) node[right] {$\dfrac{1}{\sqrt{1+2\alpha}}$};
+  \draw[<-, thin] (Ept) -- ++(-0.55,0.35) node[left] {$2U = 1$};
+\end{tikzpicture}

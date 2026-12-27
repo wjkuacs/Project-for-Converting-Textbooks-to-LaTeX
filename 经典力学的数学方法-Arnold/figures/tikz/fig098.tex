@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, scale=0.88, font=\small]
+  % 坐标轴
+  \draw[->] (-0.3,0) -- (5.4,0) node[right] {$t$};
+  \draw[->] (0,-0.3) -- (0,2.3) node[above] {$\omega(t)$};
+
+  % 平均频率水平虚线 \omega
+  \draw[dashed, gray!80!black] (0,1.35) node[left, black] {$\omega$} -- (5.0,1.35);
+
+  % 周期小幅振荡的瞬时频率曲线
+  \draw[thick, blue!75!black, domain=0:4.9, samples=120]
+    plot (\x, {1.35 + 0.35*cos(deg(\x*pi))});
+
+  % 周期标注 T = 2\pi/\nu（相邻两波峰之间：x=0 到 x=2，或 x=2 到 x=4）
+  \draw[dashed, gray] (2.0,1.7) -- (2.0,0.45);
+  \draw[dashed, gray] (4.0,1.7) -- (4.0,0.45);
+  \draw[<->] (2.0,0.6) -- (4.0,0.6) node[midway, below=1pt] {$T = \dfrac{2\pi}{\nu}$};
+\end{tikzpicture}

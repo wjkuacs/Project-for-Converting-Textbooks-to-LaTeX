@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  % (a) Spectrum plane
+  \begin{scope}[shift={(-3.6,0)}]
+    \draw[dashed, gray] (0,-1.1) -- (0,1.1);
+    \foreach \y/\r/\lbl in {0.8/1.1pt/$S_{+3}$, 0.4/1.5pt/$S_{+1}$, 0/2.6pt/$S_0$, -0.4/1.5pt/$S_{-1}$, -0.8/1.1pt/$S_{-3}$} {
+      \fill (0,\y) circle (\r);
+      \node[left] at (-0.12,\y) {\lbl};
+    }
+    \node at (0,-1.4) {(a)};
+  \end{scope}
+
+  % (b) Schlieren (block half + DC)
+  \begin{scope}[shift={(-1.8,0)}]
+    \foreach \y/\r in {0.8/1.1pt, 0.4/1.5pt, 0/2.6pt, -0.4/1.5pt, -0.8/1.1pt} {\fill (0,\y) circle (\r);}
+    \fill[black!85] (-0.45,-1.05) rectangle (0.45,0.12);
+    \node at (0,-1.4) {(b)};
+  \end{scope}
+
+  % (c) Schlieren (block half, keep DC)
+  \begin{scope}[shift={(0,0)}]
+    \foreach \y/\r in {0.8/1.1pt, 0.4/1.5pt, 0/2.6pt, -0.4/1.5pt, -0.8/1.1pt} {\fill (0,\y) circle (\r);}
+    \fill[black!85] (-0.45,-1.05) rectangle (0.45,-0.15);
+    \node at (0,-1.4) {(c)};
+  \end{scope}
+
+  % (d) Dark ground (block DC only)
+  \begin{scope}[shift={(1.8,0)}]
+    \foreach \y/\r in {0.8/1.1pt, 0.4/1.5pt, -0.4/1.5pt, -0.8/1.1pt} {\fill (0,\y) circle (\r);}
+    \fill[black!85] (-0.4,-0.14) rectangle (0.4,0.14);
+    \node at (0,-1.4) {(d)};
+  \end{scope}
+
+  % (e) Phase contrast (phase plate at DC)
+  \begin{scope}[shift={(3.6,0)}]
+    \foreach \y/\r in {0.8/1.1pt, 0.4/1.5pt, -0.4/1.5pt, -0.8/1.1pt} {\fill (0,\y) circle (\r);}
+    \draw[thick, fill=cyan!15] (-0.4,-1.05) rectangle (0.4,1.05);
+    \fill[red!65!black] (-0.4,-0.14) rectangle (0.4,0.14);
+    \node at (0,-1.4) {(e)};
+  \end{scope}
+\end{tikzpicture}

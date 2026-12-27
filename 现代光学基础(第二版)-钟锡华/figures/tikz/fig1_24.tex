@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  \coordinate (C) at (0,0);
+  \def\R{1.55}
+  \draw[thick] (C) circle (\R);
+  \coordinate (Q) at ({-2/3*\R},0);
+  \coordinate (Qp) at ({-3/2*\R},0);
+  \coordinate (O) at (\R,0);
+  \coordinate (M) at (65:\R);
+
+  % Object arc PQ and image arc P'Q'
+  \draw[thick, ->] (Q) -- ({-2/3*\R*cos(22)}, {2/3*\R*sin(22)}) node[above left, font=\scriptsize] {$P$};
+  \draw[thick, ->] (Qp) -- ({-3/2*\R*cos(22)}, {3/2*\R*sin(22)}) node[above left, font=\scriptsize] {$P'$};
+  \draw[dashed, thin] (C) -- ({-3/2*\R*cos(22)}, {3/2*\R*sin(22)});
+
+  % Optical axis
+  \draw[thin] (-2.9,0) -- (2.1,0);
+
+  % Rays
+  \draw[thick] (Q) -- (M);
+  \draw[dashed, thick] (Qp) -- (M);
+  \draw[thick, ->] (M) -- ($(Qp)!1.38!(M)$);
+  \draw[thin] (C) -- ($(C)!1.45!(M)$);
+
+  % Labels
+  \fill (Q) circle (1.5pt) node[below, font=\scriptsize] {$Q$};
+  \fill (Qp) circle (1.5pt) node[below, font=\scriptsize] {$Q'$};
+  \fill (C) circle (1.5pt) node[below, font=\scriptsize] {$C$};
+  \fill (O) circle (1.2pt) node[below right, font=\scriptsize] {$O$};
+  \node[above left, font=\scriptsize] at (M) {$M$};
+  \node[font=\scriptsize] at (-1.15,0.25) {$y$};
+  \node[font=\scriptsize] at (-2.42,0.52) {$y'$};
+  \node[font=\scriptsize] at (-0.6,0.20) {$u$};
+  \node[font=\scriptsize] at (-1.52,0.18) {$u'$};
+  \node[font=\scriptsize] at (0.28,0.58) {$r$};
+  \node[font=\scriptsize] at (0.22,1.12) {$i$};
+  \node[font=\scriptsize] at (0.78,1.56) {$i'$};
+  \node[font=\scriptsize] at (-0.35,0.92) {$n$};
+  \node[font=\scriptsize] at (-0.05,1.72) {$n'$};
+
+  % Dimensions
+  \draw[|<->|, thin] (Q|-0,-1.8) -- (C|-0,-1.8) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$s_0$};
+  \draw[|<->|, thin] (Qp|-0,-2.35) -- (C|-0,-2.35) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$s_0'$};
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=1.05]
+  % 有界区域 D
+  \draw[very thick, blue!75!black, fill=blue!3!white] (0, 0) circle (1.75);
+  \node[font=\small] at (0.85, 1.88) {$D$};
+
+  % 邻域 U（左侧）
+  \path[draw=blue!75!black, thick, fill=blue!15!white,
+        postaction={pattern=north east lines, pattern color=blue!65!black}]
+    (-1.05, 0.15) ellipse (0.36 and 0.48);
+  \node[font=\small] at (-1.08, 0.82) {$U$};
+
+  % g U（右上）
+  \path[draw=blue!75!black, thick, fill=blue!10!white,
+        postaction={pattern=north east lines, pattern color=blue!55!black}]
+    (0.32, 0.95) ellipse (0.48 and 0.25);
+  \node[font=\small] at (0.55, 0.50) {$gU$};
+
+  % g^2 U（右下）
+  \path[draw=blue!75!black, thick, fill=blue!10!white,
+        postaction={pattern=north east lines, pattern color=blue!55!black}]
+    (1.15, -0.15) .. controls (1.38, -0.05) and (1.42, -0.58) .. (1.02, -0.78)
+    .. controls (0.76, -0.82) and (0.78, -0.28) .. (1.15, -0.15) -- cycle;
+  \node[font=\small] at (0.52, -0.55) {$g^2 U$};
+
+  % g^k U（左下，与 U 相交！）
+  \path[draw=red!75!black, thick, fill=red!12!white, fill opacity=0.75,
+        postaction={pattern=north west lines, pattern color=red!65!black}]
+    (-1.12, 0.10) .. controls (-0.82, -0.12) and (-0.42, -0.52) .. (-0.35, -0.80)
+    .. controls (-0.45, -1.02) and (-0.85, -0.88) .. (-1.18, -0.42)
+    .. controls (-1.35, -0.18) and (-1.30, 0.18) .. (-1.12, 0.10) -- cycle;
+  \node[font=\small, red!75!black] at (-0.30, -0.18) {$g^k U$};
+
+  % 省略号
+  \node[font=\large] at (0.28, -1.25) {$\cdots$};
+\end{tikzpicture}

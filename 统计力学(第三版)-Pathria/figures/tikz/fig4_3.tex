@@ -1,0 +1,44 @@
+\begin{tikzpicture}[scale=0.95]
+  % Frame / axes
+  \draw[line width=0.8pt] (0,0) rectangle (4.3, 4.9);
+
+  % Key coordinates
+  \coordinate (Ps) at (0, 3.95);
+  \coordinate (SL_lambda) at (1.58, 4.22);
+  \coordinate (VL_lambda) at (1.88, 0.18);
+  \coordinate (TcPc) at (3.72, 1.38);
+
+  % Solid-liquid coexistence curve (flat at T=0, curving sharply upward)
+  \draw[line width=1.0pt]
+    (0, 3.95) -- (0.85, 3.95)
+    .. controls (1.35, 3.95) and (1.56, 4.10) .. (SL_lambda)
+    .. controls (1.72, 4.42) and (1.82, 4.68) .. (1.88, 4.9);
+
+  % Vapor-liquid coexistence curve (starts at 0, rises to critical point)
+  \draw[line width=1.0pt]
+    (0, 0.02) .. controls (0.95, 0.04) and (1.45, 0.08) .. (VL_lambda)
+    .. controls (2.55, 0.42) and (3.25, 0.85) .. (TcPc);
+
+  % Lambda line (dashed, nearly vertical slightly tilted left with P)
+  \draw[dashed, line width=0.8pt] (SL_lambda) -- (VL_lambda);
+
+  % Phase labels
+  \node[font=\small] at (0.82, 4.42) {$\mathrm{S}$};
+  \node[font=\small] at (1.02, 2.15) {超流};
+  \node[font=\small] at (2.78, 0.92) {$\mathrm{L}$};
+  \node[font=\small] at (3.18, 0.40) {$\mathrm{V}$};
+
+  % Ticks on axes
+  \draw[line width=0.6pt] (0, 3.95) -- (0.10, 3.95);
+  \draw[line width=0.6pt] (0, 1.38) -- (0.10, 1.38);
+  \draw[line width=0.6pt] (1.88, 0) -- (1.88, 0.10);
+  \draw[line width=0.6pt] (3.72, 0) -- (3.72, 0.10);
+
+  % Axis labels
+  \node[left=2pt, font=\small] at (0, 3.95) {$P_{s}$};
+  \node[left=2pt, font=\small] at (0, 1.38) {$P_{\mathrm{c}}$};
+  \node[left=3pt, font=\small] at (0, 2.65) {$P$};
+  \node[below=2pt, font=\small] at (1.88, 0) {$T_{\lambda}$};
+  \node[below=2pt, font=\small] at (3.72, 0) {$T_{\mathrm{c}}$};
+  \node[below=16pt, font=\small] at (2.15, 0) {$T$};
+\end{tikzpicture}

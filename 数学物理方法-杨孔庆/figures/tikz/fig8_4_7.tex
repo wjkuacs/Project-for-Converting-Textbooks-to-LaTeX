@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \draw[->] (-2.45, 0) -- (2.65, 0) node[below, inner sep=2pt] {$x$};
+  \draw[->] (0, -2.25) -- (0, 2.35) node[left, inner sep=2pt] {$\mathrm{i}y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % 钥匙孔围道（C_R 逆时针，割线上沿向右，下沿向左，C_delta 顺时针）
+  \def\R{1.75}
+  \def\r{0.42}
+  \def\ang{5}
+  \draw[line width=0.85pt, postaction={decorate},
+    decoration={markings,
+      mark=at position 0.25 with {\arrow{Stealth}},
+      mark=at position 0.55 with {\arrow{Stealth}},
+      mark=at position 0.72 with {\arrow{Stealth}},
+      mark=at position 0.90 with {\arrow{Stealth}}
+    }]
+    (\ang:\R) arc (\ang:360-\ang:\R)
+    -- (-\ang*3.5:\r)
+    arc (360-\ang*3.5:\ang*3.5:\r)
+    -- cycle;
+
+  % 孤立奇点
+  \fill (0.65, 0.85) circle (1.3pt) node[above right, font=\footnotesize] {$z_1$};
+  \fill (-0.55, 0.62) circle (1.3pt);
+  \fill (-0.65, -0.58) circle (1.3pt);
+  \fill (0.35, -1.05) circle (1.3pt) node[right, font=\footnotesize] {$z_k$};
+
+  \node[above left, font=\footnotesize] at (-1.35, 1.15) {$C_R$};
+  \node[below left, font=\footnotesize, fill=white, inner sep=0.6pt] at (-0.36, -0.34) {$C_\delta$};
+  \node[above, font=\footnotesize] at (0.85, 0.22) {$\delta$};
+\end{tikzpicture}

@@ -1,0 +1,41 @@
+% 图 8.2.4  电子偶素的能级图
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % 能量轴
+  \draw[->, thick] (-0.3,-0.2) -- (-0.3,4.8) node[above] {$E\text{ (eV)}$};
+  \draw[densely dashed, gray!70] (0,4.2) -- (7.0,4.2);
+  \node[left] at (-0.3,4.2) {$0$};
+  \node[right, font=\scriptsize] at (7.0,4.2) {电离阈};
+
+  % 左侧标注 n=1, n=2, n=3
+  \draw[thick, blue!75!black] (0.3,0.2) -- (2.2,0.2);
+  \node[left] at (-0.3,0.2) {$-6.8$};
+  \node[above, font=\scriptsize] at (1.25,0.2) {$n=1$};
+
+  \draw[thick, blue!75!black] (0.3,3.15) -- (2.2,3.15);
+  \node[left] at (-0.3,3.15) {$-1.7$};
+  \node[above, font=\scriptsize] at (1.25,3.15) {$n=2$};
+
+  \draw[thick, blue!75!black] (0.3,3.73) -- (2.2,3.73);
+  \node[left] at (-0.3,3.73) {$-0.76$};
+  \node[above, font=\scriptsize] at (1.25,3.73) {$n=3$};
+
+  % n=1 精细结构放大 (右下方)
+  \draw[densely dotted, gray] (2.2,0.2) -- (3.1,0.1);
+  \draw[densely dotted, gray] (2.2,0.2) -- (3.1,0.95);
+  \draw[very thick, red!75!black] (3.1,0.95) -- (5.2,0.95);
+  \node[right, font=\scriptsize] at (5.2,0.95) {$1\,^3S_1$（o-Ps, $\tau=142\text{ ns}$）};
+  \draw[very thick, blue!75!black] (3.1,0.10) -- (5.2,0.10);
+  \node[right, font=\scriptsize] at (5.2,0.10) {$1\,^1S_0$（p-Ps, $\tau=0.125\text{ ns}$）};
+  \draw[<->] (4.15,0.10) -- (4.15,0.95);
+  \node[right, font=\scriptsize, fill=white, inner sep=1pt] at (4.2,0.52) {$8.45\times 10^{-4}\text{ eV}$};
+
+  % n=2 精细结构放大 (右上方)
+  \draw[densely dotted, gray] (2.2,3.15) -- (3.1,2.5);
+  \draw[densely dotted, gray] (2.2,3.15) -- (3.1,3.5);
+  \draw[thick, red!75!black] (3.1,3.45) -- (5.0,3.45);
+  \node[right, font=\scriptsize] at (5.0,3.45) {$2\,^3S_1$};
+  \draw[thick, blue!75!black] (3.1,3.10) -- (5.0,3.10);
+  \node[right, font=\scriptsize] at (5.0,3.10) {$2\,^1S_0$};
+  \draw[thick, green!55!black] (3.1,2.82) -- (5.0,2.82);
+  \node[right, font=\scriptsize] at (5.0,2.82) {$2\,^1P_1,\; 2\,^3P_{2,1,0}$};
+\end{tikzpicture}

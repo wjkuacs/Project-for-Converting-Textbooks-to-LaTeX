@@ -1,0 +1,66 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 左图：球面与沿北纬 60° 相切的圆锥面
+  \begin{scope}[shift={(0,0)}]
+    \def\R{1.65}
+    \def\lam{55} % 视觉清晰度最佳的纬角示意
+    \pgfmathsetmacro{\yLat}{\R*sin(\lam)}
+    \pgfmathsetmacro{\rLat}{\R*cos(\lam)}
+    \pgfmathsetmacro{\yApex}{\R/sin(\lam)}
+
+    % 球面轮廓
+    \draw[thick] (0,0) circle (\R);
+    % 球面赤道参考（极细虚线）
+    \draw[very thin, dashed, gray!60] (-\R,0) arc (180:0:\R cm and 0.30cm);
+    \draw[very thin, gray!60] (-\R,0) arc (180:360:\R cm and 0.30cm);
+
+    % 相切圆锥的母线
+    \draw[thick] (0,\yApex) -- (-\rLat,\yLat);
+    \draw[thick] (0,\yApex) -- (\rLat,\yLat);
+    \fill (0,\yApex) circle (1.2pt);
+
+    % 纬线椭圆（前半实线，后半虚线）
+    \draw[dashed, thick] (\rLat,\yLat) arc (0:180:\rLat cm and 0.23cm);
+    \draw[thick,
+          postaction={decorate},
+          decoration={markings, mark=at position 0.32 with {\arrow{>}}}]
+      (-\rLat,\yLat) arc (180:360:\rLat cm and 0.23cm);
+
+    % 球面北极与经过起点的子午线示意
+    \draw[thin, gray!75] (0,\yApex) -- (0.35,\yLat-0.21);
+    % 起点处指向北极（沿锥面母线方向）的矢量
+    \coordinate (Pstart) at (0.35,\yLat-0.21);
+    \fill (Pstart) circle (1.3pt);
+    \draw[->, very thick, blue!75!black] (Pstart) -- ($(Pstart)!0.58!(0,\yApex)$);
+  \end{scope}
+
+  % 右图：将相切圆锥面展开为平面扇形
+  \begin{scope}[shift={(5.3, 0.25)}]
+    \def\L{1.65}
+    % 缺口 50° 置于下方：从 -65° 逆时针到 245°（共 310°）
+    \coordinate (O) at (0,0);
+    \fill (O) circle (1.3pt);
+
+    % 展开扇形边界
+    \draw[thick] (O) -- (-65:\L);
+    \draw[thick] (O) -- (245:\L);
+    \draw[thick,
+          postaction={decorate},
+          decoration={markings,
+            mark=at position 0.22 with {\arrow{>}},
+            mark=at position 0.72 with {\arrow{>}}}]
+      (-65:\L) arc (-65:245:\L);
+
+    % 缺口夹角虚弧示意
+    \draw[thin, dashed, gray!70] (-65:0.42) arc (-65:-115:0.42);
+
+    % 沿圆弧的平面平行移动矢量（统一朝向 115°，即起点 -65° 处指向顶点 O 的方向）
+    \foreach \ang in {-65, -15, 40, 100, 160, 210, 245}{
+      \fill (\ang:\L) circle (1.1pt);
+      \draw[->, thick, blue!75!black] (\ang:\L) -- ++(115:0.62);
+    }
+
+    % 终点 245° 处的“正北”（径向指向顶点 O，方向 65°）参考虚箭与偏转角弧
+    \draw[->, thin, dashed, gray!70!black] (245:\L) -- ++(65:0.62);
+    \draw[thin, red!75!black] (245:\L) ++(65:0.32) arc (65:115:0.32);
+  \end{scope}
+\end{tikzpicture}

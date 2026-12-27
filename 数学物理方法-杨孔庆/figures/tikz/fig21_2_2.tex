@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.95, >=stealth]
+  % Axes
+  \draw[->, line width=0.75pt] (-0.25, 0) -- (3.85, 0) node[below, font=\small] {$x$};
+  \draw[->, line width=0.75pt] (0, -0.2) -- (0, 2.55) node[left, font=\small] {$y$};
+  \node[below left, font=\small] at (0, 0) {$O$};
+
+  % Dashed verticals at a and b
+  \draw[dashed, gray!75, thin] (0.65, 0) -- (0.65, 0.72);
+  \draw[dashed, gray!75, thin] (3.15, 0) -- (3.15, 2.02);
+  \node[below, font=\small] at (0.65, -0.02) {$a$};
+  \node[below, font=\small] at (3.15, -0.02) {$b$};
+
+  % Base smooth curve y_0(x)
+  \draw[thick, color=blue!75!black, domain=0.65:3.15, samples=60, smooth]
+    plot (\x, {0.72 + 0.55*(\x-0.65) + 0.30*sin(2.5*(\x-0.65) r) - 0.10*(\x-0.65)^2});
+  % Smooth nearby curve y(x) (1st-order proximity, similar slope)
+  \draw[thick, color=red!75!black, domain=0.65:3.15, samples=60, smooth]
+    plot (\x, {0.72 + 0.55*(\x-0.65) + 0.30*sin(2.5*(\x-0.65) r) - 0.10*(\x-0.65)^2 + 0.11*sin(1.26*(\x-0.65) r)});
+
+  % Labels
+  \node[above, font=\small, inner sep=1pt] at (1.58, 1.56) {$y(x)$};
+  \node[below, font=\small, inner sep=1pt] at (2.15, 1.16) {$y_0(x)$};
+\end{tikzpicture}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=0.58\linewidth,
+    height=4.2cm,
+    axis lines=left,
+    xlabel={$k$},
+    ylabel={$a(k)$},
+    xmin=0, xmax=8,
+    ymin=0, ymax=1.25,
+    xtick={4.0},
+    xticklabels={$k_0$},
+    ytick={0.368, 1.0},
+    yticklabels={$a_0/\mathrm{e}$, $a_0$},
+    thick
+  ]
+    \addplot[blue!75!black, very thick, domain=0.2:7.8, samples=160]
+      {exp(-(x-4.0)^2)};
+    \draw[dashed, gray] (axis cs:4.0,0) -- (axis cs:4.0,1.0);
+    \draw[dashed, gray] (axis cs:0,0.368) -- (axis cs:5.0,0.368);
+    \draw[<->, >=Latex, red!75!black, thick] (axis cs:3.0,0.368) -- (axis cs:5.0,0.368) node[midway, below=2pt, fill=white, inner sep=1pt, font=\scriptsize] {$\Delta k = 2/\sqrt{\alpha}$};
+  \end{axis}
+\end{tikzpicture}

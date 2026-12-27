@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=Stealth, scale=0.88, font=\small]
+  % 坐标轴 \omega 与 \varepsilon
+  \draw[->] (-0.2,0) -- (6.2,0) node[right] {$\omega$};
+  \draw[->] (0,-1.85) -- (0,1.95) node[above] {$\varepsilon$};
+  \node[left] at (-0.1,0.55) {$\varepsilon \ll 1$};
+
+  % k=1 (\omega = 1/2): 线性楔形共振舌（最宽）
+  \fill[blue!22, draw=blue!75!black, thick]
+    (1.2,0) .. controls (1.38,0.65) and (1.58,1.25) .. (1.82,1.7)
+    -- (0.62,1.7) .. controls (0.85,1.25) and (1.02,0.65) .. (1.2,0) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (1.2,0) .. controls (1.38,-0.65) and (1.58,-1.25) .. (1.82,-1.7)
+    -- (0.62,-1.7) .. controls (0.85,-1.25) and (1.02,-0.65) .. (1.2,0) -- cycle;
+
+  % k=2 (\omega = 1): 二次尖舌
+  \fill[blue!22, draw=blue!75!black, thick]
+    (2.5,0) .. controls (2.52,0.75) and (2.68,1.35) .. (2.92,1.7)
+    -- (2.22,1.7) .. controls (2.38,1.35) and (2.48,0.75) .. (2.5,0) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (2.5,0) .. controls (2.52,-0.75) and (2.68,-1.35) .. (2.92,-1.7)
+    -- (2.22,-1.7) .. controls (2.38,-1.35) and (2.48,-0.75) .. (2.5,0) -- cycle;
+
+  % k=3 (\omega = 3/2): 更窄的高阶尖舌
+  \fill[blue!22, draw=blue!75!black, thick]
+    (3.8,0) .. controls (3.81,0.85) and (3.88,1.4) .. (4.02,1.7)
+    -- (3.66,1.7) .. controls (3.76,1.4) and (3.79,0.85) .. (3.8,0) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (3.8,0) .. controls (3.81,-0.85) and (3.88,-1.4) .. (4.02,-1.7)
+    -- (3.66,-1.7) .. controls (3.76,-1.4) and (3.79,-0.85) .. (3.8,0) -- cycle;
+
+  % k=4 (\omega = 2): 极窄共振舌
+  \fill[blue!22, draw=blue!75!black, thick]
+    (5.1,0) .. controls (5.105,1.0) and (5.14,1.48) .. (5.2,1.7)
+    -- (5.04,1.7) .. controls (5.08,1.48) and (5.095,1.0) .. (5.1,0) -- cycle;
+  \fill[blue!22, draw=blue!75!black, thick]
+    (5.1,0) .. controls (5.105,-1.0) and (5.14,-1.48) .. (5.2,-1.7)
+    -- (5.04,-1.7) .. controls (5.08,-1.48) and (5.095,-1.0) .. (5.1,0) -- cycle;
+
+  % 坐标刻度（带白底防止压线）
+  \node[fill=white, inner sep=1pt, above right=2pt] at (1.2,0) {$\frac{1}{2}$};
+  \node[fill=white, inner sep=1pt, above right=2pt] at (2.5,0) {$1$};
+  \node[fill=white, inner sep=1pt, above right=2pt] at (3.8,0) {$\frac{3}{2}$};
+  \node[fill=white, inner sep=1pt, above right=2pt] at (5.1,0) {$2$};
+\end{tikzpicture}

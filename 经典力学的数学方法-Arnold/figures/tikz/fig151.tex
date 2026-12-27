@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Left triangle: +sigma (counterclockwise)
+  \begin{scope}
+    \draw[blue!75!black, thick] (0,0) -- (2.1,0) -- (1.05,1.8) -- cycle;
+    \draw[->, red!75!black, thick] (0.72,0.38) arc (215:325:0.58);
+    \node at (1.05,0.82) {$\sigma$};
+  \end{scope}
+
+  % Right triangle: -sigma (clockwise)
+  \begin{scope}[shift={(3.2,0)}]
+    \draw[blue!75!black, thick] (0,0) -- (2.1,0) -- (1.05,1.8) -- cycle;
+    \draw[->, red!75!black, thick] (1.38,0.38) arc (325:215:0.58);
+    \node at (1.05,0.82) {$-\sigma$};
+  \end{scope}
+\end{tikzpicture}

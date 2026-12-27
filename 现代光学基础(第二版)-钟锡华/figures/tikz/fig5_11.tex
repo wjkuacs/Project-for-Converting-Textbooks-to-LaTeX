@@ -1,0 +1,48 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% Coordinate axes on the left
+\draw[->] (-0.4,1.2) -- (-0.4,2.6) node[above] {$x$};
+\draw[->] (-0.4,1.2) -- (0.3,1.2) node[right] {$y$};
+\draw[<->] (-0.15,0.65) -- (-0.15,1.15) node[midway,left] {$d$};
+
+% (a) Square holes
+\begin{scope}[shift={(0.7,0)}]
+  \foreach \y in {-1.35,-0.85,-0.35,0.15,0.65,1.15,1.65} {
+    \draw[thick] (-0.12,\y-0.12) rectangle (0.12,\y+0.12);
+  }
+  \node[below,align=center,font=\footnotesize] at (0,-1.85) {(a)\\$\tilde{u}_a(\theta_1,\theta_2)$};
+\end{scope}
+
+% (b) Circular holes
+\begin{scope}[shift={(2.6,0)}]
+  \foreach \y in {-1.35,-0.85,-0.35,0.15,0.65,1.15,1.65} {
+    \draw[thick] (0,\y) circle (0.12);
+  }
+  \node[below,align=center,font=\footnotesize] at (0,-1.85) {(b)\\$\tilde{u}_b(\theta_1,\theta_2)$};
+\end{scope}
+
+% (c) Triangular holes
+\begin{scope}[shift={(4.5,0)}]
+  \foreach \y in {-1.35,-0.85,-0.35,0.15,0.65,1.15,1.65} {
+    \draw[thick] (0,\y+0.13) -- (-0.13,\y-0.10) -- (0.13,\y-0.10) -- cycle;
+  }
+  \node[below,align=center,font=\footnotesize] at (0,-1.85) {(c)\\$\tilde{u}_c(\theta_1,\theta_2)$};
+\end{scope}
+
+% (d) Tilted bean/oval holes
+\begin{scope}[shift={(6.4,0)}]
+  \foreach \y in {-1.35,-0.85,-0.35,0.15,0.65,1.15,1.65} {
+    \begin{scope}[shift={(0,\y)},rotate=35]
+      \draw[thick] (0,0) ellipse (0.13 and 0.08);
+    \end{scope}
+  }
+  \node[below,align=center,font=\footnotesize] at (0,-1.85) {(d)\\$\tilde{u}_d(\theta_1,\theta_2)$};
+\end{scope}
+
+% (e) Irregular closed curves
+\begin{scope}[shift={(8.3,0)}]
+  \foreach \y in {-1.35,-0.85,-0.35,0.15,0.65,1.15,1.65} {
+    \draw[thick] plot[smooth cycle] coordinates {(-0.1,\y-0.06) (0.05,\y-0.11) (0.13,\y) (0.04,\y+0.11) (-0.08,\y+0.07)};
+  }
+  \node[below,align=center,font=\footnotesize] at (0,-1.85) {(e)\\$\tilde{u}_e(\theta_1,\theta_2)$};
+\end{scope}
+\end{tikzpicture}

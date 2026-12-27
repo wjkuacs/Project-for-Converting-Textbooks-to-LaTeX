@@ -1,0 +1,517 @@
+\chapter{*非线性数学物理方程初步}
+
+物理学发展至今，随着计算机的迅速发展，人们探索自然现象的手段已发展到用三大方法来研究物理规律，即物理实验的方法、理论物理的方法和计算机计算模拟的方法。但是三种方法都离不开数学物理方法，我们要用物理学的观点通过数学的方法，从理论上去研究自然界现象和物理实验中观测到的物理规律。由于观测到的这些自然现象和实验结果成因的复杂性，从本质上讲都是非线性现象。而我们前面介绍的线性空间和线性算子及线性数学物理方程，只是对这些现象和结果描述的一种线性近似。因此我们学习了解物理学中的非线性问题，对我们深入了解物理学的内容是十分必要和有益的。
+
+用非线性数学物理方程来描述非线性现象是一个非常大的领域，至今人们还在不断地探索研究中。而非线性数学物理方程涉及的面也非常广，通常我们遇到的有非线性常微分方程、非线性偏微分方程、非线性差分方程（通常又被称为非线性映射或非线性迭代方程）、非线性函数方程等等。
+
+自然界中的非线性现象是十分丰富多彩的，用来描述这些现象的非线性数学物理方程的解也是复杂多样的。由于非线性方程存在着非线性项，这种非线性项的自相互作用使得非线性方程的解变得十分复杂多样，求解非线性方程比求解线性方程要困难得多。非线性方程再也不存在线性微分方程理论中解的存在唯一性定理，线性微分方程中解的叠加性原理在非线性方程中已不复存在。
+
+举一个形式简单的非线性方程：
+\begin{equation}
+  u_t - au^2 = 0
+\end{equation}
+如果 $u_1$ 和 $u_2$ 都是该方程的解，即 $u_1$ 和 $u_2$ 都满足方程，则它们最简单的线性叠加 $u_1 + u_2$ 就不满足方程。容易验证，把 $u_1 + u_2$ 代入方程左边：
+\begin{align*}
+  (u_1 + u_2)_t - a(u_1 + u_2)^2
+  &= (u_1)_t - a(u_1)^2 + (u_2)_t - a(u_2)^2 - 2au_1 u_2 \\
+  &= -2au_1 u_2 \neq 0
+\end{align*}
+即 $u_1 + u_2$ 不是方程的解，这正是非线性项 $u^2$ 自相互作用的结果。
+
+迄今为止，我们对非线性方程解空间的结构和性质仍知之甚少，不能像线性方程那样用一种统一的方法来求解非线性方程。而且在大多数情况下，非线性方程的解析解很难求得，很多只能依赖于计算机的数值求解。
+
+半个世纪以来，由于科学技术的迅速发展，要求人们去探索出现的各种非线性现象逐渐增多，一大批科学工作者投入到非线性领域的研究中。因此对非线性数学物理方程的研究有了很大的进展。特别是用计算机来研究非线性差分迭代方程和对非线性发展方程（一类随时间演变的非线性偏微分方程）的研究，有了丰硕的成果。在对非线性发展方程的研究中，找到了一些构造解析解的方法。这些解析解能够去解释一些非线性的现象，大大地推进了人们对非线性现象物理机理的理解。
+
+在本章中，主要给出简单的非线性问题的概念，并介绍较为简单的求解非线性发展方程的方法。
+
+\section{Huygens（惠更斯）等时摆问题}
+
+大家所熟悉的重力摆，如图 20.1.1 所示，摆长为 $l$，摆锤质量为 $m$，摆运动轨迹 $s$ 为圆周的一段弧，故此摆也称为圆周摆。很容易由牛顿定律写出摆的运动方程：
+\begin{equation}
+  m\frac{\mathrm{d}^2 s}{\mathrm{d}t^2} = -\frac{\partial V}{\partial s}
+\end{equation}
+其中势能 $V$ 的形式为
+\begin{equation}
+  V = mgy(s)
+\end{equation}
+由于 $s = l\cdot\theta$，且 $l$ 为一常数，故变量 $s$ 可取为 $\theta$，即
+\begin{equation}
+  y(s) = y(\theta) = l(1 - \cos\theta)
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig20_1_1.tex}
+  \captionof{figure}{圆周摆（单摆）示意图}
+\end{center}
+
+因此很容易得到以 $\theta$ 为 $t$ 的函数 $\theta = \theta(t)$ 的运动方程——圆周摆方程：
+\[
+  ml\frac{\mathrm{d}^2\theta}{\mathrm{d}t^2} = -mg\sin\theta
+\]
+即
+\begin{equation}
+  \frac{\mathrm{d}^2\theta}{\mathrm{d}t^2} + \omega^2\sin\theta = 0
+\end{equation}
+其中 $\omega^2 = \dfrac{g}{l}$。
+
+这是一个非线性方程，当我们把 $\sin\theta$ 在 $\theta = 0$ 点展开时，方程可改写为
+\[
+  \frac{\mathrm{d}^2\theta}{\mathrm{d}t^2} + \omega^2\left(\theta - \frac{1}{3!}\theta^3 + \frac{1}{5!}\theta^5 - \dots\right) = 0 \tag{20.1.4$'$}
+\]
+如果摆的最大摆角 $\theta = \theta_0$，当 $\theta_0 \ll 1$ 时，$\sin\theta \sim \theta$，此时我们可以把这一非线性方程近似地线性化，方程变为
+\begin{equation}
+  \frac{\mathrm{d}^2\theta}{\mathrm{d}t^2} + \omega^2\theta = 0
+\end{equation}
+这就是人们所熟悉的线性单摆方程。由此方程可得到单摆的周期：
+\begin{equation}
+  \omega = \frac{2\pi}{T} = \sqrt{\frac{g}{l}}, \qquad T = 2\pi\sqrt{\frac{l}{g}}
+\end{equation}
+这一单摆的周期 $T$ 与 $\theta_0$ 的位置无关，它只是近似等时性的周期。这种近似的误差将在后面的计算中给出。
+
+现在我们来求非线性方程 (20.1.4) 式所表示的圆周摆准确的周期表达式。
+
+由方程 (20.1.4) 式两边乘 $\dfrac{\mathrm{d}\theta}{\mathrm{d}t}$，进行积分可得
+\begin{equation}
+  \left(\frac{\mathrm{d}\theta}{\mathrm{d}t}\right)^2 = 2\omega^2\cos\theta + c
+\end{equation}
+设方程 (20.1.4) 式的初始条件为
+\begin{equation}
+  \theta(t)\big|_{t=0} = 0
+\end{equation}
+且达到最大摆角 $\theta_0$ 时
+\begin{equation}
+  \left.\frac{\mathrm{d}\theta}{\mathrm{d}t}\right|_{\theta=\theta_0} = 0
+\end{equation}
+此条件相当于当 $t: 0 \to \dfrac{T}{4}$ 时，$\theta: 0 \to \theta_0$，即在 $\dfrac{1}{4}$ 周期时
+\begin{equation}
+  \left.\frac{\mathrm{d}\theta}{\mathrm{d}t}\right|_{t=\frac{T}{4}} = 0
+\end{equation}
+因此由 (20.1.9) 式即可定出 (20.1.7) 式中的 $c$：$c = -2\omega^2\cos\theta_0$，即可得
+\begin{equation}
+  \left(\frac{\mathrm{d}\theta}{\mathrm{d}t}\right)^2 = 2\omega^2(\cos\theta - \cos\theta_0)
+\end{equation}
+当 $t: 0 \to \dfrac{T}{4}$ 时，$\theta: 0 \to \theta_0$，$\theta_0 < \dfrac{\pi}{2}$，我们有
+\begin{equation}
+  \frac{\mathrm{d}\theta}{\mathrm{d}t} = \sqrt{2}\,\omega\sqrt{\cos\theta - \cos\theta_0}, \quad \omega = \sqrt{\frac{g}{l}}
+\end{equation}
+积分可得
+\begin{equation}
+  T = 2\sqrt{2}\sqrt{\frac{l}{g}}\int_0^{\theta_0} \frac{1}{\sqrt{\cos\theta - \cos\theta_0}}\,\mathrm{d}\theta
+\end{equation}
+% TODO: 原书 (20.1.13)、(20.1.14) 根号内印作 g/l，按量纲与 (20.1.6) 应为 l/g
+这是圆周摆周期的解析表达式。可看出 $T$ 是不等时的，它依赖于最大摆角 $\theta_0$。这个表达式可以化为第一类椭圆积分。$T$ 的级数表达式为
+\begin{equation}
+  T = 2\pi\sqrt{\frac{l}{g}}\left(1 + \frac{1}{4}\sin^2\frac{\theta_0}{2} + \frac{9}{64}\sin^4\frac{\theta_0}{2} + \dots\right)
+\end{equation}
+展开式的第一项即为线性单摆方程所给出的周期，而对 $\theta_0$ 依赖关系的误差可由后面的展开项进行估计。从上面圆周摆方程的严格解，我们得到了圆周摆不是等时摆的重要结论。
+
+Huygens 在 1673 年提出了等时摆的问题：重力摆应走什么样的弧线轨迹，才能使重力摆是严格的等周期的。Huygens 本人解决了此问题，给出了严格的等时摆的轨线是旋轮线即摆线。这是历史上第一个提出并完整解决的物理学的反问题。
+
+考察线性圆周摆方程的形式，对重力摆方程中的势 $V$ 取
+\begin{equation}
+  y(s) = \frac{s^2}{2l}
+\end{equation}
+则可以得到重力摆的方程为
+\begin{equation}
+  \frac{\mathrm{d}^2 s}{\mathrm{d}t^2} + \frac{g}{l}s = 0
+\end{equation}
+这是一个严格的关于 $s(t)$ 的等周期的振动方程，其周期 $T$ 为严格等时的：
+\begin{equation}
+  T = 2\pi\sqrt{\frac{l}{g}}
+\end{equation}
+什么样的轨线 $s$ 才能满足方程 $y(s) = \dfrac{s^2}{2l}$ 呢？
+
+观察一个半径为 $\dfrac{l}{4}$ 的圆在 $x$ 轴上作无滑动的纯滚动。$\varphi$ 为圆心角，圆上一点（例如起始时刻与 $x$ 轴相切的点）在 $x\text{-}y$ 平面上画出的轨迹，如图 20.1.2 所示，称为旋轮线，亦称摆线。
+
+\begin{center}
+  \input{figures/tikz/fig20_1_2.tex}
+  \captionof{figure}{旋轮线（摆线）的生成}
+\end{center}
+
+此旋轮线的轨线方程为
+\begin{align}
+  x &= \frac{l}{4}(\varphi - \sin\varphi) \\
+  y &= \frac{l}{4}(1 - \cos\varphi)
+\end{align}
+% TODO: 原书 (20.1.18) 印作 \frac{l}{4}(\varphi + \sin\varphi)，按 dx^2+dy^2=(l/4)^2(2-2\cos\varphi)d\varphi^2 对应倒置摆线；取 x=(l/4)(\varphi+\sin\varphi) 时对应顶点在 (0,0) 的等时摆线
+由
+\begin{equation}
+  \mathrm{d}s^2 = \mathrm{d}x^2 + \mathrm{d}y^2
+\end{equation}
+可得（对 $x = \dfrac{l}{4}(\varphi + \sin\varphi)$）：
+\[
+  \mathrm{d}s^2 = \left(\frac{l}{4}\right)^2 (2 + 2\cos\varphi)\,\mathrm{d}\varphi^2 \implies \mathrm{d}s = \frac{l}{2}\cos\frac{\varphi}{2}\,\mathrm{d}\varphi
+\]
+积分可得
+\begin{equation}
+  s = l\sin\frac{\varphi}{2}
+\end{equation}
+由 (20.1.19) 式可得
+\begin{equation}
+  y = \frac{l}{2}\sin^2\frac{\varphi}{2}
+\end{equation}
+则即可得到
+\[
+  y(s) = \frac{s^2}{2l}
+\]
+故旋轮线是严格的重力等时摆的轨线。
+
+对单摆问题的研究说明了真实的物理过程是非线性的，线性化的物理模型是真实物理过程的一种线性近似。能够线性化的物理过程，其线性化模型反映了物理过程的主要性质。由于对线性空间的性质我们了解比较透彻，给我们的研究带来了极大的方便。
+
+\section{KdV 方程和孤立波}
+
+KdV 方程的孤立波解，是用非线性方程来描述自然界中非线性现象的典型范例。
+
+1844 年，在英国科学促进协会的会议上，英国科学家、造船工程师 J. S. Russell（卢舍）提交了题为 ``Report on Waves''（波的报导）的报告。讲述了他在 1834 年观察到的一个奇特的波动现象。他观察到由马拉着的船在一条狭窄平静的运河中行驶，当船突然停止行驶时，船头所推出的巨大水波浪快速地滚滚向前，而且保持了轮廓分明的外形，以不变的形状和速度沿着运河向前运动。他骑马一直跟踪观察该奇特的水波，在离产生水波处约 1--2 英里的运河拐弯处水波才消失。Russell 把这一奇特的波的运动形式称为孤立波。这是第一次对孤立波的描述。
+
+1895 年，瑞典的数学教授 Korteweg（科特伟）和他的博士生 de Vries（德富里斯）通过对浅水波方程的研究，给出了浅水波单向传播的非线性方程即 KdV（Korteweg-de Vries）方程：
+\begin{equation}
+  \frac{\partial u}{\partial t} = \frac{3}{2}\sqrt{\frac{g}{h}}\frac{\partial}{\partial x}\left(\frac{1}{2}u^2 + \frac{2}{3}\alpha u + \frac{1}{3}\sigma\frac{\partial^2 u}{\partial x^2}\right)
+\end{equation}
+其中 $u = u(x,t)$ 为相对于静止水面的波峰的高度，$h$ 是静水的深度，$g$ 是重力加速度，$\alpha$ 和 $\sigma$ 是与水的密度、表面张力等特性相关的常数。由这一方程得到一维的孤立波的行波解。这是第一个描写孤立波的数学模型。
+
+我们作如下变换代入方程 (20.2.1) 式：
+\begin{equation}
+  u \to \frac{1}{2}u - \frac{1}{3}\alpha, \quad x \to -\frac{x}{\sigma}, \quad t \to \frac{1}{2}\sqrt{\frac{g}{h\sigma}}\,t
+\end{equation}
+就得到了现在大家熟悉的 KdV 方程的基本形式：
+\begin{equation}
+  \frac{\partial u}{\partial t} + 6u\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3} = 0
+\end{equation}
+下面就讨论 KdV 方程 (20.2.3) 式的孤立波解。
+
+解：设方程具有行波解的形式：
+\begin{equation}
+  u(x,t) = w(\xi), \qquad \xi = x - at
+\end{equation}
+其中 $a$ 为常数，且要求 $w(\xi)$ 具有边界性质：当 $\xi \to \pm\infty$ 时，$w,\ \dfrac{\mathrm{d}w}{\mathrm{d}\xi},\ \dfrac{\mathrm{d}^2 w}{\mathrm{d}\xi^2}$ 均趋于零。由
+\[
+  \frac{\partial u}{\partial t} = \frac{\mathrm{d}w}{\mathrm{d}\xi}\cdot\frac{\partial\xi}{\partial t} = -aw'\ \left(w' = \frac{\mathrm{d}w}{\mathrm{d}\xi}\right), \qquad \frac{\partial u}{\partial x} = w', \qquad \frac{\partial^3 u}{\partial x^3} = w'''
+\]
+则方程 (20.2.3) 式变为
+\begin{equation}
+  -aw' + 6ww' + w''' = 0
+\end{equation}
+对此式进行积分，得
+\begin{equation}
+  -aw + 3w^2 + w'' = c_1
+\end{equation}
+$c_1$ 为一积分常数，由 $w$ 的边界性质可知，$c_1 = 0$，故得
+\begin{equation}
+  -aw + 3w^2 + w'' = 0
+\end{equation}
+将此方程两边乘以 $w'$ 再积分一次，可得
+\begin{equation}
+  -\frac{a}{2}w^2 + w^3 + \frac{1}{2}w'^2 = c_2
+\end{equation}
+由 $w$ 的边界性质，可定出 $c_2 = 0$，即得方程
+\begin{equation}
+  -\frac{a}{2}w^2 + w^3 + \frac{1}{2}w'^2 = 0
+\end{equation}
+即
+\begin{equation}
+  w'^2 = w^2(a - 2w)
+\end{equation}
+由此方程可知，当 $w = \dfrac{a}{2}$ 时，$w' = 0$，即 $w = \dfrac{a}{2}$ 为极值。同时将 $w = \dfrac{a}{2}$ 代入 (20.2.7) 式，可知
+\begin{equation}
+  w'' = -\frac{a^2}{4} < 0
+\end{equation}
+故可知，$w = \dfrac{a}{2}$ 为 $w$ 的极大值。我们可定性地知道：当 $\xi$ 由 $-\infty$ 变到 $\infty$ 时，$w(\xi)$ 由零开始变到极大值 $w = \dfrac{a}{2}$，之后又下降变到零，这是一个孤立波的图像。
+
+由于 $w = \dfrac{a}{2}$ 为极大值，故
+\begin{equation}
+  a - 2w \geqslant 0
+\end{equation}
+由 (20.2.10) 式可得
+\begin{equation}
+  \frac{\mathrm{d}w}{\mathrm{d}\xi} = w\sqrt{a - 2w}
+\end{equation}
+即可求得
+\[
+  -\frac{2}{\sqrt{a}}\tanh^{-1}\!\left(\sqrt{1 - \frac{2w}{a}}\right) = \xi + c \implies \sqrt{1 - \frac{2w}{a}} = \tanh\!\left[-\frac{\sqrt{a}}{2}(\xi + c)\right]
+\]
+最后得
+\begin{equation}
+  w(\xi) = \frac{a}{2}\operatorname{sech}^2\!\left[\frac{1}{2}\sqrt{a}(\xi + c)\right]
+\end{equation}
+其中 $c$ 为任意常数，取 $c = -\xi_0$，其图像如图 20.2.1 所示。$\xi_0$ 为任一值时，就得到此图像，且 $w(\xi)$ 在 $\xi_0$ 处有极大值为 $\dfrac{a}{2}$。这就是孤立波解的图像。这一解为 KdV 方程的行波解。
+
+\begin{center}
+  \input{figures/tikz/fig20_2_1.tex}
+  \captionof{figure}{KdV 方程的孤立波解}
+\end{center}
+
+下面我们简单定性地从物理上分析孤立波的传播。一个孤立波的波形（包括其他任何一个局域的波形）都可以通过 Fourier 分析变成多个不同频率的正弦波（或余弦波）的叠加。这些不同频率的正弦波在介质中传播时，会发生频散（即色散），即不同频率的波在介质中是以不同速度传播的，最终导致原来的波形的变化，KdV 方程中的频散项，即方程 (20.2.3) 式中的第三项，正是这一现象的体现。但由于有非线性项的自相互作用，把这些色散的波聚拢起来。从数学上看即非线性项的自相互作用抵消了色散项的作用，因此能够使孤立波的波形保持不变地向前传播。如何使色散的波又聚拢起来，是至今仍在探讨的问题，也是人们对非线性现象继续深入研究的兴趣点之一。
+
+\section{一类非线性方程的齐次平衡解法}
+
+由于描述非线性现象的非线性方程的领域太广，方法繁多，我们仅以一维的非线性方程为例，做一些初步的介绍。
+
+\subsection{部分物理学中常出现的一维非线性发展方程}
+
+\noindent\textbf{1. KdV（Korteweg-de Vries）方程}
+\begin{equation}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + \beta\frac{\partial^3 u}{\partial x^3} = 0
+\end{equation}
+这是描述有色散（也称频散）的流体力学的方程，$\dfrac{\partial^3 u}{\partial x^3}$ 为色散项，$\beta$ 称为色散系数。
+
+\noindent\textbf{2. 广义热传导方程}
+\begin{equation}
+  \frac{\partial u}{\partial t} - k\frac{\partial}{\partial x}\!\left(u^n\frac{\partial u}{\partial x}\right) = 0
+\end{equation}
+其中 $k$ 为导温系数，$n$ 为一常数。
+
+\noindent\textbf{3. Burgers 方程}
+\begin{equation}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} - \alpha\frac{\partial^2 u}{\partial x^2} = 0
+\end{equation}
+其中 $\alpha > 0$ 为耗散系数，这是描述有耗散的非线性输运方程。
+
+\noindent\textbf{4. KdV-Burgers 方程}
+\begin{equation}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} - \alpha\frac{\partial^2 u}{\partial x^2} + \beta\frac{\partial^3 u}{\partial x^3} = 0
+\end{equation}
+其中 $\alpha$ 为耗散系数，$\beta$ 为色散系数。这是描述既有耗散又有色散的非线性物理系统的方程。
+
+\noindent\textbf{5. KdV-Burgers-Kuramoto 方程（又称为 gKS 方程）}
+\begin{equation}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} + \alpha\frac{\partial^2 u}{\partial x^2} + \beta\frac{\partial^3 u}{\partial x^3} + \gamma\frac{\partial^4 u}{\partial x^4} = 0
+\end{equation}
+其中 $\alpha$ 为耗散系数，$\beta$ 为色散系数，$\gamma$ 为不稳定作用系数。此方程用来描述带有耗散、色散和不稳定作用的系统，可用来描述化学反应扩散系统。
+
+\noindent\textbf{6. Fisher 方程}
+\begin{equation}
+  \frac{\partial u}{\partial t} - \alpha\frac{\partial^2 u}{\partial x^2} - \gamma u(1 - u) = 0
+\end{equation}
+其中 $\alpha$ 为扩散系数，$\gamma$ 为反应系数。此方程又称为非线性反应扩散方程。
+
+\noindent\textbf{7. Boussinesq 方程}
+\begin{equation}
+  \frac{\partial^2 u}{\partial t^2} - a^2\frac{\partial^2 u}{\partial x^2} - \alpha\frac{\partial^4 u}{\partial x^4} - \beta\frac{\partial^2 u^2}{\partial x^2} = 0
+\end{equation}
+其中 $a^2, \alpha, \beta$ 均为大于零的常数。这是描述非线性波动的方程。
+
+\noindent\textbf{8. 激波方程}
+\begin{equation}
+  \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} = 0
+\end{equation}
+这一形式简单的方程，是描述带有奇异性的一维冲击波或有断线的系统的非线性方程。
+
+\noindent\textbf{9. 非线性 Schr\"odinger 方程（简称为 NLS 方程）}
+\begin{equation}
+  \mathrm{i}\frac{\partial u}{\partial t} + \frac{\partial^2 u}{\partial x^2} + |u|^2 u = 0
+\end{equation}
+这是描述非线性量子系统的方程。
+
+\noindent\textbf{10. Ginzburg-Landau 方程}
+\begin{equation}
+  \mathrm{i}\frac{\partial u}{\partial t} + \alpha\frac{\partial^2 u}{\partial x^2} + \beta|u|^2 u + \gamma u = 0
+\end{equation}
+其中 $\alpha, \beta, \gamma$ 皆为复数，$\alpha, \gamma$ 由色散关系而定，$\beta$（Landau 系数）为自相互作用系数。它是经常用来描述相变系统（如超导、超流系统）的非线性方程。
+
+\noindent\textbf{11. Sine-Gordon 方程}
+\begin{equation}
+  \frac{\partial^2 u}{\partial t^2} - \frac{\partial^2 u}{\partial x^2} + \sin u = 0
+\end{equation}
+此方程最早由研究微分几何的曲率给出，它可用来研究具有周期性 $\sin u$ 的自相互作用的非线性波动。
+
+\noindent\textbf{12. Kadomtsev-Petviashvili（KP）方程}
+\begin{equation}
+  \frac{\partial}{\partial x}\left(\frac{\partial u}{\partial t} - 6u\frac{\partial u}{\partial x} + \frac{\partial^3 u}{\partial x^3}\right) + 3\frac{\partial^2 u}{\partial y^2} = 0
+\end{equation}
+这是二维的 KdV 方程。它虽然不是一维的非线性发展方程，是个二维的非线性发展方程，但由于与 KdV 方程有密切的关系，因此在此给予介绍。
+
+\subsection{一类非线性发展方程的齐次平衡解法}
+
+求解非线性方程是十分困难的，人们在求解的过程中发展了多种方法和技巧。大家常用的一种办法就是构造非线性函数变换进行求解。如何构造非线性函数变换对非线性方程进行试探性求解，也发展了许多方法。在这里我们仅介绍一种对部分一维的非线性方程，用齐次平衡法来构造变换函数进行试探性求解。
+
+以下是齐次平衡原则求解的具体做法：
+
+\noindent\textbf{1. 对特定的一类非线性方程}
+\begin{equation}
+  P(u, u_t, u_x, u_{tt}, u_{xx}, u_{xt}, \dots) = 0
+\end{equation}
+$P$ 代表由括号内的函数或它们的乘积组成的多项式（齐次平衡法只适用于这类方程，例如前面的 (20.3.1)--(20.3.10) 式都属此类方程，而 Sine-Gordon 方程不属于此类）。
+
+\noindent\textbf{2. 设此类方程有解的形式为}
+\begin{equation}
+  u(x,t) = \sum_{m+n=1}^{N} a_{m+n}\frac{\partial^{m+n}}{\partial x^m\partial t^n}f\bigl(\varphi(x,t)\bigr)
+\end{equation}
+其中 $m, n$ 为非负整数，该式最高阶项中关于 $\varphi(x,t)$ 的最高阶导数项为 $f^{(N)}(\varphi)\varphi_x^m\varphi_t^n$。$\varphi(x,t)$ 和 $f(\varphi)$ 为待求函数，$N$ 由齐次平衡原则确定，$a_{m+n}$ 为常数系数，为方便起见，取最高阶项 $f^{(N)}(\varphi)$ 的系数 $a_N = 1$。
+
+\noindent\textbf{3. 齐次平衡原则}
+
+将假设的解 $u(x,t)$ 的形式代入方程 (20.3.13) 中，要求方程中的非线性项与偏微分的最高阶项要达到平衡，即对 $f^{(N)}(\varphi)\varphi_x^m\varphi_t^n$ 项进行运算，使非线性项中 $\varphi_x$ 和 $\varphi_t$ 的幂指数与最高偏微商项中 $\varphi_x$ 的幂指数和 $\varphi_t$ 的幂指数分别相等，确定 $m$ 和 $n$ 的数值，从而确定 $N = m + n$ 的具体数值，这就是部分平衡的原则。
+
+下面我们以 Burgers 方程为例来说明这一平衡原则。对 Burgers 方程：
+\begin{equation}
+  u_t + uu_x - au_{xx} = 0
+\end{equation}
+设解 $u(x,t)$ 的形式中最高阶微商的指标数为 $N = m + n$，取 $a_N = 1$，则最高阶微商项为 $f^{(N)}(\varphi)\varphi_x^m\varphi_t^n$，将其代入方程进行运算，则方程中的非线性项
+\begin{equation}
+  uu_x = f^{(N)}f^{(N+1)}\varphi_x^{2m+1}\varphi_t^{2n} + \dots
+\end{equation}
+方程中最高偏微商项为
+\begin{equation}
+  u_{xx} = f^{(N+2)}\varphi_x^{m+2}\varphi_t^n + \dots
+\end{equation}
+由部分平衡原则要求，$\varphi_x$ 的幂次要平衡，$\varphi_t$ 的幂次也要平衡，即
+\[
+  2m + 1 = m + 2, \qquad 2n = n
+\]
+可得 $m = 1,\ n = 0$，从而得 $N = m + n = 1$，因此我们得到 Burgers 方程的解 $u(x,t)$ 可表示的形式：
+\begin{equation}
+  u(x,t) = f'(\varphi)\varphi_x(x,t)
+\end{equation}
+
+\noindent\textbf{4.} 由上面所确定的 $N$ 可得到的解的形式，代入方程 (20.3.13) 式中，可得方程
+\begin{equation}
+  F(f', f'', \dots, f^{(N)},\, \varphi_t, \varphi_x, \varphi_{xx}, \varphi_{xt}, \dots) = 0
+\end{equation}
+$F$ 为括号内的函数或它们的乘积所组成的多项式。
+
+在此方程中，合并 $\varphi(x,t)$ 的偏导数的最高幂次项，并令该幂次项的系数为零，这就是要求 $\varphi(x,t)$ 的偏导数的最高幂次项达到平衡，得到 $f(\varphi)$ 所满足的常微分方程。解此常微分方程可得到特解 $f(\varphi)$ 的具体函数形式。对多数非线性发展方程来说，得到的 $f(\varphi)$ 为 $\varphi$ 的对数函数类的形式。同时导出 $f^{(i)}\cdot f^{(j)}$ 与 $f^{(i+j)}$ 的关系。
+
+我们仍以 Burgers 方程为例，将上一步得到的 $N = 1$ 的解的形式代入 Burgers 方程中，可得方程
+\begin{equation}
+  (f'\cdot f'' - af''')\varphi_x^3 + f'^2\varphi_x\varphi_{xx} - 3af''\varphi_x\varphi_{xx} + f''\varphi_x\varphi_t + f'(\varphi_{xt} - a\varphi_{xxx}) = 0
+\end{equation}
+根据平衡原则，我们要求 $\varphi_x$ 的最高幂次 $\varphi_x^3$ 项要平衡，即令
+\begin{equation}
+  f'\cdot f'' - af''' = 0
+\end{equation}
+解此方程，首先把此方程变为
+\begin{equation}
+  \left(\frac{1}{2}f'^2 - af''\right)' = 0
+\end{equation}
+可得该非线性常微分方程的一个特解：
+\begin{equation}
+  f(\varphi) = -2a\ln\varphi
+\end{equation}
+同时可得 $f(\varphi)$ 满足关系
+\begin{equation}
+  f'^2 = 2af''
+\end{equation}
+
+\noindent\textbf{5.} 利用上面求得的 $f(\varphi)$ 的函数形式所导出的 $f^{(i)}\cdot f^{(j)}$ 与 $f^{(i+j)}$ 的关系，把方程 (20.3.19) 式中关于 $f(\varphi)$ 的导数组成的非线性项化为 $f(\varphi)$ 的较高阶的导数项，即把 $f(\varphi)$ 的非线性项线性化。分别合并 $f(\varphi)$ 的各阶导数项，并令 $f(\varphi)$ 的各阶导数项的系数为零，得到一组关于 $\varphi(x,t)$ 的偏微分方程组：
+\begin{equation}
+  H_i(\varphi_t, \varphi_{tt}, \dots, \varphi_x, \varphi_{xx}, \dots, \varphi_{tx}, \dots) = 0, \quad i = 1, \dots, h
+\end{equation}
+$h$ 为在方程 (20.3.19) 式中扣除了 $\varphi(x,t)$ 偏微商最高幂次后，余下的方程中把关于 $f(\varphi)$ 的非线性项化为 $f(\varphi)$ 的高阶导数项后，所得的方程中关于 $f(\varphi)$ 的最高阶导数的阶数。
+
+方程 (20.3.25) 式可能是我们已知可求解的线性偏微分方程组，对此情况我们很容易求得解 $\varphi(x,t)$ 的形式。但一般情况下方程 (20.3.25) 式仍是关于 $\varphi(x,t)$ 的超定的齐次型的偏微分方程组，在这种情况下我们通常可设 $\varphi(x,t)$ 有如下试探解的形式：
+\begin{equation}
+  \varphi(x,t) = 1 + \mathrm{e}^{\alpha x + \beta t + \gamma}
+\end{equation}
+代入方程组 (20.3.25) 式，以确定系数 $a_i$ 和 $\alpha, \beta, \gamma$。对于解出的 $\varphi(x,t)$，结合前面求出的 $f(\varphi)$ 的形式，代入最先假设的解 (20.3.14) 式中，即可得到非线性方程的特解。一般说来，对试探解 (20.3.26) 式，得到的是孤立波的行波解。
+
+由于方程组 (20.3.25) 式是超定的，因此对于系数 $a_i, b, \alpha, \beta, \gamma$ 的不同选择，得到的是不同形式的孤立波解。
+
+我们仍回到 Burgers 方程的解中，由上一步得到的方程 (20.3.20) 式，当扣除掉 $\varphi_x^3$ 已平衡的项后，可得方程
+\begin{equation}
+  f'^2\varphi_x\varphi_{xx} + f''\varphi_x(\varphi_t - 3a\varphi_{xx}) + f'(\varphi_{tx} - a\varphi_{xxx}) = 0
+\end{equation}
+利用 $f'^2 = 2af''$，代入上式方程，则方程可变为
+\begin{equation}
+  f''\varphi_x(\varphi_t - a\varphi_{xx}) + f'\frac{\partial}{\partial x}(\varphi_t - a\varphi_{xx}) = 0
+\end{equation}
+由 $f''$ 和 $f'$ 的系数为零，即可得 $\varphi$ 满足的方程：
+\begin{equation}
+  \varphi_t - a\varphi_{xx} = 0
+\end{equation}
+由于 Burgers 方程中 $a$ 为耗散系数，$a > 0$，故方程 (20.3.29) 式是大家所熟悉的输运方程。把求得的解 $\varphi(x,t)$ 代入到 $f(\varphi) = -2a\ln\varphi$ 再代入 $u = f'\varphi_x$ 中，就得到 Burgers 方程的一个特解：
+\begin{equation}
+  u = -2a\frac{\varphi_x}{\varphi}
+\end{equation}
+其中 $\varphi(x,t)$ 是方程 (20.3.29) 式的解。这一解的形式
+\begin{equation}
+  u(x,t) = -2a\frac{\partial}{\partial x}\ln\varphi(x,t) = -2a\frac{\varphi_x}{\varphi}
+\end{equation}
+是著名的 Cole-Hopf 变换，这是 Hopf 在 1950 年和 Cole 在 1951 年研究 Burgers 方程时提出的变换，即对 Burgers 方程的解 $u(x,t)$ 进行 Cole-Hopf 变换（非线性函数变换），把对 Burgers 方程的求解化为对线性输运方程的求解，这一变换当时被广泛地用在一类非线性方程的求解中。
+
+齐次平衡法中的函数变换已经大大地扩展了，是一类非线性偏微分方程寻求特解的较为有效的方法。但齐次平衡法并非对这类方程完全适用，例如激波方程用齐次平衡法解就失效。
+
+下面我们再举一例，给出用齐次平衡法求解 KdV-Burgers 方程特解的过程。
+
+\begin{example}
+求解 KdV-Burgers 方程：
+\begin{equation}
+  u_t + uu_x - \alpha u_{xx} - \beta u_{xxx} = 0
+\end{equation}
+\end{example}
+
+解：由于方程的非线性项 $uu_x$ 和偏微分的最高阶项 $u_{xxx}$ 都不含有对 $t$ 的偏导数，因此我们设解的形式为
+\begin{equation}
+  u(x,t) = \sum_{m=1}^{N} a_m\frac{\partial^m}{\partial x^m}f\bigl(\varphi(x,t)\bigr)
+\end{equation}
+由平衡原则取解的最高偏微分项 $f^{(N)}(\varphi)\varphi_x^N$ 进行运算：
+\[
+  u_x = f^{(N+1)}\varphi_x^{N+1} + \dots, \qquad u_{xxx} = f^{(N+3)}\varphi_x^{N+3} + \dots
+\]
+由非线性项 $uu_x = f^{(N)}f^{(N+1)}\varphi_x^{2N+1} + \dots$ 与 $u_{xxx}$ 进行平衡，要求 $\varphi_x$ 项的幂次相等，有 $2N + 1 = N + 3 \implies N = 2$。因此假设解的形式为
+\begin{equation}
+  u(x,t) = f_{xx} + af_x + b = f''(\varphi)\varphi_x^2 + f'\varphi_{xx} + af'\varphi_x + b
+\end{equation}
+把这一假设的试探解代入 KdV-Burgers 方程中：
+\begin{align}
+  u_t &= f^{(3)}\varphi_x^2\varphi_t + f''(2\varphi_x\varphi_{xt} + \varphi_{xx}\varphi_t + a\varphi_x\varphi_t) + f'(\varphi_{xxt} + a\varphi_{xt}) \\
+  uu_x &= f''f^{(3)}\varphi_x^5 + f''^2(3\varphi_x^3\varphi_{xx} + a\varphi_x^4) + f'f^{(3)}(\varphi_x^3\varphi_{xx} + a\varphi_x^4) + bf^{(3)}\varphi_x^3 \nonumber \\
+       &\quad + f'f''(\varphi_x^2\varphi_{xxx} + 5a\varphi_x^2\varphi_{xx} + 3\varphi_x\varphi_{xx}^2 + a^2\varphi_x^3) + f''(3b\varphi_x\varphi_{xx} + ab\varphi_x^2) \nonumber \\
+       &\quad + f'^2(\varphi_{xx}\varphi_{xxx} + a\varphi_{xx}^2 + a\varphi_x\varphi_{xxx} + a^2\varphi_x\varphi_{xx}) + f'(b\varphi_{xxx} + ab\varphi_{xx}) \\
+  -\alpha u_{xx} &= -\alpha\Bigl[f^{(4)}\varphi_x^4 + f^{(3)}(6\varphi_x^2\varphi_{xx} + a\varphi_x^3) \nonumber \\
+                 &\quad + f''(3\varphi_{xx}^2 + 4\varphi_x\varphi_{xxx} + 3a\varphi_x\varphi_{xx}) + f'(\varphi_{xxxx} + a\varphi_{xxx})\Bigr] \\
+  -\beta u_{xxx} &= -\beta\Bigl[f^{(5)}\varphi_x^5 + f^{(4)}(10\varphi_x^3\varphi_{xx} + a\varphi_x^4) \nonumber \\
+                 &\quad + f^{(3)}(15\varphi_x\varphi_{xx}^2 + 10\varphi_x^2\varphi_{xxx} + 6a\varphi_x^2\varphi_{xx}) \nonumber \\
+                 &\quad + f''(5\varphi_x\varphi_{xxxx} + 10\varphi_{xx}\varphi_{xxx} + 4a\varphi_x\varphi_{xxx} + 3a\varphi_{xx}^2) + f'(\varphi_{xxxxx} + a\varphi_{xxxx})\Bigr]
+\end{align}
+观察以上方程右边的各项，找出 $\varphi_x$ 的最高幂 $\varphi_x^5$ 项，进行合并得 $(f''f^{(3)} - \beta f^{(5)})\varphi_x^5$。再一次用平衡原则，令其系数为零，即得关于 $f$ 的非线性常微分方程：
+\begin{equation}
+  f''f^{(3)} - \beta f^{(5)} = 0
+\end{equation}
+这一方程有一特解为
+\begin{equation}
+  f = -12\beta\ln\varphi
+\end{equation}
+由此可得关系式：
+\begin{equation}
+  f''^2 = 2\beta f^{(4)}, \quad f'f'' = 6\beta f^{(3)}, \quad f'f^{(3)} = 4\beta f^{(4)}, \quad f'^2 = 12\beta f''
+\end{equation}
+把这些关系代入并扣除 $\varphi_x^5$ 项后，KdV-Burgers 方程变为
+\begin{align}
+  &f^{(4)}(-\alpha + 5\beta a)\varphi_x^4 + f^{(3)}\bigl[\varphi_x^2\varphi_t + (b - \alpha a + 6\beta a^2)\varphi_x^3 - 4\beta\varphi_x^2\varphi_{xxx} + (24\beta a - 6\alpha)\varphi_x^2\varphi_{xx} + 3\beta\varphi_x\varphi_{xx}^2\bigr] \nonumber \\
+  &\quad + f''\bigl[2\varphi_x\varphi_{xt} + \varphi_{xx}\varphi_t + a\varphi_x\varphi_t + (3b - 3\alpha a + 12\beta a^2)\varphi_x\varphi_{xx} + ab\varphi_x^2 + 2\beta\varphi_{xx}\varphi_{xxx} + (9\beta a - 3\alpha)\varphi_{xx}^2 \nonumber \\
+  &\quad\quad + (8\beta a - 4\alpha)\varphi_x\varphi_{xxx} - 5\beta\varphi_x\varphi_{xxxx}\bigr] \nonumber \\
+  &\quad + f'\bigl[-\beta\varphi_{xxxxx} - (\alpha + \beta a)\varphi_{xxxx} + (b - \alpha a)\varphi_{xxx} + \varphi_{xxt} + ab\varphi_{xx} + a\varphi_{xt}\bigr] = 0
+\end{align}
+令上式中 $f^{(4)}, f^{(3)}, f'', f'$ 各项系数为零。首先在 $f^{(4)}$ 的系数中只要取
+\begin{equation}
+  a = \frac{\alpha}{5\beta}
+\end{equation}
+则该项为零。将 $a$ 的值代入，并假设 $\varphi(x,t)$ 有如下试探解的形式：
+\begin{equation}
+  \varphi(x,t) = 1 + \mathrm{e}^{kx + ct}
+\end{equation}
+代入后，由 $f^{(3)}, f'', f'$ 项的系数为零所得的三个方程为
+\begin{align}
+  \beta k^3 + \frac{6}{5}\alpha k^2 - \left(b + \frac{\alpha^2}{25\beta}\right)k - c &= 0 \\
+  \beta k^4 + \frac{6}{5}\alpha k^3 - \left(b + \frac{\alpha^2}{25\beta}\right)k^2 - \left(\frac{\alpha b}{15\beta} + c\right)k - \frac{\alpha}{15\beta}c &= 0 \\
+  \beta k^4 + \frac{6}{5}\alpha k^3 - \left(b + \frac{\alpha^2}{5\beta}\right)k^2 - \left(\frac{\alpha b}{5\beta} + c\right)k - \frac{\alpha}{5\beta}c &= 0
+\end{align}
+这三个方程并非独立，可化为
+\begin{align}
+  c + bk &= \beta k^3 + \frac{6}{5}\alpha k^2 - \frac{\alpha^2}{25\beta}k \\
+  c + bk &= \frac{6}{5}\alpha k^2
+\end{align}
+由此两个方程可解得
+\begin{equation}
+  k = \mp\frac{\alpha}{5\beta}, \qquad c = \frac{6}{125}\cdot\frac{\alpha^3}{\beta^2} \pm \frac{\alpha b}{5\beta}
+\end{equation}
+$b$ 为任意常数。将所求得的 $k$ 和 $c$ 代入试探解与 $f = -12\beta\ln\varphi$，再代入 $u(x,t)$ 中，可得到 KdV-Burgers 方程的两个精确的孤立波解：
+\begin{align}
+  u(x,t) &= -\frac{3\alpha^2}{25\beta}\operatorname{sech}^2\frac{1}{2}\left[\frac{\alpha}{5\beta}x - \left(\frac{\alpha b}{5\beta} \pm \frac{6\alpha^3}{125\beta^2}\right)t\right] \nonumber \\
+         &\quad + \frac{6\alpha^2}{25\beta}\tanh\frac{1}{2}\left[\frac{\alpha}{5\beta}x - \left(\frac{\alpha b}{5\beta} \pm \frac{6\alpha^3}{125\beta^2}\right)t\right] \pm \frac{6\alpha^2}{25\beta} + b
+\end{align}
+
+本节只介绍了齐次平衡法解非线性发展方程的一般步骤。对构造解的非线性函数变换，也只介绍了一种构造形式 (20.3.14) 式。在此基础上，人们扩展了多种解的函数变换的形式，得到了这一类方程的多种多样的解。同时齐次平衡原则也经常被用到非线性方程的双曲函数展开法和椭圆函数展开法中。
+
+半个多世纪以来，人们通过各种方法求解非线性偏微分方程的精确解。除了上面介绍的构造特殊的函数变换来求解外，还有根据方程的某些对称性构造相似变换以求得方程的自相似解；还有利用量子力学中的散射反演方法来求解非线性方程，通常被称为反散射（或是逆散射）解法；还有通过不同方程之间的 B\"acklund 变换和同一方程不同解之间的 B\"acklund 变换，从方程的已知解中求得新解等等。由于非线性偏微分方程在自然界和物理学中有着广泛的应用，它在数学物理领域中形成了一个多彩多姿的重要分支。

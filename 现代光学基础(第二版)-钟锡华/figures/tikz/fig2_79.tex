@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % Four polarizers: P0 (45°), P1 (0°), P2 (90°), P' (45°)
+  \foreach \x/\ang/\lbl in {-3.0/45/$P_0$, -1.0/0/$P_1$, 1.0/90/$P_2$, 3.0/45/$P'$} {
+    \begin{scope}[shift={(\x,0)}]
+      \draw[thick, fill=cyan!10] (0,0) circle (0.65);
+      \draw[<->, very thick, blue!75!black] (\ang:-0.48) -- (\ang:0.48);
+      \node[below, font=\footnotesize] at (0,-0.75) {\lbl};
+    \end{scope}
+  }
+\end{tikzpicture}

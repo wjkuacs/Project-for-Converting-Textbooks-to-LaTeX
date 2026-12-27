@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
+  % Axes e (horizontal) and o (vertical)
+  \draw[->] (-1.9,0) -- (2.3,0) node[right, font=\scriptsize] {e};
+  \draw[->] (0,-1.5) -- (0,1.75) node[above, font=\scriptsize] {o};
+  % P_1 direction at angle alpha = 28 deg
+  \draw[dashed, thick, gray!70!black] (-1.6,-0.85) -- (2.0,1.06) node[right, font=\scriptsize] {$P_1$};
+  % P_2 direction at angle beta = 152 deg (or -28 deg)
+  \draw[dashed, thick, gray!70!black] (-2.0,1.06) -- (1.6,-0.85) node[right, font=\scriptsize] {$P_2$};
+  % A_1 vector along P_1
+  \draw[->, very thick, blue!70!black] (0,0) -- (1.55,0.82) node[above, font=\scriptsize] {$\bm{A}_1$};
+  % Projections A_e and A_o
+  \draw[->, thick, red!70!black] (0,0) -- (1.55,0) node[below, font=\scriptsize] {$\bm{A}_{\mathrm{e}}$};
+  \draw[->, thick, red!70!black] (0,0) -- (0,0.82) node[above left, font=\scriptsize] {$\bm{A}_{\mathrm{o}}$};
+  \draw[thin, dotted] (1.55,0.82) -- (1.55,0);
+  \draw[thin, dotted] (1.55,0.82) -- (0,0.82);
+  % Secondary projections onto P_2: A_2e and A_2o
+  \draw[->, thick, teal!70!black] (0,0) -- (1.21,-0.64) node[below left, font=\scriptsize] {$\bm{A}_{2\mathrm{e}}$};
+  \draw[->, thick, teal!70!black] (0,0) -- (-0.34,0.18) node[below left, font=\scriptsize] {$\bm{A}_{2\mathrm{o}}$};
+  \draw[thin, dotted] (1.55,0) -- (1.21,-0.64);
+  \draw[thin, dotted] (0,0.82) -- (-0.34,0.18);
+  % Angle labels alpha and beta
+  \draw[thin] (0.55,0) arc[start angle=0, end angle=28, radius=0.55];
+  \node[font=\scriptsize] at (0.72,0.16) {$\alpha$};
+  \draw[thin] (0.48,0) arc[start angle=0, end angle=-28, radius=0.48];
+  \node[font=\scriptsize] at (0.64,-0.15) {$\beta$};
+\end{tikzpicture}

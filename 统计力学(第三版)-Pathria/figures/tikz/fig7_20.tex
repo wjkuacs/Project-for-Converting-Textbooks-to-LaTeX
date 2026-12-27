@@ -1,0 +1,23 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.8cm,
+    height=5.6cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0, xmax=3.2,
+    ymin=0, ymax=1.22,
+    xtick={0},
+    ytick={0,1.0},
+    yticklabels={$0$,$C_{V}(\infty)$},
+    xlabel={$T\longrightarrow$},
+    ylabel={$C_{V}(T)\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.10)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.12,0.5)}, anchor=south},
+    tick style={black, semithick},
+    no markers,
+  ]
+    \fill[black!22] (axis cs:0,0) rectangle (axis cs:3.0,1.0);
+    \addplot[fill=white, draw=blue!75!black, thick, domain=0:3.0, samples=90] {1.0 - exp(-1.4*x^1.9)} \closedcycle;
+    \draw[black!70, densely dashed] (axis cs:0,1.0) -- (axis cs:3.0,1.0);
+  \end{axis}
+\end{tikzpicture}

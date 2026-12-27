@@ -1,0 +1,40 @@
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  scale=1.18
+]
+  % 5:1 resonance averaged Hamiltonian phase portrait:
+  % H_0 = \varepsilon \tau + \tau^2 \alpha(\tau) + a \tau^{5/2} \sin 5\varphi
+  % 5 islands centered at 90 + 72*k deg; 5 saddles at 54 + 72*k deg.
+
+  % Origin elliptic point
+  \draw[fill=white, semithick] (0,0) circle (1.8pt);
+
+  % Inner closed phase curves around origin
+  \draw[semithick, black] (0,0) circle (0.40);
+  \draw[semithick, black] plot[smooth cycle, samples=120, domain=0:357]
+    ({\x}:{0.72 - 0.045*sin(5*\x)});
+
+  % 5-island separatrix ring and closed orbits inside each island
+  \foreach \k in {0,1,2,3,4}{
+    \pgfmathsetmacro{\base}{54 + 72*\k}
+    \pgfmathsetmacro{\mid}{\base + 36}
+    % Inner separatrix of island k
+    \draw[thick, black] plot[smooth, samples=40, domain=0:72]
+      ({\base + \x}:{1.14 - 0.27*sin(2.5*\x)});
+    % Outer separatrix of island k
+    \draw[thick, black] plot[smooth, samples=40, domain=0:72]
+      ({\base + \x}:{1.14 + 0.27*sin(2.5*\x)});
+    % Closed crescent orbit inside island k
+    \draw[semithick, black] plot[smooth cycle, samples=48, domain=0:352.5]
+      ({\mid + 21*cos(\x)}:{1.14 + 0.145*sin(\x)});
+    % Elliptic center inside island k
+    \draw[fill=white, semithick] (\mid:1.14) circle (1.4pt);
+    % Saddle vertex between islands
+    \fill (\base:1.14) circle (1.3pt);
+  }
+
+  % Outer closed wavy curve enclosing the 5-island ring
+  \draw[semithick, black] plot[smooth cycle, samples=120, domain=0:357]
+    ({\x}:{1.52 + 0.16*sin(5*\x)});
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \draw[->] (-2.85, 0) -- (2.85, 0) node[below, inner sep=2pt] {$x$};
+  \draw[->] (0, -0.45) -- (0, 2.55) node[left, inner sep=2pt] {$\mathrm{i}y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % 半圆围道 C_R + 绕过实轴单极点 alpha 的小半圆 C_delta
+  \draw[line width=0.85pt, postaction={decorate},
+    decoration={markings, mark=at position 0.18 with {\arrow{Stealth}}, mark=at position 0.42 with {\arrow{Stealth}}, mark=at position 0.78 with {\arrow{Stealth}}}]
+    (-2.0, 0) -- (0.58, 0) arc (180:0:0.42) -- (2.0, 0) arc (0:180:2.0);
+
+  \fill (1.0, 0) circle (1.3pt);
+  \node[below, font=\footnotesize] at (-2.05, -0.02) {$-R$};
+  \node[below, font=\footnotesize] at (2.10, -0.02) {$+R$};
+  \node[below, font=\footnotesize] at (0.52, -0.02) {$\alpha\!-\!\delta$};
+  \node[below, font=\footnotesize] at (1.00, -0.02) {$\alpha$};
+  \node[below, font=\footnotesize] at (1.48, -0.02) {$\alpha\!+\!\delta$};
+  \node[above left, font=\footnotesize] at (-1.35, 1.48) {$C_R$};
+  \node[above, font=\footnotesize] at (1.0, 0.44) {$C_\delta$};
+\end{tikzpicture}

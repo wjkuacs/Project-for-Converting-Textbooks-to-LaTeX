@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt) node[below] {$O$};
+
+  % Vertical rotation axis Omega
+  \draw[->, thick, blue!75!black] (O) -- (0,2.8) node[left] {$\bm{\Omega}$};
+  \draw[->, thick, blue!75!black] (-0.35,2.2) arc[start angle=160, end angle=380, x radius=0.38, y radius=0.13];
+
+  % Point Q
+  \coordinate (P) at (1.65,1.55);
+  \fill (P) circle (1.6pt);
+  \draw[->, thick] (O) -- (P) node[midway, below right, inner sep=1.5pt] {$\bm{Q}$};
+
+  % Perpendicular distance r to axis
+  \coordinate (C) at (0,1.55);
+  \draw[dashed, gray] (C) -- (P) node[midway, above, black] {$r$};
+  \draw[gray] (0.18,1.55) -- (0.18,1.37) -- (0,1.37);
+
+  % Vector [\Omega, Q] into/back-right
+  \draw[->, thick, green!50!black] (P) -- ++(0.65,0.58) node[above right, inner sep=1.5pt] {$[\bm{\Omega}, \bm{Q}]$};
+
+  % Centrifugal vector -[\Omega, [\Omega, Q]] radially outward
+  \draw[->, thick, red!75!black] (P) -- ++(1.45,0) node[right, inner sep=2pt] {$-[\bm{\Omega}, [\bm{\Omega}, \bm{Q}]]$};
+\end{tikzpicture}

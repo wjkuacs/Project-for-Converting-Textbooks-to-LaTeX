@@ -1,0 +1,22 @@
+% 图 9.2 COBE FIRAS 测得的宇宙微波背景辐射黑体谱（T = 2.725 K 精确普朗克曲线）
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.68\textwidth,
+    height=6.2cm,
+    xmin=0, xmax=22,
+    ymin=0, ymax=1.22,
+    xtick={0,5,10,15,20},
+    ytick={0,0.2,0.4,0.6,0.8,1.0,1.2},
+    xlabel={波数/$\mathrm{cm^{-1}}$},
+    ylabel={强度/($10^{-4}\ \mathrm{ergs/(cm^2\,sr\,s\,cm^{-1})}$)},
+    minor x tick num=4,
+    minor y tick num=1,
+    tick align=inside,
+  ]
+    % B_nu_tilde = 2 h c^2 nu_tilde^3 / (exp(h c nu_tilde / (k T)) - 1)
+    % For T = 2.725 K: h c / (k T) = 0.52799 cm, 2 h c^2 = 1.19104e-5 erg cm^2 s^-1
+    % In units of 10^-4 erg/(cm^2 sr s cm^-1): factor = 0.119104
+    \addplot[domain=0.8:22, samples=120, thick, black]
+      {0.119104 * x^3 / (exp(0.52799 * x) - 1)};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  % (a) Polarizer sheet with transmission axis
+  \begin{scope}[shift={(-2.8,0)}]
+    \draw[thick, fill=cyan!12] (-0.9,-1.0) rectangle (0.9,1.0);
+    \foreach \x in {-0.6,-0.3,0,0.3,0.6} {
+      \draw[gray!70, thin] (\x,-0.9) -- (\x,0.9);
+    }
+    \draw[<->, very thick, blue!75!black] (0,-0.75) -- (0,0.75);
+    \node[font=\footnotesize] at (0,-1.35) {(a) 人造偏振片 $P$};
+  \end{scope}
+  % (b) Malus law projection
+  \begin{scope}[shift={(2.6,0)}]
+    \draw[<->, very thick, blue!75!black] (0,-1.1) -- (0,1.1) node[above, font=\scriptsize] {透振方向 $P$};
+    \draw[->, very thick, black] (0,0) -- (0.75,1.05) node[above right, font=\scriptsize] {$\bm{A}_0$};
+    \draw[dashed, gray] (0.75,1.05) -- (0,1.05);
+    \draw[dashed, gray] (0.75,1.05) -- (0.75,0);
+    \draw[->, thick, red!75!black] (0,0) -- (0,1.05) node[left, font=\scriptsize] {$A_\parallel$};
+    \draw[->, thick, gray] (0,0) -- (0.75,0) node[below, font=\scriptsize] {$A_\perp$};
+    \draw (0,0.45) arc (90:54.5:0.45);
+    \node[font=\scriptsize] at (0.18,0.58) {$\alpha$};
+    \node[font=\footnotesize] at (0.2,-1.35) {(b) 方向选择性};
+  \end{scope}
+\end{tikzpicture}

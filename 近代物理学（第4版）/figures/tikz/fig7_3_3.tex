@@ -1,0 +1,35 @@
+% 图 7.3.3  137Cs 的 beta 射线和内转换电子动量谱
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=9.6cm,
+    height=5.6cm,
+    xmin=0, xmax=2.55,
+    ymin=0, ymax=1550,
+    axis lines=left,
+    axis line style={-},
+    xlabel={$I\text{ (A)}$},
+    ylabel={$N/I$},
+    ylabel style={rotate=-90},
+    xtick={0,0.5,1.0,1.5,2.0,2.5},
+    ytick={0,500,1000,1500},
+    yticklabels={0,500,1\,000,1\,500},
+    tick align=inside,
+    clip=false,
+  ]
+    % 连续 beta 谱 (近似费米谱形状，端点约 2.02 A) + K/L/M 内转换电子尖峰
+    \addplot[smooth, thick, blue!75!black] coordinates {
+      (0.00, 0) (0.05, 52) (0.12, 95) (0.25, 130) (0.40, 142) (0.60, 136)
+      (0.80, 122) (1.00, 108) (1.20, 95) (1.40, 74) (1.60, 48) (1.80, 22)
+      (1.98, 12) (2.10, 15) (2.16, 40) (2.20, 420) (2.22, 1380) (2.24, 960)
+      (2.26, 460) (2.28, 250) (2.30, 310) (2.31, 460) (2.32, 320) (2.33, 210)
+      (2.35, 290) (2.365, 210) (2.38, 110) (2.41, 45) (2.45, 18) (2.50, 8)
+    };
+    % K, L, M 峰标注
+    \draw[->] (axis cs:2.22,1500) -- (axis cs:2.22,1395);
+    \node[above, font=\scriptsize] at (axis cs:2.22,1500) {K};
+    \draw[->] (axis cs:2.31,580) -- (axis cs:2.31,475);
+    \node[above, font=\scriptsize] at (axis cs:2.31,580) {L};
+    \draw[->] (axis cs:2.355,410) -- (axis cs:2.355,305);
+    \node[above, font=\scriptsize] at (axis cs:2.355,410) {M};
+  \end{axis}
+\end{tikzpicture}

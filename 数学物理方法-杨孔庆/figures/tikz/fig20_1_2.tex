@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  \def\r{0.58}
+  % Axes
+  \draw[->, line width=0.75pt] (-0.95, 0) -- ({2*pi*\r + 0.95}, 0) node[below, font=\small] {$x$};
+  \draw[->, line width=0.75pt] (0, -0.25) -- (0, {2*\r + 0.65}) node[left, font=\small] {$y$};
+
+  % Rolling circle at x = 0
+  \draw[line width=0.75pt] (0, \r) circle (\r);
+  \fill (0, \r) circle (1.0pt);
+  \draw[dashed, line width=0.6pt] (0, \r) -- ({-\r*sin(40)}, {\r*(1-cos(40))});
+  \draw[->, thin] (0, \r-0.25) arc (-90:-130:0.25);
+  \node[font=\scriptsize] at (-0.11, \r-0.37) {$\varphi$};
+
+  % Exact cycloid: x = r*(t - sin(t)), y = r*(1 - cos(t)) for t in [0, 2pi]
+  \draw[dashed, thick, color=blue!75!black, domain=0:{2*pi}, samples=90, smooth]
+    plot ({\r*(\x - sin(\x r))}, {\r*(1 - cos(\x r))});
+
+  % Labels phi=0, phi=pi, phi=2pi
+  \node[below, font=\scriptsize] at (0, -0.02) {$\varphi=0$};
+  \node[below, font=\scriptsize] at ({pi*\r}, -0.02) {$\varphi=\pi$};
+  \node[below, font=\scriptsize] at ({2*pi*\r}, -0.02) {$\varphi=2\pi$};
+  \draw[dashed, gray!70, thin] ({2*pi*\r}, 0) -- ({2*pi*\r + 0.35}, 0.25);
+\end{tikzpicture}

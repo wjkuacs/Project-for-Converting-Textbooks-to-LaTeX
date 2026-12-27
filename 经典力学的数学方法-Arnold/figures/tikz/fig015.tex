@@ -1,0 +1,79 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  % ===== (a) Inverted pendulum x'' = x =====
+  \begin{scope}[xshift=-3.6cm]
+    \draw[->] (-2.0,0) -- (2.2,0) node[right] {$x$};
+    \draw[->] (0,-1.8) -- (0,2.1) node[above] {$y$};
+
+    % Separatrices y = +- x
+    \draw[thick, blue!75!black] (-1.6,-1.6) -- (1.8,1.8);
+    \draw[thick, blue!75!black] (-1.6,1.6) -- (1.8,-1.8);
+    % Arrows on separatrices
+    \draw[->, thick, blue!75!black] (-1.1,1.1) -- (-0.65,0.65);
+    \draw[->, thick, blue!75!black] (1.1,-1.1) -- (0.65,-0.65);
+    \draw[->, thick, blue!75!black] (0.65,0.65) -- (1.15,1.15);
+    \draw[->, thick, blue!75!black] (-0.65,-0.65) -- (-1.15,-1.15);
+
+    % Hyperbola passing through (0,1)
+    \draw[gray!80, domain=-1.35:1.65, samples=60] plot (\x, {sqrt(1 + (\x)^2)});
+
+    % Original disk x^2 + (y-1)^2 < 1/4 (radius 0.5)
+    \fill[blue!25, draw=blue!75!black, thick] (0,1) circle (0.48);
+
+    % Image under phase flow (t = 0.7): x' = x cosh t + y sinh t, y' = x sinh t + y cosh t
+    % Parametric boundary of transformed disk
+    \fill[red!35, draw=red!75!black, thick, domain=0:360, samples=72, variable=\a]
+      plot ({(0.48*cos(\a))*1.255 + (1 + 0.48*sin(\a))*0.759},
+            {(0.48*cos(\a))*0.759 + (1 + 0.48*sin(\a))*1.255});
+
+    \node[below] at (0,-2.05) {(a)};
+  \end{scope}
+
+  % ===== (b) Nonlinear pendulum x'' = -sin x =====
+  \begin{scope}[xshift=3.2cm, scale=0.82]
+    \draw[->] (-3.8,0) -- (4.0,0) node[right] {$x$};
+    \draw[->] (0,-2.5) -- (0,2.8) node[above] {$y$};
+
+    % Separatrix y = +- 2 cos(x/2)
+    \draw[thick, blue!75!black, domain=-3.6:3.6, samples=90]
+      plot (\x, {2*cos(deg(\x/2))});
+    \draw[thick, blue!75!black, domain=-3.6:3.6, samples=90]
+      plot (\x, {-2*cos(deg(\x/2))});
+
+    % Upper and lower unbounded curves
+    \draw[blue!60!black, domain=-3.6:3.6, samples=90]
+      plot (\x, {sqrt(2.4 + 2*cos(deg(\x)))});
+    \draw[blue!60!black, domain=-3.6:3.6, samples=90]
+      plot (\x, {-sqrt(2.4 + 2*cos(deg(\x)))});
+
+    % Inner closed orbits
+    \draw[gray!65, domain=-1.9:1.9, samples=60]
+      plot (\x, {sqrt(max(0, 1.15 + 2*cos(deg(\x))))});
+    \draw[gray!65, domain=-1.9:1.9, samples=60]
+      plot (\x, {-sqrt(max(0, 1.15 + 2*cos(deg(\x))))});
+
+    % Initial disk centered at (0, 1.0)
+    \fill[blue!35, draw=blue!80!black, thick] (0,1.0) circle (0.45);
+
+    % Sheared spiral-like deformed image (inner points rotate faster than outer points!)
+    \fill[red!45, draw=red!75!black, thick]
+      (1.75,-0.25) .. controls (1.95,-0.95) and (0.95,-1.55) .. (-0.35,-1.40)
+      .. controls (-1.35,-1.25) and (-1.75,-0.45) .. (-1.15,0.45)
+      .. controls (-0.65,0.95) and (0.45,0.95) .. (0.85,0.35)
+      .. controls (1.05,-0.15) and (0.45,-0.65) .. (-0.25,-0.55)
+      .. controls (-0.75,-0.45) and (-0.85,0.10) .. (-0.35,0.35)
+      .. controls (0.15,0.55) and (0.55,0.20) .. (0.35,-0.15)
+      .. controls (0.15,-0.35) and (-0.25,-0.30) .. (-0.45,-0.10)
+      .. controls (-0.55,0.20) and (-0.10,0.65) .. (0.45,0.55)
+      .. controls (1.05,0.45) and (1.25,-0.25) .. (0.65,-0.80)
+      .. controls (-0.05,-1.25) and (-1.15,-0.95) .. (-1.25,-0.15)
+      .. controls (-1.35,0.65) and (-0.45,1.25) .. (0.55,1.10)
+      .. controls (1.45,0.95) and (1.65,0.30) .. (1.75,-0.25) -- cycle;
+
+    % Labels
+    \node[above right, font=\footnotesize] at (3.14,0) {$\pi$};
+    \node[above left, font=\footnotesize] at (-3.14,0) {$-\pi$};
+    \node[above left, font=\footnotesize] at (0,2.0) {$2$};
+
+    \node[below] at (0,-2.75) {(b)};
+  \end{scope}
+\end{tikzpicture}

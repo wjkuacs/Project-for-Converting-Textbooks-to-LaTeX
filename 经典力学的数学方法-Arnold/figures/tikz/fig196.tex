@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.05]
+  % Smooth convex indicatrix around origin
+  \draw[thick, fill=blue!6] (0,0) ellipse [x radius=1.35, y radius=0.82, rotate=18];
+  \fill (0,0) circle (1.6pt);
+
+  % Velocity vector v to boundary point V on the rotated ellipse
+  % Let parameter angle t = 62 deg in local coords -> (1.35 cos 62, 0.82 sin 62) = (0.634, 0.724)
+  % Rotated by 18 deg: x = 0.634*0.951 - 0.724*0.309 = 0.379, y = 0.634*0.309 + 0.724*0.951 = 0.884
+  \coordinate (V) at (0.38, 0.88);
+  \draw[->, very thick, blue!75!black] (0,0) -- (V) node[midway, left] {$\bm{v}$};
+
+  % Tangent direction in local coords: (-1.35 sin 62, 0.82 cos 62) = (-1.192, 0.385)
+  % Rotated by 18 deg: dx = -1.192*0.951 - 0.385*0.309 = -1.253, dy = -1.192*0.309 + 0.385*0.951 = -0.002
+  % Nearly horizontal tangent!
+  \draw[thick, red!75!black] ($(V)+(-1.45,0.0)$) -- ($(V)+(1.45,0.0)$);
+
+  % Parallel hyperplane (line) through origin: conjugate direction
+  \draw[very thick, red!75!black] (-1.65,0) -- (1.65,0);
+  \node[below, font=\small, fill=white, inner sep=1pt] at (0.85,-0.15) {共轭方向};
+\end{tikzpicture}

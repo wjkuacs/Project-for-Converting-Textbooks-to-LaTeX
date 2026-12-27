@@ -1,0 +1,1947 @@
+\chapter{傅里叶变换光学与相因子分析方法}
+
+\noindent\textbf{本章导读}\quad 6.1 衍射系统\ 波前变换\quad 6.2 相位衍射元件——透镜和棱镜\quad 6.3 波前相因子分析法\quad 6.4 余弦光栅的衍射场\quad 6.5 夫琅禾费衍射实现屏函数的傅里叶变换\quad 6.6 超精细结构的衍射——隐失波\quad 6.7 阿贝成像原理与空间滤波实验\quad 6.8 光学信息处理列举\quad 6.9 泽尼克的相衬法\quad 6.10 相位物可视化的其他光学方法\quad 6.11 夫琅禾费衍射的普遍定义与多种装置\quad 6.12 准确获得物频谱的三种系统\quad 习题 21 道
+
+\section{衍射系统\ 波前变换}
+
+\begin{itemize}
+  \item 引言 \quad $\cdot$ 衍射系统及其三个波前 \quad $\cdot$ 衍射屏函数及其三种类型
+  \item 例题——两个衍射屏相叠 \quad $\cdot$ 什么是衍射
+\end{itemize}
+
+\subsection{引言}
+
+现代光学的重大进展之一，是引入“光学变换”概念，由此发展而形成了光学领域的一个新分支——傅里叶变换光学，泛称为变换光学（transform optics），也简称为傅里叶光学（Fourier optics），它导致了光学信息处理技术的兴起。现代变换光学与经典波动光学的关系，可由关于衍射概貌的图~\ref{fig:6.1} 中看出。它表明，现代变换光学是以经典波动光学的基本原理为基础，是干涉、衍射理论的综合和提高，它与衍射、尤其与夫琅禾费衍射息息相关。对于熟悉经典波动光学的人们来说，由于他们有着较充分的概念储备和较充实的物理图像，因而具备更为有利的条件，去深刻而灵活地掌握现代变换光学。基于此，本书在第 5 章“衍射”之后，就顺理成章地安排了这一章关于傅里叶光学的基本内容。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_1.tex}
+  \caption{衍射概貌图\protect\footnotemark}
+  \label{fig:6.1}
+\end{figure}
+\footnotetext{引自钟锡华，《光波衍射与变换光学》，高等教育出版社，1985 年。}
+
+\subsection{衍射系统及其三个波前}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_2.tex}
+  \caption{衍射系统及其三个波前}
+  \label{fig:6.2}
+\end{figure}
+
+如图~\ref{fig:6.2} 所示，一个衍射系统以衍射屏为界被分为前后两个空间。前场为照明空间，充满照明光波；后场为衍射空间，充满衍射光波。照明光波比较简单，常为球面波或平面波，这两种典型波的等幅面与等相面是重合的，属于均匀波，其波场中没有因光强起伏而出现的图样。衍射波较为复杂，它不是单纯的一列球面波或一列平面波，其等幅面与等相面一般地不重合，属于非均匀波，其波场中常有光强起伏而形成的衍射图样。
+
+在衍射系统的分析中，人们关注三个场分布：
+\[\text{入射场 }\tilde{U}_{1}(x, y),\qquad \text{出射场 }\tilde{U}_{2}(x, y),\qquad \text{衍射场 }\tilde{U}(x', y').\]
+其中，入射场 $\tilde{U}_{1}$ 是照明光波到达衍射屏的波前函数；出射场 $\tilde{U}_{2}$ 是衍射屏的透射场或反射场，它是衍射空间初端的波前函数，它决定了整个衍射空间的光场分布；而衍射场 $\tilde{U}$ 是纵向特定位置的波前函数。由此可见，整个衍射系统贯穿着波前变换：
+\begin{align*}
+  &\text{波前 }\tilde{U}_{1}(x, y) \longrightarrow \text{波前 }\tilde{U}_{2}(x, y),\quad \text{这是衍射屏的作用；} \\
+  &\text{波前 }\tilde{U}_{2}(x, y) \longrightarrow \text{波前 }\tilde{U}(x', y'),\quad \text{这是波的传播行为。}
+\end{align*}
+
+由一个波前导出前方任意处的另一个波前，这是波衍射问题的基本提法，亦即波传播问题的基本提法。标量波的传播规律已由惠更斯--菲涅耳--基尔霍夫理论（HFK 理论）给出。在常见的傍轴情形下，其表达式为
+\begin{equation}
+  \tilde{U}(x', y') = \frac{-\mathrm{i}}{\lambda r_{0}} \iint_{(\Sigma_{0})} \tilde{U}_{2}(x, y)\,\mathrm{e}^{\mathrm{i}kr}\,\mathrm{d}x\,\mathrm{d}y. \tag{6.1}
+\end{equation}
+其积分核为 $\mathrm{e}^{\mathrm{i}kr}$，这是一个球面波的相因子形式。换言之，HFK 理论是一个关于衍射的球面波理论——衍射场是衍射屏上大量次波点源所发射的球面波的相干叠加。
+
+\subsection{衍射屏函数及其三种类型}
+
+在第 2 章和第 5 章，我们已经同多种衍射屏有过交道，现在给出衍射屏函数 $\tilde{t}$ 的一般性定义，以定量地描述衍射屏的自身特征：
+\begin{equation}
+  \tilde{t}(x, y) \equiv \frac{\tilde{U}_{2}(x, y)}{\tilde{U}_{1}(x, y)} = t(x, y)\cdot \mathrm{e}^{\mathrm{i}\varphi(x, y)}. \tag{6.2}
+\end{equation}
+即，屏函数（screen function）等于出射波前函数与入射波前函数之比。对于透射屏，$\tilde{t}$ 可称作复振幅透过率函数；对于反射屏，$\tilde{t}$ 可称作复振幅反射率函数。无疑，屏函数通常也是复函数，含模函数 $t(x,y)$ 和辐角函数 $\varphi(x,y)$。唯象地看，实际上的衍射屏可分为三种类型：振幅型、相位型和相幅型。若 $\varphi \approx \text{常数}$，仅有函数 $t(x,y)$，则该衍射屏为振幅型，凡孔型衍射屏均系振幅型。若 $t \approx \text{常数}$，仅有函数 $\varphi(x,y)$，则该衍射屏为相位型，这在此之前似乎少见，其实，闪耀光栅不论其为透射的或反射的，均是一个相位型衍射屏，下一节即将研究的透镜和棱镜，就是两个典型的相位衍射元件。当然，更为一般的情况是相幅型衍射屏，$t(x,y)$、$\varphi(x,y)$ 皆为函数形式，即不仅出射场的振幅分布 $A_{2}(x,y)$ 有别于入射场的 $A_{1}(x,y)$，而且出射场的相位分布 $\varphi_{2}(x,y)$ 也有别于入射场的 $\varphi_{1}(x,y)$。
+
+\begin{example}[两个衍射屏相叠]
+如图~\ref{fig:6.3} 所示，有两个衍射屏，其屏函数分别为 $\tilde{t}_{1}(x,y)$、$\tilde{t}_{2}(x,y)$，现被叠放一起，可视为一个衍射屏，试求其屏函数。
+
+\begin{center}
+  \input{figures/tikz/fig6_3.tex}
+  \captionof{figure}{两个衍射屏相叠}
+  \label{fig:6.3}
+\end{center}
+
+\noindent\textbf{解}\quad $\tilde{t}_{1}$ 屏、$\tilde{t}_{2}$ 屏的入射场与出射场分别为 $\tilde{U}_{1}$ 与 $\tilde{U}_{2}$，$\tilde{U}_{1}'$ 与 $\tilde{U}_{2}'$。由于两者密叠，故 $\tilde{U}_{1}' = \tilde{U}_{2}$，即 $\tilde{t}_{1}$ 屏的出射场成为 $\tilde{t}_{2}$ 屏的入射场。根据屏函数的定义，这一个等效衍射屏的屏函数为
+\begin{equation}
+  \tilde{t}(x, y) = \frac{\tilde{U}_{2}'}{\tilde{U}_{1}} = \frac{\tilde{U}_{2}}{\tilde{U}_{1}}\cdot \frac{\tilde{U}_{2}'}{\tilde{U}_{1}'} = \tilde{t}_{1}\cdot \tilde{t}_{2}. \tag{6.3}
+\end{equation}
+这表明，表观上相叠加的两个衍射屏，其等效屏函数等于各屏函数的乘积，这不难理解。
+\end{example}
+
+\subsection{什么是衍射}
+
+引入屏函数以后，可以将衍射场积分表达式 (6.1) 改写为
+\begin{equation}
+  \tilde{U}(x', y') = \frac{-\mathrm{i}}{\lambda r_{0}} \iint \tilde{t}(x, y)\cdot \tilde{U}_{1}(x, y)\cdot \mathrm{e}^{\mathrm{i}kr}\,\mathrm{d}x\,\mathrm{d}y \neq \frac{-\mathrm{i}}{\lambda r_{0}} \iint \tilde{U}_{1}(x, y)\cdot \mathrm{e}^{\mathrm{i}kr}\,\mathrm{d}x\,\mathrm{d}y. \tag{6.4}
+\end{equation}
+我们注意到，这不等式右边的积分式表达的正是无衍射屏存在时自由传播的光场；由于有了屏函数 $\tilde{t}$ 的作用，改变了波前，从而改变了后场分布，遂即发生了衍射。
+
+对于波衍射，我们曾经历过三种不同的认识和表述：最初在遇到小孔、障碍物时，认为衍射是光波偏离直线传播或绕过障碍物传播；随后在学习惠更斯--菲涅耳原理并应用于圆孔、单缝、光栅等衍射问题时，逐渐认识到衍射的发生是由于光波在传播过程中其波面受到某种限制，即自由、完整的波面发生破碎；现在我们可以作出更普遍的表述——当光在传播过程中，由于某种原因而改变了波前的复振幅分布（包括振幅分布或相位分布），则后场不再是自由传播时的光波场，这便是衍射。以上三种认识和表述都是可取的，反映了人们对衍射现象的认识在逐步深入。其中，第三种表述是对衍射现象因果关系的一种普遍和本质的概括。例如，一张含有特定形象或文字的灰度胶片置于光场中，便会发生衍射；一张透明的浮雕胶片置于光场中，也将发生衍射。
+
+\section{相位衍射元件——透镜和棱镜}
+
+\begin{itemize}
+  \item 透镜的相位变换函数 \quad $\cdot$ 例题 1——导出薄透镜焦距公式
+  \item 例题 2——导出薄透镜傍轴成像公式 \quad $\cdot$ 棱镜的相位变换函数
+  \item 例题 3——导出棱镜傍轴成像公式 \quad $\cdot$ 窗函数
+\end{itemize}
+
+\subsection{透镜的相位变换函数}
+
+透镜和棱镜是光学系统中两个常用的典型光学元件，如同电容和电阻是电路中的两个基本元件。在光路或光场中，透镜或棱镜可被看作一个改变波前函数的衍射屏。这里，我们将以波前光学的眼光分别导出它们的屏函数。
+
+在光学系统中，透镜的作用是多方面的，参见图~\ref{fig:6.4}(a)。一方面它是一个光瞳，对入射波前起限制孔径的作用；另一方面它是一个相位变换元件，改变了波前的聚散性，比如将发散球面波前 $\Sigma_{1}$ 改变为会聚球面波前 $\Sigma_{2}$，或将实际的球面波前改变为偏离球面的像差波前 $\Sigma'$。以往在光学中，分别用有限孔径引起的光波衍射和透镜本身的几何成像来描述上述两种作用。其实，从波前光学出发，可将这两方面的性质用一个复函数（屏函数）统一地给予描述。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_4.tex}
+  \caption{透镜}
+  \label{fig:6.4}
+\end{figure}
+
+如图~\ref{fig:6.4}(b) 所示，在透镜前后各取一平面 $(xy)$，设光场的入射波前函数和透射波前函数分别为
+\[\tilde{U}_{1}(x, y) = A_{1}(x, y)\,\mathrm{e}^{\mathrm{i}\varphi_{1}(x, y)},\qquad \tilde{U}_{2}(x, y) = A_{2}(x, y)\,\mathrm{e}^{\mathrm{i}\varphi_{2}(x, y)},\]
+于是，透镜的屏函数表现为
+\begin{equation}
+  \tilde{t}(x, y) = \frac{\tilde{U}_{2}}{\tilde{U}_{1}} = \frac{A_{2}}{A_{1}}\,\mathrm{e}^{\mathrm{i}(\varphi_{2}-\varphi_{1})} =
+  \begin{cases}
+    a\,\mathrm{e}^{\mathrm{i}(\varphi_{2}-\varphi_{1})}, & r < \dfrac{D}{2}\ \text{（瞳内），} \\[6pt]
+    0, & r > \dfrac{D}{2}\ \text{（瞳外）。}
+  \end{cases} \tag{6.5}
+\end{equation}
+这里，$r = \sqrt{x^{2}+y^{2}}$，$D$ 是透镜孔径。设透镜材料对入射光是透明的，并忽略透镜对光的吸收、反射等因素造成的光强损失，则 $A_{2}(x,y) \approx A_{1}(x,y)$，即 $a(x,y) \approx 1$。\footnote{这种近似过于严格了。其实，即使透镜有点吸收和反射，只要振幅比 $a$ 与 $(x,y)$ 无关，比如 $a \approx 0.90, 0.75$，保持为一常数，那透镜就是一个纯相位衍射元件。}这样，透镜就成为纯相位衍射元件，其孔径内的屏函数就成为
+\begin{equation}
+  \tilde{t}_{\mathrm{L}}(x, y) \approx \mathrm{e}^{\mathrm{i}\varphi(x, y)},\qquad \varphi(x, y) = \varphi_{2}(x, y) - \varphi_{1}(x, y). \tag{6.6}
+\end{equation}
+我们可以直称 $\tilde{t}_{\mathrm{L}}$ 为透镜的相位变换函数。然而，严格求出 $\tilde{t}_{\mathrm{L}}$ 一般是困难的。下面，我们在傍轴且薄透镜条件下导出 $\tilde{t}_{\mathrm{L}}$。
+
+如图~\ref{fig:6.4}(b) 所示，由于透镜很薄，光线入射点与出射点的坐标相近，即光程可近似地沿透镜光轴方向来计算。于是，相位差函数
+\[\varphi(x, y) = k\bigl(\Delta_{1} + n d(x, y) + \Delta_{2}\bigr),\]
+以光轴处透镜厚度 $d_{0}$ 为参考值，改写 $n d(x, y) = n(d_{0} - \Delta_{1} - \Delta_{2})$，于是
+\[\varphi(x, y) = \varphi_{0} - k(n-1)(\Delta_{1} + \Delta_{2}),\qquad \varphi_{0} = k n d_{0},\]
+这里，$\varphi_{0}$ 是一个与 $(x, y)$ 无关的常值，不影响波前相位分布，常可略去不写。在傍轴条件下，透镜前后两小段空气的几何厚度 $\Delta_{1}$ 和 $\Delta_{2}$ 分别为
+\begin{align*}
+  \Delta_{1}(x, y) &= r_{1} - \sqrt{r_{1}^{2} - (x^{2}+y^{2})} \approx \frac{x^{2}+y^{2}}{2r_{1}}, \\
+  \Delta_{2}(x, y) &= (-r_{2}) - \sqrt{(-r_{2})^{2} - (x^{2}+y^{2})} \approx -\frac{x^{2}+y^{2}}{2r_{2}},
+\end{align*}
+其中，$r_{1}$、$r_{2}$ 分别是透镜前后两个表面的曲率半径，按一般的正负号约定，它们可取正值或负值。例如，对于双凸透镜，$r_{1} > 0$ 而 $r_{2} < 0$。上述表达式普遍地适用于各种透镜。于是，
+\begin{equation}
+  \varphi(x, y) = -k\frac{x^{2}+y^{2}}{2F},\qquad F = \frac{1}{(n-1)\left(\dfrac{1}{r_{1}} - \dfrac{1}{r_{2}}\right)}, \tag{6.7}
+\end{equation}
+这里，$F$ 目前仅是一个缩写符号，尚未显示其明确的物理意义。
+
+最后，给出透镜作为相位衍射元件的相位变换函数为
+\begin{equation}
+  \tilde{t}_{\mathrm{L}}(x, y) = \mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2F}}. \tag{6.8}
+\end{equation}
+由此可见，傍轴条件下薄透镜的相位变换函数其特点是一个二次型的相因子。如果是非傍轴或厚透镜情形，相因子就没有那么简单了。
+
+\begin{example}[导出薄透镜焦距公式]
+让一束平行光正入射于透镜，即 $\tilde{U}_{1}(x,y) = A_{1}$，则出射光的波前函数为
+\begin{equation}
+  \tilde{U}_{2}(x, y) = \tilde{t}_{\mathrm{L}}\cdot \tilde{U}_{1} = A_{1}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2F}}. \tag{6.9}
+\end{equation}
+凭借在第 2 章 2.2 节和 2.3 节所学习到的关于描述和识别波前的知识和能力，我们可以明确地作出判断——这里 $\tilde{U}_{2}$ 正是一列傍轴球面波的波前函数，其聚散中心坐标为 $(0, 0, F)$，即该球面波中心在轴上，且距离透镜 $F$ 远。换言之，(6.7) 式给出的正是透镜焦距 $F$ 公式。若 $F > 0$，则波前 $\tilde{U}_{2}$ 代表一列会聚球面波，该透镜是会聚透镜；若 $F < 0$，则波前 $\tilde{U}_{2}$ 代表一列发散球面波，该透镜为发散透镜。值得指出的是，以上分析和焦距公式的导出，并不借助几何光学的折射定律，而是由波前光学理论完成的。
+\end{example}
+
+\begin{example}[导出薄透镜傍轴成像公式]
+如图~\ref{fig:6.5} 所示，一物点 $Q$ 其与透镜距离为 $s$，它发出的发散球面波到达透镜的波前函数为
+\[\tilde{U}_{1}(x, y) \approx A_{1}\,\mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2s}}\quad (\text{傍轴条件}),\]
+
+\begin{center}
+  \input{figures/tikz/fig6_5.tex}
+  \captionof{figure}{凭借 $\tilde{t}_{\mathrm{L}}$ 导出成像公式}
+  \label{fig:6.5}
+\end{center}
+
+经透镜 $\tilde{t}_{\mathrm{L}}$ 变换为出射波前
+\begin{align*}
+  \tilde{U}_{2}(x, y) &= \tilde{t}_{\mathrm{L}}\cdot \tilde{U}_{1} = A_{1}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2F}}\cdot \mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2s}} \\
+  &= A_{1}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2s'}},
+\end{align*}
+这里，缩写量 $s'$ 满足
+\begin{equation}
+  \frac{1}{s'} = \frac{1}{F} - \frac{1}{s}. \tag{6.10}
+\end{equation}
+同样地，凭借我们在第 2 章 2.2 节和 2.3 节所学到的关于波前识别方面的知识和能力，可以对波前 $\tilde{U}_{2}$ 所决定的波场类型和特征作出明确的判断——它是一个仅有二次相因子的波前，故它代表一列傍轴球面波，其聚散中心位置坐标为 $(0, 0, s')$。若由 (6.10) 式决定的 $s' > 0$，则 $\tilde{U}_{2}$ 代表一列会聚球面波；若 $s' < 0$，则 $\tilde{U}_{2}$ 代表一列发散球面波。总之，上述分析已经证认，薄透镜可以实现傍轴成像，且像距 $s'$ 由 (6.10) 式给出。物距与像距的关系式一般写成以下对称形式：
+\begin{equation}
+  \frac{1}{s} + \frac{1}{s'} = \frac{1}{F}. \tag{6.11}
+\end{equation}
+这也正是几何光学中考量二次折射而用光线追迹法得到的高斯公式。相比之下，这里运用波前光学中的相因子分析法解决问题，要显得更为简洁明快。
+
+若物点被设定于轴外，读者可仿照上述波前相因子分析法，导出薄透镜横向像放大率公式。
+\end{example}
+
+\subsection{棱镜的相位变换函数}
+
+在光学系统中，棱镜的基本功能是改变光束的传播方向，即棱镜是一个光偏转元件，比如，它将一束平行光变换为另一方向的一束平行光。我们知道，平面波其波前函数系线性相因子，而两个不同的线性相因子之比值，依然为一个线性相因子。因此，我们可以预测出，棱镜的相位变换函数 $\tilde{t}_{\mathrm{P}}$ 是一个线性相因子函数。具体推导过程可以仿照薄透镜情形，参考图~\ref{fig:6.6} 来完成，在此从略。其结果为
+\begin{align}
+  \tilde{t}_{\mathrm{P}}(x, y) &= \mathrm{e}^{-\mathrm{i}k(n-1)\alpha x}, && \text{特殊方位；} \tag{6.12} \\
+  \tilde{t}_{\mathrm{P}}(x, y) &= \mathrm{e}^{-\mathrm{i}k(n-1)(\alpha_{1}x + \alpha_{2}y)}, && \text{一般方位。} \tag{6.13}
+\end{align}
+这里，特殊方位指称棱镜棱边平行 $y$ 轴（垂直纸面），亦即棱镜第二表面法线 $N$ 与 $y$ 轴正交；一般方位指称棱镜第二表面法线 $N$ 取向任意，角度 $(\alpha_{1}, \alpha_{2})$ 是 $N$ 两个方向余弦角的余角。在特殊方位时，(6.12) 式中的 $\alpha$ 角便是棱角，$\alpha$ 角可正可负，图~\ref{fig:6.6}(a) 显示的情形 $\alpha > 0$，正入射的平行光经此棱镜变换为向下倾斜的平行光；反之，$\alpha < 0$。以上情形均设定 $(xy)$ 平面与棱镜第一表面重合。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_6.tex}
+  \caption{导出棱镜相位变换函数}
+  \label{fig:6.6}
+\end{figure}
+
+\begin{example}[导出棱镜傍轴成像公式]
+如图~\ref{fig:6.7}(a) 所示，一物点 $Q$ 与棱镜距离为 $s$，它发出的球面波到达棱镜的波前函数为
+\[\tilde{U}_{1}(x, y) \approx A_{1}\,\mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2s}}\quad (\text{傍轴条件}),\]
+经棱镜 $\tilde{t}_{\mathrm{P}}$ 变换为出射波前
+\begin{equation}
+  \tilde{U}_{2}(x, y) = \tilde{t}_{\mathrm{P}}\cdot \tilde{U}_{1} = A_{1}\,\mathrm{e}^{-\mathrm{i}k(n-1)\alpha x}\cdot \mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2s}} = A_{1}\,\mathrm{e}^{\mathrm{i}k\left(\frac{x^{2}+y^{2}}{2s} - \frac{(n-1)\alpha s\cdot x}{s}\right)}. \tag{6.14}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig6_7.tex}
+  \captionof{figure}{凭借 $\tilde{t}_{\mathrm{P}}$ 导出成像公式}
+  \label{fig:6.7}
+\end{center}
+
+注意到这里将 $\tilde{U}_{2}$ 相因子第二项中的分母写成 $s$，那是为了波前函数的标准化，从而便于人们对 $\tilde{U}_{2}$ 所决定的波场类型和特征作出明确的判断——它代表一列轴外发散球面波，其发散中心即像点位置 $(x', y', z')$ 分别由线性系数和分母 $s$ 给出：
+\begin{equation}
+  x' = (n-1)\alpha s,\qquad y' = 0,\qquad z' = s. \tag{6.15}
+\end{equation}
+这表明像点 $Q'$ 与物点 $Q$ 处于同一平面，两者相距 $d = QQ' = (n-1)\alpha s$。在双棱镜干涉实验中求双虚源间距时，用这里的波前光学分析远比几何光学简捷得多。
+
+更为有趣的是，若将 (6.14) 式波前函数 $\tilde{U}_{2}$ 中两个相因子位置 $\tilde{t}_{\mathrm{P}}\cdot \tilde{U}_{1}$ 对调一下：
+\begin{equation}
+  \tilde{U}_{2}(x, y) = \mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2s}}\cdot A_{1}\,\mathrm{e}^{-\mathrm{i}k(n-1)\alpha x} = (\text{变换元件})\cdot(\text{波前函数}) = \tilde{t}_{\mathrm{el}}\cdot \tilde{U}_{\mathrm{el}}, \tag{6.16}
+\end{equation}
+便将形成一个新眼光——一个焦距为 $(-s)$ 的发散透镜 $\tilde{t}_{\mathrm{el}}$，作用于一列偏向角为 $(n-1)\alpha$ 的平面波 $\tilde{U}_{\mathrm{el}}$，最终自然地成为一束发散于 $Q'$ 点的球面波 $\tilde{U}_{2}$，如图~\ref{fig:6.7}(b) 所示。照明时的球面波它所携带的二次相因子，在成像过程中竟可以扮演为一个等效的光学元件，起一个透镜的聚散作用。这一角色变换意味深长，在下一章全息术原理中将进一步体现出其理论意义。
+\end{example}
+
+\subsection{窗函数}
+
+以上例题对于经透镜、棱镜以后波前函数的具体分析，并未计及元件孔径有限的影响。为考虑这种影响，在理论上可以引入一个孔型函数，它被称作窗函数（window function），定义为
+\begin{equation}
+  t_{\mathrm{w}} =
+  \begin{cases}
+    1, & \text{（窗口内）；} \\
+    0, & \text{（窗口外）。}
+  \end{cases} \tag{6.17}
+\end{equation}
+于是，实际光学元件的屏函数 $\tilde{t}'$ 应等于其完整变换函数与窗函数的乘积，即
+\begin{equation}
+  \tilde{t}_{\mathrm{L}}' = t_{\mathrm{w}}\cdot \tilde{t}_{\mathrm{L}}\ \text{（透镜）；}\qquad \tilde{t}_{\mathrm{P}}' = t_{\mathrm{w}}\cdot \tilde{t}_{\mathrm{P}}\ \text{（棱镜）。} \tag{6.18}
+\end{equation}
+相应的出射波前函数表示为
+\begin{equation}
+  \tilde{U}_{2} = t_{\mathrm{w}}\,\tilde{t}_{\mathrm{L}}\cdot \tilde{U}_{1}\qquad \text{或}\qquad \tilde{U}_{2} = t_{\mathrm{w}}\,\tilde{t}_{\mathrm{P}}\cdot \tilde{U}_{1}. \tag{6.19}
+\end{equation}
+换言之，理论上将波前变换分为先后两步操作。比如，对于例题 1，入射平面波前先经 $\tilde{t}_{\mathrm{L}}$ 变换成为一个有完整波前的球面波，会聚于一理想的点（焦点），它再经窗函数的作用，使波前受限而产生衍射，在像面（这里是后焦面）上出现圆孔的夫琅禾费衍射场，围绕像点有个艾里斑。对于例题 2 和例题 3，也可作同样的理解。对于实际光学元件，一般说其窗口很大，窗函数的作用所导致的衍射效应是微弱的，即便它不可以被忽略。然而，首先考量理想的 $\tilde{t}_{\mathrm{L}}$、$\tilde{t}_{\mathrm{P}}$ 相位变换，而把握出射波前的类型和主要特征，这是首要的事情。总之，引入窗函数以反映光学元件孔径的作用或光阑的作用，而将实际相位元件的屏函数看作理想相位变换函数与窗函数的乘积，这具有理论分明、图像清晰的优越性。
+
+\section{波前相因子分析法}
+
+\begin{itemize}
+  \item 相因子分析法概述 \quad $\cdot$ 波前相因子和变换相因子 \quad $\cdot$ 余弦型环状波带片的衍射场
+  \item 高斯光束经透镜的变换
+\end{itemize}
+
+\subsection{相因子分析法概述}
+
+原则上说，根据菲涅耳--基尔霍夫衍射积分公式，可由衍射屏的出射波前 $\tilde{U}_{2}(x,y)$ 给出前方接收平面上的衍射场 $\tilde{U}(x',y')$。然而，这种积分运算往往是很复杂的，常需要在一定条件下作近似处理；即便如此，能定量地给出解析结果的情况也为数不多。不过，波前理论为人们提供了一个更有价值的模型——二维波前决定三维波场，而波场的主要特征往往体现在波前函数的相位因子上。如果将复杂波前函数中的相位分布与平面波或球面波的相因子作一对比，而发现有所联系的话，那这复杂波场就可以看成是一系列平面波成分或一系列球面波成分的叠加，因而这复杂波场也就成为人们在概念上容易想象和掌握的一种波场了。另一方面，复杂波场所包含的各种基元成分——不同方向的平面波和不同聚散中心的球面波，还可以被作为相位元件的透镜所分离，这就为人们对波前作进一步的理解提供了途径。这两方面的结合调配，使波前的分解、合成和分离有了切实的物理寄托。
+
+所谓波前相因子分析法，就是根据波前函数的相因子成分来判断波场的类型、分析波场的主要特性。在不少场合，运用相因子分析法要比直接计算衍射积分显得更简洁明快。其实，早在第 2 章 2.3 节论述波前描述和识别时，我们就已接触过这一方法；本节旨在对此方法作出更高层次的总结，并进一步展开它在傅里叶光学中的应用。
+
+\subsection{波前相因子和变换相因子}
+
+为了熟练运用相因子分析法，我们应当熟悉两类典型相因子函数——反映波场的波前相因子和反映元件作用的变换相因子。现将它们辑录于此以备查考。
+
+\paragraph{（1）波前相因子}
+\begin{enumerate}
+  \item 平面波：平面波之波前函数具有线性相因子，
+  \begin{equation}
+    \tilde{U}(x, y) = A\,\mathrm{e}^{\mathrm{i}k(\sin\theta_{1}\cdot x + \sin\theta_{2}\cdot y)}, \tag{6.20}
+  \end{equation}
+  其线性系数 $(\sin\theta_{1}, \sin\theta_{2})$ 决定平面波传播方向——$\theta_{1}$、$\theta_{2}$ 是波矢的两个方向余弦角的余角。
+  \item 球面波：傍轴球面波之波前函数具有二次相因子和交叉线性相因子，
+  \begin{equation}
+    \tilde{U}(x, y) \approx \frac{a}{z}\,\mathrm{e}^{\pm \mathrm{i}k\left(\frac{x_{0}^{2}+y_{0}^{2}}{2z} + \frac{x^{2}+y^{2}}{2z} - \frac{x_{0}x+y_{0}y}{z}\right)}, \tag{6.21}
+  \end{equation}
+  指数上“$\pm$”与球面波聚散性一一对应——“$+$”对应发散球面波，“$-$”对应会聚球面波；交叉线性相因子系数 $(x_{0}, y_{0})$ 决定聚散中心的横坐标，相因子中分母 $z$ 决定了聚散中心 $Q$ 与观测平面 $(xy)$ 的纵向距离，即聚散中心 $Q$ 的位置坐标为
+  \begin{equation}
+    Q(x_{0}, y_{0}, \pm z). \tag{6.22}
+  \end{equation}
+\end{enumerate}
+
+\paragraph{（2）变换相因子}
+\begin{enumerate}
+  \item 透镜：薄透镜之变换函数具有二次相因子，
+  \begin{equation}
+    \tilde{t}_{\mathrm{L}}(x, y) \approx \mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2F}}, \tag{6.23}
+  \end{equation}
+  其中 $F$ 值等于透镜焦距，$F > 0$ 对应会聚透镜，$F < 0$ 对应发散透镜。值得指出的是，在某种波前变换的场合，如果出现了形同 $\tilde{t}_{\mathrm{L}}$ 的具有二次相因子的变换函数作用在波前 $\tilde{U}$ 上，则其实际效果相当于 $\tilde{U}$ 波经历一个透镜的聚散，不管那场合是否真有实物透镜存在。简言之，变换函数中的二次相因子是一等效透镜。
+  \item 棱镜：小角棱镜之变换函数具有线性相因子，
+  \begin{equation}
+    \tilde{t}_{\mathrm{P}}(x, y) \approx \mathrm{e}^{-\mathrm{i}k(n-1)(\alpha_{1}x + \alpha_{2}y)}, \tag{6.24}
+  \end{equation}
+  其中线性系数 $(\alpha_{1}, \alpha_{2})$ 与棱镜的棱角一一对应，它们是棱镜第二折射面法线 $N$ 的两个方向余弦角的余角。凡在某种波前变换场合，出现了具有线性相因子的变换函数，则它相当于一个等效棱镜，对其作用的波产生一偏转的效果。
+\end{enumerate}
+
+下面，运用相因子分析法，再解决波前光学中两个重要实例。
+
+\subsection{余弦型环状波带片的衍射场}
+
+余弦型环状波带片的屏函数其标准形式为
+\begin{equation}
+  t_{\mathrm{H}}(r) = t_{0} + t_{1}\cos\!\left(k\frac{r^{2}}{2z_{0}}\right),\qquad r^{2} = x^{2} + y^{2}. \tag{6.25}
+\end{equation}
+它具有轴对称性。可以设计让一傍轴球面波与一平面波作相干叠加，再对曝光底片 H 作线性冲洗，而获得这样一张余弦型环状波带片，如图~\ref{fig:6.8}(a) 所示。当用一束平面波照射这张波带片时，其透射波前函数为
+\begin{align}
+  \tilde{U}_{\mathrm{H}}(x, y) &= t_{\mathrm{H}}\cdot \tilde{U}_{1} = t_{\mathrm{H}}A_{1} = A_{1}\!\left(t_{0} + t_{1}\cos\!\left(k\frac{r^{2}}{2z_{0}}\right)\right) \nonumber\\
+  &= t_{0}A_{1} + \frac{1}{2}t_{1}A_{1}\,\mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2z_{0}}} + \frac{1}{2}t_{1}A_{1}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2z_{0}}} = \tilde{U}_{0} + \tilde{U}_{+1} + \tilde{U}_{-1}, \tag{6.26}
+\end{align}
+其中，
+\begin{equation}
+  \tilde{U}_{0} = t_{0}A_{1},\qquad \tilde{U}_{+1} = \frac{1}{2}t_{1}A_{1}\,\mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2z_{0}}},\qquad \tilde{U}_{-1} = \frac{1}{2}t_{1}A_{1}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2z_{0}}}. \tag{6.27}
+\end{equation}
+运用波前相因子分析法，可以对以上三种波成分的类型和特征作出明确的判断：波前 $\tilde{U}_{0}$ 代表一列正出射的平面衍射波，称其为 0 级衍射波；波前 $\tilde{U}_{+1}$ 代表一列正出射的发散球面波，发散中心在轴上 $Q_{+1}$ 点，与波带片距离为 $z_{0}$，称其为 $+1$ 级衍射波；波前 $\tilde{U}_{-1}$ 代表一列正出射的会聚球面波，会聚中心在轴上 $Q_{-1}$ 点，与波带片距离为 $z_{0}$，称其为 $-1$ 级衍射波，如图~\ref{fig:6.8}(b) 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_8.tex}
+  \caption{余弦型环状波带片}
+  \label{fig:6.8}
+\end{figure}
+
+这表明余弦型环状波带片的衍射场的主要成分有三个：0 级平面衍射波是照明波的直接透射；$\pm 1$ 级发散或会聚球面衍射波的出现，说明这波带片同时起一个发散透镜和一个会聚透镜的作用。虽然这里并无实物透镜，只有一张薄薄的波带片，追溯其源，在于制备时那傍轴球面波提供的二次相因子 $\exp\!\left(\mathrm{i}k\frac{x^{2}+y^{2}}{2z_{0}}\right)$。这使我们又一次见到，先一步的波前相因子可以转化为后一步衍射场合中的光学元件。这一点正是现代波前光学中全息光学元件（Holographic Optical Elements, HOE）的基本设计思想。
+
+当然，考虑到波带片孔径有限，上述这三种波前受到窗函数的限制，以致聚散中心并不是一个理想的点。但是，运用相因子分析法，毕竟使人们掌握了余弦型环状波带片其衍射场的主要特征。
+
+鉴于余弦型环状波带片的衍射具有上述简单而鲜明的特征，以致以 $r^{2}$ 为宗量的屏函数简谐成分 (6.25) 式，可以作为一切轴对称屏函数 $\tilde{t}(r)$ 的基元成分。
+
+\subsection{高斯光束经透镜的变换}
+
+\paragraph{（1）高斯光束}
+自 20 世纪 60 年代激光器诞生以来，“高斯光束”是一个使用频率很高的词语。这是因为激光谐振腔内存在的光场以及相应向外发射的光束，既区别于单纯的平面波，也有别于单纯的球面波，称为高斯光束（Gaussian beam）。高斯光束其三维波场表示为
+\begin{equation}
+  \tilde{U}(x, y, z) = \frac{a}{w(z)}\,\mathrm{e}^{-\frac{x^{2}+y^{2}}{w^{2}(z)}}\cdot \mathrm{e}^{-\mathrm{i}k\left(z + \frac{x^{2}+y^{2}}{2r(z)}\right)}\cdot \mathrm{e}^{\mathrm{i}\varphi(z)}. \tag{6.28}
+\end{equation}
+这表明，高斯光束在横平面 $(xy)$ 上的振幅分布和相位分布均系高斯型函数即负二次型指数函数。可以证明，这种高斯型振幅分布，可以在谐振腔两个反射镜面之间来回传播而保持光场线型不变，仍为高斯型。换言之，高斯光束是激光器内部能够稳定存在的一种光场或一种模式。上式中两个纵向距离函数 $w(z)$、$r(z)$ 具有如下形式：
+\begin{equation}
+  \begin{cases}
+    w(z) = w_{0}\left(1 + \dfrac{\lambda^{2}z^{2}}{\pi^{2}w_{0}^{4}}\right)^{1/2}, \\[8pt]
+    r(z) = z\left(1 + \dfrac{\pi^{2}w_{0}^{4}}{\lambda^{2}z^{2}}\right).
+  \end{cases} \tag{6.29--6.30}
+\end{equation}
+$w(z)$ 值代表在纵向 $z$ 处光束截面的有效半径。当横向距离 $\rho = w$ 时，振幅值下降为轴上的 $1/\mathrm{e} \approx 36\%$，光强下降为 $13\%$。在 $z = 0$ 处，$w = w_{0}$，光束最细，$w_{0}$ 被称为高斯光束的腰粗。高斯光束腰的位置和粗细，取决于谐振腔的结构，诸如腔面曲率、腔长等因素。再考察其相位分布和波面形貌。在傍轴范围内，其波函数中的那个二次相因子表明了高斯光束的等相面是个球面，其曲率半径正是分母中的 $r(z)$ 值；鉴于 (6.30) 式给出的 $r(z) \neq z$ 且 $r(z) > z$，说明这些等相位的球面其曲率中心并不重合于一点，随纵向 $z$ 的增加而其中心逐渐移近光束腰处；在远场距离，即 $z^{2}\lambda^{2} \gg \pi^{2}w_{0}^{4}$ 区间，$r(z) \approx z$，高斯光束等相面过渡为通常的发散球面波，其发散中心恰巧落在 $z = 0$ 腰处；在光束腰处，光场等相面为平面，参见图~\ref{fig:6.9}(a)。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_9.tex}
+  \caption{高斯光束 (a) 经透镜的变换 (b)}
+  \label{fig:6.9}
+\end{figure}
+
+综上所述，一旦确定了高斯光束腰的位置和腰粗 $w_{0}$，就可以根据 (6.28)、(6.29)、(6.30) 三式掌握其所有传播特性。反过来，一旦知道了某一处的光束有效半径 $w$ 和该处波面曲率半径 $r$，便可由联立方程 (6.29)、(6.30) 解出 $w_{0}$ 和 $z$——该高斯光束的腰粗和腰位置。
+
+\paragraph{（2）透镜对高斯光束的变换}
+将激光束应用于准直、定向或聚焦等场合，需要明白透镜对高斯光束的变换，参见图~\ref{fig:6.9}(b)。问题的提法是：已知入射高斯光束的腰粗 $w_{0}$ 和腰距 $z$，经透镜变换后，求出射高斯光束的腰粗 $w_{0}'$ 和腰距 $z'$。求解的思路如下：
+\[\text{物方 }(w_{0}, z) \longrightarrow \left\{\begin{matrix} w \\ r \end{matrix} \xrightarrow{(\tilde{t}_{\mathrm{L}})} \begin{matrix} w' \\ r' \end{matrix}\right\} \longrightarrow (w_{0}', z')\ \text{像方。}\]
+尽管从总体上看，高斯光束不是一个球面波，但入射于透镜的却是一个球面型波面，透镜只对它发生作用，对相位元件透镜而言，这与球面波入射并无二致。薄透镜将半径为 $r$ 的入射球面波，变换为半径为 $r'$ 的出射球面波。显然，这里 $r, r'$ 分别与物距 $s$、像距 $s'$ 具有同等意义，应当满足透镜变换的高斯公式 (6.11)，故
+\begin{equation}
+  \frac{1}{r'} = \frac{1}{F} - \frac{1}{r}. \tag{6.31}
+\end{equation}
+另一方面，出射光束截面等于入射光束截面，即
+\begin{equation}
+  w' = w. \tag{6.32}
+\end{equation}
+于是，根据 (6.29)、(6.30) 两式，由 $(w_{0}, z) \to (w, r)$，再根据 (6.31)、(6.32) 两式，由 $(w, r) \to (w', r')$，再根据 (6.29)、(6.30) 两式进行逆运算，由 $(w', r') \to (w_{0}', z')$。结果表达如下（读者可给予验算）：
+\begin{align}
+  w_{0}' &= w'\left(1 + \frac{\pi^{2}w'^{4}}{\lambda^{2}r'^{2}}\right)^{-1/2}, \tag{6.33} \\
+  z' &= r'\left(1 + \frac{\lambda^{2}r'^{2}}{\pi^{2}w'^{4}}\right)^{-1}. \tag{6.34}
+\end{align}
+对于短焦距透镜，$r \gg F$，则 $r' \approx F$，但出射光束的腰并不在后焦点，而是在 $z' \approx F(1 + \lambda^{2}F^{2}/\pi^{2}w'^{4})^{-1}$ 处，若同时有 $\lambda^{2}F^{2} \ll \pi^{2}w'^{4}$，才有 $z' \approx F$，即出射高斯光束的腰正好在透镜后焦面处。
+
+虽然透镜可以变换高斯光束的波面形貌，但无法改变其横向的振幅分布，它依然按负指数二次型递减，这使得出射光束依然为高斯光束。目前人们在积极研究如何变换高斯型激光束为一平行光束——在其有限截面上保持等振幅且等相位，以致在长程传播过程中光束有效半径几乎不变。这是长程光通信，比如激光卫星通信中所要求的。在现代波前工程学领域中，这也是光束整形术的一个令人感兴趣的课题。
+
+\section{余弦光栅的衍射场}
+
+\begin{itemize}
+  \item 余弦光栅的屏函数和制备 \quad $\cdot$ 余弦光栅的衍射特征 \quad $\cdot$ 余弦光栅的组合
+  \item 释疑——余弦光栅衍射的实数处理
+\end{itemize}
+
+\subsection{余弦光栅的屏函数和制备}
+
+余弦光栅的透过率函数即屏函数的典型表示式为
+\begin{equation}
+  \tilde{t}(x, y) = t_{0} + t_{1}\cos(2\pi f x + \varphi_{0}), \tag{6.35}
+\end{equation}
+这是一个特殊走向的余弦光栅，仅沿 $x$ 轴方向呈现周期性，空间周期为 $d$，$d = 1/f$，$f$ 为空间频率（$\mathrm{mm}^{-1}$），如图~\ref{fig:6.10}(a) 所示。任意取向的余弦光栅，如图~\ref{fig:6.10}(b) 所示，其屏函数的一般表达式为
+\begin{equation}
+  \tilde{t}(x, y) = t_{0} + t_{1}\cos(2\pi f_{x}x + 2\pi f_{y}y + \varphi_{0}). \tag{6.36}
+\end{equation}
+它表明，该光栅沿两个正交方向 $(x, y)$ 的空间频率为 $(f_{x}, f_{y})$，相应的空间周期为 $(d_{x}, d_{y}) = (1/f_{x}, 1/f_{y})$。不难由 $(f_{x}, f_{y})$ 导出直观上余弦光栅的若干几何特征：
+\begin{align}
+  &\text{光栅间距}\quad d = \frac{1}{\sqrt{f_{x}^{2}+f_{y}^{2}}} = \frac{1}{f}\quad \text{（最小间距）；} \tag{6.37} \\
+  &\text{空间频率}\quad f = \sqrt{f_{x}^{2}+f_{y}^{2}}\quad \text{（最高频率）；} \tag{6.38} \\
+  &\text{栅条正交方向角 }\theta\text{ 满足}\quad \tan\theta = \frac{f_{y}}{f_{x}},\qquad \left(\theta = \alpha + \frac{\pi}{2}\right). \tag{6.39}
+\end{align}
+值得注意的是，二维平面上的空间频率 $(f_{x}, f_{y})$ 含有正负号。比如图~\ref{fig:6.10}(b) 显示的这张光栅，$f_{x}, f_{y}$ 异号，$\tan\theta < 0$，表明与栅条正交的方向 $N$ 沿二、四象限；若 $f_{x}, f_{y}$ 同号，则 $\tan\theta > 0$，这对应的是与栅条正交的方向 $N$ 沿一、三象限。以上关于 $\tan\theta$ 公式可由等值点方程 $(2\pi f_{x}x + 2\pi f_{y}y) = C$（常数）导出。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.54\textwidth}
+    \centering
+    \input{figures/tikz/fig6_10.tex}
+    \caption{余弦光栅的屏函数}
+    \label{fig:6.10}
+  \end{minipage}\hfill
+  \begin{minipage}{0.43\textwidth}
+    \centering
+    \input{figures/tikz/fig6_11.tex}
+    \caption{余弦光栅的制备}
+    \label{fig:6.11}
+  \end{minipage}
+\end{figure}
+
+可以看到，余弦光栅屏函数形式与双光束干涉场的光强分布函数相似。实际上，制备一块余弦光栅首先用一张乳胶干版 H 记录两束平行光的干涉场，如图~\ref{fig:6.11} 所示，其干涉强度分布函数为
+\begin{align*}
+  I(x, y) &= I_{0}\bigl(1 + \gamma\cos(2\pi f x + \varphi_{0})\bigr), \\
+  f &= \frac{1}{d} = \frac{\sin\theta_{1} + \sin\theta_{2}}{\lambda}\text{；}\footnotemark
+\end{align*}
+\footnotetext{查考第 2 章 2.7 节 (2.61) 式。}
+然后，将这张曝光的干版在暗室中作化学处理即显影定影，要求满足线性条件，以获得冲洗后干版底片的透过率函数：
+\begin{equation}
+  t(x, y) \propto I(x, y), \tag{6.40}
+\end{equation}
+写成
+\[t(x, y) = \alpha + \beta I(x, y) = t_{0} + t_{1}\cos(2\pi f x + \varphi_{0}),\]
+其中，$\beta < 0$ 表示负片；$\beta > 0$ 表示正片；参数 $\alpha$ 俗称“雾底”，它表示即使曝光强度 $I = 0$ 处，冲洗出来的底片在该处仍有一定程度的透过率。制成的这张光栅是否具有以上余弦型函数标准形式，这可通过“光密度计”予以鉴测。光栅制作过程中的关键环节是“线性冲洗”这一步。它与拍摄时的曝光强度、冲洗时的药液配方、时间、温度，以及记录介质的乳胶特性等诸多因素有关，深究起来乃系感光材料与光化学专业的问题。
+
+\subsection{余弦光栅的衍射特征}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_12.tex}
+  \caption{余弦光栅的夫琅禾费衍射}
+  \label{fig:6.12}
+\end{figure}
+
+如图~\ref{fig:6.12} 所示，让一束波长为 $\lambda$ 的平行光照射这余弦光栅，而在透镜后焦面 $\mathscr{F}'$ 上接收其 $\mathscr{F}$ 场。实验上显示出三个鲜明的衍射斑。我们知道，在焦面上一个衍射斑对应着一列平面衍射波，$\mathscr{F}'$ 面上三个衍射斑的出现，表明通过余弦光栅后的衍射场存在 3 列平面衍射波。兹运用波前相因子分析法，对此作出理论说明如下。
+
+平面波正入射，其入射波前为 $\tilde{U}_{1} = A_{1}$，经余弦光栅后的透射波前为
+\[\tilde{U}_{2}(x, y) = \tilde{t}\,\tilde{U}_{1} = A_{1}\bigl(t_{0} + t_{1}\cos(2\pi f x + \varphi_{0})\bigr).\]
+为了有效地运用相因子分析法，我们借用欧拉公式将 $\tilde{U}_{2}$ 分解：
+\[\tilde{U}_{2}(x, y) = A_{1}t_{0} + \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{\mathrm{i}(2\pi f x + \varphi_{0})} + \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{-\mathrm{i}(2\pi f x + \varphi_{0})} = \tilde{U}_{0} + \tilde{U}_{+1} + \tilde{U}_{-1},\]
+其中（设 $\varphi_{0} = 0$）：
+\begin{align*}
+  \tilde{U}_{0}(x, y) &= A_{1}t_{0}, \\
+  \tilde{U}_{+1}(x, y) &= \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{\mathrm{i}2\pi f x} = \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{\mathrm{i}k(f\lambda)x}, \\
+  \tilde{U}_{-1}(x, y) &= \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{-\mathrm{i}2\pi f x} = \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{\mathrm{i}k(-f\lambda)x}.
+\end{align*}
+鉴于它们均具有线性相因子，可以判定它们各自均代表一平面波。波前 $\tilde{U}_{0}$ 代表一列正出射的平面衍射波，称其为 0 级波；波前 $\tilde{U}_{+1}$ 代表一列向上斜出射的平面衍射波，称为 $+1$ 级波，满足 $\sin\theta_{+1} = f\lambda$；波前 $\tilde{U}_{-1}$ 代表一列向下斜出射的平面衍射波，称其为 $-1$ 级波，其倾角 $\theta_{-1}$ 满足 $\sin\theta_{-1} = -f\lambda$。
+
+这三列平面衍射波交叠于后场而形成一个较为复杂的波场，可是经透镜分离它即凝聚于三个鲜明的衍射斑。这三个衍射斑集中了余弦光栅这一物结构的所有特征。其中，最重要的一个联系是，$\pm 1$ 级衍射波（斑）的角方位与余弦光栅的空间频率一一对应：
+\begin{equation}
+  \sin\theta_{\pm 1} = \pm f\lambda. \tag{6.41}
+\end{equation}
+考虑到实际光栅的宽度 $D$ 有限，这透射的三列平面衍射波的波前是受限的，故它们均有一定的发散角，反映在 $\mathscr{F}'$ 面上那三个衍射斑均有一个半角宽度，分别为
+\begin{equation}
+  \Delta\theta_{0} \approx \frac{\lambda}{D},\qquad \Delta\theta_{+1} \approx \frac{\lambda}{D\cos\theta_{+1}},\qquad \Delta\theta_{-1} \approx \frac{\lambda}{D\cos\theta_{-1}}. \tag{6.42}
+\end{equation}
+考虑到余弦光栅或余弦信息是二维空间信息或图像的基元成分，特将其夫琅禾费衍射场的特征列于表~\ref{tab:6.1}，以备查考。
+
+\begin{table}[htbp]
+  \centering
+  \caption{单频光学信息与其夫琅禾费衍射斑的对应关系}
+  \label{tab:6.1}
+  \begin{tabular}{lcccc}
+    \toprule
+    单频光学信息 & \multicolumn{4}{c}{夫琅禾费衍射斑} \\
+    \cmidrule(lr){2-5}
+    $A_{1}\bigl(t_{0}+t_{1}\cos(2\pi fx+\varphi_{0})\bigr)$ & 级别 & 方向角 & 中心相对光强 & 半角宽度 \\
+    \cmidrule(lr){2-5}
+    空间频率 $f$；宽度 $D$ & 0 级 & $\theta_{0}=0$ & $\propto t_{0}^{2}$ & $\lambda/D$ \\
+    直流成分 $A_{1}t_{0}$ & $+1$ 级 & $\sin\theta_{+1}=f\lambda$ & $\propto (t_{1}/2)^{2}$ & $\lambda/(D\cos\theta_{+1})$ \\
+    交流成分 $A_{1}t_{1}$ & $-1$ 级 & $\sin\theta_{-1}=-f\lambda$ & $\propto (t_{1}/2)^{2}$ & $\lambda/(D\cos\theta_{-1})$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+如果余弦光栅取向任意，以空间频率 $(f_{x}, f_{y})$ 标定之，其产生的那一对斜出射的 $\pm 1$ 级平面衍射波的角方位 $(\sin\theta_{1}, \sin\theta_{2})$ 与 $(f_{x}, f_{y})$ 的对应关系为
+\begin{equation}
+  (\sin\theta_{1}, \sin\theta_{2}) = \pm(f_{x}\lambda, f_{y}\lambda). \tag{6.43}
+\end{equation}
+最后说明一点，余弦光栅屏函数中的那个原点相位 $\varphi_{0}$，其数值是要反映到 $\pm 1$ 级衍射斑中的。余弦光栅的平移，将导致衍射斑的相移，即 $\varphi_{0}$ 有不同的取值。不过，这一点目前并不重要，以后在研究空间滤波和光信息处理时，将要注意到 $\varphi_{0}$ 值的影响。
+
+\subsection{余弦光栅的组合}
+
+利用上面的对应关系表，可以十分简捷地分析出，由几个不同频率或不同取向的余弦信息的组合所产生的 $\mathscr{F}$ 场。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_13.tex}
+  \caption{余弦光栅的组合}
+  \label{fig:6.13}
+\end{figure}
+
+\paragraph{（1）平行密接}
+如图~\ref{fig:6.13}(a)，两张余弦光栅 $\mathrm{G}_{1}$ 和 $\mathrm{G}_{2}$，其栅纹平行地叠在一起。$\mathrm{G}_{1}$、$\mathrm{G}_{2}$ 的屏函数分别为
+\begin{align*}
+  \mathrm{G}_{1}:\quad &t(x) = t_{01} + t_{1}\cos 2\pi f_{1}x,\quad \text{高频；} \\
+  \mathrm{G}_{2}:\quad &t'(x) = t_{02} + t_{2}\cos 2\pi f_{2}x,\quad \text{低频。}
+\end{align*}
+则其组合光栅 $\mathrm{G}_{1}\cdot\mathrm{G}_{2}$ 的屏函数为
+\begin{align*}
+  t_{12}(x) = t\cdot t' &= t_{01}t_{02} + t_{01}t_{2}\cos 2\pi f_{2}x + t_{02}t_{1}\cos 2\pi f_{1}x \\
+  &\quad + \frac{1}{2}t_{1}t_{2}\cos 2\pi(f_{1}+f_{2})x + \frac{1}{2}t_{1}t_{2}\cos 2\pi(f_{1}-f_{2})x,
+\end{align*}
+由此可见，它含 4 个余弦光栅，再加 1 个直流成分，故其 $\mathscr{F}$ 场共含 9 列平面衍射波，在 $\mathscr{F}'$ 面上将出现 9 个衍射斑，分布于 $x'$ 轴上，其方向角分别为
+\[\sin\theta = 0,\ \pm f_{1}\lambda,\ \pm f_{2}\lambda,\ \pm(f_{1}-f_{2})\lambda,\ \pm(f_{1}+f_{2})\lambda.\]
+定性上看，入射的平面波经光栅 $\mathrm{G}_{1}$ 衍射，生成 3 列平面衍射波，其中每列波再经 $\mathrm{G}_{2}$ 衍射又生成 3 列平面衍射波。这样一来，在 $\mathrm{G}_{1}\cdot\mathrm{G}_{2}$ 后场就交叠着 9 列平面波。
+
+\paragraph{（2）正交密接}
+如图~\ref{fig:6.13}(b) 所示，两张余弦光栅 $\mathrm{G}_{1}$ 和 $\mathrm{G}_{2}$ 叠在一起，其栅纹正交。$\mathrm{G}_{1}$、$\mathrm{G}_{2}$ 的屏函数分别为
+\begin{align*}
+  \mathrm{G}_{1}:\quad &t(x) = t_{01} + t_{1}\cos 2\pi f_{1}x, \\
+  \mathrm{G}_{2}:\quad &t'(y) = t_{02} + t_{2}\cos 2\pi f_{2}y,
+\end{align*}
+则其组合光栅 $\mathrm{G}_{1}\cdot\mathrm{G}_{2}$ 的屏函数及屏函数中各项对应的衍射斑为
+\begin{align*}
+  t_{12}(x, y) = t(x)\cdot t'(y) &= t_{01}t_{02} &&\longrightarrow\ (0) \\
+  &\quad + t_{02}t_{1}\cos 2\pi f_{1}x &&\longrightarrow\ (1),(2) \\
+  &\quad + t_{01}t_{2}\cos 2\pi f_{2}y &&\longrightarrow\ (3),(4) \\
+  &\quad + \frac{1}{2}t_{1}t_{2}\cos 2\pi(f_{1}x + f_{2}y) &&\longrightarrow\ (5),(6) \\
+  &\quad + \frac{1}{2}t_{1}t_{2}\cos 2\pi(f_{1}x - f_{2}y) &&\longrightarrow\ (7),(8)
+\end{align*}
+这时也产生 9 个衍射斑，其中 4 个斑在轴上，4 个斑在轴外，还有 1 个斑在原点，它们的方向角 $(\sin\theta_{1},\,\sin\theta_{2})$ 由 (6.43) 式确定。
+
+\paragraph{（3）复合光栅}
+一光栅其屏函数含两种频率成分：
+\[\tilde{t}(x) = t_{0} + t_{1}\cos 2\pi f_{1}x + t_{2}\cos 2\pi f_{2}x.\]
+比如 $f_{2} = 3f_{1}$，画出 $t(x)$ 函数图像如图~\ref{fig:6.14} 所示。这复合光栅的衍射场含有 5 个平面衍射波，显示于 $\mathscr{F}'$ 面上有 5 个离散的衍射斑。基频 $f_{1}$ 成分产生的那对斑的方向角为 $\theta_{\pm 1}$，高频 $f_{2}$ 成分产生的那一对斑的方向角为 $\theta_{\pm 2}$，它们由下式决定：
+\[\sin\theta_{\pm 1} = \pm f_{1}\lambda,\qquad \sin\theta_{\pm 2} = \pm f_{2}\lambda;\]
+还有零频成分 $t_{0}$ 产生的 0 级斑，$\theta_{0} = 0$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_14.tex}
+  \caption{复合光栅屏函数曲线及衍射斑，$f_{2}/f_{1} = 3$}
+  \label{fig:6.14}
+\end{figure}
+
+这类复合光栅，理论上来自周期屏函数的傅里叶级数展开，其中每个傅里叶成分便是一个余弦光栅；实验上可采取“二次曝光”程序以获得一张复合光栅，比如，在图~\ref{fig:6.11} 示意的装置中，先曝光一次，记录下某一频率的干涉条纹，然后变动反射镜倾角，再曝光一次，又在底片上记录下另一频率的干涉条纹。这种情形下，总曝光强度是两者之和，经线性冲洗后的透过率函数就包含了两种频率成分。运用这种实验方法可以获得两个相近的频率成分，即差频 $\Delta f = (f_{2} - f_{1}) \ll f_{1}, f_{2}$，比如 $f_{1}$ 为 $50/\mathrm{mm}$，$f_{2}$ 为 $52/\mathrm{mm}$。这种显示出空间拍频的复合光栅，可用作空间滤波器，以实现图像微分运算。
+
+\subsection{释疑——余弦光栅衍射的实数处理}
+
+上述分析余弦光栅衍射特征时，我们凭借了数学中的欧拉公式，将波前函数 $A_{1}t_{1}\cos 2\pi f x$ 分解为两项并运用相因子分析法便捷地断定两项分别代表两个方向的平面衍射波。这一数理过程不免引起一个疑问：似乎它是一种纯数学的结果，倘若最初我们不采取波函数的复数表示，就没有了使用欧拉公式的场合，那两列平面衍射波又从何而来？
+
+倘若波动理论一开始就用实数表示波函数，那么，平面波函数就表示为
+\[U(\bm{r}, t) = A\cos(\omega t - \bm{k}\cdot\bm{r}) = A\cos\bigl(\omega t - (k_{x}x + k_{y}y + k_{z}z)\bigr),\]
+正入射于光栅平面 $(xy)$ 的波前函数为
+\[U_{1}(x, y, t) = A_{1}\cos\omega t,\]
+经余弦光栅透过率函数 $t(x,y)$ 的调制以后，出射波前函数为
+\begin{align*}
+  U_{2}(x, y, t) &= U_{1}\cdot t = A_{1}\cos\omega t\cdot(t_{0} + t_{1}\cos 2\pi f x) \\
+  &= t_{0}A_{1}\cos\omega t + t_{1}A_{1}\cos 2\pi f x\cdot \cos\omega t \\
+  &= U_{0} + \frac{1}{2}t_{1}A_{1}\cos(\omega t + 2\pi f x) + \frac{1}{2}t_{1}A_{1}\cos(\omega t - 2\pi f x) \\
+  &= U_{0} + U_{+1} + U_{-1},
+\end{align*}
+其中，第一项波前 $U_{0} = t_{0}A_{1}\cos\omega t$ 代表了一列正出射的平面衍射波；第二项波前 $U_{+1}(x,y,t)$ 和第三项波前 $U_{-1}(x,y,t)$ 分别代表了两列斜出射的平面衍射波，其波矢分量 $k_{x,\pm 1} = \pm 2\pi f$，$k_{y,\pm 1} = 0$。注意到波矢分量 $k_{x} = k\sin\theta = 2\pi\sin\theta/\lambda$，$\theta$ 为波矢 $\bm{k}$ 与纵向 $z$ 轴之夹角，故那两列平面衍射波的方向角 $\theta_{\pm 1}$ 满足 $\sin\theta_{\pm 1} = \pm f\lambda$。这些结论与基于波函数的复数表示而展开的分析及其结果，是完全一致的。
+
+波函数的复振幅描述分析的优越性在于将波动的时间因子与空间因子分离，使数学处理更为简捷。作为基元的平面波复振幅是线性指数函数 $\mathrm{e}^{\mathrm{i}k(\sin\theta_{1}x + \sin\theta_{2}y)}$，而不是简谐函数。换言之，在复数描述的体系中，简谐函数形式不是基元项，它包含了互为共轭的两个线性指数项，分别对应了两列不同方向的平面波。这在物理图像上也容易理解——光场振幅经余弦光栅调制而呈现空间周期性，这正是双波相干叠加形成驻波场的特点，只不过这两列波的传播方向彼此不是相反的，而是斜交的。
+
+\section{夫琅禾费衍射实现屏函数的傅里叶变换}
+
+\begin{itemize}
+  \item 任意栅函数的傅里叶级数展开 \quad $\cdot$ 例题——矩形光栅衍射场的傅里叶分析
+  \item 傅里叶光学的基本思想 \quad $\cdot$ 约瑟夫·傅里叶
+\end{itemize}
+
+\subsection{任意栅函数的傅里叶级数展开}
+
+如果明白任意周期结构的屏函数可以展开为一傅里叶级数，就不难领会上一节对余弦光栅衍射的研究所具有的普遍性价值。设一维空间周期函数（栅函数）为 $\tilde{t}(x)$，空间周期为 $d$，即
+\begin{equation}
+  \tilde{t}(x) = \tilde{t}(x + m d),\qquad m = 0, \pm 1, \pm 2, \dots \tag{6.44}
+\end{equation}
+图~\ref{fig:6.15} 列出了几种典型的栅函数。考虑到物理上使用的方便，现将其傅里叶级数展开式的三种写法罗列如下。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_15.tex}
+  \caption{几种栅函数。(a) 余弦型，(b) 矩形，(c) 齿型，(d) 相位型（透明）}
+  \label{fig:6.15}
+\end{figure}
+
+\paragraph{（1）余弦正弦式}
+\begin{equation}
+  \tilde{t}(x) = t_{0} + \sum_{n>0} a_{n}\cos 2\pi f_{n}x + \sum_{n>0} b_{n}\sin 2\pi f_{n}x, \tag{6.45}
+\end{equation}
+其中，$n$ 是正整数，频率 $f_{1} = 1/d$ 是基频，$f_{n} = n f_{1}$ 是基频的整数倍，称其为高次谐波的频率或倍频。傅里叶系数 $t_{0}$、$a_{n}$ 和 $b_{n}$ 由以下积分式给出：
+\begin{align}
+  t_{0} &= \frac{1}{d}\int_{-d/2}^{d/2} \tilde{t}(x)\,\mathrm{d}x, \tag{6.45$'$} \\
+  a_{n} &= \frac{2}{d}\int_{-d/2}^{d/2} \tilde{t}(x)\cos 2\pi f_{n}x\,\mathrm{d}x, \tag{6.45$''$} \\
+  b_{n} &= \frac{2}{d}\int_{-d/2}^{d/2} \tilde{t}(x)\sin 2\pi f_{n}x\,\mathrm{d}x. \tag{6.45$'''$}
+\end{align}
+
+\paragraph{（2）余弦相移式}
+\begin{equation}
+  \tilde{t}(x) = t_{0} + \sum_{n>0} c_{n}\cos(2\pi f_{n}x - \varphi_{n}), \tag{6.46}
+\end{equation}
+\begin{equation}
+  c_{n} = \sqrt{a_{n}^{2} + b_{n}^{2}},\qquad \varphi_{n} = \arctan\!\left(\frac{b_{n}}{a_{n}}\right). \tag{6.46$'$}
+\end{equation}
+
+\paragraph{（3）指数式}
+\begin{equation}
+  \tilde{t}(x) = t_{0} + \sum_{n\neq 0} \tilde{t}_{n}\,\mathrm{e}^{\mathrm{i}2\pi f_{n}x}, \tag{6.47}
+\end{equation}
+注意上式已换为对所有正负整数求和，其傅里叶系数由以下积分式直接给出：
+\begin{equation}
+  \tilde{t}_{n} = \frac{1}{d}\int_{-d/2}^{d/2} \tilde{t}(x)\,\mathrm{e}^{-\mathrm{i}2\pi f_{n}x}\,\mathrm{d}x\qquad \text{或}\qquad \tilde{t}_{n} = \frac{1}{2}(a_{n} - \mathrm{i}b_{n}). \tag{6.47$'$}
+\end{equation}
+如果栅函数 $\tilde{t}(x)$ 为实函数，即纯振幅型，则
+\begin{equation}
+  \tilde{t}_{n} = \tilde{t}_{-n}^{*}\qquad \text{或}\qquad \tilde{t}_{-n} = \tilde{t}_{n}^{*}. \tag{6.47$''$}
+\end{equation}
+就是说，频率为 $f_{n}$ 与 $f_{-n}$ 两个傅里叶分量的系数是互为共轭的。
+
+以上傅里叶级数展开的三种表示式各有特点，可根据情况任人选用。比如，本书采取复振幅描述波前，故指数式中的每一个傅里叶分量 $\tilde{t}_{n}\,\mathrm{e}^{\mathrm{i}2\pi f_{n}x}$ 所具有的线性相因子，便各自联系着一列特定方向的平面衍射波，$n > 0$ 表示其方向朝上倾斜，$n < 0$ 表示其方向朝下倾斜。又比如，由于我们对余弦光栅的衍射特征已了然，故余弦相移式中的每一个傅里叶分量 $c_{n}\cos(2\pi f_{n}x - \varphi_{n})$ 就相当于一余弦光栅，它联系着一对特定方向的平面衍射波。
+
+最后作两点说明。
+
+\paragraph{（1）频谱概念}
+傅里叶系数 $\tilde{t}_{n}$ 的集合，反映了原函数 $\tilde{t}(x)$ 中各种空间频率成分所占的分量，通常称其为傅里叶频谱，简称频谱（frequency spectrum）。一般而言，频谱可以是连续谱，即频率可连续取值；也可以是离散谱，即频率只取特定的离散值。从周期函数的傅里叶级数展开中看出，周期函数的频谱是离散谱；以后将证明，非周期函数的频谱是连续谱。而对于实际光栅，总宽度 $D$ 是有限的，故严格意义下它是个非周期函数；不过，它包含的单元总数很大，即宽度 $D$ 远远地大于光栅空间周期 $d$。因之，可称实际栅函数为准周期函数，其频谱介于连续谱与离散谱之间，而更具离散谱的特征，我们称其为准离散谱。多缝光栅其夫琅禾费衍射强度分布曲线所显示出的若干离散的主峰（主极强），就是一种准离散谱。
+
+\paragraph{（2）二维周期函数的傅里叶级数}
+电子学研究时域中的一维讯号，比如电流和电压；光学研究空域中的结构信息，它们是一维、二维或三维的，而经常打交道的是二维屏函数。二维周期屏函数 $\tilde{t}(x, y)$ 的傅里叶级数展开式为
+\begin{equation}
+  \tilde{t}(x, y) = t_{0} + \sum_{n,m\neq 0} \tilde{t}_{nm}\,\mathrm{e}^{\mathrm{i}2\pi(n f_{x}x + m f_{y}y)}, \tag{6.48}
+\end{equation}
+其中，$n, m$ 可取正负整数，$(f_{x}, f_{y}) = (1/d_{x}, 1/d_{y})$ 是二维周期函数沿 $x, y$ 方向的基频。傅里叶系数 $\tilde{t}_{nm}$ 由以下积分式给出：
+\begin{equation}
+  \tilde{t}_{nm} = \frac{1}{d_{x}d_{y}}\int_{-d_{x}/2}^{d_{x}/2}\int_{-d_{y}/2}^{d_{y}/2} \tilde{t}(x, y)\,\mathrm{e}^{-\mathrm{i}2\pi(n f_{x}x + m f_{y}y)}\,\mathrm{d}x\,\mathrm{d}y. \tag{6.49}
+\end{equation}
+而常数 $t_{0}$ 等于原函数的平均值，即
+\begin{equation}
+  t_{0} = \tilde{t}_{00} = \frac{1}{d_{x}d_{y}}\int_{-d_{x}/2}^{d_{x}/2}\int_{-d_{y}/2}^{d_{y}/2} \tilde{t}(x, y)\,\mathrm{d}x\,\mathrm{d}y. \tag{6.50}
+\end{equation}
+
+\begin{example}[矩形光栅衍射场的傅里叶分析]
+设矩形光栅周期为 $d$，其中透光宽度为 $a$，则其单元屏函数为
+\begin{equation}
+  \tilde{t}(x) =
+  \begin{cases}
+    1, & |x| < \dfrac{a}{2}\text{；} \\[6pt]
+    0, & \dfrac{a}{2} < |x| < \dfrac{d}{2}\text{。}
+  \end{cases} \tag{6.51}
+\end{equation}
+这是一个偶函数，相当于透光狭缝居中，这不影响由此得到的以下主要结论的普遍性。
+
+当平行光正入射，则入射波前为 $\tilde{U}_{1} = A_{1}$，经光栅后的透射波前为
+\begin{equation}
+  \tilde{U}_{2}(x) = \tilde{t}\cdot \tilde{U}_{1} = A_{1}t_{0} + A_{1}\sum_{n\neq 0} \tilde{t}_{n}\,\mathrm{e}^{\mathrm{i}2\pi n f_{1}x}\qquad \left(f_{1} = \frac{1}{d}\right), \tag{6.52}
+\end{equation}
+可见，矩形光栅的透射波前包含一系列平面波前，换言之，矩形周期性波前经傅里叶级数展开，而被分解为一系列不同方向的平面衍射波。它们的方向角由线性相因子的系数确定为
+\begin{equation}
+  \sin\theta_{n} = n f_{1}\lambda,\qquad \text{或}\qquad d\sin\theta_{n} = n\lambda,\qquad n = 0, \pm 1, \pm 2, \dots \tag{6.53}
+\end{equation}
+这就是我们早已熟悉的那个决定主极强角位置的光栅公式，它只与周期 $d$ 有关，与单元函数 $\tilde{t}(x)$ 的线型无关。这函数线型决定了傅里叶系数 $\tilde{t}_{n}$，亦即决定了第 $n$ 级平面衍射波成分的振幅：
+\begin{align}
+  A_{1}\tilde{t}_{n} &= \frac{A_{1}}{d}\int_{-d/2}^{d/2} \tilde{t}(x)\,\mathrm{e}^{-\mathrm{i}2\pi n f_{1}x}\,\mathrm{d}x = \frac{A_{1}}{d}\int_{-a/2}^{a/2} \mathrm{e}^{-\mathrm{i}2\pi n f_{1}x}\,\mathrm{d}x \nonumber\\
+  &= A_{1}\frac{\sin(n\pi f_{1}a)}{n\pi} = A_{1}\frac{a}{d}\cdot \frac{\sin\alpha_{n}}{\alpha_{n}},\qquad \alpha_{n} = n\pi\frac{a}{d}. \tag{6.54}
+\end{align}
+当然，这列平面衍射波的实际宽度受限为 $D = N d$，故它经透镜而会聚于一个亮斑，这亮斑有个半角宽度 $\propto \lambda/D$，这亮斑中心的振幅 $\propto D\cdot A_{1}\tilde{t}_{n} = N d A_{1}\tilde{t}_{n} = N a A_{1}\sin\alpha_{n}/\alpha_{n}$。不过，这些量 $N$、$a$、$d$ 和 $A_{1}$ 与级别 $n$ 无关，故决定各级振幅相对分布的是 sinc 函数 $\sin\alpha_{n}/\alpha_{n}$。图~\ref{fig:6.16} 显示了矩形光栅的离散谱 $\tilde{t}_{n}$，可以看出，$\tilde{t}_{n}$ 值总为实数，或正或负，这表明原点相位 $\varphi_{n}$ 取值或 $0$ 或 $\pi$，这源于原函数为偶函数。
+
+\begin{center}
+  \input{figures/tikz/fig6_16.tex}
+  \captionof{figure}{矩形光栅的离散谱}
+  \label{fig:6.16}
+\end{center}
+
+表~\ref{tab:6.2} 给出单元函数取 (6.51) 式时，矩形光栅的傅里叶系数 $\tilde{t}_{n}$ 头 6 个的值。
+
+\begin{table}[htbp]
+  \centering
+  \caption{矩形光栅的傅里叶系数 $\tilde{t}_{n}$}
+  \label{tab:6.2}
+  \begin{tabular}{cccccccc}
+    \toprule
+    $a/d \;\backslash\; n$ & $0$ & $\pm 1$ & $\pm 2$ & $\pm 3$ & $\pm 4$ & $\pm 5$ & $\pm 6$ \\
+    \midrule
+    $\dfrac{1}{2}$ & $\dfrac{1}{2}$ & $\dfrac{1}{\pi}$ & $0$ & $-\dfrac{1}{3\pi}$ & $0$ & $\dfrac{1}{5\pi}$ & $0$ \\[8pt]
+    $\dfrac{1}{3}$ & $\dfrac{1}{3}$ & $\dfrac{\sqrt{3}}{2\pi}$ & $\dfrac{\sqrt{3}}{4\pi}$ & $0$ & $-\dfrac{\sqrt{3}}{8\pi}$ & $-\dfrac{\sqrt{3}}{10\pi}$ & $0$ \\[8pt]
+    $\dfrac{2}{3}$ & $\dfrac{2}{3}$ & $\dfrac{\sqrt{3}}{2\pi}$ & $-\dfrac{\sqrt{3}}{4\pi}$ & $0$ & $-\dfrac{\sqrt{3}}{8\pi}$ & $\dfrac{\sqrt{3}}{10\pi}$ & $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{example}
+
+\subsection{傅里叶光学的基本思想}
+
+数学上可以将一个复杂的周期函数作傅里叶级数展开，这一点在光学中体现为，一个复杂的图像可以被分解为一系列单频信息的合成，简言之，一个复杂的图像可以被看作一系列不同频率、不同取向的余弦光栅之和。如果事情仅限于此，那图像的傅里叶分解只停留在纯数学的纸面上。为了将这种傅里叶分解在物理上付诸实现，必须找到相应的物理途径——物理效应、物理元件或物理装置。在上一节余弦光栅的衍射特征中已经表明，当单色光入射于二维图像上，通过夫琅禾费衍射，使一定空间频率的光学信息由一对特定方向的平面衍射波传输出来；这些衍射波在近场区域彼此交织，到了远场区域彼此分离，从而达到分频的目的。常见的远场分频装置是利用透镜，将不同方向的平面衍射波会聚于后焦面 $\mathscr{F}'$ 的不同位置上，形成一个个衍射斑；衍射斑位置与图像空间频率一一对应，且集中了这一频率成分的所有光学信息。总之，在一夫琅禾费衍射系统中，输入图像的傅里叶频谱直观地显示在透镜的后焦面上。换言之，这后焦面就是输入图像的傅里叶频谱面，简称傅氏面（Fourier plane），因而那些夫琅禾费衍射斑也常被称作谱斑（spectral spot），如图~\ref{fig:6.17} 所示。从这个意义上看，夫琅禾费衍射装置就是一个图像的空间频谱分析器。这就是现代光学对经典光学中夫琅禾费衍射的一个重新评价——夫琅禾费衍射实现了屏函数的傅里叶变换。这种新认识或新联系，给光学和数学这两方面都带来了新进展：它为夫琅禾费衍射场的分析提供了一种强有力的傅里叶数学手段，同时开创了光学空间滤波与光学信息处理这一新技术。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_17.tex}
+  \caption{夫琅禾费衍射实现了屏函数的傅里叶变换}
+  \label{fig:6.17}
+\end{figure}
+
+综上所述，振兴于 20 世纪 60 年代的傅里叶光学，其基本思想和基本内容，可以概括为两条：对图像产生的复杂波前的傅里叶分析，这意味着将其复杂的衍射场分解为一系列不同方向、不同振幅的平面衍射波，故傅里叶光学就是一种平面波衍射理论；再者，特定方向的平面衍射波，作为一种载波，携带着特定空间频率的光学信息，并将其集中于夫琅禾费衍射场的相应位置，实现了分频，从而为选频即空间滤波开辟了可行的技术途径，故傅里叶光学也是一种关于空间滤波和光学信息处理技术的理论基础。
+
+\begin{note}[约瑟夫·傅里叶（Joseph Fourier, 1768—1830）]
+约瑟夫·傅里叶在他家 19 个孩子中排行最小。早在童年他已明显地表现出了数学方面的天赋。后来他成为当地一所教会学校的历史、修辞学和数学老师。法国革命期间他对时政腐败的公开批评使他两次入狱，并被判处死刑。但他最终幸免并结识了拿破仑。
+
+拿破仑将他派至埃及参加一次科学考察。傅里叶将其在那儿的工作扩展为一部 21 卷的巨著，这奠定了现代埃及学的基础。尔后，拿破仑拒绝了傅里叶退出社会事务的请求，他只得尽可能地继续他的数学研究。在某种意义上他甚至认为自愿流放将获得更多自由。
+
+在做其他工作时，他一直在发展他的级数理论。在热传导研究的基础上，他将有关论文送给法国科学院，但拉格朗日等权威对其收敛性提出质疑，致使论文遭拒。今天，傅里叶级数与傅里叶变换定理已经成为数学物理上的重要里程碑。
+\end{note}
+
+\section{超精细结构的衍射——隐失波}
+
+\begin{itemize}
+  \item 结构按空间频率分级 \quad $\cdot$ 衍射隐失波的出现 \quad $\cdot$ 衍射隐失波的特点
+\end{itemize}
+
+\subsection{结构按空间频率分级}
+
+一定空间频率 $f$ 的结构信息，由一对特定方向 $\theta_{\pm 1}$ 的平面衍射波 $\tilde{U}_{\pm 1}$ 携带出来，到达远场而集中于后焦面 $\mathscr{F}'$ 特定位置 $x'$，如图~\ref{fig:6.19} 所示，$f$、$\theta_{\pm 1}$、$x'$ 三者定量关系为
+\[\sin\theta_{\pm 1} = \pm f\lambda,\qquad x' = \pm F f\lambda.\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_19.tex}
+  \caption{低频、高频结构的衍射}
+  \label{fig:6.19}
+\end{figure}
+
+注意到这等式右边两个量 $f$ 和 $\lambda$ 均系描述空间周期性的物理量，$\lambda$ 是入射光波长，也就是作为载波的衍射光波长，可以引入其倒数 $f_{0} = 1/\lambda$，视作这载波的空间频率（其实这 $f_{0}$ 与波数 $k = 2\pi/\lambda$ 仅相异一倍率 $2\pi$）；$f$ 是物结构信息即衍射屏的空间频率。自然，这两个空间频率 $f_{0}$ 和 $f$ 是彼此独立的。现以 $f_{0}$ 为参照，将物结构大致分为三级：
+\[f \ll f_{0}\text{，低频结构；}\qquad f \leqslant f_{0}\text{，高频结构；}\qquad f > f_{0}\text{，超高频即超精细结构。}\]
+比如，以光波长 $\lambda \sim 550\ \mathrm{nm}$ 估算，则载波频率为
+\[f_{0} = \frac{1}{\lambda} = \frac{1}{550\ \mathrm{nm}} \approx 1800\ \mathrm{mm}^{-1},\]
+那么，结构频率在 $100\ \mathrm{mm}^{-1}$ 以下，就算是低频结构了；在 $1500\ \mathrm{mm}^{-1}$，就算是高频结构了；而频率达 $2000\ \mathrm{mm}^{-1}$，就该是超精细结构了。
+
+\subsection{衍射隐失波的出现}
+
+当 $f > f_{0}$ 时，表观上看竟出现了
+\[\sin\theta_{+1} = f\lambda = \frac{f}{f_{0}} > 1\]
+这样一个令人疑惑和费解的数学结果。让我们回到三维波场中，考察这种超精细的衍射屏究竟产生了一种怎样的衍射场。平面衍射波的一般表达式为
+\begin{equation}
+  \tilde{U}_{+1} = A\,\mathrm{e}^{\mathrm{i}(k_{x}x + k_{y}y + k_{z}z)}, \tag{6.55}
+\end{equation}
+其中，波矢的三个分量 $(k_{x}, k_{y}, k_{z})$ 与波传播方向一一对应（如果它是一列正常的行波的话）。然而，这三者并不完全独立，应满足方程
+\begin{equation}
+  k_{x}^{2} + k_{y}^{2} + k_{z}^{2} = k^{2} = \left(\frac{2\pi}{\lambda}\right)^{2} = (2\pi f_{0})^{2}, \tag{6.56}
+\end{equation}
+换句话说，当入射光波长给定时，就限定了光场中只能存在满足上述关系的波动成分，这也是光场波动方程所要求的。另一方面，在 $z = 0$ 的衍射屏上，由于受到余弦光栅屏函数的调制，透射波前函数成为
+\begin{equation}
+  \tilde{U}_{+1}(x, y, 0) = A\,\mathrm{e}^{\mathrm{i}2\pi f x}, \tag{6.57}
+\end{equation}
+这也正是三维波函数 $\tilde{U}_{+1}(x,y,z)$ 所必须满足的一个边界条件。
+
+联立 (6.55)、(6.56) 和 (6.57) 三式，便确定了波矢 $\bm{k}$ 的三个分量：
+\begin{align}
+  k_{x} &= 2\pi f,\qquad k_{y} = 0, \nonumber\\
+  k_{z} &= \sqrt{k^{2} - (k_{x}^{2}+k_{y}^{2})} = 2\pi\sqrt{f_{0}^{2} - f^{2}}. \tag{6.58}
+\end{align}
+注意到纵向波矢分量 $k_{z}$，当 $f > f_{0}$ 时，$k_{z}$ 成为一个虚数，不妨将其改写为
+\begin{equation}
+  k_{z} = 2\pi f_{0}\sqrt{1 - \left(\frac{f}{f_{0}}\right)^{2}} = \mathrm{i}k_{z}'\ \text{（虚数）；}\qquad k_{z}' = 2\pi f_{0}\sqrt{\left(\frac{f}{f_{0}}\right)^{2} - 1}\ \text{（实数），} \tag{6.59}
+\end{equation}
+最终导致超高频精细结构在衍射区所产生的三维波函数为
+\begin{equation}
+  \tilde{U}_{+1}(x, y, z) = A\,\mathrm{e}^{-k_{z}'z}\cdot \mathrm{e}^{\mathrm{i}2\pi f x}, \tag{6.60}
+\end{equation}
+对于另一支 $-1$ 级衍射波 $\tilde{U}_{-1}$ 也有类似的结果：
+\begin{equation}
+  \tilde{U}_{-1}(x, y, z) = A\,\mathrm{e}^{-k_{z}'z}\cdot \mathrm{e}^{-\mathrm{i}2\pi f x}. \tag{6.61}
+\end{equation}
+这是一种非常波，其最显著的特点是，其振幅随纵向距离 $z$ 而急剧衰减，故人们称其为急衰波或隐失波（evanescent wave）。这意味着，超精细结构信息无法被衍射波携带到远场的频谱面上，从而给出了衍射用于结构分析的极限只在波长 $\lambda$ 量级的精度，即
+\begin{equation}
+  f_{\mathrm{M}} \approx f_{0},\qquad \text{或}\qquad d_{\mathrm{m}} \approx \lambda. \tag{6.62}
+\end{equation}
+不妨估算一下衍射隐失波的有效深度 $z_{\mathrm{e}}$。设载波频率 $f_{0} \approx 1800\ \mathrm{mm}^{-1}$（相当于光波长 $\lambda \sim 550\ \mathrm{nm}$），超精细结构的频率 $f \sim 2000\ \mathrm{mm}^{-1}$，则
+\begin{align}
+  k_{z}' &= 2\pi f_{0}\sqrt{\left(\frac{f}{f_{0}}\right)^{2} - 1} = \frac{2\pi}{\lambda}\sqrt{\left(\frac{2000}{1800}\right)^{2} - 1} \approx \frac{3}{\lambda}, \nonumber\\
+  z_{\mathrm{e}} &= \frac{1}{k_{z}'} \approx \frac{\lambda}{3}. \tag{6.63}
+\end{align}
+它表明，离衍射屏 $\lambda/3$ 处隐失波的振幅值已减为出射处的约 $1/3$。一般说，衍射隐失波的有效深度在波长量级，这与第 3 章 3.5 节透射隐失波的穿透深度系同一量级。
+
+\subsection{衍射隐失波的特点}
+
+与通常行波相比较，衍射隐失波的其他若干特点与透射隐失波的相同，这里恕不重复。与透射隐失波相比较，衍射隐失波倒有两个特点值得一提：它在近场区同时存在两列隐失波，一列 $\tilde{U}_{+1}$ 隐失波沿 $+x$ 方向传播，另一列 $\tilde{U}_{-1}$ 隐失波沿 $-x$ 方向传播，因而，在近场区形成了一个隐失驻波场；在衍射区从近场到远场，还存在一列沿纵向 $z$ 传播的行波 $\tilde{U}_{0}$ 波，它是实际余弦光栅屏函数中常数项 $t_{0}$ 所提供的。参见图~\ref{fig:6.20}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_20.tex}
+  \caption{超高频结构的衍射产生隐失波}
+  \label{fig:6.20}
+\end{figure}
+
+近场光学显微镜\footnote{参阅第 3 章 3.6 节，近场扫描光学显微镜。}对物结构信息的探测方式，从根本上突破了远场频谱理论，因而其精度不受光波长所限制；然而，近场光学显微镜的探针已接近样品距离 $z \approx \lambda/10$，即已进入隐失驻波场，故对本节衍射隐失波的了解有助于对近场探测数据的分析。
+
+\section{阿贝成像原理与空间滤波实验}
+
+\begin{itemize}
+  \item 阿贝成像原理——相干系统两步成像 \quad $\cdot$ 证明阿贝成像原理——三孔干涉场
+  \item 阿贝成像原理的意义和价值 \quad $\cdot$ 空间滤波概念和空间滤波器 \quad $\cdot$ 空间滤波实验
+\end{itemize}
+
+\subsection{阿贝成像原理——相干系统两步成像}
+
+现代变换光学中的空间滤波和光学信息处理技术，就其概念起源来说，可追溯到一百多年前的阿贝成像原理。阿贝（Ernst Abbe, 1840—1905），德国科学家，他在蔡司光学公司任职期间，在研究如何提高显微镜的分辨本领时，提出了一个关于相干成像的新原理，兹介绍如下。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_21.tex}
+  \caption{相干系统成像过程}
+  \label{fig:6.21}
+\end{figure}
+
+如图~\ref{fig:6.21} 所示，用一束准单色平行光照明傍轴小物（$ABC$），物平面上各点成为次波源，发射大量球面波，充满这光学系统。因它们彼此是相干的，故该系统是一个相干成像系统。如何看待这系统的成像过程呢？这可有两种观点或两种眼光。
+
+一种观点着眼于点的对应——物是大量物点之集合，其上任一点发出球面波，经透镜会聚于一像点，像也是大量像点之集合：
+\[\text{物}\left\{\begin{matrix} A \longrightarrow A' \\ B \longrightarrow B' \\ C \longrightarrow C' \end{matrix}\right\}\text{像}\]
+这种点点对应的一次成像观点，是传统的几何光学眼光，自然也就抹杀了相干成像与非相干成像的区别，当然，我们在这里没有怀疑它的正确性。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_22.tex}
+  \caption{阿贝成像原理示意（原书 (a) 为阿贝像，此处仅保留 (b) 原理示意）}
+  \label{fig:6.22}
+\end{figure}
+
+另一种观点是阿贝的观点，他着眼于频谱的变换——物是一系列不同空间频率信息的集合，而相干成像过程分两步完成。第一步是入射光经物平面 $(xy)$ 发生夫琅禾费衍射，在透镜后焦面 $\mathscr{F}'$ 亦即频谱面上，出现一系列谱斑；第二步是干涉，这些谱斑作为新的次波源，发出球面波，相干叠加于像平面 $(x'y')$，亦即像就是一干涉场。如此相干系统两步成像的观点是波动光学的观点，后人称其为阿贝成像原理（Abbe's principle of image formation）。显然，在阿贝成像原理中，频谱面 $\mathscr{F}'$ 有着重要的地位，参见图~\ref{fig:6.22}。
+
+\subsection{证明阿贝成像原理——三孔干涉场}
+
+基于任何图像可视为一系列余弦光栅之和的理念，我们选择单频余弦信息为对象，论证阿贝成像原理。参见图~\ref{fig:6.21}，设物光波前为
+\begin{equation}
+  \tilde{U}_{\mathrm{ob}}(x, y) = A_{1}(t_{0} + t_{1}\cos 2\pi f x), \tag{6.64}
+\end{equation}
+它在频谱面上产生三个衍射谱斑 $S_{0}$、$S_{+1}$ 和 $S_{-1}$，它们被看作三个点源，发出三列球面波交叠于后场，这类似于杨氏双孔干涉实验，只不过目前是三孔干涉场而已。我们关注的是像面 $(x'y')$ 上的干涉场：
+\begin{equation}
+  \tilde{U}_{\mathrm{I}}(x', y') = \tilde{U}_{0}(x', y') + \tilde{U}_{+1}(x', y') + \tilde{U}_{-1}(x', y'), \tag{6.65}
+\end{equation}
+其中，$\tilde{U}_{0}$ 是轴上点源 $S_{0}$ 贡献的场，$\tilde{U}_{+1}$、$\tilde{U}_{-1}$ 分别是轴外点源 $S_{+1}$、$S_{-1}$ 贡献的场。写出傍轴条件下这三个波前函数，这对于我们不是一件陌生的事：
+\begin{equation}
+  \begin{cases}
+    \tilde{U}_{0}(x', y') = \tilde{A}_{0}\,\mathrm{e}^{\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}}\cdot \mathrm{e}^{\mathrm{i}k L(\overline{S_{0}B'})}, \\[6pt]
+    \tilde{U}_{+1}(x', y') = \tilde{A}_{+1}\,\mathrm{e}^{\mathrm{i}k\left(\frac{x'^{2}+y'^{2}}{2z} - \sin\theta_{+1}'\cdot x'\right)}\cdot \mathrm{e}^{\mathrm{i}k L(\overline{S_{+1}B'})}, \\[6pt]
+    \tilde{U}_{-1}(x', y') = \tilde{A}_{-1}\,\mathrm{e}^{\mathrm{i}k\left(\frac{x'^{2}+y'^{2}}{2z} - \sin\theta_{-1}'\cdot x'\right)}\cdot \mathrm{e}^{\mathrm{i}k L(\overline{S_{-1}B'})}.
+  \end{cases} \tag{6.66}
+\end{equation}
+其中，$\tilde{A}_{0}$、$\tilde{A}_{+1}$ 和 $\tilde{A}_{-1}$ 分别表示那三个衍射斑的复振幅，即含振幅关系和相位关系，这比一束平行光直接照射三个小孔的情况要复杂些。不过，从余弦光栅夫琅禾费衍射的特征表，可以确定它们为
+\begin{equation}
+  \tilde{A}_{0} \propto A_{1}t_{0}\,\mathrm{e}^{\mathrm{i}k L(\overline{BS_{0}})},\quad \tilde{A}_{+1} \propto \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{\mathrm{i}k L(\overline{BS_{+1}})},\quad \tilde{A}_{-1} \propto \frac{1}{2}A_{1}t_{1}\,\mathrm{e}^{\mathrm{i}k L(\overline{BS_{-1}})}. \tag{6.67}
+\end{equation}
+代入 (6.66) 式，并注意到物像等光程性，即
+\[L(BS_{0}B') = L(BS_{+1}B') = L(BS_{-1}B'),\]
+这样，在 (6.65) 式三项求和中，有了一个相位常数的公因子，连同 (6.67) 式中的正比符号，一并由一个传播系数 $K$ 予以表示。于是，像场函数成为
+\[\tilde{U}_{\mathrm{I}}(x', y') = K\,\mathrm{e}^{\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}}\cdot A_{1}\!\left(t_{0} + \frac{t_{1}}{2}\,\mathrm{e}^{-\mathrm{i}k\sin\theta_{+1}'x'} + \frac{t_{1}}{2}\,\mathrm{e}^{-\mathrm{i}k\sin\theta_{-1}'x'}\right),\]
+其中，角 $\theta_{\pm 1}'$ 是一对光线经透镜后的会聚角，与 $\pm 1$ 级衍射波的方向角 $\theta_{\pm 1}$ 相对应，两者定量关系由阿贝正弦条件\footnote{物像间满足等光程条件且傍轴时，有 $y'\sin\theta' = y\sin\theta$。}给出：
+\[y'\sin\theta_{+1}' = y\sin\theta_{+1},\qquad y'\sin\theta_{-1}' = y\sin\theta_{-1},\]
+再利用以下关系式：
+\[\theta_{-1}' = -\theta_{+1}',\qquad \sin\theta_{+1} = f\lambda,\qquad V \equiv \frac{y'}{y}\quad (V\text{ 为横向放大率}),\]
+化简像场函数表达式，其最终结果为
+\begin{equation}
+  \tilde{U}_{\mathrm{I}}(x', y') = K\,\mathrm{e}^{\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}}\cdot A_{1}(t_{0} + t_{1}\cos 2\pi f' x'),\qquad f' = \frac{f}{V}. \tag{6.68}
+\end{equation}
+据此得到的主要结论是：
+\begin{enumerate}
+  \item 单频 $f$ 的物信息，经阿贝两步成像，在像面上得到的依然是单频 $f'$ 像信息，这与几何光学点点对应而一次成像的结果是一致的。这也就证明了阿贝成像原理的正确性，它适用于任意物信息。空间频率 $f' \neq f$，那只是几何上的缩放，这不影响成像质量（像质）。
+  \item 影响像质的是复振幅衬比度 $\gamma$——交流项系数与直流项之比值。目前，由 (6.64) 式和 (6.68) 式决定的物场衬比度 $\gamma_{\mathrm{ob}}$ 与像场衬比度 $\gamma_{\mathrm{I}}$ 相等，即
+  \begin{equation}
+    \gamma_{\mathrm{ob}} = \frac{t_{1}}{t_{0}},\qquad \gamma_{\mathrm{I}} = \frac{t_{1}}{t_{0}},\qquad \gamma_{\mathrm{I}} = \gamma_{\mathrm{ob}}. \tag{6.69}
+  \end{equation}
+  这表明，阿贝成像原理确实保证了，对任意图像而言像场频谱与物场频谱的一致性，亦即像完全再现了物。
+  \item 关于那个二次相因子系数 $\exp\!\left(\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}\right)$，可以暂且不管，它不影响输出图像的光强分布，况且人们可选择适当的光路将它消除。不过，有一点倒值得一提，不要将那二次相因子的存在，作为阿贝成像与几何光学成像的一个区别，因为对于后者，像场函数 $\tilde{U}_{\mathrm{I}}(x',y')$ 与物场函数 $\tilde{U}_{\mathrm{ob}}(x,y)$ 之关系，也同样地将出现这二次相因子系数，即
+  \begin{equation}
+    \tilde{U}_{\mathrm{I}}(x', y') = K\,\mathrm{e}^{\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}}\cdot \tilde{U}_{\mathrm{ob}}(x, y),\qquad (x, y) = \left(\frac{x'}{V}, \frac{y'}{V}\right). \tag{6.70}
+  \end{equation}
+  虽然如此，对于物与像之间点点对应，且物像之间满足等光程性，上式依然是正确的。借助图~\ref{fig:6.21} 可以证明 (6.70) 式，这留给读者完成。
+\end{enumerate}
+
+\subsection{阿贝成像原理的意义和价值}
+
+用频谱语言表达阿贝成像原理，那就是：第一步发生夫琅禾费衍射，起“分频”作用；第二步发生干涉，起“合成”作用。许多有意义的事情就发生在这频谱的一分一合的变换之中。
+
+阿贝成像原理的本意，旨在相干照明条件下提高显微镜的分辨锐度。上述研究表明，由于物镜口径有限，以致高频信息引发的大角度衍射波无法进入物镜，故频谱面缺少了这些高频谱斑，自然在像面上也就丢失了相应的高频细节，参见图~\ref{fig:6.23}(a)。从这个意义上说，成像系统中的物镜或光瞳就是一个低通滤波器，高频成分的丢失使像变得模糊，无法再现物的相应细节。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_23.tex}
+  \caption{物镜作为一个低通滤波器。(a) 有限口径丢失高频信息，(b) 估算透镜截止频率}
+  \label{fig:6.23}
+\end{figure}
+
+让我们估算一下相干成像系统的截止频率 $f_{\mathrm{M}}$——镜头所能接收的信息最高频率。参见图~\ref{fig:6.23}(b)，物镜口径为 $D$，小物距离在焦点邻近，焦距为 $F$。从几何上看，由小物中心发出的光线能进入物镜的最大倾角为 $\theta_{\mathrm{M}}$，
+\[\sin\theta_{\mathrm{M}} \approx 0.5\frac{D}{F},\]
+与截止频率 $f_{\mathrm{M}}$ 对应的衍射波方向角为 $\theta_{+1}$，$\sin\theta_{+1} = f_{\mathrm{M}}\lambda$，令 $\theta_{+1} = \theta_{\mathrm{M}}$，得截止频率约为
+\begin{equation}
+  f_{\mathrm{M}} \approx \frac{\sin\theta_{\mathrm{M}}}{\lambda} \approx 0.5\frac{D}{F\lambda}. \tag{6.71}
+\end{equation}
+设光波长 $\lambda \approx 600\ \mathrm{nm}$，物镜相对孔径 $(D/F) \approx 1/3$，于是
+\[f_{\mathrm{M}} \approx 0.5\frac{1}{3\lambda} = \frac{1}{6\lambda} \approx 270\ \mathrm{mm}^{-1}.\]
+这里，我们未曾计及物平面自身有个宽度 $\Delta x$，如果计及它，则实际截止频率要稍低于以上估算值。这里我们有兴趣将相干成像的 $f_{\mathrm{M}}$ 公式与非相干成像的 $1/\delta y_{\mathrm{m}}$ 公式作一对比。显微镜的最小可分辨距离 $\delta y_{\mathrm{m}}$，用镜头数值孔径 $\mathrm{N.A.}$ 表示为
+\[\delta y_{\mathrm{m}} \approx 0.61\frac{\lambda}{\mathrm{N.A.}} = 0.61\frac{\lambda}{n\sin\theta_{\mathrm{M}}} \approx 0.61\frac{\lambda}{D/(2F)} \approx 1.22\frac{F\lambda}{D},\]
+即
+\[\frac{1}{\delta y_{\mathrm{m}}} \approx 0.8\frac{D}{F\lambda}.\]
+与 (6.71) 式相比较，可见非相干成像的分辨率还稍好于相干成像的分辨率。
+
+阿贝成像原理的真正价值在于，它运用了一种新的频谱语言来描述光信息，启发人们从改变频谱入手以改变输出信息，它为空间滤波与光学信息处理技术开辟了途径。
+
+\subsection{空间滤波概念和空间滤波器}
+
+空间滤波的作法大致如下：因为物信息的空间频谱展现在透镜的后焦面 $\mathscr{F}'$ 即傅氏面上，故人们可在频谱面上安置不同结构的光阑，以提取或摒弃某些频谱，从而改变了原物频谱，再合成于物的共轭像面上即为输出图像，这就完成了改造图像的信息处理。可见，频谱面上的这类光阑起着选频作用。广义上说，凡是能够改变光信息的空间频谱的器件，被通称为光学滤波器，常称为空间滤波器（spatial filter）。空间滤波器是多种多样的，可以是纯振幅型的，也有纯相位型的，或者是相幅型的。
+
+最简单的几种空间滤波器，如图~\ref{fig:6.24} 所示，制作它们的工艺比较简单，或者将一张黑纸剪镂成那样的光孔，或者在一张白纸上涂画成那样的黑白图案，再用相机拍摄、洗印在胶片上。使用时应将光阑置于后焦面中心对准后焦点，它们才分别成为低通、高通和带通的光学滤波器。图~\ref{fig:6.24}(a)、(b)、(c) 下方描画的是电子学中类似相应的滤波电路。不论光学的还是电子学的，滤波概念是相通的。滤波即选频；要能选频，必先分频。滤波电路的设计，凭借的是电阻、电容和电感元件其阻抗的频率特性：
+\[Z_{R} = R,\qquad Z_{C} = \frac{1}{\omega C},\qquad Z_{L} = \omega L.\]
+不难设想，倘若没有这三种元件及其阻抗的不同频率特性，就不可能对电流、电压讯号实施分频，也就不可能存在滤波电路。再回过头看光学滤波系统，它凭借的是光波衍射和透镜作用——使不同空间频率的光学信息所产生的不同方向的平面衍射波，会聚于透镜后焦面上的不同位置，而实现分频，进而在频谱面上实施选频即空间滤波。总之，如果没有实现分频的物理元件或物理效应，那对时域讯号的傅里叶分析，或对空域信息的傅里叶分析，纯系纸上谈兵，毫无意义。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_24.tex}
+  \caption{简单的空间滤波器及其与滤波电路的类比，其中 (d) 没有电子学上的对应}
+  \label{fig:6.24}
+\end{figure}
+
+\subsection{空间滤波实验}
+
+空间滤波实验是对阿贝成像原理的最好验证和演示。完整的空间滤波实验系统如图~\ref{fig:6.25} 所示，它包括输入的物平面 O、频谱面 T 和输出的像平面 I；经空间滤波器选频以后的新频谱作为一个波前，决定了后场像平面上的输出图像，它有别于原物图像。下面介绍两个简朴的空间滤波实验，作为我们认识光学信息处理的入门。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig6_25.tex}
+    \caption{一种空间滤波实验的光学系统}
+    \label{fig:6.25}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig6_26.tex}
+    \caption{频谱面上的可调单缝作为滤波器}
+    \label{fig:6.26}
+  \end{minipage}
+\end{figure}
+
+\paragraph{（1）物为一维矩形光栅、可调单缝作为滤波器}
+用一束准单色平行光照明此光栅，于是后焦面上出现一系列准离散的衍射谱斑；在后焦面上安置一可调单缝作为滤波器，以选取不同谱斑，从而可观测到相应不同的输出图像，参见图~\ref{fig:6.26} 和图~\ref{fig:6.27}。
+
+\begin{enumerate}
+  \item[a.] 调节单缝宽度，只让 0 级谱斑通过，此时像面上呈现一片均匀强度，丢失了全部周期性变化的交流信息。
+  \item[b.] 展宽单缝，让 0 级和 $\pm 1$ 级谱斑通过，而挡掉其余谱斑，这时像面上的振幅分布如图~\ref{fig:6.27}(c) 所示，类似于一余弦光栅的波前，它是零频和基频成分的叠加。两种成分的比例与光栅 $a/d$ 比值有关。当基频成分的振幅大于直流成分时，合成结果将存在一段负振幅。光强是复振幅模数平方，因之，这情形下在相邻两条粗亮纹之间，还有一条细亮纹。整个输出图像的亮暗界线没有原物矩形光栅那样分明，因为目前丢失了包括二倍频以上的所有高频信息。
+  \item[c.] 再展宽单缝，让 0 级、$\pm 1$ 级和 $\pm 2$ 级谱斑通过，而挡掉其他高级衍射谱斑。这时，像面上振幅分布更接近矩形栅函数，出现一系列等间隔的亮纹。虽然理论上看这时亮暗界限较之图~\ref{fig:6.27}(c) 更分明，仅用肉眼难于识别两者的区别。
+  \item[d.] 设法仅仅挡掉 0 级，而让其他所有谱斑通过，参见图~\ref{fig:6.27}(e)。这时像面上的复振幅分布差不多仍是方波，只是没有了直流成分；由于透镜的低通滤波性能，截止频率以上的高次谐波没有参与最后成像，以致振幅分布其线型的棱角变得圆滑了一些。像面上光强分布除原物透光位置仍是亮的外，原来不透光部位也变亮了，甚至可能出现后者比前者更亮，这种现象被称作衬比度反转（inverse contrast）。当矩形光栅处于 $a/d = 2/3$ 情形，就可以出现衬比度部分反转现象。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_27.tex}
+  \caption{对图~\ref{fig:6.26} 滤波实验的说明}
+  \label{fig:6.27}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_28.tex}
+  \caption{Abbe--Porter 实验}
+  \label{fig:6.28}
+\end{figure}
+
+\paragraph{（2）物为二维正交网格、可旋转单缝作为滤波器}
+参见图~\ref{fig:6.28}，输入图像是一正交网格，它可以用两张一维矩形光栅作正交密接而获得，其频谱是准离散谱，宛如二维点阵分布于频谱面即变换平面 T 上。当 T 面畅通无阻时，输出图像仍是正交网格（图~\ref{fig:6.28}(a)）。当然，由于受透镜截止频率的限制，丢失高频信息，输出的网格图像不如原物那么分明清晰；不过，这点差别不易被肉眼鉴别出来。如果在 T 面上插入一单缝且缝沿纵向，即它仅保留一列纵向谱斑，则输出图像只呈现横向栅条（图~\ref{fig:6.28}(b)），如同一张水平取向的矩形光栅，这是因为水平取向的一维光栅，其频谱正是一系列纵向离散的衍射斑。可以预测，若将作为滤波器的单缝旋转 $\pi/2$ 而成水平走向，则输出图像只呈现纵向栅条（图~\ref{fig:6.28}(c)）。若旋转单缝使其走向倾斜，则输出图像为一组斜向栅条，其取向依然保持与谱斑铺展方向正交（图~\ref{fig:6.28}(d)）。值得注意的是，斜向谱斑的角间隔比上述水平或垂直铺展的谱斑的角间隔要大，对应的基频要高，故此时呈现于像面上的斜向条纹变密了。实际观测结果正是如此。
+
+一个有趣的现象如图~\ref{fig:6.28}(e) 所示，输入图像是正交网格及其上还附有的若干散乱的污斑。污斑是无规的非周期分布的空间信息，其频谱是弥漫的，且以低频成分为主；而周期网格的频谱是二维点阵状的准离散谱。利用两者频谱上的显著差别，我们可以采取空间滤波的手段以清除掉这些污斑，或仅显示这些污斑。比如，在一张黑纸上镂出一小圆孔，将其作为空间滤波器置于变换平面 T，以挡掉包括网格基频在内的所有离散谱斑，只让零频及其邻近区域的低频成分（它含污斑信息）通过，于是在输出像面上无网格栅条，而突现了污斑分布的部位和形貌。
+
+上述一类实验，首先是由阿贝于 1874 年报导的，后来 Porter 也报导了这类实验。Abbe--Porter 实验以其简朴的装置，十分鲜明地演示了阿贝成像原理，为空间滤波或光学信息处理提供了生动的范例。由于它属于相干光学，需要有足够强的单色光，故直到 1960 年激光问世以后，它才得以普及，并获得重新振兴的机会，从此空间滤波和光学信息处理技术有了迅速发展，而成为现代光学中一个重要分支。
+
+\section{光学信息处理列举}
+
+\begin{itemize}
+  \item $4F$ 图像处理系统 \quad $\cdot$ 对波前变换的数学描写 \quad $\cdot$ 图像加减
+  \item 图像微分 \quad $\cdot$ 显色滤波 \quad $\cdot$ 黑白胶卷显示彩色图像
+\end{itemize}
+
+\subsection{$4F$ 图像处理系统}
+
+由阿贝成像原理而发展起来的光学信息处理技术，其所采用的光学系统，就无必要拘束于最初的显微放大的单镜头系统（如图~\ref{fig:6.25}）；况且，这种单镜头系统两步成像所获得的像场函数，与物场函数之间还相差一个二次相因子函数，如 (6.70) 式所表达的：
+\begin{equation}
+  \tilde{U}_{0}(x, y) \longrightarrow \tilde{U}_{\mathrm{I}}(x', y') = K\,\mathrm{e}^{\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}}\cdot \tilde{U}_{0}\!\left(\frac{x'}{V}, \frac{y'}{V}\right), \tag{6.72}
+\end{equation}
+其中，$z$ 为镜头后焦面 $\mathscr{F}'$ 与像面 $(x', y')$ 之距离。为了消除这个二次相因子函数，设法令 $z \to \infty$，有 $\mathrm{e}^{\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}} \to 1$，则
+\begin{equation}
+  \tilde{U}_{\mathrm{I}}(x', y') = K\,\tilde{U}_{0}\!\left(\frac{x'}{V}, \frac{y'}{V}\right). \tag{6.73}
+\end{equation}
+这实际上意味着，物平面 $(x, y)$ 要置于透镜 $L_{1}$ 的前焦面 $\mathscr{F}_{1}$，其生成的位于无限远处的像，通过另一个透镜 $L_{2}$ 的聚焦而呈现在其后焦面 $\mathscr{F}_{2}'$ 上，这就形成了一个实用的图像处理系统，如图~\ref{fig:6.29} 所示，称其为 $4F$ 系统。这系统前后两个透镜 $L_{1}$ 和 $L_{2}$，焦距 $F$ 相等，且共焦组合，即 $\mathscr{F}_{1}'$ 面与 $\mathscr{F}_{2}$ 面重合；在平行光入射条件下，$\mathscr{F}_{1}$ 面为输入（物）平面，$L_{2}$ 后焦面 $\mathscr{F}_{2}'$ 为输出（像）平面，中间共焦平面 $(u, v)$ 为变换平面即滤波平面，空间滤波器安插于此平面。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_29.tex}
+  \caption{用于图像处理的 $4F$ 系统}
+  \label{fig:6.29}
+\end{figure}
+
+这变换平面 T 具有双重身份：对 $L_{1}$ 而言，T 面是物场的频谱面；对 $L_{2}$ 而言，T 面是个物平面，其频谱面就在系统的像平面 $(x', y')$。由此可见，在 $4F$ 系统中从物场 $\tilde{U}_{0}$ 到像场 $\tilde{U}_{\mathrm{I}}$，经历了二次傅里叶变换 $\mathscr{F}$，参见示意图~\ref{fig:6.30}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_30.tex}
+  \caption{$4F$ 系统中波前的二次傅里叶变换}
+  \label{fig:6.30}
+\end{figure}
+
+\subsection{对波前变换的数学描写}
+
+\begin{enumerate}
+  \item 物场 $\tilde{U}_{0}$ 经透镜 $L_{1}$ 实现了第一次 $\mathscr{F}$ 变换，得其频谱为
+  \begin{equation}
+    \tilde{U}_{1}(u, v) = \mathscr{F}\{\tilde{U}_{0}(x, y)\}, \tag{6.74}
+  \end{equation}
+  变换平面 T 上的线坐标 $(u, v)$ 与物平面上空间频率 $(f_{x}, f_{y})$ 的关系为
+  \begin{equation}
+    (u, v) = (F\lambda f_{x}, F\lambda f_{y}). \tag{6.75}
+  \end{equation}
+  \item 滤波器也有个透过率函数，以 $\tilde{H}(u, v)$ 表示之，它被称为滤波函数。它改变了物频谱，或者说它创造了一个新的频谱：
+  \begin{equation}
+    \tilde{U}_{2}(u, v) = \tilde{H}(u, v)\cdot \tilde{U}_{1}(u, v). \tag{6.76}
+  \end{equation}
+  \item 对透镜 $L_{2}$ 而言，将 $\tilde{U}_{2}$ 作为一新的波前函数，经 $L_{2}$ 实现第二次傅里叶变换，所得频谱正是系统输出的像场函数：
+  \begin{equation}
+    \tilde{U}_{\mathrm{I}}(x', y') = \mathscr{F}\{\tilde{U}_{2}(u, v)\}, \tag{6.77}
+  \end{equation}
+  像平面上的线坐标 $(x', y')$ 与变换平面上的空间频率 $(f_{u}, f_{v})$ 的关系为
+  \begin{equation}
+    (x', y') = (F\lambda f_{u}, F\lambda f_{v}). \tag{6.78}
+  \end{equation}
+  \item 连贯起来考察，输出像场表示为
+  \begin{equation}
+    \tilde{U}_{\mathrm{I}} = \mathscr{F}\{\tilde{U}_{2}\} = \mathscr{F}\{\tilde{H}\cdot \tilde{U}_{1}\} = \mathscr{F}\bigl\{\tilde{H}\cdot \mathscr{F}\{\tilde{U}_{0}\}\bigr\}. \tag{6.79}
+  \end{equation}
+  \item 当滤波函数 $\tilde{H}(u, v) = 1$，即变换平面上未安插滤波器时，原物频谱畅通无阻，则输出像场为
+  \[\tilde{U}_{\mathrm{I}} = \mathscr{F}\mathscr{F}\{\tilde{U}_{0}\}.\]
+  对一个函数作接连二次的傅里叶变换，其结果复归于原函数，只是变量反号即坐标反转：
+  \begin{equation}
+    \tilde{U}_{\mathrm{I}}(x', y') = \mathscr{F}\mathscr{F}\{\tilde{U}_{0}(x, y)\} = \tilde{U}_{0}(-x, -y), \tag{6.80}
+  \end{equation}
+  \begin{equation}
+    (x', y') = (-x, -y). \tag{6.81}
+  \end{equation}
+  这相当于横向放大率 $V = -1$，而 $4F$ 系统正是一个其像重现物且倒置的系统。反过来说，$4F$ 系统是 (6.80) 式所表达的数学内容的一个光学实现或一个光学模拟。
+  \item 相干光学传递函数。由于滤波器 $\tilde{H}$ 的作用，输出图像有别于输入图像。如何定量地体现两者的关系？现代变换光学着眼于频谱的改变，来评价或衡量图像处理系统的传输性能。为此，引入相干光学传递函数 $\widetilde{\mathrm{OTF}}$（optical transfer function），被定义为像场频谱与物场频谱之比：
+  \begin{equation}
+    \widetilde{\mathrm{OTF}} = \frac{\mathscr{F}\{\tilde{U}_{\mathrm{I}}\}}{\mathscr{F}\{\tilde{U}_{0}\}}. \tag{6.82}
+  \end{equation}
+  它与滤波函数 $\tilde{H}$ 的关系，可从以下分析中导出。经滤波器的作用，原物频谱 $\tilde{U}_{1}$ 被改变为一个新频谱 $\tilde{H}\cdot \tilde{U}_{1}$，它对应了一个新物场 $\tilde{U}_{0}'$，即 $\mathscr{F}\{\tilde{U}_{0}'\} = \tilde{H}\cdot \tilde{U}_{1}$；这新物场传输于 $4F$ 系统，就不必再考虑有什么滤波器的作用了，换言之，这时输出像场就再现了这新物场，即 $\tilde{U}_{\mathrm{I}} = \tilde{U}_{0}'$（在这里计较坐标反转并无多大实际意义）。于是，$4F$ 系统的相干光学传递函数为
+  \begin{equation}
+    \widetilde{\mathrm{OTF}} = \frac{\mathscr{F}\{\tilde{U}_{\mathrm{I}}\}}{\mathscr{F}\{\tilde{U}_{0}\}} = \frac{\mathscr{F}\{\tilde{U}_{0}'\}}{\mathscr{F}\{\tilde{U}_{0}\}} = \frac{\tilde{H}\cdot \tilde{U}_{1}}{\mathscr{F}\{\tilde{U}_{0}\}} = \frac{\tilde{H}\cdot \mathscr{F}\{\tilde{U}_{0}\}}{\mathscr{F}\{\tilde{U}_{0}\}} = \tilde{H}. \tag{6.83}
+  \end{equation}
+  滤波函数 $\tilde{H}(u,v)$ 原来就是相干光学信息处理系统的 OTF，这一重要结论对人们设计滤波器，以主动地实现图像处理，提供了一种理论指导。
+\end{enumerate}
+
+最后尚须说明一点，$4F$ 系统作为相干光学信息处理系统之一种，其前后两个透镜的焦距相等，这不是必要条件。若焦距不相等，$F_{1} \neq F_{2}$，这仅带来图像的缩小或放大，相应地引起图像空间频率的增大或减小，这并不影响输出图像的基本特征。在作定量关系推演时，只要将 (6.75) 式和 (6.78) 式中的 $F$ 一量分别改为 $F_{1}$ 和 $F_{2}$ 就是了。然而，前后两个透镜的共焦组合是个必要条件，这才保证了先后两次波前变换均系纯净的傅里叶变换。总之，一透镜的前后两个焦面是一对傅里叶变换面，当然，它俩并不是一对物像共轭面。正因为共焦组合，变换平面 T 上的任一处作为一次波源其发射的球面波，经透镜 $L_{2}$ 成为一平面波即一束平行光，换言之，在 $4F$ 系统中，像场是一系列不同方向平面波的干涉场，而前半部分的物场，被分解为一系列不同方向的平面衍射波，这也就是阿贝成像原理中的“一分一合”在 $4F$ 系统中的特别体现。上一节论及的若干空间滤波实验，均可以在 $4F$ 系统中得以大方地实现。
+
+\subsection{图像加减}
+
+两幅图像 $A$ 和 $B$，各有自己的透过率函数 $\tilde{t}_{A}$ 和 $\tilde{t}_{B}$。若将它俩相叠——这很容易，则实现了图像相乘 $(A\cdot B)$。如何实现图像的加减 $(A \pm B)$ 呢？这可在 $4F$ 系统中选择余弦光栅作为滤波器而实现之。如图~\ref{fig:6.31} 所示，两张图片置于物平面，一余弦光栅作为滤波器安插于变换平面 T，即滤波函数为
+\begin{equation}
+  \tilde{H}(u, v) = t_{0} + t_{1}\cos(2\pi f_{0}u + \varphi_{0}). \tag{6.84}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_31.tex}
+  \caption{图像相减——余弦光栅滤波器}
+  \label{fig:6.31}
+\end{figure}
+
+实验上发现，这时像面上显示出 $A$ 和 $B$ 的各三幅图像，可分别以 $(A_{+1}, A_{0}, A_{-1})$、$(B_{+1}, B_{0}, B_{-1})$ 表示之；调节物面上图片 $A$ 与 $B$ 之距离 $a$，以使图像 $A_{+1}$ 与图像 $B_{-1}$ 在空间位置上恰巧重合；再精细地位移余弦光栅滤波器，以致连续地改变了图像 $A_{+1}$ 与图像 $B_{-1}$ 之相位差 $\delta$，其间当 $\delta = 0, 2\pi$ 时实现了图像相加 $(A_{+1} + B_{-1})$，当 $\delta = \pi, 3\pi$ 时实现了图像相减 $(A_{+1} - B_{-1})$。值得指出的是，在对实际图片作加减运算前，要先作“滤波器定位”实验——制作两个简单图片作为试片，如图~\ref{fig:6.31} 所示，$A$ 为黑色矩形中开一小孔，$B$ 为一个完全通光的矩孔；然后，一边缓慢地位移滤波器，同时一边监视输出图像；当像面上出现一个最黑的圆斑且周围一片亮场时，即刻停止位移，表明这时滤波器位置使图像 $A_{+1}$ 与 $B_{-1}$ 之相位差满足了 $\pi$ 条件，才使得图片 $A$ 的衬比度完全地反转。定位实验完毕之后，再作实际两张图像的相减处理，当然，测试过程中要始终严格保持滤波器的位置不变动。
+
+光学减法运算可以凸现两张图像之间那少许或细微的差别，在遥感、医疗和产品检验等方面可有应用。下面说明以上图像加减的工作原理，并给出实验上必须参考的若干定量关系。
+
+\begin{enumerate}
+  \item 一对三。前焦面 $\mathscr{F}_{1}$ 上一物点 $A$，经透镜 $L_{1}$ 产生一束平行光，入射于余弦光栅，发生夫琅禾费衍射，变换出三列平面衍射波，再通过透镜 $L_{2}$ 聚焦于其后焦面 $\mathscr{F}_{2}'$，显现三个像点 $A_{0}$ 和 $A_{\pm 1}$。换言之，在余弦光栅滤波器作用下，$4F$ 系统的输入与输出之间，不是点点对应，而是一点响应三点。以此类推，由点及面，一幅输入图像响应了三幅输出图像——零级像 $A_{0}$ 或 $B_{0}$，$\pm 1$ 级像 $A_{\pm 1}$ 和 $B_{\pm 1}$。
+  \item 图像间隔。以图像中心点为代表来标定图像位置。那么，物平面上两幅图像的位置分别为
+  \[x(A) = 0,\qquad x(B) = -a.\]
+  根据本章 6.4 节表~\ref{tab:6.1} 余弦光栅衍射特征，再稍加仔细考量，便可确定像面上两组图像的位置分别为
+  \[\begin{cases}
+    x'(A_{0}) = 0, \\
+    x'(A_{+1}) = f_{0}\lambda F, \\
+    x'(A_{-1}) = -f_{0}\lambda F;
+  \end{cases}
+  \qquad
+  \begin{cases}
+    x'(B_{0}) = a, \\
+    x'(B_{+1}) = f_{0}\lambda F + a, \\
+    x'(B_{-1}) = -f_{0}\lambda F + a.
+  \end{cases}\]
+  为了让 $A_{+1}$ 图像与 $B_{-1}$ 图像重合，应令 $x'(A_{+1}) = x'(B_{-1})$，即 $f_{0}\lambda F = -f_{0}\lambda F + a$，得两幅图像的合适间隔为
+  \begin{equation}
+    a_{0} = 2f_{0}\lambda F. \tag{6.85}
+  \end{equation}
+  这也是每幅图像所能允许的最大尺寸（沿 $x$ 方向）。若超过这尺寸，物面上的这两幅图像将有部分重叠，那就乱了套。
+  \item 位移量与相移量。衍射屏的位移将导致夫琅禾费衍射场的相移，而不会改变衍射图像的位置。目前衍射屏是余弦光栅，其空间频率为 $f_{0}$，选取透过率函数表达式 (6.84) 中 $\varphi_{0} = 0$ 为参考值，根据位移量 $\Delta u$ 与相移量 $\Delta\varphi$ 之关系式 $\Delta\varphi = -k\sin\theta\cdot \Delta u$，获悉对不同衍射角 $\theta$ 值将有不同的相移值：
+  \begin{align}
+    \Delta\varphi_{+1} &= -k\sin\theta_{+1}\cdot \Delta u = -k f_{0}\lambda\cdot \Delta u = -2\pi f_{0}\,\Delta u, \tag{6.86} \\
+    \Delta\varphi_{-1} &= -k\sin\theta_{-1}\cdot \Delta u = k f_{0}\lambda\cdot \Delta u = 2\pi f_{0}\,\Delta u. \tag{6.87}
+  \end{align}
+  令两者之差为 $\pi$，即 $\delta = \Delta\varphi_{-1} - \Delta\varphi_{+1} = \pi$，便实现了图像 $A_{+1}$ 与图像 $B_{-1}$ 的相减运算。据此可推算出
+  \[2\pi f_{0}\,\Delta u - (-2\pi f_{0}\,\Delta u) = \pi,\]
+  得
+  \begin{equation}
+    \Delta u_{0} = \frac{1}{4f_{0}} = \frac{d_{0}}{4}. \tag{6.88}
+  \end{equation}
+  这表明，余弦光栅滤波器每位移四分之一周期 $d_{0}/4$，两幅图像之相位差则改变 $\pi$；故在余弦光栅作缓慢精细位移过程中，交替出现图像相加运算和图像相减运算。
+\end{enumerate}
+
+\begin{example}[图像相减参数估算]
+设余弦光栅频率 $f_{0} = 50\ \mathrm{mm}^{-1}$，$4F$ 系统中选用的透镜焦距 $F \approx 200\ \mathrm{mm}$，光波长 $\lambda \approx 600\ \mathrm{nm}$。根据这些典型数据，可以估算出待处理的两幅图像的间隔应当为
+\[a_{0} = 2\times 50\times 200\times 600\ \mathrm{nm} = 12\ \mathrm{mm},\]
+图像所允许的最大宽度也是这个值 $12\ \mathrm{mm}$。还可以由 (6.88) 式估算出滤波器的特征位移量：
+\[\Delta u_{0} = \frac{1}{4\times 50\ \mathrm{mm}^{-1}} = 5\ \mu\mathrm{m}.\]
+这一结果的实际意义在于，它指定了机械传动系统的精确度要求——至少应满足 $\delta u \ll \Delta u_{0}$（如 $\delta u \sim 0.5\ \mu\mathrm{m}$）。欲使 $\Delta u_{0}$ 值增大，则应减少 $f_{0}$；不过，因为 $f_{0}$ 减少了，则 $a_{0}$ 值也随之减小，图片的尺寸要变窄。人们须根据实际需求对 $f_{0}$ 的值作出折中选择。
+\end{example}
+
+\subsection{图像微分}
+
+轮廓鲜明的图像，使人一目了然。图像微分运算可以使轮廓本来模糊的图像变得棱角分明，也可使图像内部高反差的部位凸现出来，当然，这时也牺牲了一些导致视觉柔和的低反差层次，如图~\ref{fig:6.32} 所示。宛如美术家用浓墨重彩的手法，粗线条地勾画景物，光学微分有助于人们确认或鉴别特征图像。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_32.tex}
+  \caption{图像微分产生边缘增锐效果}
+  \label{fig:6.32}
+\end{figure}
+
+设图像的透过率函数为 $\tilde{t}(x, y)$，其微分运算为
+\begin{equation}
+  \Delta\tilde{t} = \tilde{t}(x + \Delta x, y + \Delta y) - \tilde{t}(x, y). \tag{6.89}
+\end{equation}
+从光学眼光看，第一项 $\tilde{t}(x + \Delta x, y + \Delta y)$ 是原图像 $\tilde{t}(x, y)$ 作一微小位移 $(-\Delta x, -\Delta y)$ 后的图像函数；两项中间的“$-$”号，表明这两幅图像之间相位差 $\pi$。总之，实现光学图像微分，要完成两步操作——图像微移、相位差 $\pi$。
+
+选择复合光栅作为滤波器，可以实现图像微分运算。复合光栅包含两种频率 $f_{1}$ 和 $f_{2}$，且差频 $\Delta f = (f_{2} - f_{1}) \ll f_{1}, f_{2}$，为了书写简便，设其初始位置的滤波函数为
+\begin{equation}
+  \tilde{H}(u, v) = t_{0} + t_{1}\cos 2\pi f_{1}u + t_{2}\cos 2\pi f_{2}u,\qquad t_{2} \approx t_{1}. \tag{6.90}
+\end{equation}
+在 $4F$ 系统中，置于物平面的输入图像 $A(x,y)$ 经复合光栅滤波器后，像面上输出 5 幅像：与 $t_{0}$ 项对应的 0 级像 $A_{0}$，与 $t_{1}$ 项对应的 $\pm 1$ 级像 $A_{\pm 1}$，以及与 $t_{2}$ 项对应的 $\pm 1$ 级像 $A_{\pm 1}'$。其中位置相邻的 $A_{+1}$ 与 $A_{+1}'$ 的位置为
+\begin{equation}
+  x'(A_{+1}) = f_{1}\lambda F,\qquad x'(A_{+1}') = f_{2}\lambda F, \tag{6.91}
+\end{equation}
+故这两幅图像的空间位置略有位错 $\Delta x'$，它等于
+\begin{equation}
+  \Delta x' = \lambda F(f_{2} - f_{1}) = \lambda F\,\Delta f. \tag{6.92}
+\end{equation}
+而一幅图像可允许的最大尺寸 $a_{0}$，是避免 $A_{+1}$ 像与 $A_{0}$ 像的重叠，不难由 (6.91) 式得到
+\begin{equation}
+  a_{0} = f_{1}\lambda F. \tag{6.93}
+\end{equation}
+由于 $\Delta f \ll f_{1}$，故 $\Delta x' \ll a_{0}$，它称得上是微小位错，从而实现了图像微分运算的第一步。下一步，需要精细地平移复合光栅 $\Delta u$，这将引起图像 $A_{+1}$ 和图像 $A_{+1}'$ 有不同的相移量，根据 (6.86) 式，它们分别是
+\begin{equation}
+  \Delta\varphi(A_{+1}) = -2\pi f_{1}\,\Delta u,\qquad \Delta\varphi(A_{+1}') = -2\pi f_{2}\,\Delta u, \tag{6.94}
+\end{equation}
+从而导致这两幅图像之间增添了一个相位差：
+\begin{equation}
+  \delta = \Delta\varphi(A_{+1}) - \Delta\varphi(A_{+1}') = 2\pi\Delta f\cdot \Delta u. \tag{6.95}
+\end{equation}
+为了实现两幅图像相减 $(A_{+1} - A_{+1}')$，应当令 $\delta = \pi$，于是得到滤波器的特征位移量：
+\begin{equation}
+  \Delta u_{0} = \frac{1}{2\Delta f}. \tag{6.96}
+\end{equation}
+这就是说，在复合光栅连续平移过程中，每位移 $\Delta u_{0}$ 就使两幅图像相位差改变 $\pi$，这为机械微动系统给出了精度要求。
+
+与图像相减操作一样，在对实际图片作微分操作前，要先作滤波器定位实验，以确保那相位差 $\pi$ 的状态。为此，先用一个简单的方孔光阑作为物，然后一边缓慢地位移滤波器，同时一边监视输出图像；当像面上出现十分明锐的边框（如图~\ref{fig:6.33} 所示）时，便即刻停止位移，表明了这时滤波器位置已经满足了那相位差 $\pi$ 的要求。定位实验完毕之后，再作实际图像的微分处理，处理过程中要始终确保复合光栅滤波器的位置不变动。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_33.tex}
+  \caption{滤波器定位实验}
+  \label{fig:6.33}
+\end{figure}
+
+\begin{example}[图像微分参数估算]
+设复合光栅的两个频率为 $f_{1} = 50\ \mathrm{mm}^{-1}$，$f_{2} = 52\ \mathrm{mm}^{-1}$，$4F$ 系统焦距 $F = 200\ \mathrm{mm}$，入射光波长 $\lambda = 600\ \mathrm{nm}$，则像面上两幅 $+1$ 级像的位错量为
+\[\Delta x' = 600\ \mathrm{nm}\times 200\times (52 - 50) = 0.24\ \mathrm{mm},\]
+可允许图像的最大尺寸（沿 $x$ 方向）为
+\[a_{0} = 50\times 200\times 600\ \mathrm{nm} = 6\ \mathrm{mm},\]
+可见，$\Delta x' \ll a_{0}$ 得以满足，这表明微分运算精度是可取的。再估算滤波器的特征位移量：
+\[\Delta u_{0} = \frac{1}{2\times (52 - 50)}\ \mathrm{mm} = 0.25\ \mathrm{mm} = 250\ \mu\mathrm{m},\]
+故认为机械系统位移精度 $\delta u \sim 10\text{—}25\ \mu\mathrm{m}$ 均可满足实验要求。
+\end{example}
+
+最后提及一点，复合光栅滤波法实现图像微分的缺点是：空间铺张和能量浪费。在像面上出现的 5 幅图像中，它只需要其中的 2 幅图像 $A_{+1}$ 与 $A_{+1}'$（其实，$A_{-1}$ 与 $A_{-1}'$ 图像也有同样的微分效果），而无用的零级像 $A_{0}$ 却占有面积，这将限制待处理图片的尺寸。
+
+\subsection{显色滤波}
+
+这是一个有趣的实验：在 $4F$ 系统中用白光照射一透明图片，而使输出像面上出现一幅彩色图像，如图~\ref{fig:6.34} 所示。由几块不同形状的光栅片拼成一小鸭，这些透明光栅片是在一张频率约为 $100\ \mathrm{mm}^{-1}$ 的实用透射光栅上剪裁下来的，剪裁时要设法让各部分的光栅条的取向有所不同，以此将准备呈现不同颜色的各部分区别开来，比如图上显示，鸭身处栅条取向垂直，水波处栅条取向二、四象限，鸭嘴处栅条取向一、三象限；将此看起来透明的预制片置于 $4F$ 系统的物平面，当用一束白光照射这张透明物时，在变换平面上将呈现若干组沿不同方向的彩色谱斑；尔后，用一张黑纸或熏上烟炱的玻璃片安插于变换平面，并在适当处开出透明小孔，以提取 0 级斑和准备上色的 $\pm 1$ 级彩色谱斑；再通过透镜 $L_{2}$ 合成在输出像面上，便得到一幅期望的彩色图像——一只红嘴黑眼珠的黄毛小鸭漂浮在蓝色水波上。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_34.tex}
+  \caption{显色滤波——给透明鸭子上色}
+  \label{fig:6.34}
+\end{figure}
+
+上述显色滤波实验，也被人们称为 $\theta$ 调制实验，它给我们一种启发：若用白光照明相干成像系统，则出现的谱斑位置不仅与图像本身的空间频率有关，还与光谱成分有关，其实这两点均已包含在以下公式之中：
+\[(u, v) = \lambda F(f_{x}, f_{y}) = \lambda' F(f_{x}', f_{y}').\]
+与波长有关这一点，我们原本是熟悉的，光栅分光原理就是这样。只不过，在进入相干图像处理系统的研究时，一直是在单色光入射条件下论述问题，故看待上述变换关系式时，一直强调谱面场点位置 $(u, v)$ 与空间频率 $(f_{x}, f_{y})$ 的一一对应关系。显色滤波实验生动地表明，若采用白光照明，则频谱面上同时展现图像的空间频谱与时间频谱；\footnote{光场中的光波长 $\lambda$ 与光扰动的时间频率 $\nu$ 对应，两者乘积 $\lambda\nu = c$（常数）。因之，人们也称光谱为光源的时间频谱。}频谱面上特定位置的小孔滤波器，提取了特定波长的空间频率成分。这是现代光学有关白光信息处理技术中的一个基本概念。
+
+\subsection{黑白胶卷显示彩色图像}
+
+乍一听这题目，似乎令人难以想象。其实，它是经过后期实验室中的图像处理而最终得以实现的。参见图~\ref{fig:6.35}，装有黑白胶卷 F 的照相机，对准一彩色景物——红花绿叶蓝瓷瓶，通常情况下，自然得到的是一张黑白图像。目前这个特殊照相机里，装有一个光栅片 G，它安插在感光底片 F 之前，并与之贴近；这张栅片内含三个不同取向的栅条 $\mathrm{G}_{\mathrm{r}}$、$\mathrm{G}_{\mathrm{g}}$ 和 $\mathrm{G}_{\mathrm{b}}$，且每组栅条有各自不同的滤光性能，比如，红栅条 $\mathrm{G}_{\mathrm{r}}$ 只许透过红光，绿栅条 $\mathrm{G}_{\mathrm{g}}$ 只许透过绿光，蓝栅条 $\mathrm{G}_{\mathrm{b}}$ 只许透过蓝光。这三种光是色度学中的三原色。于是，在栅片 G 作用下拍摄的黑白底片便带有不同取向的栅条记录，分别对应景物中的红、绿、蓝三色信息。下一步，进入实验室，在 $4F$ 系统中作图像处理，其操作程序与显色滤波相同。事先制成的空间滤波器，其开孔位置务必与三原色、三组光栅取向相匹配：例如，栅条 $\mathrm{G}_{\mathrm{r}}$ 取向垂直，便在水平方向开两个适当间隔的窗口以提取红光谱；栅条 $\mathrm{G}_{\mathrm{b}}$ 取向水平，便在垂直方向开两个适当间隔的窗口让蓝光谱通行；栅条 $\mathrm{G}_{\mathrm{g}}$ 取向一、三象限，就在相应方向、相应位置开两个窗口让绿光谱通行。将经过上述拍摄方法得到的一卷黑白负片作为输入，在输出像面上便能再现出一幅幅与客观景物色彩一致的彩色图像。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_35.tex}
+  \caption{黑白胶卷显示彩色——三三制光栅编码}
+  \label{fig:6.35}
+\end{figure}
+
+由此看来，黑白胶卷显示彩图的学理是容易理解的，其技艺的关键或难点是制作那个三原色、三组不同取向的光栅片 G，人们戏称它为魔片，从图像处理的眼光看，它是一个编码元件或调制元件，故可称其为编码光栅或调制光栅。相应地，该学理被我们称之为“三三制光栅编码”原理。作为一种技艺，它还有很多细节值得考究，比如，从色度学角度全面考察其输出彩图的质量，其中比较突出的一个问题就是色饱和度。关于这些问题，本书不予深究。
+
+\section{泽尼克的相衬法}
+
+\begin{itemize}
+  \item 相位物 \quad $\cdot$ 相衬法原理 \quad $\cdot$ 相衬原理的实验演示 \quad $\cdot$ 弱相位条件下的线性调制
+  \item 相衬法内涵双光场干涉 \quad $\cdot$ 相衬法的数值模拟 \quad $\cdot$ 历史注记
+\end{itemize}
+
+\subsection{相位物}
+
+在生物科学、材料科学和凝聚态物理学中，广泛地存在着一类高度透明的样品——生物切片、晶体切片、凝聚态样品等，其内部结构主要表现为折射率不均匀或厚度不均匀，而不是光吸收不均匀，它们称为相位物（phase object）。相位物的透过率可写为
+\begin{equation}
+  \tilde{t}(x, y) = \mathrm{e}^{\mathrm{i}\varphi(x, y)}. \tag{6.97}
+\end{equation}
+在单色平行光照射下，其透射波前的振幅是均匀的，因之其光强分布是均匀的，但其相位有一分布：
+\begin{equation}
+  \varphi(x, y) = \frac{2\pi}{\lambda} n d. \tag{6.98}
+\end{equation}
+按产生光程 $nd$ 不均匀性的原因来分类，相位物可分为两种基本类型：经络型和浮雕型（network type \& relief type），如图~\ref{fig:6.36} 所示，前者几何厚度均匀，而折射率不均匀 $n(x, y)$；后者折射率均匀，而几何厚度有凹凸起伏 $d(x, y)$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_36.tex}
+  \caption{相位物两种类型}
+  \label{fig:6.36}
+\end{figure}
+
+\subsection{相衬法原理}
+
+由于肉眼只能感受光强，故这类透明的相位物在均匀照明下呈一片均匀亮场，无法直接观察，即使使用普通显微镜加以放大也无济于事。荷兰科学家泽尼克（Frits Zernike）发明了相衬法（phase contrast method），它将样品的相位信息通过一种特殊的滤波器转化为输出像面上的光强分布，由此制成新型的相衬显微镜，为分析相位型样品提供了一种有效的新手段。可以说，泽尼克发明的相衬法和相衬显微镜，是光学空间滤波和信息处理技术应用于实际方面的一项首创性的工作，因之他获得 1953 年诺贝尔物理学奖。下面阐述相衬法原理及其数学描写。
+
+相衬法采用的空间滤波器是一块玻璃基片，其上局部镀上一层膜或蚀刻一条槽，置于后焦面 $\mathscr{F}'$ 且让膜层对准零频处，旨在改变样品零频成分的相位。这张玻璃片称为相位板（phase plate），其上局部的膜条或膜斑称作相移条或相移斑，此处比较四周的频谱，要附加一相移量为
+\begin{equation}
+  \delta = \frac{2\pi}{\lambda}(n_{0} - 1)h, \tag{6.99}
+\end{equation}
+这里，$n_{0}$、$h$ 分别是相移膜或斑的介质折射率和几何厚度。我们知道，根据阿贝两步成像原理，频谱面上的每一点是一个新的波源，发出球面波参与整个像面的叠加，因之，像面上零频谱斑的相移也将波及整个像面，从而改变了像场作为干涉场内部的相位关系，参见图~\ref{fig:6.37}。我们定量地分析这种变化及其后果。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_37.tex}
+  \caption{相衬法原理性光路（原书 (a)、(c) 为泽尼克像）}
+  \label{fig:6.37}
+\end{figure}
+
+\paragraph{（1）若不附加滤波器}
+\begin{align*}
+  \text{物场}\quad &\tilde{U}_{0}(x, y) = A_{1}\tilde{t}(x, y) = A_{1}\,\mathrm{e}^{\mathrm{i}\varphi(x, y)}, \\
+  \text{像场}\quad &\tilde{U}_{\mathrm{I}}(x', y') \propto \tilde{U}_{0}(x', y') = A_{1}\,\mathrm{e}^{\mathrm{i}\varphi(x', y')},
+\end{align*}
+设 $V = 1$，像面光强分布为
+\[I(x', y') = \tilde{U}_{\mathrm{I}}\cdot \tilde{U}_{\mathrm{I}}^{*} \propto A_{1}^{2},\]
+这表明像面上一片均匀亮场，无强度起伏，丢失了样品的相位信息。
+
+\paragraph{（2）若安插相位板作为滤波器}
+先将纯相位型物场函数作泰勒级数展开：
+\begin{align}
+  \tilde{U}_{0}(x, y) &= A_{1}\,\mathrm{e}^{\mathrm{i}\varphi(x, y)} = A_{1}\!\left(1 + \mathrm{i}\varphi(x, y) - \frac{1}{2}\varphi^{2}(x, y) - \frac{1}{6}\mathrm{i}\varphi^{3}(x, y) + \cdots\right) \nonumber\\
+  &= A_{1} + A_{1}\!\left(\mathrm{i}\varphi(x, y) - \frac{1}{2}\varphi^{2}(x, y) - \cdots\right). \tag{6.100}
+\end{align}
+其中，第一项 $A_{1}$ 是零频成分，其反映在频谱面上是一个较强的零级衍射谱斑；剩下的第二大项内含复杂的相位函数 $\varphi$，其频谱弥漫于谱面，是个弱谱分布，却含相位信息。由于相位板上相移斑的作用，使零级谱斑相移了 $\mathrm{e}^{\mathrm{i}\delta}$，逆反到物平面上，等效于
+\begin{equation}
+  A_{1}\text{ 项}\longrightarrow A_{1}\,\mathrm{e}^{\mathrm{i}\delta}\text{ 项，} \tag{6.101}
+\end{equation}
+这意味着现在生成了一新物场：
+\begin{equation}
+  \tilde{U}_{0}'(x, y) = A_{1}\,\mathrm{e}^{\mathrm{i}\delta} + A_{1}\!\left(\mathrm{i}\tilde{\varphi} - \frac{1}{2}\tilde{\varphi}^{2} + \cdots\right),\tag{6.102}
+\end{equation}
+相应地输出一新像场（不必再考虑有什么滤波器的作用），$\tilde{U}_{\mathrm{I}}'(x', y') \propto \tilde{U}_{0}'(x', y')$。引入光学系统传播系数（通光系数）$K$，将上式写成
+\begin{align}
+  \tilde{U}_{\mathrm{I}}'(x', y') &= K\tilde{U}_{0}'(x', y') = KA_{1}\!\left(\mathrm{e}^{\mathrm{i}\delta} + \mathrm{i}\tilde{\varphi} - \frac{1}{2}\tilde{\varphi}^{2} + \cdots\right) \nonumber\\
+  &= KA_{1}\!\left((\mathrm{e}^{\mathrm{i}\delta} - 1) + \left(1 + \mathrm{i}\tilde{\varphi} - \frac{1}{2}\tilde{\varphi}^{2} + \cdots\right)\right) \nonumber\\
+  &= A_{1}'\bigl((\mathrm{e}^{\mathrm{i}\delta} - 1) + \mathrm{e}^{\mathrm{i}\varphi(x', y')}\bigr),\qquad (A_{1}' = KA_{1}). \tag{6.103}
+\end{align}
+可见，由于有 $(\mathrm{e}^{\mathrm{i}\delta} - 1)$ 项参与相干叠加，使像场模数平方不再均匀一片，其光强分布为
+\begin{equation}
+  I(x', y') = \tilde{U}_{\mathrm{I}}'\cdot \tilde{U}_{\mathrm{I}}'^{*} = I_{1}\bigl(3 + 2(\sin\delta\sin\varphi + \cos\delta\cos\varphi - \cos\varphi - \cos\delta)\bigr), \tag{6.104}
+\end{equation}
+其中 $I_{1} = K^{2}A_{1}^{2}$ 为常系数。这结果令人兴奋，像面上呈现了与样品相位分布相关联的光强分布，虽然两者之关系并不那么简洁，但毕竟实现了将物的相位信息转化为像面上可观测的光强分布。值得指出，(6.104) 式是普遍的，它并没有对相移量 $\delta$ 和相位函数 $\varphi$ 加以特殊的限制。
+
+\subsection{相衬原理的实验演示}
+
+相衬法中的相位板，作为一种相位型滤波器，可以普遍地应用于光学信息处理系统（比如 $4F$ 系统），而不必拘束于泽尼克最初研究的显微成像系统中。我们在 $4F$ 系统中成功地演示了相衬法，其具体做法相当简朴：取两张显微镜用的盖片作为基片，配制一小瓶味精水溶液；用一毛笔蘸上溶液，在一基片上写下一“光”字，作为一浮雕型相位物；又在另一基片上用毛笔点上几个离散的液滴，作为相位板滤波器；在 $4F$ 系统中，安置好相位物和相位板，用一平行激光束入射，观察输出图像，看到了显现“光”字形貌及其内部的笔迹。最初令人惊奇的是，相移板上的相移滴，不论哪一滴对准轴上零频处，均能在像面上观察到“光”字，当然，其内部细节上的差异仅凭肉眼是无法判别的。在暗场法（见 6.10 节）下观察同一相位物时，则仅显现“光”字的细亮轮廓；在相衬显微镜下观察自然硅藻结晶，其细节较普通显微镜下清晰得多。
+
+\subsection{弱相位条件下的线性调制}
+
+设相位函数值限制于一较小范围，$|\varphi| \leqslant 0.4\ \mathrm{rad}$，则像面光强表达式 (6.104) 中 $\varphi$ 的各简谐因子可作以下近似：
+\[\cos\varphi \approx 1,\qquad \sin\varphi \approx \varphi,\]
+于是
+\begin{equation}
+  I(x', y') \approx I_{1}\bigl(1 + 2\sin\delta\cdot \varphi(x', y')\bigr). \tag{6.105}
+\end{equation}
+这表明，样品上的相位信息线性地调制了像面上的光强分布，无疑这大大有便于实验分析，即由像面光强的观测值可直接推断物面的相位分布。
+
+上式中那相位函数的系数 $2\sin\delta$，可称之为调制度，它反映了相位调制的灵敏程度，在这里光学场合，可特称其为相衬度——由相移值 $\delta$ 引起的像面光强衬比度：
+\begin{equation}
+  \gamma = 2\sin\delta,\qquad I(x', y') \approx I_{1}\bigl(1 + \gamma\cdot \varphi(x', y')\bigr). \tag{6.106}
+\end{equation}
+试看几个特殊取值：
+\begin{equation}
+  \begin{cases}
+    \delta = \dfrac{\pi}{2},\ \dfrac{\pi}{3},\ \dfrac{\pi}{6},\ \dfrac{3\pi}{2},\ \pi\text{；} \\[6pt]
+    \gamma = 2,\ \sqrt{3},\ 1,\ -2,\ 0\text{。}
+  \end{cases} \tag{6.107}
+\end{equation}
+其中，$\gamma > 0$ 称作正相衬，即相位值大处，光强值亦大；$\gamma < 0$ 称作负相衬，即相位值大处，光强值反而变小。注意到其中 $\delta = 3\pi/2$，它等效于 $\delta = -\pi/2$。(6.107) 数据表明，当 $\delta = \pm\pi/2$ 时，衬比度 $\gamma$ 绝对值最大，这一点正是泽尼克最初关于相衬法论文中所强调的。
+
+综上所述，以下两点值得明确：
+\begin{enumerate}
+  \item 一般情况下，即使弱相位条件 $|\varphi| \leqslant 0.4\ \mathrm{rad}$ 不被满足，相衬法也能使像面上出现光强起伏，只不过这时相位信息对像面光强的调制是非线性的，这显然不便于作定量分析。
+  \item 不必苛求相位板上那相移条或相移斑的相移值 $\delta$ 为 $+\pi/2$ 或 $-\pi/2$，取 $\delta$ 为其他值也行，比如 $\delta = \pi/3$，这只不过使相衬度 $\gamma$ 值稍有下降，从 $2$ 降至 $\sqrt{3} \approx 1.73$ 而已。
+\end{enumerate}
+
+\subsection{相衬法内涵双光场干涉}
+
+现在回过头来，对相衬法作一重新认识。相衬法通过改变零频谱斑的相位，而实现了相位信息的调制，这种频谱面与像面的联系在 (6.103) 式中清晰可见——它可将像场写成两部分光场的叠加：
+\begin{equation}
+  \tilde{U}_{\mathrm{I}}'(x', y') = A_{1}'(\mathrm{e}^{\mathrm{i}\delta} - 1) + A_{1}'\,\mathrm{e}^{\mathrm{i}\varphi(x', y')} = \tilde{U}_{\mathrm{r}} + \tilde{U}_{0}(x', y'), \tag{6.108}
+\end{equation}
+其中
+\begin{equation}
+  \tilde{U}_{\mathrm{r}} = A_{1}'(\mathrm{e}^{\mathrm{i}\delta} - 1) = A_{1}'\cdot 2\sin\frac{\delta}{2}\cdot \mathrm{e}^{\mathrm{i}\left(\frac{\delta}{2} + \frac{\pi}{2}\right)}. \tag{6.109}
+\end{equation}
+它可称作自生的参考光波，而 $\tilde{U}_{0}(x', y')$ 是再现于像面上的原物光波。正是 $\tilde{U}_{\mathrm{r}}$ 波参与了相干叠加，改变了像面上的实振幅分布，造成了光强起伏。双光场干涉造成光强起伏而出现干涉花样，这对我们并不陌生。从这个意义上说，泽尼克相衬法实质上是一双光场干涉技术，只不过那参考光波场 $\tilde{U}_{\mathrm{r}}$ 是自生的，不是实验上特意外加的。
+
+\subsection{相衬法的数值模拟\protect\footnote{详见钟锡华等，定量相衬法研究，《光电子·激光》，Vol. 6, No. 3 (1995), pp. 157--165。}}
+
+\begin{enumerate}
+  \item 设计一锯齿型相位光栅作为相位物，如图~\ref{fig:6.39}(a) 所示，它由一系列透明条周期性地模压而形成，周期为 $d$；每一周期内含两个窄条，宽度分别为 $a$ 和 $b$，即 $(a + b) = d$；条 $a$ 厚度线性增加呈楔形，条 $b$ 厚度线性减少，也呈楔形；两者交棱处厚度最大，对应相位高度为 $\varphi_{0}$。这锯齿型相位光栅与矩形相位光栅相比较，它有两个优点——它的相位分布是连续的，没有突变点；其每一单元内部，相位有一连续变化范围 $(0, \varphi_{0})$。这两点均有利于用以对相衬法滤波性能的检测。
+
+  \begin{center}
+    \input{figures/tikz/fig6_39.tex}
+    \captionof{figure}{锯齿型相位光栅 (a)、(b) 可分解为两个相幅光栅 (c) 和 (d)}
+    \label{fig:6.39}
+  \end{center}
+
+  \item 为了数值模拟，必须先求得这相位光栅的频谱即其夫琅禾费衍射场 $\tilde{U}(\theta)$。一个简便的方法是，将其分解为两个相幅光栅之和：其一如图~\ref{fig:6.39}(c)，透光宽度为 $a$，挡光宽度为 $b$，在宽度 $a$ 内相位是线性增加的；另一光栅见图~\ref{fig:6.39}(d)，透光宽度为 $b$，挡光宽度为 $a$，在透光宽度 $b$ 内相位是线性减少的；还要注意到这两个光栅之间有一相对位移 $d/2$，这将导致两个夫琅禾费衍射场之间还要添加一个相移值。这样看待，我们就可以借用斜入射时黑白光栅的夫琅禾费衍射场公式，比较容易地获得锯齿型相位光栅的频谱函数如下：
+  \begin{equation}
+    \tilde{U}(\theta) = c\,\mathrm{e}^{\mathrm{i}\varphi_{0}/2}\!\left(u_{1}\frac{\sin\alpha_{1}}{\alpha_{1}} + u_{2}\frac{\sin\alpha_{2}}{\alpha_{2}}\,\mathrm{e}^{-\mathrm{i}\beta}\right)\frac{\sin N\beta}{\sin\beta}, \tag{6.110}
+  \end{equation}
+  其中
+  \begin{align*}
+    &\beta = \frac{\pi d\sin\theta}{\lambda},\quad \alpha_{1} = \frac{\pi a(\sin\theta - \sin\theta_{1})}{\lambda},\quad \alpha_{2} = \frac{\pi b(\sin\theta + \sin\theta_{2})}{\lambda}, \\
+    &\sin\theta_{1} = \frac{\lambda}{\pi a}\cdot \frac{\varphi_{0}}{2},\quad \sin\theta_{2} = \frac{\lambda}{\pi b}\cdot \frac{\varphi_{0}}{2},\quad u_{1} = \frac{a}{d},\quad u_{2} = \frac{b}{d}, \\
+    &c = \frac{-\mathrm{i}ld}{\lambda F}A_{1}\quad (l\text{ 为窄条长度}).
+  \end{align*}
+  可以预料，这锯齿型相位光栅的衍射，将出现若干离散谱斑，这源于谱结构因子 $\sin N\beta/\sin\beta$。令 $d\sin\theta = m\lambda$，$m = 0, \pm 1, \pm 2, \dots$，得第 $m$ 级谱斑中心的复振幅为
+  \begin{equation}
+    \tilde{U}_{m} = c N\,\mathrm{e}^{\mathrm{i}\varphi_{0}/2}\!\left(u_{1}\frac{\sin(u_{1}m\pi - \varphi_{0}/2)}{u_{1}m\pi - \varphi_{0}/2} + (-1)^{m} u_{2}\frac{\sin(u_{2}m\pi + \varphi_{0}/2)}{u_{2}m\pi + \varphi_{0}/2}\right). \tag{6.111}
+  \end{equation}
+  根据 (6.110) 式计算描绘的功率谱曲线 $|\tilde{U}(\theta)|^{2}$，示意于图~\ref{fig:6.40}。
+
+  \begin{center}
+    \input{figures/tikz/fig6_40.tex}
+    \captionof{figure}{锯齿型相位光栅的功率谱示意（横坐标单位为 $1/a$）。(a) $b/a=1$，(b) $b/a=2$，(c) $b/a=3$，(d) $b/a=4$}
+    \label{fig:6.40}
+  \end{center}
+
+  \item 进一步考量频谱面上一系列离散谱斑对像面的贡献：以谱斑中心复振幅值代表之，它位于 $4F$ 系统中第二透镜的前焦面，故每一谱斑对像面贡献一平面波。于是有以下计算过程：
+  \begin{equation}
+    \begin{aligned}
+      \tilde{U}_{m} &\longrightarrow \tilde{U}_{m}(x') = K\tilde{U}_{m}\cdot \mathrm{e}^{\mathrm{i}2\pi f_{m}x'},\qquad f_{m} = \frac{m}{d},\ K\text{ 为传播系数；} \\
+      &\longrightarrow \tilde{U}_{\mathrm{I}}(x') = \sum_{m=-J}^{J} \tilde{U}_{m}(x'),\qquad \text{未加滤波器；} \\
+      &\longrightarrow \tilde{U}_{\mathrm{I}}'(x') = \tilde{U}_{\mathrm{r}} + \tilde{U}_{\mathrm{I}}(x'),\qquad \text{实现相衬法；} \\
+      &\longrightarrow I(x') = |\tilde{U}_{\mathrm{I}}'|^{2} = |\tilde{U}_{\mathrm{r}} + \tilde{U}_{\mathrm{I}}|^{2},\qquad \tilde{U}_{\mathrm{r}} = 2\tilde{U}_{0}\sin\frac{\delta}{2}\cdot \mathrm{e}^{\mathrm{i}\left(\frac{\delta}{2} + \frac{\pi}{2}\right)}.
+    \end{aligned} \tag{6.112}
+  \end{equation}
+  \item 数值模拟结果和结论。取 $J = 4$ 进行数值计算，即取 $m = -4, -3, -2, -1, 0, 1, 2, 3, 4$ 等 9 个衍射谱斑参与像面的相干叠加，这相当于已经考量了透镜的有限口径所导致的自然滤波。像面上光强分布曲线示意于图~\ref{fig:6.41}，其中每条曲线对应相位光栅不同的相位高度 $\varphi_{0}$，或对应相衬法中那个相位板的不同相移值 $\delta$，它们的几何参量均系 $a/b = 3$。
+
+  \begin{center}
+    \input{figures/tikz/fig6_41.tex}
+    \captionof{figure}{锯齿型相位光栅经相衬法处理后的像面光强分布曲线示意（横坐标单位为 $d$）}
+    \label{fig:6.41}
+  \end{center}
+
+  对这组曲线的审视和仔细比较中，我们可以得到如下结论：当相位变动范围在 $\pi/2$ 以下时，像面光强曲线的形貌近似于原物相位的锯齿型分布，虽然其斜坡并不严格平直；当相位范围扩大后，光强分布与相位分布的相似性逐渐下降，亦即调制的非线性更显著了；特别是当相位高度 $\varphi_{0}$ 为 $2\pi$ 时，相衬法完全失灵，这是因为此时相位光栅的每个单元，恰巧包含 4 个半波带，其零频谱值正好彼此抵消为零，故在此相移便无任何效果，之所以还有光强的细小起伏，那是自然滤波所致；对应不同的相移值 $\delta = \pi/4, \pi/3, \pi/2$ 和 $2\pi/3$，粗略地看还看不出光强曲线有多大的差别，仔细比较后发现，从调制线性和调制深度两方面综合考量，$\delta = \pi/2$ 时稍好一些，其实，$\delta = \pi/4, \pi/3$ 时的结果也颇令人满意。
+\end{enumerate}
+
+\subsection{历史注记}
+
+\begin{remark}[泽尼克与相衬显微镜]
+泽尼克于 1935 年提出相衬法，他发明的第一台相衬显微镜于 1941 年问世，1942 年发表总结性论文 \emph{Phase Contrast, A New Method for the Microscopic Observation of Transparent Objects}（\emph{Physica}, 1942）。1953 年泽尼克因发明相衬法和相衬显微镜获诺贝尔物理学奖，在诺贝尔奖演讲（\emph{How I discovered phase contrast?}, December 11, 1953）中他回顾了从凹面反射光栅表面条纹出发、历时十余年发现相衬法的历程，并感慨道：
+
+\emph{``On looking back to this event, I am impressed by the great limitations of the human mind. How quick are we to learn, that is, to imitate what others have done or thought before. And how slow to understand, that is, to see the deeper connections. Slowest of all, however, are we in inventing new connections or even in applying old ideas in a new field.''}
+
+1932 年泽尼克在耶拿蔡司工厂演示相衬法时曾遭到冷遇，直到 1941 年第一台相衬显微镜才得以制成，战后各国生产了千万台相衬显微镜，为科学与医学做出了巨大贡献。
+\end{remark}
+
+图~\ref{fig:6.42} 显示了一实际相衬显微镜的光路布局，注意其左侧为聚光系统。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_42.tex}
+  \caption{一相衬显微镜的主光学系统}
+  \label{fig:6.42}
+\end{figure}
+
+\section{相位物可视化的其他光学方法}
+
+\begin{itemize}
+  \item 暗场法 \quad $\cdot$ 纹影法 \quad $\cdot$ 微分法 \quad $\cdot$ 离焦法
+\end{itemize}
+
+如果不追求相位信息对光强分布的线性调制，而只希望将不能被直接观察的相位物转化为相关的光强分布，以实现相位物的可视化（visualization for phase objects），这还有以下几种光学方法值得推荐。
+
+\subsection{暗场法（dark ground method）}
+
+如图~\ref{fig:6.43}(d) 所示，暗场法用滤波器将中心处零频谱完全阻挡或强吸收，从而使像面相干场中缺少了正入射平面波成分，其结果使像面上呈现出一光强分布。仿照导出 (6.104) 式的数学处理程序，可获得此时像面光强函数表达式为
+\begin{equation}
+  I(x', y') = 2I_{1}\bigl(1 - \cos\varphi(x', y')\bigr), \tag{6.114}
+\end{equation}
+在弱相位 $|\varphi| \leqslant 0.4\ \mathrm{rad}$ 条件下，$\cos\varphi \approx 1 - \frac{1}{2}\varphi^{2}$，于是
+\begin{equation}
+  I(x', y') \approx I_{1}\,\varphi^{2}(x', y'). \tag{6.115}
+\end{equation}
+无论 (6.114) 式或 (6.115) 式，均表明像面上出现了与相位函数相关的光强分布，且相位值大的部位其光强值亦大，系正相关，虽然两者之间不呈现线性关系。特别值得注意的，是那些相位慢变或不变的平坦部位，$\varphi \approx 0$，于是 $I \approx 0$，凸现一片暗场。如实验所见，用暗场法观察透明“光”字时，仅清楚地显现了“光”字细亮的轮廓，这是因为“光”字周边外部及其内部均系相位平坦部分，其频谱主要是零频，它被暗场法滤除了；而“光”字边缘，由于溶液的流塌呈楔形，类似于棱镜，其频谱主要地偏折于轴外，故暗场法对它不起滤波作用，在像面上就显现亮线。由此可见，暗场法对相位物的处理具有边缘增强效果，特别能显示出相位变化陡峭（大梯度）那些部位的形貌。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_43.tex}
+  \caption{相位物可视化的几种方法所采用的滤波器。(a) 频谱面，(b) 纹影法，(c) 纹影法，(d) 暗场法，(e) 相衬法}
+  \label{fig:6.43}
+\end{figure}
+
+\subsection{纹影法（schlieren method）}
+
+如图~\ref{fig:6.43}(b)、(c) 所示，纹影法所用滤波器是一金属刀片或一张黑纸片，它将一半频谱滤除，也可以将零频谱一并阻挡，其结果是像面上呈现出与相位分布相关的一光强分布。
+
+现以矩形相位光栅为例，说明纹影法处理的定量结果。\footnote{详见钟锡华，《光波衍射与变换光学》，高等教育出版社，1985 年，80—84 页。}参见图~\ref{fig:6.44}，这相位光栅周期为 $d$，相邻两个透明条的宽度均为 $d/2$，而相位差为 $\varphi_{0}$（也称为相位深度）。这矩形相位光栅可以分解为两个振幅光栅之和，故可预料出现于频谱面上的有若干离散谱斑：0 级、$\pm 1$ 级、$\pm 3$ 级……偶数级谱斑因 $a/d = 1/2$ 而缺失，且谱斑中心的复振幅为
+\begin{equation}
+  \tilde{U}_{0} \propto (1 + \mathrm{e}^{\mathrm{i}\varphi_{0}})N,\qquad \tilde{U}_{\pm 1} \propto \frac{2}{\pi}(1 - \mathrm{e}^{\mathrm{i}\varphi_{0}})N,\qquad \tilde{U}_{\pm 3} \propto -\frac{2}{3\pi}(1 - \mathrm{e}^{\mathrm{i}\varphi_{0}})N. \tag{6.116}
+\end{equation}
+考虑到纹影法所用滤波器滤除 $-3$ 级、$-1$ 级和 $0$ 级谱斑，只留下 $+1$ 级和 $+3$ 级谱斑，它们作为两个相干点源，对像面贡献了两列相干平面波：
+\begin{align*}
+  \tilde{U}_{+1} &\longrightarrow \tilde{U}_{+1}(x', y') \propto \tilde{U}_{+1}\cdot \mathrm{e}^{\mathrm{i}2\pi f_{1}x'},\qquad f_{1} = \frac{1}{d}; \\
+  \tilde{U}_{+3} &\longrightarrow \tilde{U}_{+3}(x', y') \propto \tilde{U}_{+3}\cdot \mathrm{e}^{\mathrm{i}2\pi f_{3}x'},\qquad f_{3} = \frac{3}{d}.
+\end{align*}
+则此时像场函数为
+\begin{equation}
+  \tilde{U}_{\mathrm{I}}(x', y') = \tilde{U}_{+1}(x', y') + \tilde{U}_{+3}(x', y') \propto \frac{2}{\pi}(1 - \mathrm{e}^{\mathrm{i}\varphi_{0}})\!\left(\mathrm{e}^{\mathrm{i}2\pi f_{1}x'} - \frac{1}{3}\,\mathrm{e}^{\mathrm{i}2\pi f_{3}x'}\right). \tag{6.117}
+\end{equation}
+相应的像面光强分布为
+\begin{equation}
+  I(x', y') = \tilde{U}_{\mathrm{I}}\cdot \tilde{U}_{\mathrm{I}}^{*} \propto \frac{2}{9}(1 - \cos\varphi_{0})(10 - 6\cos 2\pi f_{2}x'), \tag{6.118}
+\end{equation}
+这里，$f_{2} = f_{3} - f_{1} = 2/d$。上式表明，这时像面上出现了周期性余弦型光强分布，这与物面上的周期性相位分布相对应，虽然光强的空间频率 2 倍于相位的空间频率，如图~\ref{fig:6.44} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_44.tex}
+  \caption{矩形相位光栅的纹影法处理}
+  \label{fig:6.44}
+\end{figure}
+
+纹影法最初应用于检查透镜的缺陷，后来应用于监测空气流场，参见图~\ref{fig:6.45}。风洞是工程力学中用以研究空气动力学的实验场所，在气流冲击向飞行器模型时，在其四周产生复杂的流速场和压力场，相应地有一复杂的空气密度场 $\rho(x,y,z)$ 和折射率场 $n(x,y,z)$。考虑到空气的透明性，以光学的眼光看，风洞是一个三维的相位物。借助相干光成像系统和纹影法，就可以分析风洞相位分布的不均匀性，从而诊断出风洞中的流场。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_45.tex}
+  \caption{纹影法用以观测风洞流场}
+  \label{fig:6.45}
+\end{figure}
+
+\subsection{微分法（differential method）}
+
+在 6.8 节介绍了复合光栅滤波法，它可以实现图像的微分运算。如果原物函数为纯相位型的，则其微分结果将产生实振幅分布函数，从而实现了相位物的可视化。对此，数学描写如下：设相位物函数为
+\[\tilde{U}_{\mathrm{ob}}(x, y) = A_{1}\,\mathrm{e}^{\mathrm{i}\varphi(x, y)},\]
+其微分为
+\[\Delta\tilde{U}_{\mathrm{ob}} \propto \mathrm{e}^{\mathrm{i}\varphi(x, y)}\cdot \Delta\varphi(x, y),\]
+这里，$\Delta\varphi(x,y)$ 表示相位函数的微分。于是，实现了光学微分的那个部位，比如像面上的 $+1$ 级部位，就出现了一光强分布：
+\begin{equation}
+  I_{+1}(x', y') \propto |\Delta\tilde{U}_{\mathrm{ob}}|^{2} \propto |\nabla\varphi(x', y')|^{2}. \tag{6.119}
+\end{equation}
+这是一个与相位函数的梯度平方成正比的光强分布。因而，光学微分法也成为实现相位物可视化的一种方法。
+
+\subsection{离焦法（defocused method）}
+
+这是一个无需任何滤波器的方法，只要将观察平面离开准确像面位置少许 $\Delta$，就能看到一幅图像，其形貌与原物相位分布相关。离焦法可实现相位物可视化，这在定性上看也不难理解。参见图~\ref{fig:6.46}，像面上各点作为一次波源，对离焦面 $(x'y')$ 贡献一球面波。虽然那些次波源是等振幅的，但大量球面波相干叠加于离焦面（卷积），其合成振幅一般说就不会维持为一常数了，从而导致光强分布 $I(x',y')$，而生成一可视的图像。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_46.tex}
+  \caption{考察离焦面 $(x'y')$ 上的光场}
+  \label{fig:6.46}
+\end{figure}
+
+\section{夫琅禾费衍射的普遍定义与多种装置}
+
+\begin{itemize}
+  \item 引言 \quad $\cdot$ 五种装置 \quad $\cdot$ $\mathscr{F}$ 衍射场的标准形式 \quad $\cdot$ 无透镜远场接收
+  \item 透镜后焦面接收 \quad $\cdot$ 会聚球面波照明而像面接收 \quad $\cdot$ 发散球面波照明而像面接收
+  \item 小结
+\end{itemize}
+
+\subsection{引言}
+
+应该说，本章以上九节的内容已经确立了傅里叶光学的若干重要概念，比如，简谐信息或余弦光栅是夫琅禾费衍射的本征信息，物信息的傅里叶级数展开，夫琅禾费衍射场是物波前的频谱面，相干系统成像是两步成像，空间滤波和相干光学信息处理，以及波前相因子分析法，等等。它们已经展现了相干光学信息处理的基本思想、理论基础、概念要点和分析方法。就一般要求而言，学习到这些内容就足够了。然而，由于我们主要地基于周期信息而展开以上有关论述，这在理论上是不够完善的，因而使一些深入的问题难以展开。本节和随后一节，均系傅里叶光学在理论上的完善和提高，为非周期光学信息的处理给出严格的理论形式。
+
+\subsection{五种装置}
+
+通常按光源、衍射屏和接收平面三者之距离是有限远或无限远，将衍射分为两大类——菲涅耳衍射和夫琅禾费衍射（简写为 $\mathscr{F}$ 衍射）。其实，平面波照明衍射屏而在无限远接收衍射场的装置（如图~\ref{fig:6.47}(a)），只能算作 $\mathscr{F}$ 衍射的定义装置，它给出了 $\mathscr{F}$ 衍射场的普遍定义和标准的积分形式。按此定义和标准，图~\ref{fig:6.47} 所示的 (b)、(c)、(d) 和 (e) 四种装置理应划归为 $\mathscr{F}$ 衍射，因为它们接收到的衍射场具有与定义装置 (a) 给出的同样的积分形式。下面逐个加以证明和说明。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_47.tex}
+  \caption{夫琅禾费衍射场的接收装置。(a) 定义装置，(b) 远场接收，(c) 后焦面接收，(d) 像面接收，(e) 像面接收}
+  \label{fig:6.47}
+\end{figure}
+
+\subsection{$\mathscr{F}$ 衍射场的标准形式}
+
+定量考察衍射场的理论出发点还是傍轴衍射积分式 (2.69)：
+\[\tilde{U}(P) = \frac{-\mathrm{i}}{\lambda r_{0}} \iint_{(\Sigma_{0})} \tilde{U}_{0}(Q)\,\mathrm{e}^{\mathrm{i}kr}\,\mathrm{d}S,\]
+其中，瞳函数 $\tilde{U}_{0}(Q)$ 就是面对接收场的从衍射屏发出的波前函数 $\tilde{U}_{2}(Q)$，它由入射场 $\tilde{U}_{1}(Q)$ 和屏函数 $\tilde{t}(Q)$ 来决定：
+\begin{equation}
+  \tilde{U}_{0}(Q) = \tilde{U}_{2}(Q) = \tilde{t}(Q)\cdot \tilde{U}_{1}(Q). \tag{6.120}
+\end{equation}
+对于定义装置，我们关注沿衍射角为 $(\theta_{1}, \theta_{2})$ 方向的场分布，此时
+\[\tilde{U}_{1}(Q) = A_{1},\qquad \mathrm{e}^{\mathrm{i}kr} = \mathrm{e}^{\mathrm{i}kr_{0}}\cdot \mathrm{e}^{\mathrm{i}k(r - r_{0})} = \mathrm{e}^{\mathrm{i}kr_{0}}\cdot \mathrm{e}^{-\mathrm{i}k(\sin\theta_{1}\cdot x + \sin\theta_{2}\cdot y)},\]
+于是，$\mathscr{F}$ 衍射的定义装置图~\ref{fig:6.47}(a) 给出了 $\mathscr{F}$ 场的积分形式为
+\begin{equation}
+  \tilde{U}(\theta_{1}, \theta_{2}) = \tilde{P}\cdot \iint \tilde{t}(x, y)\cdot \mathrm{e}^{-\mathrm{i}k(\sin\theta_{1}\cdot x + \sin\theta_{2}\cdot y)}\,\mathrm{d}x\,\mathrm{d}y, \tag{6.121}
+\end{equation}
+其中，缩写符号
+\begin{equation}
+  \tilde{P} = \frac{-\mathrm{i}A_{1}}{\lambda r_{0}}\,\mathrm{e}^{\mathrm{i}k r_{0}(\theta_{1}, \theta_{2})}. \tag{6.122}
+\end{equation}
+式 (6.121) 被认为是 $\mathscr{F}$ 衍射场的标准积分形式，其主要特点是被积函数为屏函数与一线性相因子的乘积。凡所获得的衍射场符合此标准形式者，不论由什么照明与接收装置所致，均划归为夫琅禾费衍射。
+
+\subsection{无透镜远场接收}
+
+如图~\ref{fig:6.47}(b) 所示，平面波照明衍射屏而在远场 $z$ 处接收衍射场，且设源点坐标为 $(x, y)$，场点坐标为 $(x', y')$。当远场条件
+\begin{equation}
+  \rho^{2} = x^{2} + y^{2} \ll \lambda z \tag{6.123}
+\end{equation}
+得以满足，则衍射积分核中的相因子函数
+\begin{align}
+  \mathrm{i}kr &= \mathrm{i}k\!\left(z + \frac{x'^{2}+y'^{2}}{2z} + \frac{x^{2}+y^{2}}{2z} - \frac{x'x+y'y}{z}\right) \nonumber\\
+  &\approx \mathrm{i}k\!\left(z + \frac{x'^{2}+y'^{2}}{2z} - \frac{x'x+y'y}{z}\right), \tag{6.124}
+\end{align}
+于是，远场接收的衍射场其积分形式为
+\begin{equation}
+  \tilde{U}(x', y') = \tilde{P}\iint \tilde{t}(x, y)\cdot \mathrm{e}^{-\mathrm{i}k\frac{x'x+y'y}{z}}\,\mathrm{d}x\,\mathrm{d}y, \tag{6.125}
+\end{equation}
+\begin{equation}
+  \tilde{P} = \frac{-\mathrm{i}A_{1}}{\lambda z}\,\mathrm{e}^{\mathrm{i}k r_{0}(x', y')},\qquad r_{0} = z + \frac{x'^{2}+y'^{2}}{2z}. \tag{6.126}
+\end{equation}
+显然，(6.125) 式符合 $\mathscr{F}$ 衍射场的标准积分形式。
+
+\subsection{透镜后焦面接收}
+
+如图~\ref{fig:6.47}(c) 所示，平面波照明衍射屏而在透镜后焦面 $\mathscr{F}'$ 接收衍射场，这装置是我们十分熟悉的，其衍射场积分表达式为
+\begin{equation}
+  \tilde{U}(x', y') = \tilde{P}\cdot \iint \tilde{t}(x, y)\cdot \mathrm{e}^{-\mathrm{i}k\frac{x'x+y'y}{F}}\,\mathrm{d}x\,\mathrm{d}y, \tag{6.127}
+\end{equation}
+\begin{equation}
+  \tilde{P} = \frac{-\mathrm{i}A_{1}}{\lambda F}\,\mathrm{e}^{\mathrm{i}k L_{0}(x', y')}. \tag{6.128}
+\end{equation}
+这里，$L_{0}$ 作为一参考光程，表示从衍射屏中心发出的次波，经透镜而到达场点 $P(x', y')$ 的光程。通常 $L_{0}$ 与 $(x', y')$ 有关，只有当衍射屏位于透镜前焦面位置时，$L_{0}$ 为一常数，这一点我们也是熟悉的。
+
+\subsection{会聚球面波照明而像面接收}
+
+先看图~\ref{fig:6.47}(d)，点光源 $S$ 发射球面波，经透镜会聚于像点 $S'$。衍射屏置于透镜与像面之间，从“近距作用”观点看，衍射屏直接感受的是被一会聚球面波照明，会聚中心为 $S'$，两者距离为 $z$。于是，傍轴条件下入射波前函数和出射波前函数分别为
+\[\tilde{U}_{1}(x, y) = A_{1}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2z}},\qquad \tilde{U}_{2}(x, y) = A_{1}\tilde{t}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2z}},\]
+故像面积分式中的被积函数成为
+\[\tilde{U}_{2}\cdot \mathrm{e}^{\mathrm{i}kr} = A_{1}\tilde{t}\,\mathrm{e}^{-\mathrm{i}k\frac{x^{2}+y^{2}}{2z}}\cdot \mathrm{e}^{\mathrm{i}k\left(r_{0} + \frac{x^{2}+y^{2}}{2z} - \frac{x'x+y'y}{z}\right)} = A_{1}\tilde{t}\cdot \mathrm{e}^{\mathrm{i}kr_{0}}\cdot \mathrm{e}^{-\mathrm{i}k\frac{x'x+y'y}{z}},\]
+最后，给出这一像面接收的衍射场积分表达式为
+\begin{equation}
+  \tilde{U}(x', y') = \tilde{P}\cdot \iint \tilde{t}(x, y)\cdot \mathrm{e}^{-\mathrm{i}k\frac{x'x+y'y}{z}}\,\mathrm{d}x\,\mathrm{d}y, \tag{6.129}
+\end{equation}
+\begin{equation}
+  \tilde{P} = \frac{-\mathrm{i}A_{1}}{\lambda z}\,\mathrm{e}^{\mathrm{i}kr_{0}},\qquad r_{0} = z + \frac{x'^{2}+y'^{2}}{2z}. \tag{6.130}
+\end{equation}
+显然，(6.129) 式符合 $\mathscr{F}$ 衍射场的标准积分形式，换言之，像面衍射场是一夫琅禾费衍射场，这一结论对于我们是新鲜的。上述推演过程清楚地表明，是照明的会聚球面波所提供的一个负二次相因子，恰巧抵消了积分核 $\mathrm{e}^{\mathrm{i}kr}$ 展开式中的关于 $(x,y)$ 的正二次相因子，以致被积函数只保留了线性相因子；回忆远场接收装置，那里是凭借远场条件而忽略了那个关于 $(x,y)$ 的二次相因子。像面接收仅要求傍轴条件，$(x^{2}+y^{2})$ 或 $(x'^{2}+y'^{2}) \ll z^{2}$，这要比远场距离小得很多，因为光波长很短。与透镜后焦面接收相比较，像面接收的优点是距离 $z$ 可调，从而可以控制衍射图样的尺寸，以便于观测或拍摄；而透镜后焦面上显示的 $\mathscr{F}$ 衍射图样，其尺寸是被焦距 $F$ 限定的。本书中 $\mathscr{F}$ 衍射图样多数是由像面图样拍摄的。最后再顺便提及一点，倘若离开像面即离焦接收衍射场 $\tilde{U}(x'',y'')$，则上述那两个二次相因子就不能恰好抵消，依然保留下一个新的关于 $(x,y)$ 的二次相因子，这一方面表明离焦面接收的衍射场是一菲涅耳衍射场；另一方面，也可以将这新的二次相因子看作一等效透镜紧贴于屏函数，其乘积可看作一新的屏函数 $\tilde{t}'(x,y)$，这样看待也许有助于某种理论分析。
+
+\subsection{发散球面波照明而像面接收}
+
+再看图~\ref{fig:6.47}(e) 像面接收装置，照射于衍射屏的傍轴发散球面波提供了一个正二次相因子：
+\[\tilde{U}_{1}(x, y) = A_{1}\,\mathrm{e}^{\mathrm{i}k\frac{x^{2}+y^{2}}{2z}},\]
+它怎么能被后场衍射空间中所含的负二次相因子抵消呢？
+
+在次波源到达场点的空间中，凡存在非均匀介质（比如一透镜），则衍射积分核 $\mathrm{e}^{\mathrm{i}kr}$ 中的相因子 $\mathrm{i}kr$ 应改写为光程表示：
+\[\mathrm{i}kr = \mathrm{i}k_{0}L = \mathrm{i}k_{0}L_{0} + \mathrm{i}k_{0}(L - L_{0}),\qquad k_{0} = \frac{2\pi}{\lambda_{0}},\]
+这里，光程 $L_{0}$ 或 $L$ 分别表示从衍射屏中心 $O$ 点或轴外 $Q$ 点到达同一场点 $P$ 的光程，即 $L = L(QP)$，$L_{0} = L(OP)$。为了将这光程差的计算转化为单纯物空间中的光程差计算，我们注意到了物平面 $(x_{0}, y_{0})$ 上的 $P_{0}$ 点，其像点就是像平面 $(x'y')$ 上的场点 $P$，于是
+\[L(QP) = L(P_{0}QP) - L(P_{0}Q),\qquad L(OP) = L(P_{0}OP) - L(P_{0}O),\]
+根据费马原理导出的物像等光程性，$L(P_{0}QP) = L(P_{0}OP)$，故光程差 $(L - L_{0})$ 决定的相因子被简化为
+\[\mathrm{i}k_{0}(L - L_{0}) = -\mathrm{i}k_{0}\bigl(L(P_{0}Q) - L(P_{0}O)\bigr) = -\mathrm{i}k\bigl(r(P_{0}Q) - r(P_{0}O)\bigr).\]
+这三个点的横向位置坐标分别为 $P_{0}(x_{0}, y_{0})$、$O(0, 0)$、$Q(x, y)$，于是，在傍轴条件下，
+\[r(P_{0}Q) = \frac{x_{0}^{2}+y_{0}^{2}}{2z} + \frac{x^{2}+y^{2}}{2z} - \frac{x_{0}x+y_{0}y}{z},\qquad r(P_{0}O) = \frac{x_{0}^{2}+y_{0}^{2}}{2z},\]
+得衍射相因子
+\[\mathrm{e}^{\mathrm{i}k_{0}(L-L_{0})} = \mathrm{e}^{-\mathrm{i}k\left(\frac{x^{2}+y^{2}}{2z} - \frac{x_{0}x+y_{0}y}{z}\right)},\]
+从而看到，这里出现的负二次相因子恰巧抵消了照明球面波提供的正二次相因子，最终被保留下来的是一线性相因子，而使像面衍射场积分式成为
+\begin{equation}
+  \tilde{U}(x', y') = \tilde{P}\iint \tilde{t}(x, y)\cdot \mathrm{e}^{\mathrm{i}k\frac{x_{0}x+y_{0}y}{z}}\,\mathrm{d}x\,\mathrm{d}y, \tag{6.131}
+\end{equation}
+注意到衍射场点 $P$ 的位置坐标 $(x', y')$ 与 $P_{0}$ 点坐标的对应关系为（设横向放大率为 $V$）：
+\begin{equation}
+  (x', y') = V\cdot (x_{0}, y_{0}) = \left(-\frac{s'}{s}\right)\cdot (x_{0}, y_{0}), \tag{6.132}
+\end{equation}
+最终得
+\begin{equation}
+  \tilde{U}(x', y') = \tilde{P}\cdot \iint \tilde{t}(x, y)\cdot \mathrm{e}^{-\mathrm{i}k\frac{x'x+y'y}{|V|z}}\,\mathrm{d}x\,\mathrm{d}y, \tag{6.133}
+\end{equation}
+\begin{equation}
+  \tilde{P} = \frac{-\mathrm{i}A_{1}}{|V|\lambda z}\,\mathrm{e}^{\mathrm{i}k L_{0}(x', y')}. \tag{6.134}
+\end{equation}
+显然，(6.133) 式符合 $\mathscr{F}$ 衍射场的标准积分形式。
+
+我们注意到，(6.131) 式正是像面接收装置图~\ref{fig:6.47}(d) 给出的衍射场积分形式（如果将照明点源易位到 $S'$ 处，相应的像面易位到 $S$ 面 $(x_{0}, y_{0})$）。换言之，上面推演过程导出了一个定理，所谓\textbf{衍射场互易定理}——点源 $S$ 照明下的像面衍射场 $\tilde{U}(x', y')$，相等于将像点 $S'$ 看作一点源而照明时的物面衍射场 $\tilde{U}(x_{0}, y_{0})$，伴随一相应的变量替换 $(x_{0}, y_{0}) \to (x'/V, y'/V)$，其中 $V$ 为 $S \to S'$ 时透镜的横向放大率。
+
+\subsection{小结}
+
+\begin{enumerate}
+  \item 我们确认了 $\mathscr{F}$ 衍射场的标准积分形式：
+  \begin{equation}
+    \tilde{U}(x', y') = \tilde{P}(x', y')\cdot \iint \tilde{t}(x, y)\cdot \mathrm{e}^{-\mathrm{i}k\frac{x'x+y'y}{z}}\,\mathrm{d}x\,\mathrm{d}y, \tag{6.135}
+  \end{equation}
+  它的主要特点是，以屏函数与一线性相因子的乘积作为自己的被积函数。有四种实验装置可以获得 $\mathscr{F}$ 衍射场，只是衍射积分式中的 $z$ 和积分号外的 $\tilde{P}$ 的表示彼此略有不同。$\mathscr{F}$ 衍射场的标准积分形式的确立，为实际衍射装置的归类提供了一个明确的判断标准，从而将夫琅禾费衍射与菲涅耳衍射从本质上区别之。
+  \item 多种装置可以获得 $\mathscr{F}$ 衍射场，这使人们在实验研究中，可以根据不同的条件和需求灵活地安排光路。
+  \item 熟悉傅里叶积分变换的人们，一眼便可看出，(6.135) 式中的积分正是屏函数的傅里叶变换式。由此深入而展开，导致现代光学在像的形成和处理的研究中，引进一整套傅里叶分析手段。
+\end{enumerate}
+
+\section{准确获得物频谱的三种系统}
+
+\begin{itemize}
+  \item 类比——$\mathscr{F}$ 衍射与 $\mathscr{F}$ 变换 \quad $\cdot$ 三种等光程系统 \quad $\cdot$ 三种相干光学信息处理系统
+  \item 意义
+\end{itemize}
+
+\subsection{类比——$\mathscr{F}$ 衍射与 $\mathscr{F}$ 变换}
+
+一张图像的光学信息，由其透过率函数或反射率函数予以反映，它们统称为屏函数 $\tilde{t}(x, y)$。面对一张图像 $\tilde{t}(x, y)$，人们既可以从数学眼光对其施行傅里叶变换（简写为 $\mathscr{F}$ 变换），求得其频谱 $T(f_{x}, f_{y})$，也可以将其作为衍射屏置于光学系统中，在像面上获得其夫琅禾费衍射场（简写为 $\mathscr{F}$ 衍射场）。(6.135) 式已统一地给出三种近场装置所获得的 $\mathscr{F}$ 衍射场的积分式 $\tilde{U}(x', y')$，将它与频谱函数的积分表达式类比于下：
+\begin{equation}
+  \begin{cases}
+    \tilde{t}(x, y) \longrightarrow \boxed{\mathscr{F}_{\text{衍射}}} \longrightarrow \tilde{U}(x', y') = \tilde{P}\cdot \iint \tilde{t}(x, y)\,\mathrm{e}^{-\mathrm{i}\frac{k}{z}(x'x+y'y)}\,\mathrm{d}x\,\mathrm{d}y\text{；} \\[6pt]
+    \tilde{t}(x, y) \longrightarrow \boxed{\mathscr{F}_{\text{变换}}} \longrightarrow T(f_{x}, f_{y}) = \iint \tilde{t}(x, y)\,\mathrm{e}^{-\mathrm{i}2\pi(f_{x}x+f_{y}y)}\,\mathrm{d}x\,\mathrm{d}y\text{。}
+  \end{cases} \tag{6.136}
+\end{equation}
+可见，这两个积分式是相似的，均以屏函数与一线性相因子乘积为被积函数；区别仅在于线性相因子的系数，一为空间位置相关的 $\frac{k}{z}(x', y')$，一为空间频率相关的 $2\pi(f_{x}, f_{y})$。如果令它们相等，即
+\begin{equation}
+  2\pi(f_{x}, f_{y}) = \frac{k}{z}(x', y'),\qquad \text{或}\qquad (f_{x}, f_{y}) = \left(\frac{x'}{\lambda z}, \frac{y'}{\lambda z}\right), \tag{6.137}
+\end{equation}
+则有
+\begin{equation}
+  \tilde{U}(x', y') = \tilde{P}(x', y')\cdot \mathscr{F}\{\tilde{t}(x, y)\}. \tag{6.138}
+\end{equation}
+注意到上式中系数 $\tilde{P}$，除含有 $(-\mathrm{i}A/\lambda z)$ 常数因子外，还含有一个与场点位置 $(x', y')$ 有关的相位因子，即
+\begin{equation}
+  \tilde{P}(x', y') = \frac{-\mathrm{i}A}{\lambda z}\cdot \mathrm{e}^{\mathrm{i}k_{0}L_{0}(x', y')}, \tag{6.139}
+\end{equation}
+其中，参考光程 $L_{0}$ 是衍射屏中心到场点 $(x', y')$ 的光程，通常为 $(x', y')$ 的二次型函数。这表明在一般情形下，衍射场并非纯粹的屏函数傅里叶变换，还伴随一个二次相因子系数 $\tilde{P}(x',y')$。这里需区分两种场合——是仅关注衍射场的光强分布，还是关注衍射场的复振幅分布。
+
+\subsection{三种等光程系统}
+
+在相干成像系统或相干光学信息处理系统中，直接关注的是衍射场的复振幅分布。为了使像面接收的 $\mathscr{F}$ 衍射场是纯粹的屏函数傅里叶频谱，就应设法让 (6.138) 式中的系数 $\tilde{P}$ 成为与 $(x', y')$ 无关的常数。为此，设计了三种等光程的光路，\footnote{可参阅钟锡华，获得物频谱的三种系统，《物理》，Vol. 19, No. 7, 1990 年。}如图~\ref{fig:6.48} 所示。
+
+图~\ref{fig:6.48}(a) 表示一平面波照明衍射屏，衍射屏置于透镜前焦面 $\mathscr{F}_{1}$ 面，而在后焦面 $\mathscr{F}_{1}'$ 接收 $\mathscr{F}$ 衍射场。等光程条件 $L_{0}(P) = L_{0}(P')$ 是由衍射屏置于前焦面位置而得以满足。这是最先为人们所熟悉、应用最为广泛的一种系统。通常简言之为：透镜的前、后焦面是一对傅里叶变换面。
+
+图~\ref{fig:6.48}(b) 表示一发散球面波照明衍射屏，衍射屏依然置于透镜前焦面 $\mathscr{F}_{1}$，以保持等光程条件 $L_{0}(P) = L_{0}(P')$，于是，像面接收的衍射场便是纯粹的物频谱。
+
+图~\ref{fig:6.48}(c) 表示一会聚球面波照明衍射屏，而在像面上接收 $\mathscr{F}$ 衍射场。如果仅仅如此，那 $\tilde{P}$ 中的二次相因子 $\exp\!\left(\mathrm{i}k\frac{x'^{2}+y'^{2}}{2z}\right)$ 总是存在的。为了消除它，必须添加一个透镜 $L'$ 贴近像面，它提供了一个二次相因子的变换函数 $\exp\!\left(-\mathrm{i}k\frac{x'^{2}+y'^{2}}{2F'}\right)$，这样当 $z = F'$，就能实现 $\mathscr{F}$ 衍射场是纯粹的物频谱，即衍射屏应置于 $L'$ 的前焦面，这也是为了等光程。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_48.tex}
+  \caption{准确获得物频谱的三种光路}
+  \label{fig:6.48}
+\end{figure}
+
+对这三种光路或系统，试作如下评价。考虑到在实验研究中，人们最先是用激光器发射的激光束，通过针孔滤波器而获得一高质量的球面光波，故图~\ref{fig:6.48}(a) 实际上是一个双透镜系统，需要在变换透镜 $L_{1}$ 前面添加一准直透镜 $L_{0}$。须知，在光学系统中多了一个透镜就添加了许多麻烦的事。从这点看，图~\ref{fig:6.48}(b) 系统最简洁，而且谱图的尺寸不受透镜焦距所限制，可以通过改变像距而得以调整。不过这样一来，这单透镜身兼两职：既要求它对选定的一对共轭面 $S$ 和 $S'$ 面有很好的成像质量，以保证高质量地完成分频任务；又要求它具有良好性能的焦面，以保证高质量地满足等光程条件。从这个意义上说，图~\ref{fig:6.48}(c) 系统将这两项任务分别由前后两个透镜 $L_{1}$ 和 $L'$ 来分担，故便于实现。回过头再看图~\ref{fig:6.48}(a)，分频和等光程这两项任务，虽然由一个透镜 $L_{1}$ 来承担，但它们对透镜的要求是一致的，只要求该透镜有良好性能的一对焦面，故便于光学设计。所谓傅里叶透镜，指的就是有这种良好性能的透镜。
+
+综上所述，为了准确地获取物函数的傅里叶频谱，必须同时满足两个条件：一是像面接收，以获得线性相因子积分核；二是等光程光路，以消除 $\tilde{P}$ 所含的二次相因子，使之成为一常数 $\tilde{c}$。于是，
+\begin{equation}
+  \tilde{U}(x', y') = \tilde{c}\cdot \mathscr{F}\{\tilde{t}(x, y)\},\qquad \tilde{c} = \frac{-\mathrm{i}A}{\lambda z}, \tag{6.140}
+\end{equation}
+其中
+\begin{equation}
+  (f_{x}, f_{y}) = \left(\frac{x'}{\lambda z}, \frac{y'}{\lambda z}\right),\qquad \text{或}\qquad (f_{x}, f_{y}) = \left(\frac{\sin\theta_{1}}{\lambda}, \frac{\sin\theta_{2}}{\lambda}\right). \tag{6.141}
+\end{equation}
+如果直接关注的是衍射场的光强分布，比如非相干成像系统的情况，或者对衍射花样作观测时，就不需要限制衍射屏位置于前焦面，因为即使在非等光程情形下，系数 $\tilde{P}(x', y')$ 的模平方 $\tilde{P}(x', y')\cdot \tilde{P}^{*}(x', y') = \tilde{c}\cdot \tilde{c}^{*} = |c|^{2}$ 与 $(x', y')$ 无关，并不影响相对光强分布，常常可略去不写。于是，衍射场光强分布被表达为
+\begin{equation}
+  I(x', y') = \tilde{U}\cdot \tilde{U}^{*} = \mathscr{F}\{\tilde{t}\}\cdot \mathscr{F}^{*}\{\tilde{t}\}. \tag{6.142}
+\end{equation}
+这表明，夫琅禾费衍射强度分布等于屏函数的功率谱。这时，虽然衍射屏位置并不限定于像图~\ref{fig:6.48} 那样，但为了尽量接收到更高频率的信息，应使衍射屏贴近透镜 $L_{1}$ 为好。
+
+\subsection{三种相干光学信息处理系统}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig6_49.tex}
+  \caption{可供选择的三种相干光学信息处理系统}
+  \label{fig:6.49}
+\end{figure}
+
+一个用于信息处理的相干光学系统，是以空间滤波器为界而分为前后两部分，以实现两次光学傅里叶变换。人们可以选择图~\ref{fig:6.48} 中之一种作为系统的前一部分；由于第二次变换没有特设的照明光波，自然地选中图~\ref{fig:6.48}(a) 作为系统的后一部分。于是，构成了三种可供选择的相干光学信息处理系统，如图~\ref{fig:6.49} 所示。姑且称图~(a) 为 $5F$ 三透镜系统，图~(b) 为 $6F$ 双透镜系统，图~(c) 为 $6F$ 三透镜系统。以前我们曾称图~(a) 为 $4F$ 系统，那是从物平面 O 起算，没有包括其左面的准直透镜。图中标出的焦距均写为 $F$，这仅是一种示意，实际上不必苛求几个透镜的焦距均相等。若两个变换透镜的焦距不相等，则仅引起物像几何尺寸上的缩放而已。
+
+\subsection{意义}
+
+(6.138)、(6.140)、(6.142) 三式虽然稍有差别，表达的主体内容却是共同的，用一句话概括为：夫琅禾费衍射实现了屏函数的傅里叶变换，即夫琅禾费衍射场是屏函数的频谱面。这一结论，无论从数学上看，还是从光学上看，均有重要意义。从数学上看，它为计算二维复函数的 $\mathscr{F}$ 变换提供了一种光学手段，它将抽象的频域 $(f_{x}, f_{y})$ 落实到空域 $(x', y')$，从而将抽象的数学演算转化为实实在在的物理过程，由此开拓出一新的技术——相干光学计算技术。从光学上看，它为分析 $\mathscr{F}$ 衍射场提供了一种有力的数学手段，有关 $\mathscr{F}$ 变换的全部数学定理就可以被直接移植过来，作为分析 $\mathscr{F}$ 衍射场的理论指导。尤其重要的是，它为评价像的形成和处理提供了一种新语言——频谱语言，即用改变频谱的手段即空间滤波去实行图像处理，用频谱被改变的眼光去评价成像系统的像质，前者导致相干光学信息处理技术的兴起，后者导致光学传递函数理论的建立。
+
+最后尚需说明一点。这一节论述所得的主要结论，其实在 6.5 节均已给出，那里是基于波前相因子分析法、余弦光栅的衍射特征和周期函数的傅里叶级数而得到了这些结论。相比较而言，这一节的进步在两点：其一，这一节是以普遍的非周期物函数为对象而确认了 $\mathscr{F}$ 衍射场实现了屏函数的 $\mathscr{F}$ 变换，以及 $\mathscr{F}$ 衍射场点位置与物函数空间频率的对应关系，这在理论上更为完善了；其二，这一节认真地看待了那 $\mathscr{F}$ 衍射积分变换式前面的系数 $\tilde{P}(x', y')$，进而提出了为消除其影响所设计的三种等光程系统，旨在准确获得物频谱，相应地给出了三种可供选择的相干光学信息处理系统。至于空间滤波和光学信息处理方面的课题，已在 6.7、6.8、6.9 和 6.10 节中叙述，这里对它就不作更多更专业的介绍。
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+用变折射率材料制成一微透镜，如图所示，其折射率变化呈抛物线型：
+\[n(r) = n_{0}\!\left(1 - \frac{1}{2}\alpha r^{2}\right),\qquad r^{2} = x^{2} + y^{2}.\]
+\begin{enumerate}
+  \item[(1)] 试给出其屏函数 $\tilde{t}(x,y)$，设其厚度为 $d$，孔径为 $a$，且 $a \gg d \gg \lambda$。
+  \item[(2)] 试由相因子分析法导出该微透镜的焦距公式为
+  \[F = \frac{1}{\alpha n_{0}d},\qquad \text{或}\qquad F = \frac{a^{2}}{8(n_{0}-n_{a})d}.\]
+  \item[(3)] 若要求 $F \approx 1\ \mathrm{mm}$，问变折射率系数 $\alpha$ 值应为多少？设 $d \approx 10\ \mu\mathrm{m}$，$a \approx 100\ \mu\mathrm{m}$，$n_{0} \approx 1.68$。
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig6_ex1.tex}
+  \captionof{figure}{习题 6.1 图}
+\end{center}
+\noindent\textbf{答}\quad (3) $\alpha \approx 60\ \mathrm{mm}^{-2}$。
+\end{exercise}
+
+\begin{exercise}
+一块条状余弦光栅，其栅条密度 $1/d_{0}$ 为 $300$ 线/$\mathrm{mm}$，现将其作为衍射屏被一平行光照射，而在后焦面 $(x'y')$ 上接收其夫琅禾费衍射场。设焦距 $F$ 为 $200\ \mathrm{mm}$，光波长 $\lambda$ 为 $0.6\ \mu\mathrm{m}$。
+\begin{enumerate}
+  \item[(1)] 当栅条垂直于 $x$ 轴放置时，试写出屏函数 $\tilde{t}(x,y)$、空间频率 $(f_{x}, f_{y})$ 值，及其在后焦面上三个谱斑的中心坐标 $(x', y')$ 值，要求图示。
+  \item[(2)] 当栅条逆时针转过 $45^{\circ}$ 时，试给出 $(f_{x}, f_{y})$ 值和 $(x', y')$ 值，要求图示。
+  \item[(3)] 当栅条顺时针转过 $30^{\circ}$ 时，试给出 $(f_{x}, f_{y})$ 值和 $(x', y')$ 值，要求图示。
+\end{enumerate}
+\noindent\textbf{答}\quad (1) $(300\ \mathrm{mm}^{-1}, 0)$；$(0, 0)$，$(36\ \mathrm{mm}, 0)$，$(-36\ \mathrm{mm}, 0)$。
+
+\qquad\ (2) $(212\ \mathrm{mm}^{-1}, -212\ \mathrm{mm}^{-1})$；$(0, 0)$，$(25.5\ \mathrm{mm}, -25.5\ \mathrm{mm})$，$(-25.5\ \mathrm{mm}, 25.5\ \mathrm{mm})$。
+\end{exercise}
+
+\begin{exercise}
+如图所示为两个颇为相似的相位型衍射屏。其中图~(a) 是在一块较大的玻璃板上有一透明小液滴，其半径为 $r_{0}$，厚度近似均匀为 $h$，液体折射率为 $n_{0}$；图~(b) 是在一块玻璃板内部存在一个小气泡，其半径为 $r_{0}$，厚度近似均匀为 $h$。
+\begin{enumerate}
+  \item[(1)] 试给出 (a) 的屏函数 $\tilde{t}_{\mathrm{a}}(r)$，设入射光波长为 $\lambda$。
+  \item[(2)] 试给出 (b) 的屏函数 $\tilde{t}_{\mathrm{b}}(r)$。
+  \item[(3)] 思考 $\tilde{t}_{\mathrm{a}}(r)$、$\tilde{t}_{\mathrm{b}}(r)$ 与先前熟悉的圆孔或圆屏的屏函数有何联系和区别？
+  \item[(4)] 若如实地考虑到液滴厚度的非均匀分布（它更像一个小凸透镜），同样地那气泡更像一个小凹透镜，则其屏函数 $\tilde{t}_{\mathrm{a}}(r)$ 与 $\tilde{t}_{\mathrm{b}}(r)$ 应该改写成什么样子？
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig6_ex3.tex}
+  \captionof{figure}{习题 6.3 图}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图所示，一余弦光栅 G 覆盖在一记录胶片 H 之上，用一束平行光照射，然后对曝光了的胶片进行线性洗印。试问如此获得的这块新光栅 H 是否为一张单频余弦光栅？其复振幅透过率即屏函数包含有几个空间频率？设 G 的复振幅透过率函数为 $\tilde{t}_{\mathrm{G}}(x,y) = t_{0} + t_{1}\cos(2\pi f_{1}x + \varphi_{0})$。
+\begin{center}
+  \input{figures/tikz/fig6_ex4.tex}
+  \captionof{figure}{习题 6.4 图}
+\end{center}
+\noindent\textbf{答}\quad 否；除零频外，还有频率为 $f_{1}$、$2f_{1}$ 成分。
+\end{exercise}
+
+\begin{exercise}
+一余弦光栅的屏函数为
+\[\tilde{t}(x, y) = t_{0} + t_{1}\cos 2\pi f x,\]
+现将它沿 $x$ 方向平移 $\Delta x$（如 $d/4$、$d/2$、$3d/4$，这里 $d = 1/f$）。试写出平移后光栅的屏函数表达式，即在原余弦相位中附加一个相移量 $\delta$，而写成 $t'(x,y) = t_{0} + t_{1}\cos(2\pi f x + \delta)$。
+
+\noindent\textbf{答}\quad $\delta = -\dfrac{2\pi}{d}\Delta x = -2\pi f\Delta x$。
+\end{exercise}
+
+\begin{exercise}
+一余弦光栅的屏函数为 $\tilde{t}(x,y) = t_{0} + t_{1}\cos(2\pi f_{x}x + 2\pi f_{y}y)$，现将它沿斜方向平移 $\Delta\bm{r} = (\Delta x, \Delta y)$，试写出平移后这光栅的屏函数表达式。
+\end{exercise}
+
+\begin{exercise}
+凭借一平面波和一球面波的干涉，并经线性冲洗，便可获得一全息透镜（参见习题 2.13）。全息透镜的屏函数具有轴对称性：
+\[\tilde{t}(r) = t_{0} + t_{1}\cos\!\left(k_{0}\frac{r^{2}}{2a}\right),\qquad r^{2} = x^{2} + y^{2},\]
+其中，$t_{0}, t_{1}, k_{0}, a$ 均为特定的常数。现有一轴外点源 $Q$ 发射一傍轴球面波照射这张全息透镜，如图所示，设其波数为 $k$。
+\begin{enumerate}
+  \item[(1)] 试用波前函数的相因子分析法，给出透射场的主要特征——聚散性，像点 $Q'$ 的纵距 $s'$ 和横距 $x'$。设物点 $Q$ 的纵距为 $s$，横距为 $x_{0}$。
+  \item[(2)] 导出横向线放大率 $V \equiv x'/x_{0}$ 公式。
+  \item[(3)] 若用一平面波正入射于这张全息透镜，结果如何？
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig6_ex7.tex}
+  \captionof{figure}{习题 6.7 图}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图，一波长为 $\lambda$ 的平行光束斜入射于一余弦光栅，
+\[\tilde{t}(x, y) = t_{0} + t_{1}\cos 2\pi f x,\]
+试用波前相因子分析法讨论透射场的主要特征，证明 $\pm 1$ 级衍射波的方位角 $\theta_{\pm 1}$ 由下式给出：
+\[\sin\theta_{+1} = \sin\theta_{0} + f\lambda,\qquad \sin\theta_{-1} = \sin\theta_{0} - f\lambda.\]
+\begin{center}
+  \input{figures/tikz/fig6_ex8.tex}
+  \captionof{figure}{习题 6.8 图}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+一光栅的屏函数为
+\[\tilde{t}(x, y) = t_{0} + t_{1}\cos 2\pi f x + t_{1}\cos\!\left(2\pi f x + \frac{\pi}{4}\right),\]
+当波长为 $\lambda$ 的平行光正入射于这光栅时，其夫琅禾费衍射场中将出现几个衍射斑？各衍射斑中心强度与 0 级斑中心之比值为多少？
+
+\noindent\textbf{答}\quad 3 个衍射斑；$I_{\pm 1}/I_{0} \approx 0.85(t_{1}/t_{0})^{2}$。
+\end{exercise}
+
+\begin{exercise}
+如图所示，一会聚球面波照射一余弦光栅，其屏函数为 $\tilde{t}(x,y) = t_{0} + t_{1}\cos(2\pi f x)$，试用波前相因子分析法给出傍轴条件下其衍射场的主要特征——有几个衍射斑及其位置坐标 $(x, y, z)$。
+\begin{center}
+  \input{figures/tikz/fig6_ex10.tex}
+  \captionof{figure}{习题 6.10 图}
+\end{center}
+\noindent\textbf{答}\quad 3 个衍射斑；$Q_{0}(0, 0, s)$，$Q_{+1}(f\lambda s, 0, s)$，$Q_{-1}(-f\lambda s, 0, s)$。
+\end{exercise}
+
+\begin{exercise}
+有两张余弦光栅 $\mathrm{G}_{1}$ 和 $\mathrm{G}_{2}$ 叠合一起，其屏函数分别为
+\begin{align*}
+  \tilde{t}_{1}(x, y) &= 0.5 + 0.4\cos 2\pi f_{1}x,\qquad f_{1} = 100/\mathrm{mm}\text{；} \\
+  \tilde{t}_{2}(x, y) &= 0.5 + 0.4\cos 2\pi f_{2}x,\qquad f_{2} = 300/\mathrm{mm}\text{。}
+\end{align*}
+\begin{enumerate}
+  \item[(1)] 试给出这组合光栅的屏函数 $\tilde{t}(x,y)$。
+  \item[(2)] 现用波长为 $630\ \mathrm{nm}$ 的平行光束正入射于这组合光栅，求在透镜后焦面 $\mathscr{F}'$ 上出现几个衍射斑，以及它们的位置坐标 $(x', y')$，要求将结果描在图纸上。设透镜焦距为 $150\ \mathrm{mm}$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+有两张余弦光栅 $\mathrm{G}_{1}$ 和 $\mathrm{G}_{2}$ 叠合在一起，其屏函数分别为
+\begin{align*}
+  \tilde{t}_{1}(x, y) &= 0.5 + 0.4\cos 2\pi f_{1}x,\qquad f_{1} = 100/\mathrm{mm}\text{；} \\
+  \tilde{t}_{2}(x, y) &= 0.5 + 0.4\cos 2\pi f_{2}y,\qquad f_{2} = 200/\mathrm{mm}\text{。}
+\end{align*}
+\begin{enumerate}
+  \item[(1)] 试给出这组合光栅的屏函数 $\tilde{t}(x,y)$。
+  \item[(2)] 现用波长为 $630\ \mathrm{nm}$ 的平行光束正入射于这组合光栅，求在透镜后焦面 $\mathscr{F}'$ 上出现几个衍射斑，以及它们的位置坐标 $(x', y')$，要求将结果描在图纸上。设透镜焦距为 $150\ \mathrm{mm}$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+讨论相干成像镜头的截止频率 $f_{\mathrm{M}}$。如图所示，由于物镜孔径 $D$ 有限，使得物结构中一定高频成分所产生的衍射波无法进入镜头而丢失。截止频率 $f_{\mathrm{M}}$ 定义为物结构中可以使其衍射波进入镜头的最高空间频率。
+\begin{enumerate}
+  \item[(1)] 试证明截止频率由下式给出：
+  \[f_{\mathrm{M}} \approx \frac{D - \Delta x}{2F\lambda}.\]
+  这里，$D$ 和 $F$ 分别为镜头的孔径和焦距，$\Delta x$ 为物的尺寸。
+  \item[(2)] 设镜头相对孔径 $D/F = 1/2$，焦距 $F \approx 200\ \mathrm{mm}$，$\Delta x \approx 40\ \mathrm{mm}$，$\lambda \approx 630\ \mathrm{nm}$，问此情形下截止频率为多少？
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig6_ex13.tex}
+  \captionof{figure}{习题 6.13 图}
+\end{center}
+\noindent\textbf{答}\quad (2) $f_{\mathrm{M}} \approx 240$ 线/$\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+讨论相干成像镜头的通频道数 $N$，参见习题 6.13 图。
+\begin{enumerate}
+  \item[(1)] 即使物结构为一单频信息（即一个余弦光栅），由于物尺寸 $\Delta x$ 的限制，使其衍射波有一定的发散角 $\Delta\theta$，其反映到频谱面上就占有一定频率宽度 $\delta f$，它被称为单频线宽。试证明：
+  \[\delta f = \frac{1}{\Delta x}.\]
+  \item[(2)] 镜头的截止频率 $f_{\mathrm{M}}$ 给出了镜头的通频带宽 $\Delta f = f_{\mathrm{M}}$（从零频到截止频率）。从信息容量的眼光看，透镜的信息容量或通频道数 $N$ 定义为
+  \[N \equiv \frac{\Delta f}{\delta f} = \Delta x\cdot \Delta f,\]
+  故亦称 $N$ 为空间带宽积。在镜头 $D$、$F$ 给定条件下，为使 $N$ 取最大值，则待分析的物尺寸 $\Delta x$ 要适中。试证明：当 $\Delta x = D/2$ 时，通频道数 $N$ 达到最大 $N_{\mathrm{M}}$，且
+  \[N_{\mathrm{M}} = \frac{F}{8\lambda}\left(\frac{D}{F}\right)^{2},\qquad \text{当 }\Delta x = \frac{D}{2}\text{ 时。}\]
+  \item[(3)] 设一傅里叶透镜的相对孔径 $D/F = 1/3$，焦距 $F = 200\ \mathrm{mm}$，波长 $\lambda \approx 630\ \mathrm{nm}$，试估算其最大通频道数 $N_{\mathrm{M}}$。\quad % TODO: OCR待核对 (p.349) 题干(3)中部分数字在OCR中模糊
+\end{enumerate}
+\noindent\textbf{答}\quad (3) $N_{\mathrm{M}} \approx 10^{4}$。
+\end{exercise}
+
+\begin{exercise}
+以单缝为衍射屏，采取无透镜远场装置而直接观测其夫琅禾费衍射场，参见正文图~\ref{fig:6.47}(b)。设缝宽约为 $10^{2}\ \mu\mathrm{m}$ 量级，光波长为 $633\ \mathrm{nm}$。问：
+\begin{enumerate}
+  \item[(1)] 接收屏幕距离单缝 $z_{1}$ 至少需要多远？
+  \item[(2)] 可允许的横向傍轴观测范围 $\rho'$ 为多少？
+  \item[(3)] 其零级衍射斑的半角宽度 $\Delta\theta_{0}$ 是多少？
+  \item[(4)] 接收屏上其零级衍射斑的线宽度 $\Delta l_{0}$ 为多少？
+\end{enumerate}
+\noindent\textbf{答}\quad (1) $z_{1} \approx 80\ \mathrm{cm}$；(2) $\rho' \approx 10\ \mathrm{cm}$；(3) $\Delta\theta_{0} \approx 6.3\times 10^{-3}\ \mathrm{rad}$；(4) $\Delta l_{0} \approx 5\ \mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+以单缝为衍射屏，采取像面接收装置观测其夫琅禾费衍射场，设缝宽约为 $250\ \mu\mathrm{m}$，光波长为 $633\ \mathrm{nm}$；点光源距离镜头为 $40\ \mathrm{cm}$，其像平面距离为 $80\ \mathrm{cm}$。
+\begin{enumerate}
+  \item[(1)] 若单缝置于镜头后方某侧，要求像面横向 $6\ \mathrm{cm}$ 内可以按夫琅禾费衍射场处理，问单缝离像面的距离 $z$ 应满足什么条件？
+  \item[(2)] 若单缝紧贴透镜右侧，其零级衍射斑的线宽度 $\Delta l_{0}$ 为多少？
+  \item[(3)] 若单缝置于镜头前方即左侧，距离点光源为 $20\ \mathrm{cm}$，则其零级衍射斑的线宽度 $\Delta l_{0}'$ 为多少？
+\end{enumerate}
+\noindent\textbf{答}\quad (1) $z \gtrsim 42\ \mathrm{cm}$；(2) $\Delta l_{0} \approx 2.0\ \mathrm{mm}$；(3) $\Delta l_{0}' \approx 1.0\ \mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+在相干光学信息处理 $4F$ 系统中，试作以下空间滤波实验。设输入图片的透过率函数为
+\[\tilde{t}_{\mathrm{ob}}(x) = t_{0} + t_{1}\cos 2\pi f x,\]
+且 $t_{0} = 0.6$，$t_{1} = 0.3$，$f = 400/\mathrm{mm}$；傅里叶透镜的焦距 $F = 200\ \mathrm{mm}$，照明光波长为 $633\ \mathrm{nm}$。
+\begin{enumerate}
+  \item[(1)] 若变换平面上不设置任何滤波器，试给出输出像面 $(x', y')$ 上的像场函数 $\tilde{U}_{\mathrm{I}}(x', y')$ 及其光强分布 $I(x', y')$。
+  \item[(2)] 若用一张黑纸作为空间滤波器而仅遮挡住 0 级谱斑，试给出像场函数 $\tilde{U}_{\mathrm{I}}(x', y')$ 及其光强分布 $I(x', y')$，并给出相应的空间频率值。
+  \item[(3)] 若用一张黑纸遮挡住上半部非零级衍射谱斑，试给出像场函数 $\tilde{U}_{\mathrm{I}}(x', y')$ 及其光强分布 $I(x', y')$ 和相应的空间频率数值。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+在相干光学信息处理 $4F$ 系统中，试作以下空间滤波实验。设输入图像的透过率函数为
+\[t_{\mathrm{ob}}(x, y) = t_{0} + t_{1}\cos 2\pi f_{1}x + t_{2}\cos 2\pi f_{2}x,\qquad \text{且 }f_{2} = 3f_{1},\]
+其中 $t_{0} = 0.6$，$t_{1} = t_{2} = 0.5$，$f_{1} = 200/\mathrm{mm}$；傅里叶透镜焦距 $F$ 为 $150\ \mathrm{mm}$，入射光波长为 $633\ \mathrm{nm}$。
+\begin{enumerate}
+  \item[(1)] 如何获得这一复合光栅？试简述其摄制光路和步骤。
+  \item[(2)] 在变换平面即频谱面上将出现几个谱斑？并给出它们的中心位置坐标 $(u, v)$。
+  \item[(3)] 若要求输出的像场函数为
+  \[\tilde{U}_{\mathrm{I}}(x', y') \propto \bigl(t_{1}\,\mathrm{e}^{\mathrm{i}2\pi f_{1}x'} + t_{2}\,\mathrm{e}^{\mathrm{i}2\pi f_{2}x'}\bigr),\]
+  则应当选择怎样的空间滤波器？要求作图示意。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+用一复合光栅作为滤波器，在 $4F$ 系统中实现图像微分操作。复合光栅的滤波函数具有以下形式：
+\[\tilde{H}(u, v) = t_{0} + t_{1}\cos 2\pi f_{1}u + t_{2}\cos 2\pi f_{2}u,\qquad \text{且 }\Delta f = (f_{2} - f_{1}) \ll f_{1}, f_{2}.\]
+设 $4F$ 系统中傅里叶透镜的焦距 $F$ 为 $150\ \mathrm{mm}$，光波长 $\lambda$ 为 $633\ \mathrm{nm}$。
+\begin{enumerate}
+  \item[(1)] 若待处理的图像其尺寸 $a_{0}$ 在 $20\ \mathrm{mm}$ 左右，问复合光栅滤波器其低频 $f_{1}$ 至少应当为多少？
+  \item[(2)] 若要求微分位错量 $\Delta x' \approx 1\ \mathrm{mm}$，问复合光栅的差频 $\Delta f$ 应当选择为多少？
+  \item[(3)] 根据以上所得数据，试给出控制滤波器位移的机械精度 $\delta u$。
+\end{enumerate}
+\noindent\textbf{答}\quad (1) $f_{1} > 210/\mathrm{mm}$；(2) $\Delta f \approx 10/\mathrm{mm}$；(3) $\delta u \approx 10\ \mu\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+如图~(a) 所示，它是一张振幅型滤波器，且其透过率函数 $t_{\mathrm{a}}(u, v)$ 的取值为 $0$ 或 $1$；若在其黑区开一圆孔而成为图~(b) 所示的图片，设其透过率函数为 $t_{\mathrm{b}}(u, v)$；若在其白区涂上一墨点而成为图~(c) 所示的图片，设其透过率函数为 $t_{\mathrm{c}}(u, v)$。现设圆孔、圆屏的透过率函数分别为 $t_{\mathrm{h}}(u, v)$ 和 $t_{\mathrm{d}}(u, v)$。
+\begin{enumerate}
+  \item[(1)] 试问 $t_{\mathrm{b}}$ 和 $t_{\mathrm{a}}, t_{\mathrm{h}}$ 的关系。
+  \item[(2)] 试问 $t_{\mathrm{c}}$ 和 $t_{\mathrm{a}}, t_{\mathrm{d}}$ 的关系。
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig6_ex20.tex}
+  \captionof{figure}{习题 6.20 图}
+\end{center}
+\noindent\textbf{答}\quad (1) $t_{\mathrm{b}} = t_{\mathrm{a}} + t_{\mathrm{h}}$；(2) $t_{\mathrm{c}} = t_{\mathrm{a}}\cdot t_{\mathrm{d}}$。
+\end{exercise}
+
+\begin{exercise}
+设法释放一笼中犬。一张透明图片系笼中一只犬如图所示，这犬之形貌被一排栅条所分隔。
+\begin{enumerate}
+  \item[(1)] 试问这图像函数是犬函数与栅函数两者之和，还是两者之积？
+  \item[(2)] 在 $4F$ 系统中采用怎样的一个空间滤波器，可以滤掉那一排栅条而让犬之形貌纯净地呈现于输出像面？
+  \item[(3)] 有人认为，可用一排黑点来滤掉栅条频谱，只要那些黑点对准纯栅条所产生的那些离散谱斑位置。这方法可行吗？若如此操作，将在输出像面上出现怎样的情景？
+
+  \noindent\emph{提示}：乘积之频谱等于频谱之卷积；栅条之频谱近似为若干离散的 $\delta$ 函数；一函数与 $\delta$ 函数之卷积将再现这函数自身。
+\end{enumerate}
+\begin{center}
+  \input{figures/tikz/fig6_ex21.tex}
+  \captionof{figure}{习题 6.21 图}
+\end{center}
+\end{exercise}

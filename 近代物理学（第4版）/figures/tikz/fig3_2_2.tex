@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % (a) Rest frame of nucleus
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) circle (1.25);
+    \fill (0,0) circle (1.8pt) node[below right=1pt, font=\small] {$+Ze$};
+    % Electron at upper-left
+    \coordinate (e1) at (-0.65, 1.07);
+    \draw[thick, ->] (0,0) -- (e1) node[midway, left=1pt, font=\small] {$\bm{r}$};
+    \fill[white] (e1) circle (2.2pt);
+    \draw[thick] (e1) circle (2.2pt);
+    \node[above left=-1pt, font=\small] at (e1) {$-e$};
+    % Velocity v tangent counter-clockwise
+    \draw[thick, ->] (e1) -- (-1.22, 0.35) node[left, font=\small] {$\bm{v}$};
+    \node[font=\small] at (0, -1.75) {(a)};
+  \end{scope}
+
+  % (b) Rest frame of electron
+  \begin{scope}[shift={(4.4,0)}]
+    \draw[thick] (0,0) circle (1.25);
+    \fill[white] (0,0) circle (2.2pt);
+    \draw[thick] (0,0) circle (2.2pt);
+    \node[above left=0pt, font=\small] at (0,0) {$-e$};
+    % Nucleus at lower-right
+    \coordinate (n2) at (0.65, -1.07);
+    \draw[thick, ->] (0,0) -- (n2) node[midway, below left=-1pt, font=\small] {$\bm{r}$};
+    \fill (n2) circle (2pt) node[below right=-1pt, font=\small] {$+Ze$};
+    % Velocity -v tangent
+    \draw[thick, ->] (n2) -- (1.22, -0.35) node[right, font=\small] {$-\bm{v}$};
+    \node[font=\small] at (0, -1.75) {(b)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
+  % (a) Right- and left-handed quartz crystals
+  \begin{scope}[xshift=0cm]
+    % Right-handed crystal outline
+    \draw[thick, fill=blue!6] (-1.35,-0.7) -- (-1.35,0.65) -- (-0.95,1.15) -- (-0.55,0.65) -- (-0.55,-0.7) -- cycle;
+    \draw[dashed, gray!70] (-0.95,-0.9) -- (-0.95,1.35) node[above, font=\scriptsize] {光轴};
+    \draw[thick, fill=blue!20] (-0.68,0.42) -- (-0.55,0.65) -- (-0.55,0.3) -- cycle;
+    \node[left, font=\scriptsize, align=center] at (-1.4,0) {右\\旋\\晶\\体};
+    % Left-handed crystal outline (mirror)
+    \draw[thick, fill=red!6] (0.55,-0.7) -- (0.55,0.65) -- (0.95,1.15) -- (1.35,0.65) -- (1.35,-0.7) -- cycle;
+    \draw[dashed, gray!70] (0.95,-0.9) -- (0.95,1.35) node[above, font=\scriptsize] {光轴};
+    \draw[thick, fill=red!20] (0.68,0.42) -- (0.55,0.65) -- (0.55,0.3) -- cycle;
+    \node[right, font=\scriptsize, align=center] at (1.4,0) {左\\旋\\晶\\体};
+    \node[below, font=\scriptsize] at (0,-0.95) {石英};
+    \node[below, font=\small] at (0,-1.4) {(a)};
+  \end{scope}
+
+  % (b) Left-handed helix viewed from either end remains left-handed
+  \begin{scope}[xshift=5.6cm, yshift=1.0cm]
+    \draw[thick, blue!70!black, domain=0:5*pi, samples=100, smooth]
+      plot ({-1.2+0.15*\x}, {0.22*sin(\x r)+0.06*cos(\x r)});
+    \node[left, font=\scriptsize] at (-1.35,0) {左旋};
+    \node[right, font=\scriptsize] at (1.35,0) {左旋};
+    \node[below, font=\small] at (0,-0.55) {(b)};
+  \end{scope}
+
+  % (c) Mirror image turns right-handed helix into left-handed helix
+  \begin{scope}[xshift=5.6cm, yshift=-0.8cm]
+    \draw[thick, red!70!black, domain=0:4*pi, samples=80, smooth]
+      plot ({-1.7+0.11*\x}, {0.2*sin(\x r)});
+    \node[left, font=\scriptsize] at (-1.8,0) {右旋};
+    % Mirror plane
+    \draw[thick, fill=gray!15] (-0.12,-0.55) rectangle (0.12,0.55);
+    \node[above, font=\scriptsize] at (0,0.58) {镜面};
+    \draw[thick, blue!70!black, domain=0:4*pi, samples=80, smooth]
+      plot ({0.35+0.11*\x}, {-0.2*sin(\x r)});
+    \node[right, font=\scriptsize] at (1.85,0) {左旋};
+    \node[below, font=\small] at (0,-0.65) {(c)};
+  \end{scope}
+\end{tikzpicture}

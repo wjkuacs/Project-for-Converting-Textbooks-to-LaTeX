@@ -1,0 +1,38 @@
+\begin{tikzpicture}[font=\small]
+  % (a) I(ΔL)
+  \begin{axis}[
+    name=plotA,
+    width=7.0cm, height=4.4cm,
+    axis lines=middle,
+    xlabel={$\Delta L/\Delta L_{\mathrm{M}}$},
+    ylabel={$I/I_0$},
+    xmin=0, xmax=2.3,
+    ymin=0, ymax=2.2,
+    xtick={0,1,2},
+    ytick={0,1,2},
+    samples=350,
+    domain=0.001:2.2,
+    title={(a) 干涉强度 $I(\Delta L)$}
+  ]
+    \addplot[thick,blue!75!black] {1 + (sin(deg(pi*x))/(pi*x))*cos(deg(14*pi*x))};
+    \addplot[dashed,red!75!black] {1 + abs(sin(deg(pi*x))/(pi*x))};
+    \addplot[dashed,red!75!black] {1 - abs(sin(deg(pi*x))/(pi*x))};
+  \end{axis}
+  % (b) γ(ΔL)
+  \begin{axis}[
+    at={(plotA.east)}, anchor=west, xshift=1.2cm,
+    width=6.2cm, height=4.4cm,
+    axis lines=middle,
+    xlabel={$\Delta L/\Delta L_{\mathrm{M}}$},
+    ylabel={$\gamma$},
+    xmin=0, xmax=2.6,
+    ymin=0, ymax=1.18,
+    xtick={0,1,2},
+    ytick={0,0.5,1},
+    samples=250,
+    domain=0.001:2.5,
+    title={(b) 衬比度 $\gamma(\Delta L)$}
+  ]
+    \addplot[very thick,red!75!black] {abs(sin(deg(pi*x))/(pi*x))};
+  \end{axis}
+\end{tikzpicture}

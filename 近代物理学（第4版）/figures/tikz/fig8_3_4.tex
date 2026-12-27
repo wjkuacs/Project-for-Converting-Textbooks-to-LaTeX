@@ -1,0 +1,44 @@
+% 图 8.3.4  CO 分子的高分辨快电子能量损失谱 (示意)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=10.0cm,
+    height=5.2cm,
+    xmin=7.8, xmax=12.2,
+    ymin=0, ymax=1.25,
+    xlabel={能量损失 $\Delta E\text{ (eV)}$},
+    ylabel={相对强度},
+    xtick={8,8.5,9,9.5,10,10.5,11,11.5,12},
+    ytick=\empty,
+    axis x line=bottom,
+    axis y line=left,
+    tick align=inside,
+  ]
+    % A^1Pi 振动带 (8.0 - 9.8 eV)
+    \addplot[thick, blue!75!black] coordinates {
+      (7.85,0.02) (8.03,0.45) (8.06,0.04)
+      (8.21,0.82) (8.24,0.05)
+      (8.39,0.98) (8.42,0.05)
+      (8.57,0.88) (8.60,0.04)
+      (8.75,0.68) (8.78,0.04)
+      (8.92,0.48) (8.95,0.03)
+      (9.09,0.32) (9.12,0.03)
+      (9.26,0.20) (9.29,0.02)
+      (9.43,0.12) (9.46,0.02)
+      (9.60,0.06) (9.65,0.01)
+      (10.60,0.01)
+      (10.78,1.08) (10.81,0.05)
+      (11.04,0.12) (11.07,0.02)
+      (11.22,0.02)
+      (11.40,0.85) (11.43,0.04)
+      (11.52,0.48) (11.55,0.03)
+      (11.65,0.02)
+      (11.88,0.52) (11.91,0.03)
+      (12.15,0.02)
+    };
+    \node[above, font=\scriptsize] at (axis cs:8.55,1.02) {$A\,^1\Pi$};
+    \node[above, font=\scriptsize] at (axis cs:10.78,1.10) {$B\,^1\Sigma^+$};
+    \node[above, font=\scriptsize] at (axis cs:11.40,0.87) {$C\,^1\Sigma^+$};
+    \node[above, font=\scriptsize] at (axis cs:11.88,0.54) {$E\,^1\Pi$};
+    \node[right, font=\scriptsize] at (axis cs:9.55,0.92) {$E_0 = 2.5\text{ keV},\;\theta = 7^\circ$};
+  \end{axis}
+\end{tikzpicture}

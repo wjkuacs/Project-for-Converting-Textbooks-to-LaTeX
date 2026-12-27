@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 左侧固定墙
+  \fill[pattern=north west lines, pattern color=black!50] (-0.24, -0.62) rectangle (0, 0.62);
+  \draw[thick, black!80] (0, -0.62) -- (0, 0.62);
+
+  % 右侧固定墙
+  \fill[pattern=north east lines, pattern color=black!50] (4.60, -0.62) rectangle (4.84, 0.62);
+  \draw[thick, black!80] (4.60, -0.62) -- (4.60, 0.62);
+
+  % 左侧弹簧（稍压缩）
+  \draw[thick, blue!65!black,
+    decorate, decoration={coil, aspect=0.45, segment length=6.2pt, amplitude=5.5pt, pre length=3pt, post length=3pt}]
+    (0, 0) -- (1.68, 0);
+
+  % 右侧弹簧（稍拉伸）
+  \draw[thick, blue!65!black,
+    decorate, decoration={coil, aspect=0.45, segment length=8.4pt, amplitude=5.5pt, pre length=3pt, post length=3pt}]
+    (2.12, 0) -- (4.60, 0);
+
+  % 物体（黑色实心圆球）
+  \fill[blue!80!black] (1.90, 0) circle (0.22);
+
+  % 偏离平衡位置的位移 x 标注（平衡位置在 2.30）
+  \draw[thick, black!80] (1.90, -0.44) -- (1.90, -0.72);
+  \draw[thick, black!80] (2.42, -0.44) -- (2.42, -0.72);
+  \draw[thick, black!80] (1.90, -0.58) -- (2.42, -0.58);
+  \node[below=2pt] at (2.16, -0.58) {$x$};
+\end{tikzpicture}

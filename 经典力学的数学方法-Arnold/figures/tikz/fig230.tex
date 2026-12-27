@@ -1,0 +1,41 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 三段测地弧组成的折线
+  \draw[thick,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.52 with {\arrow{>}}}]
+    (0, 1.05) .. controls (0.85, 1.35) and (1.55, 1.45) .. (2.25, 1.35);
+  \draw[thick,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.52 with {\arrow{>}}}]
+    (2.25, 1.35) .. controls (2.65, 0.92) and (3.00, 0.52) .. (3.40, 0.22);
+  \draw[thick,
+        postaction={decorate},
+        decoration={markings, mark=at position 0.52 with {\arrow{>}}}]
+    (3.40, 0.22) .. controls (4.10, 0.30) and (4.75, 0.55) .. (5.40, 0.95);
+
+  % 折线顶点
+  \foreach \p in {(0,1.05), (2.25,1.35), (3.40,0.22), (5.40,0.95)}{
+    \fill \p circle (1.4pt);
+  }
+
+  % 沿各测地弧等角、等长平行移动的矢量（长度 1.05）
+  % 第一段起止切角分别约 19.4° 和 -8.1°，相对夹角取 +78°
+  \draw[->, thick, blue!70!black] (0, 1.05) -- ++(97.4:1.05);
+  \draw[->, thick, blue!70!black] (2.25, 1.35) -- ++(69.9:1.05);
+
+  % 第二段起止切角分别约 -47.1° 和 -36.9°，在顶点1夹角 69.9°-(-47.1°)=117.0°
+  % 因而顶点2处矢量方向约 -36.9°+117.0°=80.1°? Wait: 应顺时针转，取更明显的偏折：
+  % 第二段起切角 -47.1°，末切角 -36.9° -> 矢量 80.1°；
+  % 第三段起切角 6.5°，末切角 31.6°，夹角 80.1°-6.5°=73.6° -> 末矢量 105.2°
+  % 为使视觉更直观，让第一段下弯、第二段陡降、第三段上翘并直接标出夹角弧
+  \draw[->, thick, blue!70!black] (3.40, 0.22) -- ++(80.1:1.05);
+  \draw[->, thick, blue!70!black] (5.40, 0.95) -- ++(105.2:1.05);
+
+  % 细微等角提示弧
+  \draw[thin, gray!70!black] (0, 1.05) ++(19.4:0.28) arc (19.4:97.4:0.28);
+  \draw[thin, gray!70!black] (2.25, 1.35) ++(-8.1:0.28) arc (-8.1:69.9:0.28);
+  \draw[thin, gray!70!black] (2.25, 1.35) ++(-47.1:0.20) arc (-47.1:69.9:0.20);
+  \draw[thin, gray!70!black] (3.40, 0.22) ++(-36.9:0.20) arc (-36.9:80.1:0.20);
+  \draw[thin, gray!70!black] (3.40, 0.22) ++(6.5:0.30) arc (6.5:80.1:0.30);
+  \draw[thin, gray!70!black] (5.40, 0.95) ++(31.6:0.30) arc (31.6:105.2:0.30);
+\end{tikzpicture}

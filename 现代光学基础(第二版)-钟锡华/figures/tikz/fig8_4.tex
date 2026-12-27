@@ -1,0 +1,65 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth, line cap=round, line join=round]
+  % (a) Negative crystal Huygens construction (n_o ~ 2.0, n_e ~ 1.4)
+  \begin{scope}[xshift=0cm]
+    % Interface
+    \draw[thick] (-2.2,0) -- (2.3,0);
+    \node[above, font=\scriptsize] at (1.55,0.65) {空气};
+    \node[below, font=\scriptsize, align=center] at (1.65,-0.15) {负晶体\\设 $n_{\mathrm{o}}\!\sim\!2.0$\\$n_{\mathrm{e}}\!\sim\!1.4$};
+    % Optic axis dashed line
+    \draw[dashed, thick, gray!70!black] (-1.9,-0.25) -- (1.8,0.85) node[right, font=\scriptsize] {$z$};
+    % Incident parallel rays
+    \draw[->, thick] (-1.9,1.8) -- (-0.95,0.9);
+    \draw[thick] (-0.95,0.9) -- (0,0);
+    \draw[->, thick] (-0.65,1.8) -- (0.3,0.9);
+    \draw[thick] (0.3,0.9) -- (1.25,0);
+    % Incident wavefront
+    \draw[thin] (0,0) -- (0.66,0.7);
+    % o-wavelet circle centered at (0,0)
+    \draw[thick, blue!70!black] (0,-1.0) arc[start angle=-90, end angle=0, radius=1.0];
+    \draw[thick, blue!70!black] (0,-1.0) arc[start angle=-90, end angle=-180, radius=1.0];
+    % e-wavelet ellipse rotated along optic axis
+    \begin{scope}[rotate=16.5]
+      \draw[thick, red!70!black] (0,0) ellipse (1.0 and 1.43);
+    \end{scope}
+    % Tangents from Q=(1.25,0)
+    \draw[thick, blue!70!black] (1.25,0) -- (0.8,-0.6) node[below left, font=\scriptsize] {$\Sigma_{\mathrm{o}}$};
+    \draw[thick, red!70!black] (1.25,0) -- (0.45,-1.25) node[below left, font=\scriptsize] {$\Sigma_{\mathrm{e}}$};
+    % Refracted rays r_o and r_e
+    \draw[->, thick, blue!70!black] (0,0) -- (1.2,-1.5) node[below, font=\scriptsize] {$r_{\mathrm{o}}$};
+    \draw[->, thick, red!70!black] (0,0) -- (0.7,-1.85) node[below, font=\scriptsize] {$r_{\mathrm{e}}$};
+    % Polarization marks
+    \fill[blue!70!black] (0.64,-0.8) circle (0.045);
+    \draw[red!70!black, thin] (0.35,-1.1) -- (0.62,-1.0);
+    \node[below, font=\small] at (0.1,-2.2) {(a) 负晶体};
+  \end{scope}
+
+  % (b) Positive crystal Huygens construction (n_o ~ 1.4, n_e ~ 2.0)
+  \begin{scope}[xshift=6.0cm]
+    \draw[thick] (-2.2,0) -- (2.3,0);
+    \node[above, font=\scriptsize] at (1.55,0.65) {空气};
+    \node[below, font=\scriptsize, align=center] at (1.65,-0.15) {正晶体\\设 $n_{\mathrm{o}}\!\sim\!1.4$\\$n_{\mathrm{e}}\!\sim\!2.0$};
+    % Optic axis dashed line
+    \draw[dashed, thick, gray!70!black] (-1.25,-1.45) -- (1.35,1.55) node[right, font=\scriptsize] {$z$};
+    % Incident rays
+    \draw[->, thick] (-1.9,1.8) -- (-0.95,0.9);
+    \draw[thick] (-0.95,0.9) -- (0,0);
+    \draw[->, thick] (-0.65,1.8) -- (0.3,0.9);
+    \draw[thick] (0.3,0.9) -- (1.25,0);
+    \draw[thin] (0,0) -- (0.66,0.7);
+    % o-wavelet circle (larger since n_o=1.4)
+    \draw[thick, blue!70!black] (0,0) circle (1.42);
+    % e-wavelet ellipse (smaller minor axis, prolate along z)
+    \begin{scope}[rotate=49]
+      \draw[thick, red!70!black] (0,0) ellipse (1.42 and 0.99);
+    \end{scope}
+    % Tangents / wavefronts
+    \draw[thick, blue!70!black] (1.25,0) -- (0.65,-1.26) node[right, font=\scriptsize] {$\Sigma_{\mathrm{o}}$};
+    \draw[thick, red!70!black] (1.25,0) -- (0.15,-1.42) node[left, font=\scriptsize] {$\Sigma_{\mathrm{e}}$};
+    % Rays
+    \draw[->, thick, blue!70!black] (0,0) -- (1.05,-1.75) node[below, font=\scriptsize] {$r_{\mathrm{o}}$};
+    \draw[->, thick, red!70!black] (0,0) -- (0.45,-1.95) node[below, font=\scriptsize] {$r_{\mathrm{e}}$};
+    \fill[blue!70!black] (0.62,-1.03) circle (0.045);
+    \draw[red!70!black, thin] (0.18,-1.25) -- (0.48,-1.2);
+    \node[below, font=\small] at (0.1,-2.2) {(b) 正晶体};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  every node/.style={font=\normalsize}
+]
+  \node (X1) at (0, 1.5)   {$X$};
+  \node (X2) at (2.2, 1.5) {$X$};
+  \node (Y1) at (0, 0)     {$Y$};
+  \node (Y2) at (2.2, 0)   {$Y$};
+
+  \draw[->, thick] (X1) -- node[above, font=\small] {$g^t$} (X2);
+  \draw[->, thick] (Y1) -- node[below, font=\small] {$f^t$} (Y2);
+  \draw[->, thick] (X1) -- node[left, font=\small] {$\pi$} (Y1);
+  \draw[->, thick] (X2) -- node[right, font=\small] {$\pi$} (Y2);
+\end{tikzpicture}

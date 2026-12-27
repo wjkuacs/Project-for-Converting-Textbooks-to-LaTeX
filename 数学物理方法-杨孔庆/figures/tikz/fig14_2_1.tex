@@ -1,0 +1,53 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  % Asymptotes at mu = pi, 2pi, 3pi (scaled: 1 unit = 1 rad / 2? Use x = mu * 0.55)
+  \def\sx{0.52}
+  \def\h{0.42} % parameter h/l chosen for clean graphical illustration
+
+  % Dashed vertical asymptotes
+  \foreach \k in {1,2,3} {
+    \draw[dashed, gray!80, line width=0.6pt] ({\k*pi*\sx}, -2.6) -- ({\k*pi*\sx}, 2.9);
+  }
+
+  % Axes
+  \draw[->, line width=0.8pt] (-0.5, 0) -- ({3.45*pi*\sx}, 0) node[below left] {$\mu$};
+  \draw[->, line width=0.8pt] (0, -2.6) -- (0, 3.0) node[left] {$\eta$};
+  \node[below left] at (0, 0) {$O$};
+
+  % Plot eta = cot(mu) on (0, pi), (pi, 2pi), (2pi, 3pi)
+  \begin{scope}
+    \clip (-0.3, -2.4) rectangle ({3.2*pi*\sx}, 2.7);
+    \draw[thick, color=blue!75!black, domain=0.22:2.92, samples=80, smooth]
+      plot ({\x*\sx}, {0.48*cos(\x r)/sin(\x r)});
+    \draw[thick, color=blue!75!black, domain={pi+0.22}:{2*pi-0.22}, samples=80, smooth]
+      plot ({\x*\sx}, {0.48*cos(\x r)/sin(\x r)});
+    \draw[thick, color=blue!75!black, domain={2*pi+0.22}:{3*pi-0.22}, samples=80, smooth]
+      plot ({\x*\sx}, {0.48*cos(\x r)/sin(\x r)});
+
+    % Plot eta = 1/2 (h*mu/l - l/(h*mu)) with scaled y
+    \draw[thick, color=red!75!black, domain=0.25:{3.2*pi}, samples=120, smooth]
+      plot ({\x*\sx}, {0.48*0.5*(\h*\x - 1/(\h*\x))});
+  \end{scope}
+
+  % Labels for curves
+  \node[above right, font=\small, color=blue!75!black, fill=white, inner sep=0.8pt]
+    at ({0.18*pi*\sx}, 1.95) {$\cot\mu$};
+  \node[above left, font=\small, color=red!75!black, fill=white, inner sep=0.8pt]
+    at ({3.15*pi*\sx}, 1.85) {$\frac{1}{2}\!\left(\frac{h\mu}{l}-\frac{l}{h\mu}\right)$};
+
+  % pi, 2pi, 3pi labels
+  \node[above left, font=\small, fill=white, inner sep=0.6pt] at ({1*pi*\sx}, 0.06) {$\pi$};
+  \node[above left, font=\small, fill=white, inner sep=0.6pt] at ({2*pi*\sx}, 0.06) {$2\pi$};
+  \node[above left, font=\small, fill=white, inner sep=0.6pt] at ({3*pi*\sx}, 0.06) {$3\pi$};
+
+  % Exact intersections mu_1, mu_2, mu_3 for h/l = 0.42:
+  % 0.5*(0.42*mu - 1/(0.42*mu)) = cot(mu)
+  \def\muone{1.8307}
+  \def\mutwo{4.1776}
+  \def\muthree{6.9438}
+  \foreach \m/\lbl in {\muone/\mu_1, \mutwo/\mu_2, \muthree/\mu_3} {
+    \pgfmathsetmacro{\yy}{0.48*0.5*(\h*\m - 1/(\h*\m))}
+    \fill[black] ({\m*\sx}, \yy) circle (1.3pt);
+    \draw[dashed, gray!60, thin] ({\m*\sx}, \yy) -- ({\m*\sx}, 0);
+    \node[below, font=\small, fill=white, inner sep=0.5pt] at ({\m*\sx}, -0.08) {$\lbl$};
+  }
+\end{tikzpicture}

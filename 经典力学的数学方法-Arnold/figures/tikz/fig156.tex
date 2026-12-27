@@ -1,0 +1,51 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Left: unit cube in R^{k+1}
+  \begin{scope}
+    \fill[pattern=north east lines, pattern color=blue!40!black] (0,0) rectangle (1.6,1.6);
+    \draw[thick, blue!75!black] (0,0) rectangle (1.6,1.6);
+    \draw[->, very thick, red!75!black] (0,0) -- (1.6,0) node[right] {$\bm{e}_1$};
+    \draw[->, very thick, red!75!black] (0,0) -- (0,1.6) node[above] {$\bm{e}_{k+1}$};
+    \node[below] at (0.8,-0.22) {$\R^{k+1}$};
+  \end{scope}
+
+  % Arrow 1
+  \draw[->, thick] (2.05,0.85) -- (2.85,0.85);
+
+  % Middle: parallelepiped Pi^* in R^n
+  \begin{scope}[shift={(3.15,0)}]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (1.65,0.45);
+    \coordinate (B) at (0.55,1.55);
+    \coordinate (AB) at ($(A)+(B)$);
+    \fill[pattern=north east lines, pattern color=blue!40!black] (O) -- (A) -- (AB) -- (B) -- cycle;
+    \draw[thick, blue!75!black] (O) -- (A) -- (AB) -- (B) -- cycle;
+    \draw[->, very thick, red!75!black] (O) -- (A) node[below right=-2pt] {$\bm{\xi}_1^*$};
+    \draw[->, very thick, red!75!black] (O) -- (B) node[above left=-2pt] {$\bm{\xi}_{k+1}^*$};
+    \node[fill=white, inner sep=1pt] at (1.1,1.0) {$\Pi^*$};
+    \node[below] at (0.9,-0.22) {$\R^n$};
+  \end{scope}
+
+  % Arrow 2 labeled f
+  \draw[->, thick] (5.35,1.1) to[bend left=18] node[above] {$f$} (6.35,1.1);
+
+  % Right: manifold M with curvilinear parallelepiped Pi
+  \begin{scope}[shift={(7.65,0.9)}]
+    \draw[fill=blue!4, draw=blue!60!black] (0,0) circle (1.1);
+    \coordinate (X) at (-0.42,-0.48);
+    \fill[pattern=north east lines, pattern color=blue!45!black]
+      (X) to[bend right=12] (0.55,-0.15)
+          to[bend left=10] (0.72,0.72)
+          to[bend right=12] (-0.28,0.45)
+          to[bend left=10] cycle;
+    \draw[thick, blue!75!black]
+      (X) to[bend right=12] (0.55,-0.15)
+          to[bend left=10] (0.72,0.72)
+          to[bend right=12] (-0.28,0.45)
+          to[bend left=10] cycle;
+    \draw[->, very thick, red!75!black] (X) -- ++(0.82,0.12) node[below right=-2pt, fill=white, inner sep=0.8pt] {$\bm{\xi}_1$};
+    \draw[->, very thick, red!75!black] (X) -- ++(-0.15,0.82) node[left=1pt, fill=white, inner sep=0.8pt] {$\bm{\xi}_{k+1}$};
+    \fill (X) circle (1.4pt) node[below left=-2pt] {$x$};
+    \node[fill=white, inner sep=1pt, font=\small] at (0.2,0.22) {$\Pi$};
+    \node[below] at (0,-1.18) {$M$};
+  \end{scope}
+\end{tikzpicture}

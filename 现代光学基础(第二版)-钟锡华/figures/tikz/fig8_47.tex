@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % Polarizer P_1
+  \draw[thick, fill=gray!10] (-2.6,-0.85) rectangle (-2.45,0.85);
+  \node[above, font=\scriptsize] at (-2.52,0.88) {$P_1$};
+  % Solenoid and magneto-optic medium
+  \fill[cyan!8] (-1.35,-0.32) rectangle (1.35,0.32);
+  \draw[thick] (-1.35,-0.32) rectangle (1.35,0.32);
+  % Coils
+  \foreach \x in {-1.2,-0.9,-0.6,-0.3,0,0.3,0.6,0.9,1.2} {
+    \draw[thick, orange!70!black] (\x,-0.45) -- (\x,0.45);
+  }
+  \node[below, font=\scriptsize] at (0,-0.48) {通电螺线管};
+  % Magnetic field arrow B
+  \draw[->, thick, blue!70!black] (-0.95,0.12) -- (0.95,0.12) node[above left, font=\scriptsize] {$\bm{B}$};
+  % Length l
+  \draw[<->, thin] (-1.35,0.62) -- (1.35,0.62) node[midway, above, font=\scriptsize] {$l$};
+  % Analyzer P_2
+  \draw[thick, fill=gray!10] (2.45,-0.85) rectangle (2.6,0.85);
+  \node[above, font=\scriptsize] at (2.52,0.88) {$P_2$};
+  % Light ray
+  \draw[->, thick] (-3.5,0) -- (-2.6,0);
+  \draw[thick] (-2.45,0) -- (2.45,0);
+  \draw[->, thick] (2.6,0) -- (3.5,0);
+\end{tikzpicture}

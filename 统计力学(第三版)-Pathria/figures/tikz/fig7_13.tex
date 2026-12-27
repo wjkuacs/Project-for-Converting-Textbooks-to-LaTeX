@@ -1,0 +1,28 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.6cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0, xmax=14.3,
+    ymin=0, ymax=2.05,
+    xtick={0,2,4,6,8,10,12,14},
+    ytick={0,0.5,1.0,1.5,2.0},
+    xlabel={$x\longrightarrow$},
+    ylabel={$u'(x)\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.11,0.5)}, anchor=south},
+    tick style={black, semithick},
+    samples=120,
+    no markers,
+  ]
+    \addplot[blue!75!black, thick, domain=0.05:14] {x^3 / (exp(x) - 1)};
+    \addplot[red!70!black, densely dashed, thick, domain=0:1.42] {x^2};
+    \addplot[black!70, densely dotted, thick, domain=0:14] {x^3 * exp(-x)};
+    \draw[densely dashed, black!55] (axis cs:2.8214,0) -- (axis cs:2.8214,1.4214);
+    \node[font=\small, right] at (axis cs:2.95,1.62) {$[x = 2.8214\cdots]$};
+    \node[font=\small, right] at (axis cs:2.1,1.12) {普朗克定律};
+    \node[font=\small, right] at (axis cs:1.8,0.92) {瑞利--金斯定律};
+    \node[font=\small, right] at (axis cs:1.8,0.72) {维恩定律};
+  \end{axis}
+\end{tikzpicture}

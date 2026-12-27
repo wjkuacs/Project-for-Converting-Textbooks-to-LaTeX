@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 原坐标系 q_1, q_2
+  \draw[->] (-2.4,0) -- (2.6,0) node[right] {$q_1$};
+  \draw[->] (0,-1.8) -- (0,2.0) node[above] {$q_2$};
+  % 主轴坐标系 Q_1, Q_2 (逆时针旋转 32 度)
+  \begin{scope}[rotate=32]
+    \draw[dashed, gray!80!black, ->] (-2.2,0) -- (2.4,0) node[above right=-1pt, black] {$Q_1$};
+    \draw[dashed, gray!80!black, ->] (0,-1.5) -- (0,1.7) node[above left=-1pt, black] {$Q_2$};
+    % 等位能同心椭圆
+    \foreach \s in {0.45, 0.8, 1.15} {
+      \draw[blue!65!black, thin] (0,0) ellipse [x radius=1.65*\s, y radius=0.85*\s];
+    }
+    % 本征振动线段与固有矢量 \xi
+    \draw[very thick, red!75!black] (-1.32,0) -- (1.32,0);
+    \draw[very thick, red!75!black, ->] (0,0) -- (1.32,0) node[below right=1pt] {$\bm{\xi}$};
+    \fill[red!75!black] (-1.32,0) circle (1.5pt) (1.32,0) circle (1.5pt);
+  \end{scope}
+\end{tikzpicture}

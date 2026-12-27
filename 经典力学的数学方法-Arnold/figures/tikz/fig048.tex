@@ -1,0 +1,46 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 相空间坐标轴
+  \draw[->, thick, black!80] (0, 0) -- (5.5, 0);
+  \draw[->, thick, black!80] (0, 0) -- (0, 2.8);
+
+  % 左侧区域 D（阿诺尔德猫头）
+  \begin{scope}[shift={(1.15, 1.55)}, scale=0.82]
+    \path[
+      draw=blue!70!black,
+      thick,
+      fill=blue!6!white,
+      postaction={pattern=north east lines, pattern color=blue!55!black}
+    ]
+      (-0.62, 0.25)
+      .. controls (-0.70, -0.25) and (-0.42, -0.58) .. (0.00, -0.58)
+      .. controls (0.42, -0.58) and (0.70, -0.25) .. (0.62, 0.25)
+      .. controls (0.68, 0.52) and (0.74, 0.72) .. (0.68, 0.86)
+      .. controls (0.50, 0.72) and (0.36, 0.52) .. (0.24, 0.44)
+      .. controls (0.08, 0.48) and (-0.08, 0.48) .. (-0.24, 0.44)
+      .. controls (-0.36, 0.52) and (-0.50, 0.72) .. (-0.68, 0.86)
+      .. controls (-0.74, 0.72) and (-0.68, 0.52) .. (-0.62, 0.25) -- cycle;
+  \end{scope}
+  \node[font=\small] at (1.15, 0.82) {$D$};
+
+  % 演化箭头
+  \draw[->, thick, red!75!black] (1.95, 2.02) .. controls (2.40, 1.98) and (2.75, 1.82) .. (3.05, 1.58);
+
+  % 右侧等面积变形后的区域 g^t D（横向拉伸、纵向压缩，行列式 = 1.6 * 0.625 = 1）
+  \begin{scope}[shift={(3.65, 1.00)}, xscale=1.6, yscale=0.625, scale=0.82]
+    \path[
+      draw=blue!70!black,
+      thick,
+      fill=blue!6!white,
+      postaction={pattern=north east lines, pattern color=blue!55!black}
+    ]
+      (-0.62, 0.25)
+      .. controls (-0.70, -0.25) and (-0.42, -0.58) .. (0.00, -0.58)
+      .. controls (0.42, -0.58) and (0.70, -0.25) .. (0.62, 0.25)
+      .. controls (0.68, 0.52) and (0.74, 0.72) .. (0.68, 0.86)
+      .. controls (0.50, 0.72) and (0.36, 0.52) .. (0.24, 0.44)
+      .. controls (0.08, 0.48) and (-0.08, 0.48) .. (-0.24, 0.44)
+      .. controls (-0.36, 0.52) and (-0.50, 0.72) .. (-0.68, 0.86)
+      .. controls (-0.74, 0.72) and (-0.68, 0.52) .. (-0.62, 0.25) -- cycle;
+  \end{scope}
+  \node[font=\small] at (3.65, 1.66) {$g^t D$};
+\end{tikzpicture}

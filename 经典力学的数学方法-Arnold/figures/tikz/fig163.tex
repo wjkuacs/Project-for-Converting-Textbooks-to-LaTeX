@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.8pt);
+  \node[below right, fill=white, inner sep=1pt] at (0.08,-0.08) {$O$};
+  % Radial outward vector field arrows A = (1/R^2) e_R
+  \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+    \draw[->, blue!70!black] (\ang:0.35) -- (\ang:1.45);
+  }
+  \foreach \ang in {15, 75, 135, 195, 255, 315} {
+    \draw[->, blue!45!black, thin] (\ang:0.5) -- (\ang:1.15);
+  }
+\end{tikzpicture}

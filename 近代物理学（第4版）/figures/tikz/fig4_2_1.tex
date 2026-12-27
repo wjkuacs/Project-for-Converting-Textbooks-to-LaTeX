@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Coordinates
+  \coordinate (O) at (0,0);
+  \coordinate (E1) at (3.2,1.9);
+  \coordinate (E2) at (-1.5,1.2);
+
+  % Vectors
+  \draw[->, thick] (O) -- (E1) node[midway, below right] {$\bm{r}_1$};
+  \draw[->, thick] (O) -- (E2) node[midway, below left] {$\bm{r}_2$};
+  \draw[->, thick] (E2) -- (E1) node[midway, above] {$\bm{r}_{12}$};
+
+  % Nucleus
+  \draw[fill=white, thick] (O) circle (0.28) node {$+$};
+  \node[below=0.26cm] at (O) {$+2e$};
+
+  % Electrons
+  \draw[fill=white, thick] (E1) circle (0.07);
+  \node[right=3pt] at (E1) {$-e$};
+  \draw[fill=white, thick] (E2) circle (0.07);
+  \node[above left=2pt] at (E2) {$-e$};
+\end{tikzpicture}

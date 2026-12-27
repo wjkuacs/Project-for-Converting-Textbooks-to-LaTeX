@@ -1,0 +1,68 @@
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.88]
+  % 电子枪
+  \draw[thick] (-0.42,4.3) -- (-0.42,3.4) -- (-0.12,3.4) -- (-0.12,2.75);
+  \draw[thick] (0.42,4.3) -- (0.42,3.4) -- (0.12,3.4) -- (0.12,2.75);
+  \draw[thick] (-0.38,4.05) -- (0.38,4.05);
+  \draw[thick] (-0.28,3.95) -- (0.28,3.95);
+  % 电源引线与 V
+  \draw[thin] (-0.12,3.82) -- (0.38,3.82);
+  \node[right] at (0.45,3.85) {$V$};
+  \node[above] at (0,4.32) {电子枪};
+
+  % 入射电子束（竖直向下）
+  \draw[->, thick] (0,2.75) -- (0,1.25);
+  \draw[dashed, thin] (0,1.25) -- (0,0.45);
+
+  % 镍单晶 FCC 立方体（斜投影）
+  \coordinate (A) at (-0.95,-0.55);
+  \coordinate (B) at (0.45,-1.15);
+  \coordinate (C) at (1.05,-0.15);
+  \coordinate (D) at (-0.35,0.45);
+  \coordinate (A1) at (-0.95,-0.55); % front-left bottom
+  \coordinate (E) at (-0.95,-1.85);
+  \coordinate (F) at (0.45,-2.45);
+  \coordinate (G) at (1.05,-1.45);
+
+  % 可见面
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[thick] (A) -- (E) -- (F) -- (B);
+  \draw[thick] (F) -- (G) -- (C);
+  \draw[dashed, thin] (E) -- (-0.35,-0.85) -- (D);
+  \draw[dashed, thin] (-0.35,-0.85) -- (G);
+
+  % 面内格点（FCC 原子点）
+  \foreach \pt in {(A),(B),(C),(D),(E),(F),(G)} {
+    \fill \pt circle (1.8pt);
+  }
+  % 面心原子
+  \fill ($0.5*(A)+0.5*(C)$) circle (1.8pt);
+  \fill ($0.5*(A)+0.5*(F)$) circle (1.8pt);
+  \fill ($0.5*(B)+0.5*(G)$) circle (1.8pt);
+  \fill ($0.5*(A)+0.5*(B)$) circle (1.3pt);
+  \fill ($0.5*(B)+0.5*(C)$) circle (1.3pt);
+  \fill ($0.5*(C)+0.5*(D)$) circle (1.3pt);
+  \fill ($0.5*(D)+0.5*(A)$) circle (1.3pt);
+  \fill ($0.5*(A)+0.5*(E)$) circle (1.3pt);
+  \fill ($0.5*(B)+0.5*(F)$) circle (1.3pt);
+  \fill ($0.5*(C)+0.5*(G)$) circle (1.3pt);
+  \fill ($0.5*(E)+0.5*(F)$) circle (1.3pt);
+  \fill ($0.5*(F)+0.5*(G)$) circle (1.3pt);
+
+  \node[above right=1pt, fill=white, inner sep=0.8pt] at ($0.5*(A)+0.5*(C)$) {$a$};
+  \node[right=6pt] at (1.05,-1.0) {镍单晶};
+
+  % 散射束与探测器
+  \draw[->, thick] (0,0.45) -- (1.45,2.25);
+  \draw[thick] (0,1.45) arc (90:51:1.0);
+  \node[above right, inner sep=1pt] at (0.28,1.38) {$\theta$};
+
+  % 电子探测器（斜置）
+  \begin{scope}[shift={(1.65,2.45)}, rotate=-39]
+    \draw[thick] (-0.38,0) -- (-0.38,0.65) -- (0.38,0.65) -- (0.38,0);
+    \draw[thick] (-0.28,0.12) -- (-0.28,0.52) -- (0.28,0.52) -- (0.28,0.12);
+    \draw[thin] (-0.18,0.52) -- (-0.18,0.85);
+    \draw[thin] (0.18,0.52) -- (0.18,0.85);
+    \node[below=2pt] at (0,0) {$R$};
+  \end{scope}
+  \node[right=2pt] at (2.25,2.35) {电子探测器};
+\end{tikzpicture}

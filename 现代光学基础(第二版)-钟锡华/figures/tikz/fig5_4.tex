@@ -1,0 +1,63 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+% (a) Point source shift through Fourier lens
+\begin{scope}[shift={(0,0)}]
+  % Optical axis
+  \draw[dash dot,gray] (-0.8,0) -- (3.6,0);
+  % Object plane
+  \draw[->] (0,-1.4) -- (0,1.6) node[above] {$x$};
+  % Lens
+  \draw[thick,blue!70!black] (1.6,-1.35) to[bend right=15] (1.6,1.35);
+  \draw[thick,blue!70!black] (1.6,-1.35) to[bend left=15] (1.6,1.35);
+  \node[above,blue!70!black] at (1.6,1.35) {$L$};
+  % Focal plane
+  \draw[thick] (3.2,-1.35) -- (3.2,1.5) node[above] {$\mathscr{F}'$};
+  % Source at O and shifted source at x0
+  \fill (0,0) circle (1.8pt) node[below left] {$O$};
+  \fill (0,0.85) circle (1.8pt) node[left] {$x_0$};
+  % Wavefronts/rays from O to P (parallel at angle theta)
+  \draw[->] (0,0) -- (1.6,0.52) -- (3.2,0.52);
+  \draw[->] (0,0) -- (1.6,-0.52) -- (3.2,0.52);
+  % Rays from x0 parallel to optical rays
+  \draw[dashed,->] (0,0.85) -- (1.6,1.10) -- (3.2,0.52);
+  \draw[dashed,->] (0,0.85) -- (1.6,0.20) -- (3.2,0.52);
+  % Point P
+  \fill (3.2,0.52) circle (1.8pt) node[right] {$P$};
+  \node[below] at (2.4,0.08) {$\theta$};
+  \draw[thin] (2.15,0) arc (0:18:0.55);
+  \node[below] at (1.4,-1.6) {(a)};
+\end{scope}
+
+% (b) Path difference detail
+\begin{scope}[shift={(5.0,0)}]
+  \draw[->] (-0.2,0) -- (1.9,0);
+  \draw[->] (0,-0.5) -- (0,1.4) node[above] {$x$};
+  \fill (0,0) circle (1.8pt) node[below left] {$O$};
+  \fill (0,0.9) circle (1.8pt) node[left] {$x_0$};
+  \draw[->] (0,0) -- (1.6,0.65);
+  \draw[->] (0,0.9) -- (1.6,1.55);
+  \coordinate (A) at (0,0.9);
+  \coordinate (B) at (0.318,0.129);
+  \draw[densely dashed] (A) -- (B);
+  \draw[thin] (B) ++(0.08,0.03) -- ++(-0.04,0.09) -- ++(-0.08,-0.03);
+  \draw[thin] (0.55,0) arc (0:22:0.55);
+  \node at (0.78,0.15) {$\theta$};
+  \draw[decorate,decoration={brace,amplitude=3pt,mirror}] (0,-0.06) -- (0.318,0.07) node[midway,below=4pt,xshift=4pt] {$\Delta L = x_0 \sin\theta$};
+  \node[below] at (0.8,-1.6) {(b)};
+\end{scope}
+
+% (c) 2D image shift
+\begin{scope}[shift={(8.4,0)}]
+  \draw[->] (-1.3,0) -- (1.6,0) node[right] {$y$};
+  \draw[->] (0,-1.1) -- (0,1.5) node[above] {$x$};
+  % Original shape at origin
+  \fill[blue!15,draw=blue!70!black] (0,0) ellipse (0.32 and 0.22);
+  % Shifted shape
+  \begin{scope}[shift={(0.75,0.65)}]
+    \fill[blue!35,draw=blue!80!black] (0,0) ellipse (0.32 and 0.22);
+  \end{scope}
+  \draw[->,thick,red!70!black] (0,0) -- (0.75,0.65) node[midway,below right,inner sep=1pt] {$\bm{r}_0$};
+  \node[right,font=\footnotesize] at (0.75,0.98) {$\bm{r}_0(x_0,y_0)$};
+  \draw[->,thick] (0.95,0.75) -- (1.65,1.25) node[above] {$(\theta_1,\theta_2)$方向};
+  \node[below] at (0.2,-1.6) {(c)};
+\end{scope}
+\end{tikzpicture}

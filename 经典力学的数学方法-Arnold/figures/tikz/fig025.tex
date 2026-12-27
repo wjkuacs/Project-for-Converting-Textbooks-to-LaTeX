@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Parallel horizontal boundary lines
+  \draw[thick] (-1.2,0) -- (2.6,0);
+  \draw[thick] (-1.2,1.8) -- (2.6,1.8);
+
+  % Points M1, M2
+  \coordinate (M1) at (0,0);
+  \coordinate (M2) at (1.9,1.8);
+  \fill (M1) circle (1.6pt) node[below] {$M_1$};
+  \fill (M2) circle (1.6pt) node[above] {$M_2$};
+
+  % Force vector F (vertical)
+  \draw[->, very thick, blue!75!black] (M1) -- (0,1.35) node[midway, left] {$\boldsymbol{F}$};
+
+  % Displacement vector S (from M1 to M2)
+  \draw[->, very thick, red!75!black] (M1) -- (M2) node[midway, below right] {$\boldsymbol{S}$};
+
+  % Angle phi between F and S
+  \draw[thin] (0,0.55) arc (90:43.45:0.55);
+  \node[font=\footnotesize] at (0.28,0.72) {$\varphi$};
+\end{tikzpicture}

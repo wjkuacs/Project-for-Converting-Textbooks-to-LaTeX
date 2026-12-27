@@ -1,0 +1,48 @@
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  % (a) a/d = 1/2
+  \begin{scope}[shift={(-3.3,0)}]
+    \draw[->] (-2.4,0) -- (2.5,0) node[right] {$f/f_1$};
+    \draw[->] (0,-0.6) -- (0,1.5) node[above] {$\tilde{t}_n$};
+    \draw[dashed, blue!60, domain=-2.2:2.2, samples=100] plot (\x, {1.25*sin(deg(pi*\x/2))/(pi*\x/2+0.0001)});
+    \foreach \n in {-5,-4,-3,-2,-1,0,1,2,3,4,5} {
+      \pgfmathsetmacro{\xx}{\n*0.42}
+      \ifnum\n=0
+        \pgfmathsetmacro{\yy}{1.25}
+      \else
+        \pgfmathsetmacro{\yy}{1.25*sin(deg(pi*\n/2))/(pi*\n/2)}
+      \fi
+      \draw[thick, red!75!black] (\xx,0) -- (\xx,\yy);
+      \fill[red!75!black] (\xx,\yy) circle (1.2pt);
+    }
+    \node[below] at (-0.42,0) {$-1$};
+    \node[below] at (0.42,0) {$1$};
+    \node[below] at (-1.26,0) {$-3$};
+    \node[below] at (1.26,0) {$3$};
+    \node[below] at (-2.1,0) {$-5$};
+    \node[below] at (2.1,0) {$5$};
+    \node at (0,-0.95) {(a) $a/d=1/2$};
+  \end{scope}
+
+  % (b) a/d = 1/3
+  \begin{scope}[shift={(3.1,0)}]
+    \draw[->] (-2.4,0) -- (2.5,0) node[right] {$f/f_1$};
+    \draw[->] (0,-0.6) -- (0,1.5) node[above] {$\tilde{t}_n$};
+    \draw[dashed, blue!60, domain=-2.2:2.2, samples=100] plot (\x, {1.2*sin(deg(pi*\x/1.5))/(pi*\x/1.5+0.0001)});
+    \foreach \n in {-5,-4,-3,-2,-1,0,1,2,3,4,5} {
+      \pgfmathsetmacro{\xx}{\n*0.42}
+      \ifnum\n=0
+        \pgfmathsetmacro{\yy}{1.2}
+      \else
+        \pgfmathsetmacro{\yy}{1.2*sin(deg(pi*\n/3))/(pi*\n/3)}
+      \fi
+      \draw[thick, red!75!black] (\xx,0) -- (\xx,\yy);
+      \fill[red!75!black] (\xx,\yy) circle (1.2pt);
+    }
+    \node[below] at (-0.84,0) {$-2$};
+    \node[below] at (0.84,0) {$2$};
+    \node[below] at (0.42,0) {$1$};
+    \node[below] at (1.68,0) {$4$};
+    \node[below] at (2.1,0) {$5$};
+    \node at (0,-0.95) {(b) $a/d=1/3$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.0]
+  % Triaxial ellipsoid outline
+  \shade[ball color=blue!4, opacity=0.4] (0,0) ellipse (2.5 and 1.45);
+  \draw[thick] (0,0) ellipse (2.5 and 1.45);
+
+  % Middle ellipse (semi-axes a, c) — the only closed geodesic through umbilical points
+  \draw[very thick, red!75!black] (0,0) ellipse (2.5 and 1.45);
+
+  % Equator reference
+  \draw[dashed, gray!55] (2.5,0) arc (0:180:2.5 and 0.42);
+  \draw[thin, gray!65] (-2.5,0) arc (180:360:2.5 and 0.42);
+
+  % Two opposite umbilical points on the front/back silhouette of the (a,c) ellipse
+  \coordinate (U1) at (-1.35, 1.22);
+  \coordinate (U2) at (1.35, -1.22);
+  \coordinate (U3) at (1.35, 1.22);
+  \coordinate (U4) at (-1.35, -1.22);
+
+  % Geodesics issuing from umbilical point U1 converging to opposite umbilical point U2
+  \draw[thick, blue!75!black] (U1) .. controls (-0.8, 0.35) and (0.2, -0.55) .. (U2);
+  \draw[thick, blue!75!black] (U1) .. controls (-1.55, 0.1) and (-0.4, -1.0) .. (U2);
+  \draw[thick, blue!75!black] (U1) .. controls (-0.1, 0.85) and (1.05, 0.05) .. (U2);
+  \draw[thick, blue!75!black] (U1) .. controls (0.65, 1.05) and (1.75, 0.15) .. (U2);
+  \draw[thick, dashed, blue!60!black] (U1) .. controls (-1.9, -0.25) and (-0.9, -1.25) .. (U2);
+
+  % Umbilical points
+  \fill[red!75!black] (U1) circle (2.2pt);
+  \fill[red!75!black] (U2) circle (2.2pt);
+  \fill[gray!80] (U3) circle (1.6pt);
+  \fill[gray!80] (U4) circle (1.6pt);
+\end{tikzpicture}

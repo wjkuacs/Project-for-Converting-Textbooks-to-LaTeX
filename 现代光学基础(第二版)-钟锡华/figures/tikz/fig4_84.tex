@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.92]
+  % 激活介质与谐振腔
+  \fill[red!8] (0,-0.9) rectangle (4.2,0.9);
+  \draw[ultra thick] (0,-1.0) -- (0,1.0) node[above] {$M_1(R_1)$};
+  \draw[ultra thick] (4.2,-1.0) -- (4.2,1.0) node[above] {$M_2(R_2)$};
+  % 往返光束
+  \draw[->,very thick,blue!75!black] (0.1,0.35) -- (4.1,0.35) node[midway,above,font=\footnotesize] {$I_1 \to I_2 = I_1\mathrm{e}^{GL}$};
+  \draw[->,very thick,teal!75!black] (4.1,-0.35) -- (0.1,-0.35) node[midway,below,font=\footnotesize] {$I_1' = R_2 I_1\mathrm{e}^{2GL} \leftarrow I_2'$};
+  \draw[->,very thick,red!75!black] (4.2,0) -- (5.5,0) node[right] {输出};
+  \draw[<->] (0,-1.25) -- (4.2,-1.25) node[midway,below] {$L$};
+\end{tikzpicture}

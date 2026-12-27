@@ -1,0 +1,49 @@
+% 图 8.1.6  康普顿散射的微分截面 (克莱因-仁科公式)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=9.2cm,
+    height=6.2cm,
+    xmin=0, xmax=180,
+    ymin=0, ymax=8.5,
+    xlabel={散射角 $\theta\;(^\circ)$},
+    ylabel={$\mathrm{d}\sigma_{\mathrm{C}}/\mathrm{d}\Omega\;(10^{-26}\,\mathrm{cm}^2/\mathrm{sr})$},
+    xtick={0,30,60,90,120,150,180},
+    ytick={0,2,4,6,8},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+    legend pos=north east,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+  ]
+    % r_e^2 / 2 = (2.8179e-13 cm)^2 / 2 = 3.970e-26 cm^2
+    % 汤姆孙极限 eta = 0
+    \addplot[domain=0:180, samples=120, very thick, black]
+      {3.97*(1 + cos(x)^2)};
+    \addlegendentry{$\eta = 0$（汤姆孙）}
+
+    % eta = 0.1
+    \addplot[domain=0:180, samples=120, thick, blue!75!black]
+      {3.97/(1 + 0.1*(1 - cos(x)))^2 * (1 + cos(x)^2 + 0.1^2*(1 - cos(x))^2/(1 + 0.1*(1 - cos(x))))};
+    \addlegendentry{$\eta = 0.1$}
+
+    % eta = 0.5
+    \addplot[domain=0:180, samples=120, thick, green!55!black, dashed]
+      {3.97/(1 + 0.5*(1 - cos(x)))^2 * (1 + cos(x)^2 + 0.5^2*(1 - cos(x))^2/(1 + 0.5*(1 - cos(x))))};
+    \addlegendentry{$\eta = 0.5$}
+
+    % eta = 1.0
+    \addplot[domain=0:180, samples=120, thick, orange!85!black, dashdotted]
+      {3.97/(1 + 1.0*(1 - cos(x)))^2 * (1 + cos(x)^2 + 1.0^2*(1 - cos(x))^2/(1 + 1.0*(1 - cos(x))))};
+    \addlegendentry{$\eta = 1.0$}
+
+    % eta = 2.0
+    \addplot[domain=0:180, samples=120, thick, red!75!black]
+      {3.97/(1 + 2.0*(1 - cos(x)))^2 * (1 + cos(x)^2 + 2.0^2*(1 - cos(x))^2/(1 + 2.0*(1 - cos(x))))};
+    \addlegendentry{$\eta = 2.0$}
+
+    % eta = 10.0
+    \addplot[domain=0:180, samples=180, thick, purple!75!black, densely dotted]
+      {3.97/(1 + 10.0*(1 - cos(x)))^2 * (1 + cos(x)^2 + 10.0^2*(1 - cos(x))^2/(1 + 10.0*(1 - cos(x))))};
+    \addlegendentry{$\eta = 10$}
+  \end{axis}
+\end{tikzpicture}

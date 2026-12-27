@@ -1,0 +1,49 @@
+% 图1.2.4 计算α粒子散射截面示意图
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    line width=0.6pt
+]
+    % 中心轴线
+    \draw[dashed, dash pattern=on 5pt off 3pt] (-4.0, 0) -- (3.8, 0);
+
+    % 原子核 Ze
+    \fill[black] (0.0, 0) circle (0.055);
+    \node[below] at (0.0, -0.08) {$Ze$};
+
+    % 左侧入射环形面积 dS（椭圆透视）
+    \draw[thick] (-2.95, 0) ellipse (0.24 and 0.68);
+    \draw[thick] (-2.95, 0) ellipse (0.16 and 0.44);
+    \node[below right] at (-2.78, -0.48) {$\mathrm{d}S$};
+
+    % b 和 db 标注
+    \draw[<->] (-2.10, 0) -- (-2.10, 0.44);
+    \node[right] at (-2.08, 0.22) {$b$};
+    \draw[<->] (-1.65, 0.44) -- (-1.65, 0.68);
+    \node[right] at (-1.62, 0.56) {$\mathrm{d}b$};
+    % 辅助水平虚线
+    \draw[dashed, thin] (-2.95, 0.44) -- (-0.45, 0.44);
+    \draw[dashed, thin] (-2.95, 0.68) -- (-0.45, 0.68);
+
+    % 两条入射并散射的轨道（外圈 b+db -> θ-dθ，内圈 b -> θ）
+    \draw[->, thick] (-4.0, 0.44) -- (-2.95, 0.44);
+    \draw[->, thick] (-4.0, 0.68) -- (-2.95, 0.68);
+    \draw[thick] (-2.95, 0.44) .. controls (-0.6, 0.44) and (0.0, 0.46) .. (0.65, 0.78) -- (2.90, 2.05);
+    \draw[thick] (-2.95, 0.68) .. controls (-0.6, 0.68) and (0.1, 0.72) .. (0.85, 1.02) -- (3.00, 1.62);
+
+    % 散射角 θ 与 dθ（从核 O 延长虚线）
+    \draw[dashed, thin] (0.0, 0) -- (2.95, 1.72);
+    \draw[dashed, thin] (0.0, 0) -- (3.05, 1.28);
+    \draw[->] (1.40, 0) arc[start angle=0, end angle=29.5, radius=1.40];
+    \node[right] at (1.44, 0.34) {$\theta$};
+    \draw[<->] (2.25, 0.96) arc[start angle=23, end angle=31, radius=2.45];
+    \node[above left] at (2.30, 1.28) {$\mathrm{d}\theta$};
+
+    % 右侧立体角圆环（透视椭圆环带，斜线填充）
+    \begin{scope}[shift={(3.05, 0)}]
+        \draw[thick, fill=white, pattern=north east lines, pattern color=black!50]
+            (0, 0) ellipse (0.28 and 1.98);
+        \draw[thick, fill=white]
+            (0, 0) ellipse (0.18 and 1.60);
+    \end{scope}
+\end{tikzpicture}

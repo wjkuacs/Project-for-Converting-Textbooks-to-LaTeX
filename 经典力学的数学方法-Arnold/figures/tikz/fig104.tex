@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Left moving frame K
+  \coordinate (OK) at (0,0);
+  \draw[->, thick] (OK) -- (0,1.5);
+  \draw[->, thick] (OK) -- (1.4,0);
+  \draw[->, thick] (OK) -- (-0.65,-0.55);
+  \node[below right] at (0.1,-0.15) {$K$};
+
+  \coordinate (PK) at (0.95,1.2);
+  \fill (PK) circle (1.6pt);
+  \draw[->, thick, blue!75!black] (OK) -- (PK) node[midway, left, inner sep=2pt] {$\bm{Q}(t)$};
+
+  % Right fixed frame k
+  \coordinate (Ok) at (4.3,-0.2);
+  \draw[->, thick] (Ok) -- ++(0,1.5);
+  \draw[->, thick] (Ok) -- ++(1.5,0);
+  \draw[->, thick] (Ok) -- ++(-0.65,-0.55);
+  \node[below right] at ($(Ok)+(0.2,-0.15)$) {$k$};
+
+  % Translated moving frame inside k
+  \coordinate (OD) at (5.7,0.85);
+  \draw[->, gray!70, thin] (OD) -- ++(-0.35,1.05);
+  \draw[->, gray!70, thin] (OD) -- ++(1.05,0.3);
+  \draw[->, gray!70, thin] (OD) -- ++(-0.25,-0.55);
+
+  % Point in k
+  \coordinate (Pk) at (6.5,1.85);
+  \fill (Pk) circle (1.6pt);
+
+  % Vectors r(t), B_t Q(t), q(t)
+  \draw[->, thick, red!75!black] (Ok) -- (OD) node[midway, below right, inner sep=1.5pt] {$\bm{r}(t)$};
+  \draw[->, thick, blue!75!black] (OD) -- (Pk) node[midway, right, inner sep=2pt] {$B_t\bm{Q}(t)$};
+  \draw[->, thick] (Ok) -- (Pk) node[midway, above left, inner sep=1.5pt] {$\bm{q}(t)$};
+
+  % Mapping arrow D_t
+  \draw[->, thick, bend left=20] (1.3,1.35) to node[above] {$D_t$} (5.8,2.05);
+\end{tikzpicture}

@@ -1,0 +1,2401 @@
+\chapter{波动光学引论}
+
+\section{光是一种电磁波}
+
+\subsection{特定波段的电磁波}
+
+光的波动性由大量的光的干涉、衍射和偏振现象和实验所证实，这是19世纪上半叶的事。到了19世纪下半叶，麦克斯韦电磁场理论建立以后，光的电磁理论便随之诞生。光是一种特定波段的电磁波。可见光的波长 $\lambda$ 在 $380\text{--}760\,\mathrm{nm}$，相应的光频按 $f = c/\lambda$ 计算约为 $8\times 10^{14}\text{--}4\times 10^{14}\,\mathrm{Hz}$。虽然在整个电磁波谱中光波仅占有一很窄的波段，它却对人类的生命和生存、人类生活的进程和发展，有着巨大的作用和影响，还由于光在发射、传播和接收方面具有独特的性质，以致很久以来光学作为物理学的一个主要分支一直持续地蓬勃发展着。
+
+\subsection{主要的电磁性质}
+
+光的电磁理论全面地揭示了光波的主要性质，现扼要分列如下，在以后的章节中不免时有引用这其中的某些性质。
+
+\begin{enumerate}
+  \item 光扰动是一种电磁扰动。光扰动随时间变化和随空间分布的规律，遵从麦克斯韦电磁场方程组：
+  \begin{equation}
+    \begin{cases}
+      \nabla \cdot \bm{E} = 0, \\
+      \nabla \times \bm{E} = -\mu\mu_0 \dfrac{\partial \bm{H}}{\partial t}, \\
+      \nabla \cdot \bm{H} = 0, \\
+      \nabla \times \bm{H} = \varepsilon\varepsilon_0 \dfrac{\partial \bm{E}}{\partial t}.
+    \end{cases}
+    \label{eq:2.1}
+  \end{equation}
+  这是普遍的麦克斯韦方程组在介质分区均匀空间中的表现形式，这里没有自由电荷，也没有传导电流，人们称其为自由空间。其中，$\varepsilon$ 是介质的相对介电常数，$\mu$ 是介质的相对磁导率；$\bm{E}(\bm{r},t)$ 表示电场强度矢量，$\bm{H}(\bm{r},t)$ 表示磁场强度矢量。
+
+  \item 光波是一种电磁波。由方程组~\eqref{eq:2.1} 按矢量场论运算规则，推演出以下方程：
+  \begin{equation}
+    \begin{cases}
+      \nabla^2 \bm{E} - \varepsilon\varepsilon_0\mu\mu_0 \dfrac{\partial^2 \bm{E}}{\partial t^2} = 0, \\
+      \nabla^2 \bm{H} - \varepsilon\varepsilon_0\mu\mu_0 \dfrac{\partial^2 \bm{H}}{\partial t^2} = 0,
+    \end{cases}
+    \label{eq:2.2}
+  \end{equation}
+  这里，$\nabla^2$ 称为拉普拉斯算符，其运算功能在直角坐标系中表现为
+  \[\nabla^2 = \nabla \cdot \nabla = \left(\frac{\partial}{\partial x}\bm{i} + \frac{\partial}{\partial y}\bm{j} + \frac{\partial}{\partial z}\bm{k}\right) \cdot \left(\frac{\partial}{\partial x}\bm{i} + \frac{\partial}{\partial y}\bm{j} + \frac{\partial}{\partial z}\bm{k}\right) = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}.\]
+  由此可见，式~\eqref{eq:2.2} 正是波动方程的标准形式，这表明自由空间中交变电磁场的运动和变化具有波动形式，而形成电磁波。不论它是多么复杂的电磁波，其传播速度 $v$ 已被方程制约为
+  \begin{equation}
+    \varepsilon\varepsilon_0\mu\mu_0 = \frac{1}{v^2}, \quad \text{即} \quad v = \frac{1}{\sqrt{\varepsilon\varepsilon_0\mu\mu_0}},
+    \label{eq:2.3}
+  \end{equation}
+  由此获得真空中的电磁波速度公式为
+  \begin{equation}
+    c = \frac{1}{\sqrt{\varepsilon_0\mu_0}},
+    \label{eq:2.4}
+  \end{equation}
+  这里，$\varepsilon_0, \mu_0$ 是两个可以由实验确定的常数，故真空中的波速是一个恒定的值。按数值 $\varepsilon_0 \approx 8.85\times 10^{-12}\,\mathrm{C^2/(N\cdot m^2)}$，$\mu_0 \approx 4\pi\times 10^{-7}\,\mathrm{N/A^2}$，得真空电磁波速 $c \approx 3\times 10^8\,\mathrm{m/s}$。这一巨大的波速与光速的实验值惊人地接近，从而揭示了光就是一种电磁波。由式~\eqref{eq:2.3}、\eqref{eq:2.4} 和式~(1.5)，得材料的光学折射率 $n$ 与电磁常数 $\varepsilon,\mu$ 的关系为
+  \begin{equation}
+    n = \sqrt{\varepsilon\mu},
+    \label{eq:2.5}
+  \end{equation}
+  迄今为止关于折射率的深层微观机制和性质的研究，均从该式出发而展开。
+
+  \item 平面电磁波是自由空间电磁波的基元成分。平面电磁波函数
+  \begin{equation}
+    \begin{cases}
+      \bm{E}(\bm{r},t) = \bm{E}_0 \cos(\omega t - \bm{k}\cdot\bm{r} + \varphi_E), \\
+      \bm{H}(\bm{r},t) = \bm{H}_0 \cos(\omega t - \bm{k}\cdot\bm{r} + \varphi_H),
+    \end{cases}
+    \label{eq:2.6}
+  \end{equation}
+  是满足波动方程~\eqref{eq:2.2} 的，其中 $\bm{k}$ 称作波矢，其方向与平面等相面正交，即 $\bm{k}$ 指向波法线方向，其大小 $k$ 与平面波的空间周期即波长 $\lambda$ 相对应：
+  \[\lambda = \frac{2\pi}{k} \quad \text{或} \quad k = \frac{2\pi}{\lambda}.\]
+
+  \item 光是横波。将平面波函数代入散度方程 $\nabla\cdot\bm{E}=0$、$\nabla\cdot\bm{H}=0$，可以得到 $\bm{k}\cdot\bm{E}=0$、$\bm{k}\cdot\bm{H}=0$，即 $\bm{E}\perp\bm{k}$、$\bm{H}\perp\bm{k}$。这表明电磁场振动方向与波矢方向垂直，位于与波矢正交的平面中。简言之，自由空间中光波是横波。
+
+  \item 电场与磁场之间的正交性和同步性。将平面波函数代入旋度方程 $\nabla\times\bm{E} = -\mu\mu_0\frac{\partial\bm{H}}{\partial t}$，可以导出
+  \begin{equation}
+    \mu\mu_0\bm{H} = \frac{1}{\omega}\bm{k}\times\bm{E},
+    \label{eq:2.7}
+  \end{equation}
+  进而得
+  \begin{equation}
+    \bm{H}\perp\bm{E}, \quad \varphi_H = \varphi_E, \quad \sqrt{\mu\mu_0}\,H_0 = \sqrt{\varepsilon\varepsilon_0}\,E_0.
+    \label{eq:2.7p}
+  \end{equation}
+  这表明，振荡着的电场与磁场，彼此之间在方向上是时时正交的，$\bm{E},\bm{H},\bm{k}$ 三者方向构成一个右手螺旋，即 $(\bm{E}\times\bm{H})\parallel\bm{k}$，如图~\ref{fig:2.1} 所示；相位是相等的，两者变化步调是一致的；振幅之间有一个简单的比例关系。
+
+  \begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.52\textwidth}
+      \centering
+      \input{figures/tikz/fig2_1.tex}
+      \caption{光的横波性}\label{fig:2.1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.44\textwidth}
+      \centering
+      \input{figures/tikz/fig2_2.tex}
+      \caption{光波场中 $\bm{E},\bm{H}$ 变化的同步性}\label{fig:2.2}
+    \end{minipage}
+  \end{figure}
+
+  \item 电磁波能流密度——坡印亭矢量。伴随着波的传播必定有能量的传输，电磁波或光波也是如此，即光波携带能量离开光源而向外辐射。人们称这种有定向能流离源远行的电磁场或光场为辐射场或电磁辐射。经推导，电磁波能流密度矢量为
+  \[\bm{S}(\bm{r},t) = \bm{E}(\bm{r},t)\times\bm{H}(\bm{r},t),\]
+  简写为
+  \begin{equation}
+    \bm{S} = \bm{E}\times\bm{H},
+    \label{eq:2.8}
+  \end{equation}
+  称为\textbf{坡印亭矢量}（Poynting vector），其单位是 $\mathrm{W/m^2}$，且电磁能流方向与波法线方向一致，即 $\bm{S}\parallel\bm{k}$。当 $\bm{E}$ 反向时，$\bm{H}$ 也随之反向，维持了 $\bm{S}$ 方向始终不变地沿 $\bm{k}$ 方向辐射。换言之，$\bm{E}(t),\bm{H}(t)$ 相位的一致性，保证了 $\bm{E}(t)\times\bm{H}(t)$ 方向总是指向 $\bm{k}$ 方向，这是辐射场应当具备的一个基本性质，如图~\ref{fig:2.2} 所示。
+\end{enumerate}
+
+\subsection{光强——平均电磁能流密度}
+
+理论上或实际上，人们更关心平均电磁能流密度值，况且对于光波，其频率极高，难以观测其瞬时能流密度值。现在我们来推导平均能流密度值 $\overline{S}$ 与电磁振荡幅值 $E_0,H_0$ 的关系：
+\begin{align}
+  \overline{S} &= \frac{1}{T}\int_0^T |\bm{E}\times\bm{H}|\,\mathrm{d}t = \frac{1}{T}\int_0^T EH\,\mathrm{d}t \quad (\text{利用 }\bm{E},\bm{H}\text{ 的正交性}) \nonumber\\
+  &= \frac{1}{2}E_0 H_0 = \frac{1}{2}\sqrt{\frac{\varepsilon\varepsilon_0}{\mu\mu_0}}\,E_0^2.
+  \label{eq:2.9}
+\end{align}
+这最后一步是利用了 $E_0$ 与 $H_0$ 之间的比例关系~\eqref{eq:2.7p}。在光学中，平均电磁能流密度称作\textbf{光强}，记为 $I$。光强是波动光学中一个十分重要的物理量，一个基本原因在于它是一个可观测量。考虑到在光频段，介质分子的磁化机构几乎冻结，磁导率 $\mu \approx 1$，于是折射率 $n \approx \sqrt{\varepsilon}$，故光强与电磁场振幅的关系表示为
+\begin{equation}
+  I = \frac{1}{2}\sqrt{\frac{\varepsilon_0}{\mu_0}}\,n E_0^2 \propto n E_0^2.
+  \label{eq:2.10}
+\end{equation}
+如果在同一介质中研究光强的空间分布，人们干脆就以 $I = E_0^2$ 度量光强，即以相对光强表示光强的分布和变化。如果在不同介质中比较光强，则不应当忘记前面的折射率因子，这时必须以
+\[I = n E_0^2\]
+度量光强，用以考量光强的分布和变化。
+
+\subsection{自然光的偏振结构}
+
+光是横波，在与传播方向正交的 $(xy)$ 横平面中，电场矢量 $\bm{E}(t)$ 或磁场矢量 $\bm{H}(t)$ 的振动取向结构，即称作光的\textbf{偏振结构}。图~\ref{fig:2.1} 显示的是\textbf{线偏振光}（linear polarization）——随时间推移，$\bm{E}(t)$ 或 $\bm{H}(t)$ 振动方向始终不变。在光学文献中，通常称 $\bm{E}$ 与传播方向 $\bm{k}$ 决定的平面为偏振面。显然，对线偏振光而言，其偏振面的空间取向是始终不变的。在概念上，线偏振光可以被看作偏振结构的基元成分，其他复杂的偏振结构被看作某些线偏振光的组合或合成。
+
+而实际上，各种光源比如太阳、钠光灯、汞灯和各种火源发射的光波是一组偏振随机波，其在观测时间中表现出来的偏振结构如图~\ref{fig:2.3} 所示，它被称作\textbf{自然光}（natural light）。概括地说，自然光是大量的不同取向的、彼此无关的、无优势取向的线偏振光的组合。自然光具有轴对称性。这里所谓“彼此无关”是指自然光中那些不同取向的线偏振光之间无特定的相位差，或者说，它们之间的相位关联也是完全随机的。这一点在考察自然光的光强问题时必须注意到。设自然光的总光强为 $I_0$，宏观上看每个线偏振光的光强均为 $i_0$，则 $I_0 = N i_0$，这里 $N$ 是个大数。我们也可将自然光中所包含的大量线偏振光作正交分解，如图~\ref{fig:2.4} 所示，得到两个正交方向的光强 $I_x,I_y$，则总光强 $I_0$ 与正交分光强 $I_x,I_y$ 的关系为
+\[I_x + I_y = I_0, \quad I_x = I_y,\]
+故
+\begin{equation}
+  I_x = I_y = \frac{1}{2}I_0.
+  \label{eq:2.11}
+\end{equation}
+这表明，对自然光而言，任意两个正交分光强 $I_x$ 或 $I_y$ 是其总光强 $I_0$ 的一半，而且，那两个正交扰动 $E_x(t)$ 与 $E_y(t)$ 之间无确定的相位差。这些结论在随后论及光波叠加的相干条件和标量波衍射理论时将要用到，至于光的其他偏振结构、基本性质和偏振元件等内容将在 2.14 节偏振光引论中介绍。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig2_3.tex}
+    \caption{自然光}\label{fig:2.3}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig2_4.tex}
+    \caption{自然光的正交分解}\label{fig:2.4}
+  \end{minipage}
+\end{figure}
+
+\section{定态光波\quad 复振幅描述}
+
+\subsection{定态波与脉冲波}
+
+广义上说，扰动在空间的传播即运动状态在空间的传播，形成波动。扰动同时到达的空间各点形成一个等相面。按等相面的形貌特点，产生各种对波的称谓，比如平面波，对应平行光束；球面波，对应同心光束；还有更复杂的波，例如激光腔发射的高斯光束，在其细腰处其等相面是平面，在远场处其等相面近似为球面，而在中间地带其等相面就是一个由平面逐渐向球面过渡的曲面。
+
+按时间尺度衡量，波可分为定态波与脉冲波。凡在观测时间中，光源持续且稳定地发光，则波场中各点皆以同一频率作稳定的振荡，这种波称为\textbf{定态波}（stationary wave），其传播的时空图像如图~\ref{fig:2.5}(a) 所示，是一个长长的波列随时间在空间推移。简言之，定态波场中各点扰动具有两个特点——频率单一，振幅稳定。与定态波相比较而存在的是\textbf{脉冲波}——光源在极短时间中发光，以致波形局限于一小区域，称其为\textbf{波包}（wave packet），其传播的时空图像如图~\ref{fig:2.5}(b) 所示，是一个尖锐的波包按一定重复频率随时间在空间推移。当然，上述持续或短暂的时间概念是相对的，相对光扰动的周期 $T$ 而言的。我们知道，对于可见光，$T \approx 10^{-14}\,\mathrm{s} = 10\,\mathrm{fs}$（飞秒），而普通光源即使从微观时间尺度看，其一次持续发光时间量级 $\tau \approx 10^{-8}\,\mathrm{s}$，这相当于激发了一个长波列内含 $10^6$ 个周期，这种情况就可视为定态了。如果一次发光时间在 $10^{-12}\,\mathrm{s}$，即 $1\,\mathrm{ps}$（皮秒）量级，就当是脉冲光了。目前，超短脉冲激光已经达到的国际水平是 $100\,\mathrm{fs}$，已有定型产品，而实验室水平的最高记录是 $4.5\,\mathrm{fs}$。如此瞬间的脉冲光常伴有极高的脉冲功率，经聚焦其光强竟可达 $10^{16}\,\mathrm{W/cm^2}$ 量级；如此短暂的光，有很宽的频谱。基于这两点，超强超短脉冲激光已经成为宽带谱研究、瞬态谱研究和非线性光学研究的强有力工具。如果再将其聚焦于极细小的光斑或光束，有望成为细胞手术或分子生物技术的得力手段。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_5.tex}
+  \caption{波动图像}\label{fig:2.5}
+\end{figure}
+
+\subsection{定态光波的标量表示}
+
+光是电磁波，涉及两个交变的矢量场 $\bm{E}(P,t)$、$\bm{H}(P,t)$ 的变化和分布，故光的传播理论应当是矢量波的形式。鉴于 $\bm{E}$ 与 $\bm{H}$ 之间在相位、振幅和偏振方向上有确定的关系，允许人们选其一为代表作为光矢量，通常选择电场强度矢量 $\bm{E}$ 为光矢量，这其中还有一个实际背景，那就是光与物质相互作用过程中扮演主角的是电场，比如光合作用、视觉效应、光电效应和光热效应等等，其中发生的物理过程主要是电场与分子、原子或电子的相互作用，这是因为光频极高，介质的磁化机构几乎冻结。这样，光波传播行为就被简化为以单一矢量波 $\bm{E}(P,t)$ 来描述。再考量到 $\bm{E}$ 有三个分量 $(E_x,E_y,E_z)$，各分量遵从的是同一形式的波动方程~\eqref{eq:2.2}，比如对 $E_x(P,t)$，其波动方程形式为
+\[\frac{\partial^2 E_x}{\partial x^2} + \frac{\partial^2 E_x}{\partial y^2} + \frac{\partial^2 E_x}{\partial z^2} - \varepsilon\varepsilon_0\mu\mu_0\frac{\partial^2 E_x}{\partial t^2} = 0.\]
+于是，又允许我们选择其中一个分量作为代表，将矢量波动方程~\eqref{eq:2.2} 形式转化为标量波动方程
+\begin{equation}
+  \nabla^2 U - \frac{1}{v^2}\frac{\partial^2 U}{\partial t^2} = 0,
+  \label{eq:2.12}
+\end{equation}
+其中标量符号 $U$，可以理解为电场矢量中的任一分量。综上所述，经过以上若干方面的物理考虑，我们简化了对光波场的数学描写，以此为基础建立起光传播的标量波理论。现将上述简化处理示意如下：
+\[\begin{array}{ccccccc}
+\text{电磁场} & & \text{光矢量} & & \text{分量} & & \text{标量} \\ \hline
+\bm{E}(P,t) & \longrightarrow & \bm{E}(P,t) & \longrightarrow & \begin{cases} E_x(P,t) \\ E_y(P,t) \\ E_z(P,t) \end{cases} & \Longrightarrow & U(P,t). \\
+\bm{H}(P,t) & & & & & &
+\end{array}\]
+光传播的标量波理论或标量波处理方法，是一个初级理论而适用于很多场合。在某些情况下，比如论述光波叠加的相干条件、偏振光学等问题时，我们自然要注意到光的横波性。
+
+我们选择简谐波为定态光波的基元成分，其标量波函数的最为一般的形式为
+\begin{equation}
+  U(P,t) = A(P)\cos\bigl(\omega t - \varphi(P)\bigr).
+  \label{eq:2.13}
+\end{equation}
+它体现了定态波振幅稳定、频率单一的特点。不过振幅 $A(P)$ 虽然不随时间改变，却可能是场点 $P$ 位置的函数。相位函数 $\varphi(P)$ 自然随场点位置而变化，正是相位函数体现了波动性。
+
+\subsection{波函数的复数表示}
+
+为了运算和理论分析上的方便，常将简谐波函数的实数形式~\eqref{eq:2.13} 变换为复数形式，两者的对应关系是
+\begin{equation}
+  U(P,t) = A(P)\cos\bigl(\omega t - \varphi(P)\bigr) \Longleftrightarrow \tilde{U}(P,t) = A(P)\mathrm{e}^{-\mathrm{i}(\omega t - \varphi(P))},
+  \label{eq:2.14}
+\end{equation}
+即复数的模对应振幅，复数的辐角对应相位。这里选择 $\mathrm{e}^{-\mathrm{i}(\omega t - \varphi)}$ 而非 $\mathrm{e}^{+\mathrm{i}(\omega t - \varphi)}$ 是为了使相位函数 $\varphi(P)$ 在复数的辐角中取正号。值得指出的是，对应关系不是相等关系，量的对应服务于运算的对应，只有在对应的运算操作及其结果中，才能显示当初建立对应关系的合理性和优越性。目前，简谐波函数的复数表示，将运用于光波干涉和衍射理论中。我们写出三种典型的波——平面简谐波、球面简谐波和柱面简谐波的波函数及其复数形式：
+\begin{align}
+  \text{平面简谐波}\quad & U(\bm{r},t) = A\cos(\omega t - \bm{k}\cdot\bm{r} - \varphi_0), \nonumber\\
+  & \tilde{U}(\bm{r},t) = A\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}\cdot\mathrm{e}^{-\mathrm{i}\omega t}; \quad (\text{设 }\varphi_0 = 0) \label{eq:2.15}\\
+  \text{球面简谐波}\quad & U(\bm{r},t) = \frac{a_1}{r}\cos(\omega t - kr - \varphi_0), \nonumber\\
+  & \tilde{U}(\bm{r},t) = \frac{a_1}{r}\mathrm{e}^{\mathrm{i}kr}\cdot\mathrm{e}^{-\mathrm{i}\omega t}; \quad (\text{设 }\varphi_0 = 0) \label{eq:2.16}\\
+  \text{柱面简谐波}\quad & U(r,t) = \frac{b_1}{\sqrt{r}}\cos(\omega t - kr - \varphi_0), \nonumber\\
+  & \tilde{U}(r,t) = \frac{b_1}{\sqrt{r}}\mathrm{e}^{\mathrm{i}kr}\cdot\mathrm{e}^{-\mathrm{i}\omega t}. \quad (\text{设 }\varphi_0 = 0) \label{eq:2.17}
+\end{align}
+
+\subsection{复振幅概念}
+
+对于定态波，时间频率单一，在波函数表达式中 $\mathrm{e}^{-\mathrm{i}\omega t}$ 靠边陪立，这在式~\eqref{eq:2.15}、\eqref{eq:2.16} 和式~\eqref{eq:2.17} 三个式子中显而易见。而振幅的空间分布 $A(P)$ 和相位的空间分布 $\varphi(P)$，正是我们关注的重点，因为它们体现了定态波场的主要特征，从而反映出定态波场的多样性。为此，人们引入\textbf{复振幅}（complex amplitude），定义为
+\begin{equation}
+  \tilde{U}(P) = A(P)\mathrm{e}^{\mathrm{i}\varphi(P)},
+  \label{eq:2.18}
+\end{equation}
+用以统一地概括波场的振幅分布和相位分布。凡是分析定态波场就是分析复振幅分布，今后我们将经常与复振幅打交道。
+
+\subsection{平面波复振幅及其特点}
+
+按复振幅定义，由式~\eqref{eq:2.15} 便可确定平面波复振幅表达式为
+\begin{equation}
+  \tilde{U}(\bm{r}) = A\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}} = A\mathrm{e}^{\mathrm{i}(k_x x + k_y y + k_z z)} = A\mathrm{e}^{\mathrm{i}k(\cos\alpha\cdot x + \cos\beta\cdot y + \cos\gamma\cdot z)},
+  \label{eq:2.19}
+\end{equation}
+可见，平面波复振幅具有两个特点：振幅为常数，与场点位置无关；相位分布是场点位置的线性函数，简称为\textbf{线性相因子}。而线性相因子的系数 $(k_x,k_y,k_z)$ 或 $(\cos\alpha,\cos\beta,\cos\gamma)$ 与平面波的传播方向一一对应，即
+\[\text{线性相因子系数} \Longleftrightarrow \text{传播方向}.\]
+这里 $(k_x,k_y,k_z)$ 是平面波特征矢量——波矢 $\bm{k}$ 的三个分量，于是
+\begin{equation}
+  \sqrt{k_x^2 + k_y^2 + k_z^2} = k = \frac{2\pi}{\lambda}.
+  \label{eq:2.20}
+\end{equation}
+我们强调平面波复振幅具有线性相因子的特点，是为了今后对复杂波场的分解分析：在一些复杂波场的理论分析中，如果出现了常数振幅且具有线性相因子的复振幅成分，便可以确定它代表着一种平面波成分，其传播方向可由该线性系数确定。图~\ref{fig:2.6} 图示了作为平面波特征矢量的波矢 $\bm{k}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_6.tex}
+  \caption{平面波特征矢量——波矢 $\bm{k}$}\label{fig:2.6}
+\end{figure}
+
+\subsection{球面波复振幅及其特点}
+
+\begin{enumerate}
+  \item \textbf{发散球面波}。如图~\ref{fig:2.7}(a) 所示，其复振幅表达式为
+  \begin{equation}
+    \tilde{U}(P) = \frac{a_1}{r}\mathrm{e}^{\mathrm{i}kr} = \frac{a_1}{\sqrt{x^2+y^2+z^2}}\mathrm{e}^{\mathrm{i}k\sqrt{x^2+y^2+z^2}}.
+    \label{eq:2.21}
+  \end{equation}
+  可见，对于球面波，其振幅系数和相因子均是场点位置 $(x,y,z)$ 的较为复杂的函数。
+
+  \item \textbf{会聚球面波}。如图~\ref{fig:2.7}(b) 所示，会聚球面波的复振幅表达式为
+  \begin{equation}
+    \tilde{U}(P) = \frac{a_1}{r}\mathrm{e}^{-\mathrm{i}kr}, \quad r = \sqrt{x^2+y^2+z^2}.
+    \label{eq:2.22}
+  \end{equation}
+  与发散球面波的区别仅在相因子由正号改为负号。这一点可以这样理解：对于球面波，虽然不像平面波那样有一个恒矢量 $\bm{k}$，但可以引入局域波矢 $\bm{k}$，代表 $P$ 点及其邻近小面元的法线方向或能流方向。于是，我们就可以借用平面波的相因子函数形式 $\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{r}}$，对于发散球面波，场点 $P$ 的位矢 $\bm{r}$ 与波矢 $\bm{k}$ 平行，故 $\bm{k}\cdot\bm{r} = kr$；对于会聚球面波，$\bm{r}$ 与 $\bm{k}$ 反平行，故 $\bm{k}\cdot\bm{r} = -kr$。这与物理图像上的直观理解是一致的，因为对于会聚于 $Q$ 点的球面波来说，越靠近点源即 $r$ 越小，相位应当越落后，这与式~\eqref{eq:2.22} 给出的结果是相符的。
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/tikz/fig2_7.tex}
+    \caption{球面波}\label{fig:2.7}
+  \end{figure}
+
+  \item \textbf{轴外点源情形}。在多个点源同时存在的情况下，显然只能有一个点源可以选择为坐标系的原点，即轴外点源是更为一般的情况。在直角坐标系中，场点 $P(x,y,z)$，设点源 $Q(x_0,y_0,z_0)$，于是，球面波复振幅表达为
+  \begin{equation}
+    \tilde{U}(P) = \frac{a_1}{r}\mathrm{e}^{\pm\mathrm{i}kr}, \quad r = \sqrt{(x-x_0)^2 + (y-y_0)^2 + (z-z_0)^2}.
+    \label{eq:2.23}
+  \end{equation}
+  其中，相因子的 $\pm$ 号反映了球面波的聚散性，$+$ 号对应发散球面波，$-$ 号对应会聚球面波；聚散中心位置为 $(x_0,y_0,z_0)$。
+\end{enumerate}
+
+\subsection{光强与复振幅的关系}
+
+当我们从理论上知道了复振幅函数 $\tilde{U}(P)$，就可以获得可观测量光强的空间分布：
+\begin{equation}
+  I(P) = \tilde{U}(P)\cdot\tilde{U}^*(P) = A^2(P),
+  \label{eq:2.24}
+\end{equation}
+这里，$\tilde{U}^*$ 是 $\tilde{U}$ 的复共轭：
+\begin{equation}
+  \tilde{U}^*(P) = A(P)\mathrm{e}^{-\mathrm{i}\varphi(P)}.
+  \label{eq:2.25}
+\end{equation}
+
+\section{波前函数}
+
+\subsection{广义波前概念}
+
+波场中存在一系列等相面或称作波面，最初人们将跑在最前面的那个波面称为\textbf{波前}（wavefront）。其实，对于定态波无所谓跑在最前面的波面。更为重要的一点是，决定光波被接收的效果的，是那个到达接收平面 $(xy)$ 上的光场 $\tilde{U}(x,y)$，如图~\ref{fig:2.8} 所示。接收面可能是屏幕、感光胶片、全息干版，或光电管列阵、光纤面板，或视网膜，或紧贴于透镜的前后两个平面，等等，总之，与接收面上的物质材料或元件直接发生相互作用的光扰动是复振幅分布函数 $\tilde{U}(x,y)$，显然 $(xy)$ 平面通常不是等相面。从物理学一贯倡导的“直接作用”的观点看，等相面是何种形貌的问题，在这里已经不重要了。在现代光学中，所谓的波前指的就是那个与接收平面直接打交道的光场 $\tilde{U}(x,y)$，也称它为\textbf{波前函数}。与经典波前概念不同，这是一个广义波前概念。在波动光学的现代发展中，对波前概念作这样的推广是十分必要的，至少在语言表述上显得更直截了当。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_8.tex}
+  \caption{广义波前 $\tilde{U}(x,y)$}\label{fig:2.8}
+\end{figure}
+
+\subsection{波前光学概述}
+
+波前分析贯穿本书而成为一条主线或主脉络，这包括：
+\begin{itemize}
+  \item 波前的描述与识别（description \& recognition of wavefront）；
+  \item 波前的叠加与干涉（superposition \& interference of wavefront）；
+  \item 波前的变换与分解（transformation \& resolution of wavefront）；
+  \item 波前的记录与再现（holography \& reconstruction of wavefront）。
+\end{itemize}
+在20世纪90年代，兴起了波前工程（wavefront engineering），其中光束整形术（beam shaping）就属于波前工程中的一项课题。
+
+总之，从现代光学的眼光审视，波动光学就是波前光学。有了 2.1 节和 2.2 节在概念上和数学上的准备，从现在开始我们可以切入波前分析的主题。
+
+\subsection{平面或球面波前函数及其共轭波前}
+
+\begin{enumerate}
+  \item 某一列平面波，其传播方向平行 $(xz)$ 平面，且与 $z$ 轴夹角为 $\theta$，参见图~\ref{fig:2.9}。试写出其波前函数。先分析波矢 $\bm{k}_1$ 的三个分量：
+  \[k_{1x} = k\sin\theta, \quad k_{1y} = 0, \quad k_{1z} = k\cos\theta.\]
+  再根据式~\eqref{eq:2.19} 确定该列平面波在 $z=0$ 平面上的波前函数为
+  \begin{equation}
+    \tilde{U}_1(x,y) = A\mathrm{e}^{\mathrm{i}k\sin\theta\cdot x}.
+    \label{eq:2.26}
+  \end{equation}
+
+  \item 试分析与 $\tilde{U}_1$ 波共轭的是一列怎样的波？首先写出待分析波的波前函数为
+  \[\tilde{U}_2(x,y) = \tilde{U}_1^*(x,y) = A\mathrm{e}^{-\mathrm{i}k\sin\theta\cdot x},\]
+  即
+  \begin{equation}
+    \tilde{U}_2(x,y) = A\mathrm{e}^{\mathrm{i}k\sin(-\theta)\cdot x}.
+    \label{eq:2.27}
+  \end{equation}
+  从其波前函数的特征，我们可以断定，$\tilde{U}_2$ 波是一列传播方向平行于 $(xz)$ 平面且与 $z$ 轴夹角为 $-\theta$ 的平面波。如图~\ref{fig:2.9} 所示，一对倾斜方向对称的平面波互为共轭波前（这里约定传播方向由左向右，即 $k_z > 0$）。
+
+  \begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.47\textwidth}
+      \centering
+      \input{figures/tikz/fig2_9.tex}
+      \caption{平面波及其共轭波前}\label{fig:2.9}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.47\textwidth}
+      \centering
+      \input{figures/tikz/fig2_10.tex}
+      \caption{球面波及其共轭波前}\label{fig:2.10}
+    \end{minipage}
+  \end{figure}
+
+  \item 轴上有一个点光源 $Q$，其位置坐标为 $(0,0,-R)$，参见图~\ref{fig:2.10}。试写出相应的球面波前函数。这是一列发散球面波，根据式~\eqref{eq:2.23}，并注意到 $x_0 = y_0 = 0$，$z_0 = -R$，$z = 0$，写出其波前函数为
+  \begin{equation}
+    \tilde{U}_3(x,y) = \frac{a_1}{r}\mathrm{e}^{\mathrm{i}kr}, \quad r = \sqrt{x^2+y^2+R^2}.
+    \label{eq:2.28}
+  \end{equation}
+
+  \item 试分析与 $\tilde{U}_3$ 波共轭的是一列怎样的波？首先，我们容易地写出待求的波前函数为
+  \begin{equation}
+    \tilde{U}_4(x,y) = \tilde{U}_3^*(x,y) = \frac{a_1}{r}\mathrm{e}^{-\mathrm{i}kr}, \quad r = \sqrt{x^2+y^2+R^2}.
+    \label{eq:2.29}
+  \end{equation}
+  由其相因子的负号，可断定 $\tilde{U}_4$ 波是一列会聚球面波；由 $r$ 的表达式，可断定其会聚中心 $Q'$ 位于轴上，位置坐标为 $(0,0,R)$，如图~\ref{fig:2.10} 所示。可见，$Q,Q'$ 是以平面 $(xy)$ 为镜像对称的。普遍地说，凡以 $(xy)$ 面为镜像对称的一对点源，它们的波前函数是互为共轭的。当然，光波传播的主方向已被约定为自左向右。
+\end{enumerate}
+
+\subsection{提示}
+
+上述十分简朴的四个问题，不仅其具体结果具有一定的普遍意义，而且其提问的方式正体现了“波前的描述与识别”大意，这就是：给定波的类型和特征，要求能写出其波前函数；反过来从已知波前函数中，分析出相应的波的类型和特征。示意如下：
+\[\text{波的类型和特征} \rightleftharpoons \text{波前函数}.\]
+
+\begin{example}
+已知一列波长为 $\lambda$ 的光波，在 $(xy)$ 接收面上的波前函数为
+\[\tilde{U}(x,y) = A\mathrm{e}^{-\mathrm{i}2\pi f x},\]
+其中常量 $f$ 的单位为 $\mathrm{mm}^{-1}$，试分析与该波前函数相联系的波的类型和特征。
+\end{example}
+\begin{proof}[解]
+一眼看出该波前相因子是一个线性相因子，故可断定它代表了一列平面波；为了进一步确定该平面波的传播方向，现将波前函数改写为含波数 $k$ 的形式，以便与平面波前函数的标准形式~\eqref{eq:2.19} 对照：
+\[\tilde{U}(x,y) = A\mathrm{e}^{-\mathrm{i}\frac{2\pi}{\lambda}f\lambda x} = A\mathrm{e}^{-\mathrm{i}k(f\lambda x)},\]
+可见，这是一列传播方向平行 $(xz)$ 面，即 $k_y = 0$ 的平面波，与 $z$ 轴夹角 $\theta$ 满足
+\[\sin\theta = -f\lambda \quad \text{或} \quad k_x = -2\pi f,\]
+它表示一束向下倾斜、倾角为 $\theta$ 的平行光束。由于光波长已被确定为 $\lambda$，故波矢的 $z$ 分量 $k_z$ 由方程 $k_x^2 + k_z^2 = k^2 = \left(\frac{2\pi}{\lambda}\right)^2$ 确定为
+\[k_z = \sqrt{k^2 - k_x^2} = 2\pi\sqrt{\frac{1}{\lambda^2} - f^2}. \]
+\end{proof}
+
+\section{球面波向平面波的转化}
+
+\subsection{概述——球面波、平面波的理论地位}
+
+从定态波的标量表示开始，历经复数波函数、复振幅，直到目前的波前函数，我们一直将平面简谐波和球面简谐波作为对象，给予认真的描述和定量分析，这不仅只具有演练的意义，实际上在我们心目中已经选定平面简谐波或球面简谐波，作为复杂波场的基元成分。球面波，或来自实际的点源，或来自波前上的次波源。点源在波动光学中的地位，如同质点模型在力学、点电荷模型在电学中的地位那样，是构建整个理论体系的基石。如此看来，选择球面波作为基元成分倒是自然的，经典波动光学就基于这一思想方法，研究波的叠加和干涉，并形成了球面波衍射理论。而在现代光学中，选择平面波为基元成分，将任意复杂的波前分解为一系列平面波前的叠加，从而形成了平面波衍射理论。这些内容在随后的章节中将详加论述。
+
+平面波与球面波，在一定条件下是可以互相转化的。比如，平面波经透镜聚散，可以转化为球面波；球面波在一定远距离以外，可具有平面波的特点。这后一个问题，正是本节主题。
+
+\subsection{傍轴条件或振幅条件——$z^2 \gg \rho^2$}
+
+参见图~\ref{fig:2.11}，左侧 $(x_0y_0)$ 平面称为源面，其上可能存在若干乃至大量的点源；右侧 $(xy)$ 平面称为场面，正是人们感兴趣的接收平面；从源面至场面的纵向距离为 $z$，这中间无透镜或其他光学元件。故本图是研究光波在自由空间传播的一个典型构图。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_11.tex}
+  \caption{考察球面波向平面波的转化}\label{fig:2.11}
+\end{figure}
+
+考量一点源 $O$ 位于轴上，即 $O(0,0)$，发出的球面波到达 $(xy)$ 面的情况，其波前函数为
+\[\tilde{U}(x,y) = \frac{a_1}{r}\mathrm{e}^{\mathrm{i}kr},\]
+这里，
+\begin{equation}
+  r = \sqrt{z^2+x^2+y^2} = z + \frac{x^2+y^2}{2z} - \frac{(x^2+y^2)^2}{8z^3} + \cdots,
+  \label{eq:2.30}
+\end{equation}
+其中，$(x^2+y^2) = \rho^2$ 的几何意义是横向接收范围的量度。若横向接收范围远小于纵向距离 $z$，即
+\begin{equation}
+  z^2 \gg \rho^2,
+  \label{eq:2.31}
+\end{equation}
+则波前函数中的振幅系数可近似为
+\[\frac{a_1}{r} \approx \frac{a_1}{z},\]
+而相因子函数不许可轻易丢弃 $r$ 展开式中的二次项，它应当被保留下来，即
+\[\mathrm{e}^{\mathrm{i}kr} \approx \mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2z}}\cdot\mathrm{e}^{\mathrm{i}kz}.\]
+于是，在式~\eqref{eq:2.31} 得以满足的条件下，轴上点源发射的球面波，传播到接收面的波前函数为
+\begin{equation}
+  \tilde{U}(x,y) \approx \frac{a_1}{z}\cdot\mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2z}}\cdot\mathrm{e}^{\mathrm{i}kz}.
+  \label{eq:2.32}
+\end{equation}
+显然，它具有平面波前的振幅特点，即振幅为一常数，与场点 $(x,y)$ 无关；但不具备平面波的线性相因子特点，现在保留下来的是一个二次相因子。故称式~\eqref{eq:2.31} 为\textbf{傍轴条件}或\textbf{振幅条件}。
+
+\subsection{远场条件或相位条件——$z\lambda \gg \rho^2$}
+
+在相因子中，多大的相位差才可以作为小量而被忽略呢？当相位差满足
+\begin{equation}
+  \Delta\varphi \ll \pi \quad \text{时，有} \quad \Delta\varphi \approx 0.
+  \label{eq:2.33}
+\end{equation}
+这是一般原则。结合目前情况，当
+\[k\frac{x^2+y^2}{2z} \ll \pi\]
+时，相因子许可近似为
+\[\mathrm{e}^{\mathrm{i}kr} \approx \mathrm{e}^{\mathrm{i}kz}.\]
+但是，为谨慎起见，振幅系数仍须保留二次项，即
+\[\tilde{U}(x,y) \approx \frac{a_1}{z + \frac{x^2+y^2}{2z}}\mathrm{e}^{\mathrm{i}kz}.\]
+可见，此时波前函数的相因子与横向位置 $(x,y)$ 无关，相当于一列正入射的平面波（这是点源处于轴上的特例），而振幅系数并不保持为一常数。故以上不等式被称作\textbf{远场条件}或\textbf{相位条件}。考虑到 $k = 2\pi/\lambda$，$x^2+y^2 = \rho^2$，改写远场条件为更简洁的形式：
+\begin{equation}
+  z\lambda \gg \rho^2.
+  \label{eq:2.34}
+\end{equation}
+其中显示出波长一量，这说明远场条件真正体现出了波动性。
+
+综合以上两方面，只有当傍轴条件和远场条件同时得以满足时，波前函数才成为
+\[\tilde{U}(x,y) = \frac{a_1}{z}\mathrm{e}^{\mathrm{i}kz},\]
+代表一列正入射的平面波，或者说，这时球面波才完全转变为平面波。
+
+\subsection{两个条件的比较}
+
+在横向接收范围 $\rho$ 给定情况下，既然傍轴条件和远场条件都是对纵向距离 $z$ 提出了要求，那就可以比较两者的远近，看看哪个条件要求 $z$ 更远，从而也就包含了另一个条件。先看两个例子。
+
+\begin{example}
+对于光波，设波长 $\lambda \sim 500\,\mathrm{nm}$，横向接收范围 $\rho \sim 1\,\mathrm{mm}$，确定“$\gg$”为 $50$ 倍，试分别求出傍轴条件下的纵向距离 $z_{\mathrm{p}}$ 和远场条件下的纵向距离 $z_{\mathrm{f}}$。
+\end{example}
+\begin{proof}[解]
+根据式~\eqref{eq:2.31} 和式~\eqref{eq:2.34}，分别得
+\[z_{\mathrm{p}} \approx \sqrt{50}\,\rho = \sqrt{50}\times 1\,\mathrm{mm} \approx 1\,\mathrm{cm},\]
+\[z_{\mathrm{f}} \approx 50\frac{\rho^2}{\lambda} = 50\left(\frac{\rho}{\lambda}\right)\rho = 50\times(2\times 10^3)\times 1\,\mathrm{mm} = 100\,\mathrm{m}.\]
+显然，此时 $z_{\mathrm{f}} \gg z_{\mathrm{p}}$，这源于光波长极短，以致 $\rho/\lambda$ 带来了高倍率。 
+\end{proof}
+
+\begin{example}
+对于声波，设波长 $\lambda \sim 1\,\mathrm{m}$，横向范围 $\rho \sim 10\,\mathrm{cm}$，则纵向距离 $z_{\mathrm{p}}$ 和 $z_{\mathrm{f}}$ 分别为：
+\end{example}
+\begin{proof}[解]
+\[z_{\mathrm{p}} \approx \sqrt{50}\,\rho \approx 70\,\mathrm{cm}, \quad z_{\mathrm{f}} \approx 50\frac{\rho^2}{\lambda} = 50\left(\frac{10}{100}\right)\times 10\,\mathrm{cm} = 50\,\mathrm{cm},\]
+可见，此时 $z_{\mathrm{p}} > z_{\mathrm{f}}$，傍轴条件包含了远场条件，这源于声波长较长，以致 $\rho/\lambda$ 小于 $1$。 
+\end{proof}
+
+于是，我们可以作出一般性结论如下：
+\begin{enumerate}
+  \item 比较傍轴条件与远场条件下的纵向距离 $z_{\mathrm{p}}$ 与 $z_{\mathrm{f}}$，谁对纵向距离要求更远，这取决于 $\rho/\lambda$ 即横向接收范围与波长之比。
+  \item 鉴于光波长很短，通常有 $\rho/\lambda \gg 1$，故 $z_{\mathrm{f}} \gg z_{\mathrm{p}}$。就是说，对于光波，远场距离远大于傍轴距离，当远场条件得以满足，则傍轴条件自然地也得以满足，此时球面波将完全地转化为平面波。
+\end{enumerate}
+
+\subsection{轴外点源情形}
+
+点源在轴外是更一般的情形。设点源位置 $Q(x_0,y_0)$，场点位置 $P(x,y)$，展开传播距离
+\[r = \overline{QP} = \sqrt{z^2 + (x-x_0)^2 + (y-y_0)^2} = z + \frac{(x-x_0)^2 + (y-y_0)^2}{2z} + \cdots,\]
+为考量在傍轴条件或远场条件下，波前函数 $\tilde{U}(x,y)$ 的特征，拟分以下三种情况明示之。
+\begin{enumerate}
+  \item 若两者（源点和场点）均满足傍轴条件，$z^2 \gg \rho_0^2, \rho^2$，则波前函数为
+  \begin{equation}
+    \tilde{U}(x,y) = \frac{a_1}{z}\mathrm{e}^{\mathrm{i}k\frac{(x-x_0)^2+(y-y_0)^2}{2z}}\cdot\mathrm{e}^{\mathrm{i}kz} \propto \mathrm{e}^{\mathrm{i}k\frac{x_0^2+y_0^2}{2z}}\cdot\mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2z}}\cdot\mathrm{e}^{-\mathrm{i}k\frac{xx_0+yy_0}{z}}.
+    \label{eq:2.35}
+  \end{equation}
+  我们关注相因子的特点。上式包含的三个相因子分别是：源点的二次相因子、场点的二次相因子和交叉线性相因子。
+
+  \item 若源点满足远场条件，而场点仍然只满足傍轴条件，即
+  \[z\lambda \gg \rho_0^2, \quad z^2 \gg \rho^2,\]
+  则可以忽略源点二次相因子，波前函数变成
+  \begin{equation}
+    \tilde{U}(x,y) \propto \mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2z}}\cdot\mathrm{e}^{-\mathrm{i}k\frac{xx_0+yy_0}{z}},
+    \label{eq:2.36}
+  \end{equation}
+  注意到与源点位置 $(x_0,y_0)$ 有关的相因子是一个线性相因子，它代表着斜出射于源面的一列平面波。当然，前面还有一个关于场点的二次相因子。
+
+  \item 若场点满足远场条件，而源点仍然只满足傍轴条件，即
+  \[z\lambda \gg \rho^2, \quad z^2 \gg \rho_0^2,\]
+  则波前函数变成
+  \begin{equation}
+    \tilde{U}(x,y) \propto \mathrm{e}^{\mathrm{i}k\frac{x_0^2+y_0^2}{2z}}\cdot\mathrm{e}^{-\mathrm{i}k\frac{x_0 x+y_0 y}{z}}.
+    \label{eq:2.37}
+  \end{equation}
+  显然可见，这种情形下，与场点位置 $(x,y)$ 有关的相因子仅是一个线性相因子，它表示一列平面波，其传播方向由线性系数 $(x_0,y_0)$ 来决定，即源点位置决定了到达接收面的平面波的传播方向，这从图像上是容易理解的。
+\end{enumerate}
+
+以上论述和结果具有深远理论意义，现代变换光学中的傅里叶光学（Fourier optics），追溯其思想渊源，这里是其概念生长点。以后介绍傅里叶光学基本原理时将引用这里的结果。
+
+\begin{example}
+已知一列光波的波数为 $k$，观测平面 $(xy)$ 上的波前函数为 $\tilde{U}(x,y) \propto \mathrm{e}^{-\mathrm{i}k\left(4\frac{x^2+y^2}{D}\right)}$，试分析与此波前函数相联系的波场的类型和特征。
+\end{example}
+\begin{proof}[解]
+一眼看出此波前仅含二次相因子，故可断定它代表了一列傍轴球面波，中心在 $z$ 轴上；由相因子中的负号，断定它是会聚球面波。为了确定会聚中心的位置，应将波前函数改写为与标准形式~\eqref{eq:2.32} 类似的形式：
+\[\tilde{U}(x,y) \propto \mathrm{e}^{-\mathrm{i}k\frac{x^2+y^2}{2(D/8)}},\]
+于是，断定该傍轴会聚球面波的中心位置坐标为 $(0,0,D/8)$。 
+\end{proof}
+
+\section{光波干涉引论}
+
+\subsection{波叠加原理}
+
+前面几节研究的对象均为一列行波，而几列行波的叠加将出现丰富多彩的光学现象，并导致许多重要的应用。如图~\ref{fig:2.12}，有两列波同时存在，其交叠区域中任一场点 $P$ 将含有两个扰动成分。现在的问题是：若独有波 1 则扰动为 $U_1(P,t)$，若独有波 2 则扰动为 $U_2(P,t)$，若同时存在波 1 和波 2 则总扰动为 $U(P,t)$，那么，总扰动 $U$ 与分扰动 $U_1,U_2$ 是什么关系？这要在概念上分两种区别对待。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_12.tex}
+  \caption{波的叠加}\label{fig:2.12}
+\end{figure}
+
+\begin{enumerate}
+  \item 总扰动等于各分扰动的线性叠加，即
+  \begin{equation}
+    U(P,t) = U_1(P,t) + U_2(P,t),
+    \label{eq:2.38}
+  \end{equation}
+  这被称为波满足叠加原理，简称为\textbf{波叠加原理}（superposition principle of waves）。
+
+  \item 总扰动不等于各分扰动的直接相加，即
+  \begin{equation}
+    U(P,t) \neq U_1(P,t) + U_2(P,t),
+    \label{eq:2.39}
+  \end{equation}
+  这被称作波叠加不遵从叠加原理，或者说，叠加原理遭到了破坏——这种措辞多少反映人们对叠加原理的偏爱。
+\end{enumerate}
+
+事实上，在通常介质与通常光强条件下，波叠加原理是成立的，这意味着波具有独立传播性质——一列波的传播及其对场点的贡献，不受另一列波存在与否的影响。波的叠加原理是波独立传播实验定律的理论表述。基于波叠加原理而建立的理论是线性波动理论。若无特别声明，本书均在线性波动理论框架中研究波动光学。在超强光作用下或在某些非线性介质中，波叠加原理不再成立，由此展开的是非线性波动光学。
+
+\subsection{波叠加的相干条件及其针对性}
+
+在波叠加原理成立的条件下，考察交叠区中的光强分布时，还应区分两种情况。
+
+\begin{enumerate}
+  \item \textbf{非相干叠加}——在观测时间中总光强是各分光强的直接相加，即
+  \begin{equation}
+    I(P) = I_1(P) + I_2(P).
+    \label{eq:2.40}
+  \end{equation}
+  比如，分光强 $I_1$ 或 $I_2$ 几乎均匀地分布在接收屏幕上，若两列波同时存在时，屏幕上依然是照度均匀一片，这就属于非相干叠加。
+
+  \item \textbf{相干叠加}——在观测时间中总光强不等于各分光强的直接相加，可表达为
+  \begin{equation}
+    I(P) = I_1(P) + I_2(P) + \Delta I(P).
+    \label{eq:2.41}
+  \end{equation}
+  通常表现为在交叠区中出现明暗相间的\textbf{干涉条纹}（interference fringe），或者说，光强有了一个重新分布。上式右端第三项 $\Delta I$ 可称做\textbf{干涉项}。当干涉项 $\Delta I(P) > 0$，则 $I(P) > I_1(P) + I_2(P)$；当干涉项 $\Delta I(P') < 0$，则 $I(P') < I_1(P') + I_2(P')$。
+\end{enumerate}
+
+非相干叠加平淡无奇，相干叠加多彩多姿——出现的各种形状和色彩的干涉条纹或干涉花样，将有助于揭示光行波的性质，且有望导致许多精妙的应用。关于光波叠加的相干条件可概括为三条，现分别给予说明和证明。
+
+\begin{enumerate}
+  \item \textbf{两列波的扰动方向若是正交，则必然为非相干叠加；即振动方向一致或有方向一致的平行振动分量，是相干条件之一}。兹证明如下，参见图~\ref{fig:2.13}。
+
+  设 $U_1(P) \perp U_2(P)$，则总扰动 $U$，其瞬时值 $U(t)$ 与分扰动的瞬时值 $U_1,U_2$ 的关系为
+  \[U^2(t) = U_1^2(t) + U_2^2(t),\]
+  取时间平均值，
+  \begin{equation}
+    \langle U^2(t)\rangle = \langle U_1^2(t)\rangle + \langle U_2^2(t)\rangle,
+    \label{eq:2.42}
+  \end{equation}
+  根据光强 $I$ 的原始含意——平均电磁能流密度值，在标量波理论中，它应该以扰动瞬时值 $U(t)$ 的平方平均值作相对量度，记作 $\langle U^2(t)\rangle$，即光强表示为
+  \begin{equation}
+    I = \frac{1}{\Delta t}\int_0^{\Delta t} U^2(t)\,\mathrm{d}t = \langle U^2(t)\rangle.
+    \label{eq:2.43}
+  \end{equation}
+  这里 $\Delta t$ 为观测时间，对于简谐波，$\Delta t$ 可取为周期 $T$。据此，式~\eqref{eq:2.42} 表达的光强关系为
+  \[I(P) = I_1(P) + I_2(P),\]
+  这正是非相干叠加。值得指出的是，上述证明并未假设同频率或有稳定的相位差，换句话说，正交的两个振动必定是非相干的。要想产生相干叠加，其必要条件之一是振动方向一致，或有方向一致的平行振动分量，而彼此垂直的分量则作为非相干成分而存在。
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/tikz/fig2_13.tex}
+    \caption{两个正交振动的合成}\label{fig:2.13}
+  \end{figure}
+
+  \item \textbf{两列波若频率不同，则必然为非相干叠加；即频率相同是相干条件之二}。兹证明如下。
+
+  设交叠区中场点 $P$ 的两个扰动为
+  \[U_1(P,t) = A_1\cos\bigl(\omega_1 t - \varphi_1(P)\bigr), \quad U_2(P,t) = A_2\cos\bigl(\omega_2 t - \varphi_2(P)\bigr),\]
+  则总扰动遵从波叠加原理，$U(P,t) = U_1(P,t) + U_2(P,t)$，光强为
+  \begin{align*}
+    I(P) &= \langle U^2\rangle = \langle (U_1+U_2)^2\rangle = \langle U_1^2 + U_2^2 + 2U_1 U_2\rangle \\
+    &= \langle U_1^2\rangle + \langle U_2^2\rangle + \langle 2U_1 U_2\rangle = I_1(P) + I_2(P) + \Delta I(P).
+  \end{align*}
+  让我们仔细审视其中交叉项 $\Delta I(P)$ 不为零的可能性：
+  \begin{align*}
+    \Delta I(P) &= \langle 2U_1 U_2\rangle = \bigl\langle 2A_1 A_2\cos(\omega_1 t - \varphi_1)\cos(\omega_2 t - \varphi_2)\bigr\rangle \\
+    &= A_1 A_2\bigl\langle\cos\bigl((\omega_1+\omega_2)t - (\varphi_1+\varphi_2)\bigr)\bigr\rangle + A_1 A_2\bigl\langle\cos\bigl((\omega_1-\omega_2)t - (\varphi_1-\varphi_2)\bigr)\bigr\rangle,
+  \end{align*}
+  其中第一项为和频项，其时间平均值显然为零；第二项是差频项，在频率不同 $\omega_1 \neq \omega_2$ 时，其时间平均值也为零；惟独同频条件 $\omega_1 = \omega_2$ 时，交叉项不为零：
+  \[\Delta I(P) = A_1 A_2\cos\delta(P), \quad \delta(P) = \varphi_1(P) - \varphi_2(P).\]
+  注意到 $I_1(P) = \langle U_1^2\rangle = \frac{1}{2}A_1^2$，$I_2(P) = \langle U_2^2\rangle = \frac{1}{2}A_2^2$，故干涉项若用光强 $I_1,I_2$ 表示应当写成
+  \[\Delta I(P) = A_1 A_2\cos\delta(P) = 2\sqrt{I_1 I_2}\cos\delta(P).\]
+  综合以上论及的相干条件之一和之二，我们获得在同振动方向和同频率条件得以保证时，交叠区中的干涉强度公式为
+  \[I(P) = I_1(P) + I_2(P) + 2\sqrt{I_1 I_2}\cos\delta(P).\]
+  这里，将决定干涉项数值的相位差写成 $\delta(P)$，旨在强调它是场点位置的函数，正是 $\delta(P)$ 的空间变化决定了干涉条纹的形状和分布，这一点在今后的干涉装置或干涉仪中将充分表现出来。
+
+  \item \textbf{两列波，若其交叠区中场点的相位差 $\delta(P)$ 是不稳定的，则根据上式必然出现一幅不稳定的干涉条纹。即为了获得稳定的干涉场，必须保证场点有稳定的相位差，这一点被列为相干条件之三}。
+\end{enumerate}
+
+三个相干条件有着不同的针对性。第一条“同振动方向”，是针对横波而言的，包括光波和自然光波。第二条“同频率”，是对任何波均适用的。第三条“场点相位差的稳定性”，直接关系到波场的稳定性。对于宏观波源发出的波，如声波、水波或无线电波，这稳定性不成问题；但是对于光波，它是原子分子世界中发出的电磁波，相位差的稳定性就是一个十分突出的问题。当然，相位差不稳定造成的后果如何，还与探测器的时间响应能力有关，这些问题将在下一节展开。
+
+\subsection{双光束干涉强度公式}
+
+双光束干涉是光波干涉的基础，双光束干涉强度公式在今后很多场合将以不同形式出现，现将它们罗列于下，以便查考和选用。
+
+\begin{itemize}
+  \item 以光强表达的双光束干涉强度公式：
+  \begin{equation}
+    I(P) = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\delta(P);
+    \label{eq:2.44}
+  \end{equation}
+  \item 以振幅表达的双光束干涉强度公式：
+  \begin{equation}
+    I(P) = A_1^2 + A_2^2 + 2A_1 A_2\cos\delta(P);
+    \label{eq:2.45}
+  \end{equation}
+  \item 以复振幅表达的双光束干涉强度公式：
+  \begin{equation}
+    I(P) = (\tilde{U}_1 + \tilde{U}_2)(\tilde{U}_1 + \tilde{U}_2)^*,
+    \label{eq:2.46}
+  \end{equation}
+  或
+  \begin{equation}
+    I(P) = \tilde{U}_1\tilde{U}_1^* + \tilde{U}_2\tilde{U}_2^* + \tilde{U}_1\tilde{U}_2^* + \tilde{U}_1^*\tilde{U}_2.
+    \label{eq:2.47}
+  \end{equation}
+\end{itemize}
+
+\subsection{干涉场的衬比度}
+
+通常情况下，出现于干涉强度公式中的分光强 $I_1$ 和 $I_2$，或分振幅 $A_1$ 和 $A_2$，是场点位置的慢变函数，可作常数近似；且强度起伏变化的决定因素是相位差函数 $\delta(P)$。图~\ref{fig:2.14} 显示了三种不同情形的强度变化曲线，虽然这三种情况均呈现正弦函数型的变化，但强度起伏的清晰度或显示度明显不同。为此，引入\textbf{衬比度}（contrast），它是一个对干涉场强度起伏作出定量描述的物理量，被定义为
+\begin{equation}
+  \gamma = \frac{I_{\mathrm{M}} - I_{\mathrm{m}}}{I_{\mathrm{M}} + I_{\mathrm{m}}}.
+  \label{eq:2.48}
+\end{equation}
+这里，$I_{\mathrm{M}},I_{\mathrm{m}}$ 分别表示干涉场中实际观测到的光强极大值和极小值。这个定义式是普遍的，不限于双光束干涉。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_14.tex}
+  \caption{干涉场强度起伏程度由衬比度描述}\label{fig:2.14}
+\end{figure}
+
+对于双光束干涉场，若无其他背景光作为非相干成分掺和，则决定衬比度 $\gamma$ 值的 $I_{\mathrm{M}}$ 和 $I_{\mathrm{m}}$ 由式~\eqref{eq:2.44} 给出：
+\[I_{\mathrm{M}} = I_1 + I_2 + 2\sqrt{I_1 I_2}, \quad \text{当 }\delta = 2k\pi;\]
+\[I_{\mathrm{m}} = I_1 + I_2 - 2\sqrt{I_1 I_2}, \quad \text{当 }\delta = (2k+1)\pi, \quad k=0,\pm 1,\pm 2,\dots\]
+于是，衬比度 $\gamma$ 值同参与相干叠加的两个分光强的关系为
+\begin{equation}
+  \gamma = \frac{2\sqrt{I_1 I_2}}{I_1 + I_2}.
+  \label{eq:2.49}
+\end{equation}
+考量到 $I_1 = A_1^2, I_2 = A_2^2$，进一步将衬比度表达为振幅比的函数：
+\begin{equation}
+  \gamma = \frac{2\frac{A_1}{A_2}}{1 + \left(\frac{A_1}{A_2}\right)^2} = \frac{2\frac{A_2}{A_1}}{1 + \left(\frac{A_2}{A_1}\right)^2}.
+  \label{eq:2.50}
+\end{equation}
+这里要强调指出，该式中的振幅比必须是参与相干叠加的即振动方向一致的那两个振幅之比值，而不能将振动方向正交的那个振幅分量计算进去。现在让我们看一组数据：
+\[\text{当 }\frac{A_1}{A_2} = 1\text{ 时，}\gamma = 1;\quad \text{当 }\frac{A_1}{A_2} = 3\text{ 时，}\gamma = 0.6;\quad \text{当 }\frac{A_1}{A_2} = 10\text{ 时，}\gamma \approx 0.2.\]
+由此，我们得到一个结论——参与相干叠加的两束光的振幅越接近，则衬比度 $\gamma$ 值越大；$\gamma$ 最大值为 $1$，最小值为 $0$，即
+\begin{equation}
+  0 \leqslant \gamma \leqslant 1.
+  \label{eq:2.51}
+\end{equation}
+衬比度为零，意味着交叠区中光强均匀无起伏，不出现干涉条纹，这应当归结为完全非相干叠加。
+
+借用衬比度定量，进一步改写双光束干涉强度公式为
+\begin{equation}
+  I(P) = I_0\bigl(1 + \gamma\cos\delta(P)\bigr).
+  \label{eq:2.52}
+\end{equation}
+这里，$I_0 = I_1 + I_2$，正是双光束光强的非相干叠加，目前它仅作为一个系数或参考值而陪立，而相干叠加的后果体现在交变项 $\gamma\cos\delta(P)$，其系数 $\gamma$ 值反映了干涉强度在空间的起伏程度，光学中我们称其为衬比度，在电子学讯号调制中也有类似的一个公式，在那里称交流项的系数为调制度（modulation）。当然，公式中的第一项均是 $1$，即归一化了的常数项或直流项。可观测量衬比度 $\gamma$，在光波叠加和干涉场合，无论从理论上或实验上看都是一个重要的物理量，这一点将在第4章关于光场的时空相干性问题中有更深入的论述。
+
+\subsection{相干叠加的两个补充条件——论标量波描述自然光干涉的合理性}
+
+在保证了相干叠加的三个必要条件，从而出现了光强在空间重新分布的基础上，为了获得有足够高的衬比度 $\gamma$ 值的干涉场可供观测，人们又补充了两个条件：
+\begin{enumerate}
+  \item 参与相干叠加的两束光的振幅尽可能地接近。
+  \item 参与相干叠加的两束光的传播方向之夹角不要太大。
+\end{enumerate}
+这第 1 条有利于提高 $\gamma$ 值的理由是显然的。这第 2 条是针对自然光干涉实验而提出的，也是为了提高 $\gamma$ 值。先让我们分析一个实例，参见图~\ref{fig:2.15}。一束自然光经分束器被分为两束自然光，并发生交叠，彼此传播方向的夹角为 $\alpha$，光强均为 $I_0$，试求交叠场中光强分布的衬比度 $\gamma$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_15.tex}
+  \caption{考察自然光干涉的衬比度}\label{fig:2.15}
+\end{figure}
+
+由于这两束光来自同一光源，故同频条件和相位差稳定性得到了保证，然而振动方向的一致性问题较为复杂，尚须仔细分析。考量到光是横波，现将每束自然光的光矢量作正交分解，分别得到每束光扰动的平行纸面分量和垂直纸面分量，记作 $(A_{1\mathrm{p}}, A_{1\mathrm{s}})$ 和 $(A_{2\mathrm{p}}, A_{2\mathrm{s}})$，且振幅值 $A_{1\mathrm{p}}^2 = A_{1\mathrm{s}}^2 = A_{2\mathrm{p}}^2 = A_{2\mathrm{s}}^2 = \frac{1}{2}I_0$。显然，$A_{1\mathrm{s}}, A_{2\mathrm{s}}$ 两个扰动方向是一致的，其相干叠加结果得
+\[\text{干涉极大光强 } I_{\mathrm{Ms}} = 4\times\frac{1}{2}I_0 = 2I_0, \quad \text{干涉极小光强 } I_{\mathrm{ms}} = 0.\]
+再看两个扰动 $A_{1\mathrm{p}}$ 和 $A_{2\mathrm{p}}$，它们之间的夹角为 $\alpha$。为此我们将两者之一 $A_{2\mathrm{p}}$ 再分解为两个分量：一个平行于 $A_{1\mathrm{p}}$，振幅为 $A_{2l} = A_{2\mathrm{p}}\cos\alpha$；另一个垂直于 $A_{1\mathrm{p}}$，振幅为 $A_{2l}' = A_{2\mathrm{p}}\sin\alpha$。前者与 $A_{1\mathrm{p}}$ 发生相干叠加，产生
+\[\text{干涉极大光强 } I_{\mathrm{Mp}} = (A_{1\mathrm{p}} + A_{2l})^2 = \frac{1}{2}I_0(1+\cos\alpha)^2,\]
+\[\text{干涉极小光强 } I_{\mathrm{mp}} = (A_{1\mathrm{p}} - A_{2l})^2 = \frac{1}{2}I_0(1-\cos\alpha)^2;\]
+后者 $A_{2l}'$，由于其方向与 $A_{1\mathrm{p}}$ 正交，它作为一个非相干成分而成为一个均匀背景光，其光强为
+\[\bar{I} = (A_{2l}')^2 = (A_{2\mathrm{p}}\sin\alpha)^2 = \frac{1}{2}I_0\sin^2\alpha,\]
+正是 $\bar{I}$ 导致干涉场衬比度 $\gamma$ 的降低。
+
+综上分析，观测者在交叠场中测量到的光强极大值和极小值分别为
+\[I_{\mathrm{M}} = I_{\mathrm{Ms}} + I_{\mathrm{Mp}} + \bar{I} = 2I_0 + \frac{1}{2}I_0(1+\cos\alpha)^2 + \frac{1}{2}I_0\sin^2\alpha,\]
+\[I_{\mathrm{m}} = I_{\mathrm{ms}} + I_{\mathrm{mp}} + \bar{I} = \frac{1}{2}I_0(1-\cos\alpha)^2 + \frac{1}{2}I_0\sin^2\alpha.\]
+简化为
+\[I_{\mathrm{M}} = \frac{1}{2}I_0(6 + 2\cos\alpha), \quad I_{\mathrm{m}} = \frac{1}{2}I_0(2 - 2\cos\alpha),\]
+根据衬比度定义式~\eqref{eq:2.48}，得
+\begin{equation}
+  \gamma = \frac{1}{2}(1 + \cos\alpha),
+  \label{eq:2.53}
+\end{equation}
+这表明两束相干自然光交叠场中的衬比度 $\gamma$ 随光束夹角 $\alpha$ 增大而减小。现在让我们看一组数据：
+\[\text{当 }\alpha = \frac{\pi}{20} \approx 9^\circ\text{ 时，}\gamma \approx 0.99;\quad \text{当 }\alpha = \frac{\pi}{10} = 18^\circ\text{ 时，}\gamma \approx 0.98;\]
+\[\text{当 }\alpha = \frac{\pi}{6} = 30^\circ\text{ 时，}\gamma \approx 0.93;\quad \text{当 }\alpha = \frac{\pi}{3} = 60^\circ\text{ 时，}\gamma \approx 0.75.\]
+由此可见，在傍轴条件 $\alpha \lesssim 25^\circ$ 范围内，衬比度 $\gamma$ 值与 $1$ 的差别仅为 $5\%$。这是认真地考量了光波作为矢量波而得到的一个结论。这个结论还将在今后用以说明光的标量波衍射理论在傍轴条件下的合理性。
+
+当然，式~\eqref{eq:2.53} 仅适用于自然光的情形。如果是其他偏振光的干涉场，其衬比度 $\gamma$ 与传播方向之夹角 $\alpha$ 的关系需要重新考查。自然，这里提供的分析方法是有普遍价值的。
+
+\subsection{线性光学系统}
+
+一个光学系统，比如光学成像系统、光学信息处理系统，等等，从变换的眼光看，它有一个输入平面和一个输出平面，它将输入面上的光信息变换为输出面上的光信息，当然在其内部传播的是光波，参见图~\ref{fig:2.16}。当波的叠加原理成立时，光学系统就是一个线性系统。光学线性系统首先被区分为两类如下。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_16.tex}
+  \caption{光学系统框架图}\label{fig:2.16}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{非相干线性系统}。当输入面上各点源 $Q_1,Q_2,\dots,Q_i$ 系非相干点源，比如普通光源，或普通光源照明下的反射面或透射面，就是如此，则输出面上的光强分布等于输入面上各点源贡献的分光强的直接相加，即
+  \begin{equation}
+    I(P) = \sum I_i(P),
+    \label{eq:2.54}
+  \end{equation}
+  这就是说，非相干光学系统是一个光强线性系统。
+
+  \item \textbf{相干系统}。当输入面上各点源 $Q_1,Q_2,\dots,Q_i$ 系相干点源，比如激光束截面上各次波点源，或一列光波波前上各次波点源，就是如此，则输出波前上的复振幅分布等于输入波前上各点源贡献的复振幅的直接相加，即
+  \begin{equation}
+    \tilde{U}(P) = \sum \tilde{U}_i(P),
+    \label{eq:2.55}
+  \end{equation}
+  这就是说，相干光学系统是一个复振幅线性系统。
+\end{enumerate}
+
+\section{两个点源的干涉场\quad 杨氏实验}
+
+\subsection{光波叠加的特殊性}
+
+首先让我们看一个实验现象，参见图~\ref{fig:2.17}。一个光阑比如一张厚黑纸，其上开有两个小孔并贴近钠光灯，以提取两个点源 $Q_1$ 和 $Q_2$；在它们发出的两列球面波的交叠区中置放一屏幕，试图观察生成的干涉条纹。结果却令人失望，屏幕上依然均匀照明，并未出现干涉条纹，如同两列波非相干叠加那样。究竟波叠加相干条件中哪一条在目前不被满足？显然，这两个点源或这两列球面波同出于一个光源，两处发光的光谱是相同的，故同频条件得以保证是无需怀疑的。虽然到达场点 $P$ 的两列波的方向是不同的，但对自然光来说，同振动方向产生的相干成分是主要的，作为非相干成分的均匀背景光是次要的，这一点在 2.5 节中已作了充分论述，并由式~\eqref{eq:2.53} 给出了可观的衬比度 $\gamma$ 值。想来，目前条件下提取的双点源系非相干点源的原因，只可能是场点相位差的稳定性未得到保证。相位差的不稳定可以导致干涉项为零，当这种不稳定性相当严重时。普通光源就是如此。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_17.tex}
+  \caption{普通光源双孔照明下的波列示意图}\label{fig:2.17}
+\end{figure}
+
+\subsection{相位随机波和振幅随机波}
+
+普通光源，如钠光灯、汞灯、阳光和烛光，等等，其发光是由大量微观粒子比如原子和分子内部的自发辐射所造成的，这是个随机过程，表现为发光的断续性、无规性和独立性。兹分述如下。
+
+\begin{enumerate}
+  \item \textbf{发光断续性}。从微观上看，光源持续发光的时间 $\tau_0$ 是有限的，约在 $\tau_0 \sim 10^{-8}\text{--}10^{-9}\,\mathrm{s}$ 量级。当然，这个时间尺度还是远大于光扰动周期 $T \sim 10^{-14}\,\mathrm{s}$，由此建立起\textbf{准单色光}（quasi-monochromatic light）概念，它有一个中心波长 $\lambda$ 和一很窄的谱线宽度 $\Delta\lambda$，$\Delta\lambda \ll \lambda$。既然发光断断续续，在空间展开的波列就是一段段有限长波列，波列长度 $l \sim c\tau_0$，如图~\ref{fig:2.17} 所示。
+
+  \item \textbf{相位无规性}。值得注意的是，相邻波列之间的相位不是连续衔接的，或者说，它们各自的初相位是不同的。比如，与点源 $Q_1$ 相联系的各时段扰动的初相位 $\varphi_{10} \neq \varphi_{20} \neq \varphi_{30} \neq \cdots$；与点源 $Q_2$ 相联系的各时段扰动的初相位 $\varphi_{10}' \neq \varphi_{20}' \neq \varphi_{30}' \neq \cdots$。而且，初相位值作无规高频跃变，一秒钟内变化约有 $10^8$ 次，人们称这类波为\textbf{相位随机波}（phase random wave）。当然，与此相联系，每段波列的振幅大小也是有涨落的，以某一振幅值为参考，在一小幅度范围内上下起伏，这被称为\textbf{振幅随机波}（amplitude random wave）。
+
+  \item \textbf{各点源发光的独立性}。这主要指各点源发光的初相位变化的无规性，彼此是独立的，互相是不相关的。比如，彼此间的初相位差 $(\varphi_{10}-\varphi_{10}') \neq (\varphi_{20}-\varphi_{20}') \neq (\varphi_{30}-\varphi_{30}') \neq \cdots$。换句话说，彼此相位差 $\delta(t) = \varphi_0(t) - \varphi_0'(t)$ 也是无规高频跃变的，一秒钟变化约 $10^8$ 次量级。
+\end{enumerate}
+
+对于理想单色光，其振动函数表达为
+\[u(t) = a\cos(\omega t + \varphi_0),\]
+对于实际准单色光，其振动函数可以表达为
+\[u(t) = a(t)\cos\bigl(\omega t + \varphi_0(t)\bigr),\]
+这里，$\omega$ 是准单色光的中心圆频率，$a(t)$ 和 $\varphi_0(t)$ 分别表示振幅随机性和相位随机性。在我们目前研究的干涉问题中，初相位差 $\delta(t)$ 决定了干涉项，从而决定了干涉强度的空间分布。图~\ref{fig:2.18} 有助于理解初相位随时间无规跃变的图像：相位 $\varphi$ 作为时间 $t$ 的线性函数，其斜率为圆频率 $\omega$，其与纵轴 $\varphi$ 的截距为初相位 $\varphi_0$。图中显示的那一次次持续扰动的相位函数是一段段彼此平行的直线段，但将其延长到纵轴得到的截距 $\varphi_0$ 值忽高忽低、无规跃变，这正反映了初相位 $\varphi_0(t)$ 作无规跃变的随机性。
+
+总之，普通光源内部大量原子分子自发辐射的断续性，导致宏观光波的断续性、无规性和独立性。与理想单色光（ideal monochromatic light）——无限长、频率单一、振幅单一、初相稳定、偏振方向单一——形成鲜明对照。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_18.tex}
+  \caption{准单色光的相位随机性和振幅随机性}\label{fig:2.18}
+\end{figure}
+
+\subsection{关注四个时间尺度}
+
+现在回头分析图~\ref{fig:2.17} 所示实验。在同频率、同振动方向得以保证时，干涉强度分布由式~\eqref{eq:2.44} 给出。但由于来自 $Q_1,Q_2$ 的两列波初相位差随时间无规跃变，场点相位差 $\delta = \delta(P,t)$，从而干涉强度也随时间无规跃变：
+\[I(P,t) = I_1(P) + I_2(P) + 2\sqrt{I_1 I_2}\cos\delta(P,t).\]
+它将导致怎样的观测结果？这还取决于探测器的时间分辨率 $\tau$——接收器可分辨的两个光脉冲的最小时间间隔。这有必要区分两种情况。
+
+\begin{enumerate}
+  \item \textbf{当 $\tau \gg \tau_0$}。例如普通光源 $\tau_0 \sim 10^{-8}\,\mathrm{s}$，高速照相机 $\tau \sim 10^{-3}\,\mathrm{s}$（或 $10^{-5}\,\mathrm{s}$），显然 $\tau \gg \tau_0$。探测器测量到的光强 $I(P)$ 实际上是 $\tau$ 时间内的平均值：
+  \[I(P) = \langle I(P,t)\rangle_\tau = I_1(P) + I_2(P) + 2\sqrt{I_1 I_2}\langle\cos\delta(P,t)\rangle_\tau.\]
+  在 $\tau$ 时间中，相位差 $\delta$ 作无规跃变的次数高达 $10^5$ 以上，以致 $\langle\cos\delta(P,t)\rangle_\tau = 0$，其结果是
+  \[I(P) = I_1(P) + I_2(P).\]
+  这表明，形式上出现的干涉项，由于相位差的极不稳定而化为乌有，回归到非相干叠加的结果。
+
+  \item \textbf{当 $\tau < \tau_0$}。一方面设法延长 $\tau_0$，比如激光那样，$\tau_0 \sim 10^{-3}\,\mathrm{s}$；或者一方面设法缩短 $\tau$，比如纳秒光电器件那样，$\tau \sim 10^{-9}\,\mathrm{s}$。总之，在当今科技条件下，实现 $\tau < \tau_0$ 是可行的。这时有可能每当 $\delta(P,t)$ 变动一次就拍摄到一幅干涉图，其条纹间距相同，只是条纹位置彼此间有随机位移，如图~\ref{fig:2.19} 所示。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_19.tex}
+  \caption{场点的相移导致条纹的位移}\label{fig:2.19}
+\end{figure}
+
+\subsection{杨氏双孔干涉实验}
+
+其装置如图~\ref{fig:2.20}(a) 所示。在准单色面光源前面置放一个开有小孔的光阑 $Q$，以获得点光源；在其后置放开有两个小孔 $Q_1,Q_2$ 的光屏，这两个小孔作为次波源向后方空间发出两列球面波并在交叠区相遇；在 $(xy)$ 平面放置一接收屏，其上便清晰可见如图~\ref{fig:2.20}(b) 所示的直干涉条纹。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_20.tex}
+  \caption{杨氏双孔干涉实验}\label{fig:2.20}
+\end{figure}
+
+双孔干涉实验的典型数据如下：双孔间距 $d \sim \mathrm{mm}$，接收范围 $\rho \sim \mathrm{cm}$，双孔至屏幕距离 $D \sim \mathrm{m}$，所得条纹间距 $\Delta x \sim \mathrm{mm}$。
+
+杨氏双孔干涉实验中，相位差的稳定性是这样被保证的。设中心点源 $Q$ 的初相位为 $\varphi_0(t)$，它是个随机量，因为它直接处于非相干面光源的照明空间中。那么，场点 $P$ 接收来自 $(QQ_1P)$ 与 $(QQ_2P)$ 的两个扰动的初相位分别为
+\[\varphi_{10}(P,t) = \varphi_0(t) - \frac{2\pi}{\lambda}(R_1 + r_1), \qquad \varphi_{20}(P,t) = \varphi_0(t) - \frac{2\pi}{\lambda}(R_2 + r_2),\]
+显然，它们各自都是随机量。然而，决定干涉项的是相位差
+\begin{equation}
+  \delta(P) = \varphi_{10}(P,t) - \varphi_{20}(P,t) = \frac{2\pi}{\lambda}(R_2 - R_1) + \frac{2\pi}{\lambda}(r_2 - r_1),
+  \label{eq:2.56}
+\end{equation}
+它却是稳定的，仅决定于波程差。因为两个随机项 $\varphi_0(t)$ 是同源同步变化的，在相减中互相抵消了。因此实验中实际光源与双孔之间的那个小孔 $Q$ 是必不可少的。
+
+直接引用式~\eqref{eq:2.52}：$I(P) = I_0\bigl(1 + \gamma\cos\delta(P)\bigr)$。由于 $d,\rho \ll D$，满足傍轴条件，故衬比度 $\gamma \approx 1$，且点源 $Q_1\bigl(\frac{d}{2},0\bigr)$、$Q_2\bigl(-\frac{d}{2},0\bigr)$ 至场点 $P(x,y)$ 的距离分别近似为
+\[r_1 \approx D + \frac{\left(x-\frac{d}{2}\right)^2 + y^2}{2D}, \qquad r_2 \approx D + \frac{\left(x+\frac{d}{2}\right)^2 + y^2}{2D},\]
+于是
+\[r_2 - r_1 \approx \frac{xd}{D}.\]
+当中心点源 $Q$ 位于轴上时，有 $R_1 = R_2$，代入式~\eqref{eq:2.56} 得场点相位差
+\begin{equation}
+  \delta(x,y) = k\frac{d}{D}x, \quad k = \frac{2\pi}{\lambda}.
+  \label{eq:2.57}
+\end{equation}
+最后得到杨氏双孔干涉强度分布公式为
+\begin{equation}
+  I(x,y) = I_0\left(1 + \cos k\frac{d}{D}x\right).
+  \label{eq:2.58}
+\end{equation}
+鉴于强度分布与 $y$ 无关，干涉条纹表现为一组平行于 $y$ 轴的直条纹，如图~\ref{fig:2.20}(b) 所示。严格地说，双点源干涉场的等相位差曲面是一族以两点源为焦点的双曲面，在傍轴区域近似为一组平行直条纹。
+
+\subsection{干涉条纹间距公式}
+
+相邻亮纹或相邻暗纹之间的距离称作条纹间距 $\Delta x$，由相位差公式~\eqref{eq:2.57}，令 $\Delta\delta = 2\pi$，即
+\[\Delta\left(k\frac{d}{D}x\right) = 2\pi, \quad \text{或} \quad k\frac{d}{D}\Delta x = 2\pi,\]
+得杨氏双孔干涉条纹间距公式：
+\begin{equation}
+  \Delta x = \frac{\lambda D}{d}.
+  \label{eq:2.59}
+\end{equation}
+这表明，双孔间隔越小或纵向距离越远，则条纹间距越大；波长越长，则条纹间距越大——干涉导致分光，这是第一例。当用白光光源作双孔干涉实验时，将出现彩色条纹对称地分布于零级亮纹两侧，其色调自内向外依次为蓝、绿、黄、红，而零级亮纹依然为白光（因为此处波程差为零，对一切波长均有 $\delta = 0$）。对于杨氏双孔干涉实验，还有两点说明：
+\begin{enumerate}
+  \item 若中心小孔 $Q$ 移至轴外，则将引起条纹的整体平移，但不改变条纹间距，它依然由式~\eqref{eq:2.59} 确定，这是因为前场波程差 $(R_2 - R_1)$ 为一常数。
+  \item 杨氏最初用双孔作干涉实验，后来改进为双缝干涉实验以提高条纹亮度。三个缝应当严格平行且与 $x_0$ 轴正交。当代利用高亮度、高相干性的激光束直接照明双孔即可产生清晰条纹，此时前面的单孔或单缝便可省略。
+\end{enumerate}
+
+\begin{example}
+在双孔干涉实验中，采用氦氖激光束，其波长为 $633\,\mathrm{nm}$，双孔间隔 $d \sim 1\,\mathrm{mm}$，纵向距离 $D \sim 2\,\mathrm{m}$，求条纹间距。
+\end{example}
+\begin{proof}[解]
+代入式~\eqref{eq:2.59}，得条纹间距为
+\[\Delta x = \frac{\lambda D}{d} = \frac{2\times 10^3}{1}\lambda = 2\times 10^3\times(633\times 10^{-6})\,\mathrm{mm} \approx 1.3\,\mathrm{mm}.\]
+它是波长的 $2\times 10^3$ 倍。通过光波干涉技术，将极短的光波空间周期性转化并放大为易于测量的宏观条纹间距。历史上，杨氏正是基于这一实验首次提出了光波长概念并测量了七种色光的波长。 
+\end{proof}
+
+\subsection{杨氏干涉实验的经典意义和现代意义}
+
+杨氏干涉实验，以其装置之质朴、设计之精妙而实现了普通光源照明下光波的干涉，在光学发展史上作出了卓绝的贡献。尔后相继出现的各种分波前干涉装置，均归结为杨氏双孔或双点源干涉模型；双孔干涉实验的成功，证认了惠更斯原理中次波源的存在性及其相干性，为光波衍射理论的形成准备了思想基础；在现代光学中，光场的空间相干性、光学传递函数、光学全息术等课题，均以双孔干涉模型为基础或借鉴。
+
+\begin{figure}[htbp]
+  \centering
+  % TODO: 人物肖像图，当前以矢量卡片占位
+  \input{figures/tikz/fig2_21.tex}
+  \caption{杨（Thomas Young, 1773—1829）}\label{fig:2.21}
+\end{figure}
+
+托马斯·杨（Thomas Young, 1773—1829），英国物理学家、考古学家、医生。他在光学领域的贡献包括：发现眼睛晶状体的聚焦功能和散光原因；提出人眼色视觉的三原色理论；1801 年完成双孔和双缝干涉实验，首次提出波干涉与波长概念，论证光的波动性，解释牛顿环和薄膜颜色，并测量了七种色光的波长。此外，他还破译了埃及罗塞达石碑的古埃及象形文字。
+
+\section{两束平行光的干涉场}
+
+\subsection{干涉条纹间距公式}
+
+利用高亮度、高相干性的激光束实现两束平行光的干涉，在当今已是平常的事。通常让细激光束经显微镜头聚焦于针孔以获得点光源，再通过扩束镜或准直系统成为宽截面平行光，经分束器分成反射与透射两束平行光并使其交叠，从而产生干涉条纹，如图~\ref{fig:2.22} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_22.tex}
+  \caption{两束平行光的干涉 (a) 及其条纹 (b)}\label{fig:2.22}
+\end{figure}
+
+设其中一束 $\tilde{U}_1$ 波传播方向角为 $\theta_1$（向上），另一束 $\tilde{U}_2$ 波传播方向角为 $\theta_2$（向下），则其波前函数分别为
+\[\tilde{U}_1(x,y) = A_1\mathrm{e}^{\mathrm{i}(k\sin\theta_1\cdot x - \varphi_{10})}, \qquad \tilde{U}_2(x,y) = A_2\mathrm{e}^{\mathrm{i}(-k\sin\theta_2\cdot x - \varphi_{20})},\]
+交叠场中干涉强度分布为
+\[I(x,y) = I_0\bigl(1 + \gamma\cos\delta(x,y)\bigr),\]
+其中衬比度 $\gamma$ 决定于两束光的振幅比和偏振结构，而条纹的形状和间距仅取决于相位差函数
+\[\delta(x,y) = \varphi_1(x) - \varphi_2(x) = k(\sin\theta_1 + \sin\theta_2)x - (\varphi_{10} - \varphi_{20}).\]
+可见，相位差分布与 $y$ 无关，干涉条纹是严格平行于 $y$ 轴的直条纹。令 $\Delta\delta = 2\pi$，即 $k(\sin\theta_1 + \sin\theta_2)\Delta x = 2\pi$，得到条纹间距公式：
+\begin{equation}
+  \Delta x = \frac{\lambda}{\sin\theta_1 + \sin\theta_2}.
+  \label{eq:2.60}
+\end{equation}
+可见，两束平行光夹角越小，条纹间距越大；夹角越大，条纹越密；当 $\theta_1 \approx \theta_2 \approx \pi/2$（两列平行光迎头相碰）时，条纹间距最小，为半波长 $\Delta x = \lambda/2$。
+
+\subsection{空间频率概念}
+
+条纹间距的倒数被定义为\textbf{空间频率}（spatial frequency），记作 $f$，常用单位 $\mathrm{mm}^{-1}$：
+\begin{equation}
+  f = \frac{1}{\Delta x}.
+  \label{eq:2.61}
+\end{equation}
+与式~\eqref{eq:2.60} 对应的空间频率公式为
+\begin{equation}
+  f = \frac{\sin\theta_1 + \sin\theta_2}{\lambda}.
+  \label{eq:2.61p}
+\end{equation}
+上述干涉强度分布公式可改写为
+\begin{equation}
+  I(x,y) = I_0\bigl(1 + \gamma\cos(2\pi fx + \varphi_0)\bigr).
+  \label{eq:2.62}
+\end{equation}
+对于二维波前，相应的空间频率是二元的，表示为 $(f_x, f_y)$。这一点将在第6章中展开进一步论述。
+
+\begin{example}
+两束相干的平行光束，传播方向角为 $\theta_1 = \pi/6$，$\theta_2 = \pi/4$，参见图~\ref{fig:2.22}，光波长为 $633\,\mathrm{nm}$，求条纹间距和空间频率。
+\end{example}
+\begin{proof}[解]
+代入式~\eqref{eq:2.60}，得到条纹间距为
+\[\Delta x = \frac{633\,\mathrm{nm}}{\sin\frac{\pi}{6} + \sin\frac{\pi}{4}} \approx 0.53\,\mu\mathrm{m},\]
+相应的空间频率为
+\[f = \frac{1}{0.53\,\mu\mathrm{m}} \approx 1896\,\mathrm{mm}^{-1}.\]
+这是一个相当高的空间频率，普通照相胶片的空间分辨率仅约 $200\text{ 线}/\mathrm{mm}$，不足以记录如此高频的干涉条纹。 
+\end{proof}
+
+\begin{example}
+欲想获得低频 $f \approx 20\,\mathrm{mm}^{-1}$ 的干涉条纹，试问两束平行光之夹角为多少？设光波长为 $633\,\mathrm{nm}$。
+\end{example}
+\begin{proof}[解]
+在两平行光束夹角 $\Delta\theta$ 较小的条件下，空间频率公式~\eqref{eq:2.61p} 可近似表达为
+\[f = \frac{\sin\theta_1 + \sin\theta_2}{\lambda} \approx \frac{\sin\Delta\theta}{\lambda} \approx \frac{\Delta\theta}{\lambda},\]
+于是
+\[\Delta\theta \approx f\lambda = 20\times 633\frac{\mathrm{nm}}{\mathrm{mm}} \approx 0.013\,\mathrm{rad} \approx 45'. \]
+\end{proof}
+
+\subsection{两种典型光路——高频大角度与低频小角度}
+
+如图~\ref{fig:2.23} 所示，参与交叠的两平行光束之夹角可以很大，以获取高频干涉条纹。其中 $G$ 为半反半透分束器，$M_1,M_2$ 为可调倾角反射镜，$H$ 为记录介质。
+
+如果要求获取低频条纹（如夹角 $\Delta\theta$ 不到 $1^\circ$），可采用图~\ref{fig:2.24} 所示的马赫-曾德尔型光路：两个分束器 $G_1,G_2$ 与两个反射镜 $M_1,M_2$ 分居四角，使两束平行光的夹角可连续调节至任意小。若要准确测量小夹角 $\Delta\theta$，可先用一长焦距透镜替代 $H$，在后焦面上获得两个分离的焦点，其间隔 $\Delta l \approx F\Delta\theta$，由 $\Delta l$ 即可反推 $\Delta\theta$。在光学信息处理中，记录下来的两平行光干涉条纹称为\textbf{余弦光栅}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_23.tex}
+    \caption{大角度相干以获得高频余弦光栅}\label{fig:2.23}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_24.tex}
+    \caption{小角度相干以获得低频余弦光栅}\label{fig:2.24}
+  \end{minipage}
+\end{figure}
+
+\section{光波衍射引论}
+
+\subsection{光波衍射现象——衍射程度的三个等级}
+
+当光波遇到障碍物，或多或少地偏离几何光学的直线传播而绕行，这种现象统称为\textbf{光的衍射}（diffraction of light）。衍射使光强可以波及几何阴影区内，衍射也可使几何照明区内出现暗纹或暗斑。总之，衍射使屏障以后的空间光强分布既区别于几何光学给出的光强分布，又区别于光波自由传播时的光强分布，衍射光强有了一种重新分布。
+
+衍射是一切波动均具有的传播行为。先闻其声，未见其人，这是声波的衍射。然而，光波衍射却不易为人们所觉察，一是可见光的波长极短，二是普通光源是非相干的面光源。当我们用一束高亮度的光束（如激光束）照射各种形状且线度较小的开孔或屏障时，在较远的屏幕上，将呈现一幅幅不同的\textbf{衍射图样}（diffraction pattern）。
+
+衍射现象具有两个鲜明的特点：一是\textbf{限制与扩展}——当光束在衍射屏上的某一方位受到限制，则远处屏幕上的衍射光强就沿该方向扩展开来，呈现出反限制的行为特征；二是光孔线度 $\rho$ 与光波长 $\lambda$ 之比直接决定着衍射效应的强弱程度，大致可分为三个等级：
+\begin{enumerate}
+  \item $\rho > 10^3\lambda$：衍射效应很弱，衍射现象很不明显，光近乎直线传播。不过，影界边缘的衍射效应仍不可忽略，它使一切几何影界失去了明锐的边缘。
+  \item $10^3\lambda > \rho > \lambda$：衍射现象显著，出现了与光孔形状对应的衍射图样。
+  \item $\rho \leqslant \lambda$：衍射效应过于强烈，向散射过渡。
+\end{enumerate}
+
+其中最令人感兴趣的是第 2 类，不仅图样多姿多彩，而且与衍射屏结构一一对应，结构越细微，相应的衍射图样越扩大。基于此而形成了“衍射结构分析学”（微结构 $\Longleftrightarrow$ 衍射图样）。
+
+以上对衍射程度几个等级的划分，可以用图~\ref{fig:2.26} 所示的单缝衍射实验统一概括：当宽度为 $\rho$ 的狭缝被激光束照射时，远场屏幕上中心衍射斑的角半径 $\Delta\theta$（衍射发散角）满足
+\begin{equation}
+  \rho\cdot\Delta\theta \approx \lambda.
+  \label{eq:2.63}
+\end{equation}
+它十分简明地显示了光孔线度与衍射程度之间是反比例关系。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_26.tex}
+  \caption{用激光束观察单缝衍射现象}\label{fig:2.26}
+\end{figure}
+
+\subsection{惠更斯-菲涅耳原理及其数学形式}
+
+历史上第一个给出求解衍射场分布理论形式的学者，是法国物理学家菲涅耳（A.J.~Fresnel, 1788—1827）。1818 年，他汲取了惠更斯原理中的次波概念，并以光波干涉的思想补充了惠更斯原理，提出了“次波相干叠加”的理念，成功地解释了衍射现象。后人称之为\textbf{惠更斯-菲涅耳原理}，可表述如下：波前上的每个面元可以看作次波源，它们向四周发射次波；波场中任一场点的扰动，是所有次波源所贡献的次级扰动的相干叠加，见图~\ref{fig:2.27}(b)。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_27.tex}
+  \caption{(a) 菲涅耳（A.J.~Fresnel, 1788—1827），(b) 衍射积分表达式中各量的说明}\label{fig:2.27}
+\end{figure}
+
+设波前上任一面元 $\mathrm{d}S$ 对场点 $P$ 贡献的次级扰动为 $\mathrm{d}\tilde{U}(P)$，则场点的总扰动 $\tilde{U}(P)$ 应当表达为
+\begin{equation}
+  \tilde{U}(P) = \iint_{(\Sigma)} \mathrm{d}\tilde{U}(P).
+  \label{eq:2.64}
+\end{equation}
+基于物理上的若干基本考虑，菲涅耳进一步给出了决定 $\mathrm{d}\tilde{U}(P)$ 之诸多因素：
+\begin{itemize}
+  \item $\mathrm{d}\tilde{U}(P) \propto \mathrm{d}S$ —— 波前上作为次波源的微分面元；
+  \item $\propto \tilde{U}_0(Q)$ —— 次波源自身的复振幅；
+  \item $\propto \frac{1}{r}\mathrm{e}^{\mathrm{i}kr}$ —— 次波源发射球面波到达场点；
+  \item $\propto f(\theta_0,\theta)$ —— 倾斜因子，用以表明次波面源的发射并非各向同性。
+\end{itemize}
+最后引入一个比例常数 $K$ 而写成如下形式：
+\begin{equation}
+  \tilde{U}(P) = K \iint_{(\Sigma)} f(\theta_0,\theta)\,\tilde{U}_0(Q)\,\frac{\mathrm{e}^{\mathrm{i}kr}}{r}\,\mathrm{d}S.
+  \label{eq:2.65}
+\end{equation}
+称其为\textbf{菲涅耳衍射积分式}，它可以作为惠更斯-菲涅耳原理的数学表达式。
+
+\subsection{基尔霍夫衍射积分式}
+
+约六十年后的 1880 年，德国物理学家基尔霍夫（G.R.~Kirchhoff, 1824—1887）从定态波场的亥姆霍兹方程出发，利用矢量场论中的格林公式，在 $kr \gg 1$ 即 $r \gg \lambda$ 条件下，导出了无源空间边值定解的表达式：
+\begin{equation}
+  \tilde{U}(P) = \frac{-\mathrm{i}}{\lambda}\iint_{(\Sigma)} \frac{1}{2}(\cos\theta_0 + \cos\theta)\,\tilde{U}_0(Q)\,\frac{\mathrm{e}^{\mathrm{i}kr}}{r}\,\mathrm{d}S.
+  \label{eq:2.66}
+\end{equation}
+与式~\eqref{eq:2.65} 比较，两者主体结构相同。基尔霍夫的新贡献是：
+\begin{enumerate}
+  \item 明确了倾斜因子 $f(\theta_0,\theta) = \frac{1}{2}(\cos\theta_0 + \cos\theta)$。
+  \item 给出了比例系数 $K = -\frac{\mathrm{i}}{\lambda} = \frac{1}{\lambda}\mathrm{e}^{-\mathrm{i}\pi/2}$。
+  \item 指出积分曲面 $(\Sigma)$ 并不限于等相面，凡是隔离点光源与场点的任意闭合曲面都可以作为衍射积分面，如图~\ref{fig:2.28} 所示。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_28.tex}
+  \caption{衍射积分面——闭合波前的几种选择}\label{fig:2.28}
+\end{figure}
+
+顺便对定态波的亥姆霍兹方程作一介绍。标量场 $\tilde{U}(\bm{r},t)$ 满足波动方程 $\nabla^2\tilde{U} - \frac{1}{v^2}\frac{\partial^2\tilde{U}}{\partial t^2} = 0$。将定态波函数 $\tilde{U}(\bm{r},t) = \tilde{U}(\bm{r})\mathrm{e}^{-\mathrm{i}\omega t}$ 代入，并利用 $v = \omega/k$，得到
+\begin{equation}
+  (\nabla^2 + k^2)\tilde{U} = 0.
+  \label{eq:2.67}
+\end{equation}
+这便是\textbf{亥姆霍兹（Helmholtz）定态波方程}。可以验证，平面波和球面波复振幅解均满足亥姆霍兹方程。
+
+\subsection{基尔霍夫边界条件与傍轴衍射积分公式}
+
+为了求解光通过屏障以后的衍射场，基尔霍夫提出了边界条件假设，如图~\ref{fig:2.29} 所示，将闭合面分解为 $(\Sigma) = \Sigma_0 + \Sigma_1 + \Sigma_2$，其中 $\Sigma_0$ 为光孔面，$\Sigma_1$ 为光屏面，$\Sigma_2$ 为无穷远半球面：
+\begin{enumerate}
+  \item 无穷远面 $(\Sigma_2)$ 上的波前对场点的贡献为零，即 $\tilde{U}_2(P) = 0$。
+  \item 光屏面 $(\Sigma_1)$ 上波前函数为零，它对场点无贡献，即 $\tilde{U}_1(P) = 0$。
+  \item 只有光孔面 $(\Sigma_0)$ 的波前对场点有贡献，且假设其波前函数 $\tilde{U}_0'(Q)$ 等于无屏障时自由传播的光场 $\tilde{U}_0(Q)$。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_29.tex}
+    \caption{说明基尔霍夫边界条件}\label{fig:2.29}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_30.tex}
+    \caption{傍轴衍射}\label{fig:2.30}
+  \end{minipage}
+\end{figure}
+
+据此，衍射积分面便只限于光孔面 $(\Sigma_0)$，衍射积分式简化为
+\begin{equation}
+  \tilde{U}(P) = \frac{-\mathrm{i}}{\lambda}\iint_{(\Sigma_0)} f(\theta_0,\theta)\,\tilde{U}_0(Q)\,\frac{1}{r}\mathrm{e}^{\mathrm{i}kr}\,\mathrm{d}S.
+  \label{eq:2.68}
+\end{equation}
+尽管基尔霍夫边界条件在光孔边缘处存在电磁场边值关系上的不自洽，但在光波长远小于光孔线度的条件下，计算远处 $r \gg \lambda$ 区域的衍射场与实验结果吻合得很好。
+
+更常见的情况是在傍轴条件下求解衍射场，参见图~\ref{fig:2.30}。所谓傍轴条件是指倾角 $\theta_0, \theta \leqslant 0.5\,\mathrm{rad}$，于是倾斜因子 $\frac{1}{2}(\cos\theta_0 + \cos\theta) \approx 1$，球面次波振幅因子 $\frac{1}{r} \approx \frac{1}{r_0}$，从而得到\textbf{傍轴条件衍射积分公式}：
+\begin{equation}
+  \tilde{U}(P) = \frac{-\mathrm{i}}{\lambda r_0}\iint_{(\Sigma_0)} \tilde{U}_0(Q)\,\mathrm{e}^{\mathrm{i}kr}\,\mathrm{d}S.
+  \label{eq:2.69}
+\end{equation}
+这是今后定量计算衍射场的常用公式。它适用于傍轴条件下自然光（或线偏振光）的标量波衍射计算，其合理性已在 2.5 节中由式~\eqref{eq:2.53} 得到说明。
+
+\subsection{衍射系统及其分类——菲涅耳衍射与夫琅禾费衍射}
+
+以衍射屏为界，整个衍射系统分成前场（照明空间）与后场（衍射空间）两部分，如图~\ref{fig:2.31} 所示。在无成像的衍射系统中，按光源、衍射屏、接收屏三者之间距离的远近，将衍射分为两大类，参见图~\ref{fig:2.32}：
+\begin{itemize}
+  \item \textbf{菲涅耳衍射（Fresnel diffraction）}：光源—衍射屏、衍射屏—接收屏之间的距离均为有限远，或其中之一是有限远的场合（近场衍射）。
+  \item \textbf{夫琅禾费衍射（Fraunhofer diffraction）}：光源—衍射屏、衍射屏—接收屏之间的距离均为无限远的场合，即平面波照明、无穷远（或透镜后焦面）接收（远场衍射）。
+\end{itemize}
+随着光孔由小变大（或接收距离由远变近），衍射图样表现出由夫琅禾费衍射向菲涅耳衍射直至几何光学近似的过渡。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.42\textwidth}
+    \centering
+    \input{figures/tikz/fig2_31.tex}
+    \caption{衍射系统}\label{fig:2.31}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.54\textwidth}
+    \centering
+    \input{figures/tikz/fig2_32.tex}
+    \caption{(a) 菲涅耳衍射，(b) 夫琅禾费衍射}\label{fig:2.32}
+  \end{minipage}
+\end{figure}
+
+\subsection{衍射巴比涅原理}
+
+如图~\ref{fig:2.34} 所示，$\Sigma_{\mathrm{a}}$ 与 $\Sigma_{\mathrm{b}}$ 是一对透光率互补的屏面，满足 $\Sigma_{\mathrm{a}} + \Sigma_{\mathrm{b}} = \Sigma_0$。设 $\Sigma_{\mathrm{a}}$ 屏造成的衍射场为 $\tilde{U}_{\mathrm{a}}(P)$，$\Sigma_{\mathrm{b}}$ 屏造成的衍射场为 $\tilde{U}_{\mathrm{b}}(P)$，无屏障自由传播时的光场为 $\tilde{U}_0(P)$。由衍射积分的线性性，得
+\begin{equation}
+  \tilde{U}_{\mathrm{a}}(P) + \tilde{U}_{\mathrm{b}}(P) = \tilde{U}_0(P),
+  \label{eq:2.70}
+\end{equation}
+这就是\textbf{巴比涅原理}（Babinet principle）。其矢量图解如图~\ref{fig:2.36} 所示：
+\begin{equation}
+  \bm{U}_{\mathrm{a}} + \bm{U}_{\mathrm{b}} = \bm{U}_0.
+  \label{eq:2.71}
+\end{equation}
+在夫琅禾费衍射中，平行光照明时轴外自由光场为零（$\tilde{U}_0(P) = 0$），故有
+\[\tilde{U}_{\mathrm{a}}(P) = -\tilde{U}_{\mathrm{b}}(P), \qquad I_{\mathrm{a}}(P) = I_{\mathrm{b}}(P),\]
+即一对互补屏在轴外产生完全相同的夫琅禾费衍射强度分布。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.56\textwidth}
+    \centering
+    \input{figures/tikz/fig2_34.tex}
+    \caption{巴比涅原理中的一对互补屏}\label{fig:2.34}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.39\textwidth}
+    \centering
+    \input{figures/tikz/fig2_36.tex}
+    \caption{巴比涅原理的矢量图解}\label{fig:2.36}
+  \end{minipage}
+\end{figure}
+
+\section{圆孔和圆屏菲涅耳衍射}
+
+\subsection{衍射图样及其特征}
+
+显示圆孔、圆屏菲涅耳衍射的实验装置如图~\ref{fig:2.37} 所示，其中三个几何量的典型数据为 $\rho \sim \mathrm{mm}$，$R \sim \mathrm{m}$，$b \sim 1\text{--}10\,\mathrm{m}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_37.tex}
+  \caption{(a) 圆孔菲涅耳衍射，(b) 圆屏菲涅耳衍射}\label{fig:2.37}
+\end{figure}
+
+呈现的衍射图样均为同心环，因为系统具有轴对称性。对于圆孔，当圆孔半径 $\rho$ 由小扩大而保持 $b$ 不变时，轴上光强 $I(P_0)$ 作周期性明暗变化，对 $\rho$ 变化极为敏感；若 $\rho$ 不变而 $b$ 由近及远，$I(P_0)$ 也发生周期性变化。令人惊奇的是，圆屏衍射不论 $\rho$ 变或 $b$ 变，中心总存在一个亮斑，即历史上著名的\textbf{泊松斑}（Poisson spot）。
+
+\subsection{半波带方法——对波前次波源的一种特殊编组方式}
+
+如图~\ref{fig:2.39} 所示，以点源 $S$ 为中心、$R$ 为半径作一球面波前 $\Sigma$，它与轴交于 $M_0$ 点，$\overline{M_0 P_0} = b$。再以场点 $P_0$ 为中心，分别以 $b, b+\frac{\lambda}{2}, b+2\frac{\lambda}{2}, b+3\frac{\lambda}{2}, \dots$ 为半径分割波前，形成一系列环带。由于相邻环带至场点 $P_0$ 的波程差均为半波长 $\lambda/2$，故称为\textbf{半波带}（half-period zone）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.50\textwidth}
+    \centering
+    \input{figures/tikz/fig2_39.tex}
+    \caption{分割波前的半波带方法}\label{fig:2.39}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.45\textwidth}
+    \centering
+    \input{figures/tikz/fig2_40.tex}
+    \caption{考量环带面积}\label{fig:2.40}
+  \end{minipage}
+\end{figure}
+
+设各半波带对场点 $P_0$ 贡献的次级扰动依次为 $\Delta\tilde{U}_1, \Delta\tilde{U}_2, \dots, \Delta\tilde{U}_k, \dots$，则总扰动为 $\tilde{U}(P_0) = \sum \Delta\tilde{U}_k$。
+\begin{enumerate}
+  \item \textbf{相位关系}：相邻半波带至 $P_0$ 点的波程差递增 $\lambda/2$，故相位依次递增 $\pi$：
+  \[\tilde{U}(P_0) = A_1 - A_2 + A_3 - \cdots + (-1)^{k+1}A_k + \cdots.\]
+  \item \textbf{振幅关系}：$A_k \propto f(\theta_k)\frac{\Delta\Sigma_k}{r_k}$，其中 $f(\theta_k) = \frac{1}{2}(1+\cos\theta_k)$。参见图~\ref{fig:2.40}，由球帽面积公式 $\Sigma = 2\pi R^2(1-\cos\alpha)$ 及余弦定理 $\cos\alpha = \frac{R^2+(R+b)^2-r^2}{2R(R+b)}$，微分得 $\mathrm{d}\Sigma = \frac{2\pi R}{R+b}r\,\mathrm{d}r$，故
+  \begin{equation}
+    \frac{\mathrm{d}\Sigma}{r} = \frac{2\pi R}{R+b}\,\mathrm{d}r.
+    \label{eq:2.72}
+  \end{equation}
+  在 $R,b \gg \lambda$ 时以 $\Delta r = \lambda/2$ 代入，得
+  \begin{equation}
+    \frac{\Delta\Sigma_k}{r_k} \approx \frac{\pi R\lambda}{R+b}, \quad \text{与 }k\text{ 无关}.
+    \label{eq:2.73}
+  \end{equation}
+  因此 $A_k$ 仅随倾斜因子 $\frac{1}{2}(1+\cos\theta_k)$ 极其缓慢地下降。
+\end{enumerate}
+
+据此画出相干叠加矢量图~\ref{fig:2.41}，自由传播时总振幅为
+\[A_0 = \frac{1}{2}A_1, \quad \text{或} \quad A_1 = 2A_0.\]
+若圆孔露出 $k$ 个半波带：当 $k$ 为偶数时，$I(P_0) \approx 0$（暗斑）；当 $k$ 为奇数时，$A(P_0) \approx A_1 = 2A_0$，$I(P_0) = 4I_0$（亮斑）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_41.tex}
+  \caption{采取半波带方法时的相干叠加矢量图解}\label{fig:2.41}
+\end{figure}
+
+\subsection{半波带半径 $\rho_k$ 公式}
+
+参见图~\ref{fig:2.42}，由 $\rho_k = R\sin\alpha_k$ 和余弦定理，在 $k\lambda \ll R,b$ 条件下忽略 $(k\lambda)^2$ 项，得
+\begin{equation}
+  \rho_k = \sqrt{k\frac{Rb\lambda}{R+b}} = \sqrt{k}\,\rho_1, \quad \rho_1 = \sqrt{\frac{Rb\lambda}{R+b}}.
+  \label{eq:2.74}
+\end{equation}
+反过来，半径为 $\rho$ 的圆孔所含半波带数目 $k$ 为
+\begin{equation}
+  k = \left(\frac{1}{R} + \frac{1}{b}\right)\frac{\rho^2}{\lambda},
+  \label{eq:2.75}
+\end{equation}
+或写成对称形式：
+\begin{equation}
+  \frac{1}{R} + \frac{1}{b} = k\frac{\lambda}{\rho^2}.
+  \label{eq:2.76}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_42.tex}
+  \caption{导出半波带半径公式}\label{fig:2.42}
+\end{figure}
+
+\begin{example}
+设光波长 $\lambda \sim 600\,\mathrm{nm}$，$R \sim 1\,\mathrm{m}$，$b \sim 3\,\mathrm{m}$。应用式~\eqref{eq:2.74} 得 $\rho_1 \approx 0.67\,\mathrm{mm}$，$\rho_3 = \sqrt{3}\times 0.67 \approx 1.16\,\mathrm{mm}$，$\rho_{100} = \sqrt{100}\times 0.67 \approx 6.7\,\mathrm{mm}$。相邻半波带半径差随 $k$ 增加而减小，即半波带越来越细密。
+\end{example}
+
+\begin{example}
+设 $\lambda \sim 600\,\mathrm{nm}$，$\rho \sim 2.00\,\mathrm{mm}$，$R \sim 1\,\mathrm{m}$。试问该圆孔包含的半波带数目最少是几个？
+\end{example}
+\begin{proof}[解]
+令 $b \to \infty$，由式~\eqref{eq:2.75} 得最少半波带数为
+\[k_{\mathrm{m}} = \frac{\rho^2}{R\lambda} = \frac{(2.0)^2}{(1\times 10^3)\times(600\times 10^{-6})} \approx 6.7.\]
+该圆孔严格包含 $7$ 个半波带时的纵向距离为
+\[b_7 = \frac{R\rho^2}{7\lambda R - \rho^2} = \frac{10^3\times 4}{7\times 600\times 10^{-6}\times 10^3 - 4}\,\mathrm{mm} \approx 20\,\mathrm{m}. \]
+\end{proof}
+
+\subsection{细致的矢量图解——螺旋式曲线}
+
+将每个半波带再细分为大量小环带，其贡献的小矢量首尾相接形成半径缓慢收缩的螺旋线，如图~\ref{fig:2.43}(a) 所示。借此可求 $k$ 为非整数时的轴上衍射强度（如图~\ref{fig:2.43}(b)）：例如 $k=1.5$ 时 $A_{1.5} = \sqrt{2}A_0$，$I(P_0) = 2I_0$；$k=2.25$ 时 $A_{2.25} = 2A_0\sin(\pi/8)$，$I(P_0) = 4I_0\sin^2(\pi/8) \approx 0.6I_0$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_43.tex}
+  \caption{圆孔衍射轴上光场的矢量图解 (a)，非整数个半波带 (b)，圆屏衍射泊松斑 (c)}\label{fig:2.43}
+\end{figure}
+
+\subsection{对圆屏衍射泊松斑的说明与无透镜成像}
+
+由巴比涅原理，$\tilde{U}_{\mathrm{d}} + \tilde{U}_{\mathrm{h}} = \tilde{U}_0$，即 $\bm{A}_{\mathrm{d}} = \bm{A}_0 - \bm{A}_{\mathrm{h}}$。如图~\ref{fig:2.43}(c) 所示，圆屏衍射的合矢量 $\bm{A}_{\mathrm{d}}$ 起点在螺旋线上，终点在螺旋中心。当圆屏半径 $\rho$ 不太大时，$A_{\mathrm{d}} \approx A_0$，轴上衍射光强 $I(P_0) \approx I_0$，即圆屏阴影中心始终出现一个泊松亮斑。利用这一性质可实现无透镜的泊松斑成像（图~\ref{fig:2.44}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_44.tex}
+  \caption{泊松斑成像 (a) 与光滑球表面光洁度 (b)}\label{fig:2.44}
+\end{figure}
+
+\begin{example}
+试估算用于泊松斑成像的光滑球面加工精度，参见图~\ref{fig:2.44}(b)。
+\end{example}
+\begin{proof}[解]
+要求表面不平整度 $\tilde{\Delta} \ll \Delta\rho = (\sqrt{k+1}-\sqrt{k})\rho_1 \approx \frac{\rho_1}{2\sqrt{k}}$。取 $\lambda \sim 600\,\mathrm{nm}$，$R \sim 1\,\mathrm{m}$，$b \sim 3\,\mathrm{m}$（$\rho_1 \approx 0.67\,\mathrm{mm}$），球半径 $\rho \sim 25\,\mathrm{mm}$，则 $\sqrt{k} \approx \rho/\rho_1 \approx 37$，于是
+\[\Delta\rho \approx \frac{670\,\mu\mathrm{m}}{2\times 37} \approx 9\,\mu\mathrm{m},\]
+取光洁度 $\tilde{\Delta} \sim 1\,\mu\mathrm{m}$ 即可。 
+\end{proof}
+
+\subsection{特例验证——菲涅耳原理和基尔霍夫衍射积分式}
+
+对自由传播球面波，总扰动为第一个半波带贡献之半：
+\begin{align}
+  \tilde{U}(P) &= \frac{1}{2}K\iint_{(\Delta\Sigma_1)} f(\theta_0,\theta)\,\tilde{U}_0(Q)\,\frac{\mathrm{e}^{\mathrm{i}kr}}{r}\,\mathrm{d}\Sigma \nonumber\\
+  &= \frac{1}{2}K\cdot\frac{2\pi a_1}{R+b}\mathrm{e}^{\mathrm{i}kR}\int_b^{b+\lambda/2}\mathrm{e}^{\mathrm{i}kr}\,\mathrm{d}r
+  = K\left(\frac{-\lambda}{\mathrm{i}}\right)\frac{a_1}{R+b}\mathrm{e}^{\mathrm{i}k(R+b)} \xlongequal{K=-\frac{\mathrm{i}}{\lambda}} \tilde{U}_0(P).
+  \label{eq:2.77}
+\end{align}
+这从定量上验证了比例常数 $K = -\mathrm{i}/\lambda$ 的来源与正确性。
+
+\subsection{圆孔菲涅耳衍射轴上光强变化函数}
+
+将式~\eqref{eq:2.77} 中的积分上限从 $b+\lambda/2$ 替换为 $b + m\lambda/2$（其中 $m = \bigl(\frac{1}{R}+\frac{1}{b}\bigr)\frac{\rho^2}{\lambda}$ 为任意实数），积分得
+\[\tilde{U}(b) = -\frac{a_1}{R+b}\mathrm{e}^{\mathrm{i}k(R+b)}\bigl(\mathrm{e}^{\mathrm{i}m\pi} - 1\bigr),\]
+从而得到轴上衍射强度公式：
+\begin{equation}
+  I(b) = \tilde{U}(b)\tilde{U}^*(b) = \frac{a_1^2}{(R+b)^2}\cdot 2(1-\cos m\pi) = \frac{a_1^2}{(R+b)^2}\,4\sin^2\left(m\frac{\pi}{2}\right),
+  \label{eq:2.78}
+\end{equation}
+展开写为
+\begin{equation}
+  I(b,\rho,R,\lambda) = \frac{a_1^2}{(R+b)^2}\,4\sin^2\left[\left(\frac{1}{R}+\frac{1}{b}\right)\frac{\rho^2}{\lambda}\cdot\frac{\pi}{2}\right].
+  \label{eq:2.79}
+\end{equation}
+当 $m = 2,4,6,\dots$ 时，$I(b) = 0$；当 $m = 1,3,5,\dots$ 时，$I(b) = 4I_0$，与半波带方法完全一致。
+
+\section{波带片}
+
+\subsection{经典菲涅耳波带片}
+
+按半径 $\rho_k = \sqrt{k}\,\rho_1$ 绘出一系列同心圆，将奇数（或偶数）半波带涂黑，仅开放偶数（或奇数）半波带，便制成经典菲涅耳波带片（zone plate），如图~\ref{fig:2.45} 所示。它排除了相邻半波带的干涉相消，具有强大的聚焦功能。例如，包含 $100$ 个半波带的波带片在平行光照明下，主焦点光强可达自由光强的 $10^4$ 倍：
+\[A(P_0) \approx 50A_1 \approx 100A_0, \qquad I(P_0) \approx 10^4 I_0.\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_45.tex}
+  \caption{菲涅耳波带片：(a) 开放偶数半波带，(b) 开放奇数半波带}\label{fig:2.45}
+\end{figure}
+
+\subsection{菲涅耳波带片的衍射场——若干实焦点和若干虚焦点}
+
+平行光照明下，经典菲涅耳波带片轴上有若干实焦点 $F_1,F_2,F_3,\dots$ 和镜像对称的虚焦点 $F_1',F_2',F_3',\dots$，如图~\ref{fig:2.46} 所示。在式~\eqref{eq:2.76} 中令 $R\to\infty$、$\rho=\rho_1$、$k=1$，得第一焦距：
+\begin{equation}
+  f_1 = \frac{\rho_1^2}{\lambda}.
+  \label{eq:2.80}
+\end{equation}
+令 $k=3$，得第二焦距：
+\begin{equation}
+  f_2 = \frac{1}{3}\cdot\frac{\rho_1^2}{\lambda} = \frac{1}{3}f_1.
+  \label{eq:2.81}
+\end{equation}
+一般地，实焦距为 $f_n = \frac{f_1}{2n-1}$，虚焦距为 $f_n' = -\frac{f_1}{2n-1}$（$n=1,2,3,\dots$）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_46.tex}
+  \caption{菲涅耳波带片衍射产生实焦点和虚焦点}\label{fig:2.46}
+\end{figure}
+
+\subsection{波带片衍射成像——类透镜物像公式}
+
+由式~\eqref{eq:2.76} 与式~\eqref{eq:2.80}、\eqref{eq:2.81}，波带片满足类透镜物像公式：
+\begin{equation}
+  \frac{1}{R} + \frac{1}{b_1} = \frac{1}{f_1},
+  \label{eq:2.82}
+\end{equation}
+\begin{equation}
+  \frac{1}{R} + \frac{1}{b_2} = \frac{1}{f_2}.
+  \label{eq:2.83}
+\end{equation}
+
+\subsection{现代新型波带片}
+
+经典波带片的两个缺点是挡掉一半光通量以及多焦点分散能量。现代新型波带片主要有：
+\begin{enumerate}
+  \item \textbf{全透明浮雕型波带片}（图~\ref{fig:2.47}）：令原遮蔽的半波带透明，但增加微小厚度 $d$ 使之产生附加相位 $\pi$，满足 $(n-1)d = (2k+1)\frac{\lambda_0}{2}$，则焦点光强提高为经典波带片的 $4$ 倍。
+  \item \textbf{余弦式环形波带片}：透过率呈余弦变化，平行光照明时仅产生一个实焦点 $F_1$ 和一个虚焦点 $F_1'$。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_47.tex}
+  \caption{浮雕型波带片}\label{fig:2.47}
+\end{figure}
+
+\begin{example}
+对一张经典菲涅耳波带片提出两点设计要求：① 对 $\lambda = 633\,\mathrm{nm}$ 的氦氖激光，$f_1 = 400\,\mathrm{mm}$；② 主焦点光强为自由光强的 $10^4$ 倍。求：(1) 第一个半波带半径 $\rho_1$；(2) 波带片至少应有的有效半径。
+\end{example}
+\begin{proof}[解]
+(1) $\rho_1 = \sqrt{f_1\lambda} = \sqrt{400\times 633\times 10^{-6}}\,\mathrm{mm} \approx 0.50\,\mathrm{mm}$。\\
+(2) 由 $I = 10^4 I_0$ 得 $A = 10^2 A_0 = 50A_1$，需露出 $50$ 个奇数半波带（序号 $1,3,\dots,99$），故有效半径至少为
+\[\rho_{100} = \sqrt{100}\,\rho_1 = 10\times 0.50\,\mathrm{mm} \approx 5.0\,\mathrm{mm}. \]
+\end{proof}
+
+\subsection{从经典波带片到现代波前工程}
+
+经典菲涅耳波带片的发明开创了利用衍射规律控制波前分布的新方向。现代衍射光学元件、全息透镜以及波前工程（wavefront engineering）均由此发展而来。
+
+\section{单缝夫琅禾费衍射}
+
+\subsection{实验装置与现象}
+
+实验装置如图~\ref{fig:2.48}(b) 所示，平行光照射宽度为 $a$、长度为 $b$（$a\ll b$）的单狭缝，在透镜后焦面 $\mathcal{F}'$ 上接收夫琅禾费衍射场。衍射图样显著地沿缝宽方向（$x$ 轴）扩展。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_48.tex}
+  \caption{(a) 夫琅禾费（Joseph von Fraunhofer, 1787—1826），(b) 单缝夫琅禾费衍射实验装置}\label{fig:2.48}
+\end{figure}
+
+\subsection{矢量图解法——衍射强度 $I(\theta)$}
+
+将单缝沿宽度方向细分为大量等宽小窄缝，各小缝对衍射角为 $\theta$ 的场点 $P$ 贡献等长、相位依次递增的小矢量，首尾相接形成一段圆弧，如图~\ref{fig:2.49}(a)、(b) 所示。边缘光线的光程差与相位差为
+\[\Delta = na\sin\theta, \qquad \delta_{AB} = \frac{2\pi}{\lambda_0}\Delta = \frac{2\pi}{\lambda}a\sin\theta.\]
+由几何关系得合成振幅 $A(\theta) = A_0\frac{\sin(\delta/2)}{\delta/2}$。引入宗量
+\begin{equation}
+  \alpha = \frac{\delta}{2} = \frac{\pi a\sin\theta}{\lambda},
+  \label{eq:2.84}
+\end{equation}
+得单缝夫琅禾费衍射的振幅分布和强度分布：
+\begin{equation}
+  A(\theta) = A_0\frac{\sin\alpha}{\alpha},
+  \label{eq:2.85}
+\end{equation}
+\begin{equation}
+  I(\theta) = I_0\left(\frac{\sin\alpha}{\alpha}\right)^2.
+  \label{eq:2.86}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_49.tex}
+  \caption{单缝夫琅禾费衍射：(a) 光程差分析，(b) 矢量图解法，(c) 衍射积分法}\label{fig:2.49}
+\end{figure}
+
+\subsection{衍射积分法——衍射场 $\tilde{U}(\theta)$}
+
+应用傍轴衍射积分公式~\eqref{eq:2.69}，取 $\mathrm{d}S = b\,\mathrm{d}x_0$，$\tilde{U}_0(x_0) = A$，振幅系数 $\frac{1}{r_0} \to \frac{1}{f}$，并利用相对光程 $kr \to -kx_0\sin\theta + k_0 L_0$（图~\ref{fig:2.49}(c)），得
+\[\tilde{U}(\theta) = \frac{-\mathrm{i}}{\lambda f}Ab\,\mathrm{e}^{\mathrm{i}k_0 L_0}\int_{-a/2}^{a/2}\mathrm{e}^{-\mathrm{i}k\sin\theta\cdot x_0}\,\mathrm{d}x_0.\]
+完成积分得
+\begin{equation}
+  \begin{aligned}
+    \tilde{U}(\theta) &= \tilde{c}\,\mathrm{e}^{\mathrm{i}k_0 L_0}\cdot\frac{\sin\alpha}{\alpha}, & I(\theta) &= I_0\left(\frac{\sin\alpha}{\alpha}\right)^2, \\
+    \tilde{c} &= \frac{-\mathrm{i}}{\lambda f}(ab)A, & I_0 &= \tilde{c}\tilde{c}^* = \frac{(ab)^2}{(\lambda f)^2}A^2.
+  \end{aligned}
+  \label{eq:2.87}
+\end{equation}
+
+\subsection{衍射图样的主要特征}
+
+定义 $\operatorname{sinc}(x) = \frac{\sin x}{x}$，单缝夫琅禾费衍射振幅和强度分布曲线如图~\ref{fig:2.50} 所示，其主要特征如下：
+\begin{enumerate}
+  \item \textbf{最大值}：$\alpha = 0$（$\theta = 0$）时，$\operatorname{sinc}(0) = 1$，$I(0) = I_0$ 为零级衍射峰。
+  \item \textbf{零点位置}：$\alpha = k\pi$（$k = \pm 1, \pm 2, \dots$）时，$I(\theta) = 0$，即
+  \begin{equation}
+    a\sin\theta = k\lambda, \quad k = \pm 1, \pm 2, \dots.
+    \label{eq:2.88}
+  \end{equation}
+  \item \textbf{次极大}：由 $\tan x = x$ 确定，数值见表~\ref{tab:2.sinc}。
+  \item \textbf{半角宽度}：傍轴条件下 $\sin\theta_1 \approx \theta_1$，零级衍射斑半角宽度为
+  \begin{equation}
+    \Delta\theta_0 = \frac{\lambda}{a}, \quad \text{或} \quad a\cdot\Delta\theta_0 \approx \lambda.
+    \label{eq:2.89}
+  \end{equation}
+  \item \textbf{缝宽的影响}（图~\ref{fig:2.51}）：缝宽 $a$ 增大为 $2a$ 时，$\Delta\theta_0$ 减半，而中心峰值 $I_0 \propto (ab)^2$ 增为 $4I_0$。
+  \item \textbf{波长的影响}：长波 $\Delta\theta_0$ 较大，且中心峰值 $I_0 \propto 1/\lambda^2$ 较低。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_50.tex}
+  \caption{单缝夫琅禾费衍射：(a) 振幅分布，(b) 强度分布}\label{fig:2.50}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{单缝衍射次极大位置与相对强度}\label{tab:2.sinc}
+  \begin{tabular}{cccc}
+    \toprule
+    $x$ & $\pm 1.43\pi$ & $\pm 2.46\pi$ & $\pm 3.47\pi$ \\
+    \midrule
+    $\sin\theta$ & $\pm 1.43\dfrac{\lambda}{a}$ & $\pm 2.46\dfrac{\lambda}{a}$ & $\pm 3.47\dfrac{\lambda}{a}$ \\[6pt]
+    $\operatorname{sinc}(x)$ & $0.22$ & $0.13$ & $0.09$ \\
+    $I(\theta)/I_0$ & $4.7\%$ & $1.7\%$ & $0.8\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_51.tex}
+  \caption{零级衍射斑随缝宽的演变}\label{fig:2.51}
+\end{figure}
+
+\begin{example}
+在单缝夫琅禾费衍射实验中，$\lambda \sim 600\,\mathrm{nm}$，$f \sim 200\,\mathrm{mm}$，$a \sim 15\,\mu\mathrm{m}$，求零级斑的半角宽度和屏幕上的几何线宽。
+\end{example}
+\begin{proof}[解]
+\[\Delta\theta_0 = \frac{\lambda}{a} = \frac{600\times 10^{-3}}{15} = 0.04\,\mathrm{rad}, \qquad \Delta l \approx f\Delta\theta_0 = 200\times 0.04\,\mathrm{mm} = 8\,\mathrm{mm}. \]
+\end{proof}
+
+\begin{example}
+入射平行光含有红光 $\lambda_1 \sim 600\,\mathrm{nm}$ 和蓝光 $\lambda_2 \sim 400\,\mathrm{nm}$，且 $I_1/I_2 = 1$。试分析二色光衍射图样的主要区别。
+\end{example}
+\begin{proof}[解]
+半角宽度之比：$\frac{\Delta\theta_{10}}{\Delta\theta_{20}} = \frac{\lambda_1}{\lambda_2} = \frac{600}{400} = 1.5$，红光图样更扩展。\\
+中心强度之比：$\frac{I_{10}}{I_{20}} = \left(\frac{\lambda_2}{\lambda_1}\right)^2 = \left(\frac{400}{600}\right)^2 \approx 45\%$，衍射斑中心偏蓝。 
+\end{proof}
+
+\subsection{关于振幅系数 $\frac{1}{r_0} \to \frac{1}{f}$ 的说明}
+
+如图~\ref{fig:2.52} 所示，单缝上一点源 $O$ 发出的球面波经薄透镜成像于 $O'$，在后焦面 $\mathcal{F}'$ 上的场点 $P$ 处，利用 $A_N \approx A_M = a/s$ 及 $A_P/A_N \approx s'/(s'-f)$，并结合薄透镜物像公式 $\frac{1}{s} + \frac{1}{s'} = \frac{1}{f}$，可得
+\begin{equation}
+  A_P = \frac{a}{f} \propto \frac{1}{f},
+  \label{eq:2.90}
+\end{equation}
+该结果与单缝至透镜的距离 $s$ 无关。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_52.tex}
+  \caption{说明 $\frac{1}{r_0} \to \frac{1}{f}$}\label{fig:2.52}
+\end{figure}
+
+\section{矩孔和三角孔夫琅禾费衍射}
+
+\subsection{实验装置与场点定位}
+
+矩孔夫琅禾费衍射的实验装置与单缝相同，只是其衍射图样铺展于二维平面 $(xy)$ 上。参见图~\ref{fig:2.53}(a)，在衍射问题中常用衍射角 $(\theta_1,\theta_2)$ 标定场点 $P(\theta_1,\theta_2)$。在傍轴条件下，
+\begin{equation}
+  \sin\theta_1 = \frac{x}{\sqrt{x^2+f^2}} \approx \frac{x}{f} \approx \cos\alpha_1, \qquad
+  \sin\theta_2 = \frac{y}{\sqrt{y^2+f^2}} \approx \frac{y}{f} \approx \cos\alpha_2.
+  \label{eq:2.91}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_53.tex}
+  \caption{矩孔夫琅禾费衍射：(a) 场点定位，(b) 矩孔 ($a\times b$)}\label{fig:2.53}
+\end{figure}
+
+\subsection{衍射积分运算——衍射场 $\tilde{U}(\theta_1,\theta_2)$}
+
+应用傍轴衍射积分公式~\eqref{eq:2.69}，取 $\mathrm{d}S = \mathrm{d}x_0\,\mathrm{d}y_0$，$\tilde{U}_0(x_0,y_0) = A$，$\frac{1}{r_0} \to \frac{1}{f}$。相对光程差为
+\begin{equation}
+  \Delta r = \overrightarrow{OQ}\cdot\bm{l}_0 = x_0\cos\alpha_1 + y_0\cos\alpha_2 = x_0\sin\theta_1 + y_0\sin\theta_2.
+  \label{eq:2.91p}
+\end{equation}
+引入宗量
+\begin{equation}
+  \alpha = \frac{\pi a\sin\theta_1}{\lambda}, \qquad \beta = \frac{\pi b\sin\theta_2}{\lambda},
+  \label{eq:2.92}
+\end{equation}
+完成二重积分后得到矩孔夫琅禾费衍射场和强度分布：
+\begin{equation}
+  \begin{aligned}
+    \tilde{U}(\theta_1,\theta_2) &= \tilde{c}\,\mathrm{e}^{\mathrm{i}k_0 L_0}\left(\frac{\sin\alpha}{\alpha}\right)\left(\frac{\sin\beta}{\beta}\right), &
+    I(\theta_1,\theta_2) &= I_0\left(\frac{\sin\alpha}{\alpha}\right)^2\left(\frac{\sin\beta}{\beta}\right)^2, \\
+    \tilde{c} &= \frac{-\mathrm{i}}{\lambda f}(ab)A, &
+    I_0 &= \tilde{c}\tilde{c}^* = \frac{(ab)^2}{(\lambda f)^2}A^2.
+  \end{aligned}
+  \label{eq:2.93}
+\end{equation}
+
+\subsection{衍射图样的主要特征与衍射反比律}
+
+\begin{enumerate}
+  \item \textbf{衍射峰}：$(\theta_1,\theta_2) = (0,0)$ 时，$I = I_0$ 为零级衍射峰（几何像点位置）。
+  \item \textbf{零点条件}：
+  \begin{equation}
+    \begin{cases}
+      a\sin\theta_1 = k_1\lambda, & k_1 = \pm 1, \pm 2, \dots, \\
+      b\sin\theta_2 = k_2\lambda, & k_2 = \pm 1, \pm 2, \dots.
+    \end{cases}
+    \label{eq:2.94}
+  \end{equation}
+  \item \textbf{零级斑的半角宽度}（图~\ref{fig:2.54}）：
+  \begin{equation}
+    \begin{cases}
+      \Delta\theta_1 \approx \dfrac{\lambda}{a}, & \text{沿 }x\text{ 方向的扩展}; \\[6pt]
+      \Delta\theta_2 \approx \dfrac{\lambda}{b}, & \text{沿 }y\text{ 方向的扩展}.
+    \end{cases}
+    \label{eq:2.95}
+  \end{equation}
+  \item \textbf{衍射反比律}：
+  \begin{equation}
+    a\cdot\Delta\theta_1 \approx \lambda, \qquad b\cdot\Delta\theta_2 \approx \lambda.
+    \label{eq:2.96}
+  \end{equation}
+  推广至任意线度为 $\rho$ 的光孔：
+  \begin{equation}
+    \rho\cdot\Delta\theta \approx \lambda.
+    \label{eq:2.97}
+  \end{equation}
+  它给出几何光学的极限条件：
+  \begin{equation}
+    \lim_{\lambda\to 0}\Delta\theta = \lim_{\lambda\to 0}\frac{\lambda}{\rho} = 0, \quad \text{或} \quad \lim_{\rho\to\infty}\Delta\theta = \lim_{\rho\to\infty}\frac{\lambda}{\rho} = 0.
+    \label{eq:2.98}
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_54.tex}
+  \caption{矩孔夫琅禾费衍射图样示意（孔短边对应衍射斑长边）}\label{fig:2.54}
+\end{figure}
+
+\subsection{三角孔夫琅禾费衍射场}
+
+选取直角边长为 $a,b$ 的基元直角三角孔（图~\ref{fig:2.55}(a)），斜边方程为 $y = cx + b$（$c = -b/a$）。将其划分为一系列细窄矩孔条（图~\ref{fig:2.55}(b)），每条的中心位移引起相移因子
+\begin{equation}
+  \delta_1 = -k\sin\theta_1\cdot x, \qquad \delta_2 = -k\sin\theta_2\cdot\left(\frac{c}{2}x + \frac{b}{2}\right).
+  \label{eq:2.99}
+\end{equation}
+定义 $\alpha = \frac{\pi a\sin\theta_1}{\lambda}$，$\beta = \frac{\pi b\sin\theta_2}{\lambda}$，积分并利用欧拉公式得
+\begin{equation}
+  \tilde{U}(\theta_1,\theta_2) = \frac{\tilde{c}}{\mathrm{i}}\left(\frac{1}{2}ab\right)\left[\mathrm{e}^{-\mathrm{i}\alpha}\frac{\sin\alpha}{\alpha\beta} - \mathrm{e}^{-\mathrm{i}(\alpha+\beta)}\frac{\sin(\alpha-\beta)}{\beta(\alpha-\beta)}\right].
+  \label{eq:2.100}
+\end{equation}
+对 $\alpha,\beta$ 对称化处理（与沿水平方向分条结果取平均），得
+\begin{equation}
+  \tilde{U}(\theta_1,\theta_2) = \frac{\tilde{c}}{2\mathrm{i}}\left(\frac{1}{2}ab\right)\left[\frac{\mathrm{e}^{-\mathrm{i}\alpha}}{\beta}\frac{\sin\alpha}{\alpha} + \frac{\mathrm{e}^{-\mathrm{i}\beta}}{\alpha}\frac{\sin\beta}{\beta} - \left(\frac{1}{\alpha}+\frac{1}{\beta}\right)\mathrm{e}^{-\mathrm{i}(\alpha+\beta)}\frac{\sin(\alpha-\beta)}{\alpha-\beta}\right].
+  \label{eq:2.101}
+\end{equation}
+如图~\ref{fig:2.55}(c) 所示，三角孔衍射图样具有三对明显的衍射光芒，分别垂直于三角形的三条边，对应于 $\alpha = 0$、$\beta = 0$ 和 $\alpha - \beta = 0$ 三个方向。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_55.tex}
+  \caption{三角孔夫琅禾费衍射：(a) 基元三角孔，(b) 分条积分，(c) 三对衍射光芒}\label{fig:2.55}
+\end{figure}
+
+\section{圆孔夫琅禾费衍射\quad 成像仪器分辨本领}
+
+\subsection{圆孔夫琅禾费衍射与艾里斑}
+
+实验装置如图~\ref{fig:2.56}(a) 所示。半径为 $a$（孔径 $D=2a$）的圆孔产生同心圆环状的夫琅禾费衍射图样，中心亮斑称为\textbf{艾里斑}（Airy disk）。其复振幅和强度分布为
+\begin{equation}
+  \tilde{U}(\theta) = \tilde{c}\,\mathrm{e}^{\mathrm{i}k_0 L_0}\cdot\frac{2\mathrm{J}_1(x)}{x}, \qquad
+  I(\theta) = I_0\left(\frac{2\mathrm{J}_1(x)}{x}\right)^2,
+  \label{eq:2.102}
+\end{equation}
+其中 $\mathrm{J}_1(x)$ 为一阶贝塞耳函数，
+\begin{equation}
+  x = \frac{2\pi a\sin\theta}{\lambda} = \frac{\pi D\sin\theta}{\lambda}, \qquad
+  I_0 = \frac{(\pi a^2)^2}{(\lambda f)^2}A^2.
+  \label{eq:2.103}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_56.tex}
+  \caption{圆孔夫琅禾费衍射实验装置与艾里斑示意}\label{fig:2.56}
+\end{figure}
+
+强度分布曲线如图~\ref{fig:2.57} 所示，零点位置与次极大相对强度见表~\ref{tab:2.airy}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_57.tex}
+  \caption{圆孔夫琅禾费衍射强度分布曲线}\label{fig:2.57}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{圆孔衍射零点位置与次极大相对强度}\label{tab:2.airy}
+  \begin{tabular}{ccccccc}
+    \toprule
+    $x$ & $0$ & $1.220\pi$ & $1.635\pi$ & $2.233\pi$ & $2.679\pi$ & $3.238\pi$ \\
+    \midrule
+    $[2\mathrm{J}_1(x)/x]^2$ & $1$ & $0$ & $0.0175$ & $0$ & $0.0042$ & $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+第一个暗环满足 $\frac{\pi D\sin\theta_{10}}{\lambda} = 1.22\pi$，故艾里斑的半角宽度（衍射发散角）为
+\begin{equation}
+  \Delta\theta_0 \approx 1.22\frac{\lambda}{D}, \quad \text{或} \quad D\,\Delta\theta_0 \approx 1.22\lambda.
+  \label{eq:2.104}
+\end{equation}
+
+\subsection{成像仪器分辨本领概念与瑞利判据}
+
+由于圆孔衍射，物点在像面上形成艾里斑（图~\ref{fig:2.58}）。成像仪器分辨细节的能力称为\textbf{分辨本领}（resolving power）。定量标准通常采用\textbf{瑞利判据}（Rayleigh criterion，图~\ref{fig:2.59}）：当一个像斑中心恰好落在另一个像斑的第一暗环上时，两个像斑刚刚可以分辨。设两像斑中心角间隔为 $\delta\theta$，则
+\begin{equation}
+  \begin{cases}
+    \delta\theta > \Delta\theta_0 & \text{可分辨}, \\
+    \delta\theta < \Delta\theta_0 & \text{不可分辨}, \\
+    \delta\theta_{\mathrm{m}} = \Delta\theta_0 & \text{最小可分辨角间隔}.
+  \end{cases}
+  \label{eq:2.105}
+\end{equation}
+此时两像斑非相干叠加后的中央凹陷处光强约为极大值的 $73.5\%$（起伏度约 $26.5\%$）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_58.tex}
+  \caption{说明像分辨本领概念}\label{fig:2.58}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_59.tex}
+  \caption{说明作为像分辨本领定量标准的瑞利判据}\label{fig:2.59}
+\end{figure}
+
+\subsection{人眼分辨本领与瞳孔直径}
+
+决定人眼分辨本领的是瞳孔直径 $D_{\mathrm{e}}$（正常范围 $2\text{--}8\,\mathrm{mm}$），见图~\ref{fig:2.60}。取 $\lambda \sim 550\,\mathrm{nm}$，$D_{\mathrm{e}} \sim 2\,\mathrm{mm}$，则人眼最小可分辨角为
+\begin{equation}
+  \delta\theta_{\mathrm{e}} = 1.22\frac{\lambda}{D_{\mathrm{e}}} \approx 1.22\frac{550\,\mathrm{nm}}{2\,\mathrm{mm}} \approx 3.3\times 10^{-4}\,\mathrm{rad} \approx 1' \approx 0.08\,\mathrm{mm}/25\,\mathrm{cm} \approx 3.3\,\mathrm{mm}/10\,\mathrm{m}.
+  \label{eq:2.106}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_60.tex}
+  \caption{人的眼球}\label{fig:2.60}
+\end{figure}
+
+\begin{example}
+试估算人眼球视网膜上感光细胞的面密度（个/$\mathrm{mm}^2$）及总数（量级）。
+\end{example}
+\begin{proof}[解]
+取 $\lambda \sim 550\,\mathrm{nm}$，$D_{\mathrm{e}} \sim 4\,\mathrm{mm}$，眼球焦距 $f \sim 20\,\mathrm{mm}$，则艾里斑线度 $d \approx f\cdot 1.22\lambda/D_{\mathrm{e}} \approx 3.5\,\mu\mathrm{m}$，面积 $d^2 \approx 10^{-5}\,\mathrm{mm}^2$，故估计感光细胞密度约为 $10^5\text{ 个}/\mathrm{mm}^2$（考虑中央凹等区域密集，取约 $4\times 10^5\text{ 个}/\mathrm{mm}^2$）。视网膜面积约 $S \approx \frac{1}{3}(2\pi R^2) \approx 2R^2 = 200\,\mathrm{mm}^2$，故总数 $N \approx 200\times 4\times 10^5 \approx 10^8\text{ 个}$。 
+\end{proof}
+
+\subsection{望远镜分辨本领与物镜口径}
+
+望远镜的原理结构如图~\ref{fig:2.61} 所示，其角放大率为
+\begin{equation}
+  M = \frac{f_{\mathrm{o}}}{f_{\mathrm{e}}}.
+  \label{eq:2.107}
+\end{equation}
+最小分辨角由物镜口径 $D_{\mathrm{o}}$ 决定：
+\begin{equation}
+  \delta\theta_{\mathrm{m}} \approx 1.22\frac{\lambda}{D_{\mathrm{o}}}.
+  \label{eq:2.108}
+\end{equation}
+有效放大率定义为使 $\delta\theta_{\mathrm{m}}$ 放大后恰等于人眼最小分辨角 $\delta\theta_{\mathrm{e}}$：
+\begin{equation}
+  M_{\mathrm{eff}} = \frac{\delta\theta_{\mathrm{e}}}{\delta\theta_{\mathrm{m}}} = \frac{D_{\mathrm{o}}}{D_{\mathrm{e}}}.
+  \label{eq:2.109}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_61.tex}
+  \caption{望远镜原理性结构}\label{fig:2.61}
+\end{figure}
+
+\begin{example}
+一光学望远镜，物镜口径 $D_{\mathrm{o}} \sim 2000\,\mathrm{mm}$，则其最小分辨角为
+\[\delta\theta_{\mathrm{m}} \approx 1.22\frac{550\,\mathrm{nm}}{2000\,\mathrm{mm}} \approx 3.3\times 10^{-7}\,\mathrm{rad} \approx 0.001'.\]
+取 $D_{\mathrm{e}} \sim 2\,\mathrm{mm}$，则有效放大率 $M_{\mathrm{eff}} \approx 10^3$ 倍。
+\end{example}
+
+\begin{remark}
+哈勃太空望远镜（1990 年发射）主镜口径 $2.4\,\mathrm{m}$，焦距 $57.6\,\mathrm{m}$，运行于地面上方 $610\,\mathrm{km}$ 轨道，摆脱了地球大气扰动的影响，成像角分辨率达 $0.1'' \approx 5\times 10^{-7}\,\mathrm{rad}$，接近衍射理论极限。
+\end{remark}
+
+\subsection{显微镜分辨本领与物镜数值孔径}
+
+如图~\ref{fig:2.63} 所示，结合瑞利判据与阿贝正弦条件 $n_0\delta y_0\sin u_0 = n'\delta y'\sin u'$，求得显微镜可分辨的最小线度：
+\begin{equation}
+  \delta y_{\mathrm{m}} \approx 0.61\frac{\lambda_0}{n_0\sin u_0} = 0.61\frac{\lambda_0}{\mathrm{N.A.}},
+  \label{eq:2.110}
+\end{equation}
+其中 $\mathrm{N.A.} = n_0\sin u_0$ 称为物镜的\textbf{数值孔径}（numerical aperture）。光学显微镜的 $\mathrm{N.A.}$ 最大约 $1.5$，故极限分辨率约为 $\lambda_0/2$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_63.tex}
+  \caption{显微镜}\label{fig:2.63}
+\end{figure}
+
+电子显微镜利用德布罗意波长极短的电子束照明，其分辨本领为
+\begin{equation}
+  \delta y_{\mathrm{m}} \approx 0.61\frac{\lambda_{\mathrm{e}}}{\mathrm{N.A.}} \approx 4\lambda_{\mathrm{e}},
+  \label{eq:2.111}
+\end{equation}
+其中电子波长决定于加速电压 $V$：
+\begin{equation}
+  \lambda_{\mathrm{e}} \approx \frac{h}{\sqrt{2meV}}.
+  \label{eq:2.112}
+\end{equation}
+表~\ref{tab:2.1} 列出了电子显微镜的典型数据。
+
+\begin{table}[htbp]
+  \centering
+  \caption{电子显微镜典型数据}\label{tab:2.1}
+  \begin{tabular}{cccc}
+    \toprule
+    加速电压 $V$ & 电子波长 $\lambda_{\mathrm{e}}$ & 分辨本领 $\delta y_{\mathrm{m}}$ & 有效放大率 $M_{\mathrm{eff}}$ \\
+    \midrule
+    $10^4\,\mathrm{V}$ & $1.2\times 10^{-2}\,\mathrm{nm}$ & $5\times 10^{-2}\,\mathrm{nm}$ & $2\times 10^6$ \\
+    $10^5\,\mathrm{V}$ & $3.7\times 10^{-3}\,\mathrm{nm}$ & $1.5\times 10^{-2}\,\mathrm{nm}$ & $6\times 10^6$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{像记录介质的空间分辨率}
+
+像记录介质（胶片、CCD、CMOS 等，如图~\ref{fig:2.64} 所示）的空间分辨率 $N$（线/mm）应与成像系统的像方最小分辨线度 $\delta y_{\mathrm{m}}'$ 相匹配：
+\begin{equation}
+  N \geqslant \frac{1}{\delta y_{\mathrm{m}}'}.
+  \label{eq:2.113}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_64.tex}
+  \caption{像记录介质面}\label{fig:2.64}
+\end{figure}
+
+\begin{example}
+一照相机光圈为 $4.0$，即 $D/f = 1/4$，取 $\lambda = 0.55\,\mu\mathrm{m}$，则像方最小可分辨线度
+\[\delta y_{\mathrm{m}}' \approx f\cdot 1.22\frac{\lambda}{D} = 1.22\times 4\times 0.55\,\mu\mathrm{m} \approx 2.7\,\mu\mathrm{m},\]
+与其匹配的胶卷空间分辨率应满足 $N \geqslant \frac{1}{2.7\,\mu\mathrm{m}} \approx 370\text{ 线}/\mathrm{mm}$。
+\end{example}
+
+\begin{example}
+哈勃太空望远镜主镜口径 $2.4\,\mathrm{m}$，整机焦距 $57.6\,\mathrm{m}$，取 $\lambda = 550\,\mathrm{nm}$，则后焦面上最小可分辨线间隔为
+\[\delta y_{\mathrm{m}}' \approx 57.6\times 1.22\times\frac{550\times 10^{-9}}{2.4}\,\mathrm{m} \approx 1.62\times 10^{-2}\,\mathrm{mm},\]
+故匹配记录介质的空间分辨率为 $N \approx 1/\delta y_{\mathrm{m}}' \approx 62\text{ 线}/\mathrm{mm}$。
+\end{example}
+
+\section{偏振光引论}
+
+\subsection{概述与光的宏观偏振态}
+
+作为横波，光波的电磁振荡方向与传播方向正交，如图~\ref{fig:2.65} 所示。一般将光的宏观偏振态分为五种（如图~\ref{fig:2.66} 所示）：
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_65.tex}
+  \caption{(a) 光的横波性，(b) 考察偏振结构的横平面}\label{fig:2.65}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_66.tex}
+  \caption{光的五种宏观偏振态}\label{fig:2.66}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{线偏振光}：光矢量 $\bm{E}(t)$ 方向始终不变，分量表示为
+  \begin{equation}
+    E_x(t) = A_x\cos\omega t, \qquad E_y(t) = A_y\cos(\omega t + \delta), \quad \delta = 0,\pi.
+    \label{eq:2.114}
+  \end{equation}
+  \item \textbf{自然光}：大量不同取向、彼此无相位关联的线偏振光的集合，具有轴对称性。
+  \item \textbf{部分偏振光}：与自然光类似，但存在一优越取向，不具有轴对称性。
+  \item \textbf{圆偏振光}：光矢量大小不变而方向均匀旋转，轨迹为圆：
+  \begin{equation}
+    E_x(t) = A\cos\omega t, \qquad E_y(t) = A\cos\left(\omega t \pm \frac{\pi}{2}\right).
+    \label{eq:2.115}
+  \end{equation}
+  \item \textbf{椭圆偏振光}：正椭圆偏振光满足
+  \begin{equation}
+    E_x(t) = A_x\cos\omega t, \qquad E_y(t) = A_y\cos\left(\omega t \pm \frac{\pi}{2}\right),
+    \label{eq:2.116}
+  \end{equation}
+  一般斜椭圆偏振光满足
+  \begin{equation}
+    E_x(t) = A_x\cos\omega t, \qquad E_y(t) = A_y\cos(\omega t + \delta).
+    \label{eq:2.117}
+  \end{equation}
+  消去时间 $t$ 得椭圆轨迹方程（图~\ref{fig:2.67}）：
+  \begin{equation}
+    \frac{E_x^2}{A_x^2} + \frac{E_y^2}{A_y^2} - 2\frac{E_x E_y}{A_x A_y}\cos\delta = \sin^2\delta.
+    \label{eq:2.118}
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_67.tex}
+  \caption{相位差 $\delta = \varphi_y - \varphi_x$ 决定合成运动轨迹}\label{fig:2.67}
+\end{figure}
+
+\subsection{人造偏振片——马吕斯定律}
+
+人造偏振片具有很强的方向选择性吸收，允许平行于透振方向的分量透过而强烈吸收垂直分量（图~\ref{fig:2.68}）。光强为 $I_0$ 的线偏振光通过透振方向与其夹角为 $\alpha$ 的偏振片后，透射光强服从\textbf{马吕斯定律}（Malus law）：
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = I_0\cos^2\alpha.
+  \label{eq:2.119}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_68.tex}
+  \caption{(a) 人造偏振片，(b) 方向选择性}\label{fig:2.68}
+\end{figure}
+
+\subsection{自然光与部分偏振光通过偏振片}
+
+自然光通过偏振片时（图~\ref{fig:2.69}(a)），因轴对称性有 $\langle\cos^2\theta\rangle = 1/2$，故透射光强恒为
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = \frac{1}{2}I_0.
+  \label{eq:2.120}
+\end{equation}
+
+部分偏振光通过旋转偏振片时（图~\ref{fig:2.69}(b)），透射光强依次出现极大 $I_{\mathrm{M}}$ 与极小 $I_{\mathrm{m}}$（无消光），相隔 $\pi/2$：
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = I_{\mathrm{m}}\cos^2\alpha + I_{\mathrm{M}}\sin^2\alpha,
+  \label{eq:2.121}
+\end{equation}
+改写为
+\begin{equation}
+  I_{\mathrm{P}}(\beta) = I_{\mathrm{m}} + (I_{\mathrm{M}} - I_{\mathrm{m}})\cos^2\beta,
+  \label{eq:2.122}
+\end{equation}
+可见部分偏振光等效于光强为 $2I_{\mathrm{m}}$ 的自然光与光强为 $I_{\mathrm{M}} - I_{\mathrm{m}}$ 的线偏振光的混合（图~\ref{fig:2.70}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_69.tex}
+  \caption{(a) 自然光通过偏振片，(b) 部分偏振光通过偏振片}\label{fig:2.69}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_70.tex}
+  \caption{部分偏振光可看作自然光与线偏振光的混合}\label{fig:2.70}
+\end{figure}
+
+\subsection{椭圆偏振光通过偏振片——偏振光干涉}
+
+如图~\ref{fig:2.71} 所示，将一般斜椭圆偏振光的两个正交分量投影至透振方向 $P$ 上进行相干叠加：
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = (A_x\cos\alpha)^2 + (A_y\sin\alpha)^2 + 2A_x\cos\alpha\cdot A_y\sin\alpha\cos\delta,
+  \label{eq:2.123}
+\end{equation}
+化简为
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = \frac{1}{2}(I_x+I_y) + \frac{1}{2}(I_x-I_y)\cos 2\alpha + \sqrt{I_x I_y}\cos\delta\cdot\sin 2\alpha,
+  \label{eq:2.124}
+\end{equation}
+进一步合并为
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = \frac{1}{2}(I_x+I_y) + \frac{1}{2}\sqrt{(I_x-I_y)^2 + 4I_x I_y\cos^2\delta}\cdot\cos(2\alpha - \theta_0),
+  \label{eq:2.125}
+\end{equation}
+其中
+\begin{equation}
+  \theta_0 = \arctan\frac{2\sqrt{I_x I_y}\cos\delta}{I_x - I_y}.
+  \label{eq:2.126}
+\end{equation}
+也可写成
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = \frac{1}{2}I_0 + \frac{1}{2}\sqrt{I_x^2 + I_y^2 + 2I_x I_y\cos 2\delta}\cdot\cos(2\alpha - \theta_0).
+  \label{eq:2.127}
+\end{equation}
+两个特例：
+\begin{itemize}
+  \item 正椭圆偏振光（$\delta = \pm\pi/2$）：
+  \begin{equation}
+    I_{\mathrm{P}}(\alpha) = I_x\cos^2\alpha + I_y\sin^2\alpha = I_x + (I_y - I_x)\sin^2\alpha.
+    \label{eq:2.128}
+  \end{equation}
+  \item 圆偏振光（$\delta = \pm\pi/2$，$I_x = I_y$）：
+  \begin{equation}
+    I_{\mathrm{P}}(\alpha) = \frac{1}{2}(I_x + I_y) = \frac{1}{2}I_0.
+    \label{eq:2.129}
+  \end{equation}
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_71.tex}
+  \caption{考察椭圆光通过偏振片}\label{fig:2.71}
+\end{figure}
+
+\subsection{偏振度}
+
+偏振度定义为偏振片旋转一周时透射光强的起伏度：
+\begin{equation}
+  p = \frac{I_{\mathrm{M}} - I_{\mathrm{m}}}{I_{\mathrm{M}} + I_{\mathrm{m}}}.
+  \label{eq:2.130}
+\end{equation}
+$p = 1$ 对应线偏振光；$0 < p < 1$ 对应部分偏振光或椭圆偏振光；$p = 0$ 对应自然光或圆偏振光。仅凭一片偏振片无法区分自然光与圆偏振光，也无法区分部分偏振光与椭圆偏振光。
+
+\begin{example}
+一对正交偏振片 $P_1,P_2$ 中间插入第三片偏振片 $P$（透振方向 $\theta = \pi/4$，见图~\ref{fig:2.72}）。光强为 $I_0$ 的自然光射入该系统，求最终透射光强。
+\end{example}
+\begin{proof}[解]
+经 $P_1$ 后 $I_1 = I_0/2$；经 $P$ 后 $I_{\mathrm{P}} = \frac{1}{2}I_0\cos^2\theta$；再经 $P_2$ 后
+\[I_2 = I_{\mathrm{P}}\sin^2\theta = \frac{1}{8}I_0\sin^2 2\theta.\]
+当 $\theta = \pi/4$ 时，$I_2 = \frac{1}{8}I_0 = 12.5\%\,I_0$。 
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_72.tex}
+  \caption{正交偏振片间插入第三片偏振片}\label{fig:2.72}
+\end{figure}
+
+\begin{example}
+一束光含两个同频非相干线偏振成分 $I_1,I_2$，偏振方向夹角为 $\alpha_0$（见图~\ref{fig:2.73}）。试分析检偏器旋转时的透射光强极值与方位角。
+\end{example}
+\begin{proof}[解]
+非相干叠加得
+\[I_{\mathrm{P}}(\alpha) = I_2\cos^2\alpha + I_1\cos^2(\alpha_0-\alpha) = \frac{1}{2}(I_1+I_2) + \frac{1}{2}I_0\cos(2\alpha-\theta_0),\]
+其中 $I_0 = \sqrt{I_1^2 + I_2^2 + 2I_1 I_2\cos 2\alpha_0}$，$\theta_0 = \arctan\frac{I_1\sin 2\alpha_0}{I_2 + I_1\cos 2\alpha_0}$。极大值 $I_{\mathrm{M}} = \frac{1}{2}(I_1+I_2+I_0)$ 出现于 $\alpha_{\mathrm{M}} = \theta_0/2, \theta_0/2+\pi$；极小值 $I_{\mathrm{m}} = \frac{1}{2}(I_1+I_2-I_0)$ 出现于 $\alpha_{\mathrm{m}} = \theta_0/2\pm\pi/2$。 
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_73.tex}
+  \caption{两个非相干线偏振光的透射分析}\label{fig:2.73}
+\end{figure}
+
+\section{部分偏振光的部分相干性}
+
+\subsection{线偏振数密度概念}
+
+如图~\ref{fig:2.74} 所示，引入线偏振数密度函数
+\begin{equation}
+  \rho(\theta) = \frac{\Delta N}{\Delta\theta}.
+  \label{eq:2.131}
+\end{equation}
+总光强与经偏振片 $P(\alpha)$ 的透射光强分别为
+\begin{equation}
+  I_0 = i_0\int_0^{2\pi}\rho(\theta)\,\mathrm{d}\theta,
+  \label{eq:2.132}
+\end{equation}
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = i_0\int_0^{2\pi}\rho(\theta)\cos^2(\theta-\alpha)\,\mathrm{d}\theta.
+  \label{eq:2.133}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_74.tex}
+    \caption{线偏振数密度函数 $\rho(\theta)$}\label{fig:2.74}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_75.tex}
+    \caption{考察部分偏振光正交振动的相关性}\label{fig:2.75}
+  \end{minipage}
+\end{figure}
+
+\subsection{自然光与部分偏振光的严格分析}
+
+对自然光，$\rho(\theta) = \rho_0$ 为常数，代入式~\eqref{eq:2.132}、\eqref{eq:2.133} 得 $I_{\mathrm{P}}(\alpha) = \frac{1}{2}I_0$。与一般表达式
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = I_x\cos^2\alpha + I_y\sin^2\alpha + \Delta I
+  \label{eq:2.134}
+\end{equation}
+比较（见图~\ref{fig:2.76}），可知 $\Delta I = 0$，即自然光的任意两个正交分量完全非相关。
+
+对部分偏振光，将式~\eqref{eq:2.133} 展开并应用积分中值定理，得
+\begin{equation}
+  I_{2\mathrm{P}}(\alpha) = K\cos 2\alpha + K'\sin 2\alpha = \sqrt{K^2+K'^2}\cos(2\alpha-\theta_0),
+  \label{eq:2.135}
+\end{equation}
+从而
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = \frac{1}{2}I_0 + \sqrt{K^2+K'^2}\cos(2\alpha-\theta_0),
+  \label{eq:2.136}
+\end{equation}
+以可观测量 $(I_{\mathrm{M}},I_{\mathrm{m}})$ 表示为
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = \frac{1}{2}(I_{\mathrm{M}}+I_{\mathrm{m}}) + \frac{1}{2}(I_{\mathrm{M}}-I_{\mathrm{m}})\cos(2\alpha-\theta_0).
+  \label{eq:2.137}
+\end{equation}
+这证明了任意部分偏振光经旋转偏振片时必出现两次极大与两次极小，相隔 $\pi/2$。若取 $(xy)$ 轴沿 $(I_{\mathrm{m}},I_{\mathrm{M}})$ 方向（图~\ref{fig:2.77}），则
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = I_{\mathrm{M}}\sin^2\alpha + I_{\mathrm{m}}\cos^2\alpha,
+  \label{eq:2.138}
+\end{equation}
+即主轴方向上的两个正交振动之间完全非相干（$\Delta I = 0$）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_76.tex}
+    \caption{自然光两个正交振动的相关性}\label{fig:2.76}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.47\textwidth}
+    \centering
+    \input{figures/tikz/fig2_77.tex}
+    \caption{以 $(I_{\mathrm{M}},I_{\mathrm{m}})$ 构成正交坐标架}\label{fig:2.77}
+  \end{minipage}
+\end{figure}
+
+\subsection{部分偏振光的部分相干性}
+
+若在一般取向 $(x'y')$（相对主轴转角 $\alpha_0$，图~\ref{fig:2.75}）作正交分解，则
+\begin{equation}
+  I_{\mathrm{P}}(\alpha) = I_1\cos^2(\alpha_0-\alpha) + I_2\sin^2(\alpha_0-\alpha) + \Delta I,
+  \label{eq:2.139}
+\end{equation}
+其中的相干项为
+\begin{equation}
+  \Delta I = (I_{\mathrm{m}}\cos^2\alpha + I_{\mathrm{M}}\sin^2\alpha) - \bigl(I_1\cos^2(\alpha_0-\alpha) + I_2\sin^2(\alpha_0-\alpha)\bigr).
+  \label{eq:2.140}
+\end{equation}
+引入光强比 $k = I_{\mathrm{M}}/I_{\mathrm{m}}$，定义部分相干程度 $\gamma = |\Delta I/(I_{1\mathrm{P}}+I_{2\mathrm{P}})|$，可得
+\begin{equation}
+  \gamma = \left|\frac{2(\cos^2\alpha + k\sin^2\alpha)}{(1+k) + (1-k)\cos 2\alpha_0\cos(2\alpha_0-2\alpha)} - 1\right|.
+  \label{eq:2.141}
+\end{equation}
+当 $k=1$（自然光）或 $\alpha_0 = 0$（沿主轴分解）时，$\gamma = 0$；当 $k\to\infty$（线偏振光）且 $\alpha = 2\alpha_0$ 时，$\gamma = 1$；一般情形 $0 < \gamma < 1$，表现为部分相干性。
+
+\begin{example}[偏振光干涉实验]
+如图~\ref{fig:2.78} 所示的杨氏双孔干涉装置中，在准单色自然光照明下，分别插入偏振片 $P_0,P_1,P_2,P'$：
+(1) 仅有 $P_0$：条纹依然存在，衬比度 $\gamma = 1$，亮度减半。\\
+(2) 仅有 $P_1\parallel P_2$：条纹依然存在，衬比度 $\gamma = 1$，亮度减半。\\
+(3) 仅有 $P_1\perp P_2$：条纹消失（正交振动不相干）。\\
+(4) 有 $P_1\perp P_2$ 和 $P'$：条纹仍不出现（菲涅耳-阿拉戈实验，自然光的两个正交分量相位差随机）。\\
+(5) 有 $P_0$、$P_1\perp P_2$ 和 $P'$（适当取向见图~\ref{fig:2.79}）：出现清晰干涉条纹，因为 $P_0$ 先将自然光变为线偏振光，保证了两个正交分量间有稳定的相位差。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_78.tex}
+  \caption{偏振光干涉实验装置}\label{fig:2.78}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_79.tex}
+  \caption{四个偏振片透振方向的恰当选择}\label{fig:2.79}
+\end{figure}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+钠黄光系双线结构，其两条谱线的波长分别为 $\lambda_1 = 589.0\,\mathrm{nm}$，$\lambda_2 = 589.6\,\mathrm{nm}$。设 $t=0$ 时刻，沿传播方向 $z$ 轴的原点 $O$ 处两列波的波峰恰巧重合。
+\begin{enumerate}
+  \item[(1)] 沿 $z$ 轴考察，两波列的波峰再次重合的距离 $z_0$ 为多远？
+  \item[(2)] 若某光源发射双谱线 $\lambda_1' = 570.0\,\mathrm{nm}$ 和 $\lambda_2' = 600.0\,\mathrm{nm}$，那么上述要求下的纵向距离 $z_0'$ 为多少？
+  \item[(3)] 从 $z_0, z_0'$ 的数值比较中可以引出怎样的定性结论？
+\end{enumerate}
+\textbf{答：} (1) $z_0 \approx 5.79\times 10^2\,\mu\mathrm{m}$；(2) $z_0' \approx 11.40\,\mu\mathrm{m}$。% TODO: OCR待核对 (p.125 原书答数印刷疑似 17.36e2 um，待核实)
+\end{exercise}
+
+\begin{exercise}
+一束平行光其波长为 $\lambda$，传播方向相对于直角坐标系 $(xyz)$ 的方向角为 $(\alpha,\beta,\gamma)$，且 $\alpha = 30^\circ$，$\beta = 75^\circ$。
+\begin{enumerate}
+  \item[(1)] 试写出其波函数 $U(x,y,z)$，设振幅为 $A$、原点相位 $\varphi_0 = 0$。
+  \item[(2)] 试写出其波前函数 $\tilde{U}(x,y)$。
+  \item[(3)] 若方向角 $\beta$ 改变为 $\beta' = 90^\circ, 150^\circ$，试分别写出其波前函数 $\tilde{U}_1(x,y)$ 和 $\tilde{U}_2(x,y)$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+在一薄透镜的物方焦面上开有两个小孔 $O$ 和 $Q$（间距 $a$）而成为两个次波点源，且 $Q$ 点满足傍轴条件即 $a \ll F$（焦距）。
+\begin{enumerate}
+  \item[(1)] 试写出点源 $O$ 和 $Q$ 在透镜前表面 $(xy)$ 上产生的波前函数 $\tilde{U}_1(x,y)$ 和 $\tilde{U}_2(x,y)$。设振幅 $A_1 = A_2 = A$。
+  \item[(2)] 经透镜以后，上述两个球面波成为两列平面波，而射向像方焦面 $(x'y')$，试写出各自的波前函数 $\tilde{U}_1'(x',y')$ 和 $\tilde{U}_2'(x',y')$。设振幅 $A_1' = A_2' = A$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+约定光路自左向右。发射平面 $(x_0y_0)$ 在接收平面 $(xy)$ 左侧，两者纵向距离 $z = 10^3\,\mathrm{mm}$。在发射平面上有三个点源，其横向位置坐标 $(x_0,y_0)$ 分别为 $(0,0)$，$(3\,\mathrm{mm}, 4\,\mathrm{mm})$ 和 $(-3\,\mathrm{mm}, -4\,\mathrm{mm})$，且同相位。
+\begin{enumerate}
+  \item[(1)] 试分别写出这三个点源所产生的波前函数 $\tilde{U}_1(x,y), \tilde{U}_2(x,y)$ 和 $\tilde{U}_3(x,y)$。设其波数均为 $k$，振幅均为 $A$。要求作图示意。
+  \item[(2)] 试写出三者各自的共轭波前 $\tilde{U}_1^*, \tilde{U}_2^*, \tilde{U}_3^*$，并说明各自所代表的光波的聚散性及其中心坐标 $(x_0,y_0,z_0)$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+在波前 $(xy)$ 平面上分别出现以下几种相位分布函数：
+\[\tilde{U}_1 \propto \mathrm{e}^{\mathrm{i}5k\frac{x^2+y^2}{D}};\quad \tilde{U}_2 \propto \mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2D}}\cdot\mathrm{e}^{-\mathrm{i}k\frac{5x+8y}{2D}};\quad \tilde{U}_3 \propto \mathrm{e}^{-\mathrm{i}4k\frac{x^2+y^2}{2D}}\cdot\mathrm{e}^{-\mathrm{i}k\frac{5x+8y}{2D}}.\]
+其中 $k$ 为波数，$D > 0$。试分别判断这些波前所联系的波场的类型和特征。\\
+\textbf{答：} (1) 傍轴发散球面波，中心 $(0,0,-D/10)$；(2) 傍轴发散球面波，中心 $(2.5, 4, -D)$；(3) 傍轴会聚球面波，中心 $(-5/8, -1, D/4)$。
+\end{exercise}
+
+\begin{exercise}
+太阳看起来像个圆盘，这说明对地球上的观察者而言，太阳显然不是一个点源。那么：
+\begin{enumerate}
+  \item[(1)] 太阳上一点源发射的球面波，到达地球上在多大范围内可被看作一平面波？已知日地距离约为 $1.5\times 10^8\,\mathrm{km}$，波长取 $0.5\,\mu\mathrm{m}$。
+  \item[(2)] 对于月亮，其上一点源发射的球面波到达地球多大范围可被看作平面波？已知地月距离约为 $3.8\times 10^5\,\mathrm{km}$。
+\end{enumerate}
+\textbf{答：} (1) 方圆半径约 $40\,\mathrm{m}$；(2) 方圆半径约 $2\,\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+一射电源离地面高度为 $300\,\mathrm{km}$，发射波长 $\lambda \approx 0.5\,\mathrm{m}$ 的微波，接收器的孔径 $\rho$ 为 $2\,\mathrm{m}$。试问对此孔径 $\rho$，该射电源的高度是否满足远场条件？
+\end{exercise}
+
+\begin{exercise}
+在杨氏双孔实验中，孔距为 $0.4\,\mathrm{mm}$，孔与接收屏的距离为 $3\,\mathrm{m}$，试分别对下列三条典型谱线求出干涉条纹的间距：
+\[\mathrm{F}\text{ 蓝线 }\lambda_1 = 486.1\,\mathrm{nm},\quad \mathrm{D}\text{ 黄线 }\lambda_2 = 589.3\,\mathrm{nm},\quad \mathrm{C}\text{ 红线 }\lambda_3 = 656.3\,\mathrm{nm}.\]
+\textbf{答：} $\Delta x_1 \approx 3.65\,\mathrm{mm}$，$\Delta x_2 \approx 4.42\,\mathrm{mm}$，$\Delta x_3 \approx 4.92\,\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+在杨氏双孔实验中，孔距为 $0.45\,\mathrm{mm}$，孔与接收屏的距离为 $1.2\,\mathrm{m}$，在某一准单色光照明下，测得 $10$ 条亮纹之间的距离为 $15\,\mathrm{mm}$。求光波长。\\
+\textbf{答：} $625\,\mathrm{nm}$。
+\end{exercise}
+
+\begin{exercise}
+两束相干平行光束其传播方向均平行于 $(xz)$ 面，对称地斜入射于记录介质 $(xy)$ 面上，光波长为氦氖激光的 $632.8\,\mathrm{nm}$。
+\begin{enumerate}
+  \item[(1)] 当两束光之夹角为 $10^\circ$ 时，求干涉条纹的间距 $\Delta x$ 及相应的空间频率 $f$。
+  \item[(2)] 当两束光之夹角为 $60^\circ$ 时，求干涉条纹的间距及相应的空间频率。
+  \item[(3)] 若记录介质的空间分辨率为 $1500\text{ 线}/\mathrm{mm}$，试问这介质能否精确地记录下上述两种条纹？
+\end{enumerate}
+\textbf{答：} (1) $\Delta x_1 \approx 3.6\,\mu\mathrm{m}$，$f_1 \approx 276\,\mathrm{mm}^{-1}$；(2) $\Delta x_2 \approx 0.63\,\mu\mathrm{m}$，$f_2 \approx 1580\,\mathrm{mm}^{-1}$。
+\end{exercise}
+
+\begin{exercise}
+（接上题）若那两束平行光系来自同一光源所发射的自然光，且光强相等。
+\begin{enumerate}
+  \item[(1)] 当两束光之夹角 $\alpha = 20^\circ$，求干涉场的衬比度 $\gamma$。
+  \item[(2)] 当两束光之夹角 $\alpha = 90^\circ$，求干涉场的衬比度 $\gamma$。
+  \item[(3)] 若两束光强不相等，设 $I_2 = mI_1$，试导出 $\gamma(\alpha, m)$ 函数形式。
+\end{enumerate}
+\textbf{答：} (1) $\gamma = 0.97$；(2) $\gamma = 0.50$。% TODO: OCR待核对 (p.126 原书答数印刷为 0.95，而 (1+cos20°)/2=0.970)
+\end{exercise}
+
+\begin{exercise}
+三束完全相干的平行光投射于屏幕 $(xy)$，其入射角分别为 $+\theta, 0, -\theta$，振幅为 $A_1, A_0 = 2A_1, A_2 = A_1$，初相位在原点均为 $0$。试分别采用复数法和矢量图解法，求出干涉场的复振幅分布 $\tilde{U}(x,y)$，并据此讨论干涉场的主要特征，作图显示 $I(x)$ 曲线。\\
+\textbf{答：} $\tilde{U}(x,y) = 2A_1\bigl(1+\cos(k\sin\theta\cdot x)\bigr)$，$I(x) = 4I_1\bigl(1+2\cos(k\sin\theta\cdot x)+\cos^2(k\sin\theta\cdot x)\bigr)$。
+\end{exercise}
+
+\begin{exercise}
+研究一平面波和一球面波的干涉场（点源置于旋转抛物面镜焦点处）。设平面波的振幅为 $A_1$，傍轴球面波到达记录介质平面 $(xy)$ 的振幅为 $A_2$，其发散中心到记录介质平面之距离为 $a$，初相为 $\varphi_0 = 2kb$。
+\begin{enumerate}
+  \item[(1)] 试导出干涉场的波前函数 $\tilde{U}(x,y)$ 和光强分布 $I(x,y)$。
+  \item[(2)] 明示干涉花样的特征。
+\end{enumerate}
+\textbf{答：} (1) $\tilde{U}(x,y) = A_1 + A_2\mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2a}}\mathrm{e}^{\mathrm{i}\varphi_0}$；$I(x,y) = A_1^2+A_2^2+2A_1A_2\cos\bigl(k\frac{x^2+y^2}{2a}+\varphi_0\bigr)$。(2) 同心干涉圆环，中心光强取决于 $\varphi_0$；环距内疏外密。
+\end{exercise}
+
+\begin{exercise}
+讨论一个随机干涉场问题。设想杨氏实验中的双孔间距 $d$ 作无规颤动而成为随机量 $\tilde{d} = d_0 + \tilde{\Delta}$，其中 $d_0$ 为平均间距，$\tilde{\Delta}$ 为随机涨落量，且 $d_0 \gg |\tilde{\Delta}| \gg \lambda$；无规颤动的周期远小于探测器响应时间；$\tilde{\Delta}$ 的概率分布服从高斯分布 $f(\Delta) \propto \mathrm{e}^{-a\Delta^2}$。试定性描绘出所观测到的平均干涉强度曲线 $I(x)$。\\
+\textbf{答：} $I(x)$ 以 $2I_0$ 为平均值呈衰减振荡样式，在 $x=0$ 附近 $\gamma \approx 1$，经若干次起伏后趋于平稳值（$\gamma \approx 0$）。
+\end{exercise}
+
+\begin{exercise}
+在菲涅耳圆孔衍射实验中，点光源距离圆孔 $1.5\,\mathrm{m}$，接收屏距离圆孔 $6.0\,\mathrm{m}$，圆孔半径 $\rho$ 从 $0.50\,\mathrm{mm}$ 开始逐渐扩大，设光波长为 $0.63\,\mu\mathrm{m}$。求：
+\begin{enumerate}
+  \item[(1)] 最先两次出现中心亮斑时圆孔的半径 $\rho_1, \rho_2$。
+  \item[(2)] 最先两次出现中心暗斑时圆孔的半径 $\rho_1', \rho_2'$。
+\end{enumerate}
+\textbf{答：} (1) $\rho_1 \approx 0.87\,\mathrm{mm}$，$\rho_2 \approx 1.5\,\mathrm{mm}$；(2) $\rho_1' \approx 1.2\,\mathrm{mm}$，$\rho_2' \approx 1.7\,\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+在菲涅耳圆孔衍射仪中，点光源距离圆孔 $2.0\,\mathrm{m}$，圆孔半径固定为 $2.0\,\mathrm{mm}$，波长为 $0.5\,\mu\mathrm{m}$。当接收屏由很远处向圆孔靠近时，求：
+\begin{enumerate}
+  \item[(1)] 前三次出现中心亮斑的屏幕位置（与圆孔的距离）。
+  \item[(2)] 前三次出现中心暗斑的屏幕位置。
+\end{enumerate}
+\textbf{答：} (1) $b \approx 8.0\,\mathrm{m}, 2.7\,\mathrm{m}, 1.6\,\mathrm{m}$；(2) $b' \approx 4.0\,\mathrm{m}, 2.0\,\mathrm{m}, 1.3\,\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+用一直边刀片将点光源产生的波前遮挡一半，问在一定距离的屏幕上几何阴影边缘点的衍射光强为多少（与自由传播光强 $I_0$ 比较）？\\
+\textbf{答：} $I_0/4$。
+\end{exercise}
+
+\begin{exercise}
+有 $6$ 个不同样式的衍射屏面对一平面光波，各自遮蔽或开放特定半波带与扇形区域（详见原书题图 2.18）。试分别给出衍射光强 $I(P)$ 与自由传播光强 $I_0$ 的比较。\\
+\textbf{答：} (a) $2I_0$，(b) $2I_0$，(c) $I_0/4$，(d) $I_0$，(e) $5I_0$，(f) $I_0/16$。
+\end{exercise}
+
+\begin{exercise}
+一菲涅耳波带片其第一个半波带的半径 $\rho_1$ 为 $5.0\,\mathrm{mm}$。
+\begin{enumerate}
+  \item[(1)] 若用波长为 $1.06\,\mu\mathrm{m}$ 的单色平行光照明，求其主焦距 $f$。
+  \item[(2)] 若要求对此波长其主焦距缩短为 $25\,\mathrm{cm}$，需将此波带片缩印多少倍？
+\end{enumerate}
+\textbf{答：} (1) $f \approx 23.6\,\mathrm{m}$；(2) 缩小约 $10$ 倍。% TODO: OCR待核对 (p.128 原书答数印刷为 22.3 m)
+\end{exercise}
+
+\begin{exercise}
+一菲涅耳波带片对 $900\,\mathrm{nm}$ 的红外光其主焦距为 $30\,\mathrm{cm}$，若改用 $633\,\mathrm{nm}$ 的氦氖激光照明，其主焦距变为多少？\\
+\textbf{答：} $43\,\mathrm{cm}$。
+\end{exercise}
+
+\begin{exercise}
+现手边有一张浮雕型全透明的菲涅耳波带片，粗测其对白炽灯光的主焦距为 $10\,\mathrm{cm}$，其有效半径为 $4\,\mathrm{cm}$。试估算该波带片聚光倍率的数量级（与自由光强相比较），可设波长为 $550\,\mathrm{nm}$，并忽略倾斜因子的影响。\\
+\textbf{答：} 约 $10^9$ 倍。
+\end{exercise}
+
+\begin{exercise}
+试导出：
+\begin{enumerate}
+  \item[(1)] 平行光斜入射时单缝夫琅禾费衍射强度公式为
+  \[I(\theta) = I_0\left(\frac{\sin\alpha'}{\alpha'}\right)^2, \qquad \alpha' = \frac{\pi a}{\lambda}(\sin\theta - \sin\theta_0),\]
+  这里 $a$ 为单缝宽度，$\theta_0$ 为入射光束的倾角，$\theta$ 为衍射角，两者均相对于单缝屏的法线方向。
+  \item[(2)] 在此斜入射条件下，零级衍射斑的半角宽度公式为 $\Delta\theta_0 = \frac{\lambda}{a\cos\theta_0}$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+考虑到介质界面宽度为有限值，反射光束和折射光束必然有一定的衍射发散角 $(\Delta\theta, \Delta\theta')$。试估算在以下不同入射角 $i$ 时的 $(\Delta\theta, \Delta\theta')$ 值。设界面宽度 $a$ 为 $1\,\mathrm{cm}$，光波长 $\lambda_0$ 为 $600\,\mathrm{nm}$，介质折射率 $n$ 为 $1.5$。
+\begin{enumerate}
+  \item[(1)] $i \approx 0^\circ$ 即正入射；(2) $i \approx 75^\circ$；(3) $i \approx 88^\circ$ 即掠入射。
+\end{enumerate}
+\textbf{答：} (1) $(12.4'', 8.2'')$；(2) $(47.4'', 10.7'')$；(3) $(11', 11'')$。
+\end{exercise}
+
+\begin{exercise}
+氦氖激光器的发光区集中于一毛细管，其管径约 $2\,\mathrm{mm}$。
+\begin{enumerate}
+  \item[(1)] 试估算从管口端面出射的 He-Ne 激光束，其衍射发散角为多大？设波长为 $633\,\mathrm{nm}$。
+  \item[(2)] 若此光束射至 $10\,\mathrm{m}$ 远的屏幕上，其光斑尺寸为多大？
+  \item[(3)] 若此光束射至月球表面，其光斑尺寸为多大？
+\end{enumerate}
+\textbf{答：} (1) $\Delta\theta \approx 3.2\times 10^{-4}\,\mathrm{rad} \approx 1'$；(2) 直径约 $3\,\mathrm{mm}$；(3) 方圆约 $120\,\mathrm{km}$。
+\end{exercise}
+
+\begin{exercise}
+考量衍射色散效应。在单缝夫琅禾费衍射实验中，入射光含有两种波长，蓝光 $\lambda_1 \approx 400\,\mathrm{nm}$ 和红光 $\lambda_2 \approx 700\,\mathrm{nm}$，两者的零级斑中心自然是重合的，设两者的入射强度相等。试问：
+\begin{enumerate}
+  \item[(1)] 两者在零级斑中心点的光强是否相等？如否，其比值为多少？
+  \item[(2)] 两者零级斑尺寸比值为多少？
+\end{enumerate}
+\textbf{答：} (1) $I_{10}/I_{20} \approx 3$；(2) $\Delta\theta_2/\Delta\theta_1 \approx 1.75$。
+\end{exercise}
+
+\begin{exercise}
+一衍射细丝测径仪，它将单缝夫琅禾费衍射装置中的单缝替换为细丝，今测得其产生的零级衍射斑的宽度即两个一级暗点间的距离为 $1\,\mathrm{cm}$，求细丝的直径 $a$。已知光波长 $633\,\mathrm{nm}$，透镜焦距为 $50\,\mathrm{cm}$。\\
+\textbf{答：} $a \approx 63\,\mu\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+在单缝或单孔夫琅禾费衍射实验中，若其装置有如下几种变动时，试讨论相应的衍射图样将有怎样的变化：(1) 增大接收透镜的焦距；(2) 增大接收透镜的口径；(3) 衍射屏沿系统的纵向作前后平移；(4) 衍射屏沿横向平移；(5) 衍射屏绕纵向轴而旋转。
+\end{exercise}
+
+\begin{exercise}
+一对双星的角间隔为 $0.05''$，试问：
+\begin{enumerate}
+  \item[(1)] 需要至少多大口径的望远镜才能分辨它们？
+  \item[(2)] 与此口径相匹配的望远镜的角放大率应当设计为多少？
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+一台显微镜其数值孔径 $\mathrm{N.A.} \approx 1.32$，物镜焦距 $f_{\mathrm{o}}$ 为 $1.91\,\mathrm{mm}$，目镜焦距 $f_{\mathrm{e}}$ 为 $50\,\mathrm{mm}$。试求：(1) 其最小分辨间隔 $\delta y_{\mathrm{m}}$；(2) 其有效放大率 $M_{\mathrm{eff}}$；(3) 该显微镜的光学筒长约为多少？\\
+\textbf{答：} (1) $\delta y_{\mathrm{m}} \approx 0.25\,\mu\mathrm{m}$；(2) $M_{\mathrm{eff}} \approx 290$ 倍；(3) $l \approx 10\,\mathrm{cm}$。
+\end{exercise}
+
+\begin{exercise}
+一照相机在离地面 $200\,\mathrm{km}$ 的高空拍摄地面上的物体，若要求它能分辨地面上相距 $1\,\mathrm{m}$ 的两点，问：
+\begin{enumerate}
+  \item[(1)] 此照相机的镜头口径至少需要多大？（设几何像差已消除，波长为 $400\,\mathrm{nm}$。）
+  \item[(2)] 与之匹配的感光胶片其分辨率至少应当为多少？设该镜头的焦距为 $8\,\mathrm{cm}$。
+\end{enumerate}
+\textbf{答：} (1) $D \approx 10\,\mathrm{cm}$；(2) $2500\text{ 线}/\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+用口径为 $1\,\mathrm{m}$ 的光学望远镜，能分辨月球表面上两点的最小距离为多少？已知地月距离约为 $3.8\times 10^5\,\mathrm{km}$。\\
+\textbf{答：} $255\,\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+在水下有一超声探测器，其圆形孔径为 $60\,\mathrm{cm}$，发射 $40\,\mathrm{kHz}$ 的超声波，设声速为 $1.5\,\mathrm{km/s}$。问：
+\begin{enumerate}
+  \item[(1)] 此超声束的发散角 $\Delta\theta$ 为多少？
+  \item[(2)] 在距离 $1\,\mathrm{km}$ 远该超声波照射的范围有多大？
+\end{enumerate}
+\textbf{答：} (1) $\Delta\theta \approx 6.3\times 10^{-2}\,\mathrm{rad}$；(2) 直径约 $63\,\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+一束自然光正入射于重叠的两张偏振片上，如果透射光强为：(1) 入射光强的 $1/3$；(2) 透射光束最大光强的 $1/3$，试分别确定那两个偏振片的透振方向之夹角 $\theta$。
+\end{exercise}
+
+\begin{exercise}
+在一对正交偏振片之间插入另一张偏振片，其透振方向沿 $45^\circ$ 角（相对那一对正交的透振方向），当自然光入射时，求透射光强的百分比（相对于入射光强）。\\
+\textbf{答：} $12.5\%$。
+\end{exercise}
+
+\begin{exercise}
+一束自然光正入射于一组含有 $4$ 张的偏振片，其每片的透振方向相对于前面一片均沿顺时针方向转过 $30^\circ$ 角，求最终透射光强的百分比（相对于入射光强）。\\
+\textbf{答：} $21\%$。
+\end{exercise}
+
+\begin{exercise}
+要使一束线偏振光的振动方向转过 $90^\circ$，且要求最终透射光强为原来入射光强的 $95\%$。试问大约至少需要多少块理想偏振片？（提示：透振方向依次转过相同角度 $\alpha$。）\\
+\textbf{答：} $N \approx 50$，$\alpha \approx 1.8^\circ$。
+\end{exercise}
+
+\begin{exercise}
+一张偏振片正对着一束部分偏振光，当它相对光强极大值 $I_{\mathrm{M}}$ 的方位转过 $45^\circ$ 时，透射光强减为 $I_{\mathrm{M}}$ 的 $2/3$。求入射光的偏振度 $p$。\\
+\textbf{答：} $p = 0.50$。
+\end{exercise}
+
+\begin{exercise}
+一偏振片正对着一光束，其包含两个非相干的线偏振光，两者光强相等均为 $I_0$，偏振方向之夹角 $\alpha_0$ 为 $60^\circ$（以 $x$ 轴为参考标定 $\alpha$ 角）。当偏振片旋转一周时：
+\begin{enumerate}
+  \item[(1)] 出现几次光强极大和光强极小？
+  \item[(2)] 求出 $(I_{\mathrm{M}},\alpha_{\mathrm{M}})$ 和 $(I_{\mathrm{m}},\alpha_{\mathrm{m}})$。
+  \item[(3)] 若两者光强不相等，比如 $I_2 = 2I_1$，其他条件不变，试求出 $(I_{\mathrm{M}},\alpha_{\mathrm{M}})$ 和 $(I_{\mathrm{m}},\alpha_{\mathrm{m}})$。
+\end{enumerate}
+\textbf{答：} (2) $\left(\frac{3}{2}I_0, 30^\circ\right)$；$\left(\frac{1}{2}I_0, -60^\circ\right)$。
+\end{exercise}
+
+\begin{exercise}
+光场中某一点的光矢量 $\bm{E}(t)$ 在其横平面上的两个正交分量为（不计较单位）：
+\[E_x(t) = 5\cos\omega t, \qquad E_y(t) = 5\cos(\omega t + 60^\circ).\]
+现用一偏振片正对着这束光且旋转之。你认为其合成光矢量是一圆偏振光吗？如非，试给出 $(I_{\mathrm{M}},\alpha_{\mathrm{M}})$ 和 $(I_{\mathrm{m}},\alpha_{\mathrm{m}})$。\\
+\textbf{答：} $(37.5, 45^\circ)$；$(12.5, -45^\circ)$。
+\end{exercise}
+
+\begin{exercise}
+光场中某一点的光矢量 $\bm{E}(t)$ 在其横平面上的两个正交分量为（不计较单位）：
+\[E_x(t) = 3\cos\omega t, \qquad E_y(t) = 4\cos(\omega t + \delta).\]
+现用一偏振片面对这束光且旋转之，试就下面三种情况分别求 $(I_{\mathrm{M}},\alpha_{\mathrm{M}})$ 和 $(I_{\mathrm{m}},\alpha_{\mathrm{m}})$：(1) $\delta = 0$；(2) $\delta = \pm\pi/2$；(3) $\delta = \pi/6$。\\
+\textbf{答：} (1) $(25, 53^\circ)$，$(0, -37^\circ)$；(2) $(16, 90^\circ)$，$(9, 0^\circ)$；(3) $(23.5, 54.3^\circ)$，$(1.5, -35.7^\circ)$。
+\end{exercise}
+
+\begin{exercise}
+一张偏振片正对着一光束，其包含两个非相干的椭圆偏振光，两者光强相等均为 $I_0$，长短轴之比相同且长短轴彼此正交。试证明，偏振片旋转过程中，透射光强恒为常量 $I_0$。
+\end{exercise}
+
+\begin{exercise}
+光强为 $I_0$ 的自然光相继通过三个偏振片 $\mathrm{P}_1, \mathrm{P}_2$ 和 $\mathrm{P}_3$，其中 $\mathrm{P}_1$ 与 $\mathrm{P}_3$ 静止且透振方向彼此正交，而 $\mathrm{P}_2$ 以角速度 $\omega_0$ 绕光线为轴旋转。试求最终透射光强 $I_3(t)$。可设 $t=0$ 时刻 $\mathrm{P}_2$ 透振方向平行于 $\mathrm{P}_1$，光扰动频率为 $\omega$。\\
+\textbf{答：} $E_3(t) = \frac{A_1}{2}\sin 2\omega_0 t\cdot\cos\omega t$，$I_3(t) = \frac{I_0}{8}\sin^2 2\omega_0 t$，即调制频率为 $4\omega_0$。
+\end{exercise}

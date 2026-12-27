@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 坐标轴 x_1, x_n
+  \draw[->, thick] (0,0) -- (4.0,0) node[right=2pt] {$x_1$};
+  \draw[->, thick] (0,0) -- (0,2.8) node[above=1pt] {$x_n$};
+
+  % 嵌入子流形 M (光滑闭曲线)
+  \draw[very thick, blue!75!black]
+    (0.85, 0.85) .. controls (0.65, 1.85) and (1.55, 2.35) .. (2.55, 2.20)
+    .. controls (3.40, 2.05) and (3.35, 1.10) .. (2.75, 0.65)
+    .. controls (2.05, 0.15) and (1.05, 0.15) .. (0.85, 0.85) -- cycle;
+  \node[right=2pt] at (3.25, 1.55) {$M$};
+
+  % 点 x 及其邻域 U
+  \coordinate (X) at (1.55, 1.72);
+  \draw[thick, dashed, red!70!black, fill=blue!8!white, fill opacity=0.45] (X) circle (0.55);
+  \fill[black] (X) circle (2pt) node[below right=0pt] {$\bm{x}$};
+  \node[above=1pt] at (1.80, 2.25) {$U$};
+\end{tikzpicture}

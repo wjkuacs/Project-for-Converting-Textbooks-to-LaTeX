@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  % (a) Diverging spherical wave
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thin] (-2.0,0) -- (2.1,0) node[right, font=\footnotesize] {$z$};
+    \fill[blue!80!black] (0,0) circle (2pt) node[below left, font=\footnotesize] {$O$};
+    \foreach \r in {0.65,1.15,1.65} {
+      \draw[blue!75!black, thick] (0,0) circle (\r);
+    }
+    \foreach \ang in {30,150,210,330} {
+      \draw[->, red!75!black, thick] (\ang:0.3) -- (\ang:1.95);
+    }
+    \node[font=\scriptsize, red!75!black] at (1.55,1.25) {$\bm{k}$};
+    \draw[->, black, thick] (0,0) -- (45:1.15) node[midway, left, font=\scriptsize] {$\bm{r}$};
+    \node[font=\footnotesize] at (0,-2.15) {(a) 发散球面波 ($\bm{k}\cdot\bm{r}=+kr$)};
+  \end{scope}
+  % (b) Converging spherical wave
+  \begin{scope}[shift={(5.3,0)}]
+    \draw[->, thin] (-2.0,0) -- (2.1,0) node[right, font=\footnotesize] {$z$};
+    \fill[blue!80!black] (0,0) circle (2pt) node[below left, font=\footnotesize] {$Q$};
+    \foreach \r in {0.65,1.15,1.65} {
+      \draw[blue!75!black, thick] (0,0) circle (\r);
+    }
+    \foreach \ang in {30,150,210,330} {
+      \draw[<-, red!75!black, thick] (\ang:0.3) -- (\ang:1.95);
+    }
+    \node[font=\scriptsize, red!75!black] at (1.55,1.25) {$\bm{k}$};
+    \draw[->, black, thick] (0,0) -- (45:1.15) node[midway, left, font=\scriptsize] {$\bm{r}$};
+    \node[font=\footnotesize] at (0,-2.15) {(b) 会聚球面波 ($\bm{k}\cdot\bm{r}=-kr$)};
+  \end{scope}
+\end{tikzpicture}

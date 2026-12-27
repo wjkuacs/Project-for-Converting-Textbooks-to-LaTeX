@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=Stealth, line width=0.65pt, font=\small]
+  % 左侧：z 平面第一象限
+  \begin{scope}[shift={(0,0)}, scale=0.58]
+    \draw[->] (-0.2, 0) -- (5.8, 0) node[below, inner sep=2pt] {$x$};
+    \draw[->] (0, -0.2) -- (0, 5.7) node[left, inner sep=2pt] {$\mathrm{i}y$};
+    \node[below left, font=\footnotesize] at (0,0) {$0$};
+    \foreach \k in {1,2,3,4,5} {
+      \node[below, font=\footnotesize] at (\k, 0) {$\k$};
+      \node[left, font=\footnotesize] at (0, \k) {$\k$};
+    }
+    % v = const 双曲线
+    \draw[line width=0.8pt, domain=0.22:5.1, samples=80, smooth] plot (\x, {1/\x});
+    \draw[line width=0.8pt, domain=0.8:5.1, samples=80, smooth] plot (\x, {4/\x}) node[right, font=\footnotesize] {$v=v_0$};
+    % u = const 双曲线
+    \draw[line width=0.8pt, domain=0:5.1, samples=80, smooth] plot ({sqrt(1 + \x*\x)}, \x);
+    \draw[line width=0.8pt, domain=0:4.6, samples=80, smooth] plot ({sqrt(4 + \x*\x)}, \x);
+    % 射线（示意）
+    \draw[densely dashed, thin] (0,0) -- (4.8, 2.2);
+    \draw[densely dashed, thin] (0,0) -- (2.2, 4.8);
+    \node[above, font=\footnotesize] at (2.8, 4.6) {$u=u_0$};
+  \end{scope}
+
+  % 映射箭头
+  \draw[->, line width=0.8pt] (3.85, 1.55) -- (4.95, 1.55) node[midway, above, inner sep=2pt] {$f=z^2$};
+
+  % 右侧：w 平面上半平面
+  \begin{scope}[shift={(7.1, 0)}, scale=0.62]
+    \draw[->] (-2.8, 0) -- (3.0, 0) node[below, inner sep=2pt] {$u$};
+    \draw[->] (0, -0.2) -- (0, 5.2) node[left, inner sep=2pt] {$\mathrm{i}v$};
+    \node[below, font=\footnotesize] at (0,0) {$0$};
+    \node[below, font=\footnotesize] at (-2,0) {$2$};
+    \node[below, font=\footnotesize] at (-1,0) {$1$};
+    \node[below, font=\footnotesize] at (1,0) {$1$};
+    \node[below, font=\footnotesize] at (2,0) {$2$};
+
+    % u = u_0 竖直线
+    \draw[line width=0.8pt] (1.2, 0) -- (1.2, 4.6);
+    \node[right, font=\footnotesize] at (1.25, 3.6) {$u=u_0$};
+
+    % v = v_0 水平线
+    \draw[line width=0.8pt] (-2.4, 0.55) -- (2.6, 0.55);
+    \node[above, font=\footnotesize] at (1.9, 0.58) {$v=v_0$};
+  \end{scope}
+\end{tikzpicture}

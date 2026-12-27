@@ -1,0 +1,61 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % Calcite rhombohedron vertices (perspective projection)
+  \coordinate (A) at (0, 2.5);
+  \coordinate (A1) at (1.55, 2.95);
+  \coordinate (A2) at (1.95, 1.85);
+  \coordinate (A3) at (-0.65, 1.55);
+  \coordinate (B3) at (0.9, 2.0);
+  \coordinate (B1) at (1.3, 0.9);
+  \coordinate (B2) at (-0.25, 0.45);
+  \coordinate (B) at (0.4, 0.9);
+  % Redefine clean parallelepiped using basis vectors u, v, w
+  % Blunt corner A at top, opposite blunt corner B at bottom
+  \coordinate (O) at (0,0);
+  \def\ux{1.6} \def\uy{0.25}
+  \def\vx{-0.85} \def\vy{-0.55}
+  \def\wx{0.45} \def\wy{-1.7}
+
+  \coordinate (P0) at (0, 2.7); % Top obtuse corner A
+  \coordinate (P1) at ($(P0)+(\ux,\uy)$);
+  \coordinate (P2) at ($(P0)+(\vx,\vy)$);
+  \coordinate (P3) at ($(P0)+(\ux+\vx,\uy+\vy)$);
+  \coordinate (Q0) at ($(P0)+(\wx,\wy)$);
+  \coordinate (Q1) at ($(P1)+(\wx,\wy)$);
+  \coordinate (Q2) at ($(P2)+(\wx,\wy)$);
+  \coordinate (Q3) at ($(P3)+(\wx,\wy)$); % Bottom obtuse corner B
+
+  % Subtle face shading
+  \fill[blue!5] (P0) -- (P1) -- (P3) -- (P2) -- cycle;
+  \fill[blue!8] (P2) -- (P3) -- (Q3) -- (Q2) -- cycle;
+  \fill[blue!12] (P1) -- (P3) -- (Q3) -- (Q1) -- cycle;
+
+  % Back hidden edges
+  \draw[dashed, gray!70!black] (P0) -- (Q0);
+  \draw[dashed, gray!70!black] (Q0) -- (Q1);
+  \draw[dashed, gray!70!black] (Q0) -- (Q2);
+
+  % Front visible edges
+  \draw[thick] (P0) -- (P1) -- (P3) -- (P2) -- cycle;
+  \draw[thick] (P1) -- (Q1) -- (Q3) -- (Q2) -- (P2);
+  \draw[thick] (P3) -- (Q3);
+
+  % Optic axis connecting A (P0) and B (Q3)
+  \draw[dashed, thick, blue!70!black] ($(P0)!-0.18!(Q3)$) -- ($(P0)!1.22!(Q3)$);
+  \node[below] at ($(P0)!1.22!(Q3)$) {\small 光轴};
+
+  % Corner labels
+  \node[above left, inner sep=1.5pt] at (P0) {$A$};
+  \node[below right, inner sep=1.5pt] at (Q3) {$B$};
+
+  % Angle arcs at A (102 deg)
+  \draw[thin] ($(P0)+0.42*(1,0.16)$) arc[start angle=9, end angle=-147, radius=0.42];
+  \node[above right, font=\scriptsize, inner sep=0.5pt] at ($(P0)+(0.18,0.03)$) {$102^\circ$};
+  \node[left, font=\scriptsize, inner sep=1pt] at ($(P0)+(-0.18,-0.28)$) {$102^\circ$};
+  \node[below right, font=\scriptsize, inner sep=1pt] at ($(P0)+(0.28,-0.22)$) {$102^\circ$};
+
+  % Angle arcs at P2 (78 deg)
+  \draw[thin] ($(P2)+0.35*(0.85,0.55)$) arc[start angle=33, end angle=-75, radius=0.35];
+  \node[right, font=\scriptsize, inner sep=1pt] at ($(P2)+(0.22,0.02)$) {$78^\circ$};
+  \node[below left, font=\scriptsize, inner sep=1pt] at ($(P2)+(0.08,-0.22)$) {$78^\circ$};
+  \node[above, font=\scriptsize, inner sep=1pt] at ($(Q2)+(0.32,0.08)$) {$102^\circ$};
+\end{tikzpicture}

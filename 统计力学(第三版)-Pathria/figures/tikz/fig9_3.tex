@@ -1,0 +1,46 @@
+% 图 9.3 WMAP 7 年 CMB 温度涨落全天图（示意占位）
+% TODO: 原图为 NASA/WMAP 科学小组拍摄的 7 年 CMB 银道坐标全天温度涨落彩图（±200 μK），此处为原生 TikZ 矢量示意占位。
+\begin{tikzpicture}
+  % 银道坐标摩尔魏德投影椭圆轮廓
+  \fill[black!12] (0,0) ellipse (4.4cm and 2.15cm);
+
+  % 裁剪到椭圆内部绘制各向异性温度涨落示意斑块
+  \begin{scope}
+    \clip (0,0) ellipse (4.4cm and 2.15cm);
+    % 模拟 ±200 μK 随机样涨落（确定性分布）
+    \foreach \x/\y/\rx/\ry/\c in {
+      -3.2/0.8/0.45/0.25/black!35, -2.5/-0.5/0.55/0.30/black!22, -1.8/1.1/0.60/0.28/black!40,
+      -1.2/0.2/0.50/0.22/black!30, -0.5/-0.9/0.65/0.30/black!38,  0.3/0.6/0.55/0.26/black!28,
+       1.1/-0.4/0.60/0.28/black!42,  1.8/0.9/0.50/0.25/black!32,  2.6/-0.7/0.55/0.30/black!36,
+       3.3/0.3/0.45/0.24/black!25, -2.8/0.1/0.35/0.18/white,     -1.5/-0.8/0.40/0.20/black!8,
+      -0.8/1.3/0.38/0.18/black!5,   0.0/-0.1/0.42/0.18/black!6,   0.9/1.2/0.36/0.19/black!8,
+       1.6/-1.1/0.44/0.22/black!6,   2.4/0.5/0.38/0.18/black!7,   3.0/-0.2/0.32/0.16/black!5,
+      -0.4/0.3/0.28/0.14/black!52,  0.6/-0.6/0.30/0.14/black!48, -2.1/0.4/0.30/0.15/black!46,
+       2.1/0.1/0.28/0.15/black!50, -3.5/-0.4/0.32/0.18/black!44,  3.6/0.7/0.30/0.16/black!42,
+      -1.0/-0.2/0.24/0.12/black!55,  1.3/0.4/0.26/0.13/black!50, -0.2/1.6/0.35/0.16/black!45,
+       0.4/-1.5/0.38/0.16/black!40, -1.9/-1.4/0.34/0.16/black!36,  1.9/-1.3/0.36/0.16/black!38
+    } {
+      \fill[\c, opacity=0.55] (\x,\y) ellipse (\rx cm and \ry cm);
+    }
+    % 银道面示意微细参考线
+    \draw[black!30, densely dotted] (-4.4,0) -- (4.4,0);
+    \draw[black!30, densely dotted] (0,-2.15) -- (0,2.15);
+  \end{scope}
+
+  % 椭圆边界
+  \draw[thick, black!75] (0,0) ellipse (4.4cm and 2.15cm);
+
+  % 中心示意说明
+  \node[font=\footnotesize, fill=white, fill opacity=0.85, text opacity=1,
+        rounded corners=2pt, inner sep=3pt, draw=black!40]
+    at (0,0) {WMAP 7 年 CMB 温度涨落全天图示意（$\pm 200\,\mu\mathrm{K}$）};
+
+  % 色阶条
+  \begin{scope}[shift={(0,-2.65)}]
+    \shade[left color=black!65, right color=black!5] (-2.2,0) rectangle (2.2,0.22);
+    \draw[black!70] (-2.2,0) rectangle (2.2,0.22);
+    \node[font=\scriptsize, anchor=east] at (-2.28,0.11) {$-200\,\mu\mathrm{K}$};
+    \node[font=\scriptsize, anchor=north] at (0,-0.02) {$0$};
+    \node[font=\scriptsize, anchor=west] at (2.28,0.11) {$+200\,\mu\mathrm{K}$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=9.2cm,
+    height=6.2cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=0.0, xmax=2.05,
+    ymin=0.0, ymax=1.22,
+    xtick={0,0.5,1.0,1.5,2.0},
+    ytick={0,0.5,1.0},
+    xlabel={$(T/\Theta_v)\longrightarrow$},
+    ylabel={$(C_{\mathrm{vib}}/Nk)\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.13)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.12,0.5)}, anchor=south},
+    tick style={black, semithick},
+    samples=200,
+    no markers,
+  ]
+    % Classical equipartition limit
+    \draw[black!70, densely dashed, thick] (axis cs:0,1.0) -- (axis cs:2.05,1.0);
+
+    % Einstein vibrational heat capacity
+    \addplot[blue!75!black, thick, domain=0.05:2.0] {(1/x)^2 * exp(1/x) / ((exp(1/x)-1)^2)};
+    \addplot[blue!75!black, thick] coordinates {(0,0) (0.05,0)};
+  \end{axis}
+\end{tikzpicture}

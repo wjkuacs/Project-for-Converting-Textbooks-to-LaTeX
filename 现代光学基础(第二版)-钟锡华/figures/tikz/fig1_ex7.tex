@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Optical axis
+  \draw[thin] (-2.6,0) -- (4.0,0);
+
+  % Converging lens at x = 0
+  \draw[thick, fill=blue!10] (0,0) ellipse (0.28 and 1.15);
+
+  % Source S and image S'
+  \coordinate (S) at (-2.2,0);
+  \coordinate (Sp) at (3.2,0);
+  \fill (S) circle (1.6pt) node[below, font=\small] {$S$};
+  \fill (Sp) circle (1.6pt) node[below, font=\small] {$S'$};
+
+  % Aperture screen at x = 0.85 with two pinholes O and Q
+  \draw[line width=2pt] (0.85,-1.1) -- (0.85,-0.08);
+  \draw[line width=2pt] (0.85,0.08) -- (0.85,0.28);
+  \draw[line width=2pt] (0.85,0.44) -- (0.85,1.1);
+  \node[below left, font=\scriptsize] at (0.85,-0.04) {$O$};
+  \node[above left, font=\scriptsize] at (0.85,0.34) {$Q$};
+
+  % Image plane at x = 3.2
+  \draw[thick] (3.2,-0.8) -- (3.2,1.2);
+  \coordinate (P) at (3.2,0.75);
+  \fill (P) circle (1.5pt) node[right, font=\small] {$P$};
+
+  % Rays from S to lens to S'
+  \draw[thin] (S) -- (0,0.85) -- (Sp);
+  \draw[thin] (S) -- (0,-0.85) -- (Sp);
+  \draw[thin] (0.85,0.36) -- (Sp) node[pos=0.68, below, fill=white, inner sep=0.8pt, font=\scriptsize] {$z$};
+  \node[below, font=\scriptsize] at (2.1,-0.04) {$z_0$};
+
+  % Secondary wavelet rays from O and Q to P
+  \draw[thick, blue!70!black] (0.85,0) -- (P) node[pos=0.55, below right, fill=white, inner sep=0.6pt, font=\scriptsize] {$r_0$};
+  \draw[thick, blue!70!black] (0.85,0.36) -- (P) node[pos=0.45, above, font=\scriptsize] {$r$};
+\end{tikzpicture}

@@ -1,0 +1,103 @@
+% 图 9.1 邻近星系的速度与距离的哈勃图（原生 PGFPlots 示意重绘）
+\begin{tikzpicture}
+  % 上图：退行速度 v vs 距离 d
+  \begin{axis}[
+    name=upper,
+    width=0.72\textwidth,
+    height=6.2cm,
+    xmin=0, xmax=450,
+    ymin=0, ymax=30000,
+    xtick={0,100,200,300,400},
+    xticklabels={},
+    ytick={0,10000,20000,30000},
+    yticklabels={0,$10^4$,$2\times 10^4$,$3\times 10^4$},
+    ylabel={速度/(km/s)},
+    legend pos=north west,
+    legend style={font=\scriptsize, draw=none, fill=white, cells={anchor=west}, row sep=-1pt},
+    minor x tick num=4,
+    minor y tick num=4,
+    tick align=inside,
+  ]
+    % H0 = 72 拟合线及 +/-10% 虚线边界 (79, 65)
+    \addplot[domain=0:450, thick, black, forget plot] {72*x};
+    \addplot[domain=0:380, dashed, black, forget plot] {79*x};
+    \addplot[domain=0:450, dashed, black, forget plot] {65*x};
+
+    % 斜率数值标注
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:340,28200) {$79$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:410,27500) {$72$};
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:420,24800) {$65$};
+
+    % I 波段 Tully-Fisher 关系
+    \addplot[only marks, mark=*, mark size=1.4pt, black] coordinates {
+      (15,1150) (22,1650) (30,2200) (42,3100) (55,4000) (68,5100) (80,5800) (95,6900)
+    };
+    \addlegendentry{I波段 Tully-Fisher 关系}
+
+    % 基面
+    \addplot[only marks, mark=triangle*, mark size=1.6pt, black] coordinates {
+      (28,2000) (45,3500) (58,4300) (72,5300) (88,6500) (102,7600) (118,8600) (135,9800)
+    };
+    \addlegendentry{基面}
+
+    % 表面亮度涨落
+    \addplot[only marks, mark=diamond*, mark size=1.6pt, black] coordinates {
+      (12,900) (20,1450) (33,2450) (48,3400) (62,4550) (76,5450)
+    };
+    \addlegendentry{表面亮度涨落}
+
+    % Ia 超新星
+    \addplot[only marks, mark=square*, mark size=1.3pt, black] coordinates {
+      (40,2850) (65,4700) (90,6450) (125,9000) (160,11500) (195,14100) (230,16500) (270,19400) (315,22500) (365,26300) (415,29500)
+    };
+    \addlegendentry{Ia超新星}
+
+    % II 型超新星
+    \addplot[only marks, mark=square, mark size=1.4pt, black] coordinates {
+      (50,3600) (85,6200) (115,8200) (150,10900) (185,13400) (215,15200) (255,18400) (295,21300) (350,25200)
+    };
+    \addlegendentry{II型超新星}
+  \end{axis}
+
+  % 下图：H0 vs 距离 d
+  \begin{axis}[
+    at={(upper.south west)},
+    anchor=north west,
+    yshift=-0.15cm,
+    width=0.72\textwidth,
+    height=3.0cm,
+    xmin=0, xmax=450,
+    ymin=20, ymax=125,
+    xtick={0,100,200,300,400},
+    ytick={40,60,80,100},
+    xlabel={距离/Mpc},
+    ylabel={$H_0$/(km/s/Mpc)},
+    minor x tick num=4,
+    minor y tick num=1,
+    tick align=inside,
+  ]
+    % H0 = 72 水平参考线
+    \addplot[domain=0:450, thick, dashed, black!70] {72};
+    % 代表性测量点及误差棒
+    \addplot[only marks, mark=*, mark size=1.2pt, black,
+      error bars/.cd, y dir=both, y explicit] coordinates {
+      (18,76) +- (0,12)
+      (30,71) +- (0,10)
+      (42,74) +- (0,9)
+      (55,69) +- (0,8)
+      (68,75) +- (0,9)
+      (82,70) +- (0,8)
+      (98,73) +- (0,9)
+      (118,72) +- (0,8)
+      (145,68) +- (0,9)
+      (175,74) +- (0,7)
+      (210,71) +- (0,7)
+      (250,73) +- (0,7)
+      (295,70) +- (0,6)
+      (350,72) +- (0,6)
+      (405,71) +- (0,6)
+    };
+    \node[font=\scriptsize, anchor=west] at (axis cs:105,112) {$V > 5\,000\ \mathrm{km/s}$};
+    \node[font=\scriptsize, anchor=east] at (axis cs:435,92) {$H_0 = 72$};
+  \end{axis}
+\end{tikzpicture}

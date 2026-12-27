@@ -1,0 +1,44 @@
+\begin{tikzpicture}[scale=1.05, >=stealth]
+  % Origin
+  \coordinate (O) at (0,0);
+
+  % Standard axes x, y, z
+  \draw[->, line width=0.75pt] (O) -- (0, 2.55) node[left, font=\small] {$z$};
+  \draw[->, line width=0.75pt] (O) -- (2.35, 0) node[below, font=\small] {$y$};
+  \draw[->, line width=0.75pt] (O) -- (-1.45, -1.45) node[below left, font=\small] {$x$};
+  \node[left, font=\small] at (-0.04, 0.06) {$O$};
+
+  % Rotated z'-axis
+  \coordinate (Zp) at (-0.82, 2.22);
+  \draw[->, line width=0.8pt, color=red!75!black] (O) -- (Zp) node[left, font=\small] {$z'$};
+  % Projection of z' onto xy-plane
+  \coordinate (ZpXY) at (-0.82, -0.78);
+  \draw[dashed, gray!70, thin] (Zp) -- (ZpXY);
+  \draw[dashed, gray!70, thin] (O) -- (ZpXY);
+
+  % Observation point P(theta, phi)
+  \coordinate (P) at (1.55, 1.38);
+  \fill (P) circle (1.3pt);
+  \node[right, font=\small] at (1.58, 1.40) {$P(\theta,\varphi)$};
+  \draw[->, line width=0.8pt, color=blue!75!black] (O) -- (P);
+  % Projection of P onto xy-plane
+  \coordinate (PXY) at (1.55, -0.82);
+  \draw[dashed, gray!70, thin] (P) -- (PXY);
+  \draw[dashed, gray!70, thin] (O) -- (PXY);
+  \draw[dashed, gray!70, thin] (PXY) -- (1.55, 0);
+
+  % Angles: theta', theta, gamma, phi', phi
+  \draw[->, thin] (0, 0.92) arc (90:110.3:0.92);
+  \node[above left, font=\scriptsize, fill=white, inner sep=0.5pt] at (-0.18, 0.90) {$\theta'$};
+
+  \draw[->, thin] (0, 0.72) arc (90:41.7:0.72);
+  \node[above right, font=\scriptsize, fill=white, inner sep=0.5pt] at (0.34, 0.64) {$\theta$};
+
+  \draw[<->, thin] (-0.17, 0.46) arc (110.3:41.7:0.49);
+  \node[above, font=\scriptsize, fill=white, inner sep=0.4pt] at (0.14, 0.49) {$\gamma$};
+
+  \draw[->, thin] (-0.36, -0.36) arc (225:223.6:0.51);
+  \draw[->, thin] (-0.30, -0.30) arc (225:332.1:0.42);
+  \node[below, font=\scriptsize, fill=white, inner sep=0.4pt] at (0.04, -0.41) {$\varphi$};
+  \node[left, font=\scriptsize, fill=white, inner sep=0.4pt] at (-0.42, -0.66) {$\varphi'$};
+\end{tikzpicture}

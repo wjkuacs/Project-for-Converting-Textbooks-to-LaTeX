@@ -1,0 +1,246 @@
+\chapter{*小波变换初步}
+
+\noindent 二百年来，Fourier 分析是频谱分析的重要数学手段。前面给出的 Fourier 变换，是描述定义在一对共轭变量 $(x, k)$ 上的函数 $\{f(x), C(k)\}$ 的积分变换：
+\begin{align}
+  f(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} C(k)\mathrm{e}^{\mathrm{i}kx}\,\mathrm{d}k \label{eq:12.0.1} \\
+  C(k) &= \int_{-\infty}^{\infty} f(x)\mathrm{e}^{-\mathrm{i}kx}\,\mathrm{d}x \label{eq:12.0.2}
+\end{align}
+\eqref{eq:12.0.2} 式中 $C(k) = F[f(x)]$ 称为函数 $f(x)$ 的 Fourier 变换，而 \eqref{eq:12.0.1} 式称为其逆变换。
+
+当 $(x, k)$ 这对共轭变量是表示物理上的位形空间变量 $x$ 和波数空间变量 $k$ 时，此时的 Fourier 变换核是一个无量纲的函数 $\mathrm{e}^{-\mathrm{i}kx}$。在量子物理学中常用到的 Fourier 变换是位形空间 $x$ 与动量空间 $p$ 的变换，此时的 Fourier 变换核为 $\mathrm{e}^{-\mathrm{i}px/\hbar}$（$\hbar$ 为 Planck 常数），亦是无量纲的函数。
+
+在频谱分析中，对具体的问题，如果我们所求的是空间与频率关系的分析，采用了共轭变量 $(x, \omega)$，如果还要求其 Fourier 变换核是无量纲的函数时，其变换核 $\mathrm{e}^{-\mathrm{i}\mu x\omega}$，$\mu$ 为量纲平衡常数，$\mu$ 的量纲为速度的倒数的量纲，即 $[\mathrm{L}]^{-1}[\mathrm{T}]$。
+
+由于小波分析是现代常用的频谱分析，它通常是从时--频分析的角度来谈小波变换的。对时--频分析中的共轭变量 $(t, \omega)$，信号记为 $f(t)$，则其 Fourier 变换记为 $\hat{f}(\omega)$，即
+\begin{align}
+  f(t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \hat{f}(\omega)\mathrm{e}^{\mathrm{i}\omega t}\,\mathrm{d}\omega \label{eq:12.0.3} \\
+  \hat{f}(\omega) &= \int_{-\infty}^{\infty} f(t)\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t \label{eq:12.0.4}
+\end{align}
+其变换核 $\mathrm{e}^{-\mathrm{i}\omega t}$ 是一无量纲的函数。这一变换告诉我们，对任何一个复杂的信号 $f(t)$ 在标准函数基 $\{\mathrm{e}^{\mathrm{i}\omega t},\ \omega\in\mathbf{R}\}$ 进行带权重的展开，其权重函数即为 $f(t)$ 的 Fourier 变换 $\hat{f}(\omega)$，对权重函数 $\hat{f}(\omega)$ 的研究是 Fourier 时--频分析的主要内容。Fourier 频谱分析反映了信号（或函数）$f(t)$ 的整体性质，即信号在其定义域 $t \in (-\infty, \infty)$ 上的频率特征。但对频谱特征 $\hat{f}(\omega)$ 的研究，必须由全时间域的信号 $f(t)$ 的全部信息来定，即任何时刻的 $f(t)$ 都会影响到整个频谱。反过来，在研究反问题时，要知道全部频率 $\omega \in (-\infty, \infty)$ 的频谱才能决定信号波 $f(t)$ 的情况。这是 Fourier 分析的很大的局限性。
+
+在实际问题中，我们往往关心的是信号的局域特征，即在某一时间段内的信号及某一段频率域上的频谱的特征。要研究我们感兴趣的频段上的各种频率信号的分辨率问题，这种把 Fourier 分析局域化的思想就导致小波变换。
+
+\section{Gabor（伽博）变换}
+
+为了把 Fourier 分析局域化，1946 年 Gabor 首先提出了“窗口”Fourier 变换（在时--频分析中，也称为“短时”Fourier 变换）。Gabor 引入了窗口函数 $g_a^b(t)$，它是一个权重函数，即对信号 $f(t)$ 在不同时间区域中给出权重函数 $g_a^b(t)$。但它要求这一权重函数在反变换时在频率域上也要是个权重函数，有这样的对应关系才能满足研究局域频谱特征或是由频谱研究信号的局域特征的需求。
+
+\subsection*{一、窗口函数的选取}
+Gabor 首先选用的窗口函数是归一的 Gauss 型函数：
+\begin{equation}
+  g_a(t) = \frac{1}{2\sqrt{\pi a}}\,\mathrm{e}^{-t^2/(4a)}, \qquad a > 0 \label{eq:12.1.1}
+\end{equation}
+其 Fourier 变换为
+\begin{equation}
+  \hat{g}_a(\omega) = \int_{-\infty}^{\infty} \frac{1}{2\sqrt{\pi a}}\,\mathrm{e}^{-t^2/(4a)}\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t = \mathrm{e}^{-a\omega^2} \label{eq:12.1.2}
+\end{equation}
+$g_a(t)$ 是一个窗口中心为 $t = 0$ 的 Gauss 型函数，而频率 $\omega$ 的窗口中心亦为 $\omega = 0$。
+
+\subsection*{二、引入窗口中心参数的窗口函数}
+引入窗口中心参数 $b$，则窗口函数为
+\begin{equation}
+  g_a^b(t - b) = \frac{1}{2\sqrt{\pi a}}\,\mathrm{e}^{-(t-b)^2/(4a)} \label{eq:12.1.3}
+\end{equation}
+则其 Fourier 变换为
+\begin{equation}
+  \hat{g}_a^b(\omega) = \mathrm{e}^{-a\omega^2}\mathrm{e}^{-\mathrm{i}\omega b} \label{eq:12.1.4}
+\end{equation}
+
+\subsection*{三、Gabor 变换的定义}
+\begin{definition}[Gabor 变换]
+对一个定义在 $t \in (-\infty, \infty)$ 上的信号 $f(t)$ 的 Gabor 变换为
+\begin{equation}
+  \hat{g}_f(a, b)(\omega) = \int_{-\infty}^{\infty} f(t) g_a^b(t - b)\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t
+  = \frac{1}{2\sqrt{\pi a}}\int_{-\infty}^{\infty} f(t)\mathrm{e}^{-(t-b)^2/(4a)}\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t \label{eq:12.1.5}
+\end{equation}
+这一变换给出信号 $f(t)$ 在 $t = b$ 附近的频谱的性质。
+\end{definition}
+
+由 Gauss 函数的性质，我们有
+\begin{equation}
+  \frac{1}{2\sqrt{\pi a}}\int_{-\infty}^{\infty} \mathrm{e}^{-(t-b)^2/(4a)}\,\mathrm{d}b = 1 \label{eq:12.1.6}
+\end{equation}
+故有
+\begin{equation}
+  \hat{f}(\omega) = \int_{-\infty}^{\infty}\mathrm{d}t \int_{-\infty}^{\infty}\mathrm{d}b\, f(t) g_a^b(t - b)\mathrm{e}^{-\mathrm{i}\omega t}
+  = \int_{-\infty}^{\infty} \hat{g}_f(a, b)(\omega)\,\mathrm{d}b \label{eq:12.1.7}
+\end{equation}
+则可得 Gabor 变换的反演公式为
+\begin{equation}
+  f(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{d}\omega \int_{-\infty}^{\infty} \hat{g}_f(a, b)(\omega)\mathrm{e}^{\mathrm{i}\omega t}\,\mathrm{d}b \label{eq:12.1.8}
+\end{equation}
+
+\subsection*{四、窗口的中心和窗口宽度}
+为了定量研究局域的频谱特征，我们必须给“窗口”一个定量化的定义。
+
+\begin{definition}[窗口中心]
+对一信号 $f(t)$ 及其频谱（即其 Fourier 变换）$\hat{f}(\omega)$，信号 $f(t)$ 的中心为
+\begin{equation}
+  t_f = \frac{1}{\|f\|^2}\int_{-\infty}^{\infty} t|f(t)|^2\,\mathrm{d}t \label{eq:12.1.9}
+\end{equation}
+其频谱 $\hat{f}(\omega)$ 的中心为
+\begin{equation}
+  \omega_{\hat{f}} = \frac{1}{\|\hat{f}\|^2}\int_{-\infty}^{\infty} \omega|\hat{f}(\omega)|^2\,\mathrm{d}\omega \label{eq:12.1.10}
+\end{equation}
+其中
+\begin{align}
+  \|f\|^2 &= \int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t \label{eq:12.1.11} \\
+  \|\hat{f}\|^2 &= \int_{-\infty}^{\infty} |\hat{f}(\omega)|^2\,\mathrm{d}\omega \label{eq:12.1.12}
+\end{align}
+\end{definition}
+
+以上窗口中心的定义是以信号的模方 $|f(t)|^2$ 及其频谱的模方 $|\hat{f}(\omega)|^2$ 为权重给出的一种 $t$ 和 $\omega$ 的平均值。以同样的思想可定义信号 $f(t)$ 的窗口宽度。
+
+\begin{definition}[窗口宽度]
+信号 $f(t)$ 的窗口宽度为 $2\Delta_f$，频谱 $\hat{f}(\omega)$ 的窗口宽度为 $2\Delta_{\hat{f}}$，则它们的半宽度为
+\begin{align}
+  \Delta_f &= \left(\frac{1}{\|f\|^2}\int_{-\infty}^{\infty} (t - t_f)^2 |f(t)|^2\,\mathrm{d}t\right)^{1/2} \label{eq:12.1.13} \\
+  \Delta_{\hat{f}} &= \left(\frac{1}{\|\hat{f}\|^2}\int_{-\infty}^{\infty} (\omega - \omega_{\hat{f}})^2 |\hat{f}(\omega)|^2\,\mathrm{d}\omega\right)^{1/2} \label{eq:12.1.14}
+\end{align}
+\end{definition}
+
+下面举例说明窗口的一个直观概念。为简单起见，我们计算坐标原点即 $t = 0,\ b = 0$ 的窗口，则窗口函数为
+\begin{equation}
+  g_a(t) = \frac{1}{2\sqrt{\pi a}}\,\mathrm{e}^{-t^2/(4a)}, \qquad a > 0 \label{eq:12.1.15}
+\end{equation}
+有
+\begin{equation}
+  \hat{g}_a(\omega) = \frac{1}{2\sqrt{\pi a}}\int_{-\infty}^{\infty} \mathrm{e}^{-t^2/(4a)}\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t = \mathrm{e}^{-a\omega^2} \label{eq:12.1.16}
+\end{equation}
+可计算得窗口的中心位置 $(t_{g_a}, \omega_{\hat{g}_a})$：
+\begin{align}
+  t_{g_a} &= \frac{1}{\|g_a\|^2}\int_{-\infty}^{\infty} t|g_a(t)|^2\,\mathrm{d}t = 0 \label{eq:12.1.17} \\
+  \omega_{\hat{g}_a} &= \frac{1}{\|\hat{g}_a\|^2}\int_{-\infty}^{\infty} \omega|\hat{g}_a(\omega)|^2\,\mathrm{d}\omega = 0 \label{eq:12.1.18}
+\end{align}
+而窗口的半宽度为
+\begin{align}
+  \Delta_{g_a} &= \left(\frac{1}{\|g_a\|^2}\int_{-\infty}^{\infty} t^2|g_a(t)|^2\,\mathrm{d}t\right)^{1/2} = \sqrt{a} \label{eq:12.1.19} \\
+  \Delta_{\hat{g}_a} &= \left(\frac{1}{\|\hat{g}_a\|^2}\int_{-\infty}^{\infty} \omega^2|\hat{g}_a(\omega)|^2\,\mathrm{d}\omega\right)^{1/2} = \frac{1}{2\sqrt{a}} \label{eq:12.1.20}
+\end{align}
+故窗口的面积为（如图~\ref{fig:12.1.1}）：
+\begin{equation}
+  2\Delta_{g_a} \times 2\Delta_{\hat{g}_a} = 2 \label{eq:12.1.21}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig12_1_1.tex}
+  \captionof{figure}{Gauss 窗口函数的时--频窗口示意图}
+  \label{fig:12.1.1}
+\end{center}
+
+从上面的分析可以看出一个信号 $f(t)$ 的 Gabor 变换，不仅包含了 $f(t)$ 的全部信息，而且可以分析信号的局部特征。窗口中心 $b$ 可随我们的需要任意挑选，即此窗口参数 $b$ 是窗口中心平移的参数。
+
+但 Gabor 变换存在很大的局限性，即它的窗口的宽度是由平均值决定的，在整个时间域 $t \in (-\infty, \infty)$ 上是不变的，在整个频率域上也是不变的。这不符合我们实际信号频谱分析中对信号分辨率的要求，我们希望频谱中频率愈高时对应的窗口宽度愈窄，频谱中频率愈低的区域其对应的窗口宽度愈宽。这一实际的需求就导致既能保证 Gabor 变换频谱分析局域化的基本性质，又能保证窗口宽度随频率的变化而变化的小波变换。
+
+\section{小波变换}
+
+\begin{definition}[小波变换]
+设信号 $f(t)$ 为平方可积函数，即 $f(t) \in L^2(\mathbf{R})$，则 $f(t)$ 的小波变换（或称积分小波变换）为
+\begin{equation}
+  W_f(a, b) = \langle \psi_{a,b}, f \rangle = \frac{1}{\sqrt{|a|}}\int_{-\infty}^{\infty} \psi\!\left(\frac{t - b}{a}\right)^* f(t)\,\mathrm{d}t, \qquad a, b \in \mathbf{R},\ a \neq 0 \label{eq:12.2.1}
+\end{equation}
+其中 $\psi\!\left(\dfrac{t-b}{a}\right)^*$ 为 $\psi\!\left(\dfrac{t-b}{a}\right)$ 的复共轭，而
+\begin{equation}
+  \psi_{a,b}(t) = \frac{1}{\sqrt{|a|}}\,\psi\!\left(\frac{t - b}{a}\right) \label{eq:12.2.2}
+\end{equation}
+要求 $\psi(t) \in L^2(\mathbf{R})$ 并要求 $\psi(t)$ 的 Fourier 像 $\hat{\psi}(\omega)$ 满足
+\begin{equation}
+  C_\psi = \int_{-\infty}^{\infty} |\hat{\psi}(\omega)|^2 |\omega|^{-1}\,\mathrm{d}\omega < \infty \label{eq:12.2.3}
+\end{equation}
+则我们称 $\psi(t)$ 为小波母函数或称为一个基本小波，而称 $\psi_{a,b}(t)$ 为母函数 $\psi(t)$ 生成的依赖于参数 $a, b$ 的连续小波。
+\end{definition}
+
+\begin{proposition}
+对两个信号 $f(t), g(t) \in L^2(\mathbf{R})$，它们的小波变换 $W_f(a, b)$ 和 $W_g(a, b)$ 满足广义 Parseval 关系式（或称广义 Parseval 等式）：
+\begin{equation}
+  \frac{1}{C_\psi}\int_{-\infty}^{\infty}\frac{\mathrm{d}a}{a^2}\int_{-\infty}^{\infty}\mathrm{d}b\, W_g^*(a, b) W_f(a, b) = \int_{-\infty}^{\infty} g^*(t) f(t)\,\mathrm{d}t \label{eq:12.2.4}
+\end{equation}
+\end{proposition}
+\begin{proof}
+由小波变换函数的定义 $\psi_{a,b}(t)$，其 Fourier 变换为
+\[
+  \hat{\psi}_{a,b}(\omega) = \frac{1}{\sqrt{|a|}}\int_{-\infty}^{\infty} \mathrm{e}^{-\mathrm{i}\omega t}\psi\!\left(\frac{t-b}{a}\right)\mathrm{d}t = \sqrt{|a|}\,\mathrm{e}^{-\mathrm{i}b\omega}\hat{\psi}(a\omega).
+\]
+则由 Fourier 变换的 Parseval 关系即 Parseval 等式，有
+\[
+  W_f(a, b) = \langle \psi_{a,b}, f \rangle = \frac{1}{2\pi}\langle \hat{\psi}_{a,b}(\omega), \hat{f}(\omega) \rangle = \frac{\sqrt{|a|}}{2\pi}\int_{-\infty}^{\infty} \hat{\psi}^*(a\omega)\mathrm{e}^{\mathrm{i}b\omega}\hat{f}(\omega)\,\mathrm{d}\omega.
+\]
+因此有
+\begin{align*}
+  \frac{1}{C_\psi}\int_{-\infty}^{\infty}\frac{\mathrm{d}a}{a^2}\int_{-\infty}^{\infty}\mathrm{d}b\, W_g^*(a, b) W_f(a, b)
+  &= \frac{1}{C_\psi}\frac{1}{4\pi^2}\int_{-\infty}^{\infty}\frac{|a|}{a^2}\,\mathrm{d}a \int_{-\infty}^{\infty}\mathrm{d}b \int_{-\infty}^{\infty}\hat{\psi}^*(a\omega)\mathrm{e}^{\mathrm{i}b\omega}\hat{f}(\omega)\,\mathrm{d}\omega \\
+  &\quad \times \int_{-\infty}^{\infty}\hat{g}^*(\omega')\mathrm{e}^{-\mathrm{i}b\omega'}\hat{\psi}(a\omega')\,\mathrm{d}\omega' \\
+  &= \frac{1}{C_\psi}\frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{\mathrm{d}a}{|a|}\int_{-\infty}^{\infty}\mathrm{d}\omega\,\hat{f}(\omega)\hat{g}^*(\omega)|\hat{\psi}(a\omega)|^2 \\
+  &= \frac{1}{C_\psi}\frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{d}\omega\,\hat{f}(\omega)\hat{g}^*(\omega)\int_{-\infty}^{\infty}|\hat{\psi}(a\omega)|^2\frac{\mathrm{d}a}{|a|} \\
+  &= \frac{1}{2\pi}\int_{-\infty}^{\infty}\hat{f}(\omega)\hat{g}^*(\omega)\,\mathrm{d}\omega = \int_{-\infty}^{\infty} f(t)g^*(t)\,\mathrm{d}t.
+\end{align*}
+\end{proof}
+
+若令 $g(t) = f(t)$，则可得
+\begin{equation}
+  \frac{1}{C_\psi}\int_{-\infty}^{\infty}\frac{\mathrm{d}a}{a^2}\int_{-\infty}^{\infty}\mathrm{d}b\, |W_f(a, b)|^2 = \int_{-\infty}^{\infty} |f(t)|^2\,\mathrm{d}t \label{eq:12.2.5}
+\end{equation}
+
+利用小波变换的广义 Parseval 等式，令 $g(t) = \dfrac{1}{2\sqrt{\pi a}}\mathrm{e}^{-(t-t_0)^2/(4a)}$ 并取 $a \to 0^+$，可得小波变换在信号函数 $f(t)$ 的连续点的反演公式：
+\begin{equation}
+  f(t) = \frac{1}{C_\psi}\int_{-\infty}^{\infty}\frac{\mathrm{d}a}{a^2}\int_{-\infty}^{\infty}\mathrm{d}b\, W_f(a, b)\psi_{a,b}(t) \label{eq:12.2.6}
+\end{equation}
+
+上面介绍了小波变换的基本知识，在实际的时--频分析中，通常要用到离散形式的正交小波基，给出信号的离散小波变换。在这方面小波变换有着非常丰富的内容和广泛的应用，这方面有很多的专著论述。本课程只给出小波变换最基本的介绍，因此对离散的小波变换不作介绍。
+
+但有一点要提及，小波变换是因为要提高分析的分辨率才引入的，那么我们是否能对不同频率域开不同的窗口，而且对窗口的宽度的选取是否有限制，是否可以无限度地提高分辨率呢？下面对此问题给出一个窗口宽度选取的限制。
+
+\section{小波变换中的 Heisenberg（海森堡）不确定性关系}
+
+在量子物理学中，Heisenberg 曾对量子物理学中力学量的测量给出表述：假如对任何一客体进行测量，以不确定量 $\Delta p$ 测定其动量的 $x$ 分量时，就不可能同时测定其位置比 $\Delta x = \dfrac{h}{\Delta p}$ 更准确，其中 $h$ 是自然界中给定的不变的数，它称为“Planck”（普朗克）常数。
+
+这就是量子物理学中著名的 Heisenberg 不确定性关系或称为 Heisenberg 不确定性原理，其数学表达式为
+\begin{equation}
+  \Delta p \cdot \Delta x \geqslant h \label{eq:12.3.1}
+\end{equation}
+这是量子物理学中的一个基本原理，它是指对任何客体进行测量时，在任何时刻同时测量这一客体的一对共轭物理量 $p$ 和 $x$，它们的测量值各自与期望值的偏差 $\Delta p$ 和 $\Delta x$，即测量精度是不可能同时达到无限高的精度，测量的精度是受到 Heisenberg 不确定性关系所支配。
+
+在量子物理学中，一切客体都是以物质波的形式出现的，因此“不确定关系”不是量子物理所特有的，它亦存在于宏观的波动测量中，而测量中对期望值的偏差是个统计的概念。因此“不确定关系”与统计有关。
+
+我们在前面 Gabor 变换中曾导出时间 $t$ 与频率 $\omega$ 这一对共轭变量间存在窗口面积的关系 \eqref{eq:12.1.21} 式。但 Gabor 变换中参数 $a$ 与 $\omega$ 的改变并不改变窗口函数 $g_a(t)$ 的大小与形状，它的窗口的宽度是由平均值决定的，在整个时间域 $t$ 上是不变的，在整个频率域 $\omega$ 上也是不变的。
+
+当我们选取小波变换时，对小波变换 $\psi_{a,b}(t)$ 及其 Fourier 变换 $\hat{\psi}_{a,b}(\omega)$ 在时间域 $t$ 与频率域 $\omega$ 能较好地进行局域分析，我们希望对 $\psi_{a,b}$ 与 $\hat{\psi}_{a,b}$ 的窗口函数的选取时，使窗口愈小愈好。但这受到了 Heisenberg 不确定性关系的限制，即窗口的面积要大于等于某一常数。即我们不可能无限度地提高我们对信号分析的精度。下面我们介绍这一不确定性关系。
+
+对于一般的信号函数 $f(t)$，我们可选取窗口函数 $g(t)$，则 $g(t)$ 的 Fourier 变换为 $\hat{g}(\omega)$，我们要求 $g(t) \in L^2(\mathbf{R})$，且 $\hat{g}(\omega) \in L^2(\mathbf{R})$。我们可定义窗口的中心 $(t_g, \omega_{\hat{g}})$：
+\begin{equation}
+  t_g = \frac{1}{\|g\|^2}\int_{-\infty}^{\infty} t|g(t)|^2\,\mathrm{d}t, \qquad \|g\|^2 = \int_{-\infty}^{\infty} |g(t)|^2\,\mathrm{d}t \label{eq:12.3.2}
+\end{equation}
+\begin{equation}
+  \omega_{\hat{g}} = \frac{1}{\|\hat{g}\|^2}\int_{-\infty}^{\infty} \omega|\hat{g}(\omega)|^2\,\mathrm{d}\omega, \qquad \|\hat{g}\|^2 = \int_{-\infty}^{\infty} |\hat{g}(\omega)|^2\,\mathrm{d}\omega \label{eq:12.3.3}
+\end{equation}
+同时可定义窗口的半宽度：
+\begin{align}
+  \Delta_t &= \left[\frac{1}{\|g\|^2}\int_{-\infty}^{\infty} (t - t_g)^2 |g(t)|^2\,\mathrm{d}t\right]^{1/2} \label{eq:12.3.4} \\
+  \Delta_\omega &= \left[\frac{1}{\|\hat{g}\|^2}\int_{-\infty}^{\infty} (\omega - \omega_{\hat{g}})^2 |\hat{g}(\omega)|^2\,\mathrm{d}\omega\right]^{1/2} \label{eq:12.3.5}
+\end{align}
+在时--频分析的 $t\text{-}\omega$ 平面上，窗口的面积为 $2\Delta_t \cdot 2\Delta_\omega$，则我们有小波变换中时--频窗口变换的 Heisenberg 不确定性原理。
+
+\begin{proposition}[小波变换中的 Heisenberg 不确定性原理]
+设小波变换的窗口函数为 $g(t)$，其 Fourier 变换为 $\hat{g}(\omega)$，且满足 $g(t),\ tg(t) \in L^2(\mathbf{R})$，$\hat{g}(\omega),\ \omega\hat{g}(\omega) \in L^2(\mathbf{R})$，则窗口面积
+\[
+  2\Delta_t \cdot 2\Delta_\omega \geqslant 2.
+\]
+\end{proposition}
+\begin{proof}
+为简单起见，我们取 $t_g = \omega_{\hat{g}} = 0$，这不失一般普遍性，因为对任意的窗口中心 $(t_g, \omega_{\hat{g}})$ 总可通过平移变换使其变为 $(0, 0)$，而不改变窗口宽度的特性。
+
+由窗口半宽度的定义并利用 Parseval 关系我们有
+\begin{align*}
+  (\Delta_t \cdot \Delta_\omega)^2
+  &= \frac{1}{\|g\|^2 \|\hat{g}\|^2}\int_{-\infty}^{\infty} t^2|g(t)|^2\,\mathrm{d}t \int_{-\infty}^{\infty} \omega^2|\hat{g}(\omega)|^2\,\mathrm{d}\omega \\
+  &= \frac{1}{\|g\|^2 \|\hat{g}\|^2}\int_{-\infty}^{\infty} t^2|g(t)|^2\,\mathrm{d}t \int_{-\infty}^{\infty} |\widehat{g'}(\omega)|^2\,\mathrm{d}\omega \\
+  &= \frac{(2\pi)^2}{(2\pi)^2 \|g\|^4}\int_{-\infty}^{\infty} t^2|g(t)|^2\,\mathrm{d}t \int_{-\infty}^{\infty} |g'(t)|^2\,\mathrm{d}t \\
+  &\geqslant \frac{1}{\|g\|^4}\left[\int_{-\infty}^{\infty} t g(t) g'(t)\,\mathrm{d}t\right]^2 \\
+  &= \frac{1}{\|g\|^4}\left[\frac{1}{2}\int_{-\infty}^{\infty} t \frac{\mathrm{d}}{\mathrm{d}t}|g(t)|^2\,\mathrm{d}t\right]^2 \\
+  &= \frac{1}{4\|g\|^4}\left[\int_{-\infty}^{\infty} |g(t)|^2\,\mathrm{d}t\right]^2 = \frac{1}{4}.
+\end{align*}
+故可得
+\[
+  2\Delta_t \cdot 2\Delta_\omega \geqslant 2.
+\]
+以上我们证明了小波变换中的 Heisenberg 不确定性关系。
+\end{proof}

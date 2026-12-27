@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Original blurred step profile
+  \begin{scope}[shift={(-3.0,0)}]
+    \draw[->] (-1.4,0) -- (1.5,0) node[right] {$x$};
+    \draw[->] (-1.2,0) -- (-1.2,1.25) node[above] {$t(x)$};
+    \draw[thick, blue!70!black, domain=-1.1:1.2, samples=80] plot (\x, {0.5 + 0.42*tanh(3*\x)});
+    \node at (0,-0.45) {原图像（模糊边缘）};
+  \end{scope}
+
+  % Arrow
+  \draw[->, very thick] (-0.95,0.55) -- (0.25,0.55) node[midway, above] {微分};
+
+  % Differentiated profile (edge enhancement)
+  \begin{scope}[shift={(2.4,0)}]
+    \draw[->] (-1.4,0) -- (1.5,0) node[right] {$x'$};
+    \draw[->] (-1.2,0) -- (-1.2,1.25) node[above] {$|\Delta t|^2$};
+    \draw[thick, red!70!black, domain=-1.1:1.2, samples=80] plot (\x, {0.95*(1/cosh(3*\x))^2});
+    \node at (0,-0.45) {微分像（边缘增锐）};
+  \end{scope}
+\end{tikzpicture}

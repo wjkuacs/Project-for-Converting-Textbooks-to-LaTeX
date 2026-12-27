@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.82, >=Stealth]
+  % (a) Cornu-like contracting spiral for circular aperture half-period zones
+  \begin{scope}[shift={(0,0)}]
+    \draw[blue!75!black, thick, smooth, domain=0:18.85, samples=220]
+      plot ({(1.3 - 0.05*\x)*sin(deg(\x))}, {1.3 - (1.3 - 0.05*\x)*cos(deg(\x))});
+    \fill[black] (0,0) circle (1.5pt) node[below, font=\scriptsize] {$O$};
+    \fill[red!80!black] (0,1.3) circle (1.5pt) node[right, font=\scriptsize] {$Z$};
+    \draw[->, very thick, black] (0,0) -- (0,1.3) node[midway, left, font=\scriptsize] {$\bm{A}_0$};
+    \node[font=\footnotesize] at (0,-0.65) {(a) 螺旋曲线};
+  \end{scope}
+  % (b) Non-integer zones (k=1.5)
+  \begin{scope}[shift={(4.1,0)}]
+    \draw[blue!75!black, thick, smooth, domain=0:4.71, samples=80]
+      plot ({(1.3 - 0.04*\x)*sin(deg(\x))}, {1.3 - (1.3 - 0.04*\x)*cos(deg(\x))});
+    \draw[gray, dashed, smooth, domain=4.71:18.85, samples=120]
+      plot ({(1.3 - 0.04*\x)*sin(deg(\x))}, {1.3 - (1.3 - 0.04*\x)*cos(deg(\x))});
+    \draw[->, very thick, red!75!black] (0,0) -- ({(1.3 - 0.04*4.71)*sin(deg(4.71))}, {1.3 - (1.3 - 0.04*4.71)*cos(deg(4.71))}) node[midway, below left, font=\scriptsize] {$\bm{A}_{1.5}$};
+    \node[font=\footnotesize] at (0,-0.65) {(b) $k=1.5$};
+  \end{scope}
+  % (c) Circular disk (Poisson spot): A_d = A_0 - A_h
+  \begin{scope}[shift={(8.2,0)}]
+    \draw[gray, dashed, smooth, domain=0:3.5, samples=60]
+      plot ({(1.3 - 0.05*\x)*sin(deg(\x))}, {1.3 - (1.3 - 0.05*\x)*cos(deg(\x))});
+    \draw[blue!75!black, thick, smooth, domain=3.5:18.85, samples=150]
+      plot ({(1.3 - 0.05*\x)*sin(deg(\x))}, {1.3 - (1.3 - 0.05*\x)*cos(deg(\x))});
+    \coordinate (H) at ({(1.3 - 0.05*3.5)*sin(deg(3.5))}, {1.3 - (1.3 - 0.05*3.5)*cos(deg(3.5))});
+    \draw[->, very thick, red!75!black] (H) -- (0,1.3) node[midway, right, font=\scriptsize] {$\bm{A}_{\mathrm{d}}$};
+    \draw[->, thin, black] (0,0) -- (H) node[midway, below left, font=\scriptsize] {$\bm{A}_{\mathrm{h}}$};
+    \node[font=\footnotesize] at (0,-0.65) {(c) 圆屏泊松斑};
+  \end{scope}
+\end{tikzpicture}

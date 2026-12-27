@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.0]
+  % Source q_0
+  \coordinate (Q0) at (-2.4,-0.8);
+  \coordinate (Qte) at (-0.6,-0.2);
+  \coordinate (Qt) at (0.6,0.2);
+
+  \fill (Q0) circle (1.6pt) node[below left] {$q_0$};
+  \fill (Qte) circle (1.6pt) node[below right, font=\small] {$q_{t-\varepsilon}$};
+  \fill (Qt) circle (1.8pt) node[above left, font=\small] {$q_t$};
+
+  % Wave front \Phi_{q_0}(t) passing through q_t
+  \draw[very thick, blue!75!black]
+    (0.05,-1.65) .. controls (0.75,-0.55) and (0.8,0.65) .. (0.15,1.85);
+  \node[above, font=\small] at (0.15,1.85) {$\Phi_{q_0}(t)$};
+
+  % Small oval wave front \Phi_{q_{t-\varepsilon}}(\varepsilon) centered at q_{t-\varepsilon}, tangent to \Phi_{q_0}(t) at q_t
+  \draw[thick, fill=blue!8, opacity=0.8] (Qte) ++(0.1,0.05) ellipse [x radius=1.18, y radius=0.72, rotate=20];
+  \node[below, font=\small] at (-0.5,-1.1) {$\Phi_{q_{t-\varepsilon}}(\varepsilon)$};
+
+  % Indicatrix at q_t
+  \draw[dashed, gray!80] (Qt) ++(0.1,0.05) ellipse [x radius=1.18, y radius=0.72, rotate=20];
+  \node[above right, font=\small] at (1.1,1.1) {$q_t$ 的特征曲线};
+
+  % Ray q_0 -> q_{t-\varepsilon} -> q_t -> ray direction
+  \draw[thick, ->] (Q0) -- (Qte);
+  \draw[thick, ->] (Qte) -- (Qt);
+  \draw[->, very thick, blue!75!black] (Qt) -- ++(1.35,0.45) node[right, font=\small, black] {光线的方向};
+
+  % Normal vector: wave front propagation direction
+  \draw[->, very thick, red!75!black] (Qt) -- ++(1.25,-0.15) node[right, font=\small, black] {波前的运动方向};
+\end{tikzpicture}

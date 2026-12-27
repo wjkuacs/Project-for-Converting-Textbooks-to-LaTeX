@@ -1,0 +1,67 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Top label
+  \node[font=\small] at (2.8, 2.55) {纵向观测};
+
+  % (a) Longitudinal, sigma^+
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, ->] (0,0) -- (0, 2.0) node[above, font=\small] {$z(\bm{B})$};
+    \draw[thick, ->] (0,0) -- (1.75, 0) node[right, font=\small] {$y$};
+    \draw[thick, ->] (0,0) -- (-0.95, -0.75) node[below left=-1pt, font=\small] {$x$};
+    % Wavevector k and +hbar
+    \draw[very thick, ->] (0, 1.05) -- (0, 1.65) node[right, font=\footnotesize] {$\bm{k}$};
+    \draw[very thick, ->] (0, 0.55) -- (0, 0.95) node[right, font=\footnotesize] {$\hbar$};
+    % Circular polarization ellipse (CCW from top)
+    \draw[thick] (0,0) ellipse (0.85 and 0.34);
+    \draw[thick, ->] (0.55, -0.26) -- (0.72, -0.18);
+    \node[below=2pt, font=\footnotesize] at (0.05, -0.02) {$\bm{\mathcal{E}}$};
+    \node[below, font=\small] at (0.0, -0.36) {$\sigma^+$};
+    \node[font=\small] at (0.0, -1.25) {(a)};
+  \end{scope}
+
+  % (b) Longitudinal, sigma^-
+  \begin{scope}[shift={(5.6,0)}]
+    \draw[thick, ->] (0,0) -- (0, 2.0) node[above, font=\small] {$z(\bm{B})$};
+    \draw[thick, ->] (0,0) -- (1.75, 0) node[right, font=\small] {$y$};
+    \draw[thick, ->] (0,0) -- (-0.95, -0.75) node[below left=-1pt, font=\small] {$x$};
+    % Wavevector k up and -hbar down
+    \draw[very thick, ->] (0, 1.05) -- (0, 1.65) node[right, font=\footnotesize] {$\bm{k}$};
+    \draw[very thick, ->] (0, -0.38) -- (0, -0.92) node[right, font=\footnotesize] {$-\hbar$};
+    % Circular polarization ellipse (CW from top)
+    \draw[thick] (0,0) ellipse (0.85 and 0.34);
+    \draw[thick, ->] (-0.55, -0.26) -- (-0.72, -0.18);
+    \node[below=2pt, font=\footnotesize] at (0.05, -0.02) {$\bm{\mathcal{E}}$};
+    \node[below, font=\small] at (-0.28, -0.36) {$\sigma^-$};
+    \node[font=\small] at (0.0, -1.25) {(b)};
+  \end{scope}
+
+  % Middle label
+  \node[font=\small] at (2.8, -1.65) {横向观测};
+
+  % (c) Transverse, sigma^+ or sigma^-
+  \begin{scope}[shift={(0,-4.2)}]
+    \draw[thick, ->] (0,0) -- (0, 2.0) node[above, font=\small] {$z(\bm{B})$};
+    \draw[thick, ->] (0,0) -- (1.75, 0) node[right, font=\small] {$y$};
+    \draw[thick, ->] (0,0) -- (-0.95, -0.75) node[below left=-1pt, font=\small] {$x$};
+    % k along x
+    \draw[very thick, ->] (0.50, -0.25) -- (0.98, -0.58) node[below right=-2pt, font=\footnotesize] {$\bm{k}$};
+    % E along y (linear polarization perpendicular to B)
+    \draw[very thick, <->] (0.12, 0) -- (1.28, 0);
+    \node[above, font=\footnotesize] at (1.05, 0.02) {$\bm{\mathcal{E}}$};
+    \node[below, font=\small] at (0.25, -0.45) {$\sigma^+$或$\sigma^-$};
+    \node[font=\small] at (0.0, -1.20) {(c)};
+  \end{scope}
+
+  % (d) Transverse, pi
+  \begin{scope}[shift={(5.6,-4.2)}]
+    \draw[thick, ->] (0,0) -- (0, 2.0) node[above, font=\small] {$z(\bm{B})$};
+    \draw[thick, ->] (0,0) -- (1.75, 0) node[right, font=\small] {$y$};
+    \draw[thick, ->] (0,0) -- (-0.95, -0.75) node[below left=-1pt, font=\small] {$x$};
+    % k along x
+    \draw[very thick, ->] (0.50, -0.25) -- (0.98, -0.58) node[below right=-2pt, font=\footnotesize] {$\bm{k}$};
+    % E along z (linear polarization parallel to B)
+    \draw[very thick, <->] (0, -0.62) -- (0, 0.92);
+    \node[left, font=\footnotesize] at (-0.05, -0.48) {$\bm{\mathcal{E}}$};
+    \node[left, font=\small, fill=white, inner sep=0.8pt] at (-0.62, -0.50) {$\pi$};
+    \node[font=\small] at (0.0, -1.20) {(d)};
+  \end{scope}
+\end{tikzpicture}

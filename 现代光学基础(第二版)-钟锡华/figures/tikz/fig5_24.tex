@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% (a) 3D lattice points representing scatterers
+\begin{scope}[shift={(0,0)}]
+  \def\a{0.85}
+  \coordinate (dx) at (\a,0);
+  \coordinate (dy) at (0,\a);
+  \coordinate (dz) at (0.38,0.28);
+  \foreach \i in {0,1,2} {
+    \foreach \j in {0,1,2} {
+      \foreach \k in {0,1,2} {
+        \fill[blue!75!black] ($\i*(dx)+\j*(dy)+\k*(dz)$) circle (1.8pt);
+      }
+    }
+  }
+  \draw[thin,gray!60] (0,0) -- ($2*(dx)$) -- ($2*(dx)+2*(dz)$) -- ($2*(dz)$) -- cycle;
+  \draw[thin,gray!60] ($2*(dy)$) -- ($2*(dx)+2*(dy)$) -- ($2*(dx)+2*(dy)+2*(dz)$) -- ($2*(dy)+2*(dz)$) -- cycle;
+  \node[below] at (1.1,-0.55) {(a) 格点散射源};
+\end{scope}
+
+% (b) Lattice with coordinate axes and labelled line A1..A4
+\begin{scope}[shift={(4.8,0)}]
+  \draw[->] (-0.2,0) -- (3.0,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,2.2) node[above] {$z$};
+  \draw[->] (0,0) -- (1.4,1.0) node[above right] {$y$};
+  \foreach \x in {0.4,1.1,1.8,2.5} {
+    \foreach \t in {0,0.45,0.9} {
+      \fill[black] ({\x+\t*0.65},{\t*0.48}) circle (1.7pt);
+    }
+  }
+  \node[below,font=\scriptsize] at (1.1,0) {$A_1$};
+  \node[above left,font=\scriptsize] at (1.39,0.22) {$A_2$};
+  \node[above left,font=\scriptsize] at (1.68,0.43) {$A_3$};
+  \node[below,font=\scriptsize] at (2.1,0.52) {$A_4$};
+  \node[below] at (1.4,-0.55) {(b) 晶体三维周期性};
+\end{scope}
+\end{tikzpicture}

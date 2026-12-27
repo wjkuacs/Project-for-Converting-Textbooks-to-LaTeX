@@ -1,0 +1,57 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
+  % (a) Split wave surfaces in optically active positive uniaxial crystal
+  \begin{scope}[xshift=0cm]
+    \draw[->] (-1.65,0) -- (1.85,0) node[right, font=\scriptsize] {$x$};
+    \draw[->] (0,-1.65) -- (0,1.85) node[above, font=\scriptsize] {$z$};
+    % Outer surface Sigma_R (nearly spherical, slightly larger along z)
+    \draw[thick, blue!70!black] (0,0) circle (1.35);
+    % Inner surface Sigma_L (slightly flattened along z)
+    \draw[thick, red!70!black] (0,0) ellipse (0.98 and 1.18);
+    % Points a, b, c, d in first quadrant
+    \foreach \pt/\x/\y/\pos in {a/0/1.35/above left, b/0.55/1.23/above right, c/1.05/0.85/above right, d/1.35/0/below right} {
+      \fill (\x,\y) circle (0.04) node[\pos, font=\scriptsize] {$\pt$};
+    }
+    \node[below left, font=\scriptsize, blue!70!black] at (-0.95,-0.9) {$\Sigma_{\mathrm{R}}$};
+    \node[below, font=\scriptsize, red!70!black] at (-0.42,-0.8) {$\Sigma_{\mathrm{L}}$};
+    \node[below, font=\small] at (0,-1.95) {(a)};
+  \end{scope}
+
+  % (b) Evolution of eigen-polarizations from a (z-axis) to d (x-axis)
+  \begin{scope}[xshift=4.6cm]
+    \draw[->] (-1.2,0) -- (2.2,0) node[right, font=\scriptsize] {$u$};
+    \draw[->] (-1.0,-1.1) -- (-1.0,1.1) node[above, font=\scriptsize] {$v$};
+    \node[left, font=\scriptsize] at (-1.1,0.5) {$\Sigma_{\mathrm{R}}:$};
+    \node[left, font=\scriptsize] at (-1.1,-0.5) {$\Sigma_{\mathrm{L}}:$};
+    \foreach \k/\lbl/\rx/\ry in {0/a/0.24/0.24, 1/b/0.2/0.28, 2/c/0.12/0.3, 3/d/0.0/0.3} {
+      \def\cx{-0.5+\k*0.85}
+      \node[above, font=\scriptsize] at (\cx,0.92) {$\lbl$};
+      % Upper row Sigma_R (right-handed, major axis along v)
+      \ifdim\rx pt>0pt
+        \draw[thick, blue!70!black] (\cx,0.5) ellipse [x radius=\rx, y radius=\ry];
+      \else
+        \draw[thick, blue!70!black] (\cx,0.5-\ry) -- (\cx,0.5+\ry);
+      \fi
+      % Lower row Sigma_L (left-handed, major axis along u)
+      \ifdim\rx pt>0pt
+        \draw[thick, red!70!black] (\cx,-0.5) ellipse [x radius=\ry, y radius=\rx];
+      \else
+        \draw[thick, red!70!black] (\cx-\ry,-0.5) -- (\cx+\ry,-0.5);
+      \fi
+    }
+    \node[below, font=\small] at (0.6,-1.95) {(b)};
+  \end{scope}
+
+  % (c) Local spherical coordinate frame (u, v, r)
+  \begin{scope}[xshift=9.2cm]
+    \draw[thick] (0,0) circle (1.05);
+    \draw[dashed, thin] (-1.05,0) arc[start angle=180, end angle=360, x radius=1.05, y radius=0.3];
+    \draw[->] (0,-1.3) -- (0,1.45) node[above, font=\scriptsize] {$z$};
+    \draw[->] (0,0) -- (1.45,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, thick] (0,0) -- (1.05,0.85) node[right, font=\scriptsize] {$r$};
+    \coordinate (P) at (0.76,0.62);
+    \draw[->, thick, red!70!black] (P) -- ++(-0.35,0.45) node[above, font=\scriptsize] {$u$};
+    \draw[->, thick, blue!70!black] (P) -- ++(0.42,-0.15) node[right, font=\scriptsize] {$v$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    \node[below, font=\small] at (0,-1.95) {(c)};
+  \end{scope}
+\end{tikzpicture}

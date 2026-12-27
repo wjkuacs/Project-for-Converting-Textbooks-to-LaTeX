@@ -1,0 +1,59 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth, line cap=round, line join=round]
+  % (a) 记录：正入射参考光 + 倾角 theta 物光
+  \begin{scope}[yshift=2.2cm]
+    \draw[thick, fill=cyan!10] (-0.08,-1.1) rectangle (0.08,1.1);
+    \node[below] at (0,-1.15) {H};
+    \draw[dashed, gray] (-2.2,0) -- (1.2,0);
+
+    % 正入射参考光 lambda
+    \foreach \y in {-0.55,0.0,0.55} {
+      \draw[->, blue!75!black, thick] (-2.0,\y) -- (-0.08,\y);
+    }
+    \node[left, blue!75!black] at (-2.05,-0.25) {$\lambda$};
+
+    % 倾角 theta 的物光
+    \draw[->, red!75!black, thick] (-1.85,-0.95) -- (-0.08,-0.15);
+    \draw[->, red!75!black, thick] (-1.85,-0.45) -- (-0.08,0.35);
+    \draw[->, red!75!black, thick] (-1.85,0.05) -- (-0.08,0.85);
+    \draw[->] (0.7,0) arc[start angle=0, end angle=24, radius=0.7];
+    \node[right] at (0.72,0.16) {$\theta$};
+    \draw[red!75!black, thin] (0.08,-0.08) -- (1.15,0.40);
+
+    \node[below] at (-0.6,-1.35) {(a)};
+  \end{scope}
+
+  % (b) 再现：波长 lambda' 照射产生 0, +1, -1 级平面衍射波
+  \begin{scope}[yshift=-1.4cm]
+    \draw[thick, fill=cyan!10] (-0.08,-1.25) rectangle (0.08,1.25);
+    \node[below] at (0,-1.3) {H};
+    \draw[dashed, gray] (-2.0,0) -- (2.2,0);
+
+    % 照明光 lambda'
+    \foreach \y in {-0.6,0.0,0.6} {
+      \draw[->, blue!75!black, thick] (-2.0,\y) -- (-0.08,\y);
+    }
+    \node[left, blue!75!black] at (-2.05,0.0) {$\lambda'$};
+
+    % 0 级
+    \foreach \y in {-0.3,0.0,0.3} {
+      \draw[->, blue!75!black, thick] (0.08,\y) -- (1.9,\y);
+    }
+    \node[right, blue!75!black] at (1.95,0.0) {$0$ 级};
+
+    % +1 级（倾角 theta'）
+    \draw[->, red!75!black, thick] (0.08,0.25) -- (1.45,1.22);
+    \draw[->, red!75!black, thick] (0.08,-0.15) -- (1.65,0.96);
+    \draw[->, red!75!black, thick] (0.08,-0.55) -- (1.85,0.70);
+    \node[above right, red!75!black] at (1.45,1.2) {$+1$ 级};
+    \draw[->] (0.75,0) arc[start angle=0, end angle=35, radius=0.75];
+    \node[right] at (0.78,0.28) {$\theta'$};
+
+    % -1 级（倾角 -theta'）
+    \draw[->, green!55!black, thick] (0.08,0.55) -- (1.85,-0.70);
+    \draw[->, green!55!black, thick] (0.08,0.15) -- (1.65,-0.96);
+    \draw[->, green!55!black, thick] (0.08,-0.25) -- (1.45,-1.22);
+    \node[below right, green!55!black] at (1.45,-1.2) {$-1$ 级};
+
+    \node[below] at (-0.6,-1.5) {(b)};
+  \end{scope}
+\end{tikzpicture}

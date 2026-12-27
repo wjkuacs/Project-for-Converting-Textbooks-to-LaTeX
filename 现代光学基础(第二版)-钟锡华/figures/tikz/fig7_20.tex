@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % 水槽轮廓
+  \draw[thick] (-2.2,1.0) -- (-2.2,-1.8) -- (2.2,-1.8) -- (2.2,1.0);
+  % 水面（波纹状）
+  \draw[thick, blue!70!black] (-2.2,0.5) -- (2.2,0.5);
+  \foreach \y in {-1.5,-1.1,-0.7,-0.3,0.1} {
+    \draw[blue!35, dashed] (-2.0,\y) -- (2.0,\y);
+  }
+  \node[above right, font=\small, fill=white, inner sep=1pt] at (0.35,0.58) {声波全息图};
+
+  % 底部超声波发生器
+  \draw[thick, fill=gray!25] (-0.95,-1.8) rectangle (0.95,-1.55);
+  \node[below, font=\small] at (0.0,-1.82) {超声波发生器};
+
+  % 水下物体（椭圆/球体示意）
+  \draw[thick, fill=orange!20] (0.0,-0.8) ellipse (0.45 and 0.25);
+
+  % 超声波束向上照射物体并形成声全息图
+  \draw[->, blue!65!black, thin] (-0.65,-1.55) -- (-1.15,0.5);
+  \draw[->, blue!65!black, thin] (0.65,-1.55) -- (1.15,0.5);
+  \draw[->, red!65!black, thin] (0.0,-0.55) -- (-0.85,0.5);
+  \draw[->, red!65!black, thin] (0.0,-0.55) -- (0.85,0.5);
+
+  % 上方激光束斜入射照到水面声全息图并反射入摄像管
+  \draw[->, red!80!black, very thick] (1.35,2.25) -- (0.0,0.5);
+  \node[above, red!80!black, font=\small] at (1.15,2.25) {激光束};
+
+  % 反射光进入摄像管
+  \draw[->, red!80!black, thick] (0.0,0.5) -- (-1.45,1.85);
+  \draw[thick, fill=gray!15, rotate around={42:(-1.65,2.0)}] (-1.8,1.55) rectangle (-1.5,2.45);
+  \node[left, font=\small] at (-1.85,1.9) {摄像管};
+\end{tikzpicture}

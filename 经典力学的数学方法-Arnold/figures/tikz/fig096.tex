@@ -1,0 +1,41 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95, font=\small]
+  % 左图：旋转（\dot{x}_1 = x_2, \dot{x}_2 = -x_1，顺时针旋转）
+  \begin{scope}
+    \draw[->] (-2.1,0) -- (2.2,0) node[right] {$x_1$};
+    \draw[->] (0,-2.1) -- (0,2.2) node[above] {$x_2$};
+    \draw[blue!55!black] (0,0) circle (0.75);
+    \draw[thick, blue!75!black] (0,0) circle (1.45);
+    % 矢量 x 与 Ax
+    \coordinate (X1) at (65:1.45);
+    \coordinate (AX1) at (18:1.45);
+    \draw[thick, red!75!black, ->] (0,0) -- (X1) node[above right=-1pt] {$\bm{x}$};
+    \draw[thick, red!75!black, ->] (0,0) -- (AX1) node[above right=-1pt] {$A\bm{x}$};
+    % 顺时针旋转弧箭头
+    \draw[->, blue!75!black, thick] (65:1.45) arc[start angle=65, end angle=38, radius=1.45];
+    \draw[->, blue!55!black] (220:0.75) arc[start angle=220, end angle=190, radius=0.75];
+  \end{scope}
+
+  % 右图：双曲旋转（\dot{x}_1 = x_1, \dot{x}_2 = -x_2）
+  \begin{scope}[xshift=5.6cm]
+    \draw[->] (-2.1,0) -- (2.2,0) node[right] {$x_1$};
+    \draw[->] (0,-2.1) -- (0,2.2) node[above] {$x_2$};
+    % 四象限双曲线 x_1 x_2 = c
+    \foreach \c in {0.35, 0.95} {
+      \draw[blue!65!black, domain=0.25*\c+0.35:1.95, samples=40] plot (\x, {\c/\x});
+      \draw[blue!65!black, domain=-1.95:-0.25*\c-0.35, samples=40] plot (\x, {\c/\x});
+      \draw[blue!65!black, domain=0.25*\c+0.35:1.95, samples=40] plot (\x, {-\c/\x});
+      \draw[blue!65!black, domain=-1.95:-0.25*\c-0.35, samples=40] plot (\x, {-\c/\x});
+    }
+    % 坐标轴上的流动方向
+    \draw[->, blue!75!black] (0,1.7) -- (0,1.15);
+    \draw[->, blue!75!black] (0,-1.7) -- (0,-1.15);
+    \draw[->, blue!75!black] (1.1,0) -- (1.65,0);
+    \draw[->, blue!75!black] (-1.1,0) -- (-1.65,0);
+    % 第一象限双曲线上的 x 与 Ax
+    \coordinate (X2) at (0.62, {0.95/0.62});
+    \coordinate (AX2) at (1.55, {0.95/1.55});
+    \draw[thick, red!75!black, ->] (0,0) -- (X2) node[above right=-1pt] {$\bm{x}$};
+    \draw[thick, red!75!black, ->] (0,0) -- (AX2) node[above right=-1pt] {$A\bm{x}$};
+    \draw[->, blue!75!black, thick] (0.95,1.0) -- (1.12,0.85);
+  \end{scope}
+\end{tikzpicture}

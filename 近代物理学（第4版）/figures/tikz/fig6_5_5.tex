@@ -1,0 +1,159 @@
+\begin{tikzpicture}[
+  x=1.0cm, y=0.95cm,
+  >=Stealth,
+  lev/.style={line width=0.7pt},
+  calc/.style={line width=0.55pt, black!75},
+  tr/.style={->, line width=0.65pt, blue!75!black},
+  elbl/.style={font=\fontsize{6.8}{7.5}\selectfont},
+  slbl/.style={font=\fontsize{6.0}{6.8}\selectfont, inner sep=0.8pt, fill=white, fill opacity=0.88, text opacity=1}
+]
+  % ==========================================================
+  % 中间基态转动带 (0+ -> 24+)
+  % ==========================================================
+  \def\cx{4.2}
+  \def\cw{1.1}
+
+  \draw[lev] (\cx, 0.00) -- ++(\cw, 0); \node[elbl, left] at (\cx, 0.00) {$0^+$};
+  \draw[lev] (\cx, 0.35) -- ++(\cw, 0); \node[elbl, left] at (\cx, 0.35) {$2^+$};
+    \node[elbl, right] at (\cx+\cw, 0.35) {$344.2$};
+  \draw[lev] (\cx, 0.80) -- ++(\cw, 0); \node[elbl, left] at (\cx, 0.80) {$4^+$};
+    \node[elbl, right] at (\cx+\cw, 0.80) {$797$};
+  \draw[lev] (\cx, 1.35) -- ++(\cw, 0); \node[elbl, left] at (\cx, 1.35) {$6^+$};
+    \node[elbl, right, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (\cx+\cw, 1.35) {$1\,340$};
+  \draw[lev] (\cx, 2.00) -- ++(\cw, 0); \node[elbl, left] at (\cx, 2.00) {$8^+$};
+    \node[elbl, right, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (\cx+\cw, 2.00) {$1\,959$};
+  \draw[lev] (\cx, 2.68) -- ++(\cw, 0); \node[elbl, left] at (\cx, 2.68) {$10^+$};
+    \node[elbl, right, inner sep=1pt, fill=white, fill opacity=0.85, text opacity=1] at (\cx+\cw, 2.68) {$2\,633$};
+  \draw[lev] (\cx, 3.36) -- ++(\cw, 0); \node[elbl, left] at (\cx, 3.36) {$12^+$};
+    \node[elbl, right] at (\cx+\cw, 3.36) {$3\,315$};
+  \draw[lev] (\cx, 4.00) -- ++(\cw, 0); \node[elbl, left] at (\cx, 4.00) {$14^+$};
+    \node[elbl, right] at (\cx+\cw, 4.00) {$3\,838$};
+  \draw[lev] (\cx, 4.64) -- ++(\cw, 0); \node[elbl, left] at (\cx, 4.64) {$16^+$};
+    \node[elbl, right] at (\cx+\cw, 4.64) {$4\,383$};
+  \draw[lev] (\cx, 5.28) -- ++(\cw, 0); \node[elbl, left] at (\cx, 5.28) {$18^+$};
+    \node[elbl, right] at (\cx+\cw, 5.28) {$5\,008$};
+  \draw[lev] (\cx, 5.92) -- ++(\cw, 0); \node[elbl, left] at (\cx, 5.92) {$20^+$};
+    \node[elbl, right] at (\cx+\cw, 5.92) {$5\,718$};
+  \draw[lev] (\cx, 6.56) -- ++(\cw, 0); \node[elbl, left] at (\cx, 6.56) {$22^+$};
+    \node[elbl, right] at (\cx+\cw, 6.56) {$6\,490$};
+  \draw[lev] (\cx, 7.20) -- ++(\cw, 0); \node[elbl, left] at (\cx, 7.20) {$24^+$};
+    \node[elbl, right] at (\cx+\cw, 7.20) {$7\,317$};
+
+  % 中间带右侧计算能量横线（代表性高能级）
+  \draw[calc] (\cx+1.9, 3.36) -- ++(0.95, 0) node[midway, above, elbl] {$3\,320$};
+  \draw[calc] (\cx+1.9, 4.00) -- ++(0.95, 0) node[midway, above, elbl] {$3\,780$};
+  \draw[calc] (\cx+1.9, 4.64) -- ++(0.95, 0) node[midway, above, elbl] {$4\,340$};
+  \draw[calc] (\cx+1.9, 5.28) -- ++(0.95, 0) node[midway, above, elbl] {$4\,970$};
+  \draw[calc] (\cx+1.9, 5.92) -- ++(0.95, 0) node[midway, above, elbl] {$5\,670$};
+  \draw[calc] (\cx+1.9, 6.56) -- ++(0.95, 0) node[midway, above, elbl] {$6\,500$};
+  \draw[calc] (\cx+1.9, 7.20) -- ++(0.95, 0) node[midway, above, elbl] {$7\,290$};
+
+  % 中间带垂直跃迁箭头与能量
+  \draw[tr] (\cx+0.55, 7.20) -- (\cx+0.55, 6.56) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$827$};
+  \draw[tr] (\cx+0.55, 6.56) -- (\cx+0.55, 5.92) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$772$};
+  \draw[tr] (\cx+0.55, 5.92) -- (\cx+0.55, 5.28) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$710$};
+  \draw[tr] (\cx+0.55, 5.28) -- (\cx+0.55, 4.64) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$625$};
+  \draw[tr] (\cx+0.55, 4.64) -- (\cx+0.55, 4.00) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$544.7$};
+  \draw[tr] (\cx+0.55, 4.00) -- (\cx+0.55, 3.36) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$522.7$};
+  \draw[tr] (\cx+0.55, 3.36) -- (\cx+0.55, 2.68) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$682.1$};
+  \draw[tr] (\cx+0.55, 2.68) -- (\cx+0.55, 2.00) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$674.4$};
+  \draw[tr] (\cx+0.55, 2.00) -- (\cx+0.55, 1.35) node[midway, right=2pt, slbl, black] {$618.5$};
+  \draw[tr] (\cx+0.55, 1.35) -- (\cx+0.55, 0.80) node[midway, right=2pt, slbl, black] {$543.3$};
+  \draw[tr] (\cx+0.55, 0.80) -- (\cx+0.55, 0.35) node[midway, right=2pt, slbl, black] {$452.7$};
+  \draw[tr] (\cx+0.55, 0.35) -- (\cx+0.55, 0.00);
+
+  \node[below, font=\small] at (\cx+0.55, -0.05) {$^{156}\mathrm{Er}$};
+
+  % ==========================================================
+  % 左侧负宇称转动带 (7- -> 23-)
+  % ==========================================================
+  \def\lx{1.45}
+  \def\lw{0.95}
+
+  \draw[lev] (\lx, 2.00) -- ++(\lw, 0); \node[elbl, left] at (\lx, 2.00) {$7^-$};
+    \node[elbl, above right, inner sep=1pt] at (\lx+\lw, 2.00) {$2\,030$};
+  \draw[lev] (\lx, 2.48) -- ++(\lw, 0); \node[elbl, left] at (\lx, 2.48) {$9^-$};
+    \node[elbl, above right, inner sep=1pt] at (\lx+\lw, 2.48) {$2\,490$};
+  \draw[lev] (\lx, 2.98) -- ++(\lw, 0); \node[elbl, left] at (\lx, 2.98) {$11^-$};
+    \node[elbl, above right, inner sep=1pt] at (\lx+\lw, 2.98) {$2\,923$};
+  \draw[lev] (\lx, 3.50) -- ++(\lw, 0); \node[elbl, left] at (\lx, 3.50) {$13^-$};
+    \node[elbl, right] at (\lx+\lw, 3.50) {$3\,432$};
+  \draw[lev] (\lx, 4.10) -- ++(\lw, 0); \node[elbl, left] at (\lx, 4.10) {$15^-$};
+    \node[elbl, right] at (\lx+\lw, 4.10) {$4\,036$};
+  \draw[lev] (\lx, 4.74) -- ++(\lw, 0); \node[elbl, left] at (\lx, 4.74) {$17^-$};
+    \node[elbl, right] at (\lx+\lw, 4.74) {$4\,712$};
+  \draw[lev] (\lx, 5.40) -- ++(\lw, 0); \node[elbl, left] at (\lx, 5.40) {$19^-$};
+    \node[elbl, right] at (\lx+\lw, 5.40) {$5\,496$};
+  \draw[lev] (\lx, 6.08) -- ++(\lw, 0); \node[elbl, left] at (\lx, 6.08) {$21^-$};
+    \node[elbl, right] at (\lx+\lw, 6.08) {$6\,260$};
+  \draw[lev] (\lx, 6.72) -- ++(\lw, 0); \node[elbl, left] at (\lx, 6.72) {$23^-$};
+    \node[elbl, right] at (\lx+\lw, 6.72) {$6\,866$};
+
+  % 左侧计算能量横线
+  \draw[calc] (0.0, 2.48) -- ++(0.9, 0) node[midway, above, elbl] {$2\,570$};
+  \draw[calc] (0.0, 2.98) -- ++(0.9, 0) node[midway, above, elbl] {$3\,020$};
+  \draw[calc] (0.0, 3.50) -- ++(0.9, 0) node[midway, above, elbl] {$3\,460$};
+  \draw[calc] (0.0, 4.10) -- ++(0.9, 0) node[midway, above, elbl] {$4\,070$};
+  \draw[calc] (0.0, 4.74) -- ++(0.9, 0) node[midway, above, elbl] {$4\,730$};
+  \draw[calc] (0.0, 5.40) -- ++(0.9, 0) node[midway, above, elbl] {$5\,430$};
+  \draw[calc] (0.0, 6.08) -- ++(0.9, 0) node[midway, above, elbl] {$6\,220$};
+  \draw[calc] (0.0, 6.72) -- ++(0.9, 0) node[midway, above, elbl] {$7\,040$};
+
+  % 左侧垂直跃迁箭头
+  \draw[tr] (\lx+0.48, 6.72) -- (\lx+0.48, 6.08) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$606$};
+  \draw[tr] (\lx+0.48, 6.08) -- (\lx+0.48, 5.40) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$764$};
+  \draw[tr] (\lx+0.48, 5.40) -- (\lx+0.48, 4.74) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$784$};
+  \draw[tr] (\lx+0.48, 4.74) -- (\lx+0.48, 4.10) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$676.4$};
+  \draw[tr] (\lx+0.48, 4.10) -- (\lx+0.48, 3.50) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$603.9$};
+  \draw[tr] (\lx+0.48, 3.50) -- (\lx+0.48, 2.98) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$508.3$};
+  \draw[tr] (\lx+0.48, 2.98) -- (\lx+0.48, 2.48) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$433.5$};
+  \draw[tr] (\lx+0.48, 2.48) -- (\lx+0.48, 2.00) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$460.3$};
+
+  % 左侧带向中间基带跃迁
+  \draw[tr] (\lx+\lw, 2.98) -- (\cx, 2.68) node[midway, above, slbl] {$290.2$};
+  \draw[tr] (\lx+\lw, 2.48) -- (\cx, 2.00) node[midway, above, slbl] {$531.2$};
+  \draw[tr] (\lx+\lw, 2.00) -- (\cx, 1.35) node[midway, below, slbl] {$689.4$};
+
+  % ==========================================================
+  % 右侧正宇称奇自旋转动带 (9+ -> 21+)
+  % ==========================================================
+  \def\rx{7.85}
+  \def\rw{0.95}
+
+  \draw[lev] (\rx, 2.52) -- ++(\rw, 0); \node[elbl, left] at (\rx, 2.52) {$9^+$};
+    \node[elbl, right] at (\rx+\rw, 2.52) {$2\,490$};
+  \draw[lev] (\rx, 3.04) -- ++(\rw, 0); \node[elbl, left] at (\rx, 3.04) {$11^+$};
+    \node[elbl, right] at (\rx+\rw, 3.04) {$2\,904$};
+  \draw[lev] (\rx, 3.60) -- ++(\rw, 0); \node[elbl, left] at (\rx, 3.60) {$13^+$};
+    \node[elbl, right] at (\rx+\rw, 3.60) {$3\,385$};
+  \draw[lev] (\rx, 4.18) -- ++(\rw, 0); \node[elbl, left] at (\rx, 4.18) {$15^+$};
+    \node[elbl, right] at (\rx+\rw, 4.18) {$3\,955$};
+  \draw[lev] (\rx, 4.82) -- ++(\rw, 0); \node[elbl, left] at (\rx, 4.82) {$17^+$};
+    \node[elbl, right] at (\rx+\rw, 4.82) {$4\,595$};
+  \draw[lev] (\rx, 5.48) -- ++(\rw, 0); \node[elbl, left] at (\rx, 5.48) {$19^+$};
+    \node[elbl, right] at (\rx+\rw, 5.48) {$5\,298$};
+  \draw[lev] (\rx, 6.18) -- ++(\rw, 0); \node[elbl, left] at (\rx, 6.18) {$21^+$};
+    \node[elbl, above] at (\rx+0.48, 6.18) {$6\,058$};
+
+  % 右侧计算能量横线
+  \draw[calc] (9.55, 3.04) -- ++(0.9, 0) node[midway, above, elbl] {$3\,070$};
+  \draw[calc] (9.55, 3.60) -- ++(0.9, 0) node[midway, above, elbl] {$3\,370$};
+  \draw[calc] (9.55, 4.18) -- ++(0.9, 0) node[midway, above, elbl] {$3\,760$};
+  \draw[calc] (9.55, 4.82) -- ++(0.9, 0) node[midway, above, elbl] {$4\,270$};
+  \draw[calc] (9.55, 5.48) -- ++(0.9, 0) node[midway, above, elbl] {$4\,920$};
+  \draw[calc] (9.55, 6.18) -- ++(0.9, 0) node[midway, above, elbl] {$5\,580$};
+  \draw[calc] (9.55, 6.72) -- ++(0.9, 0) node[midway, above, elbl] {$6\,330$};
+
+  % 右侧垂直跃迁箭头
+  \draw[tr] (\rx+0.48, 6.18) -- (\rx+0.48, 5.48) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$760$};
+  \draw[tr] (\rx+0.48, 5.48) -- (\rx+0.48, 4.82) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$703$};
+  \draw[tr] (\rx+0.48, 4.82) -- (\rx+0.48, 4.18) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$640$};
+  \draw[tr] (\rx+0.48, 4.18) -- (\rx+0.48, 3.60) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$570$};
+  \draw[tr] (\rx+0.48, 3.60) -- (\rx+0.48, 3.04) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$481$};
+  \draw[tr] (\rx+0.48, 3.04) -- (\rx+0.48, 2.52) node[midway, left=1pt, slbl, rotate=90, anchor=south] {$414$};
+
+  % 右侧带向中间基带跃迁
+  \draw[tr] (\rx, 3.04) -- (\cx+\cw, 2.68) node[midway, above, slbl] {$271$};
+  \draw[tr] (\rx, 2.52) -- (\cx+\cw, 2.00) node[midway, above left, slbl] {$643$};
+  \draw[tr] (\rx, 2.52) -- (\cx+\cw, 1.35) node[midway, below right, slbl] {$531$};
+\end{tikzpicture}

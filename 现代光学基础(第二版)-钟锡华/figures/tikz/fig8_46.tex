@@ -1,0 +1,41 @@
+\begin{tikzpicture}[scale=0.86, >=Stealth, line cap=round, line join=round]
+  % (a) Fresnel composite prism (alternating R, L, R quartz prisms)
+  \begin{scope}[xshift=0cm]
+    \fill[blue!6] (0,-0.8) rectangle (4.6,0.8);
+    \draw[thick] (0,-0.8) rectangle (4.6,0.8);
+    \draw[thick] (0.2,0.8) -- (1.45,-0.8);
+    \draw[thick] (1.65,-0.8) -- (2.9,0.8);
+    \draw[thick] (3.1,0.8) -- (4.35,-0.8);
+    \node[above, font=\scriptsize] at (0.9,0.82) {$R$};
+    \node[above, font=\scriptsize] at (2.3,0.82) {$L$};
+    \node[above, font=\scriptsize] at (3.7,0.82) {$R$};
+    \node[below, font=\scriptsize] at (0.8,-0.82) {$L$};
+    \node[below, font=\scriptsize] at (2.3,-0.82) {$R$};
+    \node[below, font=\scriptsize] at (3.8,-0.82) {$L$};
+    % Incident beam splitting into R (downward) and L (upward)
+    \draw[->, thick] (-0.9,0) -- (0,0);
+    \draw[thick] (0,0) -- (0.82,0);
+    \draw[thick, blue!70!black] (0.82,0) -- (2.3,0.22) -- (3.7,0.45) -- (4.6,0.62);
+    \draw[->, thick, blue!70!black] (4.6,0.62) -- (5.45,0.82) node[right, font=\scriptsize] {L光};
+    \draw[thick, red!70!black] (0.82,0) -- (2.3,-0.22) -- (3.7,-0.45) -- (4.6,-0.62);
+    \draw[->, thick, red!70!black] (4.6,-0.62) -- (5.45,-0.82) node[right, font=\scriptsize] {R光};
+    \node[below, font=\small] at (2.3,-1.25) {(a)};
+  \end{scope}
+
+  % (b) Cornu prism (two 30-60-90 prisms: R and L)
+  \begin{scope}[xshift=7.0cm]
+    \fill[blue!6] (0,-0.8) -- (1.1,1.1) -- (2.2,-0.8) -- cycle;
+    \draw[thick] (0,-0.8) -- (1.1,1.1) -- (2.2,-0.8) -- cycle;
+    \draw[thick] (1.1,1.1) -- (1.1,-0.8);
+    \node[below, font=\scriptsize] at (0.65,-0.4) {$R$};
+    \node[below, font=\scriptsize] at (1.55,-0.4) {$L$};
+    % Incident single-color ray -> compensated emerging ray
+    \draw[->, thick] (-0.65,0.05) -- (0.48,0.05);
+    \node[left, font=\scriptsize, align=center] at (-0.65,0.05) {单色光\\入射};
+    \draw[thick, blue!70!black] (0.48,0.05) -- (1.1,0.16) -- (1.72,0.05);
+    \draw[thick, red!70!black] (0.48,0.05) -- (1.1,-0.04) -- (1.72,0.05);
+    \draw[->, thick] (1.72,0.05) -- (2.7,-0.25);
+    \node[right, font=\scriptsize] at (2.7,-0.25) {R, L};
+    \node[below, font=\small] at (1.1,-1.25) {(b)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Top panel: Potential U(x) with local max at xi
+  \begin{scope}[yshift=2.3cm]
+    \draw[->] (-1.8,0) -- (2.2,0) node[right] {$x$};
+    \draw[->] (-1.5,-0.2) -- (-1.5,1.8) node[above] {$U$};
+    \draw[thick, blue!75!black, domain=-1.15:1.55, samples=60]
+      plot (\x, {1.35 - 0.55*(\x - 0.2)^2});
+    \draw[densely dotted, gray] (0.2,1.35) -- (0.2,-2.3);
+    \fill (0.2,1.35) circle (1.3pt);
+    \node[below right, font=\footnotesize] at (0.2,0) {$\xi$};
+  \end{scope}
+
+  % Bottom panel: Critical level curve at (xi, 0)
+  \begin{scope}
+    \draw[->] (-1.8,0) -- (2.2,0) node[right] {$x$};
+    \draw[->] (-1.5,-1.4) -- (-1.5,1.5) node[above] {$y$};
+    % Crossing branches near x = 0.2
+    \draw[thick, red!75!black, domain=-0.95:1.35, samples=50]
+      plot (\x, {1.05*(\x - 0.2) + 0.12*(\x - 0.2)^2});
+    \draw[thick, red!75!black, domain=-0.95:1.35, samples=50]
+      plot (\x, {-1.05*(\x - 0.2) - 0.12*(\x - 0.2)^2});
+    % Tangent lines
+    \draw[dashed, gray!80] (-0.85,-1.10) -- (1.25,1.10);
+    \draw[dashed, gray!80] (-0.85,1.10) -- (1.25,-1.10);
+    \fill (0.2,0) circle (1.6pt) node[below=4pt, fill=white, inner sep=1pt, font=\footnotesize] {$\xi$};
+  \end{scope}
+\end{tikzpicture}

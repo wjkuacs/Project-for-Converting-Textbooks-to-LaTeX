@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  \coordinate (Q) at (0,0);
+  \coordinate (P) at (2.8,1.9);
+  % Actual ray (l0)
+  \draw[thick] (Q) .. controls (0.9,0.5) and (1.7,1.4) .. (P);
+  \node[below right, font=\small] at (1.5,1.0) {$(l_0)$};
+  % Virtual path (l)
+  \draw[dashed, thick, black!70] (Q) .. controls (0.6,1.3) and (1.6,1.85) .. (P);
+  \node[above left, font=\small] at (1.25,1.58) {$(l)$};
+  % Medium label
+  \node[left, font=\small] at (0.65,1.05) {$n(\boldsymbol{r})$};
+  % Points
+  \fill (Q) circle (1.8pt) node[below left, font=\small] {$Q$};
+  \fill (P) circle (1.8pt) node[right, font=\small] {$P$};
+\end{tikzpicture}

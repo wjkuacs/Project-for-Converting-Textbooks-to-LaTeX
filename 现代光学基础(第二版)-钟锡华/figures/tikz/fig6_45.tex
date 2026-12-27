@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \draw[dashed, gray] (-3.8,0) -- (3.8,0);
+  % Parallel light source
+  \foreach \y in {-0.55,0,0.55} {
+    \draw[->, blue!70!black] (-3.7,\y) -- (-2.2,\y);
+  }
+  % Wind tunnel section
+  \draw[thick, fill=cyan!8] (-2.1,-0.95) rectangle (-0.8,0.95);
+  \node[above, font=\scriptsize] at (-1.45,0.98) {风洞流场};
+  % Simple airfoil model inside
+  \draw[thick, fill=gray!50] (-1.75,0) .. controls (-1.5,0.18) and (-1.2,0.12) .. (-1.05,0)
+    .. controls (-1.2,-0.08) and (-1.5,-0.08) .. (-1.75,0);
+  % Lens
+  \draw[thick, fill=cyan!10] (0.2,-1.15) .. controls (0.42,-0.38) and (0.42,0.38) .. (0.2,1.15)
+    .. controls (-0.02,0.38) and (-0.02,-0.38) .. (0.2,-1.15);
+  % Knife edge at focal plane
+  \fill[black!85] (1.65,-1.05) rectangle (1.8,0.02);
+  \node[above, font=\scriptsize] at (1.72,1.05) {刀口};
+  % Screen
+  \draw[thick] (3.3,-1.05) -- (3.3,1.05) node[above] {像面};
+  % Rays
+  \draw[blue!70!black] (-2.1,0.55) -- (0.2,0.55) -- (1.72,0) -- (3.3,-0.5);
+  \draw[red!70!black, dashed] (-1.45,0.1) -- (0.2,0.85) -- (1.72,0.32) -- (3.3,-0.25);
+\end{tikzpicture}

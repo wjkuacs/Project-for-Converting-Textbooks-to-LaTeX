@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Stealth, scale=1.08]
+  % Axes
+  \draw[thin, ->] (-2.45,0) -- (2.45,0);
+  \draw[thin, ->] (0,-1.9) -- (0,2.0);
+
+  % Unit circle
+  \draw[thick] (0,0) circle (1.2cm);
+  \node[below right=1pt] at (1.2,0) {$1$};
+
+  % Quartet off unit circle and real axis: lambda, bar{lambda}, 1/lambda, 1/bar{lambda}
+  \coordinate (L1) at (36:1.90);
+  \coordinate (L2) at (36:0.76);
+  \coordinate (L3) at (-36:1.90);
+  \coordinate (L4) at (-36:0.76);
+
+  \draw[dashed, gray!65] (0,0) -- (L1);
+  \draw[dashed, gray!65] (0,0) -- (L3);
+  \draw[dashed, gray!65] (L1) -- (L3);
+  \draw[dashed, gray!65] (L2) -- (L4);
+
+  \fill[blue!75!black] (L1) circle (2.2pt) node[above right=0pt, black] {$\lambda$};
+  \fill[blue!75!black] (L2) circle (2.2pt) node[above=3pt, black, fill=white, inner sep=0.8pt] {\small$\dfrac{1}{\bar{\lambda}}$};
+  \fill[blue!75!black] (L3) circle (2.2pt) node[below right=0pt, black] {$\bar{\lambda}$};
+  \fill[blue!75!black] (L4) circle (2.2pt) node[below=3pt, black, fill=white, inner sep=0.8pt] {\small$\dfrac{1}{\lambda}$};
+
+  % Pair on unit circle
+  \coordinate (U1) at (125:1.2);
+  \coordinate (U2) at (-125:1.2);
+  \fill[red!75!black] (U1) circle (2.2pt) node[above left=1pt, black] {\small$\lambda=\dfrac{1}{\bar{\lambda}}$};
+  \fill[red!75!black] (U2) circle (2.2pt) node[below left=1pt, black] {\small$\bar{\lambda}=\dfrac{1}{\lambda}$};
+
+  % Pair on negative real axis
+  \coordinate (R1) at (-1.88,0);
+  \coordinate (R2) at (-0.75,0);
+  \fill[green!55!black] (R1) circle (2.2pt) node[above=2pt, black] {$\lambda$};
+  \fill[green!55!black] (R2) circle (2.2pt) node[above=2pt, black] {\small$\dfrac{1}{\lambda}$};
+\end{tikzpicture}

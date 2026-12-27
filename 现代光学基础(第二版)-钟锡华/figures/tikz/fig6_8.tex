@@ -1,0 +1,47 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % (a) Fabrication
+  \begin{scope}[shift={(-3.5,0)}]
+    \draw[dashed, gray] (-1.8,0) -- (1.5,0);
+    % Photographic plate H
+    \draw[thick, fill=gray!15] (0.7,-1.1) rectangle (0.95,1.1);
+    \node[below] at (0.82,-1.12) {H};
+    \node[right] at (0.98,0) {底片};
+    % Point source + plane wave
+    \fill (-1.2,0) circle (1.5pt);
+    \draw[blue!70!black] (-1.2,0) -- (0.7,0.9);
+    \draw[blue!70!black] (-1.2,0) -- (0.7,-0.9);
+    \draw[->, red!70!black] (-1.7,0.65) -- (0.65,0.65);
+    \draw[->, red!70!black] (-1.7,-0.65) -- (0.65,-0.65);
+    \draw[<->] (-1.2,-1.0) -- (0.7,-1.0) node[midway, below] {$z_0$};
+    \node at (-0.2,-1.65) {(a) 制备};
+  \end{scope}
+
+  % (b) Diffraction components
+  \begin{scope}[shift={(2.4,0)}]
+    \draw[dashed, gray] (-2.2,0) -- (2.5,0);
+    % Zone plate H
+    \draw[thick, fill=gray!15] (-0.1,-1.1) rectangle (0.1,1.1);
+    \node[above] at (0,1.15) {$(xy)$};
+    \node[below] at (-0.22,-0.8) {H};
+    % Incident plane wave
+    \foreach \y in {-0.8,-0.4,0,0.4,0.8} {
+      \draw[->, blue!70!black] (-1.8,\y) -- (-0.15,\y);
+    }
+    % 0-order plane wave
+    \draw[->, blue!70!black] (0.1,0.55) -- (2.3,0.55);
+    \draw[->, blue!70!black] (0.1,-0.55) -- (2.3,-0.55);
+    % +1 order diverging from Q_+1
+    \fill (-1.55,0) circle (1.5pt) node[above left] {$Q_{+1}$};
+    \draw[dashed, red!70!black] (-1.55,0) -- (0.1,0.85);
+    \draw[->, red!70!black] (0.1,0.85) -- (1.4,1.35);
+    \draw[dashed, red!70!black] (-1.55,0) -- (0.1,-0.85);
+    \draw[->, red!70!black] (0.1,-0.85) -- (1.4,-1.35);
+    % -1 order converging to Q_-1
+    \fill (1.55,0) circle (1.5pt) node[above right] {$Q_{-1}$};
+    \draw[->, green!55!black] (0.1,0.95) -- (1.55,0);
+    \draw[->, green!55!black] (0.1,-0.95) -- (1.55,0);
+    \draw[<->] (-1.55,-1.0) -- (0,-1.0) node[midway, below] {$z_0$};
+    \draw[<->] (0,-1.0) -- (1.55,-1.0) node[midway, below] {$z_0$};
+    \node at (0.2,-1.65) {(b) 其衍射场含三种主要成分};
+  \end{scope}
+\end{tikzpicture}

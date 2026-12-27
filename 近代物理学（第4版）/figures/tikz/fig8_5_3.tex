@@ -1,0 +1,33 @@
+% 图 8.5.3  外加气体的荧光淬灭效应 (汞共振荧光强度随外加气压变化)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=9.2cm,
+    height=5.6cm,
+    xmin=0, xmax=12,
+    ymin=0, ymax=1.08,
+    xlabel={外加气体压强 $P\text{ (mmHg)}$},
+    ylabel={相对荧光强度 $I/I_0$},
+    xtick={0,2,4,6,8,10,12},
+    ytick={0,0.2,0.4,0.6,0.8,1.0},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+    legend style={at={(0.97,0.52)}, anchor=east, font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+  ]
+    % 惰性气体 (Ar/He, 几乎不淬灭)
+    \addplot[domain=0:12, samples=60, thick, gray!70!black] {exp(-0.008*x)};
+    \addlegendentry{He, Ar}
+
+    % N2 (较弱淬灭)
+    \addplot[domain=0:12, samples=60, thick, green!55!black, dashdotted] {exp(-0.08*x)};
+    \addlegendentry{N$_2$}
+
+    % H2O (中等淬灭)
+    \addplot[domain=0:12, samples=60, thick, blue!75!black, dashed] {exp(-0.22*x)};
+    \addlegendentry{H$_2$O}
+
+    % H2 / O2 (强淬灭)
+    \addplot[domain=0:12, samples=80, thick, red!75!black] {exp(-0.55*x)};
+    \addlegendentry{H$_2$, O$_2$}
+  \end{axis}
+\end{tikzpicture}

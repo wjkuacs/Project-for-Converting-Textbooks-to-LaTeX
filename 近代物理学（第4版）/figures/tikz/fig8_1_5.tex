@@ -1,0 +1,27 @@
+% 图 8.1.5  康普顿散射示意图
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % 入射光子
+  \draw[->, thick, blue!75!black, decorate, decoration={snake, amplitude=1.8pt, segment length=6pt, post length=5pt}] (-3.2,0) -- (-0.25,0);
+  \node[above, font=\scriptsize, blue!75!black] at (-1.75,0.18) {入射光子 $h\nu,\; h\nu/c$};
+
+  % 静止电子
+  \filldraw[fill=red!25, draw=red!75!black, thick] (0,0) circle (0.18);
+  \node[below, font=\scriptsize] at (0,-0.22) {静止电子 $m_{\mathrm{e}}$};
+
+  % 参考水平线
+  \draw[densely dashed, gray!70] (0.2,0) -- (3.0,0);
+
+  % 散射光子 (角 theta)
+  \draw[->, thick, blue!75!black, decorate, decoration={snake, amplitude=1.8pt, segment length=7.5pt, post length=5pt}] (0.14,0.12) -- (2.3,1.85);
+  \node[above left, font=\scriptsize, blue!75!black] at (1.55,1.35) {散射光子 $h\nu',\; h\nu'/c$};
+
+  % 反冲电子 (角 varphi)
+  \draw[->, thick, red!75!black] (0.14,-0.12) -- (2.3,-1.35);
+  \node[below right, font=\scriptsize, red!75!black] at (1.4,-0.85) {反冲电子 $\gamma m_{\mathrm{e}}v_{\mathrm{e}}$};
+
+  % 角度标记
+  \draw[->] (1.05,0) arc (0:39:1.05);
+  \node[font=\scriptsize] at (1.28,0.36) {$\theta$};
+  \draw[->] (1.25,0) arc (0:-30:1.25);
+  \node[font=\scriptsize] at (1.48,-0.33) {$\varphi$};
+\end{tikzpicture}

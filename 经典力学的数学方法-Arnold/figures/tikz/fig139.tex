@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Left space R^n
+  \draw[rounded corners=16pt, fill=blue!3, draw=blue!50!black] (-0.4,-0.3) rectangle (2.6,2.3);
+  \node[above right] at (-0.3,1.75) {$\R^n$};
+  \coordinate (P) at (0.4,0.45);
+  \coordinate (P1) at (1.9,0.25);
+  \coordinate (P2) at (1.1,1.55);
+  \coordinate (P12) at ($(P1)+(P2)-(P)$);
+  \draw[thin, gray!70!black] (P1) -- (P12) -- (P2);
+  \draw[->, blue!70!black] (P) -- (P1) node[below, pos=0.6] {$\bm{\xi}_1$};
+  \draw[->, blue!70!black] (P) -- (P2) node[left, pos=0.6] {$\bm{\xi}_2$};
+  \fill (P) circle (1.3pt);
+
+  % Mapping arrow omega
+  \draw[->, thick] (2.8,1.2) to[bend left=22] node[above] {$\omega$} (4.3,1.2);
+
+  % Right plane (omega_1, omega_2)
+  \begin{scope}[shift={(5.0,0.1)}]
+    \draw[->] (-0.3,0) -- (3.0,0) node[right] {$\omega_1$};
+    \draw[->] (0,-0.3) -- (0,2.5) node[above] {$\omega_2$};
+    \coordinate (O) at (0,0);
+    \coordinate (Q1) at (1.9,0.55);
+    \coordinate (Q2) at (0.75,1.65);
+    \coordinate (Q12) at ($(Q1)+(Q2)$);
+    \fill[pattern=north east lines, pattern color=blue!45!black] (O) -- (Q1) -- (Q12) -- (Q2) -- cycle;
+    \draw[thin, blue!45!black] (Q1) -- (Q12) -- (Q2);
+    \draw[->, red!70!black] (O) -- (Q1) node[right] {$\omega(\bm{\xi}_1)$};
+    \draw[->, red!70!black] (O) -- (Q2) node[above right=-2pt] {$\omega(\bm{\xi}_2)$};
+    \fill (O) circle (1.3pt);
+  \end{scope}
+\end{tikzpicture}

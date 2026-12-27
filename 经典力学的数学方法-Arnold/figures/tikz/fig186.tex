@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % 3D axes: vertical t, bottom plane (p, q)
+  \draw[->] (0,0) -- (0,3.8) node[above] {$t$};
+  \draw[->] (0,0) -- (4.6,0) node[right] {$q$};
+  \draw[->] (0,0) -- (-1.4,-1.2) node[below left] {$p$};
+
+  % Vertical cylinder H = h above the curve M^{2n-1}: H = h
+  \fill[blue!8, opacity=0.7]
+    (0.8,-0.45) .. controls (1.6,-0.9) and (3.2,-0.8) .. (3.7,-0.2)
+    -- (3.7,2.4) .. controls (3.2,1.8) and (1.6,1.7) .. (0.8,2.15) -- cycle;
+
+  % Back part of top and bottom loops
+  \draw[dashed, gray!70] (0.8,-0.45) .. controls (1.3,0.1) and (3.1,0.2) .. (3.7,-0.2);
+  \draw[dashed, gray!70] (0.8,2.15) .. controls (1.3,2.7) and (3.1,2.8) .. (3.7,2.4);
+
+  % Cylinder vertical edges
+  \draw[thick] (0.8,-0.45) -- (0.8,2.15);
+  \draw[thick] (3.7,-0.2) -- (3.7,2.4);
+  \draw[thin, gray!70] (0.8,2.15) .. controls (1.6,1.7) and (3.2,1.8) .. (3.7,2.4);
+
+  % Bottom curve M^{2n-1}: H = h and projected trajectory \bar{\gamma}
+  \draw[thick] (0.8,-0.45) .. controls (1.6,-0.9) and (3.2,-0.8) .. (3.7,-0.2);
+  \draw[very thick, blue!75!black, ->] (1.35,-0.68) .. controls (2.0,-0.8) and (2.65,-0.74) .. (3.15,-0.52);
+  \node[below] at (2.25,-0.82) {$\bar{\gamma}$};
+  \node[right, font=\small] at (3.75,-0.35) {$M^{2n-1}\colon H=h$};
+
+  % Trajectory gamma on the cylinder H = h
+  \draw[very thick, red!75!black, ->] (1.35,0.45) .. controls (2.0,0.85) and (2.65,1.2) .. (3.15,1.65);
+  \node[above left, red!75!black] at (2.25,1.08) {$\gamma$};
+  \node[right, font=\small] at (3.75,1.4) {$H=h$};
+
+  % Vertical dashed projection lines
+  \draw[dashed, gray] (1.35,0.45) -- (1.35,-0.68);
+  \draw[dashed, gray] (3.15,1.65) -- (3.15,-0.52);
+\end{tikzpicture}

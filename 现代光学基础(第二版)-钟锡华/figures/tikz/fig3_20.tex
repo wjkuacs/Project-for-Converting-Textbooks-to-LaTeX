@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % 介质分界面
+  \fill[blue!8] (-2.2,0) rectangle (2.2,1.3);
+  \draw[thick] (-2.2,0) -- (2.2,0);
+
+  % 入射窄光束
+  \draw[thick,->] (-1.9,1.2) -- (-0.45,0);
+  % 虚线几何反射
+  \draw[dashed] (-0.45,0) -- (1.0,1.2);
+  % 实际全反射光束 (带 Goos-Haenchen 位移 Delta)
+  \draw[thick,red!75!black] (-0.45,0) -- (-0.15,-0.25) -- (0.25,-0.25) -- (0.55,0);
+  \draw[thick,->] (0.55,0) -- (2.0,1.2);
+
+  % 位移 Delta 标记
+  \draw[dashed] (-0.45,0) -- (-0.45,-0.62);
+  \draw[dashed] (0.55,0) -- (0.55,-0.62);
+  \draw[<->] (-0.45,-0.5) -- (0.55,-0.5) node[midway,fill=white,inner sep=1pt] {$\Delta$};
+\end{tikzpicture}

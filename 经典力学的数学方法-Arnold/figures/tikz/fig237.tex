@@ -1,0 +1,76 @@
+\begin{tikzpicture}[
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  scale=1.05
+]
+  % ==================== Top: Symplectization bundle ====================
+  % Front bottom curve: (-2.0, 1.45) to (1.8, 1.65) arched
+  % Front top curve:    (-2.0, 2.75) to (1.8, 2.95) arched
+  % Back top curve:     (-1.2, 3.25) to (2.6, 3.45) arched
+  % Back bottom right:  (2.6, 2.15)
+  \coordinate (FLB) at (-2.0, 1.45);
+  \coordinate (FRB) at ( 1.8, 1.65);
+  \coordinate (FLT) at (-2.0, 2.75);
+  \coordinate (FRT) at ( 1.8, 2.95);
+  \coordinate (BLT) at (-1.2, 3.25);
+  \coordinate (BRT) at ( 2.6, 3.45);
+  \coordinate (BRB) at ( 2.6, 2.15);
+
+  % Draw outer curved slab (symplectization space)
+  \draw[line width=0.65pt]
+    (FLB) .. controls (-0.7, 1.78) and (0.5, 1.84) .. (FRB)
+    -- (BRB) -- (BRT)
+    .. controls (1.3, 3.64) and (0.1, 3.58) .. (BLT)
+    -- (FLT) -- cycle;
+  \draw[line width=0.65pt]
+    (FLT) .. controls (-0.7, 3.08) and (0.5, 3.14) .. (FRT) -- (BRT);
+  \draw[line width=0.65pt] (FRB) -- (FRT);
+
+  % Contact hyperplane patch (alpha = 0) containing the vertical fiber
+  \coordinate (P)    at (-0.25, 2.42);
+  \coordinate (Fbot) at (-0.25, 1.86);
+  \coordinate (Ftop) at (-0.25, 3.30);
+
+  \fill[blue!6] (-0.65, 2.02) -- (0.15, 2.14) -- (0.15, 3.02) -- (-0.65, 2.90) -- cycle;
+  \draw[line width=0.6pt] (-0.65, 2.02) -- (0.15, 2.14) -- (0.15, 3.02) -- (-0.65, 2.90) -- cycle;
+
+  % Vertical fiber through p
+  \draw[line width=0.65pt] (Fbot) -- (Ftop);
+
+  % Point p and tangent vector xi
+  \fill (P) circle (1.5pt);
+  \node[above left=0.5pt and 1pt, inner sep=1pt, font=\small] at (P) {$p$};
+  \draw[->, line width=0.95pt] (P) -- (-1.05, 2.18) node[left=1pt, font=\small] {$\xi$};
+
+  % Label alpha = 0
+  \node[right=2pt, font=\small] at (0.18, 2.58) {$\alpha = 0$};
+
+  % ==================== Bottom: Contact manifold ====================
+  \coordinate (CFL) at (-2.0, -0.35);
+  \coordinate (CFR) at ( 1.8, -0.15);
+  \coordinate (CBL) at (-1.2,  0.30);
+  \coordinate (CBR) at ( 2.6,  0.50);
+
+  % Draw curved base sheet (contact manifold)
+  \draw[line width=0.65pt]
+    (CFL) .. controls (-0.7, -0.02) and (0.5, 0.04) .. (CFR)
+    -- (CBR)
+    .. controls (1.3,  0.69) and (0.1, 0.63) .. (CBL)
+    -- cycle;
+
+  % Projected point pi(p), contact plane p = 0, and vector pi_* xi
+  \coordinate (Q) at (-0.25, 0.25);
+  \fill (Q) circle (1.5pt);
+
+  % Contact hyperplane line p = 0 through Q
+  \draw[line width=0.75pt] (-1.05, 0.25) -- (0.55, 0.25);
+  \node[right=2pt, font=\small] at (0.58, 0.25) {$p = 0$};
+
+  % Projected vector pi_* xi
+  \draw[->, line width=0.95pt] (Q) -- (-1.05, -0.02) node[below left=-1pt and 1pt, font=\small] {$\pi_* \xi$};
+
+  % Subtle vertical projection arrow pi between slab and base
+  \draw[->, dashed, line width=0.55pt, gray!80] (-0.25, 1.50) -- (-0.25, 0.68)
+    node[midway, right=2pt, font=\small, text=black] {$\pi$};
+\end{tikzpicture}

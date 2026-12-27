@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \draw[->] (-0.2, 0) -- (3.35, 0) node[below, inner sep=2pt] {$x$};
+  \draw[->] (0, -0.2) -- (0, 2.35) node[left, inner sep=2pt] {$\mathrm{i}y$};
+  \node[below left, inner sep=1.5pt] at (0,0) {$O$};
+
+  % 曲线 C: 从 a (z_0) 到 b (z_n)
+  \draw[line width=0.9pt] (0.55, 0.38) to[out=-15,in=-100] (2.85, 1.85);
+  \foreach \x/\y in {0.55/0.38, 1.05/0.33, 1.72/0.58, 2.02/0.77, 2.85/1.85} {
+    \fill (\x, \y) circle (1.2pt);
+  }
+  \node[above left, font=\footnotesize] at (0.58, 0.38) {$z_0$};
+  \node[below, font=\footnotesize] at (0.55, 0.33) {$a$};
+  \node[below, font=\footnotesize] at (1.05, 0.30) {$z_1$};
+  \node[below right, font=\footnotesize] at (1.68, 0.56) {$z_{j-1}$};
+  \node[right, font=\footnotesize] at (2.04, 0.72) {$z_j$};
+  \node[above left, font=\footnotesize] at (2.85, 1.85) {$z_n$};
+  \node[right, font=\footnotesize] at (2.88, 1.82) {$b$};
+
+  % 中间点 xi_j 与曲线标记 C
+  \fill (1.88, 0.67) circle (1.2pt);
+  \draw[->, thin] (1.35, 1.15) -- (1.84, 0.71);
+  \node[above left, font=\footnotesize] at (1.38, 1.12) {$\xi_j$};
+  \node[right, font=\footnotesize] at (2.40, 1.02) {$C$};
+\end{tikzpicture}

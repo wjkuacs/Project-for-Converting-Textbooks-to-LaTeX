@@ -1,0 +1,28 @@
+\begin{tikzpicture}
+  % Far-infrared absorption spectrum (inverted y-axis: 0 at top, 0.6 at bottom)
+  \begin{axis}[
+    width=9.2cm, height=4.4cm,
+    axis x line=top,
+    axis y line=left,
+    y dir=reverse,
+    xmin=0, xmax=200,
+    ymin=0, ymax=0.68,
+    xtick={0, 50, 100, 150},
+    minor x tick num=4,
+    ytick={0, 0.2, 0.4, 0.6},
+    minor y tick num=1,
+    xlabel={$({\mathrm{cm}}^{-1})$},
+    xlabel style={at={(ticklabel* cs:1.02)}, anchor=west},
+    tick label style={font=\footnotesize},
+    clip=true,
+    samples=400
+  ]
+    \addplot[thick, blue!75!black, domain=32:180] {
+      0.06
+      + 0.42 / (1 + ((x - 41.08)/1.4)^2)
+      + 0.48 / (1 + ((x - 82.19)/1.5)^2)
+      + 0.54 / (1 + ((x - 123.15)/1.5)^2)
+      + 0.46 / (1 + ((x - 164.00)/1.6)^2)
+    };
+  \end{axis}
+\end{tikzpicture}

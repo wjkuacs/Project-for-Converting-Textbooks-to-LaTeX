@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.8,-0.55);
+  \coordinate (B) at (1.1,0.75);
+  \coordinate (AB) at ($(A)+(B)$);
+  \coordinate (V) at (-0.55,2.1);
+  \coordinate (AV) at ($(A)+(V)$);
+  \coordinate (BV) at ($(B)+(V)$);
+  \coordinate (ABV) at ($(AB)+(V)$);
+
+  % Base parallelogram
+  \fill[blue!10] (O) -- (A) -- (AB) -- (B) -- cycle;
+  % Hidden edges
+  \draw[dashed, gray!70!black] (B) -- (AB);
+  \draw[dashed, gray!70!black] (B) -- (BV);
+  % Visible parallelepiped edges
+  \draw[thin] (A) -- (AB) -- (ABV) -- (AV) -- cycle;
+  \draw[thin] (V) -- (AV) -- (ABV) -- (BV) -- cycle;
+  % Principal vectors
+  \draw[->, thick, blue!70!black] (O) -- (A) node[midway, below left=-1pt] {$\bm{\xi}_1$};
+  \draw[->, thick, blue!70!black] (O) -- (B) node[midway, above left=-2pt] {$\bm{\xi}_2$};
+  \draw[->, thick, red!70!black] (O) -- (V) node[midway, left] {$\bm{v}$};
+  \fill (O) circle (1.5pt);
+\end{tikzpicture}

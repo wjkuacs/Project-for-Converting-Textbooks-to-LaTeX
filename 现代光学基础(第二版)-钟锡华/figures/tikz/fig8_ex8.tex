@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.88, >=Stealth, line cap=round, line join=round]
+  \foreach \k/\lbl/\opang in {0/负晶体/90, 1/负晶体/45, 2/正晶体/90, 3/正晶体/0} {
+    \begin{scope}[xshift=\k*3.2cm]
+      \fill[blue!5] (-1.0,-1.4) rectangle (1.0,0);
+      \draw[thick] (-1.0,0) -- (1.0,0);
+      \draw[->, thick] (-0.75,0.95) -- (0,0);
+      % Optic axis indicator
+      \ifnum\opang=90
+        \draw[dashed, thick, gray!70] (0,-1.35) -- (0,0);
+      \else\ifnum\opang=45
+        \draw[dashed, thick, gray!70] (-0.7,-1.35) -- (0.7,0);
+      \else
+        \draw[dashed, thick, gray!70] (-0.9,-0.25) -- (0.9,-0.25);
+      \fi\fi
+      \node[below, font=\scriptsize] at (0,-1.48) {\lbl};
+    \end{scope}
+  }
+\end{tikzpicture}

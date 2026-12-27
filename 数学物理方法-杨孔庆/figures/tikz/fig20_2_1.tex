@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=1.0, >=stealth]
+  % Axes
+  \draw[->, line width=0.75pt] (-1.35, 0) -- (4.25, 0) node[below, font=\small] {$\xi$};
+  \draw[->, line width=0.75pt] (0, -0.25) -- (0, 2.15) node[left, font=\small] {$w(\xi)$};
+  \node[below left, font=\small] at (-0.02, -0.02) {$O$};
+
+  % Exact solitary wave w(xi) = A * sech^2(k*(xi - xi0))
+  \def\A{1.45}
+  \def\k{0.95}
+  \def\xzero{1.35}
+  \draw[thick, color=blue!75!black, domain=-1.15:3.85, samples=100, smooth]
+    plot (\x, {\A / ((exp(\k*(\x-\xzero)) + exp(-\k*(\x-\xzero)))/2)^2});
+
+  % Dashed peak lines and labels
+  \draw[dashed, gray!75, line width=0.6pt] (\xzero, 0) -- (\xzero, \A);
+  \draw[dashed, gray!75, line width=0.6pt] (0, \A) -- (\xzero, \A);
+  \node[below, font=\small] at (\xzero, -0.02) {$\xi_0$};
+  \node[left, font=\small] at (-0.02, \A) {$\dfrac{a}{2}$};
+\end{tikzpicture}

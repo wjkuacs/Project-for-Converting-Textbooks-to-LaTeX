@@ -1,0 +1,71 @@
+% 图1.5.1 一个奇特原子的实验测量装置
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    line width=0.6pt
+]
+    % 屏蔽块（上下两块）
+    \draw[thick, pattern=north east lines, pattern color=black!50] (-4.4, 0.72) rectangle (-2.1, 2.35);
+    \draw[thick, pattern=north east lines, pattern color=black!50] (-4.4, -1.95) rectangle (-2.1, -0.22);
+    \node[fill=white, inner sep=1.2pt] at (-3.25, 1.55) {屏蔽};
+
+    % 入射束标注
+    \draw[<->] (-3.35, -0.22) -- (-3.35, 0.72);
+    \node[left, align=right, font=\footnotesize] at (-3.40, 0.25) {$\phi 5''$\\$\pi^-,\mu^-,\mathrm{e}^-,\mathrm{K}^-$束};
+    \draw[->, thick] (-2.95, 0.25) -- (-2.15, 0.25);
+
+    % 闪烁计数器 1, 2
+    \draw[thick, pattern=crosshatch, pattern color=black!55] (-1.85, -0.35) rectangle (-1.62, 0.85);
+    \node[above] at (-1.73, 0.88) {1};
+    \draw[thick, pattern=crosshatch, pattern color=black!55] (-1.28, -0.35) rectangle (-1.05, 0.85);
+    \node[above] at (-1.16, 0.88) {2};
+
+    % 石墨减速吸收体
+    \draw[thick, pattern=north east lines, pattern color=black!55] (-0.72, -0.45) rectangle (-0.36, 0.90);
+    \draw[thick, pattern=north west lines, pattern color=black!55] (-0.36, -0.45) rectangle (0.00, 0.90);
+    \draw[->, thin] (-0.25, -0.45) -- (-0.05, -0.82) node[below] {石墨减速};
+
+    % 切伦科夫计数器 c1, c2
+    \draw[thick] (0.28, -0.42) rectangle (0.44, 0.92);
+    \node[above] at (0.36, 0.94) {$\mathrm{c}_1$};
+    \draw[thick] (0.72, -0.42) rectangle (0.88, 0.92);
+    \node[above] at (0.80, 0.94) {$\mathrm{c}_2$};
+
+    % 闪烁计数器 3a, 3b
+    \draw[thick, pattern=crosshatch, pattern color=black!55] (1.16, 0.35) rectangle (1.36, 0.92);
+    \node[above] at (1.26, 0.94) {3a};
+    \draw[thick, pattern=crosshatch, pattern color=black!55] (1.16, -0.42) rectangle (1.36, 0.15);
+    \node[below] at (1.26, -0.44) {3b};
+
+    % 靶(a) 与 靶(b)
+    \draw[thick, fill=black!20] (1.42, -0.35) rectangle (1.52, 0.85);
+    \draw[<-, thin] (1.47, 0.88) -- (1.47, 1.38) -- (1.18, 1.38) node[left] {靶(a)};
+    \draw[thick, fill=black!20] (1.52, 0.08) rectangle (1.60, 0.42);
+    \draw[<-, thin] (1.56, 0.05) -- (1.56, -0.78) node[below] {靶(b)};
+
+    % 反符合计数器 4
+    \draw[thick, pattern=crosshatch, pattern color=black!55] (1.66, -0.42) rectangle (1.82, 0.92);
+    \node[below right] at (1.68, -0.42) {4};
+
+    % 真空室与 Ge(Li) 探测器 + LN2 杜瓦
+    \draw[thick] (2.05, 1.75) -- (2.05, 0.85) -- (1.90, 0.85) -- (1.90, -0.35) -- (2.05, -0.35) -- (2.05, -0.80) -- (2.68, -0.80) -- (2.68, 0.85) -- (2.98, 0.85) -- (2.98, 1.00) -- (2.68, 1.00) -- (2.68, 1.75);
+    % Ge(Li) 晶体
+    \draw[thick, fill=black!30] (2.26, -0.25) rectangle (2.54, 0.65);
+    \draw[thick] (2.40, 0.65) -- (2.40, 1.50);
+    \draw[dashed, thick] (2.48, -0.25) -- (2.48, 1.50);
+    % LN2 标注
+    \draw[->, thin] (3.18, 0.45) -- (2.62, 0.12);
+    \node[right] at (3.18, 0.48) {$\mathrm{LN}_2$};
+    % 真空标注
+    \draw[->, thin] (2.95, 1.32) -- (2.52, 1.02);
+    \node[above right] at (2.85, 1.32) {真空};
+    % Ge(Li) 探测器标注
+    \draw[->, thin] (2.78, -0.35) -- (2.48, -0.08);
+    \node[right, align=left, font=\footnotesize] at (2.78, -0.38) {Ge(Li)\\探测器};
+
+    % 图例说明
+    \node[anchor=west, align=left, font=\footnotesize] at (0.15, -1.60) {
+        $1,2,3\mathrm{a},3\mathrm{b},4$ \quad 闪烁计数器\\
+        $\mathrm{c}_1,\mathrm{c}_2$ \quad\qquad\quad\; 切伦科夫计数器
+    };
+\end{tikzpicture}

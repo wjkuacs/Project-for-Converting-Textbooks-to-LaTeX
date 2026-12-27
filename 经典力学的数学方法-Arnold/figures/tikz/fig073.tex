@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 铅直轴 z 与原点 O
+  \coordinate (O) at (0,0);
+  \draw[->, thick] (O) -- (0, 2.75) node[above=1pt] {$z$};
+  \fill[black] (O) circle (1.8pt) node[below left=0pt] {$O$};
+
+  % 倾斜旋转杆（与 z 轴倾角 \alpha）
+  \coordinate (Top) at (1.42, 1.55);
+  \draw[very thick, blue!75!black] (O) -- (Top);
+
+  % 水平旋转圆轨迹（绕 z 轴）
+  \draw[thick, gray!85] (0, 1.55) ellipse (1.42 and 0.44);
+  % 旋转箭头
+  \draw[->, thick, red!70!black] (-0.35, 1.12) -- (0.15, 1.11);
+
+  % 杆上的珠子（距 O 为 q）
+  \coordinate (Bead) at (0.88, 0.96);
+  \fill[red!75!black] (Bead) circle (3.2pt);
+  \node[below right=1pt] at (0.72, 0.72) {$q$};
+
+  % 倾角 \alpha 弧线
+  \draw[thick] (0, 0.68) arc (90:47.5:0.68);
+  \node at (0.28, 0.80) {$\alpha$};
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, scale=0.98]
+  % 左流形 M
+  \draw[thick] (-2.65, 0) ellipse (1.75 and 1.15);
+  \node[above=2pt] at (-2.65, 1.15) {$M$};
+  % M 中的切空间示意椭圆与点 x、曲线和矢量 v
+  \draw[thick, blue!75!black, fill=blue!7!white] (-2.68, -0.02) ellipse (1.22 and 0.68);
+  \coordinate (X) at (-3.15, -0.15);
+  \draw[thick, blue!85!black] (-3.62, -0.42) .. controls (-3.32, -0.32) and (-3.02, -0.02) .. (-2.55, 0.45);
+  \draw[->, very thick, red!70!black] (X) -- ++(0.55, 0.48) node[pos=0.65, above left=0pt, black] {$\bm{v}$};
+  \fill[black] (X) circle (1.8pt) node[below=2pt] {$\bm{x}$};
+  \node at (-2.05, -0.25) {$TM_{\bm{x}}$};
+
+  % 右流形 N
+  \draw[thick] (2.65, 0) ellipse (1.75 and 1.15);
+  \node[above=2pt] at (2.65, 1.15) {$N$};
+  % N 中的切空间示意平行四边形与点 y=f(x)
+  \draw[thick, blue!75!black, fill=blue!7!white] (1.42, -0.58) -- (3.62, -0.58) -- (3.88, 0.58) -- (1.68, 0.58) -- cycle;
+  \coordinate (Y) at (2.22, -0.08);
+  \draw[thick, blue!85!black] (1.72, -0.36) .. controls (2.10, -0.04) and (2.65, 0.08) .. (3.35, -0.20);
+  \draw[->, very thick, red!70!black] (Y) -- ++(0.80, 0.28)
+    node[above=1pt, black] {$f_{*\bm{x}}\bm{v}$};
+  \fill[black] (Y) circle (1.8pt) node[above left=0pt] {$\bm{y}$};
+  \node at (3.08, -0.38) {$TN_{\bm{y}}$};
+
+  % 映射箭头 f 与 f_{*x}
+  \draw[->, thick, blue!75!black] (-1.28, 0.90) .. controls (-0.45, 1.35) and (0.45, 1.35) .. (1.28, 0.90)
+    node[midway, below=1pt, black] {$f$};
+  \draw[->, thick, red!70!black] (-1.48, -0.42) .. controls (-0.50, -1.02) and (0.50, -1.02) .. (1.48, -0.42)
+    node[midway, above=2pt, black] {$f_{*\bm{x}}$};
+\end{tikzpicture}

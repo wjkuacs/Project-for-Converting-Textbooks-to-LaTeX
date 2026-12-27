@@ -1,0 +1,31 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.05]
+  % Foci O_1 and O_2 at distance 2c
+  \coordinate (O1) at (-1.8,0);
+  \coordinate (O2) at (1.8,0);
+  \coordinate (M) at (0.65, 1.95);
+
+  % Baseline O_1 O_2
+  \draw[thick] (O1) -- (O2) node[midway, below] {$2c$};
+  \fill (O1) circle (1.8pt) node[below left] {$O_1$};
+  \fill (O2) circle (1.8pt) node[below right] {$O_2$};
+
+  % Triangle sides r_1, r_2
+  \draw[thick] (O1) -- (M) node[midway, above left] {$r_1$};
+  \draw[thick] (O2) -- (M) node[midway, right] {$r_2$};
+  \fill (M) circle (1.8pt) node[above left] {$M$};
+
+  % Compute unit vectors from M to O1 and M to O2
+  % M->O1 = (-2.45, -1.95), len = 3.131, angle = -141.48 deg
+  % M->O2 = (1.15, -1.95), len = 2.264, angle = -59.47 deg
+  % Bisector (normal to ellipse, tangent to hyperbola): angle = (-141.48 - 59.47)/2 = -100.47 deg
+  % Tangent to ellipse: angle = -10.47 deg (or 169.53 deg)
+  \draw[thick, blue!75!black] ($(M)+(-10.47:1.5)$) -- ($(M)+(169.53:1.5)$);
+  \draw[dashed, red!75!black] ($(M)+(-100.47:1.3)$) -- ($(M)+(79.53:1.1)$);
+
+  % Angle marks alpha between tangent to ellipse and r_1, r_2
+  \draw[thin] ($(M)+(169.53:0.55)$) arc (169.53:218.52:0.55);
+  \node[font=\small] at ($(M)+(194:0.8)$) {$\alpha$};
+
+  \draw[thin] ($(M)+(-59.47:0.55)$) arc (-59.47:-10.47:0.55);
+  \node[font=\small] at ($(M)+(-35:0.8)$) {$\alpha$};
+\end{tikzpicture}

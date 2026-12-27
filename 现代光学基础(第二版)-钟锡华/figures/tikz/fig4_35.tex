@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.9]
+  % (a) 平贴盖片
+  \begin{scope}
+    \fill[gray!18] (0,0) -- (3.6,0) -- (3.6,-1.6) -- (0,-1.6) -- cycle;
+    \fill[blue!10] (0,0) -- (1.8,0) -- (2.9,-0.8) -- (0,-0.8) -- cycle;
+    \draw[thick] (0,0) -- (1.8,0) -- (2.9,-0.8) -- (3.6,-0.8);
+    \draw[dashed,blue!70!black] (1.8,0) -- (3.6,0);
+    \draw[<->] (3.3,0) -- (3.3,-0.8) node[midway,right,font=\footnotesize] {$z_j$};
+    \node[left,font=\footnotesize] at (0.8,-0.4) {p};
+    \node[left,font=\footnotesize] at (0.8,-1.25) {n};
+    \node[above,font=\footnotesize] at (1.8,0.05) {半反膜};
+    \node at (1.8,-2.0) {(a) 平贴半反膜};
+  \end{scope}
+  % (b) 倾斜盖片及拐折条纹
+  \begin{scope}[shift={(5.4,0)}]
+    \fill[gray!18] (0,0) -- (3.6,0) -- (3.6,-1.6) -- (0,-1.6) -- cycle;
+    \fill[blue!10] (0,0) -- (1.8,0) -- (2.9,-0.8) -- (0,-0.8) -- cycle;
+    \draw[thick] (0,0) -- (1.8,0) -- (2.9,-0.8) -- (3.6,-0.8);
+    \draw[thick,red!70!black] (0,0.08) -- (3.6,0.55);
+    \node[above,font=\footnotesize,red!70!black] at (2.4,0.42) {倾斜盖片};
+    % 下方拐折条纹
+    \begin{scope}[shift={(0.2,-2.2)}]
+      \draw[thin,gray] (0,0) rectangle (3.2,0.85);
+      \foreach \x in {0.3,0.7,1.1,1.5} {
+        \draw[thick,blue!75!black] (\x,0.85) -- (\x,0.42) -- (\x+0.7,0);
+      }
+      \fill (1.8,0.42) circle (1.3pt) node[above right,font=\scriptsize] {$A$};
+      \fill (2.2,0.0) circle (1.3pt) node[below,font=\scriptsize] {$B$};
+    \end{scope}
+    \node at (1.8,-2.55) {(b) 倾斜盖片与斜条纹};
+  \end{scope}
+\end{tikzpicture}

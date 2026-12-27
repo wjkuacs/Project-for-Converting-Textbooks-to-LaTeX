@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Outer (new, larger) inertia ellipsoid after cutting off a piece
+  \draw[thick, red!75!black, fill=red!5] (0,0) ellipse [x radius=2.35, y radius=1.42];
+  % Inner (original, smaller) inertia ellipsoid
+  \draw[thick, blue!75!black, fill=blue!10] (0,0) ellipse [x radius=1.65, y radius=0.95];
+
+  \fill (0,0) circle (1.5pt) node[below left, inner sep=1.5pt] {$O$};
+
+  % Outward expansion arrows
+  \foreach \ang in {30, 95, 165, 225, 290, 345}{
+    \draw[->, thick, red!75!black]
+      ({1.65*cos(\ang)},{0.95*sin(\ang)}) -- ({2.32*cos(\ang)},{1.40*sin(\ang)});
+  }
+
+  \node[blue!75!black] at (0,0.42) {原惯量椭球};
+  \node[red!75!black] at (0,-1.72) {切去一块后的惯量椭球};
+\end{tikzpicture}

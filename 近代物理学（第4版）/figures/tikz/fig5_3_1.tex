@@ -1,0 +1,63 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  % (a) Rigid rotor
+  \begin{scope}[shift={(0, 3.6)}]
+    \draw[thick] (-1.7, 0) -- (1.7, 0);
+    \draw[thin] (0, -0.55) -- (0, 0.72);
+    % Rotation arrow
+    \draw[-Latex, thin] (-0.28, 0.50) arc (165:375:0.28 and 0.11);
+    \node[right] at (0.28, 0.54) {$\omega$};
+    % Masses
+    \filldraw[fill=gray!35, draw=black, thick] (-1.7, 0) circle (0.26);
+    \filldraw[fill=gray!35, draw=black, thick] (1.7, 0) circle (0.34);
+    \node[above right] at (-1.45, 0.08) {$\mathrm{a}$};
+    \node[above left] at (1.40, 0.08) {$\mathrm{b}$};
+    \node[below left] at (-1.90, -0.20) {$m_{\mathrm{a}}$};
+    \node[below right] at (1.92, -0.22) {$m_{\mathrm{b}}$};
+    \node[below right] at (0.04, -0.04) {$C$};
+    % Dimension arrows
+    \draw[thin] (-1.7, 0.34) -- (-1.7, 0.92);
+    \draw[thin] (0, 0.75) -- (0, 0.92);
+    \draw[thin] (1.7, 0.40) -- (1.7, 0.92);
+    \draw[Latex-Latex, thin] (-1.7, 0.82) -- (0, 0.82) node[midway, above] {$r_{\mathrm{a}}$};
+    \draw[Latex-Latex, thin] (0, 0.82) -- (1.7, 0.82) node[midway, above] {$r_{\mathrm{b}}$};
+    \draw[Latex-Latex, thin] (-1.7, -0.52) -- (1.7, -0.52) node[midway, above] {$R_0$};
+    \node[below] at (0, -0.78) {(a)};
+  \end{scope}
+
+  % (b) Equivalent particle
+  \begin{scope}[shift={(0, 1.55)}]
+    \draw[thick] (-1.7, 0) -- (1.7, 0);
+    \draw[thin] (-1.7, -0.35) -- (-1.7, 0.72);
+    \draw[-Latex, thin] (-1.98, 0.50) arc (165:375:0.28 and 0.11);
+    \node[left] at (-1.98, 0.54) {$\omega$};
+    \filldraw[fill=gray!35, draw=black, thick] (1.7, 0) circle (0.28);
+    \node[below left] at (-1.72, -0.04) {$O$};
+    \node[below right] at (1.92, -0.20) {$\mu$};
+    \draw[Latex-Latex, thin] (-1.7, -0.36) -- (1.7, -0.36) node[midway, above] {$R_0$};
+    \node[below] at (0, -0.62) {(b)};
+  \end{scope}
+
+  % (c) Elastic rotor
+  \begin{scope}[shift={(0, -0.6)}]
+    \draw[thick] (-1.7, 0) -- (-1.1, 0);
+    \draw[thick, decorate, decoration={zigzag, segment length=6pt, amplitude=3pt}] (-1.1, 0) -- (1.1, 0);
+    \draw[thick] (1.1, 0) -- (1.7, 0);
+    \draw[thin] (0, -0.55) -- (0, 0.72);
+    \draw[-Latex, thin] (-0.28, 0.50) arc (165:375:0.28 and 0.11);
+    \node[right] at (0.28, 0.54) {$\omega$};
+    \filldraw[fill=gray!35, draw=black, thick] (-1.7, 0) circle (0.26);
+    \filldraw[fill=gray!35, draw=black, thick] (1.7, 0) circle (0.34);
+    \node[above right] at (-1.45, 0.08) {$\mathrm{a}$};
+    \node[above left] at (1.40, 0.08) {$\mathrm{b}$};
+    \node[below left] at (-1.90, -0.20) {$m_{\mathrm{a}}$};
+    \node[below right] at (1.92, -0.22) {$m_{\mathrm{b}}$};
+    \node[below right] at (0.04, -0.10) {$C$};
+    \draw[thin] (-1.7, 0.34) -- (-1.7, 0.92);
+    \draw[thin] (0, 0.75) -- (0, 0.92);
+    \draw[thin] (1.7, 0.40) -- (1.7, 0.92);
+    \draw[Latex-Latex, thin] (-1.7, 0.82) -- (0, 0.82) node[midway, above] {$r_{\mathrm{a}}$};
+    \draw[Latex-Latex, thin] (0, 0.82) -- (1.7, 0.82) node[midway, above] {$r_{\mathrm{b}}$};
+    \draw[Latex-Latex, thin] (-1.7, -0.52) -- (1.7, -0.52) node[midway, above] {$R_0$};
+    \node[below] at (0, -0.78) {(c)};
+  \end{scope}
+\end{tikzpicture}

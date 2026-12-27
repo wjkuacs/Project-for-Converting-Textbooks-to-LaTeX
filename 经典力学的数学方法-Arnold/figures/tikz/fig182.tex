@@ -1,0 +1,38 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % 3D axes (p, q, t)
+  \draw[->] (0,0) -- (6.2,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,3.2) node[above] {$q$};
+  \draw[->] (0,0) -- (-1.3,-1.2) node[below left] {$p$};
+
+  % Shaded tube surface
+  \fill[blue!8, opacity=0.75]
+    (1.2, 2.25) .. controls (2.5, 2.55) and (3.6, 2.3) .. (4.9, 2.55)
+    .. controls (5.35, 2.3) and (5.35, 1.15) .. (4.9, 0.9)
+    .. controls (3.6, 0.7) and (2.5, 0.95) .. (1.2, 0.65)
+    .. controls (0.75, 0.9) and (0.75, 2.0) .. cycle;
+
+  % Back arcs of gamma_1 and gamma_2
+  \draw[thick, dashed] (1.2, 0.65) .. controls (1.6, 0.95) and (1.6, 1.95) .. (1.2, 2.25);
+  \draw[thick, dashed] (4.9, 0.9) .. controls (4.5, 1.2) and (4.5, 2.25) .. (4.9, 2.55);
+
+  % Vortex lines (phase trajectories) along the tube
+  \draw[thick] (0.6, 2.15) .. controls (2.2, 2.55) and (3.5, 2.3) .. (5.5, 2.65);
+  \draw[thin, gray!75] (0.55, 1.65) .. controls (2.1, 2.0) and (3.5, 1.75) .. (5.45, 2.1);
+  \draw[thin, gray!75] (0.55, 1.15) .. controls (2.1, 1.45) and (3.5, 1.25) .. (5.45, 1.55);
+  \draw[thick] (0.6, 0.55) .. controls (2.2, 0.95) and (3.5, 0.7) .. (5.5, 1.0);
+
+  % Front arcs of gamma_1 and gamma_2
+  \draw[very thick, blue!75!black] (1.2, 2.25) .. controls (0.75, 2.0) and (0.75, 0.9) .. (1.2, 0.65);
+  \draw[->, very thick, blue!75!black] (0.87, 1.55) -- (0.87, 1.35);
+
+  \draw[very thick, blue!75!black] (4.9, 2.55) .. controls (5.35, 2.3) and (5.35, 1.15) .. (4.9, 0.9);
+  \draw[->, very thick, blue!75!black] (5.23, 1.82) -- (5.23, 1.62);
+
+  % Velocity vector (-H_q, H_p, 1) tangent to a streamline
+  \fill (3.0, 1.4) circle (1.5pt);
+  \draw[->, very thick, red!75!black] (3.0, 1.4) -- (4.15, 1.32) node[below right, black, font=\small] {$(-H_q, H_p, 1)$};
+
+  % Labels
+  \node[above] at (1.2, 2.32) {$\gamma_1$};
+  \node[above] at (4.9, 2.62) {$\gamma_2$};
+\end{tikzpicture}

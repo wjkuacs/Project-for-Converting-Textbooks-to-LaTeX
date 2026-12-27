@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  \draw[dashed, gray] (-2.8,0) -- (3.8,0);
+  % Source O
+  \fill (-2.2,0) circle (1.8pt) node[below, font=\scriptsize] {$O$};
+  % Lens
+  \draw[thick, fill=cyan!18] (0,-1.25) .. controls (0.28,-0.35) and (0.28,0.35) .. (0,1.25) .. controls (-0.28,0.35) and (-0.28,-0.35) .. cycle;
+  % Focal plane F' at x=1.9
+  \draw[thick, blue!70!black] (1.9,-1.1) -- (1.9,1.1) node[above, font=\scriptsize] {$\mathcal{F}'$};
+  % Image point O' at x=3.2
+  \fill (3.2,0) circle (1.8pt) node[below, font=\scriptsize] {$O'$};
+  % Ray O -> M/N -> P -> O'
+  \draw[->, thin, red!75!black] (-2.2,0) -- (0,0.85) -- (3.2,0);
+  \draw[->, thin, red!75!black] (-2.2,0) -- (0,-0.85) -- (3.2,0);
+  \node[above, font=\scriptsize] at (0,1.28) {$M,N$};
+  \fill (1.9,0.345) circle (1.4pt) node[above right, font=\scriptsize] {$P$};
+  \draw[<->, thin] (-2.2,-1.35) -- (0,-1.35) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$s$};
+  \draw[<->, thin] (0,-1.35) -- (1.9,-1.35) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$f$};
+  \draw[<->, thin] (0,-1.75) -- (3.2,-1.75) node[midway, fill=white, inner sep=1pt, font=\scriptsize] {$s'$};
+\end{tikzpicture}

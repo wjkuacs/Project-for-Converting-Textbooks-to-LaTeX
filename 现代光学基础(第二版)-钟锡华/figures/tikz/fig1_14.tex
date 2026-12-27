@@ -1,0 +1,33 @@
+\begin{tikzpicture}[scale=0.82, >=Latex]
+  % 1. Minimum
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (0,0) -- (2.2,0) node[below, font=\scriptsize] {$l$};
+    \draw[->] (0,0) -- (0,2.2) node[above right, font=\scriptsize] {$L(l)$};
+    \draw[thick, blue!65!black, domain=0.25:1.85, samples=40] plot (\x, {0.9 + 1.2*(\x-1.05)^2});
+    \draw[dashed, thin] (1.05,0) node[below, font=\scriptsize] {$l_0$} -- (1.05,0.9);
+  \end{scope}
+
+  % 2. Maximum
+  \begin{scope}[shift={(3.0,0)}]
+    \draw[->] (0,0) -- (2.2,0) node[below, font=\scriptsize] {$l$};
+    \draw[->] (0,0) -- (0,2.2);
+    \draw[thick, blue!65!black, domain=0.25:1.85, samples=40] plot (\x, {1.75 - 1.15*(\x-1.05)^2});
+    \draw[dashed, thin] (1.05,0) node[below, font=\scriptsize] {$l_0$} -- (1.05,1.75);
+  \end{scope}
+
+  % 3. Constant
+  \begin{scope}[shift={(6.0,0)}]
+    \draw[->] (0,0) -- (2.2,0) node[below, font=\scriptsize] {$l$};
+    \draw[->] (0,0) -- (0,2.2);
+    \draw[thick, blue!65!black] (0.25,1.4) -- (1.85,1.4);
+    \draw[dashed, thin] (1.05,0) node[below, font=\scriptsize] {$l_0$} -- (1.05,1.4);
+  \end{scope}
+
+  % 4. Inflection / mixed
+  \begin{scope}[shift={(9.0,0)}]
+    \draw[->] (0,0) -- (2.2,0) node[below, font=\scriptsize] {$l$};
+    \draw[->] (0,0) -- (0,2.2);
+    \draw[thick, blue!65!black, domain=0.3:1.8, samples=40] plot (\x, {1.25 - 1.2*(\x-1.05)^3});
+    \draw[dashed, thin] (1.05,0) node[below, font=\scriptsize] {$l_0$} -- (1.05,1.25);
+  \end{scope}
+\end{tikzpicture}

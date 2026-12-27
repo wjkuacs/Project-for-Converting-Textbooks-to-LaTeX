@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=1.0]
+  % Outer isolated container (reservoir A' enclosing subsystem A)
+  \draw[line width=0.9pt, fill=blue!3] (-2.2, -1.25) rectangle (2.2, 1.25);
+
+  % Label for reservoir A'
+  \node[align=center] at (-0.95, 0.05) {$A'$\\[-1pt]$(N_{r}', E_{s}')$};
+
+  % Subsystem A inside the reservoir (irregular smooth closed boundary)
+  \draw[line width=0.85pt, fill=white]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (0.15, 0.15) (0.35, 0.72) (1.05, 0.85) (1.72, 0.58)
+      (1.88, -0.05) (1.62, -0.72) (0.95, -0.82) (0.32, -0.52)
+    };
+  \node[align=center] at (1.02, 0.02) {$A$\\[-1pt]$(N_{r}, E_{s})$};
+\end{tikzpicture}

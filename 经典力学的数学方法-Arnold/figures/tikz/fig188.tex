@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % Upper (p, q, t) space
+  \draw[->] (0,0) -- (5.4,0) node[right] {$t$};
+  \draw[->] (0,0) -- (0,2.7) node[above] {$p$};
+  \draw[->] (0,0) -- (-1.2,-1.0) node[below left] {$q$};
+
+  % Lower (q, t) plane
+  \draw[->] (0,-2.4) -- (5.4,-2.4) node[right] {$t$};
+  \draw[->] (0,-2.4) -- (-1.2,-3.4) node[below left] {$q$};
+
+  % Vertical dashed fibers connecting upper points to lower (t_0, q_0), (t_1, q_1)
+  \draw[dashed, gray!80] (1.2,-2.9) -- (1.2,2.3);
+  \draw[dashed, gray!80] (4.3,-2.7) -- (4.3,2.5);
+
+  % Upper curves gamma and gamma'
+  \draw[very thick, blue!75!black] (1.2,0.85) .. controls (2.2,1.35) and (3.2,0.95) .. (4.3,1.35);
+  \node[below] at (2.75,1.05) {$\gamma$};
+  \draw[thick, red!75!black] (1.2,1.5) .. controls (2.2,2.15) and (3.2,1.75) .. (4.3,2.0);
+  \node[above] at (2.75,1.95) {$\gamma'$};
+  \fill[blue!75!black] (1.2,0.85) circle (1.6pt) (4.3,1.35) circle (1.6pt);
+  \fill[red!75!black] (1.2,1.5) circle (1.6pt) (4.3,2.0) circle (1.6pt);
+
+  % Lower projected curves \bar{\gamma} and \bar{\gamma}'
+  \fill (1.2,-2.9) circle (1.8pt) node[below left, font=\small] {$(t_0,\bm{q}_0)$};
+  \fill (4.3,-2.7) circle (1.8pt) node[below right, font=\small] {$(t_1,\bm{q}_1)$};
+
+  \draw[very thick, blue!75!black] (1.2,-2.9) .. controls (2.2,-2.75) and (3.2,-2.95) .. (4.3,-2.7);
+  \node[below] at (2.75,-2.9) {$\bar{\gamma}$};
+
+  \draw[thick, red!75!black] (1.2,-2.9) .. controls (2.2,-2.25) and (3.2,-2.35) .. (4.3,-2.7);
+  \node[above] at (2.75,-2.38) {$\bar{\gamma}'$};
+\end{tikzpicture}

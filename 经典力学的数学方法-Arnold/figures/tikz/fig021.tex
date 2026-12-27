@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \draw[->] (-1.8,0) -- (1.95,0) node[right] {$x_1$};
+  \draw[->] (0,-1.35) -- (0,1.5) node[above] {$x_2$};
+
+  % Bounding rectangle
+  \draw[thick] (-1.4,-1.0) rectangle (1.4,1.0);
+
+  % Slowly precessing quasi-ellipse (omega = 1.15)
+  \draw[thick, blue!75!black, domain=0:780, samples=220, variable=\t]
+    plot ({1.4*sin(\t)}, {1.0*sin(1.15*\t + 25)});
+\end{tikzpicture}

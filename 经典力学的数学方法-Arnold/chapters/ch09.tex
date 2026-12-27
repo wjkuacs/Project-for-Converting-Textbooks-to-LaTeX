@@ -1,0 +1,1315 @@
+\chapter{典则形式化}
+\label{ch:09}
+
+本章中完全采用坐标观点。由哈密尔顿和雅可比发展起来的典则变换的生成函数技巧是求积动力学微分方程的最有力的方法。这一章中除了这种技巧外还包含了处理哈密尔顿相流的“奇数维”方法。
+
+本章与前章是独立的。它包含了第八章中几个结果的新证明，以及对辛流形理论的起源的解释。
+
+% ============================================================
+% § 44 庞加莱-加当积分不变量
+% ============================================================
+\section{\S 44\quad 庞加莱-加当积分不变量}
+\label{sec:44}
+
+在本节中我们要看一看奇数维空间中的 $1$-形式的几何学。
+
+\subsection*{A\quad 一个流体动力学引理}
+
+令 $\bm{v}$ 为三维有向欧氏空间 $\R^3$ 中的矢量场，$\bm{r} = \curl \bm{v}$ 为其旋度。$\bm{r}$ 的积分曲线称为\textbf{涡线}。若 $\gamma_1$ 是 $\R^3$ 中任意闭曲线（图~\ref{fig:180}），过 $\gamma_1$ 上各点的涡线构成一个管，称为\textbf{涡管}。
+
+令 $\gamma_2$ 为围着同一涡管的另一曲线，使 $\gamma_1 - \gamma_2 = \partial\sigma$，$\sigma$ 是表示涡管一部分的 $2$-链。这时有：
+
+\begin{lemma}[斯托克斯引理]
+  矢量场 $\bm{v}$ 在 $\gamma_1, \gamma_2$ 上有相同环流：
+  \[
+    \oint_{\gamma_1} \bm{v}\,\dd\bm{l} = \oint_{\gamma_2} \bm{v}\,\dd\bm{l}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  由斯托克斯公式，
+  \[
+    \int_{\gamma_1} \bm{v}\,\dd\bm{l} - \int_{\gamma_2} \bm{v}\,\dd\bm{l} = \iint_{\sigma} \curl \bm{v}\,\dd\bm{n} = 0,
+  \]
+  因为 $\curl \bm{v}$ 切于涡管。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig180.tex}
+    \caption{涡管}
+    \label{fig:180}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig181.tex}
+    \caption{与奇数维空间中的 $2$-形式不变地联系的轴}
+    \label{fig:181}
+  \end{minipage}
+\end{figure}
+
+\subsection*{B\quad 高维斯托克斯引理}
+
+斯托克斯引理可以推广到任意奇数维流形 $M^{2n+1}$（而不止是 $\R^3$）上去。为了陈述这个推广，我们用一个微分形式来代替上述矢量场。
+
+矢量场 $\bm{v}$ 的环流其实是一个 $1$-形式 $\omega^1$ 的积分（$\omega^1(\bm{\xi}) = (\bm{v}, \bm{\xi})$）。对应于 $\bm{v}$ 的旋度是一个 $2$-形式 $\omega^2 = \dd\omega^1$（$\dd\omega^1(\bm{\xi}, \bm{\eta}) = (\bm{r}, \bm{\xi}, \bm{\eta})$）。由这些公式很清楚，在每一点都有一个方向（即图~\ref{fig:181} 中的 $\bm{r}$ 方向）有以下性质：$\bm{v}$ 沿任何以 $\bm{r}$ 为一边的“无穷小平行四边形”边缘上的环流为 $0$：
+\[
+  \dd\omega^1(\bm{r}, \bm{\eta}) = 0, \quad \forall \bm{\eta}.
+\]
+事实上，$\dd\omega^1(\bm{r}, \bm{\eta}) = (\bm{r}, \bm{r}, \bm{\eta}) = 0$。
+
+\par\smallskip\noindent\textbf{注}\quad 从 $2$-形式 $\omega^2 = \dd\omega^1$ 过渡到矢量场 $\bm{r} = \curl\bm{v}$ 并非不变运算：它依赖于 $\R^3$ 的欧氏构造。只有 $\bm{r}$ 的方向\footnote{即 $\R^3$ 中与矢量 $\bm{r}$ 平行的无定向直线。}是与 $\omega^2$ 不变地联系着的（从而也与 $\omega^1$ 不变地联系着）。容易验证，若 $\bm{r} \neq 0$，则 $\bm{r}$ 的方向是由 $\omega^2(\bm{r}, \bm{\eta}) = 0$ 对一切 $\bm{\eta}$ 成立这个条件唯一决定的。
+
+高维斯托克斯引理的代数基础是，奇数维空间的每一个旋转都有一个轴存在。
+
+\begin{lemma}
+  令 $\omega^2$ 是奇数维空间 $\R^{2n+1}$ 的一个外代数 $2$-形式。这时必有一个矢量 $\bm{\xi} \neq 0$ 存在，使
+  \[
+    \omega^2(\bm{\xi}, \bm{\eta}) = 0, \quad \forall \bm{\eta} \in \R^{2n+1}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  斜对称形式 $\omega^2$ 可由一个奇数 $2n+1$ 阶斜对称矩阵 $A$ 给出：
+  \[
+    \omega^2(\bm{\xi}, \bm{\eta}) = (A\bm{\xi}, \bm{\eta}), \quad \forall \bm{\xi}, \bm{\eta} \in \R^{2n+1}.
+  \]
+  这个矩阵的行列式等于零；因为
+  \[
+    A' = -A, \quad \det A = \det A' = \det(-A) = (-1)^{2n+1}\det A = -\det A,
+  \]
+  所以 $A$ 的行列式为零。这意味着 $A$ 有 $0$ 固有值，其相应的固有矢量设为 $\bm{\xi} \neq 0$，于是得证。
+\end{proof}
+
+使 $\forall \bm{\eta},\ \omega^2(\bm{\xi}, \bm{\eta}) = 0$ 的矢量 $\bm{\xi}$ 称为 $\omega^2$ 的\textbf{零化矢量}。$\omega^2$ 的零化矢量显然构成一个线性子空间。若此空间具有最小可能的维数（即对奇数维空间 $\R^{2n+1}$ 为 $1$ 维，对偶数维空间为 $0$ 维），则 $\omega^2$ 称为\textbf{非奇异的}。
+
+\begin{arnoldprob}
+  考虑坐标为 $p_1, \dots, p_n;\ q_1, \dots, q_n$ 的偶数维空间 $\R^{2n}$ 上的 $2$-形式 $\omega^2 = \dd p_1 \wedge \dd q_1 + \dots + \dd p_n \wedge \dd q_n$，证明 $\omega^2$ 非奇异。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  在坐标为 $p_1, \dots, p_n;\ q_1, \dots, q_n;\ t$ 的奇数维空间 $\R^{2n+1}$ 上考虑 $2$-形式 $\omega^2 = \sum \dd p_i \wedge \dd q_i - \omega^1 \wedge \dd t$，$\omega^1$ 是 $\R^{2n+1}$ 上的任意 $1$-形式，证明 $\omega^2$ 是非奇异的。
+\end{arnoldprob}
+
+若 $\omega^2$ 是奇数维空间 $\R^{2n+1}$ 上的非奇异形式，则 $\omega^2$ 的所有零化矢量都在一直线上。这直线是与 $\omega^2$ 不变地相联系的。
+
+现令 $M^{2n+1}$ 为一奇数维微分流形，$\omega^1$ 是 $M^{2n+1}$ 上的 $1$-形式。由上面的引理，在每一点 $\bm{x} \in M^{2n+1}$ 均有一个方向（即切空间 $TM_{\bm{x}}^{2n+1}$ 上的直线 $\{c\bm{\xi}\}$）具有以下性质：$\omega^1$ 沿着“以此方向为一边的无穷小平行四边形”上之积分为 $0$：
+\[
+  \dd\omega^1(\bm{\xi}, \bm{\eta}) = 0, \quad \forall \bm{\eta} \in TM_{\bm{x}}.
+\]
+再设 $2$-形式 $\dd\omega^1$ 是非奇异的。这时方向 $\bm{\xi}$ 是唯一决定的。我们称它为 $\omega^1$ 的“\textbf{涡方向}”。
+
+涡方向场的积分曲线称为形式 $\omega^1$ 的\textbf{涡线}（或\textbf{特征线}）。
+
+令 $\gamma_1$ 为 $M^{2n+1}$ 上的闭曲线。由 $\gamma_1$ 之各点发出的涡线构成“\textbf{涡管}”。我们有
+
+\begin{lemma}[高维斯托克斯引理]
+  $1$-形式 $\omega^1$ 沿围着同一涡管的任意两条闭曲线的积分恒相等，即 $\oint_{\gamma_1} \omega^1 = \oint_{\gamma_2} \omega^1$，只要 $\gamma_1 - \gamma_2 = \partial\sigma$，而 $\sigma$ 是涡管上的一块。
+\end{lemma}
+
+\begin{proof}
+  由斯托克斯公式，
+  \[
+    \oint_{\gamma_1} \omega^1 - \oint_{\gamma_2} \omega^1 = \int_{\partial\sigma} \omega^1 = \int_{\sigma} \dd\omega^1.
+  \]
+  但 $\dd\omega^1$ 在任一对切于涡管的矢量上之值为 $0$（这两个矢量位于一个包含涡方向的 $2$ 维平面上，而 $\dd\omega^1$ 在此平面上为 $0$）。所以 $\int_{\sigma} \dd\omega^1 = 0$。
+\end{proof}
+
+\subsection*{C\quad 哈密尔顿的典则方程}
+
+哈密尔顿力学的所有基本命题都可直接由斯托克斯引理得出。
+
+我们将取“扩充相空间”（坐标为 $p_1, \dots, p_n;\ q_1, \dots, q_n;\ t$）为 $M^{2n+1}$。设已给函数 $H = H(\bm{p}, \bm{q}, t)$。我们作\footnote{形式 $\omega^1$ 在这里似乎是凭空冒出来的。在下一节里我们将会看到应用这个形式的想法是怎样从光学来的。} $1$-形式
+\[
+  \omega^1 = \bm{p}\,\dd\bm{q} - H\,\dd t \quad (\bm{p}\,\dd\bm{q} = p_1\dd q_1 + \dots + p_n\dd q_n),
+\]
+对 $\omega^1$ 应用斯托克斯引理（图~\ref{fig:182}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig182.tex}
+  \caption{哈密尔顿场和形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的涡线}
+  \label{fig:182}
+\end{figure}
+
+\begin{theorem}
+  $2n+1$ 维扩充相空间 $\bm{p}, \bm{q}, t$ 上的形式 $\omega^1 = \bm{p}\,\dd\bm{q} - H\,\dd t$ 之涡线在 $t$ 轴上有一对一的投影，即可表为函数 $\bm{p}(t), \bm{q}(t)$。这些函数适合以 $H$ 为哈密尔顿函数的典则方程组：
+  \begin{equation}
+    \label{eq:44-1}
+    \frac{\dd\bm{p}}{\dd t} = -\frac{\partial H}{\partial\bm{q}}, \qquad \frac{\dd\bm{q}}{\dd t} = \frac{\partial H}{\partial\bm{p}}.
+  \end{equation}
+  换句话说，形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的涡线是相流在扩充相空间中的轨道，即典则方程~\eqref{eq:44-1} 的积分曲线。
+\end{theorem}
+
+\begin{proof}
+  形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的微分等于
+  \[
+    \dd\omega^1 = \sum_{i=1}^n \left(\dd p_i \wedge \dd q_i - \frac{\partial H}{\partial p_i}\,\dd p_i \wedge \dd t - \frac{\partial H}{\partial q_i}\,\dd q_i \wedge \dd t\right).
+  \]
+  由此可见 $2$-形式 $\dd\omega^1$ 在 $\bm{p}, \bm{q}, t$ 坐标中的矩阵是
+  \[
+    A = \begin{pmatrix}
+      0 & -E & H_p \\
+      E & 0 & H_q \\
+      -H_p & -H_q & 0
+    \end{pmatrix},
+  \]
+  这里
+  \[
+    E = \underbrace{\begin{pmatrix}
+      1 & & \\
+      & \ddots & \\
+      & & 1
+    \end{pmatrix}}_{n}, \qquad
+    H_p = \frac{\partial H}{\partial\bm{p}}, \qquad
+    H_q = \frac{\partial H}{\partial\bm{q}}.
+  \]
+  （请验证！）
+
+  这矩阵的秩是 $2n$（左上的 $2n$ 阶子式非奇异），所以 $\dd\omega^1$ 是非奇异的。可以直接验证，矢量 $(-H_q, H_p, 1)$ 是 $A$ 相应于固有值 $0$ 的固有矢量（请验证！）。这意味着，它给出了 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 涡线的方向。但是矢量 $(-H_q,\allowbreak H_p, 1)$ 也是~\eqref{eq:44-1} 之相流的速度矢量。这样~\eqref{eq:44-1} 的积分曲线正是 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的涡线，是所求证。
+\end{proof}
+
+\subsection*{D\quad 关于庞加莱-加当积分不变量的一个定理}
+
+现在我们来应用斯托克斯引理。我们得到
+
+\begin{theorem}[基本定理]
+  设两曲线 $\gamma_1, \gamma_2$ 包围~\eqref{eq:44-1} 之相轨道所成的同一个管。这时 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 在 $\gamma_1$ 与 $\gamma_2$ 上的积分相等：
+  \[
+    \oint_{\gamma_1} \bm{p}\,\dd\bm{q} - H\,\dd t = \oint_{\gamma_2} \bm{p}\,\dd\bm{q} - H\,\dd t.
+  \]
+\end{theorem}
+
+形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 称为\textbf{庞加莱-加当积分不变量}\footnote{在变分学中 $\int \bm{p}\,\dd\bm{q} - H\,\dd t$ 称为希尔伯特不变积分。}。
+
+\begin{proof}
+  相轨道是 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的涡线，而由斯托克斯引理，沿着包围同一涡管的闭曲线上之积分相等。
+\end{proof}
+
+我们特别要考虑由同时状态组成的即位于平面 $t = \const$ 上的曲线（图~\ref{fig:183}）。沿着这种曲线，$\dd t = 0$ 而 $\oint \bm{p}\,\dd\bm{q} - H\,\dd t = \oint \bm{p}\,\dd\bm{q}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig183.tex}
+  \caption{庞加莱积分不变量}
+  \label{fig:183}
+\end{figure}
+
+由前述定理可得到重要的
+
+\begin{corollary}[系 1]
+  相流保持形式 $\bm{p}\,\dd\bm{q} = p_1\dd q_1 + \dots + p_n\dd q_n$ 在同时状态的闭曲线上之积分值。
+\end{corollary}
+
+\begin{proof}
+  令 $g_{t_0}^{t_1} : \R^{2n} \to \R^{2n}$ 是由 $t_0$ 到 $t_1$ 时刻的相流所实现的相空间 $(\bm{p}, \bm{q})$ 的变换（即是说，$g_{t_0}^{t_1}(\bm{p}_0, \bm{q}_0)$ 是典则方程~\eqref{eq:44-1} 适合初始条件 $\bm{p}(t_0) = \bm{p}_0, \bm{q}(t_0) = \bm{q}_0$ 之解）。令 $\gamma$ 为空间 $\R^{2n}(t=t_0) \subset \R^{2n+1}$ 中的任意闭曲线，于是 $g_{t_0}^{t_1}\gamma$ 是 $\R^{2n}(t=t_1)$ 中的闭曲线且与 $\gamma$ 位于由相轨道在 $\R^{2n+1}$ 中所成的同一个管上。因为在 $\gamma$ 与 $g_{t_0}^{t_1}\gamma$ 上 $\dd t = 0$，由上面的定理可证得 $\oint_{\gamma} \bm{p}\,\dd\bm{q} = \oint_{g_{t_0}^{t_1}\gamma} \bm{p}\,\dd\bm{q}$。
+\end{proof}
+
+形式 $\bm{p}\,\dd\bm{q}$ 叫做\textbf{庞加莱相对积分不变量}。它的几何意义很简单：令 $\sigma$ 是一个 $2$ 维有向链而且 $\gamma = \partial\sigma$。这时，由斯托克斯定理有
+\[
+  \oint_{\gamma} \bm{p}\,\dd\bm{q} = \iint_{\sigma} \dd\bm{p} \wedge \dd\bm{q}.
+\]
+于是我们证明了重要的
+
+\begin{corollary}[系 2]
+  相流保持曲面在 $n$ 个坐标平面 $(p_i, q_i)$ 上的投影的有向面积之和：
+  \[
+    \iint_{\sigma} \dd\bm{p} \wedge \dd\bm{q} = \iint_{g_{t_0}^{t_1}\sigma} \dd\bm{p} \wedge \dd\bm{q}.
+  \]
+  换言之，$2$-形式 $\omega^2 = \dd\bm{p} \wedge \dd\bm{q}$ 是相流的\textbf{绝对积分不变量}。
+\end{corollary}
+
+\begin{example}
+  当 $n = 1$ 时，$\omega^2$ 就是面积，而我们又得到了刘维尔定理：相流保持面积。
+\end{example}
+
+\subsection*{E\quad 典则变换}
+
+令 $g$ 为相空间 $\R^{2n} = \{(\bm{p}, \bm{q})\}$ 到 $\R^{2n}$ 的可微映射。
+
+\begin{definition}
+  映射 $g$ 称为\textbf{典则映射}或\textbf{典则变换}，如果 $g$ 保持 $2$-形式 $\omega^2 = \sum \dd p_i \wedge \dd q_i$ 不变。
+\end{definition}
+
+由以上的论说可知，这定义有三个等价的形式：
+\begin{enumerate}
+  \item $g^*\omega^2 = \omega^2$（$g$ 保持 $2$-形式 $\sum \dd p_i \wedge \dd q_i$）；
+  \item $\iint_{\sigma} \omega^2 = \iint_{g\sigma} \omega^2,\ \forall \sigma$（$g$ 保持任意曲面在 $n$ 个坐标平面上的投影之有向面积之和）；
+  \item $\oint_{\gamma} \bm{p}\,\dd\bm{q} = \oint_{g\gamma} \bm{p}\,\dd\bm{q}$（$\bm{p}\,\dd\bm{q}$ 是 $g$ 的相对积分不变量）。
+\end{enumerate}
+
+\begin{arnoldprob}
+  证明若上述映射的定义域是相空间 $\R^{2n}$ 的单连通域，则定义 1、2 等价于 3，一般则有 $3 \Rightarrow 2 \Rightarrow 1$。
+\end{arnoldprob}
+
+上面几个系现在可以改述为
+
+\begin{theorem}
+  相流在相空间中给出典则变换\footnote{在 Landau 和 Lifschitz 的名著 [1]《力学》一书中这个定理的证明不正确。}。
+\end{theorem}
+
+令 $g : \R^{2n} \to \R^{2n}$ 为典则变换，即 $g$ 保持 $\omega^2$。这时 $g$ 也保持 $\omega^2$ 的外平方：
+\[
+  g^*(\omega^2 \wedge \omega^2) = \omega^2 \wedge \omega^2, \quad \text{从而} \quad g^*(\omega^2)^k = (\omega^2)^k.
+\]
+形式 $\sum \dd p_i \wedge \dd q_i$ 的各次外幂与以下形式成正比：
+\begin{align*}
+  \omega^4 &= \sum_{i < j} \dd p_i \wedge \dd p_j \wedge \dd q_i \wedge \dd q_j, \\
+  &\cdots \\
+  \omega^{2k} &= \sum_{i_1 < \dots < i_k} \dd p_{i_1} \wedge \dots \wedge \dd p_{i_k} \wedge \dd q_{i_1} \wedge \dots \wedge \dd q_{i_k}.
+\end{align*}
+于是我们证明了
+
+\begin{theorem}
+  典则变换保持积分不变量 $\omega^4, \dots, \omega^{2n}$。
+\end{theorem}
+
+从几何上说，$\omega^{2k}$ 的积分是在坐标平面 $(p_{i_1}, \dots, p_{i_k}, q_{i_1}, \dots, q_{i_k})$ 的投影的有向体积之和。特别是，$\omega^{2n}$ 正比于体积元素，所以我们有
+
+\begin{corollary}
+  典则变换保持相空间中的体积：即对任意区域 $D$，$gD$ 之体积等于 $D$ 之体积。
+\end{corollary}
+
+特别是应用到相流，我们就得到了
+
+\begin{corollary}
+  $\omega^2, \omega^4, \dots, \omega^{2n}$ 是相流~\eqref{eq:44-1} 的积分不变量。
+\end{corollary}
+
+最后一个不变量是相体积，所以我们又证得了刘维尔定理。
+
+% ============================================================
+% § 45 庞加莱-加当积分不变量的应用
+% ============================================================
+\section{\S 45\quad 庞加莱-加当积分不变量的应用}
+\label{sec:45}
+
+在本节中我们要证明典则变换保持哈密尔顿方程组的形状，证明一个哈密尔顿方程组的首次积分能将此方程组的阶数立即降低 $2$，还要证明一个自然的拉格朗日力学系的运动是沿着赋以某个黎曼度量后的构形空间的测地线来进行的。
+
+\subsection*{A\quad 典则方程中的变量变换}
+
+形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 与其涡线的联系之不变性质给出了在扩充相空间 $\{(\bm{p}, \bm{q}, t)\}$ 的 $2n+1$ 个坐标中写出运动方程的一种方法。
+
+令 $(x_1, \dots, x_{2n+1})$ 是扩充相空间（看作一个流形 $M^{2n+1}$，图~\ref{fig:184}）的某个区图中的 $2n+1$ 个坐标函数。坐标 $(\bm{p}, \bm{q}, t)$ 可以认为是给出了 $M$ 上另一个区图。形式 $\omega^1 = \bm{p}\,\dd\bm{q} - H\,\dd t$ 可以看作是 $M$ 上的 $1$-微分形式。$M$ 上有一族曲线——涡线与此形式不变地（即与区图无关地）联系着。在区图 $(\bm{p}, \bm{q}, t)$ 中这些曲线是以 $H(\bm{p}, \bm{q}, t)$ 为哈密尔顿函数的相流
+\begin{equation}
+  \label{eq:45-1}
+  \frac{\dd\bm{p}}{\dd t} = -\frac{\partial H}{\partial\bm{q}}, \qquad \frac{\dd\bm{q}}{\dd t} = \frac{\partial H}{\partial\bm{p}}
+\end{equation}
+的轨迹。
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.85\textwidth}{!}{\input{figures/tikz/fig184.tex}}
+  \caption{哈密尔顿方程组中的变量变换}
+  \label{fig:184}
+\end{figure}
+
+设在坐标 $(x_1, \dots, x_{2n+1})$ 中形式 $\omega^1$ 可写为
+\[
+  \bm{p}\,\dd\bm{q} - H\,\dd t = X_1\,\dd x_1 + \dots + X_{2n+1}\,\dd x_{2n+1}.
+\]
+
+\begin{theorem}
+  在区图 $(x_i)$ 中，\eqref{eq:45-1} 的轨迹是 $\sum X_i\,\dd x_i$ 的涡线。
+\end{theorem}
+
+\begin{proof}
+  形式 $\sum X_i\,\dd x_i$ 和 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的涡线是 $M$ 上同一个形式的涡线在两个不同区图中的表示。\eqref{eq:45-1} 的积分曲线是 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的涡线。于是，它们在区图 $(x_i)$ 中的象就是形式 $\sum X_i\,\dd x_i$ 的涡线。
+\end{proof}
+
+\begin{corollary}
+  令 $(P_1, \dots, P_n, Q_1, \dots, Q_n, T)$ 是扩充相空间 $(\bm{p}, \bm{q}, t)$ 的一个坐标系，而函数 $K(\bm{P}, \bm{Q}, T)$ 和 $S(\bm{P}, \bm{Q}, T)$ 使得
+  \[
+    \bm{p}\,\dd\bm{q} - H\,\dd t = \bm{P}\,\dd\bm{Q} - K\,\dd T + \dd S
+  \]
+  （左右双方都是扩充相空间上的形式）。这时相流~\eqref{eq:45-1} 的轨迹在区图 $(\bm{P}, \bm{Q}, T)$ 中是以下典则方程的积分曲线：
+  \begin{equation}
+    \label{eq:45-2}
+    \frac{\dd\bm{P}}{\dd T} = -\frac{\partial K}{\partial\bm{Q}}, \qquad \frac{\dd\bm{Q}}{\dd T} = \frac{\partial K}{\partial\bm{P}}.
+  \end{equation}
+\end{corollary}
+
+\begin{proof}
+  由以上的定理，\eqref{eq:45-1} 的轨迹可用 $\bm{P}\,\dd\bm{Q} - K\,\dd T + \dd S$ 的涡线来表示。但 $\dd S$ 对涡线无影响（因 $\dd(\dd S) = 0$）。所以~\eqref{eq:45-1} 的轨迹之象是 $\bm{P}\,\dd\bm{Q} - K\,\dd T$ 的涡线。按 \S 44\,C，这样的形式的涡线即典则方程~\eqref{eq:45-2} 的积分曲线。
+\end{proof}
+
+特别若 $g : \R^{2n} \to \R^{2n}$ 是相空间的典则变换而把坐标是 $(\bm{p}, \bm{q})$ 的点变为坐标是 $(\bm{P}, \bm{Q})$ 的点，函数 $\bm{P}(\bm{p}, \bm{q})$ 和 $\bm{Q}(\bm{p}, \bm{q})$ 就可以看成是相空间的新坐标。
+
+\begin{theorem}
+  在新坐标 $(\bm{P}, \bm{Q})$ 中典则方程~\eqref{eq:45-1} 仍有典则形式\footnote{在有些教本中，以保持哈密尔顿方程组的典则形式这个性质作为典则变换的定义。这个定义和一般采用的本书中前面的定义并不等价。例如变换 $P = 2p,\ Q = q$ 按我们的定义并不是典则变换，却可保持运动方程的哈密尔顿形式。甚至在 Landau 和 Lifschitz《力学》这样出色的教本（见上注）中也有这样的混淆：在该书节 45（见注 75）中，作者证明了每一个保持典则方程的变换都是我们意义下的典则变换。}
+  \begin{equation}
+    \label{eq:45-3}
+    \frac{\dd\bm{P}}{\dd t} = -\frac{\partial K}{\partial\bm{Q}}, \qquad \frac{\dd\bm{Q}}{\dd t} = \frac{\partial K}{\partial\bm{P}},
+  \end{equation}
+  而哈密尔顿函数相同：
+  \[
+    K(\bm{P}, \bm{Q}, t) = H(\bm{p}, \bm{q}, t).
+  \]
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig185.tex}
+    \caption{形式 $\bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q}$ 为闭}
+    \label{fig:185}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.50\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig186.tex}}
+    \caption{降低哈密尔顿方程组的阶数}
+    \label{fig:186}
+  \end{minipage}
+\end{figure}
+
+\begin{proof}
+  考虑 $\R^{2n}$ 上的 $1$-形式 $\bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q}$。对任一闭曲线 $\gamma$（图~\ref{fig:185}），因为 $g$ 是典则的，故有
+  \[
+    \oint_{\gamma} \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q} = \oint_{\gamma} \bm{p}\,\dd\bm{q} - \oint_{g\gamma} \bm{P}\,\dd\bm{Q} = 0.
+  \]
+  因此，$\int_{\bm{p}_0,\bm{q}_0}^{\bm{p}_1,\bm{q}_1} \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q} = S$ 不依赖于积分路径而只依赖于路径终点 $(\bm{p}_1, \bm{q}_1)$（起点 $(\bm{p}_0, \bm{q}_0)$ 固定），所以 $\dd S = \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q}$。于是在扩充相空间中我们有
+  \[
+    \bm{p}\,\dd\bm{q} - H\,\dd t = \bm{P}\,\dd\bm{Q} - H\,\dd t + \dd S,
+  \]
+  于是，可用上面的定理而~\eqref{eq:45-2} 变成了~\eqref{eq:45-3}。
+\end{proof}
+
+\begin{arnoldprob}
+  令 $g(t) : \R^{2n} \to \R^{2n}$ 是相空间的依赖于参数 $t$ 的典则变换：$g(t)(\bm{p}, \bm{q}) = (\bm{P}(\bm{p}, \bm{q}, t), \bm{Q}(\bm{p}, \bm{q}, t))$。证明在变量 $\bm{P}, \bm{Q}, t$ 中典则方程~\eqref{eq:45-1} 仍有典则形式，但有新的哈密尔顿函数
+  \[
+    K(\bm{P}, \bm{Q}, t) = H(\bm{p}, \bm{q}, t) - \frac{\partial S}{\partial t},
+  \]
+  这里
+  \[
+    S(\bm{p}_1, \bm{q}_1, t) = \int_{\bm{p}_0,\bm{q}_0}^{\bm{p}_1,\bm{q}_1} \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q}.
+  \]
+\end{arnoldprob}
+
+\subsection*{B\quad 用能量积分降低阶数}
+
+现在设哈密尔顿函数 $H(\bm{p}, \bm{q})$ 与时间无关。这时典则方程有一个首次积分：$H(\bm{p}(t), \bm{q}(t)) = \const$。结果是，应用这个积分可将扩充相空间的维数 $2n+1$ 减少 $2$，而把问题化为在 $(2n-1)$ 维空间中求积典则方程组。
+
+设（在某区域中）方程 $h = H(p_1, \dots, p_n, q_1, \dots, q_n)$ 可对 $p_1$ 解出：
+\[
+  p_1 = K(\bm{P}, \bm{Q}, T, h),
+\]
+其中 $\bm{P} = (p_2, \dots, p_n)$，$\bm{Q} = (q_2, \dots, q_n)$，$T = -q_1$。于是我们有
+\[
+  \bm{p}\,\dd\bm{q} - H\,\dd t = \bm{P}\,\dd\bm{Q} - K\,\dd T - \dd(Ht) + t\,\dd H.
+\]
+
+令 $\gamma$ 是典则方程~\eqref{eq:45-1} 的位于 $\R^{2n+1}$ 之 $2n$ 维曲面 $H(\bm{p}, \bm{q}) = h$ 上的积分曲线，则 $\gamma$ 是形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的涡线（图~\ref{fig:186}）。把扩充相空间 $\R^{2n+1} = \{(\bm{p}, \bm{q}, t)\}$ 投影到相空间 $\R^{2n} = \{(\bm{p}, \bm{q})\}$ 上。曲面 $H = h$ 也就被投影到 $\R^{2n}$ 的一个 $(2n-1)$ 维子流形 $M^{2n-1}\colon H(\bm{p}, \bm{q}) = h$ 上，$\gamma$ 则被投影为此子流形上的曲线 $\bar{\gamma}$。变量 $\bm{P}, \bm{Q}, T$ 是 $M^{2n-1}$ 的局部坐标。
+
+\begin{arnoldprob}
+  证明曲线 $\bar{\gamma}$ 是 $M^{2n-1}$ 上的形式 $\bm{p}\,\dd\bm{q} = \bm{P}\,\dd\bm{Q} - K\,\dd T$ 的涡线。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  $\dd(Ht)$ 不影响涡线，而在 $M$ 上 $\dd H = 0$。
+\end{arnoldhint}
+
+但 $\bm{P}\,\dd\bm{Q} - K\,\dd T$ 的涡线满足哈密尔顿方程组~\eqref{eq:45-2}。故有
+
+\begin{theorem}
+  方程~\eqref{eq:45-1} 在曲面 $M^{2n-1}\colon H = h$ 上的相轨迹满足典则方程组
+  \[
+    \frac{\dd p_i}{\dd q_1} = \frac{\partial K}{\partial q_i}, \qquad
+    \frac{\dd q_i}{\dd q_1} = -\frac{\partial K}{\partial p_i} \qquad (i = 2, \dots, n),
+  \]
+  这里函数 $K(p_2, \dots, p_n;\ q_2, \dots, q_n;\ T, h)$ 由方程 $H(K, p_2, \dots, p_n;\ -T, q_2, \dots, q_n) = h$ 来定义。
+\end{theorem}
+
+\subsection*{C\quad 相空间中的最小作用原理}
+
+我们考虑在扩充相空间 $\{(\bm{p}, \bm{q}, t)\}$ 中连接点 $(\bm{p}_0, \bm{q}_0, t_0)$ 和 $(\bm{p}_1, \bm{q}_1, t_1)$ 的典则方程~\eqref{eq:45-1} 之积分曲线 $\gamma$。
+
+\begin{theorem}
+  积分 $\int \bm{p}\,\dd\bm{q} - H\,\dd t$ 当端点恒在 $n$ 维子空间 $(t = t_0, \bm{q} = \bm{q}_0)$ 和 $(t = t_1, \bm{q} = \bm{q}_1)$ 上的积分路径变化时以 $\gamma$ 为驻定曲线。
+\end{theorem}
+
+\begin{proof}
+  曲线 $\gamma$ 是形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的一条涡线（图~\ref{fig:187}）。因此 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 在“经过涡方向的无穷小平行四边形”上积分为零。换言之，增量 $\int_{\gamma'} - \int_{\gamma} (\bm{p}\,\dd\bm{q} - H\,\dd t)$ 比之曲线 $\gamma$ 与 $\gamma'$ 之差是高阶小量，是所欲证。
+
+  如果以上论证看起来还不够严格，还可以用计算代替它：
+  \begin{align*}
+    \delta \int (\bm{p}\dot{\bm{q}} - H)\,\dd t
+    &= \int_{\gamma} \left(\dot{\bm{q}}\,\delta\bm{p} + \bm{p}\,\delta\dot{\bm{q}} - \frac{\partial H}{\partial\bm{p}}\,\delta\bm{p} - \frac{\partial H}{\partial\bm{q}}\,\delta\bm{q}\right)\dd t \\
+    &= \bm{p}\,\delta\bm{q}\Big|_{t_0}^{t_1} + \int_{\gamma} \left[\left(\dot{\bm{q}} - \frac{\partial H}{\partial\bm{p}}\right)\delta\bm{p} - \left(\dot{\bm{p}} + \frac{\partial H}{\partial\bm{q}}\right)\delta\bm{q}\right]\dd t.
+  \end{align*}
+\end{proof}
+
+我们看到哈密尔顿方程组的积分曲线是积分 $\int \bm{p}\,\dd\bm{q} - H\,\dd t$ 在如下曲线类中唯一的驻定曲线：这些曲线 $\gamma$ 的端点位于扩充相空间的 $n$ 维子空间 $(t = t_0, \bm{q} = \bm{q}_0)$ 和 $(t = t_1, \bm{q} = \bm{q}_1)$ 上。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig187.tex}}
+    \caption{相空间中的最小作用原理}
+    \label{fig:187}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig188.tex}}
+    \caption{构形空间与相空间中的最小作用原理曲线的比较}
+    \label{fig:188}
+  \end{minipage}
+\end{figure}
+
+\par\smallskip\noindent\textbf{注}\quad 哈密尔顿形式的最小作用原理只是以上原理的特例。沿驻定曲线我们有
+\[
+  \int_{t_0,\bm{q}_0}^{t_1,\bm{q}_1} \bm{p}\,\dd\bm{q} - H\,\dd t = \int_{t_0}^{t_1} (\bm{p}\dot{\bm{q}} - H)\,\dd t = \int_{t_0}^{t_1} L\,\dd t
+\]
+（因为拉格朗日函数和哈密尔顿函数互为勒让德变换）。令 $\bar{\gamma}$（图~\ref{fig:188}）为驻定曲线 $\gamma$ 在 $\bm{q}, t$ 平面上的投影。对在 $\bm{q}, t$ 平面上连接同样两点 $(t_0, \bm{q}_0), (t_1, \bm{q}_1)$ 的任意邻近的曲线 $\bar{\gamma}'$，在扩充相空间 $(\bm{p}, \bm{q}, t)$ 中可以作一曲线 $\gamma'$，即令 $\bm{p} = \partial L / \partial\dot{\bm{q}}$。于是，沿 $\gamma'$ 也有 $\int_{\gamma'} \bm{p}\,\dd\bm{q} - H\,\dd t = \int_{\bar{\gamma}'} L\,\dd t$。但由以上定理，对任意变分曲线（在边值条件 $(t = t_0, \bm{q} = \bm{q}_0),\ (t = t_1, \bm{q} = \bm{q}_1)$ 下）$\delta \int_{\gamma} \bm{p}\,\dd\bm{q} - H\,\dd t = 0$。特别是对把 $\gamma$ 变为 $\gamma'$ 的特殊的变分是如此。因此 $\bar{\gamma}$ 是 $\int L\,\dd t$ 的驻定曲线，这就是要证明的。
+
+在以上定理中我们允许在比哈密尔顿原理中宽得多的曲线类中取 $\gamma'$ 与 $\gamma$ 比较：对 $\bm{p}$ 和 $\bm{q}$ 的关系未加任何限制。令人惊奇的是，这两个原理却是等价的：在较窄一类变分（$\bm{p} = \partial L / \partial\dot{\bm{q}}$）中的驻定曲线与一切变分的驻定曲线相同。对此的解释是，固定 $\dot{\bm{q}}$，值 $\bm{p} = \partial L / \partial\dot{\bm{q}}$ 是 $\bm{p}\dot{\bm{q}} - H$ 的极值（参看 \S 14 勒让德变换的定义）。
+
+\subsection*{D\quad 莫泊丢-欧拉-拉格朗日-雅可比形式的最小作用原理}
+
+现在设哈密尔顿函数 $H(\bm{p}, \bm{q})$ 不含时间。这时 $H(\bm{p}, \bm{q})$ 是哈密尔顿方程~\eqref{eq:45-1} 的首次积分。把曲面 $H(\bm{p}, \bm{q}) = h$ 从扩充相空间 $\{(\bm{p}, \bm{q}, t)\}$ 投影到相空间 $\{(\bm{p}, \bm{q})\}$ 上。我们得到 $\R^{2n}$ 中的 $(2n-1)$ 维曲面 $H(\bm{p}, \bm{q}) = h$，这我们在 B 中已经讨论过了，并记之为 $M^{2n-1}$。
+
+从 $M^{2n-1}$ 上一点出发的典则方程~\eqref{eq:45-1} 的相轨道全在 $M^{2n-1}$ 上。它们是形式 $\bm{p}\,\dd\bm{q} = \bm{P}\,\dd\bm{Q} - K\,\dd T$（B 中的记号）在 $M^{2n-1}$ 上的涡线。由节 C 中的定理，$M^{2n-1}$ 上的~\eqref{eq:45-1} 的积分曲线是相应于这个形式的变分原理的驻定曲线。于是得
+
+\begin{theorem}
+  若哈密尔顿函数 $H(\bm{p}, \bm{q})$ 不依赖于时间，则典则方程~\eqref{eq:45-1} 的位于 $M^{2n-1}\colon H(\bm{p}, \bm{q}) = h$ 上的相轨道是积分 $\int \bm{p}\,\dd\bm{q}$ 在位于 $M^{2n-1}$ 上并连接子空间 $\bm{q} = \bm{q}_0$ 与 $\bm{q} = \bm{q}_1$ 的曲线类中的驻定曲线。
+\end{theorem}
+
+现在我们考虑曲面 $M^{2n-1}\colon H(\bm{p}, \bm{q}) = h$ 上的驻定曲线在 $\bm{q}$ 空间中的投影。这曲线联结 $\bm{q}_0$ 与 $\bm{q}_1$ 两点。令 $\gamma$ 为联结这两点的另一曲线（图~\ref{fig:189}）。它是 $M^{2n-1}$ 上的某曲线的投影。现将 $\gamma$ 参数化：$a \leqslant \tau \leqslant b,\ \gamma(a) = \bm{q}_0,\ \gamma(b) = \bm{q}_1$。这时在 $\gamma$ 的每点上有一速度矢量 $\dot{\bm{q}} = \dd\gamma(\tau)/\dd\tau$ 和相应的动量 $\bm{p} = \partial L / \partial\dot{\bm{q}}$。若选择 $\tau$ 使得 $H(\bm{p}, \bm{q}) = h$，则我们在曲面 $M^{2n-1}$ 上得出曲线 $\hat{\gamma}$。把上面的定理应用于 $M^{2n-1}$ 上的曲线 $\hat{\gamma}$，就有
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig189.tex}
+  \caption{莫泊丢原理}
+  \label{fig:189}
+\end{figure}
+
+\begin{corollary}
+  在所有 $\bm{q}$ 空间上联结 $\bm{q}_0, \bm{q}_1$ 两点的、而且经参数化使哈密尔顿函数取常值 $H(\partial L / \partial\dot{\bm{q}}, \bm{q}) = h$ 的曲线中，动力学方程~\eqref{eq:45-1} 的轨道是“化约作用积分”
+  \[
+    \int_{\gamma} \bm{p}\,\dd\bm{q} = \int_{\gamma} \bm{p}\dot{\bm{q}}\,\dd\tau = \int_{\gamma} \frac{\partial L}{\partial\dot{\bm{q}}}(\tau)\,\dot{\bm{q}}(\tau)\,\dd\tau
+  \]
+  的驻定曲线。
+\end{corollary}
+
+这就是莫泊丢（Maupertuis）最小作用原理（也就是欧拉-拉格朗日-雅可比的最小作用原理）\footnote{“在几乎所有教本中，甚至在最好的教本中，这个原理都表述得无法理解”（引自 K. Jacobi, [1]）。我不想违反传统。在 Landau 与 Lifschitz 的力学教本节 44（见前注）中，有莫泊丢原理的一个有趣的“证明”。}。重要的是要注意使曲线 $\gamma$ 参数化的区间 $a \leqslant \tau \leqslant b$ 可以因被比较的曲线而异。另一方面，能量（即哈密尔顿函数）必须相同。我们也要注意，这个原理只决定轨道的形状而不决定时间。为了决定时间必须要用能量常数。
+
+当力学系统表示光滑流形上的惯性运动时，这个原理的形式特别简单。
+
+\begin{theorem}
+  被约束在光滑黎曼流形上的作惯性运动的质点沿测地线（即弧长 $\int \dd s$ 的驻定曲线）运动。
+\end{theorem}
+
+\begin{proof}
+  这时
+  \[
+    H = L = T = \frac{1}{2}\left(\frac{\dd s}{\dd\tau}\right)^2, \qquad
+    \frac{\partial L}{\partial\dot{\bm{q}}}\,\dot{\bm{q}} = 2T = \left(\frac{\dd s}{\dd\tau}\right)^2.
+  \]
+  因此必须取参数正比于长度 $\dd\tau = \dd s / \sqrt{2h}$ 才能保证 $H$ 取定值 $h$。这时化约作用积分等于
+  \[
+    \int_{\gamma} \frac{\partial L}{\partial\dot{\bm{q}}}\,\dot{\bm{q}}\,\dd\tau = \int_{\gamma} \sqrt{2h}\,\dd s = \sqrt{2h}\int_{\gamma} \dd s,
+  \]
+  所以驻定曲线是流形上的测地线。
+\end{proof}
+
+在有位能时，动力学方程的轨道也是某个黎曼度量下的测地线。
+
+令 $\dd s^2$ 表示构形空间上的黎曼度量而且给出动能（所以 $T = \frac{1}{2}(\frac{\dd s}{\dd t})^2$）。令 $h$ 为一常数。
+
+\begin{theorem}
+  在构形空间的区域 $U(\bm{q}) < h$ 中定义黎曼度量
+  \[
+    \dd\rho = \sqrt{h - U(\bm{q})}\,\dd s.
+  \]
+  则动能 $T = \frac{1}{2}(\dd s / \dd t)^2$、位能为 $U(\bm{q})$ 而总能量为 $h$ 的力学系的轨道是度量 $\dd\rho$ 下的测地线。
+\end{theorem}
+
+\begin{proof}
+  这时 $L = T - U$，$H = T + U$，$(\partial L / \partial\dot{\bm{q}})\dot{\bm{q}} = 2T = (\dd s / \dd\tau)^2 = 2(h - U)$。所以参数 $\tau$ 必须正比于长度：$\dd\tau = \dd s / \sqrt{2(h - U)}$ 才能保证 $H = h$。化约作用积分于是等于
+  \[
+    \int_{\gamma} \frac{\partial L}{\partial\dot{\bm{q}}}\,\dot{\bm{q}}\,\dd\tau = \int_{\gamma} \sqrt{2(h - U)}\,\dd s = \sqrt{2}\int_{\gamma} \dd\rho.
+  \]
+  由莫泊丢原理，轨道是度量 $\dd\rho$ 下的测地线。
+\end{proof}
+
+\par\smallskip\noindent\textbf{注 1}\quad 度量 $\dd\rho$ 是把 $\dd s$ “拉长”而得，拉长的程度与点 $\bm{q}$ 有关而与方向无关。因此，在度量 $\dd\rho$ 和 $\dd s$ 中，角是相同的。度量 $\dd\rho$ 在区域 $U \leqslant h$ 的边缘上有奇性：越接近边缘，$\rho$-长度就越小。特别是，位于边缘上的任意曲线之长为零。
+
+\par\smallskip\noindent\textbf{注 2}\quad 若一测地线的起点终点充分接近，则长度的驻定值是最小值。这就说明“最小作用原理”这一名字的合理性。一般说来，作用量的驻定值不一定是最小值，看一下单位球面上的测地线就会明白（图~\ref{fig:190}）。每个大圆弧都是测地线，但只有长度小于 $\pi$ 的才是最小：弧 $NS'M$ 就比大圆弧 $NSM$ 还短。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig190.tex}
+    \caption{非最小测地线}
+    \label{fig:190}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig191.tex}
+    \caption{双摆的周期运动}
+    \label{fig:191}
+  \end{minipage}
+\end{figure}
+
+\par\smallskip\noindent\textbf{注 3}\quad 若 $h$ 大于 $U$ 在构形空间的最大值，则 $\dd\rho$ 没有奇性；所以可以应用关于黎曼流形上的测地线的拓扑定理来研究力学系统。例如考虑具有某黎曼度量的环面 $\T^2$。在所有沿纬圈绕 $m$ 周而沿子午线绕 $n$ 周的闭曲线中存在一条最短的（图~\ref{fig:191}）。这曲线是一条封闭测地线（证明见关于变分法或“摩尔斯（Morse）理论”的书）。另一方面，环面 $\T^2$ 是平面双摆的构形空间。故有
+
+\begin{theorem}
+  对任意整数对 $m, n$ 必有双摆的一个周期运动使其一节旋转 $m$ 周，另一节旋转 $n$ 周。
+\end{theorem}
+
+更进一步，这样的周期运动只有当 $h$ 充分大才存在（$h$ 应大于最高位置的位能值）。
+
+最后一个例子，考虑位于任意势场而且有一恒定的固定点的刚体。构形空间（$\SO(3)$）不是单连通的；其上有不可缩的曲线。用上面的论证可得
+
+\begin{theorem}
+  在任意有势力场中，至少有刚体的一个周期运动。此外，存在总能量 $h$ 任意大的周期运动。
+\end{theorem}
+
+% ============================================================
+% § 46 惠更斯原理
+% ============================================================
+\section{\S 46\quad 惠更斯原理}
+\label{sec:46}
+
+哈密尔顿力学的基本概念（动量、哈密尔顿函数 $H$，形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 以及哈密尔顿-雅可比方程，所有这些下面都要讲到）起源于把服从一个特定变分原理即费马原理的几何光学的几个最简单而且自然的概念转换到一般的变分原理（特别是变为哈密尔顿的驻定作用量原理 $\delta \int L\,\dd t = 0$）。
+
+\subsection*{A\quad 波前}
+
+我们要简略地\footnote{我们在此不求严格，并且假设所有行列式均不为 $0$ 等等。以后的定理的证明并不依赖于这一节中的半直观的论述。}看一看几何光学的基础概念。按费马极值原理，光从点 $q$ 到 $q'$ 按耗时最小的路径行进。光速可以既依赖于 $q$（“不均匀介质”）也可以依赖于光线的方向（在诸如晶体这样的“各向异性介质”中）。介质的特性可以用每点 $q$ 的切空间上作一个曲面（“指示面”即“折射率曲面”）来描述。为此在该点的每个方向作该方向的速度矢量（图~\ref{fig:192}）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig192.tex}
+    \caption{一个各向异性的不均匀介质}
+    \label{fig:192}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig193.tex}
+    \caption{波前的包络}
+    \label{fig:193}
+  \end{minipage}
+\end{figure}
+
+现在令 $t > 0$。我们来看光从 $q_0$ 点在少于或等于 $t$ 的时间内所能走到的点 $q$ 的集合。它的边缘是由光在时刻 $t$（但不能更早）达到的那些点组成，称为从 $q_0$ 出发在时刻 $t$ 的\textbf{波前} $\Phi_{q_0}(t)$。
+
+惠更斯发现了在不同时刻的波前之间有一个值得注意的关系（图~\ref{fig:193}）。
+
+\begin{theorem}[惠更斯定理]
+  令 $\Phi_{q_0}(t)$ 是从点 $q_0$ 出发在时刻 $t$ 的波前。从其上每点 $q$ 出发考虑时间 $s$ 的波前 $\Phi_q(s)$。则由 $q_0$ 出发在时刻 $t + s$ 的波前 $\Phi_{q_0}(t + s)$ 将是所有波前 $\Phi_q(s)$ 的包络，这里 $q \in \Phi_{q_0}(t)$。
+\end{theorem}
+
+\begin{proof}
+  令 $q_{t+s} \in \Phi_{q_0}(t + s)$。必有一条从 $q_0$ 到 $q_{t+s}$ 的路径使光沿它旅行时间为 $t + s$ 而没有需时更少的路径。看其上的点 $q_t$ 即光在时刻 $t$ 到达之点。不存在由 $q_0$ 到 $q_t$ 的需时更少的路径，否则 $q_0 q_{t+s}$ 也就不是需时最少的了。因此，$q_t$ 在波前 $\Phi_{q_0}(t)$ 上。完全相同，光在时间 $s$ 内走完路径 $q_t q_{t+s}$，而且没有需时更少的路径。所以点 $q_{t+s}$ 位于 $q_t$ 出发时间 $s$ 的波前上。我们要证明波前 $\Phi_{q_t}(s)$ 与 $\Phi_{q_0}(t + s)$ 相切。事实上，如果它们相交（图~\ref{fig:194}），则一定可能从 $q_t$ 以少于 $s$ 的时间走到 $\Phi_{q_0}(t + s)$ 的某点，即从 $q_0$ 以少于 $t + s$ 的时间走到。这与 $\Phi_{q_0}(t + s)$ 的定义矛盾；从而 $\Phi_{q_t}(s)$ 与 $\Phi_{q_0}(t + s)$ 在点 $q_{t+s}$ 相切。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig194.tex}}
+    \caption{惠更斯定理的证明}
+    \label{fig:194}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig195.tex}}
+    \caption{光线的方向与波前运动的方向}
+    \label{fig:195}
+  \end{minipage}
+\end{figure}
+
+以上证明的定理叫做\textbf{惠更斯原理}。很清楚点 $q_0$ 可以代以一曲线、曲面或一般地代以某闭集，三维空间 $\{q\}$ 可代以任意光滑流形，而光的传播可代以任意“局部”传递的扰动的传播。
+
+惠更斯原理归结为对传播过程的两种描述法。首先：可以画光线，即光的需时最少的传播路线。这时传播的局部性质是由速度矢量 $\dot{\bm{q}}$ 给出的。若已知光线方向，则速度矢量的大小由介质的特性给出（指示面亦即折射率曲面）。
+
+其次：我们也可以画波前。设在空间 $\{q\}$ 中有黎曼度量，我们就可以谈得上波前的运动速度。例如看充满着通常欧氏空间的介质中光的传播。可以用垂直于波前的矢量 $\bm{p}$ 来刻划波前的运动如下。
+
+相应于每点 $q_0$ 都可定义从 $q_0$ 到 $q$ 的\textbf{光学长度}为一函数 $S_{q_0}(q)$，即光由 $q_0$ 传播到 $q$ 所需的最少时间。其等值集 $\{q \colon S_{q_0}(q) = t\}$ 即波前 $\Phi_{q_0}(t)$（图~\ref{fig:195}）。函数 $S$（在上述度量意义下）的梯度垂直于波前并且标志了其运动。在这里，梯度越大，波前运动越慢。所以哈密尔顿称矢量 $\bm{p} = \dfrac{\partial S}{\partial\bm{q}}$ 为波前的\textbf{法向慢度矢量}。
+
+在各向异性介质中，光线方向 $\dot{\bm{q}}$ 和波前运动方向 $\bm{p}$ 并不一致。但是它们之间有一个简单的关系，很容易由惠更斯原理导出。回想一下，介质的特征在各点由光速矢量曲面即指示面来描述。
+
+\begin{definition}
+  指示面在点 $\bm{v}$ 的切超平面的方向称为\textbf{共轭于} $\bm{v}$ 的方向（图~\ref{fig:196}）。
+\end{definition}
+
+\begin{theorem}
+  波前 $\Phi_{q_0}(t)$ 在 $q_t$ 的方向共轭于光线方向 $\dot{\bm{q}}$。
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.42\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig196.tex}}
+    \caption{共轭超平面}
+    \label{fig:196}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.54\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig197.tex}}
+    \caption{光线与波前方向的共轭}
+    \label{fig:197}
+  \end{minipage}
+\end{figure}
+
+\begin{proof}
+  看光线 $q_0 q_t$ 上一点 $q_\tau$，$0 \leqslant \tau \leqslant t$（图~\ref{fig:197}）。取 $\varepsilon$ 很小。则波前 $\Phi_{q_{t-\varepsilon}}(\varepsilon)$ 比 $q_t$ 点的指示面缩回 $\varepsilon$ 倍相差量为 $O(\varepsilon^2)$。由惠更斯原理，波前 $\Phi_{q_{t-\varepsilon}}(\varepsilon)$ 与 $\Phi_{q_0}(t)$ 在点 $q_t$ 相切。令 $\varepsilon \to 0$ 即得定理之证。
+\end{proof}
+
+若用以定义 $\bm{p}$ 的辅助度量改变，则 $\bm{p}$ 作为波前运动自然的慢度，大小和方向都会改变。然而空间 $\{q\} = \R^3$ 上的微分形式 $\bm{p}\,\dd\bm{q} = \dd S$ 的定义与辅助的度量无关；它的值只依赖于波前（或光线）。在共轭于光线速度矢量的超平面上，这个形式等于零，而它在速度矢量上其值为 $1$\footnote{因此，相应于这一定点的各个光线的矢量 $\bm{p}$ 并不是任意的而是服从于一个条件：$\bm{p}$ 的可容许的值组成 $\{\bm{p}\}$ 空间中的一个超曲面，对偶于速度的指示面。}。
+
+\subsection*{B\quad 光学-力学对比}
+
+现在回到力学。在这里运动轨迹也是一个变分原理的驻定曲线，可以象哈密尔顿那样，把力学建立为多维空间的几何光学；我们不详细展开这个作法而只列举出那些引导哈密尔顿到基本力学概念的光学概念：
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{光\quad 学} & \textbf{力\quad 学} \\
+    \midrule
+    光学介质 & 扩充构形空间 $\{(\bm{q}, t)\}$ \\
+    费马原理 & 哈密尔顿原理：$\delta\int L\,\dd t = 0$ \\
+    光线 & 轨迹 $\bm{q}(t)$ \\
+    指示面（即折射率曲面） & 拉格朗日函数 $L$ \\
+    波前的法向慢度矢量 $\bm{p}$ & 动量 $\bm{p}$ \\
+    $\bm{p}$ 用光线速度 $\dot{\bm{q}}$ 的表达式 & 勒让德变换 \\
+    $1$-形式 $\bm{p}\,\dd\bm{q}$ & $1$-形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+路径的光学长度 $S_{q_0}(q)$ 和惠更斯原理还没有用到。它们在力学中的类似物是作用量函数和哈密尔顿-雅可比方程，现在我们就要来讲它们。
+
+\subsection*{C\quad 作用量作为坐标和时间的函数}
+
+\begin{definition}
+  \textbf{作用量} $S(\bm{q}, t)$ 即沿着联结 $(\bm{q}_0, t_0)$、$(\bm{q}, t)$ 两点之驻定曲线 $\gamma$ 上的积分：
+  \[
+    S_{\bm{q}_0, t_0}(\bm{q}, t) = \int_{\gamma} L\,\dd t.
+  \]
+\end{definition}
+
+为了使此定义正确，有几点注意：必须要求由点 $(\bm{q}_0, t_0)$ 发出的驻定曲线不在别处相交，而构成所谓“\textbf{驻定曲线的有心场}”（图~\ref{fig:198}）。更确切说，对每一对 $(\dot{\bm{q}}_0, t)$ 有一个点 $(\bm{q}, t)$ 相应，此点是适合初始条件 $\bm{q}(t_0) = \bm{q}_0,\ \dot{\bm{q}}(t_0) = \dot{\bm{q}}_0$ 的驻定曲线的端点。我们说驻定曲线 $\gamma$ 包含在一个有心场中，若映射 $(\dot{\bm{q}}_0, t) \mapsto (\bm{q}, t)$ 是非退化的（在相应于所考虑的驻定曲线 $\gamma$ 的点上，从而也在其邻域中）。
+
+可以证明当 $|t - t_0|$ 充分小时，驻定曲线 $\gamma$ 包含在一个有心场中\footnote{问题：证明对于大的 $t - t_0$ 这是不成立的。提示：$\ddot{q} = -q$（图~\ref{fig:199}）。}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig198.tex}}
+    \caption{驻定曲线的有心场}
+    \label{fig:198}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig199.tex}}
+    \caption{具有焦点而不包含在任何有心场内的驻定曲线}
+    \label{fig:199}
+  \end{minipage}
+\end{figure}
+
+现在我们来看我们的驻定曲线之端点 $(\bm{q}, t)$ 的一个充分小邻域，其中每一点都可用所考虑的有心场中的唯一驻定曲线与 $(\bm{q}_0, t_0)$ 连接起来。这个驻定曲线可微地依赖于终点 $(\bm{q}, t)$。因此，在所指定的邻域中，作用量函数 $S_{\bm{q}_0, t_0}(\bm{q}, t) = \int_{\gamma} L\,\dd t$ 是正确地定义的。
+
+在几何光学中我们注意于路径的光学长度的微分。这里自然注意于作用量函数的微分。
+
+\begin{theorem}
+  作用量函数（具有固定起点）的微分等于
+  \[
+    \dd S = \bm{p}\,\dd\bm{q} - H\,\dd t,
+  \]
+  其中 $\bm{p} = \partial L / \partial\dot{\bm{q}}$ 而 $H = \bm{p}\dot{\bm{q}} - L$ 是用轨道 $\gamma$ 的终点速度 $\dot{\bm{q}}$ 来定义的。
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig200.tex}
+  \caption{作用量函数微分的计算}
+  \label{fig:200}
+\end{figure}
+
+\begin{proof}
+  令 $\bm{p} = \partial L / \partial\dot{\bm{q}}$ 而将驻定曲线从 $(\bm{q}, t)$ 空间提升到扩充相空间 $\{(\bm{p}, \bm{q}, t)\}$ 中，即用相轨道代替驻定曲线。这样我们得到扩充相空间中的一个 $(n+1)$ 维流形，它由相轨道即形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的特征曲线组成。现在给端点 $(\bm{q}, t)$ 以增量 $(\Delta\bm{q}, \Delta t)$ 并且考虑连接 $(\bm{q}_0, t_0)$ 与线段 $(\bm{q} + \theta\Delta\bm{q}, t + \theta\Delta t)$（$0 \leqslant \theta \leqslant 1$）上各点的驻定曲线之集（图~\ref{fig:200}）。在相空间中这就是由形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的特征曲线组成的四边形 $\sigma$，其边缘包含两条相轨道 $\gamma_1, \gamma_2$，空间 $(\bm{q} = \bm{q}_0, t = t_0)$ 内的一段曲线 $\alpha$ 以及投影到线段 $(\Delta\bm{q}, \Delta t)$ 上的曲线 $\beta$。因为 $\sigma$ 是由 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 的特征线组成的，故
+  \begin{align*}
+    0 &= \iint_{\sigma} \dd(\bm{p}\,\dd\bm{q} - H\,\dd t) = \int_{\partial\sigma} \bm{p}\,\dd\bm{q} - H\,\dd t \\
+      &= \int_{\gamma_1} - \int_{\gamma_2} + \int_{\beta} - \int_{\alpha} (\bm{p}\,\dd\bm{q} - H\,\dd t).
+  \end{align*}
+  但在线段 $\alpha$ 上，$\dd\bm{q} = 0,\ \dd t = 0$。在相轨道 $\gamma_1$ 和 $\gamma_2$ 上，$\bm{p}\,\dd\bm{q} - H\,\dd t = L\,\dd t$（\S 45\,C）。所以差 $\int_{\gamma_2} - \int_{\gamma_1} (\bm{p}\,\dd\bm{q} - H\,\dd t)$ 等于作用量函数的增量，而我们有
+  \[
+    \int_{\beta} \bm{p}\,\dd\bm{q} - H\,\dd t = S(\bm{q} + \Delta\bm{q}, t + \Delta t) - S(\bm{q}, t).
+  \]
+  若令 $\Delta\bm{q} \to 0,\ \Delta t \to 0$，即可证得定理，因为
+  \[
+    \int_{\beta} \bm{p}\,\dd\bm{q} - H\,\dd t = \bm{p}\,\Delta\bm{q} - H\,\Delta t + o(\Delta t, \Delta\bm{q}).
+  \]
+\end{proof}
+
+形式 $\bm{p}\,\dd\bm{q} - H\,\dd t$ 原来是人为地引入的。现在我们通过光学和力学的类比看到，它来自讨论相应于路径光学长度的作用量函数。
+
+\subsection*{D\quad 哈密尔顿-雅可比方程}
+
+回忆一下，“法向慢度矢量 $\bm{p}$”不能是完全任意的：由于惠更斯原理，它要服从于条件 $\bm{p}\dot{\bm{q}} = 1$。对作用量函数 $S$ 的梯度也有一个类似的条件限制。
+
+\begin{theorem}
+  作用量函数满足方程
+  \begin{equation}
+    \label{eq:46-1}
+    \frac{\partial S}{\partial t} + H\left(\frac{\partial S}{\partial\bm{q}}, \bm{q}, t\right) = 0.
+  \end{equation}
+\end{theorem}
+
+这个非线性一阶偏微分方程称为\textbf{哈密尔顿-雅可比方程}。
+
+\begin{proof}
+  只需注意到，由上面的定理
+  \[
+    \frac{\partial S}{\partial t} = -H(\bm{p}, \bm{q}, t), \qquad \bm{p} = \frac{\partial S}{\partial\bm{q}}.
+  \]
+\end{proof}
+
+适才建立起来的力学系的轨迹（“光线”）和偏微分方程（“波前”）的关系可以在两个方向上应用。
+
+首先，可以用方程~\eqref{eq:46-1} 之解来求积动力学常微分方程组。下节讲的求积哈密尔顿典则方程的雅可比方法就是。
+
+其次，射线和波的观点之间的关系使我们能将偏微分方程~\eqref{eq:46-1} 的求解化为解哈密尔顿常微分方程组。
+
+让我们稍微讲详细一点。哈密尔顿-雅可比方程~\eqref{eq:46-1} 的哥西问题是
+\begin{equation}
+  \label{eq:46-2}
+  S(\bm{q}, t_0) = S_0(\bm{q}), \qquad \frac{\partial S}{\partial t} + H\left(\frac{\partial S}{\partial\bm{q}}, \bm{q}, t\right) = 0.
+\end{equation}
+为构造这个问题的解，看一看哈密尔顿方程组
+\[
+  \dot{\bm{p}} = -\frac{\partial H}{\partial\bm{q}}, \qquad \dot{\bm{q}} = \frac{\partial H}{\partial\bm{p}}
+\]
+并考虑其初始条件（图~\ref{fig:201}）：
+\[
+  \bm{q}(t_0) = \bm{q}_0, \qquad \bm{p}(t_0) = \left.\frac{\partial S_0}{\partial\bm{q}}\right|_{\bm{q}_0}.
+\]
+相应的解可以在 $(\bm{q}, t)$ 空间中用曲线 $\bm{q} = \bm{q}(t)$ 即 $\delta\int L\,\dd t = 0$ 的驻定曲线来表示（拉格朗日函数 $L(\bm{q}, \dot{\bm{q}}, t)$ 是哈密尔顿函数 $H(\bm{p}, \bm{q}, t)$ 对 $\bm{p}$ 的勒让德变换）。这个驻定曲线称为问题~\eqref{eq:46-2} 由 $\bm{q}_0$ 发出的\textbf{特征线}。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig201.tex}}
+    \caption{哈密尔顿-雅可比方程的哥西问题解之特征曲线}
+    \label{fig:201}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig202.tex}}
+    \caption{作用量函数是哈密尔顿-雅可比方程之解}
+    \label{fig:202}
+  \end{minipage}
+\end{figure}
+
+若值 $t_1$ 充分接近 $t_0$，则由接近于 $\bm{q}_0$ 的点发出的特征线在 $t_0 \leqslant t \leqslant t_1,\ |\bm{q} - \bm{q}_0| < R$ 中不相交。此外 $\bm{q}_0$ 和 $t$ 之值可以作为区域 $|\bm{q} - \bm{q}_0| < R,\ t_0 \leqslant t \leqslant t_1$ 中点的坐标（图~\ref{fig:201}）。
+
+现在作“具有初始条件 $S_0$ 的作用量函数”：
+\begin{equation}
+  \label{eq:46-3}
+  S(A) = S_0(\bm{q}_0) + \int_{\bm{q}_0, t_0}^{A} L(\bm{q}, \dot{\bm{q}}, t)\,\dd t
+\end{equation}
+（沿通到 $A$ 的特征线积分）。
+
+\begin{theorem}
+  函数~\eqref{eq:46-3} 是问题~\eqref{eq:46-2} 的解。
+\end{theorem}
+
+\begin{proof}
+  初始条件显然满足。满足哈密尔顿-雅可比方程这一点可象作用量函数的微分定理一样来证（图~\ref{fig:202}）。
+
+  由斯托克斯引理，
+  \[
+    \int_{\gamma_1} - \int_{\gamma_2} + \int_{\beta} - \int_{\alpha} (\bm{p}\,\dd\bm{q} - H\,\dd t) = 0.
+  \]
+  但在 $\alpha$ 上 $H\,\dd t = 0$，$\bm{p} = \partial S_0 / \partial\bm{q}$，所以
+  \[
+    \int_{\alpha} \bm{p}\,\dd\bm{q} - H\,\dd t = \int_{\alpha} \bm{p}\,\dd\bm{q} = \int_{\alpha} \dd S_0 = S_0(\bm{q}_0 + \Delta\bm{q}) - S_0(\bm{q}_0).
+  \]
+  此外，$\gamma_1, \gamma_2$ 是相轨道，所以
+  \[
+    \int_{\gamma_{1,2}} \bm{p}\,\dd\bm{q} - H\,\dd t = \int_{\gamma_{1,2}} L\,\dd t.
+  \]
+  于是
+  \begin{align*}
+    \int_{\beta} \bm{p}\,\dd\bm{q} - H\,\dd t
+    &= \left[S_0(\bm{q}_0 + \Delta\bm{q}) + \int_{\gamma_2} L\,\dd t\right] - \left[S_0(\bm{q}_0) + \int_{\gamma_1} L\,\dd t\right] \\
+    &= S(A + \Delta A) - S(A).
+  \end{align*}
+  当 $\Delta \to 0$ 时，我们得到 $\partial S / \partial t = -H,\ \partial S / \partial\bm{q} = \bm{p}$，而定理得证。
+\end{proof}
+
+\begin{arnoldprob}
+  证明问题~\eqref{eq:46-2} 解的唯一性。
+\end{arnoldprob}
+
+\begin{arnoldhint}
+  沿特征线微分 $S$。
+\end{arnoldhint}
+
+\begin{arnoldprob}
+  对 $H = \dfrac{p^2}{2}$，$S_0 = \dfrac{q^2}{2}$ 解哥西问题~\eqref{eq:46-2}。
+\end{arnoldprob}
+
+\begin{arnoldprob}
+  对 $t = t_3$ 作多值“函数” $S(q)$ 与 $p(q)$ 的图象（图~\ref{fig:201}）。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  参照图~\ref{fig:203}。$S$ 图象的自交点对应于 $p$ 之图象的马克思威尔线：有阴影的面积相等。$S(q, t)$ 的图象在点 $(q = 0, t_2)$ 处有一个叫做\textbf{燕尾}的奇点。
+\end{arnoldsol}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig203.tex}
+  \caption{哈密尔顿-雅可比方程解的典型的奇性}
+  \label{fig:203}
+\end{figure}
+
+% ============================================================
+% § 47 求积哈密尔顿典则方程的哈密尔顿-雅可比方法
+% ============================================================
+\section{\S 47\quad 求积哈密尔顿典则方程的哈密尔顿-雅可比方法}
+\label{sec:47}
+
+我们将在本节中定义一个自由典则变换的生成函数。
+
+哈密尔顿-雅可比方法的想法如下。在坐标的典则变换下，保持了运动方程的典则形式以及哈密尔顿函数（\S 45\,A）。因此，若能找到一个典则变换将哈密尔顿函数化成新典则方程可以求积的情况，则原有的典则方程也可积出。而作这样的典则变换的问题又归结为求出哈密尔顿-雅可比偏微分方程的相当多的解。所求的典则变换的生成函数一定满足这个方程。
+
+在转到生成函数这个工具之前，我们要提醒一下，很不幸它并非不变的而是本质地依赖于相空间 $\{(\bm{p}, \bm{q})\}$ 的坐标结构的。有必要使用偏导数这个工具，这时甚至记号也是含混的\footnote{重要的是要注意，$x, y$ 平面上的量 $\partial u / \partial x$ 不仅依赖于取什么样的函数为 $x$，还依赖于取什么函数为 $y$：在新变量 $(x, z)$ 中，$\partial u / \partial x$ 的值就不同了。应该要写 $\left.\dfrac{\partial u}{\partial x}\right|_{y=\const}$，$\left.\dfrac{\partial u}{\partial x}\right|_{z=\const}$。}。
+
+\subsection*{A\quad 生成函数}
+
+设 $2n$ 个变量 $\bm{p}, \bm{q}$ 的 $2n$ 个函数 $\bm{P}(\bm{p}, \bm{q})$ 和 $\bm{Q}(\bm{p}, \bm{q})$ 给出典则变换 $g \colon \R^{2n} \to \R^{2n}$。则 $1$-形式 $\bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q}$ 是全微分（\S 45\,A）：
+\begin{equation}
+  \label{eq:47-1}
+  \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q} = \dd S(\bm{p}, \bm{q}).
+\end{equation}
+
+\begin{arnoldprob}
+  证明其逆：若此形式是全微分，则变换是典则变换。
+\end{arnoldprob}
+
+现在设在某点 $(\bm{p}_0, \bm{q}_0)$ 附近可取 $(\bm{Q}, \bm{q})$ 为独立坐标。换言之，设其雅可比行列式在 $(\bm{p}_0, \bm{q}_0)$ 点不为零：
+\[
+  \left.\det \frac{\partial(\bm{Q}, \bm{q})}{\partial(\bm{p}, \bm{q})}\right|_{\bm{p}_0,\bm{q}_0}
+  = \left.\det \frac{\partial\bm{Q}}{\partial\bm{p}}\right|_{\bm{p}_0,\bm{q}_0} \neq 0.
+\]
+这样的典则变换称为\textbf{自由的}。这时函数 $S$ 可以局部地用新坐标来表示：
+\[
+  S(\bm{p}, \bm{q}) = S_1(\bm{Q}, \bm{q}).
+\]
+
+\begin{definition}
+  函数 $S_1(\bm{Q}, \bm{q})$ 称为典则变换 $g$ 的\textbf{生成函数}。
+\end{definition}
+
+我们要强调指出 $S_1$ 不是相空间 $\R^{2n}$ 上的函数：它是两个 $n$ 维的点 $\bm{q}, \bm{Q}$ 的空间的直积 $\R_{\bm{Q}}^n \times \R_{\bm{q}}^n$ 中的一个区域中的函数。由~\eqref{eq:47-1} 知 $S_1$ 的“偏导数”是
+\begin{equation}
+  \label{eq:47-2}
+  \frac{\partial S_1(\bm{Q}, \bm{q})}{\partial\bm{q}} = \bm{p}
+  \qquad\text{和}\qquad
+  \frac{\partial S_1(\bm{Q}, \bm{q})}{\partial\bm{Q}} = -\bm{P}.
+\end{equation}
+
+反之每一个函数 $S_1(\bm{Q}, \bm{q})$ 也都通过上式~\eqref{eq:47-2} 给出一个典则变换 $g$。
+
+\begin{theorem}
+  设 $S_1(\bm{Q}, \bm{q})$ 是定义在两个 $n$ 维欧氏空间的直积的某点 $(\bm{Q}_0, \bm{q}_0)$ 的一个邻域上的函数。若
+  \[
+    \left.\det \frac{\partial^2 S_1}{\partial\bm{Q}\partial\bm{q}}\right|_{\bm{Q}_0,\bm{q}_0} \neq 0,
+  \]
+  则 $S_1$ 是某个自由典则变换的生成函数。
+\end{theorem}
+
+\begin{proof}
+  由隐函数定理可以解出决定 $\bm{Q}$ 的方程
+  \[
+    \frac{\partial S_1(\bm{Q}, \bm{q})}{\partial\bm{q}} = \bm{p}.
+  \]
+  于是在点
+  \[
+    \left(\bm{q}_0,\ \bm{p}_0 = \left.\frac{\partial S_1(\bm{Q}, \bm{q})}{\partial\bm{q}}\right|_{\bm{Q}_0,\bm{q}_0}\right)
+  \]
+  附近可以定出一个函数 $\bm{Q}(\bm{p}, \bm{q})$（$\bm{Q}(\bm{p}_0, \bm{q}_0) = \bm{Q}_0$）。事实上，我们所需的行列式由我们的假设不为零，这里它是
+  \[
+    \left.\det\left(\frac{\partial^2 S_1(\bm{Q}, \bm{q})}{\partial\bm{Q}\partial\bm{q}}\right)\right|_{\bm{Q}_0,\bm{q}_0}.
+  \]
+  现在考虑函数
+  \[
+    \bm{P}_1(\bm{Q}, \bm{q}) = -\frac{\partial}{\partial\bm{Q}} S_1(\bm{Q}, \bm{q}),
+  \]
+  并且记
+  \[
+    \bm{P}(\bm{p}, \bm{q}) = \bm{P}_1(\bm{Q}(\bm{p}, \bm{q}), \bm{q}).
+  \]
+  这时，变点 $(\bm{p}, \bm{q})$ 为点 $(\bm{P}, \bm{Q})$ 的局部映射 $g \colon \R^{2n} \to \R^{2n}$ 是典则变换而且以 $S_1$ 为生成函数，因为由上述作法
+  \[
+    \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q} = \frac{\partial S_1(\bm{Q}, \bm{q})}{\partial\bm{q}}\,\dd\bm{q} + \frac{\partial S_1(\bm{Q}, \bm{q})}{\partial\bm{Q}}\,\dd\bm{Q},
+  \]
+  而且它是自由的，因为 $\det(\partial\bm{Q}/\partial\bm{p}) = \det(\partial^2 S_1(\bm{Q}, \bm{q})/\partial\bm{Q}\partial\bm{q})^{-1} \neq 0$。
+\end{proof}
+
+变换 $g \colon \R^{2n} \to \R^{2n}$ 一般是由 $2n$ 个 $2n$ 变元的函数给出的。我们看到典则变换则完全由一个 $2n$ 元函数——生成函数给出。很容易看到生成函数在所有涉及典则变换的计算中多么有用，而当变量个数 $2n$ 变得很大时尤其是这样。
+
+\subsection*{B\quad 生成函数的哈密尔顿-雅可比方程}
+
+注意哈密尔顿函数仅依赖于变量 $\bm{Q}$ 的典则方程是很容易求积的。若 $H = K(\bm{Q})$，则典则方程成为
+\begin{equation}
+  \label{eq:47-3}
+  \dot{\bm{Q}} = 0, \qquad \dot{\bm{P}} = -\frac{\partial K}{\partial\bm{Q}},
+\end{equation}
+由此立即有
+\[
+  \bm{Q}(t) = \bm{Q}(0), \qquad \bm{P}(t) = \bm{P}(0) - t\left.\frac{\partial K}{\partial\bm{Q}}\right|_{\bm{Q}(0)}.
+\]
+
+我们现在要找一个典则变换把哈密尔顿函数 $H(\bm{p}, \bm{q})$ 变成 $K(\bm{Q})$。为此，来找这个变换的生成函数 $S(\bm{Q}, \bm{q})$。由~\eqref{eq:47-2} 可得条件
+\begin{equation}
+  \label{eq:47-4}
+  H\left(\frac{\partial S(\bm{Q}, \bm{q})}{\partial\bm{q}}, \bm{q}\right) = K(\bm{Q}).
+\end{equation}
+上式中在求导 $\dfrac{\partial S}{\partial\bm{q}}$ 后应将 $\bm{q}$ 都换成 $\bm{q}(\bm{P}, \bm{Q})$。注意对于固定的 $\bm{Q}$，方程~\eqref{eq:47-4} 是哈密尔顿-雅可比方程。
+
+\begin{theorem}[雅可比定理]
+  若能找到哈密尔顿-雅可比方程的含 $n$ 个参数\footnote{\eqref{eq:47-4} 的含 $n$ 个参数的解族称为完全积分。} $Q_i$ 的解 $S(\bm{Q}, \bm{q})$ 而且使 $\det(\partial^2 S / \partial\bm{Q}\partial\bm{q}) \neq 0$，则可以显式求积出典则方程
+  \begin{equation}
+    \label{eq:47-5}
+    \dot{\bm{p}} = -\frac{\partial H}{\partial\bm{q}}, \qquad \dot{\bm{q}} = \frac{\partial H}{\partial\bm{p}}.
+  \end{equation}
+  由方程 $\dfrac{\partial S(\bm{Q}, \bm{q})}{\partial\bm{q}} = \bm{p}$ 决定的函数 $\bm{Q}(\bm{p}, \bm{q})$ 是方程~\eqref{eq:47-5} 的首次积分。
+\end{theorem}
+
+\begin{proof}
+  考虑具有生成函数 $S(\bm{Q}, \bm{q})$ 的典则变换。由~\eqref{eq:47-2} 有 $\bm{p} = (\partial S / \partial\bm{q})(\bm{Q}, \bm{q})$，由此式可以定出 $\bm{Q}(\bm{p}, \bm{q})$。我们来在新坐标 $\bm{P}, \bm{Q}$ 下计算函数 $H(\bm{p}, \bm{q})$。有 $H(\bm{p}, \bm{q}) = H((\partial S / \partial\bm{q})(\bm{Q}, \bm{q}), \bm{q})$。要在新坐标系下求出哈密尔顿函数，必须在此式中（在微分后）将 $\bm{q}$ 换成它的 $\bm{P}, \bm{Q}$ 的表达式。但由~\eqref{eq:47-4}，此式完全不依赖于 $\bm{q}$，所以我们简单地有
+  \[
+    H(\bm{p}, \bm{q}) = K(\bm{Q}),
+  \]
+  故方程~\eqref{eq:47-5} 在新坐标中形式如~\eqref{eq:47-3}，而雅可比定理得证。
+\end{proof}
+
+雅可比定理将常微分方程组~\eqref{eq:47-5} 的求解化为求偏微分方程~\eqref{eq:47-4} 的完全积分。这样由简“化”繁却提供了一个解决具体问题的有效方法，这是令人惊奇的。然而这确是求精确解的最有力的方法，而雅可比解出的许多问题用别的方法是解不出来的。
+
+\subsection*{C\quad 例子}
+
+我们来考虑两个固定中心的吸引问题。近年来由于它与人造地球卫星运动的研究有关，对它的兴趣增长了。很清楚，$z$ 轴上两个靠近的吸引中心近似于沿 $z$ 轴稍微拉长的椭球的吸引。不幸的是，地球不是细长的而是扁平的。为了克服这个困难，必须把中心放在 $z$ 轴上离原点有虚距离 $\pm ic$ 处。当然，所得解的解析公式在复域中成立。这样我们得到了地球引力场的一个近似，使运动方程可以精确积出，而比把地球作为一个质点的刻卜勒近似更好。
+
+为简单计，我们只考虑两个等质量定点吸引的平面问题。雅可比方法的成功基于采用了适当的坐标——\textbf{椭圆坐标}。设定点 $O_1, O_2$ 的距离为 $2c$（图~\ref{fig:204}），而动质点到它们之距离各为 $r_1$ 与 $r_2$。椭圆坐标 $\xi, \eta$ 定义为到 $O_1, O_2$ 之距离和与差：$\xi = r_1 + r_2,\ \eta = r_1 - r_2$。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig204.tex}
+    \caption{椭圆坐标}
+    \label{fig:204}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.50\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig205.tex}}
+    \caption{共焦椭圆和双曲线}
+    \label{fig:205}
+  \end{minipage}
+\end{figure}
+
+\begin{arnoldprob}
+  用椭圆坐标表示哈密尔顿函数。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  曲线 $\xi = \const$ 是以 $O_1, O_2$ 为焦点的椭圆，曲线 $\eta = \const$ 是焦点相同的双曲线（图~\ref{fig:205}）。它们互相正交，故
+  \[
+    \dd s^2 = a^2\dd\xi^2 + b^2\dd\eta^2.
+  \]
+  我们来求系数 $a$ 和 $b$。对于沿椭圆的运动我们有 $\dd r_1 = \dd s\cos\alpha$，$\dd r_2 = -\dd s\cos\alpha$，故 $\dd\eta = 2\cos\alpha\,\dd s$。对沿双曲线的运动，$\dd r_1 = \dd s\sin\alpha$，$\dd r_2 = \dd s\sin\alpha$，故 $\dd\xi = 2\sin\alpha\,\dd s$。所以 $a = (2\sin\alpha)^{-1}$，$b = (2\cos\alpha)^{-1}$。由三角形 $O_1 M O_2$ 又有 $r_1^2 + r_2^2 + 2r_1 r_2 \cos 2\alpha = 4c^2$，故有
+  \begin{align*}
+    \cos^2\alpha - \sin^2\alpha &= \frac{4c^2 - r_1^2 - r_2^2}{2r_1 r_2}, &
+    \cos^2\alpha + \sin^2\alpha &= \frac{2r_1 r_2}{2r_1 r_2}, \\
+    \cos^2\alpha &= \frac{4c^2 - (r_1 - r_2)^2}{4r_1 r_2}, &
+    \sin^2\alpha &= \frac{(r_1 + r_2)^2 - 4c^2}{4r_1 r_2}.
+  \end{align*}
+  若记 $\dd s^2 = \sum a_i^2\,\dd q_i^2$，则
+  \[
+    T = \sum a_i^2 \frac{\dot{q}_i^2}{2}, \qquad p_i = a_i^2\dot{q}_i, \qquad H = \sum \frac{p_i^2}{2a_i^2} + U,
+  \]
+  \[
+    H = p_\xi^2 \frac{(r_1 + r_2)^2 - 4c^2}{2r_1 r_2} + p_\eta^2 \frac{4c^2 - (r_1 - r_2)^2}{2r_1 r_2} - \frac{k}{r_1} - \frac{k}{r_2}.
+  \]
+  且 $r_1 + r_2 = \xi,\ r_1 - r_2 = \eta,\ 4r_1 r_2 = \xi^2 - \eta^2$。所以最后有
+  \[
+    H = 2p_\xi^2 \frac{\xi^2 - 4c^2}{\xi^2 - \eta^2} + 2p_\eta^2 \frac{4c^2 - \eta^2}{\xi^2 - \eta^2} - \frac{4k\xi}{\xi^2 - \eta^2}.
+  \]
+\end{arnoldsol}
+
+现在我们要解哈密尔顿-雅可比方程。
+
+\begin{definition}
+  若变量 $q_1$ 和 $\partial S / \partial q_1$ 只以组合为 $\varphi(\partial S / \partial q_1, q_1)$ 之形状出现在方程
+  \[
+    \Phi_1\left(\frac{\partial S}{\partial q_1}, \dots, \frac{\partial S}{\partial q_n}, q_1, \dots, q_n\right) = 0
+  \]
+  中，我们就说变量 $q_1$ 是\textbf{可分离的}。
+\end{definition}
+
+这时，求一个以下形状的解是有用的：
+\[
+  S = S_1(q_1) + S'(q_2, \dots, q_n).
+\]
+在这个方程中令 $\varphi\left(\dfrac{\partial S_1}{\partial q_1}, q_1\right) = c_1$，则 $S'$ 将适合一个变量数目较少的方程
+\[
+  \Phi_2\left(\frac{\partial S'}{\partial q_2}, \dots, \frac{\partial S'}{\partial q_n}, q_2, \dots, q_n, c_1\right) = 0.
+\]
+令 $S' = S'(q_2, \dots, q_n, c_1, \bm{c})$ 是它的一族含参数 $\bm{c}$ 的解。只要 $S_1$ 满足常微分方程 $\varphi\left(\dfrac{\partial S_1}{\partial q_1}, q_1\right) = c_1$，函数 $S_1(q_1, c_1) + S'$ 就是所求方程的解。这个常微分方程是容易解的：把 $\partial S_1 / \partial q_1$ 用 $q_1$ 与 $c_1$ 表示为 $\partial S_1 / \partial q_1 = \psi(q_1, c_1)$ 即得 $S_1 = \int^{q_1} \psi(q_1, c_1)\,\dd q_1$。
+
+若新方程（$\Phi_2$）中又有一个变量例如 $q_2$ 可分离，可以重复这个过程（在最有利的情况下）就可求出原方程的含 $n$ 个常数的解
+\[
+  S_1(q_1, c_1) + S_2(q_2, c_1, c_2) + \dots + S_n(q_n, c_1, \dots, c_n).
+\]
+这时我们说变量是\textbf{完全可分离的}。
+
+若变量完全可分离，就可用求积法求出哈密尔顿-雅可比方程 $\Phi_1(\partial S / \partial\bm{q}, \bm{q}) = 0$ 的含 $n$ 个参数的解。而相应的典则方程组也可用求积法解出（雅可比定理）。
+
+我们将这个方法用于两个固定中心问题。哈密尔顿-雅可比方程成为
+\[
+  2\left(\frac{\partial S}{\partial\xi}\right)^2(\xi^2 - 4c^2) + 2\left(\frac{\partial S}{\partial\eta}\right)^2(4c^2 - \eta^2) = K(\xi^2 - \eta^2) + 4k\xi.
+\]
+这是可以分离变量的，例如只需设
+\[
+  2\left(\frac{\partial S}{\partial\xi}\right)^2(\xi^2 - 4c^2) - 4k\xi - K\xi^2 = c_1
+\]
+从而又有
+\[
+  2\left(\frac{\partial S}{\partial\eta}\right)^2(4c^2 - \eta^2) + K\eta^2 = -c_1
+\]
+即可。于是可以找到方程~\eqref{eq:47-4} 的完全积分
+\[
+  S(\xi, \eta; c_1, c_2) = \int \sqrt{\frac{c_1 + c_2\xi^2 + 4k\xi}{2(\xi^2 - 4c^2)}}\,\dd\xi + \int \sqrt{\frac{-c_1 - c_2\eta^2}{2(4c^2 - \eta^2)}}\,\dd\eta.
+\]
+
+雅可比定理用椭圆积分给出了两个固定中心的运动问题的显式解。关于这个运动的更详细的讨论可见 Charlier, [1] 一书。
+
+两个固定中心的吸引问题的另一个应用是研究一个吸引中心场中具有固定拉力的运动。
+
+这就是一个质点在一个固定中心的牛顿引力作用和另一个大小方向都固定的力（“拉力”）作用下的运动问题。它可以看作是两个固定中心的吸引问题的极限情况，即一个中心沿推力方向运动到无穷远处时的极限（这时其质量与距离平方成正比增加以保证拉力不变）。
+
+两个固定中心的吸引问题的极限情况可用椭圆函数显式地解出。用以上问题取极限或者直接对一个固定中心的场中的固定拉力的运动问题作分离变量都可看到这一点。在这问题中使变量分离的坐标可由椭圆坐标令一个中心趋向无穷取极限而得。这称为\textbf{抛物线坐标}而由公式
+\[
+  u = r - x, \qquad v = r + x
+\]
+给出（拉力沿着 $x$ 轴）。
+
+固定拉力问题的轨道的描述（其中有许多是很细致的）可在 B.\,B.\,别列茨基《天体运动概说》（Beletzkii, [1]）一书中找到。
+
+再举一个例子即三轴椭球上的测地线问题\footnote{椭球上的测地线问题以及密切相关的椭球弹子问题最近在与激光装置有关的一系列物理问题中得到了应用。}。这里\textbf{雅可比椭球坐标} $\lambda_1, \lambda_2, \lambda_3$ 是有用的，它们是
+\[
+  \frac{x_1^2}{a_1 + \lambda} + \frac{x_2^2}{a_2 + \lambda} + \frac{x_3^2}{a_3 + \lambda} = 1, \qquad \lambda_1 > \lambda_2 > \lambda_3
+\]
+的根，$x_1, x_2, x_3$ 是笛卡尔坐标。我们不作计算以表明变量可分离（这例如可在雅可比《动力学讲义》一书中找到），而只提一下结果：我们将描述一下测地线的性态。
+
+曲面 $\lambda_1 = \const$、$\lambda_2 = \const$ 和 $\lambda_3 = \const$ 都是二次曲面，称为\textbf{共焦二次曲面}。第一个是椭球面，第二个是单叶双曲面，第三个是双叶双曲面。椭球面可以蜕化成一椭圆的内域，单叶双曲面可蜕化成或为椭圆的外域或为一个平面上双曲线两枝之间的部分，双叶双曲面则可蜕化为平面上双曲线两枝之外的部分或者成为整个平面。
+
+设所考虑的椭球属于主半轴 $a > b > c$ 的一族椭球。椭圆 $x_1 = 0$、$x_2 = 0$ 和 $x_3 = 0$ 都是闭的测地线。从最大的椭圆（即主半轴为 $a, b$ 的）上一点出发沿着靠近该椭圆方向的测地线（图~\ref{fig:206}）交替地切于椭球和这一族中的一个单叶双曲面 $\lambda = \const$ 的两个闭截口\footnote{共焦曲面的这些截口也是椭球的曲率线。}。测地线或者是闭的，或者在两个闭截口之间的区域中稠密。当测地线斜率增加时，这双曲面蜕化成为一双曲线“内”的区域，而此双曲线与椭球面交于四个“\textbf{脐点}”。在极限情况下就得到了从脐点发出的测地线（图~\ref{fig:207}）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig206.tex}}
+    \caption{三轴椭球面上的测地线}
+    \label{fig:206}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{figures/tikz/fig207.tex}}
+    \caption{由脐点发出的测地线}
+    \label{fig:207}
+  \end{minipage}
+\end{figure}
+
+从一个脐点发出的测地线，一定都收束于对面的脐点，而且所有这些测地线长度相同，注意到这一点是很有趣的。所有这些测地线只有一条是封闭的，即中间的椭圆亦即主半轴为 $a, c$ 的椭圆。如果我们沿任意的另一测地线在任意方向穿过脐点，则逐渐趋向这个椭圆。
+
+最后，与最大椭圆相交得“更陡”的测地线（图~\ref{fig:208}）交替地切于我们的椭球与一双叶双曲面的两个截口\footnote{它们也是曲率线。}。一般地，它们在这两个截口之间的区域中稠密。半轴为 $b$ 和 $c$ 的小椭圆也属于这种测地线之列。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig208.tex}
+  \caption{椭球面上切于一个双叶双曲面的测地线}
+  \label{fig:208}
+\end{figure}
+
+“求积一个已知微分方程的主要困难在于引入方便的变量，而这是没有规则可循的。因此我们必须走相反的途径，先找一些值得注意的变换，再看哪一些问题可以成功地应用它们。”（雅可比的《动力学讲义》）。
+
+朗道和栗弗席兹的《力学》（见注 75）一书中列出了可用球、椭圆和抛物线坐标来分离变量的问题。
+
+% ============================================================
+% § 48 生成函数
+% ============================================================
+\section{\S 48\quad 生成函数}
+\label{sec:48}
+
+在本节中我们要对非自由典则变换造出生成函数这一工具。
+
+\subsection*{A\quad 生成函数 $S_2(\bm{P}, \bm{q})$}
+
+令 $g \colon \R^{2n} \to \R^{2n}$ 为一典则变换而且 $g(\bm{p}, \bm{q}) = (\bm{P}, \bm{Q})$。由典则变换的定义，$\R^{2n}$ 上的微分形式
+\[
+  \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q} = \dd S
+\]
+是某函数 $S(\bm{p}, \bm{q})$ 的全微分。如果可以取 $\bm{Q}, \bm{q}$ 为 $2n$ 个独立坐标，这典则变换就是自由的。这时函数 $S$ 可以用 $\bm{q}, \bm{Q}$ 表示并称为生成函数 $S_1(\bm{q}, \bm{Q})$。只要知道这个函数就可知道给出这个变换的 $2n$ 个函数，即由以下关系式来求出：
+\begin{equation}
+  \label{eq:48-1}
+  \bm{p} = \frac{\partial S_1(\bm{q}, \bm{Q})}{\partial\bm{q}}, \qquad
+  \bm{P} = -\frac{\partial S_1(\bm{q}, \bm{Q})}{\partial\bm{Q}}.
+\end{equation}
+
+但远非所有典则变换都是自由的。例如对于恒等变换，$\bm{q}$ 和 $\bm{Q} = \bm{q}$ 就是相关的。所以恒等变换不能由生成函数 $S_1(\bm{q}, \bm{Q})$ 给出。但是，我们可以应用勒让德变换以得出其它形式的生成函数。例如设可取 $\bm{P}, \bm{q}$ 为 $\R^{2n}$ 上的独立的局部坐标（即行列式 $\det(\partial(\bm{P}, \bm{q})/\partial(\bm{p}, \bm{q})) = \det(\partial\bm{P}/\partial\bm{p})$ 不为零）。于是有
+\[
+  \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q} = \dd S
+  \qquad\text{以及}\qquad
+  \bm{p}\,\dd\bm{q} + \bm{Q}\,\dd\bm{P} = \dd(\bm{P}\bm{Q} + S).
+\]
+把量 $\bm{P}\bm{Q} + S$ 用 $(\bm{P}, \bm{q})$ 表出也称为一个生成函数
+\[
+  S_2(\bm{P}, \bm{q}) = \bm{P}\bm{Q} + S(\bm{p}, \bm{q}).
+\]
+对于它，我们有
+\begin{equation}
+  \label{eq:48-2}
+  \bm{p} = \frac{\partial S_2(\bm{P}, \bm{q})}{\partial\bm{q}}, \qquad
+  \bm{Q} = \frac{\partial S_2(\bm{P}, \bm{q})}{\partial\bm{P}}.
+\end{equation}
+
+反之，若 $S_2(\bm{P}, \bm{q})$ 是使行列式 $\left.\det\left(\dfrac{\partial^2 S_2(\bm{P}, \bm{q})}{\partial\bm{P}\partial\bm{q}}\right)\right|_{\bm{P}_0,\bm{q}_0} \neq 0$ 的任意函数，则在点
+\[
+  \left(\bm{p}_0 = \left.\frac{\partial S_2(\bm{P}, \bm{q})}{\partial\bm{q}}\right|_{\bm{P}_0,\bm{q}_0},\ \bm{q}_0\right)
+\]
+附近，可以由方程~\eqref{eq:48-2} 的第一组求出 $\bm{P}$ 而得一个函数 $\bm{P}(\bm{p}, \bm{q})$（且 $\bm{P}(\bm{p}_0, \bm{q}_0) = \bm{P}_0$）。方程~\eqref{eq:48-2} 的第二组就定出 $\bm{Q}(\bm{p}, \bm{q})$，而映射 $(\bm{p}, \bm{q}) \mapsto (\bm{P}, \bm{Q})$ 是典则的（请证明！）。
+
+\begin{arnoldprob}
+  求恒等映射 $\bm{P} = \bm{p},\ \bm{Q} = \bm{q}$ 的生成函数 $S_2$。
+\end{arnoldprob}
+
+\begin{arnoldsol}
+  $\bm{P}\bm{q}$。
+\end{arnoldsol}
+
+\par\smallskip\noindent\textbf{注}\quad 生成函数 $S_2(\bm{P}, \bm{q})$ 很方便还因为~\eqref{eq:48-2} 中没有负号，而且只要记住恒等变换的生成函数是 $\bm{P}\bm{q}$，则它也很容易记。
+
+\subsection*{B\quad $2^n$ 个生成函数}
+
+不幸的是也不一定总能取 $\bm{P}, \bm{q}$ 为局部坐标；然而总可以取某一组 $n$ 个新坐标
+\[
+  \bm{P}_i = (P_{i_1}, \dots, P_{i_k}), \qquad \bm{Q}_j = (Q_{j_1}, \dots, Q_{j_{n-k}})
+\]
+和原有的 $\bm{q}$ 合为 $2n$ 个独立坐标。
+
+这里是把集 $(1, \dots, n)$ 分划为两个不相交子集 $(i_1, \dots, i_k)$ 和 $(j_1, \dots, j_{n-k})$；所以一共有 $2^n$ 个情况。
+
+\begin{theorem}
+  令 $g \colon \R^{2n} \to \R^{2n}$ 是由函数 $\bm{P}(\bm{p}, \bm{q}),\ \bm{Q}(\bm{p}, \bm{q})$ 给出的典则变换。在每点 $(\bm{p}_0, \bm{q}_0)$ 附近，$2^n$ 组函数 $(\bm{P}_i, \bm{Q}_j, \bm{q})$ 中至少有一组可以取为 $\R^{2n}$ 的独立坐标：
+  \[
+    \det\left(\frac{\partial(\bm{P}_i, \bm{Q}_j, \bm{q})}{\partial(\bm{p}_i, \bm{p}_j, \bm{q})}\right)
+    = \det\left(\frac{\partial(\bm{P}_i, \bm{Q}_j)}{\partial(\bm{p}_i, \bm{p}_j)}\right) \neq 0.
+  \]
+  在该点附近典则变换 $g$ 可以由函数
+  \[
+    S_3(\bm{P}_i, \bm{Q}_j, \bm{q}) = (\bm{P}_i, \bm{Q}_i) + \int \bm{p}\,\dd\bm{q} - \bm{P}\,\dd\bm{Q}
+  \]
+  通过以下关系式构造出来：
+  \begin{equation}
+    \label{eq:48-3}
+    \bm{p} = \frac{\partial S_3}{\partial\bm{q}}, \qquad
+    \bm{Q}_i = \frac{\partial S_3}{\partial\bm{P}_i}, \qquad
+    \bm{P}_j = -\frac{\partial S_3}{\partial\bm{Q}_j}.
+  \end{equation}
+  反之，若 $S_3(\bm{P}_i, \bm{Q}_j, \bm{q})$ 是任意使行列式 $\left.\det(\partial^2 S_3 / \partial\bm{R}\partial\bm{q})\right|_{\bm{R}_0,\bm{q}_0}$（$\bm{R} = (\bm{P}_i, \bm{Q}_j)$）不为零的函数，则~\eqref{eq:48-3} 式在点 $(\bm{p}_0, \bm{q}_0)$ 附近给出一个典则变换。
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig209.tex}
+  \caption{非退化性的检验}
+  \label{fig:209}
+\end{figure}
+
+\begin{proof}
+  定理的证明与前面给出的 $k = n$ 的情况几乎完全一样。只需验证在 $2^n$ 组 $(\bm{P}_i, \bm{Q}_j, \bm{q})$ 中有一组使行列式 $\det(\partial(\bm{P}_i, \bm{Q}_j) / \partial(\bm{p}_i, \bm{p}_j))$ 不为零就行了。
+
+  考虑以上典则变换 $g$ 在 $(\bm{p}_0, \bm{q}_0)$ 的微分。把 $\R^{2n}$ 的切空间与 $\R^{2n}$ 自己等同起来，$\dd g$ 可以看成是一个辛变换 $S \colon \R^{2n} \to \R^{2n}$。
+
+  考虑 $\R^{2n}$ 中的 $\bm{p}$ 坐标平面 $P$（即平面 $\bm{q} = 0$）（图~\ref{fig:209}）。它是零化 $n$-平面，其象 $SP$ 也是一个零化平面。把平面 $SP$ 按平行于其余坐标轴的方向投影到坐标平面 $\sigma = \{(\bm{p}_i, \bm{q}_j)\}$，即沿 $n$-维零化平面 $\bar{\sigma} = \{(\bm{p}_j, \bm{q}_i)\}$ 的方向投影。用 $T \colon SP \to \sigma$ 表示这个投影。
+
+  条件 $\det(\partial(\bm{P}_i, \bm{Q}_j) / \partial(\bm{p}_i, \bm{p}_j)) \neq 0$ 表示 $TS \colon P \to \sigma$ 非奇异。故 $TS$ 非奇异当且仅当 $T \colon SP \to \sigma$ 非奇异。换言之，零化平面 $SP$ 必须横截于零化坐标平面 $\bar{\sigma}$。但我们在 \S 41 中已证明了 $2^n$ 个零化坐标平面中至少有一个横截于 $SP$。这意味着 $2^n$ 个行列式中有一个非零。
+\end{proof}
+
+\begin{arnoldprob}
+  这一组 $2^n$ 类生成函数不能再少：任给这 $2^n$ 个行列式之一，至少有一典则变换只使它不为零\footnote{在不同的教本中，生成函数之类型少则为 $4$，多则到 $4^n$。}。
+\end{arnoldprob}
+
+\subsection*{C\quad 无穷小典则变换\footnote{参看 Arnold, Avez, [1] 附录 32, B. —— 日译本注}}
+
+现在考虑近于恒等映射的典则变换。其生成函数可取得近于 $\bm{P}\bm{q}$ 即恒等变换的生成函数。考虑可微地依赖于参数 $\varepsilon$ 的一族典则变换 $g_\varepsilon$，使其生成函数为
+\begin{equation}
+  \label{eq:48-4}
+  \bm{P}\bm{q} + \varepsilon S(\bm{P}, \bm{q}, \varepsilon), \qquad
+  \bm{p} = \bm{P} + \varepsilon\frac{\partial S}{\partial\bm{q}}, \qquad
+  \bm{Q} = \bm{q} + \varepsilon\frac{\partial S}{\partial\bm{P}}.
+\end{equation}
+
+\textbf{无穷小典则变换}即族 $g_\varepsilon$ 的等价类：两个族 $g_\varepsilon$ 与 $h_\varepsilon$ 若其差是高于一阶的小量 $|g_\varepsilon - h_\varepsilon| = O(\varepsilon^2)$（$\varepsilon \to 0$）就说是等价的。
+
+\begin{theorem}
+  无穷小典则变换满足哈密尔顿微分方程
+  \[
+    \left.\frac{\dd\bm{P}}{\dd\varepsilon}\right|_{\varepsilon=0} = -\frac{\partial H}{\partial\bm{q}}, \qquad
+    \left.\frac{\dd\bm{Q}}{\dd\varepsilon}\right|_{\varepsilon=0} = \frac{\partial H}{\partial\bm{p}},
+  \]
+  其哈密尔顿函数是 $H(\bm{p}, \bm{q}) = S(\bm{p}, \bm{q}, 0)$。
+\end{theorem}
+
+\begin{proof}
+  由~\eqref{eq:48-4}，当 $\varepsilon \to 0$ 时 $\bm{P} \to \bm{p}$ 即得。
+\end{proof}
+
+\begin{corollary}
+  相空间 $\R^{2n}$ 的一个单参数变换群满足哈密尔顿典则方程当且仅当这些变换是典则变换。
+\end{corollary}
+
+哈密尔顿函数 $H$ 称为“\textbf{无穷小典则变换的生成函数}”。我们注意到，与生成函数 $S$ 不同，$H$ 是相空间中点的函数，且与此变换不变地相关。
+
+函数 $H$ 的几何意义很简单。令 $x, y$ 为 $\R^{2n}$ 中的两点（图~\ref{fig:210}），$\gamma$ 是连接它们的一条曲线，$\partial\gamma = y - x$，考虑曲线 $\gamma$ 在变换 $g_\tau$（$0 \leqslant \tau \leqslant \varepsilon$）下的象；它们形成一个带 $\sigma(\varepsilon)$。现在考虑形式 $\omega^2 = \sum \dd p_i \wedge \dd q_i$ 在 $2$ 维链 $\sigma(\varepsilon)$ 上的积分，并且利用 $\partial\sigma = g_\varepsilon\gamma - \gamma + g_\tau y - g_\tau x$ 这一事实。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig210.tex}
+  \caption{哈密尔顿函数的几何意义}
+  \label{fig:210}
+\end{figure}
+
+\begin{arnoldprob}
+  证明
+  \[
+    \lim_{\varepsilon \to 0} \frac{1}{\varepsilon} \iint_{\sigma(\varepsilon)} \omega^2 = H(y) - H(x)
+  \]
+  存在而且不依赖于等价类 $g_\varepsilon$ 中代表元的取法。
+\end{arnoldprob}
+
+由此又一次得到熟知的
+
+\begin{corollary}
+  在典则变换下，典则方程的形状不变，哈密尔顿函数也相同。
+\end{corollary}
+
+\begin{proof}
+  我们已计算了哈密尔顿函数的变化而只用了无穷小典则变换和 $\R^{2n}$ 的辛构造——$\omega^2$。
+\end{proof}

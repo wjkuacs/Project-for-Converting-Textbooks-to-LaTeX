@@ -1,0 +1,73 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    xmode=log,
+    width=10.2cm,
+    height=6.8cm,
+    axis lines=left,
+    axis line style={-Stealth, thick},
+    xmin=10, xmax=5500,
+    ymin=4, ymax=10.2,
+    xtick={10,50,100,500,1000,5000},
+    xticklabels={$10$,$50$,$100$,$500$,$1000$,$5000$},
+    ytick={4,5,6,7,8,9,10},
+    xlabel={$T/\mathrm{K}\longrightarrow$},
+    ylabel={$C_P/(\mathrm{cal}\cdot\mathrm{mol}^{-1}\cdot\mathrm{deg}^{-1})\longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.10,0.5)}, anchor=south},
+    tick style={black, semithick},
+    no markers,
+  ]
+    % Reference equipartition levels (R = 1.9872 cal/(mol K))
+    \draw[black!60, densely dashed, thick] (axis cs:10,4.968) -- (axis cs:380,4.968);
+    \node[right, font=\small] at (axis cs:380,4.968) {$5R/2$};
+
+    \draw[black!60, densely dashed, thick] (axis cs:100,6.955) -- (axis cs:2400,6.955);
+    \node[right, font=\small] at (axis cs:2400,6.955) {$7R/2$};
+
+    \draw[black!60, densely dashed, thick] (axis cs:550,8.942) -- (axis cs:5000,8.942);
+    \node[left, font=\small] at (axis cs:550,8.942) {$9R/2$};
+
+    % HD (Theta_r = 64.3 K, Theta_v = 5225 K)
+    \addplot[blue!75!black, thick, smooth] coordinates {
+      (10,4.971) (12,4.983) (15,5.051) (18,5.207) (22,5.547) (26,5.963)
+      (30,6.361) (35,6.748) (40,6.988) (45,7.107) (50,7.147) (60,7.123)
+      (70,7.071) (85,7.018) (100,6.992) (150,6.967) (200,6.961) (300,6.958)
+      (400,6.957) (500,6.962) (600,6.981) (750,7.047) (900,7.158) (1100,7.350)
+      (1400,7.651) (1800,7.984) (2300,8.270) (3000,8.508) (4000,8.682) (5000,8.771)
+    };
+
+    % HT (Theta_r = 57.3 K, Theta_v = 4939 K)
+    \addplot[red!75!black, thick, densely dashed, smooth] coordinates {
+      (10,4.976) (12,5.007) (15,5.135) (18,5.379) (22,5.824) (26,6.284)
+      (30,6.660) (35,6.962) (40,7.105) (45,7.148) (50,7.140) (60,7.084)
+      (70,7.037) (85,6.998) (100,6.981) (150,6.964) (200,6.960) (300,6.957)
+      (400,6.958) (500,6.966) (600,6.991) (750,7.075) (900,7.205) (1100,7.415)
+      (1400,7.726) (1800,8.054) (2300,8.327) (3000,8.548) (4000,8.708) (5000,8.788)
+    };
+
+    % DT (Theta_r = 35.9 K, Theta_v = 3948 K)
+    \addplot[black, thick, dashdotted, smooth] coordinates {
+      (10,5.201) (12,5.498) (15,6.053) (18,6.553) (22,6.967) (26,7.126)
+      (30,7.147) (35,7.109) (40,7.063) (45,7.030) (50,7.008) (60,6.985)
+      (70,6.974) (85,6.967) (100,6.963) (150,6.958) (200,6.957) (300,6.957)
+      (400,6.966) (500,7.002) (600,7.075) (750,7.243) (900,7.443) (1100,7.703)
+      (1400,8.020) (1800,8.306) (2300,8.519) (3000,8.679) (4000,8.789) (5000,8.842)
+    };
+
+    % Labels at low T
+    \node[font=\small] at (axis cs:32,6.10) {DT};
+    \node[font=\small, text=red!75!black] at (axis cs:35,5.68) {HT};
+    \node[font=\small, text=blue!75!black] at (axis cs:38,5.28) {HD};
+    \draw[->, thin] (axis cs:28,6.10) -- (axis cs:18,6.40);
+    \draw[->, thin, red!75!black] (axis cs:31,5.72) -- (axis cs:22,5.88);
+    \draw[->, thin, blue!75!black] (axis cs:33,5.34) -- (axis cs:25,5.78);
+
+    % Labels at high T
+    \node[font=\small] at (axis cs:680,8.35) {DT};
+    \node[font=\small, text=red!75!black] at (axis cs:620,7.85) {HT};
+    \node[font=\small, text=blue!75!black] at (axis cs:2100,7.55) {HD};
+    \draw[->, thin] (axis cs:780,8.30) -- (axis cs:1250,7.90);
+    \draw[->, thin, red!75!black] (axis cs:720,7.82) -- (axis cs:1320,7.68);
+    \draw[->, thin, blue!75!black] (axis cs:1950,7.55) -- (axis cs:1550,7.78);
+  \end{axis}
+\end{tikzpicture}

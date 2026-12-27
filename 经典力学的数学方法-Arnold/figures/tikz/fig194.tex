@@ -1,0 +1,32 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.05]
+  % Source point q_0
+  \fill (0,0) circle (1.8pt) node[left] {$q_0$};
+
+  % Arc of \Phi_{q_0}(t)
+  \draw[thick, blue!75!black] (1.6,-1.1) .. controls (2.05,-0.3) and (2.05,0.6) .. (1.55,1.25);
+  \node[below, font=\small] at (1.6,-1.15) {$\Phi_{q_0}(t)$};
+
+  % Arc of \Phi_{q_0}(t+s)
+  \draw[thick, blue!75!black] (3.0,-1.35) .. controls (3.55,-0.4) and (3.55,0.75) .. (2.95,1.5);
+  \node[below, font=\small] at (3.0,-1.4) {$\Phi_{q_0}(t+s)$};
+
+  % Points q_t and q_{t+s}
+  \coordinate (Qt) at (1.94, 0.12);
+  \coordinate (Qts) at (3.41, 0.25);
+  \fill (Qt) circle (1.8pt) node[above left] {$q_t$};
+  \fill (Qts) circle (1.8pt) node[above right] {$q_{t+s}$};
+
+  % Ray from q_0 through q_t to q_{t+s}
+  \draw[thick, ->] (0,0) .. controls (0.9,0.18) and (1.4,0.15) .. (Qt);
+  \draw[thick, ->] (Qt) .. controls (2.5,0.2) and (2.95,0.23) .. (Qts);
+
+  % Contradiction: \Phi_{q_t}(s) intersecting \Phi_{q_0}(t+s) transversely
+  \draw[thick, red!75!black]
+    (Qt) ++(0.2, 0.05) ellipse [x radius=1.38, y radius=0.95, rotate=25];
+  \node[above right, font=\small, red!75!black] at (2.8, 1.05) {$\Phi_{q_t}(s)$};
+
+  % Shortcut ray reaching \Phi_{q_0}(t+s) strictly inside \Phi_{q_t}(s)
+  \coordinate (Qshort) at (3.37, -0.32);
+  \fill[red!75!black] (Qshort) circle (1.6pt);
+  \draw[dashed, ->, red!75!black] (Qt) -- (Qshort);
+\end{tikzpicture}

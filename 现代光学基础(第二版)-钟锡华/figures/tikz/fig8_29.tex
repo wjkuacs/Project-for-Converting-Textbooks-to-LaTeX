@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % Schematic representation of polarization interference (isochromatic) fringes in a stressed plate
+  \fill[black!85] (-2.4,-1.6) rectangle (2.4,1.6);
+  % Contour-like bright/dark bands around two stress centers
+  \foreach \r/\c in {1.35/gray!35, 1.1/black!80, 0.88/gray!55, 0.68/black!82, 0.5/gray!75, 0.34/black!85, 0.2/white} {
+    \draw[thick, \c] (-0.95,0.1) ellipse ({\r*1.1} and {\r*0.85});
+    \draw[thick, \c] (0.95,-0.1) ellipse ({\r*1.0} and {\r*0.8});
+  }
+  % Outer enclosing curved fringes
+  \foreach \s/\c in {1.45/gray!45, 1.65/gray!25} {
+    \draw[thick, \c] (0,0) ellipse ({\s*1.35} and {\s*0.78});
+  }
+  % Subtle border
+  \draw[thick, gray!40] (-2.4,-1.6) rectangle (2.4,1.6);
+\end{tikzpicture}

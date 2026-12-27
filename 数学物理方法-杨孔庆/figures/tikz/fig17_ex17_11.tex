@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=1.05, >=stealth]
+  \def\a{1.2}
+  \def\b{2.25}
+  \def\ang{38}
+
+  % Shaded annular sector region
+  \fill[blue!10] (\ang:\a) arc (\ang:0:\a) -- (0:\b) arc (0:\ang:\b) -- cycle;
+
+  % Arcs rho = a and rho = b
+  \draw[thick, color=blue!75!black] (0:\a) arc (0:\ang:\a);
+  \draw[thick, color=blue!75!black] (0:\b) arc (0:\ang:\b);
+
+  % Ray phi = 0 (rho axis) and ray phi = alpha
+  \draw[->, line width=0.75pt] (0,0) -- (3.15, 0) node[below, font=\small] {$\rho$};
+  \draw[line width=0.75pt] (0,0) -- (\ang:3.05);
+
+  % Angle arc alpha
+  \draw[thin] (0.42, 0) arc (0:\ang:0.42);
+  \node[font=\small] at ({0.58*cos(\ang/2)}, {0.58*sin(\ang/2)}) {$\alpha$};
+
+  % Labels O, a, b
+  \node[below left, font=\small] at (0,0) {$O$};
+  \node[below, font=\small] at (\a, -0.02) {$a$};
+  \node[below, font=\small] at (\b, -0.02) {$b$};
+\end{tikzpicture}

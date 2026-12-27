@@ -1,0 +1,1035 @@
+\chapter{费马原理与变折射率光学}
+
+\section{惠更斯原理}
+
+\subsection{原理内容}
+
+距今三百多年前，惠更斯提出了一个关于光波传播的理念，如图~\ref{fig:1.1} 所示，其大意如下：光扰动同时到达的空间曲面称为\textbf{波面}或\textbf{波前}，波前上的每一点可以被看作一个新的扰动中心，称其为\textbf{子波源}或\textbf{次波源}，次波源向四周激发次波；下一时刻的波前应当是这些大量次波面的公共切面，也称其为\textbf{包络面}；次波中心与其次波面上的那个切点的连线方向，给出了该处光传播方向，亦即\textbf{光射线方向}。根据惠更斯原理，人们可以由某一时刻 $(t)$ 的波前，用作图法导出下一时刻 $(t+\Delta t)$ 的波前，并确定波前上各点的光射线。这就是说，该原理解决了波前随时间在空间的传播问题。图~\ref{fig:1.2} 显示了光在非均匀介质中波前的推移，以及相应的光线弯曲，在这里上方介质中的波速大，下方介质中的波速小。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig1_1.tex}
+    \caption{说明惠更斯原理}\label{fig:1.1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig1_2.tex}
+    \caption{非均匀介质中光线弯曲}\label{fig:1.2}
+  \end{minipage}
+\end{figure}
+
+\subsection{评价}
+
+惠更斯（Christian Huygens, 1629—1695），荷兰物理学家、天文学家和数学家。青年时期与 R.~笛卡尔（1596—1650）等学界名流交往甚密。他在 1679 年向法国科学院的报告，和 1690 年出版的《论光》中，提出了光的波动理论，从几何学上给出了寻求光传播方向的普遍方法——被后人演绎并命名为\textbf{惠更斯原理}，如前面所述。惠更斯原理毕竟是历史上第一个关于波传播的原理，自然地有着许多重大的不足。比如，它不能回答光振幅或光强度的传播问题，它也不能回答光相位的传播问题，这是因为当时在惠更斯关于光波动的论述中，尚无空间周期性概念，即尚无光波长概念。对这些问题的进一步研究最终导致了光波衍射理论的形成。然而，惠更斯原理的精华是其次波概念——波场中的任意一点均可以被看作一个点源，它具有永恒的科学价值，至今依然被不时地引用，且适用于一切波场，包括光波、声波、水波，等等。图~\ref{fig:1.4} 是一张水波盘实验示意图，在浅水表面波传播的前方，设置一个狭缝；当狭缝足够窄时，凸显出狭缝小孔处成为一个次波源，以此为中心向前激发一个发散型波前。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.38\textwidth}
+    \centering
+    % TODO: 人物肖像图，当前以矢量卡片占位
+    \input{figures/tikz/fig1_3.tex}
+    \caption{惠更斯（C. Huygens, 1629—1695）}\label{fig:1.3}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.56\textwidth}
+    \centering
+    % TODO: 原书为水波盘实验照片，当前以原生TikZ波动示意图重绘
+    \input{figures/tikz/fig1_4.tex}
+    \caption{水波盘实验：显示次波源的存在}\label{fig:1.4}
+  \end{minipage}
+\end{figure}
+
+\subsection{导出折射定律}
+
+我们知道，作为几何光学基础的是三个实验定律，即光在均匀介质中的直线传播定律，光在介质界面的反射定律和折射定律。而应用惠更斯原理，可以粗略地说明直线传播定律，可以成功地解释反射定律和折射定律。这里，我们仅给出惠更斯原理对折射定律的解释。
+
+如图~\ref{fig:1.5} 所示，设两种介质的界面为平面，在上方介质中光速为 $v_1$，在下方介质中光速为 $v_2$；一束平行光射向界面，入射角为 $i_1$，图中显示的这一组光线，其入射面是重合的，均为纸面。惠更斯原理是怎样分析光束的折射过程呢？首先，任选一个与入射光束正交的平面 $(ABC)$ 作为波前。该波前上经 $C$ 点的光线到达入射点 $C'$ 所需的时间为 $\Delta t = \overline{CC'}/v_1$；同时，波前上的 $A$ 点作为次波源，已经产生次波以 $v_2$ 速度进入介质 2，故该次波面的半径为 $\rho_A = v_2 \Delta t$；当然，在这段 $\Delta t$ 时间中，波前上经 $B$ 点的光线，先以 $v_1$ 速度传播到入射点 $B_0$，再以 $B_0$ 点为源产生次波，以 $v_2$ 速度进入介质 2，并有相应地按比例缩小了的次波球面半径 $\rho_B$。接着，对这一系列同时出现的次波面作一个公切面 $(A'B'C')$，它便是存在于介质 2 中的一个宏观波前。几何上不难证明，由 $C'$ 点向半径为 $\rho_A$ 的半圆周所作的切线 $C'A'$，必定也相切于那些按比例缩小了的一系列半圆周。回归到三维空间中，图中的那些半圆周实际上代表的是一个半圆柱面，公切线 $(A'B'C')$ 实际上代表的是垂直纸面的一个平面波前。最后，连接次波中心与相应的切点，分别得到折射光线 $AA'$、$B_0B'$、$\cdots$，形成了一束平行折射光束，相应的折射角为 $i_2$。现在，让我们定量考察折射角 $i_2$ 与入射角 $i_1$ 的关系：
+\[
+  \sin i_1 = \frac{\overline{CC'}}{\overline{AC'}}, \qquad \sin i_2 = \frac{\rho_A}{\overline{AC'}},
+\]
+注意到 $\overline{CC'} = v_1 \Delta t$，$\rho_A = v_2 \Delta t$，于是
+\begin{equation}
+  \frac{\sin i_1}{\sin i_2} = \frac{v_1}{v_2} = \mathrm{const}. \label{eq:1.1}
+\end{equation}
+这表明，入射角正弦与折射角正弦之比值等于波速之比值，与入射角的大小无关，这也正是实验上确立的折射定律的结果。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_5.tex}
+  \caption{导出折射定律}\label{fig:1.5}
+\end{figure}
+
+\subsection{折射定律与光速比}
+
+基于波动理念的惠更斯原理对光的折射理论的新贡献是，将光线方向的偏折与光速的变化联系起来。当光束从空气射向水面或玻璃表面时，折射角变小，即折射光束更靠近法线，按式~\eqref{eq:1.1}，这表明光在这类介质中的波速小于在空气中的传播速度，即 $v_1 > v_2$。这时通常称介质 2 为\textbf{光密介质}（相对于介质 1），介质 1 为\textbf{光疏介质}（相对于介质 2）。历史上，当时盛行的光的微粒说也解释了折射定律，且与速度比联系起来。按微粒说，当光粒子流射向光密介质时，受到一个与界面正交的法向力且指向光密介质。于是，光粒子的水平速度分量不变，$v_{2x} = v_{1x}$，而垂直速度分量增加了，$v_{2y} > v_{1y}$，致使折射方向更靠近法线，即折射角 $i_2$ 小于入射角 $i_1$，进而利用矢量图可容易地导出
+\[
+  \frac{\sin i_1}{\sin i_2} = \frac{v_2}{v_1} = \mathrm{const}.
+\]
+可见，在折射定律与速度比的关系上，波动说与微粒说的结论正巧相背。波动说是 $v_1/v_2$，微粒说是 $v_2/v_1$。那么，在折射角变小的光密介质中，光速究竟是变大了还是变小了？这只能由光速测量的实验加以判决。两位法国实验物理学家，傅科和斐索于 1850 年前后采用旋转镜法，比较了光在空气和水中的速度，两人几乎同时宣布：空气中的光速大于水中的光速。无疑，光的波动理论的正确性又一次得到实验的证认。
+
+\section{折射率}
+
+\subsection{定义}
+
+折射率是一个关于介质材料光学性能的重要参数，它源于折射定律，参见图~\ref{fig:1.6}，
+\begin{equation}
+  \frac{\sin i_1}{\sin i_2} = n_{12} = \frac{n_2}{n_1}, \label{eq:1.2}
+\end{equation}
+人们更喜欢写成不变量形式如下，
+\begin{equation}
+  n_1 \sin i_1 = n_2 \sin i_2. \label{eq:1.3}
+\end{equation}
+这里，$n_{12}$ 称作介质 2 对于介质 1 的相对折射率，$n_1$ 是介质 1 对真空的相对折射率，$n_2$ 是介质 2 对真空的相对折射率。通常省略“相对”一词，直呼折射率。当然，真空折射率为 1。比如，冕牌玻璃 $n = 1.520$，水 $n = 1.333$，空气 $n = 1.000$，对空气折射率的精确测量结果是，在标准状态下空气折射率为 $1.000\,292$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_6.tex}
+  \caption{折射定律}\label{fig:1.6}
+\end{figure}
+
+\subsection{夫琅禾费谱线}
+
+表~\ref{tab:1.1} 列出被广泛引用的几条夫琅禾费特征谱线——包括其标识符号、化学元素、波长、色视觉以及其相对于四种光学玻璃的折射率。
+
+\begin{table}[htbp]
+  \centering
+  \caption{几条夫琅禾费特征谱线及其在不同光学玻璃中的折射率}\label{tab:1.1}
+  \begin{tabular}{cccccccc}
+    \toprule
+    标识符号 & 化学元素 & 波长/nm & 色视觉 & 冕牌玻璃 & 轻火石 & 重火石 & 特重火石 \\
+    \midrule
+    C & H  & 656.3 & 红 & 1.520\,42 & 1.572\,08 & 1.666\,50 & 1.713\,03 \\
+    D & Na & 589.2 & 黄 & 1.523\,00 & 1.576\,00 & 1.670\,50 & 1.720\,00 \\
+    F & H  & 486.1 & 蓝 & 1.529\,33 & 1.586\,06 & 1.680\,59 & 1.737\,80 \\
+    G & H  & 434.0 & 紫 & 1.534\,35 & 1.594\,41 & 1.688\,82 & 1.753\,24 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{色散}
+
+从表~\ref{tab:1.1} 中，我们注意到，一种介质对不同波长的光具有不同的折射率，这被称作\textbf{色散}（color dispersion）。因此，一束白光经界面折射，就被分散为不同颜色的光束，如图~\ref{fig:1.7} 所示。棱镜分光是先后两次折射的色散效应。大气中出现的虹霓是阳光经大量水滴的折射而产生的色散现象。在家庭居室中也有可能出现色散现象。比如，当晨光照射居室，你可能发觉墙壁上某处呈现一彩色光带，那可能是哪块磨边镜面引起的色散，因为镜面的棱形边缘就是一块背面为反射面的棱镜，阳光经折射、反射再折射而返回，二次折射产生更为明显的色散效应。又比如，装饰灯具上悬挂着的一组多面水晶球，在灯光的映照下，呈现五光十色，斑斓闪烁，十分美观。水晶的色散明显地强于玻璃或有机玻璃。是否有耀眼的彩色光斑，可以作为辨认真假水晶体的一种方法。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_7.tex}
+  \caption{折射导致色散，反射无色散；图中 F、D、C 表示不同的光波长，见表~\ref{tab:1.1}}\label{fig:1.7}
+\end{figure}
+
+\subsection{正常色散}
+
+在表~\ref{tab:1.1} 中我们也注意到，介质折射率随波长的变化是：随波长增加而折射率减少，如图~\ref{fig:1.8} 所示。一般透明介质在可见光波段均是如此，这被称作\textbf{正常色散}（normal dispersion）。图~\ref{fig:1.9} 显示石英的正常色散曲线。
+
+\begin{definition}[色散本领]
+度量色散效应大小的物理量是\textbf{色散本领}（dispersive power），它被定义为
+\begin{equation}
+  \Delta = \frac{n_{\mathrm{F}} - n_{\mathrm{C}}}{n_{\mathrm{D}} - 1}, \label{eq:1.4}
+\end{equation}
+其中下标 F、D、C 表示夫琅禾费特征谱线。
+\end{definition}
+
+比如，对于冕牌玻璃，其色散本领为
+\[
+  \Delta = \frac{1.529\,33 - 1.520\,42}{1.523\,00 - 1} = \frac{0.008\,91}{0.523\,00} \approx \frac{1}{59},
+\]
+对于轻火石、重火石和特重火石，其色散本领分别为 $\Delta_1 \approx \frac{1}{42}$，$\Delta_2 \approx \frac{1}{48}$，$\Delta_3 \approx \frac{1}{29}$。看来，选取高折射率、高色散本领的特重火石玻璃制作棱镜，用于棱镜光谱仪是最有利的。有些文献上，取色散本领的倒数值来度量色散，它被称作\textbf{色散率}（dispersive index）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.36\textwidth}
+    \centering
+    \input{figures/tikz/fig1_8.tex}
+    \caption{正常色散}\label{fig:1.8}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.58\textwidth}
+    \centering
+    \input{figures/tikz/fig1_9.tex}
+    \caption{石英的色散曲线}\label{fig:1.9}
+  \end{minipage}
+\end{figure}
+
+\subsection{折射率与光速比}
+
+基于波动理念而形成的惠更斯原理，将赋予折射率以更为丰富的物理意义。让我们联系由惠更斯原理导出的折射定律~\eqref{eq:1.1} 式与折射定律的原始形式~\eqref{eq:1.2}，
+\[
+  \frac{\sin i_1}{\sin i_2} = \frac{v_1}{v_2}, \qquad \frac{\sin i_1}{\sin i_2} = \frac{n_2}{n_1},
+\]
+得到 $n_2/n_1 = v_1/v_2$。设入射方为真空，则 $n_1 = 1$，$v_1 = c$（真空中的光速）。于是，有
+\begin{equation}
+  n = \frac{c}{v} \quad \text{或} \quad v = \frac{c}{n}. \label{eq:1.5}
+\end{equation}
+这表明，介质折射率等于真空中光速与该介质中光速之比值，或者说，介质中光速值等于真空中光速值除以折射率。比如，光在水中的传播速度 $v = 3 \times 10^8\,\mathrm{m/s} \times 3/4 \approx 2.25 \times 10^8\,\mathrm{m/s}$。因此，前面论及的色散关系 $n(\lambda)$ 也可以表达为 $v(\lambda)$，即不同波长的光在同一介质中的传播速度是不同的。红光速度大于蓝光速度，这是正常色散。
+
+\subsection{折射率与波长比}
+
+我们知道，扰动在空间传播而形成波动。波速 $v$ 值等于扰动的时间频率 $f$ 与波动的空间周期即波长 $\lambda$ 的乘积，$v = f\lambda$。关于波速的这个关系式是一个运动学意义上的公式，与波形成和传播的动力学机制无关，它适用于一切波动。对于光波，真空中的光速被表示为 $c = f_0 \lambda_0$，介质中的光速被表示为 $v = f\lambda$。这里，$\lambda_0$、$\lambda$ 分别是光源发射的某一特征谱线在真空中或介质中的波长。据此，关系式~\eqref{eq:1.5} 被进一步表示为
+\[
+  n = \frac{f_0 \lambda_0}{f \lambda},
+\]
+问题是，介质中的光频 $f$ 是否等于真空中的光频 $f_0$？在线性介质的光场中，光扰动的时间频率仅由光源决定，它与波赖以传播的介质无关。这就是说，同一谱线的光波在不同介质中虽然有不同的速度，但其频率是不会改变的，均同于真空中的光频，即 $f = f_0$。因此，人们也称扰动频率为光源的本征频率。于是，在上式中消去光频，我们得到
+\begin{equation}
+  n = \frac{\lambda_0}{\lambda} \quad \text{或} \quad \lambda = \frac{\lambda_0}{n}. \label{eq:1.6}
+\end{equation}
+这表明，介质折射率等于同一谱线在真空中波长与在该介质中波长之比值。折射率值大于 1，表明在介质中光波长变短了。
+
+\begin{remark}[讨论——关于色视觉]
+一光源发射一光束，在空气中的波长为 $600\,\mathrm{nm}$，看起来它呈橙色。当这个光源置于水中时这束光的波长为多少？潜水员观察到的这束光呈何种颜色？
+
+考量到水的折射率为 $4/3$，故此束光在水中的波长为
+\[
+  \lambda = 600\,\mathrm{nm} \times 3/4 = 450\,\mathrm{nm}.
+\]
+不过，水下观察者对这束光的色视觉依然为橙色，而不是蓝色。须知，对视网膜上的视觉细胞直接地起作用的是光扰动，因此，决定色视觉的是扰动频率，而不是波长。根据光源扰动频率的本征性，水下这束光作用于视网膜上的频率与空气中的情形是相同的，故色视觉不会被改变。如果一定要以波长语言间接地理解这一点，那也应该是眼球腔中的光波长，而不是水中的光波长。显然，眼球腔中的介质没有变化，故球腔中的光波长不变，色视觉不变。总之，光与物质的相互作用、光与一切接收器的相互作用，归根结底，是光扰动与物质的相互作用。这一概念具有普遍意义。
+\end{remark}
+
+\section{光程}
+
+\subsection{定义}
+
+\begin{definition}[光程]
+普遍地说，光线路径的几何长度与所经过的介质折射率的乘积，被定义为\textbf{光程}（optical path）。
+\end{definition}
+
+视不同场合，给出光程的定量表达式如下。参见图~\ref{fig:1.10} 所示，在均匀介质中，光线经 $Q$ 点到达 $P$ 点的光程为
+\begin{equation}
+  L(QP) = nl. \label{eq:1.7}
+\end{equation}
+在介质分区均匀的场合，比如透镜或透镜组，光程为
+\begin{equation}
+  L(QP) = n_1 l_1 + n_2 l_2 + \cdots = \sum n_i l_i. \label{eq:1.8}
+\end{equation}
+在变折射率介质中，光线弯曲，光程计算从上式求和表示过渡到积分表达式，
+\begin{equation}
+  L(QP) = \int_{Q\,(l)}^{P} n(\boldsymbol{r})\,\mathrm{d}s, \label{eq:1.9}
+\end{equation}
+这是一个路径积分，其中 $\boldsymbol{r}$ 是空间点的位置矢量，$n(\boldsymbol{r})$ 是随位置而变化的介质折射率。
+
+光程的物理意义，可从光程与相位差、光程与时差的关系中获得初步认识。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_10.tex}
+  \caption{各种场合下的光程计算。(a) 均匀介质，(b) 介质分区均匀，(c) 变折射率场合}\label{fig:1.10}
+\end{figure}
+
+\subsection{光程与相位差}
+
+如图~\ref{fig:1.11} 所示，考察一列光波，其经 $Q$ 点的光线先后通过 $M, N, \cdots$ 而到达 $P$ 点。我们知道，沿波传播方向，各点扰动的相位是逐点落后的，其倍率为 $2\pi/\lambda$。于是，$P$、$Q$ 两点扰动的相位差为
+\[
+  \varphi(P) - \varphi(Q) = -\left(\frac{2\pi}{\lambda_1}l_1 + \frac{2\pi}{\lambda_2}l_2 + \cdots\right) = -2\pi \sum \frac{l_i}{\lambda_i},
+\]
+借用式~\eqref{eq:1.6}，将不同介质中的波长 $\lambda_i$ 统统换算为真空中的光波长 $\lambda_0$，于是上式简缩为
+\[
+  \varphi(P) - \varphi(Q) = -\frac{2\pi}{\lambda_0} \sum n_i l_i,
+\]
+这里求和项正是光程 $L(QP)$，最后写成
+\begin{equation}
+  \varphi(P) - \varphi(Q) = -\frac{2\pi}{\lambda_0} L(QP). \label{eq:1.10}
+\end{equation}
+这是一个由光程表达相位差的最简洁且普遍适用的公式。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_11.tex}
+  \caption{由光程导出相位差}\label{fig:1.11}
+\end{figure}
+
+\subsection{光程与时差}
+
+光速有限，光传播需要时间。光扰动经 $Q$ 到达 $P$ 点的时间为
+\[
+  t_P - t_Q = \sum \Delta t_i = \sum \frac{l_i}{v_i};
+\]
+借用式~\eqref{eq:1.5}，将介质中的光速 $v_i$ 统统换算为真空中的光速 $c$，于是上式简缩为
+\[
+  t_P - t_Q = \frac{1}{c} \sum n_i l_i,
+\]
+其中求和项正是光程 $L(QP)$，最后写成
+\begin{equation}
+  t_P - t_Q = \frac{1}{c} L(QP) \quad \text{或} \quad L(QP) = c(t_P - t_Q). \label{eq:1.11}
+\end{equation}
+这是一个由光程表达时差即传播时间的简洁公式。由此，我们可以从另一角度认识光程——光线经历 $Q, P$ 两点的光程，等于传播时间 $\Delta t$ 乘以真空光速 $c$，虽然光线实际上传播在介质中。
+
+\subsection{反射光束、折射光束的等光程性}
+
+如果，我们采用光程语言审视反射定律和折射定律，则发现反射定律给出的反射光束的方向满足等光程性，即在图~\ref{fig:1.12} 中
+\begin{equation}
+  L(A_1 A A_1') = L(B_1 B B_1') = L(C_1 C C_1'), \label{eq:1.12}
+\end{equation}
+这里，$(A_1, B_1, C_1)$、$(A_1', B_1', C_1')$ 分别处于入射光束和反射光束的正交截面即等相面上。若反射角 $i'$ 不等于入射角 $i$，则以上等光程性不成立。同样地我们可以证明，满足折射定律的折射光束的方向也具有等光程性，即
+\begin{equation}
+  L(A_1 A A_2) = L(B_1 B B_2) = L(C_1 C C_2), \label{eq:1.13}
+\end{equation}
+这里 $(A_2, B_2, C_2)$ 处于折射光束的正交截面上。若折射角 $i_2$ 不满足折射定律 $n_2 \sin i_2 = n_1 \sin i_1$，则以上等光程性不成立。等式~\eqref{eq:1.12} 和~\eqref{eq:1.13} 的证明留给读者自己完成。
+
+总之，反射定律、折射定律给出的反射光束或折射光束的方向，与等光程性的要求是一致的。或者说，人们可以从等光程要求出发，导出反射定律和折射定律。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_12.tex}
+  \caption{反射、折射方向满足等光程性}\label{fig:1.12}
+\end{figure}
+
+\section{费马原理}
+
+\subsection{表述}
+
+费马原理是一个描述光线传播行为的原理。参见图~\ref{fig:1.13}，光场中从 $Q$ 点到 $P$ 点有一条实际光线 $(l_0)$，如果从纯几何的眼光看，从 $Q$ 点到 $P$ 点有各种可能的路径，姑且称其为虚拟路径 $(l)$。可以想见，唯一的光线路径与其邻近众多的虚拟路径相比较，一定有其特殊的品性。这个特性由\textbf{费马原理}给予表述：\textbf{光线沿光程为平稳值的路径而传播}，即
+\[
+  \int_{Q\,(l_0)}^{P} n(\boldsymbol{r})\,\mathrm{d}s = \text{平稳值}.
+\]
+
+我们知道，路径积分为平稳值概念，是与邻近路径积分值相比较而言的。这有三种基本涵义：
+\begin{itemize}
+  \item \textbf{极小值}——这是常见情形；
+  \item \textbf{极大值}——这是个别情形；
+  \item \textbf{常数}——成像系统中物像关系属此情形。
+\end{itemize}
+图~\ref{fig:1.14} 前面三个图是平稳值三种基本涵义的示意图，第四个图表示上述基本状态的某种混合。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.30\textwidth}
+    \centering
+    \input{figures/tikz/fig1_13.tex}
+    \caption{说明费马原理}\label{fig:1.13}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.66\textwidth}
+    \centering
+    \input{figures/tikz/fig1_14.tex}
+    \caption{光程为平稳值的典型情形}\label{fig:1.14}
+  \end{minipage}
+\end{figure}
+
+\subsection{数学表达式}
+
+路径积分
+\[
+  L(QP) = \int_{Q\,(l)}^{P} n(\boldsymbol{r})\,\mathrm{d}s = L(l)
+\]
+是路径 $(l)$ 的函数，这在数学上被称为\textbf{泛函}或\textbf{程函}。泛函为平稳值要求其“变分为零”，即
+\begin{equation}
+  \delta \int_{Q}^{P} n(\boldsymbol{r})\,\mathrm{d}s = 0 \quad \text{或} \quad \delta L(l) = 0. \label{eq:1.14}
+\end{equation}
+它是变分方程，旨在求出平稳值路径。费马原理的数学表达式就是它。这里 $\delta$ 是变分算符，其运算功能类似于一元函数中的微分算符。
+
+\subsection{导出反射定律}
+
+由费马原理可轻易地导出光在均匀介质中的直线传播定律，因为在欧氏空间中两点之间以直线路径为最短，乘以常数折射率成为最短光程，故满足费马原理。借助图~\ref{fig:1.15} 用以导出光的反射定律。其中入射点 $M$ 为待求的位置，以满足光程 $L(QMP)$ 为极值。为此，引入 $Q$ 点的镜像对称点 $Q'$，于是，角 $\alpha = \beta$。光程 $L(QM) = L(Q'M)$，故光程 $L(QMP) = L(Q'MP)$。显然，此光程成为极小值的条件是 $Q'MP$ 为一条直线而不是折线。由此导出 $\alpha' = \beta = \alpha$，进而有 $i' = i$，即反射角等于入射角。这是 $Q, M, P$ 同处于一个入射面内的情况。如果选择入射点 $M'$ 在此入射面以外，则不难从几何上论证，光程 $L(QM'P)$ 总是大于光程 $L(QMP)$。换句话说，与此入射面以外的所有路径相比较，入射面内的光程为最短光程。总之，由费马原理可以导出关于反射定律的两个要点：反射线与入射线同在一个入射面内；反射角等于入射角。且知，符合反射定律的光线为最短光程。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_15.tex}
+  \caption{导出反射定律}\label{fig:1.15}
+\end{figure}
+
+\subsection{导出折射定律}
+
+如图~\ref{fig:1.16} 所示，设定 $Q$ 点和 $P$ 点，待求入射点 $M$ 的位置以满足光程 $L(QMP)$ 为极值的要求。首先，由 $Q, P$ 出发分别向界面作垂线，相应的垂足为 $A, B$，高度为 $a, b$。于是，$\overline{QA}$ 与 $\overline{PB}$ 两条平行线构成一个平面，且垂直于界面。接着，在 $AB$ 线上选择一个动点 $M$ 作为待定的入射点，设 $\overline{AM} = x$，于是，$\overline{MB} = d - x$。考察光程
+\begin{align*}
+  L(QMP) &= n_1 \overline{QM} + n_2 \overline{MP} \\
+         &= n_1 \sqrt{a^2 + x^2} + n_2 \sqrt{b^2 + (d - x)^2} = L(x),
+\end{align*}
+于是，普遍的变分方程 $\delta L = 0$，在目前这一特殊情况下被简化为一元微分方程，
+\[
+  \frac{\mathrm{d}L(x)}{\mathrm{d}x} = 0,
+\]
+即
+\[
+  \frac{1}{2} n_1 \frac{1}{\sqrt{a^2 + x^2}} \cdot 2x - \frac{1}{2} n_2 \frac{1}{\sqrt{b^2 + (d - x)^2}} \cdot 2(d - x) = 0,
+\]
+有
+\[
+  n_1 \frac{x}{\sqrt{a^2 + x^2}} = n_2 \frac{d - x}{\sqrt{b^2 + (d - x)^2}},
+\]
+在图~\ref{fig:1.16} 中，我们注意到 $\sin i_1 = x/\sqrt{a^2 + x^2}$，$\sin i_2 = (d - x)/\sqrt{b^2 + (d - x)^2}$，故上式给出
+\[
+  n_1 \sin i_1 = n_2 \sin i_2,
+\]
+这正是实验上总结出来的光的折射定律。
+
+综上所述，由费马原理可以导出关于几何光学的三个实验定律。在这个意义上说，费马原理是这三个实验定律在理论上的最高概括。可以预料，凡是基于这三个实验定律而推演并研究的各种光线传播问题，比如成像问题，皆可以由费马原理出发而得以解决。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_16.tex}
+  \caption{导出折射定律}\label{fig:1.16}
+\end{figure}
+
+\section{费马原理与成像}
+
+\subsection{物像等光程性}
+
+成像光学系统有放大镜、目镜、望远镜和显微镜等一类助视光学仪器，以及照相机、投影机和摄像机等。成像是光传播研究中的基本问题之一。图~\ref{fig:1.17} 是一个抽象化的成像系统，借此给出普遍的成像概念（image formation）。由物点 $Q$ 发出一列球面波或称之为同心光束，经系统变换成为另一列球面波或另一个同心光束，则出射同心光束的中心被定义为像点。因此，我们说，成像过程是一个对同心光束实现共轭变换的过程，即
+\[
+  \text{光线}(QM_1) \longrightarrow \text{光线}(N_1 Q'), \quad
+  \text{光线}(QM_2) \longrightarrow \text{光线}(N_2 Q'), \quad \cdots, \quad
+  \text{光线}(QM_i) \longrightarrow \text{光线}(N_i Q').
+\]
+这一系列连续密集的光线，$(QM_1 N_1 Q')$, $(QM_2 N_2 Q')$, $\cdots$, $(QM_i N_i Q')$，起始于同一物点 $Q$，会聚于同一像点 $Q'$，其中每条光线均遵循费马原理，其光程均为平稳值。平稳值三种基本状态中的极小或极大情形，在目前是不可能出现的。因为，如果其中某条光线光程是极小或极大，则意味着其邻近那些实际上已经存在的众多光线不处于平稳值，这是违背费马原理的。因此，结论只能是，从物点到像点的各光线的光程是彼此相等的，即
+\begin{equation}
+  L(QM_1 N_1 Q') = L(QM_2 N_2 Q') = \cdots = L(QM_i N_i Q'). \label{eq:1.15}
+\end{equation}
+这被称为\textbf{物像等光程性}，它是费马原理的一个重要推论。以上我们采用反证法得到这个结论。我们也可以采用球面波概念以证明物像等光程性。参见图~\ref{fig:1.17}，注意那两个分别以物点 $Q$ 和像点 $Q'$ 为中心的辅助球面 $\Sigma_0$ 和 $\Sigma'$，它俩均为等相面，设 $\Sigma_0$ 上各点相位为 $\varphi_0$，$\Sigma'$ 上各点相位为 $\varphi'$。不管从 $\Sigma_0$ 面到 $\Sigma'$ 面的各条光线的路径是多么曲折，利用光程与相位差之间的对应关系，可以肯定其间各光线的光程是相等的，即
+\[
+  L(M_{10} M_1 N_1 N_1') = L(M_{20} M_2 N_2 N_2') = \cdots = L(M_{i0} M_i N_i N_i'),
+\]
+再加上前、后两段光程，由于系同一球面 $\Sigma_0$ 或 $\Sigma'$，故前段各光程是相等的，后段添加的各光程也是彼此相等的。最终导致全光程彼此相等。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig1_17.tex}
+    \caption{物像等光程性}\label{fig:1.17}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.44\textwidth}
+    \centering
+    \input{figures/tikz/fig1_18.tex}
+    \caption{虚光程的计算}\label{fig:1.18}
+  \end{minipage}
+\end{figure}
+
+物像等光程性将是否成像与是否等光程两者对应起来，即
+\[
+  \text{严格等光程} \Longleftrightarrow \text{严格成像；}\quad
+  \text{近似等光程} \Longleftrightarrow \text{近似成像；}\quad
+  \text{非等光程} \Longleftrightarrow \text{不成像。}
+\]
+换句话说，有了物像等光程性这个结论，人们便将“成像”问题的研究推进到实际上可运算可操作的理论境界。随后讨论的球面折射、反射成像问题将清楚地显示这一点。
+
+最后尚须说明一点，关于出现虚像情形时的物像等光程性的表达式，参见图~\ref{fig:1.18}，这应当是
+\begin{equation}
+  L(QM_1 N_1) - L(N_1 Q') = L(QM_2 N_2) - L(N_2 Q') = \cdots = L(QM_i N_i) - L(N_i Q'), \label{eq:1.16}
+\end{equation}
+这就是说，在物像等光程性表达式中，那段由出射点 $N_i$ 向像点 $Q'$ 后延的虚光程应取负值，且光程计算中的折射率应取像方折射率 $n'$，即 $L(N_i Q') = n' \cdot \overline{N_i Q'}$。这些结论不妨留给读者自己推证。
+
+\subsection{导出球面折射傍轴成像公式}
+
+如图~\ref{fig:1.19} 所示，物方折射率为 $n$，像方折射率为 $n'$，界面为球面，球心在 $C$ 点，半径为 $r$。设一点源 $Q$ 发出一同心光束。根据轴对称性，$Q$ 点与球心 $C$ 点的连线是一条实际存在的光线（轴光线）。考察出射倾角为 $u$ 的任一斜光线，经界面折射与轴光线相交于 $Q'$ 点。一般说来，光程 $L(QMQ')$ 是 $\Delta$ 和 $x$ 的函数，表示成 $L(\Delta, x)$。这里 $\Delta$ 是入射点 $M$ 对轴光线的垂足与球顶点 $O$ 的距离，它与倾角 $u$ 或垂线长度 $h$ 值一一对应；$x$ 是交点 $Q'$ 与顶点的距离。眼下我们还不能轻易地肯定 $Q'$ 点是像点，只有当光程 $L(\Delta, x)$ 与 $\Delta$ 无关，即满足等光程要求
+\[
+  L(QMQ') = L(QOQ'),
+\]
+$Q'$ 才成为像点，$x$ 也就成为像距。为此，考量光程
+\begin{align*}
+  L(QMQ') &= n\overline{QM} + n'\overline{MQ'} = n\sqrt{(s + \Delta)^2 + h^2} + n'\sqrt{(x - \Delta)^2 + h^2}, \\
+  L(QOQ') &= ns + n'x,
+\end{align*}
+看得出来，在等光程的要求下，一般而言 $x$ 是 $\Delta$ 的函数，这意味着不同倾角的光线交于不同位置，也就是不成像。然而在傍轴小倾角条件下，有 $\Delta \ll s, r, x$，于是产生近似结果，
+\[
+  h^2 \approx 2r\Delta, \qquad
+  \sqrt{(s + \Delta)^2 + h^2} \approx s\left(1 + \frac{r+s}{s^2}\Delta\right), \qquad
+  \sqrt{(x - \Delta)^2 + h^2} \approx x\left(1 + \frac{r-x}{x^2}\Delta\right),
+\]
+代入等光程方程，
+\begin{align*}
+  ns\left(1 + \frac{r+s}{s^2}\Delta\right) + n'x\left(1 + \frac{r-x}{x^2}\Delta\right) &= ns + n'x, \\
+  n\frac{r+s}{s}\Delta &= -n'\frac{r-x}{x}\Delta \qquad (\Delta \text{ 恰巧被消除！}), \\
+  n\frac{r+s}{s} &= -n'\frac{r-x}{x}, \\
+  \frac{n}{s} + \frac{n'}{x} &= \frac{n' - n}{r}.
+\end{align*}
+至此，我们终于发现，在傍轴条件下由物点发出的一窄光束，经单球面折射可近似成像于 $Q'$ 点，其坐标 $x$ 就成为像距，表示为 $s'$，即物像距公式为
+\begin{equation}
+  \frac{n}{s} + \frac{n'}{s'} = \frac{n' - n}{r}. \label{eq:1.17}
+\end{equation}
+令物距 $s \to \infty$，相当于平行光束入射，对应的像距就是单球面折射时的像方焦距或称后焦距 $f'$，
+\begin{equation}
+  f' = \frac{n'}{n' - n}r, \label{eq:1.18}
+\end{equation}
+令像距 $s' \to \infty$，相当于平行光束出射，我们得到物方焦距或称前焦距公式
+\begin{equation}
+  f = \frac{n}{n' - n}r, \label{eq:1.19}
+\end{equation}
+前后焦距之比值为
+\begin{equation}
+  \frac{f'}{f} = \frac{n'}{n}. \label{eq:1.20}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_19.tex}
+  \caption{由物像等光程性导出球面折射傍轴成像}\label{fig:1.19}
+\end{figure}
+
+在运用式~\eqref{eq:1.17}—\eqref{eq:1.20} 诸公式时，应当注意其中每个几何量均含正负号。我们对正负号的约定是，物点在左方时 $s > 0$，物点在右方即虚物时 $s < 0$；像点在右方时 $s' > 0$，像点在左方即虚像时 $s' < 0$；折射球面的球心在右方时 $r > 0$，在左方时 $r < 0$。当然这种约定本身已隐含着一个前提——光路主体方向自左向右。
+
+最后还有两点值得指出：(1) 以上我们得到单球面折射傍轴成像的结论，是基于物像等光程性，始终没有涉及折射定律，其结果是与从折射定律出发得到的结果是一致的。这样处理更能体现费马原理、物像等光程性的理论价值，具体运算也更显理论化和简便。(2) 傍轴条件的精确含义是什么。直观地说，傍轴是指倾角 $u \ll 1\,\mathrm{rad}$，即所谓的小倾角窄光束。其实这样限定是不精确的，不应该只顾及物点这一方，还应该顾及界面半径的大小。以上正文推演中已经给出傍轴条件的精确表示，即 $\Delta \ll s, r, s'$。尤其对于那些小镜头，虽然物点发出的光束很窄，但对应的线段 $\Delta$ 值却可以与半径 $r$ 相比，此时傍轴条件不被满足。
+
+用同样的方式，我们可以由物像等光程性导出球面反射傍轴成像，以及相应的物像距公式。这一问题留给读者自己解决。
+
+\subsection{反射等光程面——椭球面、抛物面、双曲面}
+
+诚如前述，球面折射或球面反射只能在傍轴条件下近似成像，而不能实现严格成像或理想成像。所谓理想成像系统，是对物空间所有物点发出的同心光束均能实现严格成像的光学系统。不幸的是，人们至今发现的理想成像系统只有一个，那就是平面镜，可惜它的放大率总是等于 1，无缩放功能，故其应用范围十分有限。不过，如果只要求有一对严格意义的共轭点 $Q, Q'$，即从 $Q$ 点发出的任意宽光束，经某一特殊曲面的反射或折射，而成为以 $Q'$ 为中心的同心光束，倒是可以实现的。根据物像等光程原理，这些特殊形状的曲面概被称为\textbf{等光程面}。
+
+反射等光程面有三种：\textbf{旋转椭球面}、\textbf{旋转抛物面}和\textbf{旋转双曲面}，如图~\ref{fig:1.20} 所示。对于 (a)，椭球面的两个焦点是一对共轭点，显然满足等光程性 $(\overline{QM} + \overline{MQ'}) = \mathrm{const}$。对于 (b)，旋转抛物镜面的一对共轭点是其焦点和无穷远点，即平行宽光束入射经抛物镜面反射而聚焦于一点，这是因为等光程性得以满足，即 $(\overline{QM} + \overline{MQ'}) = \mathrm{const}$。对于 (c)，旋转双曲面几何上的两个焦点也是光学上的一对共轭点，因为这里 $(\overline{QM} - \overline{MQ'}) = \mathrm{const}$，满足了等光程性，其中负号正意味着 $\overline{MQ'}$ 一段是虚光程，即 $Q'$ 是虚像。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_20.tex}
+  \caption{反射等光程面}\label{fig:1.20}
+\end{figure}
+
+抛物镜面广泛地用于天文望远镜（astronomical telescope）。这种场合的大口径抛物镜面，通常其中心部分留有一个光孔，在其前面适当距离处置放一个小镜面，如图~\ref{fig:1.21} 所示。于是，由遥远星体发出的平行光束，先经抛物镜面聚焦，由焦点发出的同心光束再经小镜面反射，通过中心光孔，最后射入接收器，供观测者观察、采集和分析。图~(a) 中小镜面为凹面镜，图~(b) 中小镜面为凸双曲面。还有一点值得指出，因为反射无色散，故在天文望远镜中的光学元件，比如集光元件和变换光路元件，均采用反射镜，虽然其形状有所不同。这对望远镜输出的图像质量和光谱分析都是有利的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_21.tex}
+  \caption{天文望远镜的物镜}\label{fig:1.21}
+\end{figure}
+
+\subsection{齐明点}
+
+对于单球面折射，一般而言只能作傍轴成像，但也存在一对特殊共轭点 $(Q_0, Q_0')$，可以宽光束严格成像，如图~\ref{fig:1.22} 所示，这一对共轭点称为\textbf{齐明点}（aplanatic points）。显微镜就工作于齐明点——调节镜头与样品的工作距离，以使样品台上的小物处于齐明点。
+
+如果以折射面球心 $C$ 为参考，则齐明点的位置被确定为
+\begin{equation}
+  s_0 = \overline{CQ_0} = -\frac{n'}{n}r, \qquad
+  s_0' = \overline{CQ_0'} = \frac{n}{n'}r, \label{eq:1.21}
+\end{equation}
+\begin{equation}
+  s_0 \cdot s_0' = -r^2. \label{eq:1.22}
+\end{equation}
+当然，这里的线度几何量 $r, s_0, s_0'$ 均含正负号，其约定是：球面半径 $r > 0$ 或 $r < 0$，分别对应球心 $C$ 在球面顶点的右侧或左侧；物距 $s_0 > 0$ 或 $s_0 < 0$，分别对应物点 $Q_0$ 在球心 $C$ 的左方或右方；像距的正负符号的约定与物距的相反，$s_0' > 0$ 或 $s_0' < 0$，分别对应像点 $Q_0'$ 在球心 $C$ 的右方或左方。有了这一套正负号定则，就使得各种不同情形下的齐明点位置公式，归结为一个通用的公式~\eqref{eq:1.21}。比如，对于图中显示的那种情况，$r < 0$，物方介质折射率设为 $n = 1.5$，像方空气折射率 $n' = 1.0$，代入式~\eqref{eq:1.21}，得到 $s_0 = -\frac{2}{3}r > 0$，$s_0' = \frac{3}{2}r < 0$，这表明 $Q_0, Q_0'$ 点均在球心左侧，显然，这是一个实物形成虚像的情形。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_22.tex}
+  \caption{球面折射的齐明点}\label{fig:1.22}
+\end{figure}
+
+另外，这一对特殊位置的共轭点，联系着若干几何学上的特殊性质，参见图~\ref{fig:1.22}(b)。从齐明点 $Q_0$ 发出一入射线，倾角为 $u$，对应的折射角为 $i'$，两者恰好相等，$i' = u$；同时，对应的出射光线的倾角为 $u'$ 与入射角 $i$ 也相等，$u' = i$；当入射线倾角 $u = \pi/2$ 时，其入射角恰好等于全反射临界角，此时折射角为 $\pi/2$，即折射光线恰好沿球面在该点的切线方向。对于这些结论，以及与式~\eqref{eq:1.21} 相联系的等光程性 $L(Q_0 M Q_0') = L(Q_0 O Q_0')$，以上论述并未给出证明和推导，留给读者不妨自己练习之。
+
+图~\ref{fig:1.23} 为显微镜物镜列举，复合镜头是为了消色差。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_23.tex}
+  \caption{显微镜物镜}\label{fig:1.23}
+\end{figure}
+
+\subsection{阿贝正弦定理}
+
+显微镜的观察对象，不是一个点而是一个小物，如图~\ref{fig:1.24} 所示。小物上各点是否均处于齐明点位置，均能以宽光束而严格成像呢？利用球体的中心对称性，我们不妨让轴线 $QCO$ 绕球心转一角度，显然，与齐明点 $(Q, Q')$ 同在一圆弧上的点，比如 $(P, P')$，均是一对齐明点（这里省略了齐明点的符号下角零）。这就是说，弧形线 $\widehat{PQ}$ 确能严格成像于 $\widehat{P'Q'}$。当圆弧很短时被很好地近似为一直线段，即 $\widehat{PQ} \approx \overline{PQ}$，$\widehat{P'Q'} \approx \overline{P'Q'}$，这表明置于齐明点位置的傍轴小物可以宽光束严格成像。用像差语言表达为，工作于齐明点位置的傍轴小物，既消除了一般轴上物点产生的\textbf{球差}（spherical aberration），也消除了一般轴外小物产生的\textbf{彗差}（comatic aberration）。
+
+\begin{theorem}[阿贝正弦定理]
+入射光线倾角 $u$、小物线度 $y$ 和物方折射率 $n$ 三者 $(n, y, u)$，与像方对应量 $(n', y', u')$ 之间满足
+\begin{equation}
+  ny\sin u = n'y'\sin u'. \label{eq:1.23}
+\end{equation}
+\end{theorem}
+
+这是德国物理学家阿贝，在蔡司公司工作期间为研究改善显微镜成像质量而发现的一个重要定理，现今依然是光学设计的基本依据之一，被称为\textbf{阿贝正弦定理}（Abbe sine theorem）。
+
+\begin{proof}
+参见图~\ref{fig:1.24}。在 $\triangle QCM$ 和 $\triangle MCQ'$ 中，分别利用三角正弦定理，得
+\[
+  \frac{\sin u}{r} = \frac{\sin i}{s_0}, \qquad \frac{\sin u'}{r} = \frac{\sin i'}{s_0'},
+\]
+故有
+\[
+  \frac{\sin u}{\sin u'} = \frac{\sin i}{\sin i'} \cdot \frac{s_0'}{s_0},
+\]
+再利用折射定律，改写为 $\sin i / \sin i' = n' / n$；利用相似三角形定理，将轴向的物像距之比 $s_0'/s_0$ 转化为横向物像线度之比 $y'/y$，即 $s_0'/s_0 = y'/y$。于是，上式成为 $\sin u / \sin u' = n'y' / ny$，再写成不变量形式如式~\eqref{eq:1.23}。
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_24.tex}
+  \caption{导出阿贝正弦定理}\label{fig:1.24}
+\end{figure}
+
+阿贝正弦定理是普遍成立的，也适用于复合透镜，它是傍轴小物很好成像，以消球差和消彗差所必须满足的条件，故也称其为\textbf{阿贝正弦条件}（Abbe sine condition）。在本书论述显微镜的分辨本领问题和傅里叶光学中的阿贝相干成像原理时将要用到阿贝正弦条件。
+
+阿贝正弦定理的价值还在于，它将横向线放大率 $V \equiv y'/y$ 与光锥孔径角正弦值之比值 $W \equiv \sin u' / \sin u$ 联系起来，两者成反比关系，
+\begin{equation}
+  V \cdot W = \frac{n}{n'} = \mathrm{const}. \label{eq:1.24}
+\end{equation}
+它表明，如果像被放大了，则光束聚散角要变小。在露天电影场合，人们可以发觉一束束细锐光束，从放映机中发出而扫射于屏幕上，就是这个道理。
+
+\begin{example}[双曲透镜聚焦平行光]
+如图~\ref{fig:1.25} 所示，一宽平行光束入射于一透镜，要求被严格聚焦于 $F'$ 点。试问透镜第二曲面 $\Sigma$ 应当是何形状？
+
+\begin{center}
+  \input{figures/tikz/fig1_25.tex}
+  \captionof{figure}{宽平行光束被聚焦}\label{fig:1.25}
+\end{center}
+
+\textbf{解}\quad 根据系统的轴对称性，我们只需确定曲线 $\widehat{AO'}$ 的形状，再绕 $\overline{OF'}$ 轴旋转而形成的曲面便是待求曲面。设动点为 $M$，取极坐标 $r(\theta)$ 描述动点的轨迹，它应当满足等光程性，即
+\[
+  L(NMF') = L(OHO'F'),
+\]
+其中 $H$ 点是 $M$ 点对轴光线的垂足。由图可知，光程 $L(NM) = L(OH)$，故上式化为
+\[
+  L(MF') = L(HO') + L(O'F'),
+\]
+即
+\[
+  r(\theta) = n(r\cos\theta - r_0) + r_0,
+\]
+解出
+\begin{equation}
+  r(\theta) = \frac{(1-n)r_0}{1 - n\cos\theta} = \frac{n\left(\frac{1}{n} - 1\right)r_0}{1 - n\cos\theta}, \label{eq:1.25}
+\end{equation}
+其中 $r_0$ 为 $\overline{O'F'}$ 长度，它作为设计参数，可事先由焦距要求给出。我们知道，用极坐标表示的二次曲线的标准形式为
+\[
+  r(\theta) = \frac{ep}{1 - e\cos\theta},
+\]
+可见，式~\eqref{eq:1.25} 符合这标准形式，且离心率 $e = n > 1$，这表明式~\eqref{eq:1.25} 确定的动点轨迹应当是一条双曲线，即待求的曲面是\textbf{旋转双曲面}。
+
+下面让我们拟作一数值计算。设计要求是，透镜材料 $n = 1.5$，第一表面即圆形平面的半径为 $R = 5.0\,\mathrm{cm}$，焦点 $F'$ 离 $O$ 点的距离为 $D = 10.0\,\mathrm{cm}$，参见图~\ref{fig:1.26}。根据式~\eqref{eq:1.25}，将 $n = 1.5$ 代入，得到极坐标方程的具体形式为
+\[
+  r(\theta) = \frac{1}{3\cos\theta - 2} r_0 = k(\theta) r_0, \qquad k(\theta) = \frac{1}{3\cos\theta - 2}.
+\]
+据此，首先算得若干特征量如下：
+
+最大会聚角 $\theta_{\mathrm{M}} = \arctan\left(\frac{R}{D}\right) \approx 26.6^\circ$，最大矢径长度 $r_{\mathrm{M}} = \sqrt{R^2 + D^2} \approx 11.2\,\mathrm{cm}$，最短矢径长度 $r_0 = (3\cos\theta_{\mathrm{M}} - 2)r_{\mathrm{M}} \approx 7.64\,\mathrm{cm}$，透镜中心厚度 $d = D - r_0 \approx 2.36\,\mathrm{cm}$。接着算出一系列 $r(\theta)$ 值，列表如下：
+\begin{center}
+  \begin{tabular}{ccccccc}
+    \toprule
+    $\theta$ & $0^\circ$ & $6^\circ$ & $12^\circ$ & $18^\circ$ & $24^\circ$ & $26^\circ$ \\
+    \midrule
+    $k$      & 1.000 & 1.017 & 1.070 & 1.172 & 1.350 & 1.436 \\
+    $r/\mathrm{cm}$ & 7.64 & 7.77 & 8.17 & 8.95 & 10.31 & 11.0 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+按上列数据，精确绘制如图~\ref{fig:1.26}。
+
+\begin{center}
+  \input{figures/tikz/fig1_26.tex}
+  \captionof{figure}{一个满足设计要求的双曲透镜}\label{fig:1.26}
+\end{center}
+\end{example}
+
+\section{自然变折射率}
+
+\subsection{海市蜃楼}
+
+在寒冷海面上空，温度梯度大，随高度增加大气温度有明显的上升，从而使大气折射率有明显的减少，如图~\ref{fig:1.27}(a) 所示。对于介质折射率随温度上升而减少的事实可以作如下定性的理解。我们知道，光学折射率由介质的介电常数所决定，介电常数反映的是，大量的介质分子偶极矩在电场作用下作定向有序排列的一种性能，而与温度相联系的却是分子的无规热运动，它是有序排列的对立面，是对定向排列效应的一种削弱；此外，大气是个开放系统，温度高处的大气密度低，这也导致折射率要减少。大气折射率随海面上空高度 $y$ 的变化函数被表示为
+\begin{equation}
+  n^2(y) = n_{\mathrm{o}}^2 + n_{\mathrm{p}}^2 \mathrm{e}^{-\alpha y}, \label{eq:1.26}
+\end{equation}
+其典型数据为 $n_{\mathrm{o}} \sim 1.000\,233$，$n_{\mathrm{p}} \sim 0.458\,36$，$\alpha \sim 2.303/\mathrm{m}$。
+
+由于折射率的连续变化，光线将弯曲，如图~\ref{fig:1.27}(b) 所示。对于 $A$ 处的观察者，由于其瞳孔很小，可以接收到这复杂光场中的窄光锥，其视觉效果相当于 $P'$ 点所发出的光束。或者说，真实物点 $P$“成像”于 $P'$ 点。当然，这是一个有严重像散的情况。如果变换观察方位，这窄光锥的中心 $P'$ 点也将随之改变。如果我们再追踪从 $P$ 点下方另一物点 $Q$ 发出的光线径迹，观察者 $A$ 将发现有一像点 $Q'$ 位于 $P'$ 点下方。这就是说，观察者 $A$ 看到了一个正置的景象出现于真实物体的上方，虽然其像质较差，且若隐若现似幻似真。这一奇特的海面大气光学现象，在中国被称作\textbf{海市蜃楼}，其英语名为 mirage 或 looming，意为幻景或隐象。中国在地球上属中纬地带，在夏季白昼海气之间有更大的温差，因而在海面附近有更大的折射率梯度，从而更易产生海上幻景，尤其在中国北方。据报道，1981 年 7 月 10 日下午，登临山东省境内蓬莱阁的数百名游人，观赏到海市蜃楼的奇异景象。那一天，天空晴朗，微风在渤海湾海面掀起层层浪花，远处淡淡薄雾为大海笼罩上一层神秘的面纱。大约 14 时 40 分，忽见在相传八仙过海的庙岛南侧海面上，隐隐约约出现了两个岛。十分钟后，它们的轮廓越来越清楚，小岛显得虚幻缥缈，而岛上的道路、树木、山峰却清晰可辨，建筑各异的亭台楼阁显而易见，行人车辆时隐时现。观赏者大有身临仙境之感。这次“海市蜃楼”持续时间达 40 分钟，其时间之久为历史上少见。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_27.tex}
+  \caption{海市蜃楼现象的生成}\label{fig:1.27}
+\end{figure}
+
+\subsection{沙洲神泉}
+
+炽热地面上空，如烈日光照下的沙漠或水泥公路上空，存在明显的温度梯度，随高度上升而温度下降，因而折射率增加，情况正好相反于海面上空的变化，如图~\ref{fig:1.28}(a) 所示。这时，观察者 $A$ 将看见一“像点”$P'$ 位于地面下方，如图~(b) 所示；如果另有一物点 $Q$ 在 $P$ 点下方，则相应的也有个“像点”$Q'$ 在地面下方且更靠近地面。换言之，由于光线弯曲，有一个真实物体的倒像出现于地面下方，如同当地似有一个水面映射出其上方物体的倒像于水中。行走于烈日大漠中的人们，渴望见到一水源，当他们发觉一倒像隐现于前方时，就凭经验以为前方有个水源，一旦走近时却消失了，而前方似乎又出现个水源。人们将这一幻景隐象称为\textbf{沙洲神泉}。作者于某年仲夏午夜，骑车行于北京长安街上，就曾亲眼目睹到这一景象，当时还误以为路面上洒有一层水。在图~\ref{fig:1.28}(b) 中，我们注意到由于真实物体发出的光线向上弯曲，致使地面上某些区域无光线到达，而成为阴区或盲区。炽热地面上空折射率变化函数被表示为
+\begin{equation}
+  n^2(y) = n_{\mathrm{o}}^2 + n_{\mathrm{p}}^2 (1 - \mathrm{e}^{-\alpha y}). \label{eq:1.27}
+\end{equation}
+
+这里值得一提的是，无论海市蜃楼幻景，还是沙洲神泉隐象，即使天气条件上佳，能产生明显的折射率梯度而使光线弯曲，也不是在任何方位都能观察到的，即存在一个最佳观察高度和视角的问题。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_28.tex}
+  \caption{沙洲神泉现象的生成}\label{fig:1.28}
+\end{figure}
+
+\subsection{大气电离层（D区）}
+
+高空大气中的气体分子和原子，在太阳电磁辐射和微粒辐射作用下，被电离为离子和自由电子。这个含有大量离子和自由电子的大气层称作电离层，约位于 $60\text{—}500\,\mathrm{km}$ 的高空。电离层又按不同物性自下而上被分为 D 区、E 区和 F 区。D 区在 $60\text{—}90\,\mathrm{km}$ 之间，只在白天出现，其电子浓度约为 $10^3/\mathrm{cm}^3$；D 区最接近地面，空气密度大，含中性分子较多。D 区是个变折射区，其折射率变化函数被表示为
+\[
+  n^2(y) = n_{\mathrm{o}}^2 - \alpha y^2,
+\]
+其中 $y$ 为由 D 区底部起算的高度。当 $\alpha y^2 \ll n_{\mathrm{o}}^2$ 时，折射率函数近似为
+\begin{equation}
+  n(y) \approx n_{\mathrm{o}}\left(1 - \frac{\alpha}{2n_{\mathrm{o}}^2} y^2\right), \label{eq:1.28}
+\end{equation}
+呈现抛物型函数。可见，在 D 区自下而上，折射率渐减，从地面发射来的光波或电磁波，当射入 D 区后其射线径迹是弯曲向下的，又回到地面另一处，借此原理而实现了短波无线电通信。
+
+大气中变折射率光学越来越引起当代科学家的关注，因为它直接关系到大地远程测量、宇航通信以及卫星光通信或卫星微波通信。
+
+\subsection{声线弯曲——夜半隔山钟}
+
+声波在声速连续变化的大气中传播时，声射线也将弯曲，如图~\ref{fig:1.29} 所示。在地面附近，声速 $v$ 与温度 $t\,(^\circ\mathrm{C})$ 的关系式近似为
+\begin{equation}
+  v = (331.45 + 0.61\,t)\,\mathrm{m/s}. \label{eq:1.29}
+\end{equation}
+在白昼，地面温度高于上空温度，故声速随高度而降低，声线弯曲向上，且存在一个静区。夜间情况相反，地面温度低于上空温度，声线弯曲向下。可以设想，如果在声源与接收者之间有一座高楼或一座山头，若声线直线传播就不会有声音到达接收者，这些障碍物就是巨大的“音障”；而实际上，由于声线的弯曲，声音跨越了这类音障到达接收者。这与人们的生活感受——夜间声音传得更为清明致远，是一致的。中国古诗中就有不少这类半夜钟声、夜半笛声、午夜琴声等词句。可见，诗人的感受是可以得到科学佐证的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_29.tex}
+  \caption{白天和夜间的声线}\label{fig:1.29}
+\end{figure}
+
+\section{人工变折射率 \texorpdfstring{\quad}{ }强光变折射率}
+
+\subsection{阶跃型光纤}
+
+最先制造并应用的光纤（optical fibers），是\textbf{阶跃型}的，它用高折射率材料做芯线，外包一层低折射率的皮。由于芯、皮界面的全反射，光线在芯线内的径迹是锯齿型的折线。对于入射面包含光纤轴线的光线（\textbf{子午光线}），其径迹是平面折线；对于入射面不包含光纤轴线的光线（\textbf{偏射线}），其径迹是空间折线，传播特性较为复杂。单根阶跃型光纤可以传光但不能传像（conduct image）。若要传像，可以将众多光纤集束为光缆。比如，横截面为 $1\,\mathrm{cm}^2$ 的一光缆，内容 $50\,000$ 根光纤，这相当于每一单根光纤的直径约 $50\,\mu\mathrm{m}$。光纤的集光能力被数值孔径所反映。数值孔径被定义为 $n_0 \sin\theta_0$，其中 $n_0$ 是光纤端面外界的折射率，$\theta_0$ 是外界入射光束与轴线之间的最大孔径角，其含义是若入射角大于 $\theta_0$ 的入射光线，则进入光纤后在芯皮界面将不发生全反射，参见图~\ref{fig:1.30}。据此导出阶跃型光纤的数值孔径公式为
+\begin{equation}
+  \mathrm{N.A.} = n_0 \sin\theta_0 = \sqrt{n_1^2 - n_2^2}, \label{eq:1.30}
+\end{equation}
+其中，$n_1, n_2$ 分别为芯线折射率和皮层折射率。图~\ref{fig:1.31} 显示实用上的一台光纤仪——柔性光纤镜（flexible fiberscope）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_30.tex}
+  \caption{光纤数值孔径}\label{fig:1.30}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_31.tex}
+  \caption{柔性光纤镜}\label{fig:1.31}
+\end{figure}
+
+\subsection{梯度型光纤——聚光纤维}
+
+在折射率连续变化的梯度型光纤中，\textbf{聚光纤维}的应用最为广泛，其折射率变化呈抛物型函数，
+\begin{equation}
+  n(r) = n_0\left(1 - \frac{1}{2}\alpha r^2\right), \label{eq:1.31}
+\end{equation}
+如图~\ref{fig:1.32}(a) 所示。聚光纤维的主要优点是单根可以传像，参见图~\ref{fig:1.32}(b)。端面轴上像元 $A$ 发出的光束中的傍轴光线，经过一段空间周期后，重又聚于一点 $A'$ 即成像；轴外像元 $B$ 发出的窄光束，在聚光纤维中的径迹比较复杂，其中子午光线的径迹是相同空间周期的简谐曲线，也可以重又聚焦于一点 $B'$。聚光纤维可以被切割为薄片而成为一个\textbf{微透镜}，如图~\ref{fig:1.32}(c) 所示，其中厚度 $d \ll$ 截面半径 $a$，比如 $d \sim 10\,\mu\mathrm{m}$，$a \sim 100\,\mu\mathrm{m}$。平行光束经微透镜被聚焦于一点 $F'$。决定 $F'$ 位置的焦距公式为
+\begin{equation}
+  f' = \frac{1}{n_0 \alpha d} \quad \text{或} \quad f' = \frac{a^2}{2(n_0 - n_a)d}. \label{eq:1.32}
+\end{equation}
+其相对孔径
+\begin{equation}
+  \left(\frac{D}{f'}\right) = \left(\frac{2a}{f'}\right) = 4(n_0 - n_a)\frac{d}{a}. \label{eq:1.33}
+\end{equation}
+这种微透镜可以组合成微透镜阵列，有望应用于集成光学中的光耦合或光互连，也可以与光电元件匹配实现图像的光电转换。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_32.tex}
+  \caption{聚光纤维。(a) 折射率变化，(b) 聚光性能，(c) 制成微透镜}\label{fig:1.32}
+\end{figure}
+
+\subsection{自聚焦与自散焦}
+
+当在介质棒中传输的光强过大，比如达 $10^8\,\mathrm{W/cm}^2$ 量级时，将出现非线性光学现象，介质折射率不再保持为常数，而是与光强有关，表示为 $n(I)$。而同时，当光束被限制在介质棒中传播时，将出现衍射效应，衍射光强分布 $I(r)$ 通常是轴上光强最大，离轴光强递减。综合以上两方面效应，导致 $n(r)$，即介质折射率随轴距 $r$ 而变，虽然介质棒的化学成分是均匀的，在强光条件下其光学折射率却非均匀了。
+
+非线性效应 $n(I)$ 变化特性粗分为两类，视介质材料性能而定。一类是正效应，折射率随光强增加而提高，于是出现如图~\ref{fig:1.33}(a) 情形，轴上为高折射率，类似于聚光纤维，产生\textbf{自聚焦}效应。另一类是负效应，折射率随光强增加而降低，于是出现如图~(b) 的情形，轴上的折射率低，这类似于凹透镜，产生\textbf{自散焦}效应。
+
+在激光核聚变研究和激光武器研究中，要用晶体介质棒作为光放大器以获得巨大光强。于是，强光在晶体棒中的传播问题就成为这一领域的一项基础应用研究课题。比如，上述论及的自聚焦现象就十分值得关注。本来就是一强光光束，再聚焦就可以产生局域高温，以致烧毁晶体棒。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_33.tex}
+  \caption{非线性效应}\label{fig:1.33}
+\end{figure}
+
+\section{光线方程}
+
+\subsection{特殊情形 $n(y)$}
+
+首先，让我们考察光线在折射率分层均匀介质中的偏折行为，参见图~\ref{fig:1.34}(a)。根据折射定律的不变量形式~\eqref{eq:1.3} 式，有
+\begin{equation}
+  n_0 \sin\theta_0 = n_1 \sin\theta_1 = \cdots = n_4 \sin\theta_4. \label{eq:1.34}
+\end{equation}
+如果将层厚压缩为微分量 $\mathrm{d}y$，就过渡到折射率连续变化的情形，参见图~(b)。我们寻求的是光线径迹的曲线方程 $y(x)$。为此，注意图~(b) 中的那个小三角形，它表明了这一小段光线的取向 $\mathrm{d}s\,(\mathrm{d}x, \mathrm{d}y)$，这里我们已经将图中表示微改变量符号的 $\Delta$ 取趋于零极限而改写为微分符号 $\mathrm{d}$。显然，$(\mathrm{d}s)^2 = (\mathrm{d}x)^2 + (\mathrm{d}y)^2$，于是，
+\[
+  \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 = \left(\frac{\mathrm{d}s}{\mathrm{d}x}\right)^2 - 1,
+\]
+注意到 $\mathrm{d}s/\mathrm{d}x = 1/\sin\theta$，借用式~\eqref{eq:1.34}，有
+\[
+  n(y)\sin\theta(y) = n_0 \sin\theta_0,
+\]
+得
+\begin{equation}
+  \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 = \frac{n^2(y)}{n_0^2 \sin^2\theta_0} - 1
+  \quad \text{或} \quad
+  \frac{\mathrm{d}y}{\mathrm{d}x} = \sqrt{\frac{n^2(y)}{n_0^2 \sin^2\theta_0} - 1}. \label{eq:1.35}
+\end{equation}
+这便是折射率仅沿空间某一方向变化时的光线方程。我们也可以将上式一阶非线性微分方程，对 $x$ 再求导一次，而将它转变为一个二阶微分方程，
+\begin{equation}
+  \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} = \frac{1}{2 n_0^2 \sin^2\theta_0} \cdot \frac{\mathrm{d}(n^2)}{\mathrm{d}y}. \label{eq:1.36}
+\end{equation}
+原则上，我们可根据变折射率函数 $n(y)$ 求解以上微分方程，再由边条件 $(x_0, y_0, \theta_0)$，最终获得特定的光线径迹（曲线），或者从微分方程分析中得到相应的光线的某些特性。这里，$(x_0, y_0)$ 是光线入射点的位置坐标，$\theta_0$ 是入射点光线方向的倾角。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_34.tex}
+  \caption{光线径迹。(a) 折射率分层均匀，(b) 折射率连续变化}\label{fig:1.34}
+\end{figure}
+
+\subsection{导出聚光纤维子午光线的径迹}
+
+先考察聚光纤维轴上点发出的光线径迹。由于轴对称性，可将空间三维问题退化为二维 $(xy)$ 问题，于是，聚光纤维的折射率函数~\eqref{eq:1.31} 式 $n(r)$ 被简写为
+\[
+  n(y) = n_0\left(1 - \frac{1}{2}\alpha y^2\right), \quad \text{即} \quad
+  n^2(y) = n_0^2\left(1 - \frac{1}{2}\alpha y^2\right)^2,
+\]
+当折射率函数为慢变时，$\alpha y^2 \ll 1$，上式被近似为
+\[
+  n^2(y) = n_0^2(1 - \alpha y^2), \quad \text{有} \quad \frac{\mathrm{d}(n^2)}{\mathrm{d}y} = -2\alpha n_0^2 y,
+\]
+代入微分方程~\eqref{eq:1.36}，得
+\begin{equation}
+  \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} = -\frac{\alpha}{\sin^2\theta_0} y. \label{eq:1.37}
+\end{equation}
+这与力学中的一维谐振子的运动方程 $\mathrm{d}^2 x/\mathrm{d}t^2 = -\omega_0^2 x$，在数学形式上完全相同，这表明式~\eqref{eq:1.37} 的通解为简谐函数，写成
+\begin{equation}
+  y(x) = C \cos\left(\frac{\sqrt{\alpha}}{\sin\theta_0} x + \varphi_0\right); \label{eq:1.38}
+\end{equation}
+其中待定常数 $(C, \varphi_0)$ 由边条件——光线出发点的位置坐标 $(x_0, y_0)$ 和光线斜率 $(\mathrm{d}y/\mathrm{d}x)_{x_0}$ 来确定。可见，聚光纤维轴上点发出的光束，其中各光线的径迹均系简谐曲线，如图~\ref{fig:1.35} 所示，其空间周期为
+\[
+  L = \frac{2\pi\sin\theta_0}{\sqrt{\alpha}},
+\]
+这表明空间周期 $L$ 与倾角 $\theta_0$ 有关。若以光纤轴线作参考轴来标定入射光线的倾角，并用角 $u_0$ 表示，则 $\sin\theta_0 = \cos u_0$，于是周期公式表示为
+\begin{equation}
+  L = \frac{2\pi\cos u_0}{\sqrt{\alpha}}. \label{eq:1.39}
+\end{equation}
+可见，大倾角入射的光线，其周期短；小倾角入射的光线，其周期长。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_35.tex}
+  \caption{聚光纤维子午光线径迹为简谐曲线}\label{fig:1.35}
+\end{figure}
+
+当傍轴条件 $u_0 < 0.5\,\mathrm{rad}$ 得以满足，有 $\cos u_0 \approx 1$，则简谐型径迹的周期为一常数，
+\begin{equation}
+  L_0 = \frac{2\pi}{\sqrt{\alpha}}. \label{eq:1.40}
+\end{equation}
+这表明，轴上 $A$ 点发出的傍轴光束经同一周期 $L_0$ 重又聚于一点 $A'$。
+
+以上所有结果也适用于轴外点发出的子午光线。轴外点与光纤轴构成一个平面，凡从该点发出的限于此平面内的光线称作子午光线，与此平面相交的光线称作偏射线。以此定义看，轴上点发出的所有光线均系子午光线。无论轴上或轴外子午光线，在聚光纤维中的径迹均为平面简谐曲线。而轴外偏射线的径迹相当复杂，对此本课程不予深究。
+
+最后尚须说明一点。上述关于聚光纤维光线径迹的分析是基于折射定律的应用，这是有条件的。如果光纤太细，则光波衍射效应明显，此时折射定律失效，故上述关于光线的径迹方程不再成立。考量到可见光波长约在 $1\,\mu\mathrm{m}$，一般将其界限定于 $10\text{—}100\,\mu\mathrm{m}$，即当光纤横向线度在 $100\,\mu\mathrm{m}$ 以上时，基于折射定律的理论分析可获很好的近似；若横向线度在 $10\,\mu\mathrm{m}$ 以下，此种分析就不允许了，这时应当从光的电磁理论麦克斯韦方程组出发，分析传播于光纤中的光波可能存在的各种模式。总之，凡是光的波前被限制于局域范围，衍射效应不可忽略时，基于折射定律或广义上说基于费马原理对光线径迹的分析将失效。
+
+\begin{example}[机场跑道可见距离]
+机场跑道上方，温度梯度大，尤其在夏日，这导致空气折射率的变化。折射率函数可近似地表示为
+\[
+  n(y) = n_0(1 + \beta y), \qquad \beta \approx 1.5 \times 10^{-6}/\mathrm{m}.
+\]
+其结果使机场地勤人员注视跑道时可见的最远距离 $x_0$ 受到限制，参见图~\ref{fig:1.36}。试求 $x_0$ 值。
+
+\textbf{解}\quad 应用式~\eqref{eq:1.35} 给出的微分方程，并注意到眼下应取 $\theta_0 = \pi/2$，$\sin\theta_0 = 1$，即只考量跑道上某处发出的沿水平方向的光线径迹，虽然它将弯曲向上，但毕竟是最靠近地面的；如果这条光线刚刚被接收到，则其他出发时倾角向上的光线不能被接收，这正是“最远可见距离”所要求的。于是，光线方程表现为
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = \sqrt{(1 + \beta y)^2 - 1}, \qquad (1 + \beta y)^2 \approx 1 + 2\beta y,
+\]
+故光线方程被简化为
+\[
+  \frac{\mathrm{d}y}{\mathrm{d}x} = \sqrt{2\beta y},
+\]
+解出
+\begin{equation}
+  y = \frac{\beta}{2} x^2. \label{eq:1.41}
+\end{equation}
+可见，光线径迹为一抛物线，如图~\ref{fig:1.36} 所示。
+
+\begin{center}
+  \input{figures/tikz/fig1_36.tex}
+  \captionof{figure}{光线弯曲导致跑道可见距离受限}\label{fig:1.36}
+\end{center}
+
+令 $y = h$（人高），得此人可见跑道的最远距离为
+\[
+  x_0 = \sqrt{\frac{2h}{\beta}} = \sqrt{\frac{2 \times 1.75\,\mathrm{m}}{1.5 \times 10^{-6}/\mathrm{m}}} \approx 1.5 \times 10^3\,\mathrm{m}.
+\]
+这就是说，即使天气条件上佳，由气象台获悉当日能见度可达 $10\,\mathrm{km}$，由于大气变折射率光学现象，跑道可见距离仅 $1.5\,\mathrm{km}$。中国上海浦东新机场，建成一条跑道长度 $2000\,\mathrm{m}$。从光学眼光看，这个跑道长度的设计还是合理的；机场跑道过长将有隐患。
+\end{example}
+
+\subsection{普遍情形 $n(\boldsymbol{r})$}
+
+空间折射率连续变化的普遍情形由函数 $n(\boldsymbol{r})$ 表示，这里 $\boldsymbol{r}$ 为位置矢量，参见图~\ref{fig:1.37}。在波长很短、波长的影响可以忽略的近似条件下，经推导得到\textbf{光线方程}为
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}s}\left(n\frac{\mathrm{d}\boldsymbol{r}}{\mathrm{d}s}\right) = \nabla n(\boldsymbol{r}). \label{eq:1.42}
+\end{equation}
+这是一个矢量微分方程，其右端是折射率标量场的梯度，它是一个矢量场；左端微分是对光线径迹函数 $\boldsymbol{r}(s)$ 操作的，这里取光线的自然长度 $s$ 为变量，如同力学中以自然坐标表达质点运动的轨道。其实，人们要追寻的光线径迹，就相当于摆弄一条柔软的绳子，参见图上方的那根软绳，先将软绳分割为一系列小段，用长度 $s \sim s + \Delta s$ 表示，且标明其方向而成为一个小矢量 $\Delta\boldsymbol{r}$，若每段小矢量 $\Delta\boldsymbol{r}$ 依次变化的取向被确定，则整条光线径迹就显示出来了。方程~\eqref{eq:1.42} 给出了小矢量 $\Delta\boldsymbol{r}$ 依次变化的规则。如果试图借助计算机描绘光线径迹，其编程的基本思路是，将连续曲线作离散化处理而成为一系列小矢量，再依据光线方程依次确定位移矢量 $\Delta\boldsymbol{r}$ 的取向。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_37.tex}
+  \caption{以自然坐标表示光线径迹}\label{fig:1.37}
+\end{figure}
+
+\section{评述费马原理}
+
+\subsection{在物理学发展史上的贡献}
+
+费马是当时法国的一位著名数学家，他的职业是律师，还是法国南部城市图芦兹议会的王室评议员。费马生前提出了若干未加证明的重要定理，比如，数论中的费马最后定理，光学中的最短光程原理。他于 1657 年给友人德·拉·尚布尔的信中，表达了这样一个观念：
+\begin{quote}
+  Nature always acts by the shortest course. \\
+  （自然界总是按最短途径而运行。）
+\end{quote}
+将这一观念应用于光的传播，并经后人进一步研究，对此给出了一个更为普遍的表述——实际光线取道光程为平稳值的路径而传播。
+
+费马原理的价值不仅存在于光学领域。它在物理学发展史上的贡献在于，开创了以“路径积分、变分原理”表述物理规律的一种研究路线和思维方式，这有别于随后不久建立的牛顿力学规律的表达方式——由此时的运动状态导出邻近时刻的运动状态，即以逐点渐进的方式和微分方程的形式表达物体运动规律。尔后一百多年到 18 世纪 80 年代，J.~L.~拉格朗日建立了分析力学，其中有一个所谓最小作用原理或哈密顿原理占有重要地位，它具有与费马原理相同的数学形式，即以路径积分、变分原理表达力学规律的一种新的理论体系。历史进入 20 世纪 20 年代，这是量子力学初创阶段，其间 L.~德布罗意提出的物质波假说是代表性工作之一。德布罗意仔细分析了光的微粒说与波动说发展的历史，并注意到了哈密顿曾经阐述过的几何光学与经典粒子力学的相似性，即最短光程原理与最小作用原理的相似性，提出了他的物质波假说——运动粒子同时具有波动性。可以说，费马原理在物理学发展的历史长河中，几度大放异彩。
+
+\begin{figure}[htbp]
+  \centering
+  % TODO: 人物肖像图，当前以矢量卡片占位
+  \input{figures/tikz/fig1_38.tex}
+  \caption{费马（Pierre de Fermat, 1608—1665）}\label{fig:1.38}
+\end{figure}
+
+\subsection{限度}
+
+费马原理成功地解释了几何光学的三个实验定律，因此可以说，费马原理是几何光学的理论基础。这个事实本身就暗示着费马原理的限度，因为几何光学是有其限度的。
+
+比如，传播于均匀介质中的一束光遭遇一个孔型障碍物，当光孔线度与波长可比拟时，就有显著的衍射现象。衍射场中的光线显然地弯曲了，俗称绕射，偏离了几何光学的直线传播定律，虽然衍射空间中的介质是均匀的。同样道理，当一束平行光入射于两种介质的界面，但其波前不是无限大而是受到一光阑限制时，也要发生衍射现象。反射光场不再是反射定律指出的那一束平行光，透射光场也不是折射定律指出的那一束平行光。当然，此时由费马原理指出的反射等光程方向和折射等光程方向（参考 1.3 节），正是复杂衍射场中零级主极强方向。
+
+按衍射效应的强弱来考量，波长很短与光孔很大，两者是等效的。让我们用光波长语言，概括费马原理的限度和适用范围：
+\begin{enumerate}
+  \item 当 $\lambda \to 0$，即使折射率分布 $n(\boldsymbol{r})$ 非均匀，这时光波无衍射效应，费马原理完全适用，可能出现的光线弯曲可称其为纯几何光学的光线弯曲。
+  \item 当 $\lambda \neq 0$，而折射率分布均匀，这时衍射效应不可忽略，于是费马原理不适用。由衍射引起的光线弯曲可称其为波动光学的光线弯曲。在这里费马原理作出的贡献是给出了复杂衍射场中的零级衍射波的方向。不过，这种场合下的研究路线是直接求解衍射场的波前函数，并不去追迹衍射波等相面的形态及衍射光线的径迹（详见第 2 章光波衍射引论部分）。
+  \item 当 $\lambda \neq 0$，且折射率分布非均匀 $n(\boldsymbol{r})$，这时情况就更为复杂了，其主题归结为在非均匀介质中衍射波的传播问题。至今对这一课题的研究路线是，从光的电磁理论即麦克斯韦方程组出发，根据边条件求解特定区域中的光场分布，或分析出光波的某些特征。比如，对光在纤维或薄膜中传输特性的研究，形成了理论光学的一个新分支——\textbf{导波光学}（guided optics）。又比如，微腔激光器（线度 $\sim 10\,\mu\mathrm{m}$）中的光场特性的研究，也属于时下这一大主题下的应用基础研究课题。
+\end{enumerate}
+
+\subsection{释俗——生活中的费马原理}
+
+在爬山、涉水、攀岩等运动中，如何选择一条路线从定点出发用最短时间到达目标地？有经验者是不会简单地选择直线途径的，而是将沿途行走难度与路程长度两者综合考量，选择一条最佳路径——路径积分为极小值，这符合费马原理。这里，沿途各点的难度系数相当于光程中的折射率。而沿途难度系数又是坎坷、荆棘、陡峭、水深、水浪等诸多因素决定的。有兴趣者，不妨设计一实例，建立一个数学模型，进行一次数值模拟实验，也是不无价值的。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_39.tex}
+  \caption{行走于分布水坑的泥泞路上}\label{fig:1.39}
+\end{figure}
+
+\subsection{从 Fermat 到 Feynman}
+
+费恩曼，Richard Phillips Feynman（1918—1988），美国物理学家，他于 20 世纪 40 年代发展了用路径积分表达量子振幅的方法，进而在 1948 年提出量子电动力学（QED）新的理论形式、计算方法和重正化方法，由于这一贡献，他和美国人 J.~S.~施温格、日本人朝永振一郎，共同获得 1965 年诺贝尔物理学奖。理查德·费恩曼以他看待世界的独特方式在物理学界成为传奇式人物；他经常能对自然界的行为得到一种新颖而深刻的理解，而且以令人耳目一新的简洁优美的方式表达出来。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[b]{0.36\textwidth}
+    \centering
+    % TODO: 人物肖像图，当前以矢量卡片占位
+    \input{figures/tikz/fig1_40.tex}
+    \caption{费恩曼（R. P. Feynman, 1918—1988）}\label{fig:1.40}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.60\textwidth}
+    \centering
+    \input{figures/tikz/fig1_41.tex}
+    \caption{经典世界观下的镜面反射}\label{fig:1.41}
+  \end{minipage}
+\end{figure}
+
+现在让我们看一看，费恩曼是以怎样独特的方式看待镜面反射现象，诚然我们曾经采取两种方式——惠更斯原理和费马原理，而成功地解释了镜面反射现象。费恩曼的阐述如下：
+
+\begin{quote}
+经典世界观认为，镜子反射光是从镜面上能使光的入射角与反射角相等的地方反射的，即使光源与探测器位于不同的水平高度时也是这样，见图~\ref{fig:1.41}。量子世界观认为，光从镜面上任何部分（自 $A$ 至 $M$）反射的振幅都相等，见图~\ref{fig:1.42}。为了比较容易地计算出光走到何处，我们暂时只考虑一长条镜子，把它分割为许多小方块，一个小方块对应着一条光路，见图~\ref{fig:1.43}(a)。这种简化绝对无损于对情况的精确分析。光可能走的每条路径将由一个任意标准长度的箭头代表，见图~(b)。
+
+所有这些箭头长度虽然差不多一样，但各各不相同，因为光子走不同的路径所需时间不同，走经 $A$ 至 $P$ 的路显然比经 $G$ 至 $P$ 的路需要的时间长，见图~\ref{fig:1.44}。光可能走的所有路径（在这个简化情况下）见图~\ref{fig:1.45}(a)；图上各点的正下方，标出一光子从光源途经镜上该点到达光电倍增管 $P$ 点所需的时间，见图~(b)；由于所需时间不同，每一个箭头的方向依次不同，见图~(c)；所有箭头相加的结果显示为 $\overrightarrow{AM}$，见图~(d)。显然，对最终箭头的长度作出主要贡献的是从 $E$ 到 $I$ 的那些箭头，由于这些路径的所需时间几乎相同，它们的方向也就几乎相同。这里也恰好就是所需时间最短的地方。所以，光走需时最短之路是大体不错的。\footnote{这段仿宋文字和这几张图均引自理·费恩曼著 \emph{QED: The Strange Theory of Light and Matter} 一书的中译本《光和物质的奇异性》，张仲静译，商务印书馆出版，1996。}
+\end{quote}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_42.tex}
+  \caption{量子世界观下的镜面反射路径}\label{fig:1.42}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_43.tex}
+  \caption{镜面分割与标准箭头}\label{fig:1.43}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_44.tex}
+  \caption{不同路径所需时间比较}\label{fig:1.44}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_45.tex}
+  \caption{费恩曼路径积分的矢量合成}\label{fig:1.45}
+\end{figure}
+
+于是，费恩曼基于他提出的量子振幅矢量的概念，用大量这类小矢量合成的方法，说明了镜面反射现象或广义上的光的传播。从这一全新的理论即量子光学的眼光回头看，费马原理指出的最短光程只不过是，从这条路径及其邻近路径来的光对最终的光振幅的贡献最大或最有效。另一方面，费恩曼认定的镜面上各点对 $P$ 点接收器均有贡献这一概念，在惠更斯原理看来也是可以接受的，因为光源照明下的镜面各点可以被看作次波源，各自发出次波到达 $P$ 点，不过其总的结果怎样，惠更斯原理没有给出定量的计算方法。一个熟为人知的镜面反射现象，竟有三种不同的眼光或理论给以解释，这对人们丰富自己的科学世界观是个很好的启示。只要是科学，无论是现代的或是经典的，它们在观念上总有相通之处。如果说，费马原理是与光行为的粒子图像相联系，惠更斯原理是与光行为的波动图像相联系，那么费恩曼的光量子理论则是与光行为的粒子波动图像相联系。本书并不论述量子光学，它一般属于大学本科高年级课程；本书是以经典波动光学论述光传播规律作为主体内容。有意思的是，在费恩曼的光量子理论中，经常出现大量小箭头及其取向、衔接和合成结果，这被他称之为量子振幅及振幅结构。在一次讲座上，费恩曼风趣地说，“你们会发现为使用量子电动力学这个新体系来做出合乎逻辑的预言，非得在纸上画出多得吓人的小箭头不可，这需要七年时间——四年大学和三年研究生，才能把我们物理系的研究生训练得会用这个复杂微妙而有效的方式进行计算。”值得一提的是，在本课程即将学习的干涉光学，尤其在衍射光学中，我们也将与大量的小箭头打交道。言下之意，经典波动光学给予我们的基本规律、概念和基本方法，即使在更为高深的学科研究领域中仍有它的价值。
+
+\section*{习\quad 题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+可见光谱区在真空中的波长范围一般认定为 $380\text{—}760\,\mathrm{nm}$，现针对其紫端 $\lambda_1 = 380\,\mathrm{nm}$、中部 $\lambda_2 = 550\,\mathrm{nm}$ 和红端 $\lambda_3 = 760\,\mathrm{nm}$，
+\begin{enumerate}
+  \item 算出这三种光波的时间频率 $f_1, f_2$ 和 $f_3$。
+  \item 当它们传播于折射率为 $1.33$ 的水中时，光波长 $\lambda_1', \lambda_2'$ 和 $\lambda_3'$ 各为多少？其光速 $v'$ 为多少？（忽略色散）
+  \item 当它们传播于折射率为 $1.58$ 的玻璃中时，光波长 $\lambda_1'', \lambda_2''$ 和 $\lambda_3''$ 各为多少？其光速 $v''$ 为多少？（忽略色散）
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+试从具体考察光程出发，论证：(1) 反射定律给出的反射光束方向满足等光程性；(2) 折射定律给出的折射光束方向满足等光程性。提示：参考正文图~\ref{fig:1.12}。
+\end{exercise}
+
+\begin{exercise}
+巨蟹星座中心有一颗脉冲星，其辐射的光频讯号和射频讯号到达地球有 $1.27\,\mathrm{s}$ 的时差，且光波快于射电波。
+\begin{enumerate}
+  \item 求这两种电磁波从脉冲星到地球的光程差 $\Delta L$。
+  \item 试估算这两种电磁波传播于宇宙空间中的折射率之差 $\Delta n$ 的数量级，以及相应的速度差 $\Delta v/c$ 之数量级。已知这颗脉冲星与地球之距离为 $D \approx 6300\,\text{光年} \approx 6 \times 10^{16}\,\mathrm{km}$。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:1.ex4} 所示，一透明平板其厚度为 $h$、折射率为 $n$。一光线从空气射向平板，经其上、下表面反射而分成两条光线，再经透镜而相交于 $P$ 点，试导出光程差公式
+\[
+  L(QABCP) - L(QAP) = 2nh\cos i,
+\]
+这里，$i$ 为折射角。
+\begin{center}
+  \input{figures/tikz/fig1_ex4.tex}
+  \captionof{figure}{习题 1.4 图}\label{fig:1.ex4}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+试从费马原理出发导出球面镜反射傍轴成像公式，
+\[
+  \frac{1}{s'} + \frac{1}{s} = -\frac{2}{r}\quad \text{（要求作出示意图）。}
+\]
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:1.ex6} 所示，宽度为 $d$ 的一玻璃块其折射率随高度 $y$ 而变化，
+\[
+  n(y) = \frac{n_0}{1 - \dfrac{y}{r_0}},
+\]
+其中 $n_0 = 1.2$，$r_0 = 13\,\mathrm{cm}$。一光线沿 $x$ 轴射向原点而进入这玻璃块，最终从 $A$ 点出射其倾角为 $\alpha = 30^\circ$。试求：(1) 这条光线在玻璃块中的径迹；(2) 玻璃块在出射点 $A$ 处的折射率 $n_A$；(3) 玻璃块的宽度 $d$。
+
+\textbf{答}\quad (1) 以 $(0, r_0)$ 为圆心、半径为 $r_0$ 的圆弧，(2) $n_A \approx 1.3$，(3) $d = 5\,\mathrm{cm}$。
+\begin{center}
+  \input{figures/tikz/fig1_ex6.tex}
+  \captionof{figure}{习题 1.6 图}\label{fig:1.ex6}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:1.ex7} 所示，一点源 $S$ 发出球面波，经透镜聚焦于 $S'$ 点。一光阑插入此光场，光阑上开有两个小孔 $O$ 和 $Q$，它俩作为次波源发出次波而到达像面。距离 $\overline{OS'}, \overline{QS'}$ 分别表示为 $z_0$ 和 $z$；距离 $\overline{OP}, \overline{QP}$ 分别表示为 $r_0$ 和 $r$。设光程差 $(z - z_0) = \lambda/6$，光程差 $(r_0 - r) = 10\frac{1}{4}\lambda$。问：
+\begin{enumerate}
+  \item 两个次波源 $O$ 与 $Q$ 之间是否有相位差？如是，试求之；
+  \item 到达 $P$ 点的两个次级扰动之间是否有相位差？如是，试求之。
+\end{enumerate}
+
+\textbf{答}\quad (1) $\varphi(Q) - \varphi(O) = +\pi/3$，(2) $\varphi_O(P) - \varphi_Q(P) = -5\pi/6 - 20\pi$。
+\begin{center}
+  \input{figures/tikz/fig1_ex7.tex}
+  \captionof{figure}{习题 1.7 图}\label{fig:1.ex7}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:1.ex8} 所示，由变折射率材料制成的微透镜被用以聚焦平行光束，其折射率分布 $n(r)$ 关于 $z$ 轴对称。现要求其焦距为 $f$，且 $f$ 值远大于微透镜之孔径 $a$，而 $a$ 又远大于微透镜之厚度 $d$。
+\begin{enumerate}
+  \item 试定性分析此折射率变化函数 $n(r)$ 随 $r$ 增加是降低还是提高？
+  \item 试定量导出 $n(r)$ 函数，设轴上折射率值为 $n_0$。
+\end{enumerate}
+
+\textbf{答}\quad $n(r) \approx n_0 - \dfrac{1}{2fd}r^2$。
+\begin{center}
+  \input{figures/tikz/fig1_ex8.tex}
+  \captionof{figure}{习题 1.8 图}\label{fig:1.ex8}
+\end{center}
+\end{exercise}

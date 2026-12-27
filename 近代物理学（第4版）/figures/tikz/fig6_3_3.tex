@@ -1,0 +1,83 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.6cm,
+  height=7.0cm,
+  xmin=0, xmax=250,
+  ymin=0, ymax=9.2,
+  xlabel={质量数 $A$},
+  ylabel={每个核子的结合能 $\varepsilon\,(\mathrm{MeV})$},
+  xlabel style={font=\small},
+  ylabel style={font=\small},
+  tick label style={font=\footnotesize},
+  axis line style={line width=0.7pt},
+  xtick={0,20,40,60,80,100,120,140,160,180,200,220,240},
+  ytick={0,1,2,3,4,5,6,7,8,9},
+  minor y tick num=1,
+  tick align=inside,
+  clip=false
+]
+  % 主要核素实验比结合能曲线（折线连接主要代表核素，体现轻核起伏与重核缓降）
+  \addplot[
+    line width=0.75pt,
+    black!85,
+    mark=*,
+    mark size=1.15pt
+  ] coordinates {
+    (2, 1.112)
+    (3, 2.573)
+    (4, 7.074)
+    (6, 5.332)
+    (7, 5.606)
+    (9, 6.463)
+    (11, 6.928)
+    (12, 7.680)
+    (14, 7.476)
+    (16, 7.976)
+    (19, 7.779)
+    (20, 8.032)
+    (23, 8.111)
+    (24, 8.261)
+    (28, 8.448)
+    (32, 8.493)
+    (36, 8.520)
+    (40, 8.551)
+    (48, 8.681)
+    (52, 8.776)
+    (56, 8.790)
+    (62, 8.795)
+    (70, 8.722)
+    (80, 8.698)
+    (88, 8.733)
+    (96, 8.654)
+    (104, 8.587)
+    (112, 8.545)
+    (120, 8.505)
+    (127, 8.445)
+    (138, 8.393)
+    (148, 8.279)
+    (160, 8.188)
+    (176, 8.059)
+    (184, 7.997)
+    (197, 7.916)
+    (208, 7.867)
+    (220, 7.728)
+    (232, 7.615)
+    (238, 7.570)
+  };
+
+  % 特定核素标签（留白防压线）
+  \node[right, font=\scriptsize] at (axis cs:3.5, 1.05) {$^2\mathrm{H}$};
+  \node[right, font=\scriptsize] at (axis cs:4.5, 2.55) {$^3\mathrm{He}$};
+  \node[above right, font=\scriptsize, inner sep=0.8pt] at (axis cs:2.2, 7.20) {$^4\mathrm{He}$};
+  \node[below right, font=\scriptsize] at (axis cs:7.5, 5.55) {$^7\mathrm{Li}$};
+  \node[below right, font=\scriptsize] at (axis cs:11.5, 6.85) {$^{11}\mathrm{B}$};
+  \node[above, font=\scriptsize] at (axis cs:16, 8.12) {$^{16}\mathrm{O}$};
+  \node[below, font=\scriptsize] at (axis cs:40, 8.38) {$\mathrm{Ca}$};
+  \node[below, font=\scriptsize] at (axis cs:56, 8.60) {$\mathrm{Fe}$};
+  \node[below, font=\scriptsize] at (axis cs:84, 8.55) {$\mathrm{Kr}$};
+  \node[below, font=\scriptsize] at (axis cs:98, 8.42) {$\mathrm{Mo}$};
+  \node[below, font=\scriptsize] at (axis cs:175, 7.88) {$\mathrm{Lu}$};
+  \node[below, font=\scriptsize] at (axis cs:200, 7.72) {$\mathrm{Hg}$};
+  \node[below, font=\scriptsize] at (axis cs:238, 7.38) {$\mathrm{U}$};
+\end{axis}
+\end{tikzpicture}

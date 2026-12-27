@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 坐标轴
+  \draw[->, thick, black!80] (0, 0) -- (4.6, 0) node[right=2pt] {$x$};
+  \draw[->, thick, black!80] (0, 0) -- (0, 3.6) node[above=2pt] {$y$};
+
+  % 直线 y = px (p = 0.95)
+  \draw[thick, black!85] (0, 0) -- (3.55, 3.37);
+  % 斜率三角形 p
+  \draw[thin, black!75] (2.85, 2.71) -- (3.25, 2.71) -- (3.25, 3.09);
+  \node[right=1pt, font=\small] at (3.25, 2.88) {$p$};
+
+  % 凸函数 f(x) = 0.30 x^2
+  \draw[very thick, blue!75!black, domain=0:3.38, samples=60]
+    plot (\x, {0.30*\x*\x});
+  \node[blue!80!black, right=2pt] at (3.32, 3.35) {$f(x)$};
+
+  % 极值点 x(p) = p / 0.60 = 1.583, f(x(p)) = 0.752, p*x(p) = 1.504
+  \pgfmathsetmacro{\xp}{1.583}
+  \pgfmathsetmacro{\yp}{0.30*\xp*\xp}
+  \pgfmathsetmacro{\lp}{0.95*\xp}
+
+  % 平行切线 y = 0.95*(x - xp) + yp
+  \draw[thick, red!70!black] (0.55, {0.95*(0.55-\xp)+\yp}) -- (2.75, {0.95*(2.75-\xp)+\yp});
+
+  % 竖直最大距离 g(p) 与垂线
+  \draw[dashed, thin, black!60] (\xp, 0) -- (\xp, \yp);
+  \draw[very thick, red!75!black] (\xp, \yp) -- (\xp, \lp);
+  \fill[blue!75!black] (\xp, \yp) circle (1.5pt);
+  \fill[black!85] (\xp, \lp) circle (1.5pt);
+
+  \node[below=2pt, font=\small] at (\xp, 0) {$x(p)$};
+
+  % g(p) 标注及引线
+  \node[red!75!black, font=\small] (gp) at (0.62, 1.55) {$g(p)$};
+  \draw[->, thin, red!75!black, >={Stealth[length=4pt]}] (gp) -- (\xp-0.06, {0.5*(\yp+\lp)});
+\end{tikzpicture}

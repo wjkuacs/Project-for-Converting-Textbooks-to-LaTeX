@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Object plane
+  \draw[thick] (-2.5,-1.0) -- (-2.5,1.0) node[above] {$(xy)$};
+  \node[below] at (-2.5,-1.05) {物面};
+  \fill (-2.5,0) circle (1.5pt);
+  % Lens
+  \draw[thick, fill=cyan!10] (-0.9,-1.2) .. controls (-0.65,-0.4) and (-0.65,0.4) .. (-0.9,1.2)
+    .. controls (-1.15,0.4) and (-1.15,-0.4) .. (-0.9,-1.2);
+  % Fourier plane
+  \draw[thick] (0.5,-1.0) -- (0.5,1.0) node[above] {$\mathscr{F}'$};
+  \node[below] at (0.5,-1.05) {频谱面};
+  \foreach \y in {-0.55,-0.28,0,0.28,0.55} {
+    \fill[red!70!black] (0.5,\y) circle (1.3pt);
+    \draw[blue!65!black] (-2.5,0) -- (-0.9,{1.2*\y}) -- (0.5,\y) -- (2.6,0);
+  }
+  % Image plane
+  \draw[thick] (2.6,-1.0) -- (2.6,1.0) node[above] {$(x'y')$};
+  \node[below] at (2.6,-1.05) {像面};
+  \fill (2.6,0) circle (1.5pt);
+\end{tikzpicture}

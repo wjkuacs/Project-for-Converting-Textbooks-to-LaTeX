@@ -1,0 +1,56 @@
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}]
+  \begin{axis}[
+    width=8.6cm,
+    height=6.2cm,
+    axis lines=left,
+    xmin=0, xmax=0.58,
+    ymin=0, ymax=0.28,
+    xtick={0, 0.1, 0.2, 0.3, 0.4, 0.5},
+    xticklabels={$0.0$, $0.1$, $0.2$, $0.3$, $0.4$, $0.5$},
+    ytick={0.1, 0.2},
+    yticklabels={$0.1$, $0.2$},
+    xlabel={$K$},
+    ylabel={$L$},
+    xlabel style={at={(ticklabel* cs:1.0)}, anchor=west},
+    ylabel style={at={(ticklabel* cs:1.0)}, anchor=south, rotate=-90},
+    clip=false,
+    tick align=inside,
+  ]
+    % Fixed point (1/3, 1/9)
+    \coordinate (FP) at (axis cs:0.3333, 0.1111);
+    % Critical point Kc = (4+sqrt(10))/18 ≈ 0.3979
+    \coordinate (KC) at (axis cs:0.3979, 0);
+    \node[below=14pt] at (KC) {$K_{\mathrm{c}}$};
+
+    % Critical curve through FP (slope ≈ -1.7208)
+    \draw[line width=0.8pt, postaction={decorate},
+      decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+      (axis cs:0.275, 0.212) -- (FP);
+    \draw[line width=0.8pt, postaction={decorate},
+      decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+      (KC) -- (FP);
+    % Slightly curved numerical extension note
+    \draw[line width=0.5pt, dashed] (axis cs:0.3921, 0) -- (FP);
+
+    % Fixed point marker & label
+    \fill (FP) circle (1.8pt);
+    \node[above left=2pt, xshift=-4pt] at (FP) {$(K^*, L^*)$};
+
+    % Relevant direction flows away from FP
+    % Slope of phi_1 is 2/(2+sqrt(10)) ≈ 0.3874
+    \draw[line width=0.7pt, postaction={decorate},
+      decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+      (FP) -- (axis cs:0.44, 0.152);
+    \draw[line width=0.7pt, postaction={decorate},
+      decoration={markings, mark=at position 0.55 with {\arrow{>}}}]
+      (FP) -- (axis cs:0.21, 0.063);
+
+    % Off-critical flows curving toward (0,0) and (infty,infty)
+    \draw[line width=0.6pt, postaction={decorate},
+      decoration={markings, mark=at position 0.45 with {\arrow{>}}}]
+      (axis cs:0.388, 0.0) .. controls (axis cs:0.34, 0.07) and (axis cs:0.28, 0.075) .. (axis cs:0.15, 0.03);
+    \draw[line width=0.6pt, postaction={decorate},
+      decoration={markings, mark=at position 0.45 with {\arrow{>}}}]
+      (axis cs:0.408, 0.0) .. controls (axis cs:0.38, 0.08) and (axis cs:0.39, 0.13) .. (axis cs:0.48, 0.185);
+  \end{axis}
+\end{tikzpicture}

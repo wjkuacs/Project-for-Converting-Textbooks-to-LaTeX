@@ -1,0 +1,67 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % (a) 简单离轴记录原理
+  \begin{scope}[xshift=0cm]
+    % 透明物体 O
+    \draw[thick, fill=orange!15] (-1.65,-0.85) rectangle (-1.5,0.85);
+    \node[below] at (-1.58,-0.9) {$O$};
+    % 物光束
+    \foreach \y in {-0.5,0.0,0.5} {
+      \draw[->, red!75!black, thick] (-2.35,\y) -- (-1.65,\y);
+    }
+    \foreach \r in {0.45,0.8,1.15,1.5} {
+      \draw[red!65!black, thin] ($(-1.5,0)+(-26:\r)$) arc[start angle=-26, end angle=26, radius=\r];
+    }
+    % 斜参考平面波
+    \draw[->, blue!75!black, thick] (-1.25,1.55) -- (0.35,0.55);
+    \draw[->, blue!75!black, thick] (-1.45,1.15) -- (0.35,0.0);
+    \draw[->, blue!75!black, thick] (-1.55,0.7) -- (0.35,-0.5);
+    % 全息干版 H
+    \draw[thick, fill=cyan!12] (0.35,-1.05) rectangle (0.48,1.05);
+    \node[below] at (0.42,-1.1) {H};
+    \node[below] at (-0.6,-1.55) {(a)};
+  \end{scope}
+
+  % (b) 典型离轴全息记录光路
+  \begin{scope}[xshift=5.6cm]
+    % 激光束
+    \draw[->, red!80!black, very thick] (-2.4,1.35) -- (-0.95,1.35);
+    \node[above, red!80!black, font=\small] at (-1.9,1.4) {激光束};
+
+    % 分束镜 BS
+    \draw[thick, fill=gray!20] (-1.12,1.18) -- (-0.78,1.52);
+
+    % 反射镜 M1（右上）
+    \draw[very thick] (1.35,1.6) -- (1.75,1.15);
+    \draw[->, red!80!black, thick] (-0.95,1.35) -- (1.55,1.35);
+
+    % 扩束镜与参考光打向 H
+    \draw[fill=cyan!20] (1.1,0.55) ellipse (0.06 and 0.16);
+    \draw[->, blue!75!black, thick] (1.55,1.35) -- (1.1,0.55);
+    \draw[->, blue!75!black, thick] (1.1,0.55) -- (0.05,-0.15);
+    \draw[->, blue!75!black, thick] (1.1,0.55) -- (0.25,-0.65);
+
+    % 下反射镜 M2（左下）
+    \draw[very thick] (-1.35,-0.85) -- (-0.65,-1.25);
+    \draw[->, red!80!black, thick] (-0.95,1.35) -- (-0.95,-1.05);
+
+    % 扩束镜照明物体
+    \draw[fill=cyan!20] (-0.15,-0.95) ellipse (0.06 and 0.16);
+    \draw[->, red!80!black, thick] (-0.95,-1.05) -- (-0.15,-0.95);
+    \draw[->, red!75!black, thick] (-0.15,-0.95) -- (1.65,-0.35);
+    \draw[->, red!75!black, thick] (-0.15,-0.95) -- (1.65,-1.05);
+
+    % 物体（简化小像）
+    \draw[thick, fill=orange!15] (1.65,-1.1) rectangle (2.15,-0.15);
+    \draw[thick] (1.8,-0.85) -- (2.0,-0.85) -- (1.9,-0.35) -- cycle;
+
+    % 物光漫反射至 H
+    \draw[->, orange!80!black, thick] (1.65,-0.55) -- (0.25,-0.35);
+    \draw[->, orange!80!black, thick] (1.65,-0.85) -- (0.12,-0.55);
+
+    % 全息干版 H
+    \draw[thick, fill=cyan!15, rotate around={-25:(0.1,-0.45)}] (0.04,-1.05) rectangle (0.16,0.15);
+    \node[above left] at (0.0,-0.35) {H};
+
+    \node[below] at (0.2,-1.55) {(b)};
+  \end{scope}
+\end{tikzpicture}

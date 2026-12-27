@@ -1,0 +1,22 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 3D 坐标轴
+  \coordinate (O) at (0,0);
+  \draw[->, thick] (O) -- (2.9, 0.72);
+  \draw[->, thick] (O) -- (0, 2.25);
+  \draw[->, thick] (O) -- (-1.35, -0.95);
+
+  % 刚性直角三角形 OAB
+  \coordinate (A) at (2.25, 0.92);
+  \coordinate (B) at (-1.45, 1.05);
+  \path[
+    draw=blue!75!black,
+    very thick,
+    fill=blue!12!white,
+    postaction={pattern=north east lines, pattern color=blue!55!black}
+  ] (O) -- (A) -- (B) -- cycle;
+
+  % 顶点标注
+  \fill[black] (O) circle (1.8pt) node[below=2pt] {$O$};
+  \fill[blue!75!black] (A) circle (1.8pt) node[above=2pt, black] {$A$};
+  \fill[blue!75!black] (B) circle (1.8pt) node[above=2pt, black] {$B$};
+\end{tikzpicture}

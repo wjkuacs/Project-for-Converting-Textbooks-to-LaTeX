@@ -1,0 +1,40 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=0.72\linewidth,
+    height=5.6cm,
+    axis lines=left,
+    xlabel={波长 $\lambda$},
+    ylabel={折射率 $n$},
+    xmin=0, xmax=10,
+    ymin=0.5, ymax=2.8,
+    xtick=\empty,
+    ytick=\empty,
+    clip=false,
+    thick
+  ]
+    % 吸收带阴影
+    \fill[gray!22] (axis cs:4.1,0.5) rectangle (axis cs:5.5,2.75);
+    \node[font=\scriptsize, rotate=90] at (axis cs:4.8,1.62) {选择吸收带};
+
+    % PQ 段 (短波侧正常色散并急剧下降)
+    \addplot[blue!75!black, very thick, domain=0.6:4.1, samples=80]
+      {1.55 - 0.65/(5.0 - x) + 0.12/(x+0.2)};
+    \node[above right, font=\scriptsize] at (axis cs:0.8,1.55) {P};
+    \node[left, font=\scriptsize] at (axis cs:4.08,0.68) {Q};
+
+    % ST 段 (长波侧从高值急剧下降后恢复正常色散)
+    \addplot[blue!75!black, very thick, domain=5.5:9.5, samples=80]
+      {1.75 + 0.65/(x - 4.7)};
+    \node[right, font=\scriptsize] at (axis cs:5.52,2.56) {S};
+    \node[above, font=\scriptsize] at (axis cs:9.3,1.88) {T};
+
+    % 吸收带内反常色散虚线连接
+    \draw[red!75!black, thick, dashed] (axis cs:4.1,0.85) .. controls (axis cs:4.6,0.9) and (axis cs:5.0,2.45) .. (axis cs:5.5,2.56);
+
+    % 渐近线 A 和 A'
+    \draw[gray, thin, densely dotted] (axis cs:0,1.55) -- (axis cs:9.8,1.55);
+    \node[left, font=\scriptsize] at (axis cs:0,1.55) {$A$};
+    \draw[gray, thin, densely dotted] (axis cs:0,1.75) -- (axis cs:9.8,1.75);
+    \node[left, font=\scriptsize] at (axis cs:0,1.75) {$A'$};
+  \end{axis}
+\end{tikzpicture}

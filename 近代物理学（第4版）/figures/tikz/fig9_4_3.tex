@@ -1,0 +1,56 @@
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    fermion/.style={line width=0.8pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt]}}}},
+    photon/.style={decorate, decoration={snake, amplitude=1.8pt, segment length=5.5pt}, line width=0.75pt, blue!70!black},
+    gluon/.style={decorate, decoration={coil, aspect=0.65, segment length=4.5pt, amplitude=2.2pt}, draw=red!70!black, line width=0.7pt},
+]
+% ===== (a) 高能胶子韧致辐射费曼图 =====
+\begin{scope}[xshift=0cm]
+    \coordinate (V1) at (1.2, 0);
+    \coordinate (V2) at (3.6, 0);
+    \coordinate (V3) at (4.1, -0.45);
+
+    \draw[fermion] (V1) -- (0, 1.0) node[left] {$\mathrm{e}^+$};
+    \draw[fermion] (0, -1.0) -- (V1);
+    \node[left] at (0, -1.0) {$\mathrm{e}^-$};
+    \fill (V1) circle (1.8pt);
+
+    \draw[photon] (V1) -- (V2) node[midway, above=3pt] {$\gamma$};
+    \fill (V2) circle (1.8pt);
+
+    \draw[fermion] (4.8, 1.0) -- (V2);
+    \node[right] at (4.8, 1.0) {$\bar{\mathrm{q}}$};
+    \draw[fermion] (V2) -- (4.8, -1.0) node[right] {$\mathrm{q}$};
+    \fill (V3) circle (1.8pt);
+
+    \draw[gluon] (V3) -- (5.4, -0.15) node[right] {$\mathrm{g}$};
+
+    \node[font=\small] at (2.7, -1.7) {(a)};
+\end{scope}
+
+% ===== (b) PETRA 三喷注事例径迹示意图 =====
+\begin{scope}[xshift=8.2cm, yshift=0cm]
+    % 探测器背景与圆形切面
+    \draw[fill=gray!10, draw=black!75, line width=0.7pt] (0, 0) circle (1.45);
+    \draw[line width=0.5pt, gray!60, dashed] (0, 0) circle (1.15);
+    \draw[line width=0.5pt, gray!60] (0, 0) circle (0.35);
+
+    % 喷注 1（向上偏右）
+    \draw[line width=0.6pt, blue!75!black] (0,0) .. controls (0.15, 0.45) and (0.25, 0.9) .. (0.35, 1.38);
+    \draw[line width=0.6pt, blue!75!black] (0,0) .. controls (0.05, 0.5) and (0.08, 0.95) .. (0.05, 1.40);
+    \draw[line width=0.6pt, blue!75!black] (0,0) .. controls (0.28, 0.4) and (0.45, 0.85) .. (0.62, 1.25);
+
+    % 喷注 2（向左下）
+    \draw[line width=0.6pt, blue!75!black] (0,0) .. controls (-0.4, -0.2) and (-0.85, -0.5) .. (-1.28, -0.68);
+    \draw[line width=0.6pt, blue!75!black] (0,0) .. controls (-0.35, -0.35) and (-0.75, -0.7) .. (-1.08, -0.95);
+    \draw[line width=0.6pt, blue!75!black] (0,0) .. controls (-0.5, -0.1) and (-0.95, -0.25) .. (-1.38, -0.32);
+
+    % 喷注 3（向右下，胶子喷注）
+    \draw[line width=0.6pt, red!75!black] (0,0) .. controls (0.45, -0.2) and (0.85, -0.45) .. (1.28, -0.62);
+    \draw[line width=0.6pt, red!75!black] (0,0) .. controls (0.35, -0.38) and (0.65, -0.78) .. (0.95, -1.08);
+    \draw[line width=0.6pt, red!75!black] (0,0) .. controls (0.5, -0.05) and (0.95, -0.18) .. (1.38, -0.22);
+
+    \node[font=\small] at (0, -1.7) {(b)};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,1219 @@
+\chapter{相变：重正化群方法}
+
+在这一章中，我们将要来讨论重正化群方法，它已被证明是处理相变问题最管用的方法。这种方法最初的思想是 Kadanoff 提出来的（Kadanoff，1966b），随后 Wilson（1971）及其他人将此方法做了进一步的发展，使之成为一个强有力的计算工具。Kadanoff 所论证的主要观点在于：当系统接近于临界点时，其关联长度会变得非常之大——这就导致长度变换（有些人称之为标度的改变）对系统的影响极微。对于临界点本身而言，关联长度变得无穷大，因而系统完全不受长度变换影响。于是可想而知，在系统的临界点附近（即 $|t|, h \ll 1$），给定系统在长度变换之前（晶格常数为 $a$）与之后（晶格常数 $a' = la$，其中 $l > 1$，除此之外参数 $t'$ 和 $h'$ 也按需要进行修改）将会具有某种高度相似性；这一长度变换即是对系统做了重正化，使得系统中所有的距离都以新的晶格常数 $a'$ 来测度。显然，重新标度过的关联长度 $\xi'$（以 $a'$ 为单位）是原先关联长度（以 $a$ 为单位）的 $l$ 分之一。这种关于临界行为的相似性只有当 $\xi'$ 比 $a'$ 大很多的时候才会出现——正如 $\xi$ 远大于 $a$——这反过来要求 $l \ll (\xi/a)$。不言而喻，$|t'|$ 和 $h'$ 也应当远小于 $1$。
+
+通过这些思考，我们将会得到一个公式，它和 12.10 节给出的公式相似却又不同：彼处我们依赖于标度假设，此处我们则有了可靠的论证，论证基于关联函数在系统的微观组成部分中所扮演的角色，在临界点附近，关联函数的尺度非常之大，以至于所有其他的长度尺度，包括决定晶格结构的尺度，实质上都可忽略不计。不幸的是，Kadanoff 的方法并没有给出系统化的途径来推导临界指数或者构建那些在公式中出现的标度函数。Wilson 通过引入重正化群（英文 renormalization group，缩写 RG）的概念弥补了那些不足之处。
+
+我们将在 14.3 和 14.4 节中讨论 Wilson 的方法，然而首先，我们要根据上面所指出的线索，给出一个标度公式，继而探索几个重正化群的简单例子，以为建立 Wilson 理论铺平道路。最后，在 14.5 节，我们将概述有限尺度理论，这个理论同样极大地仰赖于重正化群方法。
+
+\section{标度的基本概念}
+
+给定一系统，可以用数种不同的方法对它做标度变换，最早的一种方法是 Kadanoff 提出的：当大尺度关联占优势时，系统中的各个自旋可以用“自旋元块”来分组，每一元块包含 $l^{d}$ 个原初自旋。系统做标度变换后，让每一元块都扮演“单个自旋”的角色；图 14.1 展示了 $l=2, d=2$ 的元块-自旋变换。各元块的自旋变量可用符号 $\sigma'$ 表示，它取决于元块所包含的各个自旋的值，但是我们要建立规则，使得 $\sigma'$ 和原初的 $\sigma_{i}$ 一样，要么是 $+1$，要么是 $-1$。\footnote{简单起见，我们在这里使用标量模型的语言。}经过变换的系统包含了 $N'$ 个“自旋”，
+\begin{equation}
+  N' = l^{-d} N, \tag{1}
+\end{equation}
+它们占据了晶格常数为 $a' = la$ 的晶格结构。为了保持系统中自由度的空间密度不变，所有空间距离必须用因子 $l$ 重新标度，因此，对变换后的系统中任意两个“自旋”而言，有
+\begin{equation}
+  \bm{r}' = l^{-1}\bm{r}. \tag{2}
+\end{equation}
+
+实现标度变换的第二种方法是写下系统的配分函数，
+\begin{equation}
+  Q = \sum_{\{\sigma_{i}\}} \exp[-\beta H_{N}\{\sigma_{i}\}], \tag{3}
+\end{equation}
+然后对 $(N - N')$ 个自旋的子集进行求和，这样，我们就得到了针对剩下的 $N'$ 个自旋的求和表达式，它（很有希望）能够写成和 (3) 式相似的形式，即
+\begin{equation}
+  Q = \sum_{\{\sigma_{i}'\}} \exp[-\beta H_{N'}\{\sigma_{i}'\}]. \tag{4}
+\end{equation}
+如果我们能够真的实现从 (3) 式到 (4) 式的过程，并且与此同时能够很好地控制精度，那么，我们就可希冀，用公式 (3) 表示的原初系统与用公式 (4) 表示的变换后的系统，它们的临界行为具有某种高度相似性；图 14.2 展示了 $l=\sqrt{2}, d=2$ 的示例。我们注意到，正是这样的步骤构成了 Wilson 方法的支柱，通常称该步骤为“消约”，其英文单词“decimation”的字面意思是“选杀……的十分之一”——不过被选出来“杀掉”的自旋比例 $(N-N')/N$ 一般不大会正好是 $1/10$。我们等到后面再提一些其他标度变换的方法。
+
+\begin{center}
+  \input{figures/tikz/fig14_1}
+  \captionof{figure}{$l=2, d=2$ 的元块-自旋变换。原初晶格 (a) 有 $N(=36)$ 个自旋，变换后的晶格 (b) 有 $N'(=9)$ 个自旋；重新标度之后，后者看起来与前者非常相像，特别是在 $N, N' \to \infty$ 极限下。}
+\end{center}
+
+我们自然期望经过标度变换之后系统的自由能（或者，至少是决定临界现象的那一部分自由能）和原初系统一致。这样的话，两个系统中，每个自旋的自由能的奇异部分应当由下式联系：
+\begin{equation}
+  N'\psi^{(s)}(t', h') = N\psi^{(s)}(t, h), \tag{5}
+\end{equation}
+因而
+\begin{equation}
+  \psi^{(s)}(t, h) = l^{-d}\psi^{(s)}(t', h'). \tag{6}
+\end{equation}
+现在，由于 $t$ 和 $t'$ 的数值都很小，我们可以假设它们之间具有线性关系，即
+\begin{equation}
+  t' = l^{y_{t}} t, \tag{7}
+\end{equation}
+其中 $y_{t}$ 暂时还是一个未知数。类似地，我们可以假设
+\begin{equation}
+  h' = l^{y_{h}} h, \tag{8}
+\end{equation}
+于是就有如下结果
+\begin{equation}
+  \psi^{(s)}(t, h) = l^{-d}\psi^{(s)}(l^{y_{t}}t, l^{y_{h}}h); \tag{9}
+\end{equation}
+和 $y_{t}$ 一样，$y_{h}$ 目前同样未知。
+
+现在我们要求函数 $\psi^{(s)}$（它决定了系统的诸多临界行为）实质上不受标度变换的影响；基于这样的考虑，我们应当设法消除表达式 (9) 中的标度因子 $l$。这实际上就是迫使我们将变量 $t'$ 和 $h'$ 换成一个与 $l$ 无关的单一变量，即
+\begin{equation}
+  \frac{h'}{|t'|^{y_{h}/y_{t}}} = \frac{h}{|t|^{y_{h}/y_{t}}} = \frac{h}{|t|^{\Delta}}, \tag{10}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig14_2}
+  \captionof{figure}{$l=\sqrt{2}, d=2$ 的“消约”标度变换。原初晶格 (a) 有 $N(=36)$ 个自旋，变换后的晶格 (b) 有 $N'(=18)$ 个自旋；后者尚需重新标度（并再旋转 $\pi/4$ 角度），这就使得它看起来和原初晶格非常相像，特别是在 $N, N' \to \infty$ 极限下。}
+\end{center}
+
+最后一步用了符号 $\Delta$ 来表示 $y_{h}/y_{t}$；与此同时，它要求我们写出
+\begin{equation}
+  \psi^{(s)}(t', h') = |t'|^{d/y_{t}}\widetilde{\psi}(h'/|t'|^{\Delta}), \tag{11}
+\end{equation}
+由此可得到等同的结果
+\begin{equation}
+  \psi^{(s)}(t, h) = |t|^{d/y_{t}}\widetilde{\psi}(h/|t|^{\Delta}); \tag{12}
+\end{equation}
+注意到目前为止 $\widetilde{\psi}$ 同样是未知的。\footnote{有作者把 $l$ 选作 $t^{-1/y_{t}}$，这样就能从 (9) 式推出 (12) 式。我们很快就会看到（见 (19) 式），这意味着让 $l \sim O(\xi/a)$，它违背了我们先前提到的要求 $l \ll \xi/a$。}将 (12) 式与 (12.10.7) 式比较，很容易就能写出临界指数
+\begin{equation}
+  \alpha = 2 - (d/y_{t}); \tag{13}
+\end{equation}
+更为重要的是，当前讨论所得到的系统自由能密度的标度形式和 12.10 节所假设的一致。表达式 (12.10.7) 在当时提出时仅仅是一个假设，而现在则有了充足的根据，它的概念基础在于系统中存在大尺度关联。如同在 12.10 节中所做的那样，我们可知现在指数 $\beta, \gamma$ 和 $\delta$ 是
+\begin{align}
+  \beta &= 2 - \alpha - \Delta = (d - y_{h})/y_{t}, \tag{14} \\
+  \gamma &= -(2 - \alpha - 2\Delta) = (2y_{h} - d)/y_{t}, \tag{15} \\
+  \delta &= \Delta/\beta = y_{h}/(d - y_{h}). \tag{16}
+\end{align}
+
+先前已经提到过，变换后的系统中，重新标度的关联长度 $\xi'$ 与给定系统的原初关联长度 $\xi$ 之间的关系是
+\begin{equation}
+  \xi' = l^{-1}\xi. \tag{17}
+\end{equation}
+与此同时，我们期望 $\xi' \sim |t'|^{-\nu}$，正如 $\xi \sim |t|^{-\nu}$。由此就有
+\begin{equation}
+  \left(\frac{\xi'}{\xi}\right) = \left(\frac{t'}{t}\right)^{-\nu} = l^{-\nu y_{t}}. \tag{18}
+\end{equation}
+比较 (17) 式和 (18) 式，我们得到结论
+\begin{equation}
+  \nu = 1/y_{t}, \tag{19}
+\end{equation}
+以及由此，根据 (13) 式，
+\begin{equation}
+  d\nu = 2 - \alpha. \tag{20}
+\end{equation}
+这样，我们不仅求得了临界指数 $\nu$ 的有用表达式，还得到了超标度关系 (12.12.15)，而且这里推导的依据远比 12.12 节更合理。
+
+最后我们看一下两个系统的关联函数。在临界点，我们期望经过变换后的系统
+\begin{equation}
+  g(\bm{r}_{1}', \bm{r}_{2}') = \langle \sigma'(\bm{r}_{1}')\sigma'(\bm{r}_{2}') \rangle \sim (r')^{-(d - 2 + \eta)}, \tag{21}
+\end{equation}
+正如原初系统有
+\begin{equation}
+  g(\bm{r}_{1}, \bm{r}_{2}) = \langle \sigma(\bm{r}_{1})\sigma(\bm{r}_{2}) \rangle \sim (r)^{-(d - 2 + \eta)}. \tag{22}
+\end{equation}
+为了让 (21) 和 (22) 两式能够相洽，我们必须将自旋变量重新标度如下
+\begin{equation}
+  \sigma'(\bm{r}') = l^{(d - 2 + \eta)/2}\sigma(\bm{r}). \tag{23}
+\end{equation}
+至于 $\eta$，我们可以使用标度关系 $\gamma = (2 - \eta)\nu$ 以得到
+\begin{equation}
+  \eta = d + 2 - 2y_{h}. \tag{24}
+\end{equation}
+
+\section{重正化的若干简单示例}
+
+\subsection*{14.2.A \quad 一维伊辛模型}
+
+我们从包含 $N$ 个自旋的一维闭合伊辛链开始，它的配分函数是 (13.2.3a) 式，即
+\begin{equation}
+  Q_{N}(B, T) = \sum_{\{\sigma_{i}\}} \exp\left[\sum_{i=1}^{N}\left\{K_{0} + K_{1}\sigma_{i}\sigma_{i+1} + \frac{1}{2}K_{2}(\sigma_{i} + \sigma_{i+1})\right\}\right] \tag{1}
+\end{equation}
+引入参数 $K_{0}$ 的原因会在后面明晓。简单起见，我们假设 $N$ 是偶数，然后对 (1) 式中所有对应偶数 $i$ 的 $\sigma_{i}$ 求和，即对 $\sigma_{2}, \sigma_{4}, \cdots$ 进行求和；见图 14.3。将 (1) 式中的求和式写作
+\begin{align}
+  &\prod_{i=1}^{N} \exp\left\{K_{0} + K_{1}\sigma_{i}\sigma_{i+1} + \frac{1}{2}K_{2}(\sigma_{i} + \sigma_{i+1})\right\} \nonumber \\
+  &\quad = \prod_{j=1}^{\frac{1}{2}N} \exp\left\{2K_{0} + K_{1}(\sigma_{2j-1}\sigma_{2j} + \sigma_{2j}\sigma_{2j+1}) + \frac{1}{2}K_{2}(\sigma_{2j-1} + 2\sigma_{2j} + \sigma_{2j+1})\right\}, \tag{2}
+\end{align}
+
+\begin{center}
+  \input{figures/tikz/fig14_3}
+  \captionof{figure}{闭合伊辛链，我们将通过对 $\sigma_{2}, \sigma_{4}, \cdots$ 做求和以对其进行“消约”。}
+\end{center}
+
+对 $\sigma_{2j}(=+1$ 或 $-1)$ 的求和可以直接算出来，其结果是
+\begin{equation}
+  \prod_{j=1}^{\frac{1}{2}N} \exp(2K_{0}) \cdot 2\cosh\{K_{1}(\sigma_{2j-1} + \sigma_{2j+1}) + K_{2}\} \cdot \exp\left\{\frac{1}{2}K_{2}(\sigma_{2j-1} + \sigma_{2j+1})\right\}. \tag{3}
+\end{equation}
+用 $\sigma_{j}'$ 来表示 $\sigma_{2j-1}$，配分函数 $Q_{N}$ 呈现以下形式
+\begin{align}
+  Q_{N}(B, T) &= \sum_{\{\sigma_{j}'\}} \prod_{j=1}^{\frac{1}{2}N} \exp(2K_{0}) \cdot 2\cosh\{K_{1}(\sigma_{j}' + \sigma_{j+1}') + K_{2}\} \nonumber \\
+  &\quad \cdot \exp\left\{\frac{1}{2}K_{2}(\sigma_{j}' + \sigma_{j+1}')\right\}. \tag{4}
+\end{align}
+这里的关键一步在于将 (4) 式写成和 (1) 式相似的形式，即
+\begin{equation}
+  Q_{N}(B, T) = \sum_{\{\sigma_{j}'\}} \exp\left[\sum_{j=1}^{N'}\left\{K_{0}' + K_{1}'\sigma_{j}'\sigma_{j+1}' + \frac{1}{2}K_{2}'(\sigma_{j}' + \sigma_{j+1}')\right\}\right]. \tag{5}
+\end{equation}
+这就要求对于变量 $\sigma_{j}'$ 和 $\sigma_{j+1}'$ 的所有选择，
+\begin{align}
+  &\exp\left\{K_{0}' + K_{1}'\sigma_{j}'\sigma_{j+1}' + \frac{1}{2}K_{2}'(\sigma_{j}' + \sigma_{j+1}')\right\} \nonumber \\
+  &\quad = \exp(2K_{0}) \cdot 2\cosh\{K_{1}(\sigma_{j}' + \sigma_{j+1}') + K_{2}\} \cdot \exp\left\{\frac{1}{2}K_{2}(\sigma_{j}' + \sigma_{j+1}')\right\}. \tag{6}
+\end{align}
+不同的选择有 $\sigma_{j}' = \sigma_{j+1}' = +1$，$\sigma_{j}' = \sigma_{j+1}' = -1$ 和 $\sigma_{j}' = -\sigma_{j+1}' = \pm 1$，我们从 (6) 式可以求得
+\begin{align}
+  \exp(K_{0}' + K_{1}' + K_{2}') &= \exp(2K_{0} + K_{2}) \cdot 2\cosh(2K_{1} + K_{2}), \tag{7a} \\
+  \exp(K_{0}' + K_{1}' - K_{2}') &= \exp(2K_{0} - K_{2}) \cdot 2\cosh(2K_{1} - K_{2}), \tag{7b}
+\end{align}
+以及
+\begin{equation}
+  \exp(K_{0}' - K_{1}') = \exp(2K_{0}) \cdot 2\cosh K_{2}. \tag{7c}
+\end{equation}
+求解 $K_{0}', K_{1}'$ 和 $K_{2}'$，我们得到
+\begin{align}
+  \mathrm{e}^{K_{0}'} &= 2\mathrm{e}^{2K_{0}}\{\cosh(2K_{1} + K_{2})\cosh(2K_{1} - K_{2})\cosh^{2}K_{2}\}^{1/4}, \tag{8a} \\
+  \mathrm{e}^{K_{1}'} &= \{\cosh(2K_{1} + K_{2})\cosh(2K_{1} - K_{2})/\cosh^{2}K_{2}\}^{1/4} \tag{8b}
+\end{align}
+以及
+\begin{equation}
+  \mathrm{e}^{K_{2}'} = \mathrm{e}^{K_{2}}\{\cosh(2K_{1} + K_{2})/\cosh(2K_{1} - K_{2})\}^{1/2}. \tag{8c}
+\end{equation}
+
+我们在 (1) 式中加入了参数 $K_{0}$，相应地，(5) 式中也出现了参数 $K_{0}'$。现在我们说明一下为什么要引入它。我们最终得到了三个方程式 (7a)、(7b) 和 (7c) 以确定适用于变换后系统的参数，所以这个问题不能只用 $K_{1}$ 和 $K_{2}$ 来求解；哪怕我们令 $K_{0} = 0$，在变换后系统的合适表示中也需要不等于零的 $K_{0}'$。为了关注这个参数在确定给定系统的自由能时所扮演的角色，我们在 (1) 式和 (5) 式的基础上进行观察，当 $K_{0} = 0$ 时，有
+\begin{equation}
+  Q_{N}(K_{1}, K_{2}) = \mathrm{e}^{N'K_{0}'} Q_{N'}(K_{1}', K_{2}'), \tag{9}
+\end{equation}
+因此，对于自由能，我们有（以 $kT$ 为单位）
+\begin{equation}
+  A_{N}(K_{1}, K_{2}) = -N'K_{0}' + A_{N'}(K_{1}', K_{2}'). \tag{10}
+\end{equation}
+由于 $N' = \frac{1}{2}N$，我们求得每个自旋的自由能的递归关系式
+\begin{equation}
+  f(K_{1}, K_{2}) = -\frac{1}{2}K_{0}' + \frac{1}{2}f(K_{1}', K_{2}'), \tag{11}
+\end{equation}
+对于一个给定系统，其变换之前与之后每个自旋的自由能就是通过上式来联系的。在此 $K_{0}'$ 所起的作用显然是重要的。比如说，在 $T \to \infty$ 极限下，$(K_{1}, K_{2})$ 趋向于 $0$，$(K_{1}', K_{2}')$ 也随之趋向于 $0$，公式 (8a) 和 (11) 给出
+\begin{equation}
+  f(0, 0) = -K_{0}' = -\ln 2, \tag{12}
+\end{equation}
+这确实是正确的结果（源于系统的熵的极限值，$Nk\ln 2$）。
+
+公式 (8b) 和 (8c) 通过 $K_{1}$ 和 $K_{2}$ 确定 $K_{1}'$ 和 $K_{2}'$，我们注意到参数 $K_{0}$ 并未在这两个式子中出现。正如我们将在 14.3 节和 14.4 节所要看到的，这两个关系式决定了系统自由能的奇异部分，并从而决定了系统的临界行为；而参数 $K_{0}$ 和 $K_{0}'$ 则仅仅影响到自由能的正常部分，因此它们对于决定系统的临界行为并没有起到直接作用。我们要赶紧补充一句，尽管我们通常使用重正化技术来研究给定系统在临界点附近的性质，但其实它在变量 $K_{1}$ 和 $K_{2}$ 相当广的范围之内都会有用。比方说，如果没有外场（$K_{2} = 0$），公式 (8) 和 (11) 给出
+\begin{equation}
+  K_{0}' = \ln\{2\sqrt{\cosh(2K_{1})}\}, \quad K_{1}' = \ln\sqrt{\cosh(2K_{1})}, \quad K_{2}' = 0, \tag{13}
+\end{equation}
+由此
+\begin{equation}
+  f(K_{1}, 0) = -\frac{1}{2}\ln\{2\sqrt{\cosh(2K_{1})}\} + \frac{1}{2}f(\ln\sqrt{\cosh(2K_{1})}, 0); \tag{14}
+\end{equation}
+泛函方程 (14) 的解是
+\begin{equation}
+  f(K_{1}, 0) = -\ln(2\cosh K_{1}), \tag{15}
+\end{equation}
+它对所有 $K_{1}$ 都成立。另一方面，对于顺磁情形（$K_{1} = 0$），我们得到
+\begin{equation}
+  K_{0}' = \ln(2\cosh K_{2}), \quad K_{1}' = 0, \quad K_{2}' = K_{2}, \tag{16}
+\end{equation}
+由此
+\begin{equation}
+  f(0, K_{2}) = -\frac{1}{2}\ln(2\cosh K_{2}) + \frac{1}{2}f(0, K_{2}); \tag{17}
+\end{equation}
+它的解是
+\begin{equation}
+  f(0, K_{2}) = -\ln(2\cosh K_{2}), \tag{18}
+\end{equation}
+它对所有 $K_{2}$ 都成立。$K_{1}$ 和 $K_{2}$ 都不为 $0$ 的情形留给读者作为练习；见习题 14.2。我们将在 14.4 节中研究这个系统的临界行为。
+
+\subsection*{14.2.B \quad 一维球状模型}
+
+我们仍然采用图 14.3 所示的拓扑结构，然后写下包含 $N$ 个自旋的一维球状模型的配分函数，见 (13.5.12a) 式，
+\begin{align}
+  Q_{N} &= \int_{-\infty}^{\infty}\cdots\int_{-\infty}^{\infty} \exp\left[\sum_{i=1}^{N}\left\{K_{0} + K_{1}\sigma_{i}\sigma_{i+1} + K_{2}\sigma_{i} - \Lambda\sigma_{i}^{2}\right\}\right]\mathrm{d}\sigma_{1}\cdots\mathrm{d}\sigma_{N} \nonumber \\
+  &\quad (K_{0} = 0, \quad K_{1} = \beta J, \quad K_{2} = \beta\mu B, \quad \Lambda = \beta\lambda), \tag{19}
+\end{align}
+式中的 $\Lambda$ 应当满足
+\begin{equation}
+  \left\langle \sum_{i=1}^{N}\sigma_{i}^{2} \right\rangle = -\frac{\partial}{\partial\Lambda}\ln Q_{N} = N; \tag{20}
+\end{equation}
+见公式 (13.5.9) 和 (13.5.13)。假设 $N$ 是偶数，我们对 $\sigma_{2}, \sigma_{4}, \cdots$ 做积分。为此，我们将被积函数写作
+\begin{align}
+  &\prod_{i=1}^{N}\exp\left\{K_{0} + K_{1}\sigma_{i}\sigma_{i+1} + K_{2}\sigma_{i} - \Lambda\sigma_{i}^{2}\right\} \nonumber \\
+  &\quad = \prod_{j=1}^{\frac{1}{2}N}\exp\left\{2K_{0} + K_{1}(\sigma_{2j-1}\sigma_{2j} + \sigma_{2j}\sigma_{2j+1})\right. \nonumber \\
+  &\qquad\quad \left. + K_{2}(\sigma_{2j-1} + \sigma_{2j}) - \Lambda(\sigma_{2j-1}^{2} + \sigma_{2j}^{2})\right\} \tag{21}
+\end{align}
+并对 $\sigma_{2j}$ 做积分。这里要用到公式
+\begin{equation}
+  \int_{-\infty}^{\infty} \mathrm{e}^{-px^{2} + qx}\,\mathrm{d}x = \left(\frac{\pi}{p}\right)^{1/2}\mathrm{e}^{q^{2}/4p} \quad (p > 0). \tag{22}
+\end{equation}
+经简化后，我们得到
+\begin{align}
+  &\prod_{j=1}^{\frac{1}{2}N}\left(\frac{\pi}{\Lambda}\right)^{1/2}\exp\left\{\left(2K_{0} + \frac{K_{2}^{2}}{4\Lambda}\right)\right. \nonumber \\
+  &\quad \left. + \frac{K_{1}^{2}}{2\Lambda}\sigma_{2j-1}\sigma_{2j+1} + \left(K_{2} + \frac{K_{1}K_{2}}{\Lambda}\right)\sigma_{2j-1} - \left(\Lambda - \frac{K_{1}^{2}}{2\Lambda}\right)\sigma_{2j-1}^{2}\right\}. \tag{23}
+\end{align}
+将 $\sigma_{2j-1}$ 换作 $\sigma_{j}'$ 来表示，如此，我们就把表达式 (19) 写成了重正化的形式
+\begin{equation}
+  Q_{N} = \int_{-\infty}^{\infty}\cdots\int_{-\infty}^{\infty} \exp\left[\sum_{j=1}^{N'}\left\{K_{0}' + K_{1}'\sigma_{j}'\sigma_{j+1}' + K_{2}'\sigma_{j}' - \Lambda'\sigma_{j}'^{2}\right\}\right]\mathrm{d}\sigma_{1}'\cdots\mathrm{d}\sigma_{N'}', \tag{24}
+\end{equation}
+其中
+\begin{align}
+  K_{0}' &= \frac{1}{2}\ln\left(\frac{\pi}{\Lambda}\right) + 2K_{0} + \frac{K_{2}^{2}}{4\Lambda}, \quad K_{1}' = \frac{K_{1}^{2}}{2\Lambda}, \tag{25a,b} \\
+  K_{2}' &= K_{2}\left(1 + \frac{K_{1}}{\Lambda}\right), \quad \Lambda' = \Lambda - \frac{K_{1}^{2}}{2\Lambda}, \tag{25c,d}
+\end{align}
+另外，不言而喻，$N' = \frac{1}{2}N$。由此立即可知，取 $K_{0} = 0$，
+\begin{equation}
+  Q_{N}(K_{1}, K_{2}, \Lambda) = \mathrm{e}^{N'K_{0}'} Q_{N'}(K_{1}', K_{2}', \Lambda'), \tag{26}
+\end{equation}
+于是，对于每个自旋的自由能（以 $kT$ 为单位），我们可以得到递归关系式
+\begin{equation}
+  f(K_{1}, K_{2}, \Lambda) = -\frac{1}{2}K_{0}' + \frac{1}{2}f(K_{1}', K_{2}', \Lambda'). \tag{27}
+\end{equation}
+我们将在 14.4 节中研究这个系统的临界行为。在这里，我们准备展示一下系统的自由能是如何通过递归关系 (27) 以及变换方程组 (25) 来确定的，这些公式中的变量 $K_{1}$ 和 $K_{2}$ 都有着广泛的取值范围。
+
+首先，我们确定标度变换的两个不变量，它们是
+\begin{equation}
+  \Lambda'^{2} - K_{1}'^{2} = \Lambda^{2} - K_{1}^{2} \tag{28a}
+\end{equation}
+和
+\begin{equation}
+  (\Lambda' - K_{1}')/K_{2}' = (\Lambda - K_{1})/K_{2}. \tag{28b}
+\end{equation}
+在系统的约束方程中所出现的实际上正是这样的组合；见习题 13.18。由此可知，约束方程 (20) 具有重正化群协变性，具体而言，一旦 (20) 式在原初系统中得以满足，在变换后的系统中，与之相应的方程式
+\begin{equation}
+  \left\langle \sum_{j=1}^{N'}\sigma_{j}'^{2} \right\rangle = N' \tag{29}
+\end{equation}
+也自动能得到满足——而无需对自旋变量做重新标度。\footnote{进一步而言，这与当前情形的临界指数 $\eta = 1$ 这一事实有关；见 (14.1.23) 式，取 $d = 1$，该式给出：$\sigma'(r') = \sigma(r)$。}现在，在没有外场的情况下（$K_{2} = 0$），方程 (25) 和 (27) 给出
+\begin{equation}
+  K_{0}' = \frac{1}{2}\ln\left(\frac{\pi}{\Lambda}\right), \quad K_{1}' = \frac{K_{1}^{2}}{2\Lambda}, \quad K_{2}' = 0, \quad \Lambda' = \Lambda - \frac{K_{1}^{2}}{2\Lambda} \tag{30}
+\end{equation}
+以及由此
+\begin{equation}
+  f(K_{1}, \Lambda) = -\frac{1}{4}\ln\left(\frac{\pi}{\Lambda}\right) + \frac{1}{2}f\left(\frac{K_{1}^{2}}{2\Lambda}, \Lambda - \frac{K_{1}^{2}}{2\Lambda}\right). \tag{31}
+\end{equation}
+泛函方程 (31) 的解是
+\begin{equation}
+  f(K_{1}, \Lambda) = \frac{1}{2}\ln\left[\frac{\Lambda + \sqrt{\Lambda^{2} - K_{1}^{2}}}{2\pi}\right], \tag{32}
+\end{equation}
+它对所有 $K_{1}$ 都成立；$\Lambda$ 的合适取值可通过约束方程得到：
+\begin{equation}
+  \text{由 } \frac{\partial f}{\partial \Lambda} = \frac{1}{2\sqrt{\Lambda^{2} - K_{1}^{2}}} = 1, \quad \text{可得 } \Lambda = \frac{1}{2}\sqrt{1 + 4K_{1}^{2}}. \tag{33}
+\end{equation}
+注意到在这一情形中不变量 (28a) 等于 $\frac{1}{4}$。另一方面，对于顺磁情形（$K_{1} = 0$）我们得到
+\begin{equation}
+  K_{0}' = \frac{1}{2}\ln\left(\frac{\pi}{\Lambda}\right) + \frac{K_{2}^{2}}{4\Lambda}, \quad K_{1}' = 0, \quad K_{2}' = K_{2}, \quad \Lambda' = \Lambda \tag{34}
+\end{equation}
+以及由此
+\begin{equation}
+  f(K_{2}, \Lambda) = -\frac{1}{4}\ln\left(\frac{\pi}{\Lambda}\right) - \frac{K_{2}^{2}}{8\Lambda} + \frac{1}{2}f(K_{2}, \Lambda), \tag{35}
+\end{equation}
+它的解是
+\begin{equation}
+  f(K_{2}, \Lambda) = -\frac{1}{2}\ln\left(\frac{\pi}{\Lambda}\right) - \frac{K_{2}^{2}}{4\Lambda}, \tag{36}
+\end{equation}
+它对所有 $K_{2}$ 都成立；我们求出 $\Lambda$ 的合适取值，
+\begin{equation}
+  \text{由 } \frac{\partial f}{\partial \Lambda} = \frac{1}{2\Lambda} + \frac{K_{2}^{2}}{4\Lambda^{2}} = 1, \quad \text{可得 } \Lambda = \frac{\sqrt{1 + 4K_{2}^{2}} + 1}{4}. \tag{37}
+\end{equation}
+我们把 $K_{1}$ 和 $K_{2}$ 都不为 $0$ 的情形留作习题，交由读者解决；见习题 14.3。
+
+\subsection*{14.2.C \quad 二维伊辛模型}
+
+作为重正化的第三个例子，我们考虑二维四方晶格伊辛模型。对于无外场情形，这个系统的配分函数
+\begin{equation}
+  Q_{N}(T) = \sum_{\{\sigma_{i}\}} \exp\left\{\sum_{\mathrm{n.n.}} K\sigma_{i}\sigma_{j}\right\} \quad (K = \beta J), \tag{38}
+\end{equation}
+指数中的求和是对晶格中所有最近邻（英文 nearest-neighbor，缩写 n.n.）自旋对进行求和。将 (38) 式中的求和式写成乘积形式，每个乘法因子都对应于不同的自旋对。我们将目光聚焦于包含某一特定自旋的那些因子，就以 $\sigma_{5}$ 为例，对包含 $\sigma_{5}$ 的因子（见图 14.4）进行求和运算：
+\begin{align}
+  &\sum_{\sigma_{5}=\pm 1} \prod_{\mathrm{n.n.}} \cdots \mathrm{e}^{K\sigma_{2}\sigma_{5}}\cdot\mathrm{e}^{K\sigma_{4}\sigma_{5}}\cdot\mathrm{e}^{K\sigma_{5}\sigma_{6}}\cdot\mathrm{e}^{K\sigma_{5}\sigma_{8}}\cdots \tag{39} \\
+  &\quad = \prod_{\mathrm{n.n.}}' \cdots \left[2\cosh K(\sigma_{2} + \sigma_{4} + \sigma_{6} + \sigma_{8})\right] \cdots, \tag{40}
+\end{align}
+式中的撇号表示对晶格中其余的最近邻对做连乘。我们对图 14.4 中所有用空心圆圈表示的自旋（占自旋总数的一半）都做这样的运算。显然，这些运算会生成诸多因子，其形式都与 (40) 式所示相仿。而我们现在面临的真正任务是要把这些因子写成与原初表达式 (38) 式相似的形式，或者至少，要尽可能地接近。此外，表达式的这种模式应当对剩余自旋的所有可能值，即 $\sigma_{2}, \sigma_{4}, \cdots = \pm 1$，都成立。
+
+\begin{center}
+  \input{figures/tikz/fig14_4}
+  \captionof{figure}{二维伊辛晶格的一部分。要做求和的自旋用空心圆圈表示，剩余自旋用实心点表示。作为开始，我们聚焦于对 $\sigma_{5}$ 的求和。}
+\end{center}
+
+对于 (40) 式所明确写出的那些因子，它们所涉及的自旋的可能取值共有 $16$ 种组合，但排除等价情形后，只剩下以下四种可能性；它们是：
+\begin{align}
+  \text{(i)}\quad & \sigma_{2} = \sigma_{4} = \sigma_{6} = \sigma_{8}, \tag{41a} \\
+  \text{(ii)}\quad & \sigma_{2} = \sigma_{4} = \sigma_{6} = -\sigma_{8}, \tag{41b} \\
+  \text{(iii)}\quad & \sigma_{2} = \sigma_{4} = -\sigma_{6} = -\sigma_{8}, \tag{41c} \\
+  \text{(iv)}\quad & \sigma_{2} = -\sigma_{4} = -\sigma_{6} = -\sigma_{8}, \tag{41d}
+\end{align}
+然而，哪怕只有 $4$ 种取值，对于以下形式的因子来说，还是太多了：
+\[
+  \exp\{A + B(\sigma_{2}\sigma_{4} + \sigma_{2}\sigma_{6} + \sigma_{4}\sigma_{8} + \sigma_{6}\sigma_{8})\},
+\]
+这个因子只包含变换后晶格中的最近邻相互作用，因而只有两个参数可供我们选择。显然，我们需要再多两个自由度。我们发现，在新晶格中，次最近邻自旋（n.n.n.）以及坐落在最小方格四角的自旋（sq.）的相互作用提供了这些自由度。如此，我们就可以令
+\begin{align}
+  2\cosh K(\sigma_{2} + \sigma_{4} + \sigma_{6} + \sigma_{8}) &= \exp\left\{K_{0}' + \frac{1}{2}K'(\sigma_{2}\sigma_{4} + \sigma_{2}\sigma_{6} + \sigma_{4}\sigma_{8} + \sigma_{6}\sigma_{8})\right. \nonumber \\
+  &\quad \left. + L'(\sigma_{2}\sigma_{8} + \sigma_{4}\sigma_{6}) + M'\sigma_{2}\sigma_{4}\sigma_{6}\sigma_{8}\right\}; \tag{42}
+\end{align}
+我们在 $K'$ 之前加了系数 $\frac{1}{2}$，这样做的原因很快就会阐明。现在，上文列出的四种可能性要求
+\begin{align}
+  2\cosh 4K &= \exp(K_{0}' + 2K' + 2L' + M'), \tag{43a} \\
+  2\cosh 2K &= \exp(K_{0}' - M'), \tag{43b} \\
+  2 &= \exp(K_{0}' - 2L' + M'), \tag{43c} \\
+  2 &= \exp(K_{0}' - 2K' + 2L' + M'), \tag{43d}
+\end{align}
+由此得到的结果是
+\begin{align}
+  K_{0}' &= \ln 2 + \frac{1}{2}\ln\cosh 2K + \frac{1}{8}\ln\cosh 4K, \tag{44} \\
+  K' &= \frac{1}{4}\ln\cosh 4K, \tag{45} \\
+  L' &= \frac{1}{8}\ln\cosh 4K, \tag{46} \\
+  M' &= \frac{1}{8}\ln\cosh 4K - \frac{1}{2}\ln\cosh 2K. \tag{47}
+\end{align}
+
+继续这样的步骤，我们发现，当我们对 $\sigma_{1}$ 进行求和时因子 $\exp\left(\frac{1}{2}K'\sigma_{2}\sigma_{4}\right)$ 会再一次出现，当对 $\sigma_{3}$ 进行求和时因子 $\exp\left(\frac{1}{2}K'\sigma_{2}\sigma_{6}\right)$ 会再一次出现，如此等等；但不会再有包含乘积 $\sigma_{2}\sigma_{8}$、$\sigma_{4}\sigma_{6}$ 和 $\sigma_{2}\sigma_{4}\sigma_{6}\sigma_{8}$ 的因子出现。最终结果是配分函数 (38) 呈现这样的形式
+\begin{equation}
+  Q_{N} = \mathrm{e}^{N'K_{0}'}\sum_{\{\sigma_{j}'\}}\exp\left\{K'\sum_{\mathrm{n.n.}}\sigma_{j}'\sigma_{k}' + L'\sum_{\mathrm{n.n.n.}}\sigma_{j}'\sigma_{k}' + M'\sum_{\mathrm{sq.}}\sigma_{j}'\sigma_{k}'\sigma_{l}'\sigma_{m}'\right\}, \tag{48}
+\end{equation}
+其中 $N' = \frac{1}{2}N$。
+
+显然，我们还未能建立变换后的系统与原初系统之间的严格对应（在原初系统中，除了最近邻相互作用外，不存在其他相互作用）。为了让我们的变换更合理，我们重新定义原初系统，使它包含 (48) 式中所有的相互作用，不过 $L = M = 0$。如此，我们就能写出
+\begin{equation}
+  Q_{N}(K, 0, 0) = \mathrm{e}^{N'K_{0}'} Q_{N'}(K', L', M') \tag{49}
+\end{equation}
+以及每个自旋的自由能（以 $kT$ 为单位）
+\begin{equation}
+  f(K, 0, 0) = -\frac{1}{2}K_{0}' + \frac{1}{2}f(K', L', M'), \tag{50}
+\end{equation}
+式中的 $K_{0}', K', L'$ 和 $M'$ 由 (44) 式到 (47) 式给出。由于在递归关系式 (50) 中出现了新的参数，即 $L'$ 和 $M'$，我们无法再取得进一步的进展，除非我们引入某种近似，这将会在 14.4 节讲到。但有一点是明确的：在对二维或更高维系统做重正化时，晶格的连通性要求消约后系统的哈密顿量包含一些更高阶的相互作用（它们在原初系统中不出现），这样才能使得原初系统在变换中被正确地表示出来。显然，进一步做重正化要求我们不断地引入这类相互作用，这就导致我们需要引入越来越多的参数，没有上限。或许一种可取的观点是把给定系统的哈密顿量看作是一个有着“无限多参数”的函数（刚开始只有若干参数不为零），当我们一步步做重正化变换时，具有非零值的参数的数目无限制地增加，而系统的自由度则逐步减少。
+
+现在我们要来给出重正化群方法应用于临界现象研究时的表述形式。
+
+\section{重正化群：一般性表述}
+
+我们从这样一个系统开始：它的哈密顿量由大量参数 $K_{1}, K_{2}, \cdots$（但在初始时只有若干参数不为零）和晶格的自旋位形 $\{\sigma_{i}\}$ 决定。可以写出这个系统的自由能表达式
+\begin{equation}
+  \exp(-\beta A) = \sum_{\{\sigma_{i}\}} \exp[-\beta H_{\{\sigma_{i}\}}(\{K_{\alpha}\})] \quad \alpha = 1, 2, \cdots. \tag{1}
+\end{equation}
+我们现在对这个系统进行“消约”，即将系统的自由度从 $N$ 减少到 $N'$，而关联长度则从 $\xi$ 变为 $\xi'$，即
+\begin{equation}
+  N' = l^{-d}N, \quad \xi' = l^{-1}\xi \quad (l > 1). \tag{2a,b}
+\end{equation}
+将变换后系统的哈密顿量写成类似于原初系统的形式，不过我们现在有了新的自旋 $\sigma_{j}'$，新的参数 $K_{\alpha}'$，还多了一个 $K_{0}'$。可将 (1) 式写成以下形式
+\begin{equation}
+  \exp(-\beta A) = \exp(N'K_{0}') \sum_{\{\sigma_{j}'\}} \exp[-\beta H_{\{\sigma_{j}'\}}(\{K_{\alpha}'\})], \tag{3}
+\end{equation}
+由此，每个自旋的自由能由下式给出（单位是 $\beta^{-1}$）
+\begin{equation}
+  f(\{K_{\alpha}\}) = l^{-d}[-K_{0}' + f(\{K_{\alpha}'\})]. \tag{4}
+\end{equation}
+
+现在我们来仔细看看变换 $\{K_{\alpha}\} \to \{K_{\alpha}'\}$。为此，我们引入矢量空间 $\mathcal{K}$，每一个位置矢量 $\bm{K}$ 的顶点都对应矢量空间中的一组参数 $K_{\alpha}$；在对系统做变换时，$\bm{K}$ 相应地变为 $\bm{K}'$，我们可以把矢量的这一变化理解为“矢量空间中，从一个位置到另一个位置的某种流动”。这个流动可用变换方程
+\begin{equation}
+  \bm{K}' = \mathscr{R}_{l}(\bm{K}) \tag{5}
+\end{equation}
+来表示，其中 $\mathscr{R}_{l}$ 是适用于我们所考虑情形的重正化群算符。重复变换过程，可以得到一系列矢量 $\bm{K}', \bm{K}'', \cdots$，它们有
+\begin{equation}
+  \bm{K}^{(n)} = \mathscr{R}_{l}(\bm{K}^{(n-1)}) = \cdots = \mathscr{R}_{l}^{n}(\bm{K}^{(0)}) \quad n = 0, 1, 2, \cdots, \tag{6}
+\end{equation}
+其中 $\bm{K}^{(0)}$ 表示初始时的 $\bm{K}$。经过这样的一系列变换之后，得到关联长度 $\xi$ 和自由能的奇异部分 $f_{s}$ 是
+\begin{equation}
+  \xi^{(n)} = l^{-n}\xi^{(0)}, \quad f_{s}^{(n)} = l^{nd}f_{s}^{(0)}; \tag{7a,b}
+\end{equation}
+参见公式 (2b) 和 (4)。
+
+变换式 (5) 可能会有一个不动点 $\bm{K}^{*}$，它满足
+\begin{equation}
+  \mathscr{R}_{l}(\bm{K}^{*}) = \bm{K}^{*}. \tag{8}
+\end{equation}
+于是公式 (2b) 告诉我们 $\xi(\bm{K}^{*}) = l^{-1}\xi(\bm{K}^{*})$，这意味着 $\xi(\bm{K}^{*})$ 要么是 $0$，要么是无穷大！我们对前一种可能性没多大兴趣，所以让我们只讨论后一种情况（它使得参数为 $\bm{K} = \bm{K}^{*}$ 的系统处于临界状态）；在简单情形中，不动点 $\bm{K}^{*}$ 即对应于给定系统的临界点 $\bm{K}_{\mathrm{c}}$。可想而知，对于任意一点 $\bm{K}$，在经过 (6) 那样的连续变换后，最终可能会到达不动点 $\bm{K}^{*}$。由 (7a) 可知关联长度 $\xi$ 在变换过程中只会减小，而我们要它在一系列变换之后无穷大，这就要求关联函数在 $\bm{K}$ 点同样是无穷大（而且在 $\bm{K}$ 与 $\bm{K}^{*}$ 之间的所有点上都是如此）。所有的这些点组成了一个曲面，在曲面之上 $\xi$ 无穷大；我们通常称它为临界面。在连续变换下，临界面上的点都流向不动点。面上的所有流线都方向向内，终点是不动点。而临界面之外的点或许一开始会朝向不动点运动，但终将错开并远离不动点；见图 14.5。我们很快就会弄清这种流动模式背后所隐含的道理。
+
+为了分析临界行为，我们考查不动点 $\bm{K}^{*}$ 附近的流动模式。\footnote{通常而言，矢量 $\bm{K}^{*}$ 会包含原初问题中并没有出现的分量。在这样的情形中，我们必须在临界面上找到没有这些“不必要”分量的点 $\bm{K}_{\mathrm{c}}$；由于在 $\bm{K} = \bm{K}_{\mathrm{c}}$ 处 $\xi$ 同样是无限，仍然可以确认 $\bm{K}_{\mathrm{c}}$ 就是给定系统的临界点。如我们在后文将要看到的，系统的临界行为因而由不动点附近的流动模式决定。}令
+\begin{equation}
+  \bm{K} = \bm{K}^{*} + \bm{k}, \tag{9}
+\end{equation}
+由公式 (5) 和 (8)，我们有
+\begin{equation}
+  \bm{K}' = \bm{K}^{*} + \bm{k}' = \mathscr{R}_{l}(\bm{K}^{*} + \bm{k}), \tag{10}
+\end{equation}
+于是
+\begin{equation}
+  \bm{k}' = \mathscr{R}_{l}(\bm{K}^{*} + \bm{k}) - \bm{K}^{*}. \tag{11}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig14_5}
+  \captionof{figure}{物理系统的参量空间，图中画出了流入不动点的临界轨迹（实线）。相关变量 $t$ 和 $h$ 的子空间与这些轨迹处处“正交”（在所有这些轨迹上，$t = h = 0$）；不同临界轨迹之区别，仅在于它们拥有不同的无关变量，随着接近于不动点，这些无关变量趋于零。相关变量对于一部分流具有决定性的作用，这些流在图中用虚线表示。}
+\end{center}
+
+假设 $\{k_{\alpha}\}$ 是小量，相应地，$\{k_{\alpha}'\}$ 自然也是小量，于是我们可以将 (11) 式写成线性形式
+\begin{equation}
+  \bm{k}' \approx \left.\frac{\mathrm{d}\mathscr{R}_{l}}{\mathrm{d}\bm{K}}\right|_{\bm{K}=\bm{K}^{*}}\bm{k} = \mathscr{A}_{l}^{*}\bm{k}, \tag{12}
+\end{equation}
+其中 $\mathscr{A}_{l}^{*}$ 是我们将算符 $\mathscr{R}_{l}$ 在不动点 $\bm{K}^{*}$ 附近线性化而得的矩阵。矩阵 $\mathscr{A}_{l}^{*}$ 的本征值 $\lambda_{i}$ 和本征矢 $\bm{\phi}_{i}$ 对于决定系统的临界行为起到了至关重要的作用。
+
+如果矢量 $\bm{\phi}_{i}$ 构成一个完备集，我们就可以把 $\bm{k}$ 和 $\bm{k}'$ 用 $\bm{\phi}_{i}$ 来展开，
+\begin{equation}
+  \bm{k} = \sum_{i} u_{i}\bm{\phi}_{i}, \quad \bm{k}' = \sum_{i} u_{i}'\bm{\phi}_{i}, \tag{13a,b}
+\end{equation}
+并有如下结果
+\begin{equation}
+  u_{i}' = \lambda_{i}u_{i}, \quad i = 1, 2, \cdots; \tag{14}
+\end{equation}
+这里出现的系数 $u_{i}$ 通常被称作所讨论问题的标度场。在连续变换下（所有变换都发生在不动点附近），这些场由下式给出
+\begin{equation}
+  u_{i}^{(n)} = \lambda_{i}^{n}u_{i}^{(0)}. \tag{15}
+\end{equation}
+
+显然，场 $u_{i}$ 是原初参数 $k_{\alpha}$ 的某种线性组合；因此，我们可以把它们视作为这个问题中的“广义坐标”。这些坐标在决定系统的临界行为时所起到的影响极大地取决于相应的本征值 $\lambda_{i}$。对于给定坐标 $u_{i}$，由 (15) 式可知，$u_{i}^{(n)}$ 有三种变化可能。
+
+(a) 如果 $\lambda_{i} > 1$，连续变换下，坐标 $u_{i}$ 会随着 $n$ 一起增加，变得越来越重要。显然，对于这一种情形，$u_{i}$ 是一个相关变量，它驱使系统远离不动点——这就使得不动点是不稳定的。根据经验，我们知道温度参数 $t[=(T - T_{\mathrm{c}})/T_{\mathrm{c}}]$ 和磁场参数 $h[=\mu B/kT_{\mathrm{c}}]$ 是两个在临界点处变为零的基本物理量，它们显然是相变问题的相关变量。因此，我们期望我们的分析至少能够产生两个相关变量，以 $u_{1}$ 和 $u_{2}$ 来表示之，它们分别相当于 $t$ 和 $h$。由此
+\begin{equation}
+  u_{1} = at + O(t^{2}), \quad u_{2} = bh + O(h^{2}), \tag{16, 17}
+\end{equation}
+它们的本征值 $\lambda_{1}$ 和 $\lambda_{2}$ 都大于 $1$。
+
+(b) 如果 $\lambda_{i} < 1$，坐标 $u_{i}$ 会随着 $n$ 衰减，于是在连续变换下它就会变得越来越不重要。显然，在这种情况下，$u_{i}$ 是一个无关变量，它驱使系统靠近不动点。现在，如果令所有相关变量为零，那么，在连续变换下，（由于无关变量的作用）系统将趋向于不动点。于是我们必须把目光聚焦于临界面本身（我们已经知道，这上面的所有轨迹都流向不动点）。这就意味着临界面上所有相关变量都为零；更进一步而言，关联长度的发散性同样与这一事实有关。
+
+(c) 如果 $\lambda_{i} = 1$，在线性近似下坐标 $u_{i}$ 保持不变；它既不会迅速增加也不会迅速衰减，除非我们进入到变量 $u_{i}$ 非线性、超越标度性的区域。对于这一情形，把 $u_{i}$ 视作为边际量是很合适的；它不像相关变量那样极大地影响到系统的临界行为，但在通常的幂次律中，它可以作为对数因子出现。重正化群方法可以确定这些变量，并预言由它们导致的对于简单幂次律标度性的偏离，这是重正化群方法为我们所带来的又一个好处。
+
+上述思考使我们得以理解图 14.5 所展示的流动模式。临界面上的点流向不动点，而那些临界面之外的点则一方面在无关变量的作用下流向不动点，同时却又因为相关变量的作用而远离不动点，两种因素总体产生的效果就是一开始靠近、但最终远离不动点。不动点附近，处于临界面“正交”方向的那些点只有相关变量，因此它们一开始的运动就是远离不动点。正是这一部分流动决定了系统的临界行为。
+
+暂不理会无关变量，我们现在来考查变换 (15) 是如何影响到系统的关联长度 $\xi$ 和自由能（的奇异部分）$f_{s}$ 的。根据 (7a,b) 两式，我们有
+\begin{equation}
+  \xi(u_{1}, u_{2}, \cdots) = l^{n}\xi(\lambda_{1}^{n}u_{1}, \lambda_{2}^{n}u_{2}, \cdots) \tag{18}
+\end{equation}
+以及
+\begin{equation}
+  f_{s}(u_{1}, u_{2}, \cdots) = l^{-nd}f_{s}(\lambda_{1}^{n}u_{1}, \lambda_{2}^{n}u_{2}, \cdots). \tag{19}
+\end{equation}
+如同 (16) 式那样将 $u_{1}$ 与 $t$ 联系起来，同时回想起临界指数 $\nu$ 的定义，我们从 (18) 式可以求得
+\begin{equation}
+  u_{1}^{-\nu} = l^{n}(\lambda_{1}^{n}u_{1})^{-\nu}, \tag{20}
+\end{equation}
+并得到如下结果
+\begin{equation}
+  \nu = \ln l / \ln \lambda_{1}. \tag{21}
+\end{equation}
+乍一眼看到这个结果，读者或许会好奇：为什么 $\nu$ 会依赖于 $l$？通过下面的论述，我们会看到其实并非如此。基于物理上的考虑，我们希望标度因子分别为 $l_{1}$ 和 $l_{2}$ 的两次连续变换能够与标度因子为 $l_{1}l_{2}$ 的一次变换等价，即\footnote{这一要求使得算符 $\mathscr{R}_{l}$ 的集合是一个半群——不是一个群，因为 $\mathscr{R}_{l}$ 的逆元素不存在。不存在 $\mathscr{R}_{l}^{-1}$ 的原因，是一旦我们将系统的一些自由度求和掉，就不会再有确定的方式将它们重新创造出来。}
+\begin{equation}
+  \mathscr{A}_{l_{1}}^{*}\mathscr{A}_{l_{2}}^{*} = \mathscr{A}_{l_{1}l_{2}}^{*}. \tag{22}
+\end{equation}
+这就要求本征值 $\lambda_{i}$ 必须具有 $l^{y_{i}}$ 的形式，因为
+\begin{equation}
+  l_{1}^{y_{i}} l_{2}^{y_{i}} = (l_{1}l_{2})^{y_{i}}. \tag{23}
+\end{equation}
+由此可以把 (21) 式写为
+\begin{equation}
+  \nu = 1/y_{1}, \tag{24}
+\end{equation}
+可见 $\nu$ 其实是不依赖于 $l$ 的。
+
+现在可把 (19) 式写作
+\begin{equation}
+  f_{s}(t, h, \cdots) = l^{-nd}f_{s}(l^{ny_{1}}t, l^{ny_{2}}h, \cdots), \tag{25}
+\end{equation}
+为了确信上述关系式并不依赖于 $l$ 的选择，我们参照 14.1 节公式 (14.1.9) 之后的论述，这样就得到如下结果
+\begin{equation}
+  f_{s}(t, h, \cdots) = |t|^{d\nu}\widetilde{f}_{s}(h/|t|^{\Delta}, \cdots), \tag{26}
+\end{equation}
+其中
+\begin{equation}
+  \Delta = y_{2}/y_{1}. \tag{27}
+\end{equation}
+
+(26) 式形式上与 12.10 节的标度关系假设一致，这一点我们在 14.1 节就已经指出了。这里的巨大差别不仅仅在于这个关系式是通过坚实的基础推导出来的，还在于现在我们掌握了从第一性原理计算 $\nu, \Delta$ 等临界指数的方法。在此我们需要做的事情是确定给定问题的重正化群算符 $\mathscr{R}_{l}$，在适当的不动点 $\bm{K}^{*}$ 附近将它线性化，确定本征值 $\lambda_{i}(= l^{y_{i}})$，然后使用 (24) 式和 (27) 式来计算出 $\nu$ 和 $\Delta$。与此同时，回想起临界指数 $\alpha$ 的定义，从 (26) 式可知
+\begin{equation}
+  2 - \alpha = d\nu; \tag{28}
+\end{equation}
+其他指数都可借助于标度关系得到
+\begin{equation}
+  \beta = (2 - \alpha) - \Delta, \quad \gamma = 2\Delta - (2 - \alpha), \quad \delta = \Delta/\beta, \quad \eta = 2 - (\gamma/\nu). \tag{29}
+\end{equation}
+
+我们发现，超标度关系 (28) 式是重正化群表述形式的一个组成部分；它自然而然地出现——无需外加任何东西。可是，使人困惑的是，根据上面的论述，这个关系应当对所有 $d$ 都适用——然而事实是，对于 $d > 4$，所有临界指数都被“固定”在平均场值上，而 (28) 式则应由下式替代
+\begin{equation}
+  2 - \alpha = 4\nu \quad (d > 4), \tag{30}
+\end{equation}
+其中的 $\alpha = 0, \nu = \frac{1}{2}$。这种特异表现的原因说起来有点微妙；它源于这样的事实：在某些情况下，“无关变量”会抬起它“危险”的头，以一种相当显著的方式影响到计算结果。
+
+为了看到这是如何发生的，让我们考虑连续自旋模型，它与 13.5 节中所考虑的模型十分相似，其概率分布律是
+\begin{equation}
+  p(\bm{\sigma}_{i})\,\mathrm{d}\bm{\sigma}_{i} = \text{常数} \times \mathrm{e}^{-\frac{1}{2}\sigma_{i}^{2} - \widetilde{u}\sigma_{i}^{4}}\,\mathrm{d}\bm{\sigma}_{i} \quad (\widetilde{u} > 0); \tag{31}
+\end{equation}
+读者可将之与 (13.5.1) 式做比较。于是系统的自由能除了依赖于 $t$ 和 $h$，还依赖于参数 $\widetilde{u}$，而 (25) 式在这里则应为
+\begin{equation}
+  f_{s}(t, h, \widetilde{u}) = l^{-nd}f_{s}(l^{ny_{1}}t, l^{ny_{2}}h, l^{ny_{3}}\widetilde{u}, \cdots). \tag{32}
+\end{equation}
+现在，使用重正化群方法，我们发现（参见 Fisher, 1983 的附录 D），对于 $d > 4$，
+\begin{equation}
+  y_{1} = 2, \quad y_{2} = \frac{1}{2}d + 1, \quad y_{3} = 4 - d, \tag{33}
+\end{equation}
+这个结果十分清楚地表明，对于 $d > 4$，参数 $\widetilde{u}$ 是个无关变量。因此我们尝试忽视 $\widetilde{u}$，而直接把 (26) 式拿来用，这样就有
+\begin{equation}
+  \nu = \frac{1}{2}, \quad \Delta = (d + 2)/4. \tag{34}
+\end{equation}
+一定在哪个地方出错了——$\Delta$ 不应该与 $d$ 有关的。原来，在连续变换下，尽管变量 $\widetilde{u}$ 趋向于零，它对函数 $f_{s}$ 的影响却不会因此而变得微不足道。因此，稳妥的做法是写出
+\begin{equation}
+  f_{s}(t, h, \widetilde{u}) = |t|^{d\nu}\widetilde{f}_{s}(h/|t|^{\Delta}, \widetilde{u}/|t|^{\phi}), \tag{35}
+\end{equation}
+其中
+\begin{equation}
+  \phi = \frac{y_{3}}{y_{1}} = \frac{4 - d}{2}. \tag{36}
+\end{equation}
+通过分析，我们发现
+\begin{equation}
+  \lim_{w \to 0} \widetilde{f}_{s}(v, w) \approx \frac{1}{w} F(vw^{1/2}), \tag{37}
+\end{equation}
+其中 $F(vw^{1/2})$ 是一个完美的品优函数。$\widetilde{f}_{s}$ 对 $w$ 的奇异性完全改变了图像，在想要取的极限下，我们有
+\begin{equation}
+  f_{s}(t, h, \widetilde{u}) \approx |t|^{d\nu + \phi} F(h/|t|^{\Delta + \frac{1}{2}\phi}). \tag{38}
+\end{equation}
+现在，$\Delta$ 的“修订”值是
+\begin{equation}
+  \Delta_{\text{修}} = \frac{d + 2}{4} + \frac{4 - d}{4} = \frac{3}{2}, \tag{39}
+\end{equation}
+它确实与 $d$ 无关，且和平均场值一致。与此同时，超标度关系的“修订”形式是
+\begin{equation}
+  2 - \alpha = \frac{d}{2} + \frac{4 - d}{2} = 2, \tag{40}
+\end{equation}
+它符合 (30) 式。
+
+在这里可以吸取到的经验是，标度关系的标准推导基于一些假设，对于各标度函数及其变量的非奇异性或非零行为往往未加阐明。对于许多情形，这些假设是成立的，甚或可以通过明确的计算或者其他方式加以证明；然而，在某些情况下，它们不再成立——此时标度关系会改变它的形式。幸运的是，这样的情况并不常见。
+
+\section{重正化群的应用}
+
+我们在 14.2 节考查过一些模型，就从这些模型开始。
+
+\subsection*{14.4.A \quad 一维伊辛模型}
+
+这个情形的重正化群变换由公式 (14.2.8b) 和 (14.2.8c) 给出，即
+\begin{equation}
+  K_{1}' = \frac{1}{4}\ln[\cosh(2K_{1} + K_{2})\cosh(2K_{1} - K_{2})] - \frac{1}{2}\ln\cosh K_{2} \tag{1a}
+\end{equation}
+和
+\begin{equation}
+  K_{2}' = K_{2} + \frac{1}{2}\ln[\cosh(2K_{1} + K_{2})/\cosh(2K_{1} - K_{2})], \tag{1b}
+\end{equation}
+其中 $K_{1} = J/kT$，$K_{2} = \mu B/kT$。可以直接看出，在这个变换下，$K_{1} = 0$、$K_{2}$ 为任意值的整一条线上的点都是“平庸不动点”。这些不动点属于 $J = 0$ 或者 $T = \infty$；无论何种情形，关联长度都是 $0$。在 $K_{1} = \infty$ 和 $K_{2} = 0$ 则有一个非平庸不动点，为了到达这一点，我们首先令 $B = 0$，然后再让 $T \to 0$；在这个不动点处的关联函数是无穷大。\footnote{注：原文此处误排为“$K_{1} = 0$ 和 $K_{2} = \infty$”，由后文 $K_{1}^{*} = \infty$ 及“首先令 $B = 0$，然后再让 $T \to 0$”可知应为 $K_{1} = \infty, K_{2} = 0$。}在这个点附近，我们有
+\begin{equation}
+  K_{1}' \simeq K_{1} - \frac{1}{2}\ln 2, \quad K_{2}' \simeq 2K_{2}. \tag{2a,b}
+\end{equation}
+鉴于 $K_{1}^{*} = \infty$，在不动点附近做展开时，以 $K_{1}$ 为变量是不合适的。我们可以用一个新的变量替代之，即
+\begin{equation}
+  t = \exp(-pK_{1}) \quad (p > 0), \tag{3}
+\end{equation}
+参见 (13.2.17) 式，于是就有 $t^{*} = 0$；现在，在不动点附近，我们有
+\begin{equation}
+  t' \simeq 2^{p/2}t. \tag{4}
+\end{equation}
+令 $K_{2}$ 为变量 $h$，并忆及此处的标度因子 $l = 2$，从公式 (2b) 和 (4) 我们立马就能求得
+\begin{equation}
+  y_{1} = p/2, \quad y_{2} = 1. \tag{5}
+\end{equation}
+现在从 (5) 式可以直接得到这个模型的临界指数；我们得到
+\begin{equation}
+  \nu = 2/p, \quad \Delta = 2/p, \tag{6}
+\end{equation}
+由此，根据公式 (14.3.28) 和 (14.3.29)，有
+\begin{equation}
+  \alpha = 2 - 2/p, \quad \beta = 0, \quad \gamma = 2/p, \quad \delta = \infty, \quad \eta = 1, \tag{7}
+\end{equation}
+这个结果和 13.2 节所得结果完全一致。至于 $p$ 的选取，参见 (13.3.21) 式后的评注。
+
+\subsection*{14.4.B \quad 一维球状模型}
+
+这一模型的重正化群变换见公式 (14.2.25b,c,d)，即
+\begin{equation}
+  K_{1}' = \frac{K_{1}^{2}}{2\Lambda}, \quad K_{2}' = K_{2}\left(1 + \frac{K_{1}}{\Lambda}\right), \quad \Lambda' = \Lambda - \frac{K_{1}^{2}}{2\Lambda}, \tag{8a,b,c}
+\end{equation}
+其中 $K_{1} = J/kT$，$K_{2} = \mu B/kT$，以及 $\Lambda = \lambda/kT$，$\lambda$ 是“球状场”，其作用是对模型做约束。这里的非平庸不动点仍然在 $T = 0$ 处，在此处 $\lambda = J$ [见 (13.5.24) 式，其中 $d = 1$] 并由此 $\Lambda = K_{1}$。于是可将 (8) 式简化为线性形式（当 $T$ 取值很小时成立）
+\begin{equation}
+  K_{1}' \simeq \frac{1}{2}K_{1}, \quad K_{2}' \simeq 2K_{2}, \quad \Lambda' \simeq \frac{1}{2}\Lambda. \tag{9a,b,c}
+\end{equation}
+公式 (9a) 和 (9c) 所包含的信息其实是相同的，即 $T' \simeq 2T$。显然，对于这个情形而言，$T$ 本身就是一个很好的展开变量——这就给出 $y_{1} = 1$。公式 (9b) 给出 $y_{2} = 1$，就像 (2b) 那样。这样我们就得到
+\begin{equation}
+  \nu = 1, \quad \Delta = 1, \tag{10}
+\end{equation}
+由此
+\begin{equation}
+  \alpha = 1, \quad \beta = 0, \quad \gamma = 1, \quad \delta = \infty, \quad \eta = 1, \tag{11}
+\end{equation}
+这些结果与 $n \geqslant 2$ 的一维模型完全一致，我们在 (13.3.20) 列出了当时得到的结果。
+
+\subsection*{14.4.C \quad 二维伊辛模型}
+
+这个情形的重正化群变换由公式 (14.2.45) 到 (14.2.47) 给出，即
+\begin{align}
+  K' &= \frac{1}{4}\ln\cosh 4K, \tag{12} \\
+  L' &= \frac{1}{8}\ln\cosh 4K, \tag{13}
+\end{align}
+以及
+\begin{equation}
+  M' = \frac{1}{8}\ln\cosh 4K - \frac{1}{2}\ln\cosh 2K. \tag{14}
+\end{equation}
+让我们回忆一下，在做这个变换的时候，一开始我们只考虑最近邻相互作用（用单个参数 $K = \beta J$ 表征），然而，由于晶格的连通性，变换结束后我们就有了更多相互作用，即除了最近邻相互作用（用 $K'$ 表征）以外，还有次最近邻相互作用（用 $L'$ 表征）和四自旋相互作用（用 $M'$ 表征）。再继续变换下去，我们还得继续引入更高阶的相互作用，问题也会变得越来越复杂难解。有鉴于此，我们必须要做一些近似。
+
+有一种近似方法最初是由 Wilson 提出的（Wilson, 1975），这种方法只考虑那些用参数 $K$ 和 $L$ 表示的相互作用，而舍弃除此之外的所有其他相互作用。与此同时，假设 $K$ 和 $L$ 是小量，小到 (12) 式和 (13) 式能够简化为
+\begin{equation}
+  K' = 2K^{2}, \quad L' = K^{2}. \tag{15a,b}
+\end{equation}
+现在，如果参数 $L$ 从一开始就被正确地引入的话，在这样的近似下，变换方程应该是
+\begin{equation}
+  K' = 2K^{2} + L, \quad L' = K^{2}. \tag{16a,b}
+\end{equation}
+我们把 (16) 式当作本问题的严格变换方程来处理，来看看通过它能够得到什么。
+
+可以直接看到，变换 (16) 在
+\begin{equation}
+  K^{*} = \frac{1}{3}, \quad L^{*} = \frac{1}{9} \tag{17}
+\end{equation}
+处有一个非平庸不动点，在这个不动点周围做线性化，我们得到
+\begin{equation}
+  k_{1}' = \frac{4}{3}k_{1} + k_{2}, \quad k_{2}' = \frac{2}{3}k_{1}, \tag{18}
+\end{equation}
+其中 $k_{1}$ 和 $k_{2}$ 分别表示参数 $K$ 和 $L$ 偏离不动点值 $K^{*}$ 和 $L^{*}$ 的大小。于是，公式 (14.3.12) 中的变换矩阵 $\mathscr{A}_{l}^{*}$ 如下
+\begin{equation}
+  \mathscr{A}_{\sqrt{2}}^{*} = \begin{pmatrix} \frac{4}{3} & 1 \\ \frac{2}{3} & 0 \end{pmatrix}, \tag{19}
+\end{equation}
+它的本征值是
+\begin{equation}
+  \lambda_{1} = \frac{1}{3}(2 + \sqrt{10}), \quad \lambda_{2} = \frac{1}{3}(2 - \sqrt{10}). \tag{20a,b}
+\end{equation}
+其本征矢是
+\begin{equation}
+  \bm{\phi}_{1} \sim \begin{pmatrix} 2 + \sqrt{10} \\ 2 \end{pmatrix}, \quad \bm{\phi}_{2} \sim \begin{pmatrix} 2 - \sqrt{10} \\ 2 \end{pmatrix}. \tag{21a,b}
+\end{equation}
+于是我们就可通过反解方程 (14.3.13a) 来确定标度场 $u_{i}$
+\begin{equation}
+  u_{1} \sim \{2k_{1} + (\sqrt{10} - 2)k_{2}\}, \quad u_{2} \sim \{2k_{1} - (\sqrt{10} + 2)k_{2}\}. \tag{22a,b}
+\end{equation}
+显然，场 $u_{1}$（它具有本征值 $\lambda_{1} > 1$）是这个问题的相关变量，而场 $u_{2}$ 则是无关的。$(K, L)$ 平面上的“临界曲线”由条件 $u_{1} = 0$ 确定，在不动点 $u = 0$ 附近，临界曲线的线性部分通过关系式 (22a) 描绘。以 $k_{1}$ 和 $k_{2}$ 为变量，这一段临界曲线由下式给出
+\begin{equation}
+  k_{2} \approx -\frac{\sqrt{10} + 2}{3}k_{1}, \tag{23}
+\end{equation}
+它表示一条斜率为 $-1.7208$ 的直线，参见图 14.6。
+
+初始问题除了用参数 $K$ 描述的相互作用以外，再没有别的相互作用，因此，为了确定这个模型的物理临界点，我们必须在临界曲线上找出 $L = 0$ 的那一点；与之对应的 $K$ 值就是我们的 $K_{\mathrm{c}}$。这要求我们把临界曲线一直画到 $K$ 轴上。Wilson 用数值方法做了这件事情（Wilson, 1975），不过我们只需简单地将线段 (23) 延伸到 $K$ 轴上，便能够粗略估计 $K_{\mathrm{c}}$ 的值。我们如此求得\footnote{数值分析求得的结果是 $0.3921$。}
+\begin{equation}
+  K_{\mathrm{c}} = \frac{1}{3} + \frac{1}{9}\frac{3}{\sqrt{10} + 2} = \frac{4 + \sqrt{10}}{18} = 0.3979, \tag{24}
+\end{equation}
+读者可将它与 13.4 节的严格结果进行比较，后者是 $0.4407$。
+
+\begin{center}
+  \input{figures/tikz/fig14_6}
+  \captionof{figure}{二维伊辛模型在非平庸不动点 $\left(K^{*} = \frac{1}{3}, L^{*} = \frac{1}{9}\right)$ 附近的一段临界曲线。临界曲线上的点流入非平庸不动点，而不在曲线上的点则流向平庸不动点 $(K^{*} = L^{*} = 0)$ 或 $(K^{*} = L^{*} = \infty)$。}
+\end{center}
+
+这里可以计算的另一个量是临界指数 $\nu$。从公式 (14.3.21) 和 (14.3.20a)，我们求得
+\begin{equation}
+  \nu = \frac{\ln l}{\ln \lambda_{1}} = \frac{\ln\sqrt{2}}{\ln[(2 + \sqrt{10})/3]} = 0.6385, \tag{25}
+\end{equation}
+相应的严格值是 $1$。尽管这里求得的结果与严格分析结果之间的比较不那么令人可喜，不过重正化群方法的基本价值还是挺明显的。
+
+临界现象的一个重要特性，是它对一大类系统都具有普适性，这一特性哪怕在这里的简单示例中都能得到体现。比方说想象这么一个情形，给定一个系统，它的确存在有次最近邻相互作用 $L_{0}$。我们的近似处理会得到和上面一样的不动点和一样的临界曲线，不过此时我们的物理临界点将是“临界曲线上 $L$ 值为 $L_{0}$ 的那一点”；我们可以用 $K_{\mathrm{c}}(L_{0})$ 来表示这一点。至于临界行为，它仍然由不动点附近的展开式确定，这是因为流动的“相关部分”就在那儿；仍见图 14.6。很清楚，不管 $L_{0}$ 实际取什么值，就我们所关心的指数而言，给定系统的临界行为是一致的。这个结论还可以做引申：对于具有相同的基本拓扑、只是自旋-自旋相互作用细节不同的两个系统，它们的临界行为也是一致的。
+
+为了提高此处所获结果的精度，我们需要在几个重要方面做些改进。首先，我们排除了 $K$ 和 $L$ 以外的所有相互作用参数，这一近似实在是不合适的；我们至少应该把四自旋相互作用，即用参数 $M$ 表示的那项囊括进来，之后或许可以忽略接下去的变换所出现的那些项。其次，我们假设参数 $K$ 和 $L$ 都很小，这也是欠合理的，特别是对 $K$ 而言；这就使得我们很有必要使用数值方法来处理这个问题。第三，我们没有考虑自旋从原初的 $\sigma(\bm{r})$ 到 $\sigma'(\bm{r}')$ 的重正化，就如 (14.1.23) 式所要求的那样；对于当前问题，这意味着要引入因子 $(\sqrt{2})^{\eta/2}$，这里 $\eta = \frac{1}{4}$，因此也就是引入因子 $2^{1/16}$。在实际处理中，我们需要引入一个未知参数 $\rho$，并通过理论分析来确定它的“真实”值（见 Wilson, 1975）。长年以来，人们发展出各种高度复杂的流程以改善（或规避）这些问题，现在我们可以得到我们所考虑模型的非常精确——事实上，近乎严格——的解。细节可参见综述性文章 Niemeijer and van Leeuwen (1976)，其中的参考文献也提供了本课题的其他相关文章。\footnote{在这篇文献中，我们也可以找到通过 (14.3.4) 式中的正常函数 $f(K_{0}')$ 构建标度函数 $f_{s}(u_{1}, u_{2}, \cdots)$ 的系统化方法。}
+
+\subsection*{14.4.D \quad $\varepsilon$ 展开}
+
+当我们对更高维度（指 $d > 2$）的系统应用重正化群方法时，会遇到严重的数学困难。因此人们只好求助于近似步骤，例如 $\varepsilon$ 展开，这是 Wilson 最先引入的；参见 Wilson (1972)，也可见 Wilson and Fisher (1972)。这一近似步骤系受如下观察所启迪：在用重正化群方法对场进行理论计算时，一旦到达“上临界维度”，$d = 4$，计算就会变得特别简单；如此，看上去可以引入一个参数 $\varepsilon(= 4 - d)$，然后在 $\varepsilon = 0$ 附近对我们感兴趣的各种量做展开。这些计算所适用的模型和 14.3 节中提到的模型，即连续 $n$ 矢自旋模型是一样的，所取的概率分布由 (14.3.31) 式给出。\footnote{可以证明，通过合适的变换，离散（而非连续）的伊辛模型（$n = 1$）也可以表示成“连续的”，其概率分布与 (14.3.31) 式相似，细节见 Fisher (1983) 的附录 A。}使用连续自旋 $\bm{\sigma}(\bm{r})\{=\sigma^{(\mu)}(\bm{r}), \mu = 1, \cdots, n\}$（其中 $-\infty < \sigma^{(\mu)} < \infty$）的一个重要优点是，我们可以引入傅里叶变换 $\bm{\sigma}(\bm{q})$，这样就可以使用 Wilson 的“动量壳积分”技巧（Wilson, 1971）。这里我们感兴趣的参数是（见 Fisher, 1983）
+\begin{equation}
+  r = \frac{T - T_{0}}{T_{0}R_{0}^{2}} = \frac{t_{0}}{R_{0}^{2}}, \quad u = \widetilde{u}\frac{T^{2}a^{d}}{T_{0}^{2}R_{0}^{4}}, \tag{26a,b}
+\end{equation}
+另外当然还有磁场参数 $h$；式子里的 $T_{0}$ 表示平均场临界温度 $qJ/k$（$q$ 是配位数），$R_{0}$ 是相互作用范围的测度，$a$ 是晶格常数，而 $\widetilde{u}$ 则是 (14.3.31) 式中出现的实空间参数。用 $l$ 表示标度因子，变换方程是
+\begin{align}
+  r' &= l^{2}r + 4(l^{2} - 1)c(n + 2)u - l^{2}\ln l\,(n + 2)(2\pi^{2})^{-1}ru, \tag{27a} \\
+  u' &= (1 + \varepsilon\ln l)u - (n + 8)\ln l\,(2\pi^{2})^{-1}u^{2}, \tag{27b}
+\end{align}
+以及
+\begin{equation}
+  h' = l^{3}\left(1 - \frac{1}{2}\varepsilon\ln l\right)h, \tag{27c}
+\end{equation}
+这些公式都略去了高阶小量；(27a) 中的参数 $c$ 与动量空间的截断有关，它反映了底层晶格的结构。
+
+变换式 (27) 有两个不动点——一个是所谓的高斯不动点，它是
+\begin{equation}
+  r^{*} = u^{*} = h^{*} = 0, \tag{28}
+\end{equation}
+另一个是非高斯不动点，它是
+\begin{equation}
+  r^{*} = -\frac{8\pi^{2}c(n + 2)}{(n + 8)}\varepsilon, \quad u^{*} = \frac{2\pi^{2}}{(n + 8)}\varepsilon, \quad h^{*} = 0. \tag{29}
+\end{equation}
+我们现在来考查两种不同情况。
+
+\textbf{维度 $d \gtrsim 4$，因而 $\varepsilon$ 是一个小的负数}
+
+从 (27b) 式容易看到，这一情形中，参数 $u$ 会随着变换减小，因此在连续变换下，$u$ 将趋于零。显然，只有高斯不动点是适合这个情形的不动点。在这一点周围做线性化，我们求得变换矩阵 $\mathscr{A}_{l}^{*}$
+\begin{equation}
+  \mathscr{A}_{l}^{*} = \begin{pmatrix} l^{2} & 4(l^{2} - 1)c(n + 2) \\ 0 & 1 + \varepsilon\ln l \end{pmatrix}, \tag{30}
+\end{equation}
+它的本征值是
+\begin{equation}
+  \lambda_{r} = l^{2}, \quad \lambda_{u} = (1 + \varepsilon\ln l) < 1, \tag{31}
+\end{equation}
+另外当然还有
+\begin{equation}
+  \lambda_{h} = l^{3}\left(1 - \frac{1}{2}\varepsilon\ln l\right). \tag{32}
+\end{equation}
+这样就得到
+\begin{equation}
+  y_{1} = 2, \quad y_{2} \approx 3 - \frac{1}{2}\varepsilon, \quad y_{3} \approx \varepsilon, \tag{33}
+\end{equation}
+正如 (14.3.33) 式所示那般。注意这里的参数 $u$ 是一个无关变量，但是正如 14.3 节末尾所讨论的，这是一个危险无关变量，它最终确实会影响到这里的计算结果。
+
+\textbf{维度 $d \lesssim 4$，因而 $\varepsilon$ 是一个小的正数}
+
+现在参数 $u$ 会表现得非常不同。如果它已经是零了，那它将保持为零；如果是个非零值，它就会离开那个值，把系统带向某个不动点——往往是非高斯不动点，它的坐标由 (29) 式给出。由此导致的 $(r, u)$ 平面上的流动模式见图 14.7 所示；显然，在此情形中高斯不动点将不再适用，我们现在应当转而关注非高斯不动点的周围区域。在这一区域做线性化，我们求得
+\begin{equation}
+  \mathscr{A}_{l}^{*} = \begin{pmatrix} l^{2}\left\{1 - \dfrac{n + 2}{n + 8}\varepsilon\ln l\right\} & 4(l^{2} - 1)c(n + 2) \\[8pt] 0 & 1 - \varepsilon\ln l \end{pmatrix}, \tag{34}
+\end{equation}
+它的本征值是
+\begin{equation}
+  l^{2}\left\{1 - \frac{n + 2}{n + 8}\varepsilon\ln l\right\} \quad \text{和} \quad (1 - \varepsilon\ln l) < 1. \tag{35}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig14_7}
+  \captionof{figure}{$(r, u)$ 平面上，当 $0 < \varepsilon \ll 1$ 时的一段临界曲线，以及重正化群流的示意图。注意到临界曲线仅当 $\varepsilon$ 取到一阶时是直线。}
+\end{center}
+
+我们注意到这里的两个“广义坐标”$u_{1}$ 和 $u_{2}$（它们是参数 $\Delta r(= r - r^{*})$ 和 $\Delta u(= u - u^{*})$ 的某种线性组合），只有 $u_{1}$ 是这个问题的相关变量。\footnote{很容易看出广义坐标 $u_{2}$ 直接正比于 $\Delta u$，这使得 $u$ 是这个问题的无关变量；见习题 14.6，取 $a_{21} = 0$。}将 $u_{1}$ 视作为温度参数 $t$，于是我们得到
+\begin{equation}
+  y_{t} \approx 2 - \frac{n + 2}{n + 8}\varepsilon. \tag{36}
+\end{equation}
+将它与 $y_{h}$ 的表达式 (33)，即
+\begin{equation}
+  y_{h} \approx 3 - \frac{1}{2}\varepsilon \tag{37}
+\end{equation}
+结合起来，根据 (14.3.24)、(14.3.27)、(14.3.28) 以及 (14.3.29)，我们求得
+\begin{equation}
+  \nu \approx \frac{1}{2} + \frac{n + 2}{4(n + 8)}\varepsilon, \quad \Delta \approx \frac{3}{2} + \frac{n - 1}{2(n + 8)}\varepsilon, \tag{38}
+\end{equation}
+这就给出
+\begin{align}
+  \alpha &\approx \frac{4 - n}{2(n + 8)}\varepsilon, \quad \beta \approx \frac{1}{2} - \frac{3}{2(n + 8)}\varepsilon, \quad \gamma \approx 1 + \frac{n + 2}{2(n + 8)}\varepsilon, \tag{39} \\
+  \delta &\approx 3 + \varepsilon, \quad \eta \approx 0, \tag{40}
+\end{align}
+以上结果都取到 $\varepsilon$ 的一阶近似。
+
+出于显而易见的原因，我们最感兴趣的 $\varepsilon$ 值是 $\varepsilon = 1$，可是对这个 $\varepsilon$，上面的结果实在难以令人满意；不过，这些结果确实展现了正确的趋势。为了更高的数值精度，我们必须在计算中保留 $\varepsilon$ 的高阶项。在这个方向上人们做了相当多的工作，现在我们有了包含 $\varepsilon^{3}$ 的表达式，甚至对于某些情形，我们有包含 $\varepsilon^{4}$ 的公式；详见 Wallace (1976)。读者可能会想知道，这样的拓展是否能让我们对大至 $1$ 的 $\varepsilon$ 也得到同样可信的结果？回答是肯定的。让我们通过一个例子来说明它。
+
+我们知道球状模型各个临界指数的严格值。由于此处我们是要拿它来起到说明目的，因此把这些指数写成 $\varepsilon$ 的级数。比如说，
+\begin{equation}
+  \gamma = \frac{2}{d - 2} = \left(1 - \frac{1}{2}\varepsilon\right)^{-1} = 1 + \frac{1}{2}\varepsilon + \frac{1}{4}\varepsilon^{2} + \frac{1}{8}\varepsilon^{3} + \frac{1}{16}\varepsilon^{4} + \cdots. \tag{41}
+\end{equation}
+由于这个级数的收敛半径是 $2$，$\varepsilon = 1$ 其实并不像看上去那么大。事实上，对于 $\varepsilon = 1$，(41) 式写出的那些项已经给出了 $\gamma = 1.9375$，而 $\gamma$ 的正确值是 $2$。这个情况显然是振奋人心的，而且，通过使用求和图（summing up diagrams）这样更好的方法，可以极大地提高 $\varepsilon$ 展式的收敛性。事实上，表 13.1 所给出的某些数据最初就是借助这种方法求得的（或至少通过这种方法做了重新验证）。
+
+在结束这部分之前，我们要指出上面求得的一阶结果之中包含了一些不寻常的信息。关于指数 $\alpha$，注意到我们曾预言它对于大的 $n$ 是负的，并且此时比热（的奇异部分）在 $T = T_{\mathrm{c}}$ 处为零（我们知道球状模型就是如此），而对于小的 $n$，$\alpha$ 是正的，并由此比热发散（我们知道伊辛模型之类的系统就是如此）。根据一阶表达式 (39)，两种情形的转换发生在 $n = 4$ 处，在此处 $\alpha = 0$。囊括 $\varepsilon$ 的二阶项，预言在定性上仍然成立，但在定量上则有所变化。现在我们有
+\begin{equation}
+  \alpha \approx \frac{4 - n}{2(n + 8)}\varepsilon - \frac{(n + 2)^{2}(n + 28)}{4(n + 8)^{3}}\varepsilon^{2}, \tag{42}
+\end{equation}
+如此，对于 $\varepsilon = 1$，转换发生在 $n = 1$ 和 $n = 2$ 之间——这符合 13.7 节所引的更精确结果。
+
+\subsection*{14.4.E \quad $1/n$ 展开}
+
+确定临界指数（它是 $n$ 和 $d$ 的函数）的另一个方法，是以极限情形 $n = \infty$ 作为出发点，用小量 $1/n$ 做展开。显然，这个展开式的前几项属于我们在 13.5 节中所研究的球状模型，而修正项则能使我们获取关于有限 $n$ 模型的有用信息。我们在此引用一些一阶结果：\footnote{对于 $d = 3$ 这一特殊情形，我们熟知 $\eta$ 的更高阶展式，它是
+\[
+  \eta = \frac{8}{3\pi^{2}n} - \left(\frac{8}{3}\right)^{3}\frac{1}{\pi^{4}n^{2}} + O\left(\frac{1}{n^{3}}\right).
+\]}
+\begin{align}
+  \eta &= \frac{4(4 - d)S_{d}}{d}\frac{1}{n} + O\left(\frac{1}{n^{2}}\right), \tag{43} \\
+  \gamma &= \frac{2}{d - 2}\left\{1 - \frac{6S_{d}}{n} + O\left(\frac{1}{n^{2}}\right)\right\}, \tag{44}
+\end{align}
+还有
+\begin{equation}
+  \alpha = -\frac{4 - d}{d - 2}\left\{1 - \frac{8(d - 1)S_{d}}{4 - d}\frac{1}{n} + O\left(\frac{1}{n^{2}}\right)\right\}, \tag{45}
+\end{equation}
+其中
+\begin{equation}
+  S_{d} = \frac{\sin\{\pi(d - 2)/2\}\Gamma(d - 1)}{2\pi\{\Gamma(d/2)\}^{2}} \quad (2 < d < 4). \tag{46}
+\end{equation}
+我们注意到，这一方法中展式的系数都是 $d$ 的函数，正如前一种方法展式的系数都是 $n$ 的函数；在此意义上，这两个展式是互补的。我们想要算出这些展式的更多项，不幸的是，结果收效甚微（除了脚注提到的那个）；因此，这种方法的实用性就大大受限了。
+
+\subsection*{14.4.F \quad 其他话题}
+
+如早先所述，重正化群方法为普适性概念提供了一个非常清晰的解释：尽管一些物理系统的微观结构不同，但它们由共同的不动点支配，因此就表现出同样的临界行为。这个行为一般与物理空间的维度 $d$、自旋矢量 $\bm{\sigma}$ 的维度 $n$、自旋-自旋相互作用的范围都有关。现在，在某些情况下，系统的临界行为很有可能会发生“跨越转变”：从由某一不动点表征转变为由另一不动点表征——这种情况的发生取决于哈密顿量的精确性质以及其中各参数的相对重要性。比如说，我们可以写出晶格中的自旋-自旋相互作用
+\begin{equation}
+  H_{\mathrm{int}} = -\frac{1}{2}\sum_{\bm{r},\bm{r}'}\sum_{\alpha,\beta} J^{\alpha\beta}(\bm{r} - \bm{r}')\sigma^{\alpha}(\bm{r})\sigma^{\beta}(\bm{r}') \quad \alpha, \beta = 1, \cdots, n. \tag{47}
+\end{equation}
+如果所给定的相互作用在物理空间中是各向同性的，而自旋分量（假定有 $3$ 个）是各向异性的（因此 $J^{\alpha\beta} = J^{\alpha}\delta_{\alpha\beta}$），这样的系统通常应该是海森伯铁磁体；然而，相互作用的各向异性有可能最终将系统拉向伊辛不动点（如果 $J^{\alpha}$ 的其中一个比另外两个大得多），也有可能让系统趋向 XY 不动点（如果 $J^{\alpha}$ 中有两个值都很大，而剩下的一个则微不足道）。不管具体是哪种情况，我们都遇到了通常所说的跨越现象。
+
+与此相似，物理空间的各向异性，$J(\bm{R}) = J(R_{i})\delta_{ij}$ 或 $K(R)R_{i}R_{j}$，可能会导致 $d$ 维行为和 $d'$ 维行为的跨越（这里 $d' < d$）。同样，我们还可以考虑长程相互作用，$J(\bm{R}) \sim R^{-d-\sigma}\delta_{ij}$，如此，对于小于 $2$ 的 $\sigma$，会使得临界行为极为依赖于 $\sigma$；示例可参见习题 13.22。然而，随着 $\sigma$ 的值从 $2^{-}$ 变到 $2^{+}$，系统会跨越变换到用短程相互作用描述的普适类，并且无论 $\sigma$ 再如何增大，系统都将留在这个普适类中。跨越现象是相变课题中一个非常迷人的话题，不过在此我们无法对其多加详察；向感兴趣的读者推荐一篇极佳的综述文章：Aharony (1976)。
+
+另一个挺有意思的话题，是所谓的界面相变，磁体和流体都有这种界面相变。昂萨格在 1944 年发表的那篇传世论文中，在他的模型里纳入了一排“失配自旋（mismatched spin）”，计算这排自旋的边界张力（或者，更常见的叫法是界面自由能），并考查这个量是如何随着 $T$ 趋于 $T_{\mathrm{c}}$ 而趋向于零的。对于流体系统情形，这对应于汽液分界面不再有凹凸形状，也就是当 $T \to T_{\mathrm{c}}$ 时常规的表面张力变为零；关于这一点，参见习题 12.27。对这种界面自由能的理论研究还包括考虑不均匀系统的自由能，人们在相当一段时间内对这个课题做了大量的研究。我们为有兴趣深入了解这个课题的读者推荐两篇综述文章：Abraham (1986) 和 Jasnow (1986)。
+
+重正化群方法所利用到的一个要素，是系统的临界行为在标度变换下不变这一事实。人们很快就意识到，标度变换与人们熟知的复平面上的共形变换这两者之间有着重要的联系。共形变换，粗略地说，也是一种标度变换，不过它的标度因子 $l$ 随位置连续变化。尽管原则上，在所有维度上都可以有这样的联系，不过对于二维情形的应用获得了最为丰富的结果（这上面的复变量解析函数构成了共形群）。对于使用共形变换方法所获得的各样结果，我们需要关注的有：多点关联函数，不同大小、形状的有限尺度条带的临界行为，以及表面临界效应的性质。详见 Cardy 所写的一篇综述文章（Cardy, 1987）。
+
+另一个我们感兴趣的领域是所谓的多相临界点，关于它的理论研究的参考文献见 Lawrie and Sarbach (1984)，实验结果见 Knobler and Scott (1984)。
+
+\section{有限尺度}
+
+到目前为止，我们对相变的研究一般是在热力学极限下进行的，即，我们的出发点是尺寸为 $L_{1} \times \cdots \times L_{d}$、包含 $N_{1} \times \cdots \times N_{d}$ 个自旋（其中 $N_{j} = L_{j}/a$，$a$ 是晶格常数）的晶格，但在计算到某一合适步骤时，就会使用极限 $L_{j} \to \infty$。这个极限操作从某些重要角度来说是关键的；它简化了接下来的计算，同时也产生了奇异性，我们知道，奇异性正是系统发生相变的标志。我们相当有兴趣想要调查，如果让一些 $L_{j}$ 保持有限，在理论上和实验上都会发生（或不会发生）些什么事情。这样的分析是很复杂的，不过最近的 25 年左右，我们在这个方向上也取得了不小进展。与此相应，产生了一个名为“有限尺度”的全新课题。我们在这里只给出一个简要总结，感兴趣的读者可以在以下文献中获取进一步的细节：Barber (1983)、Cardy (1988)，以及 Privman (1990)。
+
+为了先获得确定的观念，我们从 $d$ 维大体积系统开始（“大体积”意指该系统在所有维度上都是无限的），系统会在某个有限临界温度 $T_{\mathrm{c}}(\infty)$ 发生相变；很清楚，维度 $d$ 须大于“下临界维度”$d_{<}$。我们同时假定 $d$ 比“上临界维度”$d_{>}$ 要来得小，因此系统的临界指数依赖于 $d$，并且遵循超标度关系
+\begin{equation}
+  d\nu = 2 - \alpha = 2\beta + \gamma. \tag{1}
+\end{equation}
+我们现在考虑一个类似系统，不过它只在 $d'$ 维上是无限的（$d' < d$），而在其余维度上有限；这个系统的几何可以表示为 $L^{d-d'} \times \infty^{d'}$，其中 $L \gg a$，并且简单起见，假设所有有限维度的尺寸都一样。我们可能期望这个系统也有一个有限的临界温度 $T_{\mathrm{c}}(L)$，且和 $T_{\mathrm{c}}(\infty)$ 差别并不是太大。而实际上，只有当 $d'$ 也大于 $d_{<}$ 时才会如此；否则，系统在所有有限温度上都将是正常的，只在 $T = 0$ 处才会出现临界性。\footnote{对于系统完全有限的特殊情形 $d' = 0$，我们已在 12.1 节中强调过这一点。在此我们断言，即使系统的某些维度是无限的（由此总自旋数也无限），除非无限维度的数目超过 $d_{<}$，不然也不会产生有限温度奇异性。}因此，我们要把 $d' > d_{<}$ 和 $d' \leqslant d_{<}$ 两种情形分开来处理。
+
+我们在这里的主要目标，是确定系统在发生相变时，系统的各物理量对 $L$ 的依赖性。我们对公式 (12.10.7) 或 (14.3.26) 做推广，从而建立一个适用于尺度有限（为 $L$）的系统的有限尺度标度律，以此来达成我们的目标。现在，由于相变区域所涉及的长度只有系统的关联长度 $\xi$，我们自然要用 $\xi$ 来度量 $L$——这就得到以下组合
+\begin{equation}
+  (L/\xi) \sim Lt^{\nu} = (L^{1/\nu}t)^{\nu}. \tag{2}
+\end{equation}
+与此同时，大体积标度律中出现的组合 $(h/t^{\Delta})$ 可写作
+\begin{equation}
+  (h/t^{\Delta}) = (hL^{\Delta/\nu})/(L^{1/\nu}t)^{\Delta}. \tag{3}
+\end{equation}
+因此，$L$ 与 $t$ 和 $h$ 的合适组合分别是 $L^{1/\nu}t$ 和 $L^{\Delta/\nu}h$。系统自由能密度的“奇异”部分可写作如下形式（见 Privman and Fisher, 1984）
+\begin{equation}
+  f^{(s)}(t, h; L) \equiv \frac{A^{(s)}}{VkT} \approx L^{-d} Y(x_{1}, x_{2}), \tag{4}
+\end{equation}
+其中 $x_{1}$ 和 $x_{2}$ 是系统的标度化变量，即
+\begin{equation}
+  x_{1} = C_{1}L^{1/\nu}t, \quad x_{2} = C_{2}L^{\Delta/\nu}h, \tag{5a,b}
+\end{equation}
+其中
+\begin{equation}
+  t = \frac{T - T_{\mathrm{c}}(\infty)}{T_{\mathrm{c}}(\infty)}, \quad h = \frac{\mu B}{kT}, \quad |t|, h \ll 1, \tag{6a,b}
+\end{equation}
+(5) 式中的 $C_{1}$ 和 $C_{2}$ 是隶属于当前研究系统的非普适标度因子。我们期待用变量 $x_{1}$ 和 $x_{2}$ 表示的函数 $Y$ 是个普适函数——它适用于和当前研究系统同属于一个普适类的所有系统。当然，现在普适类的定义（除了常规参数 $d, n$，以及自旋-自旋相互作用的范围之外，）还应当包括参数 $d'$ 以及系统的边界条件性质（除非特别声明，我们将一律假定为周期性边界条件）。
+
+我们注意到，若要让表达式 (4) 在极限 $L \to \infty$ 下能够归结为 (12.10.7) 式，需要函数 $Y$ 有如下渐近形式
+\begin{equation}
+  Y(x_{1}, x_{2}) \approx |x_{1}|^{d\nu} f_{\pm}(x_{2}/|x_{1}|^{\Delta}) \quad |x_{1}|, x_{2} \gg 1, \tag{7}
+\end{equation}
+如此，我们可以把两个非普适参数 $F$ 和 $G$ 分别与 $C_{1}^{d\nu}$ 和 $C_{2}/C_{1}^{\Delta}$ 对应。这使我们得以将 $C_{1}$ 和 $C_{2}$ 用 $F$ 和 $G$ 表达出来，即
+\begin{equation}
+  C_{1} \sim F^{1/(2-\alpha)}, \quad C_{2} \sim F^{(\beta+\gamma)/(2-\alpha)} G, \tag{8a,b}
+\end{equation}
+这就为我们提供了一条途径，使我们可以通过对大体积参数 $F$ 和 $G$ 的知识来确定非普适参数 $C_{1}$ 和 $C_{2}$；(8) 式出现的其他因子都是普适的。一旦 $C_{1}$ 和 $C_{2}$ 已知，我们就不再需要其他的非普适幅值来描述系统的临界行为——无论系统是有限尺度还是无限延展的。到了这一步之后，我们应当来考查一下标度律 (4) 的结果。
+
+通过适当的求导运算，我们从 (4) 式求得每单位体积零场磁化率，以及每单位体积零场比热的“奇异”部分，它们是
+\begin{align}
+  \chi_{0}(t; L) &= -\frac{1}{V}\left(\frac{\partial^{2}A^{(s)}}{\partial B^{2}}\right)_{B=0} \approx -\frac{kT\mu^{2}C_{2}^{2}L^{2\Delta/\nu - d}}{(kT)^{2}}\left(\frac{\partial^{2}Y(x_{1}, x_{2})}{\partial x_{2}^{2}}\right)_{x_{2}=0} \nonumber \\
+  &= \frac{\mu^{2}C_{2}^{2}L^{\gamma/\nu}}{kT} Y_{\chi}(x_{1}), \tag{9}
+\end{align}
+和
+\begin{align}
+  c_{0}^{(s)}(t; L) &= -\frac{T}{V}\left(\frac{\partial^{2}A^{(s)}}{\partial T^{2}}\right)_{B=0} \approx -\frac{kT^{2}C_{1}^{2}L^{2/\nu - d}}{T_{\mathrm{c}}^{2}(\infty)}\left(\frac{\partial^{2}Y(x_{1}, x_{2})}{\partial x_{1}^{2}}\right)_{x_{2}=0} \nonumber \\
+  &= \frac{kT^{2}C_{1}^{2}L^{\alpha/\nu}}{T_{\mathrm{c}}^{2}(\infty)} Y_{\mathrm{c}}(x_{1}), \tag{10}
+\end{align}
+其中 $Y_{\chi}(x_{1})$ 和 $Y_{\mathrm{c}}(x_{1})$ 是普适函数 $Y(x_{1}, x_{2})$ 的适当导数，它们本身自然也是普适的。作为对上面结果的补充，也是为了能够做进一步的分析，我们再给出相应的有限尺度系统的关联长度，即
+\begin{equation}
+  \xi(t, h; L) = LS(x_{1}, x_{2}) \tag{11}
+\end{equation}
+和
+\begin{equation}
+  \xi_{0}(t; L) = LS(x_{1}), \tag{12}
+\end{equation}
+其中 $S(x_{1}) = S(x_{1}, 0)$；注意到函数 $S(x_{1}, x_{2})$ 和 $S(x_{1})$ 也都是普适的。现在我们要聚焦于方程 (9)、(10) 和 (12)，来看看在变量 $T$ 和 $L$ 的各个不同区域中，这些方程式给我们带来了哪些信息。
+
+\textbf{情形 A：$T \geqslant T_{\mathrm{c}}(\infty)$}
+
+由于 $t > 0$ 和 $L \gg a$，这个区域中的变量 $x_{1}$ 会是正的，而且比 $1$ 大得多。因此，我们期望函数 $Y_{\chi}, Y_{\mathrm{c}}$ 和 $S$ 能够具有以下形式
+\begin{equation}
+  Y_{\chi}(x_{1}) \approx \Gamma x_{1}^{-\gamma}, \quad Y_{\mathrm{c}}(x_{1}) \approx Ax_{1}^{-\alpha}, \quad S(x_{1}) \approx Nx_{1}^{-\nu}, \tag{13a,b,c}
+\end{equation}
+这样，我们就能重现标准的大体积结果
+\begin{equation}
+  \chi_{0} \approx \frac{\mu^{2}\Gamma C_{1}^{-\gamma}C_{2}^{2}}{kT_{\mathrm{c}}(\infty)}t^{-\gamma}, \quad c_{0}^{(s)} \approx kAC_{1}^{2-\alpha}t^{-\alpha}, \quad \xi_{0} \approx NC_{1}^{-\nu}t^{-\nu}, \tag{14a,b,c}
+\end{equation}
+其中包括了非普适幅值和普适因子。$L$ 在这个区域的效果仅仅是对大体积结果做了修正；在周期性边界条件下，这个修正项是个指数级小量，即 $O(\mathrm{e}^{-L/\xi_{0}})$，其中 $\xi_{0} \sim a$。\footnote{参考文献可选读 Luck (1985) 和 Singh and Pathria (1985b, 1987a)。}
+
+\textbf{情形 B：$T \simeq T_{\mathrm{c}}(\infty)$}
+
+这一情形对应的是“核心区域”，该区域中 $|x_{1}|$ 数量级与 $1$ 相当，因此 $|t|$ 具有 $L^{-1/\nu}$ 的数量级；大体积临界点，$t = 0$，处在这个区域的中心。现在，我们从方程 (9)、(10) 和 (12) 得到有限尺度的第一个重要结果，即
+\begin{equation}
+  \chi_{0} \sim \frac{\mu^{2}C_{2}^{2}}{kT_{\mathrm{c}}(\infty)}L^{\gamma/\nu}, \quad c_{0}^{(s)} \sim kC_{1}^{2}L^{\alpha/\nu}, \quad \xi_{0} \sim L. \tag{15a,b,c}
+\end{equation}
+
+\textbf{情形 C：$T < T_{\mathrm{c}}(\infty)$}
+
+这里我们必须区分考虑两种情形：$d' > d_{<}$ 和 $d' \leqslant d_{<}$。前一种情形，系统在温度 $T_{\mathrm{c}}(L)$ 处出现临界性，$T_{\mathrm{c}}(L)$ 和 $T_{\mathrm{c}}(\infty)$ 离得不是太远；后一种情形，系统在所有有限温度下都保持正常性质，只有在 $T = 0$ 处才会出现临界性。
+
+(i) $d' > d_{<}$
+
+考虑到现在系统的奇异性是发生在 $T = T_{\mathrm{c}}(L)$ 处，而不是 $T_{\mathrm{c}}(\infty)$ 处，很自然会想到要定义一个迁移温度变量（shifted temperature variable）
+\begin{equation}
+  \dot{t} = \frac{T - T_{\mathrm{c}}(L)}{T_{\mathrm{c}}(\infty)}; \tag{16}
+\end{equation}
+请将它与 (6a) 式做比较。这样，对于任意温度 $T$，
+\begin{equation}
+  \dot{t} = t - \tau; \quad \tau = [T_{\mathrm{c}}(L) - T_{\mathrm{c}}(\infty)]/T_{\mathrm{c}}(\infty), \tag{17}
+\end{equation}
+这促使我们定义迁移标度化变量
+\begin{equation}
+  \dot{x}_{1} = C_{1}L^{1/\nu}\dot{t} = x_{1} - X; \quad X = C_{1}L^{1/\nu}\tau. \tag{18}
+\end{equation}
+很明显，支配系统的标度函数现在会在 $\dot{x}_{1} = 0$ 处、也就是 $x_{1} = X$ 处呈现出奇异性。由于没有出现其他变量，我们就假定 $|X|$ 是 $1$ 的数量级；于是 $T_{\mathrm{c}}$ 的迁移就由下式给出
+\begin{equation}
+  |\tau| = |X|C_{1}^{-1}L^{-1/\nu} = O(L^{-1/\nu}). \tag{19}
+\end{equation}
+
+现在，随着 $T \to T_{\mathrm{c}}(L)$，系统的关联长度趋向于无穷——如此导致的结果就是，只要我们只考虑临界行为的定性性质，有限变量 $L$（不管它有多大）实质上将变得不再重要。因此，系统在 $T_{\mathrm{c}}(L)$ 周遭的行为将由 $d'$ 维——而不是 $d$ 维——大体积系统表征；相应地，系统将由属于 $d'$ 维系统的临界指数 $\dot{\alpha}, \dot{\beta}, \cdots$——而不是属于 $d$ 维系统的指数 $\alpha, \beta, \cdots$——支配。因此，我们期望随着 $\dot{x}_{1} \to 0$，方程 (9)、(10)、(12) 的函数 $Y_{\chi}, Y_{\mathrm{c}}, S$ 能够有如下形式
+\begin{equation}
+  Y_{\chi}(x_{1}) \approx \dot{\Gamma}\dot{x}_{1}^{-\dot{\gamma}}, \quad Y_{\mathrm{c}}(x_{1}) \approx \dot{A}\dot{x}_{1}^{-\dot{\alpha}}, \quad S(x_{1}) \approx \dot{N}\dot{x}_{1}^{-\dot{\nu}}, \tag{20a,b,c}
+\end{equation}
+伴随而来的结果是
+\begin{align}
+  \chi_{0} &\approx [\mu^{2}/kT_{\mathrm{c}}(\infty)]\dot{\Gamma}C_{1}^{-\dot{\gamma}}C_{2}^{2}L^{(\gamma - \dot{\gamma})/\nu}\dot{t}^{-\dot{\gamma}}, \tag{21a} \\
+  c_{0}^{(s)} &\approx k\dot{A}C_{1}^{2 - \dot{\alpha}}L^{(\alpha - \dot{\alpha})/\nu}\dot{t}^{-\dot{\alpha}}, \tag{21b}
+\end{align}
+和
+\begin{equation}
+  \xi_{0} \approx \dot{N}C_{1}^{-\dot{\nu}}L^{(\nu - \dot{\nu})/\nu}\dot{t}^{-\dot{\nu}}. \tag{21c}
+\end{equation}
+显而易见，对于 $\dot{t} < 0$ 但同时 $|\dot{t}| \ll 1$，我们将得到同样的结果——只是要将式子中的 $\dot{t}$ 换成 $|\dot{t}|$。
+
+多年以来，人们通过对各种系统做直接计算，验证了 (21) 诸式对 $L$ 和 $\dot{t}$ 的依赖关系；细节可参阅先前给出的综述文章 Barber (1983) 和 Privman (1990)。在稍近的时候，Allen 和 Pathria 对非普适幅值做了验证（Allen and Pathria, 1989），他们同样是通过对具有一般性几何 $L^{d-d'} \times \infty^{d'}$（$d$ 和 $d'$ 都大于 $d_{<}$）的球状模型（$n = \infty$）做显式计算而得到结果的。他们发现，正如临界指数 $\dot{\alpha}, \dot{\beta}, \cdots$ 与 $d'$ 的函数关系和指数 $\alpha, \beta, \cdots$ 与 $d$ 的函数关系相同，普适系数 $\dot{\Gamma}, \dot{A}, \cdots$ 与 $d'$ 的关系同样也和 $\Gamma, A, \cdots$ 与 $d$ 的关系一致；而且，存在磁场情况下出现的系数也是如此（见 Allen and Pathria, 1991）。这真是太非比寻常了！人们很好奇对于一般性的 $n$ 是不是也会这样！
+
+(ii) $d' \leqslant d_{<}$
+
+对于这种情形，我们所考虑问题的奇异性在 $T = 0$ 处，也就是说在所有有限温度下系统都是正常的，因而也就可以用光滑解析函数来表示。因此，我们可以简单地让标度律 (4) 中的标度因子 $C_{1}$ 和 $C_{2}$ 依赖于 $T$，由此将 (4) 式推广为对低至 $T = 0$ 的温度也适用。我们写出（根据 Singh and Pathria，1985b，1986a）
+\begin{equation}
+  x_{1} = \widetilde{C}_{1}(T)L^{1/\nu}t, \quad x_{2} = \widetilde{C}_{2}(T)L^{\Delta/\nu}h, \tag{22a,b}
+\end{equation}
+$t$ 和 $h$ 都不做变动；量 $\widetilde{C}_{1}$ 和 $\widetilde{C}_{2}$ 必须满足：当 $T$ 从下方趋向于 $T_{\mathrm{c}}(\infty)$ 时，它们应当趋向于 (5) 式给出的量 $C_{1}$ 和 $C_{2}$。表达式 (9) 和 (10) 现在有以下形式
+\begin{equation}
+  \chi_{0}(t; L) = \frac{\mu^{2}}{k}\frac{\widetilde{C}_{2}^{2}L^{\gamma/\nu}}{T}Y_{\chi}(x_{1}) \tag{23}
+\end{equation}
+和
+\begin{equation}
+  c_{0}^{(s)}(t; L) = kT^{2}\left[\frac{\partial}{\partial T}(\widetilde{C}_{1}t)\right]^{2} L^{\alpha/\nu} Y_{\mathrm{c}}(x_{1}), \tag{24}
+\end{equation}
+而 (12) 式则保持原来的形式不变。
+
+现在，随着我们趋近于临界温度（在这里是零），我们仍然预期量 $\chi_{0}, c_{0}^{(s)}, \xi_{0}$ 所表现出来的行为是表征 $d'$ 维大体积系统的。因此，让我们假设，在 $T \to 0$ 极限下，我们的标度因子表现为
+\begin{equation}
+  \widetilde{C}_{1} \sim T^{r}, \quad \widetilde{C}_{2} \sim T^{s} \quad (T \to 0), \tag{25a,b}
+\end{equation}
+我们的普适函数表现为
+\begin{equation}
+  Y_{\chi}(x_{1}) \sim |x_{1}|^{\theta}, \quad Y_{\mathrm{c}}(x_{1}) \sim |x_{1}|^{\phi}, \quad S(x_{1}) \sim |x_{1}|^{\sigma} \quad (x_{1} \to -\infty). \tag{26a,b,c}
+\end{equation}
+于是，$\chi_{0}, c_{0}^{(s)}, \xi_{0}$ 对 $T$ 的依赖关系是
+\begin{equation}
+  \chi_{0} \sim T^{2s - 1 + \theta r}, \quad c_{0}^{(s)} \sim T^{(2 + \phi)r}, \quad \xi_{0} \sim T^{\sigma r}. \tag{27a,b,c}
+\end{equation}
+$d'$ 维 $n$ 矢（满足 $n \geqslant 2$ 和 $d' < d_{<}$，其中 $d_{<} = 2$）的相应结果是\footnote{这些结果在 13.5 节中出现过，那里是球状模型（$n = \infty$）的结果；见 (13.5.34)、(13.5.35) 和 (13.5.64) 式。由于这一情形的临界性发生在绝对零度，这些结果对所有具有连续对称性的系统，即 $n \geqslant 2$ 的系统，都适用。比如说，可以参阅 13.3 节，那里的 $n$ 是一般性的，但是 $d' = 1$。}
+\begin{equation}
+  \chi_{0} \sim T^{-2/(2 - d')}, \quad c_{0}^{(s)} \sim T^{d'/(2 - d')}, \quad \xi_{0} \sim T^{-1/(2 - d')}. \tag{28a,b,c}
+\end{equation}
+将 (27) 式与 (28) 式比较，我们可知
+\begin{equation}
+  \theta = \frac{1}{r}\left[1 - 2s - \frac{2}{2 - d'}\right], \quad \phi = \frac{d'}{r(2 - d')} - 2, \quad \sigma = \frac{-1}{r(2 - d')}. \tag{29a,b,c}
+\end{equation}
+我们很快就会知道（见 (44) 式）
+\begin{equation}
+  r = -1/\nu(d - 2), \quad s = \beta/\nu(d - 2), \tag{30a,b}
+\end{equation}
+这样就有如下结果
+\begin{equation}
+  \theta = 2\beta + \frac{\nu d'(d - 2)}{(2 - d')}, \quad \phi = -\frac{\nu d'(d - 2)}{(2 - d')} - 2, \quad \sigma = \frac{\nu(d - 2)}{(2 - d')}. \tag{31a,b,c}
+\end{equation}
+这就得到了各个量对 $L$ 的依赖关系
+\begin{align}
+  \chi_{0} &\sim L^{(\gamma + \theta)/\nu} \sim L^{2(d - d')/(2 - d')}, \tag{32a} \\
+  c_{0}^{(s)} &\sim L^{(\alpha + \phi)/\nu} \sim L^{-2(d - d')/(2 - d')}, \tag{32b}
+\end{align}
+以及
+\begin{equation}
+  \xi_{0} \sim L^{1 + \sigma/\nu} \sim L^{(d - d')/(2 - d')}. \tag{32c}
+\end{equation}
+最后的这些结果中，属于 $d$ 维的临界指数统统消失不见了，最后得到的 $L$ 的幂次完全依赖于系统本身的几何！非比寻常的结果！(32a) 式与早前得到的“块状”几何（$d' = 0$）和“柱状”几何（$d' = 1$）的 $\chi_{0}$ 结果是一致的，它们是
+\begin{equation}
+  \chi_{0} \sim \begin{cases} L^{d} & \text{当 } d' = 0, \\ L^{2(d - 1)} & \text{当 } d' = 1; \end{cases} \tag{33a,b}
+\end{equation}
+参见 Fisher and Privman (1985)。对于 $d' = 2$，这里所研究的各物理量对 $L$ 的依赖关系将不再是幂次律，而是变为指数律。
+
+为了求得对范围 $0 < T < T_{\mathrm{c}}(\infty)$ 内所有 $T$ 都有效的结果，我们需要知道标度因子 $\widetilde{C}_{1}$ 和 $\widetilde{C}_{2}$ 对 $T$ 的完整依赖关系。我们发现这也可以通过相应大体积系统的性质来确定——更确切而言，是通过无外场大体积关联函数 $G(\bm{R}, T)$ 来确定。我们知道 $G(\bm{R}, T)$ 具有如下形式
+\begin{equation}
+  G(\bm{R}, T) \sim R^{-(d - 2 + \eta)} \quad T = T_{\mathrm{c}}(\infty) \tag{34}
+\end{equation}
+和
+\begin{equation}
+  G(\bm{R}, T) = m_{0}^{2}(T) + A(T)R^{-(d - 2)} \quad T < T_{\mathrm{c}}(\infty), \tag{35}
+\end{equation}
+其中 $m_{0}(T)$ 是大体积系统的序参数，而 $A(T)$ 是另一个依赖于系统的参数。\footnote{注意到指数 $\eta$ 仅在 (34) 式出现，(35) 式中则无；详见 Schultz et al. (1964) 和 Fisher et al. (1973)。}现在，我们可以把有限尺度系统的关联函数写成标度形式
+\begin{equation}
+  G(\bm{R}, t, h; L) \approx \widetilde{D}(T)R^{-(d - 2 + \eta)} Z(x_{1}, x_{2}, \bm{x}_{3}), \tag{36}
+\end{equation}
+其中标度化变量 $x_{1}, x_{2}$ 和 (22a,b) 式给出的一样，而 $\bm{x}_{3} = \bm{R}/L$；如往常那样，标度因子 $\widetilde{D}(T)$ 是非普适的，而函数 $Z(x_{1}, x_{2}, \bm{x}_{3})$ 则是普适的。
+
+表达式 (36) 取 $x_{1} = x_{2} = x_{3} = 0$，就能和 (34) 式符合。为了和 (35) 式相符，函数 $Z$ 必须有如下渐近形式
+\begin{equation}
+  Z(x_{1}, x_{2}, \bm{x}_{3}) \approx Z_{1}(|x_{1}|^{\nu}x_{3})^{d - 2 + \eta} + Z_{2}(|x_{1}|^{\nu}x_{3})^{\eta} \quad x_{1} \to -\infty, \quad x_{2} = 0, \quad x_{3} \to 0, \tag{37}
+\end{equation}
+其中
+\begin{equation}
+  Z_{1} = \frac{m_{0}^{2}(T)}{\widetilde{D}(T)[\widetilde{C}_{1}(T)|t|]^{\nu(d - 2 + \eta)}}, \quad Z_{2} = \frac{A(T)}{\widetilde{D}(T)[\widetilde{C}_{1}(T)|t|]^{\nu\eta}}, \tag{38a,b}
+\end{equation}
+随之就有
+\begin{equation}
+  \widetilde{C}_{1}(T)|t| \sim \left[\frac{m_{0}^{2}(T)}{A(T)}\right]^{1/\nu(d - 2)}, \quad \widetilde{D}(T) \sim \left[\frac{A^{\beta}(T)}{m_{0}^{\nu\eta}(T)}\right]^{2/\nu(d - 2)}; \tag{39a,b}
+\end{equation}
+这里面用到了以下关系式
+\begin{equation}
+  \nu(d - 2 + \eta) = (2 - \alpha) - \gamma = 2\beta. \tag{40}
+\end{equation}
+
+我们现在要来建立标度因子 $\widetilde{C}_{2}$ 和 $\widetilde{D}$ 的关系。为此，我们利用涨落-磁化率关系 (12.11.12)，后者借助于 (36) 式，给出零场每单位体积磁化率
+\begin{align}
+  \chi_{0}(t; L) &= \frac{\mu^{2}\widetilde{D}(T)}{a^{2d}kT}\int \frac{Z(x_{1}, 0, \bm{R}/L)}{R^{d - 2 + \eta}}\,\mathrm{d}^{d}R \nonumber \\
+  &= \frac{\mu^{2}\widetilde{D}(T)}{a^{2d}kT} L^{2 - \eta} Z_{\chi}(x_{1}), \tag{41}
+\end{align}
+其中 $Z_{\chi}$ 是另一个普适函数，将 (41) 式与 (23) 式做比较，我们得到
+\begin{equation}
+  \widetilde{D}(T) \sim a^{2d}\widetilde{C}_{2}^{2}(T). \tag{42}
+\end{equation}
+(39b) 式现在给出
+\begin{equation}
+  \widetilde{C}_{2}(T) \sim a^{-d}\left[A^{\beta}(T)/m_{0}^{\nu\eta}(T)\right]^{1/\nu(d - 2)}. \tag{43}
+\end{equation}
+(39) 和 (43) 两式给出了标度因子 $\widetilde{C}_{1}, \widetilde{C}_{2}$ 和 $\widetilde{D}$ 的完整温度依赖关系，适用于范围 $0 < T < T_{\mathrm{c}}(\infty)$ 内的所有 $T$；这些公式最早是由 Singh 和 Pathria 推导得到的（Singh and Pathria, 1987a）。
+
+在利用这些结果之前，我们注意到，由于在 $T \to 0$ 极限下 $m_{0}(T)$ 趋于一常数，而同时 $A(T) \sim T$，由 (39a) 式和 (43) 式就有
+\begin{equation}
+  \widetilde{C}_{1}|t| \sim T^{-1/\nu(d - 2)}, \quad \widetilde{C}_{2} \sim T^{\beta/\nu(d - 2)}, \tag{44a,b}
+\end{equation}
+这正是 (25) 式和 (30) 式所设定的。关于量 $\chi_{0}, c_{0}^{(s)}, \xi_{0}$ 对 $T$ 的依赖关系，我们发现，无论是我们保持 $L$ 固定而让 $T \to 0$，或者保持 $T$ 固定而让 $L \to \infty$，两种情况下都有 $x_{1} \to -\infty$；因此，普适函数 $Y_{\chi}, Y_{\mathrm{c}}$ 和 $S$ 的渐近形式 (26) 在当前研究区域中处处适用。现在，$\theta, \phi, \sigma$ 由 (31) 式给出，我们得到 $\chi_{0}, c_{0}^{(s)}, \xi_{0}$ 的最终结果是
+\begin{align}
+  \chi_{0} &\sim \frac{\mu^{2}A(T)}{a^{2d}kT}\left[\frac{m_{0}^{2}(T)}{A(T)}\right]^{2/(2 - d')} L^{2(d - d')/(2 - d')}, \tag{45} \\
+  c_{0}^{(s)} &\sim k\left\{T\frac{\partial}{\partial T}\left[\frac{m_{0}^{2}(T)}{A(T)}\right]\right\}^{2}\left[\frac{m_{0}^{2}(T)}{A(T)}\right]^{-(4 - d')/(2 - d')} L^{-2(d - d')/(2 - d')}, \tag{46}
+\end{align}
+以及
+\begin{equation}
+  \xi_{0} \sim \left[\frac{m_{0}^{2}(T)}{A(T)}\right]^{1/(2 - d')} L^{(d - d')/(2 - d')}, \tag{47}
+\end{equation}
+其中包括了非普适幅值。将 (45) 式与 (47) 式比较，我们发现在当前研究区域中，
+\begin{equation}
+  \chi_{0}/\xi_{0}^{2} \sim \mu^{2}A(T)/a^{2d}kT, \tag{48}
+\end{equation}
+它仅仅是 $T$ 的函数。在球状模型情形中，由于 $A(T)$ 对于所有 $T < T_{\mathrm{c}}(\infty)$ 都正比于 $T$（见 (13.5.71) 式），量 $\chi_{0}/\xi_{0}^{2}$ 是一个常数——不依赖于 $T$ 和 $L$ 两者；也可见 (13.5.64) 式。
+
+这里有一个重点，注意到上述表述形式能够和 (5) 式所给出的标度因子 $C_{1}$ 和 $C_{2}$ 很好地联系起来，后者涵盖了 $T \geqslant T_{\mathrm{c}}$ 的情形 A 和 $T \simeq T_{\mathrm{c}}(\infty)$ 的情形 B。为了看到这一点，我们观察到，随着 $T$ 从下方趋近于 $T_{\mathrm{c}}(\infty)$，$m_{0}(T)$ 变为 $\sim |t|^{\beta}$，另外 $A(T) \sim |t|^{\nu\eta}$；于是表达式 (39a) 和 (43) 具有如下形式：
+\begin{equation}
+  \widetilde{C}_{1}(T)|t| \sim |t|^{(2\beta - \nu\eta)/\nu(d - 2)} \sim |t|^{1} \tag{49a}
+\end{equation}
+和
+\begin{equation}
+  \widetilde{C}_{2}(T) \sim |t|^{0}. \tag{49b}
+\end{equation}
+很清楚，$\widetilde{C}_{1}(T)$ 和 $\widetilde{C}_{2}(T)$ 现在具有某些常数值，我们可将它们等同为 $C_{1}$ 和 $C_{2}$——这样，对于一级相变和二级相变，我们通过涵盖这两个区域的相同的普适函数 $Y(x_{1}, x_{2})$、$S(x_{1}, x_{2})$，以及 $Z(x_{1}, x_{2}, \bm{x}_{3})$，给出了统一的表述形式！这一发现尽管令人瞩目，但我们其实并不应真正为之感到惊奇，这是因为，当 $L$ 有限并且 $d' \leqslant d_{<}$ 时，系统只在 $T = 0$ 处是临界的，而在其他地方处处解析；因此，系统的性质本就应当能够用同一组函数完全表示出来。当然了，随着 $L \to \infty$，临界性就会出现在从 $T = 0$ 到 $T = T_{\mathrm{c}}(\infty)$ 的整个范围之内。
+
+我们在情形 A、情形 B，以及情形 C(i) 所得到的结果适用于一般性的自旋维度 $n$；唯有在情形 C(ii) 中，我们将系统限定为具有连续对称性（$n \geqslant 2$）的系统。只需做些小的修改，我们就能得到适用于离散对称性（$n = 1$）情形的结果。所得结果的不同之处，实质上就在于把 (28) 式中出现的数字 $2$ 用系统的“下临界维度”$d_{<}$ 来替代——由此导致的结果诸如\footnote{参考文献可选 Singh and Pathria (1986b)。}
+\begin{equation}
+  \chi_{0} \sim L^{\varsigma}, \quad c_{0}^{(s)} \sim L^{-\varsigma}, \quad \xi_{0} \sim L^{\varsigma/d_{<}}, \quad T < T_{\mathrm{c}}(\infty), \tag{50a,b,c}
+\end{equation}
+其中 $\varsigma = d_{<}(d - d')/(d_{<} - d')$；请将之与 (32) 式比较。这里，再一次地，我们感兴趣的各物理量对 $L$ 的依赖关系呈现出了幂次律，而当 $d' = d_{<}$ 时，则变为指数律；对于标量模型情形，这发生在 $d' = 1$。
+
+在这整个讨论中，我们都假定系统的总维度 $d$ 小于“上临界维度”$d_{>}$。$d \geqslant d_{>}$ 情形会出现一些特殊问题，总的结果是，$T < T_{\mathrm{c}}(\infty)$ 区域的情况可以同样用上述表达式来描述，但在 $T \simeq T_{\mathrm{c}}(\infty)$ 区域则要做较大修改。比如说，对于 $d > d_{>}$ 和 $d' < d_{<}$，我们现在在 $T \simeq T_{\mathrm{c}}(\infty)$ 区域得到
+\begin{equation}
+  \chi_{0} \sim L^{2(d - d')/(d_{>} - d')}, \quad c_{0}^{(s)} \sim L^{0}, \quad \xi_{0} \sim L^{(d - d')/(d_{>} - d')}, \tag{51a,b,c}
+\end{equation}
+读者可将它们与 $d < d_{>}$ 的相应结果 (15a,b,c) 做比较。更进一步，如果 $d = d_{>}$ 且/或 $d' = d_{<}$，包含 $\ln L$ 的因子会和 (51) 式所示的幂次律一起出现。细节详见 Singh and Pathria (1986b, 1988, 1992)。
+
+最后我们要强调一个事实：在任何给定系统中，系统边界条件的选取都会极大地影响到有限尺度效应。简单起见，我们假定了周期性边界条件。在实际情况中，我们可能出于各种理由，要使用别的边界条件，例如反周期性边界条件、自由边界条件等。这样做一般来说会改变有限尺度效应的数学特性，而且，不仅仅是我们所研究的各个物理量的奇异部分需要做有限尺度修正，可能它们的正常部分也要如此。我们要比较理论结果和实验结果，因此这方面问题是很重要的，值得去仔细考量。限于篇幅，我们无法在此深入探讨这个问题；感兴趣的读者可以阅读 Privman 的综述文章（Privman，1990），在这篇文章中也可以找到这一话题的其他参考文献。关于这方面的一个相关课题是“表面的临界行为”，参考文献有 Binder (1983) 和 Diehl (1986)。
+
+\section*{习题}
+
+\begin{exercise}
+试证可以用传递矩阵 $\bm{P}$ 将一维伊辛模型的消约变换（取 $l = 2$）写作如下形式
+\[
+  \bm{P}'\{\bm{K}'\} = \bm{P}^{2}\{\bm{K}\}, \tag{1}
+\]
+其中 $\bm{K}$ 和 $\bm{K}'$ 分别是原初晶格和消约后晶格的耦合常数。随后证明，当 $\bm{P}$ 由下式给出
+\[
+  \bm{P}\{\bm{K}\} = \mathrm{e}^{K_{0}}\begin{pmatrix} \mathrm{e}^{K_{1} + K_{2}} & \mathrm{e}^{-K_{1}} \\ \mathrm{e}^{-K_{1}} & \mathrm{e}^{K_{1} - K_{2}} \end{pmatrix} \tag{2}
+\]
+（见 (13.2.4) 式）时，由关系式 (1) 式导出的 $\bm{K}$ 与 $\bm{K}'$ 的变换方程和 (14.2.8a,b,c) 式是一样的。
+\end{exercise}
+
+\begin{exercise}
+验证 14.2 节的 (15) 式确实满足一维无外场伊辛模型的泛函方程 (14) 式。然后试证明（或至少验证）在有外场的情况下，满足泛函方程 (11) 式——其中 $\bm{K}'$ 由 (8) 式给出——的是更一般的表达式
+\[
+  f(K_{1}, K_{2}) = -\ln\left[\mathrm{e}^{K_{1}}\cosh K_{2} + \left\{\mathrm{e}^{-2K_{1}} + \mathrm{e}^{2K_{1}}\sinh^{2}K_{2}\right\}^{1/2}\right].
+\]
+\end{exercise}
+
+\begin{exercise}
+验证 14.2 节的 (32) 式确实满足一维无外场球状模型的泛函方程 (31) 式。然后试证明（或至少验证）在有外场的情况下，满足泛函方程 (27) 式——其中 $\bm{K}'$ 由 (25) 式给出——的是更一般的表达式
+\[
+  f(K_{1}, K_{2}, \Lambda) = \frac{1}{2}\ln\left[\frac{\Lambda + \sqrt{\Lambda^{2} - K_{1}^{2}}}{2\pi}\right] - \frac{K_{2}^{2}}{4(\Lambda - K_{1})},
+\]
+其中 $\Lambda$ 由以下约束方程确定
+\[
+  \frac{\partial f}{\partial \Lambda} = \frac{1}{2\sqrt{\Lambda^{2} - K_{1}^{2}}} + \frac{K_{2}^{2}}{4(\Lambda - K_{1})^{2}} = 1.
+\]
+\end{exercise}
+
+\begin{exercise}
+考虑一维无外场球状模型，其配分函数由 (14.2.24) 式和 (14.2.19) 式给出，其中 $K_{2}' = K_{2} = 0$。将 $\sigma_{j}' = (2\Lambda/K_{1})^{1/2}s_{j}'$ 代入前者，然后将结果表达式与后者做比较，证明
+\[
+  Q_{N}(K_{1}, \Lambda) = \left(\frac{2\pi}{K_{1}}\right)^{N'/2} Q_{N'}(K_{1}, \Lambda''),
+\]
+其中 $N' = \frac{1}{2}N$，$\Lambda'' = (2\Lambda^{2}/K_{1}) - K_{1}$。由此可得泛函关系式
+\[
+  f(K_{1}, \Lambda) = -\frac{1}{4}\ln\left(\frac{2\pi}{K_{1}}\right) + \frac{1}{2}f(K_{1}, \Lambda'').
+\]
+检验 (14.2.32) 式满足这个关系式。
+\end{exercise}
+
+\begin{exercise}
+Migdal-Kadanoff 变换\footnote{参见 Kadanoff (1976a)。}提供了在四方晶格上实现重正化群的一种近似方法，见图 14.8 所示。它包含两个必要步骤：
+
+(i) 首先，简单地移除晶格中一半的键，这样就把晶格的长度尺度乘上了因子 $2$；剩余键的耦合强度则要从 $J$ 变到 $2J$ 以作为补偿。通过这一步，便从图 14.8(a) 变到了图 14.8(b)。
+
+(ii) 然后，通过一组一维消约变换来消除图 14.8(b) 中用叉号表示的格点，如此就得到了图 14.8(c)，其耦合强度为 $J'$。
+
+\begin{center}
+  \input{figures/tikz/fig14_8}
+  \captionof{figure}{四方晶格上的 Migdal-Kadanoff 变换。}
+\end{center}
+
+(a) 根据上述变换，试证在四方晶格上，自旋为 $1/2$ 的伊辛模型的递归关系是
+\[
+  x' = 2x^{2}/(1 + x^{4});
+\]
+其中 $x = \exp(-2K)$，$x' = \exp(-2K')$。不考虑平庸不动点 $x^{*} = 0$ 和 $x^{*} = 1$，试证明这个变换的非平庸不动点是
+\[
+  x^{*} = \frac{1}{3}\left[-1 + 2\sqrt{2}\sinh\left\{\frac{1}{3}\sinh^{-1}\frac{17}{2\sqrt{2}}\right\}\right] \simeq 0.5437;
+\]
+读者可将这个结果与实际的 $x_{\mathrm{c}}$ 值做比较，后者是 $(\sqrt{2} - 1) \simeq 0.4142$。
+
+(b) 在非平庸不动点附近做线性化处理，试证明这个变换的本征值 $\lambda$ 是
+\[
+  \lambda = 2(1 - x^{*})/x^{*} \simeq 1.6785,
+\]
+由此，指数 $\nu = \ln 2/\ln\lambda \simeq 1.338$；将这个结果与实际的 $\nu$ 值做比较，后者等于 $1$。
+\end{exercise}
+
+\begin{exercise}
+考虑线性重正化群变换 (14.3.12)，其中
+\[
+  \mathscr{A}_{l}^{*} = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}, \tag{3}
+\]
+它满足 $(a_{11}a_{22} - a_{12}a_{21}) \neq 0$。现在，我们通过 (14.3.13) 式引入“广义坐标”$u_{1}$ 和 $u_{2}$；显然，$u_{1}$ 和 $u_{2}$ 都是系统参量 $k_{1}$ 和 $k_{2}$ 的某种线性组合。
+
+(a) 试证在 $(k_{1}, k_{2})$ 平面上，直线 $u_{1} = 0$ 和 $u_{2} = 0$ 的斜率分别是
+\[
+  m_{1} = \frac{a_{21}}{\lambda_{2} - a_{22}} = \frac{\lambda_{2} - a_{11}}{a_{12}} \quad \text{和} \quad m_{2} = \frac{a_{21}}{\lambda_{1} - a_{22}} = \frac{\lambda_{1} - a_{11}}{a_{12}};
+\]
+此处的 $\lambda_{1}$ 和 $\lambda_{2}$ 是矩阵 $\mathscr{A}_{l}^{*}$ 的本征值。验证乘积 $m_{1}m_{2} = -a_{21}/a_{12}$，且由此，当且仅当 $a_{12} = a_{21}$ 时，这两条直线互相垂直。
+
+(b) 检验在 $a_{12} = 0$ 但 $a_{21} \neq 0$ 这样的特殊情形下，上述斜率具有简单形式
+\[
+  m_{1} = \infty \quad \text{和} \quad m_{2} = a_{21}/(a_{11} - a_{22}),
+\]
+而在 $a_{21} = 0$ 但 $a_{12} \neq 0$ 这样的特殊情形下，斜率变为
+\[
+  m_{1} = (a_{22} - a_{11})/a_{12} \quad \text{和} \quad m_{2} = 0;
+\]
+注意到图 14.7 属于后一种情形。
+
+(c) 同样地，考查 $a_{11}$ 和 $a_{22}$ 两者之一为零的情形；图 14.6 即属于 $a_{22}$ 为零的情形。
+\end{exercise}
+
+\begin{exercise}
+验证在 $n \to \infty$ 极限下，(14.4.38) 式到 (14.4.40) 式给出的临界指数与 13.5 节中 $d \lesssim 4$ 时球状模型的相应临界指数一致。
+\end{exercise}
+
+\begin{exercise}
+根据 (14.4.43) 式到 (14.4.46) 式，试证明当 $d \lesssim 4$ 时，
+\[
+  \eta \simeq \frac{1}{2n}\varepsilon^{2}, \quad \gamma \simeq 1 + \frac{1}{2}\left(1 - \frac{6}{n}\right)\varepsilon, \quad \alpha \simeq -\frac{1}{2}\left(1 - \frac{12}{n}\right)\varepsilon,
+\]
+其中 $\varepsilon = (4 - d) \ll 1$。验证这些结果与 $n \gg 1$ 时由 (14.4.38) 式到 (14.4.40) 式所得的结果一致。
+\end{exercise}
+
+\begin{exercise}
+利用各标度关系公式，根据 (14.4.43) 式到 (14.4.45) 式推导出其余指数 $\beta, \delta$，以及 $\nu$ 的类似表达式。针对这些指数，重复上题的练习。
+\end{exercise}

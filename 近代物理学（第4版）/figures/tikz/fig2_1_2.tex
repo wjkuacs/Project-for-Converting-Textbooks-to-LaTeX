@@ -1,0 +1,45 @@
+\begin{tikzpicture}[>=Stealth, font=\small, scale=0.95]
+  % 光源 S
+  \node[left] at (-2.3,0) {$S$};
+  % 平行入射光线
+  \foreach \y in {-0.62, -0.31, 0, 0.31, 0.62} {
+    \draw[->, >=Stealth, thin] (-2.2,\y) -- (-0.08,\y);
+  }
+
+  % 双缝屏
+  \draw[line width=1.3pt] (0,0.72) -- (0,2.15);
+  \draw[line width=1.3pt] (0,-0.32) -- (0,0.32);
+  \draw[line width=1.3pt] (0,-2.15) -- (0,-0.72);
+
+  % x 轴（狭缝屏）
+  \draw[->, thick] (0,2.15) -- (0,2.45) node[right] {$x$};
+
+  % 缝宽 a 和缝距 b 标注
+  \draw[thin] (0.04,0.72) -- (0.58,0.72);
+  \draw[thin] (0.04,0.32) -- (0.58,0.32);
+  \node[right] at (0.06,0.52) {2};
+  \node[right] at (0.36,0.52) {$a$};
+  \node[right] at (0.36,0) {$b$};
+  \draw[thin] (0.04,-0.32) -- (0.58,-0.32);
+  \draw[thin] (0.04,-0.72) -- (0.58,-0.72);
+  \node[right] at (0.06,-0.52) {1};
+  \node[right] at (0.36,-0.52) {$a$};
+
+  % 接收屏 x 轴
+  \draw[->, thick] (4.3,-2.15) -- (4.3,2.45) node[right] {$x$};
+
+  % I_2(x) 单缝衍射包络（上，居中于 y=0.52）
+  \draw[blue!75!black, thick, smooth, domain=-1.8:1.8, samples=80]
+    plot ({4.3 - 0.52*exp(-0.9*\x*\x)*cos(deg(0.9*\x))^2}, {0.52+\x});
+  \node[above left, inner sep=1pt] at (3.85,1.25) {$I_2(x)$};
+
+  % I_1(x) 单缝衍射包络（下，居中于 y=-0.52）
+  \draw[blue!75!black, thick, smooth, domain=-1.8:1.8, samples=80]
+    plot ({4.3 - 0.52*exp(-0.9*\x*\x)*cos(deg(0.9*\x))^2}, {-0.52+\x});
+  \node[below left, inner sep=1pt] at (3.85,-1.25) {$I_1(x)$};
+
+  % I_{12}(x) 双缝干涉条纹（峰值更高，4倍单缝强度）
+  \draw[thick, smooth, domain=-2.0:2.0, samples=160]
+    plot ({4.3 - 2.35*exp(-0.45*\x*\x)*cos(deg(5.5*\x))^2}, {\x});
+  \node[above left, fill=white, inner sep=1pt] at (1.92,0.12) {$I_{12}(x)$};
+\end{tikzpicture}

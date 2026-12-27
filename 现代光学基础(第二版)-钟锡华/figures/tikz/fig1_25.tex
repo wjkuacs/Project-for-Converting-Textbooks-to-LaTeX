@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=0.9, >=Latex]
+  % Optical axis
+  \draw[thin] (-1.2,0) -- (4.8,0);
+  % Flat front surface AB
+  \draw[thick] (0,-1.6) -- (0,1.6);
+  \node[above left, font=\small] at (0,1.55) {$A$};
+  \node[below left, font=\small] at (0,-1.55) {$B$};
+  \node[below left, font=\small] at (0,0) {$O$};
+
+  % Hyperbolic back surface (exact curve: n=1.5, r0=3.1, focus at F'(4.0,0))
+  \coordinate (Fp) at (4.0,0);
+  \draw[thick, domain=-26:26, samples=50]
+    plot ({4.0 - (3.1/(3*cos(\x)-2))*cos(\x)}, {(3.1/(3*cos(\x)-2))*sin(\x)});
+
+  % Point M at theta = 18 deg
+  \pgfmathsetmacro{\th}{18}
+  \pgfmathsetmacro{\rm}{3.1/(3*cos(\th)-2)}
+  \coordinate (M) at ({4.0 - \rm*cos(\th)}, {\rm*sin(\th)});
+  \coordinate (H) at ({4.0 - \rm*cos(\th)}, 0);
+  \coordinate (N) at (0, {\rm*sin(\th)});
+  \coordinate (Op) at ({4.0 - 3.1}, 0);
+
+  % Incident parallel rays
+  \foreach \y in {-1.2, -0.6, 0.6, 1.2} {
+    \draw[thick, ->] (-1.0,\y) -- (-0.2,\y);
+    \draw[thick] (-0.2,\y) -- (0,\y);
+  }
+  \draw[thick] (N) -- (M) -- (Fp);
+  \draw[dashed, thin] (M) -- (H);
+
+  % Focus and labels
+  \fill (Fp) circle (1.6pt) node[above right, font=\small] {$F'$};
+  \fill (Op) circle (1.2pt) node[below, font=\small] {$O'$};
+  \fill (H) circle (1.2pt) node[below left, font=\small] {$H$};
+  \fill (N) circle (1.2pt) node[above left, font=\small] {$N$};
+  \fill (M) circle (1.2pt) node[above right, font=\small] {$M$};
+  \node[above, font=\small] at (0.55,1.45) {$\Sigma$};
+  \node[below, font=\small] at (0.45,-0.55) {$n$};
+  \node[above, font=\small] at ($(M)!0.5!(Fp)$) {$r$};
+  \node[below, font=\small] at ($(Op)!0.5!(Fp)$) {$r_0$};
+  \draw (Fp) ++(-0.75,0) arc (180:162:0.75);
+  \node[font=\scriptsize] at ($(Fp)+(-0.92,0.16)$) {$\theta$};
+\end{tikzpicture}

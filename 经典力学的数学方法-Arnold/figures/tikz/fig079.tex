@@ -1,0 +1,34 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % 顶部支承梁与阴影线
+  \fill[pattern=north east lines, pattern color=gray!60] (-1.8,0) rectangle (2.2,0.22);
+  \draw[thick] (-1.8,0) -- (2.2,0);
+
+  % 悬挂点
+  \coordinate (O1) at (-0.9,0);
+  \coordinate (O2) at (0.9,0);
+  \fill (O1) circle (1.8pt) (O2) circle (1.8pt);
+
+  % 竖直参考虚线
+  \draw[dashed, gray] (O1) -- ++(0,-2.6);
+  \draw[dashed, gray] (O2) -- ++(0,-2.6);
+
+  % 两个摆球位置（角 q_1, q_2）
+  \coordinate (M1) at ($(O1)+(-72:2.5)$);
+  \coordinate (M2) at ($(O2)+(-60:2.5)$);
+  \draw[thick] (O1) -- (M1);
+  \draw[thick] (O2) -- (M2);
+
+  % 连接两摆球的弹簧
+  \draw[thick, blue!70!black, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=3.2pt}]
+    (M1) -- (M2);
+
+  % 摆球
+  \filldraw[fill=blue!75!black, draw=black] (M1) circle (3.5pt);
+  \filldraw[fill=blue!75!black, draw=black] (M2) circle (3.5pt);
+
+  % 角度标注 q_1, q_2
+  \draw[->] ($(O1)+(0,-1.1)$) arc[start angle=-90, end angle=-72, radius=1.1];
+  \node at ($(O1)+(-81:1.38)$) {$q_1$};
+  \draw[->] ($(O2)+(0,-1.0)$) arc[start angle=-90, end angle=-60, radius=1.0];
+  \node at ($(O2)+(-75:1.32)$) {$q_2$};
+\end{tikzpicture}

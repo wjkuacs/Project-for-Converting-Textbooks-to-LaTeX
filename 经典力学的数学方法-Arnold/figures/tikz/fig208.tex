@@ -1,0 +1,39 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=0.95]
+  % Confocal two-sheet hyperboloid (left and right sheets)
+  % Left sheet
+  \draw[thin, gray!75] (-3.1,1.35) .. controls (-1.95,0.95) and (-1.95,-0.95) .. (-3.1,-1.35);
+  \draw[thin, gray!65] (-3.1,1.35) arc (90:270:0.35 and 1.35);
+  \draw[thin, gray!65] (-3.1,-1.35) arc (-90:90:0.35 and 1.35);
+
+  % Right sheet
+  \draw[thin, gray!75] (3.1,1.35) .. controls (1.95,0.95) and (1.95,-0.95) .. (3.1,-1.35);
+  \draw[thin, gray!65] (3.1,1.35) arc (90:270:0.35 and 1.35);
+  \draw[thin, gray!65] (3.1,-1.35) arc (-90:90:0.35 and 1.35);
+
+  % Triaxial ellipsoid in center
+  \shade[ball color=blue!4, opacity=0.45] (0,0) ellipse (2.25 and 1.35);
+  \draw[thick] (0,0) ellipse (2.25 and 1.35);
+
+  % Small ellipse (b, c) at the waist x=0
+  \draw[dashed, gray!70] (0,1.35) arc (90:270:0.42 and 1.35);
+  \draw[thin, gray!80] (0,-1.35) arc (-90:90:0.42 and 1.35);
+
+  % Two closed curves of intersection with the two-sheet hyperboloid
+  \draw[dashed, red!70!black] (-1.28,1.1) arc (90:270:0.32 and 1.1);
+  \draw[thick, red!75!black] (-1.28,-1.1) arc (-90:90:0.32 and 1.1);
+
+  \draw[dashed, red!70!black] (1.28,1.1) arc (90:270:0.32 and 1.1);
+  \draw[thick, red!75!black] (1.28,-1.1) arc (-90:90:0.32 and 1.1);
+
+  % Steep geodesic oscillating between the left and right caustic curves
+  \draw[very thick, blue!75!black]
+    (-1.05,0.75) .. controls (-0.65,1.25) and (0.35,1.25) .. (1.05,0.75)
+    .. controls (1.5,0.3) and (1.45,-0.45) .. (0.85,-1.05)
+    .. controls (0.2,-1.35) and (-0.45,-1.25) .. (-0.95,-0.55)
+    .. controls (-1.1,-0.15) and (-1.0,0.45) .. (-0.55,1.15);
+  \draw[thick, dashed, blue!65!black]
+    (-0.55,1.15) .. controls (0.0,1.3) and (0.7,0.85) .. (1.05,0.2)
+    .. controls (1.2,-0.3) and (0.9,-1.0) .. (0.35,-1.25)
+    .. controls (-0.4,-1.3) and (-1.3,-0.6) .. (-1.5,-0.1)
+    .. controls (-1.55,0.3) and (-1.35,0.6) .. (-1.05,0.75);
+\end{tikzpicture}

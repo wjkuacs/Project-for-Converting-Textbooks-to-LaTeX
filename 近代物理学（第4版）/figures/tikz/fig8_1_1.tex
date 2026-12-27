@@ -1,0 +1,72 @@
+% 图 8.1.1  铅的各种吸收截面与入射光子能量关系
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{loglogaxis}[
+    width=9.5cm,
+    height=6.6cm,
+    xmin=1e-3, xmax=10,
+    ymin=1, ymax=1e7,
+    xlabel={入射光子能量 $h\nu\text{ (MeV)}$},
+    ylabel={截面 $\sigma\text{ (b)}$},
+    xtick={1e-3,1e-2,1e-1,1,10},
+    xticklabels={$10^{-3}$,$10^{-2}$,$10^{-1}$,$1$,$10$},
+    ytick={1,10,1e2,1e3,1e4,1e5,1e6,1e7},
+    grid=major,
+    grid style={dotted, gray!50},
+    tick align=inside,
+    legend pos=south west,
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.9},
+  ]
+    % 光电效应截面 (含 M, L_III, L_II, L_I, K 吸收边，单位 b)
+    % 近似标度: E^-3.1 并在各吸收边跳跃 (Pb: K=0.088 MeV, L1=0.0159, L2=0.0152, L3=0.0130, M≈0.0025-0.0039)
+    \addplot[thick, blue!75!black] coordinates {
+      (0.001, 1.8e6) (0.00248, 3.2e5)
+      (0.00255, 8.5e5) (0.00306, 5.8e5)
+      (0.00315, 7.6e5) (0.00385, 4.7e5)
+      (0.00395, 5.5e5) (0.0130, 2.3e4)
+      (0.0131, 5.6e4) (0.0152, 3.9e4)
+      (0.0153, 4.9e4) (0.0159, 4.4e4)
+      (0.0160, 5.2e4) (0.030, 9.8e3)
+      (0.050, 2.6e3) (0.088, 6.2e2)
+      (0.0881, 2.4e3) (0.12, 1.1e3)
+      (0.20, 3.2e2) (0.30, 1.1e2)
+      (0.50, 3.0e1) (1.0, 6.0)
+      (2.0, 1.8) (5.0, 0.45)
+    };
+    \addlegendentry{光电效应 $\sigma_{\mathrm{ph}}$}
+
+    % 瑞利散射截面 (近似单调下降)
+    \addplot[thick, densely dashed, green!55!black] coordinates {
+      (0.001, 1.2e3) (0.003, 9.5e2) (0.01, 5.2e2) (0.03, 2.1e2)
+      (0.088, 6.2e1) (0.2, 2.0e1) (0.5, 5.0) (1.0, 1.6) (2.0, 0.5)
+    };
+    \addlegendentry{瑞利散射 $\sigma_{\mathrm{R}}$}
+
+    % 康普顿散射截面 (Z * Klein-Nishina, Z=82)
+    \addplot[thick, dashdotted, red!75!black] coordinates {
+      (0.001, 55) (0.005, 53) (0.01, 51) (0.03, 47) (0.088, 41)
+      (0.2, 33) (0.5, 24) (1.0, 17.3) (2.0, 12.0) (5.0, 6.8) (10.0, 4.2)
+    };
+    \addlegendentry{康普顿散射 $\sigma_{\mathrm{C}}$}
+
+    % 总截面 (光电 + 瑞利 + 康普顿，示意)
+    \addplot[very thick, black, opacity=0.75] coordinates {
+      (0.001, 1.8e6) (0.00248, 3.2e5)
+      (0.00255, 8.5e5) (0.00306, 5.8e5)
+      (0.00315, 7.6e5) (0.00385, 4.7e5)
+      (0.00395, 5.5e5) (0.0130, 2.3e4)
+      (0.0131, 5.6e4) (0.0152, 3.9e4)
+      (0.0153, 4.9e4) (0.0159, 4.4e4)
+      (0.0160, 5.2e4) (0.030, 1.01e4)
+      (0.050, 2.75e3) (0.088, 7.2e2)
+      (0.0881, 2.5e3) (0.12, 1.18e3)
+      (0.20, 3.73e2) (0.30, 1.48e2)
+      (0.50, 59) (1.0, 24.9) (2.0, 14.3) (5.0, 7.3) (10.0, 4.3)
+    };
+    \addlegendentry{总截面 $\sigma$}
+
+    % 吸收边标注
+    \node[font=\scriptsize, above right] at (axis cs:0.088,2.6e3) {K};
+    \node[font=\scriptsize, above right] at (axis cs:0.015,5.8e4) {L$_{\mathrm{I,II,III}}$};
+    \node[font=\scriptsize, above right] at (axis cs:0.0029,9.5e5) {M};
+  \end{loglogaxis}
+\end{tikzpicture}

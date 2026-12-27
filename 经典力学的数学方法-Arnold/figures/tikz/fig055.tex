@@ -1,0 +1,41 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 3D 坐标轴
+  \draw[->, thick] (0,0) -- (4.3,0);
+  \draw[->, thick] (0,0) -- (0,3.4) node[above=1pt] {$U$};
+  \draw[thick] (0,0) -- (1.1,0.95);
+
+  % 底面曲线 \gamma
+  \draw[thick, blue!70!black] (0.75, 0.50) .. controls (1.55, 0.88) and (2.35, 0.92) .. (3.25, 0.96)
+    node[right=2pt, black] {$\gamma$};
+
+  % 曲线 U_0 (位于 \gamma 上方)
+  \draw[thick, blue!80!black] (0.75, 1.05) .. controls (1.55, 1.62) and (2.35, 1.85) .. (3.25, 1.68)
+    node[right=2pt, black] {$U_0$};
+
+  % \gamma 与 U_0 之间的竖直剖面线
+  \foreach \t in {0.0,0.08,0.16,0.24,0.32,0.40,0.48,0.56,0.64,0.72,0.80,0.88,0.96,1.0}{
+    \pgfmathsetmacro{\px}{0.75 + 2.50*\t}
+    \pgfmathsetmacro{\pyg}{0.50 + 0.80*\t - 0.34*\t*\t}
+    \pgfmathsetmacro{\pyu}{1.05 + 1.55*\t - 0.92*\t*\t}
+    \draw[thin, gray!75] (\px, \pyg) -- (\px, \pyu);
+  }
+
+  % 陡峭抛物谷 U_N 的前壁与后壁
+  % 左端抛物截面
+  \draw[thick, blue!75!black] (0.50, 2.35) .. controls (0.60, 1.15) and (0.68, 1.05) .. (0.75, 1.05)
+    .. controls (0.85, 1.05) and (0.98, 1.45) .. (1.08, 2.50);
+  % 右端抛物截面
+  \draw[thick, blue!75!black] (2.92, 2.95) .. controls (3.02, 1.80) and (3.12, 1.68) .. (3.25, 1.68)
+    .. controls (3.38, 1.68) and (3.52, 2.15) .. (3.62, 3.15);
+
+  % 前侧顶缘曲线与后侧顶缘曲线
+  \draw[thick, blue!75!black] (0.50, 2.35) .. controls (1.35, 2.82) and (2.15, 3.05) .. (2.92, 2.95);
+  \draw[thick, blue!75!black] (1.08, 2.50) .. controls (1.90, 2.98) and (2.75, 3.25) .. (3.62, 3.15);
+
+  % 淡色曲面填充提示（前侧槽壁）
+  \fill[blue!10!white, opacity=0.45]
+    (0.50, 2.35) .. controls (1.35, 2.82) and (2.15, 3.05) .. (2.92, 2.95)
+    .. controls (3.02, 1.80) and (3.12, 1.68) .. (3.25, 1.68)
+    .. controls (2.35, 1.85) and (1.55, 1.62) .. (0.75, 1.05)
+    .. controls (0.68, 1.05) and (0.60, 1.15) .. (0.50, 2.35) -- cycle;
+\end{tikzpicture}

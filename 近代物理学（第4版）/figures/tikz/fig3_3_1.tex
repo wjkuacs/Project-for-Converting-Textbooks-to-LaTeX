@@ -1,0 +1,97 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Vertical Energy axis with breaks
+  \draw[thick] (0,0) -- (0,2.3);
+  \draw[thick] (-0.12, 2.25) -- (0.12, 2.42);
+  \draw[thick] (-0.12, 2.42) -- (0.12, 2.59);
+  \draw[thick] (0,2.54) -- (0,5.25);
+  \draw[thick] (-0.12, 5.20) -- (0.12, 5.37);
+  \draw[thick] (-0.12, 5.37) -- (0.12, 5.54);
+  \draw[thick, ->] (0,5.49) -- (0,7.25) node[left, font=\small] {$E$};
+
+  % Column baseline labels
+  \node[font=\footnotesize, align=center] at (1.1, -0.45) {$E_n$};
+  \node[font=\footnotesize, align=center] at (3.2, -0.45) {$E_n+\Delta E_T$};
+  \node[font=\footnotesize, align=center] at (5.6, -0.45) {$E_n+\Delta E_T$\\[-2pt]$+\Delta E_V$};
+  \node[font=\footnotesize, align=center] at (8.2, -0.45) {$E_n+\Delta E_T+\Delta E_V$\\[-2pt]$+\Delta E_{ls}$};
+
+  % ====== n = 1 ======
+  \node[left, font=\small] at (0, 2.95) {$1$};
+  \draw[thick] (0.5, 2.95) -- (1.7, 2.95);
+  \draw[thin, densely dashed] (1.7, 2.95) -- (8.8, 2.95);
+  % +Delta E_T (drops significantly)
+  \draw[thin, dashed] (1.7, 2.95) -- (2.5, 0.25);
+  \draw[thick] (2.5, 0.25) -- (3.9, 0.25) node[midway, above, font=\small] {$1\mathrm{s}$};
+  % +Delta E_V (rises back up)
+  \draw[thin, dashed] (3.9, 0.25) -- (4.9, 2.25);
+  \draw[thick] (4.9, 2.25) -- (6.3, 2.25) node[midway, above, font=\small] {$1\mathrm{s}$};
+  % +Delta E_ls (unchanged for l=0)
+  \draw[thin, dashed] (6.3, 2.25) -- (7.5, 2.25);
+  \draw[thick] (7.5, 2.25) -- (8.8, 2.25) node[right, font=\small] {$1\,{}^2\mathrm{S}_{1/2}$};
+  % Shift arrow 1.46 cm^-1
+  \draw[thin, ->] (8.15, 3.25) -- (8.15, 2.95);
+  \draw[thin, ->] (8.15, 1.95) -- (8.15, 2.25);
+  \node[above right, font=\footnotesize] at (8.12, 2.52) {$1.46\,\mathrm{cm}^{-1}$};
+
+  % ====== n = 2 ======
+  \node[left, font=\small] at (0, 4.95) {$2$};
+  \draw[thick] (0.5, 4.95) -- (1.7, 4.95);
+  \draw[thin, densely dashed] (1.7, 4.95) -- (8.8, 4.95);
+  % +Delta E_T
+  \draw[thin, dashed] (1.7, 4.95) -- (2.5, 4.50); % 2p
+  \draw[thin, dashed] (1.7, 4.95) -- (2.5, 3.60); % 2s
+  \draw[thick] (2.5, 4.50) -- (3.9, 4.50) node[midway, above, font=\small] {$2\mathrm{p}$};
+  \draw[thick] (2.5, 3.60) -- (3.9, 3.60) node[midway, below, font=\small] {$2\mathrm{s}$};
+  % +Delta E_V
+  \draw[thin, dashed] (3.9, 4.50) -- (4.9, 4.50);
+  \draw[thin, dashed] (3.9, 3.60) -- (4.9, 4.40);
+  \draw[thick] (4.9, 4.50) -- (6.3, 4.50) node[midway, above, font=\small] {$2\mathrm{p}$};
+  \draw[thick] (4.9, 4.40) -- (6.3, 4.40) node[midway, below, font=\small] {$2\mathrm{s}$};
+  % +Delta E_ls
+  \draw[thin, dashed] (6.3, 4.50) -- (7.5, 4.78); % 2P_{3/2}
+  \draw[thin, dashed] (6.3, 4.50) -- (7.5, 4.18); % 2P_{1/2}
+  \draw[thin, dashed] (6.3, 4.40) -- (7.5, 4.18); % 2S_{1/2}
+  \draw[thick] (7.5, 4.78) -- (8.8, 4.78) node[right, font=\small] {$2\,{}^2\mathrm{P}_{3/2}$};
+  \draw[thick] (7.5, 4.18) -- (8.8, 4.18) node[right, font=\small] {$2\,{}^2\mathrm{S}_{1/2},\,2\,{}^2\mathrm{P}_{1/2}$};
+  % Shift labels
+  \draw[thin, ->] (8.15, 5.20) -- (8.15, 4.95);
+  \draw[thin, ->] (8.15, 4.53) -- (8.15, 4.78);
+  \node[above left, font=\footnotesize] at (8.12, 4.95) {$0.091\,\mathrm{cm}^{-1}$};
+  \draw[thin, ->] (8.15, 4.75) -- (8.15, 4.48);
+  \draw[thin, ->] (8.15, 3.88) -- (8.15, 4.18);
+  \node[below, font=\footnotesize, fill=white, inner sep=0.5pt] at (8.15, 4.48) {$0.365\,\mathrm{cm}^{-1}$};
+
+  % ====== n = 3 ======
+  \node[left, font=\small] at (0, 6.75) {$3$};
+  \draw[thick] (0.5, 6.75) -- (1.7, 6.75);
+  \draw[thin, densely dashed] (1.7, 6.75) -- (8.8, 6.75);
+  % +Delta E_T
+  \draw[thin, dashed] (1.7, 6.75) -- (2.5, 6.60); % 3d
+  \draw[thin, dashed] (1.7, 6.75) -- (2.5, 6.20); % 3p
+  \draw[thin, dashed] (1.7, 6.75) -- (2.5, 5.82); % 3s
+  \draw[thick] (2.5, 6.60) -- (3.9, 6.60) node[midway, above=-1pt, font=\small] {$3\mathrm{d}$};
+  \draw[thick] (2.5, 6.20) -- (3.9, 6.20) node[midway, above=-1pt, font=\small] {$3\mathrm{p}$};
+  \draw[thick] (2.5, 5.82) -- (3.9, 5.82) node[midway, above=-1pt, font=\small] {$3\mathrm{s}$};
+  % +Delta E_V
+  \draw[thin, dashed] (3.9, 6.60) -- (4.9, 6.60);
+  \draw[thin, dashed] (3.9, 6.20) -- (4.9, 6.20);
+  \draw[thin, dashed] (3.9, 5.82) -- (4.9, 6.12);
+  \draw[thick] (4.9, 6.60) -- (6.3, 6.60) node[midway, above=-1pt, font=\small] {$3\mathrm{d}$};
+  \draw[thick] (4.9, 6.20) -- (6.3, 6.20) node[midway, above=-1pt, font=\small] {$3\mathrm{p}$};
+  \draw[thick] (4.9, 6.12) -- (6.3, 6.12) node[midway, below=-1pt, font=\small] {$3\mathrm{s}$};
+  % +Delta E_ls
+  \draw[thin, dashed] (6.3, 6.60) -- (7.5, 6.82); % 3D_{5/2}
+  \draw[thin, dashed] (6.3, 6.60) -- (7.5, 6.45); % 3D_{3/2}
+  \draw[thin, dashed] (6.3, 6.20) -- (7.5, 6.45); % 3P_{3/2}
+  \draw[thin, dashed] (6.3, 6.20) -- (7.5, 6.02); % 3P_{1/2}
+  \draw[thin, dashed] (6.3, 6.12) -- (7.5, 6.02); % 3S_{1/2}
+  \draw[thick] (7.5, 6.82) -- (8.8, 6.82) node[right, font=\small] {$3\,{}^2\mathrm{D}_{5/2}$};
+  \draw[thick] (7.5, 6.45) -- (8.8, 6.45) node[right, font=\small] {$3\,{}^2\mathrm{P}_{3/2},\,3\,{}^2\mathrm{D}_{3/2}$};
+  \draw[thick] (7.5, 6.02) -- (8.8, 6.02) node[right, font=\small] {$3\,{}^2\mathrm{S}_{1/2},\,3\,{}^2\mathrm{P}_{1/2}$};
+
+  % n=3 wave number labels
+  \draw[thin, ->] (8.10, 7.12) -- (8.10, 6.82);
+  \draw[thin, ->] (8.10, 6.48) -- (8.10, 6.75);
+  \node[above, font=\footnotesize, fill=white, inner sep=0.5pt] at (8.10, 7.08) {$0.018\,\mathrm{cm}^{-1}$};
+  \node[left, font=\footnotesize, fill=white, inner sep=0.5pt] at (7.35, 6.60) {$0.036\,\mathrm{cm}^{-1}$};
+  \node[left, font=\footnotesize, fill=white, inner sep=0.5pt] at (7.35, 6.20) {$0.108\,\mathrm{cm}^{-1}$};
+\end{tikzpicture}

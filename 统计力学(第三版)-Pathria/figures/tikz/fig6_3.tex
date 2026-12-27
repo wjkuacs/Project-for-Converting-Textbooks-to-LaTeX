@@ -1,0 +1,41 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Wall plane (perpendicular to z-axis, oblique perspective)
+  \fill[blue!5] (0,-1.6) -- (1.4,-0.8) -- (1.4,2.8) -- (0,2.0) -- cycle;
+  \draw[thick] (0,-1.6) -- (1.4,-0.8) -- (1.4,2.8) -- (0,2.0) -- cycle;
+
+  % Area element dA on wall
+  \coordinate (A1) at (0.55,0.65);
+  \coordinate (A2) at (0.85,0.82);
+  \coordinate (A3) at (0.85,1.18);
+  \coordinate (A4) at (0.55,1.01);
+
+  % Tilted cylinder vector u*dt
+  \coordinate (V) at (-2.95,-1.55);
+  \coordinate (B1) at ($(A1)+(V)$);
+  \coordinate (B2) at ($(A2)+(V)$);
+  \coordinate (B3) at ($(A3)+(V)$);
+  \coordinate (B4) at ($(A4)+(V)$);
+
+  % Draw cylinder volume
+  \fill[black!8] (B1) -- (B2) -- (A2) -- (A1) -- cycle;
+  \fill[black!15] (B4) -- (B3) -- (A3) -- (A4) -- cycle;
+  \draw[thick] (B1) -- (B2) -- (B3) -- (B4) -- cycle;
+  \draw[thick] (B1) -- (A1);
+  \draw[thick] (B4) -- (A4);
+  \draw[thick] (B3) -- (A3);
+  \draw[dashed, line width=0.6pt] (B2) -- (A2);
+
+  % Draw area element dA
+  \fill[white] (A1) -- (A2) -- (A3) -- (A4) -- cycle;
+  \draw[thick] (A1) -- (A2) -- (A3) -- (A4) -- cycle;
+
+  % Central velocity arrow u*dt
+  \draw[->, thick] ($0.5*(B1)+0.5*(B3)$) -- ($0.5*(A1)+0.5*(A3)$);
+  \node[below right, font=\small] at ($0.5*(B1)+0.5*(B2)$) {$(u\,\mathrm{d}t)$};
+
+  % Label dA
+  \node[right, font=\small] at (0.88,0.98) {$\mathrm{d}A$};
+
+  % Normal z-axis arrow pointing right
+  \draw[->, thick] (1.4,0.98) -- (2.35,0.98) node[right, font=\small] {$z$};
+\end{tikzpicture}

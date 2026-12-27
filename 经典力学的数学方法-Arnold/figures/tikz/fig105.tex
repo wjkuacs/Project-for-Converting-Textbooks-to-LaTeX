@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt) node[below] {$O$};
+
+  % Vertical angular velocity axis
+  \draw[->, thick, blue!75!black] (O) -- (0,3.0) node[left] {$\bm{\omega}$};
+
+  % Rotation sense arrow around omega
+  \draw[->, thick, blue!75!black] (-0.38,2.35) arc[start angle=160, end angle=380, x radius=0.4, y radius=0.14];
+
+  % Horizontal circular orbit (perspective ellipse)
+  \coordinate (C) at (0,1.55);
+  \draw[dashed, gray!75] (C) ellipse [x radius=1.55, y radius=0.45];
+
+  % Point q on the circle
+  \coordinate (P) at (1.35,1.33);
+  \fill (P) circle (1.6pt);
+
+  % Radius vector q
+  \draw[->, thick] (O) -- (P) node[midway, below right, inner sep=1.5pt] {$\bm{q}$};
+
+  % Perpendicular dashed line from axis to P
+  \draw[dotted, gray] (C) -- (P);
+
+  % Velocity vector \dot{q} = [\omega, q] tangent to circle
+  \draw[->, thick, red!75!black] (P) -- ++(0.65,0.48) node[right] {$\dot{\bm{q}} = [\bm{\omega}, \bm{q}]$};
+\end{tikzpicture}

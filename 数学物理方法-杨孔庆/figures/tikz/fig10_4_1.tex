@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 左侧固定墙与水平地面
+  \draw[line width=0.9pt] (-0.35, 0) -- (3.95, 0);
+  \draw[line width=0.9pt] (0, 0) -- (0, 1.55);
+
+  % 弹簧
+  \draw[decorate, decoration={zigzag, segment length=4pt, amplitude=2.5pt}, line width=0.75pt]
+    (0, 0.55) -- (1.85, 0.55);
+  \node[above, font=\footnotesize] at (0.95, 0.65) {$k$};
+
+  % 滑块 m
+  \draw[fill=white, line width=0.85pt] (1.85, 0) rectangle (2.95, 0.92);
+  \fill (2.40, 0.46) circle (1.4pt);
+  \node[above, font=\footnotesize] at (2.40, 0.95) {$m$};
+  \node[below, font=\footnotesize] at (2.40, -0.03) {$x_0=0$};
+
+  % 阻力 mu(t) 与外力 f(t)
+  \draw[->, line width=0.8pt] (1.85, 0.25) -- (1.28, 0.25) node[above, font=\footnotesize, inner sep=1pt] {$\mu(t)$};
+  \draw[->, line width=0.8pt] (2.95, 0.46) -- (3.65, 0.46) node[above, font=\footnotesize, inner sep=1pt] {$f(t)$};
+\end{tikzpicture}

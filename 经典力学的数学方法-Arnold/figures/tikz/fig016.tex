@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Schematic 4D axes
+  \draw[->] (0,0) -- (2.8,0) node[right] {$y_1$};
+  \draw[->] (0,0) -- (0,2.7) node[above] {$y_2$};
+  \draw[->] (0,0) -- (-1.15,-1.15) node[below left] {$x_1$};
+  \draw[->] (0,0) -- (-0.45,-1.30) node[below] {$x_2$};
+
+  % Curved hypersurface patch pi_{E_0}
+  \fill[blue!8]
+    (0.35,1.45) .. controls (1.0,2.25) and (2.0,2.40) .. (2.65,2.20)
+    -- (3.25,0.85) .. controls (2.55,1.15) and (1.65,1.05) .. (1.05,0.45) -- cycle;
+
+  \draw[thick]
+    (0.35,1.45) .. controls (1.0,2.25) and (2.0,2.40) .. (2.65,2.20);
+  \draw[thick]
+    (1.05,0.45) .. controls (1.65,1.05) and (2.55,1.15) .. (3.25,0.85);
+  \draw[thick] (0.35,1.45) -- (1.05,0.45);
+  \draw[thick] (2.65,2.20) -- (3.25,0.85);
+
+  % Phase curves on hypersurface with arrows & dots
+  \foreach \k in {0.22, 0.50, 0.78} {
+    \pgfmathsetmacro{\xa}{0.35 + \k*0.70}
+    \pgfmathsetmacro{\ya}{1.45 - \k*1.00}
+    \pgfmathsetmacro{\xb}{2.65 + \k*0.60}
+    \pgfmathsetmacro{\yb}{2.20 - \k*1.35}
+    \pgfmathsetmacro{\xc}{1.0 + \k*0.65}
+    \pgfmathsetmacro{\yc}{2.25 - \k*1.20}
+    \pgfmathsetmacro{\xd}{2.0 + \k*0.55}
+    \pgfmathsetmacro{\yd}{2.40 - \k*1.25}
+    \draw[thick, blue!75!black]
+      (\xa,\ya) .. controls (\xc,\yc) and (\xd,\yd) .. (\xb,\yb);
+    % Tangent arrow near middle
+    \pgfmathsetmacro{\xm}{0.5*(\xc+\xd)}
+    \pgfmathsetmacro{\ym}{0.5*(\yc+\yd)-0.25}
+    \fill[blue!75!black] (\xm,\ym) circle (1.5pt);
+    \draw[->, thick, blue!75!black] (\xm,\ym) -- ++(0.38, {0.10 - \k*0.18});
+  }
+
+  \node[right, font=\footnotesize] at (3.05,1.75) {$\pi_{E_0}$};
+\end{tikzpicture}

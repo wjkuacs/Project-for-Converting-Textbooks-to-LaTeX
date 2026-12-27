@@ -1,0 +1,36 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  % 左侧：z 平面
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-0.3, 0) -- (3.0, 0) node[below] {$x$};
+    \draw[->] (0, -0.3) -- (0, 2.3) node[left] {$\mathrm{i}y$};
+    \node[below left, inner sep=1.5pt] at (0,0) {$O$};
+    \coordinate (Z) at (1.45, 1.45);
+    \draw[line width=0.9pt] (0,0) -- (Z) node[above right, inner sep=1pt] {$z$};
+    \fill (Z) circle (1.3pt);
+    \node[above left, inner sep=1pt] at (0.72, 0.72) {$r$};
+    \draw[thin] (0.50, 0) arc (0:45:0.50);
+    \node[font=\footnotesize] at (0.64, 0.20) {$\theta$};
+  \end{scope}
+
+  % 右侧：w = sqrt(z) 平面（两个像点）
+  \begin{scope}[shift={(6.0, 0.35)}]
+    \draw[->] (-1.9, 0) -- (1.9, 0) node[below] {$x$};
+    \draw[->] (0, -1.35) -- (0, 1.75) node[left] {$\mathrm{i}y$};
+    \node[below right, inner sep=1pt] at (0,0) {$O$};
+
+    \coordinate (W1) at (1.35, 0.56);
+    \coordinate (W2) at (-1.35, -0.56);
+    \draw[line width=0.9pt] (W2) -- (W1);
+    \fill (W1) circle (1.3pt);
+    \fill (W2) circle (1.3pt);
+    \node[above, inner sep=1.5pt] at (0.62, 0.26) {$\sqrt{r}$};
+    \draw[thin] (0.62, 0) arc (0:22.5:0.62);
+    \node[font=\footnotesize] at (0.88, 0.14) {$\frac{\theta}{2}$};
+    \draw[thin] (0.35, 0) arc (0:202.5:0.35);
+    \node[font=\footnotesize, above left, inner sep=1pt] at (-0.15, 0.16) {$\frac{\theta}{2}+\pi$};
+  \end{scope}
+
+  % 映射箭头 sqrt(z)
+  \draw[->, dashed, line width=0.7pt] (1.65, 1.48) -- (7.22, 0.94) node[midway, above, inner sep=2pt] {$\sqrt{z}$};
+  \draw[->, dashed, line width=0.7pt] (1.60, 1.38) -- (4.55, -0.18) node[midway, below, inner sep=2pt] {$\sqrt{z}$};
+\end{tikzpicture}

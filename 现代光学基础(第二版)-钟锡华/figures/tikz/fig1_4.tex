@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.85, >=Latex]
+  % Left: plane waves approaching a barrier with narrow slit
+  \foreach \x in {-1.8,-1.4,-1.0,-0.6,-0.2} {
+    \draw[thick, blue!60!black] (\x,-1.2) -- (\x,1.2);
+  }
+  % Barrier with slit
+  \draw[line width=2.5pt, black!80] (0,-1.3) -- (0,-0.12);
+  \draw[line width=2.5pt, black!80] (0,0.12) -- (0,1.3);
+  % Circular diffracted wavelets emerging from slit
+  \foreach \r in {0.4,0.8,1.2,1.6,2.0} {
+    \draw[thick, blue!60!black] (0,0) ++(-75:\r) arc (-75:75:\r);
+  }
+  % Secondary source dot
+  \fill[red!70!black] (0,0) circle (1.5pt);
+  \node[above, font=\scriptsize] at (0,1.35) {狭缝（次波源）};
+  \node[below, font=\scriptsize] at (-1.0,-1.35) {平面入射波};
+  \node[below, font=\scriptsize] at (1.35,-1.35) {发散次波前};
+\end{tikzpicture}

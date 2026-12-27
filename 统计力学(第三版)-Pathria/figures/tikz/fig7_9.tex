@@ -1,0 +1,36 @@
+% TODO: 原书图 7.9 为实验飞行时间假彩色密度快照（NIST/JILA, Anderson et al., 1995），
+% 依据 AGENTS.md 禁截原图原则，此处以原生 TikZ 三联密度分布示意图重绘。
+\begin{tikzpicture}
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!92] (-1.65,-1.65) rectangle (1.65,1.65);
+    \foreach \r/\op in {1.35/0.12, 1.05/0.22, 0.78/0.38, 0.52/0.58, 0.30/0.78, 0.14/0.92} {
+      \fill[cyan!65!blue, opacity=\op] (0,0) circle (\r);
+    }
+    \node[white, font=\scriptsize] at (0,-1.38) {$T > T_{\mathrm{c}}$};
+    \node[font=\footnotesize] at (0,-1.95) {(a) 凝聚前（各向同性）};
+  \end{scope}
+
+  \begin{scope}[shift={(3.7,0)}]
+    \fill[black!92] (-1.65,-1.65) rectangle (1.65,1.65);
+    \foreach \r/\op in {1.20/0.12, 0.92/0.22, 0.65/0.35} {
+      \fill[cyan!65!blue, opacity=\op] (0,0) circle (\r);
+    }
+    \foreach \a/\b/\col/\op in {0.42/0.70/cyan!40!white/0.55, 0.28/0.47/white/0.75, 0.16/0.27/yellow!70!white/0.90} {
+      \fill[\col, opacity=\op] (0,0) ellipse ({\a} and {\b});
+    }
+    \node[white, font=\scriptsize] at (0,-1.38) {$T \lesssim T_{\mathrm{c}}$};
+    \node[font=\footnotesize] at (0,-1.95) {(b) 凝聚出现（各向异性峰）};
+  \end{scope}
+
+  \begin{scope}[shift={(7.4,0)}]
+    \fill[black!92] (-1.65,-1.65) rectangle (1.65,1.65);
+    \foreach \r/\op in {0.95/0.08, 0.70/0.14} {
+      \fill[cyan!65!blue, opacity=\op] (0,0) circle (\r);
+    }
+    \foreach \a/\b/\col/\op in {0.48/0.82/cyan!50!white/0.55, 0.34/0.58/white/0.80, 0.20/0.34/yellow!85!white/0.95, 0.10/0.17/red!65!yellow/0.95} {
+      \fill[\col, opacity=\op] (0,0) ellipse ({\a} and {\b});
+    }
+    \node[white, font=\scriptsize] at (0,-1.38) {$T \ll T_{\mathrm{c}}$};
+    \node[font=\footnotesize] at (0,-1.95) {(c) 深度凝聚态};
+  \end{scope}
+\end{tikzpicture}

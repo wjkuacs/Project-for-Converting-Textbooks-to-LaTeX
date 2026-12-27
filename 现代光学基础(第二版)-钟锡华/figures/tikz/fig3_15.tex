@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  % 界面与坐标轴
+  \draw[thick,->] (-2.2,0) -- (2.2,0) node[right] {$x$};
+  \draw[thick,->] (0,-1.6) -- (0,2.0) node[above] {};
+  \node[below] at (0,-1.6) {$z$};
+  \node[left] at (-1.8,0.22) {$n_1$};
+  \node[left] at (-1.8,-0.25) {$n_2$};
+  \node[below left] at (-0.6,-0.8) {$n_1>n_2$};
+
+  % 临界角虚线
+  \draw[dashed] (-1.2,1.65) -- (0,0);
+  \draw (0,0.6) arc (90:126:0.6);
+  \node[left,font=\footnotesize] at (-0.28,0.68) {$i_{\mathrm{c}}$};
+
+  % 入射与全反射光线
+  \draw[thick,->] (-1.9,1.25) -- (0,0);
+  \draw[thick,->] (0,0) -- (1.9,1.25);
+  \node[above,font=\footnotesize] at (-1.1,1.6) {$i_1>i_{\mathrm{c}}$};
+  \node[above right,font=\footnotesize] at (0.05,0.55) {$i_1'=i_1$};
+  \node[right,font=\footnotesize] at (1.5,0.75) {$I_1'=I_1$};
+
+  % 透射场问号示意
+  \draw[dashed,thick,->] (0,0) -- (1.6,-0.55) node[right] {$?$};
+  \draw[dashed,thick,->] (0,0) -- (0.7,-1.0) node[below] {$?$};
+\end{tikzpicture}

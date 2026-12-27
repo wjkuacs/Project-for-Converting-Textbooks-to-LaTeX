@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.68, every node/.style={font=\small}]
+  % (a) Original 6x6 lattice divided into 3x3 blocks of 2x2 spins
+  \begin{scope}
+    \foreach \bx in {0,1,2} {
+      \foreach \by in {0,1,2} {
+        \draw[dashed, line width=0.55pt]
+          (2.4*\bx - 0.35, 2.4*\by - 0.35) rectangle (2.4*\bx + 1.35, 2.4*\by + 1.35);
+        \foreach \dx in {0,1} {
+          \foreach \dy in {0,1} {
+            \fill (2.4*\bx + \dx, 2.4*\by + \dy) circle (2.2pt);
+          }
+        }
+      }
+    }
+    \node at (2.9, -0.95) {(a)};
+  \end{scope}
+
+  % (b) Transformed 3x3 lattice of block spins
+  \begin{scope}[xshift=8.5cm, yshift=1.1cm]
+    \foreach \bx in {0,1,2} {
+      \foreach \by in {0,1,2} {
+        \draw[line width=0.65pt]
+          (1.6*\bx - 0.22, 1.6*\by - 0.22) rectangle (1.6*\bx + 0.22, 1.6*\by + 0.22);
+        \fill (1.6*\bx, 1.6*\by) circle (2.2pt);
+      }
+    }
+    \node at (1.6, -2.05) {(b)};
+  \end{scope}
+\end{tikzpicture}

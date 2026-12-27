@@ -1,0 +1,33 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.05]
+  % Sphere outline
+  \shade[ball color=blue!5, opacity=0.45] (0,0) circle (1.8);
+  \draw[thick] (0,0) circle (1.8);
+
+  % Equator (back dashed, front solid)
+  \draw[dashed, gray!70] (1.8,0) arc (0:180:1.8 and 0.48);
+  \draw[thin, gray!80] (-1.8,0) arc (180:360:1.8 and 0.48);
+
+  % Great circle through N and M (tilted ellipse)
+  % Short arc N S' M (front-left) and long arc N S M (going around bottom/right/back)
+  \begin{scope}[rotate=-18]
+    % Front half of the great circle
+    \draw[very thick, blue!75!black] (0,1.8) arc (90:270:0.82 and 1.8);
+    % Back half of the great circle
+    \draw[thick, dashed, red!75!black] (0,-1.8) arc (-90:90:0.82 and 1.8);
+  \end{scope}
+
+  % Mark N, S', M, S carefully along the tilted ellipse x = -0.82 sin t, y = 1.8 cos t rotated -18 deg
+  % Point N near top
+  \coordinate (N) at (0.556, 1.712);
+  % Point S' on upper-left front arc
+  \coordinate (Sp) at (-0.42, 0.92);
+  % Point M on lower-left front arc
+  \coordinate (M) at (-0.82, -0.35);
+  % Point S on lower-right / south region
+  \coordinate (S) at (0.35, -1.55);
+
+  \fill (N) circle (2pt) node[above right] {$N$};
+  \fill (Sp) circle (1.6pt) node[left] {$S'$};
+  \fill (M) circle (2pt) node[below left] {$M$};
+  \fill (S) circle (1.6pt) node[below right] {$S$};
+\end{tikzpicture}

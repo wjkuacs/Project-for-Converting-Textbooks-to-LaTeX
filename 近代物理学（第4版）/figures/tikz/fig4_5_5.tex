@@ -1,0 +1,46 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Energy levels (inverted: K at bottom, M at top)
+  % K shell
+  \def\yK{0.0}
+  % L shell
+  \def\yLI{2.75}  \def\yLII{3.35}  \def\yLIII{3.75}
+  % M shell
+  \def\yMI{4.50}  \def\yMII{4.84}  \def\yMIII{5.18}  \def\yMIV{5.52}  \def\yMV{5.86}
+
+  % Draw horizontal level lines (x from 0 to 7.2)
+  \foreach \y/\lhs/\rhs in {
+    \yK/{\mathrm{K}}/{1^2\mathrm{S}_{1/2}},
+    \yLI/{\mathrm{L}_{\mathrm{I}}}/{2^2\mathrm{S}_{1/2}},
+    \yLII/{\mathrm{L}_{\mathrm{II}}}/{2^2\mathrm{P}_{1/2}},
+    \yLIII/{\mathrm{L}_{\mathrm{III}}}/{2^2\mathrm{P}_{3/2}},
+    \yMI/{\mathrm{M}_{\mathrm{I}}}/{3^2\mathrm{S}_{1/2}},
+    \yMII/{\mathrm{M}_{\mathrm{II}}}/{3^2\mathrm{P}_{1/2}},
+    \yMIII/{\mathrm{M}_{\mathrm{III}}}/{3^2\mathrm{P}_{3/2}},
+    \yMIV/{\mathrm{M}_{\mathrm{IV}}}/{3^2\mathrm{D}_{3/2}},
+    \yMV/{\mathrm{M}_{\mathrm{V}}}/{3^2\mathrm{D}_{5/2}}
+  } {
+    \draw[thick] (0,\y) -- (7.2,\y);
+    \node[left] at (0,\y) {$\lhs$};
+    \node[right] at (7.2,\y) {$\rhs$};
+  }
+
+  % K series transitions (arrows going down from L/M to K)
+  \draw[->, thick] (0.5,\yLII) -- (0.5,\yK);
+  \draw[->, thick] (0.8,\yLIII) -- (0.8,\yK);
+  \draw[->, thick] (1.1,\yMII) -- (1.1,\yK);
+  \draw[->, thick] (1.4,\yMIII) -- (1.4,\yK);
+  \node[below=2pt] at (0.95,\yK) {K线系};
+
+  % L series transitions (arrows going down from M to L_I, L_II, L_III)
+  % M_II, M_III -> L_I
+  \draw[->, thick] (2.4,\yMII) -- (2.4,\yLI);
+  \draw[->, thick] (2.7,\yMIII) -- (2.7,\yLI);
+  % M_I, M_IV -> L_II
+  \draw[->, thick] (3.3,\yMI) -- (3.3,\yLII);
+  \draw[->, thick] (3.6,\yMIV) -- (3.6,\yLII);
+  % M_I, M_IV, M_V -> L_III
+  \draw[->, thick] (4.2,\yMI) -- (4.2,\yLIII);
+  \draw[->, thick] (4.5,\yMIV) -- (4.5,\yLIII);
+  \draw[->, thick] (4.8,\yMV) -- (4.8,\yLIII);
+  \node[below=2pt] at (3.6,\yLI) {L线系};
+\end{tikzpicture}

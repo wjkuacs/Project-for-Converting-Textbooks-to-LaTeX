@@ -1,0 +1,54 @@
+\begin{tikzpicture}[scale=0.50, every node/.style={font=\scriptsize}]
+    % (a) q = 2: one down spin at (1,2)
+    \begin{scope}[xshift=0cm]
+        \foreach \x in {0,...,4}
+            \foreach \y in {0,...,4} {
+                \ifnum\x=1 \ifnum\y=2 \node at (\x,\y) {$-$}; \else \node at (\x,\y) {$+$}; \fi
+                \else \node at (\x,\y) {$+$}; \fi
+            }
+        \draw[semithick] (0.5,1.5) rectangle (1.5,2.5);
+        \node[font=\footnotesize] at (2,-0.85) {(a)};
+    \end{scope}
+
+    % (b) q = 3: two adjacent down spins at (1,2),(2,2)
+    \begin{scope}[xshift=6.4cm]
+        \foreach \x in {0,...,4}
+            \foreach \y in {0,...,4} {
+                \ifnum\y=2
+                    \ifnum\x=1 \node at (\x,\y) {$-$};
+                    \else\ifnum\x=2 \node at (\x,\y) {$-$};
+                    \else \node at (\x,\y) {$+$}; \fi\fi
+                \else \node at (\x,\y) {$+$}; \fi
+            }
+        \draw[semithick] (0.5,1.5) rectangle (2.5,2.5);
+        \node[font=\footnotesize] at (2,-0.85) {(b)};
+    \end{scope}
+
+    % (c) q = 4: two isolated down spins at (1,1),(2,3)
+    \begin{scope}[xshift=12.8cm]
+        \foreach \x in {0,...,4}
+            \foreach \y in {0,...,4} {
+                \ifnum\x=1 \ifnum\y=1 \node at (\x,\y) {$-$}; \else \node at (\x,\y) {$+$}; \fi
+                \else\ifnum\x=2 \ifnum\y=3 \node at (\x,\y) {$-$}; \else \node at (\x,\y) {$+$}; \fi
+                \else \node at (\x,\y) {$+$}; \fi\fi
+            }
+        \draw[semithick] (0.5,0.5) rectangle (1.5,1.5);
+        \draw[semithick] (1.5,2.5) rectangle (2.5,3.5);
+        \node[font=\footnotesize] at (2,-0.85) {(c)};
+    \end{scope}
+
+    % (d) q = 4: three down spins in L-shape at (1,2),(2,2),(2,3)
+    \begin{scope}[xshift=19.2cm]
+        \foreach \x in {0,...,4}
+            \foreach \y in {0,...,4} {
+                \ifnum\x=1 \ifnum\y=2 \node at (\x,\y) {$-$}; \else \node at (\x,\y) {$+$}; \fi
+                \else\ifnum\x=2
+                    \ifnum\y=2 \node at (\x,\y) {$-$};
+                    \else\ifnum\y=3 \node at (\x,\y) {$-$};
+                    \else \node at (\x,\y) {$+$}; \fi\fi
+                \else \node at (\x,\y) {$+$}; \fi\fi
+            }
+        \draw[semithick] (0.5,1.5) -- (2.5,1.5) -- (2.5,3.5) -- (1.5,3.5) -- (1.5,2.5) -- (0.5,2.5) -- cycle;
+        \node[font=\footnotesize] at (2,-0.85) {(d)};
+    \end{scope}
+\end{tikzpicture}

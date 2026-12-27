@@ -1,0 +1,834 @@
+\chapter{分离变量法}
+
+前面介绍了三类数学物理方程的定解问题，如何求解这些定解问题，方法有多种，分离变量法是常用的基本方法之一。这一方法是由 D'Alembert（达朗贝尔）和 Euler（欧拉）等人在十八世纪中叶发展起来的一整套解偏微分方程定解问题的方法。
+
+分离变量法的基本思路是把偏微分方程的定解问题化为常微分方程的定解问题。首先要把偏微分方程通过分离变量化为常微分方程，同时要把边界条件也进行分离变量，使之与相应的常微分方程构成边值问题，对于齐次边界条件就会产生常微分方程的本征值和本征解即本征函数。出现这样的解的构造，就使人们可以利用此性质进一步去解决复杂的方程和边界条件问题。
+
+前面已经说过，坐标系的选取要依赖于我们所研究的物理系统的对称性，其中很重要的方面是取决于边界的几何形状的对称性，如果 $\Omega$ 是矩形或长方体的，则我们取直角坐标系；如果 $\Omega$ 是球形的，则我们取球坐标系；如果 $\Omega$ 为柱状的，我们取柱坐标系等。分离变量是按坐标系的变量来分离的，在直角坐标系下，各个坐标的度量系数都为 $1$，故分离变量较简单，而球坐标和柱坐标（都属曲线坐标系）的各变量的度量系数一般不相同，分离变量后出现的方程及边界条件较复杂一些，其解形成各种特殊函数。
+
+在本章中我们将在直角坐标系下来进行分离变量，而曲线坐标系下的分离变量在后面的章节中介绍。
+
+下面我们先举一例介绍方程分离变量的基本思想和方法：
+
+考察二维 Laplace 方程
+\begin{equation}
+  u_{xx} + u_{yy} = 0
+\end{equation}
+我们假定方程的解 $u(x,y)$ 具有如下的形式
+\begin{equation}
+  u(x,y) = X(x)Y(y)
+\end{equation}
+即 $u(x,y)$ 是可分离变量的，它是 $X(x)$（只是变量 $x$ 的函数）和 $Y(y)$（只是 $y$ 的函数）的乘积。把此形式的试探解代入原方程，得
+\[
+  X''Y + XY'' = 0
+\]
+即
+\begin{equation}
+  \frac{X''}{X} = -\frac{Y''}{Y}
+\end{equation}
+其中 $X'' = \dfrac{\mathrm{d}^2 X}{\mathrm{d}x^2}$，$Y'' = \dfrac{\mathrm{d}^2 Y}{\mathrm{d}y^2}$。可看出此方程的左端只是 $x$ 的函数，而右端只是 $y$ 的函数，两边要相等，$\dfrac{X''}{X}$ 和 $\dfrac{Y''}{Y}$ 只能等于与 $x$ 和 $y$ 都无关的常数，且满足 (14.0.3) 式。令此常数为 $\lambda$，故得
+\[
+  \frac{X''}{X} = -\lambda, \qquad \frac{Y''}{Y} = \lambda
+\]
+这样我们就把二维的 Laplace 方程通过分离变量化为两个熟知的常微分方程
+\begin{align}
+  X''(x) + \lambda X(x) &= 0 \\
+  Y''(y) - \lambda Y(y) &= 0
+\end{align}
+当然也可以取 $\dfrac{X''}{X} = \lambda$，$\dfrac{Y''}{Y} = -\lambda$，则方程为
+\begin{align}
+  X'' - \lambda X &= 0 \\
+  Y'' + \lambda Y &= 0
+\end{align}
+对 $\lambda$ 的选取，要看具体给定的边界条件而定，要考虑如何构成本征值问题。这一问题下面具体介绍。这就是对方程进行分离变量的基本思路。
+
+\section{齐次方程齐次边界条件下的分离变量法}
+
+齐次方程齐次边界条件下的分离变量法，是整个分离变量法中最基本的问题，是一切用分离变量法解偏微分方程的基础。（当然，在曲线坐标系下的分离变量法有时用的是齐次方程，并以自然边界条件或周期性边界条件为基础，这在后面会介绍。）
+
+我们将以有界弦的自由振动为例来介绍这一基本方法：
+
+\begin{example}
+考虑长为 $l$ 两端固定的弦的定解问题
+\begin{align}
+  u_{tt} - a^2 u_{xx} &= 0 \quad (0 < x < l,\ t > 0) \\
+  u(0,t) = u(l,t) &= 0 \quad (t > 0) \\
+  u(x,0) &= \varphi(x) \quad (0 < x < l) \\
+  u_t(x,0) &= \nu(x) \quad (0 < x < l)
+\end{align}
+\end{example}
+
+用分离变量法，设 $u(x,t)$ 可表示为
+\begin{equation}
+  u(x,t) = X(x)T(t)
+\end{equation}
+代入方程 (14.1.1)，即可得
+\begin{equation}
+  \frac{T''}{a^2 T} = \frac{X''}{X}
+\end{equation}
+此方程的左边为 $t$ 的函数，右边为 $x$ 的函数，它们在 $u(x,t)$ 的定义域 $(0 < x < l,\ t > 0)$ 上相等，只能等于常数，此常数记为 $-\lambda$，$\lambda \geqslant 0$，即
+\begin{align}
+  T'' + a^2 \lambda T &= 0 \\
+  X'' + \lambda X &= 0
+\end{align}
+注意：若此常数改为 $+\lambda \geqslant 0$，即可得 $X'' - \lambda X = 0$，其解 $X = C_0 \mathrm{e}^{\pm\sqrt{\lambda}x}$ 满足不了两端为零的边界条件。
+
+齐次边界条件 (14.1.2) 式在分离变量下变为
+\begin{equation}
+  X(0)T(t) = X(l)T(t) = 0
+\end{equation}
+要求 $u(x,t) = X(x)T(t)$ 有非平凡解，即非零解，则要求 $T(t) \neq 0$（$t > 0$），故必有
+\begin{equation}
+  X(0) = X(l) = 0
+\end{equation}
+因此我们得到了 $X(x)$ 满足的常微分方程及其边界条件
+\[
+  \begin{cases}
+    X'' + \lambda X = 0, \\
+    X(0) = X(l) = 0.
+  \end{cases}
+\]
+方程 (14.1.8) 的通解是大家所熟悉的
+\begin{equation}
+  X(x) = C \sin\sqrt{\lambda}x + D \cos\sqrt{\lambda}x
+\end{equation}
+$C, D$ 为积分常数。
+
+由边界条件 (14.1.10) 可知：当 $X(0) = 0$ 时，由于 $\cos 0 = 1$，要求 $D = 0$，即 $X(x) = C \sin\sqrt{\lambda}x$；当 $X(l) = 0$ 时，要使 $X(x) = C \sin\sqrt{\lambda}x$ 有非零解，要求 $C \neq 0$，只能 $\sin\sqrt{\lambda}l = 0$，即 $\lambda$ 只能取特定的值，称为本征值，即 $\sqrt{\lambda}l = n\pi$，故可得本征值
+\begin{equation}
+  \lambda_n = \left(\frac{n\pi}{l}\right)^2, \quad n = 1, 2, \dots
+\end{equation}
+对每个 $\lambda_n$，其相应的解 $X_n(x)$ 称为本征函数
+\begin{equation}
+  X_n(x) = C_n \sin\frac{n\pi}{l}x, \quad n = 1, 2, \dots
+\end{equation}
+由于 $\lambda$ 必须取特定的值 $\lambda_n$ 才能满足边界条件，故在 $T(t)$ 满足的方程 (14.1.7) 中的 $\lambda$ 也必须取 (14.1.12) 式中的 $\lambda_n$，而方程 (14.1.7) 的通解是
+\[
+  T = A \sin a\sqrt{\lambda}t + B \cos a\sqrt{\lambda}t
+\]
+对于每一个 $\lambda_n$，有
+\begin{equation}
+  T_n = A_n \sin a\frac{n\pi}{l}t + B_n \cos a\frac{n\pi}{l}t, \quad n = 1, 2, \dots
+\end{equation}
+$A_n, B_n$ 为积分常数。若令 $\omega_n = \dfrac{a n\pi}{l}$，称为本征频率，则上式可写成
+\begin{equation}
+  T_n = A_n \sin\omega_n t + B_n \cos\omega_n t, \quad n = 1, 2, \dots
+\end{equation}
+故对每一个本征值 $\lambda_n$ 有本征解 $u_n$
+\begin{equation}
+  u_n(x,t) = (A_n \sin\omega_n t + B_n \cos\omega_n t)\sin\frac{n\pi}{l}x, \quad n = 1, 2, \dots
+\end{equation}
+其中积分常数 $C_n$ 吸收到 $A_n$ 和 $B_n$ 中。
+
+这无穷多个 $u_n$ 都是满足方程 (14.1.1) 及边界条件 (14.1.2) 的不同的解，由线性微分方程解的线性叠加原理，这一定解问题的解为
+\begin{align}
+  u(x,t) &= \sum_{n=1}^{\infty} u_n(x,t) \nonumber \\
+         &= \sum_{n=1}^{\infty} (A_n \sin\omega_n t + B_n \cos\omega_n t)\sin\frac{n\pi}{l}x
+\end{align}
+而叠加系数 $A_n$ 和 $B_n$ 要由初始条件来定。我们注意到 $\left\{\sin\dfrac{n\pi}{l}x,\ n = 1, 2, 3, \cdots\right\}$ 是个完备的正交函数系（下面要利用到 $X(x)$ 满足的方程在边界条件下得到本征函数 $X_n(x)$ 的性质，即本征函数系 $\{X_n(x)\}$ 是一个完备的正交函数系，这一点在后一节的内容中将给予介绍）。由于初始条件中的 $\varphi(x)$ 和 $\nu(x)$ 都是定义在 $[0,l]$ 上的函数，故可在完备的正交函数系 $\{X_n(x)\}$ 上作 Fourier 展开
+\begin{align}
+  \varphi(x) &= \sum_{n=1}^{\infty} \varphi_n \sin\frac{n\pi}{l}x \\
+  \nu(x) &= \sum_{n=1}^{\infty} \nu_n \sin\frac{n\pi}{l}x
+\end{align}
+其展开系数为
+\begin{align}
+  \varphi_n &= \frac{2}{l} \int_0^l \varphi(x) \sin\frac{n\pi}{l}x\,\mathrm{d}x \\
+  \nu_n &= \frac{2}{l} \int_0^l \nu(x) \sin\frac{n\pi}{l}x\,\mathrm{d}x
+\end{align}
+而由定解问题的初始条件 $u(x,0) = \varphi(x)$，$u_t(x,0) = \nu(x)$，可知
+\begin{align}
+  \varphi(x) &= u(x,0) = \sum_{n=1}^{\infty} B_n \sin\frac{n\pi}{l}x \\
+  \nu(x) &= u_t(x,0) = \sum_{n=1}^{\infty} \frac{a n\pi}{l} A_n \sin\frac{n\pi}{l}x
+\end{align}
+比较式 (14.1.18) 和式 (14.1.22)，式 (14.1.19) 和式 (14.1.23)，再结合式 (14.1.20) 及式 (14.1.21)，可得到
+\begin{align}
+  B_n &= \varphi_n = \frac{2}{l} \int_0^l \varphi(x) \sin\frac{n\pi}{l}x\,\mathrm{d}x \\
+  A_n &= \frac{l}{a n\pi} \nu_n = \frac{2}{a n\pi} \int_0^l \nu(x) \sin\frac{n\pi}{l}x\,\mathrm{d}x
+\end{align}
+把 $A_n$ 和 $B_n$ 的表达式代入解 $u(x,t)$ 的表达式 (14.1.17)，就得到了两端固定的长为 $l$ 的有界弦的自由振动（即没有外力 $f$ 的作用）定解问题的解。
+
+下面我们讨论这一解的物理意义。对应每一本征值 $\lambda_n$ 的本征解 (14.1.16) 式
+\[
+  u_n(x,t) = \left(A_n \sin\frac{a n\pi}{l}t + B_n \cos\frac{a n\pi}{l}t\right)\sin\frac{n\pi}{l}x
+\]
+把它改写成
+\begin{equation}
+  u_n(x,t) = C_n \sin\frac{n\pi}{l}x \cdot \sin(\omega_n t + \delta_n)
+\end{equation}
+本征解 $u_n(x,t)$ 表示弦的第 $n$ 个振动模式，其中
+\begin{equation}
+  C_n = \sqrt{A_n^2 + B_n^2}, \quad \delta_n = \arctan\frac{B_n}{A_n}, \quad \omega_n = \frac{n\pi a}{l}
+\end{equation}
+$\omega_n$ 称为第 $n$ 个振动模式的频率，$\delta_n$ 为这一振动模式的初相位。对于 $u_n(x,t)$ 中弦上的任一给定点 $x$，它作谐振动的振幅为
+\begin{equation}
+  a_n(x) = \left|C_n \sin\frac{n\pi}{l}x\right|
+\end{equation}
+由此可看出振幅 $a_n(x)$ 与 $x$ 点有关：
+
+当 $x = 0, \dfrac{l}{n}, \cdots, \dfrac{n-1}{n}l, l$ 时，振幅 $a_n = 0$，即弦上的这些点是不产生振动的。
+
+当 $x = \dfrac{l}{2n}, \dfrac{3l}{2n}, \cdots, \dfrac{2n-1}{2n}l$ 时，振幅 $a_n = C_n = \sqrt{A_n^2 + B_n^2}$，达到最大值，具体数值与 $A_n, B_n$ 有关，它由初始条件确定，即由式 (14.1.24) 和式 (14.1.25) 确定。不管 $n$ 的取值，每个 $\lambda_n$ 对应的 $u_n(x,t)$ 都有以上的结果，即这一求解问题的解中的每一种振动模式 $u_n(x,t)$，都是以这种运动形式出现的，这是驻波的形式。在 $a_n = 0$ 的点称为波节，在 $a_n = C_n$ 的点称为波腹。
+
+当 $n = 1$ 时，$u_1(x,t)$ 称为这种弦振动的基波，基波只有 $x = 0, l$ 这两个端点的振幅 $a_1 = 0$，故基波没有波节，而波腹在 $x = \dfrac{l}{2}$ 处。
+
+当 $n > 1$ 时，解 $u_n(x,t)$ 叫做这种弦振动的 $n$ 次谐波，由上面的分析可知，$n$ 次谐波是有 $n - 1$ 个波节，有 $n$ 个波腹的驻波。
+
+\section{Sturm-Liouville（斯特姆-刘维尔）本征值问题}
+
+从上一节的例子中可以看到对两端固定的弦的自由振动的问题，对齐次方程和齐次边界条件进行分离变量，在方程的空间变量中得到带参数 $\lambda$ 的常微分方程，并且与齐次的边界条件构成本征值问题，解得一系列本征值 $\lambda_n$ 及其所对应的本征函数 $X_n$，这些本征函数构成一个本征函数系 $\{X_n\}$，而初始条件中，在弦的自变量定义域上的函数 $\varphi(x), \nu(x)$ 都在这一本征函数系上进行展开，最后把这一定解问题解出。
+
+那么对于波动方程、输运方程和 Poisson 方程（稳定场分布）相应的齐次方程和齐次边界条件的定解问题，是否可沿用同一思路同一模式来解决，其理论依据是什么？回答是肯定的，这就是 Sturm-Liouville 本征值问题。
+
+\subsection{Sturm-Liouville 本征值问题（简称 S-L 本征值问题）}
+
+Sturm-Liouville 本征值问题是一种特定的本征值问题，是含有参数 $\lambda$ 的特定二阶常微分方程，即 Sturm-Liouville 方程在特定边界条件下所构成的本征值问题。
+
+具有如下形式带参数 $\lambda$ 的二阶常微分方程称为 Sturm-Liouville 方程（简写成 S-L 方程）：
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl[k(x)y'(x)\bigr] - q(x)y(x) + \lambda\rho(x)y(x) = 0
+\end{equation}
+而一般带参数 $\lambda$ 的二阶常微分方程
+\begin{equation}
+  y''(x) + P_0(x)y'(x) - q_0(x)y(x) + \lambda\rho_0(x)y(x) = 0
+\end{equation}
+都可以通过两边乘以函数 $k(x) = \exp\!\left[\int P_0(x)\,\mathrm{d}x\right]$ 将其写成 S-L 方程的形式。在 S-L 方程中参数 $\lambda$ 为本征参数（或称本征值），而函数 $\rho(x)$ 称为权重函数。
+
+若我们把 S-L 方程写成算子形式，定义线性算子
+\begin{equation}
+  L = -\frac{\mathrm{d}}{\mathrm{d}x}\!\left[k(x)\frac{\mathrm{d}}{\mathrm{d}x}\right] + q(x)
+\end{equation}
+则 S-L 方程可写成
+\begin{equation}
+  Ly(x) = \lambda\rho(x)y(x)
+\end{equation}
+此形式下，$\lambda$ 和 $\rho(x)$ 的意义就一目了然了。
+
+上一节中对弦的振动方程分离变量后得到的方程 $X'' + \lambda X = 0$，即是 $k(x) = 1$，$q(x) = 0$，$\rho(x) = 1$ 的 S-L 方程，其算子方程的形式为
+\begin{equation}
+  LX(x) = \lambda X(x)
+\end{equation}
+其中 $L = -\dfrac{\mathrm{d}^2}{\mathrm{d}x^2}$。% 原书印作 L = d^2/dx^2，与 (14.2.3) 差一负号
+我们求得的是算子 $L$ 在边界条件 $X(0) = 0$ 和 $X(l) = 0$ 下的本征值 $\lambda_n$ 及本征函数 $X_n(x)$。
+
+在本节中，我们不能给出 S-L 本征值问题的严格证明，但就此问题的几个主要方面予以讨论。
+
+对 S-L 方程及在一定的边界条件（B.C. 为边界条件的简写）下
+\begin{equation}
+  \begin{cases}
+    \dfrac{\mathrm{d}}{\mathrm{d}x}\bigl[k(x)y'(x)\bigr] - q(x)y(x) + \lambda\rho(x)y(x) = 0, \quad a \leqslant x \leqslant b, \\
+    \text{B.C.}\quad (x = a,\ x = b)
+  \end{cases}
+\end{equation}
+构成的本征值问题，即要求出本征值 $\lambda_n$ 及其对应的本征解 $y_n(x)$。$\text{B.C.}\,(x = a, x = b)$ 表示 $x = a$ 和 $x = b$ 的边界条件。
+
+为了讨论方便，我们对方程进行限制，在 S-L 方程中，取 $k(x) \geqslant 0$，$q(x) \geqslant 0$，$\rho(x) > 0$，这些条件是我们所讨论的物理问题中三类方程分离变量后得到的二阶常微分方程所满足的。讨论 S-L 本征值问题，主要要知道在什么样的边界条件下具有本征值，这些本征值和相应的本征函数又具有什么主要的性质。对边界条件，限制在如下三种边界条件下：
+
+\noindent\textbf{(1)}\quad 三类齐次边界条件，即在 $x = a, x = b$ 的边界点上，有
+\begin{align}
+  \bigl[\alpha_1 y - \beta_1 y'\bigr]_{x=a} &= 0 \\
+  \bigl[\alpha_2 y + \beta_2 y'\bigr]_{x=b} &= 0
+\end{align}
+其中 $\alpha_{1,2}, \beta_{1,2} \geqslant 0$，当 $\beta_{1,2} = 0$ 为第一类齐次边界条件，当 $\alpha_{1,2} = 0$ 为第二类齐次边界条件，当 $\alpha, \beta$ 都不为零为第三类齐次边界条件。(14.2.7) 式中 $y'$ 项前的“$-$”号是由于在 $x = a$ 边界点的外法向 $\boldsymbol{n}$ 与 $\mathrm{d}x$ 的正向相反，即 $\dfrac{\mathrm{d}y}{\mathrm{d}n} = -\dfrac{\mathrm{d}y}{\mathrm{d}x}$。
+
+\noindent\textbf{(2)}\quad 当 $k(a) = k(b) = 0$ 时，称为自然边界条件，它与 $y(a) \neq \infty$，$y(b) \neq \infty$ 等价。
+
+\noindent\textbf{(3)}\quad 周期性边界条件：当 $k(a) = k(b)$ 且 $y(a) = y(b)$，$y'(a) = y'(b)$。
+
+\begin{proposition}[本征函数的正交性]
+如上在 S-L 方程形式的限制下和三种边界条件下，S-L 方程存在本征解，即对应每一个本征值 $\lambda_n$，有本征函数 $y_n(x)$，则所有的本征解 $\{y_n(x)\}$ 构成一个正交的函数系。
+\end{proposition}
+
+\begin{proof}
+设 S-L 本征值问题中，$\lambda_n$ 和 $\lambda_m$ 为不同的本征值，其对应的本征函数为 $y_n(x)$ 和 $y_m(x)$，分别满足方程
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl[ky_n'\bigr] - qy_n + \lambda_n \rho y_n &= 0 \\
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl[ky_m'\bigr] - qy_m + \lambda_m \rho y_m &= 0
+\end{align}
+由 $y_m \times (14.2.9)$ 式 $- y_n \times (14.2.10)$ 式可得
+\begin{equation}
+  y_m \frac{\mathrm{d}}{\mathrm{d}x}\bigl[ky_n'\bigr] - y_n \frac{\mathrm{d}}{\mathrm{d}x}\bigl[ky_m'\bigr] + (\lambda_n - \lambda_m)\rho y_m y_n = 0
+\end{equation}
+上式两边对 $x$ 进行积分，积分限从 $a$ 到 $b$，有
+\begin{align}
+  &\int_a^b \left\{y_m \frac{\mathrm{d}}{\mathrm{d}x}[ky_n'] - y_n \frac{\mathrm{d}}{\mathrm{d}x}[ky_m']\right\}\mathrm{d}x + (\lambda_n - \lambda_m)\int_a^b \rho y_m y_n\,\mathrm{d}x \nonumber \\
+  ={}& \int_a^b \frac{\mathrm{d}}{\mathrm{d}x}[ky_m y_n' - ky_n y_m']\,\mathrm{d}x + (\lambda_n - \lambda_m)\int_a^b \rho y_m y_n\,\mathrm{d}x \nonumber \\
+  ={}& [ky_m y_n' - ky_n y_m']_{x=b} - [ky_m y_n' - ky_n y_m']_{x=a} + (\lambda_n - \lambda_m)\int_a^b \rho y_m y_n\,\mathrm{d}x \nonumber \\
+  ={}& 0
+\end{align}
+从上式可看出，对第一、二类齐次边界条件，即 $y(x)|_{x=a,b} = 0$，$y'(x)|_{x=a,b} = 0$ 时，立即可得
+\[
+  (\lambda_n - \lambda_m)\int_a^b \rho y_m y_n\,\mathrm{d}x = 0
+\]
+由于 $\lambda_n \neq \lambda_m$，故
+\begin{equation}
+  \int_a^b \rho y_m y_n\,\mathrm{d}x = 0
+\end{equation}
+即 $y_n(x), y_m(x)$ 是以权重 $\rho(x)$ 在 $[a, b]$ 区间中正交的。
+
+对第三类齐次边界条件，我们把 (14.2.12) 式中第二个等号右边的第一、第二项稍加变形：
+\begin{align}
+  [ky_m y_n' - ky_n y_m']_{x=b}
+  &= \left[\frac{k}{\alpha_2}(\alpha_2 y_m y_n' + \beta_2 y_m' y_n' - \beta_2 y_m' y_n' - \alpha_2 y_n y_m')\right]_{x=b} \nonumber \\
+  &= \left[\frac{k}{\alpha_2} y_n'(\alpha_2 y_m + \beta_2 y_m') - \frac{k}{\alpha_2} y_m'(\alpha_2 y_n + \beta_2 y_n')\right]_{x=b}
+\end{align}
+和
+\begin{align}
+  [ky_m y_n' - ky_n y_m']_{x=a}
+  &= \left[\frac{k}{\alpha_1}(\alpha_1 y_m y_n' - \beta_1 y_m' y_n' + \beta_1 y_m' y_n' - \alpha_1 y_n y_m')\right]_{x=a} \nonumber \\
+  &= \left[\frac{k}{\alpha_1} y_n'(\alpha_1 y_m - \beta_1 y_m') - \frac{k}{\alpha_1} y_m'(\alpha_1 y_n - \beta_1 y_n')\right]_{x=a}
+\end{align}
+由上两式可以看出，在第三类齐次边界条件下，由 (14.2.12) 式仍可得到 $y_m$ 与 $y_n$ 正交的结论，即
+\[
+  \int_a^b \rho y_n y_m\,\mathrm{d}x = 0
+\]
+当 $k(a) = k(b) = 0$ 为自然边界条件时，由 (14.2.12) 式即可得出
+\[
+  \int_a^b \rho y_n y_m\,\mathrm{d}x = 0
+\]
+即 $y_m$ 与 $y_n$ 正交。
+
+当边界条件满足周期性边界条件时，即 $k(a) = k(b)$，$y(a) = y(b)$，$y'(a) = y'(b)$ 时，(14.2.12) 式中左边的第一项与第二项完全抵消，同样可以得到
+\[
+  \int_a^b \rho y_n y_m\,\mathrm{d}x = 0
+\]
+即 $y_m$ 与 $y_n$ 正交的结论成立。
+
+由此我们得到了在三种边界条件下，S-L 问题有本征解，且本征函数构成正交函数系的结论。
+\end{proof}
+
+\begin{proposition}
+在三类齐次边界条件式 (14.2.7)、式 (14.2.8) 下，或在自然边界条件下，或在周期边界条件下，S-L 问题具有无穷多个非负的本征值，所有本征值组成一个单调递增以无穷远点为凝聚点的序列
+\begin{equation}
+  0 \leqslant \lambda_1 < \lambda_2 < \dots < \lambda_n < \dots, \qquad \lim_{n\to\infty} \lambda_n = \infty
+\end{equation}
+\end{proposition}
+
+在这里我们只证明本征值的非负性。
+
+\begin{proof}
+设本征值 $\lambda_n$ 所对应的本征函数为 $y_n(x)$，则
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}x}[ky_n'] - qy_n + \lambda_n \rho y_n = 0
+\end{equation}
+以 $y_n^*$ 乘上式两边，并对 $x$ 积分，有
+\begin{align}
+  \lambda_n \int_a^b \rho |y_n|^2\,\mathrm{d}x
+  &= \int_a^b q|y_n|^2\,\mathrm{d}x - \int_a^b y_n^* \frac{\mathrm{d}}{\mathrm{d}x}[ky_n']\,\mathrm{d}x \nonumber \\
+  &= \int_a^b q|y_n|^2\,\mathrm{d}x - [ky_n^* y_n']_{x=b} + [ky_n^* y_n']_{x=a} + \int_a^b k|y_n'|^2\,\mathrm{d}x
+\end{align}
+由 $k(x) \geqslant 0$，$q(x) \geqslant 0$，$|y_n|^2 \geqslant 0$，$|y_n'|^2 \geqslant 0$，故可得
+\begin{equation}
+  \lambda_n \int_a^b \rho |y_n|^2\,\mathrm{d}x \geqslant k(a) y_n^*(a) y_n'(a) - k(b) y_n^*(b) y_n'(b)
+\end{equation}
+分几种情况讨论上式的右边：
+
+第一种情况：在第一、二类齐次边界条件下等式右端显然为零；在第三类边界条件下，由 (14.2.7) 式、(14.2.8) 式可解得 $y_n'(a) = \dfrac{\alpha_1}{\beta_1} y_n(a)$，$y_n'(b) = -\dfrac{\alpha_2}{\beta_2} y_n(b)$，代入 (14.2.19) 式右边得
+\[
+  k(a)\frac{\alpha_1}{\beta_1}|y_n(a)|^2 + k(b)\frac{\alpha_2}{\beta_2}|y_n(b)|^2 \geqslant 0
+\]
+故可得在一、二、三类齐次边界条件下，有
+\[
+  \lambda_n \int_a^b \rho |y_n|^2\,\mathrm{d}x \geqslant 0
+\]
+即可推出 $\lambda_n \geqslant 0$。
+
+第二种情况：在自然边界条件下，$k(a) = k(b) = 0$，亦可从 (14.2.19) 式得
+\[
+  \lambda_n \int_a^b \rho |y_n|^2\,\mathrm{d}x \geqslant 0
+\]
+即 $\lambda_n \geqslant 0$。
+
+第三种情况：在周期边界条件下，$k(a) = k(b)$，$y(a) = y(b)$，$y'(a) = y'(b)$，同理可得 $\lambda_n \geqslant 0$。
+\end{proof}
+
+\subsection{本征函数系上的广义 Fourier 展开}
+
+无穷多个本征值 $\lambda_n$ 对应的无穷多个本征函数 $y_n(x)$ 构成一个完备的正交函数集合 $\{y_n(x)\}$，任何一个定义在 $x \in [a, b]$ 上的满足 Dirichlet 条件的函数 $f(x)$，都可以在函数系 $\{y_n(x)\}$ 上作广义的展开
+\begin{equation}
+  f(x) = \sum_{n=1}^{\infty} C_n y_n(x)
+\end{equation}
+展开系数为
+\begin{equation}
+  C_n = \frac{1}{\int_a^b |y_n(x)|^2 \rho(x)\,\mathrm{d}x} \cdot \int_a^b f(x)\rho(x) y_n^*(x)\,\mathrm{d}x
+\end{equation}
+此展开式为以 $\{y_n(x)\}$ 为基的广义 Fourier 级数。
+
+S-L 本征值问题是整个二阶偏微分方程分离变量解法的理论基础。从上一节两端固定弦的自由振动定解问题的解法中可清晰地看出这一重要性，有了 S-L 本征值问题的结论，才能使我们把复杂的数学物理的定解问题，化为可求解的 S-L 问题来处理。
+
+为了加深对 S-L 问题的理解，我们再举一个第三类边界条件的自由弦的振动的例子。
+
+\begin{example}
+定义在 $x \in [0, l]$ 上的，长为 $l$ 的，两端满足第三类齐次边界条件的自由弦的定解问题：
+\begin{equation}
+  \begin{cases}
+    u_{tt} - a^2 u_{xx} = 0, & 0 < x < l,\ t > 0 \\
+    u(0,t) - h u_x(0,t) = 0, & t > 0 \\
+    u(l,t) + h u_x(l,t) = 0, & t > 0 \\
+    u(x,0) = \varphi(x) \\
+    u_t(x,0) = \nu(x)
+  \end{cases}
+\end{equation}
+\end{example}
+
+解：设 $u(x,t)$ 可分离变量 $u(x,t) = X(x)T(t)$，代入方程和边界条件可得
+\begin{align}
+  T'' + a^2 \lambda T &= 0 \\
+  X'' + \lambda X &= 0
+\end{align}
+及
+\begin{equation}
+  \begin{cases}
+    X(0) - h X'(0) = 0 \\
+    X(l) + h X'(l) = 0
+  \end{cases}
+\end{equation}
+方程 (14.2.24) 及边界条件 (14.2.25)，当 $\lambda > 0$ 时构成了 S-L 本征值问题。（如果假设 $\lambda < 0$ 和 $\lambda = 0$，由方程得到的解在此边界条件下没有非零解，读者可以自己做练习。）
+
+方程 (14.2.24) 式的解为
+\begin{equation}
+  X(x) = C_1 \cos\sqrt{\lambda}x + C_2 \sin\sqrt{\lambda}x
+\end{equation}
+有
+\begin{equation}
+  X'(x) = -\sqrt{\lambda} C_1 \sin\sqrt{\lambda}x + \sqrt{\lambda} C_2 \cos\sqrt{\lambda}x
+\end{equation}
+代入边界条件 (14.2.25) 式可得
+\begin{equation}
+  \begin{cases}
+    C_1 - h\sqrt{\lambda} C_2 = 0, \\
+    (\cos\sqrt{\lambda}l - h\sqrt{\lambda}\sin\sqrt{\lambda}l) C_1 + (\sin\sqrt{\lambda}l + h\sqrt{\lambda}\cos\sqrt{\lambda}l) C_2 = 0.
+  \end{cases}
+\end{equation}
+此为未知数是 $C_1, C_2$ 的方程组，要 $C_1, C_2$ 有非零解，$\Delta = 0$，即
+\[
+  \begin{vmatrix}
+    1 & -h\sqrt{\lambda} \\
+    \cos\sqrt{\lambda}l - h\sqrt{\lambda}\sin\sqrt{\lambda}l & \sin\sqrt{\lambda}l + h\sqrt{\lambda}\cos\sqrt{\lambda}l
+  \end{vmatrix} = 0
+\]
+可得
+\begin{equation}
+  \cot\sqrt{\lambda}l = \frac{h^2 \lambda - 1}{2h\sqrt{\lambda}}
+\end{equation}
+此方程式为确定本征值 $\lambda_n$ 的方程，是个超越方程，它没有 $\lambda_n$ 的解析表达式，一般用数值解或用作图解。令
+\begin{equation}
+  \begin{cases}
+    \eta = \cot\mu, & \mu = \sqrt{\lambda}l, \\
+    \eta = \dfrac{1}{2}\!\left(\dfrac{h\mu}{l} - \dfrac{l}{h\mu}\right).
+  \end{cases}
+\end{equation}
+用作图解法可看出在 $\eta - \mu$ 图上（图 14.2.1）$\cot\mu$ 与 $\dfrac{1}{2}\!\left(\dfrac{h\mu}{l} - \dfrac{l}{h\mu}\right)$ 的交点为 $\mu_1, \mu_2, \cdots$，有无穷多个交点并以 $\infty$ 为凝聚点，即本征值 $\lambda_n$ 为
+\begin{equation}
+  \sqrt{\lambda_n} = \frac{1}{l}\mu_n, \qquad \lambda_n = \left(\frac{1}{l}\mu_n\right)^2
+\end{equation}
+$\lambda_n$ 的具体数值由 (14.2.31) 式给出，$\mu_n$ 是由 (14.2.30) 式的数值解得到的。这样我们就得到了 $\lambda_n$ 序列，它是个正数的本征值序列，这是 S-L 本征值问题的结果。
+
+\begin{center}
+  \input{figures/tikz/fig14_2_1.tex}
+  \captionof{figure}{超越方程的图解法}
+\end{center}
+
+由 (14.2.28) 式可得
+\begin{equation}
+  C_1 = h\sqrt{\lambda_n} C_2
+\end{equation}
+则可得对应本征值 $\lambda_n$ 的本征函数为
+\begin{equation}
+  X_n(x) = C_n\bigl(\sin\sqrt{\lambda_n}x + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}x\bigr)
+\end{equation}
+相应的 $T_n(t)$ 的解为
+\begin{equation}
+  T_n(t) = A_n \cos\sqrt{\lambda_n}at + B_n \sin\sqrt{\lambda_n}at
+\end{equation}
+可得弦的第 $n$ 个振动模式的解为
+\begin{equation}
+  u_n(x,t) = \bigl(A_n \cos\sqrt{\lambda_n}at + B_n \sin\sqrt{\lambda_n}at\bigr)\bigl(\sin\sqrt{\lambda_n}x + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}x\bigr)
+\end{equation}
+其中 $A_n, B_n$ 为待定系数，它们将由初始条件确定，而 (14.2.33) 式的积分常数 $C_n$ 吸收到待定系数 $A_n, B_n$ 中。方程解的形式可写成
+\begin{equation}
+  u(x,t) = \sum_{n=1}^{\infty} u_n(x,t)
+\end{equation}
+由初始条件可得
+\[
+  \sum_{n=1}^{\infty} A_n\bigl(\sin\sqrt{\lambda_n}x + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}x\bigr) = \varphi(x)
+\]
+即
+\begin{equation}
+  \sum_{n=1}^{\infty} A_n X_n = \varphi(x)
+\end{equation}
+和
+\[
+  \sum_{n=1}^{\infty} B_n \sqrt{\lambda_n}a\bigl(\sin\sqrt{\lambda_n}x + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}x\bigr) = \nu(x)
+\]
+即
+\begin{equation}
+  \sum_{n=1}^{\infty} B_n \sqrt{\lambda_n}a X_n = \nu(x)
+\end{equation}
+由于 $\{X_n(x)\}$ 是一个正交完备的函数系，$\varphi(x)$ 和 $\nu(x)$ 可在 $\{X_n(x)\}$ 中展开
+\begin{equation}
+  \varphi(x) = \sum_{n=1}^{\infty} \varphi_n X_n(x)
+\end{equation}
+其中
+\begin{align}
+  \varphi_n &= \frac{\int_0^l \varphi(\zeta)\bigl(\sin\sqrt{\lambda_n}\zeta + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}\zeta\bigr)\,\mathrm{d}\zeta}{\int_0^l \bigl(\sin\sqrt{\lambda_n}\zeta + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}\zeta\bigr)^2\,\mathrm{d}\zeta} \nonumber \\
+  &= \frac{1}{\frac{l}{2}(1 + h^2 \lambda_n) + h} \int_0^l \varphi(\zeta)\bigl(\sin\sqrt{\lambda_n}\zeta + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}\zeta\bigr)\,\mathrm{d}\zeta
+\end{align}
+% TODO: 原书 (14.2.40)/(14.2.42) 分母印作 1 + h^2\sqrt{\lambda_n}，按平方积分结果应为 1 + h^2\lambda_n
+和
+\begin{equation}
+  \nu(x) = \sum_{n=1}^{\infty} \nu_n X_n(x)
+\end{equation}
+其中
+\begin{equation}
+  \nu_n = \frac{1}{\frac{l}{2}(1 + h^2 \lambda_n) + h} \int_0^l \nu(\zeta)\bigl(\sin\sqrt{\lambda_n}\zeta + h\sqrt{\lambda_n}\cos\sqrt{\lambda_n}\zeta\bigr)\,\mathrm{d}\zeta
+\end{equation}
+以上四式与 (14.2.37) 式及 (14.2.38) 式比较，有
+\begin{equation}
+  \begin{cases}
+    A_n = \varphi_n, \\
+    B_n = \dfrac{1}{\sqrt{\lambda_n}a}\nu_n.
+  \end{cases}
+\end{equation}
+至此我们把所有的待定系数都求出，代入 $u(x,t)$ 的表达式，即得到第三类齐次边界条件的弦的自由振动定解问题的解。
+
+从上面可以看出，由于有 S-L 本征值问题的保证，即使我们不能求出 $\lambda_n$ 的解析表达式，而利用 S-L 本征值问题中的主要结论，我们可以放心去求解复杂的物理学中的定解问题。
+
+下面我们再举一稍复杂的二维振动的例子看 S-L 本征值问题。
+
+\begin{example}
+求解四边固定，边长分别为 $l$ 和 $d$ 的矩形薄膜的本征振动（即求本征振动频率和本征振动函数）。
+\end{example}
+
+解：由于求本征振动，不必给出初始条件，即满足的方程和边界条件如下：
+\begin{align}
+  \frac{\partial^2 u}{\partial t^2} - a^2\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) &= 0 \\
+  u\big|_{x=0} = u\big|_{x=l} &= 0 \\
+  u\big|_{y=0} = u\big|_{y=d} &= 0
+\end{align}
+设 $u(x,y,t)$ 可分离变量，
+\begin{equation}
+  u(x,y,t) = U(x,y)T(t)
+\end{equation}
+代入方程 (14.2.44) 式可得
+\[
+  \frac{T''}{a^2 T} = \frac{1}{U}\left(\frac{\partial^2 U}{\partial x^2} + \frac{\partial^2 U}{\partial y^2}\right) = -\lambda, \quad \lambda > 0
+\]
+即可得
+\begin{align}
+  T'' + \lambda a^2 T &= 0 \\
+  \frac{\partial^2 U}{\partial x^2} + \frac{\partial^2 U}{\partial y^2} + \lambda U &= 0, \quad \lambda > 0
+\end{align}
+且边界条件在分离变量下为
+\begin{align}
+  U(0,y) = U(l,y) &= 0 \\
+  U(x,0) = U(x,d) &= 0
+\end{align}
+方程 (14.2.49) 式与边界条件 (14.2.50) 式、(14.2.51) 式构成二维偏微分方程的本征值问题。为解此本征值问题，尚需对 $U(x,y)$ 再次分离变量，使之化为 S-L 本征值问题来求解。令
+\begin{equation}
+  U(x,y) = X(x)Y(y)
+\end{equation}
+则可得两个 S-L 本征值问题：
+\begin{align}
+  &\begin{cases}
+    X'' + \alpha X = 0, & \alpha > 0 \\
+    X(0) = X(l) = 0
+  \end{cases} \\
+  &\begin{cases}
+    Y'' + \beta Y = 0, & \beta > 0 \\
+    Y(0) = Y(d) = 0
+  \end{cases}
+\end{align}
+其中
+\begin{equation}
+  \alpha + \beta = \lambda
+\end{equation}
+可求得 (14.2.53) 式的本征值和本征函数为
+\begin{equation}
+  \alpha_n = \frac{n^2 \pi^2}{l^2}, \qquad X_n(x) = A_n \sin\frac{n\pi}{l}x, \quad n = 1, 2, \dots
+\end{equation}
+和 (14.2.54) 式的本征值和本征函数为
+\begin{equation}
+  \beta_m = \frac{m^2 \pi^2}{d^2}, \qquad Y_m(y) = B_m \sin\frac{m\pi}{d}y, \quad m = 1, 2, \dots
+\end{equation}
+故可得偏微分方程的本征问题的本征值为 $\lambda_{nm}$：
+\begin{equation}
+  \lambda_{nm} = \left(\frac{n\pi}{l}\right)^2 + \left(\frac{m\pi}{d}\right)^2, \quad n, m = 1, 2, \dots
+\end{equation}
+相应的本征函数为
+\begin{equation}
+  U_{nm} = A_{nm} \sin\frac{n\pi}{l}x \sin\frac{m\pi}{d}y
+\end{equation}
+其中 $A_{nm} = A_n B_m$。
+
+由 $\lambda_{nm}$ 得到相应的 $T(t)$ 满足的方程
+\begin{equation}
+  T_{nm}'' + \lambda_{nm} a^2 T_{nm} = 0
+\end{equation}
+由此可以看出对于本征振动频率 $\omega_{nm}$ 为
+\[
+  \omega_{nm}^2 = \lambda_{nm} a^2 = \left[\left(\frac{n\pi}{l}\right)^2 + \left(\frac{m\pi}{d}\right)^2\right] a^2
+\]
+即
+\begin{equation}
+  \omega_{nm} = a\sqrt{\left(\frac{n\pi}{l}\right)^2 + \left(\frac{m\pi}{d}\right)^2}, \quad n, m = 1, 2, \dots
+\end{equation}
+其相应的本征振动函数即为 $U_{nm}$。
+
+\section{非齐次方程齐次边界条件下的分离变量法}
+
+非齐次方程齐次边界条件的定解问题，其复杂性就在于方程的非齐次项即源项上。我们解此问题的思路是，仍要先解决非齐次方程所对应的齐次方程齐次边界条件的定解问题，求出其 S-L 本征值问题，再把方程的源项在求得的相应的本征函数系上进行展开，然后再求出相应的解。
+
+我们以弦的受迫振动为例来详细分析。
+
+\begin{example}
+设弦受到已知外力 $f(x,t)$ 的作用，其定解问题如下：
+\begin{align}
+  u_{tt} - a^2 u_{xx} &= f(x,t), \quad 0 < x < l,\ t > 0 \\
+  u(0,t) = u(l,t) &= 0 \\
+  u(x,0) &= \varphi(x) \\
+  u_t(x,0) &= \nu(x)
+\end{align}
+\end{example}
+
+其相应的齐次方程的定解问题
+\[
+  \begin{cases}
+    u_{tt} - a^2 u_{xx} = 0, \\
+    u(0,t) = u(l,t) = 0, \\
+    u(x,0) = \varphi(x), \\
+    u_t(x,0) = \nu(x)
+  \end{cases}
+\]
+的解是我们已求得的，其 S-L 本征值问题的本征函数系为 $\left\{\sin\dfrac{n\pi}{l}x,\ n = 1, 2, \cdots\right\}$。把 $t$ 作为参数，$f(x,t)$ 在此函数系中作带参数的展开：
+\begin{equation}
+  f(x,t) = \sum_{n=1}^{\infty} f_n(t) \sin\frac{n\pi}{l}x
+\end{equation}
+展开系数 $f_n(t)$ 为
+\begin{equation}
+  f_n(t) = \frac{2}{l} \int_0^l f(x,t) \sin\frac{n\pi}{l}x\,\mathrm{d}x
+\end{equation}
+而上述齐次方程齐次边界条件的解的形式为
+\begin{equation}
+  u(x,t) = \sum_{n=1}^{\infty} T_n(t) \sin\frac{n\pi}{l}x
+\end{equation}
+把上两式代入方程 (14.3.1) 式和初始条件中，定解问题变为
+\begin{align}
+  \sum_{n=1}^{\infty} \left(T_n'' + \frac{n^2 \pi^2 a^2}{l^2} T_n\right)\sin\frac{n\pi}{l}x &= \sum_{n=1}^{\infty} f_n(t)\sin\frac{n\pi}{l}x \\
+  \sum_{n=1}^{\infty} T_n(0)\sin\frac{n\pi}{l}x &= \varphi(x) = \sum_{n=1}^{\infty} \varphi_n\sin\frac{n\pi}{l}x \\
+  \sum_{n=1}^{\infty} T_n'(0)\sin\frac{n\pi}{l}x &= \nu(x) = \sum_{n=1}^{\infty} \nu_n\sin\frac{n\pi}{l}x
+\end{align}
+由于我们的本征函数是由边界条件 (14.3.2) 式得到的，故边界条件已用过，它不再出现在上述的定解问题的方程 (14.3.8) 式、(14.3.9) 式、(14.3.10) 式中。
+
+上述的定解问题很容易化为
+\begin{align}
+  T_n'' + \omega_n^2 T_n &= f_n(t) \\
+  T_n(0) &= \varphi_n \\
+  T_n'(0) &= \nu_n
+\end{align}
+其中 $\omega_n$ 称为本征频率，
+\begin{align}
+  \omega_n^2 &= \frac{n^2 \pi^2 a^2}{l^2} \\
+  f_n(t) &= \frac{2}{l} \int_0^l f(x,t)\sin\frac{n\pi}{l}x\,\mathrm{d}x \\
+  \varphi_n &= \frac{2}{l} \int_0^l \varphi(x)\sin\frac{n\pi}{l}x\,\mathrm{d}x \\
+  \nu_n &= \frac{2}{l} \int_0^l \nu(x)\sin\frac{n\pi}{l}x\,\mathrm{d}x
+\end{align}
+因此在外力 $f(x,t)$ 作用下两端固定的弦的定解问题就化为 $T_n(t)$ 的非齐次的二阶常微分方程的定解问题了，这是一个可解的问题。$T_n(t)$ 的解依赖于 $f_n(t), \varphi_n$ 和 $\nu_n$，也就是依赖于 $f(x,t)$ 及 $\varphi(x)$ 和 $\nu(x)$ 的形式。
+
+下面我们看一个特殊的外力的形式，即
+\[
+  f(x,t) = A(x)\sin\omega t
+\]
+且 $u(x,0) = u_t(x,0) = 0$ 的情况。
+\begin{equation}
+  f(x,t) = A(x)\sin\omega t = \sin\omega t \sum_{n=1}^{\infty} \alpha_n \sin\frac{n\pi x}{l}
+\end{equation}
+其中
+\begin{equation}
+  \alpha_n = \frac{2}{l} \int_0^l A(x)\sin\frac{n\pi x}{l}\,\mathrm{d}x
+\end{equation}
+此时的 $f_n$ 为
+\begin{equation}
+  f_n = \alpha_n \sin\omega t
+\end{equation}
+$\alpha_n$ 为常数，对 $A(x)$ 与本征函数的积分，对不同的 $n$，$\alpha_n$ 的值是不一样的。定解问题化为
+\begin{align}
+  T_n''(t) + \omega_n^2 T_n &= \alpha_n \sin\omega t \\
+  T_n(0) &= 0 \\
+  T_n'(0) &= 0
+\end{align}
+当 $\omega \neq \omega_n$ 时，可解得
+\begin{equation}
+  T_n = \frac{\alpha_n}{\omega_n(\omega^2 - \omega_n^2)}(\omega\sin\omega_n t - \omega_n\sin\omega t)
+\end{equation}
+则弦的振动解为
+\begin{equation}
+  u(x,t) = \sum_{n=1}^{\infty} \frac{\alpha_n}{\omega_n(\omega^2 - \omega_n^2)}(\omega\sin\omega_n t - \omega_n\sin\omega t)\sin\frac{n\pi x}{l}
+\end{equation}
+当外力的频率 $\omega$ 趋于弦的某一个本征频率 $\omega_k$ 时，
+\[
+  \omega_k = \frac{a k\pi}{l}
+\]
+由 L'Hospital（洛必达）法则可求得
+\begin{align}
+  T_k &= \lim_{\omega \to \omega_k} \frac{\alpha_k}{\omega_k(\omega^2 - \omega_k^2)}(\omega\sin\omega_k t - \omega_k\sin\omega t) \nonumber \\
+      &= \frac{\alpha_k}{2\omega_k^2}\sin\omega_k t - \frac{\alpha_k}{2\omega_k} t\cos\omega_k t
+\end{align}
+则当 $\omega = \omega_k$ 时，弦的振动解会出现两部分，即 $n \neq k$ 的求和项，其求和结果是有限的，同时出现 $n = k$ 的项，即共振项：
+\begin{align}
+  u(x,t) &= \sum_{n \neq k} \frac{\alpha_n}{\omega_n(\omega_k^2 - \omega_n^2)}(\omega_k\sin\omega_n t - \omega_n\sin\omega_k t)\sin\frac{n\pi x}{l} \nonumber \\
+         &\quad + \left(\frac{\alpha_k}{2\omega_k^2}\sin\omega_k t - \frac{\alpha_k}{2\omega_k} t\cos\omega_k t\right)\sin\frac{k\pi x}{l}
+\end{align}
+此式右端的第二部分是 $n = k$ 对应的弦的 $k$ 次谐波，我们看到这一部分的第一项是个有限的量，但第二项
+\begin{equation}
+  -\frac{\alpha_k}{2\omega_k} t\cos\omega_k t \sin\frac{k\pi x}{l}
+\end{equation}
+其振幅是时间 $t$ 的线性函数，且随时间 $t \to \infty$ 时振幅也无限增大，形成“共振”现象。
+
+这是理想的两端固定弦振动的“共振”现象的理论计算的结果。从这一结果去分析，由于弦的振动除基波外，有无穷多个高次谐波，有无穷多个本征频率，理论上当外力的频率趋近并等于任一个本征频率时，都有“共振”现象，即振幅趋于无穷大的现象产生。但实际的现象中，共振现象往往只发生于当外力的频率趋于基波的本征频率 $\omega_1$ 时，而外力的频率趋于高次谐波的本征频率时，一般不容易出现共振现象。其原因为：我们的弦振动方程式是由理想的物理模型模拟，并用了小振幅的近似得到的，其高次谐波的解具有较复杂的结构，是具有节点的驻波，因此当振幅加大时，可能破坏其振动的驻波结构，产生某些非线性的效应，以致阻碍了振幅的无限增大，因而不能出现共振现象。
+
+\section{非齐次边界条件下的分离变量法}
+
+S-L 本征值问题是基于齐次方程和齐次边界条件的，而我们不能把非齐次边界条件的问题用相应的齐次边界条件去解，因为边界条件右边的非齐次项不是坐标的函数，其变量只是边界点和时间，与本征函数系的定义域不同，它不能在本征函数系上进行展开。因此要把非齐次边界条件的问题变成齐次边界条件问题，然后再解相应的 S-L 本征值问题。要达到这一目的，就要用数学上经常用的函数变换，即构造一个新的函数，使原来的非齐次边界条件变成新的函数的齐次边界条件，即通过函数变换把边界条件齐次化。
+
+下面我们举例处理非齐次边界条件的弦的振动定解问题，来说明构造函数变换使边界条件齐次化的步骤，最终给出 S-L 本征值问题。
+
+\begin{example}
+非齐次边界条件弦振动的定解问题如下：
+\begin{align}
+  u_{tt} - a^2 u_{xx} &= f(x,t) \quad (0 < x < l,\ t > 0) \\
+  u(0,t) &= g_1(t), \quad t > 0 \\
+  u(l,t) &= g_2(t), \quad t > 0 \\
+  u(x,0) &= \varphi(x) \\
+  u_t(x,0) &= \nu(x)
+\end{align}
+\end{example}
+
+解：由于波动方程是线性方程，其解 $u(x,t)$ 具有线性叠加性质，假设 $u(x,t)$ 由两部分 $w(x,t)$ 和 $k(x,t)$ 相加组成。令其中一部分与边界条件的非齐次项相消，另一部分的边界条件就齐次化了，即令
+\begin{equation}
+  u(x,t) = k(x,t) + w(x,t)
+\end{equation}
+取
+\begin{equation}
+  k(0,t) = g_1(t), \qquad k(l,t) = g_2(t)
+\end{equation}
+则可得
+\begin{equation}
+  w(0,t) = 0, \qquad w(l,t) = 0
+\end{equation}
+即 $w(x,t)$ 的边界条件已齐次化了。再看 $w(x,t)$ 满足的方程，把 (14.4.6) 式代入方程 (14.4.1) 中，即可得 $w(x,t)$ 满足的方程
+\begin{equation}
+  w_{tt} - a^2 w_{xx} = F(x,t)
+\end{equation}
+其中
+\begin{equation}
+  F(x,t) = f(x,t) - k_{tt} + a^2 k_{xx}
+\end{equation}
+而初始条件变为
+\begin{align}
+  w(x,0) &= \Phi(x), \quad \Phi(x) = \varphi(x) - k(x,0) \\
+  w_t(x,0) &= V(x), \quad V(x) = \nu(x) - k_t(x,0)
+\end{align}
+整个定解问题的形式就给定了，关键是如何定出 $k(x,t)$，使其满足 $k(0,t) = g_1(t)$，$k(l,t) = g_2(t)$。只有定出 $k(x,t)$ 后，才能定出 $F(x,t), \Phi(x), V(x)$ 等函数，整个定解问题才能确定下来。
+
+而 $k(x,t)$ 的选取并非唯一，这样 $F(x,t), \Phi(x), V(x)$ 随着 $k(x,t)$ 的不同选取会有所不同，但在原定解问题给定后，其解的存在唯一性定理已保证了解的唯一性，即不同形式的 $k(x,t)$ 可能得到的 $u(x,t)$ 的形式会有不同，但它们可以通过非奇异的函数变换得到，这些方程的解是等价的。
+
+对 $k(x,t)$ 的选取我们用试探解的方法，设 $k(x,t)$ 具有最简单的形式，它是 $x$ 的线性函数
+\begin{equation}
+  k(x,t) = A(t)x + B(t)
+\end{equation}
+这样的选取比较简单，$k_{xx} = 0$，使 $F, \Phi, V$ 相对简单。由边界条件 $k(0,t) = g_1(t)$，$k(l,t) = g_2(t)$ 很容易定出
+\begin{equation}
+  B(t) = g_1(t), \qquad A(t) = \frac{1}{l}\bigl[g_2(t) - g_1(t)\bigr]
+\end{equation}
+即可得
+\begin{align}
+  k(x,t) &= \frac{1}{l}\bigl[g_2(t) - g_1(t)\bigr]x + g_1(t) \nonumber \\
+         &= \frac{x}{l}g_2(t) + \frac{l-x}{l}g_1(t)
+\end{align}
+则可得
+\begin{align}
+  F(x,t) &= f(x,t) - \frac{x}{l}\frac{\partial^2 g_2}{\partial t^2} - \frac{l-x}{l}\frac{\partial^2 g_1}{\partial t^2} \\
+  \Phi(x) &= \varphi(x) - \frac{x}{l}g_2(0) - \frac{l-x}{l}g_1(0) \\
+  V(x) &= \nu(x) - \frac{x}{l}\frac{\partial}{\partial t}g_2(0) - \frac{l-x}{l}\frac{\partial}{\partial t}g_1(0)
+\end{align}
+故在选取了 $k(x,t)$ 的函数形式后，整个定解问题就变成求 $w(x,t)$ 的定解问题：
+\begin{equation}
+  \begin{cases}
+    w_{tt} - a^2 w_{xx} = F(x,t), & 0 < x < l,\ t > 0 \\
+    w(0,t) = w(l,t) = 0 \\
+    w(x,0) = \Phi(x) \\
+    w_t(x,0) = V(x)
+  \end{cases}
+\end{equation}
+这是一个非齐次方程齐次边界条件的定解问题，我们可以先求出其相应的齐次方程齐次边界条件的 S-L 本征值问题，即可求得 $w(x,t)$，这一方法在上一节中已详细介绍，而后即可得到原定解问题的解 $u(x,t) = k(x,t) + w(x,t)$。
+
+\section{分离变量法小结}
+
+分离变量法是解线性偏微分方程定解问题的最基本最常用的方法之一，其适用范围较广，特别是边界为规则边界（例如长方形边界，球面，柱面等）的边界条件，通常可实施分离变量法。分离变量法是把高维问题，即 $n+1$ 维（一维是时间，$n$ 维是空间变量，$n$ 可以是 $1, 2, 3, \cdots$ 甚至更高维的特殊空间）的问题，通过变量的分离，最终化为带有边界条件的空间一维的常微分方程，同时必须把边界条件齐次化，或是利用自然边界条件和周期性边界条件，才能利用 S-L 本征值问题这一理论基础来求解这个带边界条件的常微分方程。
+
+分离变量法的程序可分为如下三步：
+
+第一步：对偏微分方程定解问题的解 $u(\boldsymbol{r},t)$（即物理上的场量）假设其空间变量的函数与时间变量的函数可进行分离，即具有形式
+\begin{equation}
+  u(\boldsymbol{r},t) = U(\boldsymbol{r})T(t)
+\end{equation}
+这一形式适合方程也适合边界条件，即方程可分离成空间部分和时间部分所分别满足的方程，边界条件则要求是齐次边界条件（三类齐次边界条件），自然边界条件，周期边界条件等。
+
+如果原定解问题的边界条件是非齐次边界条件，则必须先通过函数变换把边界条件齐次化。
+
+对 $1+1$ 维问题，令 $u(x,t) = X(x)T(t)$，看其是否适合方程和边界条件（边界条件要求是齐次的边界条件，否则首先要把边界条件齐次化），即方程可分离成 $X(x)$ 和 $T(t)$ 各自满足的带参数的常微分方程，并且边界条件也可分离成 $X(x)$ 满足的边界条件，从而定出 $X(x)$ 所适合的 S-L 本征值问题。
+
+在直角坐标系下，当 $n = 2, 3$ 时，空间变量函数要继续分离变量，如 $U(\boldsymbol{r}) = X(x)Y(y)Z(z)$，以确定 $X(x)$、$Y(y)$ 和 $Z(z)$ 满足的方程及边界条件，它将会出现多个 S-L 本征值问题（见 \S14.2 中的例 14.2.2）。
+
+特别要提及的是，在直角坐标系下对只有空间变量的 Laplace 方程和 Poisson 方程，在齐次边界条件下分离变量可能只有平凡解而没有非平凡解，在非齐次边界条件下就要采用某些技巧，把解先设为几部分的线性叠加，再对每一部分进行分离变量，这种问题将留作习题让读者做练习。
+
+在曲线坐标系（本书只介绍球坐标系和柱坐标系）下的三类方程，其空间变量由分离变量法所得到的常微分方程，往往是一些特殊的方程，和边界条件一起所确定的 S-L 本征值问题所得到的本征函数是多种多样的特殊函数，这一类问题将在后面的章节中介绍。
+
+第二步：求解由上一步得到的所有的 S-L 本征值问题，求得全部的本征值及本征函数系。利用广义 Fourier 展开（本征函数展开法），求解所有的非 S-L 问题的常微分方程，求得相应于各本征值的常微分方程的解的表达式，并代入原偏微分方程定解问题中场量的分离变量的表达式，得到相应于多个特征值的场量的分量表达式 $u_n$ 或 $u_{nm}$ 等。
+
+第三步：将所有的场量的分量形式（例如 $u_n$ 和 $u_{nm}$ 等）叠加起来，即对所有本征值的指标进行求和，得到原定解问题解的一般形式。利用原定解问题的初始条件或边界条件，定出所有的待定系数，就得到了原偏微分方程定解问题的解。
+
+以上是求解二阶线性偏微分方程定解问题的一般步骤，是非常成熟的一种基本解法。
+
+这里必须再强调一下，对于高维（空间维数大于一维）的情况，在方程分离时由于参数选取方式的不同致使分离出的常微分方程具有不同的形式，或是非齐次边界条件齐次化时选取方式的不同，导致最后解的形式不同，但由方程解的存在唯一性定理，保证了这些不同形式的解是等价的，都是原定解问题唯一的解。
+
+\section*{第十四章习题}
+
+\begin{enumerate}[label=14.\arabic*]
+  \item 长为 $l$ 的弦，两端固定，弦中的张力为 $T$，在距弦的一端 $x = 0$ 的 $l_0$ 处（$l_0 < l$），以力 $F_0$ 把弦拉开，使 $l_0$ 点离开平衡位置有一小位移，并使弦处于稳定状态。在 $t = 0$ 时刻突然撤销这一大小为 $F_0$ 的力，求解弦的振动。
+
+  \item 长为 $l$ 的弦，两端固定，在弦的 $x_0$ 处（$0 < x_0 < l$）施予谐变外力 $\rho f(t) = \rho A\sin\omega t$（$\rho$ 为弦的线密度，$A$ 为常数），求解弦的振动。
+
+  （提示：外力可表示为 $\rho f(x,t) = \rho A\delta(x - x_0)\sin\omega t$。）
+
+  \item 求解习题 13.1 中的 $\langle 2\rangle$、$\langle 3\rangle$ 两种情况下杆的振动。
+
+  \item 导热系数为 $\kappa$ 的均匀物质构成的立方体，$0 \leqslant x \leqslant l_1$，$0 \leqslant y \leqslant l_2$，$0 \leqslant z \leqslant l_3$，其初始温度为 $T_0$，如果其表面温度保持在 $0^\circ\mathrm{C}$，求此立方体温度的变化。并写出此立方体中心点，即 $\left(\dfrac{l_1}{2}, \dfrac{l_2}{2}, \dfrac{l_3}{2}\right)$ 处温度随时间的变化关系。又问当时间 $t \to \infty$ 时，该立方体的温度表达式，并从物理上解释其合理性。
+
+  思考：如果边界条件改为该立方体置于 $0^\circ\mathrm{C}$ 的环境中，其边界以牛顿冷却定律与环境进行热交换，其解的形式又是如何变化的，并与上面的结果进行比较，分析这两种边界条件的物理图像上的差异。
+
+  \item 侧面绝热的均匀细杆，$0 \leqslant x \leqslant l$，其导热系数为 $\kappa$，初始温度为 $T_0$，其两端保持不变的温度：$u(0,t) = T_1$，$u(l,t) = T_2$，$T_1, T_2$ 均为常数。求杆上的温度分布随时间的变化关系。当 $t \to \infty$ 时，给出杆上的温度分布的表达式，并解释这一结果在物理上的合理性及其满足的物理定律。
+
+  \item 铀块中中子的扩散、吸收的增殖反应如习题 13.4 所述。试求一维细铀杆的临界长度。临界长度是指当铀杆超过这一长度时，杆中的中子浓度随时间而增长致使铀块产生爆炸。这里忽略杆的过中心轴剖面的对角线长度与杆的长度之差。
+
+  \item 厚度为 $l$ 的单晶硅片置于充满杂质的环境中，杂质从硅片的两表面向里扩散，假设硅片两表面杂质浓度保持恒定的 $N_0$，杂质在硅片中的扩散系数为 $D$，求解此扩散问题。并说明扩散的时间与扩散系数 $D$ 及厚度 $l$ 的关系。当 $t$ 较大时，化简所得的结果。
+
+  \item 在矩形区域 $0 < x < a,\ 0 < y < b$ 上求解 Laplace 方程
+  \[
+    \nabla^2 u(x,y) = 0
+  \]
+  使其满足边界条件：
+  \[
+    \begin{cases}
+      u(0,y) = Ay(b - y), & u(a,y) = 0, \\
+      u(x,0) = B\sin\dfrac{\pi x}{a}, & u(x,b) = 0,
+    \end{cases}
+  \]
+  其中 $A, B$ 为常数。
+
+  \item 在量子物理学中，空间中自由粒子可视为 de Broglie（德布罗意）波，被称为物质波，用 $\psi(\boldsymbol{r},t)$ 来描述，它满足如下 Schrödinger（薛定谔）方程（量子波动方程）
+  \[
+    \mathrm{i}\hbar \frac{\partial}{\partial t}\psi(\boldsymbol{r},t) = -\frac{\hbar^2}{2m}\nabla^2 \psi(\boldsymbol{r},t)
+  \]
+  其中 $\hbar$ 为 Planck（普朗克）常数，$m$ 为粒子质量。我们把粒子看作在一个三边长为 $L$ 的正立方体 $\left(-\dfrac{L}{2} \leqslant x \leqslant \dfrac{L}{2},\ -\dfrac{L}{2} \leqslant y \leqslant \dfrac{L}{2},\ -\dfrac{L}{2} \leqslant z \leqslant \dfrac{L}{2}\right)$ 中的三维波动，且这一波动满足周期性边界条件，试求解这一波动。
+\end{enumerate}

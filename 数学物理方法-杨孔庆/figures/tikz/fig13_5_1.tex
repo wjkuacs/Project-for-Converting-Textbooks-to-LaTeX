@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Stealth, line width=0.7pt, font=\small]
+  \coordinate (O) at (0,0);
+  \draw[->] (O) -- (-1.25, -1.05) node[left, inner sep=2pt] {$x$};
+  \draw[->] (O) -- (2.85, 0) node[below, inner sep=2pt] {$y$};
+  \draw[->] (O) -- (0, 2.55) node[left, inner sep=2pt] {$z$};
+  \node[below right, font=\footnotesize] at (O) {$O$};
+
+  % 外区域 Omega
+  \draw[line width=0.85pt]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (2.15, 1.25) (1.72, 2.25) (0.62, 2.22) (0.45, 1.32) (0.72, 0.42) (1.75, 0.62)
+    };
+  \node[font=\footnotesize] at (1.68, 1.78) {$\Omega$};
+
+  % 大球 S_R 与小球 S_delta
+  \coordinate (P) at (1.22, 1.22);
+  \draw[line width=0.75pt] (P) circle (0.60cm);
+  \draw[dashed, line width=0.65pt] (P) circle (0.20cm);
+  \fill (P) circle (1.1pt) node[right, font=\footnotesize, inner sep=1pt] {$P$};
+
+  \draw[->, thin] (P) -- ++(-0.56, -0.22) node[midway, above, font=\footnotesize, inner sep=0.5pt] {$R$};
+  \node[above, font=\footnotesize, inner sep=0.8pt] at (1.22, 1.42) {$S_\delta$};
+  \node[below right, font=\footnotesize, inner sep=0.8pt] at (1.55, 0.80) {$S_R$};
+  \node[font=\footnotesize] at (1.02, 0.88) {$\Omega'$};
+\end{tikzpicture}

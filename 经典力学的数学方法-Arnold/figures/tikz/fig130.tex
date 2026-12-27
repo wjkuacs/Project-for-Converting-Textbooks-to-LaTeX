@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0, font=\small]
+  % Axes
+  \draw[->, thick] (-0.3,0) -- (4.7,0) node[right] {$\theta$};
+  \draw[->, thick] (0,-0.3) -- (0,2.85) node[above] {$U_{\mathrm{eff}}$};
+
+  % Vertical asymptote at theta = pi (x = 4.2)
+  \draw[dashed, gray] (4.2,0) -- (4.2,2.6);
+  \node[below] at (4.2,0) {$\pi$};
+  \node[below left] at (0,0) {$0$};
+
+  % Clip curve vertically to fit neatly within [0, 2.55]
+  \begin{scope}
+    \clip (0.05,-0.05) rectangle (4.15,2.58);
+    \draw[very thick, blue!75!black, domain=0.42:3.78, samples=180]
+      plot (\x, {0.55*(cos(76) - cos(\x*180/4.2))^2 / (sin(\x*180/4.2))^2});
+  \end{scope}
+
+  % Minimum theta_0
+  \fill[red!75!black] (1.773,0) circle (1.8pt) node[below, black, inner sep=3pt] {$\theta_0$};
+\end{tikzpicture}

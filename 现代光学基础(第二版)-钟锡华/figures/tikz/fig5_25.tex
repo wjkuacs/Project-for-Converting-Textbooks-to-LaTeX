@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=0.98,>=Stealth,font=\small]
+% (a) Zero-order interference along a crystal line (cone of equal optical path)
+\begin{scope}[shift={(0,0)}]
+  \draw[->] (-0.2,0) -- (2.9,0) node[right] {$x$};
+  \draw[->] (0.3,-0.3) -- (1.8,1.2) node[above right] {$y$};
+  \foreach \t in {0,0.35,0.7,1.05} {
+    \fill[blue!75!black] ({0.45+\t*0.95},{\t*0.7}) circle (1.9pt);
+  }
+  % Incident rays perpendicular to y-line
+  \draw[->,red!70!black] (-0.35,0.95) -- (0.45,0.0);
+  \draw[->,red!70!black] (0.0,1.2) -- (0.78,0.24);
+  % Diffracted rays perpendicular to y-line at various theta'
+  \draw[->,green!55!black] (0.45,0) -- (1.9,0.25) node[right,font=\scriptsize] {$1'$};
+  \draw[->,green!55!black] (0.78,0.24) -- (2.23,0.49) node[right,font=\scriptsize] {$2'$};
+  \draw[->,green!55!black] (1.11,0.49) -- (2.56,0.74) node[right,font=\scriptsize] {$3'$};
+  \node[below] at (1.3,-0.75) {(a) 线内点间干涉的零级方向};
+\end{scope}
+
+% (b) Reflection law from crystal plane
+\begin{scope}[shift={(5.4,0)}]
+  \draw[very thick,black!80] (-0.6,0) -- (3.0,0) node[right] {$x$};
+  \fill (0.3,0) circle (2pt) node[below] {$A_1$};
+  \fill (2.1,0) circle (2pt) node[below] {$D$};
+  % Incident rays at grazing angle theta
+  \draw[->,red!70!black,thick] (-0.5,0.9) -- (0.3,0);
+  \draw[->,red!70!black,thick] (0.9,1.35) -- (2.1,0);
+  % Reflected rays at angle theta'
+  \draw[->,blue!75!black,thick] (0.3,0) -- (1.5,1.35);
+  \draw[->,blue!75!black,thick] (2.1,0) -- (2.9,0.9);
+  % Path difference perpendiculars
+  \draw[dashed] (0.3,0) -- (1.5,0.68);
+  \draw[dashed] (2.1,0) -- (0.9,0.68);
+  \node[font=\footnotesize] at (-0.1,0.18) {$\theta$};
+  \node[font=\footnotesize] at (2.55,0.18) {$\theta'$};
+  \draw[thin] (-0.25,0) arc (180:132:0.55);
+  \draw[thin] (2.65,0) arc (0:48:0.55);
+  \node[below] at (1.2,-0.75) {(b) 面内线间干涉的零级方向——反射定理};
+\end{scope}
+\end{tikzpicture}

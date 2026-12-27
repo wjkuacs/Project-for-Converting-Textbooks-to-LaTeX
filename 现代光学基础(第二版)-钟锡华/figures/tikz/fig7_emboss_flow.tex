@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  node distance=0.85cm,
+  >=Stealth,
+  stepbox/.style={
+    draw,
+    thick,
+    rectangle,
+    minimum width=1.65cm,
+    minimum height=1.1cm,
+    align=center,
+    fill=blue!5,
+    rounded corners=2pt,
+    font=\small
+  }
+]
+  \node[stepbox] (s1) {制作\\全息母版};
+  \node[stepbox, right=of s1] (s2) {电铸\\镍版};
+  \node[stepbox, right=of s2] (s3) {模\\压};
+  \node[stepbox, right=of s3] (s4) {复\\合};
+  \node[stepbox, right=of s4] (s5) {模\\切};
+
+  \draw[->, thick] (s1) -- (s2);
+  \draw[->, thick] (s2) -- (s3);
+  \draw[->, thick] (s3) -- (s4);
+  \draw[->, thick] (s4) -- (s5);
+\end{tikzpicture}

@@ -1,0 +1,208 @@
+\chapter{代数流形上的辛构造}
+\label{app:03}
+
+经典力学中的辛流形最常见的是拉格朗日力学系的相空间，即构形空间的余切丛。
+
+完全不同的一系列辛空间出现在代数几何中。
+
+例如任意的光滑复代数流形（由一族复射影空间中的多项式方程给出）都有自然的辛构造。
+
+代数流形上辛构造的作法是基于这样一件事，即复射影空间本身就有特殊的辛构造，具体说就是其厄米特构造的虚部。
+
+\section*{A\quad 复射影空间的厄米特构造}
+
+回忆一下，$n$ 维复射影空间 $CP^n$ 就是 $(n+1)$ 维复矢量空间 $\C^{n+1}$ 中过 $O$ 的复直线所成的流形。为在 $CP^n$ 上作一个辛构造，我们要用相应矢量空间 $\C^{n+1}$ 中的厄米特构造。
+
+复矢量空间上的厄米特数量积（厄米特构造）就是一对矢量的复线性函数，且（1）它对第一个矢量是线性的而对第二个是反线性（即共轭线性）的，（2）交换变元位置时它变为共轭值，（3）当矢量相等时就成为正定实二次型：
+\[
+  \langle \lambda\xi, \eta \rangle = \lambda\langle \xi, \eta \rangle, \qquad
+  \langle \eta, \xi \rangle = \overline{\langle \xi, \eta \rangle}, \qquad
+  \langle \xi, \xi \rangle > 0 \quad \text{当 } \xi \neq 0 \text{ 时。}
+\]
+
+厄米特数量积的一个例子是
+\begin{equation}\label{eq:app03-1}
+  \langle \xi, \eta \rangle = \sum \xi_k \overline{\eta}_k,
+\end{equation}
+这里 $\xi_k, \eta_k$ 是 $\xi, \eta$ 在某基底下的坐标。
+
+总存在一个基底使厄米特数量积成~\eqref{eq:app03-1}~形，这个基底称为\textbf{厄米特-标准正交基底}。
+
+厄米特数量积的实部和虚部都是实双线性型，前者是对称的，后者斜对称，二者都是非蜕化的：
+\[
+  \langle \xi, \eta \rangle = (\xi, \eta) + \mathrm{i}[\xi, \eta], \qquad
+  (\xi, \eta) = (\eta, \xi), \qquad
+  [\xi, \eta] = -[\eta, \xi].
+\]
+二次型 $(\xi, \xi)$ 是正定的。
+
+这样，复矢量空间上的厄米特构造 $\langle\,,\,\rangle$ 给出一个欧氏构造 $(\,,\,)$ 和一个辛构造 $[\,,\,]$。这两个构造与复构造的关系是
+\[
+  [\xi, \eta] = (\xi, \mathrm{i}\eta).
+\]
+
+现在我们要在复射影空间上定义一个黎曼度量。为此，考虑相应矢量空间 $\C^{n+1}$ 中的单位球面
+\[
+  S^{2n+1} = \{z \in \C^{n+1} : \langle z, z \rangle = 1\},
+\]
+这个球面从 $\C^{n+1}$ 中继承了黎曼度量。每个过 $O$ 点的复直线与此球面交在一个大圆上。
+
+\begin{definition}
+  复射影空间中两点的距离就是单位球面上相应大圆之间的距离。
+\end{definition}
+
+我们要注意，这两个大圆在以下意义下是平行的，即从一圆上任一点到另一圆的距离是相同的（证：用 $\mathrm{e}^{\mathrm{i}\varphi}$ 乘 $z$ 保持球面上的度量）。这个情况使我们能立刻写出复射影空间按以上作法定义的黎曼度量的显式~\eqref{eq:app03-2}。
+
+事实上，令 $p$ 表示将矢量空间 $\C^{n+1}$ 之点 $z \neq 0$ 变为过 $O, z$ 的复直线的映射：
+\[
+  p: \C^{n+1} \setminus O \to CP^n.
+\]
+每一个在点 $pz$ 切于 $CP^n$ 的矢量 $\zeta$ 都可以（用多种方式）表为在 $z$ 点的一个矢量的象：在此映射下
+\[
+  \zeta = p_* \xi, \qquad \xi \in T\C^{n+1}_z.
+\]
+
+\begin{theorem}
+  矢量 $\zeta$ 在以上定义的黎曼度量下长度的平方是
+  \begin{equation}\label{eq:app03-2}
+    \dd s^2(\zeta) = \frac{\langle \xi, \xi \rangle \langle z, z \rangle - \langle \xi, z \rangle \langle z, \xi \rangle}{\langle z, z \rangle^2}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  先设 $z$ 点在单位球面 $S^{2n+1}$ 上。
+
+  把矢量 $\xi$ 分解为两个分量：一在由 $z$ 决定的复直线上，另一在其厄米特正交方向上。注意对矢量 $z$ 的厄米特正交即对 $z$ 与 $\mathrm{i}z$ 二者同时为欧氏正交。矢量 $z$ 是球面 $S^{2n+1}$ 在 $z$ 点的欧氏法矢量。矢量 $\mathrm{i}z$ 切于球面与过 $z$ 的复直线交成的圆。所以 $\xi$ 的与 $z$ 厄米特正交的分量 $\eta$ 切于球面 $S^{2n+1}$ 而且与球面交直线 $pz$ 所成的圆欧氏正交。
+
+  由 $CP^n$ 上度量的定义，矢量 $\zeta$ 之黎曼长度平方等于 $\xi$ 的与 $z$ 厄米特正交的分量 $\eta$ 的欧氏长度平方。
+
+  我们来计算 $\xi$ 的厄米特正交于 $z$ 的分量 $\eta$。把分解式写为
+  \[
+    \xi = c z + \eta, \qquad \text{其中 } \langle \eta, z \rangle = 0.
+  \]
+  与 $z$ 作厄米特乘积，我们得到
+  \[
+    \langle \xi, z \rangle = c \langle z, z \rangle,
+  \]
+  所以
+  \[
+    \eta = \frac{\langle z, z \rangle \xi - \langle \xi, z \rangle z}{\langle z, z \rangle}.
+  \]
+  计算矢量的厄米特平方，我们得到 $\langle \eta, \eta \rangle = \langle \eta, \xi \rangle$ 而
+  \[
+    \langle \eta, \eta \rangle = \frac{\langle z, z \rangle \langle \xi, \xi \rangle - \langle \xi, z \rangle \langle z, \xi \rangle}{\langle z, z \rangle}.
+  \]
+  于是对单位球面上的 $z$ 证明了式~\eqref{eq:app03-2}。注意，用位似变换 $z \to z / |z|$ 就可得到一般情况之证。
+\end{proof}
+
+注意，我们的作法不仅使我们能在 $CP^n$ 的切空间上定义一个欧氏构造，还可定义厄米特构造。考虑在切空间 $T\C^{n+1}_z$ 中与 $z$ 厄米特正交的分量 $H$，$z \in S^{2n+1}$。映射 $p_*: H \to T(CP^n)_{pz}$ 将 $H$ 同构（上已证明）映到 $CP^n$ 的切空间上，而由 $H$ 带过去了厄米特构造。
+
+很清楚，由此厄米特构造给出的数量平方就是~\eqref{eq:app03-2}。所以，不需进一步计算即知 $CP^n$ 的切空间上的厄米特构造是
+\begin{equation}\label{eq:app03-3}
+  \langle \zeta_1, \zeta_2 \rangle = \frac{\langle \xi_1, \xi_2 \rangle \langle z, z \rangle - \langle \xi_1, z \rangle \langle z, \xi_2 \rangle}{\langle z, z \rangle^2},
+\end{equation}
+$\xi_1, \xi_2$ 是 $T\C^{n+1}_z$ 中适合 $p_* \xi_k = \zeta_k \in T(CP^n)_{pz}$ 的任意矢量。我们要注意，在公式~\eqref{eq:app03-3} 中点 $z$ 不一定在单位球面上。
+
+在 $CP^n$ 的切空间上作出的欧氏构造和厄米特构造~\eqref{eq:app03-2} 和~\eqref{eq:app03-3} 并非在流形 $CP^n$ 的所有射影变换下都是不变的，而只在由矢量空间 $\C^{n+1}$ 的酉变换（保持厄米特构造）所给出的射影变换下不变。
+
+\section*{B\quad 复射影空间的辛构造}
+
+我们考虑厄米特形式~\eqref{eq:app03-3} 的虚部，并加上系数 $-\frac{1}{\pi}$（加这个系数的理由在 C 问题~1 中解释）：
+\begin{equation}\label{eq:app03-4}
+  \Omega(\zeta_1, \zeta_2) = -\frac{1}{\pi}\operatorname{Im}\langle \zeta_1, \zeta_2 \rangle.
+\end{equation}
+和任意厄米特形式的虚部一样，复射影空间的切空间上的实双线性形式 $\Omega$ 是斜对称非蜕化的。
+
+\begin{theorem}
+  $2$-微分形式 $\Omega$ 在复射影空间上给出一个辛构造。
+\end{theorem}
+
+\begin{proof}
+  我们只需验证 $\Omega$ 是闭的。
+
+  考虑形式 $\Omega$ 的外微分 $\dd\Omega$。$CP^n$ 上这个 $3$-微分形式对 $\C^{n+1}$ 中的酉变换诱导出的映射是不变的。由此可知它等于零。
+
+  要看到这点，我们看 $CP^n$ 在某点 $z$ 的切空间的厄米特标准正交基底 $e_1, \dots, e_n$。矢量 $e_1, \dots, e_n$，$\mathrm{i}e_1, \dots, \mathrm{i}e_n$ 构成一个欧氏标准正交 $\R$-基底。我们要证明 $\dd\Omega$ 在这个 $\R$-基底的任意三个矢量上之值为零。（我们设 $n > 1$，$n = 1$ 时没有什么要证。）
+
+  % 校订注：原中译本此处误印作“辛变换”，实应为“酉变换”（见前文酉不变性）
+  注意在此 $\R$-基底的任意三个 $\R$-基底矢量中至少有一个厄米特正交于另外两个。记它为 $e$。容易作出空间 $\C^{n+1}$ 的一个酉变换使之在 $CP^n$ 上诱出一个运动，保持点 $z$ 和 $e$ 的厄米特正交补，但改变 $e$ 之方向。
+
+  由 $\Omega$ 之不变性知道 $\dd\Omega$ 在三个矢量 $e, f, g$ 上之值等于它在 $-e, f, g$ 上之值，所以此值为零。
+\end{proof}
+
+\par\smallskip\noindent\textbf{注}\quad 复射影空间中同样的辛构造的另一个作法如下。考虑一个具有 $(n+1)$ 维构形空间的数学摆的小振动。用能量的积分使此力学系的自由度减少 $1$。这个运算后所得相空间即 $CP^n$，而其上的辛构造与上面作的只差一个因子。
+
+在 $CP^n$ 上作辛构造的另一个方法要用到以下事实：即此空间可以看作是一个李群的余伴随表示的一个轨道，而在每一个这样的轨道上总有一个标准的辛构造（见附录~2A）。我们可取一个 $(n+1)$ 维复空间的酉（即保持厄米特度量的）算子群作为这个李群。这时余伴随表示和伴随表示的轨道一样。在伴随表示中对一超平面作反射（第一坐标变号而其余坐标不变），这个算子的轨道就是 $CP^n$，因为反射算子是由正交于此超平面的复直线决定的。
+
+\section*{C\quad 代数流形上的辛构造}
+
+我们现在将在复射影空间的任意复子流形 $M$ 上得到一个辛构造。令 $j: M \to CP^n$ 是此子流形到复射影空间中的嵌入。射影空间中的黎曼构造、厄米特构造和辛构造都在 $M$ 上诱导出相应的构造。例如 $M$ 上的辛构造是由下式给出的：
+\[
+  \Omega_M = j^* \Omega.
+\]
+
+\begin{theorem}
+  微分形式 $\Omega_M$ 在 $M$ 上给出一个辛构造。
+\end{theorem}
+
+\begin{proof}
+  $2$-形式 $\Omega_M$ 之非蜕化性可由 $M$ 是复子流形这一事实得出。事实上由 $CP^n$ 之黎曼度量诱导的二次型 $(\xi, \xi) = \Omega_M(\xi, \mathrm{i}\xi)$ 是正定的。所以双线性形式 $(\xi, \eta) = \Omega_M(\xi, \mathrm{i}\eta)$ 是非蜕化的。因为形式 $\Omega$ 为闭，所以 $\Omega_M$ 也是闭的。
+\end{proof}
+
+\par\smallskip\noindent\textbf{注}\quad 和对复射影空间一样，可以在它的复子流形之切空间上定义厄米特构造；辛构造是其虚部。
+
+若一复流形的厄米特度量之虚部是闭形式（即辛构造），则称此流形为\textbf{凯勒（K\"ahler）流形}，其厄米特度量称为一个\textbf{凯勒度量}。关于凯勒流形的几何学已得到了许多重要结果；特别是它们有引人注目的拓扑性质（例如可见 A.~Weil,~[1]）。
+
+并非一切辛流形都有凯勒构造。
+
+\begin{arnoldprob}[1]
+  计算射影直线 $CP^1$ 的仿射区图 $w = z_1 : z_0$ 上的辛构造。
+\end{arnoldprob}
+
+% 校订注：原中译本漏印分母平方，已补正为 (1 + x^2 + y^2)^2
+\par\smallskip\noindent\textbf{答}\quad $\Omega = (1/\pi)(\dd x \wedge \dd y)/(1 + x^2 + y^2)^2$，这里 $w = x + \mathrm{i}y$。形式 $\Omega$ 的定义中的系数是选得使可得出复直线的通常定向 $(\dd x \wedge \dd y)$ 而 $\Omega$ 在整个射影直线上的积分为 $1$。
+
+\begin{arnoldprob}[2]
+  证明射影空间 $CP^n = \{(z_0 : z_1 : \dots : z_n)\}$ 的仿射区图 $w_k = z_k z_0^{-1}$（$k = 1, \dots, n$）上的辛构造 $\Omega$ 可由下式给出：
+  % 校订注：原中译本分母误印作 \sum_{k=0}^n (w_k \overline{w}_k)^2，已校订为 (\sum_{k=0}^n w_k \overline{w}_k)^2
+  \[
+    \Omega = \frac{\mathrm{i}}{2\pi}\,\frac{\displaystyle\sum_{0 \leqslant k < l \leqslant n} (w_k \,\dd w_l - w_l \,\dd w_k) \wedge (\overline{w}_k \,\dd\overline{w}_l - \overline{w}_l \,\dd\overline{w}_k)}{\displaystyle\left(\sum_{k=0}^n w_k \overline{w}_k\right)^2}.
+  \]
+\end{arnoldprob}
+
+\par\smallskip\noindent\textbf{注}\quad 复空间上的复值微分形式（如 $\dd w_k$ 和 $\dd\overline{w}_k$）定义为切矢量的复线性函数；若 $w_k = x_k + \mathrm{i}y_k$，则
+\[
+  \dd w_k = \dd x_k + \mathrm{i}\,\dd y_k, \qquad \dd\overline{w}_k = \dd x_k - \mathrm{i}\,\dd y_k.
+\]
+$\C^n$ 上的这种形式的空间具有复维数 $2n$；例如 $2n$ 个形式 $\dd w_k, \dd\overline{w}_k$（$k = 1, \dots, n$）构成一个复基底；$2n$ 个形式 $\dd x_k, \dd y_k$ 亦然。
+
+外乘积按通常方式定义，服从通常的规则。例如
+\[
+  \dd w \wedge \dd\overline{w} = (\dd x + \mathrm{i}\,\dd y) \wedge (\dd x - \mathrm{i}\,\dd y) = -2\mathrm{i}\,\dd x \wedge \dd y.
+\]
+令 $f$ 是 $\C^n$ 上的实变量光滑函数（一般是复值的）。这种函数的一个例子是 $|w|^2 = \sum w_k \overline{w}_k$。函数 $f$ 的微分是一个复 $1$-形式，所以可以按基底 $\dd w_k, \dd\overline{w}_k$ 分解。这一分解的系数称为“对 $w_k$”和“对 $\overline{w}_k$”的偏导数：
+\[
+  \dd f = \frac{\partial f}{\partial w}\,\dd w + \frac{\partial f}{\partial \overline{w}}\,\dd\overline{w}.
+\]
+在计算外导数时把 $\dd$ 分成对变量 $w$ 的微分 $\dd'$ 和对变量 $\overline{w}$ 的微分 $\dd''$ 是方便的，于是 $\dd = \dd' + \dd''$。
+
+例如对于函数 $f$
+\[
+  \dd' f = \frac{\partial f}{\partial w}\,\dd w, \qquad \dd'' f = \frac{\partial f}{\partial \overline{w}}\,\dd\overline{w}.
+\]
+对于 $1$-微分形式
+\[
+  \omega = \sum a_k \,\dd w_k + b_k \,\dd\overline{w}_k,
+\]
+算子 $\dd'$ 和 $\dd''$ 可以类似定义：
+\begin{align*}
+  \dd' \omega &= \sum \dd' a_k \wedge \dd w_k + \dd' b_k \wedge \dd\overline{w}_k, \\
+  \dd'' \omega &= \sum \dd'' a_k \wedge \dd w_k + \dd'' b_k \wedge \dd\overline{w}_k.
+\end{align*}
+
+\begin{arnoldprob}[3]
+  证明在射影空间 $CP^n$ 的仿射区图（$w_k = z_k z_0^{-1}$）上的辛构造可由下式给出：
+  \[
+    \Omega = \frac{\mathrm{i}}{2\pi}\,\dd'\dd'' \ln \sum_{k=0}^n |w_k|^2.
+  \]
+\end{arnoldprob}

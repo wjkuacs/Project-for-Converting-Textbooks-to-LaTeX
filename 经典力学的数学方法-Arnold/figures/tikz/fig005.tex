@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 左侧：静止质点组的世界线
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, thick, black!80] (0, 0) -- (0, 2.45) node[above=1pt] {$\bm{x}$};
+    \draw[->, thick, black!80] (0, 0) -- (2.35, 0) node[right=1pt] {$t$};
+    \foreach \y in {0.38, 0.78, 1.18, 1.58} {
+      \draw[very thick, blue!75!black] (0, \y) -- (1.92, \y);
+    }
+  \end{scope}
+
+  % 中间：伽里略变换箭头
+  \draw[->, very thick, black!80] (2.82, 1.08) -- (3.78, 1.08);
+
+  % 右侧：经匀速运动伽里略变换后的世界线
+  \begin{scope}[shift={(4.30,0)}]
+    \draw[->, thick, black!80] (0, 0) -- (0, 2.45) node[above=1pt] {$\bm{x}$};
+    \draw[->, thick, black!80] (0, 0) -- (2.35, 0) node[right=1pt] {$t$};
+    \foreach \y in {0.38, 0.78, 1.18, 1.58} {
+      \draw[very thick, blue!75!black] (0, \y) -- (1.92, \y + 0.78);
+    }
+  \end{scope}
+  \path (0, -0.18);
+\end{tikzpicture}

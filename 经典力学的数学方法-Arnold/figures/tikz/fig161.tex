@@ -1,0 +1,48 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Convex pentagon triangulated from an interior vertex into 5 simplices
+  \coordinate (C) at (1.7,1.4);
+  \coordinate (V1) at (0.3,0.4);
+  \coordinate (V2) at (2.4,0.1);
+  \coordinate (V3) at (3.4,1.35);
+  \coordinate (V4) at (2.3,2.7);
+  \coordinate (V5) at (0.45,2.25);
+
+  \fill[blue!5] (V1) -- (V2) -- (V3) -- (V4) -- (V5) -- cycle;
+  % Interior edges
+  \foreach \v in {V1,V2,V3,V4,V5} {
+    \draw[thin, blue!60!black] (C) -- (\v);
+  }
+  % Outer boundary with counterclockwise arrows
+  \draw[thick, blue!75!black,
+    postaction={decorate},
+    decoration={markings,
+      mark=at position 0.5 with {\arrow{Stealth}}
+    }] (V1) -- (V2);
+  \draw[thick, blue!75!black,
+    postaction={decorate},
+    decoration={markings,
+      mark=at position 0.5 with {\arrow{Stealth}}
+    }] (V2) -- (V3);
+  \draw[thick, blue!75!black,
+    postaction={decorate},
+    decoration={markings,
+      mark=at position 0.5 with {\arrow{Stealth}}
+    }] (V3) -- (V4);
+  \draw[thick, blue!75!black,
+    postaction={decorate},
+    decoration={markings,
+      mark=at position 0.5 with {\arrow{Stealth}}
+    }] (V4) -- (V5);
+  \draw[thick, blue!75!black,
+    postaction={decorate},
+    decoration={markings,
+      mark=at position 0.5 with {\arrow{Stealth}}
+    }] (V5) -- (V1);
+
+  % Small counterclockwise orientation arcs inside each triangle
+  \foreach \pt in {(1.45,0.68), (2.45,0.95), (2.42,1.85), (1.42,2.08), (0.85,1.35)} {
+    \draw[->, thin, red!70!black] \pt ++(0.18,0) arc (0:290:0.18);
+  }
+  \fill (C) circle (1.4pt);
+  \node[above right] at (3.2,2.2) {$D$};
+\end{tikzpicture}

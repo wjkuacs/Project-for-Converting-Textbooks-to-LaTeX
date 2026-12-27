@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.0]
+  % Vertical subspace P (q = 0)
+  \draw[very thick, ->] (0,0) -- (0,2.2) node[above] {$P$};
+
+  % Image subspace SP
+  \draw[very thick, blue!75!black, ->] (0,0) -- (2.2,1.25) node[right, black] {$SP$};
+
+  % Curved arrow S from P to SP
+  \draw[->] (0.08,1.55) to[bend left=25] node[above right] {$S$} (1.35,0.85);
+
+  % Vertical direction \bar{\sigma} and projection arrow T
+  \draw[dashed, gray!80] (0,0) -- (0,-1.55);
+  \node[left] at (-0.05,-1.1) {$\bar{\sigma}$};
+  \draw[->, thick] (1.15,0.45) -- (1.15,-0.95) node[midway, right] {$T$};
+
+  % Horizontal coordinate plane \sigma below
+  \fill[blue!8, opacity=0.7] (-0.3,-1.85) -- (1.9,-1.85) -- (2.45,-1.15) -- (0.25,-1.15) -- cycle;
+  \draw[thick] (-0.3,-1.85) -- (1.9,-1.85) -- (2.45,-1.15) -- (0.25,-1.15) -- cycle;
+  \node[left] at (-0.2,-1.65) {$\sigma$};
+\end{tikzpicture}

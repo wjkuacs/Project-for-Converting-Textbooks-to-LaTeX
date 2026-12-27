@@ -1,0 +1,39 @@
+\begin{tikzpicture}[>=Stealth, font=\scriptsize]
+  \draw[dashed, gray] (-4.4,0) -- (4.4,0);
+  % Annular diaphragm
+  \draw[very thick] (-3.8,-1.0) -- (-3.8,-0.65);
+  \draw[very thick] (-3.8,-0.38) -- (-3.8,0.38);
+  \draw[very thick] (-3.8,0.65) -- (-3.8,1.0);
+  \node[below, align=center] at (-3.8,-1.02) {环状\\光阑};
+
+  % Condenser lens
+  \draw[thick, fill=cyan!10] (-2.5,-1.1) .. controls (-2.3,-0.35) and (-2.3,0.35) .. (-2.5,1.1)
+    .. controls (-2.7,0.35) and (-2.7,-0.35) .. (-2.5,-1.1);
+  \node[below] at (-2.5,-1.12) {聚光镜};
+
+  % Object (phase specimen)
+  \draw[thick, fill=cyan!18] (-1.0,-0.85) rectangle (-0.88,0.85);
+  \node[below] at (-0.94,-0.88) {相位物};
+
+  % Objective lens
+  \draw[thick, fill=cyan!10] (0.5,-1.1) .. controls (0.7,-0.35) and (0.7,0.35) .. (0.5,1.1)
+    .. controls (0.3,0.35) and (0.3,-0.35) .. (0.5,-1.1);
+  \node[below] at (0.5,-1.12) {物镜};
+
+  % Annular phase plate
+  \draw[thick, fill=gray!15] (1.8,-0.95) rectangle (1.92,0.95);
+  \fill[red!65!black] (1.8,0.32) rectangle (1.92,0.52);
+  \fill[red!65!black] (1.8,-0.52) rectangle (1.92,-0.32);
+  \node[below, align=center] at (1.86,-0.98) {环状\\相位板};
+
+  % Image plane
+  \draw[thick] (3.6,-1.0) -- (3.6,1.0);
+  \node[below] at (3.6,-1.02) {像面};
+
+  % Undiffracted rays (solid red)
+  \draw[red!70!black] (-3.8,0.52) -- (-2.5,0.52) -- (-0.94,0) -- (0.5,0.52) -- (1.86,0.42) -- (3.6,-0.35);
+  \draw[red!70!black] (-3.8,-0.52) -- (-2.5,-0.52) -- (-0.94,0) -- (0.5,-0.52) -- (1.86,-0.42) -- (3.6,0.35);
+  % Diffracted rays (dashed blue)
+  \draw[blue!70!black, dashed] (-0.94,0) -- (0.5,0.92) -- (1.86,0.78) -- (3.6,0);
+  \draw[blue!70!black, dashed] (-0.94,0) -- (0.5,-0.92) -- (1.86,-0.78) -- (3.6,0);
+\end{tikzpicture}

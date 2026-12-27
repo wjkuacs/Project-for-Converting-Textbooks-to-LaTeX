@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  % Lower vibrational level v with rotational sublevels J=0..4
+  \node[anchor=east] at (-0.6, 0.0) {$v$};
+  \draw[dashed, gray] (-0.5, 0.0) -- (0.2, 0.0);
+  \node[above] at (0.05, 1.85) {$J$};
+  \foreach \j/\y in {0/0.0, 1/0.16, 2/0.46, 3/0.92, 4/1.52} {
+    \draw[thick] (0.2, \y) -- (6.2, \y);
+    \node[anchor=east, font=\footnotesize] at (0.15, \y) {\j};
+  }
+
+  % Upper vibrational level v' with rotational sublevels J'=0..4
+  \node[anchor=east] at (-0.6, 2.75) {$v'$};
+  \draw[dashed, gray] (-0.5, 2.75) -- (0.2, 2.75);
+  \node[above] at (0.05, 4.65) {$J'$};
+  \foreach \j/\y in {0/2.75, 1/2.91, 2/3.21, 3/3.67, 4/4.27} {
+    \draw[thick] (0.2, \y) -- (6.2, \y);
+    \node[anchor=east, font=\footnotesize] at (0.15, \y) {\j};
+  }
+
+  % P branch (Delta J = -1): J -> J-1
+  \node[above] at (1.6, 4.55) {P支};
+  \foreach \x/\ya/\yb in {0.8/1.52/3.67, 1.35/0.92/3.21, 1.9/0.46/2.91, 2.45/0.16/2.75} {
+    \draw[-Latex, thick, red!75!black] (\x, \ya) -- (\x, \yb);
+    \draw[dashed, gray] (\x, \ya) -- (\x, -0.45);
+  }
+
+  % Missing Q(0) band center dashed line
+  \draw[dashed, gray] (3.1, 0.0) -- (3.1, 2.75);
+  \draw[dashed, gray] (3.1, 0.0) -- (3.1, -0.45);
+
+  % R branch (Delta J = +1): J -> J+1
+  \node[above] at (4.6, 4.55) {R支};
+  \foreach \x/\ya/\yb in {3.75/0.0/2.91, 4.3/0.16/3.21, 4.85/0.46/3.67, 5.4/0.92/4.27} {
+    \draw[-Latex, thick, blue!75!black] (\x, \ya) -- (\x, \yb);
+    \draw[dashed, gray] (\x, \ya) -- (\x, -0.45);
+  }
+
+  % Spectrum strip
+  \fill[black!35] (0.2, -1.25) rectangle (6.2, -0.45);
+  \foreach \x in {0.8, 1.35, 1.9, 2.45, 3.75, 4.3, 4.85, 5.4} {
+    \draw[line width=1.1pt, white] (\x, -1.25) -- (\x, -0.45);
+  }
+  \draw[-Latex, thin] (2.6, -1.55) -- (4.0, -1.55) node[right] {$\tilde{\nu}$};
+\end{tikzpicture}

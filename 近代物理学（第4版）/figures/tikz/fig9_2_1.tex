@@ -1,0 +1,112 @@
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    dot/.style={circle, fill=blue!55!black, inner sep=0pt, minimum size=8pt},
+]
+% ===== (a) J^P = (1/2)^+ 重子八重态 =====
+\begin{scope}[xshift=0cm]
+    % 坐标轴
+    \draw[->, line width=0.6pt] (-2.2, 0) -- (2.3, 0) node[right] {$I_3$};
+    \draw[->, line width=0.6pt] (0, -1.9) -- (0, 2.0) node[right] {$Y$};
+    % 刻度标注
+    \node[right, font=\footnotesize] at (0.05, 1.3) {$+1$};
+    \node[left, font=\footnotesize] at (-0.05, -1.3) {$-1$};
+    \node[below, font=\footnotesize] at (-1.5, -0.18) {$-1$};
+    \node[below, font=\footnotesize] at (1.5, -0.18) {$+1$};
+
+    % 六边形连线
+    \draw[line width=0.7pt, blue!40!black]
+        (-0.75, 1.3) -- (0.75, 1.3) -- (1.5, 0) -- (0.75, -1.3) -- (-0.75, -1.3) -- (-1.5, 0) -- cycle;
+
+    % 粒子节点
+    \node[dot] at (-0.75, 1.3) {};
+    \node[left=4pt, font=\footnotesize] at (-0.75, 1.3) {n};
+    \node[above right=2pt, font=\scriptsize] at (-0.75, 1.3) {(udd)};
+
+    \node[dot] at (0.75, 1.3) {};
+    \node[left=4pt, font=\footnotesize] at (0.75, 1.3) {p};
+    \node[above right=2pt, font=\scriptsize] at (0.75, 1.3) {(duu)};
+
+    \node[dot] at (-1.5, 0) {};
+    \node[below=4pt, font=\footnotesize] at (-1.5, 0) {$\Sigma^-$};
+    \node[above=4pt, font=\scriptsize] at (-1.5, 0) {(sdd)};
+
+    % 中心双圆：Λ 与 Σ0
+    \node[dot, minimum size=9pt] at (0, 0) {};
+    \node[above left=4pt, font=\footnotesize] at (-0.05, 0.05) {$\Lambda$};
+    \node[below left=4pt, font=\footnotesize] at (-0.05, -0.05) {$\Sigma^0$};
+    \node[above right=3pt, font=\scriptsize] at (0.05, 0.05) {(uds)};
+    \node[below right=3pt, font=\scriptsize] at (0.05, -0.05) {(sud)};
+
+    \node[dot] at (1.5, 0) {};
+    \node[below=4pt, font=\footnotesize] at (1.5, 0) {$\Sigma^+$};
+    \node[above=4pt, font=\scriptsize] at (1.5, 0) {(suu)};
+
+    \node[dot] at (-0.75, -1.3) {};
+    \node[left=4pt, font=\footnotesize] at (-0.75, -1.3) {$\Xi^-$};
+    \node[above right=2pt, font=\scriptsize] at (-0.75, -1.3) {(dss)};
+
+    \node[dot] at (0.75, -1.3) {};
+    \node[left=4pt, font=\footnotesize] at (0.75, -1.3) {$\Xi^0$};
+    \node[above right=2pt, font=\scriptsize] at (0.75, -1.3) {(uss)};
+
+    % 质量列
+    \node[font=\footnotesize, align=center] at (3.25, 1.8) {质量(MeV)};
+    \node[font=\footnotesize] at (3.25, 1.3) {939};
+    \node[font=\footnotesize, align=center] at (3.25, 0) {1\,106 ($I=0$)\\[-1pt]1\,193 ($I=1$)};
+    \node[font=\footnotesize] at (3.25, -1.3) {1\,381};
+
+    \node[font=\small] at (0.2, -2.35) {(a) $J^P=(1/2)^+$ 的重子八重态};
+\end{scope}
+
+% ===== (b) J^P = 0^- 膺标量介子八重态 =====
+\begin{scope}[xshift=7.4cm]
+    % 坐标轴
+    \draw[->, line width=0.6pt] (-2.2, 0) -- (2.3, 0) node[right] {$I_3$};
+    \draw[->, line width=0.6pt] (0, -1.9) -- (0, 2.0) node[right] {$Y$};
+    % 刻度标注
+    \node[right, font=\footnotesize] at (0.05, 1.3) {$+1$};
+    \node[left, font=\footnotesize] at (-0.05, -1.3) {$-1$};
+    \node[below, font=\footnotesize] at (-1.5, -0.18) {$-1$};
+    \node[below, font=\footnotesize] at (1.5, -0.18) {$+1$};
+
+    % 六边形连线
+    \draw[line width=0.7pt, blue!40!black]
+        (-0.75, 1.3) -- (0.75, 1.3) -- (1.5, 0) -- (0.75, -1.3) -- (-0.75, -1.3) -- (-1.5, 0) -- cycle;
+
+    % 粒子节点
+    \node[dot] at (-0.75, 1.3) {};
+    \node[left=4pt, font=\footnotesize] at (-0.75, 1.3) {$\mathrm{K}^0$};
+    \node[above right=2pt, font=\scriptsize] at (-0.75, 1.3) {$(\mathrm{d}\bar{\mathrm{s}})$};
+
+    \node[dot] at (0.75, 1.3) {};
+    \node[left=4pt, font=\footnotesize] at (0.75, 1.3) {$\mathrm{K}^+$};
+    \node[above right=2pt, font=\scriptsize] at (0.75, 1.3) {$(\mathrm{u}\bar{\mathrm{s}})$};
+
+    \node[dot] at (-1.5, 0) {};
+    \node[above=4pt, font=\scriptsize] at (-1.5, 0) {$\pi^-(\mathrm{d}\bar{\mathrm{u}})$};
+
+    \node[dot, minimum size=9pt] at (0, 0) {};
+    \node[above right=3pt, font=\scriptsize, fill=white, inner sep=0.8pt] at (0.08, 0.35) {$\pi^0\bigl((\mathrm{d}\bar{\mathrm{d}}-\mathrm{u}\bar{\mathrm{u}})/\sqrt{2}\bigr)$};
+    \node[below right=3pt, font=\scriptsize, fill=white, inner sep=0.8pt] at (0.08, -0.35) {$\eta\bigl((\mathrm{d}\bar{\mathrm{d}}+\mathrm{u}\bar{\mathrm{u}}-2\mathrm{s}\bar{\mathrm{s}})/\sqrt{6}\bigr)$};
+
+    \node[dot] at (1.5, 0) {};
+    \node[above=4pt, font=\scriptsize] at (1.5, 0) {$\pi^+(\mathrm{u}\bar{\mathrm{d}})$};
+
+    \node[dot] at (-0.75, -1.3) {};
+    \node[left=4pt, font=\footnotesize] at (-0.75, -1.3) {$\mathrm{K}^-$};
+    \node[above right=2pt, font=\scriptsize] at (-0.75, -1.3) {$(\mathrm{s}\bar{\mathrm{u}})$};
+
+    \node[dot] at (0.75, -1.3) {};
+    \node[left=4pt, font=\footnotesize] at (0.75, -1.3) {$\overline{\mathrm{K}}^0$};
+    \node[above right=2pt, font=\scriptsize] at (0.75, -1.3) {$(\mathrm{s}\bar{\mathrm{d}})$};
+
+    % 质量列
+    \node[font=\footnotesize, align=center] at (3.25, 1.8) {质量(MeV)};
+    \node[font=\footnotesize] at (3.25, 1.3) {494};
+    \node[font=\footnotesize, align=center] at (3.25, 0) {139 ($I=1$)\\[-1pt]548 ($I=0$)};
+    \node[font=\footnotesize] at (3.25, -1.3) {494};
+
+    \node[font=\small] at (0.2, -2.35) {(b) $J^P=0^-$ 的膺标量介子八重态};
+\end{scope}
+\end{tikzpicture}

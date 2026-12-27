@@ -1,0 +1,57 @@
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    fermion/.style={line width=0.8pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt]}}}},
+]
+% ===== (a) 中子的 β 衰变过程 =====
+\begin{scope}[xshift=0cm]
+    % 旁观夸克 u, d
+    \draw[line width=0.75pt] (0, 1.1) -- (3.8, 1.1);
+    \node[left] at (0, 1.1) {u}; \node[right] at (3.8, 1.1) {u};
+    \draw[line width=0.75pt] (0, 0.5) -- (3.8, 0.5);
+    \node[left] at (0, 0.5) {d}; \node[right] at (3.8, 0.5) {d};
+    % 发生衰变的 d -> u
+    \draw[line width=0.75pt] (0, -0.1) -- (1.15, -0.1) -- (3.8, -0.1);
+    \node[left] at (0, -0.1) {d}; \node[right] at (3.8, -0.1) {u};
+
+    % 大括号：n 与 p
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}, line width=0.6pt] (-0.35, 1.18) -- (-0.35, -0.18) node[midway, left=6pt] {n};
+    \draw[decorate, decoration={brace, amplitude=5pt}, line width=0.6pt] (4.15, 1.18) -- (4.15, -0.18) node[midway, right=6pt] {p};
+
+    % 虚 W- 玻色子
+    \coordinate (V1) at (1.15, -0.1);
+    \coordinate (V2) at (2.35, -0.95);
+    \draw[dashed, line width=0.85pt, blue!70!black] (V1) -- (V2) node[midway, below left=-1pt] {$\mathrm{W}^-$};
+    \fill (V1) circle (1.8pt) node[below left=2pt, font=\footnotesize] {$g\cos\theta_{\mathrm{c}}$};
+    \fill (V2) circle (1.8pt) node[below left=2pt, font=\footnotesize] {$g$};
+
+    % 末态 e- 和 \bar{\nu}_e
+    \draw[fermion] (V2) -- (3.8, -0.45) node[right] {$\mathrm{e}^-$};
+    \draw[fermion] (3.8, -1.65) -- (V2);
+    \node[right] at (3.8, -1.65) {$\bar{\nu}_{\mathrm{e}}$};
+
+    \node[font=\small] at (1.9, -2.15) {(a)};
+\end{scope}
+
+% ===== (b) μ+ 的衰变过程 =====
+\begin{scope}[xshift=7.0cm]
+    \coordinate (M1) at (1.0, 1.1);
+    \coordinate (M2) at (2.1, 0.15);
+
+    \draw[fermion] (0, 1.1) -- (M1);
+    \node[left] at (0, 1.1) {$\mu^+$};
+    \draw[fermion] (M1) -- (3.6, 1.1) node[right] {$\bar{\nu}_\mu$};
+
+    % 虚 W+ 玻色子
+    \draw[dashed, line width=0.85pt, blue!70!black] (M1) -- (M2) node[midway, above right=-1pt] {$\mathrm{W}^+$};
+    \fill (M1) circle (1.8pt) node[above=3pt, font=\footnotesize] {$g$};
+    \fill (M2) circle (1.8pt) node[below left=2pt, font=\footnotesize] {$g$};
+
+    % 末态 e+ 和 ν_e
+    \draw[fermion] (M2) -- (3.6, 0.65) node[right] {$\mathrm{e}^+$};
+    \draw[fermion] (3.6, -0.55) -- (M2);
+    \node[right] at (3.6, -0.55) {$\nu_{\mathrm{e}}$};
+
+    \node[font=\small] at (1.8, -2.15) {(b)};
+\end{scope}
+\end{tikzpicture}

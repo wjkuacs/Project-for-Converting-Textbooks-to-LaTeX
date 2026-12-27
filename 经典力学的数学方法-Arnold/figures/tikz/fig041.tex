@@ -1,0 +1,40 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % 坐标轴
+  \draw[->, thick, black!80] (0, 0) -- (5.0, 0) node[right=2pt] {$t$};
+  \draw[->, thick, black!80] (0, 0) -- (0, 3.2) node[above=2pt] {$x$};
+
+  % t_0 和 t_1 辅助竖线
+  \draw[thin, black!65] (0.95, 0) -- (0.95, 1.35);
+  \draw[thin, black!65] (4.05, 0) -- (4.05, 2.35);
+  \node[below=2pt] at (0.95, 0) {$t_0$};
+  \node[below=2pt] at (4.05, 0) {$t_1$};
+
+  % 曲线 \gamma 与 \gamma'
+  \draw[very thick, blue!75!black]
+    (0.95, 1.35) .. controls (1.95, 1.90) and (3.00, 1.55) .. (4.05, 2.35);
+  \draw[very thick, red!70!black]
+    (0.95, 1.35) .. controls (1.85, 2.45) and (3.05, 2.20) .. (4.05, 2.35);
+
+  % 变分竖直箭头
+  \foreach \x/\ya/\yb in {
+    1.35/1.55/1.80,
+    1.75/1.69/2.08,
+    2.15/1.75/2.19,
+    2.55/1.76/2.20,
+    2.95/1.81/2.21,
+    3.35/1.94/2.24,
+    3.70/2.12/2.29
+  }{
+    \draw[->, thin, blue!60!black, >={Stealth[length=3.5pt, width=2.5pt]}] (\x, \ya) -- (\x, \yb);
+  }
+
+  % 端点标注
+  \fill[blue!75!black] (0.95, 1.35) circle (1.6pt);
+  \fill[blue!75!black] (4.05, 2.35) circle (1.6pt);
+  \node[left=3pt] at (0.95, 1.35) {$x_0$};
+  \node[right=3pt] at (4.05, 2.35) {$x_1$};
+
+  % 曲线名称
+  \node[blue!80!black] at (2.55, 1.42) {$\gamma$};
+  \node[red!75!black] at (2.55, 2.52) {$\gamma'$};
+\end{tikzpicture}

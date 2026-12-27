@@ -1,0 +1,26 @@
+% 图 8.5.1  CO 分子基态纯转动吸收谱 (T=300 K, B=1.922 cm^-1, 峰值在 J≈7)
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  \begin{axis}[
+    width=9.6cm,
+    height=5.0cm,
+    xmin=0, xmax=22,
+    ymin=0, ymax=1.18,
+    xlabel={转动量子数 $J$},
+    ylabel={相对吸收强度（玻尔兹曼布居）},
+    xtick={0,2,4,6,7,8,10,12,14,16,18,20},
+    ytick={0,0.5,1.0},
+    axis x line=bottom,
+    axis y line=left,
+    tick align=inside,
+  ]
+    % 玻尔兹曼因子 (2J+1) exp(-hcB J(J+1)/(kT)), hcB/(kT) ≈ 1.922/208.5 = 0.00922
+    % 归一化最大值约为 J=7 时 15*exp(-0.00922*56) = 8.95
+    \addplot[ycomb, very thick, blue!75!black, samples at={0,1,...,21}]
+      {(2*x+1)*exp(-0.00922*x*(x+1))/8.95};
+    % 包络虚线
+    \addplot[domain=0:21, samples=100, dashed, red!75!black]
+      {(2*x+1)*exp(-0.00922*x*(x+1))/8.95};
+    \node[above, font=\scriptsize, red!75!black] at (axis cs:7,1.02) {$J_{\max} \approx 7$};
+    \node[right, font=\scriptsize] at (axis cs:12.5,0.85) {$T = 300\text{ K}$};
+  \end{axis}
+\end{tikzpicture}

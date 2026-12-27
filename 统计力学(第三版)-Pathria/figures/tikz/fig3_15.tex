@@ -1,0 +1,39 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=6.6cm,
+    height=8.4cm,
+    xmin=-1.04, xmax=1.04,
+    ymin=-4.8, ymax=4.8,
+    axis x line=middle,
+    axis y line=middle,
+    axis line style={-},
+    tick style={black, thin},
+    xtick={-1,0,1},
+    xticklabels={$-1$,0,$+1$},
+    ytick={-4,-2,0,2,4},
+    xlabel={$\dfrac{U}{N\varepsilon}\longrightarrow$},
+    xlabel style={at={(0.22,0.48)}, anchor=north},
+    ylabel={},
+    clip=true,
+    samples=180,
+  ]
+    % beta*eps = -arctanh(u) = 0.5 ln((1-u)/(1+u))
+    \addplot[smooth, line width=0.9pt, black, domain=-0.998:0.998]
+      {0.5*ln((1-x)/(1+x))};
+    % kT/eps = 1/(beta*eps) (左侧 u<0, 正温度)
+    \addplot[smooth, line width=0.9pt, black, domain=-0.998:-0.19]
+      {2/ln((1-x)/(1+x))};
+    % kT/eps = 1/(beta*eps) (右侧 u>0, 负温度)
+    \addplot[smooth, line width=0.9pt, black, domain=0.19:0.998]
+      {2/ln((1-x)/(1+x))};
+
+    % 外边框
+    \draw[line width=0.6pt] (axis cs:-1.04,-4.8) rectangle (axis cs:1.04,4.8);
+
+    % 曲线标注
+    \node[rotate=46, font=\footnotesize] at (axis cs:-0.52,2.45) {$kT/\varepsilon$};
+    \node[rotate=-32, font=\footnotesize] at (axis cs:-0.48,0.85) {$\beta\varepsilon$};
+    \node[rotate=-28, font=\footnotesize] at (axis cs:0.50,-0.80) {$\beta\varepsilon$};
+    \node[rotate=58, font=\footnotesize] at (axis cs:0.42,-2.35) {$kT/\varepsilon$};
+  \end{axis}
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % (a) Index ellipsoid of positive uniaxial crystal
+  \begin{scope}[xshift=0cm]
+    \draw[->] (-1.35,0) -- (1.5,0) node[right] {$y$};
+    \draw[->] (0,-1.65) -- (0,1.9) node[above] {$z$};
+    \draw[->] (0,0) -- (-1.05,-0.8) node[below left] {$x$};
+    % Ellipsoid outline (prolate)
+    \draw[thick, blue!70!black] (0,0) ellipse (0.95 and 1.42);
+    % Equator ellipse
+    \draw[thick, blue!70!black] (-0.95,0) arc[start angle=180, end angle=360, x radius=0.95, y radius=0.3];
+    \draw[dashed, blue!70!black] (-0.95,0) arc[start angle=180, end angle=0, x radius=0.95, y radius=0.3];
+    \node[left, font=\scriptsize] at (-0.1,1.02) {$n_{\mathrm{e}}$};
+    \node[right, font=\scriptsize] at (0.38,0.18) {$n_{\mathrm{o}}$};
+    \node[below, font=\scriptsize] at (0.12,-0.32) {$n_{\mathrm{o}}$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    \node[below, font=\small] at (0,-1.95) {(a)};
+  \end{scope}
+
+  % (b) Cross-section ellipse normal to wave normal N
+  \begin{scope}[xshift=5.0cm]
+    \draw[->] (-1.35,0) -- (1.5,0) node[right] {$y$};
+    \draw[->] (0,-1.65) -- (0,1.9) node[above] {$z$};
+    \draw[->] (0,0) -- (-1.05,-0.8) node[below left] {$x$};
+    \draw[thick, blue!70!black] (0,0) ellipse (0.95 and 1.42);
+    \draw[dashed, blue!70!black] (0,0) ellipse (0.95 and 0.3);
+    % Tilted cross-section plane perpendicular to N
+    \begin{scope}[rotate=-30]
+      \fill[red!12, opacity=0.7] (0,0) ellipse (0.98 and 0.42);
+      \draw[thick, red!70!black] (0,0) ellipse (0.98 and 0.42);
+      \draw[->, very thick, red!70!black] (0,0) -- (0.98,0) node[right, font=\scriptsize] {$\bm{D}_{\parallel}$};
+      \draw[->, very thick, blue!70!black] (0,0) -- (0,0.42) node[above left, font=\scriptsize] {$\bm{D}_{\perp}$};
+    \end{scope}
+    % Wave normal N
+    \draw[->, thick] (0,0) -- (0.85,1.47) node[above right, font=\scriptsize] {$\bm{N}$};
+    \node[below, font=\small] at (0,-1.95) {(b)};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,1593 @@
+\chapter{干涉装置与光场时空相干性\quad 激光}
+\label{ch:ch04}
+
+\begin{itemize}
+  \item 4.1 分波前干涉装置 \quad 4.2 光源宽度对干涉场衬比度的影响
+  \item 4.3 光场的空间相干性 \quad 4.4 薄膜干涉 \quad 4.5 迈克耳孙干涉仪
+  \item 4.6 非单色性对干涉场衬比度的影响 \quad 4.7 傅里叶变换光谱仪
+  \item 4.8 光场的时间相干性 \quad 4.9 多光束干涉 法布里-珀罗干涉仪
+  \item 4.10 激光 \quad 4.11 强度相关实验 中子束干涉实验 \quad 习题27道
+\end{itemize}
+
+\section{分波前干涉装置}
+
+\subsection*{概述}
+
+本章将在第2章光波干涉引论的基础上，介绍一些典型的干涉装置和干涉仪及其实际应用，并结合实际干涉装置，阐述两个重要概念，即光场的空间相干性和光场的时间相干性，相应地导出两个反比律公式，以定量地反映光场的时空相干性。
+
+为了消除普通光源发光随机性所导致的场点相位无规律变动的影响，以保证场点相位差的稳定性，通常的办法是借助光学系统，将光源发出的一列光波分解为二，使其经过不同路径后，再重新叠加。由于这两列波来自相同一点源，故它们频率相同，相位差稳定，且存在振动方向一致的平行分量，从而满足相干条件，在重叠区中出现稳定的可观测的干涉场。
+
+使一波列先分解后交叠的方法有两种：
+\begin{enumerate}
+  \item \textbf{分波前法（division of wavefront）}：点光源产生的波前在横向分为两部分，使其分别通过两个光学系统，经衍射、反射、折射或散射而实现交叠，如图~\ref{fig:4.1} 所示。杨氏双孔实验是这类分波前干涉装置的典型代表。
+  \item \textbf{分振幅法（division of amplitude）}：让一束光投射到由透明板制成的分束器，光能流一部分反射，一部分透射，再通过反射镜等一类光学元件，让这两束光发生交叠。在第2章中实现平行光干涉的两种典型光路图，就是这类分振幅干涉装置。本章将要研究的薄膜干涉、迈克耳孙干涉仪和多光束干涉仪，也均系分振幅干涉。
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_1.tex}
+  \caption{分波前干涉的一般性构图}
+  \label{fig:4.1}
+\end{figure}
+
+\subsection*{几种分波前干涉装置}
+
+我们注意到，在图~\ref{fig:4.1} 中出现的两个像点 $S_1, S_2$，它们分别是两部分波前对光学系统 I、II 所成的像。于是，交叠区中的干涉场，可以等效地看作一对相干点源 $S_1, S_2$ 所产生的，如同杨氏双孔干涉场那样。当然，成像不是必要条件，只要实现了分波前再交叠，就有干涉条纹出现于交叠区中。不过，一旦分波前干涉装置可以归结为双像系统或准双像系统，其干涉条纹的具体状态便可直接借用杨氏双孔干涉结果而获得。比如，条纹间距公式 $\Delta x = D\lambda / d$，就可以应用于以下各种分波前干涉装置，这里 $d$ 应该是双像的间距，$D$ 应该是双像至接收屏幕的距离。
+
+\paragraph{(1) 菲涅耳双面镜。}
+如图~\ref{fig:4.2}(a) 所示，(b) 为相应条纹。双面镜之间夹角为 $\alpha$，点源与交棱距离为 $B$，交棱与屏幕距离为 $C$，则其条纹间距公式为
+\begin{equation}
+  \Delta x = \frac{(B+C)\lambda}{2\alpha B}. \tag{4.1}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_2.tex}
+  \caption{菲涅耳双面镜}
+  \label{fig:4.2}
+\end{figure}
+
+\begin{example}[估算菲涅耳双面镜夹角]
+如果要使条纹间距 $\Delta x = 1\,\mathrm{mm}$，设 $B \sim 30\,\mathrm{cm}$，$C \sim 4\,\mathrm{m}$，$\lambda \sim 600\,\mathrm{nm}$。代入 (4.1) 式，得
+\[
+  \alpha = \frac{(B+C)\lambda}{2B\Delta x}
+  = \frac{4.3\times 10^3\,\mathrm{mm}\times 600\,\mathrm{nm}}{2\times 300\times 1\,\mathrm{mm}^2}
+  = 4.3\times 10^{-3}\,\mathrm{rad} \approx 14'.
+\]
+如此小的角度，在实验调节时确要花一番功夫。
+\end{example}
+
+\paragraph{(2) 菲涅耳双棱镜。}
+如图~\ref{fig:4.3}(a) 所示，(b) 为相应条纹。棱镜顶角 $\alpha$ 较小，材料折射率为 $n$，点源与棱镜距离为 $B$，棱镜与屏幕距离为 $C$，则其条纹间距公式为
+\begin{equation}
+  \Delta x = \frac{(B+C)\lambda}{2(n-1)\alpha B}. \tag{4.2}
+\end{equation}
+它表明，点源 $S$ 经双棱镜所形成的一对相干像点源 $S_1, S_2$ 的间隔 $d = 2(n-1)\alpha B$。这可由几何光学方法得以证明，但较为麻烦；如果应用第6章介绍的相因子判断法，便可简捷地导出这个结果。从图中可以看出，棱镜顶角 $\alpha$ 越小，交叠区则越窄。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_3.tex}
+  \caption{菲涅耳双棱镜}
+  \label{fig:4.3}
+\end{figure}
+
+\paragraph{(3) 劳埃德镜（Lloyd mirror）。}
+如图~\ref{fig:4.4}(a) 所示，(b) 为相应条纹。一块平面镜将部分波前反射到屏幕上，以与直接投射来的波前交叠相干。点源与镜面的垂直距离为 $a$，则点源 $S$ 与其镜像点 $S'$ 的间隔 $d = 2a$，故劳埃德镜的条纹间距公式为
+\begin{equation}
+  \Delta x = \frac{D\lambda}{2a}. \tag{4.3}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_4.tex}
+  \caption{劳埃德镜}
+  \label{fig:4.4}
+\end{figure}
+
+在劳埃德镜干涉实验中，有一现象值得一提：如果我们将屏幕向左平移至平面镜边缘。在边缘处 $N$，直射光程等于反射光程，即表观光程差为零。于是，此处是亮纹或是暗纹，就成为反射时是否发生半波损的实验判据。结果是边缘处出现了暗纹。这表明在掠入射时介质界面反射产生相位突变 $\pi$，这与菲涅耳公式导出的结果一致；但是，这不能单独证明在光与屏幕物质的相互作用（散射）过程中光场中的电矢量扮演着主要角色。
+
+\paragraph{(4) 对切透镜（split-lens）。}
+如图~\ref{fig:4.5}(a)、(b)、(c) 依次所示，将一个完整透镜对切成两块，尔后将它们分开，或沿纵向移开少许或沿横向移开少许，这样便可产生一对相干像光源 $S_1$ 与 $S_2$。我们可以根据透镜成像的作图方法，以确定双光束重叠区域，进而分析干涉条纹的主要特征。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_5.tex}
+  \caption{对切透镜}
+  \label{fig:4.5}
+\end{figure}
+
+\subsection*{散斑干涉（speckle interference）}
+
+如图~\ref{fig:4.6} 所示，镜面表面有一些微粒作为散射微粒，在入射光照射下发出球面波，一部分波前直接向上传播，另一部分波前先进入玻璃经背面镜面反射再返回上方空间。这相当于产生了一对相干点源 $S_1$ 与 $S_2$，若在上方用一个透镜或用眼睛接收便可得到一组同心干涉环。很显然，这大量的散射源之间不仅间隔很小，而且横向位置分布无规律，致使这大量的干涉环之间叠加转化为非相干叠加，结果使干涉环变得复杂而呈现散斑图样。% TODO: OCR待核对 (p.162, 散斑干涉段末句被截断)
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_6.tex}
+  \caption{散斑干涉}
+  \label{fig:4.6}
+\end{figure}
+
+\subsection*{两点说明}
+
+对于分波前干涉，在实验观点上还有两点值得说明：
+\begin{enumerate}
+  \item \textbf{狭缝光源}：当我们选用普通准单色光源比如钠光灯或水银灯时，实验上常安排一个单狭缝作为线光源，以增加干涉条纹的亮度。线光源的取向是要讲究的，应使它平行于点源产生的一组干涉直条纹的方向，以使线光源上不同点源产生的一组组条纹之间在横向无位移，否则就将降低干涉场的衬比度，显得模糊不清晰。在图~\ref{fig:4.2}、图~\ref{fig:4.3}、图~\ref{fig:4.4} 装置中狭缝光源应当沿垂直纸面置放。实际上，实验时一方面调节狭缝取向，同时监视条纹的清晰度，以达到最佳状态。当然，现如今有了高亮度的激光束，就不必配置单狭缝作为线光源了。
+  \item \textbf{衍射效应}：从分波前干涉条纹的照片上，可以看到那些亮条纹不是等亮度的，似乎受到了某个函数的调制。这是因为在分波前干涉装置中，其两部分波前面积是受限的，光波衍射不可忽略，尤其是来自镜面边缘或交棱的投影区域，衍射效应更是明显。可以说，分波前干涉场实质上是两个波前衍射场的干涉，其中每个波前的衍射场类似于矩孔菲涅耳衍射。亮纹的不等亮度正是这衍射因子的调制所致。
+\end{enumerate}
+
+\subsection*{干涉条纹的变动}
+
+在干涉装置中，人们不仅关注静态分布，更关注干涉条纹的变动，因为干涉的许多应用正是利用条纹变动的规律。概括地说，三个方面的变化——光路介质条件的变化、装置结构的变更或光波本身的变化——均能使干涉场某观察点处的光程差发生变化 $\delta(\Delta L)$。当
+\begin{equation}
+  \delta(\Delta L) = N\lambda_0, \tag{4.4}
+\end{equation}
+则该处干涉强度 $I(P)$ 变化 $N$ 次，在移动现象中有 $N$ 条条纹经过该处。探讨干涉条纹的变动时，通常通过两种方式解决问题：一是固定干涉场中一个观察点 $P$，观察有多少个条纹经过此点；二是跟踪干涉场中某级条纹（如果允许的话通常跟踪零级条纹），考察它在变动下出现在何方向处。当然，在更普遍的情况下，干涉条纹的间距、取向和形貌都将可能发生变化，那就不是一个简单的条纹移动问题了。不过，公式 (4.4) 却是普遍的，而且它不限于 $N$ 为整数，至于 $N$ 中含非整数零头小数如何确定，那是一个技术问题。公式 (4.4) 是干涉计量学的一个最基本的公式。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_7.tex}
+  \caption{干涉法测定气体折射率}
+  \label{fig:4.7}
+\end{figure}
+
+\begin{example}[干涉法测定气体折射率]
+如图~\ref{fig:4.7} 所示是一种利用干涉现象测定气体折射率的原理性结构。在 $S_1$ 孔后面置放一长度为 $l$ 的透明试管，它有两个开口，待测气体从一端口注入，逐渐将空气从另一端排出。在此充气过程中，可观测到场点 $P$ 处的条纹移动，由条纹移动的最终数目和移动方向，便可推知待测气体的折射率。设 $l = 2.0\,\mathrm{cm}$，条纹移动数目 $N = 20$，且条纹朝上移动，试求待测氯气的折射率（空气折射率为 $n_0 = 1.000276$，光源波长 $\lambda_0 = 589.3\,\mathrm{nm}$）。
+
+\medskip
+\noindent\textbf{解：}观察点 $P$ 处条纹的移动即强度 $I(P)$ 的变化，是由于光程差有了变化 $\delta(\Delta L)$。目前两路光程中，$L_1$ 有变化，而 $L_2$ 无变化，故
+\[
+  \delta(\Delta L) = \delta L_1 = (n - n_0)l = \Delta n\cdot l.
+\]
+根据 (4.4) 式，得
+\[
+  \Delta n = \frac{N\lambda_0}{l} = \frac{20\times 589.3\,\mathrm{nm}}{2.0\times 10^7\,\mathrm{nm}} \approx 5.893\times 10^{-4}.
+\]
+一般而言，仅从强度变化的周期数 $N$，只能确定折射率差值 $\Delta n$。此时待测折射率的取值尚有两种可能：$n = n_0 \pm \Delta n$。目前实验显示条纹向上移动，即近轴低级别条纹移向观察点 $P$，这表明 $P$ 点的条纹级别降低了，光程差减少了，这意味着 $L_1$ 路的光程增加了，从而断定待测折射率 $n > n_0$，即
+\[
+  n = n_0 + \Delta n = 1.000276 + 0.0005893 = 1.0008653.
+\]
+上述干涉法测定气体折射率之原理，还被应用于制成矿井瓦斯报警器。矿井中瓦斯浓度的增加，被该仪器干涉强度的变化数 $N$ 自动地记录下来，当计数 $N$ 达到警戒值，仪器便发出警报。
+\end{example}
+
+\begin{example}[一对相干点源的纵向干涉场]
+对于以杨氏干涉装置为代表的双像干涉系统，我们一直关注其横向干涉场，即与双像连线正交的那个横平面上的干涉条纹的性状。而图~\ref{fig:4.6} 显示的散斑干涉装置，为我们提供了一个研究一对相干点源 $S_1$ 和 $S_2$ 在纵向 $(xy)$ 平面上的干涉场的实际背景。如图~\ref{fig:4.8} 所示，$S_1, S_2$ 距离为 $d$，屏幕 $(xy)$ 与 $S_1$ 距离为 $D$，且 $D \gg d$。在傍轴条件 $r^2 = x^2 + y^2 \ll D^2$ 下，点源 $S_1, S_2$ 产生的波前函数分别为
+\[
+  \widetilde{U}_1(x,y) = A_1\mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2D}}\cdot\mathrm{e}^{\mathrm{i}kD}, \qquad
+  \widetilde{U}_2(x,y) = A_2\mathrm{e}^{\mathrm{i}k\frac{x^2+y^2}{2(D+d)}}\cdot\mathrm{e}^{\mathrm{i}k(D+d)}.
+\]
+干涉强度分布函数 $I(x,y)$ 及相位差分布函数 $\delta(x,y)$ 可表达为
+\[
+  I(x,y) = I_0\bigl(1 + \gamma\cos\delta(x,y)\bigr), \qquad
+  \delta(x,y) = k\frac{d}{2D^2}(x^2 + y^2) - kd.
+\]
+从相位差分布函数 $\delta(x,y)$ 看出，等相位差轨迹满足 $x^2 + y^2 = \text{const}$，是一组同心圆环；这也符合光场的轴对称性。至于中心 $O$ 点是亮点还是暗点，不仅取决于 $d$ 的值，而且与两点源的初相位差值有关。我们来考察第 $m$ 级与第 $m+1$ 级相邻亮环的半径之差 $\Delta r = r_m - r_{m+1}$：令
+\[
+  k\frac{d}{2D^2}r_m^2 - kd = -2m\pi, \qquad
+  k\frac{d}{2D^2}r_{m+1}^2 - kd = -2(m+1)\pi,
+\]
+相减得
+\[
+  k\frac{d}{2D^2}(r_m^2 - r_{m+1}^2) = 2\pi, \qquad k = \frac{2\pi}{\lambda},
+\]
+即
+\begin{equation}
+  r_m^2 - r_{m+1}^2 = \frac{2\lambda D^2}{d}, \quad \text{或} \quad
+  \Delta r = r_m - r_{m+1} \approx \frac{\lambda D^2}{d r_m}. \tag{4.5}
+\end{equation}
+这表明，近轴干涉环较疏，远轴干涉环变密。设 $\lambda \approx 600\,\mathrm{nm}$，$d \approx 4\,\mathrm{mm}$，$r \approx 1\,\mathrm{cm}$，$D \approx 25\,\mathrm{cm}$，代入 (4.5) 式得 $\Delta r \approx 0.94\,\mathrm{mm}$。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_8.tex}
+  \caption{一对相干点源的纵向干涉场}
+  \label{fig:4.8}
+\end{figure}
+
+\subsection*{点源位移导致条纹移动}
+
+参见图~\ref{fig:4.9}，我们知道在杨氏双孔干涉实验中，轴上点源 $Q$ 造成的干涉条纹，其零级位于轴上 $O$ 处。现将点源沿 $x$ 轴平移 $x_0$ 至点源 $A$，它造成的干涉条纹的形状和方向不改变，但整体发生平移，零级条纹移至 $O'$ 点。位移量 $\delta x$ 可由等光程条件导出：
+\[
+  R_1 + r_1 = R_2 + r_2 \implies R_2 - R_1 = r_1 - r_2.
+\]
+注意到双孔左右两侧几何结构的相似性，且满足傍轴近似，有
+\[
+  R_2 - R_1 \approx \frac{d}{R}x_0, \qquad r_1 - r_2 \approx \frac{d}{D}\delta x,
+\]
+遂得
+\begin{equation}
+  \delta x = \frac{D}{R}x_0. \tag{4.6}
+\end{equation}
+如果要问究竟移过几根条纹，应以条纹间距 $\Delta x$ 去除 $\delta x$，即
+\begin{equation}
+  N = \frac{\delta x}{\Delta x} = \frac{\frac{D}{R}x_0}{\frac{D}{d}\lambda} = \frac{d}{R\lambda}x_0. \tag{4.7}
+\end{equation}
+它与接收屏距离 $D$ 值无关。例如，$d \approx 2\,\mathrm{mm}$，$R \approx 1.5\,\mathrm{m}$，$\lambda \approx 600\,\mathrm{nm}$，$x_0 \approx 1\,\mathrm{mm}$，代入 (4.7) 式得 $N \approx 2.2$。% TODO: OCR待核对 (p.164, 数值算例数据部分模糊，按原书核对 R, λ, N)
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_9.tex}
+  \caption{点源位移导致条纹移动}
+  \label{fig:4.9}
+\end{figure}
+
+这一节段内容为下一节研究光源宽度对干涉场衬比度的影响，奠定了概念上的铺垫和定量上的准备。
+
+\section{光源宽度对干涉场衬比度的影响}
+
+\subsection*{概述}
+
+干涉装置中所使用的实际光源，不可能是一个理想的点源，它总有一定的几何线度或面积，人们称其为\textbf{扩展光源（extended source of light）}。我们可以用这样的一种眼光来看待扩展光源照明时的干涉场：将扩展光源看成是大量点源的集合，其中每一点源造成一组干涉条纹；由于各点源之间发光的随机性和独立性，彼此为非相干点源，故观测到的干涉场是那一组组干涉条纹的非相干叠加；一般情况下，这一组组干涉条纹并不一致，彼此有错位，非相干叠加结果使衬比度 $\gamma$ 值有所下降，甚至使 $\gamma$ 值降为零，即干涉场变为均匀照明，无强度起伏；个别特殊情况下，那一组组干涉条纹分布竟完全重合一致，非相干叠加结果不仅不会降低 $\gamma$ 值，而且使条纹变得更加清晰明亮，有利于观测计量。
+
+我们如此关注干涉场的衬比度 $\gamma$ 值，是因为一方面 $\gamma$ 值具有实际观测上的意义——试想若由于光源宽度的影响而使 $\gamma$ 值降为零，哪里还谈得上什么干涉精密计量之功能；另一方面从理论高度上看，$\gamma$ 值反映了干涉场的相干程度，粗略地划分，$\gamma = 1$ 系完全相干，$\gamma = 0$ 系完全非相干，$0 < \gamma < 1$ 系部分相干，这是更为一般的情况。下面我们将针对几种典型形状的扩展光源，仔细考量它们对干涉场衬比度的影响。
+
+\subsection*{两个分离点源照明时的部分相干场}
+
+参见图~\ref{fig:4.9}，$Q$ 和 $A$ 是一对非相干点源，沿纵向即平行双孔连线方向的距离为 $x_0$，通过双孔在 $(xy)$ 面上的干涉强度分布分别为
+\[
+  I_Q(x,y) = I_0\left(1 + \cos\left(\frac{2\pi}{\Delta x}x\right)\right), \quad \gamma_Q = 1;
+\]
+\[
+  I_A(x,y) = I_0\left(1 + \cos\left(\frac{2\pi}{\Delta x}x + \varphi_0\right)\right), \quad \gamma_A = 1.
+\]
+这里，$\Delta x = D\lambda / d$ 为条纹间距，用空间频率 $f = 1/\Delta x$ 可简化书写；$\varphi_0$ 体现了点源 $A$ 位移 $x_0$ 导致的条纹移动 $\delta x$，其具体关系可由 (4.7) 式导出：
+\begin{equation}
+  \varphi_0 = \frac{2\pi}{\Delta x}\delta x = 2\pi\frac{d}{R\lambda}x_0 = 2\pi f_0 x_0, \qquad f_0 = \frac{d}{R\lambda}. \tag{4.8}
+\end{equation}
+显然，$f_0$ 量具有空间频率的量纲，这里它仅是一个缩写符号。
+
+这两套条纹非相干叠加的结果为
+\[
+  I(x,y) = I_Q + I_A = I_0(1 + \cos 2\pi fx) + I_0\bigl(1 + \cos(2\pi fx + \varphi_0)\bigr),
+\]
+简化为
+\begin{equation}
+  I(x,y) = 2I_0\left(1 + \cos\frac{\varphi_0}{2}\cdot\cos\left(2\pi fx + \frac{\varphi_0}{2}\right)\right). \tag{4.9}
+\end{equation}
+可见，合成结果干涉强度变化的空间频率依然为 $f$，但交流项系数即衬比度有了变化：
+\begin{equation}
+  \gamma = \left|\cos\frac{\varphi_0}{2}\right| \leqslant 1. \tag{4.10}
+\end{equation}
+例如：
+\begin{itemize}
+  \item 移动 $1/4$ 个条纹，$\delta x = \Delta x / 4$，$\varphi_0 = \pi/2$，$\gamma \approx 0.71$；
+  \item 移动 $1/2$ 个条纹，$\delta x = \Delta x / 2$，$\varphi_0 = \pi$，$\gamma = 0$；
+  \item 移动 $1$ 个条纹，$\delta x = \Delta x$，$\varphi_0 = 2\pi$，$\gamma = 1$。
+\end{itemize}
+对于两个分离点源照明情况而言，干涉场中的衬比度随点源距离 $x_0$ 的逐渐增加而出现周期性的变化：$1 \to 0.71 \to 0 \to 0.71 \to 1 \to \cdots$。
+
+\subsection*{线光源照明时的部分相干场}
+
+如图~\ref{fig:4.10} 所示，一宽度为 $b$ 的非相干线光源照明双孔，在 $(xy)$ 面上生成干涉场 $I(x,y)$。线光源被看作点源的密集集合，取线元 $x_0 \sim x_0 + \mathrm{d}x_0$，设光源发光亮度均匀，引入比例常数 $B$，其产生的干涉强度分布为
+\[
+  \mathrm{d}I(x,y) = B\bigl(1 + \cos(2\pi fx + 2\pi f_0 x_0)\bigr)\mathrm{d}x_0.
+\]
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_10.tex}
+  \caption{非相干线光源照明双孔}
+  \label{fig:4.10}
+\end{figure}
+
+于是，线光源照明时的干涉场强度分布为
+\[
+  I(x,y) = \int_{-b/2}^{b/2} B\bigl(1 + \cos(2\pi fx + 2\pi f_0 x_0)\bigr)\mathrm{d}x_0
+  = Bb + B\frac{\sin\pi f_0 b}{\pi f_0}\cos 2\pi fx.
+\]
+令 $I_0 = Bb$（直流成分，均匀背景光），最后得
+\begin{equation}
+  I(x,y) = I_0\left(1 + \frac{\sin\pi f_0 b}{\pi f_0 b}\cos 2\pi fx\right). \tag{4.11}
+\end{equation}
+这表明干涉场中衬比度 $\gamma$ 是一个 $\mathrm{sinc}$ 函数形式：
+\begin{equation}
+  \gamma = \left|\frac{\sin\pi f_0 b}{\pi f_0 b}\right| = \left|\frac{\sin u}{u}\right|, \qquad u = \pi f_0 b = \frac{\pi bd}{R\lambda}. \tag{4.12--4.13}
+\end{equation}
+
+\subsection*{光源极限宽度或双孔极限间隔}
+
+图~\ref{fig:4.11} 显示了线光源照明时，干涉场中衬比度函数曲线 $\gamma(u)$。人们将衬比度 $\gamma$ 值第一次降为零时的光源宽度 $b_0$ 称为\textbf{光源的极限宽度}。从观测意义上看，选取光源实际宽度 $b = b_0 / 2$ 较为合适，因为这时屏幕上光强起伏还较为显著，其衬比度达 $\gamma = 0.64$。令 $u = \pi$，得光源极限宽度公式为
+\begin{equation}
+  b_0 = \frac{R\lambda}{d}. \tag{4.14}
+\end{equation}
+同理，在光源实际宽度 $b$ 给定条件下，对于双孔 $S_1, S_2$ 间隔也有个极限值 $d_0$，确定双孔极限间隔的公式为
+\begin{equation}
+  d_0 = \frac{R\lambda}{b}. \tag{4.15}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_11.tex}
+  \caption{线光源照明时的衬比度曲线}
+  \label{fig:4.11}
+\end{figure}
+
+我们注意到，(4.14)、(4.15) 式中竟不出现 $D$，虽然对衬比度 $\gamma$ 值的观测是在与双孔距离为 $D$ 的平面上进行的。这一点意味深长，下一节关于光场的空间相干性概念，正是基于这一点而提升出来的。
+
+由此引出一个判据：非相干扩展光源照明时，当其边缘点源 $A, B$ 引向场点的光程差之差等于一个波长 $\lambda_0$ 时，则考察区域中衬比度 $\gamma = 0$，以此估算极限值，即
+\begin{equation}
+  \Delta L_A(P) - \Delta L_B(P) = \pm\lambda_0, \quad \text{有 }\gamma(P\text{附近}) = 0. \tag{4.16}
+\end{equation}
+
+\begin{example}[光源极限宽度与双孔极限间隔]
+在图~\ref{fig:4.10} 装置中，设 $R = 40\,\mathrm{cm}$，$d = 1\,\mathrm{mm}$，$\lambda = 600\,\mathrm{nm}$，则线光源的极限宽度为
+\[
+  b_0 = \frac{400\times 0.6\times 10^{-3}}{1}\,\mathrm{mm} = 0.24\,\mathrm{mm}.
+\]
+反过来，如果给定光源宽度 $b = 1.2\,\mathrm{mm}$，则由 (4.15) 式算得双孔极限间隔为
+\[
+  d_0 = \frac{400\times 0.6\times 10^{-3}}{1.2}\,\mathrm{mm} = 0.20\,\mathrm{mm}.
+\]
+\end{example}
+
+\subsection*{面光源照明时的干涉场}
+
+为了考证上述光源极限宽度或双孔极限间隔公式的普遍性，现在让我们分析非相干面光源照明双孔时的干涉场。如图~\ref{fig:4.12} 所示，$(x_0, y_0)$ 是光源所在平面，$(XY)$ 是双孔所在平面，$(xy)$ 是观测平面亦即干涉场。任一发光面元 $\mathrm{d}\Sigma$ 位置坐标为 $(x_0, y_0)$，双孔位置坐标为 $S_1(d/2, 0)$、$S_2(-d/2, 0)$，场点 $P$ 位置坐标为 $(x,y)$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_12.tex}
+  \caption{非相干面光源照明双孔}
+  \label{fig:4.12}
+\end{figure}
+
+由等光程方程 $R_1 + r_1 = R_2 + r_2$，在傍轴条件下解出零级条纹的纵向坐标为
+\begin{equation}
+  x_{\mathrm{c}} = -\frac{D}{R}x_0. \tag{4.17}
+\end{equation}
+这表明，位于 $(x_0, y_0)$ 的发光面元造成的干涉条纹仅有纵向位移而无横向位移，且条纹纵向位移量仅决定于 $x_0$ 而与横向坐标 $y_0$ 无关。相移量为
+\begin{equation}
+  \varphi_0(x_0, y_0) = -2\pi f x_{\mathrm{c}} = 2\pi\frac{d}{R\lambda}x_0 = 2\pi f_0 x_0, \qquad f_0 \equiv \frac{d}{R\lambda}. \tag{4.18}
+\end{equation}
+最后写出面光源照明时双孔干涉强度的一般积分式：
+\begin{equation}
+  I(x,y) = \iint_{(\Sigma)} B\bigl(1 + \cos(2\pi fx + 2\pi f_0 x_0)\bigr)\mathrm{d}x_0\mathrm{d}y_0. \tag{4.19}
+\end{equation}
+图~\ref{fig:4.13} 显示了几种典型的面光源。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_13.tex}
+  \caption{几种典型的面光源}
+  \label{fig:4.13}
+\end{figure}
+
+\subsection*{方孔光源}
+
+如图~\ref{fig:4.13}(b) 所示，一非相干、均匀发光的长方形面光源，纵向宽度为 $b$，横向宽度为 $a$，代入 (4.19) 式得
+\begin{equation}
+  I(x,y) = B(ab)\left(1 + \frac{\sin\pi f_0 b}{\pi f_0 b}\cos 2\pi fx\right). \tag{4.20}
+\end{equation}
+可见衬比度 $\gamma = \left|\frac{\sin\pi f_0 b}{\pi f_0 b}\right|$，与纵向宽度为 $b$ 的线光源照明情形一致。
+
+\subsection*{环状光源}
+
+如图~\ref{fig:4.13}(c) 所示，一非相干、均匀发光的环状光源，内径为 $\rho$，环宽 $\Delta\rho \ll \rho$。代入 (4.19) 式得
+\begin{equation}
+  I(x,y) = I_0\left(1 + \frac{1}{2\pi}\int_0^{2\pi}\cos(2\pi f_0\rho\cos\theta + 2\pi fx)\mathrm{d}\theta\right), \qquad I_0 = B(2\pi\rho\Delta\rho). \tag{4.21}
+\end{equation}
+采用如图~\ref{fig:4.13}(d) 所示的八联珠离散模型，用直径 $b = 2\rho$ 表示，相移量 $\varphi_i = \pi f_0 b\cos\theta_i$，借助图~\ref{fig:4.14} 的矢量图解法得到合成振幅
+\begin{equation}
+  I(x,y) = I_0\left(1 + \frac{1}{8}\Gamma\cos 2\pi fx\right), \qquad
+  \Gamma = 2(\cos\varphi_1 + \cos\varphi_2 + \cos\varphi_3 + \cos\varphi_4). \tag{4.22--4.23}
+\end{equation}
+故干涉场衬比度为
+\begin{equation}
+  \gamma(bf_0) = \frac{1}{8}|\Gamma| = \frac{1}{4}\left|\sum_{i=1}^4 \cos\varphi_i\right|. \tag{4.24}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_14.tex}
+  \caption{矢量图解法求出 8 个同频简谐量的合成振幅}
+  \label{fig:4.14}
+\end{figure}
+
+表~\ref{tab:ring-vis} 列出了八联珠模型的数值计算结果，并绘于图~\ref{fig:4.15}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{环状光源（八联珠模型）的衬比度数值}
+  \label{tab:ring-vis}
+  \begin{tabular}{cccccccccccc}
+    \toprule
+    $bf_0$ & 0 & 0.25 & 0.5 & 0.75 & 0.8 & 0.85 & 0.9 & 1.0 & 1.25 & 1.5 & 2.0 \\
+    \midrule
+    $\gamma$（带符号） & 1.0 & 0.85 & 0.47 & 0.02 & $-0.06$ & $-0.13$ & $-0.20$ & $-0.31$ & $-0.40$ & $-0.24$ & 0.38 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_15.tex}
+  \caption{环状光源照明时的衬比度曲线}
+  \label{fig:4.15}
+\end{figure}
+
+由曲线可知第一次零点在 $bf_0 \approx 0.78$，于是得到环状光源的极限直径：
+\begin{equation}
+  b_0 = 0.78\frac{R\lambda}{d}. \tag{4.25}
+\end{equation}
+
+\subsection*{圆盘光源}
+
+如图~\ref{fig:4.13}(f) 所示，一直径为 $b = 2\rho$ 的均匀发光圆盘光源，将圆盘沿纵向分割为细长条，面元 $\mathrm{d}\Sigma = 2\sqrt{\rho^2 - x_0^2}\,\mathrm{d}x_0$，则 (4.19) 式化为
+\begin{equation}
+  I(x,y) = \int_{-\rho}^{\rho} B(x_0)\bigl(1 + \cos(2\pi fx + \varphi_0(x_0))\bigr)\mathrm{d}x_0, \tag{4.26}
+\end{equation}
+\begin{equation}
+  B(x_0) = Bb\sqrt{1 - \left(\frac{x_0}{\rho}\right)^2}, \qquad \varphi_0(x_0) = 2\pi f_0 x_0. \tag{4.27}
+\end{equation}
+这意味着均匀圆盘等效于一条非均匀发光的线光源（内强外弱）。将半宽 $\rho$ 均分为 6 段做离散化处理，得
+\begin{equation}
+  \Gamma = \frac{1}{3}Bb\bigl(\sqrt{35}\cos\varphi_1 + \sqrt{32}\cos 2\varphi_1 + \sqrt{27}\cos 3\varphi_1 + \sqrt{20}\cos 4\varphi_1 + \sqrt{11}\cos 5\varphi_1\bigr) = \frac{1}{3}Bb\cdot\Gamma_0, \tag{4.28}
+\end{equation}
+\begin{equation}
+  I(x,y) = \frac{1}{3}Bb(24.6)\left(1 + \frac{1}{24.6}\Gamma_0\cos 2\pi fx\right)\Delta x_0, \qquad
+  \gamma(bf_0) = \frac{1}{24.6}|\Gamma_0|. \tag{4.29--4.30}
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{圆盘光源（离散化近似）的衬比度数值}
+  \label{tab:disk-vis}
+  \begin{tabular}{cccccccccccccc}
+    \toprule
+    $bf_0$ & 0 & 0.2 & 0.4 & 0.6 & 0.8 & 1.0 & 1.1 & 1.2 & 1.3 & 1.5 & 1.8 & 2.0 & 2.2 \\
+    \midrule
+    $\gamma$ & 1 & 0.95 & 0.80 & 0.60 & 0.35 & 0.12 & 0.01 & 0.08 & 0.14 & 0.26 & 0.28 & 0.23 & 0.17 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_16.tex}
+  \caption{圆盘光源照明时的衬比度曲线}
+  \label{fig:4.16}
+\end{figure}
+
+由图~\ref{fig:4.16} 可见，第一次零点在 $bf_0 \approx 1.1$（严格解析结果由贝塞尔函数 $2J_1(\pi bf_0)/(\pi bf_0)$ 给出，零点在 $bf_0 \approx 1.22$），得圆盘光源极限直径：
+\begin{equation}
+  b_0 = 1.1\frac{R\lambda}{d}. \tag{4.31}
+\end{equation}
+
+\subsection*{结论}
+
+上述三种典型扩展光源的极限宽度公式可统一表达为
+\begin{equation}
+  b_0 = K\frac{R\lambda}{d}, \tag{4.32}
+\end{equation}
+其中形状因子 $K = 0.78$（环状光源）、$K = 1.0$（线光源）、$K = 1.2$（圆盘光源，精确值 $1.22$）。下一节以均匀线光源（$K = 1$）为代表，展开光场空间相干性的讨论。
+
+\section{光场的空间相干性}
+
+\subsection*{空间相干性概念}
+
+在非相干扩展光源照明下，横向两个点源 $S_1$ 和 $S_2$ 各自接受来自扩展光源上各点源发送的光扰动，如图~\ref{fig:4.17} 与图~\ref{fig:4.18} 所示：
+\[
+  \widetilde{U}_1(t) = \sum \tilde{u}_i(t) = A\mathrm{e}^{\mathrm{i}(\omega t + \bar{\varphi}_1)}, \qquad
+  \widetilde{U}_2(t) = \sum \tilde{u}_i'(t) = A\mathrm{e}^{\mathrm{i}(\omega t + \bar{\varphi}_2)}.
+\]
+$\widetilde{U}_1(t)$ 与 $\widetilde{U}_2(t)$ 之间既含有完全相干成分（同一发光点发出的 $\tilde{u}_i$ 与 $\tilde{u}_i'$），也含有完全非相干成分（不同发光点发出的 $\tilde{u}_i$ 与 $\tilde{u}_j'$）。混杂在一起，其总后果是 $S_1$ 与 $S_2$ 之间呈现\textbf{部分相干（partial coherence）}，并由观测平面上的干涉场衬比度 $\gamma$ 予以反映——这就是光场\textbf{空间相干性（spatial coherence）}的基本内容。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_17.tex}
+  \caption{干涉场衬比度反映两点源的相干程度}
+  \label{fig:4.17}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_18.tex}
+  \caption{扩展光源照明下两点源光扰动的内部构成}
+  \label{fig:4.18}
+\end{figure}
+
+\subsection*{空间相干性反比公式——相干孔径角和相干面积}
+
+由 (4.15) 式 $d_0 = R\lambda / b$，注意到 $d_0 / R = \Delta\theta_0$ 为双孔对光源中心所张开的孔径角，得到\textbf{空间相干性反比公式}：
+\begin{equation}
+  b\cdot\Delta\theta_0 \approx \lambda. \tag{4.33}
+\end{equation}
+称 $\Delta\theta_0$ 为\textbf{相干孔径角}。如图~\ref{fig:4.19} 所示，若两点源实际张角 $\Delta\theta < \Delta\theta_0$，则部分相干（$\gamma > 0$）；若 $\Delta\theta \approx \Delta\theta_0$，则几乎非相干（$\gamma \approx 0$）。将衬比度公式 (4.12) 改写为
+\begin{equation}
+  \gamma\left(\frac{\Delta\theta}{\Delta\theta_0}\right) = \left|\frac{\sin\left(\pi\frac{\Delta\theta}{\Delta\theta_0}\right)}{\pi\frac{\Delta\theta}{\Delta\theta_0}}\right|. \tag{4.34}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_19.tex}
+  \caption{空间相干性反比公式的几何图像}
+  \label{fig:4.19}
+\end{figure}
+
+如果面光源在相互垂直的两个方向上均有宽度 $b$，则空间相干范围是一个立体角 $\Delta\Omega_0 \approx \frac{\pi}{4}(\Delta\theta_0)^2$，距离 $R$ 处的相应面积 $\Delta S_0$ 称为\textbf{相干面积}，如图~\ref{fig:4.20} 所示：
+\begin{equation}
+  \Delta S_0 \approx \left(\frac{R\lambda}{b}\right)^2 \approx d_0^2. \tag{4.35}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_20.tex}
+  \caption{面光源照明空间中的相干面积 $\Delta S_0$}
+  \label{fig:4.20}
+\end{figure}
+
+\begin{example}[太阳光在地球上的相干面积和相干间隔]
+地球上看太阳的视角 $\Delta\theta_0' = b/R \approx 30' \approx 10^{-2}\,\mathrm{rad}$，取 $\lambda \approx 550\,\mathrm{nm}$，则太阳光在地球上的相干间隔与相干面积分别为
+\begin{equation}
+  d_0 \approx \frac{\lambda}{\Delta\theta_0'} = \frac{550\,\mathrm{nm}}{10^{-2}\,\mathrm{rad}} = 55\,\mu\mathrm{m}, \tag{4.36}
+\end{equation}
+\begin{equation}
+  \Delta S_0 \approx \left(\frac{\lambda}{\Delta\theta_0'}\right)^2 \approx (55\,\mu\mathrm{m})^2 \approx 3\times 10^{-3}\,\mathrm{mm}^2. \tag{4.37}
+\end{equation}
+因此要直接用阳光做杨氏双孔干涉实验，必须先放置狭缝以限制光源有效宽度。
+\end{example}
+
+\subsection*{迈克耳孙星体干涉仪}
+
+利用干涉条纹消失的条件可以精测遥远星体的角径：
+\begin{equation}
+  \Delta\theta' = \frac{\lambda}{d_0}. \tag{4.38}
+\end{equation}
+为了克服大基线 $d_0$ 与宽条纹间距之间的技术矛盾，迈克耳孙设计了如图~\ref{fig:4.21} 所示的\textbf{迈克耳孙星体干涉仪}。固定双孔 $(S_1, S_2)$ 保持短间隔 $d \sim \mathrm{mm}$ 以保证宽条纹间距；外侧动镜 $M_1, M_4$ 将双孔等效成像为长基线 $h$ 的双像 $(S_1', S_2')$。当条纹消失时，
+\begin{equation}
+  h_0\Delta\theta' = \lambda \quad \text{或} \quad \Delta\theta' = \frac{\lambda}{h_0}. \tag{4.39}
+\end{equation}
+1920年迈克耳孙用 $h_0 = 121\,\text{英寸} = 3.07\,\mathrm{m}$ 测得参宿四（$\lambda \approx 570\,\mathrm{nm}$）的角径为 $\Delta\theta' \approx 2\times 10^{-7}\,\mathrm{rad}$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_21.tex}
+  \caption{迈克耳孙星体干涉仪}
+  \label{fig:4.21}
+\end{figure}
+
+\section{薄膜干涉}
+
+\subsection*{概述}
+
+薄膜干涉现象存在于自然界并不稀罕。阳光照射下，水面油层、蜻蜓翅膀、肥皂泡、金属表面氧化膜等均呈现出五彩斑斓的花样。如图~\ref{fig:4.22} 所示，一点光源发射一球面波，照明一透明介质板或透明膜层，经膜层上下两个表面的反射，入射光束被分解为两束光，且在空间交叠而形成干涉场。人们通常关注两处干涉场：一是薄膜表面或表面附近的干涉场（等厚条纹），二是膜层厚度均匀时远处的干涉场（等倾条纹）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_22.tex}
+  \caption{薄膜干涉场}
+  \label{fig:4.22}
+\end{figure}
+
+\subsection*{薄膜表面条纹的等厚性——等厚条纹}
+
+考察薄膜表面 $P$ 点，如图~\ref{fig:4.25}(a) 所示。膜厚为 $h$，$i$ 为折射角，$i_1$ 为入射角，膜越薄则夹角 $\Delta\theta$ 越小（图~\ref{fig:4.25}(b)）。作辅助线 $AC \perp QP$，则表观光程差为
+\begin{equation}
+  \Delta L_0(P) = L(QABP) - L(QP) \approx \frac{2nh}{\cos i} - 2h\tan i\cdot n\sin i = 2nh\cos i. \tag{4.40}
+\end{equation}
+实际光程差 $\Delta L(P)$ 与 $\Delta L_0(P)$ 之间可能有 $\pm\lambda_0/2$ 的差别，取决于薄膜折射率 $n$ 与上、下介质折射率 $n_1, n_2$ 的大小关系。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_25.tex}
+  \caption{薄膜表面干涉场中光程差的计算}
+  \label{fig:4.25}
+\end{figure}
+
+为了突出厚度因素，实验上采用平行光近乎垂直照明（或傍轴小倾角照明），使 $\cos i \approx 1$，于是
+\begin{equation}
+  \Delta L_0(P) = 2nh. \tag{4.41}
+\end{equation}
+这种条纹称为\textbf{等厚条纹（equal thickness fringes）}，其主要性能如下：
+\begin{enumerate}
+  \item 表面条纹形状与薄膜几何等厚线一致；
+  \item 在 $2nh = k\lambda_0$ 处出现亮纹（有半波损时为暗纹）；在 $2nh = (k+\frac{1}{2})\lambda_0$ 处出现暗纹（有半波损时为亮纹）；
+  \item 两相邻条纹之间对应的膜层厚度差为 $\lambda/2$：
+  \begin{equation}
+    \delta h = \frac{\lambda_0}{2n} = \frac{\lambda}{2}. \tag{4.42}
+  \end{equation}
+\end{enumerate}
+
+\subsection*{等厚条纹应用列举}
+
+\paragraph{(1) 楔形薄膜。}
+一对不平行的透明平板之间形成一劈角为 $\alpha$ 的楔形空气层（图~\ref{fig:4.26}），其表面等厚条纹是一组平行于交棱的直条纹，条纹间距公式为
+\begin{equation}
+  \Delta x = \frac{\lambda}{2\alpha}. \tag{4.43}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_26.tex}
+  \caption{楔形薄膜的等厚条纹}
+  \label{fig:4.26}
+\end{figure}
+
+由楔形薄膜可演化出多种测量装置：如图~\ref{fig:4.27} 所示的细丝直径测量装置（$d = N\cdot\lambda/2$），以及如图~\ref{fig:4.31} 所示的干涉膨胀计（石英环 $G$ 为标准，柱形样品 $C$ 为待测物）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_27.tex}
+  \caption{测量细丝直径}
+  \label{fig:4.27}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_31.tex}
+  \caption{干涉膨胀计}
+  \label{fig:4.31}
+\end{figure}
+
+\paragraph{(2) 牛顿环。}
+一曲率半径为 $R$ 的平凸透镜置放于玻璃平板上，形成以触点 $O$ 为中心的同心空气膜（图~\ref{fig:4.32}）。第 $k$ 级暗环半径 $r_k$ 满足 $2nh_k = k\lambda_0$ 与 $r_k^2 \approx 2Rh_k$，故
+\begin{equation}
+  r_k = \sqrt{kR\lambda} = \sqrt{k}\,r_1, \qquad r_1 = \sqrt{R\lambda}. \tag{4.44}
+\end{equation}
+考虑到中心可能因尘埃而不严格密接（$h_0 \neq 0$），可靠的精测公式为
+\begin{equation}
+  R = \frac{r_{k+m}^2 - r_k^2}{m\lambda} = \frac{d_{k+m}^2 - d_k^2}{4m\lambda}. \tag{4.45}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_32.tex}
+  \caption{牛顿环}
+  \label{fig:4.32}
+\end{figure}
+
+\begin{example}[测定 p-n 结深度]
+如图~\ref{fig:4.35} 所示，将硅 p-n 结样品磨角、染色并盖上半反射膜形成楔形空气膜。若按图~\ref{fig:4.35}(b) 将半反射膜稍稍倾斜，p 区表面条纹平行于 $y$ 轴，而在 p-n 结斜面上折为斜条纹。设波长 $\lambda = 550\,\mathrm{nm}$，测得 p-n 结交界线上 $A, B$ 距离为 $1.1\,\mathrm{mm}$，沿 $AB$ 方向斜条纹间距为 $0.20\,\mathrm{mm}$，求结深 $z_j$。
+
+\medskip
+\noindent\textbf{解：}条纹数 $N = 1.1\,\mathrm{mm} / 0.20\,\mathrm{mm} = 5.5$，故结深为
+\[
+  z_j = N\cdot\frac{\lambda}{2} = \frac{5.5}{2}\times 550\,\mathrm{nm} \approx 1.51\,\mu\mathrm{m}.
+\]
+这种改进方法避开了准确判定交棱位置的困难，测量更为精确可靠。
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_35.tex}
+  \caption{测定 p-n 结深度}
+  \label{fig:4.35}
+\end{figure}
+
+\subsection*{薄膜表面条纹偏离等厚线情形}
+
+为精密观测等厚条纹，常采用如图~\ref{fig:4.36} 所示的垂直照明光路。若用大孔径球面波照明或膜层较厚，则表面条纹偏离等厚线并出现弯曲。由等光程条件 $2nh\cos i = \text{const}$ 全微分得偏离度：
+\begin{equation}
+  \frac{\mathrm{d}h}{\mathrm{d}i} = h\tan i. \tag{4.46}
+\end{equation}
+膜层越薄（$h$ 越小）、倾角越小（$i \to 0$），则偏离度越小，等厚性越好。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_36.tex}
+  \caption{精密观测等厚条纹的装置}
+  \label{fig:4.36}
+\end{figure}
+
+\subsection*{扩展光源照明将降低表面条纹衬比度}
+
+扩展光源上不同点源以不同倾角入射于表面同一场点 $P$，光程差之差 $\delta(\Delta L) = -2nh\sin i\,\delta i$。令 $|\delta(\Delta L)| \approx \lambda_0$，得光源的极限角宽度：
+\begin{equation}
+  \Delta i_0 \approx \frac{\lambda}{2h\sin i} \propto \frac{1}{h}. \tag{4.47}
+\end{equation}
+可见膜层越薄，所允许的光源角宽度越大——这是薄膜干涉中强调“薄膜”的又一种意义。
+
+\subsection*{薄膜颜色——增透膜和增反膜}
+
+白光照射下薄膜表面因干涉分光呈现彩色。利用单层透明介质膜可制成增透膜（消反射膜）或增反膜（高反射膜），如图~\ref{fig:4.40} 与表~\ref{tab:ar-hr} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_40.tex}
+  \caption{增透膜与增反膜原理}
+  \label{fig:4.40}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{比较增透膜与增反膜}
+  \label{tab:ar-hr}
+  \begin{tabular}{lll}
+    \toprule
+    项目 & 增透膜 & 增反膜 \\
+    \midrule
+    原理 & 如图~\ref{fig:4.40}(a) & 如图~\ref{fig:4.40}(b) \\
+    膜的选择 & 低膜（L），$n_1 < n_2 < n_g$ & 高膜（H），$n_1 < n_2 > n_g$ \\
+    膜层光学厚度 & $n_2 h = \lambda_0/4$ & $n_2 h = \lambda_0/4$ \\
+    半波损 & 无（两界面均或均无） & 有（仅一界面有） \\
+    反射双光束光程差 & $\Delta L = \Delta L_0 = \lambda_0/2$ & $\Delta L = \Delta L_0 + \lambda_0/2 = \lambda_0$ \\
+    在光路中的效果 & 相干相消，消反射、增透射 & 相干相长，增反射 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+为实现完全消反射，不仅要求相位差为 $\pi$，还要求两反射光束振幅相等，即
+\begin{equation}
+  n_2 = \sqrt{n_1 n_g}. \tag{4.48}
+\end{equation}
+实际中常采用氟化镁（$\mathrm{MgF}_2$，$n = 1.38$）作为玻璃（$n_g = 1.52$）上的单层增透膜；要求极高反射率或宽带增透时则采用多层膜系。
+
+\subsection*{薄膜干涉等倾条纹}
+
+当膜层厚度 $h$ 均匀时（平行平板），一束入射光线经上下表面反射分为两束平行光线而相干于无穷远（图~\ref{fig:4.41}），经透镜会聚在其后焦面上形成同心圆环（图~\ref{fig:4.42}）。其表观光程差为
+\begin{equation}
+  \Delta L_0(P) = 2nh\cos i. \tag{4.49}
+\end{equation}
+由于光程差唯一地决定于倾角 $i$，故称为\textbf{等倾条纹（equal inclination fringes）}。观察等倾条纹时，使用扩展光源不仅不会降低衬比度，反而能大大提高条纹亮度。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_41.tex}
+  \caption{等倾干涉的形成}
+  \label{fig:4.41}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_42.tex}
+  \caption{接收等倾条纹的实验装置}
+  \label{fig:4.42}
+\end{figure}
+
+\subsection*{薄膜干涉的定域概念}
+
+在扩展光源照明下，存在一个特定曲面，其上干涉条纹的衬比度不因光源扩展而降低，称为\textbf{定域中心}。如图~\ref{fig:4.46} 所示，由同一入射光线分解出的两反射光线的交点 $P_0$ 即处于定域中心曲面上：楔角较大时定域中心离膜面较近；楔角减小时定域中心逐渐远离；膜厚均匀（楔角为零）时定域中心在无穷远处。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_46.tex}
+  \caption{确定薄膜干涉定域中心}
+  \label{fig:4.46}
+\end{figure}
+
+\section{迈克耳孙干涉仪}
+
+\subsection*{结构和性能}
+
+迈克耳孙干涉仪（A. A. Michelson，1881）的构造和光路如图~\ref{fig:4.47} 所示。$M_1, M_2$ 为一对精密抛光的平面反射镜，其中 $M_1$ 可由精密丝杠沿导轨前后移动；$G_1, G_2$ 为厚度与折射率相同的玻璃平晶，$G_1$ 背面镀半透半反银膜作为分束器，$G_2$ 为补偿板。迈克耳孙干涉仪将光源、两个反射面和接收器在空间上完全分开，成为许多近代干涉仪的原型。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_47.tex}
+  \caption{迈克耳孙干涉仪光路示意图}
+  \label{fig:4.47}
+\end{figure}
+
+\subsection*{用以观察薄膜干涉条纹及其变动}
+
+迈克耳孙干涉仪中接收到的干涉场等效于 $M_1$ 与 $M_2$ 对 $G_1$ 镀银面所成的虚像 $M_2'$ 构成的等效空气层反射所产生的干涉场（图~\ref{fig:4.50}）。当 $M_1 \parallel M_2'$ 时观察到等倾圆环，移动 $M_1$ 可看到条纹在中心“吞吐”；当 $M_1$ 与 $M_2'$ 成楔形时观察到等厚条纹，空气层过厚时条纹弯曲模糊乃至消失。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_50.tex}
+  \caption{等效空气层的四种典型状态}
+  \label{fig:4.50}
+\end{figure}
+
+\subsection*{应用于精密测长}
+
+当动镜 $M_1$ 平移距离 $l$ 时，光程差改变 $\delta(\Delta L) = 2l = N\lambda_0$，故 $l = N\cdot\lambda/2$。其测长精度取决于计数精度 $\delta N$：
+\begin{equation}
+  \delta l = \frac{\lambda}{2}\cdot\delta N. \tag{4.51}
+\end{equation}
+测长量程 $l_{\mathrm{M}}$ 受限于准单色光的谱线宽度 $\Delta\lambda$：
+\begin{equation}
+  l_{\mathrm{M}} \sim \frac{\lambda^2}{2\Delta\lambda}. \tag{4.52}
+\end{equation}
+相对精度为
+\begin{equation}
+  \Delta = \frac{\delta l}{l_{\mathrm{M}}} \approx \delta N\cdot\frac{\Delta\lambda}{\lambda} \approx 10^{-6}\text{--}10^{-7}. \tag{4.53}
+\end{equation}
+
+\subsection*{长度的单位和基准}
+
+国际长度单位“米”经历了三次重大演进：
+\begin{enumerate}
+  \item \textbf{实物基准（1889/1927）}：铂铱合金国际米原器，不确定度 $1\times 10^{-7}$。
+  \item \textbf{自然基准（1960）}：第11届国际计量大会规定以 $^{86}\mathrm{Kr}$ 原子跃迁辐射波长标定：
+  \begin{equation}
+    1\,\mathrm{m} = 1\,650\,763.73\,\lambda_{\mathrm{Kr}}, \qquad \lambda_{\mathrm{Kr}} = 605.780\,210\,\mathrm{nm}. \tag{4.54}
+  \end{equation}
+  \item \textbf{光速定义值（1983）}：第17届国际计量大会规定真空中光速为精确常数
+  \begin{equation}
+    c = 299\,792\,458\,\mathrm{m/s}, \tag{4.55}
+  \end{equation}
+  并将米定义为光在真空中 $(1/299\,792\,458)\,\mathrm{s}$ 时间间隔内所经路径的长度。
+\end{enumerate}
+
+补偿板 $G_2$ 的作用如图~\ref{fig:4.52} 所示：在白光照明下，无补偿板时由于玻璃色散 $n(\lambda)$，不同波长的零光程差交线不重合；加入补偿板后两臂经历相同的玻璃光程，所有波长的交线重合，视场中出现唯一一条清晰的零级暗纹，可作为精确定位的标杆。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_52.tex}
+  \caption{说明补偿板的作用}
+  \label{fig:4.52}
+\end{figure}
+
+\subsection*{用于研究光速——迈克耳孙-莫雷实验}
+
+1881年及1887年，迈克耳孙和莫雷利用干涉仪试图探测地球相对于“以太”的运动速度 $v$（图~\ref{fig:4.53}）。按伽利略速度合成，沿以太方向往返时间为 $t_2 = \frac{2l}{c}\frac{1}{1-(v/c)^2}$，垂直方向往返时间为 $t_1 = \frac{2l}{c}\frac{1}{\sqrt{1-(v/c)^2}}$，两者光程差为
+\[
+  \Delta L_0 = 2l\left[\frac{1}{1-(v/c)^2} - \frac{1}{\sqrt{1-(v/c)^2}}\right] \approx l\left(\frac{v}{c}\right)^2.
+\]
+将干涉仪旋转 $90^\circ$ 后光程差改变量 $\delta(\Delta L) = 2\Delta L_0$，预期条纹移动数为
+\begin{equation}
+  N = \frac{\delta(\Delta L)}{\lambda} \approx \frac{2l}{\lambda}\left(\frac{v}{c}\right)^2. \tag{4.56}
+\end{equation}
+1887年改进装置（$l \approx 11\,\mathrm{m}$）预期 $N \approx 0.4$，但实验结果始终为零移动，这一著名的“零结果”最终促使爱因斯坦抛弃绝对以太系而创立了狭义相对论。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_53.tex}
+  \caption{迈克耳孙-莫雷实验原理}
+  \label{fig:4.53}
+\end{figure}
+
+\section{非单色性对干涉场衬比度的影响}
+
+\subsection*{非单色性的两种典型}
+
+如图~\ref{fig:4.54} 所示，光源的非单色性有两种典型表现：(a) \textbf{光谱双线结构}（如钠黄双线 $589.0\,\mathrm{nm}$、$589.6\,\mathrm{nm}$）；(b) \textbf{准单色线宽}（中心波长 $\lambda_0$，谱线宽度 $\Delta\lambda \ll \lambda_0$）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_54.tex}
+  \caption{非单色性的两种典型}
+  \label{fig:4.54}
+\end{figure}
+
+\subsection*{光谱双线结构导致 $\gamma(\Delta L)$ 周期性变化}
+
+当光程差增加时，两套条纹周期性地重合与错开，半周期为
+\begin{equation}
+  \Delta L_0 = N_0\lambda_1 \approx \frac{\bar{\lambda}^2}{2\Delta\lambda}, \qquad N_0 \approx \frac{\bar{\lambda}}{2\Delta\lambda}. \tag{4.57}
+\end{equation}
+据此可由 $N_0$ 测定双线波长差：
+\begin{equation}
+  \Delta\lambda \approx \frac{\bar{\lambda}}{2N_0}, \qquad \lambda_1 = \bar{\lambda} - \frac{\Delta\lambda}{2}, \qquad \lambda_2 = \bar{\lambda} + \frac{\Delta\lambda}{2}. \tag{4.58}
+\end{equation}
+两套条纹非相干叠加得
+\begin{equation}
+  I(\Delta L) = 2I_0\left(1 + \cos\left(\frac{\Delta k}{2}\Delta L\right)\cos\bar{k}\Delta L\right), \tag{4.59}
+\end{equation}
+其中 $\bar{k} = (k_1+k_2)/2$，$\Delta k = k_1 - k_2$。衬比度为慢变调制因子（图~\ref{fig:4.55}）：
+\begin{equation}
+  \gamma(\Delta L) = \left|\cos\left(\frac{\Delta k}{2}\Delta L\right)\right|, \qquad \Delta L_0 = \frac{\pi}{\Delta k} \approx \frac{\lambda^2}{2\Delta\lambda}. \tag{4.60--4.61}
+\end{equation}
+这里用到了 $\Delta\lambda / \lambda \approx \Delta k / k$ (4.62)。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_55.tex}
+  \caption{光谱双线产生的干涉强度 $I(\Delta L)$ 及其包络}
+  \label{fig:4.55}
+\end{figure}
+
+\subsection*{谱密度函数概念与准单色线宽}
+
+定义光强谱密度函数
+\begin{equation}
+  i(k) = \frac{\mathrm{d}I_0}{\mathrm{d}k}, \qquad i'(\lambda) = \frac{\mathrm{d}I_0}{\mathrm{d}\lambda} = \frac{2\pi}{\lambda^2}i(k). \tag{4.63--4.64}
+\end{equation}
+对于任意线型谱密度函数，干涉强度为
+\begin{equation}
+  I(\Delta L) = \int_0^\infty i(k)(1 + \cos k\Delta L)\mathrm{d}k = I_0 + \int_0^\infty i(k)\cos(k\Delta L)\mathrm{d}k. \tag{4.65--4.66}
+\end{equation}
+采用如图~\ref{fig:4.56} 所示的方垒型谱函数模型（中心 $k_0$，宽 $\Delta k$），积分得
+\begin{equation}
+  I(\Delta L) = I_0\left(1 + \frac{\sin v}{v}\cos k_0\Delta L\right), \qquad v = \frac{\Delta k}{2}\Delta L, \tag{4.67}
+\end{equation}
+\begin{equation}
+  \gamma(\Delta L) = \left|\frac{\sin\left(\frac{\Delta k}{2}\Delta L\right)}{\frac{\Delta k}{2}\Delta L}\right|. \tag{4.68}
+\end{equation}
+其强度与衬比度曲线如图~\ref{fig:4.57} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_56.tex}
+  \caption{方垒型谱密度函数}
+  \label{fig:4.56}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_57.tex}
+  \caption{准单色线宽产生的干涉强度 $I(\Delta L)$ 及衬比度 $\gamma(\Delta L)$}
+  \label{fig:4.57}
+\end{figure}
+
+\subsection*{最大光程差和干涉测长量程}
+
+第一次出现 $\gamma = 0$ 时对应的光程差为\textbf{最大光程差}：
+\begin{equation}
+  \Delta L_{\mathrm{M}} = \frac{2\pi}{\Delta k} = \frac{\lambda^2}{\Delta\lambda}, \tag{4.69}
+\end{equation}
+满足 $\Delta L < \Delta L_{\mathrm{M}}$ 时 $\gamma > 0$ (4.70)。由此得迈克耳孙干涉测长量程：
+\begin{equation}
+  l_{\mathrm{M}} \approx \frac{1}{2}\Delta L_{\mathrm{M}} \approx \frac{\lambda^2}{2\Delta\lambda}, \tag{4.71}
+\end{equation}
+衬比度函数改写为
+\begin{equation}
+  \gamma(\Delta L) = \left|\frac{\sin\left(\pi\frac{\Delta L}{\Delta L_{\mathrm{M}}}\right)}{\pi\frac{\Delta L}{\Delta L_{\mathrm{M}}}}\right|. \tag{4.72}
+\end{equation}
+
+\section{傅里叶变换光谱仪}
+
+\subsection*{FTS 工作原理}
+
+\textbf{傅里叶变换光谱仪（Fourier Transform Spectroscope, FTS）}的核心是一台迈克耳孙干涉仪，其工作流程如图~\ref{fig:4.59} 所示。其数理基础蕴含在 (4.66) 式中：令 $\widetilde{I}(x) = I(x) - I_0$，则干涉图函数 $\widetilde{I}(x)$ 与光谱函数 $i(k)$ 互为傅里叶余弦变换：
+\begin{equation}
+  \widetilde{I}(x) = \int_0^\infty i(k)\cos kx\,\mathrm{d}k, \qquad
+  i(k) = \frac{2}{\pi}\int_0^\infty \widetilde{I}(x)\cos kx\,\mathrm{d}x. \tag{4.73--4.74}
+\end{equation}
+（原书省略了反变换归一化常数因子 $2/\pi$。）
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_59.tex}
+  \caption{FTS 工作原理与工作程序}
+  \label{fig:4.59}
+\end{figure}
+
+\begin{example}[双谱线时的输出讯号]
+设入射光为双线结构 $\lambda_1 = 20\,\mu\mathrm{m}$、$\lambda_2 = 22\,\mu\mathrm{m}$，动镜匀速移动速度 $v = 2\,\mathrm{mm/s} = 0.2\,\mathrm{cm/s}$。光程差 $x = 2vt$，两单色光输出频率分别为（$\sigma = 1/\lambda$）：
+\begin{equation}
+  f_1 = 2\sigma_1 v = 2\times 500\times 0.2 = 200\,\mathrm{Hz}, \qquad
+  f_2 = 2\sigma_2 v = 2\times 455\times 0.2 = 182\,\mathrm{Hz}. \tag{4.75--4.76}
+\end{equation}
+总交流输出讯号呈现拍现象 (4.77)，拍频 $f_{\mathrm{b}} = f_1 - f_2 = 18\,\mathrm{Hz}$，据此可求双谱线的波数差：
+\begin{equation}
+  \Delta\sigma = \frac{f_{\mathrm{b}}}{2v}. \tag{4.78}
+\end{equation}
+\end{example}
+
+\subsection*{FTS 分辨率}
+
+动镜最大移动距离 $l_0$ 限制了采样时间区间 $\tau_0 = l_0 / v$。由傅里叶变换关系 $\tau_0\Delta f \approx 1$ (4.79) 及 $\Delta\sigma_0 = \Delta f / (2v)$、$\Delta\lambda_0 = \lambda^2\Delta f / (2v)$ (4.80)，得 FTS 分辨率：
+\begin{equation}
+  \delta\sigma_{\mathrm{m}} = \frac{1}{2l_0}, \qquad \delta\lambda_{\mathrm{m}} = \frac{\lambda^2}{2l_0}. \tag{4.81}
+\end{equation}
+光谱学中常用波数 $\sigma\,(\mathrm{cm}^{-1})$ 与波长 $\lambda\,(\mu\mathrm{m})$ 换算：
+\begin{equation}
+  \sigma\,(\mathrm{cm}^{-1})\cdot\lambda\,(\mu\mathrm{m}) = 10\,000, \qquad
+  \frac{\Delta\lambda}{\lambda} \approx \frac{\Delta k}{k} \approx \frac{\Delta\sigma}{\sigma} \approx \frac{\Delta f}{f}. \tag{4.82--4.83}
+\end{equation}
+
+\section{光场的时间相干性}
+
+\subsection*{相干时间和相干长度}
+
+如图~\ref{fig:4.62} 与图~\ref{fig:4.63} 所示，准单色光源持续发光时间为 $\tau_0$（\textbf{相干时间}），相应波列长度为
+\begin{equation}
+  L_0 = c\tau_0 \quad \text{（\textbf{相干长度}）}. \tag{4.84}
+\end{equation}
+纵向两点 $(S_1, S_2)$ 的相干程度取决于光程差 $\Delta L = L_2 - L_1$ (4.85) 与 $L_0$ 的比较：$\Delta L > L_0$ 非相干；$\Delta L < L_0$ 部分相干；$\Delta L \approx 0$ 近乎完全相干。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_62.tex}
+  \caption{考察光场纵向两点的相干性}
+  \label{fig:4.62}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_63.tex}
+  \caption{实际光程差与相干长度的比较}
+  \label{fig:4.63}
+\end{figure}
+
+在迈克耳孙等长程差干涉中，相干长度直接限制了测长量程：
+\begin{equation}
+  \Delta L_{\mathrm{M}}' = L_0 = c\tau_0, \qquad l_{\mathrm{M}}' \approx \frac{1}{2}L_0 = \frac{1}{2}c\tau_0. \tag{4.86}
+\end{equation}
+
+\subsection*{波列长度与谱线宽度互为表里}
+
+对比 (4.69) 式与 (4.86) 式可知 $L_0 \approx \lambda^2 / \Delta\lambda$ (4.87)。引入振幅谱密度函数 $a(k) = \mathrm{d}A/\mathrm{d}k$，空间波函数为
+\begin{equation}
+  \widetilde{U}(x) = \int_0^\infty a(k)\mathrm{e}^{\mathrm{i}kx}\mathrm{d}k. \tag{4.88}
+\end{equation}
+对方垒型谱函数积分得波包形式（图~\ref{fig:4.65}）：
+\begin{equation}
+  \widetilde{U}(x) = A_0\frac{\sin v'}{v'}\mathrm{e}^{\mathrm{i}k_0 x}, \qquad v' = \frac{\Delta k}{2}x, \tag{4.89}
+\end{equation}
+零点在 $x_{\pm 1} = \pm 2\pi / \Delta k = \pm\lambda^2/\Delta\lambda$，从而证明波列长度：
+\begin{equation}
+  L_0 \approx \frac{\lambda^2}{\Delta\lambda}. \tag{4.90}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_65.tex}
+  \caption{准单色光的空间波列形态及其波列长度}
+  \label{fig:4.65}
+\end{figure}
+
+\subsection*{时间相干性反比公式}
+
+\begin{equation}
+  L_0\cdot\frac{\Delta\lambda}{\lambda} \approx \lambda, \qquad \tau_0\cdot\Delta\nu \approx 1. \tag{4.91--4.92}
+\end{equation}
+反比关系如图~\ref{fig:4.66} 所示，典型数据见表~\ref{tab:temp-coh}。衬比度函数改写为
+\begin{equation}
+  \gamma(\Delta L) = \left|\frac{\sin\left(\pi\frac{\Delta L}{L_0}\right)}{\pi\frac{\Delta L}{L_0}}\right|, \qquad
+  \gamma(\tau) = \left|\frac{\sin\left(\pi\frac{\tau}{\tau_0}\right)}{\pi\frac{\tau}{\tau_0}}\right|. \tag{4.93}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_66.tex}
+  \caption{波列长度与非单色性之反比关系}
+  \label{fig:4.66}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{有关准单色光的典型数据（取 $\lambda \approx 600\,\mathrm{nm}$）}
+  \label{tab:temp-coh}
+  \begin{tabular}{ccccc}
+    \toprule
+    单色性 & $\Delta\lambda/\mathrm{nm}$ & $L_0/\mathrm{m}$ & $\tau_0/\mathrm{s}$ & $\Delta\nu/\mathrm{MHz}$ \\
+    \midrule
+    差 & $1$ & $3.6\times 10^{-4}$ & $10^{-12}$ & $10^6$ \\
+    好 & $10^{-3}$ & $0.36$ & $10^{-9}$ & $10^3$ \\
+    很好 & $10^{-6}$ & $360$ & $10^{-6}$ & $1$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[光场时空相干性小结]
+空间相干性与时间相干性统一表现为一对反比律与 $\mathrm{sinc}$ 衬比度函数：
+\[
+  \gamma(\Delta\theta) = \left|\frac{\sin\left(\pi\frac{\Delta\theta}{\Delta\theta_0}\right)}{\pi\frac{\Delta\theta}{\Delta\theta_0}}\right|, \qquad
+  \gamma(\Delta L) = \left|\frac{\sin\left(\pi\frac{\Delta L}{L_0}\right)}{\pi\frac{\Delta L}{L_0}}\right|.
+\]
+理论上，光场时空相干性由两点光扰动 $\widetilde{U}_1(t)$ 与 $\widetilde{U}_2(t - \tau)$（$\tau = \Delta L/c$）的相关程度决定。
+\end{remark}
+
+\section{多光束干涉\quad 法布里-珀罗干涉仪}
+
+\subsection*{反射、透射相干多光束}
+
+如图~\ref{fig:4.68} 所示，一平行透明介质板（折射率 $n$、厚度 $h$，两侧折射率 $n_1 = n_2$）在入射光照射下经上、下界面多次反射与透射，形成反射相干多光束 $(1,2,3,\dots)$ 与透射相干多光束 $(1',2',3',\dots)$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_68.tex}
+  \caption{相干多光束的形成}
+  \label{fig:4.68}
+\end{figure}
+
+利用 $r = -r'$、$tt' + r^2 = 1$（$R = r^2 = r'^2$），透射多光束复振幅系列构成公比为 $r'^2\mathrm{e}^{\mathrm{i}\delta} = R\mathrm{e}^{\mathrm{i}\delta}$ 的等比级数，其中相邻两光束的相位差为
+\begin{equation}
+  \delta = \frac{2\pi}{\lambda_0}2nh\cos\theta. \tag{4.94}
+\end{equation}
+对透射无穷等比级数求和得
+\begin{equation}
+  \widetilde{U}_{\mathrm{T}}(\delta) = \frac{1-R}{1 - R\mathrm{e}^{\mathrm{i}\delta}}A_0, \tag{4.95}
+\end{equation}
+从而得出著名的\textbf{艾里公式}——透射与反射多光束干涉强度分布：
+\begin{equation}
+  I_{\mathrm{T}}(\delta) = \frac{I_0}{1 + \dfrac{4R}{(1-R)^2}\sin^2\dfrac{\delta}{2}}, \tag{4.96}
+\end{equation}
+\begin{equation}
+  I_{\mathrm{R}}(\delta) = I_0 - I_{\mathrm{T}} = \frac{I_0}{1 + \dfrac{(1-R)^2}{4R\sin^2(\delta/2)}}. \tag{4.97}
+\end{equation}
+
+如图~\ref{fig:4.70} 所示，当 $\delta = 2k\pi$ 时出现透射极大值 $I_{\mathrm{TM}} = I_0$；当 $\delta = (2k+1)\pi$ 时出现极小值 $I_{\mathrm{Tm}} = \left(\frac{1-R}{1+R}\right)^2 I_0$。反射率 $R$ 越高，峰值越细锐（见表~\ref{tab:fp-r}）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_70.tex}
+  \caption{透射多光束干涉的光强分布曲线（艾里函数）}
+  \label{fig:4.70}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{不同界面反射率 $R$ 对应的透射极小值 $I_{\mathrm{Tm}}/I_0$}
+  \label{tab:fp-r}
+  \begin{tabular}{cccccc}
+    \toprule
+    $R$ & $4\%$ & $25\%$ & $50\%$ & $75\%$ & $95\%$ \\
+    \midrule
+    $I_{\mathrm{Tm}}/I_0$ & $0.85$ & $0.36$ & $0.11$ & $0.02$ & $\sim 10^{-3}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection*{法布里-珀罗干涉仪用于分辨超精细光谱}
+
+\textbf{法布里-珀罗干涉仪（FP 仪）}的装置如图~\ref{fig:4.72} 所示。两块高度平行的玻璃平晶 $G_1, G_2$ 相对面镀高反银膜，构成间距为 $h$ 的空气腔。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_72.tex}
+  \caption{FP 干涉仪装置}
+  \label{fig:4.72}
+\end{figure}
+
+透射极大值满足
+\begin{equation}
+  \delta_k = 2k\pi, \qquad 2nh\cos\theta_k = k\lambda. \tag{4.98}
+\end{equation}
+由半值条件 $I_{\mathrm{T}}(\delta_k \pm \varepsilon/2) = \frac{1}{2}I_0$ (4.99)，求得三种形式的峰值半值宽度：
+\begin{align}
+  \varepsilon &\approx \frac{2(1-R)}{\sqrt{R}}\,\mathrm{rad}, \tag{4.100}\\
+  \Delta\theta_k &\approx \frac{\lambda}{2\pi nh\sin\theta_k}\cdot\frac{1-R}{\sqrt{R}}\,\mathrm{rad}, \tag{4.101}\\
+  \Delta\lambda_k &\approx \frac{\lambda_k^2}{2\pi nh}\cdot\frac{1-R}{\sqrt{R}}\,\mathrm{nm}. \tag{4.102}
+\end{align}
+按瑞利判据 $\delta\theta = \Delta\theta_k$，得最小可分辨波长间隔与色分辨本领：
+\begin{equation}
+  \delta\lambda_{\mathrm{m}} \approx \frac{\lambda}{\pi K}\cdot\frac{1-R}{\sqrt{R}}, \tag{4.103}
+\end{equation}
+\begin{equation}
+  R_{\mathrm{c}} \equiv \frac{\lambda}{\delta\lambda_{\mathrm{m}}} = \pi K\frac{\sqrt{R}}{1-R}. \tag{4.104--4.105}
+\end{equation}
+
+\begin{example}[FP 仪的分辨本领]
+一 FP 仪腔长 $h \sim 2\,\mathrm{cm}$，镀膜反射率 $R \sim 0.98$，求 $\lambda \sim 500\,\mathrm{nm}$ 附近的 $\delta\lambda_{\mathrm{m}}$ 和 $R_{\mathrm{c}}$。
+
+\medskip
+\noindent\textbf{解：}中心附近干涉级数 $K \approx 2nh/\lambda \approx 8\times 10^4$，代入 (4.103)、(4.105) 式得
+\[
+  \delta\lambda_{\mathrm{m}} \approx \frac{500\,\mathrm{nm}}{\pi\times 8\times 10^4}\cdot\frac{1-0.98}{\sqrt{0.98}} \approx 4\times 10^{-5}\,\mathrm{nm}, \qquad R_{\mathrm{c}} \approx 10^7.
+\]
+\end{example}
+
+FP 仪的\textbf{自由光谱范围（FSR）}由 $K\lambda_{\mathrm{M}} = (K+1)\lambda_{\mathrm{m}}$ 确定：
+\begin{equation}
+  \lambda_{\mathrm{M}} - \lambda_{\mathrm{m}} \approx \frac{\lambda^2}{2nh}. \tag{4.106}
+\end{equation}
+
+\subsection*{法布里-珀罗谐振腔的选频功能}
+
+当平行光正入射于 FP 腔时（图~\ref{fig:4.75}），透射谱变为等间距分立的纵模谱峰：
+\begin{equation}
+  2nh = K\lambda_K, \qquad \nu_K = K\frac{c}{2nh}, \qquad \Delta\nu = \nu_{K+1} - \nu_K = \frac{c}{2nh}. \tag{4.107--4.109}
+\end{equation}
+单模线宽（频宽）为
+\begin{equation}
+  \Delta\lambda_K \approx \frac{\lambda_K^2}{2\pi nh}\cdot\frac{1-R}{\sqrt{R}}, \qquad
+  \Delta\nu_K \approx \frac{c}{2\pi nh}\cdot\frac{1-R}{\sqrt{R}}. \tag{4.110}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_75.tex}
+  \caption{FP 谐振腔选频}
+  \label{fig:4.75}
+\end{figure}
+
+\begin{example}[FP 谐振腔纵模数目与单模线宽]
+一 FP 谐振腔长 $h = 10\,\mathrm{cm}$，$R = 0.95$，入射光 $\lambda_0 = 600\,\mathrm{nm}$，$\Delta\lambda_0 = 1\,\mathrm{nm}$。估算输出纵模个数及单模线宽。
+
+\medskip
+\noindent\textbf{解：}纵模间隔 $\Delta\nu = c/(2nh) \approx 1.5\times 10^3\,\mathrm{MHz}$；中心频率 $\nu_0 = c/\lambda_0 \approx 5\times 10^8\,\mathrm{MHz}$，频宽 $\Delta\nu_0 \approx (\Delta\lambda_0/\lambda_0)\nu_0 \approx 8.3\times 10^5\,\mathrm{MHz}$。故纵模个数
+\[
+  N = \frac{\Delta\nu_0}{\Delta\nu} \approx 5.5\times 10^2.
+\]
+单模线宽 $\Delta\nu_K \approx \frac{3\times 10^{10}}{2\pi\times 10}\cdot\frac{0.05}{1}\,\mathrm{Hz} \approx 24\,\mathrm{MHz}$，对应 $\Delta\lambda_K \approx 3\times 10^{-5}\,\mathrm{nm}$。
+\end{example}
+
+\begin{note}[有限多光束与选频效应]
+由于腔面横向尺寸 $D$ 有限，斜入射时参与干涉的是有限项 $N$ 束光，实际峰值强度略低于理论值，半值宽度略有增宽，但不影响定性与主要定量结论。而在存在选频效应的 FP 腔中，非共振谱成分被反射出去，故相干长度对腔长的限制已失去意义。
+\end{note}
+
+\section{激光}
+
+\subsection*{概述与基本结构}
+
+\textbf{激光（LASER：Light Amplification by Stimulated Emission of Radiation）}由梅曼（T. H. Maiman）于 1960 年首次在红宝石晶体中实现。常见激光器参数见表~\ref{tab:lasers}。几乎所有激光器都由三部分组成（图~\ref{fig:4.77}）：\textbf{激活介质}（工作物质）、\textbf{光学谐振腔}与\textbf{激励能源}（泵浦）。
+
+\begin{table}[htbp]
+  \centering
+  \caption{常用激光器}
+  \label{tab:lasers}
+  \begin{tabular}{lllll}
+    \toprule
+    光谱类型 & 型式 & 媒质 & 波长 & 辐射方式 \\
+    \midrule
+    紫外 & He-Cd & 气体 & $325.0\,\mathrm{nm}$ & 连续 \\
+    紫外 & $\mathrm{N}_2$ & 气体 & $337.1\,\mathrm{nm}$ & 脉冲 \\
+    紫外 & Kr & 气体 & $350.7,\ 356.4\,\mathrm{nm}$ & 连续 \\
+    紫外 & Ar & 气体 & $351.1,\ 363.8\,\mathrm{nm}$ & 连续、脉冲 \\
+    \midrule
+    可见 & He-Cd & 气体 & $441.6,\ 537.8\,\mathrm{nm}$ & 连续 \\
+    可见 & Ar & 气体 & $457.9,\ 514.5\,\mathrm{nm}$ & 连续、脉冲 \\
+    可见 & Kr & 气体 & $461.9,\ 676.4\,\mathrm{nm}$ & 连续、脉冲 \\
+    可见 & Xe & 气体 & $460.3,\ 627.1\,\mathrm{nm}$ & 连续 \\
+    可见 & Ar-Kr & 气体 & $467.5,\ 676.4\,\mathrm{nm}$ & 连续 \\
+    可见 & He-Ne & 气体 & $632.8\,\mathrm{nm}$ & 连续 \\
+    可见 & 红宝石（$\mathrm{Cr}^{3+}\!:\!\mathrm{Al}_2\mathrm{O}_3$） & 固体 & $694.3\,\mathrm{nm}$ & 脉冲 \\
+    \midrule
+    红外 & Kr & 气体 & $0.753,\ 0.799\,\mu\mathrm{m}$ & 连续 \\
+    红外 & GaAlAs & 固体（二极管） & $0.850\,\mu\mathrm{m}$ & 连续 \\
+    红外 & GaAs & 固体（二极管） & $0.904\,\mu\mathrm{m}$ & 连续 \\
+    红外 & Nd:YAG & 固体（YAG） & $1.060\,\mu\mathrm{m}$ & 连续、脉冲 \\
+    红外 & Nd:Glass & 固体（玻璃） & $1.060\,\mu\mathrm{m}$ & 脉冲 \\
+    红外 & He-Ne & 气体 & $1.15,\ 3.39\,\mu\mathrm{m}$ & 连续 \\
+    红外 & $\mathrm{CO}_2$ & 气体 & $10.6\,\mu\mathrm{m}$ & 连续、脉冲 \\
+    红外 & $\mathrm{H}_2\mathrm{O}$ / HCN & 气体 & $118.0,\ 337.0\,\mu\mathrm{m}$ & 连续、脉冲 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_77.tex}
+  \caption{激光器的基本结构方框图}
+  \label{fig:4.77}
+\end{figure}
+
+\subsection*{激活介质的光放大}
+
+热平衡条件下，粒子按能级的统计分布服从玻尔兹曼正则分布律：
+\begin{equation}
+  N_n = N_1\mathrm{e}^{-\frac{E_n - E_1}{kT}}. \tag{4.111}
+\end{equation}
+能级 $E_2$ 与 $E_1$ 间跃迁满足玻尔频率条件 $\nu = (E_2 - E_1)/h$ (4.112)。如图~\ref{fig:4.79} 所示，粒子跃迁有三种微观过程：自发辐射（系数 $A_{21}$）、受激辐射（系数 $B_{21}$）和受激吸收（系数 $B_{12}$）。爱因斯坦证明它们满足
+\begin{equation}
+  B_{21} = B_{12}, \qquad A_{21} = \frac{8\pi h\nu^3}{c^3}B_{21}. \tag{4.113}
+\end{equation}
+净受激跃迁光子数为
+\begin{equation}
+  \mathrm{d}N_{21} - \mathrm{d}N_{12} = B_{21}u(\nu)(N_2 - N_1)\mathrm{d}t \propto (N_2 - N_1). \tag{4.114}
+\end{equation}
+因此，实现光放大必须使 $N_2 > N_1$，即实现\textbf{粒子数布居反转}。工程上通过三能级或四能级系统（图~\ref{fig:4.80}）借助亚稳态与泵浦来实现布居反转。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_79.tex}
+  \caption{自发辐射、受激辐射与受激吸收}
+  \label{fig:4.79}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_80.tex}
+  \caption{三能级与四能级布居反转模型}
+  \label{fig:4.80}
+\end{figure}
+
+\subsection*{谐振腔的选择性}
+
+常见光学谐振腔有四种基本构型：平面平行腔、平凹腔、共心腔和共焦腔（图~\ref{fig:4.82}）。谐振腔具有双重选择性：\textbf{方向选择性}（只允许轴向光束往返放大，赋予激光高定向性）和\textbf{频率选择性}（只允许纵模频率 $\nu_k$ 振荡，赋予激光高单色性）。纵模个数由介质辐射线宽 $\Delta\nu_0$ 与纵模间隔 $\Delta\nu$ 决定：
+\begin{equation}
+  N = \frac{\Delta\nu_0}{\Delta\nu}. \tag{4.115}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_82.tex}
+  \caption{谐振腔的四种基本型式}
+  \label{fig:4.82}
+\end{figure}
+
+\subsection*{增益和阈值条件}
+
+如图~\ref{fig:4.84} 所示，光强通过增益系数为 $G$ 的激活介质满足 $\mathrm{d}I = GI\,\mathrm{d}x$ (4.116)。在腔长为 $L$、端面反射率为 $R_1, R_2$ 的谐振腔内往返一周后，光强变为
+\begin{equation}
+  I_1'' = R_1 R_2 I_1\mathrm{e}^{2GL}. \tag{4.117}
+\end{equation}
+产生稳定激光输出要求增益不小于耗散，即
+\begin{equation}
+  R_1 R_2\mathrm{e}^{2GL} \geqslant 1, \qquad G_{\mathrm{m}} = -\frac{1}{2L}\ln(R_1 R_2). \tag{4.118--4.119}
+\end{equation}
+称 $G_{\mathrm{m}}$ 为\textbf{阈值增益}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_84.tex}
+  \caption{激活介质中的光放大与阈值条件}
+  \label{fig:4.84}
+\end{figure}
+
+\subsection*{激光束的特性与激光冷却原子}
+
+激光束具有三大突出特性：\textbf{高定向性和高亮度}、\textbf{高度单色性}、\textbf{高度空间相干性}。
+
+1985年朱棣文等人利用三对正交激光束形成“光学黏胶”（图~\ref{fig:4.86}(a)），借助多普勒冷却原理（图~\ref{fig:4.86}(b)）使原子定向吸收迎面光子减速而各向同性地自发辐射，成功将原子冷却至微开乃至纳开量级，进而于1995年实现了\textbf{玻色-爱因斯坦凝聚（BEC）}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_86.tex}
+  \caption{激光冷却并约束原子}
+  \label{fig:4.86}
+\end{figure}
+
+\section{强度相关实验\quad 中子束干涉实验}
+
+\subsection*{强度相关实验（HBT 实验）}
+
+1956 年，R. Hanbury-Brown 和 R. Q. Twiss 设计了新型强度相关干涉仪（图~\ref{fig:4.87}）。两路光信号经光电探测器 $P_1, P_2$ 转换为电信号，滤除直流分量后，一路延迟时间 $\tau$，共同输入相关积分器输出相关函数：
+\[
+  \gamma_{12}(\tau) = \int_0^{t_0} \tilde{i}_1(t+\tau)\cdot\tilde{i}_2(t)\,\mathrm{d}t.
+\]
+HBT 强度干涉术直接利用电子线路延迟 $\tau$ 对应光程差 $\Delta L = c\tau$，可将基线扩展到百米量级，且不受大气湍流相位畸变影响。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_87.tex}
+  \caption{HBT 光场强度相关实验原理图}
+  \label{fig:4.87}
+\end{figure}
+
+\subsection*{中子束干涉实验}
+
+如图~\ref{fig:4.88} 所示，一束热中子经单晶硅分束器 $A, B, D$ 分成两束后汇合于 $C$ 点。当回路平面 $ABCD$（面积 $S = al$）绕水平轴 $AB$ 转过 $\alpha$ 角时，重力势能差转化为中子动能及波数变化 $\Delta k = \frac{m^2 g a\sin\alpha}{\hbar^2 k}$，在 $C$ 点产生相位差 $\delta = \Delta k\cdot l = 2\pi\frac{m^2 g\lambda_0 S}{h^2}\sin\alpha$，干涉信号周期数为
+\begin{equation}
+  N = \frac{m^2 g\lambda_0 S}{h^2}\sin\alpha. \tag{4.120}
+\end{equation}
+取 $m = 1.67\times 10^{-27}\,\mathrm{kg}$、$\lambda_0 \approx 1.8\,\text{\AA} = 1.8\times 10^{-10}\,\mathrm{m}$、$S \approx 8\,\mathrm{cm}^2$，得 $N \approx 9.04\sin\alpha$。该实验在宏观厘米尺度上证实了引力势对微观粒子波函数相位的影响。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_88.tex}
+  \caption{中子束干涉实验示意图}
+  \label{fig:4.88}
+\end{figure}
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+一菲涅耳双面镜之夹角为 $20'$，一缝光源平行交棱且与交棱距离为 $10\,\mathrm{cm}$，接收屏幕在两个相干像光源的正前方，且与交棱相距 $210\,\mathrm{cm}$，光波长为 $600\,\mathrm{nm}$。
+\begin{enumerate}
+  \item 干涉条纹的间距 $\Delta x$ 为多少？
+  \item 在屏幕上最多能看到几个条纹？
+  \item 如果光源与交棱之距离维持不变，而在横向作一小位移 $\delta s$，幕上干涉条纹有何变化？
+  \item 如果计及缝光源的宽度，要求干涉场的衬比度不至于为零，则允许缝光源的最大宽度 $b_{\mathrm{M}}$ 为多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $\Delta x \approx 1.13\,\mathrm{mm}$；(2) $N_{\mathrm{M}} \approx 22$；(3) 整体平移；(4) $b_{\mathrm{M}} \approx 50\,\mu\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+一束平行光正入射于一双棱镜，其顶角为 $3.5'$，折射率为 $1.5$，相距 $5.0\,\mathrm{m}$ 处置放一屏幕，光波长为 $500\,\mathrm{nm}$。
+\begin{enumerate}
+  \item 求幕上干涉条纹的间距 $\Delta x$；
+  \item 求幕上出现的条纹数目 $N$。
+\end{enumerate}
+\noindent\textbf{答：}(1) $\Delta x \approx 0.5\,\mathrm{mm}$；(2) $N \approx 10$。
+\end{exercise}
+
+\begin{exercise}
+一菲涅耳双棱镜，其顶角为 $1.5^\circ$，折射率为 $1.5$，相距点光源 $6.0\,\mathrm{cm}$，相距屏幕 $310\,\mathrm{cm}$，光波长为 $500\,\mathrm{nm}$。求幕上干涉条纹的间距 $\Delta x$。
+
+\noindent\textbf{答：}$\Delta x \approx 1.0\,\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+一劳埃德镜其镜面宽度为 $5.0\,\mathrm{cm}$，一缝光源在镜面左侧，距左边缘 $2.0\,\mathrm{cm}$，比镜面高出 $a = 0.5\,\mathrm{mm}$；接收屏位于镜面右侧，离右边缘 $300\,\mathrm{cm}$，光波长为 $589\,\mathrm{nm}$。
+\begin{enumerate}
+  \item 求幕上条纹的间距 $\Delta x$ 及幕上出现条纹的数目 $N$；
+  \item 若缝光源平移从而改变了它离镜面的高度，则条纹将发生怎样的变化？这种变化与习题 4.1(3) 双面镜情形有何不同？
+  \item 若计及缝光源宽度 $b$ 的影响，试定性画出幕上干涉强度 $I(x)$ 的变化曲线；
+  \item 设光源宽度为 $b$，其下缘离镜面距离为 $a$，屏幕与光源距离为 $D$，试证明干涉强度函数为
+  \[
+    I(x) = I_0\left(1 + \gamma(x)\cos\left(2\pi\frac{2a+b}{\lambda D}x\right)\right), \qquad
+    \gamma(x) = \gamma_0\cdot\frac{\sin\left(2\pi\frac{b}{\lambda D}x\right)}{2\pi\frac{b}{\lambda D}x}.
+  \]
+\end{enumerate}
+\noindent\textbf{答：}(1) $\Delta x \approx 1.8\,\mathrm{mm}$，$N \approx 30$。
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:ex4.5} 所示，在双缝之一 $S_1$ 后面置放一长度为 $l$ 的透明容器，当待测气体徐徐注入容器而将空气逐渐排出，观察者视场中的条纹将移动。
+\begin{enumerate}
+  \item 若待测气体的折射率大于空气折射率，试预测干涉条纹怎样移动？
+  \item 设 $l = 2.0\,\mathrm{cm}$，光波长 $\lambda_0 = 589.3\,\mathrm{nm}$，空气折射率 $n_0 = 1.000276$，现条纹向上移动了 $20$ 个，求待测氯气的折射率 $n$。
+\end{enumerate}
+\noindent\textbf{答：}(1) 条纹向上移动；(2) $n = n_0 + \Delta n \approx 1.000865$。
+\begin{center}
+  \input{figures/tikz/fig4_7.tex}
+  \captionof{figure}{习题 4.5 图}\label{fig:ex4.5}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+类似上题的瑞利干涉仪用以测定空气的折射率。在两缝后放置两个长度均为 $l = 20\,\mathrm{cm}$ 的透明管 $T_1, T_2$，初始均抽真空，然后向其一缓缓充入空气，观测到条纹移动 $N = 98$ 条（$\lambda_0 = 589.3\,\mathrm{nm}$），试求空气折射率 $n_0$。% TODO: OCR待核对 (p.234, 习题4.6 数值模糊)
+
+\noindent\textbf{答：}$n_0 \approx 1.000290$。
+\end{exercise}
+
+\begin{exercise}
+现用钠光灯（$\lambda = 589\,\mathrm{nm}$）作为杨氏双缝光源，其宽度 $b = 2\,\mathrm{mm}$，它与双缝平面相距 $R = 2.5\,\mathrm{m}$。问：
+\begin{enumerate}
+  \item 双缝间隔不能大于多少？设其为 $d_0$；
+  \item 若双缝实际间距 $d$ 取 $d_0/2$，此时前方幕上干涉场的衬比度 $\gamma$ 为多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $d_0 \approx 0.74\,\mathrm{mm}$；(2) $\gamma \approx 0.64$。
+\end{exercise}
+
+\begin{exercise}
+一个直径为 $1\,\mathrm{cm}$ 的热光源，如果用相干孔径角 $\Delta\theta_0$ 来描述，其空间相干范围为多少弧度？如果用相干面积 $\Delta S_0$ 来描述，$1\,\mathrm{m}$ 远的相干面积 $\Delta S_{10}$ 为多少？$10\,\mathrm{m}$ 远的相干面积 $\Delta S_{20}$ 为多少？取 $\lambda = 550\,\mathrm{nm}$。
+
+\noindent\textbf{答：}$\Delta\theta_0 \approx 5.5\times 10^{-5}\,\mathrm{rad} \approx 11''$，$\Delta S_{10} \approx 2.4\times 10^{-3}\,\mathrm{mm}^2$，$\Delta S_{20} \approx 0.24\,\mathrm{mm}^2$。
+\end{exercise}
+
+\begin{exercise}
+若直接以月亮作为光源，在地面上做双孔干涉实验，为能观察到干涉条纹，双孔间距 $d$ 不能大于多少？已知地月距离为 $3.8\times 10^5\,\mathrm{km}$，月球直径为 $3.5\times 10^3\,\mathrm{km}$，光波波长为 $550\,\mathrm{nm}$。
+
+\noindent\textbf{答：}$d < d_0 \approx 60\,\mu\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+一直径为 $d$ 的细丝夹在两块玻璃平板一端形成楔形空气层，在单色光垂直照射下出现等厚干涉条纹（图~\ref{fig:ex4.10}），试求细丝直径 $d$。
+
+\noindent\textbf{答：}$d \approx 2.36\,\mu\mathrm{m}$。
+\begin{center}
+  \input{figures/tikz/fig4_ex10.tex}
+  \captionof{figure}{习题 4.10 图}\label{fig:ex4.10}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:ex4.11} 所示为两个相同规号的块规，$G_1$ 为标准块规，$G_2$ 为待校准块规，置于钢质平台上并压以透明平板 $T$。
+\begin{enumerate}
+  \item 设 $\lambda = 5893\,\text{\AA}$，$G_1, G_2$ 相距 $l = 5\,\mathrm{cm}$，$G_1$ 区和 $G_2$ 区的条纹间距均为 $0.50\,\mathrm{mm}$，试求高度差 $\Delta h$；
+  \item 怎样判断 $G_1, G_2$ 谁高谁低？
+  \item 若两区条纹间距不相等（$\Delta x_1 = 0.50\,\mathrm{mm}$，$\Delta x_2 = 0.30\,\mathrm{mm}$），这反映了什么问题？
+\end{enumerate}
+\noindent\textbf{答：}(1) $\Delta h \approx 29.5\,\mu\mathrm{m}$；(2) 在盖板 $T$ 中部轻轻一按，观察条纹间距变化；(3) $G_2$ 上下两个表面的不平行度 $\approx 1.35'$。
+\begin{center}
+  \input{figures/tikz/fig4_ex11.tex}
+  \captionof{figure}{习题 4.11 图}\label{fig:ex4.11}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:4.31} 所示的干涉膨胀计，$G$ 为标准石英环，$C$ 为待测柱形样品。
+\begin{enumerate}
+  \item 设样品和石英环高度均为 $1\,\mathrm{cm}$，温度升高 $\Delta t = 10\,^\circ\mathrm{C}$ 的过程中，样品上的干涉条纹移过了 $20$ 条（$\lambda = 589.3\,\mathrm{nm}$），求样品与石英膨胀系数的差值 $\Delta\beta$；
+  \item 怎样判断 $\Delta\beta$ 的符号？设石英线膨胀系数为 $3.5\times 10^{-7}/^\circ\mathrm{C}$，给出样品的线膨胀系数 $\beta$。
+\end{enumerate}
+\noindent\textbf{答：}(1) $\Delta\beta \approx 5.89\times 10^{-6}/^\circ\mathrm{C}$；(2) $\beta \approx 6.24\times 10^{-6}/^\circ\mathrm{C}$。
+\end{exercise}
+
+\begin{exercise}
+一待测透镜与玻璃平晶生成的牛顿环，从其中心往外数第 5 环和第 10 环的直径分别为 $1.4\,\mathrm{mm}$ 和 $3.4\,\mathrm{mm}$，光波长为 $0.63\,\mu\mathrm{m}$。求出透镜的曲率半径 $R$。
+\end{exercise}
+
+\begin{exercise}
+现观察到一肥皂膜的反射光呈现绿色，这时视线与膜法线之夹角约为 $35^\circ$。
+\begin{enumerate}
+  \item 试估算此膜的最小厚度 $h_{\mathrm{m}}$ 约为多少？设肥皂水折射率为 $1.33$，绿光波长为 $515\,\mathrm{nm}$；
+  \item 若观察者注视点不变而将视角从 $35^\circ$ 逐渐减小，该处可能先后出现何种色调？
+\end{enumerate}
+\noindent\textbf{答：}(1) $h_{\mathrm{m}} \approx 107\,\mathrm{nm}$。
+\end{exercise}
+
+\begin{exercise}
+以玻璃片（$n_g = 1.5$）为衬底，涂上一层折射率为 $1.30$ 的透明薄膜。
+\begin{enumerate}
+  \item 对于波长为 $550\,\mathrm{nm}$ 的光而言，这膜厚应当取多少才能使其反射光因干涉而相消？这时光强反射率 $R$ 为多少？
+  \item 此膜厚对于波长为 $400\,\mathrm{nm}$ 的紫光和 $700\,\mathrm{nm}$ 的红光，反射双光束各有多大的相位差？
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+GaAs 发光管被制成球形，以位于球心的发光区对外发出光功率。为了提高发光功率，在表面镀上一层增透膜（$\lambda = 930\,\mathrm{nm}$，$n_g = 3.4$），如图~\ref{fig:ex4.16} 所示。
+\begin{enumerate}
+  \item 无增透膜时，球面光强反射率 $R_0$ 为多少？
+  \item 为了实现完全消反射，增透膜的折射率 $n_{\mathrm{f}}$ 和厚度 $h_{\mathrm{f}}$ 应当为多少？
+  \item 如果选用 $\mathrm{MgF}_2$（$n = 1.38$）能否增透？此时光强反射率 $R'$ 与膜厚 $h'$ 应取多少？
+  \item 若选用 $\mathrm{ZnS}$（$n = 2.58$）能否增透？此时光强反射率 $R''$ 与膜厚 $h''$ 应取多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $R_0 \approx 30\%$；(2) $n_{\mathrm{f}} = 1.84$，$h_{\mathrm{f}} \approx 126\,\mathrm{nm}$；(3) $R' \approx 8.5\%$，$h' \approx 168\,\mathrm{nm}$；(4) $R'' \approx 8.7\%$，$h'' \approx 90\,\mathrm{nm}$。
+\begin{center}
+  \input{figures/tikz/fig4_ex16.tex}
+  \captionof{figure}{习题 4.16 图}\label{fig:ex4.16}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+用眼睛或透镜观察等倾干涉环，内疏外密。试证明在傍轴条件下第 $m$ 个干涉环的半径 $\rho_m$ 与条纹级数差 $m$ 之关系为
+\[
+  \rho_m \approx \sqrt{m}\,\rho_0, \qquad \rho_0 = f\sqrt{\frac{n\lambda}{h}}.
+\]
+\end{exercise}
+
+\begin{exercise}
+用钠光（$\lambda = 589.3\,\mathrm{nm}$）观察迈克耳孙干涉条纹，先看到干涉场中有 $12$ 个亮环，且中心是亮的；尔后移动一臂镜面 $M_1$，看到中心吞（吐）了 $10$ 环，此时干涉场中还存在 $5$ 个亮环。试求：
+\begin{enumerate}
+  \item 镜面 $M_1$ 移动的距离 $\Delta h$；
+  \item 开始时中心亮斑的干涉级 $k_0$ 及相应的等效空气膜厚 $h_0$。
+\end{enumerate}
+\noindent\textbf{答：}(1) $\Delta h \approx -2.95\,\mu\mathrm{m}$；(2) $k_0 \approx 17$，$h_0 \approx 5.01\,\mu\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+以钠黄双线入射于迈克耳孙干涉仪，通过镜面移动观察衬比度变化可分辨黄双线波长差 $\Delta\lambda$。
+\begin{enumerate}
+  \item 实测从最清晰到最模糊过程中吞吐约 $490$ 条条纹（粗测平均波长 $\bar{\lambda} = 5893\,\text{\AA}$），求 $\Delta\lambda$、$\lambda_1$、$\lambda_2$；
+  \item 若改用水银黄双线（$\lambda_1' \approx 5770\,\text{\AA}$，$\lambda_2' \approx 5791\,\text{\AA}$），则由最清晰到最模糊吞吐的条纹数 $N'$ 为多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $\Delta\lambda \approx 6\,\text{\AA}$，$\lambda_1 \approx 5890\,\text{\AA}$，$\lambda_2 \approx 5896\,\text{\AA}$；(2) $N' \approx 138$。
+\end{exercise}
+
+\begin{exercise}
+用迈克耳孙干涉仪进行精密测长，入射光为 $6328\,\text{\AA}$ 的 He-Ne 激光，谱线宽度为 $10^{-3}\,\text{\AA}$，对干涉强度讯号的测量灵敏度可达 $1/8$ 个条纹。
+\begin{enumerate}
+  \item 这台干涉测长仪的测长精度 $\delta l$ 为多少？
+  \item 一次测量的量程 $l_{\mathrm{M}}$ 为多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $\delta l \approx 40\,\mathrm{nm}$；(2) $l_{\mathrm{M}} \approx 2\,\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+迈克耳孙干涉仪中的一臂镜面以速度 $v$ 匀速推移，将干涉条纹会聚到光电元件上把光强变化转化为电讯号。
+\begin{enumerate}
+  \item 若测得电讯号时间频率为 $f\,(\mathrm{Hz})$，求入射光波长 $\lambda$；
+  \item 若 $\lambda \approx 0.55\,\mu\mathrm{m}$，要使 $f = 50\,\mathrm{Hz}$，反射镜平移速度 $v$ 应为多少？
+  \item 若 $\lambda = 20\,\mu\mathrm{m}$，要使 $f = 100\,\mathrm{Hz}$，$v$ 应为多少？
+  \item 若 $v = 30\,\mu\mathrm{m/s}$，钠黄双线（$5890\,\text{\AA}$、$5896\,\text{\AA}$）产生的电讯号拍频 $f_{\mathrm{b}}$ 为多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $\lambda = 2v/f$；(2) $v \approx 14\,\mu\mathrm{m/s}$；(3) $v \approx 1.0\,\mathrm{mm/s}$；(4) $f_{\mathrm{b}} \approx 0.1\,\mathrm{Hz}$。
+\end{exercise}
+
+\begin{exercise}
+镉灯中心波长 $\lambda_0 = 6438\,\text{\AA}$，谱线宽度 $\Delta\lambda = 10^{-2}\,\text{\AA}$。
+\begin{enumerate}
+  \item 求其光场的相干长度 $L_0$ 和相干时间 $\tau_0$；
+  \item 求镉红光的频宽 $\Delta\nu$；
+  \item 若将其作为迈克耳孙干涉仪光源，动镜移动速度 $0.5\,\mathrm{mm/s}$，估算约需多长时间 $\Delta t$ 可获得显示两个波包形状的讯号曲线。
+\end{enumerate}
+\noindent\textbf{答：}(1) $L_0 \approx 41\,\mathrm{cm}$，$\tau_0 \approx 1.4\,\mathrm{ns}$；(2) $\Delta\nu \approx 7.1\times 10^2\,\mathrm{MHz}$；(3) $\Delta t \approx 800\,\mathrm{s} = 13\text{分}20\text{秒}$。
+\end{exercise}
+
+\begin{exercise}
+设有两条光谱线波长约为 $600\,\mathrm{nm}$ 而波长差约在 $10^{-4}\,\mathrm{nm}$ 量级，现要求用法布里-珀罗干涉仪将它俩分辨开来，试问法-珀仪的镜面间距 $h$ 至少要多长？设单镜面反射率 $R = 0.95$。
+
+\noindent\textbf{答：}$h \approx 3\,\mathrm{cm}$。
+\end{exercise}
+
+\begin{exercise}
+设法-珀仪两镜面距离 $h = 1\,\mathrm{cm}$，用波长 $500\,\mathrm{nm}$ 的绿光作实验，干涉图样中心恰好是一亮斑，试求出第 10 个亮环的角直径 $\Delta\theta$；若用焦距 $300\,\mathrm{mm}$ 的镜头拍摄，所得该环的直径 $d$ 为多少？
+
+\noindent\textbf{答：}$\Delta\theta \approx 2^\circ 18'$，$d \approx 12\,\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+设一法-珀腔长度为 $5\,\mathrm{cm}$，中心光波长为 $600\,\mathrm{nm}$。
+\begin{enumerate}
+  \item 求中心干涉级数 $k_0$；
+  \item 在倾角为 $1^\circ$ 附近，干涉环的半角宽度 $\Delta\theta_k$ 为多少？设 $R = 0.98$；
+  \item 其色分辨本领 $R_{\mathrm{c}}$ 和最小可分辨波长间隔 $\delta\lambda_{\mathrm{m}}$ 各为多少？
+  \item 若用一束白光正入射进行选频，输出纵模频率间隔 $\Delta\nu$、单模线宽 $\Delta\nu_k$ 及谱宽 $\Delta\lambda_k$ 各为多少？
+  \item 若因热胀冷缩引起相对腔长变化 $\delta h/h = 6\times 10^{-5}$，则输出谱线漂移量 $\delta\lambda_k$ 为多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $k_0 \approx 1.7\times 10^5$；(2) $\Delta\theta_k \approx 2.2\times 10^{-6}\,\mathrm{rad} \approx 0.45''$；(3) $R_{\mathrm{c}} \approx 2.6\times 10^7$，$\delta\lambda_{\mathrm{m}} \approx 2.3\times 10^{-5}\,\mathrm{nm}$；(4) $\Delta\nu \approx 3\times 10^9\,\mathrm{Hz}$，$\Delta\nu_k \approx 1.9\times 10^7\,\mathrm{Hz}$，$\Delta\lambda_k \approx 2.3\times 10^{-5}\,\mathrm{nm}$；(5) $\delta\lambda_k \approx 3.6\times 10^{-8}\,\mathrm{mm}$。
+\end{exercise}
+
+\begin{exercise}
+如图~\ref{fig:ex4.26} 所示的干涉滤光片，两高反射银面（$R = 0.96$）间夹有水晶石膜（$3\mathrm{NaF}\cdot\mathrm{AlF}_3$，$n = 1.55$，$h = 0.40\,\mu\mathrm{m}$）。
+\begin{enumerate}
+  \item 在可见光范围内，透射光最强的谱线有几条？波长各为多少？
+  \item 每条透射谱线的宽度 $\Delta\lambda_k$ 为多少？
+\end{enumerate}
+\noindent\textbf{答：}(1) $\lambda_1 = 2nh/2 \approx 620\,\mathrm{nm}$，$\lambda_2 = 2nh/3 \approx 413\,\mathrm{nm}$；(2) $\Delta\lambda_1 \approx 4.0\,\mathrm{nm}$，$\Delta\lambda_2 \approx 1.8\,\mathrm{nm}$。
+\begin{center}
+  \input{figures/tikz/fig4_ex26.tex}
+  \captionof{figure}{习题 4.26 图}\label{fig:ex4.26}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+参见图~\ref{fig:ex4.27}，对于完全消反射的单层膜，其光学厚度 $nh$ 和材质折射率 $n$ 需要同时满足以下两个条件：
+\begin{enumerate}
+  \item $nh = (2k+1)\dfrac{\lambda_0}{4}$，$k = 0,1,2,3,\dots$；
+  \item $n = \sqrt{n_1\cdot n_g}$。
+\end{enumerate}
+试对此给出证明。
+\begin{center}
+  \input{figures/tikz/fig4_ex27.tex}
+  \captionof{figure}{习题 4.27 图}\label{fig:ex4.27}
+\end{center}
+\end{exercise}

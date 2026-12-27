@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=1.15, >=Stealth]
+  \def\t{3.0}
+  \def\d{0.22}
+
+  % Axes
+  \draw[->] (0,0) -- (4.1,0) node[right] {$u_1$};
+  \draw[->] (0,0) -- (0,4.1) node[above] {$u_2$};
+  \node[below left] at (0,0) {$0$};
+
+  % Shaded narrow band |s| <= d (i.e. |u2 - u1| <= d)
+  \fill[black!22] (0,0) -- (\d,0) -- (\t,\t-\d) -- (\t,\t) -- (\t-\d,\t) -- (0,\d) -- cycle;
+
+  % Integration square
+  \draw[thick] (0,0) rectangle (\t,\t);
+  \node[below] at (\t,0) {$t$};
+  \node[left] at (0,\t) {$t$};
+
+  % Dashed lines: S=t/2 and s=0
+  \draw[dashed, line width=0.6pt] (0,\t) -- (\t,0) node[midway, below, sloped, fill=white, inner sep=1pt, font=\footnotesize] {$S=t/2$};
+  \draw[thick] (0,0) -- (\t,\t);
+  \node[above right, font=\footnotesize] at (\t+0.35,\t+0.35) {$s=0$};
+  \draw[dotted, thick] (\t,\t) -- (\t+0.45,\t+0.45);
+
+  % Dotted boundary lines
+  \draw[dotted, thick] (-0.35,\t-0.35) -- (0,\t) -- (1.0,\t+1.0) node[above right, font=\footnotesize] {$s=+t$};
+  \draw[dotted, thick] (\t-0.35,-0.35) -- (\t,0) -- (\t+1.0,1.0) node[above right, font=\footnotesize] {$s=-t$};
+  \draw[dotted, thick] (-0.35,0.35) -- (0,0) -- (0.35,-0.35) node[below right, font=\footnotesize] {$S=0$};
+  \draw[dotted, thick] (\t-0.35,\t+0.35) -- (\t,\t) -- (\t+0.35,\t-0.35) node[below right, font=\footnotesize] {$S=t$};
+
+  % Labels along square edges
+  \node[above, sloped, font=\footnotesize] at (0.0,1.5) {$s=+2S$};
+  \node[above, sloped, font=\footnotesize] at (1.5,\t+0.04) {$s=2(t-S)$};
+  \node[below, sloped, font=\footnotesize] at (1.5,-0.04) {$s=-2S$};
+  \node[right, font=\footnotesize, fill=white, inner sep=1pt] at (\t+0.06,1.5) {$s=2(S-t)$};
+\end{tikzpicture}

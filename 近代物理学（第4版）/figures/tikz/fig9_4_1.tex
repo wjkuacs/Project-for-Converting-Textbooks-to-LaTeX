@@ -1,0 +1,77 @@
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    fermion/.style={line width=0.8pt, postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=4pt]}}}},
+    photon/.style={decorate, decoration={snake, amplitude=1.8pt, segment length=5.5pt}, line width=0.75pt, blue!70!black},
+]
+% ===== (a) 最低次过程 =====
+\begin{scope}[xshift=0cm]
+    % 时间轴
+    \draw[->, line width=0.65pt] (-1.5, -0.95) -- (-1.5, 0.65);
+    \node[below, font=\footnotesize] at (-1.5, -0.95) {时间 $t$};
+
+    % 顶点
+    \coordinate (A) at (0.3, 0);
+    \coordinate (B) at (1.9, 0);
+
+    % 费米子线
+    \draw[fermion] (-0.35, -1.1) -- (A);
+    \draw[fermion] (A) -- (-0.35, 1.1) node[above] {3};
+    \draw[fermion] (2.55, -1.1) -- (B);
+    \draw[fermion] (B) -- (2.55, 1.1) node[above] {4};
+
+    % 虚光子线
+    \draw[photon] (A) -- (B);
+
+    % 顶点黑点与标注
+    \fill (A) circle (1.8pt) node[above left=1pt] {$A$} node[left=3pt, yshift=-4pt] {$-e$};
+    \fill (B) circle (1.8pt) node[above right=1pt] {$B$} node[right=3pt, yshift=-4pt] {$-e$};
+
+    \node[below=2pt, font=\footnotesize] at (-0.35, -1.1) {粒子 1};
+    \node[below=2pt, font=\footnotesize] at (2.55, -1.1) {粒子 2};
+    \node[font=\small] at (1.1, -1.85) {(a) 最低次过程};
+\end{scope}
+
+% ===== (b) 真空极化的费恩曼图 =====
+\begin{scope}[xshift=5.2cm, scale=0.88]
+    % 第1项：单光子传播
+    \draw[fermion] (-0.4, -1.0) -- (0.3, -1.0) -- (1.0, -1.0);
+    \draw[fermion] (-0.4,  1.0) -- (0.3,  1.0) -- (1.0,  1.0);
+    \draw[photon] (0.3, -1.0) -- (0.3, 1.0) node[midway, right=2pt] {$\gamma$};
+    \node[above] at (-0.3, 1.0) {$\mathrm{e}^-$};
+    \node[above] at (0.9, 1.0) {$\mathrm{e}^-$};
+    \node[below] at (-0.3, -1.0) {$\mathrm{e}^-$};
+    \node[below] at (0.9, -1.0) {$\mathrm{e}^-$};
+
+    \node at (1.55, 0) {$=$};
+
+    % 第2项：树图
+    \draw[fermion] (2.0, -1.0) -- (2.5, -1.0) -- (3.0, -1.0);
+    \draw[fermion] (2.0,  1.0) -- (2.5,  1.0) -- (3.0,  1.0);
+    \draw[photon] (2.5, -1.0) -- (2.5, 1.0) node[midway, right=2pt] {$q$};
+
+    \node at (3.5, 0) {$+$};
+
+    % 第3项：单圈真空极化
+    \draw[fermion] (4.0, -1.0) -- (4.5, -1.0) -- (5.0, -1.0);
+    \draw[fermion] (4.0,  1.0) -- (4.5,  1.0) -- (5.0,  1.0);
+    \draw[photon] (4.5, -1.0) -- (4.5, -0.35);
+    \draw[photon] (4.5,  0.35) -- (4.5,  1.0);
+    \draw[line width=0.75pt] (4.5, 0) circle (0.35);
+
+    \node at (5.5, 0) {$+$};
+
+    % 第4项：双圈真空极化
+    \draw[fermion] (6.0, -1.0) -- (6.5, -1.0) -- (7.0, -1.0);
+    \draw[fermion] (6.0,  1.0) -- (6.5,  1.0) -- (7.0,  1.0);
+    \draw[photon] (6.5, -1.0) -- (6.5, -0.62);
+    \draw[photon] (6.5, -0.14) -- (6.5, 0.14);
+    \draw[photon] (6.5,  0.62) -- (6.5, 1.0);
+    \draw[line width=0.75pt] (6.5, -0.38) circle (0.24);
+    \draw[line width=0.75pt] (6.5,  0.38) circle (0.24);
+
+    \node at (7.55, 0) {$+\cdots$};
+
+    \node[font=\small] at (3.7, -2.1) {(b) 真空极化的费恩曼图};
+\end{scope}
+\end{tikzpicture}

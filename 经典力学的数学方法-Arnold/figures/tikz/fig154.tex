@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Axes (p horizontal, q vertical as in Arnold p.190)
+  \draw[->] (-0.4,0) -- (3.6,0) node[right] {$p$};
+  \draw[->] (0,-0.4) -- (0,2.8) node[above] {$q$};
+  % Region G with horizontal hatching
+  \begin{scope}
+    \path[fill=blue!8, pattern=horizontal lines, pattern color=blue!45!black]
+      (1.1,0.55) to[out=20, in=240] (2.8,1.0)
+                 to[out=60, in=-40] (2.5,2.2)
+                 to[out=140, in=30] (0.95,1.85)
+                 to[out=210, in=110] (0.75,1.0)
+                 to[out=-70, in=200] cycle;
+  \end{scope}
+  \draw[blue!75!black, thick,
+    postaction={decorate},
+    decoration={markings,
+      mark=at position 0.12 with {\arrow{Stealth}},
+      mark=at position 0.45 with {\arrow{Stealth}},
+      mark=at position 0.78 with {\arrow{Stealth}}
+    }]
+    (1.1,0.55) to[out=20, in=240] (2.8,1.0)
+               to[out=60, in=-40] (2.5,2.2)
+               to[out=140, in=30] (0.95,1.85)
+               to[out=210, in=110] (0.75,1.0)
+               to[out=-70, in=200] cycle;
+  \node[fill=white, inner sep=1.5pt] at (1.75,1.4) {$G$};
+  % Outer normal arrow at right boundary
+  \draw[->, red!70!black] (2.85,1.5) -- (3.45,1.55);
+\end{tikzpicture}

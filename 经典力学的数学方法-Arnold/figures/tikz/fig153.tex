@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Stealth, thick]
+  % Left: two adjacent oriented triangles forming 2-chain c_2
+  \begin{scope}
+    \coordinate (L) at (0,0.95);
+    \coordinate (B) at (1.35,0);
+    \coordinate (R) at (2.7,0.95);
+    \coordinate (T) at (1.35,1.9);
+
+    \fill[pattern=north east lines, pattern color=blue!35!black] (L) -- (B) -- (R) -- (T) -- cycle;
+    \draw[thick, blue!75!black] (L) -- (B) -- (R) -- (T) -- cycle;
+    \draw[thick, blue!75!black] (B) -- (T);
+
+    % Counterclockwise orientation loops in each triangle
+    \draw[->, red!75!black, thick] (0.85,1.22) arc (60:330:0.32);
+    \draw[->, red!75!black, thick] (1.85,1.22) arc (60:330:0.32);
+    \node[below] at (1.35,-0.15) {$c_2$};
+  \end{scope}
+
+  % Arrow between c_2 and partial c_2
+  \draw[->, thick] (3.05,0.95) -- (3.85,0.95);
+
+  % Right: boundary partial c_2 (interior edge cancels!)
+  \begin{scope}[shift={(4.2,0)}]
+    \coordinate (L) at (0,0.95);
+    \coordinate (B) at (1.35,0);
+    \coordinate (R) at (2.7,0.95);
+    \coordinate (T) at (1.35,1.9);
+
+    \draw[thick, blue!75!black,
+      postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+      (L) -- (B);
+    \draw[thick, blue!75!black,
+      postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+      (B) -- (R);
+    \draw[thick, blue!75!black,
+      postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+      (R) -- (T);
+    \draw[thick, blue!75!black,
+      postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}]
+      (T) -- (L);
+    \node[above] at (1.35,1.95) {$\partial c_2$};
+  \end{scope}
+\end{tikzpicture}

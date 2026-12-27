@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05]
+  % Real axis and center
+  \draw[thin, ->] (-1.95,0) -- (1.95,0);
+  \draw[thin, ->] (0,-1.8) -- (0,1.8);
+  % Unit circle
+  \draw[thick] (0,0) circle (1.25cm);
+
+  % Distinct eigenvalues on unit circle with symmetric disjoint neighborhoods
+  \foreach \ang/\lab/\pos in {
+    50/$\lambda$/above right,
+    -50/$\bar{\lambda}$/below right,
+    130//above left,
+    -130//below left
+  }{
+    \draw[dashed, blue!75!black, fill=blue!6] (\ang:1.25) circle (0.28cm);
+    \fill[blue!75!black] (\ang:1.25) circle (2pt);
+    \ifx\lab\empty\else
+      \node[\pos=5pt] at (\ang:1.25) {\lab};
+    \fi
+  }
+\end{tikzpicture}

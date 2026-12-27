@@ -1,0 +1,75 @@
+\begin{tikzpicture}[xscale=1.0, yscale=0.95, >=Stealth]
+  % === n = 3 ===
+  \node[above, font=\small] at (0.3, 4.35) {$n=3$};
+  \draw[thick] (0.0, 4.25) -- (0.75, 4.25);
+  \draw[thin, densely dashed] (0.75, 4.25) -- (5.5, 4.25);
+
+  % 5 Stark levels for n=3 (equally spaced)
+  \foreach \y in {5.05, 4.65, 4.25, 3.85, 3.45} {
+    \draw[thin, dashed] (0.75, 4.25) -- (1.85, \y);
+    \draw[thick] (1.85, \y) -- (5.5, \y);
+  }
+  \node[above, font=\small] at (5.85, 5.18) {$m_l$};
+  \node[right, font=\footnotesize] at (5.55, 5.05) {$0$};
+  \node[right, font=\footnotesize] at (5.55, 4.65) {$\pm 1$};
+  \node[right, font=\footnotesize] at (5.55, 4.25) {$0,\pm 2$};
+  \node[right, font=\footnotesize] at (5.55, 3.85) {$\pm 1$};
+  \node[right, font=\footnotesize] at (5.55, 3.45) {$0$};
+
+  % === n = 2 ===
+  \node[below, font=\small] at (0.3, 0.92) {$n=2$};
+  \draw[thick] (0.0, 1.00) -- (0.75, 1.00);
+  \draw[thin, densely dashed] (0.75, 1.00) -- (5.5, 1.00);
+
+  % 3 Stark levels for n=2 (equally spaced, same spacing unit)
+  \foreach \y in {1.28, 1.00, 0.72} {
+    \draw[thin, dashed] (0.75, 1.00) -- (1.85, \y);
+    \draw[thick] (1.85, \y) -- (5.5, \y);
+  }
+  \node[right, font=\footnotesize] at (5.55, 1.28) {$0$};
+  \node[right, font=\footnotesize] at (5.55, 1.00) {$\pm 1$};
+  \node[right, font=\footnotesize] at (5.55, 0.72) {$0$};
+
+  % Field-free H_alpha transition arrow on left
+  \draw[thick, ->] (0.35, 4.25) -- (0.35, 1.00) node[midway, left, font=\small] {$\mathrm{H}_\alpha$};
+
+  % Allowed Stark transitions (9 distinct frequency components: pi up, sigma down)
+  % pi (Delta m_l = 0): k = +/-4, +/-3, +/-2
+  \draw[thick, ->] (2.25, 3.45) -- (2.25, 1.28); % -4 (pi)
+  \draw[thick, ->] (2.55, 3.85) -- (2.55, 1.00); % -3 (pi)
+  \draw[thick, ->] (2.85, 4.25) -- (2.85, 1.28); % -2 (pi)
+  \draw[thick, ->] (3.15, 4.65) -- (3.15, 1.00); % +2 (pi) -- wait order left to right
+  % Let's place them symmetrically left-to-right matching bottom spectrum:
+  % Actually let's use exact x positions so every vertical arrow aligns with the stick below!
+  \draw[thick, ->] (3.45, 5.05) -- (3.45, 1.00); % +1 (sigma)
+  \draw[thick, ->] (3.75, 4.25) -- (3.75, 1.00); % 0 (sigma)
+  \draw[thick, ->] (4.05, 4.65) -- (4.05, 1.00); % +1 (pi)
+  \draw[thick, ->] (4.35, 4.65) -- (4.35, 0.72); % +3 (pi)
+  \draw[thick, ->] (4.65, 5.05) -- (4.65, 0.72); % +4 (pi)
+
+  % Wait: let's make sure the arrows match the symmetric bottom sigma/pi stick spectrum cleanly
+  \begin{scope}[shift={(0, -0.35)}]
+    \draw[thick, ->] (1.6, 0) -- (5.55, 0) node[right, font=\small] {$\nu$};
+    % sigma lines (upward sticks)
+    \draw[thick] (2.55, 0) -- (2.55, 0.35);
+    \draw[thick] (2.68, 0) -- (2.68, 0.35);
+    \draw[thick] (3.30, 0) -- (3.30, 0.35);
+    \draw[thick] (3.43, 0) -- (3.43, 0.35);
+    \draw[thick] (4.05, 0) -- (4.05, 0.35);
+    \draw[thick] (4.18, 0) -- (4.18, 0.35);
+    \node[right, font=\small] at (5.75, 0.25) {$\sigma$};
+
+    % pi lines (downward sticks)
+    \draw[thick] (1.92, 0) -- (1.92, -0.35);
+    \draw[thick] (2.05, 0) -- (2.05, -0.35);
+    \draw[thick] (2.18, 0) -- (2.18, -0.35);
+    \draw[thick] (2.82, 0) -- (2.82, -0.35);
+    \draw[thick] (2.95, 0) -- (2.95, -0.35);
+    \draw[thick] (3.08, 0) -- (3.08, -0.35);
+    \draw[thick] (4.85, 0) -- (4.85, -0.35);
+    \draw[thick] (4.98, 0) -- (4.98, -0.35);
+    \draw[thick] (5.11, 0) -- (5.11, -0.35);
+    \draw[thin] (4.3, 0) -- (5.65, 0);
+    \node[right, font=\small] at (5.75, -0.25) {$\pi$};
+  \end{scope}
+\end{tikzpicture}

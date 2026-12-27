@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, scale=0.95]
+  % Closed irregular phase-space volume omega
+  \draw[line width=0.95pt, fill=blue!4]
+    plot[smooth cycle, tension=0.75] coordinates {
+      (-1.9, 0.2) (-1.4, 1.55) (0.2, 2.05) (1.75, 1.25)
+      (2.15, -0.3) (1.25, -1.7) (-0.35, -1.9) (-1.65, -1.1)
+    };
+  \node at (-0.95, 0.35) {$\omega$};
+  \node at (0.85, -2.25) {$\sigma$};
+
+  % Flux tube ending on boundary surface element d\sigma
+  \coordinate (A) at (0.28, -0.38);
+  \coordinate (B) at (1.58, 0.92);
+  \draw[line width=0.7pt, fill=white] (A) ellipse [x radius=0.14, y radius=0.34, rotate=-45];
+  \draw[line width=0.7pt] ($(A)+(-0.24,0.24)$) -- ($(B)+(-0.24,0.24)$);
+  \draw[line width=0.7pt] ($(A)+(0.24,-0.24)$) -- ($(B)+(0.24,-0.24)$);
+  \draw[line width=0.7pt, fill=blue!12] (B) ellipse [x radius=0.14, y radius=0.34, rotate=-45];
+
+  % Dashed axis along tube labeled v dt
+  \draw[dashed, thin] (A) -- (B) node[midway, above left=2pt, fill=blue!4, inner sep=0.8pt, font=\small] {$\bm{v}\,\mathrm{d}t$};
+
+  % Vectors v and n-hat from d\sigma
+  \draw[->, line width=0.8pt] (B) -- ++(0.95, 0.95) node[right, font=\small] {$\bm{v}$};
+  \draw[->, line width=0.8pt] (B) -- ++(1.05, 0.38) node[right, font=\small] {$\hat{\bm{n}}$};
+  \node[below right, font=\small, fill=white, inner sep=0.8pt] at ($(B)+(0.38,-0.16)$) {$\mathrm{d}\sigma$};
+\end{tikzpicture}

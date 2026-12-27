@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  \draw[->] (-2.2,0) -- (2.3,0) node[right] {$x$};
+  \draw[->] (0,-1.8) -- (0,2.25) node[above] {$z$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+  % Circle (radius v_y = 1.25) and ellipse (semi-axes v_z=0.92, v_x=1.65)
+  \draw[thick, blue!70!black] (0,0) circle (1.25);
+  \draw[thick, red!70!black] (0,0) ellipse (0.92 and 1.65);
+  % Common tangent line in first quadrant (touching circle at N_0 and ellipse at M)
+  \draw[thick, gray!80!black] (0.15,1.88) -- (1.42,0.52);
+  \coordinate (M) at (0.55,1.45);
+  \coordinate (N0) at (0.88,0.88);
+  % Ray axes (through intersection R_0)
+  \draw[->, dashed, thick, red!70!black] (0,0) -- (1.05,1.82) node[above, font=\scriptsize] {射线轴};
+  \draw[->, dashed, thick, red!70!black] (0,0) -- (-1.05,1.82) node[above, font=\scriptsize] {射线轴};
+  % Optic axes (through N_0)
+  \draw[->, thick, blue!70!black] (0,0) -- (1.65,1.18) node[right, font=\scriptsize] {光轴};
+  \draw[->, thick, blue!70!black] (0,0) -- (-1.65,1.18) node[left, font=\scriptsize] {光轴};
+  % Points
+  \fill (0.68,1.05) circle (0.04) node[left, font=\scriptsize] {$R_0$};
+  \fill (M) circle (0.04) node[above right, font=\scriptsize] {$M$};
+  \fill (N0) circle (0.04) node[below right, font=\scriptsize] {$N_0$};
+  % Angle alpha
+  \node[font=\scriptsize] at (0.4,1.25) {$\alpha$};
+\end{tikzpicture}

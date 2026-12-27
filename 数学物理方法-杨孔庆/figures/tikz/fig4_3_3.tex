@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, line width=0.75pt, font=\small]
+  % 底层 C_2
+  \draw[fill=white] (-2.2, -0.95) -- (2.2, -0.95) -- (3.25, 0.15) -- (-1.15, 0.15) -- cycle;
+  % 顶层 C_1
+  \draw[fill=white] (-2.2, -0.15) -- (2.2, -0.15) -- (3.25, 0.95) -- (-1.15, 0.95) -- cycle;
+
+  % 割线交叉粘接（正实轴 O -> +inf）
+  \coordinate (O) at (0.35, 0.40);
+  \draw[line width=0.95pt] (O) -- (2.72, 0.40);
+  \draw[dashed, line width=0.75pt] (O) -- (2.72, -0.40);
+  \draw[line width=0.75pt] (O) -- (2.72, -0.05);
+  \fill (O) circle (1.3pt) node[left, inner sep=2pt] {$O$};
+
+  % 标注
+  \node[font=\footnotesize, above, inner sep=1.5pt] at (1.65, 0.43) {$\arg z = 0,\,4\pi$};
+  \node[font=\footnotesize, below, fill=white, inner sep=0.6pt] at (1.42, 0.03) {$\arg z = 2\pi$};
+  \node[font=\small] at (-0.95, 0.18) {$C_1$};
+  \node[font=\small] at (-0.95, -0.60) {$C_2$};
+\end{tikzpicture}

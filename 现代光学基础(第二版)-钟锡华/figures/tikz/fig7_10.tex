@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth, line cap=round, line join=round]
+  % (a) 单光束透射记录
+  \begin{scope}[xshift=0cm]
+    \draw[->, red!80!black, very thick] (-2.6,0.15) -- (-1.75,0.15);
+    \node[above, red!80!black, font=\small] at (-2.35,0.2) {激光束};
+    % 显微扩束镜
+    \draw[fill=cyan!20] (-1.75,0.15) ellipse (0.05 and 0.22);
+    % 发散光束
+    \draw[->, blue!75!black, thick] (-1.7,0.15) -- (1.55,0.95);
+    \draw[->, blue!75!black, thick] (-1.7,0.15) -- (1.55,-0.65);
+    % 反射镜（下方斜置，将部分光反射到干版 H）
+    \draw[very thick] (-0.25,-0.65) -- (1.15,-0.5);
+    \draw[->, orange!80!black, thick] (0.45,-0.58) -- (1.55,-0.15);
+    % 物体 O
+    \draw[thick, fill=orange!15] (0.05,-0.12) rectangle (0.9,0.28);
+    \node[below] at (0.45,-0.12) {$O$};
+    % 全息干版 H
+    \draw[thick, fill=cyan!12] (1.55,-0.85) rectangle (1.68,1.05);
+    \node[right] at (1.7,-0.5) {H};
+    \node[below] at (-0.3,-1.25) {(a)};
+  \end{scope}
+
+  % (b) 单光束大角度反射/离轴记录
+  \begin{scope}[xshift=5.6cm]
+    \draw[->, red!80!black, very thick] (-2.5,0.65) -- (-1.65,0.65);
+    \node[above, red!80!black, font=\small] at (-2.25,0.7) {激光束};
+    % 显微扩束镜
+    \draw[fill=cyan!20] (-1.65,0.65) ellipse (0.05 and 0.22);
+    % 扩束光
+    \draw[->, blue!75!black, thick] (-1.6,0.65) -- (1.45,0.85);
+    \draw[->, blue!75!black, thick] (-1.6,0.65) -- (0.25,-0.65);
+    \draw[->, blue!75!black, thick] (-1.6,0.65) -- (1.45,-0.65);
+    % 上方斜置物体
+    \draw[thick, fill=orange!15] (0.0,0.9) -- (0.65,1.2) -- (0.85,0.85) -- (0.2,0.55) -- cycle;
+    % 全息干版 H（底部水平略倾）
+    \draw[thick, fill=cyan!12] (-0.25,-0.75) rectangle (1.45,-0.6);
+    \node[below] at (0.6,-0.78) {H};
+    % 右侧斜置反射镜
+    \draw[very thick] (1.65,0.85) -- (1.95,-0.45);
+    \draw[->, orange!80!black, thick] (1.75,0.2) -- (0.95,-0.58);
+    \node[below] at (-0.2,-1.25) {(b)};
+  \end{scope}
+\end{tikzpicture}

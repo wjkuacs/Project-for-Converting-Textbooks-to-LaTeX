@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % 3D 坐标轴
+  \draw[->, thick] (0,0) -- (4.3,0);
+  \draw[->, thick] (0,0) -- (0,3.0);
+  \draw[->, thick] (0,0) -- (-0.95,-0.80);
+
+  % 流形曲面 M
+  \draw[thick, blue!75!black, fill=blue!7!white]
+    (0.45, 1.45) .. controls (1.10, 2.32) and (2.45, 2.42) .. (3.25, 1.80)
+    .. controls (3.55, 1.28) and (3.50, 0.65) .. (3.18, 0.45)
+    .. controls (2.25, 0.85) and (1.45, 0.65) .. (0.95, 0.35)
+    .. controls (0.65, 0.72) and (0.50, 1.10) .. (0.45, 1.45) -- cycle;
+  \node at (1.28, 0.80) {$M$};
+
+  % 曲线从 x_0 到 x_1 与切矢量 dx
+  \draw[thick, blue!85!black] (0.82, 1.28) .. controls (1.25, 1.80) and (1.95, 2.02) .. (2.48, 2.04);
+  \node[circle, draw=black, fill=white, inner sep=1.4pt] (x0) at (0.82, 1.28) {};
+  \node[right=2pt] at (0.82, 1.22) {$\bm{x}_0$};
+  \node[circle, draw=black, fill=white, inner sep=1.4pt] (x1) at (2.48, 2.04) {};
+  \node[right=2pt] at (2.48, 2.04) {$\bm{x}_1$};
+  \draw[->, very thick, red!70!black] (1.42, 1.78) -- (1.88, 2.02)
+    node[pos=0.45, above left=3pt, black] {$\dd\bm{x}$};
+
+  % 切平面 TM_x 与单位椭圆及切矢量 \xi
+  \draw[thick, fill=white, fill opacity=0.85]
+    (1.65, 1.40) -- (3.08, 1.48) -- (3.38, 0.68) -- (1.95, 0.62) -- cycle;
+  \node[above right=1pt] at (3.28, 1.56) {$TM_{\bm{x}}$};
+
+  % 黎曼度量椭圆与切矢量 \xi
+  \coordinate (X) at (2.50, 1.06);
+  \draw[semithick, blue!75!black] (X) ellipse (0.50 and 0.24);
+  \fill[black] (X) circle (1.5pt) node[left=2pt] {$\bm{x}$};
+  \draw[->, thick, red!70!black] (X) -- (2.94, 0.98);
+  \node at (2.82, 0.36) {$\bm{\xi}$};
+\end{tikzpicture}

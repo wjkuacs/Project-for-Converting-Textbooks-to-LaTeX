@@ -1,0 +1,87 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % (a) 单色光记录光路
+  \begin{scope}[yshift=2.8cm]
+    % 光轴 z
+    \draw[->, dashed, gray] (-3.2,0) -- (3.8,0) node[right] {$z$};
+
+    % 物体 O
+    \draw[thick] (-2.6,-0.4) -- (-2.6,0.4);
+    \node[above] at (-2.6,0.45) {$\tilde{O}$};
+    % 狭缝 S
+    \draw[very thick] (-1.95,-0.75) -- (-1.95,-0.18) (-1.95,0.18) -- (-1.95,0.75);
+    \node[above] at (-1.95,0.75) {$S$};
+    \node[above] at (-1.55,0.4) {$\tilde{O}_s$};
+
+    % 透镜 L
+    \draw[thick, fill=cyan!15] (-0.25,0) ellipse (0.14 and 1.15);
+
+    % 像面 O'_s 与全息干版 H
+    \draw[thick, fill=cyan!12] (2.15,-0.85) rectangle (2.28,1.2);
+    \node[below] at (2.22,-0.9) {H};
+    \draw[->] (2.22,0) -- (2.22,1.55) node[above] {$x$};
+    \node[above] at (1.55,0.35) {$\tilde{O}'_s$};
+    % 实像狭缝 S'
+    \draw[very thick] (3.15,-0.65) -- (3.15,-0.12) (3.15,0.12) -- (3.15,0.65);
+    \node[above] at (3.15,0.65) {$S'$};
+
+    % 物光束经缝和透镜成像
+    \draw[->, red!75!black, thin] (-2.6,0.0) -- (-1.95,0.15) -- (-0.25,0.55) -- (2.15,0.0) -- (3.15,0.15);
+    \draw[->, red!75!black, thin] (-2.6,0.0) -- (-1.95,-0.15) -- (-0.25,-0.55) -- (2.15,0.0) -- (3.15,-0.15);
+
+    % 参考光 R（上方单色点源）
+    \coordinate (RS) at (0.35,1.65);
+    \fill[blue!75!black] (RS) circle (0.05);
+    \node[left, blue!75!black, font=\small] at (RS) {单色光};
+    \draw[->, blue!75!black, thick] (RS) -- (2.15,0.85);
+    \draw[->, blue!75!black, thick] (RS) -- (2.15,-0.15);
+    \node[above right, blue!75!black] at (1.1,1.15) {$\tilde{R}$};
+
+    % 2F 标尺
+    \draw[|<->|] (-2.6,-1.25) -- (-0.25,-1.25) node[midway, fill=white, inner sep=1pt, font=\small] {$2F$};
+    \draw[|<->|] (-0.25,-1.25) -- (2.15,-1.25) node[midway, fill=white, inner sep=1pt, font=\small] {$2F$};
+
+    \node[below] at (0.3,-1.65) {(a) 单色光记录光路};
+  \end{scope}
+
+  % (b) 白光再现——色选择性
+  \begin{scope}[yshift=-1.6cm]
+    % 光轴 z
+    \draw[->, dashed, gray] (-3.2,0) -- (3.8,0) node[right] {$z$};
+
+    % 全息图 H
+    \draw[thick, fill=cyan!12] (-0.45,-0.95) rectangle (-0.32,1.1);
+    \node[above] at (-0.38,1.12) {H};
+
+    % 白光点源 R' = R
+    \coordinate (WS) at (-2.25,1.35);
+    \fill[black] (WS) circle (0.055);
+    \node[left, font=\small] at (WS) {白光};
+    \node[above right, font=\small] at (-1.85,0.95) {$\tilde{R}'=\tilde{R}$};
+    \draw[->, thick, black] (WS) -- (-0.45,0.55);
+    \draw[->, thick, black] (WS) -- (-0.45,-0.35);
+
+    % 紫色再现（像向上、缝向下）
+    \draw[->, violet, thick] (-0.32,0.0) -- (2.45,-0.85) node[below right, font=\small] {紫};
+    \fill[violet] (2.45,-0.85) circle (0.04);
+    \draw[thick, violet] (-1.35,0.25) ellipse (0.08 and 0.25);
+    \node[above left, violet, font=\scriptsize] at (-1.35,0.45) {紫像};
+
+    % 黄色再现（光轴正中）
+    \draw[->, orange!90!black, thick] (-0.32,0.0) -- (2.15,0.0) node[right, font=\small] {黄};
+    \fill[orange!90!black] (2.15,0.0) circle (0.04);
+    \draw[thick, orange!90!black] (-1.15,-0.22) ellipse (0.08 and 0.25);
+    \node[below left, orange!90!black, font=\scriptsize] at (-1.15,-0.45) {黄像};
+
+    % 红色再现（像向下、缝向上）
+    \draw[->, red!80!black, thick] (-0.32,0.0) -- (2.05,0.85) node[above right, font=\small] {红};
+    \fill[red!80!black] (2.05,0.85) circle (0.04);
+    \draw[thick, red!80!black] (-0.95,-0.45) ellipse (0.08 and 0.22);
+    \node[below, red!80!black, font=\scriptsize] at (-0.9,-0.7) {红像};
+
+    % 缝像标注
+    \node[above, font=\small] at (2.05,1.0) {$S'$};
+    \node[below, font=\small] at (2.45,-1.0) {$S'$};
+
+    \node[below] at (0.3,-1.65) {(b) 白光再现——色选择性};
+  \end{scope}
+\end{tikzpicture}

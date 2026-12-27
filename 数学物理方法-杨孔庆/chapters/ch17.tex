@@ -1,0 +1,1382 @@
+\chapter{柱函数}
+
+\section{Bessel（贝塞尔）函数}
+
+第十五章中我们已介绍过，在时间和空间的分离变量下，波动方程和输运方程的空间部分为 Helmholtz 方程：
+\begin{equation}
+  (\nabla^2 + k^2)u(\boldsymbol{r}) = 0
+\end{equation}
+当 $k = 0$ 时，方程退化为 Laplace 方程。
+
+Helmholtz 方程在柱坐标系 $(\rho,\varphi,z)$ 下分离变量 $u(\boldsymbol{r}) = R(\rho)\Phi(\varphi)Z(z)$，得到以下方程：
+\begin{align}
+  \frac{1}{\rho}\frac{\partial}{\partial\rho}\!\left(\rho\frac{\partial R}{\partial\rho}\right) + \left(k^2 + \lambda - \frac{\nu^2}{\rho^2}\right)R &= 0 \\
+  \Phi'' + \nu^2\Phi &= 0, \quad \nu\text{ 为实数} \\
+  Z'' - \lambda Z &= 0, \quad \lambda\text{ 为实数}
+\end{align}
+把径向方程 (17.1.2) 式进行变量代换，令 $x = \sqrt{k^2 + \lambda}\,\rho$（$k^2 + \lambda \neq 0$），此时把 $R(\rho)$ 记为 $y(x)$，就得到 Bessel 方程：
+\begin{equation}
+  \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} + \frac{1}{x}\frac{\mathrm{d}y}{\mathrm{d}x} + \left(1 - \frac{\nu^2}{x^2}\right)y = 0
+\end{equation}
+此方程称为 $\nu$ 阶 Bessel 方程。
+
+\subsection{Bessel 方程的解——Bessel 函数}
+
+观察 Bessel 方程 (17.1.5) 式可知，$x = 0$ 是正则奇点，在 $x = 0$ 的邻域 $|x| > 0$ 的区域中，可设方程的解具有级数形式
+\begin{equation}
+  y(x) = x^s \sum_{k=0}^{\infty} a_k x^k, \quad a_0 \neq 0
+\end{equation}
+代入方程 (17.1.5) 式可得
+\[
+  \sum_{k=0}^{\infty} a_k(k+s)(k+s-1)x^{k+s-2} + \sum_{k=0}^{\infty} a_k(k+s)x^{k+s-2} + \sum_{k=0}^{\infty} a_k x^{k+s} - \nu^2\sum_{k=0}^{\infty} a_k x^{k+s-2} = 0
+\]
+合并同类项，除以 $x^{s-2}$，此式可写成
+\begin{equation}
+  \sum_{k=0}^{\infty} a_k\bigl[(k+s)^2 - \nu^2\bigr]x^k + \sum_{k=0}^{\infty} a_k x^{k+2} = 0
+\end{equation}
+比较 $x$ 的各幂次项系数，由于 $a_0 \neq 0$，故由 $x^0$ 项的系数可得指标方程：
+\begin{equation}
+  s^2 - \nu^2 = 0
+\end{equation}
+可得
+\begin{equation}
+  s_1 = \nu, \qquad s_2 = -\nu
+\end{equation}
+对 $x^1$ 项的系数，并考虑到 (17.1.8) 式的结果，可得
+\begin{equation}
+  a_1(2s + 1) = 0
+\end{equation}
+因此有
+\begin{align}
+  a_1 &= 0 \quad \left(s \neq -\frac{1}{2}\right) \\
+  s &= -\frac{1}{2},\quad a_1\text{ 取任意值（可取 } a_1 = 0\text{）}
+\end{align}
+一般情况下，由于 $s = \pm\nu$，当 $s_2 = -\dfrac{1}{2}$ 时，$s_1 = \dfrac{1}{2}$，有 $s_1 - s_2 = 1$ 为整数。由 \S15.3 中指数方程与级数解的讨论，当指数方程的两个根之差 $s_1 - s_2$ 为整数时，通常只能得到一个级数解，另一个解的形式为 (15.3.5) 式。为了讨论级数解的形式 (17.1.6) 式，我们取 $a_1 = 0$。
+
+对 $x^k$ 项的系数可得
+\[
+  a_k\bigl[(k+s)^2 - \nu^2\bigr] + a_{k-2} = 0
+\]
+考虑到 (17.1.8) 式，有
+\begin{equation}
+  a_k\cdot k(2s + k) + a_{k-2} = 0
+\end{equation}
+即可得系数的递推关系式：
+\begin{equation}
+  a_k = -\frac{1}{k(k+2s)}a_{k-2}
+\end{equation}
+反复利用递推关系式可得
+\begin{align}
+  a_{2k} &= (-1)^k \frac{1}{k!\,(s+1)(s+2)\cdots(s+k)}\cdot\frac{1}{2^{2k}}a_0 \\
+  a_{2k+1} &= 0 \quad (\because a_1 = 0)
+\end{align}
+由于 $s = \pm\nu$，当我们取 $s_1 = \nu$ 时，并取 $a_0 = \dfrac{1}{2^\nu \Gamma(\nu + 1)}$，可得 Bessel 方程的级数解：
+\begin{equation}
+  y_1(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(k+\nu+1)}\left(\frac{x}{2}\right)^{2k+\nu}
+\end{equation}
+把 $y_1(x)$ 记为 $\mathrm{J}_\nu(x)$，即
+\begin{equation}
+  \mathrm{J}_\nu(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(k+\nu+1)}\left(\frac{x}{2}\right)^{2k+\nu}
+\end{equation}
+$\mathrm{J}_\nu(x)$ 称为 $\nu$ 阶 Bessel 函数。
+
+当取 $s_2 = -\nu$ 时，并取 $a_0 = \dfrac{1}{2^{-\nu}\Gamma(-\nu+1)}$ 时，可得另一线性无关的级数解：
+\begin{equation}
+  y_2(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(k-\nu+1)}\left(\frac{x}{2}\right)^{2k-\nu}
+\end{equation}
+把 $y_2(x)$ 记为 $\mathrm{J}_{-\nu}(x)$，即
+\begin{equation}
+  \mathrm{J}_{-\nu}(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(k-\nu+1)}\left(\frac{x}{2}\right)^{2k-\nu}
+\end{equation}
+$\mathrm{J}_{-\nu}(x)$ 称为 $-\nu$ 阶 Bessel 函数。
+
+对于 $\mathrm{J}_\nu(x)$ 和 $\mathrm{J}_{-\nu}(x)$，用系数比值判别式容易求得此两级数解的收敛半径 $R = \infty$，即当 $|x| < \infty$ 时，此级数解总是存在且收敛的。
+
+故在 $\nu$ 不为整数时，Bessel 方程的通解为
+\begin{equation}
+  y(x) = C_1\mathrm{J}_\nu(x) + C_2\mathrm{J}_{-\nu}(x)
+\end{equation}
+其中 $C_1, C_2$ 是与 $x$ 无关的任意常数。
+
+\subsection{整数阶 Bessel 函数}
+
+对于众多的物理问题，在 Helmholtz 方程进行柱坐标下的分离变量时，对 $\Phi(\varphi)$ 满足的方程 (17.1.3) 式要求具有自然周期性边界条件：$\Phi(\varphi) = \Phi(\varphi + 2\pi)$，此时 $\nu$ 的取值为整数 $m = 0, 1, 2, \cdots$，即 $\nu = m$，此时 Bessel 方程的解为
+\begin{align}
+  \mathrm{J}_m(x) &= \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(m+k+1)}\left(\frac{x}{2}\right)^{m+2k} \nonumber \\
+                  &= \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,(m+k)!}\left(\frac{x}{2}\right)^{m+2k}
+\end{align}
+$\mathrm{J}_m(x)$ 称为 $m$ 阶 Bessel 函数，它是整数阶 Bessel 函数。在上式中用到 $\Gamma(n+1) = n!$。
+
+现在考察 $\mathrm{J}_{-m}(x)$，由 $\Gamma$ 函数的性质：
+\[
+  |\Gamma(0)| = |\Gamma(-1)| = \dots = |\Gamma(-n)| = \infty \quad (n\text{ 为正整数})
+\]
+我们有
+\[
+  \mathrm{J}_{-m}(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(-m+k+1)}\left(\frac{x}{2}\right)^{-m+2k} = \sum_{k=m}^{\infty} \frac{(-1)^k}{k!\,\Gamma(-m+k+1)}\left(\frac{x}{2}\right)^{-m+2k}
+\]
+令 $-m + k = n$，并利用 $n\Gamma(n) = \Gamma(n+1)$ 这一性质，有
+\begin{align}
+  \mathrm{J}_{-m}(x) &= \sum_{n=0}^{\infty} \frac{(-1)^{n+m}}{(n+m)!\,\Gamma(n+1)}\left(\frac{x}{2}\right)^{m+2n} \nonumber \\
+                     &= (-1)^m \sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,\Gamma(n+m+1)}\left(\frac{x}{2}\right)^{m+2n} \nonumber \\
+                     &= (-1)^m \mathrm{J}_m(x)
+\end{align}
+这一结果说明 $\mathrm{J}_{-m}(x)$ 和 $\mathrm{J}_m(x)$ 是线性相关的，因此整数阶 Bessel 函数 $\mathrm{J}_m(x)$ 与 $\mathrm{J}_{-m}(x)$ 不是线性独立的 Bessel 方程的解。这样就必须寻求与 $\mathrm{J}_m(x)$ 线性独立的另一个解。
+
+我们知道当 $\nu$ 不是整数时，$\mathrm{J}_\nu(x)$ 与 $\mathrm{J}_{-\nu}(x)$ 是线性无关的。可以找到由 $\mathrm{J}_\nu(x)$ 与 $\mathrm{J}_{-\nu}(x)$ 的线性组合，且对任何 $\nu$ 都与 $\mathrm{J}_\nu(x)$ 线性无关的 Bessel 方程的解，此解称为 Neumann（诺伊曼）函数 $\mathrm{N}_\nu(x)$：
+\begin{equation}
+  \mathrm{N}_\nu(x) = \frac{\cos\nu\pi\,\mathrm{J}_\nu(x) - \mathrm{J}_{-\nu}(x)}{\sin\nu\pi}
+\end{equation}
+Neumann 函数通常也称为第二类 Bessel 函数，为区分于 Neumann 函数，$\mathrm{J}_\nu(x)$ 也称为第一类 Bessel 函数。
+
+对于 $\mathrm{N}_\nu(x)$，当 $\nu \to m$ 时，它是 $\dfrac{0}{0}$ 型的函数，由 L'Hospital（洛必达）法则可得
+\begin{align}
+  \mathrm{N}_m(x) &= \lim_{\nu\to m} \mathrm{N}_\nu(x) \nonumber \\
+                  &= \lim_{\nu\to m} \frac{\frac{\partial\mathrm{J}_\nu}{\partial\nu}\cos\nu\pi - \pi\sin\nu\pi\,\mathrm{J}_\nu - \frac{\partial\mathrm{J}_{-\nu}}{\partial\nu}}{\pi\cos\nu\pi} \nonumber \\
+                  &= \frac{1}{\pi}\left[\left(\frac{\partial\mathrm{J}_\nu}{\partial\nu}\right)_{\nu=m} - (-1)^m\left(\frac{\partial\mathrm{J}_{-\nu}}{\partial\nu}\right)_{\nu=m}\right]
+\end{align}
+由 $\mathrm{J}_\nu(x)$ 与 $\mathrm{J}_{-\nu}(x)$ 的表达式计算可得
+\begin{align}
+  \mathrm{N}_m(x) &= \frac{2}{\pi}\mathrm{J}_m(x)\ln\frac{x}{2} - \frac{1}{\pi}\sum_{k=0}^{m-1} \frac{(m-k-1)!}{k!}\left(\frac{x}{2}\right)^{2k-m} \nonumber \\
+                  &\quad - \frac{1}{\pi}\sum_{k=0}^{\infty} (-1)^k \frac{1}{k!\,(m+k)!}\bigl[\psi(m+k+1) + \psi(k+1)\bigr]\left(\frac{x}{2}\right)^{2k+m}
+\end{align}
+其中 $m = 0, 1, 2, \cdots$，并约定当 $m = 0$ 时，右边第二项的求和式要从等式中去掉。
+
+$\psi$ 函数的定义是：$\psi(z) = \dfrac{\Gamma'(z)}{\Gamma(z)}$，则 $\psi(k+1) = -\gamma + 1 + \dfrac{1}{2} + \cdots + \dfrac{1}{k}$，其中 $\gamma$ 为 Euler 常数，即 $\psi(1) = -\gamma = -0.577216$。
+
+因此当 $m = 0, 1, 2, \cdots$ 时，Bessel 方程的两个线性独立的解为 $\mathrm{J}_m(x)$ 和 $\mathrm{N}_m(x)$。
+
+\subsection{整数阶 Bessel 函数的简单性质}
+
+由 $m$ 阶 Bessel 函数的表达式 (17.1.22) 式可知
+\begin{equation}
+  \mathrm{J}_m(-x) = (-1)^m \mathrm{J}_m(x)
+\end{equation}
+由此关系可看出，当 $m$ 为偶数时，$\mathrm{J}_m(x)$ 为偶函数；当 $m$ 为奇数时，$\mathrm{J}_m(x)$ 为奇函数。
+
+由 $\mathrm{J}_m(x)$ 的表达式可得 $\mathrm{J}_m(x)$ 在 $x = 0$ 点的性质：
+\begin{equation}
+  \mathrm{J}_0(0) = 1, \qquad \mathrm{J}_m(0) = 0\ (m \neq 0)
+\end{equation}
+由 $\mathrm{N}_m(x)$ 的表达式 (17.1.26) 式，给出了当 $x = 0$ 时，$\mathrm{N}_m(x)$ 是奇异的，其发散的行为为
+\begin{align}
+  \mathrm{N}_0(x \to 0) &\sim \frac{2}{\pi}\ln\frac{x}{2} \\
+  \mathrm{N}_m(x \to 0) &\sim -\frac{(m-1)!}{\pi}\left(\frac{x}{2}\right)^{-m}, \quad m = 1, 2, \dots
+\end{align}
+同时从 $\mathrm{J}_m(x)$ 与 $\mathrm{J}_{-m}(x)$ 的关系式 (17.1.23) 式可得
+\begin{equation}
+  \mathrm{N}_{-m}(x) = (-1)^m \mathrm{N}_m(x)
+\end{equation}
+即 Neumann 函数 $\mathrm{N}_m(x)$ 与 $\mathrm{N}_{-m}(x)$ 不是线性独立的。
+
+\section{Bessel 函数的递推关系}
+
+由 Bessel 函数 $\mathrm{J}_\nu(x)$ 的表达式 (17.1.18) 式，当我们以 $x^\nu$ 乘上 $\mathrm{J}_\nu(x)$，并对 $x$ 求微商，可得
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^\nu \mathrm{J}_\nu\bigr)
+  &= \frac{\mathrm{d}}{\mathrm{d}x}\left[2^\nu \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(\nu+k+1)}\left(\frac{x}{2}\right)^{2(\nu+k)}\right] \nonumber \\
+  &= 2^\nu \sum_{k=0}^{\infty} \frac{(-1)^k(\nu+k)}{k!\,\Gamma(\nu+k+1)}\left(\frac{x}{2}\right)^{2(\nu+k)-1} \nonumber \\
+  &= x^\nu \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(\nu+k)}\left(\frac{x}{2}\right)^{\nu-1+2k} \nonumber \\
+  &= x^\nu \mathrm{J}_{\nu-1}(x)
+\end{align}
+其中用到 $\Gamma$ 函数的性质 $\Gamma(z+1) = z\Gamma(z)$。
+
+同样可得
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^{-\nu}\mathrm{J}_\nu\bigr) = -x^{-\nu}\mathrm{J}_{\nu+1}(x)
+\end{equation}
+另一方面，我们有
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^\nu \mathrm{J}_\nu\bigr) &= \nu x^{\nu-1}\mathrm{J}_\nu(x) + x^\nu \mathrm{J}_\nu'(x) \\
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^{-\nu}\mathrm{J}_\nu\bigr) &= -\nu x^{-\nu-1}\mathrm{J}_\nu(x) + x^{-\nu}\mathrm{J}_\nu'(x)
+\end{align}
+由 (17.2.1) 式和 (17.2.3) 式立即可得
+\begin{equation}
+  \nu\mathrm{J}_\nu + x\mathrm{J}_\nu' = x\mathrm{J}_{\nu-1}
+\end{equation}
+由 (17.2.2) 式和 (17.2.4) 式可得
+\begin{equation}
+  -\nu\mathrm{J}_\nu + x\mathrm{J}_\nu' = -x\mathrm{J}_{\nu+1}
+\end{equation}
+由上两式，分别消去 $\mathrm{J}_\nu'$ 项和 $\mathrm{J}_\nu$ 项可得
+\begin{align}
+  \mathrm{J}_{\nu-1} + \mathrm{J}_{\nu+1} &= \frac{2\nu}{x}\mathrm{J}_\nu \\
+  \mathrm{J}_{\nu-1} - \mathrm{J}_{\nu+1} &= 2\mathrm{J}_\nu'
+\end{align}
+这两式是 Bessel 函数的基本递推关系。
+
+Bessel 函数的基本递推关系同样也适用于 Neumann 函数 $\mathrm{N}_\nu(x)$，即 Neumann 函数的基本递推关系式为
+\begin{align}
+  \mathrm{N}_{\nu-1} + \mathrm{N}_{\nu+1} &= \frac{2\nu}{x}\mathrm{N}_\nu \\
+  \mathrm{N}_{\nu-1} - \mathrm{N}_{\nu+1} &= 2\mathrm{N}_\nu'
+\end{align}
+由 (17.2.2) 式，当 $\nu = 0$ 时，可得
+\begin{equation}
+  \mathrm{J}_0'(x) = -\mathrm{J}_1(x)
+\end{equation}
+此关系式在后面整数阶 Bessel 函数 $\mathrm{J}_m(x)$ 的计算中经常用到，结合 Bessel 函数的递推关系，由此关系式可计算出所有整数阶 Bessel 函数 $\mathrm{J}_m(x)$ 的值。当然 $\mathrm{J}_m(x)$ 的值也可由 $\mathrm{J}_m(x)$ 的表达式 (17.1.22) 式求出。
+
+由 (17.2.1) 式和 (17.2.2) 式可以证明
+\begin{align}
+  \left(\frac{\mathrm{d}}{x\,\mathrm{d}x}\right)^m \bigl(x^\nu \mathrm{J}_\nu\bigr) &= x^{\nu-m}\mathrm{J}_{\nu-m} \\
+  \left(\frac{\mathrm{d}}{x\,\mathrm{d}x}\right)^m \bigl(x^{-\nu}\mathrm{J}_\nu\bigr) &= (-1)^m x^{-\nu-m}\mathrm{J}_{\nu+m}
+\end{align}
+以上两关系式在 Bessel 函数的计算中也是经常用到的。由此两关系式我们可证明半整数阶的 Bessel 函数，可由初等函数表示出。
+
+对于 Bessel 函数 $\mathrm{J}_\nu(x)$，当 $\nu$ 为半整数时，即 $\nu = n + \dfrac{1}{2}$，$n \in \mathbb{Z}$，$\mathrm{J}_{n+\frac{1}{2}}(x)$ 称为半整数阶 Bessel 函数。
+
+首先考察 $n = 0$ 即 $\nu = \dfrac{1}{2}$ 的 $\dfrac{1}{2}$ 阶 Bessel 函数 $\mathrm{J}_{\frac{1}{2}}(x)$。由 $\mathrm{J}_\nu(x)$ 的表达式可得
+\begin{equation}
+  \mathrm{J}_{\frac{1}{2}}(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma\!\left(k + \frac{3}{2}\right)}\left(\frac{x}{2}\right)^{2k+\frac{1}{2}}
+\end{equation}
+由 $\Gamma$ 函数的倍乘公式
+\begin{equation}
+  \Gamma(2z) = 2^{2z-1}\pi^{-\frac{1}{2}}\Gamma(z)\Gamma\!\left(z + \frac{1}{2}\right)
+\end{equation}
+即 $2^{2x-1}\Gamma(x)\Gamma\!\left(x + \dfrac{1}{2}\right) = \pi^{\frac{1}{2}}\Gamma(2x)$，令 $x = k + 1$，可得
+\[
+  2^{2k+1}\Gamma(k+1)\Gamma\!\left(k + \frac{3}{2}\right) = \pi^{\frac{1}{2}}\Gamma(2k+2)
+\]
+即
+\[
+  \Gamma\!\left(k + \frac{3}{2}\right) = \pi^{\frac{1}{2}}(2k+1)!\,2^{-2k-1}\frac{1}{k!}
+\]
+将此式代入 (17.2.14) 式得
+\begin{equation}
+  \mathrm{J}_{\frac{1}{2}}(x) = \sqrt{\frac{2}{\pi x}}\sum_{k=0}^{\infty} \frac{(-1)^k}{(2k+1)!}x^{2k+1} = \sqrt{\frac{2}{\pi x}}\sin x
+\end{equation}
+对于 $\mathrm{J}_{-\frac{1}{2}}(x)$，由 $\mathrm{J}_{-\frac{1}{2}}$ 的表达式 (17.1.20) 式，由同样的方法可得
+\begin{equation}
+  \mathrm{J}_{-\frac{1}{2}}(x) = \sqrt{\frac{2}{\pi x}}\cos x
+\end{equation}
+由 (17.2.12) 式和 (17.2.13) 式即可得
+\begin{align}
+  \mathrm{J}_{n+\frac{1}{2}}(x) &= (-1)^n \sqrt{\frac{2}{\pi x}}\,x^{n+1}\left(\frac{\mathrm{d}}{x\,\mathrm{d}x}\right)^n \!\left(\frac{\sin x}{x}\right) \\
+  \mathrm{J}_{-n-\frac{1}{2}}(x) &= \sqrt{\frac{2}{\pi x}}\,x^{n+1}\left(\frac{\mathrm{d}}{x\,\mathrm{d}x}\right)^n \!\left(\frac{\cos x}{x}\right)
+\end{align}
+其中 $n = 0, 1, 2, \cdots$。
+
+从上两式可知，半整数阶 Bessel 函数可由初等函数表示出，且 $\mathrm{J}_{n+\frac{1}{2}}$ 与 $\mathrm{J}_{-(n+\frac{1}{2})}$ 是线性独立的。这也证明当 $n + \dfrac{1}{2}$ 与 $-\!\left(n + \dfrac{1}{2}\right)$ 之差为整数时，应由 (15.3.5) 式给出另一线性无关的特解，但在 $\mathrm{J}_{-(n+\frac{1}{2})}$ 的情况下所求的 (15.3.5) 式中的 $A = 0$。
+
+\section{柱函数的定义}
+
+\begin{definition}[柱函数]
+如果函数 $y_\nu(x)$ 满足以下的递推关系
+\begin{align}
+  y_{\nu-1} + y_{\nu+1} &= \frac{2\nu}{x}y_\nu \\
+  y_{\nu-1} - y_{\nu+1} &= 2y_\nu'
+\end{align}
+或满足与上两式等价的关系
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^\nu y_\nu\bigr) &= x^\nu y_{\nu-1} \\
+  \frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^{-\nu} y_\nu\bigr) &= -x^{-\nu} y_{\nu+1}
+\end{align}
+则我们把这类函数统称为柱函数。
+\end{definition}
+
+\begin{proposition}
+柱函数必满足 Bessel 方程。
+\end{proposition}
+
+\begin{proof}
+由 (17.3.1) 式和 (17.3.2) 式分别消去 $y_{\nu+1}$ 和 $y_{\nu-1}$ 可得
+\begin{align}
+  y_\nu' + \frac{\nu}{x}y_\nu &= y_{\nu-1} \\
+  y_{\nu+1} &= \frac{\nu}{x}y_\nu - y_\nu'
+\end{align}
+把 (17.3.5) 式中的 $\nu$ 换成 $\nu + 1$，即
+\[
+  y_{\nu+1}' + \frac{\nu+1}{x}y_{\nu+1} = y_\nu
+\]
+并将此式代入 (17.3.6) 式，即得
+\[
+  y_{\nu+1} = \frac{\nu}{x}\left(y_{\nu+1}' + \frac{\nu+1}{x}y_{\nu+1}\right) - \left(y_{\nu+1}'' + \frac{\nu+1}{x}y_{\nu+1}' - \frac{\nu+1}{x^2}y_{\nu+1}\right)
+\]
+即
+\begin{equation}
+  y_{\nu+1}'' + \frac{1}{x}y_{\nu+1}' + \left(1 - \frac{(\nu+1)^2}{x^2}\right)y_{\nu+1} = 0
+\end{equation}
+此方程正是函数 $y_{\nu+1}$ 所满足的 Bessel 方程，命题得证。
+\end{proof}
+
+注意：此命题的逆命题是不成立的，即满足 Bessel 方程的函数不一定是柱函数。
+
+例如 $\mathrm{J}_\nu$ 和 $\mathrm{N}_\nu$ 都满足 Bessel 方程，它们的线性组合 $\mathrm{J}_\nu + \nu\mathrm{N}_\nu$ 亦满足 Bessel 方程，但 $\mathrm{J}_\nu + \nu\mathrm{N}_\nu$ 不满足递推关系 (17.3.1) 式和 (17.3.2) 式，故 $\mathrm{J}_\nu + \nu\mathrm{N}_\nu$ 不是柱函数。
+
+\section{整数阶 Bessel 函数 $\mathrm{J}_m(x)$ 的生成函数}
+
+我们考虑函数 $\mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})}$，其中 $x$ 为实数，$z$ 为复数。
+
+我们在 $0 < |z| < \infty$ 区间内，在 $z = 0$ 点对此函数进行 Laurent 展开：
+\[
+  \mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})} = \sum_{k=0}^{\infty} \frac{1}{k!}\left(\frac{x}{2}\right)^k z^k \cdot \sum_{l=0}^{\infty} \frac{(-1)^l}{l!}\left(\frac{x}{2}\right)^l \left(\frac{1}{z}\right)^l
+\]
+令 $k - l = m$，$k = l + m$，$z^k \cdot z^{-l} = z^m$，则有
+\begin{align}
+  \mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})}
+  &= \sum_{m=-\infty}^{\infty} z^m \sum_{l=0}^{\infty} \frac{(-1)^l}{l!}\left(\frac{x}{2}\right)^l \cdot \frac{1}{(m+l)!}\left(\frac{x}{2}\right)^{l+m} \nonumber \\
+  &= \sum_{m=-\infty}^{\infty} z^m \left[\sum_{l=0}^{\infty} \frac{(-1)^l}{l!\,(m+l)!}\left(\frac{x}{2}\right)^{2l+m}\right] \nonumber \\
+  &= \sum_{m=-\infty}^{\infty} \mathrm{J}_m(x) z^m
+\end{align}
+即我们得到此函数 Laurent 展开的系数为整数阶 Bessel 函数 $\mathrm{J}_m(x)$，故称函数 $\mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})}$ 为整数阶 Bessel 函数 $\mathrm{J}_m(x)$ 的生成函数。
+
+由 Laurent 展开式的系数公式，我们得到
+\begin{equation}
+  \mathrm{J}_m(x) = \frac{1}{2\pi\mathrm{i}}\oint_C \frac{\mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})}}{z^{m+1}}\,\mathrm{d}z
+\end{equation}
+其中积分回路 $C$ 为绕 $z = 0$ 点沿逆时针方向的任一闭合回路。
+
+若我们取 $C$ 为复平面上的单位圆周，则 $z = \mathrm{e}^{\mathrm{i}\theta}$，$\dfrac{1}{z} = \mathrm{e}^{-\mathrm{i}\theta}$，$z - \dfrac{1}{z} = 2\mathrm{i}\sin\theta$，此时 $\mathrm{J}_m(x)$ 的生成函数可写成
+\begin{equation}
+  \mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})} = \mathrm{e}^{\mathrm{i}x\sin\theta}
+\end{equation}
+则生成函数的 Laurent 展开式 (17.4.1) 可写成
+\begin{equation}
+  \mathrm{e}^{\mathrm{i}x\sin\theta} = \sum_{m=-\infty}^{\infty} \mathrm{J}_m(x)\mathrm{e}^{\mathrm{i}m\theta}
+\end{equation}
+这一展开式为 Fourier 级数的表达式。由 Fourier 级数的系数公式，$\mathrm{J}_m(x)$ 表示为
+\begin{align*}
+  \mathrm{J}_m(x) &= \frac{1}{2\pi}\int_{-\pi}^{\pi} \mathrm{e}^{\mathrm{i}(x\sin\theta - m\theta)}\,\mathrm{d}\theta \\
+                  &= \frac{1}{2\pi}\int_{-\pi}^{\pi} \cos(x\sin\theta - m\theta)\,\mathrm{d}\theta + \frac{\mathrm{i}}{2\pi}\int_{-\pi}^{\pi} \sin(x\sin\theta - m\theta)\,\mathrm{d}\theta
+\end{align*}
+此表达式右边第二项的被积函数对变量 $\theta$ 为奇函数，故积分为零，因此我们得到
+\begin{equation}
+  \mathrm{J}_m(x) = \frac{1}{2\pi}\int_{-\pi}^{\pi} \cos(x\sin\theta - m\theta)\,\mathrm{d}\theta
+\end{equation}
+这就是整数阶 Bessel 函数 $\mathrm{J}_m(x)$ 的积分表达式。
+
+在物理学的波动（如光学和量子物理）的某些问题中会遇到上式右边的这种积分，它正是整数阶 Bessel 函数，其积分数值可由 Bessel 函数表直接查出。
+
+\begin{proposition}[$\mathrm{J}_m(x)$ 的加法公式]
+\begin{equation}
+  \mathrm{J}_m(x_1 + x_2) = \sum_{k=-\infty}^{\infty} \mathrm{J}_k(x_1)\mathrm{J}_{m-k}(x_2)
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由 $\mathrm{J}_m(x)$ 的生成函数的表达式 (17.4.1) 式可得
+\begin{equation}
+  \mathrm{e}^{\frac{1}{2}(x_1 + x_2)(z - \frac{1}{z})} = \sum_{m=-\infty}^{\infty} \mathrm{J}_m(x_1 + x_2) z^m
+\end{equation}
+另一方面
+\begin{align}
+  \mathrm{e}^{\frac{1}{2}(x_1 + x_2)(z - \frac{1}{z})}
+  &= \mathrm{e}^{\frac{1}{2}x_1(z - \frac{1}{z})}\cdot\mathrm{e}^{\frac{1}{2}x_2(z - \frac{1}{z})} \nonumber \\
+  &= \sum_{k=-\infty}^{\infty} \mathrm{J}_k(x_1) z^k \cdot \sum_{l=-\infty}^{\infty} \mathrm{J}_l(x_2) z^l \nonumber \\
+  &= \sum_{m=-\infty}^{\infty} z^m \left[\sum_{k=-\infty}^{\infty} \mathrm{J}_k(x_1)\mathrm{J}_{m-k}(x_2)\right]
+\end{align}
+其中 $m = l + k$。比较上面两式，即可得到 $\mathrm{J}_m(x)$ 的加法公式。
+\end{proof}
+
+\section{Bessel 方程的本征值问题}
+
+我们在讨论球函数中关于变量 $\theta$ 的 Legendre 方程本征值问题时，其本征值是由自然边界条件确定的，即要求 Legendre 方程的解是有限的，因此当本征值 $l(l+1)$ 中的 $l$ 取零或正整数时，所求得的发散级数形式的解退化成有限项的多项式 $\mathrm{P}_l(\cos\theta)$，因此得到了 Legendre 方程的本征值及相应的本征函数。
+
+但 Bessel 方程的本征值问题，是由 Helmholtz 方程或是 Laplace 方程在柱坐标下进行分离变量后，其径向变量 $\rho$ 所满足的方程构成的。其本征值问题是由 $\rho$ 为特定值的柱面所满足的物理条件所决定的，而不是由自然边界条件来决定。当然，对柱内问题，当 $\rho = 0$ 时仍可由自然边界条件，即在 $\rho = 0$ 处由解的有限这一条件来决定解的形式。而 Bessel 函数在 $\rho \to 0$ 时是不发散的，因此不必担心 $\rho \to 0$ 时的发散问题。
+
+我们在这里考虑 Laplace 方程（对 Helmholtz 方程也是同样讨论，只是这里取 $k = 0$ 的情况）在柱坐标下进行分离变量后所得的 Bessel 方程的定解问题，讨论其本征值问题。这里我们对方程 (17.1.3) 式要求 $\Phi(\varphi)$ 满足周期性边界条件，即 $\nu = m$，$m = 0, 1, 2, \cdots$，而对方程 (17.1.4) 式，考虑 $\lambda > 0$ 的情况（对于 Helmholtz 方程，则只需考虑 $k^2 + \lambda > 0$ 的情况）。此时满足齐次边界条件的 Bessel 方程的定解问题为
+\begin{align}
+  \frac{1}{\rho}\frac{\mathrm{d}}{\mathrm{d}\rho}\!\left(\rho\frac{\mathrm{d}R(\rho)}{\mathrm{d}\rho}\right) + \left(\lambda - \frac{m^2}{\rho^2}\right)R(\rho) &= 0, \quad \rho < b \\
+  \left[\alpha\frac{\mathrm{d}R(\rho)}{\mathrm{d}\rho} + \beta R(\rho)\right]_{\rho=b} &= 0 \\
+  \bigl|R(\rho)\bigr|_{\rho=0} &< \infty
+\end{align}
+其中边界条件 (17.5.2) 式包括了第一、二、三类边界条件的情况，$\alpha, \beta$ 不能同时为零。$b$ 为柱面半径，边界条件 (17.5.3) 式是考虑柱体内的物理问题时所给出的自然边界条件，当我们的问题只考虑柱外问题时，此条件不出现。
+
+此定解问题构成了 Sturm-Liouville 本征值问题，故本征值 $\lambda$ 为非负的值，我们前面已对 $\lambda$ 做了要求，即 $\lambda > 0$（对 $\lambda < 0$ 的情况我们将在后面的内容中进行讨论，而 $\lambda = 0$ 的情况不属于此本征值讨论范围，作为练习，读者自己解答）。
+
+由 \S17.1 的讨论我们知道，整数阶 Bessel 方程 (17.5.1) 式有两个线性无关的特解 $\mathrm{J}_m(\sqrt{\lambda}\rho)$ 和 $\mathrm{N}_m(\sqrt{\lambda}\rho)$，即
+\[
+  R^{(m)}(\rho) = C_m\mathrm{J}_m(\sqrt{\lambda}\rho) + D_m\mathrm{N}_m(\sqrt{\lambda}\rho)
+\]
+$C_m, D_m$ 为常数。但由于 $\mathrm{N}_m(\sqrt{\lambda}\rho) \xrightarrow{\rho\to 0} \infty$，故对边界条件 (17.5.3) 式而言，$\mathrm{N}_m(\sqrt{\lambda}\rho)$ 必须舍去。方程 (17.5.1) 式的解为
+\begin{equation}
+  R^{(m)}(\rho) = C_m\mathrm{J}_m(\sqrt{\lambda}\rho)
+\end{equation}
+因此 Bessel 方程的本征值 $\lambda$ 将由边界条件 (17.5.2) 式给出，即 $\rho = b$ 时，有
+\begin{equation}
+  \alpha\sqrt{\lambda}\,\mathrm{J}_m'(\sqrt{\lambda}b) + \beta\mathrm{J}_m(\sqrt{\lambda}b) = 0
+\end{equation}
+此方程为超越方程，解得（一般用数值解）此方程的根为 $\sqrt{\lambda_1}, \sqrt{\lambda_2}, \cdots, \sqrt{\lambda_n}, \cdots$（$\lambda$ 值由小到大排列），即求出 Bessel 方程此定解问题的本征值为 $\lambda_1, \lambda_2, \cdots, \lambda_n, \cdots$，其相应的本征函数为
+\begin{equation}
+  R_n^{(m)}(\rho) = \mathrm{J}_m(\sqrt{\lambda_n}\rho), \quad n = 1, 2, \dots
+\end{equation}
+下面我们考虑一种经常遇到的边界条件，为第一类齐次边界条件的情况，即在定解问题 (17.5.2) 式中 $\alpha = 0$ 的情况，此时求解本征值的超越方程 (17.5.5) 式变为
+\begin{equation}
+  \mathrm{J}_m(\sqrt{\lambda}b) = 0
+\end{equation}
+这就把本征值的求解方程转为求解 Bessel 函数 $\mathrm{J}_m(x)$ 的零点问题。
+
+这里我们先考察一下 Bessel 函数 $\mathrm{J}_m(x)$ 的零点的性质。由 $\mathrm{J}_m(x)$ 的表达式：
+\[
+  \mathrm{J}_m(x) = \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,(m+k)!}\left(\frac{x}{2}\right)^{m+2k}, \quad m = 0, 1, 2, \dots
+\]
+可知，$\mathrm{J}_m(x)$ 的零点有如下的性质：
+
+\noindent\textbf{(1)}\quad $\mathrm{J}_0(0) = 1$，$\mathrm{J}_m(0) = 0$（$m \neq 0$）。
+
+\noindent\textbf{(2)}\quad $\mathrm{J}_m(x)$ 的零点在 $x$ 轴上的分布是以原点为对称的。这一性质由 $\mathrm{J}_m(-x) = (-1)^m\mathrm{J}_m(x)$ 即可得到，即如果 $x_n$ 为 $\mathrm{J}_m(x)$ 的零点：$\mathrm{J}_m(x_n) = 0$，则 $\mathrm{J}_m(-x_n) = 0$。
+
+\noindent\textbf{(3)}\quad $\mathrm{J}_m(x)$ 的零点有无穷多个。当 $x$ 很大时，$\mathrm{J}_m(x)$ 是收敛的，它有渐近表达式
+\begin{equation}
+  \mathrm{J}_m(x) \sim \sqrt{\frac{2}{\pi x}}\cos\!\left(x - m\frac{\pi}{2} - \frac{\pi}{4}\right)
+\end{equation}
+由这一表达式即可看出 $\mathrm{J}_m(x)$ 的零点有无穷多个。
+
+\noindent\textbf{(4)}\quad $\mathrm{J}_m(x)$ 与 $\mathrm{J}_{m+1}(x)$ 的零点是两两相间的，即 $\mathrm{J}_m(x)$ 的相邻两个零点间必有而且只有一个 $\mathrm{J}_{m+1}(x)$ 的零点，而 $\mathrm{J}_{m+1}(x)$ 的相邻两个零点之间也必有且只有一个 $\mathrm{J}_m(x)$ 的零点。如图 17.5.1 所示。此性质可由微分学的中值定理和 Bessel 函数的递推关系加以证明。
+
+\noindent\textbf{(5)}\quad $\mathrm{J}_m(x)$ 的最小正零点小于 $\mathrm{J}_{m+1}(x)$ 的最小正零点。
+
+\begin{center}
+  \input{figures/tikz/fig17_5_1.tex}
+  \captionof{figure}{Bessel 函数 $\mathrm{J}_0(x),\ \mathrm{J}_1(x),\ \mathrm{J}_2(x)$ 的曲线与零点}
+\end{center}
+
+由于 Bessel 方程的本征值问题是 S-L 本征值问题，它的本征值都为正的，因此我们只考虑 $\mathrm{J}_m(x)$ 的正零点。则第一类齐次边界条件的 Bessel 方程的本征值满足的方程 (17.5.7) 式可写为
+\begin{equation}
+  \mathrm{J}_m(\sqrt{\lambda}b) = \mathrm{J}_m(x_n^{(m)}) = 0
+\end{equation}
+其中 $x_n^{(m)}$ 表示 $\mathrm{J}_m(x)$ 的第 $n$ 个正零点，$n = 1, 2, \cdots$，即第 $n$ 个本征值为
+\begin{equation}
+  \lambda_n^{(m)} = \left(\frac{x_n^{(m)}}{b}\right)^2, \quad n = 1, 2, \dots
+\end{equation}
+其相应的本征函数为
+\begin{equation}
+  R_n^{(m)}(\rho) = \mathrm{J}_m\!\left(\frac{x_n^{(m)}}{b}\rho\right), \quad n = 1, 2, \dots
+\end{equation}
+Bessel 函数的零点值在工程技术上有着广泛的应用，例如在波导中往往要找出最小的本征频率，它是与最小零点值相联系的，在应用中一般直接查 Bessel 函数表中的零点值。
+
+同样对第二类齐次边界条件
+\begin{equation}
+  R'(\rho)\big|_{\rho=b} = 0
+\end{equation}
+求解本征值的方程为
+\begin{equation}
+  \mathrm{J}_m'(\sqrt{\lambda}b) = 0
+\end{equation}
+此方程不能直接从 Bessel 函数表中查出 $\mathrm{J}_m'(x)$ 的零点，但可由递推关系式
+\[
+  \mathrm{J}_m'(x) = \frac{1}{2}\bigl[\mathrm{J}_{m-1}(x) - \mathrm{J}_{m+1}(x)\bigr]
+\]
+由 $\mathrm{J}_{m-1}(x)$ 与 $\mathrm{J}_{m+1}(x)$ 曲线的交点得到。得到 $\mathrm{J}_m'(x)\big|_{x=\sqrt{\lambda}b}$ 的零点 $x_n^{(m)}$ 即得到本征值
+\begin{equation}
+  \lambda_n^{(m)} = \left(\frac{x_n^{(m)}}{b}\right)^2, \quad n = 1, 2, \dots
+\end{equation}
+及其相应的本征函数
+\begin{equation}
+  R_n^{(m)}(\rho) = \mathrm{J}_m\!\left(\frac{x_n^{(m)}}{b}\rho\right), \quad n = 1, 2, \dots
+\end{equation}
+对于第三类边界条件，即可由解超越方程 (17.5.5) 式的数值解，得到本征值及相应的本征函数。
+
+\textbf{本征函数 $\mathrm{J}_m\!\left(\dfrac{x_n^{(m)}}{b}\rho\right)$ 的正交关系：}
+
+由 S-L 本征值问题本征函数的正交性，Bessel 方程本征值问题的本征函数 $\mathrm{J}_m\!\left(\dfrac{x_n^{(m)}}{b}\rho\right)$ 在区间 $[0, b]$ 上以 $\rho$ 为权重正交的，即
+\begin{equation}
+  \int_0^b \mathrm{J}_m\!\left(\frac{x_n^{(m)}}{b}\rho\right)\mathrm{J}_m\!\left(\frac{x_l^{(m)}}{b}\rho\right)\rho\,\mathrm{d}\rho = 0, \quad n \neq l
+\end{equation}
+由于 $\mathrm{J}_m\!\left(\dfrac{x_n^{(m)}}{b}\rho\right)$ 不是归一化的，因此我们定义归一化的本征函数 $\mathcal{R}_n^{(m)}(\rho)$：
+\begin{equation}
+  \mathcal{R}_n^{(m)}(\rho) = \bigl(N_n^{(m)}\bigr)^{-1}\mathrm{J}_m\!\left(\frac{x_n^{(m)}}{b}\rho\right)
+\end{equation}
+其中 $N_n^{(m)}$ 为对应于 $\mathrm{J}_m\!\left(\dfrac{x_n^{(m)}}{b}\rho\right)$ 的归一化常数，其表达式为
+\begin{equation}
+  \bigl[N_n^{(m)}\bigr]^2 = \int_0^b \mathrm{J}_m^2\!\left(\frac{x_n^{(m)}}{b}\rho\right)\rho\,\mathrm{d}\rho
+\end{equation}
+则本征函数的正交关系可表示为
+\begin{equation}
+  \int_0^b \mathcal{R}_n^{(m)}(\rho)\mathcal{R}_l^{(m)}(\rho)\rho\,\mathrm{d}\rho = \delta_{nl}
+\end{equation}
+下面我们具体计算在三类齐次边界条件下归一化常数 $N_n^{(m)}$ 的值。为计算方便，我们令
+\begin{equation}
+  x = \frac{x_n^{(m)}}{b}\rho
+\end{equation}
+(17.5.19) 式变为
+\begin{equation}
+  \bigl[N_n^{(m)}\bigr]^2 = \left(\frac{b}{x_n^{(m)}}\right)^2 \int_0^{x_n^{(m)}} \mathrm{J}_m^2(x)\,x\,\mathrm{d}x
+\end{equation}
+由于 $\mathrm{J}_m(x)$ 满足 Bessel 方程
+\begin{equation}
+  x^2\mathrm{J}_m(x) = m^2\mathrm{J}_m(x) - x\frac{\mathrm{d}}{\mathrm{d}x}\!\left[x\frac{\mathrm{d}}{\mathrm{d}x}\mathrm{J}_m(x)\right]
+\end{equation}
+由 (17.5.22) 式右边的积分利用 (17.5.23) 式可得
+\begin{align*}
+  \int \mathrm{J}_m^2(x)\,x\,\mathrm{d}x
+  &= \frac{1}{2}\int \mathrm{J}_m^2(x)\,\mathrm{d}x^2 \\
+  &= \frac{1}{2}\left[x^2\mathrm{J}_m^2(x) - \int 2x^2\mathrm{J}_m\mathrm{J}_m'\,\mathrm{d}x\right] \\
+  &= \frac{1}{2}\bigl[x^2\mathrm{J}_m^2\bigr] - \int \left[m^2\mathrm{J}_m - x\frac{\mathrm{d}}{\mathrm{d}x}(x\mathrm{J}_m')\right]\mathrm{J}_m'\,\mathrm{d}x \\
+  &= \frac{1}{2}\bigl[x^2\mathrm{J}_m^2\bigr] - \int m^2\mathrm{J}_m\,\mathrm{d}\mathrm{J}_m + \int x\mathrm{J}_m'\,\mathrm{d}(x\mathrm{J}_m') \\
+  &= \frac{1}{2}\bigl[x^2\mathrm{J}_m^2\bigr] - \frac{1}{2}m^2\bigl[\mathrm{J}_m^2\bigr] + \frac{1}{2}\bigl[x\mathrm{J}_m'\bigr]^2
+\end{align*}
+即可得
+\[
+  \int_0^{x_n^{(m)}} \mathrm{J}_m^2(x)\,x\,\mathrm{d}x = \frac{1}{2}\bigl[x^2\mathrm{J}_m^2 - m^2\mathrm{J}_m^2 + (x\mathrm{J}_m')^2\bigr]_0^{x_n^{(m)}}
+\]
+故
+\begin{equation}
+  \bigl[N_n^{(m)}\bigr]^2 = \frac{1}{2}\left(\frac{b}{x_n^{(m)}}\right)^2 \bigl[(x^2 - m^2)\mathrm{J}_m^2 + (x\mathrm{J}_m')^2\bigr]_0^{x_n^{(m)}}
+\end{equation}
+这是求归一化因子的基本表达式。
+
+对于第一类齐次边界条件，考虑到 $\mathrm{J}_0(0) = 1$ 和 $\mathrm{J}_m(0) = 0$（$m \neq 0$），且 $x_n^{(m)}$ 为 $\mathrm{J}_m(x)$ 的零点，有
+\begin{equation}
+  \bigl[N_n^{(m)}\bigr]^2 = \frac{b^2}{2}\bigl[\mathrm{J}_m'(x_n^{(m)})\bigr]^2 = \frac{b^2}{2}\bigl[\mathrm{J}_{m+1}(x_n^{(m)})\bigr]^2
+\end{equation}
+其中用到 (17.2.6) 式的递推关系。
+
+对于第二类齐次边界条件，由于 $\mathrm{J}_m'(x_n^{(m)}) = 0$ 即 $x_n^{(m)}$ 为 $\mathrm{J}_m'(x)$ 的零点，有
+\begin{equation}
+  \bigl[N_n^{(m)}\bigr]^2 = \frac{b^2}{2}\left[1 - \left(\frac{m}{x_n^{(m)}}\right)^2\right]\bigl[\mathrm{J}_m(x_n^{(m)})\bigr]^2
+\end{equation}
+对于第三类齐次边界条件，$x_n^{(m)}$ 为此边界条件的零点值，故有
+\[
+  \mathrm{J}_m'(x_n^{(m)}) = -\frac{\beta}{\alpha}\frac{b}{x_n^{(m)}}\mathrm{J}_m(x_n^{(m)})
+\]
+有
+\begin{equation}
+  \bigl[N_n^{(m)}\bigr]^2 = \frac{b^2}{2}\left[1 - \left(\frac{m}{x_n^{(m)}}\right)^2 + \left(\frac{\beta b}{\alpha x_n^{(m)}}\right)^2\right]\bigl[\mathrm{J}_m(x_n^{(m)})\bigr]^2
+\end{equation}
+% TODO: 原书 (17.5.27) 式中第三项印作 \frac{\alpha}{\beta}\left(\frac{b}{x_n^{(m)}}\right)^2，按边界条件 \alpha R' + \beta R = 0 应为 \left(\frac{\beta b}{\alpha x_n^{(m)}}\right)^2
+
+由三类齐次边界条件所得到的 Bessel 函数 $\mathrm{J}_m(x)$ 的本征值 $\lambda_n^{(m)} = \left(\dfrac{x_n^{(m)}}{b}\right)^2$ 及由 (17.5.18) 式所定义的其相应的正交归一的本征函数系
+\[
+  \bigl\{\mathcal{R}_n^{(m)}(\rho),\ n = 1, 2, \dots\bigr\}, \quad \rho \in [0, b]
+\]
+以此函数系为基，可张成一个 Hilbert 空间，此空间中的元素，即定义在 $[0, b]$ 上的 $\rho$ 的连续函数 $f(\rho)$（可放宽到有有限个第一类间断点），且在此区间上（或分段的区间上）$f(\rho)$ 有连续的导数，函数 $f(\rho)$ 可在函数系 $\{\mathcal{R}_n^{(m)}\}$ 上展开，即 $f(\rho)$ 的广义 Fourier 级数：
+\begin{equation}
+  f(\rho) = \sum_{n=1}^{\infty} f_n \mathcal{R}_n^{(m)}(\rho)
+\end{equation}
+展开系数 $f_n$ 为
+\begin{equation}
+  f_n = \int_0^b f(\rho)\mathcal{R}_n^{(m)}(\rho)\rho\,\mathrm{d}\rho
+\end{equation}
+可等价地写成
+\begin{equation}
+  f(\rho) = \sum_{n=1}^{\infty} f_n \mathrm{J}_m\!\bigl(\sqrt{\lambda_n^{(m)}}\rho\bigr)
+\end{equation}
+此时的展开系数 $f_n$ 为
+\begin{equation}
+  f_n = \bigl[N_n^{(m)}\bigr]^{-2}\int_0^b f(\rho)\mathrm{J}_m\!\bigl(\sqrt{\lambda_n^{(m)}}\rho\bigr)\rho\,\mathrm{d}\rho
+\end{equation}
+注意：$f(\rho)$ 的广义 Fourier 级数展开只能在同一阶的 Bessel 本征函数系上展开，由于 $\mathrm{J}_m(x)$（$m = 0, 1, 2, \cdots$）不同阶即不同 $\{\mathcal{R}_n^{(m)}\}$ 的本征函数系是构成不同的 Hilbert 空间，只能根据所考虑的物理问题选定某一个 $m$ 的本征函数系即在某一个 Hilbert 空间上进行广义 Fourier 展开。
+
+应用举例：
+
+\begin{example}
+求边缘固定半径为 $b$ 的圆形膜的本征振动频率（固有频率）及本征振动模式。
+\end{example}
+
+解：此问题是求解二维波动方程
+\begin{equation}
+  u_{tt} - a^2\nabla_{(2)}^2 u = 0
+\end{equation}
+其中 $\nabla_{(2)}^2$ 是二维 Laplace 算子，$a$ 是振动在此二维膜上的传播速度，它与膜的物理性质相关。此问题不同于前面讨论的波动的定解问题，它没给出波动的源，也没给出波动的初始条件，只是研究膜本身在特定形状和特定边界条件下所固有的振动特性：即边缘固定的半径为 $b$ 的圆形膜，在取以圆心为坐标原点的极坐标 $(\rho,\varphi)$ 时，由膜的对称性考虑其振动模式。在 $\varphi$ 角具有周期性自然边界条件下，膜上可能按照哪些频率（即本征频率）进行振动及其振动模式。此问题正是 Euler 在 18 世纪中叶，由于研究圆形鼓膜的振动在极坐标下进行分离变量得到了 Bessel 方程及 Bessel 函数，解决了圆形鼓膜的振动问题（此问题与鼓的声音的研究密切相关）。
+
+在上述的极坐标 $(\rho,\varphi)$ 下，对二维波动方程进行空间和时间变量的分离，很容易得到 $u(\rho,\varphi,t)$ 的形式为
+\begin{equation}
+  u(\rho,\varphi,t) = U(\rho,\varphi)\mathrm{e}^{\mathrm{i}\omega t}
+\end{equation}
+我们研究的问题与 $t$ 无关，定解问题为
+\begin{align}
+  \frac{1}{\rho}\frac{\partial}{\partial\rho}\!\left(\rho\frac{\partial U}{\partial\rho}\right) + \frac{1}{\rho^2}\frac{\partial^2 U}{\partial\varphi^2} + k^2 U &= 0, \quad k = \frac{\omega}{a} \\
+  U(b,\varphi) = 0, \quad U(\rho,\varphi)\big|_{\rho=0}&\text{ 有限} \\
+  U(\rho,\varphi) &= U(\rho,\varphi + 2\pi)
+\end{align}
+对 $U(\rho,\varphi)$ 进行分离变量，$U(\rho,\varphi) = R(\rho)\Phi(\varphi)$，可得 $\Phi(\varphi), R(\rho)$ 分别要满足的 S-L 本征值问题。$\Phi(\varphi)$ 满足
+\begin{equation}
+  \begin{cases}
+    \dfrac{\mathrm{d}^2\Phi}{\mathrm{d}\varphi^2} + m^2\Phi(\varphi) = 0, \\
+    \Phi(\varphi) = \Phi(\varphi + 2\pi),
+  \end{cases}
+\end{equation}
+可得本征值 $m^2$，$m = 0, 1, 2, \cdots$，即相应的本征解
+\begin{equation}
+  \Phi(\varphi) \sim \mathrm{e}^{\mathrm{i}m\varphi}
+\end{equation}
+$R(\rho)$ 满足
+\begin{equation}
+  \begin{cases}
+    \dfrac{1}{\rho}\dfrac{\mathrm{d}}{\mathrm{d}\rho}\!\left(\rho\dfrac{\mathrm{d}R(\rho)}{\mathrm{d}\rho}\right) + \left(k^2 - \dfrac{m^2}{\rho^2}\right)R(\rho) = 0, \\
+    R(b) = 0,\quad R(0)\text{ 有限}.
+  \end{cases}
+\end{equation}
+这是 Bessel 方程的第一类边界条件的 S-L 本征值问题，我们要求出在此边界条件下本征值 $k^2$ 的 $k$ 的值，再由 $\omega = ka$，即可得本征频率。
+
+由本节中讨论的整数阶 Bessel 方程的解可知，上述方程解的形式为
+\begin{equation}
+  R^{(m)}(\rho) = C_m\mathrm{J}_m(k\rho) + D_m\mathrm{N}_m(k\rho)
+\end{equation}
+因为边界条件要求 $R(0)$ 有限，故弃掉解 $\mathrm{N}_m(k\rho)$，即取 $D_m = 0$，则解变为
+\[
+  R^{(m)}(\rho) = C_m\mathrm{J}_m(k\rho)
+\]
+由边界条件 $R(b) = 0$，即得
+\begin{equation}
+  \mathrm{J}_m(kb) = 0
+\end{equation}
+这就是求 Bessel 函数零点问题。设 $x = k\rho$，则对 $m$ 阶 Bessel 函数 $\mathrm{J}_m(x)$ 的零点 $x_n^{(m)}$（$n = 1, 2, 3, \cdots$）由小到大排列，则 $x_n^{(m)} = k_n^{(m)}b$，即可得此定解问题的本征值：
+\begin{equation}
+  \bigl[k_n^{(m)}\bigr]^2 = \left[\frac{x_n^{(m)}}{b}\right]^2, \quad n = 1, 2, 3, \dots
+\end{equation}
+即可由 $\omega = ka$，得到该圆形膜的本征频率为
+\begin{equation}
+  \omega_n^{(m)} = k_n^{(m)}\cdot a = \frac{x_n^{(m)}}{b}\cdot a, \quad n = 1, 2, 3, \dots
+\end{equation}
+相应的本征振动模式为
+\begin{equation}
+  R_n^{(m)}(\rho) = \mathrm{J}_m\!\left(\frac{x_n^{(m)}}{b}\cdot\rho\right), \quad n = 1, 2, 3, \dots
+\end{equation}
+对于均匀膜完全轴对称的问题，$m = 0$，其本征振动的基频为
+\[
+  \omega_1^{(0)} = \frac{x_1^{(0)}}{b}a
+\]
+而基频相应的振动模式为
+\[
+  R_1^{(0)}(\rho) = \mathrm{J}_0\!\left(\frac{x_1^{(0)}}{b}\cdot\rho\right)
+\]
+
+\begin{example}
+由导体壁构成的中空的圆柱（图 17.5.2），高为 $h$，半径为 $b$，设上底面的电势为 $U$（$U \neq 0$ 为常数），上底面与侧柱面绝缘，侧柱面与下底面的电势为零，求柱体腔内部的电势。
+\end{example}
+
+解：此问题为柱内电势 $u$ 的稳定分布问题，取柱坐标系 $(\rho,\varphi,z)$，原点在下底面中心，$z$ 轴沿圆柱的中轴，此问题中电势 $u$ 完全为轴对称的，定解问题为
+
+\begin{center}
+  \input{figures/tikz/fig17_5_2.tex}
+  \captionof{figure}{中空导体圆柱腔}
+\end{center}
+
+\begin{align}
+  \nabla^2 u(\rho,\varphi,z) &= 0, \quad \rho < b,\ 0 < z < h \\
+  u(\rho,\varphi,0) = 0, \quad u(\rho,\varphi,h) &= U \\
+  u(b,\varphi,z) = 0, \quad u(0,\varphi,z)&\text{ 有限}
+\end{align}
+用分离变量法解，设 $u(\rho,\varphi,z) = R(\rho)\Phi(\varphi)Z(z)$，可得关于 $R(\rho), \Phi(\varphi)$ 和 $Z(z)$ 所满足的方程及相应的定解问题。
+
+先看关于 $\Phi(\varphi)$ 的方程及定解问题：
+\begin{equation}
+  \Phi''(\varphi) + m^2\Phi(\varphi) = 0
+\end{equation}
+由于问题为轴对称的，与 $\varphi$ 无关，而方程的解的形式 $\Phi(\varphi) \sim \mathrm{e}^{\pm\mathrm{i}m\varphi}$，只能取 $m = 0$，即取 $\Phi(\varphi) = 1$。故 $u(\rho,\varphi,z) = R(\rho)Z(z)$。而 $R(\rho)$ 和 $Z(z)$ 满足的方程分别为
+\begin{align}
+  R''(\rho) + \frac{1}{\rho}R'(\rho) + \lambda R(\rho) &= 0 \\
+  Z''(z) - \lambda Z(z) &= 0
+\end{align}
+关于 $R(\rho)$ 的方程及其定解条件构成了 S-L 本征值问题：
+\begin{equation}
+  \begin{cases}
+    R''(\rho) + \dfrac{1}{\rho}R'(\rho) + \lambda R(\rho) = 0, \\
+    R(b) = 0,\quad R(0)\text{ 有限}.
+  \end{cases}
+\end{equation}
+本征值 $\lambda \geqslant 0$，而方程中 $m = 0$，为零阶 Bessel 方程，其解的形式为
+\begin{equation}
+  R(\rho) = C\mathrm{J}_0(\sqrt{\lambda}\rho) + D\mathrm{N}_0(\sqrt{\lambda}\rho)
+\end{equation}
+由 $R(0)$ 有限这一自然边界条件，必须弃掉 $\mathrm{N}_0(\sqrt{\lambda}\rho)$ 的解，故取 $D = 0$。解 $R(\rho)$ 的形式变为
+\begin{equation}
+  R(\rho) = C\mathrm{J}_0(\sqrt{\lambda}\rho)
+\end{equation}
+由边界条件 $R(b) = 0$ 可得
+\begin{equation}
+  \mathrm{J}_0(\sqrt{\lambda}b) = 0
+\end{equation}
+（注意：如果取 $\lambda = 0$，由 $\mathrm{J}_0(0) = 1$，则只能取 $C = 0$，导致整个问题的解为平庸解 $u(\rho,\varphi,z) = 0$，将与边界条件 $u(\rho,\varphi,h) = U$（$U \neq 0$）相矛盾，故 $\lambda \neq 0$。）
+
+因此由边界条件可得本征值 $\lambda$ 为
+\begin{equation}
+  \lambda_n = \left(\frac{x_n^{(0)}}{b}\right)^2, \quad n = 1, 2, \dots
+\end{equation}
+其中 $x_n^{(0)}$ 为零阶 Bessel 函数 $\mathrm{J}_0(x)$ 的第 $n$ 个零点，其相应的本征函数为
+\begin{equation}
+  R_n(\rho) = C_n\mathrm{J}_0(\sqrt{\lambda_n}\rho) = C_n\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right)
+\end{equation}
+关于 $Z(z)$ 的方程与柱面上下底面的边界条件并不构成 S-L 本征值问题，方程解的形式为
+\begin{equation}
+  Z(z) = A\mathrm{e}^{\sqrt{\lambda}z} + B\mathrm{e}^{-\sqrt{\lambda}z}
+\end{equation}
+而 $\lambda$ 已由 $R(\rho)$ 的 S-L 问题定出，对于给出的 $\lambda_n$，相应 $Z(z)$ 的解为
+\begin{equation}
+  Z_n(z) = A_n\mathrm{e}^{\sqrt{\lambda_n}z} + B_n\mathrm{e}^{-\sqrt{\lambda_n}z}
+\end{equation}
+因此对应每个 $\lambda_n$，柱内电势 $u$ 有相应的一个分量解 $u_n$：
+\begin{equation}
+  u_n(\rho,z) = \left[A_n\mathrm{e}^{\frac{x_n^{(0)}}{b}z} + B_n\mathrm{e}^{-\frac{x_n^{(0)}}{b}z}\right]\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right)
+\end{equation}
+其中 $R_n(\rho)$ 中的系数 $C_n$ 已归入 $A_n$ 和 $B_n$ 中，因此我们可以得到柱内电势 $u$ 的形式为
+\begin{equation}
+  u(\rho,z) = \sum_{n=1}^{\infty} u_n(\rho,z) = \sum_{n=1}^{\infty} \left[A_n\mathrm{e}^{\frac{x_n^{(0)}}{b}z} + B_n\mathrm{e}^{-\frac{x_n^{(0)}}{b}z}\right]\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right)
+\end{equation}
+系数 $A_n$ 和 $B_n$ 将由上下底的边界条件确定。由 $z = 0$，$u(\rho,0) = 0$ 有
+\begin{equation}
+  \sum_{n=1}^{\infty} [A_n + B_n]\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right) = 0 \implies A_n = -B_n
+\end{equation}
+对 $z = h$，$u(\rho,h) = U$，有
+\begin{equation}
+  \sum_{n=1}^{\infty} \left[A_n\mathrm{e}^{\frac{x_n^{(0)}}{b}h} + B_n\mathrm{e}^{-\frac{x_n^{(0)}}{b}h}\right]\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right) = U
+\end{equation}
+把 $A_n = -B_n$ 代入此式，再由零阶 Bessel 函数的正交关系可得
+\begin{equation}
+  A_n\left(\mathrm{e}^{\frac{x_n^{(0)}}{b}h} - \mathrm{e}^{-\frac{x_n^{(0)}}{b}h}\right) = \frac{U}{N_n^2}\int_0^b \mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right)\rho\,\mathrm{d}\rho
+\end{equation}
+其中归一化常数 $N_n$ 为
+\begin{equation}
+  N_n^2 = \frac{b^2}{2}\bigl[\mathrm{J}_0'(x_n^{(0)})\bigr]^2 = \frac{b^2}{2}\bigl[\mathrm{J}_1(x_n^{(0)})\bigr]^2
+\end{equation}
+其中用到递推关系 $\mathrm{J}_0' = -\mathrm{J}_1$。由递推关系 $\dfrac{\mathrm{d}}{x\,\mathrm{d}x}(x\mathrm{J}_1) = \mathrm{J}_0$，即 $\dfrac{\mathrm{d}}{\mathrm{d}x}(x\mathrm{J}_1) = x\mathrm{J}_0$，两边积分得 $\int x\mathrm{J}_0(x)\,\mathrm{d}x = x\mathrm{J}_1(x)$。计算积分：
+\begin{align*}
+  \int_0^b \mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right)\rho\,\mathrm{d}\rho
+  &= \left(\frac{b}{x_n^{(0)}}\right)^2 \int_0^{x_n^{(0)}} \mathrm{J}_0(x)\,x\,\mathrm{d}x \\
+  &= \left(\frac{b}{x_n^{(0)}}\right)^2 \bigl[x\mathrm{J}_1(x)\bigr]_0^{x_n^{(0)}} = \frac{b^2}{x_n^{(0)}}\mathrm{J}_1(x_n^{(0)})
+\end{align*}
+将此计算结果及 $N_n$ 的表达式代入得
+\[
+  A_n\left(\mathrm{e}^{\frac{x_n^{(0)}}{b}h} - \mathrm{e}^{-\frac{x_n^{(0)}}{b}h}\right) = \frac{2U}{b^2}\bigl[\mathrm{J}_1(x_n^{(0)})\bigr]^{-2}\cdot\frac{b^2}{x_n^{(0)}}\mathrm{J}_1(x_n^{(0)})
+\]
+即可得
+\begin{equation}
+  A_n = \frac{U}{x_n^{(0)}\sinh\!\left(\frac{x_n^{(0)}}{b}h\right)\mathrm{J}_1(x_n^{(0)})}
+\end{equation}
+因此整个定解问题的解为
+\begin{equation}
+  u(\rho,z) = 2U\sum_{n=1}^{\infty} \frac{\sinh\!\left(\frac{x_n^{(0)}}{b}z\right)}{x_n^{(0)}\sinh\!\left(\frac{x_n^{(0)}}{b}h\right)\mathrm{J}_1(x_n^{(0)})}\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{b}\rho\right)
+\end{equation}
+注：如果边界条件中 $U = 0$，则只能选取 $\lambda = 0$，只能得到 $u(\rho,\varphi,z) = 0$ 的平凡解，这一情况即为静电屏蔽的情况。
+
+\begin{example}
+设有均匀的无穷长空心圆柱体，内外半径分别为 $a$ 和 $b$，保持圆柱内外界面上的温度为零，柱体内初始温度为 $f(\rho)$，求柱体内各处的温度变化。这是一个简单理想化的有内套壁和外套壁的系统同时进行冷却的物理模型。
+\end{example}
+
+解：此问题为柱内热传导问题，采用柱坐标 $(\rho,\varphi,z)$，极轴（$z$ 轴）为圆柱的中心轴，由于 $z$ 方向为无穷长，且边界条件和初始条件都与 $\varphi, z$ 变量无关，是轴对称的问题，可化为与 $z$ 轴垂直的圆环面上的问题。故关于 $\Phi(\varphi)$ 方程的本征值为 $m = 0$，柱内的温度分布函数只是 $(\rho,t)$ 的函数 $u(\rho,t)$，在此坐标系下，定解问题为
+\begin{align}
+  \frac{\partial u}{\partial t} - \gamma^2\frac{1}{\rho}\frac{\partial}{\partial\rho}\!\left(\rho\frac{\partial u}{\partial\rho}\right) &= 0, \quad t > 0,\ a < \rho < b \\
+  u(a,t) = u(b,t) &= 0 \\
+  u(\rho,0) &= f(\rho), \quad a < \rho < b
+\end{align}
+其中 $\gamma^2$ 为热传导系数。
+
+用分离变量法求解，设 $u(\rho,t) = T(t)\cdot R(\rho)$，则可得
+\begin{align}
+  T' + \gamma^2 k^2 T &= 0, \quad t > 0 \\
+  R''(\rho) + \frac{1}{\rho}R'(\rho) + k^2 R(\rho) &= 0, \quad a < \rho < b
+\end{align}
+故径向方程的定解问题为
+\[
+  \begin{cases}
+    R''(\rho) + \dfrac{1}{\rho}R'(\rho) + k^2 R(\rho) = 0, \quad a < \rho < b, \\
+    R(a) = R(b) = 0.
+  \end{cases}
+\]
+此问题为零阶 Bessel 方程的 S-L 本征值问题，由于 $a < \rho < b$，不存在 $\rho = 0$ 时的自然边界条件，方程的解的形式为
+\begin{equation}
+  R(\rho) = A\mathrm{J}_0(k\rho) + B\mathrm{N}_0(k\rho)
+\end{equation}
+由边界条件可得
+\begin{equation}
+  \begin{cases}
+    A\mathrm{J}_0(ka) + B\mathrm{N}_0(ka) = 0, \\
+    A\mathrm{J}_0(kb) + B\mathrm{N}_0(kb) = 0.
+  \end{cases}
+\end{equation}
+上述方程组中未定常数 $A, B$ 有非零解的条件为系数行列式为零，即
+\begin{equation}
+  \mathrm{J}_0(ka)\mathrm{N}_0(kb) - \mathrm{J}_0(kb)\mathrm{N}_0(ka) = 0
+\end{equation}
+可由计算机进行数值计算或是查 Bessel 函数表的方法求出这一方程的根 $k_n$（$n = 1, 2, \cdots$），即定解问题的本征值 $k_n$。
+
+由方程组可知，对于每一本征值 $k_n$，当我们取 $A_n = 1$ 时，有
+\begin{equation}
+  B_n = -\frac{\mathrm{J}_0(k_n a)}{\mathrm{N}_0(k_n a)} = -\frac{\mathrm{J}_0(k_n b)}{\mathrm{N}_0(k_n b)}
+\end{equation}
+其相应的本征函数为
+\begin{equation}
+  R_n(\rho) = \mathrm{J}_0(k_n\rho) - \frac{\mathrm{J}_0(k_n a)}{\mathrm{N}_0(k_n a)}\mathrm{N}_0(k_n\rho)
+\end{equation}
+而对 $T(t)$ 所满足的方程，对于每一个 $k_n$ 有解为
+\begin{equation}
+  T_n(t) = C_n\mathrm{e}^{-\gamma^2 k_n^2 t}
+\end{equation}
+因此整个定解问题的解的形式为
+\begin{equation}
+  u(\rho,t) = \sum_{n=1}^{\infty} C_n\left[\mathrm{J}_0(k_n\rho) - \frac{\mathrm{J}_0(k_n a)}{\mathrm{N}_0(k_n a)}\mathrm{N}_0(k_n\rho)\right]\mathrm{e}^{-\gamma^2 k_n^2 t}
+\end{equation}
+由初始条件和本征函数的正交关系，可求得系数 $C_n$：
+\begin{equation}
+  C_n = \frac{1}{N_n^2}\int_a^b f(\rho)\left[\mathrm{J}_0(k_n\rho) - \frac{\mathrm{J}_0(k_n a)}{\mathrm{N}_0(k_n a)}\mathrm{N}_0(k_n\rho)\right]\rho\,\mathrm{d}\rho
+\end{equation}
+其中归一化系数 $N_n$ 为
+\begin{equation}
+  N_n^2 = \int_a^b \left[\mathrm{J}_0(k_n\rho) - \frac{\mathrm{J}_0(k_n a)}{\mathrm{N}_0(k_n a)}\mathrm{N}_0(k_n\rho)\right]^2 \rho\,\mathrm{d}\rho
+\end{equation}
+
+\section{虚宗量 Bessel 函数}
+
+虚宗量 Bessel 函数亦称为变形 Bessel 函数，或称为修正 Bessel 函数。
+
+一般来讲 Bessel 方程和 Bessel 函数可以是复的。我们前面所介绍的一般物理问题中所遇到的都是实的 Bessel 方程和实的 Bessel 函数。但我们在柱坐标下用分离变量法求解物理上的静场的分布，即求解 Laplace 方程 $\nabla^2 u = 0$，在某些特定的边界条件的选取下，会出现纯虚数变量的 Bessel 方程，其解为纯虚数变量的 Bessel 函数，此时我们称它们为虚宗量 Bessel 方程和虚宗量 Bessel 函数。
+
+（*注：“宗量”一词通常是指复数变量，复变量为纯虚数通常称为“虚宗量”。）
+
+\subsection{虚宗量 Bessel 方程的求解}
+
+当我们讨论柱体内静态场的分布时，用分离变量法在柱坐标下求解 Laplace 方程
+\begin{equation}
+  \nabla^2 u(\rho,\varphi,z) = 0
+\end{equation}
+令 $u(\rho,\varphi,z) = R(\rho)Z(z)\Phi(\varphi)$。如果我们的物理问题要求 $\varphi$ 角分量的 $\Phi(\varphi)$ 满足周期性自然边界条件时，则 $\Phi(\varphi)$ 的方程所构成的 S-L 本征值问题，其本征值为 $m^2$，$m = 0, 1, 2, \cdots$。为了方便后面的讨论，在分离变量的过程中，把原先设定的 $\lambda$ 写成 $-\lambda$ 的形式，不影响对方程的讨论。这样在分离变量后关于 $Z(z)$ 和 $R(\rho)$ 的方程分别为
+\begin{align}
+  Z''(z) + \lambda Z(z) &= 0 \\
+  \frac{1}{\rho}\frac{\mathrm{d}}{\mathrm{d}\rho}\!\left(\rho\frac{\mathrm{d}R}{\mathrm{d}\rho}\right) + \left(-\lambda - \frac{m^2}{\rho^2}\right)R &= 0
+\end{align}
+先看 $Z(z)$ 满足的方程 (17.6.2) 式，当 $Z(z)$ 满足的边界条件为齐次边界条件时（或是非齐次边界条件通过函数变换化为齐次边界条件），此时 $Z(z)$ 的定解问题就构成了 S-L 本征值问题，具有本征值 $\lambda \geqslant 0$。
+
+对于 $R(\rho)$ 所满足的方程 (17.6.3) 式，当我们令 $x = \sqrt{-\lambda}\,\rho = \mathrm{i}\sqrt{\lambda}\,\rho$，$x$ 就变成虚宗量，而 $R(\rho) = y(x)$ 就变成虚宗量函数，则方程 (17.6.3) 式变成
+\begin{equation}
+  \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} + \frac{1}{x}\frac{\mathrm{d}y}{\mathrm{d}x} + \left(-1 - \frac{m^2}{x^2}\right)y = 0
+\end{equation}
+% TODO: 若以实变量 x = \sqrt{\lambda}\rho 代换则常数项为 -1（修正 Bessel 方程）；若以虚宗量 x = i\sqrt{\lambda}\rho 代换则为标准 Bessel 方程。
+此方程称为整数阶虚宗量 Bessel 方程。
+
+虚宗量 Bessel 方程不能构成 S-L 本征值问题，其解就称为整数阶虚宗量 Bessel 函数，记为 $\mathrm{I}_m(x)$，有
+\begin{align}
+  \mathrm{I}_m(x) &= \mathrm{i}^{-m}\mathrm{J}_m(\mathrm{i}x) \nonumber \\
+                  &= \mathrm{i}^{-m}\sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(m+k+1)}\left(\frac{\mathrm{i}x}{2}\right)^{m+2k} \nonumber \\
+                  &= \sum_{k=0}^{\infty} \frac{1}{k!\,\Gamma(m+k+1)}\left(\frac{x}{2}\right)^{m+2k}
+\end{align}
+由此表达式可得
+\[
+  \mathrm{I}_{-m}(x) = \sum_{k=0}^{\infty} \frac{1}{k!\,\Gamma(-m+k+1)}\left(\frac{x}{2}\right)^{-m+2k} = \sum_{k=m}^{\infty} \frac{1}{k!\,\Gamma(-m+k+1)}\left(\frac{x}{2}\right)^{-m+2k}
+\]
+（因 $|\Gamma(0)| = |\Gamma(-1)| = \dots = \infty$）。令 $j = k - m$ 则
+\begin{align}
+  \mathrm{I}_{-m}(x) &= \sum_{j=0}^{\infty} \frac{1}{(m+j)!\,\Gamma(j+1)}\left(\frac{x}{2}\right)^{m+2j} \nonumber \\
+                     &= \sum_{j=0}^{\infty} \frac{1}{j!\,\Gamma(m+j+1)}\left(\frac{x}{2}\right)^{m+2j} = \mathrm{I}_m(x)
+\end{align}
+即 $\mathrm{I}_{-m}(x)$ 与 $\mathrm{I}_m(x)$ 是同一个函数，$\mathrm{I}_m(x)$ 亦称为第一类整数阶虚宗量 Bessel 函数。由 $\mathrm{I}_m(x)$ 的表达式很容易得到
+\begin{equation}
+  \mathrm{I}_0(0) = 1, \qquad \mathrm{I}_m(0) = 0\ (m = 1, 2, \dots)
+\end{equation}
+与整数阶 Bessel 方程的解类似，整数阶虚宗量 Bessel 方程的另一个特解为整数阶 Macdonald（麦克唐纳）函数 $\mathrm{K}_m(x)$，其级数表达式为
+\begin{align}
+  \mathrm{K}_m(x) &= \frac{1}{2}\sum_{k=0}^{m-1} (-1)^k \frac{(m-k-1)!}{k!}\left(\frac{x}{2}\right)^{2k-m} \nonumber \\
+                  &\quad + (-1)^{m+1}\sum_{k=0}^{\infty} \frac{1}{k!\,(m+k)!}\left[\ln\frac{x}{2} - \frac{1}{2}\psi(m+k+1) - \frac{1}{2}\psi(k+1)\right]\left(\frac{x}{2}\right)^{2k+m}
+\end{align}
+其中 $m = 0, 1, 2, \cdots$，$\psi(k+1)$ 的意义与 $\mathrm{N}_m(x)$ 表达式中的一样，$\psi(1) = -\gamma$（$\gamma$ 为 Euler 常数），$\psi(k+1) = -\gamma + 1 + \dfrac{1}{2} + \cdots + \dfrac{1}{k}$。
+
+整数阶 Macdonald 函数 $\mathrm{K}_m(x)$ 亦称为第二类整数阶虚宗量 Bessel 函数。
+
+对于一般的虚宗量 Bessel 方程
+\begin{equation}
+  \frac{\mathrm{d}^2 y}{\mathrm{d}x^2} + \frac{1}{x}\frac{\mathrm{d}y}{\mathrm{d}x} + \left(-1 - \frac{\nu^2}{x^2}\right)y = 0
+\end{equation}
+当 $\nu$ 为非整数时，它有两个线性无关的特解 $\mathrm{J}_\nu(\mathrm{i}x)$ 与 $\mathrm{J}_{-\nu}(\mathrm{i}x)$：
+\begin{align}
+  \mathrm{J}_\nu(\mathrm{i}x) &= \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(\nu+k+1)}\left(\frac{\mathrm{i}x}{2}\right)^{\nu+2k} \\
+  \mathrm{J}_{-\nu}(\mathrm{i}x) &= \sum_{k=0}^{\infty} \frac{(-1)^k}{k!\,\Gamma(-\nu+k+1)}\left(\frac{\mathrm{i}x}{2}\right)^{-\nu+2k}
+\end{align}
+
+\subsection{虚宗量 Bessel 函数的定义}
+
+\begin{definition}[虚宗量 Bessel 函数]
+虚宗量 Bessel 函数（亦称第一类虚宗量 Bessel 函数）$\mathrm{I}_\nu(x)$ 和 $\mathrm{I}_{-\nu}(x)$ 定义为
+\begin{align}
+  \mathrm{I}_\nu(x) &= \mathrm{i}^{-\nu}\mathrm{J}_\nu(\mathrm{i}x) \\
+  \mathrm{I}_{-\nu}(x) &= \mathrm{i}^\nu\mathrm{J}_{-\nu}(\mathrm{i}x)
+\end{align}
+\end{definition}
+
+\begin{definition}[Macdonald 函数]
+Macdonald 函数（亦称第二类虚宗量 Bessel 函数）$\mathrm{K}_\nu(x)$ 定义为
+\begin{equation}
+  \mathrm{K}_\nu(x) = \frac{\pi}{2}\frac{\mathrm{I}_{-\nu}(x) - \mathrm{I}_\nu(x)}{\sin\pi\nu}
+\end{equation}
+则整数阶 Macdonald 函数 $\mathrm{K}_m(x)$ 为
+\begin{equation}
+  \mathrm{K}_m(x) = \lim_{\nu\to m} \mathrm{K}_\nu(x) = \frac{(-1)^m}{2}\left[\frac{\partial\mathrm{I}_{-\nu}(x)}{\partial\nu} - \frac{\partial\mathrm{I}_\nu(x)}{\partial\nu}\right]_{\nu=m}
+\end{equation}
+其级数表达式为 (17.6.8) 式。
+\end{definition}
+
+\subsection{虚宗量 Bessel 函数的渐近行为}
+
+下面我们看虚宗量 Bessel 函数 $\mathrm{I}_\nu(x)$ 和 $\mathrm{K}_\nu(x)$ 在 $x \to 0$ 和 $x \to \infty$ 时的渐近行为。由 $\mathrm{I}_\nu(x)$ 和 $\mathrm{K}_\nu(x)$ 的定义式，很容易看出当 $x \to 0$ 时对于 $\nu \geqslant 0$，$\mathrm{I}_\nu(x)$ 是有限的，而 $\mathrm{K}_\nu(x)$ 是发散的。特别是当 $\nu$ 为整数 $m$ 时，$\mathrm{I}_m(0)$ 的行为已由 (17.6.7) 式给出：
+\[
+  \mathrm{I}_0(0) = 1, \qquad \mathrm{I}_m(0) = 0, \quad m = 1, 2, \dots
+\]
+而 $\mathrm{K}_m(x)$ 当 $x \to 0$ 的发散行为为
+\begin{equation}
+  \begin{cases}
+    \mathrm{K}_0(x) \sim -\ln\dfrac{x}{2}, \\[6pt]
+    \mathrm{K}_m(x) \sim \dfrac{(m-1)!}{2}\left(\dfrac{x}{2}\right)^{-m}, \quad m = 1, 2, \dots
+  \end{cases}
+\end{equation}
+当 $x \to \infty$ 时，$\mathrm{I}_\nu(x)$ 和 $\mathrm{K}_\nu(x)$ 的渐近行为为
+\begin{align}
+  \mathrm{I}_\nu(x) &\sim \sqrt{\frac{1}{2\pi x}}\,\mathrm{e}^{x} \\
+  \mathrm{K}_\nu(x) &\sim \sqrt{\frac{\pi}{2x}}\,\mathrm{e}^{-x}
+\end{align}
+
+\subsection{虚宗量 Bessel 函数应用}
+
+\begin{example}
+一半径为 $a$，高为 $h$ 的均匀圆柱体，其底边有均匀分布的热流垂直注入，热流强度为 $q_0$，上底保持恒温 $u_1$，侧面保持恒温 $u_0$，求柱内的温度分布。
+\end{example}
+
+解：这是一个求柱内稳定温度分布的问题，以下底面中心为坐标原点，以圆柱中心轴为 $z$ 轴建立柱坐标系 $(\rho,\varphi,z)$。由边界条件可知，柱内温度分布与 $\varphi$ 变量无关，定解问题为
+\begin{align}
+  \nabla^2 u(\rho,z) &= 0, \quad \rho < a,\ 0 < z < h \\
+  u\big|_{\rho=a} &= u_0 \\
+  u\big|_{z=h} &= u_1, \qquad \left.\frac{\partial u}{\partial z}\right|_{z=0} = -\frac{q_0}{k}
+\end{align}
+其中 $k$ 为热传导系数。
+
+对此定解问题我们用两种方法求解：
+
+\textbf{解法一：}作函数变换，将上下底边界条件齐次化，设
+\begin{equation}
+  u(\rho,z) = u_1 + \frac{q_0}{k}(h - z) + w(\rho,z)
+\end{equation}
+则 $w(\rho,z)$ 满足的定解条件为
+\begin{align}
+  \nabla^2 w(\rho,z) &= 0, \quad \rho < a,\ 0 < z < h \\
+  \left.\frac{\partial w}{\partial z}\right|_{z=0} &= 0, \qquad w\big|_{z=h} = 0 \\
+  w\big|_{\rho=a} &= u_0 - u_1 - \frac{q_0}{k}(h - z)
+\end{align}
+令 $w(\rho,z) = R(\rho)Z(z)$，可得
+\begin{equation}
+  \begin{cases}
+    Z''(z) + \lambda Z(z) = 0, \\
+    Z'(0) = 0,\quad Z(h) = 0.
+  \end{cases}
+\end{equation}
+此问题为 S-L 本征值问题，可解得本征值
+\begin{equation}
+  \lambda_n = \left[\frac{(2n+1)\pi}{2h}\right]^2, \quad n = 0, 1, 2, \dots
+\end{equation}
+相应的本征解为
+\begin{equation}
+  Z_n(z) = \cos\frac{(2n+1)\pi}{2h}z, \quad n = 0, 1, 2, \dots
+\end{equation}
+$R(\rho)$ 满足的方程为
+\begin{equation}
+  \frac{1}{\rho}\frac{\mathrm{d}}{\mathrm{d}\rho}\!\left(\rho\frac{\mathrm{d}R}{\mathrm{d}\rho}\right) - \lambda R = 0
+\end{equation}
+这是零阶虚宗量 Bessel 方程，它不构成 S-L 本征值问题，其解为虚宗量 Bessel 函数 $\mathrm{I}_0(\sqrt{\lambda}\rho)$ 和 $\mathrm{K}_0(\sqrt{\lambda}\rho)$。在 $\rho = 0$ 处由自然边界条件要求 $|w(\rho,z)|_{\rho=0} < \infty$，则需去掉 $\mathrm{K}_0(\sqrt{\lambda}\rho)$，可得解为
+\begin{equation}
+  R_n(\rho) = \mathrm{I}_0\!\left(\frac{2n+1}{2h}\pi\rho\right), \quad n = 0, 1, 2, \dots
+\end{equation}
+则此定解问题的解为
+\begin{equation}
+  w(\rho,z) = \sum_{n=0}^{\infty} A_n \cos\frac{(2n+1)\pi}{2h}z\;\mathrm{I}_0\!\left(\frac{2n+1}{2h}\pi\rho\right)
+\end{equation}
+由边界条件 (17.6.25) 式定出系数 $A_n$，当 $\rho = a$ 时，有
+\begin{equation}
+  u_0 - u_1 - \frac{q_0}{k}(h - z) = \sum_{n=0}^{\infty} A_n \cos\frac{(2n+1)\pi}{2h}z\;\mathrm{I}_0\!\left(\frac{2n+1}{2h}\pi a\right)
+\end{equation}
+由本征函数 $\cos\sqrt{\lambda_n}z$ 的正交性可得
+\begin{equation}
+  A_n = \frac{4}{\pi\,\mathrm{I}_0\!\left(\frac{2n+1}{2h}\pi a\right)}\left[\frac{(-1)^n(u_0 - u_1)}{2n+1} - \frac{2hq_0}{\pi k(2n+1)^2}\right]
+\end{equation}
+即可得柱内的温度分布为
+\begin{equation}
+  u(\rho,z) = u_1 + \frac{q_0}{k}(h - z) + \sum_{n=0}^{\infty} A_n\,\mathrm{I}_0\!\left(\frac{2n+1}{2h}\pi\rho\right)\cos\frac{(2n+1)\pi}{2h}z
+\end{equation}
+其中 $A_n$ 的表达式由 (17.6.34) 式给出。
+
+\textbf{解法二：}作函数变换使侧面边界条件齐次化，设
+\[
+  u = u_0 + w(\rho,z)
+\]
+则定解问题变为
+\begin{align}
+  \nabla^2 w(\rho,z) &= 0 \\
+  w\big|_{\rho=a} &= 0 \\
+  w\big|_{z=h} &= u_1 - u_0, \qquad \left.\frac{\partial w}{\partial z}\right|_{z=0} = -\frac{q_0}{k}
+\end{align}
+令 $w(\rho,z) = R(\rho)Z(z)$，可得 $R(\rho)$ 满足
+\begin{equation}
+  \begin{cases}
+    \dfrac{1}{\rho}\dfrac{\mathrm{d}}{\mathrm{d}\rho}\!\left(\rho\dfrac{\mathrm{d}R}{\mathrm{d}\rho}\right) + \lambda R = 0, \\
+    R\big|_{\rho=a} = 0,\quad R\big|_{\rho=0}\text{ 有限}.
+  \end{cases}
+\end{equation}
+此为零阶 Bessel 函数满足的 S-L 本征值问题，其本征值为
+\begin{equation}
+  \lambda_n = \left(\frac{x_n^{(0)}}{a}\right)^2, \quad n = 1, 2, \dots
+\end{equation}
+其中 $x_n^{(0)}$ 为 $\mathrm{J}_0(x)$ 的第 $n$ 个零点，相应的本征函数为
+\begin{equation}
+  R_n(\rho) = \mathrm{J}_0\!\left(\frac{x_n^{(0)}}{a}\rho\right)
+\end{equation}
+而 $Z(z)$ 满足的方程为
+\begin{equation}
+  Z'' - \lambda Z = 0
+\end{equation}
+由于 $\lambda > 0$，$Z(z)$ 满足的方程不构成本征值问题，把 $\lambda_n$ 代入，可得 $Z_n(z)$ 的形式为
+\begin{equation}
+  Z_n(z) = A_n\cosh\frac{x_n^{(0)}}{a}z + B_n\sinh\frac{x_n^{(0)}}{a}z
+\end{equation}
+解 $w(\rho,z)$ 的形式为
+\begin{equation}
+  w(\rho,z) = \sum_{n=1}^{\infty} \left(A_n\cosh\frac{x_n^{(0)}}{a}z + B_n\sinh\frac{x_n^{(0)}}{a}z\right)\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{a}\rho\right)
+\end{equation}
+把上下底的边界条件代入：
+\begin{equation}
+  \begin{cases}
+    -\dfrac{q_0}{k} = \displaystyle\sum_{n=1}^{\infty} \frac{x_n^{(0)}}{a}B_n\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{a}\rho\right), \\[10pt]
+    u_1 - u_0 = \displaystyle\sum_{n=1}^{\infty} \left[A_n\cosh\!\left(\frac{x_n^{(0)}}{a}h\right) + B_n\sinh\!\left(\frac{x_n^{(0)}}{a}h\right)\right]\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{a}\rho\right).
+  \end{cases}
+\end{equation}
+再由 $\mathrm{J}_0(\sqrt{\lambda_n}\rho)$ 的正交性，两边积分，利用 Bessel 函数 $\mathrm{J}_m(x)$ 的递推关系，可得
+\[
+  \begin{cases}
+    \dfrac{x_n^{(0)}}{a}B_n = -\dfrac{2q_0}{k x_n^{(0)}\mathrm{J}_1(x_n^{(0)})}, \\[8pt]
+    A_n\cosh\!\left(\dfrac{x_n^{(0)}}{a}h\right) + B_n\sinh\!\left(\dfrac{x_n^{(0)}}{a}h\right) = \dfrac{2(u_1 - u_0)}{x_n^{(0)}\mathrm{J}_1(x_n^{(0)})}.
+  \end{cases}
+\]
+解得
+\begin{equation}
+  \begin{cases}
+    A_n = \dfrac{1}{\cosh\!\left(\frac{x_n^{(0)}}{a}h\right)}\left[\dfrac{2(u_1 - u_0)}{x_n^{(0)}\mathrm{J}_1(x_n^{(0)})} + \dfrac{2q_0 a\sinh\!\left(\frac{x_n^{(0)}}{a}h\right)}{k\bigl(x_n^{(0)}\bigr)^2\mathrm{J}_1(x_n^{(0)})}\right], \\[12pt]
+    B_n = -\dfrac{2a q_0}{k\bigl(x_n^{(0)}\bigr)^2\mathrm{J}_1(x_n^{(0)})}.
+  \end{cases}
+\end{equation}
+最终得到柱内的温度分布为
+\begin{equation}
+  u(\rho,z) = u_0 + \sum_{n=1}^{\infty} \left[A_n\cosh\!\left(\frac{x_n^{(0)}}{a}z\right) + B_n\sinh\!\left(\frac{x_n^{(0)}}{a}z\right)\right]\mathrm{J}_0\!\left(\frac{x_n^{(0)}}{a}\rho\right)
+\end{equation}
+其中 $A_n, B_n$ 的值由上式给出。
+
+由解法二可看出，采用柱面齐次边界条件所构成的 S-L 本征值问题，就可以不出现虚宗量 Bessel 函数解。
+
+上面两种方法解的途径不一样，即边界条件齐次化的方案不一样，构成的 S-L 本征值问题也不同，得到的解的形式也不同，但由微分方程解的存在唯一性定理，这两种解就是原方程定解问题的唯一的解，它是描述同一个柱内温度的稳定分布，只是表示形式不同而已。
+
+\section{Hankel（汉克尔）函数}
+
+前面讨论的多数是界面为圆柱形的柱内物理量的分布问题。当我们讨论波动（例如电磁波、声波等）遇到柱面发生的散射问题时，即求波动在圆柱界外的问题，经常遇到的是 Bessel 函数 $\mathrm{J}_\nu(x)$ 和 Neumann 函数 $\mathrm{N}_\nu(x)$ 的线性组合，通常用到 Hankel 函数，其定义为
+\begin{align}
+  \mathrm{H}_\nu^{(1)}(x) &= \mathrm{J}_\nu(x) + \mathrm{i}\mathrm{N}_\nu(x) \\
+  \mathrm{H}_\nu^{(2)}(x) &= \mathrm{J}_\nu(x) - \mathrm{i}\mathrm{N}_\nu(x)
+\end{align}
+Hankel 函数亦称为第三类 Bessel 函数，它满足柱函数的递推关系，故此第一、二、三类 Bessel 函数都是柱函数。
+
+当我们的观测点距离柱体很远，即观测点的距离远大于柱体的半径时，我们由 $\mathrm{J}_\nu(x)$ 和 $\mathrm{N}_\nu(x)$ 的渐近行为可知，当 $x \gg 1$ 时
+\begin{align}
+  \mathrm{J}_\nu(x) &= \sqrt{\frac{2}{\pi x}}\cos\!\left(x - \frac{\nu\pi}{2} - \frac{\pi}{4}\right) + o\!\left(x^{-\frac{3}{2}}\right) \\
+  \mathrm{N}_\nu(x) &= \sqrt{\frac{2}{\pi x}}\sin\!\left(x - \frac{\nu\pi}{2} - \frac{\pi}{4}\right) + o\!\left(x^{-\frac{3}{2}}\right)
+\end{align}
+可知 Hankel 函数在 $x \gg 1$ 时的渐近行为：
+\begin{align}
+  \mathrm{H}_\nu^{(1)}(x) &= \sqrt{\frac{2}{\pi x}}\,\mathrm{e}^{\mathrm{i}\left(x - \frac{\nu\pi}{2} - \frac{\pi}{4}\right)} + o\!\left(x^{-\frac{3}{2}}\right) \\
+  \mathrm{H}_\nu^{(2)}(x) &= \sqrt{\frac{2}{\pi x}}\,\mathrm{e}^{-\mathrm{i}\left(x - \frac{\nu\pi}{2} - \frac{\pi}{4}\right)} + o\!\left(x^{-\frac{3}{2}}\right)
+\end{align}
+通过描述这一类波动的数学形式，对比平面波 $\mathrm{e}^{\pm\mathrm{i}kx}$ 和球面波 $\dfrac{1}{r}\mathrm{e}^{\pm\mathrm{i}\boldsymbol{k}\cdot\boldsymbol{r}}$，上两式表示平面波被柱面散射后在远处看到的一种波动，是一种柱面波的波动，在 $\mathrm{H}_\nu(x)$ 中变量 $x = \sqrt{\lambda}\,\rho$ 是沿径向 $\rho$ 的。因此研究柱坐标下波的散射问题时，经常要用到 Hankel 函数。
+
+当 $\nu$ 为整数 $m$ 时，Hankel 函数在 $x = 0$ 点具有奇异性：
+\begin{equation}
+  \begin{cases}
+    \mathrm{H}_0^{(1)} \sim \mathrm{i}\dfrac{2}{\pi}\ln\dfrac{x}{2}, \qquad \mathrm{H}_0^{(2)} \sim -\mathrm{i}\dfrac{2}{\pi}\ln\dfrac{x}{2}, \\[8pt]
+    \mathrm{H}_m^{(1)} \sim -\mathrm{i}\dfrac{(m-1)!}{\pi}\left(\dfrac{x}{2}\right)^{-m}, \qquad \mathrm{H}_m^{(2)} \sim \mathrm{i}\dfrac{(m-1)!}{\pi}\left(\dfrac{x}{2}\right)^{-m}, \quad m = 1, 2, \dots
+  \end{cases}
+\end{equation}
+因此一般用 Hankel 函数描述柱外物理场的行为。
+
+\section{球 Bessel 函数}
+
+上面我们讨论的是柱坐标下三类方程用分离变量法解时，其径向方程解的问题。
+
+前面我们对球坐标下三类方程用分离变量法解，讨论了其角度部分所满足的方程及其解的问题，研究了 Legendre 函数和球函数。而在球坐标下的径向方程我们仅讨论了 Laplace 方程的径向解的问题。
+
+我们知道，对波动方程和输运方程，当我们对空间变量 $\boldsymbol{r}$ 和时间变量 $t$ 进行分离变量后，空间变量部分 $u(\boldsymbol{r})$ 满足 Helmholtz 方程：
+\begin{equation}
+  \nabla^2 u(\boldsymbol{r}) + k^2 u(\boldsymbol{r}) = 0
+\end{equation}
+对 Helmholtz 方程在球坐标 $(r,\theta,\varphi)$ 下进行分离变量，令 $u(\boldsymbol{r}) = R(r)Y(\theta,\varphi)$，得径向方程：
+\begin{equation}
+  \frac{\mathrm{d}^2 R(r)}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}R(r)}{\mathrm{d}r} + \left[k^2 - \frac{l(l+1)}{r^2}\right]R(r) = 0
+\end{equation}
+此方程称球 Bessel 方程，其中 $l(l+1)$ 为由球函数 $\mathrm{Y}(\theta,\varphi)$ 所满足的方程的本征值问题所确定的本征值。而我们现在讨论的球 Bessel 方程中 $k \neq 0$，因为 $k = 0$ 时方程 (17.8.1) 式就退化为 Laplace 方程，是以前讨论过的情况，径向方程为 Euler 型方程，其解为 $R(r) \sim Cr^l + Dr^{-(l+1)}$。
+
+对球 Bessel 方程 (17.8.2) 式，我们作变量代换，令
+\begin{equation}
+  x = kr, \qquad R(r) = \sqrt{\frac{\pi}{2x}}\,y(x)
+\end{equation}
+则方程 (17.8.2) 式化为
+\begin{equation}
+  \frac{\mathrm{d}^2 y(x)}{\mathrm{d}x^2} + \frac{1}{x}\frac{\mathrm{d}y(x)}{\mathrm{d}x} + \left[1 - \frac{\left(l + \frac{1}{2}\right)^2}{x^2}\right]y(x) = 0
+\end{equation}
+这正是 $l + \dfrac{1}{2}$ 阶 Bessel 方程，其解为 $l + \dfrac{1}{2}$ 阶 Bessel 函数 $\mathrm{J}_{l+\frac{1}{2}}(x)$ 和 $l + \dfrac{1}{2}$ 阶 Neumann 函数 $\mathrm{N}_{l+\frac{1}{2}}(x)$。与 $\mathrm{N}_\nu(x)$ 一样，$\mathrm{N}_{l+\frac{1}{2}}(x)$ 在 $x = 0$ 点是奇异的。
+
+\begin{definition}[球 Bessel 函数和球 Neumann 函数]
+\begin{equation}
+  \mathrm{j}_l(x) = \sqrt{\frac{\pi}{2x}}\,\mathrm{J}_{l+\frac{1}{2}}(x), \qquad \mathrm{n}_l(x) = \sqrt{\frac{\pi}{2x}}\,\mathrm{N}_{l+\frac{1}{2}}(x)
+\end{equation}
+可以看出，$\mathrm{j}_l(x)$ 和 $\mathrm{n}_l(x)$ 满足球 Bessel 方程，它们是该方程的解，我们称 $\mathrm{j}_l(x)$ 为 $l$ 阶球 Bessel 函数（亦称第一类球 Bessel 函数），$\mathrm{n}_l(x)$ 为 $l$ 阶球 Neumann 函数（亦称第二类球 Bessel 函数）。
+\end{definition}
+
+由 Bessel 函数的递推关系，我们可以得到球 Bessel 函数的递推关系：
+\begin{align}
+  \frac{1}{x^{l+1}}\mathrm{j}_{l+1}(x) &= -\frac{1}{x}\frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\mathrm{j}_l(x)}{x^l}\right) = \left(-\frac{1}{x}\frac{\mathrm{d}}{\mathrm{d}x}\right)^{l+1}\mathrm{j}_0(x) \\
+  \frac{1}{x^{l+1}}\mathrm{n}_{l+1}(x) &= -\frac{1}{x}\frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\mathrm{n}_l(x)}{x^l}\right) = \left(-\frac{1}{x}\frac{\mathrm{d}}{\mathrm{d}x}\right)^{l+1}\mathrm{n}_0(x)
+\end{align}
+由半整数阶 Bessel 函数 $\mathrm{J}_{l+\frac{1}{2}}$ 可由初等函数表示，并得到 (17.2.16) 式 $\mathrm{J}_{\frac{1}{2}}(x) = \sqrt{\dfrac{2}{\pi x}}\sin x$，我们可得
+\begin{equation}
+  \mathrm{j}_0(x) = \frac{\sin x}{x}
+\end{equation}
+并由递推关系可得任意阶 $\mathrm{j}_l(x)$ 的初等函数表达式。
+
+由 $\mathrm{N}_\nu(x)$ 的定义式 (17.1.24) 式容易得到
+\begin{equation}
+  \mathrm{n}_0(x) = -\frac{\cos x}{x}
+\end{equation}
+同样由 $\mathrm{n}_l$ 的递推关系可得任意阶 $\mathrm{n}_l(x)$ 的初等函数表达式。
+
+由于球 Bessel 方程经常出现在球形边界的波的散射问题中，因此常常取与 Hankel 函数相关的球 Hankel 函数解。
+
+\begin{definition}[球 Hankel 函数（亦称第三类球 Bessel 函数）]
+\begin{align}
+  \mathrm{h}_l^{(1)}(x) &= \sqrt{\frac{\pi}{2x}}\,\mathrm{H}_{l+\frac{1}{2}}^{(1)}(x) = \mathrm{j}_l(x) + \mathrm{i}\mathrm{n}_l(x) \\
+  \mathrm{h}_l^{(2)}(x) &= \sqrt{\frac{\pi}{2x}}\,\mathrm{H}_{l+\frac{1}{2}}^{(2)}(x) = \mathrm{j}_l(x) - \mathrm{i}\mathrm{n}_l(x)
+\end{align}
+\end{definition}
+
+我们容易写出零阶球 Hankel 函数的表达式：
+\begin{align}
+  \mathrm{h}_0^{(1)}(x) &= -\mathrm{i}\frac{\mathrm{e}^{\mathrm{i}x}}{x} \\
+  \mathrm{h}_0^{(2)}(x) &= \mathrm{i}\frac{\mathrm{e}^{-\mathrm{i}x}}{x}
+\end{align}
+这正是球面波的形式。
+
+下面介绍物理学中平面波在球形界面中散射常用到的公式，它在量子物理学的散射问题中经常遇到，这就是平面波按球面波展开的公式。
+
+\subsection{平面波按球面波展开公式}
+
+\begin{equation}
+  \mathrm{e}^{\mathrm{i}kr\cos\theta} = \sum_{l=0}^{\infty} (2l+1)\mathrm{i}^l\,\mathrm{j}_l(kr)\mathrm{P}_l(\cos\theta)
+\end{equation}
+
+\begin{proof}
+把 $\mathrm{e}^{\mathrm{i}kr\cos\theta}$ 在 $\{\mathrm{P}_l(\cos\theta)\}$ 中展开：
+\begin{equation}
+  \mathrm{e}^{\mathrm{i}kr\cos\theta} = \sum_{l=0}^{\infty} a_l(kr)\mathrm{P}_l(\cos\theta)
+\end{equation}
+令 $\cos\theta = x$，并由 $\mathrm{P}_l(x)$ 正交性可得
+\begin{align}
+  a_l(kr) &= \frac{2l+1}{2}\int_{-1}^{1} \mathrm{e}^{\mathrm{i}krx}\mathrm{P}_l(x)\,\mathrm{d}x \nonumber \\
+          &= \frac{2l+1}{2}\sum_{n=0}^{\infty} \frac{(\mathrm{i}kr)^n}{n!}\int_{-1}^{1} x^n\mathrm{P}_l(x)\,\mathrm{d}x
+\end{align}
+由 $\mathrm{P}_l(x)$ 的微分表达式并连续使用分部积分可知，当 $n < l$ 时，$\int_{-1}^{1} x^n\mathrm{P}_l(x)\,\mathrm{d}x = 0$；当 $n \geqslant l$ 时，如果 $n - l$ 为奇数，由于被积函数为奇函数，故积分 $\int_{-1}^{1} x^n\mathrm{P}_l(x)\,\mathrm{d}x = 0$。因此我们把 $n \to l + 2n$，则上式变为
+\begin{align*}
+  a_l(kr)
+  &= \frac{2l+1}{2}\cdot\mathrm{i}^l \sum_{n=0}^{\infty} \frac{(-1)^n (kr)^{l+2n}}{(l+2n)!}\int_{-1}^{1} x^{l+2n}\mathrm{P}_l(x)\,\mathrm{d}x \\
+  &= \frac{2l+1}{2}\cdot\mathrm{i}^l \sum_{n=0}^{\infty} \frac{(-1)^n (kr)^{l+2n}}{(l+2n)!}\cdot\frac{1}{2^l l!}\int_{-1}^{1} (-1)^l\frac{\mathrm{d}^l x^{l+2n}}{\mathrm{d}x^l}(x^2 - 1)^l\,\mathrm{d}x \\
+  &= \frac{2l+1}{2}\cdot\mathrm{i}^l \sum_{n=0}^{\infty} \frac{(-1)^n (kr)^{l+2n}}{(l+2n)!}\cdot\frac{1}{2^l l!}\cdot\frac{(l+2n)!}{(2n)!}\int_{-1}^{1} x^{2n}(1 - x^2)^l\,\mathrm{d}x \\
+  &= (2l+1)\cdot\mathrm{i}^l \sum_{n=0}^{\infty} \frac{(-1)^n (kr)^{l+2n}}{(2n)!}\cdot\frac{1}{2^l l!}\int_0^1 x^{2n}(1 - x^2)^l\,\mathrm{d}x \\
+  &= (2l+1)\cdot\mathrm{i}^l \sum_{n=0}^{\infty} \frac{(-1)^n (kr)^{l+2n}}{(2n)!}\cdot\frac{1}{2^{l+1}l!}\int_0^1 (x^2)^{n-\frac{1}{2}}(1 - x^2)^l\,\mathrm{d}x^2 \\
+  &= (2l+1)\cdot\mathrm{i}^l \sum_{n=0}^{\infty} \frac{(-1)^n (kr)^{l+2n}}{(2n)!}\cdot\frac{1}{2^{l+1}l!}\frac{\Gamma\!\left(n+\frac{1}{2}\right)\Gamma(l+1)}{\Gamma\!\left(n+l+\frac{3}{2}\right)}
+\end{align*}
+其中用到 $\int_0^1 t^{p-1}(1-t)^{q-1}\,\mathrm{d}t = \dfrac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}$（$\operatorname{Re}p > 0,\ \operatorname{Re}q > 0$）。
+
+由 $\Gamma(n+1) = n!$ 和 $\Gamma(2n) = \pi^{-\frac{1}{2}}\cdot 2^{2n-1}\Gamma(n)\Gamma\!\left(n+\dfrac{1}{2}\right)$，上式变为
+\begin{align*}
+  a_l(kr)
+  &= (2l+1)\mathrm{i}^l \sum_{n=0}^{\infty} \frac{(-1)^n (kr)^{l+2n}}{(2n)!}\cdot\frac{1}{2^{l+1}l!}\cdot\frac{\sqrt{\pi}(2n-1)!}{2^{2n-1}(n-1)!}\cdot\frac{l!}{\Gamma\!\left(n+l+\frac{3}{2}\right)} \\
+  &= (2l+1)\mathrm{i}^l \frac{\sqrt{\pi}}{2}\sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,\Gamma\!\left(n+l+\frac{3}{2}\right)}\left(\frac{kr}{2}\right)^{l+2n} \\
+  &= (2l+1)\mathrm{i}^l\,\mathrm{j}_l(kr)
+\end{align*}
+其中用到
+\begin{equation}
+  \mathrm{j}_l(x) = \sqrt{\frac{\pi}{2x}}\,\mathrm{J}_{l+\frac{1}{2}}(x) = \frac{\sqrt{\pi}}{2}\sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,\Gamma\!\left(n+l+\frac{3}{2}\right)}\left(\frac{x}{2}\right)^{l+2n}
+\end{equation}
+将上述结果代入原式 (17.8.15) 式，则平面波按球面波展开公式得证。
+\end{proof}
+
+\subsection{关于球 Bessel 方程的 S-L 本征值问题}
+
+考虑以原点为球心，半径为 $a$ 的球面为界面的球内分布 $R(r)$ 的定解问题：
+\begin{align}
+  \frac{\mathrm{d}^2 R(r)}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}R(r)}{\mathrm{d}r} + \left[k^2 - \frac{l(l+1)}{r^2}\right]R(r) &= 0 \\
+  \left[\alpha R(r) + \beta\frac{\mathrm{d}R(r)}{\mathrm{d}r}\right]_{r=a} &= 0, \quad \alpha, \beta\text{ 不同时为零} \\
+  \bigl|R(r)\bigr|_{r=0} &< \infty, \quad\text{自然边界条件}
+\end{align}
+(17.8.21) 式表示第一、二、三类齐次边界条件。方程有两个线性无关的特解 $\mathrm{j}_l(kr)$ 和 $\mathrm{n}_l(kr)$：
+\[
+  R(r) \sim C\mathrm{j}_l(kr) + D\mathrm{n}_l(kr)
+\]
+由自然边界条件 (17.8.22) 式，只能取 $D = 0$ 舍弃 $\mathrm{n}_l(kr)$，则
+\begin{equation}
+  R(r) \sim \mathrm{j}_l(kr)
+\end{equation}
+由边界条件 (17.8.21) 式可以解出方程的 S-L 本征值问题的本征值 $k_n^{(l)}$（$n = 1, 2, \cdots$），所对应的本征函数 $\mathrm{j}_l(k_n^{(l)}r)$ 是以权重 $r^2$ 正交的：
+\begin{equation}
+  \int_0^a \mathrm{j}_l(k_n^{(l)}r)\,\mathrm{j}_l(k_m^{(l)}r)\,r^2\,\mathrm{d}r = 0, \quad n \neq m
+\end{equation}
+可求出正交归一化函数 $N_n^{(l)}$，即本征函数 $\mathrm{j}_l(k_n^{(l)}r)$ 的模：
+\begin{align}
+  \bigl[N_n^{(l)}\bigr]^2 &= \int_0^a \bigl[\mathrm{j}_l(k_n^{(l)}r)\bigr]^2 r^2\,\mathrm{d}r \nonumber \\
+                          &= \frac{\pi}{2k_n^{(l)}}\int_0^a \bigl[\mathrm{J}_{l+\frac{1}{2}}(k_n^{(l)}r)\bigr]^2 r\,\mathrm{d}r
+\end{align}
+此积分可由 Bessel 函数的递推关系求出，或是直接查 Bessel 函数表计算。
+
+若以本征函数系 $\{\mathrm{j}_l(k_n^{(l)}r),\ n = 1, 2, \cdots\}$ 为基构成 Hilbert 空间，则此空间中的任一元素 $f(r)$，即函数 $f(r)$ 定义在 $0 \leqslant r \leqslant a$ 上，并与 $\mathrm{j}_l(kr)$ 满足相同的边界条件，则 $f(r)$ 可在此函数系上进行广义 Fourier 展开：
+\begin{equation}
+  f(r) = \sum_{n=1}^{\infty} f_n\,\mathrm{j}_l(k_n^{(l)}r)
+\end{equation}
+其中
+\begin{equation}
+  f_n = \frac{1}{\bigl[N_n^{(l)}\bigr]^2}\int_0^a f(r)\,\mathrm{j}_l(k_n^{(l)}r)\,r^2\,\mathrm{d}r
+\end{equation}
+这一广义 Fourier 展开，在解具有球对称源的非齐次方程中经常用到。
+
+\subsection{球 Bessel 函数的应用}
+
+\begin{example}
+求球状铀块的临界半径。
+\end{example}
+
+解：在球形铀块中，取球心为坐标原点，建立球坐标系。由于球对称性，在铀块中中子的浓度 $u$ 只依赖于半径 $r$ 和时间 $t$。中子在铀块中的行为除了满足扩散方程外，还进行核反应产生中子，即存在中子的增殖过程。以 $\beta$ 表示增殖系数，增殖的规律是：单位时间内在单位体积中产生的中子数，以 $\beta$ 倍正比于该处的中子浓度 $u$，即相当于在铀块中存在中子源 $\beta u$。故 $u(r,t)$ 满足方程
+\begin{equation}
+  u_t(r,t) - a^2\nabla^2 u(r,t) = \beta u(r,t)
+\end{equation}
+其中 $a^2$ 为扩散系数。
+
+在临界半径 $r_c$ 的界面即球面上，中子的浓度为零（否则它将连续增殖反应），这就给出了边界条件。而且确定这一临界值 $r_c$ 只能是解 $u(r,t)$ 中径向方程所得到的第一个零点解。因此定解问题为
+\begin{align}
+  u_t - a^2\nabla^2 u &= \beta u, \quad 0 < r < r_c \\
+  u\big|_{r=r_c} &= 0 \\
+  u\big|_{r=0} &< \infty
+\end{align}
+分离变量：令 $u(r,t) = R(r)T(t)$，由方程可得 $T(t)$ 和 $R(r)$ 分别满足
+\begin{align}
+  T' - kT &= 0 \\
+  R'' + \frac{2}{r}R' + \frac{1}{a^2}(\beta - k)R &= 0
+\end{align}
+方程为零阶球 Bessel 方程，由自然边界条件可知，要求 $R(r)\big|_{r=0}$ 有限，故方程在球内解的形式为
+\begin{equation}
+  R(r) = \mathrm{j}_0\!\left(\frac{\sqrt{\beta - k}}{a}r\right)
+\end{equation}
+由边界条件 $R(r)\big|_{r=r_c} = 0$，即
+\begin{equation}
+  \mathrm{j}_0\!\left(\frac{\sqrt{\beta - k}}{a}r\right)\Bigg|_{r=r_c} = 0
+\end{equation}
+即
+\begin{equation}
+  \left[\frac{\sin\!\left(\frac{\sqrt{\beta - k}}{a}r\right)}{\frac{\sqrt{\beta - k}}{a}r}\right]_{r=r_c} = 0
+\end{equation}
+可得
+\[
+  \sqrt{\beta - k}\cdot\frac{r_c}{a} = n\pi, \quad n = 1, 2, \dots
+\]
+即
+\begin{equation}
+  k_n = \beta - \frac{1}{r_c^2}n^2\pi^2 a^2
+\end{equation}
+对 $r_c$ 来讲，只能取 $n = 1$，即零阶球 Bessel 函数的第一个零点：
+\begin{equation}
+  k_1 = \beta - \frac{1}{r_c^2}\pi^2 a^2 \implies r_c = \frac{\pi a}{\sqrt{\beta - k_1}}
+\end{equation}
+如何确定 $k_1$ 呢？由 $T(t)$ 满足的方程可知，$T(t)$ 的形式为 $T(t) \sim \mathrm{e}^{k_1 t}$，故有
+\begin{equation}
+  u(r,t) = R(r)\mathrm{e}^{k_1 t} = \mathrm{j}_0\!\left(\frac{\sqrt{\beta - k_1}}{a}r\right)\mathrm{e}^{k_1 t}
+\end{equation}
+这一形式说明 $u(r,t)$ 是随 $t$ 而指数增加，而在临界半径内，增殖反应是不会随时间的增大而无限增大的，因此在临界半径处，要求
+\begin{equation}
+  \frac{\partial u(r,t)}{\partial t} = 0
+\end{equation}
+即可得 $k_1 = 0$。故铀块的临界半径为
+\begin{equation}
+  r_c = \frac{\pi a}{\sqrt{\beta}}
+\end{equation}
+注意：由解的形式可知 $k$ 不可能为负值，当 $k < 0$ 时就没增殖反应了。
+
+\section*{第十七章习题}
+
+\begin{enumerate}[label=17.\arabic*]
+  \item 试证明：
+  \begin{align*}
+    \cos x &= \mathrm{J}_0(x) + 2\sum_{m=1}^{\infty} (-1)^m\mathrm{J}_{2m}(x), \\
+    \sin x &= 2\sum_{m=0}^{\infty} (-1)^m\mathrm{J}_{2m+1}(x).
+  \end{align*}
+  （提示：对整数阶 Bessel 函数的生成函数 $\mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})}$ 取 $z = \mathrm{i}$ 进行展开运算。）
+
+  \item 试证明：
+  \begin{align*}
+    \frac{1}{\pi}\int_0^{\pi} \cos(x\sin\theta)\cos m\theta\,\mathrm{d}\theta &= \begin{cases} \mathrm{J}_m(x), & m\text{ 为偶数}, \\ 0, & m\text{ 为奇数}, \end{cases} \\
+    \frac{1}{\pi}\int_0^{\pi} \sin(x\sin\theta)\sin m\theta\,\mathrm{d}\theta &= \begin{cases} 0, & m\text{ 为偶数}, \\ \mathrm{J}_m(x), & m\text{ 为奇数}, \end{cases}
+  \end{align*}
+  并进一步证明：
+  \[
+    \mathrm{J}_m(x) = \frac{1}{\pi}\int_0^{\pi} \cos(m\theta - x\sin\theta)\,\mathrm{d}\theta, \quad m = 0, 1, 2, \dots.
+  \]
+  （提示：对整数阶 Bessel 函数的生成函数 $\mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})}$ 取 $z = \mathrm{e}^{\mathrm{i}\theta}$ 进行展开运算。）
+
+  \item 试证明：
+  \[
+    1 = \bigl[\mathrm{J}_0(x)\bigr]^2 + 2\sum_{m=1}^{\infty} \bigl[\mathrm{J}_m(x)\bigr]^2
+  \]
+  因此有结论 $|\mathrm{J}_0(x)|^2 \leqslant 1$，$|\mathrm{J}_m(x)| \leqslant \dfrac{1}{\sqrt{2}}$。
+
+  （提示：对整数阶 Bessel 函数的生成函数 $\mathrm{e}^{\frac{x}{2}(z - \frac{1}{z})}$ 和 $\mathrm{e}^{\frac{x}{2}[(-z) - \frac{1}{(-z)}]}$ 相乘可证。）
+
+  \item 用整数阶 Bessel 函数的生成函数证明：
+  \[
+    \mathrm{J}_m(x) = (-1)^m\mathrm{J}_m(-x)
+  \]
+  这说明整数阶 Bessel 函数的对称性，当 $m$ 为奇数时为奇对称，当 $m$ 为偶数时为偶对称。注意：此关系式由 $\mathrm{J}_m(x)$ 的级数表达式可直接得到。
+
+  \item 计算下列积分：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int_0^b \mathrm{J}_0(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_0^b \mathrm{J}_1(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_0^b x\mathrm{J}_0(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_0^b x^3\mathrm{J}_0(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_0^b x^4\mathrm{J}_1(x)\,\mathrm{d}x$
+    \item $\displaystyle\int_0^b \mathrm{J}_3(x)\,\mathrm{d}x$
+  \end{enumerate}
+
+  \item 在 $\rho \in (0, b)$ 的区间上，在第一类齐次边界条件下，在由零阶 Bessel 函数所构成的本征函数空间中（该空间的基向量为 $\left\{\mathrm{J}_0\!\left[\dfrac{x_n^{(0)}}{b}\rho\right],\ n = 1, 2, \cdots\right\}$，$x_n^{(0)}$ 为 $\mathrm{J}_0$ 的第 $n$ 个零点），把函数 $f(\rho) = 1$ 展开。
+
+  \item 在高为 $h$，半径为 $b$ 的柱体内，取柱坐标的原点在下底的圆心，对于边界条件为
+  \[
+    \begin{cases}
+      Z(z)\big|_{z=0} = Z(z)\big|_{z=h} = 0, \\
+      R(\rho)\big|_{\rho=b} = 0,
+    \end{cases}
+  \]
+  \begin{enumerate}[label=(\arabic*)]
+    \item 求解稳定场 $u(\rho,\varphi,z)$ 满足方程 $\nabla^2 u(\rho,\varphi,z) = f(\rho,\varphi,z)$ 的场的分布，并对解得结果说明其物理图像。
+    \item 求解输运方程 $\dfrac{\partial u}{\partial t} - a^2\nabla^2 u = f(\rho,\varphi,z)$，并对解得结果说明其物理图像。
+  \end{enumerate}
+
+  \item 边缘固定半径为 $R$ 的圆形膜，初始形状为旋转抛物面
+  \[
+    u\big|_{t=0} = \left(1 - \frac{\rho^2}{R^2}\right)H \quad (H\text{ 为常数})
+  \]
+  且初速度为零，求此膜的振动。
+
+  \item 高为 $h$，半径为 $b$，导热系数为 $\kappa$ 的圆柱体，其下底面保持零度，上底面的温度为 $\rho$ 的函数 $f(\rho)$，其侧面在零度的环境中自由冷却（满足牛顿冷却定律），冷却系数为 $H$，求柱内温度场的稳定分布。
+
+  \item 半径为 $b$ 介电常数为 $\varepsilon$ 的长直均质介质圆柱，放入均匀电场 $\boldsymbol{E}_0$ 中，圆柱的轴线与 $\boldsymbol{E}_0$ 垂直，求解柱体内外的电场。
+
+  \item 由圆弧 $\rho = a$ 和 $\rho = b$（$b > a$），和矢径角度 $\varphi = 0$ 与 $\varphi = \alpha$ 围成的扇形区域内（如习题 17.11 图所示），求解 Laplace 方程
+  \[
+    \nabla^2 u = 0
+  \]
+  使场 $u(\rho,\varphi)$ 的分布满足边界条件
+  \[
+    \begin{cases}
+      u\big|_{\rho=a} = 0, & u\big|_{\rho=b} = u_0, \\
+      u\big|_{\varphi=0} = u\big|_{\varphi=\alpha} = 0.
+    \end{cases}
+  \]
+  \begin{center}
+    \input{figures/tikz/fig17_ex17_11.tex}
+    \captionof{figure}{习题 17.11 图}
+  \end{center}
+  分别以角度 $\varphi$ 的方程的本征值问题和以径向 $\rho$ 的方程的本征值问题进行求解，比较这两种解法的差异。
+
+  \item 半径为 $r_0$ 的均质球，球面始终保持零度，初始时刻球内温度分布为：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $u\big|_{t=0} = f(r)$，
+    \item $u\big|_{t=0} = f(r)\cos\theta$。
+  \end{enumerate}
+  分别求解这两种初始条件下球内温度分布的变化，当 $t \to \infty$ 时，这两种情况解得的结果进行比较，说明其物理图像。
+\end{enumerate}

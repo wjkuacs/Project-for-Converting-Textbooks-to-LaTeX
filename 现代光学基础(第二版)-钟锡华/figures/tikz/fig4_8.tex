@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+  % z 轴
+  \draw[->] (-0.8,0) -- (5.8,0) node[right] {$z$};
+  % S2, S1
+  \fill[red!70!black] (0,0) circle (2pt) node[below] {$S_2$};
+  \fill (1.4,0) circle (2pt) node[below] {$S_1$};
+  \draw[<->] (0,0.35) -- (1.4,0.35) node[midway,above] {$d$};
+  % 屏幕
+  \draw[very thick] (4.8,-1.8) -- (4.8,1.8) node[above] {屏 $(xy)$};
+  \fill (4.8,0) circle (1.4pt) node[below right] {$O$};
+  % P 点与光线
+  \coordinate (P) at (4.8,1.15);
+  \fill (P) circle (1.6pt) node[right] {$P(x,y)$};
+  \draw[blue!70!black] (1.4,0) -- (P);
+  \draw[teal!70!black] (0,0) -- (P);
+  % 标注 D 与 r
+  \draw[<->] (1.4,-0.8) -- (4.8,-0.8) node[midway,below] {$D$};
+  \draw[<->] (4.55,0) -- (4.55,1.15) node[midway,left] {$r$};
+\end{tikzpicture}

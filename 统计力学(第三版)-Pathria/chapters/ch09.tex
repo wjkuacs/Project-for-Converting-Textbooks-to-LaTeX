@@ -1,0 +1,452 @@
+\chapter{早期宇宙热力学}
+
+天文学家和天体物理学家在 20 世纪汇集到的大量证据表明，宇宙是在 $137.5 \pm 1.1$ 亿年之前突然开始的，这一事件就是人们所知的“大爆炸”\footnote{关于这方面的研究概述和历史纵览，可参见温伯格：\emph{The First Three Minutes: A Modern View of the Origin of the Universe} (1993)（有中文版：《宇宙最初三分钟：关于宇宙起源的现代观点》，中国对外翻译出版公司，2000）以及 Singh: \emph{The Big Bang} (2005)。温伯格的 \emph{Cosmology} (2008)（有中文版：《宇宙学》，中国科学技术大学出版社，2013）则提供了绝佳的学术调研报告。本章的编排基于《宇宙最初三分钟》一书。美国国家学术出版社 (National Academies Press) 在 2010 年发表了一份天体物理学的十年调研报告：\emph{New Worlds, New Horizons in Astronomy and Astrophysics}，对这个领域的当前状态做了概述；这篇文章可在他们的官网找到：\texttt{www.nap.edu}。}\footnote{1950 年 BBC 广播公司的一档节目中，稳恒态宇宙论的创建者之一 Fred Hoyle 提出了“大爆炸”这个名字，其本意实为讽刺，却不想该名词一炮而红，倒是让 Fred Hoyle“此恨绵绵无绝期”了。}。人们对宇宙的起源和演化进行了大量研究，这促进了物理学和天体物理学的交融。在宇宙大爆炸后极短的一段时间内，宇宙发生了一系列相变，热力学和统计力学为我们理解这些相变提供了极其重要的帮助。这些相变所遗留下来的痕迹使得天体物理学家能够借以回溯宇宙的最早瞬间。早期宇宙是统计力学知识应用的绝佳范例，涉及的知识包括我们在第六至第八章建立的经典理想气体、玻色气体和费米气体的性质，以及在 6.6 节建立的化学平衡理论。
+
+\section{大爆炸的观测证据}
+
+埃德温$\cdot$哈勃 (Edwin Hubble) 在 20 世纪 20 年代后期率先发现了宇宙正在膨胀，自此之后，宇宙大爆炸的观测证据层出不穷。从那时候起人们逐渐建立了一个条理清晰的宇宙起源标准模型。以下三点概括了证据的主要内容。
+
+\begin{enumerate}
+  \item 宇宙中几乎每一个星系都在和其他所有星系相互远离，且退行速度与星系之间的距离大致呈现出一个线性依赖关系；见图~\ref{fig:9.1}。这是哈勃最先观测到的，他测量了邻近星系的距离以及它们相对于我们星系的视速度，从而总结出了这样的关系。邻近星系与我们之间的距离可使用标准烛光测得，它们是绝对光度已知的天体；相对速度的测量则基于光谱线的宇宙学红移\footnote{此处的“宇宙学红移”原文作“多普勒红移”，译文根据英文版勘误做了修改。关于宇宙学红移与多普勒红移的区别，读者可参阅赵峥教授《大爆炸和宇宙学红移中常被误解的几个观念》一文（《大学物理》2011 年 02 期）。——译者注}。标准烛光包括造父变星和 Ia 超新星，为了校准超新星的光度，我们选用较近的超新星，并使用哈勃太空望远镜测量同一星系中造父变星的光度。观测数据可归纳为哈勃--弗里德曼关系式 (Friedmann, 1922, 1924)：
+  \begin{equation}
+    v = \frac{\mathrm{d}a}{\mathrm{d}t} = Ha = \sqrt{\frac{8\pi Gu}{3c^{2}}}\,a. \tag{1}
+  \end{equation}
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/tikz/fig9_1}
+    \caption{邻近星系的速度（由光谱线红移测得）与距离的哈勃图，数据经由数种天文学标准烛光得到。图中速度的单位是 $\mathrm{km/s}$，距离的单位是百万秒差距 ($\mathrm{Mpc}$)，$1\ \mathrm{Mpc} = 3.26 \times 10^{6}$ 光年。数据的最佳拟合线所给出的哈勃参数值是 $H_{0} = 72 \pm 8\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$。哈勃参数的最新值是 $H_{0} = 74.2 \pm 3.6\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$；参见 Riess 等人 (2009)。本图引自 Freedman et al. (2001)，AAS 授权使用（彩图见书末）。}
+    \label{fig:9.1}
+  \end{figure}
+
+  式中 $a$ 表示空间中任意两点间距，它会随着宇宙的膨胀而不断增加，$v$ 是退行速度，$G$ 是万有引力普适常量，$c$ 是光速，而 $u$ 则是宇宙的能量密度\footnote{宇宙学和广义相对论的计算通常使用的是等效质量密度 $\rho = u/c^{2} = T^{00}$，其中 $T$ 是能量动量张量。天体物理学家通常用宇宙学红移因子 $z = (\lambda/\lambda_{\mathrm{lab}} - 1)$ 来描述长度尺度参量 $a$，其中 $\lambda_{\mathrm{lab}}$ 是某谱线在实验室中的波长，而 $\lambda$ 是它的红移值。这给出 $z = (T/T_{0} - 1)$，其中 $T_{0}$ 是当前的宇宙微波背景辐射温度，$T$ 是过去时代的光子温度。比如说，最后散射时代的宇宙学红移是
+  \[
+    z = \frac{3000\ \mathrm{K}}{2.725\ \mathrm{K}} - 1 \simeq 1100,
+  \]
+  因此，宇宙自那时到现在已经膨胀了 $1100$ 倍。}。哈勃参数 $H$ 是特征膨胀率，它和宇宙年龄的倒数在同一数量级上。公式~(1) 这样的特定形式说明能量密度 $u$ 恰好是某一临界值，在该能量密度下时空是平坦的，而实际的宇宙看起来也确实如此。这意味着我们的宇宙就仿佛游走于刀锋边缘，一边掉下去是永久膨胀，另一边掉下去是在引力作用下坍缩。这方面的出色学术调研报告可见 B\"{o}rner (2003) 和 Weinberg (2008)。哈勃参数的测量值是
+  \begin{equation}
+    H_{0} = 74.2 \pm 3.6\ \mathrm{km\,s^{-1}\,Mpc^{-1}}, \tag{2}
+  \end{equation}
+  其中 $\mathrm{Mpc}$ 是百万秒差距，$1$ 百万秒差距约等于 $3.26 \times 10^{6}$ 光年；参见 Freedman et al. (2001) 和 Riess et al. (2009)。
+
+  \item 彭齐亚斯和威尔逊观测到来自深空的微波辐射噪声 (Penzias and Wilson, 1965)，其分布基本上是均匀、各向同性的，并对应 $3\ \mathrm{K}$ 左右的黑体温度。这一宇宙微波背景 (Cosmic Microwave Background，后文将使用缩写 CMB) 很快被确认为来自大爆炸之后时代的残余黑体辐射。随后，气球实验以及 NASA 的宇宙背景探测器 (Cosmic Background Explorer，后文将使用缩写 COBE) 空间测量任务表明 CMB 是极度均匀和各向同性的，它的平均温度是 $T_{\mathrm{CMB}} = 2.725 \pm 0.002\ \mathrm{K}$；见 Mather et al. (1994, 1999)，Wright et al. (1994)，Fixsen et al. (1996)，以及图~\ref{fig:9.2}。NASA 的威尔金森微波各向异性探测器 (Wilkinson Microwave Anisotropy Probe，后文将使用缩写 WMAP) 任务绘制了 CMB 温度随角度的变化。图~\ref{fig:9.3} 在银道坐标系上绘制了 $\pm 200\ \mu\mathrm{K}$ 的 CMB 温度变化。
+
+  CMB 代表的是宇宙创生最早时期就存在的光子，那时候光子与高温等离子体处于热平衡，此状态一直持续至大爆炸后约 $38$ 万年，宇宙冷却到约 $3000\ \mathrm{K}$ 为止。随着温度跌落到 $3000\ \mathrm{K}$ 以下，等离子体中的电子与质子结合形成了电中性的氢原子，这是它们第一次结合，但这个时期的名称却叫做“复合时代”\footnote{“复合”这个词是从等离子体物理学中借用过来的。在等离子体物理学中，原子先是加热形成离子，然后再冷却结合成原子，故称“复合”。——译者注}。在这一光子与自由电子发生“最后散射”的时代之后，原子的量子结构决定了原子无法吸收辐射，只有当辐射正好对应了原子的狭窄谱线时才是例外，这就导致宇宙变得透明，同时黑体辐射迅即与中性原子脱离热平衡。随着宇宙继续膨胀，黑体辐射的波长随宇宙膨胀尺度 $a$ 线性增加。光子的数密度呈 $a^{-3}$ 衰减，能量密度则呈 $a^{-4}$ 衰减，因此，若要让普朗克分布~(7.3.8) 式和~(7.3.9) 式保持不变的话，黑体温度应当按照下式这般变化
+  \begin{equation}
+    T(t)a(t) = \text{常数}. \tag{3}
+  \end{equation}
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/tikz/fig9_2}
+    \caption{根据 COBE 测得的宇宙微波背景谱数据拟合而得的普朗克分布，其所对应的平均温度是 $T = 2.725 \pm 0.002\ \mathrm{K}$；见~(7.3.8) 式和~(7.3.9) 式，以及图~7.13。远红外分光光度仪 (Far Infrared Absolute Spectrophotometer，缩写 FIRAS) 测量到的数据给出了 $43$ 个等间隔频率上的误差，但因误差过小，我们无法在此图上画出误差线。本图承蒙 NASA 提供。}
+    \label{fig:9.2}
+  \end{figure}
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/tikz/fig9_3}
+    \caption{WMAP 耗时 $7$ 年测得的 CMB 温度变化数据。此图是 CMB 黑体温度在银道坐标系上的分布，表示 $\pm 200\ \mu\mathrm{K}$ 的温度涨落。承蒙 NASA 和 WMAP 科学小组供图（彩图见书末）。}
+    \label{fig:9.3}
+  \end{figure}
+
+  通过对哈勃参数的测量，以及 COBE 和 WMAP 对 CMB 温度及温度涨落的测量，我们可以确定当前宇宙的总能量密度和它的组成部分。当前宇宙的能量密度是
+  \begin{equation}
+    u = \frac{3c^{2}H_{0}^{2}}{8\pi G} = 8.36 \times 10^{-10}\ \mathrm{J\,m^{-3}}, \tag{4}
+  \end{equation}
+  它由约 $72.8\%$ 的暗能量、$22.7\%$ 的暗物质以及 $4.56\%$ 的重子物质（质子和中子）组成\footnote{宇宙能量的成分可用各组分所占临界密度的分数作为参数来描述。当前值是暗能量：$\Omega_{\Lambda} = 0.728 \pm 0.016$；重子物质：$\Omega_{b} = 0.0456 \pm 0.0016$；以及冷暗物质：$\Omega_{C} = 0.227 \pm 0.014$。当前宇宙的年龄（或回望时间）是 $t_{0} = (13.75 \pm 0.11) \times 10^{9}$ 年。黑体辐射的相对贡献约为 $6 \times 10^{-5}$。这些参数的满意值基于 WMAP 的 $7$ 年数据，并由小松英一郎等人整理成表 (Komatsu et al., 2010)。宇宙的加速膨胀是由暗能量导致的。不同的能量密度与膨胀参数 $a$ 的依赖关系是不同的，因此，宇宙早期各能量密度所占比重较今颇有不同，复合时期的比重是：暗物质 $63\%$，重子物质 $12\%$，相对论性辐射（光子和中微子）$25\%$。在宇宙的最初时刻，能量主要是相对论性粒子贡献的。表~\ref{tab:9.2} 给出的光子：中微子：电子比例是 $2 : 21/4 : 7/2$，由此可知能量成分是光子 $18.6\%$，中微子和反中微子 $48.8\%$，电子和正电子 $32.5\%$。虽然当前宇宙的能量密度主要是由暗能量贡献的，但在宇宙演化的初期，它只不过是个小角色罢了。最后散射时代过后 $1$ 亿到 $2$ 亿年间，冷暗物质对第一颗恒星及至于星系的形成起到了关键性的作用，恒星的形成宣告了“黑暗时期”终结。}。这就给出了重子数密度 $n_{B} = 0.26\ \mathrm{m^{-3}}$。黑体辐射腔中的光子数密度由~(7.3.23) 式给出，它是温度的函数：
+  \begin{equation}
+    n_{\gamma}(T) = \frac{2\zeta(3)}{\pi^{2}}\left(\frac{kT}{\hbar c}\right)^{3}. \tag{5}
+  \end{equation}
+  对于当前 $2.725\ \mathrm{K}$ 的温度，上式给出 CMB 光子数密度 $n_{\gamma} = 4.10 \times 10^{8}\ \mathrm{m^{-3}}$，因此当前重子--光子的比值是
+  \begin{equation}
+    \eta = \frac{n_{B}}{n_{\gamma}} \approx 6 \times 10^{-10}. \tag{6}
+  \end{equation}
+  随着宇宙膨胀，$n_{B}$ 和 $n_{\gamma}$ 都会呈 $a^{-3}(t)$ 衰减，因而比值 $\eta$ 保持不变。我们在后面将会看到，$\eta$ 的数值在宇宙早期热演化中扮演着极其重要的角色\footnote{此处通过合适测量得到的是重子数密度与光子熵密度之比，但由于 CMB 光子熵密度与数密度都 $\sim T^{3}$，因此人们就往往都用数密度来表示这个比值了。}。
+
+  \item 轻元素——$^{1}\mathrm{H}$、$^{2}\mathrm{H}$、$^{3}\mathrm{He}$、$^{4}\mathrm{He}$、$^{7}\mathrm{Li}$ 等在宇宙最早几分钟产生的元素——的相对丰度是重子--光子比值 $\eta$ 的灵敏函数；见图~\ref{fig:9.4}。乔治$\cdot$伽莫夫、拉尔夫$\cdot$阿尔珀以及罗伯特$\cdot$赫尔曼在 20 世纪 40 年代末到 50 年代初这段时间内最早研究了这一联系；见 Alpher, Bethe, and Gamow (1948)，以及 Alpher and Herman (1948, 1950)\footnote{乔治$\cdot$伽莫夫和拉尔夫$\cdot$阿尔珀在 1948 年、阿尔珀和罗伯特$\cdot$赫尔曼在 1950 年提出了一个核合成模型，在这个模型中，宇宙原初时是由质子、中子、电子混杂而成的“一锅膨胀的汤”，核合成就在其中发生。阿尔珀和伽莫夫称这锅汤为“ylem”（即“宇宙蛋”）。为了能给出目前宇宙中 $^{4}\mathrm{He}$ 的丰度，阿尔珀和赫尔曼提出的重子--光子比大约是 $10^{-9}$，并预言当前宇宙有约 $5\ \mathrm{K}$ 的微波背景辐射 (Alpher and Herman, 1950)。伽莫夫把他的朋友汉斯$\cdot$贝特加为 1948 年论文的第二作者，这样，这篇论文 Alpher, Bethe, and Gamow (1948) 的作者名就凑成了希腊字母表的头三个字母。这篇论文的发表日期是 4 月 1 日愚人节，恐怕也是作者有意为之；见 Alpher and Herman (2001)，Weinberg (1993)，以及 Singh (2005)。}。
+
+  \begin{figure}[htbp]
+    \centering
+    \input{figures/tikz/fig9_4}
+    \caption{轻元素 ($^{4}\mathrm{He}$，$\mathrm{D} = {}^{2}\mathrm{H}$，$^{3}\mathrm{He}$，和 $^{7}\mathrm{Li}$) 原初丰度与重子--光子比的函数关系的计算结果。重子--光子比由 $\eta = 2.7 \times 10^{-8}\Omega_{b}h^{2}$ 给出，其中 $h$ 是哈勃参数（以 $100\ (\mathrm{km/s})/\mathrm{Mpc}$ 为单位），$\Omega_{b} = 0.046$ 是当前的宇宙质量能量密度的重子分数；参见 Copi, Schramm, and Turner (1997)，Schramm and Turner (1998)，以及 Steigman (2006)。竖直灰带表示实验可及范围。本图引自 Schramm 和 Turner (1998)，经授权使用；copyright \copyright{} 1998, American Physical Society。}
+    \label{fig:9.4}
+  \end{figure}
+\end{enumerate}
+
+\section{宇宙温度的演化}
+
+宇宙不断地膨胀和冷却，其冷却速率与哈勃参数呈正比关系，这就是说，在宇宙膨胀的某一时刻，冷却速率与宇宙年龄之倒数在同一数量级上。这导致不同的粒子和相互作用先后脱离与黑体辐射光子气的平衡，并由此引发了一系列重要事件。中微子以及中子--质子转化反应大约在 $1\ \mathrm{s}$ 的时候脱离平衡。核反应（它产生轻核）在大约 $3\ \mathrm{min}$ 的时候脱离平衡。中性原子约在 $38$ 万年脱离平衡。这些粒子原本依赖各种反应与黑体辐射光子保持平衡，当反应速率跌落至远低于膨胀宇宙的冷却速率时，所有的这些自由度都被冻结了。脱离平衡的每个组分都在宇宙的性质中留下了自己的印记，我们可以借此来表征那个时代。正是多亏了这些印记，我们可以追溯宇宙在其早年的性质和行为。
+
+上至宇宙诞生的最初时刻，下到晚至 $38$ 万年的复合时代，在这段时间中，宇宙等离子体通过汤姆孙散射与黑体辐射保持热平衡。由于带电粒子的密度非常高，光子散射的平均自由时间远短于宇宙在膨胀冷却过程中温度发生变化所对应的时间尺度，这就使得等离子体与光子保持热平衡。在宇宙膨胀的最初几十万年中，宇宙能量密度主要是由光子以及其他相对论性粒子所贡献的。这是因为黑体辐射的能量密度随 $a^{-4}$ 变化，而非相对论性物质的能量密度则随 $a^{-3}$ 变化。黑体辐射光子的温度与宇宙年龄的函数关系见图~\ref{fig:9.5} 和表~\ref{tab:9.1}。
+
+宇宙从奇点开始膨胀，并在最初百分之一秒内冷却到约 $10^{11}\ \mathrm{K}$。从这一时刻起，弱电相互作用占据了主导地位。考虑到重子--光子比太小，同时温度也低到不足以产生额外的重子，因此我们可以忽略强相互作用\footnote{在 $t = 0.01\ \mathrm{s}$ 之前，宇宙中会产生大量的强相互作用粒子与反粒子，分析讨论就变得更为困难了。在温度高于 $kT \approx 300\ \mathrm{MeV}$ ($T = 4 \times 10^{12}\ \mathrm{K}$) 的更早时期，强子会分裂成强相互作用相对论性夸克--胶子等离子体。美国布鲁克海文国家实验室的相对论性重离子对撞机曾经成功地在实验室中制造出了夸克--胶子等离子体，这是我们在实验室中所创造的最高温度纪录：$T = 4 \times 10^{12}\ \mathrm{K}$；见 Adare et al. (2010)。}\footnote{我们还不了解宇宙产生重子（也就是产生非零的重子--光子比 $\eta$）的确切机制。如 Sakharov 所论述，产生重子需有三个要素：重子数不守恒，C 和 CP 对称性破缺，还有宇宙要偏离平衡态 (Sakharov, 1967)。所有这些条件在宇宙的最早早期时刻（远早于我们这里所考查的时间尺度）都能得到满足，但问题是根据观测结果，我们需要的重子不对称性高达 $\eta = 6 \times 10^{10}$［译注：此处原文印为 $6 \times 10^{10}$，应为 $6 \times 10^{-10}$］，这尚未有任何公认的理论能够解释。}。我们将要追踪考查宇宙从 $t = 0.01\ \mathrm{s}$（此时温度为 $10^{11}\ \mathrm{K}$）起直至 $t = 38$ 万年（此时温度已低于 $3000\ \mathrm{K}$）的热力学行为。到了那个时候，中性原子已然形成，光子散射业已终结，宇宙对辐射而言变得透明了。复合时代以及最后散射时代之后，重子物质完全都是些中性原子，因而宇宙中不再有新的辐射源。这个状态一直保持下去，直到引力将原子聚集起来，形成了第一颗恒星乃至星系，原子在恒星中再一次被电离；这件事情发生在大爆炸后 $1$ 亿到 $2$ 亿年间。这一“再电离时代”终结了所谓“宇宙黑暗时期”。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_5}
+  \caption{光子温度随宇宙年龄变化的示意图。在早期，能量密度主要是由辐射所贡献的，因此 $T \sim t^{-1/2}$。等到稍晚的时期 ($t > 10^{13}\ \mathrm{s}$)，非相对论物质贡献了大部分能量密度，因而 $T \sim t^{-2/3}$。当前宇宙的能量密度主要由暗物质贡献，宇宙开始随时间呈指数膨胀，于是光子温度也开始呈指数衰减。}
+  \label{fig:9.5}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{宇宙在不同年龄时的温度}
+  \label{tab:9.1}
+  \begin{tabular}{cc}
+    \toprule
+    时间/$\mathrm{s}$ & 温度/$\mathrm{K}$ \\
+    \midrule
+    $0.01$ & $1 \times 10^{11}$ \\
+    $0.1$ & $3 \times 10^{10}$ \\
+    $1.0$ & $1 \times 10^{10}$ \\
+    $12.7$ & $3 \times 10^{9}$ \\
+    $168$ & $1 \times 10^{9}$ \\
+    $1980$ & $3 \times 10^{8}$ \\
+    $1.78 \times 10^{4}$ & $10^{8}$ \\
+    $1.20 \times 10^{13}$ & $3000$ \\
+    $4.34 \times 10^{17}$ & $2.725$ \\
+    \bottomrule
+  \end{tabular}
+
+  \smallskip
+  {\footnotesize 来源：Weinberg (2008).}
+\end{table}
+
+\section{相对论性电子、正电子和中微子}
+
+宇宙太始之初，温度高到足以产生数种相对论性粒子和反粒子。如果 $kT \gg mc^{2}$，那么通过光子--光子相互作用就能产生粒子--反粒子对，其中粒子与反粒子的质量都是 $m$。在这样的温度下，几乎所有生成的粒子的能量动量关系都可以用相对论极限来描述，即
+\begin{equation}
+  \varepsilon_{k} \approx \hbar ck, \tag{1}
+\end{equation}
+其中 $\hbar k$ 是动量的大小。此关系式对光子、中微子、反中微子、电子、正电子都适用。能够生成正负电子对的阈值是 $m_{e}c^{2}/k = 5.9 \times 10^{9}\ \mathrm{K}$。中微子非常之轻，因此我们可以放心地认为它们是相对论性的\footnote{通过中微子振荡观测可知，中微子家族的所有三个成员都具有很小（但非零）的质量。电子中微子可能是最轻的，实验上给出它的极限值是 $m_{\nu_{e}}c^{2} < 2.2\ \mathrm{eV}$。WMAP 测得的 CMB 角度涨落分布给出了中微子质量总和的极限值，$\sum m_{\nu}c^{2} < 1.3\ \mathrm{eV}$，因此我们可以放心地说，所有种类的中微子都比宇宙早期的 $kT$ 轻得多。}。相对论性色散关系~(1) 实质上对所有粒子都给出了相同的态密度：
+\begin{equation}
+  a(\varepsilon) = \frac{g_{s}}{(2\pi)^{3}} \int \delta(\varepsilon - \varepsilon_{k})\,\mathrm{d}\bm{k} = \frac{4\pi g_{s}}{(2\pi)^{3}} \int_{0}^{\infty} k^{2}\delta(\varepsilon - \hbar ck)\,\mathrm{d}k = \frac{g_{s}\varepsilon^{2}}{2\pi^{2}(\hbar c)^{3}}, \tag{2}
+\end{equation}
+式中 $g_{s}$ 是自旋简并度。光子的自旋简并度 $g_{s} = 2$（左旋偏振和右旋偏振）；其他粒子都是自旋 $1/2$ 的费米子，电子和正电子具有 $g_{s} = 2$ 的自旋简并度，而中微子和反中微子的自旋简并度 $g_{s} = 1$，这是因为所有中微子都是左手螺旋的。
+
+在这个时代，由于宇宙是电中性的，并且重子--光子比值 $\eta$ 很小，由此可知电子和正电子的数密度基本相等，因此，它们的化学势都很小。假设宇宙的净轻子数同样很小，那么对中微子和反中微子我们也可以得到同样的结论。至于光子的化学势，在 7.3 节我们已阐述过它严格为零。零化学势相对论费米气体和玻色气体的压强、数密度、能量密度以及熵密度由以下公式给出（公式中 $+$ 对应费米气体，$-$ 对应玻色气体）：
+\begin{align}
+  P(T) &= \pm kT \int a(\varepsilon) \ln(1 \pm \mathrm{e}^{-\beta\varepsilon})\,\mathrm{d}\varepsilon = \pm \frac{g_{s}(kT)^{4}}{2\pi^{2}(\hbar c)^{3}} \int_{0}^{\infty} x^{2} \ln(1 \pm \mathrm{e}^{-x})\,\mathrm{d}x, \tag{3a} \\
+  n(T) &= \int a(\varepsilon) \frac{1}{\mathrm{e}^{\beta\varepsilon} \pm 1}\,\mathrm{d}\varepsilon = \frac{g_{s}}{2\pi^{2}}\left(\frac{kT}{\hbar c}\right)^{3} \int_{0}^{\infty} \frac{x^{2}}{\mathrm{e}^{x} \pm 1}\,\mathrm{d}x, \tag{3b} \\
+  u(T) &= \int a(\varepsilon) \frac{\varepsilon}{\mathrm{e}^{\beta\varepsilon} \pm 1}\,\mathrm{d}\varepsilon = \frac{g_{s}(kT)^{4}}{2\pi^{2}(\hbar c)^{3}} \int_{0}^{\infty} \frac{x^{3}}{\mathrm{e}^{x} \pm 1}\,\mathrm{d}x, \tag{3c} \\
+  s(T) &= \left(\frac{\partial P}{\partial T}\right)_{\mu} = \pm \frac{2g_{s}k}{\pi^{2}}\left(\frac{kT}{\hbar c}\right)^{3} \int_{0}^{\infty} x^{2} \ln(1 \pm \mathrm{e}^{-x})\,\mathrm{d}x. \tag{3d}
+\end{align}
+% TODO: 核对说明 (p.289): 原书式 (3d) 漏印了前置符号 \pm，此处按数学一致性补回 \pm。
+
+附录 D 给出了玻色积分的结果，使用这些值，我们得到黑体光子的如下表达式：
+\begin{align}
+  P_{\gamma}(T) &= \frac{\pi^{2}}{45}\frac{(kT)^{4}}{(\hbar c)^{3}}, \tag{4a} \\
+  n_{\gamma}(T) &= \frac{2\zeta(3)}{\pi^{2}}\left(\frac{kT}{\hbar c}\right)^{3}, \tag{4b} \\
+  u_{\gamma}(T) &= \frac{\pi^{2}}{15}\frac{(kT)^{4}}{(\hbar c)^{3}}, \tag{4c} \\
+  s_{\gamma}(T) &= \frac{4\pi^{2}k}{45}\left(\frac{kT}{\hbar c}\right)^{3}. \tag{4d}
+\end{align}
+
+所有 $\mu = 0$ 的相对论性粒子的压强、能量密度等物理量与温度之间都具有和光子一样的幂次律依赖关系，这是因为玻色积分和费米积分除了相差一个常数因子以外是一样的：
+\begin{equation}
+  \int_{0}^{\infty} \frac{x^{n-1}}{\mathrm{e}^{x} + 1}\,\mathrm{d}x = \left(1 - \frac{1}{2^{n-1}}\right)\int_{0}^{\infty} \frac{x^{n-1}}{\mathrm{e}^{x} - 1}\,\mathrm{d}x; \tag{5}
+\end{equation}
+参见附录 D、E。通过统计各粒子的自旋简并度、粒子与反粒子数，并计及各自的费米/玻色因子（玻色因子是 $1$，费米子是 $7/8$），就能得到它们对压强、能量密度、熵密度的贡献。光子、三代中微子（电子中微子、$\mu$ 子中微子、$\tau$ 子中微子以及它们的反粒子）、电子和正电子对总压强、数密度、能量密度和熵密度的贡献见表~\ref{tab:9.2}。表中所列数据是相对于光子单个自旋态的贡献而言的，这也是一般文献的通常做法。对数密度的贡献也是同样计算，只不过此时费米因子要换成 $3/4$。
+
+\begin{table}[htbp]
+  \centering
+  \caption{各种相对论性粒子对压强、能量密度、熵密度的贡献}
+  \label{tab:9.2}
+  \begin{tabular}{ccccc}
+    \toprule
+    粒子 & 费米/玻色因子 & 自旋简并度 & 种类数量 & $2P_{\text{总}}/P_{\gamma}$ \\
+    \midrule
+    $\gamma$ & $1$ & $2$ & $1$ & $2$ \\
+    $\nu_{e}, \nu_{\mu}, \nu_{\tau}$ & $\frac{7}{8}$ & $1$ & $3$ & $\frac{21}{8}$ \\
+    $\overline{\nu}_{e}, \overline{\nu}_{\mu}, \overline{\nu}_{\tau}$ & $\frac{7}{8}$ & $1$ & $3$ & $\frac{21}{8}$ \\
+    $e^{-}$ & $\frac{7}{8}$ & $2$ & $1$ & $\frac{7}{4}$ \\
+    $e^{+}$ & $\frac{7}{8}$ & $2$ & $1$ & $\frac{7}{4}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+这些量总计为
+\begin{align}
+  P_{\text{总}}(T) &= \left(2 + \frac{21}{4} + \frac{7}{2}\right)\frac{P_{\gamma}(T)}{2} = \left(\frac{43}{8}\right)P_{\gamma}(T), \tag{6a} \\
+  u_{\text{总}}(T) &= \left(2 + \frac{21}{4} + \frac{7}{2}\right)\frac{u_{\gamma}(T)}{2} = \left(\frac{43}{8}\right)u_{\gamma}(T), \tag{6b} \\
+  s_{\text{总}}(T) &= \left(2 + \frac{21}{4} + \frac{7}{2}\right)\frac{s_{\gamma}(T)}{2} = \left(\frac{43}{8}\right)s_{\gamma}(T), \tag{6c} \\
+  n_{\text{总}}(T) &= \left(2 + \frac{9}{2} + 3\right)\frac{n_{\gamma}(T)}{2} = \left(\frac{19}{4}\right)n_{\gamma}(T). \tag{6d}
+\end{align}
+
+在这个时代中，宇宙的密度足够高，这使得弱电相互作用速率足以让所有种类粒子相互之间都处于热平衡。因此，在宇宙绝热膨胀的过程中，我们可以考虑一个线性尺度为 $a$ 的共动体积内的熵，它应当是保持不变的。用 $a_{0}^{3}$ 表示共动体积的初始值，$a_{1}^{3}$ 表示末值，这就有
+\begin{equation}
+  s_{\text{总}}(T_{0})a_{0}^{3} = s_{\text{总}}(T_{1})a_{1}^{3}. \tag{7}
+\end{equation}
+由于熵密度正比于 $T^{3}$，因此，$t$ 时刻的温度和长度尺度就由下式联系
+\begin{equation}
+  T(t)a(t) = \text{常数}. \tag{8}
+\end{equation}
+这和应用于自由膨胀光子气的关系式是一样的，见~(9.1.3) 式，但这里的公式来源于绝热平衡过程。根据~(9.1.1) 式和~(8) 式，可得这个时代中宇宙温度与宇宙年龄 $t$ 的函数关系
+\begin{equation}
+  T(t) = 10^{10}\ \mathrm{K}\,\sqrt{\frac{0.99\ \mathrm{s}}{t}}; \tag{9}
+\end{equation}
+见习题~9.1。
+
+\section{中子分数}
+
+在宇宙的第 $1$ 秒钟内——此时 $T > 10^{10}\ \mathrm{K}$，质子和中子尚未结合成原子核——通过弱相互作用，自由中子和自由质子彼此之间，以及它们与光子、中微子、电子、正电子之间，都保持热“$\beta$ 平衡”，相关反应过程如下
+\begin{align}
+  n + \nu_{e} &\rightleftharpoons p + e^{-} + \gamma, \tag{1a} \\
+  n + e^{+} &\rightleftharpoons p + \overline{\nu}_{e} + \gamma, \tag{1b} \\
+  n &\rightleftharpoons p + e^{-} + \overline{\nu}_{e} + \gamma. \tag{1c}
+\end{align}
+我们可以用处理化学平衡过程的方法（见 6.6 节）来处理这些过程。由于光子、电子、正电子、中微子、反中微子的化学势都是零，因此，在平衡状态下，中子和质子的化学势必相等：
+\begin{equation}
+  \mu_{n} = \mu_{p}. \tag{2}
+\end{equation}
+在这样的温度 ($\approx 10^{11}\ \mathrm{K}$) 和密度 ($\approx 10^{32}\ \mathrm{m^{-3}}$) 下，我们可以把质子和中子当作经典非相对论性理想气体来处理。根据~(6.6.5) 式，自旋 $1/2$ 的质子和中子的化学势是
+\begin{align}
+  \mu_{p} &= m_{p}c^{2} + kT\ln(n_{p}\lambda_{p}^{3}) - kT\ln 2, \tag{3a} \\
+  \mu_{n} &= m_{n}c^{2} + kT\ln(n_{n}\lambda_{n}^{3}) - kT\ln 2, \tag{3b}
+\end{align}
+其中 $\lambda (= h/\sqrt{2\pi mkT})$ 是热德布罗意波长。中子的静能量比质子的静能量要来得大：
+\begin{equation}
+  m_{n}c^{2} - m_{p}c^{2} = \Delta\varepsilon = 1.293\ \mathrm{MeV}. \tag{4}
+\end{equation}
+忽略~(3a) 和~(3b) 中因质量不同而导致的热德布罗意波长的微小差异，这两个公式给出
+\begin{equation}
+  n_{n} = n_{p}\mathrm{e}^{-\beta\Delta\varepsilon}. \tag{5}
+\end{equation}
+重子数密度等于中子数密度与质子数密度之和
+\begin{equation}
+  n_{B} = n_{n} + n_{p}, \tag{6}
+\end{equation}
+于是平衡中子分数是
+\begin{equation}
+  q = \frac{n_{n}}{n_{B}} = \frac{1}{\mathrm{e}^{\beta\Delta\varepsilon} + 1}. \tag{7}
+\end{equation}
+
+质量差异给出了跨越温度 $T_{np} = \Delta\varepsilon/k \approx 1.50 \times 10^{10}\ \mathrm{K}$，因此，随着温度从 $T = 10^{11}\ \mathrm{K}$ 下降到 $t_{1} \approx 1\ \mathrm{s}$ 时的 $T = 9 \times 10^{9}\ \mathrm{K}$，中子分数会从 $46\%$ 跌落到 $16\%$。随着温度跌破 $10^{10}\ \mathrm{K}$ ($kT = 0.86\ \mathrm{MeV}$)，弱相互作用速率开始远远低于宇宙的冷却速率，于是重子很快就与中微子脱离了平衡。从那时候起中子开始发生 $\beta$ 衰变，它们在自然状态下的辐射衰变寿命是 $\tau_{n} = 886\ \mathrm{s}$，这就导致了中子分数呈指数下降：
+\begin{equation}
+  q \approx 0.16 \exp\left(\frac{-(t - t_{1})}{\tau_{n}}\right), \quad \text{当 } t > t_{1} = 1\ \mathrm{s}. \tag{8}
+\end{equation}
+等到了核合成的时间（大约 $3.7\ \mathrm{min}$ 后），中子分数已经降到了 $q \approx 0.12$。在这个时候，剩余的中子与质子结合，生成了氘核以及其他轻核。关于核合成的讨论请见 9.7 节。
+
+\section{正负电子湮灭}
+
+在大爆炸之后大约 $1$ 秒钟的时候，温度趋近于能够产生正负电子对的跨越温度 $T_{e}$，这个温度是由下式确定的：
+\begin{equation}
+  kT_{e} = m_{e}c^{2} = 0.511\ \mathrm{MeV}, \tag{1}
+\end{equation}
+由此可知 $T_{e} = 5.93 \times 10^{9}\ \mathrm{K}$。随着温度跌破 $T_{e}$，$e^{+}e^{-}$ 对的产生速率开始低于湮灭速率。电子相对论性色散关系的完整表达式是
+\begin{equation}
+  \varepsilon_{k} = \sqrt{(\hbar ck)^{2} + (m_{e}c^{2})^{2}}, \tag{2}
+\end{equation}
+它给出态密度
+\begin{equation}
+  a_{e}(\varepsilon) = \frac{8\pi}{(2\pi)^{3}} \int_{0}^{\infty} k^{2}\delta(\varepsilon - \varepsilon_{k})\,\mathrm{d}k = \frac{\varepsilon\sqrt{\varepsilon^{2} - (m_{e}c^{2})^{2}}}{\pi^{2}(\hbar c)^{3}}, \quad \text{其中 } \varepsilon \geqslant m_{e}c^{2}. \tag{3}
+\end{equation}
+由于电子与正电子通过以下反应与黑体光子处于平衡
+\begin{equation}
+  e^{+} + e^{-} \rightleftharpoons \gamma + \gamma, \tag{4}
+\end{equation}
+根据平衡公式~(6.6.3)，我们可知这些粒子的化学势具有下述关系
+\begin{equation}
+  \mu_{-} + \mu_{+} = 2\mu_{\gamma} = 0. \tag{5}
+\end{equation}
+于是，电子数密度与光子数密度的比值就是
+\begin{equation}
+  \frac{n_{-}}{n_{\gamma}} = \frac{1}{2\zeta(3)} \int_{\beta m_{e}c^{2}}^{\infty} \frac{x\sqrt{x^{2} - (\beta m_{e}c^{2})^{2}}}{\mathrm{e}^{x}\mathrm{e}^{-\beta\mu_{-}} + 1}\,\mathrm{d}x, \tag{6}
+\end{equation}
+而正电子数密度的比值则为
+\begin{equation}
+  \frac{n_{+}}{n_{\gamma}} = \frac{1}{2\zeta(3)} \int_{\beta m_{e}c^{2}}^{\infty} \frac{x\sqrt{x^{2} - (\beta m_{e}c^{2})^{2}}}{\mathrm{e}^{x}\mathrm{e}^{\beta\mu_{-}} + 1}\,\mathrm{d}x; \tag{7}
+\end{equation}
+见~(9.1.5) 式。随着宇宙冷却，电子和正电子的密度不再保持平衡。
+
+最终，所有正电子都被湮灭，只留下现今所残余的电子。宇宙的电中性要求正负电子数密度之差等于质子的数密度，$(1 - q)n_{B}$，其中 $q$ 的定义见 9.4 节；因此
+\begin{equation}
+  \frac{n_{-} - n_{+}}{n_{\gamma}} = \frac{\sinh(\beta\mu_{-})}{2\zeta(3)} \int_{\beta m_{e}c^{2}}^{\infty} \frac{x\sqrt{x^{2} - (\beta m_{e}c^{2})^{2}}}{\cosh(x) + \cosh(\beta\mu_{-})}\,\mathrm{d}x = (1 - q)\eta. \tag{8}
+\end{equation}
+我们可以使用~(8) 式来数值确定电子化学势与温度之间的函数关系，并将结果代入~(6)、(7) 两式，这样就能确定电子与正电子的密度；见图~\ref{fig:9.6}。
+
+起初，随着温度跌破正负电子对阈值，电子和正电子的密度都按照正比于 $\exp(-\beta m_{e}c^{2})$ 的规律在减小，但在温度跌落到 $T \approx m_{e}c^{2}/k\ln[1/(1 - q)\eta] \approx 3 \times 10^{8}\ \mathrm{K}$ 之前，它们的密度仍然是几乎相等的。当到了 $3 \times 10^{8}\ \mathrm{K}$，电子密度与质子密度相当，并从此保持稳定，而正电子的密度则仍然不断减小。
+
+使用重子--光子比 $\eta = 6 \times 10^{-10}$，我们可以推断出，在宇宙的第一秒内，每 $17$ 亿个正电子会多出一个电子来。在复合时代，正是这么一点点额外电子与原子核相结合，组成了现今宇宙中的所有原子。现在宇宙中的所有重子物质都是初始时物质与反物质之间这一不对称性的产物；参见 271 页脚注 2。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_6}
+  \caption{$e^{+}e^{-}$ 湮灭时代（此时 $\eta = 6 \times 10^{-10}$）正负电子密度与光子密度的比值，它们是 $\beta m_{e}c^{2}$ 的函数。这个时代上起自 $t = 1\ \mathrm{s}$，此时温度约为 $10^{10}\ \mathrm{K}$ ($\beta m_{e}c^{2} = 1.7$)；下止于 $t = 33\ \mathrm{min}$，此时温度约为 $3 \times 10^{8}\ \mathrm{K}$ ($\beta m_{e}c^{2} = 20$)，电子密度与质子密度相当，并从此保持稳定。}
+  \label{fig:9.6}
+\end{figure}
+
+\section{中微子温度}
+
+当温度高于 $T = 10^{10}\ \mathrm{K}$ 时，弱相互作用反应~(9.4.1) 的反应速率保证了中微子与电子、正电子和光子保持“$\beta$ 平衡”。从 $t \approx 1\ \mathrm{s}$ 开始，那时候 $T = 10^{10}\ \mathrm{K}$，弱相互作用的速率开始下降到远低于宇宙膨胀速率的程度，于是中微子很快就脱离了平衡。中微子在去耦之后自由膨胀，因而中微子温度将按照~(9.1.3) 式那般随膨胀长度尺度而变化。
+
+电子、正电子和光子彼此之间仍旧处于热平衡，它们组成的系统在正负电子湮灭时代绝热地膨胀着，该时代始于湮灭开始时，当时的温度是 $T_{0} = 10^{10}\ \mathrm{K}$，止于几乎所有正电子都被湮灭之时，彼时的温度是 $T_{1} = 3 \times 10^{8}\ \mathrm{K}$。由于这是一个绝热膨胀过程，在此过程中熵是守恒的，我们可以由此来确定温度的演化。考虑一个共动立方体，其初始时的线性尺度是 $a_{0}$，终了时为 $a_{1}$。当温度为 $T_{0}$ 时，这个共动立方体中光子、电子和正电子的总熵是（参考表~\ref{tab:9.2}）：
+\begin{equation}
+  S(T_{0}) = \frac{11}{4}s_{\gamma}(T_{0})a_{0}^{3}, \tag{1}
+\end{equation}
+而当温度为 $T_{1}$ 时，由于电子与正电子几乎都湮灭殆尽，此时只有光子对熵做出贡献：
+\begin{equation}
+  S(T_{1}) = s_{\gamma}(T_{1})a_{1}^{3}. \tag{2}
+\end{equation}
+绝热膨胀过程中熵不变，于是就得到初末温度具有如下关系
+\begin{equation}
+  \left(\frac{11}{4}\right)^{1/3}T_{0}a_{0} = T_{1}a_{1}. \tag{3}
+\end{equation}
+被湮灭的电子和正电子的熵实质上都传递给了光子。由于正负电子湮灭之前中微子和光子的温度是相等的，而在湮灭时代，中微子自由膨胀，故而在湮灭时代，中微子的温度要比光子温度下降得更快：
+\begin{equation}
+  T_{\nu 1} = (4/11)^{1/3}T_{1}. \tag{4}
+\end{equation}
+当 $e^{+}e^{-}$ 湮灭结束后，中微子和光子的温度双双按照~(9.1.3) 和~(9.3.8) 式演化，因此大爆炸残留中微子的当前温度应是
+\begin{equation}
+  T_{\nu} = (4/11)^{1/3}T_{\mathrm{CMB}} \simeq 1.945\ \mathrm{K}. \tag{5}
+\end{equation}
+于是我们又多了一个检验大爆炸宇宙标准模型的途径，即对宇宙背景中微子展开测量。但问题是我们目前尚无切实可行的方法来测量这些能量极低的中微子\footnote{中微子弹性散射截面按能量的四次方变化，因此碰撞不仅十分稀有，碰撞过程中的动量和能量传递也是非常微小的。这使得我们目前不可能在实验室中直接测量宇宙中微子背景 (cosmic neutrino background，英文缩写 $\mathrm{C\nu B}$)；参见 Gelmini (2005)。}。
+
+\section{原初核合成}
+
+氢以外的轻核是在大爆炸之后的 $3\text{～}4\ \mathrm{min}$ 这段时间内第一次形成的，当时温度已经冷却到了大约 $10^{9}\ \mathrm{K}$。在此之前，任何偶尔形成的氘核都会在高温黑体辐射的作用下迅速光致分解。质子和中子结合形成轻核的第一步是先形成氘，这是因为在当时的密度下，所有制造原子核的反应的速率都取决于两体碰撞。一旦形成了氘核，这些氘核会与剩余的质子、中子发生两体碰撞，氘核自己相互之间也会有两体碰撞，通过这一系列碰撞，大部分氘核都很快地转化为氦以及其他更稳定的轻核。如 9.4 节所讨论的，在那个时候，质子/中子混合物中，中子所占的百分比大约是 $q = 12\%$，质子的百分比约为 $1 - q = 88\%$。在 $t \approx 3\ \mathrm{min}$ 时，温度跌落到 $t \approx 10^{9}\ \mathrm{K}$［译注：此处应为 $T \approx 10^{9}\ \mathrm{K}$］，于是质子和中子得以通过以下过程束缚成为氘核
+\begin{equation}
+  p + n \rightleftharpoons d + \gamma. \tag{1}
+\end{equation}
+考虑到黑体光子的化学势为零，这个反应的化学平衡关系式是（参考~(6.6.3) 式）
+\begin{equation}
+  \mu_{p} + \mu_{n} = \mu_{d}. \tag{2}
+\end{equation}
+在当时的温度和密度下，质子、中子、氘核都可以当作经典理想气体来处理。质子和中子都是自旋 $1/2$ 粒子，它们各有两个自旋态，而氘核自旋为 $1$，它有三个自旋态：
+\begin{align}
+  \mu_{p} &= m_{p}c^{2} + kT\ln(n_{p}\lambda_{p}^{3}) - kT\ln 2, \tag{3a} \\
+  \mu_{n} &= m_{n}c^{2} + kT\ln(n_{n}\lambda_{n}^{3}) - kT\ln 2, \tag{3b} \\
+  \mu_{d} &= m_{d}c^{2} + kT\ln(n_{d}\lambda_{d}^{3}) - kT\ln 3. \tag{3c}
+\end{align}
+氘核的结合能是 $\varepsilon_{b} = m_{p}c^{2} + m_{n}c^{2} - m_{d}c^{2} = 2.20\ \mathrm{MeV}$。由于氘核质量近似为质子或中子质量的两倍，氘核的数密度是
+\begin{equation}
+  n_{d} = \frac{3}{4}n_{p}n_{n}\frac{\lambda_{p}^{3}\lambda_{n}^{3}}{\lambda_{d}^{3}}\mathrm{e}^{\beta\varepsilon_{b}} \approx \frac{3}{\sqrt{2}}n_{p}n_{n}\lambda_{p}^{3}\mathrm{e}^{\beta\varepsilon_{b}}. \tag{4}
+\end{equation}
+重子总的数密度由重子--光子比 $\eta$ 决定：$n_{B} = \eta n_{\gamma} = n_{p} + n_{n} + 2n_{d}$。中子数密度是 $qn_{B} = n_{n} + n_{d}$，因而氘核分数由下式给出
+\begin{equation}
+  f_{d} = \frac{n_{d}}{n_{B}} = (1 - q - f_{d})(q - f_{d})s, \tag{5}
+\end{equation}
+其中参数 $s$ 是
+\begin{equation}
+  s = \frac{12\zeta(3)}{\sqrt{\pi}}\left(\frac{kT}{m_{p}c^{2}}\right)^{3/2}\eta\mathrm{e}^{\beta\varepsilon_{b}}; \tag{6}
+\end{equation}
+也见~(9.1.5) 式。方程~(5) 类似于氢原子的萨哈电离方程，我们会在 9.8 节讨论这个方程。(5) 式的解是
+\begin{equation}
+  f_{d} = \frac{1 + s - \sqrt{(1 + s)^{2} - 4s^{2}q(1 - q)}}{2s}. \tag{7}
+\end{equation}
+在高温下 $s$ 很小，$f_{d} \approx q(1 - q)s$；而在低温下 $s$ 很大，$f_{d} \approx q$，这意味着所有中子都被束缚在氘核内。氘所占分数与温度的函数关系见图~\ref{fig:9.7}。由于重子--光子比值 $\eta$ 和 $\varepsilon_{b}/m_{p}c^{2}$ 都很小，这使得核合成迟至温度下降到
+\begin{equation}
+  kT_{n} \approx \frac{\varepsilon_{b}}{\ln\!\left(\dfrac{1}{\eta}\left(\dfrac{m_{p}c^{2}}{\varepsilon_{b}}\right)^{3/2}\right)} \tag{8}
+\end{equation}
+时才发生，在这段时间内中子分数减少至 $q = 0.12$。
+
+在这里给出的简单平衡计算中，我们假定没有更多反应发生。把快速非平衡两体反应也考虑进来，即
+\begin{align}
+  d + d &\to {}^{3}\mathrm{H} + p + \gamma, \tag{9a} \\
+  d + d &\to {}^{3}\mathrm{He} + n + \gamma, \tag{9b} \\
+  d + {}^{3}\mathrm{H} &\to {}^{4}\mathrm{He} + n + \gamma, \tag{9c} \\
+  d + {}^{3}\mathrm{He} &\to {}^{4}\mathrm{He} + p + \gamma, \tag{9d}
+\end{align}
+这会使得几乎所有氘核都被“炼”成极其稳定的同位素 $^{4}\mathrm{He}$ 以及少量其他轻核。由于每个 $^{4}\mathrm{He}$ 原子核都是由两个质子和两个中子组成的，这就给出了氦的质量分数，$2q = 24\%$，与此同时质子的质量分数是 $1 - 2q = 76\%$。完整计算还应当包括非平衡效应，这些效应通过各种原子核相互作用、包括那些重同位素相互作用的反应率方程来描述，但这样做只会轻微改变 $^{4}\mathrm{He}$ 浓度的预言值\footnote{即使反应速率已不足以保持平衡，核反应仍然会持续缓慢进行，从而同位素比值仍会发生变化，这一过程一直持续到 $t \approx 10\ \mathrm{min}$。}；参见 Weinberg (2008)。此处理论的最大不确定性在于，(9.4.8) 式给出的中子辐射衰变的时间是不确定的；见 Copi, Schramm, and Turner (1997)。伽莫夫、阿尔珀和赫尔曼在 20 世纪 40 年代末到 50 年代初这段时间内最先做了这种类型的计算。根据当前氦元素以及其他轻元素的数量，阿尔珀和赫尔曼预言宇宙应有 $5\ \mathrm{K}$ 的背景辐射。他们的预言比彭齐亚斯和威尔逊的发现要早上十年；见 270 页脚注。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_7}
+  \caption{重子--光子比 $\eta = 6 \times 10^{-10}$、中子分数 $q = 0.12$ 时，平衡氘分数 $f_{d}$ 与温度 $T$ 的关系图。随着温度跌破约 $6 \times 10^{8}\ \mathrm{K}$，几乎所有的中子都被束缚在氘核中。进一步的两体反应将大部分氘核转化为以 $^{4}\mathrm{He}$ 为主的更重核子。}
+  \label{fig:9.7}
+\end{figure}
+
+\section{复合}
+
+核合成发生在宇宙的最初几分钟内，在此之后，宇宙继续冷却，此时核子和电子仍然是普通的等离子体，它们与光子一起处于热平衡。数十万年后，温度跌破了原子的电离能（大概几个 $\mathrm{eV}$），于是核子开始俘获电子，形成原子。氢的电离能是最小的，只有 $1$ 个里德伯（符号 $\mathrm{Ry}$，$1\ \mathrm{Ry} = m_{e}e^{4}/8\varepsilon_{0}^{2}h^{2} = 13.6057\ \mathrm{eV}$），因而氢原子是最晚形成的中性原子。读者乍一想可能会以为当温度跌到 $\mathrm{Ry}/k = 158\,000\ \mathrm{K}$ 时原子就能形成了，其实不然，我们将会看到，巨大的光子--质子比使得复合迟至 $T \approx 3000\ \mathrm{K}$ 时方才发生。一旦所有的电子与质子都结合成了中性原子，辐射不再因自由电子而散射，宇宙就变得透明了。这些最后散射的 CMB 黑体光子突然间可以自由传播，从此便开始了在宇宙中的漫漫旅程，不会再被散射。
+
+复合反应（即氢原子光致电离的逆反应）的反应式是
+\begin{equation}
+  p + e \rightleftharpoons \mathrm{H} + \gamma, \tag{1}
+\end{equation}
+因此 6.6 节讲到的化学平衡关系是
+\begin{equation}
+  \mu_{p} + \mu_{e} = \mu_{\mathrm{H}}, \tag{2}
+\end{equation}
+上式仍然利用了黑体光子的化学势等于零这一点\footnote{在 $t \approx 3\ \mathrm{min}$ 发生的核合成之后，残留下来的氘核也会发生同样的反应，不过氘核的密度只是质子密度的 $3 \times 10^{-5}$ 倍；参见图~\ref{fig:9.4}。}。这个时代的温度大约是几千开尔文，密度则只有大概 $10^{9}$ 个原子每立方米，在这样的温度和密度下，电子、质子、氢原子都可当作理想气体来处理，于是就有以下结果
+\begin{align}
+  \mu_{p} &= m_{p}c^{2} + kT\ln(n_{p}\lambda_{p}^{3}) - kT\ln 2, \tag{3a} \\
+  \mu_{e} &= m_{e}c^{2} + kT\ln(n_{e}\lambda_{e}^{3}) - kT\ln 2, \tag{3b} \\
+  \mu_{\mathrm{H}} &= m_{\mathrm{H}}c^{2} + kT\ln(n_{\mathrm{H}}\lambda_{\mathrm{H}}^{3}) - kT\ln 4. \tag{3c}
+\end{align}
+氢原子的结合能是 $m_{p}c^{2} + m_{e}c^{2} - m_{\mathrm{H}}c^{2} = 1\ \mathrm{Ry}$。于是通过平衡条件~(6.6.3) 和理想气体的化学势~(6.6.5)，可给出三种粒子的数密度具有如下简单关系
+\begin{equation}
+  n_{\mathrm{H}} = n_{p}n_{e}\lambda_{e}^{3}\mathrm{e}^{\beta\mathrm{Ry}}, \tag{4}
+\end{equation}
+其中
+\begin{equation}
+  \lambda_{e} = \frac{h}{\sqrt{2\pi m_{e}kT}} \tag{5}
+\end{equation}
+是电子的热德布罗意波长。由于宇宙是电中性的，因而电子数密度与质子数密度相等：
+\begin{equation}
+  n_{e} = n_{p}. \tag{6}
+\end{equation}
+核合成之后剩余的质子要么是自由质子，要么已经结合成了氢原子，因此
+\begin{equation}
+  n_{p} + n_{\mathrm{H}} = (1 - 2q)n_{B} = (1 - 2q)\eta n_{\gamma}. \tag{7}
+\end{equation}
+将~(3)、(4)、(6)、(7) 放在一起看，并使用~(9.1.5) 式，这就得到了中性氢原子分数所满足的萨哈方程
+\begin{equation}
+  f_{\mathrm{H}} = \frac{n_{\mathrm{H}}}{n_{p} + n_{\mathrm{H}}} = (1 - f_{\mathrm{H}})^{2}s, \tag{8}
+\end{equation}
+其中参数 $s$ 是
+\begin{equation}
+  s = 4\zeta(3)\sqrt{\frac{2}{\pi}}(1 - 2q)\eta\left(\frac{kT}{m_{e}c^{2}}\right)^{3/2}\mathrm{e}^{\beta\mathrm{Ry}}. \tag{9}
+\end{equation}
+我们将方程~(8) 的解，即
+\begin{equation}
+  f_{\mathrm{H}} = \frac{1 + 2s - \sqrt{1 + 4s}}{2s}, \tag{10}
+\end{equation}
+绘制在了图~\ref{fig:9.8} 中。当温度高于复合温度时，$s$ 很小，因而 $f_{\mathrm{H}}$ 也很小，这使得等离子体处于完全电离状态。在低温下，$s$ 很大，因而 $f_{\mathrm{H}}$ 趋向于 $1$，这意味着低温下基本上只有中性原子。重子--光子比值 $\eta$ 和 $\mathrm{Ry}/m_{e}c^{2}$ 都很小，这导致复合要到如下温度才会发生：
+\begin{equation}
+  kT_{r} \approx \frac{\mathrm{Ry}}{\ln\!\left(\dfrac{1}{\eta}\left(\dfrac{m_{e}c^{2}}{\mathrm{Ry}}\right)^{3/2}\right)}, \tag{11}
+\end{equation}
+这使得最后散射被延迟至 $T \approx 3000\ \mathrm{K}$；见图~\ref{fig:9.8}。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_8}
+  \caption{重子--光子比 $\eta = 6 \times 10^{-10}$、质子分数 $1 - 2q = 0.76$ 时，中性氢原子平衡分数与温度的函数关系图。当温度下降到 $T = 3000\ \mathrm{K}$ 时，伴随着“最后散射”，$99.5\%$ 的自由质子与电子结合成为了中性的氢原子，宇宙从此变得透明。那个时候宇宙的年龄大约是 $38$ 万年。}
+  \label{fig:9.8}
+\end{figure}
+
+\section{尾声}
+
+中性原子在大爆炸后大约 $38$ 万年的时候形成，这使得光子不再被自由电子散射。宇宙变得透明，并从此进入了“黑暗时期”，一直到第一颗恒星诞生为止。CMB 光子不再处于平衡，但伴随着宇宙膨胀，它们仍然保持着普朗克分布。电子--质子等离子体在复合前夕的小幅度密度涨落留下了永久的印记，这就是 CMB 的温度涨落的由来。之前图~\ref{fig:9.3} 所展示的 CMB 显示出温度有约 $\pm 200\ \mu\mathrm{K}$ 数量级的涨落，这也代表了复合时期等离子体的密度涨落。这些微小的质量密度涨落使得原子在引力作用下聚集起来，由此形成了第一颗恒星乃至第一个星系——这样的事情发生在大爆炸后 $1$ 亿到 $2$ 亿年间。在这个过程中，占有很大比重的非重子冷暗物质起到了关键性的作用。早一代恒星有些爆发为超新星，在爆发中它们将自己的重元素（碳、氧、硅、铁、金、铀$\cdots\cdots$）抛射到宇宙之中。有过这么一次早期超新星爆发事件，它创造出了大量的气体和尘埃，其中也不乏重元素，这些气体和尘埃最终形成了我们的太阳系，“你我皆星尘，”信哉斯言\footnote{Joni Mitchell 在一首歌中唱道：“你我皆星尘 / 来自亿万年前的碳灰 / 你我皆金子 / 身陷于魔鬼的交易 / 我们将自己 / 带回到伊甸园”（Joni Mitchell, \emph{Woodstock}; copyright \copyright{} Siquomb Publishing Company.）。}！
+
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{enumerate}
+  \item[\textbf{9.1.}] 利用哈勃膨胀关系式~(9.1.1)、温度标度关系式~(9.1.3) 以及正负电子湮灭之前的能量密度关系式~(9.3.6b)，以证明在宇宙诞生的第一秒内温度与时间的函数关系是 $T(t) \approx 10^{10}\ \mathrm{K}\,\sqrt{\dfrac{0.99\ \mathrm{s}}{t}}$。
+
+  \item[\textbf{9.2.}] 分别计算出在宇宙诞生的第一秒内，单个光子、电子、正电子和中微子的平均能量以及平均熵。
+
+  \item[\textbf{9.3.}] 在早期宇宙中，光子与带电的电子、正电子之间依靠电磁相互作用保持平衡，试证明在这段时期中，电子与正电子之间的直接库仑电磁相互作用能较这些粒子的相对论性动能而言是很小的，并证明库仑能与动能的比值与精细结构常数是同一个数量级：
+  \[
+    \frac{u_{\text{库仑}}}{u_{e}} \approx \alpha = \frac{e^{2}}{4\pi\epsilon_{0}\hbar c} = \frac{1}{137.036}.
+  \]
+
+  \item[\textbf{9.4.}] 试证在正负电子湮灭时代的前期，电子数密度与光子数密度之比随温度的变化关系如下：
+  \[
+    \frac{n_{-}}{n_{\gamma}} \approx \frac{n_{+}}{n_{\gamma}} \sim (\beta m_{e}c^{2})^{3/2}\exp(-\beta m_{e}c^{2}).
+  \]
+
+  \item[\textbf{9.5.}] 当几乎所有正电子都被湮灭之后，电子数密度与质子数密度相当并基本保持稳定。试证此时正电子数密度与光子数密度之比随温度的变化关系如下：
+  \[
+    \frac{n_{+}}{n_{\gamma}} \sim (\beta m_{e}c^{2})^{3/2}\exp(-2\beta m_{e}c^{2}).
+  \]
+
+  \item[\textbf{9.6.}] 当正电子被湮灭后，宇宙的能量密度主要由光子和中微子贡献。试证在那个时代的能量密度是：$u_{\text{总}} = \bigl(1 + (21/8)(4/11)^{4/3}\bigr)u_{\gamma}$，然后用哈勃膨胀关系式~(9.1.1)、温度标度关系式~(9.1.3) 以及正负电子湮灭后的能量密度，以证明光子温度与时间的函数关系为 $T(t) \approx 10^{10}\ \mathrm{K}\,\sqrt{\dfrac{1.78\ \mathrm{s}}{t}}$。这个关系式从 $t \approx 100\ \mathrm{s}$ 起直至 $t \approx 20$ 万年都成立。$20$ 万年后，重子以及冷暗物质的能量密度开始占据主导地位。
+
+  \item[\textbf{9.7.}] 如果当前的宇宙背景辐射温度不是 $2.7\ \mathrm{K}$，而是 $27\ \mathrm{K}$，会对宇宙中的原初氦含量造成何种影响？如果是 $0.27\ \mathrm{K}$ 呢？
+
+  \item[\textbf{9.8.}] 人们使用美国布鲁克海文国家实验室的相对论性重离子对撞机 (Relativistic Heavy Ion Collider，缩写 RHIC)，通过金--金原子核对撞制造出了夸克--胶子等离子体，其能量密度约为 $4\ \mathrm{GeV/fm^{3}}$；参见 Adare et al. (2010)。将原子核物质视作由无相互作用的相对论性夸克、胶子气体所组成的，包括小质量的上、下夸克及它们的反粒子（自旋皆为 $1/2$），以及自旋 $1$ 的无质量胶子。和光子一样，胶子是玻色子，有两个自旋态，且其反粒子就是自身。共有八种胶子，它们可使夸克的色荷在三种状态间改变。由于等离子体的体积微小，我们只需考虑强相互作用粒子即可。请问夸克--胶子等离子体的温度是多少？
+
+  \item[\textbf{9.9.}] 在宇宙诞生的极早期，温度高于 $kT = 300\ \mathrm{MeV}$，试求那时能量密度与温度的关系。在那样的温度下，夸克和胶子不再被束缚于原子核中，可将夸克--胶子等离子体视作无相互作用的相对论性气体。在此温度下相互之间处于平衡的粒子有：光子、三种中微子、电子和正电子、$\mu$ 和反 $\mu$ 子、上下夸克和它们的反粒子（自旋皆为 $1/2$）以及自旋 $1$ 无质量胶子；和光子一样，胶子是玻色子，有两个自旋态，且其反粒子就是自身，共有八种胶子，它们可使夸克的色荷在三种状态间改变。奇、粲、顶、底四种夸克和 $\tau$ 轻子的质量大于 $300\ \mathrm{MeV}$，因此它们在这个温度下并无多大贡献。请读者利用自己的结果及~(9.1.1) 式，以确定在这个时代中温度随宇宙年龄演化的函数关系，以及当 $kT = 300\ \mathrm{MeV}$ 时的宇宙年龄。
+\end{enumerate}

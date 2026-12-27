@@ -1,0 +1,52 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % (a) Lens action
+  \begin{scope}[shift={(-3.5,0)}]
+    \draw[dashed, gray] (-2.2,0) -- (2.2,0);
+    % Lens
+    \draw[thick, fill=cyan!10] (0,-1.2) .. controls (0.45,-0.4) and (0.45,0.4) .. (0,1.2)
+      .. controls (-0.45,0.4) and (-0.45,-0.4) .. (0,-1.2);
+    % Q and Q'
+    \fill (-1.75,0) circle (1.5pt) node[below left] {$Q$};
+    \fill (1.75,0) circle (1.5pt) node[below right] {$Q'$};
+    % Rays
+    \draw[blue!70!black] (-1.75,0) -- (0,0.95) -- (1.75,0);
+    \draw[blue!70!black] (-1.75,0) -- (0,-0.95) -- (1.75,0);
+    % Wavefronts
+    \draw[red!70!black] (-0.9,-0.65) arc[start angle=-36, end angle=36, radius=1.1];
+    \node[above, red!70!black] at (-0.65,0.72) {$\Sigma_1$};
+    \draw[red!70!black] (0.65,-0.72) arc[start angle=-144, end angle=-216, radius=1.1];
+    \node[above, red!70!black] at (0.65,0.72) {$\Sigma_2$};
+    % Aberrated wavefront dashed
+    \draw[dashed, red!70!black] (0.85,-0.62) .. controls (0.95,-0.2) and (0.95,0.2) .. (0.85,0.62);
+    \node[below, red!70!black] at (0.85,-0.65) {$\Sigma'$};
+    \node at (0,-1.65) {(a) 透镜的作用};
+  \end{scope}
+
+  % (b) Derivation of phase transformation function
+  \begin{scope}[shift={(2.4,0)}]
+    \draw[dashed, gray] (-1.8,0) -- (1.8,0);
+    % Reference planes
+    \draw[thick] (-0.55,-1.25) -- (-0.55,1.25);
+    \draw[thick] (0.55,-1.25) -- (0.55,1.25);
+    \node[above] at (-0.55,1.25) {$(xy)$};
+    \node[above] at (0.55,1.25) {$(xy)$};
+    % Lens shape
+    \draw[thick, fill=cyan!10] (0,-1.2) .. controls (0.55,-0.4) and (0.55,0.4) .. (0,1.2)
+      .. controls (-0.55,0.4) and (-0.55,-0.4) .. (0,-1.2);
+    % Thickness indicators
+    \draw[<->] (-0.55,0.75) -- (-0.28,0.75);
+    \node[above] at (-0.82,0.7) {$\Delta_1$};
+    \draw[<->] (-0.28,0.75) -- (0.28,0.75);
+    \node[above] at (0,0.75) {$d$};
+    \draw[<->] (0.28,0.75) -- (0.55,0.75);
+    \node[above] at (0.82,0.7) {$\Delta_2$};
+    \draw[<->] (-0.42,0.15) -- (0.42,0.15);
+    \node[above] at (0,0.15) {$d_0$};
+    \node at (0,-0.4) {$n$};
+    \node[below left] at (-0.55,0) {$O$};
+    \node[below right] at (0.55,0) {$O$};
+    \node[font=\scriptsize] at (-0.18,-0.82) {$r_1$};
+    \node[font=\scriptsize] at (0.18,-0.82) {$r_2$};
+    \node at (0,-1.65) {(b) 导出相位变换函数};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,1440 @@
+\chapter{吸收·色散·散射}
+
+\section{吸收}
+
+\subsection{概述}
+
+大体上说，介质对光的吸收、色散和散射，均系分子尺度上光与物质的相互作用，故三者曾并称为分子光学（molecular optics）。除了真空，无一介质对光波或电磁波是绝对透明的，光的强度随传播距离而减少的现象，称为介质对光的吸收（absorption），被吸收的光能量转化为介质的热能或内能；介质的不均匀性将导致光的散射（scattering），它将定向入射的光强散射到各个方向，从而也造成定向光强随传播距离而减少，但这不应当算计在介质对光的真吸收中；光在介质中的传播速度一般要小于真空中的光速，这里更值得关注的是介质中光速与光频或光波长有关，这被称作光的色散（dispersion）。对色散的研究在理论上、实用上和概念上均具有重大意义，几乎所有光传输器件，比如透镜、棱镜或光纤，都必须认真考虑其色散性能和影响。
+
+\subsection{线性吸收规律}
+
+参见图~\ref{fig:9-1}，一单色平行光束沿 $x$ 方向传播于某均匀介质，经薄层 $x \to x + \mathrm{d}x$，因吸收其光强由 $I \to I + \mathrm{d}I$（$\mathrm{d}I < 0$），这一般可以表达为
+\[
+\mathrm{d}I \propto -I\,\mathrm{d}x,
+\]
+引入一系数 $\alpha$ 而将上述关系写成以下形式：
+\begin{equation}
+\mathrm{d}I = -\alpha I\,\mathrm{d}x, \qquad \text{即} \qquad \alpha = -\frac{\mathrm{d}I}{I\,\mathrm{d}x}. \tag{9.1}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_1.tex}
+  \caption{定义吸收系数}
+  \label{fig:9-1}
+\end{figure}
+
+这系数 $\alpha$ 称为该物质的吸收系数或吸收率（absorptivity），其含义为经历单位长度所导致的光强减少的百分比。实验表明，在相当宽的光强范围内，$\alpha$ 保持为一常数，即吸收系数与光强无关，这被称作线性吸收规律。当然，不同介质有不同的吸收系数。比如，在可见光波段纯净水 $\alpha \approx 0.02\,\mathrm{m}^{-1}$，这相当于光在水中传播 $50\,\mathrm{m}$ 后其光强从 $I_0$ 减为约 $I_0/3$；各种无色玻璃其 $\alpha$ 大体在 $0.05\text{--}0.15\,\mathrm{m}^{-1}$，于是，通过 $5\,\mathrm{mm}$ 厚的玻璃层光因被吸收而导致的强度减弱约为 $0.05\%$（这里没有考量玻璃表面的反射损耗）。如果吸收是线性的，则经历宏观距离 $l$，光强函数表达式为
+\begin{equation}
+I(l) = I_0 \mathrm{e}^{-\alpha l}. \tag{9.2}
+\end{equation}
+
+在激光出现之前，这线性吸收律是相当精确地与实验结果一致。自从人们可以获得大强度且高度定向的激光束以后，便激发并强化了光与物质相互作用的非线性效应，其中体现在吸收效应上便是 $\alpha$ 与光强有关，即 $\alpha = \alpha(I)$。
+
+\subsection{普遍吸收和选择吸收}
+
+普遍而言，吸收系数不仅与光强有关，而且与波长有关，即同一介质对不同波长的光可能有不同的吸收系数。如果一种介质对某一波段内的各种波长的光具有相同程度的吸收，我们称这种物质具有普遍吸收（general absorption）。一束白光通过普遍吸收介质，其透射光并不显色，仅仅是光强减弱而呈现灰色。若介质对某些波长或某一波段的光吸收特别强烈，则被称为选择吸收（selective absorption）。若在上述波段该介质具有选择吸收性，则在白光通过该介质后就变为有色光。自然界中各种物体在白光照明时所呈现的颜色，均是物质的表面或体对某些波段的光的选择吸收所致。
+
+若以广阔的电磁波谱为尺度来衡量，普遍吸收的介质是不存在的，选择吸收才是介质的普遍属性。比如，地球大气层，它对 $300\text{--}760\,\mathrm{nm}$ 的可见光波段是透明的；对于 $300\,\mathrm{nm}$ 以下的紫外线它是不透明的，这紫外线将被大气高空中的臭氧层所强烈吸收；对于红外辐射，大气只在某些狭窄波段内是透明的，它们被称为``大气窗口''，大气对红外辐射的广泛吸收是其中所含水蒸气所致，故大气的红外吸收或透明窗口与气象条件有密切关系。
+
+棱镜光谱仪中所选用的棱镜材料，应当在待分析的波段内是透明的。包括玻璃在内的所有光学材料，均有无吸收的透光极限，分别居于短波紫外端和长波红外端。从表~\ref{tab:9-1} 所列透光极限的数值中可以看出，在可见光波段可选用玻璃棱镜，在紫外波段选用石英棱镜为宜，而红外波段常选用卤化物晶体，比如 $\mathrm{NaCl}$ 晶体、$\mathrm{CaF}_2$ 晶体等。当然，在选用棱镜材料时还要计较色散能力。选用透明度高且色散强的材料制作棱镜为最佳。
+
+\begin{table}[htbp]
+  \centering
+  \caption{常用光学材料的透光极限}
+  \label{tab:9-1}
+  \begin{tabular}{lcc}
+    \toprule
+    物质 & \multicolumn{2}{c}{透光极限（波长/\AA）} \\
+    \cmidrule(lr){2-3}
+    & 紫外 & 红外 \\
+    \midrule
+    冕牌玻璃 & 3500 & 20\,000 \\
+    火石玻璃 & 3800 & 25\,000 \\
+    石英（$\mathrm{SiO}_2$） & 1800 & 40\,000 \\
+    萤石（$\mathrm{CaF}_2$） & 1250 & 95\,000 \\
+    岩盐（$\mathrm{NaCl}$） & 1750 & 145\,000 \\
+    氯化钾（$\mathrm{KCl}$） & 1800 & 230\,000 \\
+    氟化锂（$\mathrm{LiF}$） & 1100 & 70\,000 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{吸收光谱}
+
+一种介质的选择吸收线或吸收带可通过一实验装置直观而准确地显示出来，参见图~\ref{fig:9-2}。令一束具有均匀连续谱的``白''光通过一段吸收介质，再经分光仪分解，便获得该介质的吸收光谱（absorption spectrum），其中出现的若干暗线或暗带正是介质的吸收线或吸收带。令人惊奇的是，这些吸收线或吸收带的位置恰好与该介质的发射光谱线或光谱带的位置相一致。这表明，某种物质自身发射哪些波长的光，那么它就强烈地吸收那些波长的光。这一事实揭示了介质对光的吸收其本质为共振吸收（resonance absorption）。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_2.tex}
+  \caption{拍摄吸收光谱的装置}
+  \label{fig:9-2}
+\end{figure}
+
+\subsection{夫琅禾费线}
+
+太阳光谱是一个典型的吸收光谱图，在其连续谱的背景上呈现许多条离散的暗线。这些暗线是夫琅禾费首先发现的，并用字母 A, B, C, $\alpha$, \dots 给以标志，故称其为夫琅禾费线（Fraunhofer line），表~\ref{tab:9-2} 列出其中一部分。这些暗线正是太阳大气层中原子对太阳内核所发射的连续光谱的选择吸收线。将这些吸收谱线的波长与地球上已知物质所发射的原子光谱线进行比对，就可以推断出太阳大气层中包含了哪些化学元素。现已查明，这些元素主要是氢，其体积占 $80\%$，氦，其体积占 $18\%$，此外还有钠、氧、铁、钙等 60 多种元素。
+
+这其中颇为有趣的是太阳中氦元素的发现。1868年法国人 J. Janssen 在太阳光谱中发现了若干不知来源的暗线；英国天文学家 J. N. Lockyer 把它解释为存在一种未知元素，并将其取名为 helium，该词源于希腊文 helios（太阳）；直到 1894--1895 年，英国化学家 W. Ramsay 才从铀矿物蜕变物的气体中发现了该元素（氦），这说明了地球上也存在氦元素。 % TODO: OCR待核对 (p.420) 原书人名及年份表述
+
+\begin{table}[htbp]
+  \centering
+  \caption{较强的夫琅禾费谱线}
+  \label{tab:9-2}
+  \begin{tabular}{lcclcc}
+    \toprule
+    代号 & 波长/\AA & 吸收物质 & 代号 & 波长/\AA & 吸收物质 \\
+    \midrule
+    A & 7594--7621$^*$ & $\mathrm{O}_2$ & $b_4$ & 5167.343 & Mg \\
+    B & 6867--6884$^*$ & $\mathrm{O}_2$ & $c$ & 4957.609 & Fe \\
+    C & 6562.816 & H & F & 4861.327 & H \\
+    $\alpha$ & 6276--6287$^*$ & $\mathrm{O}_2$ & $d$ & 4668.140 & Fe \\
+    $\mathrm{D}_1$ & 5895.923 & Na & $e$ & 4383.547 & Fe \\
+    $\mathrm{D}_2$ & 5889.953 & Na & $\mathrm{G}'$ & 4340.465 & H \\
+    $\mathrm{D}_3$ & 5875.618 & He & G & 4307.906 & Fe \\
+    $\mathrm{E}_2$ & 5269.541 & Fe & G & 4307.741 & Ca \\
+    $b_1$ & 5183.618 & Mg & $g$ & 4226.728 & Ca \\
+    $b_2$ & 5172.699 & Mg & $h$ & 4101.735 & H \\
+    $b_3$ & 5168.901 & Fe & H & 3968.468 & $\mathrm{Ca}^+$ \\
+    $b_4$ & 5167.491 & Fe & K & 3933.666 & $\mathrm{Ca}^+$ \\
+    \bottomrule
+    \multicolumn{6}{l}{\footnotesize $^*$ 实为地球大气中氧分子的吸收带。}
+  \end{tabular}
+\end{table}
+
+原子吸收光谱的灵敏度是相当高的，混合物或化合物中极少含量的原子及其变化，将导致光谱吸收线的出现及其光密度的很大变化。历史上就曾依据这吸收光谱分析方法发现了铯、铷、铊、铟、镓等多种新元素，这一方法已广泛应用于化学的定量分析。
+
+\subsection{复数折射率}
+
+考虑到介质对光的吸收，介质的光学性能就需要由两个参数给以反映，即折射率 $n$ 和吸收系数 $\alpha$，前者决定了介质中的光速 $v = c/n$，后者决定了介质中光强的衰减或光扰动振幅的衰减。在波函数的复数表象中，这两者可以合并为一个复数折射率 $\tilde{n}$。对此详加说明如下。
+
+在无吸收的透明介质中，一列沿 $x$ 方向传播的平面波函数被表示为
+\begin{equation}
+\tilde{E}(x,t) = A_0 \mathrm{e}^{-\mathrm{i}(\omega t - kx)} = A_0 \mathrm{e}^{\mathrm{i}kx} \cdot \mathrm{e}^{-\mathrm{i}\omega t}, \tag{9.3}
+\end{equation}
+这里实振幅 $A_0$ 为一常数，不随距离 $x$ 而衰减。当光在吸收介质中传播时，光强按式~(9.2) 衰减：
+\[
+I(x) = I_0 \mathrm{e}^{-\alpha x},
+\]
+又注意到光强与复数波函数的关系为
+\begin{equation}
+I(x) = \tilde{E}(x,t) \cdot \tilde{E}^*(x,t) = A^2(x), \tag{9.4}
+\end{equation}
+于是，在吸收介质中上述波函数应当表示为
+\[
+\tilde{E}(x,t) = A(x)\mathrm{e}^{\mathrm{i}kx} \cdot \mathrm{e}^{-\mathrm{i}\omega t} = A_0 \mathrm{e}^{-\frac{\alpha}{2}x} \mathrm{e}^{\mathrm{i}kx} \cdot \mathrm{e}^{-\mathrm{i}\omega t},
+\]
+这里 $A_0$ 为 $x=0$ 处的光振幅。将上述与空间变量 $x$ 相关的两个因子合并一起，
+\begin{equation}
+\tilde{E}(x,t) = A_0 \mathrm{e}^{\mathrm{i}\left(k + \mathrm{i}\frac{\alpha}{2}\right)x} \cdot \mathrm{e}^{-\mathrm{i}\omega t} = A_0 \mathrm{e}^{\mathrm{i}\tilde{k}x} \cdot \mathrm{e}^{-\mathrm{i}\omega t}, \tag{9.5}
+\end{equation}
+这里 $\tilde{k}$ 为复波数：
+\begin{equation}
+\tilde{k} = k + \mathrm{i}\frac{\alpha}{2}. \tag{9.6}
+\end{equation}
+
+注意到实波数 $k$ 中隐含着折射率 $n$：
+\begin{equation}
+k = \frac{\omega}{v} = \frac{\omega}{c/n} = \frac{\omega}{c} n, \tag{9.7}
+\end{equation}
+将式~(9.6) 改写为
+\begin{equation}
+\tilde{k} = \frac{\omega}{c}\left(n + \mathrm{i}\frac{c\alpha}{2\omega}\right) = \frac{\omega}{c}\tilde{n}, \tag{9.8}
+\end{equation}
+这里 $\tilde{n}$ 为复折射率：
+\begin{equation}
+\tilde{n} = n + \mathrm{i}\frac{c\alpha}{2\omega}. \tag{9.9}
+\end{equation}
+
+相应地，在吸收介质中一列沿 $x$ 方向传播的平面波函数就可以表示为
+\begin{equation}
+\tilde{E}(x,t) = A_0 \mathrm{e}^{\mathrm{i}\frac{\omega}{c}\tilde{n}x} \cdot \mathrm{e}^{-\mathrm{i}\omega t}. \tag{9.10}
+\end{equation}
+
+由此可见，在复数表象中，复折射率 $\tilde{n}$ 的虚部反映了介质对光的吸收。在下一节关于色散的理论中，我们从介质电极化强度矢量 $\bm{P}(t)$ 与电场强度矢量 $\bm{E}(t)$ 之关系入手，导出折射率公式；当 $\bm{P}(t)$ 与 $\bm{E}(t)$ 存在相位差时便出现折射率的复数形式，这表明此时存在吸收。换句话说，介质对光的色散和吸收可以在理论上被一并考量，只要赋予折射率以复数形式 $\tilde{n}$。这种场合也常将 $\tilde{n}$ 改写成以下形式：
+\begin{equation}
+\tilde{n} = n(1 + \mathrm{i}\kappa), \qquad \kappa = \frac{c\alpha}{2n\omega} = \frac{\lambda_0 \alpha}{4\pi n}, \tag{9.11}
+\end{equation}
+其中 $\kappa$ 称作衰减系数。
+
+\begin{remark}
+当我们对实数波函数作复数表示如下时，
+\[
+A(x)\cos(\omega t - kx) \longleftrightarrow A(x)\mathrm{e}^{-\mathrm{i}kx} \cdot \mathrm{e}^{\mathrm{i}\omega t},
+\]
+则复折射率 $\tilde{n}$ 应当写成
+\begin{equation}
+\tilde{n} = n(1 - \mathrm{i}\kappa), \tag{9.11'}
+\end{equation}
+惟有如此方能得到光振幅随传播距离而衰减的真实图像。以上 (9.11) 和 (9.11') 两式中的衰减系数 $\kappa$ 总取正值。
+\end{remark}
+
+% ============================================================
+\section{色散}
+
+\subsection{正常色散和柯西公式}
+
+一种介质的折射率将随波长而改变，这一现象称为色散或色散效应。一束白光经过透明的玻璃棱镜而散开为一七色光带，它就是一种典型的色散。通过棱镜的最小偏向角实验，可以测定出棱镜材料的色散曲线 $n(\lambda)$，大体上均如图~\ref{fig:9-3}(a) 所示，其特点是对于短波紫光的 $n$ 值大，对于长波红光的 $n$ 值小。这种 $n(\lambda)$ 随波长增加而减少的现象称为正常色散（normal dispersion），通常介质在其透明波段均是如此，参见图~\ref{fig:9-3}(b)。从正常色散 $n(\lambda)$ 曲线中还可以看出，其斜率 $\mathrm{d}n/\mathrm{d}\lambda$ 亦随波长 $\lambda$ 而异，短波紫光的 $|\mathrm{d}n/\mathrm{d}\lambda|$ 值要比长波红光的大，这说明在短波端材料的色散效应更为显著。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_3.tex}
+  \caption{正常色散曲线（示意图；实际材料数据见原书 p.423）}
+  \label{fig:9-3}
+\end{figure}
+
+柯西（A. L. Cauchy）第一个成功地找到了表示正常色散曲线的公式：
+\begin{equation}
+n = A + \frac{B}{\lambda^2} + \frac{C}{\lambda^4}. \tag{9.12}
+\end{equation}
+其中，三个系数 $(A,B,C)$ 决定于介质，它们可由三条谱线 $(\lambda_1,\lambda_2,\lambda_3)$ 对应的三个折射率 $(n_1,n_2,n_3)$ 所形成的联立方程而解出。在可见光波段，柯西公式相当准确地反映了图~\ref{fig:9-3}(b) 所显示的那几种材料的实际色散曲线。当考察的波长范围不大时，只需取用柯西公式的头两项就足够了，即
+\begin{equation}
+n = A + \frac{B}{\lambda^2}. \tag{9.13}
+\end{equation}
+于是
+\begin{equation}
+\frac{\mathrm{d}n}{\mathrm{d}\lambda} = -\frac{2B}{\lambda^3}. \tag{9.14}
+\end{equation}
+这表明紫端 $380\,\mathrm{nm}$ 邻近的色散效应是红端 $760\,\mathrm{nm}$ 邻近的 $8$ 倍。
+
+\subsection{反常色散}
+
+在测量石英之类透明介质的折射率时，如果把测量波段延伸到吸收带区域，其色散曲线就不再符合柯西公式，如图~\ref{fig:9-4} 所示。在 PQ 段，折射率随波长增加而急剧下降；当波长接近吸收带时，介质变得几乎不透光，这正是该介质的选择吸收带；当波长大于这吸收带的长波端稍许时，折射率又立刻变得很大，且随波长增加而急剧下降；随后折射率在 ST 段的变化又回复到如同 PQ 段那样，遵循柯西公式，只不过其渐近值 $A'$ 大于前一段的 $A$ 值。在吸收带附近发生的色散曲线明显的反折，且吸收带长波端的折射率明显地大于短波端的折射率，这有别于正常色散，故称这一现象为反常色散（anomalous dispersion）。这种现象最早是从品红染料和碘蒸气这类物质中发现的，它们的吸收带在可见光区域，以致红光折射率大于紫光折射率。因此，用这类物质制成的棱镜，对红光的偏向角比对紫光的大，从而所得光谱和正常色散所得光谱有明显差别。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_4.tex}
+  \caption{吸收带附近的反常色散}
+  \label{fig:9-4}
+\end{figure}
+
+在 9.1 节已经述及，选择吸收是所有介质的普遍性质，因此，吸收带附近的反常色散也是一种普遍现象。所谓``正常''和``反常''之定语只不过是源于人们观念上的先入为主，因为人们最初研究色散时，所观测的波段没有覆盖到吸收带，且比较远离两侧的吸收带。
+
+1904年伍德（R. W. Wood）设计了一个巧妙的实验，以演示钠蒸气在 D 黄线附近的反常色散，参见图~\ref{fig:9-5}。伍德把金属钠放到部分抽空的钢管里，从底部加热使钠蒸发；管的两端封上玻璃窗口并用水冷却，管侧留有用于抽气的接口。当本生灯点燃加热钢管时，便形成了一个钠蒸气的密度梯度，其密度底部最高而上部最低，这等效于一个棱镜 V，其折射棱垂直纸面。在右边再安装一个棱镜 P，其棱边与 V 的棱边正交。于是，这整个装置成为一个交叉棱镜色散显示仪，其中透镜 $\mathrm{L}_1,\mathrm{L}_2,\mathrm{L}_3$ 和 $\mathrm{L}_4$ 分别用以准直和聚焦，其右半部（$S_2\mathrm{L}_3\mathrm{P}\mathrm{L}_4\mathrm{F}$）其实就是一个通常的棱镜色散分光仪。当钢管 V 未被加热时，其内部只有均匀气体，光束通过它时不发生偏转，故由 $S_1$ 发出的白光通过 $S_2$ 进入分光仪后，在焦面 F 上形成一水平 $x$ 方向光谱带，它相当于给出一个波长标尺；当钢管加热而钠被蒸发时，由于蒸气棱镜 V 的色散效应，不同波长的光将不同程度地向下偏折，再经右半分光仪色散，便在焦面 F 垂直 $y$ 方向形成色带。实验显示，在钠黄光吸收线附近，这色带即色散曲线被明显地断折和扭曲，令人信服地看到了反常色散及其特征。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_5.tex}
+  \caption{观察钠蒸气反常色散的实验装置——交叉棱镜法}
+  \label{fig:9-5}
+\end{figure}
+
+\subsection{一种物质的全域色散曲线}
+
+虽然各种介质的色散曲线不尽相同，但若从波长 $\lambda = 0$ 到 $\lambda \approx 10^3\,\mathrm{m}$ 的广阔范围内考察，各种介质的全域色散曲线，它们却表现出类似的形貌，大体上如图~\ref{fig:9-6} 所示。一系列离散的吸收带隔离出一段段曲线，在两个相邻吸收带之间 $n$ 单调下降，每通过一吸收带 $n$ 急剧上升，那一段段曲线随 $\lambda$ 增加而依次抬高；或者说，各段曲线中部满足柯西公式中的那个常数 $A$ 值依次上升。当波长 $\lambda \to \infty$ 时，折射率 $n \to \sqrt{\varepsilon}$，这里 $\varepsilon$ 为该介质的静态相对介电常数；对于极短波，比如 X 射线和 $\gamma$ 射线，介质折射率 $n$ 略小于 $1$，这意味着对于这种极短波长的射线，即使从空气射向介质表面也将可能发生全反射。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_6.tex}
+  \caption{一种介质的全域色散曲线}
+  \label{fig:9-6}
+\end{figure}
+
+\subsection{棱镜的最小偏向角}
+
+参见图~\ref{fig:9-7}，一准单色光束射入棱镜，先后经两个折射面的偏折，使得出射光线与入射光线之间形成一个夹角 $\delta$，称为偏向角；棱镜两折射面的夹角 $\alpha$ 称为顶角。实验和理论表明，当入射光的方向不变而转动棱镜时，偏向角随之变化，且存在最小偏向角（angle of minimum deviation）$\delta_{\mathrm{m}}$。这时入射光线的方向，恰巧使传播于棱镜中的光线与顶角构成一等腰三角形，这也使得出射光线和入射光线两者对称地跨于棱镜两侧，即第一表面的光线入射角 $\alpha_1$ 等于第二表面的折射角 $\beta_2$，如图~\ref{fig:9-8} 所示。借助此图，并运用折射律，可以获得关于最小偏向角 $\delta_{\mathrm{m}}$ 的一个公式：
+\begin{equation}
+\frac{\sin\frac{1}{2}(\delta_{\mathrm{m}} + \alpha)}{\sin\frac{1}{2}\alpha} = \frac{n}{n_0}, \tag{9.15}
+\end{equation}
+其中，$n, n_0$ 分别为棱镜材料的折射率和介质折射率，$\alpha$ 为棱镜的顶角。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig9_7.tex}
+    \caption{棱镜折射存在最小偏向角}
+    \label{fig:9-7}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\linewidth}
+    \centering
+    \input{figures/tikz/fig9_8.tex}
+    \caption{光线对称传播时出现最小偏向角}
+    \label{fig:9-8}
+  \end{minipage}
+\end{figure}
+
+对于薄棱镜，其顶角 $\alpha$ 很小，因而偏向角 $\delta$ 也很小，上式可近似地表达为
+\[
+\frac{\delta + \alpha}{\alpha} \approx \frac{n}{n_0},
+\]
+于是
+\begin{equation}
+\delta \approx \frac{n - n_0}{n_0}\alpha; \qquad \text{或} \qquad \delta \approx (n - 1)\alpha, \quad \text{当 } n_0 = 1. \tag{9.16}
+\end{equation}
+这个结果在此前我们已多次用到。
+
+\begin{example}
+设棱镜顶角为 $60^\circ$，对某波长的光其折射率为 $1.5$，试求最小偏向角 $\delta_{\mathrm{m}}$ 值，以及相应的入射角 $\alpha_1$。
+
+\textbf{解}\quad 根据式~(9.15)，有
+\[
+\sin\frac{1}{2}(\delta_{\mathrm{m}} + \alpha) = n\sin\frac{1}{2}\alpha = 1.5\sin\left(\frac{1}{2}\times 60^\circ\right) = 0.75,
+\]
+\[
+\delta_{\mathrm{m}} + \alpha = 2\times \arcsin(0.75) = 2\times 48.6^\circ = 97.2^\circ,
+\]
+\[
+\delta_{\mathrm{m}} = 97.2^\circ - \alpha = 97.2^\circ - 60^\circ = 37.2^\circ.
+\]
+注意到出现最小偏向角的条件是光线对称传播，于是有以下角度关系（参见图~\ref{fig:9-8}）：
+\[
+\alpha_1 = \beta_2, \qquad \beta_1 = \alpha_2 = \frac{\alpha}{2}, \qquad \delta_1 = \delta_2 = \frac{\delta_{\mathrm{m}}}{2} = \beta_2 - \alpha_2,
+\]
+故最终出射光线的折射角 $\beta_2$ 或最初入射光线的入射角 $\alpha_1$ 为
+\[
+\alpha_1 = \beta_2 = \frac{\delta_{\mathrm{m}}}{2} + \frac{\alpha}{2} = \frac{37.2^\circ}{2} + \frac{60^\circ}{2} \approx 48.6^\circ.
+\]
+\end{example}
+
+\subsection{棱镜的角色散和分辨本领}
+
+经棱镜以后，出射光线的偏向角或最小偏向角与折射率 $n$ 有关，而 $n$ 又与波长 $\lambda$ 有关，故基于色散效应 $n = n(\lambda)$，可以制成一台棱镜光谱仪以分析入射光谱。同人们看待任何光谱仪那样，我们首先关注棱镜的色散本领和分辨本领。这里需要事先声明的一点是，人们总是在最小偏向角 $\delta_{\mathrm{m}}$ 条件下讨论这类问题，虽然在入射的多色光束中，只可能有一种波长的光严格地满足 $\delta_{\mathrm{m}}$ 条件，其余波长的光则传播于邻近非 $\delta_{\mathrm{m}}$ 状态，但这无关紧要，因为关于光谱仪角色散或分辨本领等这类性能指标，本来就只具有大体估算的数量级的意义。
+
+棱镜的角色散定义为 $\mathrm{d}\delta_{\mathrm{m}}/\mathrm{d}\lambda$，它可以表示为两个因子之积：
+\begin{equation}
+\text{角色散} = \frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}\lambda} = \frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}n}\cdot \frac{\mathrm{d}n}{\mathrm{d}\lambda}, \tag{9.17}
+\end{equation}
+其中，第二个因子 $\mathrm{d}n/\mathrm{d}\lambda$ 系材料因子，由材料的色散函数 $n(\lambda)$ 所决定；第一个因子 $\mathrm{d}\delta_{\mathrm{m}}/\mathrm{d}n$ 系器件因子，由棱镜的几何结构所决定。利用 $\delta_{\mathrm{m}}$ 公式~(9.15)，展现第一个因子：
+\[
+\frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}n} = \frac{2\sin\frac{\alpha}{2}}{\cos\frac{1}{2}(\delta_{\mathrm{m}} + \alpha)},
+\]
+注意到在满足 $\delta_{\mathrm{m}}$ 的对称条件下，最终出射光线的折射角为 $\beta_2 = \frac{1}{2}(\delta_{\mathrm{m}} + \alpha)$，于是
+\[
+\frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}n} = \frac{2\sin\frac{\alpha}{2}}{\cos\beta_2},
+\]
+故
+\begin{equation}
+\frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}\lambda} = \frac{2\sin\frac{\alpha}{2}}{\cos\beta_2}\frac{\mathrm{d}n}{\mathrm{d}\lambda}. \tag{9.18}
+\end{equation}
+
+上式中的角度也可以由直观的长度来取代。设棱镜正截面的底边长为 $B$，腰长为 $S$，参见图~\ref{fig:9-9}，则 $\sin\frac{\alpha}{2} = \frac{B/2}{S}$，$\cos\beta_2 = \frac{b}{S}$，因之
+\[
+\frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}n} = \frac{B}{b},
+\]
+故
+\begin{equation}
+\frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}\lambda} = \frac{B}{b}\cdot\frac{\mathrm{d}n}{\mathrm{d}\lambda}. \tag{9.19}
+\end{equation}
+这里，$b$ 为入射或出射平行光束的宽度。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_9.tex}
+  \caption{导出棱镜的角色散和分辨本领}
+  \label{fig:9-9}
+\end{figure}
+
+我们知道，宽度受限光带 $b$ 的平行光束，其衍射发散角为 $\Delta\theta \approx \lambda/b$，这将导致不同波长的光束经棱镜色散以后出现重叠现象，即这里存在一个色分辨问题。设波长 $\lambda$ 附近可分辨的最小波长间隔为 $\Delta\lambda_{\mathrm{m}}$。按照瑞利判据，令由式~(9.19) 决定的对应 $\lambda$、$\lambda+\Delta\lambda_{\mathrm{m}}$ 的两光束的角间隔 $\Delta\delta$，等于光束自身的发散角 $\Delta\theta$，即
+\[
+\frac{B}{b}\frac{\mathrm{d}n}{\mathrm{d}\lambda}\Delta\lambda_{\mathrm{m}} = \frac{\lambda}{b},
+\]
+于是求得棱镜分辨本领：
+\begin{equation}
+R_{\mathrm{p}} \equiv \frac{\lambda}{\Delta\lambda_{\mathrm{m}}} = B\frac{\mathrm{d}n}{\mathrm{d}\lambda}. \tag{9.20}
+\end{equation}
+这里，$B$ 应当是由照明光束所决定的棱镜底边有效长度。
+
+\begin{example}
+继续例题 1，设该棱镜的底边长为 $5\,\mathrm{cm}$，并将棱镜材料的色散率估算为 $|\mathrm{d}n/\mathrm{d}\lambda| \approx 4\times 10^{-5}\,\mathrm{nm}^{-1}$，试求其角色散和分辨本领。
+
+\textbf{解}\quad 由于已有例题 1 的数据，我们不妨直接利用式~(9.18)，求出该棱镜的角色散为
+\[
+\left|\frac{\mathrm{d}\delta_{\mathrm{m}}}{\mathrm{d}\lambda}\right| = \frac{2\sin(60^\circ/2)}{\cos 48.6^\circ}\times 4\times 10^{-5}/\mathrm{nm} \approx 6\times 10^{-5}\,\mathrm{rad/nm}.
+\]
+该棱镜的分辨本领为
+\[
+\frac{\lambda}{\Delta\lambda_{\mathrm{m}}} = 5\,\mathrm{cm}\times (4\times 10^{-5}/\mathrm{nm}) = 2\times 10^3,
+\]
+其在 $550\,\mathrm{nm}$ 波段附近可分辨的最小波长间隔为
+\[
+\Delta\lambda_{\mathrm{m}} \approx \frac{\lambda}{2\times 10^3} \approx 0.28\,\mathrm{nm} = 2.8\,\text{\AA}.
+\]
+\end{example}
+
+与光栅光谱仪和法-珀分光仪作比较，棱镜光谱仪的角色散和分辨本领均居老三，其最大的优点是仅有一序光谱，故光能量被充分利用，且自由光谱范围不受限制。
+
+% ============================================================
+\section{经典色散理论}
+
+\subsection{概述}
+
+经典色散理论是将洛伦兹的经典电子论和麦克斯韦的电磁场理论结合起来，用以说明光与物质相互作用而导致的色散效应。在经典电子论看来，组成物质的原子被看作一个原子实和外层较为松散的束缚电子的结合，两者由一线性弹性力所维系，使电子以原子实为中心作阻尼振荡，宛如一个偶极振子，有其本征频率 $\omega_0$，因而发射或吸收频率为 $\omega_0$ 的电磁波。经典电磁场理论表明，传播于介质中的单色电磁波，其速度为
+\[
+v = \frac{1}{\sqrt{\varepsilon_0 \mu_0 \varepsilon \mu}} = \frac{c}{\sqrt{\varepsilon\mu}} \approx \frac{c}{\sqrt{\varepsilon}} \quad (\mu \approx 1),
+\]
+即介质的光学折射率
+\begin{equation}
+n = \sqrt{\varepsilon}. \tag{9.21}
+\end{equation}
+这里，介质的相对介电常数 $\varepsilon$，联系着宏观上的介质极化强度矢量 $\bm{P}$ 与电场强度矢量 $\bm{E}$：
+\begin{equation}
+\bm{P}(t) = \varepsilon_0 \chi \bm{E}(t), \qquad \varepsilon = 1 + \chi, \tag{9.22}
+\end{equation}
+其中 $\chi$ 称作介质的电极化率。
+
+于是，在外来电磁场的作用下，求解束缚电子的受迫振动方程，依次导出：束缚电子的偶极矩 $\bm{p} \to$ 极化强度 $\bm{P} \to$ 电极化率 $\chi \to$ 相对介电常数 $\varepsilon \to$ 介质的色散关系 $n(\omega)$。这就是经典色散理论的基本思路。鉴于经典色散理论成功解释了柯西色散公式和反常色散等重要现象，故在基础光学课程中予以介绍。
+
+\subsection{单一本征频率情形}
+
+设原子偶极振子中的电子位移量为 $r(t)$，则其受迫振动的运动方程为
+\[
+m\frac{\mathrm{d}^2 r}{\mathrm{d}t^2} + g\frac{\mathrm{d}r}{\mathrm{d}t} + kr = (-e)E_0 \mathrm{e}^{\mathrm{i}\omega t},
+\]
+其中，$m\frac{\mathrm{d}^2 r}{\mathrm{d}t^2}$ 为惯性项（$m$ 为电子质量）；$g\frac{\mathrm{d}r}{\mathrm{d}t}$ 为阻尼项（$g$ 为阻力系数）；$kr$ 为准弹性项（$k$ 为原子体系的等效弹性系数）；$(-e)E_0 \mathrm{e}^{\mathrm{i}\omega t}$ 为受迫项，即作用于电子上的周期性驱动力（$E_0, \omega$ 为入射光波的振幅和角频率）。引入振子的本征频率 $\omega_0 = \sqrt{k/m}$，将上式改写为
+\[
+\frac{\mathrm{d}^2 r}{\mathrm{d}t^2} + \gamma\frac{\mathrm{d}r}{\mathrm{d}t} + \omega_0^2 r = \frac{(-e)}{m} E_0 \mathrm{e}^{\mathrm{i}\omega t} \qquad \left(\gamma = \frac{g}{m}\right).
+\]
+这与交流电路中 $LRC$ 谐振电路方程完全类同：
+\[
+L\frac{\mathrm{d}^2 q}{\mathrm{d}t^2} + R\frac{\mathrm{d}q}{\mathrm{d}t} + \frac{q}{C} = \mathcal{E}_0 \mathrm{e}^{\mathrm{i}\omega t}.
+\]
+这类二阶线性非齐次方程的稳定解，可由复数解法容易地获得：
+\begin{equation}
+\tilde{r}(t) = \frac{(-e)}{m}\frac{E_0 \mathrm{e}^{\mathrm{i}\omega t}}{(\omega_0^2 - \omega^2) + \mathrm{i}\gamma\omega}. \tag{9.23}
+\end{equation}
+这一复数解包含了电子位移振荡的振幅 $A(\omega)$ 以及它与外来光场之相位差 $\delta(\omega)$，这两者均与外来光频 $\omega$ 有关，而电子振荡的本征频率 $\omega_0$ 作为一个参数在其中起重要作用。
+
+现将电子位移 $\tilde{r}(t)$ 与折射率 $\tilde{n}$ 联系起来。设介质的原子数密度为 $N\ (\mathrm{m}^{-3})$，每个原子提供的外层弱束缚的电子数为 $Z$，而每个电子位移提供的原子偶极矩为 $\tilde{p} = (-e)\tilde{r}$，故介质的宏观极化强度为
+\[
+\tilde{P} = NZ\tilde{p} = NZ\cdot(-e)\tilde{r} = \frac{NZe^2}{m}\cdot\frac{E_0 \mathrm{e}^{\mathrm{i}\omega t}}{(\omega_0^2 - \omega^2) + \mathrm{i}\gamma\omega}.
+\]
+再由宏观电磁场理论中的介质方程 $\tilde{P} = \varepsilon_0 \tilde{\chi}\tilde{E} = \varepsilon_0 \tilde{\chi} E_0 \mathrm{e}^{\mathrm{i}\omega t}$ 以及 $1 + \tilde{\chi} = \tilde{\varepsilon} = \tilde{n}^2$，得到复介电常数：
+\begin{equation}
+\tilde{\varepsilon}(\omega) = 1 + \omega_{\mathrm{p}}^2 \cdot \frac{1}{(\omega_0^2 - \omega^2) + \mathrm{i}\gamma\omega}, \qquad \omega_{\mathrm{p}}^2 \equiv \frac{NZe^2}{\varepsilon_0 m}. \tag{9.24}
+\end{equation}
+其实部为 $1 + \omega_{\mathrm{p}}^2 \frac{\omega_0^2 - \omega^2}{(\omega_0^2 - \omega^2)^2 + (\gamma\omega)^2}$，虚部为 $-\mathrm{i}\omega_{\mathrm{p}}^2 \frac{\gamma\omega}{(\omega_0^2 - \omega^2)^2 + (\gamma\omega)^2}$。
+
+利用 9.1 节式~(9.11')，将 $\tilde{\varepsilon}$ 展现为实数折射率 $n$ 和衰减系数 $\kappa$：
+\[
+\tilde{\varepsilon} = (\tilde{n})^2 = \bigl(n(1 - \mathrm{i}\kappa)\bigr)^2 = n^2(1 - \kappa^2) - \mathrm{i}2n^2\kappa,
+\]
+从而分别得到
+\begin{equation}
+\left\{
+\begin{aligned}
+n^2(1 - \kappa^2) &= 1 + \omega_{\mathrm{p}}^2 \frac{\omega_0^2 - \omega^2}{(\omega_0^2 - \omega^2)^2 + (\gamma\omega)^2}, \\
+2n^2\kappa &= \omega_{\mathrm{p}}^2 \frac{\gamma\omega}{(\omega_0^2 - \omega^2)^2 + (\gamma\omega)^2}.
+\end{aligned}
+\right. \tag{9.25}
+\end{equation}
+
+在 9.1 节曾述及，复折射率 $\tilde{n}$ 的虚部反映了介质对光的吸收；以上推导进一步说明，当存在阻尼 $\gamma$ 时，极化强度 $\bm{P}$ 与电场强度 $\bm{E}$ 之间必然存在相位差，这便导致电磁场对束缚电子做平均正功，使光能转化为电子体系的内能（见本节末之注）。
+
+由式~(9.25) 可以给出实数折射率 $n$ 的一个普遍表达式。下面只在弱阻尼、低损耗即 $\kappa \ll 1$ 条件下，取近似 $n^2(1 - \kappa^2) \approx n^2$，并按光谱学上的习惯将角频率 $\omega$ 改用真空波长 $\lambda$（$\omega_0 = 2\pi c/\lambda_0$, $\omega = 2\pi c/\lambda$），得到
+\begin{equation}
+\left\{
+\begin{aligned}
+n^2 &= 1 + \omega_{\mathrm{p}}^2 \frac{\lambda_0^2 \lambda^2 (\lambda^2 - \lambda_0^2)}{(2\pi c)^2 (\lambda^2 - \lambda_0^2)^2 + \gamma^2 \lambda_0^4 \lambda^2}, \\
+2n^2\kappa &= \omega_{\mathrm{p}}^2 \frac{1}{2\pi c} \cdot \frac{\gamma \lambda_0^4 \lambda^3}{(2\pi c)^2 (\lambda^2 - \lambda_0^2)^2 + \gamma^2 \lambda_0^4 \lambda^2}.
+\end{aligned}
+\right. \tag{9.26}
+\end{equation}
+
+在共振波长 $\lambda_0$ 附近，$n$ 和 $2n^2\kappa$ 随波长 $\lambda$ 的变化如图~\ref{fig:9-10} 所示。可以看出，它们具有实验中观察到的反常色散和共振吸收的一切特征。当然，由于在共振波长附近介质有强烈的吸收，色散曲线 $n(\lambda)$ 中那段陡然上升的变化是很难观察到的。在 $2n^2\kappa$ 吸收曲线中，吸收峰的高度反比于阻尼常数 $\gamma$，而其半值宽度 $\Delta\lambda$ 却正比于 $\gamma$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_10.tex}
+  \caption{单一本征频率振子的色散和吸收曲线}
+  \label{fig:9-10}
+\end{figure}
+
+我们有兴趣讨论远离本征频率 $\omega_0$ 或共振线 $\lambda_0$ 的两个极端情况：
+\begin{align*}
+\text{长波低频端（}\lambda \gg \lambda_0\text{）：}\quad & n^2 = 1 + \omega_{\mathrm{p}}^2 \frac{\lambda_0^2}{(2\pi c)^2 + \gamma^2 \lambda_0^4 / \lambda^2}; \\
+\text{短波高频端（}\lambda \ll \lambda_0\text{）：}\quad & n^2 = 1 - \omega_{\mathrm{p}}^2 \frac{1}{\gamma^2 + (2\pi c)^2 / \lambda^2}.
+\end{align*}
+可以看出，在 $\lambda \gg \lambda_0$ 波段，折射率 $n$ 随波长增加而上升，这显然背离了柯西公式。这表明单一振子模型不能完满地解释色散现象。更为合理的模型是每个原子中有多种振子。
+
+\subsection{多个本征频率情形}
+
+设介质的原子体系具有多个本征频率 $\omega_j$，相应地有多个共振波长 $\lambda_j$，阻尼常数 $\gamma_j$ 和振子个数 $f_j$，即
+\begin{align*}
+\text{频率：}\quad &\omega_1, \omega_2, \dots, \omega_j, \omega_{j+1}, \dots; & \text{波长：}\quad &\lambda_1, \lambda_2, \dots, \lambda_j, \lambda_{j+1}, \dots; \\
+\text{阻尼：}\quad &\gamma_1, \gamma_2, \dots, \gamma_j, \gamma_{j+1}, \dots; & \text{振子数：}\quad &f_1, f_2, \dots, f_j, f_{j+1}, \dots.
+\end{align*}
+显然，每个原子提供的 $Z$ 个束缚电子，按一定的比例分居于各本征态，即
+\[
+\sum_j f_j = Z, \qquad N \sum_j f_j = NZ.
+\]
+仿照单一本征频率时的类似推导，得到以下类似结果：
+\begin{equation}
+\tilde{\varepsilon}(\omega) = 1 + \omega_{\mathrm{p}}^2 \frac{1}{Z} \sum_j \frac{f_j}{(\omega_j^2 - \omega^2) + \mathrm{i}\gamma_j \omega}. \tag{9.27}
+\end{equation}
+在弱阻尼、低耗散条件下（$\kappa \ll 1$），并用波长 $\lambda$ 表示其结果为
+\begin{equation}
+\left\{
+\begin{aligned}
+n^2 &= 1 + \omega_{\mathrm{p}}^2 \frac{1}{Z} \sum_j \frac{f_j \lambda_j^2 \lambda^2 (\lambda^2 - \lambda_j^2)}{(2\pi c)^2 (\lambda^2 - \lambda_j^2)^2 + \gamma_j^2 \lambda_j^4 \lambda^2}, \\
+2n^2\kappa &= \omega_{\mathrm{p}}^2 \frac{1}{2\pi c Z} \sum_j \frac{f_j \gamma_j \lambda_j^4 \lambda^3}{(2\pi c)^2 (\lambda^2 - \lambda_j^2)^2 + \gamma_j^2 \lambda_j^4 \lambda^2}.
+\end{aligned}
+\right. \tag{9.28}
+\end{equation}
+
+在每个吸收线 $\lambda_j$ 附近，上式求和号内的各项中只有一项起主要作用，其曲线形貌均与图~\ref{fig:9-10} 所示类似；这样一段一段色散曲线衔接起来，就形成如图~\ref{fig:9-6} 所示的全域色散曲线，在相邻两条吸收线的中间波段，其折射率的变化趋势颇像柯西公式给出的样子。
+
+\subsection{两种典型情形}
+
+较为远离吸收线的波段均系透明区域，可忽略式~(9.28) 中的阻尼 $\gamma_j$，于是
+\begin{equation}
+n^2 = 1 + \sum_j \frac{a_j \lambda^2}{\lambda^2 - \lambda_j^2}, \qquad a_j \equiv \omega_{\mathrm{p}}^2 \cdot \frac{f_j \lambda_j^2}{Z(2\pi c)^2}. \tag{9.29}
+\end{equation}
+这里，$a_j$ 是与变量 $\lambda$ 无关的常数。下面讨论两种典型情形。
+
+（1）入射波段处于两条吸收线之间，即 $\lambda_j \ll \lambda \ll \lambda_{j+1}$，则式~(9.29) 可近似地展显为
+\begin{align*}
+n^2 &\approx 1 + a_1 + a_2 + \dots + a_{j-1} + \frac{a_j \lambda^2}{\lambda^2 - \lambda_j^2} \\
+    &\approx 1 + a_1 + a_2 + \dots + a_{j-1} + a_j\left(1 + \left(\frac{\lambda_j}{\lambda}\right)^2 + \dots\right),
+\end{align*}
+开方后再作近似展开，便得以下函数形式：
+\begin{equation}
+n(\lambda) \approx A + \frac{B}{\lambda^2} + \dots, \tag{9.30}
+\end{equation}
+\begin{equation}
+A = \sqrt{1 + a_1 + a_2 + \dots + a_j}, \qquad B = \frac{a_j \lambda_j^2}{2A}. \tag{9.31}
+\end{equation}
+这就导出了正常色散的柯西公式，并且说明了常数项 $A$ 随 $j$ 增大而上升的特点。
+
+（2）在超高频极短波段，即波长 $\lambda$ 远小于所有吸收线（$\lambda \ll \lambda_1$），式~(9.29) 可近似地写成
+\begin{equation}
+n^2 \approx 1 - \frac{a_1}{\lambda_1^2}\lambda^2 < 1; \qquad n \to 1, \quad \text{当 } \lambda \to 0. \tag{9.32}
+\end{equation}
+这也符合图~\ref{fig:9-6} 全域色散曲线在波长为零附近的那些特征。
+
+如果用频率 $\omega$ 语言描述超高频光波的色散特征，即当 $\omega$ 远大于所有本征频率时，由式~(9.27) 可得到
+\begin{equation}
+n^2 \approx 1 - \frac{\omega_{\mathrm{p}}^2}{\omega^2} < 1, \quad \text{当 } \omega > \omega_{\mathrm{p}}; \qquad n \to 1, \quad \text{当 } \omega \to \infty. \tag{9.33}
+\end{equation}
+其中
+\begin{equation}
+\omega_{\mathrm{p}} = \sqrt{\frac{NZe^2}{\varepsilon_0 m}}, \tag{9.34}
+\end{equation}
+它原本作为一个缩写符号首先出现于式~(9.24)，其实它在经典电磁学中被称作等离子体振荡角频率；而式~(9.33) 给出了它在光学中的物理意义。现在让我们来估算 $\omega_{\mathrm{p}}$ 的数量级：取原子数密度（固体）$N \approx 10^{29}\,\mathrm{m}^{-3}$，外层弱束缚电子数 $Z \approx 3$，真空介电常数 $\varepsilon_0 = 8.854\times 10^{-12}\,\mathrm{C}^2/(\mathrm{N}\cdot\mathrm{m}^2)$，电子电量 $e = 1.602\times 10^{-19}\,\mathrm{C}$，电子质量 $m = 9.109\times 10^{-31}\,\mathrm{kg}$，得
+\[
+\omega_{\mathrm{p}} = \sqrt{\frac{3\times (1.6)^2}{8.9\times 9.1}}\times 10^{17}\,\mathrm{rad/s} \approx 3\times 10^{16}\,\mathrm{rad/s},
+\]
+\[
+\lambda_{\mathrm{p}} = \frac{2\pi c}{\omega_{\mathrm{p}}} = \frac{2\pi \times 3\times 10^8}{3\times 10^{16}}\,\mathrm{m} \approx 60\,\mathrm{nm},
+\]
+这比紫外光频还高约一个量级，即比紫外光波长还短约一个量级。对于 X 光波段，其波长在 $1\text{--}10^{-2}\,\mathrm{nm}$，其频率远高于 $\omega_{\mathrm{p}}$，故几乎所有固体介质对于 X 光均系 $n<1$ 的光疏介质；即使从空气入射，当掠射角小于 $\arccos n$ 时，X 光也将可能发生全反射。
+
+\subsection{自由电子的色散}
+
+与束缚电子相比较，自由电子不受弹性约束力，这相当于在电子位移 $r$ 的方程中 $\omega_0 = 0$，而成为
+\[
+\frac{\mathrm{d}^2 r}{\mathrm{d}t^2} + \gamma\frac{\mathrm{d}r}{\mathrm{d}t} = \frac{(-e)}{m} E_0 \mathrm{e}^{\mathrm{i}\omega t},
+\]
+其解可直接借用式~(9.25)，只要令其中 $\omega_0 = 0$。在弱阻尼、低耗散，即 $\gamma \ll \omega$、$\kappa \ll 1$ 条件下，
+\begin{equation}
+n^2 = 1 - \frac{\omega_{\mathrm{p}}^2}{\omega^2}, \tag{9.35}
+\end{equation}
+它与式~(9.33) 是一样的。这是因为在超高频条件下，束缚电子与自由电子已无本质区别，两者对电磁波传播的影响表现出相同的规律。式~(9.35) 既适用于金属中的自由电子，也适用于电离层或星际空间的自由电子气。
+
+\subsection{后记}
+
+以上关于色散和共振吸收的经典理论，是一个半唯象的定性理论，它可以很好地说明有关介质对电磁波色散的诸多特征。但是，它无法明确告知某一介质中究竟有几个怎样的本征频率 $\omega_j$ 和相应的振子数目 $f_j$；另外，准弹性振子的图像也不符合原子的有核模型。这些问题的正确回答有赖于量子力学。不过，经典色散理论给出的复介电常数 $\tilde{\varepsilon}$ 的表达式~(9.27)，在形式上是正确的，量子力学也将给出同一形式的表达式，只是对 $\omega_j, f_j, \gamma_j$ 等参量的理解与经典理论有所不同。实际上，原子中的束缚电子并不作简谐振动，$\omega_j$ 是两个特定的量子能级间的跃迁频率；$f_j$ 亦非整数，它反映跃迁概率，从而决定了谱线强度，故称 $f_j$ 为``振子强度''。有关介质对电磁波色散的量子理论本书不予介绍。
+
+\begin{note}[介质极化热耗散密度]
+介质被反复极化而招致的热耗散密度同 $E(t)$ 与 $P(t)$ 间的相位差 $\delta$ 有密切关系。设
+\[
+E(t) = E_0 \cos\omega t, \qquad P(t) = P_0 \cos(\omega t - \delta), \qquad P_0 = \varepsilon_0 \chi E_0,
+\]
+这里 $\chi$ 为介质实数极化率 $\chi(\omega)$，则介质体内的平均极化热功率密度为
+\begin{equation}
+\bar{w}_{\mathrm{p}} = \frac{1}{2}\omega P_0 E_0 \sin\delta = \frac{1}{2}\omega \varepsilon_0 \chi E_0^2 \sin\delta \qquad (\text{单位：}\mathrm{W/m}^3). \tag{9.35'}
+\end{equation}
+推导如下：电磁理论表明，介质中的极化热功率密度等于极化电流密度 $j_{\mathrm{p}}$ 与场强 $E$ 的乘积：
+\[
+w_{\mathrm{p}}(t) = j_{\mathrm{p}} \cdot E, \qquad j_{\mathrm{p}} = \frac{\partial P}{\partial t},
+\]
+于是
+\[
+w_{\mathrm{p}}(t) = \frac{\partial P}{\partial t}\cdot E = \omega P_0 \cos\left(\omega t + \frac{\pi}{2} - \delta\right) \cdot E_0 \cos\omega t.
+\]
+积分运算表明：
+\[
+\frac{1}{T}\int_0^T \cos\left(\omega t + \frac{\pi}{2} - \delta\right)\cos\omega t\,\mathrm{d}t = \frac{1}{2}\cos\left(\frac{\pi}{2} - \delta\right) = \frac{1}{2}\sin\delta,
+\]
+故最终得平均极化热功率密度：
+\[
+\bar{w}_{\mathrm{p}} = \frac{1}{T}\int_0^T w_{\mathrm{p}}(t)\,\mathrm{d}t = \frac{1}{2}\omega P_0 E_0 \sin\delta.
+\]
+上式表明，若 $P(t)$ 与 $E(t)$ 之间存在相位差 $\delta$，则介质体内必有极化热耗散；而式~(9.24) 已经表明，当分子偶极振子在阻尼 $\gamma$ 条件下运动，则极化率和介电常数必然为复数形式 $\tilde{\chi}$ 和 $\tilde{\varepsilon}$，这便意味着 $\delta$ 不为零。
+\end{note}
+
+% ============================================================
+\section{波包的群速}
+
+介质对波传播的色散效应将进一步导致若干新奇和重要的光学现象。这一节论述色散介质中波包的群速，下一节论述色散介质中波包的展宽。
+
+\subsection{一个疑问}
+
+折射率 $n$，作为介质物性一个首要的光学参数，它联系着两件事：一是光束在介质界面的折射，二是光束在介质中的传播速度。相应地，可有两种实验方法测定折射率：
+\[
+\text{折射法：}\left(\frac{n_2}{n_1}\right)_\theta = \frac{\sin\theta_1}{\sin\theta_2}; \qquad \text{速度法：}\left(\frac{n_2}{n_1}\right)_v = \frac{v_1}{v_2}.
+\]
+在历史上，迈克耳孙于 1885 年用钠黄光测定了液体 $\mathrm{CS}_2$ 的折射率（相对空气），其实验数据显示为
+\[
+\bar{n} = \left(\frac{n_2}{n_1}\right)_\theta = 1.64, \qquad \left(\frac{n_2}{n_1}\right)_v = 1.758,
+\]
+两者相差竟达 $7\%$，这绝非实验误差所致。这一疑问或矛盾，直到瑞利提出``群速''概念之后才得以解决。
+
+\subsection{波拍的群速}
+
+首先让我们以平面单色波为对象，回忆一下关于波速的认识，参见图~\ref{fig:9-11}。一平面单色波函数可以表达为 $\tilde{U}(x,t) = A\mathrm{e}^{\mathrm{i}(kx - \omega t)}$，对于某一时空点 $(x_0, t_0)$，其波场处于某一扰动状态，它由相位值 $(kx_0 - \omega t_0)$ 予以刻画；经历 $\mathrm{d}t$ 时间，该状态传播至 $(x_0 + \mathrm{d}x)$ 处，其相位值为 $k(x_0 + \mathrm{d}x) - \omega(t_0 + \mathrm{d}t)$。显然，两个相位值应该相等：
+\[
+k(x_0 + \mathrm{d}x) - \omega(t_0 + \mathrm{d}t) = kx_0 - \omega t_0.
+\]
+基于此而定义出波速 $v_{\mathrm{p}} = \mathrm{d}x/\mathrm{d}t$，并导出
+\begin{equation}
+v_{\mathrm{p}} = \frac{\omega}{k}. \tag{9.36}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_11.tex}
+  \caption{单色光的波速——相速}
+  \label{fig:9-11}
+\end{figure}
+
+以上分析表明，对于理想单色波来说，波速既是相位传播速度，又是运动状态传播速度，也是能量传播速度，这三者是完全一致的，故实无必要称其为相速（phase velocity）；仅仅是因为在非单色波情形下出现了一个新的速度概念——群速（group velocity），才将单色波的波速 $v_{\mathrm{p}}$ 称为相速，以示区别。
+
+现在考察一个最简单的非单色波场，它包含两条波长略有差别的谱线 $\lambda_1$ 和 $\lambda_2$，相应地含有两个角频率 $\omega_1$ 和 $\omega_2$，如图~\ref{fig:9-12}(a) 所示，即
+\[
+U_1(x,t) = A\cos(\omega_1 t - k_1 x), \qquad U_2(x,t) = A\cos(\omega_2 t - k_2 x),
+\]
+则合成波场为
+\begin{equation}
+\begin{aligned}
+U(x,t) &= U_1 + U_2 = 2A\cos\left(\frac{\omega_1 - \omega_2}{2}t - \frac{k_1 - k_2}{2}x\right)\cdot\cos(\bar{\omega}t - \bar{k}x) \\
+       &= 2A\cos\left(\frac{\Delta\omega}{2}t - \frac{\Delta k}{2}x\right)\cdot\cos(\bar{\omega}t - \bar{k}x),
+\end{aligned} \tag{9.37}
+\end{equation}
+其中，平均频率 $\bar{\omega} = \frac{1}{2}(\omega_1 + \omega_2)$，平均波数 $\bar{k} = \frac{1}{2}(k_1 + k_2)$，差频 $\Delta\omega = \omega_1 - \omega_2 \ll \omega_1, \omega_2$，波数差 $\Delta k = k_1 - k_2 \approx \frac{\Delta\lambda}{\lambda}\bar{k} \ll k_1, k_2$。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_12.tex}
+  \caption{双谱线造成的空间波形——波拍}
+  \label{fig:9-12}
+\end{figure}
+
+式~(9.37) 表明，这合成波场是两个三角函数之积，其中第一个为低频包络因子，第二个为高频振荡因子。此波场在空间上如图~\ref{fig:9-12}(b) 所示，呈现为一个被低频包络所调制的高频振荡波形，构成一串起伏的波包，称其为波拍（beat）。
+
+让我们考察这波拍的传播速度问题。微观上看，这波拍包含两个相速：
+\[
+v_1 = \frac{\omega_1}{k_1}, \qquad v_2 = \frac{\omega_2}{k_2},
+\]
+这两个数值在色散介质中是不相等的，彼此略有差别。宏观上看，这一串波拍在运动，观察者或接收器感受的正是这波拍运动所带来的能流。这波拍运动的速度，可由低频包络因子中那时空变量所组合的宗量中导出。令
+\[
+\Delta\omega\cdot t - \Delta k\cdot x_{\mathrm{g}} = \Delta\omega(t + \mathrm{d}t) - \Delta k(x_{\mathrm{g}} + \mathrm{d}x_{\mathrm{g}}),
+\]
+据此，得波拍的传播速度为
+\begin{equation}
+v_{\mathrm{g}} = \frac{\mathrm{d}x_{\mathrm{g}}}{\mathrm{d}t} = \frac{\Delta\omega}{\Delta k}, \tag{9.38}
+\end{equation}
+称其为群速。真空无色散，两个相速均为 $c$：
+\[
+v_1 = \frac{\omega_1}{k_{10}} = c, \qquad v_2 = \frac{\omega_2}{k_{20}} = c,
+\]
+按式~(9.38) 群速公式，这情形下波拍的群速为
+\[
+v_{\mathrm{g}} = \frac{\Delta\omega}{\Delta k} = \frac{ck_{10} - ck_{20}}{k_{10} - k_{20}} = c,
+\]
+这是预料中的事。凡无色散效应，则群速恒等于相速，此时谈论群速与相速的区别已无意义。
+
+若在色散介质中，两个相速不同：
+\[
+v_1 = \frac{\omega_1}{k_1} = \frac{c}{n_1} \neq \frac{c}{n_2} = \frac{\omega_2}{k_2} = v_2,
+\]
+于是频差被表示为 $\Delta\omega = \omega_1 - \omega_2 = v_1 k_1 - v_2 k_2$，则群速被进一步展显为
+\[
+v_{\mathrm{g}} = \frac{\Delta\omega}{\Delta k} = \frac{v_1 k_1 - v_2 k_2}{k_1 - k_2} = v_1 + \frac{k_2}{k_1 - k_2}(v_1 - v_2) = v_2 + \frac{k_1}{k_2 - k_1}(v_2 - v_1),
+\]
+将后两式相加除以 $2$，因而
+\begin{equation}
+v_{\mathrm{g}} = \bar{v} + \bar{k}\cdot\frac{\Delta v}{\Delta k}, \tag{9.39}
+\end{equation}
+这里，平均相速 $\bar{v} = \frac{1}{2}(v_1 + v_2)$，平均波数 $\bar{k} = \frac{1}{2}(k_1 + k_2)$，色散项 $\frac{\Delta v}{\Delta k} = \frac{v_1 - v_2}{k_1 - k_2}$。
+
+式~(9.39) 表明，群速一般不等于平均相速，它比平均相速大还是小，取决于色散项的正负号：
+\[
+\text{正常色散：}\frac{\Delta v}{\Delta k} < 0 \implies v_{\mathrm{g}} < \bar{v}; \qquad \text{反常色散：}\frac{\Delta v}{\Delta k} > 0 \implies v_{\mathrm{g}} > \bar{v}.
+\]
+
+\begin{example}[对迈克耳孙实验的说明]
+在迈克耳孙测定 $\mathrm{CS}_2$ 折射率的实验中，采用的是钠光灯发射的黄光，而钠黄光为双线结构，其包含两条谱线的真空波长分别为 $\lambda_{10} = 5890\,\text{\AA}$、$\lambda_{20} = 5896\,\text{\AA}$，故两者在色散介质 $\mathrm{CS}_2$ 中的相速或折射率 $n_1$ 和 $n_2$ 略有差别。折射法只涉及光束的方向，测得的折射率几乎为平均折射率 $\bar{n} = 1.64$。然而在速度法中观测的是光束的能流，是光讯号的速度，也就是波拍群速 $v_{\mathrm{g}}$。对正常色散来说，$v_{\mathrm{g}} < \bar{v}$，故
+\[
+\frac{c}{v_{\mathrm{g}}} = \frac{c}{\bar{v} + \bar{k}\frac{\Delta v}{\Delta k}} > \frac{c}{\bar{v}} = \bar{n} = 1.64,
+\]
+于是左端比值为 $1.758$ 大于右端 $1.64$，就不难理解了。
+
+进而，我们还可以从这两个实验数据中获悉更多关于色散的信息。在小色散条件下，作近似展开：
+\[
+\frac{c}{\bar{v} + \bar{k}\frac{\Delta v}{\Delta k}} \approx \frac{c}{\bar{v}}\left(1 - \frac{\bar{k}}{\bar{v}}\cdot\frac{\Delta v}{\Delta k}\right) = 1.64\left(1 - \frac{\bar{k}}{\bar{v}}\cdot\frac{\Delta v}{\Delta k}\right) = 1.758,
+\]
+得
+\[
+\frac{\bar{k}}{\Delta k}\cdot\frac{\Delta v}{\bar{v}} \approx -7.2\times 10^{-2}.
+\]
+再借用对于双线结构常常用的换算公式 $\frac{\Delta k}{\bar{k}} \approx \frac{\Delta\lambda}{\lambda} = \frac{6\,\text{\AA}}{5893\,\text{\AA}} \approx 10^{-3}$，得
+\[
+\frac{\Delta v}{\bar{v}} \approx -7.2\times 10^{-2}\times 10^{-3} = -7.2\times 10^{-5},
+\]
+\[
+\bar{v} \approx \frac{c}{\bar{n}} = \frac{3\times 10^8}{1.64} \approx 1.83\times 10^8\,\mathrm{m/s},
+\]
+于是 $\Delta v \approx -7.2\times 10^{-5}\times 1.83\times 10^8 \approx -1.3\times 10^4\,\mathrm{m/s}$，即 $\bar{k}\frac{\Delta v}{\Delta k} \approx 10^3\times(-1.3\times 10^4) \approx -1.3\times 10^7\,\mathrm{m/s}$。两条谱线各自相速为：
+\begin{align*}
+\lambda_1 = 5890\,\text{\AA}:\quad v_1 &= \bar{v} + \frac{\Delta v}{2} \approx (1.83 - 6.5\times 10^{-5})\times 10^8\,\mathrm{m/s}, \\
+\lambda_2 = 5896\,\text{\AA}:\quad v_2 &= \bar{v} - \frac{\Delta v}{2} \approx (1.83 + 6.5\times 10^{-5})\times 10^8\,\mathrm{m/s},
+\end{align*}
+而群速
+\[
+v_{\mathrm{g}} = \frac{c}{1.758} \approx 1.7\times 10^8\,\mathrm{m/s}, \qquad \frac{v_{\mathrm{g}} - \bar{v}}{\bar{v}} \approx -7.1\times 10^{-2}.
+\]
+以上结果显示，两条谱线的光在 $\mathrm{CS}_2$ 中的相速之差别甚小，约为平均相速的万分之一，但这对群速的影响却很显著，使群速低于相速约 $7\%$，比其中相速小的 $v_1$ 值还要小。这一点是值得注意的。
+\end{example}
+
+在随后的论述中，我们将明白上述基于双谱线而导出的波拍群速公式~(9.38) 和 (9.39) 具有一定的普遍意义。
+
+\subsection{波包的群速和宽度——一阶色散效应}
+
+现在讨论准单色光波的传播问题。虽然实际上准单色光谱的线型有多种，比如高斯型、洛伦兹型，它们均呈现钟型，为了计算简便我们取其线型为方垒型，如图~\ref{fig:9-13}(a)，其谱密度函数为
+\begin{equation}
+a(k) = \begin{cases}
+a_0, & |k - k_0| < \Delta k; \\
+0, & |k - k_0| > \Delta k,
+\end{cases} \qquad \Delta k \ll k_0. \tag{9.40}
+\end{equation}
+其谱宽度 $2\Delta k$ 远小于中心波数 $k_0$，这符合准单色之要求。
+
+谱密度函数的物理意义是，考量区间 $k \to k + \mathrm{d}k$，它所贡献的元振幅 $\mathrm{d}A$ 写成
+\begin{equation}
+\mathrm{d}A = a(k)\,\mathrm{d}k, \qquad \text{或} \qquad a(k) = \frac{\mathrm{d}A}{\mathrm{d}k}, \tag{9.41}
+\end{equation}
+相应的元波函数被表达为
+\begin{equation}
+\mathrm{d}\tilde{U}(x,t) = \mathrm{d}A\cdot\mathrm{e}^{\mathrm{i}(kx - \omega t)} = a(k)\mathrm{e}^{\mathrm{i}(kx - \omega t)}\,\mathrm{d}k, \tag{9.42}
+\end{equation}
+于是，谱密度函数 $a(k)$ 所造成的总波场为
+\begin{equation}
+\tilde{U}(x,t) = \int_0^\infty a(k)\mathrm{e}^{\mathrm{i}(kx - \omega t)}\,\mathrm{d}k. \tag{9.43}
+\end{equation}
+这是一个由 $a(k)$ 求出 $\tilde{U}(x,t)$ 的普遍积分表达式，并不受限于 $a(k)$ 的具体线型。对于式~(9.40) 给出的方垒型谱密度函数，其造成的波场为
+\begin{equation}
+\tilde{U}(x,t) = \int_{k_0 - \Delta k}^{k_0 + \Delta k} a_0 \mathrm{e}^{\mathrm{i}(kx - \omega t)}\,\mathrm{d}k. \tag{9.44}
+\end{equation}
+
+注意到色散关系 $\omega(k)$，即 $\omega$ 不是一个常数，它可能是一个与 $k$ 有复杂关系的函数。为了积分运算，对 $\omega(k)$ 在 $k_0$ 点作级数展开：
+\[
+\omega(k) = \omega(k_0) + \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0}(k - k_0) + \frac{1}{2}\left(\frac{\mathrm{d}^2\omega}{\mathrm{d}k^2}\right)_{k_0}(k - k_0)^2 + \dots
+\]
+我们仅考虑一阶色散效应，即在以上展开式中仅保留一阶求导项：
+\[
+\omega(k) = \omega_0 + \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0} K, \qquad K = k - k_0,
+\]
+于是式~(9.44) 转化为
+\begin{align}
+\tilde{U}(x,t) &= \int_{-\Delta k}^{\Delta k} a_0 \mathrm{e}^{\mathrm{i}K\left[x - \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0} t\right]} \cdot \mathrm{e}^{\mathrm{i}(k_0 x - \omega_0 t)}\,\mathrm{d}K \nonumber \\
+               &= 2a_0 \frac{\sin\left(\left[x - \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0} t\right]\Delta k\right)}{x - \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0} t} \cdot \mathrm{e}^{\mathrm{i}(k_0 x - \omega_0 t)}. \tag{9.45}
+\end{align}
+
+由此可见，准单色波场的空间波形是一个波包（wave packet），一个幅度被 $\operatorname{sinc}$ 慢变函数所调制的高频振荡，如图~\ref{fig:9-13}(b) 所示。从式~(9.45) 可以导出这波包的群速和这波包的宽度。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_13.tex}
+  \caption{准单色光造成的波包}
+  \label{fig:9-13}
+\end{figure}
+
+（1）波包的群速。这调幅因子 $\operatorname{sinc}$ 函数是以时空变量 $(x,t)$ 为其宗量的，它显示了一个传播因子，即
+\[
+x - \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0} t = (x + \mathrm{d}x) - \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0}(t + \mathrm{d}t).
+\]
+据此，导出波包的传播速度即群速为
+\begin{equation}
+v_{\mathrm{g}} = \frac{\mathrm{d}x}{\mathrm{d}t} = \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0}. \tag{9.46}
+\end{equation}
+有时人们将 $v_{\mathrm{g}}$ 说成是波包中心的传播速度，其实整个波包均以此速度在空间传播，低频包络线上各点的速度是一样的。
+
+（2）波包的宽度。与波拍图像有所不同，目前准单色造成的波包，虽然在空间上是无限延伸的，但其显要部分是波包中心所在的那个主瓣，其两侧的旁瓣幅度明显地减弱。据此，定义出波包的有效宽度为中心主瓣的半宽度。波包中心位置坐标 $x_0$ 满足 $\left(x_0 - (\mathrm{d}\omega/\mathrm{d}k)_{k_0} t\right)\Delta k = 0$，其两侧零点位置 $x_\pm$ 满足 $\left(x_\pm - (\mathrm{d}\omega/\mathrm{d}k)_{k_0} t\right)\Delta k = \pm\pi$，故波包有效宽度为
+\begin{equation}
+\Delta x = \frac{1}{2}(x_+ - x_-) = \frac{\pi}{\Delta k}, \qquad \text{或} \qquad \Delta x \cdot \Delta k \approx \pi. \tag{9.47}
+\end{equation}
+其实，这个结果对于我们并不陌生，在先前论述光场的时间相干性和波列长度问题时已经得到。这里值得强调的一点是，波包宽度 $\Delta x$ 与 $t$ 无关，即波包随时间在空间推移过程中并不展宽也不变形；当然这是在 $\omega(k)$ 展开式中仅保留线性项的结果，即这是一阶色散效应的结果。
+
+\subsection{群速与相速关系的几个表达式}
+
+关于群速与相速的关系，在不同场合将采用不同形式的表达式，现将它们一并介绍如下。
+
+根据 $v_{\mathrm{g}} = \frac{\mathrm{d}\omega}{\mathrm{d}k}$，而 $\omega = kv$，考虑到色散关系 $v(k)$，对 $\mathrm{d}\omega/\mathrm{d}k$ 作复合函数的求导运算，得
+\begin{equation}
+v_{\mathrm{g}} = v + k\cdot\left(\frac{\mathrm{d}v}{\mathrm{d}k}\right). \tag{9.48}
+\end{equation}
+它与式~(9.39) 相同，显然它尤其适用于色散关系由 $v(k)$ 函数来体现的场合。
+
+若将上式的色散项 $\mathrm{d}v/\mathrm{d}k$ 改写为
+\[
+\frac{\mathrm{d}v}{\mathrm{d}k} = \frac{\mathrm{d}v}{\mathrm{d}\lambda}\cdot\frac{\mathrm{d}\lambda}{\mathrm{d}k} = -\frac{2\pi}{k^2}\cdot\frac{\mathrm{d}v}{\mathrm{d}\lambda} = -\frac{\lambda}{k}\cdot\frac{\mathrm{d}v}{\mathrm{d}\lambda},
+\]
+代入式~(9.48) 便得到
+\begin{equation}
+v_{\mathrm{g}} = v - \lambda\cdot\left(\frac{\mathrm{d}v}{\mathrm{d}\lambda}\right). \tag{9.49}
+\end{equation}
+显然，它尤其适用于色散关系由 $v(\lambda)$ 函数来体现的场合。
+
+联系到相速 $v$ 与折射率 $n$ 的关系 $v = c/n$，于是上式的色散项 $\mathrm{d}v/\mathrm{d}\lambda$ 可被改写为
+\[
+\frac{\mathrm{d}v}{\mathrm{d}\lambda} = -\frac{c}{n^2}\cdot\left(\frac{\mathrm{d}n}{\mathrm{d}\lambda}\right),
+\]
+代入式~(9.49) 遂得
+\begin{equation}
+v_{\mathrm{g}} = \frac{c}{n}\left(1 + \frac{\lambda}{n}\cdot\frac{\mathrm{d}n}{\mathrm{d}\lambda}\right). \tag{9.50}
+\end{equation}
+同理，该式尤其适用于色散关系由 $n(\lambda)$ 函数来体现的场合。
+
+对于正常色散，
+\[
+\frac{\mathrm{d}v}{\mathrm{d}k} < 0, \qquad \text{或} \qquad -\frac{\mathrm{d}v}{\mathrm{d}\lambda} > 0, \qquad \text{或} \qquad \frac{\mathrm{d}n}{\mathrm{d}\lambda} < 0,
+\]
+故无论采用以上三个式子中的哪一个，均得知 $v_{\mathrm{g}} < v$。
+
+那么，这三个表达式中先后出现的光在介质中的相速 $v$、波长 $\lambda$ 和折射率 $n$，究竟选取哪一个单色谱成分的相应值呢？一般选取准单色谱函数的中心波数 $k_0$ 及其所对应的相速 $v_0$，或波长 $\lambda_0$，或折射率 $n_0$。其实，在准单色小色散条件下，取其他谱成分的相应值，或取相应的平均值 $\bar{v}, \bar{k}, \bar{\lambda}, \bar{n}$，都是合理的；群速与相速的差别主要来自色散项 $\mathrm{d}v/\mathrm{d}k$ 或 $\mathrm{d}v/\mathrm{d}\lambda$ 或 $\mathrm{d}n/\mathrm{d}\lambda$。
+
+\subsection{介绍几个具体的色散关系}
+
+诚如上一段所述，介质对波的色散关系可由 $\omega(k)$、$v(k)$、$v(\lambda)$ 或 $n(\lambda)$ 等函数来体现。不过，人们更喜欢用 $\omega(k)$ 函数形式来反映色散，这是因为借助 $\omega(k)$ 可以直截了当地导出
+\[
+\text{相速 } v = \frac{\omega}{k}, \qquad \text{群速 } v_{\mathrm{g}} = \frac{\mathrm{d}\omega}{\mathrm{d}k}.
+\]
+这两式不仅适用于光波，也适用于水波、弹性波、物质波等各种形态的波。下面介绍几个具体的色散函数。
+
+（1）自由电子气对电磁波的色散函数。9.3 节已经导出自由电子的折射率公式 $n^2 = 1 - \omega_{\mathrm{p}}^2/\omega^2$（$\omega_{\mathrm{p}}^2 = Ne^2/(\varepsilon_0 m)$），据此不难导出其色散函数：
+\begin{equation}
+\omega^2 = c^2 k^2 + \omega_{\mathrm{p}}^2, \tag{9.51}
+\end{equation}
+进而导出其相速 $v = \sqrt{c^2 + \omega_{\mathrm{p}}^2/k^2}$，群速 $v_{\mathrm{g}} = c^2/v$，以及
+\begin{equation}
+v\cdot v_{\mathrm{g}} = c^2. \tag{9.52}
+\end{equation}
+波包群速代表能量传播速度，按照爱因斯坦的狭义相对论，群速应当恒小于真空光速 $c$；从式~(9.52) 可知此时相速 $v > c$。
+
+（2）单电子德布罗意波的色散函数。根据量子物理中关于单电子物质波的几个基本公式：能量 $E = \hbar\omega$，动量 $p = \hbar k$，和 $E = p^2/(2m)$（其中 $\hbar = h/2\pi$，$h$ 为普朗克常数），从而导出
+\begin{equation}
+\omega = \frac{\hbar k^2}{2m}, \tag{9.53}
+\end{equation}
+因而相速 $v = \frac{\omega}{k} = \frac{\hbar k}{2m} = \frac{p}{2m}$，群速 $v_{\mathrm{g}} = \frac{\mathrm{d}\omega}{\mathrm{d}k} = \frac{\hbar k}{m} = \frac{p}{m}$，可见
+\begin{equation}
+v = \frac{1}{2}v_{\mathrm{g}}. \tag{9.54}
+\end{equation}
+这里，群速 $v_{\mathrm{g}}$ 正是电子运动的经典速度，亦即能量传播速度，而相速 $v$ 是 $v_{\mathrm{g}}$ 的一半，不具有直观的物理意义。如果采用色散语言，则单电子的物质波包其传播行为系反常色散，这是因为其相速 $v$ 随 $k$ 增加而提高（$\mathrm{d}v/\mathrm{d}k > 0$）。
+
+（3）深水表面重力波的色散函数为
+\begin{equation}
+\omega = \sqrt{gk} \qquad (g\text{ 为重力加速度}), \tag{9.55}
+\end{equation}
+于是 $v = \sqrt{g/k}$，$v_{\mathrm{g}} = \frac{1}{2}\sqrt{g/k}$，故
+\begin{equation}
+v_{\mathrm{g}} = \frac{v}{2}. \tag{9.56}
+\end{equation}
+可见其传播行为系正常色散。
+
+（4）传播于一维刚性棒的横波其色散函数为
+\begin{equation}
+\omega = \alpha k^2, \tag{9.57}
+\end{equation}
+于是 $v = \alpha k$，$v_{\mathrm{g}} = 2\alpha k$，故
+\begin{equation}
+v_{\mathrm{g}} = 2v. \tag{9.58}
+\end{equation}
+可见其传播行为系反常色散。
+
+% ============================================================
+\section{波包的展宽}
+
+\subsection{二阶色散效应}
+
+若在色散函数 $\omega(k)$ 的展开式中保留二阶求导项，
+\begin{align*}
+\omega(k) &= \omega(k_0) + \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0}(k - k_0) + \frac{1}{2}\left(\frac{\mathrm{d}^2\omega}{\mathrm{d}k^2}\right)_{k_0}(k - k_0)^2 \\
+          &= \omega_0 + \dot{\omega}K + \ddot{\omega}K^2,
+\end{align*}
+这里我们引入缩写符号：$\dot{\omega} = \left(\frac{\mathrm{d}\omega}{\mathrm{d}k}\right)_{k_0}$，$\ddot{\omega} = \frac{1}{2}\left(\frac{\mathrm{d}^2\omega}{\mathrm{d}k^2}\right)_{k_0}$，$K = k - k_0$。于是波函数被表达为
+\begin{equation}
+\tilde{U}(x,t) = \int_0^\infty a(k)\mathrm{e}^{\mathrm{i}(kx - \omega t)}\,\mathrm{d}k = \int_{-k_0}^\infty a(k)\mathrm{e}^{\mathrm{i}(K + k_0)x}\mathrm{e}^{-\mathrm{i}(\omega_0 + \dot{\omega}K + \ddot{\omega}K^2)t}\,\mathrm{d}K. \tag{9.59}
+\end{equation}
+
+数学演算发现，此时若选取准单色谱函数 $a(k)$ 为高斯线型，对以上积分运算更为方便。设 $a(k)$ 为高斯线型：
+\begin{equation}
+a(k) = a_0 \mathrm{e}^{-\alpha(k - k_0)^2} = a_0 \mathrm{e}^{-\alpha K^2}, \tag{9.60}
+\end{equation}
+这里，$k_0$ 为高斯线型的中心波数，参见图~\ref{fig:9-14}。代入式~(9.59)，得波函数为
+\begin{equation}
+\tilde{U}(x,t) = \tilde{U}_0(x,t) \cdot \int_{-k_0}^\infty \mathrm{e}^{-\alpha K^2} \mathrm{e}^{\mathrm{i}(Kx - \dot{\omega}Kt - \ddot{\omega}K^2 t)}\,\mathrm{d}K, \tag{9.61}
+\end{equation}
+其中 $\tilde{U}_0(x,t) = a_0 \mathrm{e}^{\mathrm{i}(k_0 x - \omega_0 t)}$ 可称作主干平面波成分。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_14.tex}
+  \caption{高斯型谱密度函数}
+  \label{fig:9-14}
+\end{figure}
+
+借用高斯函数的傅里叶变换式 $\mathrm{e}^{-bx^2} \Longleftrightarrow \sqrt{\frac{\pi}{b}}\mathrm{e}^{-\frac{\pi^2 f^2}{b}}$，即
+\begin{equation}
+\int_{-\infty}^\infty \mathrm{e}^{-bx^2}\mathrm{e}^{-\mathrm{i}2\pi fx}\,\mathrm{d}x = \sqrt{\frac{\pi}{b}}\mathrm{e}^{-\frac{\pi^2 f^2}{b}}, \tag{9.62}
+\end{equation}
+对式~(9.61) 与式~(9.62) 作类比，便有以下替换关系：
+\[
+b = \alpha + \mathrm{i}\ddot{\omega}t, \qquad f = \frac{1}{2\pi}(\dot{\omega}t - x),
+\]
+故式~(9.61) 积分结果为
+\begin{equation}
+\tilde{U}(x,t) = \sqrt{\frac{\pi}{\alpha + \mathrm{i}\ddot{\omega}t}} \cdot \mathrm{e}^{-\frac{(\dot{\omega}t - x)^2}{4(\alpha + \mathrm{i}\ddot{\omega}t)}} \cdot \tilde{U}_0(x,t). \tag{9.63}
+\end{equation}
+在这里我们已经注意到积分上下限的区别：在式~(9.61) 中其上下限为 $(-k_0, \infty)$，而在式~(9.62) 中为 $(-\infty, \infty)$。不过，在准单色情形下，谱线宽度 $\Delta k$ 很窄，它远小于中心波数 $k_0$；换句话说，将 $K$ 值积分范围从 $(-k_0, \infty)$ 延伸为 $(-\infty, \infty)$，实际上并不影响积分值。
+
+这一列行波的波形及其在空间传播的一切特征，均蕴含在波函数~(9.63) 式中。先看一个特例——忽略二阶色散效应，即令 $\ddot{\omega} = \frac{1}{2}\left(\frac{\mathrm{d}^2\omega}{\mathrm{d}k^2}\right)_{k_0} \approx 0$，于是波函数被简化为
+\begin{equation}
+\tilde{U}(x,t) \approx \sqrt{\frac{\pi}{\alpha}}\mathrm{e}^{-\frac{(\dot{\omega}t - x)^2}{4\alpha}} \cdot \tilde{U}_0(x,t). \tag{9.64}
+\end{equation}
+它表明空间高频振荡 $\tilde{U}_0$ 被一高斯型包络因子所调制，即此时空间宏观波形呈现为高斯型的波包；这波包随时间在空间推移，其传播速度可由宗量 $(\dot{\omega}t - x)$ 中导出：令 $(\dot{\omega}t - x) = \dot{\omega}(t + \mathrm{d}t) - (x + \mathrm{d}x)$，得波包群速
+\begin{equation}
+v_{\mathrm{g}} = \frac{\mathrm{d}x}{\mathrm{d}t} = \dot{\omega}, \tag{9.65}
+\end{equation}
+这结果与我们先前以方垒型谱函数为对象所得群速公式~(9.46) 是一致的。进而，可以导出这高斯波包的有效宽度为
+\begin{equation}
+\Delta x = x_+ - x_- \approx 4\sqrt{\alpha}, \tag{9.66}
+\end{equation}
+这里已按通常约定，取这波包中心两侧的坐标位置 $x_\pm$，使其对应的幅值为中心幅值的 $1/\mathrm{e} \approx 1/3$。另一方面，由高斯型谱函数~(9.60) 式，可得到这准单色波的谱线宽度为
+\begin{equation}
+\Delta k = \frac{2}{\sqrt{\alpha}}, \tag{9.67}
+\end{equation}
+因而
+\begin{equation}
+\Delta x \cdot \Delta k \approx 8. \tag{9.68}
+\end{equation}
+由此可见，参量 $\alpha$ 值越大，则谱线宽度越窄，而波包宽度却越大，两者呈反比关系。式~(9.64) 证明，这高斯型波包在运动过程中不变形、不展宽，包络线上各点具有相同的速度，如图~\ref{fig:9-15}(a) 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_15.tex}
+  \caption{波包群速、波包展宽和波包前沿速度。(a) 忽略 $\ddot{\omega}$，(b) 计及 $\ddot{\omega}$}
+  \label{fig:9-15}
+\end{figure}
+
+\subsection{波包展宽和波包寿命}
+
+由波函数~(9.63) 式可确定这高斯型波包函数为
+\begin{equation}
+\begin{aligned}
+\tilde{P}(x,t) &= \sqrt{\frac{\pi}{\alpha + \mathrm{i}\ddot{\omega}t}}\cdot\mathrm{e}^{-\frac{(\dot{\omega}t - x)^2}{4(\alpha + \mathrm{i}\ddot{\omega}t)}} \\
+               &= \sqrt{\frac{\pi}{\beta}}\mathrm{e}^{\mathrm{i}\varphi}\cdot\mathrm{e}^{\mathrm{i}\frac{\ddot{\omega}t(\dot{\omega}t - x)^2}{4(\alpha^2 + \ddot{\omega}^2 t^2)}}\cdot\mathrm{e}^{-\frac{\alpha(\dot{\omega}t - x)^2}{4(\alpha^2 + \ddot{\omega}^2 t^2)}},
+\end{aligned} \tag{9.69}
+\end{equation}
+其中
+\begin{equation}
+\beta(\ddot{\omega}, t) = \sqrt{\alpha^2 + \ddot{\omega}^2 t^2}, \qquad \varphi = -\frac{1}{2}\arctan\left(\frac{\ddot{\omega}t}{\alpha}\right). \tag{9.70}
+\end{equation}
+我们重视这波包函数中的第三个因子：
+\begin{equation}
+P_3(x,t) = \mathrm{e}^{-\frac{\alpha(\dot{\omega}t - x)^2}{4(\alpha^2 + \ddot{\omega}^2 t^2)}}, \tag{9.71}
+\end{equation}
+它为实数指数函数且包含时空变量，它对波包的形貌及其随时间的变化有着显著的作用。兹分析如下：
+
+（1）波包中心及其传播速度 $v_0$。波包中心位置 $x_0$ 满足 $\dot{\omega}t - x_0 = 0$，故 $x_0 = \dot{\omega}t$，这表明波包中心的传播速度为
+\begin{equation}
+v_0 = \frac{\mathrm{d}x_0}{\mathrm{d}t} = \dot{\omega}. \tag{9.72}
+\end{equation}
+这与群速公式~(9.65) 一致。换句话说，即使计及二阶色散效应，波包中心传播速度依然为 $(\mathrm{d}\omega/\mathrm{d}k)_{k_0}$；不过考虑到式~(9.69) 中的 $\beta$ 函数含因子 $(\ddot{\omega}t)^2$，故目前这波包中心的幅值随时间增长而降低。
+
+（2）波包宽度。令包络值下降为 $1/\mathrm{e}$ 的两侧坐标为 $x_\pm$，它应当满足
+\begin{equation}
+\dot{\omega}t - x_\pm = \mp 2\sqrt{\alpha}\cdot\sqrt{1 + \frac{\ddot{\omega}^2 t^2}{\alpha^2}}, \tag{9.73}
+\end{equation}
+据此，得波包宽度为
+\begin{equation}
+\Delta x \equiv x_+ - x_- = 4\sqrt{\alpha}\cdot\sqrt{1 + \frac{\ddot{\omega}^2 t^2}{\alpha^2}}. \tag{9.74}
+\end{equation}
+这表明这波包宽度随时间增长而展宽；二阶色散 $\ddot{\omega}$ 值越大，则波包展宽得越快。伴随着波包展宽，自然地这波包必然变形，变得越来越矮胖，如图~\ref{fig:9-15}(b) 所示。
+
+（3）波包前沿速度——讯号速度。由于波包展宽，其包络线上各点速度会有所不同，且前沿速度 $v_{\mathrm{f}}$ 快于波包中心速度 $v_0$。由式~(9.73) 得波包前沿坐标为
+\[
+x_+(t) = \dot{\omega}t + 2\sqrt{\alpha}\cdot\sqrt{1 + \frac{\ddot{\omega}^2 t^2}{\alpha^2}},
+\]
+于是，这前沿速度为
+\begin{equation}
+v_{\mathrm{f}} = \frac{\mathrm{d}x_+}{\mathrm{d}t} = \dot{\omega} + \frac{2}{\sqrt{\alpha^3}}\cdot\frac{\ddot{\omega}^2 t}{\sqrt{1 + \frac{\ddot{\omega}^2 t^2}{\alpha^2}}}. \tag{9.75}
+\end{equation}
+这不仅说明 $v_{\mathrm{f}} > v_0$，而且说明 $v_{\mathrm{f}}$ 不是一个常数，它随时间而加快。试看两个时间段 $v_{\mathrm{f}}$ 的变化特点：
+\begin{enumerate}
+  \item[(i)] 初始阶段，时刻 $t$ 值足够小，以致 $|\ddot{\omega}|t \ll \alpha$，则
+  \begin{equation}
+  v_{\mathrm{f}}(t) \approx \dot{\omega} + 2\frac{\ddot{\omega}^2}{\sqrt{\alpha^3}}t, \tag{9.76}
+  \end{equation}
+  其加速度为
+  \begin{equation}
+  \frac{\mathrm{d}v_{\mathrm{f}}}{\mathrm{d}t} \approx 2\frac{\ddot{\omega}^2}{\sqrt{\alpha^3}}. \tag{9.77}
+  \end{equation}
+  \item[(ii)] 时间充分长，以致 $|\ddot{\omega}|t \gg \alpha$，则
+  \begin{equation}
+  v_{\mathrm{f}} \approx \dot{\omega} + \frac{2}{\sqrt{\alpha}}|\ddot{\omega}|, \tag{9.78}
+  \end{equation}
+  此时前沿速度虽然为一常数，却依然大于波包中心速度，这意味着波包一直在扩展，直至它根本不像一个``包''——波包消失了。
+\end{enumerate}
+
+（4）波包展宽的特征时间 $\tau$。从 $t=0$ 时刻开始，当波包宽度扩展为 $3$ 倍于当初宽度 $\Delta x_0$ 所需要的时间 $\tau$，被我们定义为波包展宽的特征时间，即令 $\Delta x_\tau / \Delta x_0 \sim 3$。而 $\Delta x_0 = 4\sqrt{\alpha}$，$\Delta x_\tau = 4\sqrt{\alpha}\sqrt{1 + \ddot{\omega}^2 \tau^2/\alpha^2}$，从而得
+\begin{equation}
+|\ddot{\omega}|\cdot\tau \approx 3\alpha, \qquad \text{或} \qquad \tau \approx \frac{3\alpha}{|\ddot{\omega}|}. \tag{9.79}
+\end{equation}
+特征时间 $\tau$ 具有波包寿命的意义。$\tau$ 越长意味着波包稳定性越好，即波包的粒子性越好。式~(9.79) 表明，二阶色散越强烈，寿命越短；初始宽度越小，寿命亦越短。
+
+（5）适用于任意准单色波形。在式~(9.72)--(9.79) 中，决定波包行为的特征参数是高斯型谱函数的参数 $\alpha$，而它与谱线宽度 $\Delta k$ 满足 $\Delta k = 2/\sqrt{\alpha}$。若作如下代换：
+\[
+\alpha \longrightarrow \frac{4}{(\Delta k)^2},
+\]
+则那些公式一概适用于其他任意线型的谱函数，并不受限于高斯线型，只要那些谱函数是准单色的。这项转换工作以及罗列出用 $\Delta k$ 表达的有关公式，读者可自行完成。
+
+\subsection{单粒子波包的经典描述}
+
+根据量子物理学关于物质粒子具有波动性的概念，以及粒子能量、动量 $(E, p)$ 与其德布罗意波频率、波数 $(\omega, k)$ 的关系，我们已经导出粒子波的色散关系~(9.53) 式，$\omega = \hbar k^2/(2m)$。现在我们关注其二阶色散效应：
+\begin{equation}
+\frac{\mathrm{d}^2\omega}{\mathrm{d}k^2} = \frac{\hbar}{m}, \qquad \ddot{\omega} = \frac{1}{2}\frac{\mathrm{d}^2\omega}{\mathrm{d}k^2} = \frac{\hbar}{2m}. \tag{9.80}
+\end{equation}
+这表明，粒子质量 $m$ 越小，$\ddot{\omega}$ 值越大，波包展宽、波包寿命和讯号速度等二阶色散效应均越显著。另一方面，由量子物理学中的测不准关系，若粒子的位置被局限于空间 $\Delta x$ 范围，则其动量有一不确定范围 $\Delta p$：
+\begin{equation}
+\Delta p \cdot \Delta x \approx h = 2\pi\hbar, \tag{9.81}
+\end{equation}
+而 $p = \hbar k$，即 $\Delta p = \hbar\Delta k$，故
+\begin{equation}
+\Delta k \cdot \Delta x \approx 2\pi, \qquad \text{或} \qquad \Delta k \approx \frac{2\pi}{\Delta x}. \tag{9.83}
+\end{equation}
+这类反比律公式，在本课程波动光学中已屡见不鲜，比如，波列长度或波列宽度与谱线宽度之间的反比关系式，光孔线度与光波衍射角之间的反比关系式。可以这样说，正是基于经典波动的这些行为特征，量子物理学才赋予运动粒子以波动性。
+
+现采用谱线宽度 $\Delta k$ 来表达波包寿命式~(9.79)，即将其中 $\alpha$ 替换为 $4/(\Delta k)^2$，得
+\begin{equation}
+\tau \approx \frac{3\alpha}{\ddot{\omega}} \approx \frac{12}{\ddot{\omega}(\Delta k)^2} \approx 4\frac{m\cdot(\Delta x)^2}{h}, \tag{9.84}
+\end{equation}
+其中，普朗克常数 $h \approx 6.6\times 10^{-34}\,\mathrm{J\cdot s}$。
+
+下面分别对电子和重子给出其波包寿命的数量级。
+
+（1）对于电子。在物质的基本粒子大家族中，电子系轻子，其质量 $m_{\mathrm{e}} \approx 9\times 10^{-31}\,\mathrm{kg}$。若电子运动被约束为原子尺度的范围，即 $\Delta x \approx 10^{-10}\,\mathrm{m}$，则这电子波包的寿命为
+\[
+\tau_{\mathrm{e}} \approx 4\times\frac{9\times 10^{-31}\times (10^{-10})^2}{6.6\times 10^{-34}} \approx 5\times 10^{-17}\,\mathrm{s}.
+\]
+其波包寿命如此之短暂，以致在瞬间它就扩展为很长很长的波列。这意味着，在原子范围中电子的运动不具有经典粒子的行为特征，或者说，不能以经典粒子概念对原子中的电子运动作近似描写，而必须以量子波动力学处理之。
+
+若电子运动于宏观空间范围，例如电子管或显像管中的电子束，那么其运动范围的空间尺度可设为 $\Delta x \approx 1\,\mathrm{m}$，则其波包寿命为
+\[
+\tau_{\mathrm{e}}' \approx \left(\frac{1\,\mathrm{m}}{10^{-10}\,\mathrm{m}}\right)^2 \tau_{\mathrm{e}} \approx 10^{20}\times 5\times 10^{-17}\,\mathrm{s} \approx 5\times 10^3\,\mathrm{s}.
+\]
+这个数值约 $1.4$ 小时。与电子在宏观管内运动的时间相比，其寿命足够长，这表明运动于宏观空间的电子波包稳定性甚好，可近似用经典质点力学来描述之。
+
+（2）对于重子（宏观重粒子）。设其质量为 $m_{\mathrm{h}} \approx 10^{-5}\,\mathrm{kg}$，即使它的运动范围局限于原子尺度，其波包寿命达 % TODO: OCR待核对 (p.446) 原书用词“重子”
+\[
+\tau_{\mathrm{h}} \approx \left(\frac{10^{-5}\,\mathrm{kg}}{9\times 10^{-31}\,\mathrm{kg}}\right)\tau_{\mathrm{e}} \approx 10^{25}\times 5\times 10^{-17}\,\mathrm{s} \approx 5\times 10^8\,\mathrm{s} \approx 15\,\text{年},
+\]
+这寿命如此之长，人们完全可以采用经典质点力学以描述其运动规律；若这重子运动于宏观范围，则这种经典粒子描述就更精确了。
+
+% ============================================================
+\section{脉冲星辐射的色散·光孤子}
+
+\subsection{脉冲星}
+
+脉冲星（pulsar），它是一类具有短周期脉冲辐射的新型恒星。第一颗脉冲星被发现于 1967 年，标记为 PSR1919+21，它处在狐狸星座，发射波长为 $3.7\,\mathrm{m}$ 的射电脉冲，其脉冲周期为 $1.337\,\mathrm{s}$。随后又陆续在其他天区发现了多个这种短周期脉冲的射电源，至 1978 年已发现 $300$ 多个脉冲星。其中最著名的一颗是蟹状星云中心的脉冲星（Crab pulsar），标记为 PSR0531+21，对于它的天文观测数据如下：
+\begin{itemize}
+  \item 脉冲周期为 $0.0331\,\mathrm{s}$，即脉冲频率 $f \approx 30\,\mathrm{Hz}$；
+  \item 距离地球约 $6300$ 光年；
+  \item 目视星等为 $17$ 等；
+  \item 发射波段在射电、红外、可见光、X 射线和 $\gamma$ 射线；
+  \item 射电脉冲与可见光脉冲到达地球竟有时差 $\Delta t = 1.27\,\mathrm{s}$。
+\end{itemize}
+
+目前普遍认为，脉冲星是一个快速自转着的中子星且具有很强的磁场，其表面磁场达 $10^{12}\text{--}10^{14}\,\mathrm{Gs}$，其脉冲讯号的周期正反映了那中子星的自转周期。上面提及的那个蟹状星云中心脉冲星，据认它是中国宋代（1054 年）记录的金牛座``客星''爆发后的残骸。脉冲星的发现且被证认为中子星是天体物理学的一项重大成就，被誉为 20 世纪 60 年代天文学四大发现之一，其发现者英国天文学家安东尼·赫威斯（A. Hewish）获得 1974 年度诺贝尔物理学奖。
+
+这里让我们最感兴趣的是那个时差 $\Delta t$：为什么由同一脉冲星辐射的不同波段的讯号，经历漫长的宇宙空间而到达地球会有时差呢？这使我们联想到电磁波的色散，它可能导致不同波段的脉冲讯号有不同的群速。那么，又是什么机制导致电磁波在宇宙空间的色散呢？为此，曾提出过两种理论模型或理论解释：一是宇宙空间中存在自由电子，是这自由电子气导致了电磁波的色散；二是舍弃``真空无色散''概念，这等价于认为``光子静质量不为零''，如是，则解释了电磁波在宇宙空间的色散。兹分别论述如下。
+
+\subsection{估算宇宙中自由电子数密度}
+
+我们已先后导出有关自由电子气对电磁波色散的几个关系式：
+\[
+n^2 = 1 - \frac{\omega_{\mathrm{p}}^2}{\omega^2}\ (9.35); \qquad \omega^2 = c^2 k^2 + \omega_{\mathrm{p}}^2\ (9.51); \qquad v\cdot v_{\mathrm{g}} = c^2\ (9.52); \qquad \omega_{\mathrm{p}}^2 = \frac{Ne^2}{\varepsilon_0 m},
+\]
+其中 $N$ 为自由电子数密度。式~(9.52) 表明，相速大者其群速小，相速小者其群速大；而式~(9.35) 表明，光频讯号的相速小于射频讯号的相速，故光脉冲的群速 $v_{1\mathrm{g}}$ 大于射频脉冲的群速 $v_{2\mathrm{g}}$：
+\[
+v_{\mathrm{g}}^2 = c^2 n^2 = c^2\left(1 - \frac{\omega_{\mathrm{p}}^2}{\omega^2}\right), \qquad \text{即} \qquad v_{1\mathrm{g}}^2 - v_{2\mathrm{g}}^2 = c^2 \omega_{\mathrm{p}}^2\left(\frac{1}{\omega_2^2} - \frac{1}{\omega_1^2}\right).
+\]
+对上式两端作合理的近似如下：
+\[
+v_{1\mathrm{g}}^2 - v_{2\mathrm{g}}^2 = (v_{1\mathrm{g}} + v_{2\mathrm{g}})(v_{1\mathrm{g}} - v_{2\mathrm{g}}) \approx 2c(v_{1\mathrm{g}} - v_{2\mathrm{g}}), \qquad \frac{1}{\omega_2^2} - \frac{1}{\omega_1^2} \approx \frac{1}{\omega_2^2}\quad (\text{射频 }\omega_2 \ll \omega_1\text{ 光频}),
+\]
+于是群速之微小差别为
+\[
+\Delta v_{\mathrm{g}} \approx \frac{c}{2}\cdot\frac{\omega_{\mathrm{p}}^2}{\omega_2^2}.
+\]
+另一方面，从运动学上考察，两讯号传播距离 $D$ 所需的时差 $\Delta t$ 与速度差 $\Delta v_{\mathrm{g}}$ 之关系为
+\[
+\Delta t = \frac{D}{v_{2\mathrm{g}}} - \frac{D}{v_{1\mathrm{g}}} = \frac{v_{1\mathrm{g}} - v_{2\mathrm{g}}}{v_{1\mathrm{g}} v_{2\mathrm{g}}} D \approx \frac{\Delta v_{\mathrm{g}}}{c^2} D,
+\]
+故时差被表示为
+\begin{equation}
+\Delta t = \frac{D}{2c}\cdot\frac{\omega_{\mathrm{p}}^2}{\omega_2^2}, \qquad \text{或} \qquad \omega_{\mathrm{p}}^2 = \frac{2c\Delta t}{D}\omega_2^2. \tag{9.85}
+\end{equation}
+人们可以由观测数据 $\Delta t, D, \omega_2$ 而推断出特征参量 $\omega_{\mathrm{p}}$，从而进而推断出宇宙空间自由电子气的平均数密度 $N$。
+
+代入以下数据：$\Delta t = 1.27\,\mathrm{s}$，$c = 3\times 10^8\,\mathrm{m/s}$，$D \approx 6300\,\text{光年} \approx 6.3\times 10^{19}\,\mathrm{m}$，射频 $\omega_2 \approx 6\times 10^9\,\mathrm{rad/s}$（对应波长 $\lambda_2 \approx 30\,\mathrm{cm}$），得
+\[
+\omega_{\mathrm{p}}^2 = \frac{2\times (3\times 10^8)\times 1.27}{6.3\times 10^{19}}\times (6\times 10^9)^2\,\mathrm{rad^2/s^2} \approx 4.4\times 10^8\,\mathrm{rad^2/s^2},
+\]
+最后得
+\[
+N = \frac{\varepsilon_0 m \omega_{\mathrm{p}}^2}{e^2} \approx \frac{(8.9\times 10^{-12})(9.1\times 10^{-31})}{(1.6\times 10^{-19})^2}\times (4.4\times 10^8)\,\mathrm{m}^{-3} \approx 1.4\times 10^5\,\mathrm{m}^{-3}.
+\]
+从分子物理学的眼光看，自由电子气的这一数密度是非常微小的，它比通常条件下气体分子数密度约 $10^{25}\,\mathrm{m}^{-3}$ 小了 $20$ 个数量级。
+
+\subsection{估算光子静质量的上限}
+
+光子，在物质基本粒子大家族中有着特殊的地位，它传播电磁相互作用，它的静质量为零，它在真空中的速度与频率无关而恒为 $c$，因之光子或光波在真空中无色散。这些均是现行理论物理学的一致结论。然而，从实验物理学的眼光对光子静质量为零的观念给予审视和判定，这无疑是一项有特殊意义的事。不同波段的脉冲讯号在宇宙空间中有不同的群速这一观测数据，为判定光子静质量是否为零提供了一个难得的实验依据。
+
+依据相对论和量子论中关于运动粒子的质量公式和能量公式：
+\begin{equation}
+m = \frac{m_0}{\sqrt{1 - u^2/c^2}}, \qquad \hbar\omega = E = mc^2, \tag{9.86}
+\end{equation}
+可以得到光子速度亦即光波群速 $u$ 与光频 $\omega$ 的一关系式：
+\begin{equation}
+u^2 = c^2\left(1 - \left(\frac{m_0 c^2}{\hbar\omega}\right)^2\right). \tag{9.87}
+\end{equation}
+这表明，若光子静质量 $m_0 = 0$，则光子速度恒为 $c$，与光频 $\omega$ 无关；若设想 $m_0 \neq 0$，则高频者速度大，低频者速度小，且速度均小于 $c$，这意味着光波即使传播于真空中也将存在色散。据此导出色散时差 $\Delta t$ 与静质量 $m_0$ 的关系如下。对光频 $\omega_1$ 讯号和射频 $\omega_2$ 讯号分别有
+\[
+u_1^2 = c^2\left(1 - \left(\frac{m_0 c^2}{\hbar\omega_1}\right)^2\right), \qquad u_2^2 = c^2\left(1 - \left(\frac{m_0 c^2}{\hbar\omega_2}\right)^2\right),
+\]
+于是
+\[
+u_1^2 - u_2^2 = c^2\left(\frac{m_0 c^2}{\hbar}\right)^2\left(\frac{1}{\omega_2^2} - \frac{1}{\omega_1^2}\right).
+\]
+取近似 $u_1 + u_2 \approx 2c$，$\frac{1}{\omega_2^2} - \frac{1}{\omega_1^2} \approx \frac{1}{\omega_2^2}$，所以
+\[
+2c\Delta u \approx c^2\left(\frac{m_0 c^2}{\hbar}\right)^2\cdot\frac{1}{\omega_2^2}.
+\]
+又根据运动学关系 $\Delta t = \frac{D}{u_2} - \frac{D}{u_1} \approx \frac{D}{c^2}\Delta u$，得到
+\begin{equation}
+m_0^2 = 2\frac{\hbar^2 \omega_2^2}{Dc^3}\cdot\Delta t. \tag{9.88}
+\end{equation}
+
+代入以下数据：$\Delta t = 1.27\,\mathrm{s}$，$D \approx 6.3\times 10^{19}\,\mathrm{m}$，$c \approx 3\times 10^8\,\mathrm{m/s}$，$\omega_2 \approx 6\times 10^9\,\mathrm{rad/s}$，$\hbar \approx \frac{1}{2\pi}\times 6.6\times 10^{-34}\,\mathrm{J\cdot s}$，得
+\[
+m_0^2 \approx \frac{2(10^{-34})^2 (6\times 10^9)^2}{(6.3\times 10^{19})(3\times 10^8)^3}\times 1.27\,\mathrm{kg}^2 \approx 5\times 10^{-92}\,\mathrm{kg}^2,
+\]
+最终获悉光子静质量为 $m_0 \approx 10^{-46}\,\mathrm{kg}$。
+
+这个结果并不能证明光子静质量确实不为零。它仅表明，如果完全忽略宇宙中自由电子气的色散，光脉冲到达地球的时差可以通过光子静质量非零的假设而得到解释；这里得到的数值是光子可能存在的非零静质量的上限，约为 $10^{-46}\,\mathrm{kg}$。
+
+\subsection{孤立波和光孤子}
+
+1834 年，英国科学家、造船工程师 S. 罗素（J. S. Russell）观察到运河上出现一光滑巨峰，竟以恒定速度、不变波形，稳稳地向前推进，他目送着这巨峰直至在视野中消失。这一奇特的波动现象，在当时曾引起了广泛的关注和争论：这巨峰究竟凭借什么力量抵御了波包色散展宽和坍塌，使自己变得如此孤傲挺立、勇往直前？60 年后，两位年轻的荷兰科学家 Korteweg 和 de Vries 建立了单向运动的浅水波的数学模型，即著名的 KdV 方程，它是一类非线性波动方程，由此他们得到了一个波形不变的孤立波解。直到 1965 年，美国科学家 Zabusky 等人用数值模拟法，考察了等离子体中孤立波相互间的碰撞过程，才证认了一个重要结论：孤立波相互作用以后各自保持速度不变、波形不变而传播。如果我们将单个脉冲波包视为一个波子，那么具有上述特性的孤立波就是一种特殊的波子，它们在相互碰撞后将保持速度不变、形貌不变，科学家们把这类孤立波称为孤子（soliton）。
+
+其实，在推导各种场合下的波动方程时，人们总是首先在小振幅条件下忽略非线性项，而得到一个线性波动方程。然而，在高功率大振幅条件下，非线性项必须被保留，从而导出一个非线性波动方程。非线性波动方程其行波解的一个显著特点是，波速与振幅两者不再独立，波速随振幅而变，大振幅者速度快，小振幅者速度小。在色散介质中，波包的前沿速度大于中心速度，从而使波包在传播过程中不断展宽；而波包中心为大振幅，波包前沿为小振幅，由于非线性效应导致波包中心速度大于前沿速度。如此看来，高功率大振幅的脉冲波包传播于色散介质时，存在两种相反效应：色散效应使波包展宽，而非线性效应使波包压缩，两者并存得以稳定平衡，使尖锐波包孤傲挺进而不变形。
+
+在色散介质中，孤子独特的传播行为对于光通信显得尤为优越。1980 年，美国贝尔实验室在石英光纤材料中首次观察到光孤子的传播，从而极大地推动了光孤子通信的可行性研究，中国也已将光纤孤子通信列入重大攻关项目。
+
+% ============================================================
+\section{散射}
+
+\subsection{散射现象}
+
+当一光束通过均匀透明介质比如玻璃或清水时，人们从侧面是难以看到光束的；如果透明介质不均匀，比如其中悬浮有大量微粒的浑浊液体，我们便可以在侧面清晰地看到光束的径迹；在沙地操场上看电影，你将清晰地观察到从放映机镜头射出的若干窄光束在头顶交替扫射，这是光束经大量沙尘微粒的散射所致。散射更是大气光学中的一种常见的重要现象，蓝天、白云、红太阳，这是大气对阳光散射的结果。水是无色透明的，浪花却是白色的，这是浪花中大量且紊乱的微小水珠对阳光散射的结果；在万米高空俯视太平洋面，你将观察到众多白色斑点，宛如星罗棋布，这是洋面上的惊涛巨浪对阳光散射的结果。看来散射也是海洋光学中的一种常见的重要现象。
+
+\subsection{散射机制的多样性}
+
+一定向光束经介质传播而向四面八方散开的现象，统称为光的散射。其实，引起光散射的机制是多种多样的，这是因为散射的生成及其特点与介质不均匀性的尺度有着密切的关系。下面按照这尺度由小至大，对几种散射机制分别作出定性的论述。
+
+（1）分子散射。介质中的原子或分子其内含的电子，在外来光波的电磁场作用下作同频的受迫振动而形成一个偶极振子，这些偶极振子作为一个个新波源（或次波源）向四周发射次波；这些次波的相干叠加，再同主光波的叠加而构成了一个散射光场。这些波叠加的结果究竟造成怎样的具体散射光场，是否能呈现明显的侧向散射光强，取决于有关尺度的大小比较和这些大量散射单元（分子）的位置分布。我们知道，可见光波长约为 $\lambda \approx 5\times 10^3\,\text{\AA}$，分子自身线度约为 $a \approx 5\,\text{\AA}$，而通常条件下气体分子间的平均距离约为 $\bar{d} \approx 50\,\text{\AA}$。由此可见，对于气体 $\lambda \gg \bar{d} > a$；而对于液体，则 $\bar{d}$ 更小。在这种散射单元为极小尺度的条件下，其单元散射几乎是全方位的；而如果这大量散射单元的位置分布是规则的，则上述相干叠加的结果使侧向散射光强为零，仅保留沿入射方向照直前进的零级波，这便导致均匀介质中光的直线传播定律；不过，这大量次波与主光波的叠加使零级波相位有所滞后，这导致介质中光波相速小于真空中光速。然而，事实上作为散射单元的这些大量分子处于不停的热运动，而分子的热运动将造成分子密度的局部涨落。换句话说，以微观尺度 $\bar{d}$ 衡量，分子密度是不均匀的，那些局域密度小者相当于透明玻璃板中的一个气泡，那些局域密度大者相当于透明玻璃板上的一小水珠。这些局域或微区就成为一些新的散射源，显然这些散射源的位置是随机分布的且在不断变更，由此导致侧向光强不为零。这类散射称为分子散射。由于分子线度那么小，因之其偶极振子强度也是很小的，故分子散射光强一般说是十分微弱的。但是，当流体物质接近临界态时，其密度起伏的微区变得大于波长，并能维持较长时间，其中处于临界密度附近的液态微区很像一些大的粒子，可以产生显著的散射光强。流体在稍高温度时原本是很透明的，当接近临界温度则突然变得浑浊，像乳液那样。这一现象被称为临界乳光。
+
+（2）微粒散射。若介质中悬浮有微小的微粒，比如大气中的微水珠、沙尘或烟尘，透明液体中的粉末或各种杂质，不论它们是吸收型的、透射型的还是反射型的，它们的存在均改变了入射光波前的振幅分布或相位分布。换句话说，这些微粒均是一个个衍射单元。通常这些微粒线度可达 $a \approx \lambda$ 量级，而微粒间之间距 $d > \lambda$ 或 $d \gg \lambda$。根据衍射光学理论，这些微粒单元的衍射十分显著，几乎是全方位的；而由于微粒间距远大于光波长，且微粒位置是无规分布的，这导致原本互相干扰的衍射波之间的叠加经统计平均回归到非相干叠加，即单元衍射光强的直接累加，从而呈现显著的散射效应。
+
+大颗粒的线度 $a \gg \lambda$，其衍射波几乎可以看作几何光学意义上的反射波和透射波。若均匀透明介质中悬浮有大量的这种大颗粒，则当颗粒间距远大于光波长时，其生成的散射光场就是那些单元反射波和透射波的非相干叠加。其实，粗糙表面的漫反射也可以归属于这类情况。粗糙表面由大量的微面元所形成，这些微面元的倾角和尺寸是无序和无规的，从而造成一个散射光场，故这种粗糙表面也被人们称作散射板或散射屏，它常应用于激光实验、计量技术和摄像术中。
+
+（3）综述。光散射的理论基础是衍射光学和统计光学；散射光场的特性，既取决于散射单元的尺度——它决定了单元衍射因子或单元散射因子，又取决于这大量散射单元之间的平均距离——它决定了这大量单元散射波的叠加最终是相干叠加还是非相干叠加，抑或是部分相干叠加。由此可见散射问题的综合性和复杂性。应当说这里还有一个更深层次的问题，即单元散射因子不仅与单元的尺度和形貌有关（这纯系衍射光学），而且与单元微粒或分子的微观结构和量子状态有关，它决定着单元的次级辐射或称其为感应辐射；将分子散射源看作一个偶极振子，这毕竟是一个最简单的模型。图~\ref{fig:9-16} 显示了几种不同尺度的单元散射的图像。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_16.tex}
+  \caption{单元散射图像。(a) 波长尺度，(b) $a \ll \lambda$，(c) $a \lesssim \lambda$，(d) $a \gg \lambda$}
+  \label{fig:9-16}
+\end{figure}
+
+\subsection{瑞利散射定律}
+
+对于光散射的科学研究始于 19 世纪中叶，廷德尔（Tyndall）1869 年的工作做出了重要贡献，因此某些散射现象也被称为廷德尔效应。随后瑞利（Rayleigh）深入研究了线度远小于波长的微粒散射，解释了天空呈蔚蓝色的原因，并得到了有关散射光强的色效应和角分布规律：
+\begin{equation}
+I(\omega) \propto \omega^4 \propto \frac{1}{\lambda^4}, \tag{9.89}
+\end{equation}
+\begin{equation}
+I(\theta) = I_0(1 + \cos^2\theta), \tag{9.90}
+\end{equation}
+这里，$\theta$ 为散射光方向 $\bm{r}_s$ 与入射光方向之夹角，$I_0$ 为 $\theta = \pi/2$ 即与入射光束正交方向上的散射光强。式~(9.89) 表明，短波蓝光的散射效应强于长波红光的散射，简单言之，前者几乎是后者的 $16$ 倍。人们将散射光强服从以上两条规律的散射直接称为瑞利散射，这两条规律亦被称作瑞利散射的色效应和角分布。除临界乳光现象之外，由分子密度涨落引起的分子散射属于瑞利散射。瑞利散射定律与电动力学中有关偶极振子激发的辐射场的结果是一致的，对此稍加说明如下。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_17.tex}
+  \caption{瑞利散射光强的角分布，图中带箭头的小圆表示旋转对称轴}
+  \label{fig:9-17}
+\end{figure}
+
+参见图~\ref{fig:9-17}(a)，设在外来光的激励下分子感生的电偶极矩为 $p(t) = p_0 \cos\omega t$，它产生的辐射场 $\bm{E}(t), \bm{H}(t)$ 为同频的电磁振荡，其电场幅值 $E_0$ 可表达为
+\[
+E_0(r,\alpha) \propto p_0 \frac{\omega^2}{r}\sin\alpha,
+\]
+其中 $(r,\alpha)$ 分别为场点位置矢量 $\bm{r}_s$ 的距离和方向角（以偶极矩为参考轴）。据此可知，这辐射场平均能流密度即散射光强与光频 $\omega$ 的关系为
+\[
+I_s(\omega) \propto E_0^2(\omega) \propto \omega^4 \propto \frac{1}{\lambda^4},
+\]
+且散射光强的角分布为 $I_s(\alpha) \propto E_0^2(\alpha) \propto \sin^2\alpha$，写成
+\begin{equation}
+I_s(\alpha) = I_0 \sin^2\alpha. \tag{9.91}
+\end{equation}
+这里，常系数 $I_0$ 为一参考值，它表示 $\alpha = \pi/2$ 方向的散射光强。式~(9.91) 表明，在线偏振入射光激励下，瑞利散射的光强角分布具有轴对称性，其对称轴为偶极矩方向轴（如图~\ref{fig:9-17}(b) 中的 $x$ 轴），而沿偶极矩方向即 $\alpha = 0$ 的散射光强为零。
+
+事实上，射入大气层的阳光为自然光，此时感生的分子偶极矩分布于横平面 $(xy)$ 上，且有各种可能的取向，它们彼此间无确定的相位关联。正如我们在分析偏振光干涉问题中曾经采用过的方法，不妨对这一族分子偶极矩作正交分解于 $x$ 轴和 $y$ 轴，分别得到复合偶极矩 $P_x$ 和 $P_y$（且 $P_x = P_y$），再参见图~\ref{fig:9-17}(a)。让我们考察此时方向在 $(\alpha, \beta)$ 的散射光强，这里 $\alpha$ 和 $\beta$ 分别为散射方向 $\bm{r}_s$ 与 $x$ 轴和 $y$ 轴的夹角。根据式~(9.91)，此方向的散射光强应当等于两项之和（非相干叠加）：
+\[
+I_s(\alpha, \beta) = I_1(\alpha) + I_2(\beta) = I_0 \sin^2\alpha + I_0 \sin^2\beta.
+\]
+再根据三角函数公式和方向余弦定理：
+\[
+\sin^2\alpha = 1 - \cos^2\alpha, \qquad \sin^2\beta = 1 - \cos^2\beta, \qquad \cos^2\alpha + \cos^2\beta + \cos^2\theta = 1,
+\]
+其中 $\theta$ 为第三个方向角，亦即散射方向 $\bm{r}_s$ 与 $z$ 轴的夹角，于是 $I_s(\alpha,\beta)$ 转化为以 $\theta$ 为变量的角分布：
+\[
+I_s(\theta) = I_0(1 + \cos^2\theta).
+\]
+这正是瑞利最先给出的式~(9.90)。它表明在自然光入射条件下，散射光强的角分布具有轴对称性，其对称轴为入射光传播方向即 $z$ 轴，如图~\ref{fig:9-17}(c) 所示。
+
+那么，对于由大量无规分布的微粒组成的介质，宏观上观测到的散射光强角分布是否符合式~(9.90) 或 (9.91)？这取决于各微粒散射场之间的相干性，而这个问题又同微粒间的平均距离 $\bar{d}$ 有密切关系。大体上划分：当 $\bar{d} > \lambda$ 时，由于微粒位置的随机分布，致使各微粒散射场之叠加回归到非相干叠加的结果，这意味着宏观上的 $I_s(\theta)$ 很好地符合式~(9.90)；当 $\bar{d} \ll \lambda$ 时，虽然各微粒散射场之间的相位差 $\delta$ 依然是混乱变化的，但起伏量很小，几乎在 $\delta \approx 0$ 附近涨落，这也将导致宏观上的 $I_s(\theta)$ 很好地符合式~(9.90)；难以明晰的是当 $\bar{d} \approx \lambda$ 时，其叠加结果属于部分相干，各微粒散射场之间的相干叠加可能出现明显的相长或相消，导致宏观上的 $I_s(\theta)$ 与式~(9.90) 相比可能有明显的不一致，尤其在某些特定的散射角。
+
+前已述及，在标准状况（$p_0 \approx 1\,\mathrm{atm}$, $T_0 \approx 0^\circ\mathrm{C} \approx 273\,\mathrm{K}$）下，大气分子间的平均距离为 $\bar{d}_0 \approx 50\,\text{\AA} \ll 5000\,\text{\AA} \approx \lambda$。在高空，气压 $p$ 和气温 $T$ 均下降，查考气象学对大气的观测数据（平均值）：
+\begin{align*}
+\text{高空 } h_1 \approx 10\,\mathrm{km}:\quad & p_1 \approx 3\times 10^4\,\mathrm{Pa}, & T_1 &\approx -50^\circ\mathrm{C} \approx 223\,\mathrm{K}, \\
+\text{高空 } h_2 \approx 20\,\mathrm{km}:\quad & p_2 \approx 5\times 10^3\,\mathrm{Pa}, & T_2 &\approx -73^\circ\mathrm{C} \approx 200\,\mathrm{K}.
+\end{align*}
+于是，我们可以根据理想气体状态方程 $p = nk_{\mathrm{B}}T$，估算出高空大气分子数密度 $n$，并进而估算出高空大气分子间的平均距离 $\bar{d}$：
+\[
+n_1 \approx 0.4n_0, \quad \bar{d}_1 = n_1^{-1/3} \approx 1.4\bar{d}_0; \qquad n_2 \approx 0.07n_0, \quad \bar{d}_2 = n_2^{-1/3} \approx 2.5\bar{d}_0.
+\]
+这些数据表明，在地球大气层的广阔范围内，均属于 $\bar{d} \ll \lambda$ 情形，故大气对阳光的分子散射能很好地服从瑞利散射定律。
+
+最后，对于单微粒瑞利散射尚需说明一点：其色效应和角分布应该统一地反映在 $I_s(\omega,\theta)$ 函数中，这意味着式~(9.90)、(9.91) 中的 $I_0$ 应当以 $I_0(\omega)$ 形式显示出来。进一步的理论分析表明，$I_0(\omega)$ 并不简单地正比于 $\omega^4$，它还与单微粒的吸收线 $\omega_0$ 有关；只有当 $\omega_0^2 \gg \omega^2$ 时，才获得 $I_0(\omega) \propto \omega^4$ 结果。在大气层中，对辐射的吸收起主要作用的气体比如氧 $\mathrm{O}_2$、臭氧 $\mathrm{O}_3$ 在紫外谱区均有强吸收峰。故言之，蓝天红太阳起因于大气层中的紫外吸收。
+
+\subsection{瑞利散射光的偏振态}
+
+在线偏振光入射条件下，瑞利散射光仍为线偏振光；而在自然光入射条件下，瑞利散射光一般为部分偏振光，其偏振度随散射角 $\theta$ 而变。这里存在两个特殊方向：$\theta = 0$ 方向，其偏振度为零，即沿入射方向的瑞利散射光仍为自然光；$\theta = \pi/2$ 方向，其偏振度为 $1$，即与入射光束正交方向的瑞利散射光为线偏振光（比如，沿 $x$ 轴方向的散射光其光矢量 $\bm{E} \parallel y$ 轴，而沿 $y$ 轴方向的散射光其光矢量 $\bm{E} \parallel x$ 轴）。图~\ref{fig:9-18} 多方位地显示了瑞利散射光的偏振态，图中原点两个正交振动 $P_x$ 和 $P_y$ 表示在自然光激励下散射微粒所感生的两个复合偶极矩。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_18.tex}
+  \caption{自然光入射时瑞利散射光的偏振态}
+  \label{fig:9-18}
+\end{figure}
+
+瑞利散射光各种偏振态的生成，可由偶极振子模型得以完满地解释，这里最先需要明白的一点内容是，偶极振子辐射场的 $\bm{E}$ 方向沿子午圈的切线方向。由偶极矩 $\bm{p}$ 与场点位矢 $\bm{r}_s$ 构成的平面称为子午面（meridian plane），通过场点并在子午面内的那个圆周称为子午圈。以此为起点，便不难得到如图~\ref{fig:9-18} 所示的瑞利散射光的偏振全貌，其具体分析留待读者自己练习。
+
+\subsection{米氏散射}
+
+瑞利散射定律适用于线度 $a$ 约在 $\lambda/10$ 以下的极小微粒的场合，而不适用于线度 $a$ 在 $10\lambda$ 以上的较大微粒的散射。米（G. Mie，1908 年）和德拜（P. Debye，1909 年）以小球为模型，分析了电磁波的散射。米氏采用金质小球，设其折射率为 $\tilde{n} = 0.57 + \mathrm{i}2.45$，被浸在 $n = 1.33$ 的均匀介质中，并以波长 $\lambda = 550\,\mathrm{nm}$ 的线偏振光入射到这小球上，求解麦克斯韦电磁场方程组，作出一系列数值计算，对小球半径 $a \to 0$ 至 $a \approx 80\text{--}90\,\mu\mathrm{m}$，考察其散射的色效应和角分布。如果以 $ka = 2\pi a/\lambda$ 为参量作描述，则米-德拜散射理论表明，在 $ka < 0.3$ 即 $a < \lambda/20$ 条件下，小球散射的色效应和角分布与瑞利散射定律一致；当 $ka$ 较大时两者有明显的差别。尤其值得注意的是散射的色效应：当 $ka$ 较大时，其散射强度不仅不服从 $\lambda^{-4}$ 反比律，而且几乎不依赖于光波长。人们将较大微粒的散射直接称为米氏散射，以区别于瑞利散射。
+
+蔚蓝的天空和青色的炊烟，均系大量极小微粒引起的大角度瑞利散射所致；而大气中的云团和雾汽，其内含有大量的微小水珠乃至尘埃，它们对阳光的散射系米氏散射，其色效应并不明显，故呈现灰白色；浪花显白色，也是这个道理。由此可见，通过散射光的色效应可估算微粒的大小，而散射光强的角分布也与微粒形状有关。这两点已被应用于对微粒大小、形状和密度的评估和测算。
+
+米氏散射无明显色效应可以从如下角度理解：在微粒衍射效应中长波的衍射角比短波的大，而在偶极散射模型中短波的散射强度比长波的强；对于较大的米氏微粒，这两种相反的色效应彼此互补，便使米氏散射无明显的色效应。
+
+\subsection{拉曼散射}
+
+印度物理学家拉曼（C. V. Raman）因在光散射领域作出的重大贡献而获得 1930 年度诺贝尔物理学奖。通常的瑞利散射和米氏散射中，散射光的频率与入射光频率相同；早在 1923 年 A. G. 斯梅卡尔（Smekal）就从理论上预言，在光的散射过程中若是分子的状态也发生变化，则光与分子交换能量的结果可导致散射光频率发生变化。这种现象首先由拉曼于 1928 年在四氯化碳、苯、冰、水、蒸气等多种物质中发现；同年前苏联学者曼德尔斯塔姆（Mandelstam）和兰茨伯格（Landsberg）也独立地在晶体中发现了这一现象。拉曼散射的特点如下：
+\begin{enumerate}
+  \item[(1)] 在原入射光频率 $\omega_0$ 两侧出现频差为 $\omega_j$ 的若干条伴线：在长波（低频）一侧的频率为 $\omega_0 - \omega_j$，称为红伴线或斯托克斯线（Stokes line）；在短波（高频）一侧的频率为 $\omega_0 + \omega_j$，称为紫伴线或反斯托克斯线（anti-Stokes line），其中 $j = 1, 2, \dots$。通常紫伴线显著地弱于红伴线。
+  \item[(2)] 频差 $\omega_j$ 与入射光频 $\omega_0$ 无关，它们却与散射物质的红外吸收频率一致，这表明散射物质的分子本征振动参与了拉曼散射过程，而与入射光发生了相互作用。
+\end{enumerate}
+
+图~\ref{fig:9-19} 显示了拉曼光谱的示意结构。一般说来，拉曼谱线的强度是相当弱的。图~\ref{fig:9-20} 是测量拉曼光谱的一种实验装置：其中 A 是一汞弧灯，发出高强度的弧光，它被装在一暗箱内，上部有一个与灯管平行的长方形开口；B 是一支盛满水的玻璃管而成为一个柱形透镜，它将弧光聚焦在 C 管的轴上（焦线）；C 管充有散射物质液体或气体，C 管一端面为窗口，散射光通过此窗口射出而进入摄谱仪，C 管另一端被拉成尖角并涂黑，以防止反射光进入摄谱仪；在 C 管上方可以放置一反射镜 R，以增强 C 管内的照明。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_19.tex}
+  \caption{拉曼光谱示意图（参考原书图 9.19）}
+  \label{fig:9-19}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_20.tex}
+  \caption{观测拉曼效应的一种实验装置}
+  \label{fig:9-20}
+\end{figure}
+
+对拉曼效应的理论说明必须依靠量子力学。根据量子物理规律，分子的运动态表现在能量上由一组离散的能级分布描述，分子在一对特定能级 $E_1$ 和 $E_2$ 间的跃迁发射或吸收频率为 $\omega_1$ 的光子，满足跃迁频率条件 $\hbar\omega_1 = E_2 - E_1$。在入射光子能量 $\hbar\omega_0$ 的激励下，分子既可能从 $E_1$ 跃迁至 $E_2$ 而减少散射光子能量，也可能从 $E_2$ 跃迁至 $E_1$ 而增加散射光子能量，其能量方程为
+\[
+\hbar\omega_0 - \hbar\omega_1 = \hbar\omega', \qquad \hbar\omega_0 + \hbar\omega_1 = \hbar\omega'',
+\]
+即
+\begin{equation}
+\omega' = \omega_0 - \omega_1, \qquad \omega'' = \omega_0 + \omega_1. \tag{9.92}
+\end{equation}
+这相当于在分子原有的能级图上又添加了两个虚能级 $E'$ 和 $E''$，如图~\ref{fig:9-21} 所示。其中 (a) 图表示，处于低能级 $E_1$ 上的分子吸收入射光能量 $\hbar\omega_0$ 而向上跃迁到 $E'$ 能级，再由 $E'$ 能级向下跃迁到稍高能级 $E_2$，从而发出频率为 $\omega' = \omega_0 - \omega_1$ 的光子，低于入射光频 $\omega_0$，这便产生了拉曼光谱中的红伴线；(b) 图表示，处于稍高能级 $E_2$ 的分子吸收入射光能量 $\hbar\omega_0$ 而向上跃迁到 $E''$ 能级，再由 $E''$ 能级向下跃迁到低能级 $E_1$，从而发出频率为 $\omega'' = \omega_0 + \omega_1$ 的光子，高于入射光频 $\omega_0$，这便产生了拉曼光谱中的紫伴线即反斯托克斯线。由于低能级 $E_1$ 上的分子布居数大于高能级 $E_2$ 上的分子数，使上述第一过程出现的几率远大于第二过程，这便顺当地解释了反斯托克斯谱线强度显著地弱于斯托克斯线的实验事实。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_21.tex}
+  \caption{示意量子物理学对拉曼效应的说明}
+  \label{fig:9-21}
+\end{figure}
+
+仅从结果上看，电子学中的调幅波可与这里的拉曼效应比拟。我们知道，一高频本机振荡（载波）$A\cos\omega_0 t$，若其振幅被一低频讯号 $\omega_1$ 所调制（$A = a_0 + a_1\cos\omega_1 t$），则其频谱中必然出现 $\omega_0 + \omega_1$ 的和频成分、$\omega_0 - \omega_1$ 的差频成分，以及本机 $\omega_0$ 成分。联系到介质对光的散射，以上调幅波情形就相当于：在外来光频率 $\omega_0$ 的策动下，分子作受迫振动所形成的偶极振子的幅度，受到了分子本征振动（$\omega_1$）的调制。不过，这种调幅模型，无论电子学的还是分子光学的，均无法解释和频成分显著地弱于差频成分的现象。
+
+分子的振动能级差较小，这意味着分子振动光谱在红外波段，而通过拉曼效应将分子振动的红外光频 $\omega_1, \omega_2, \dots$ 转移到可见光频 $\omega_0$ 的两侧，这从理论上和实验技术上看均具有重大的科学价值。基于此而诞生了拉曼光谱仪，它为研究分子结构、分子力和分子动力学提供了一种新的得力工具。在激光出现之前，拉曼光谱学已成为传统光谱学中的一个分支。激光问世以后，由于有了高亮度大强度的激光束的激励，还产生了受激拉曼散射，进一步揭示了光与分子相互作用更深层的非线性效应。
+
+图~\ref{fig:9-22} 示意了四氯化碳（$\mathrm{CCl}_4$）的拉曼光谱图，而图~\ref{fig:9-23} 显示了块状和纳米结构材料中典型的拉曼光谱特征。
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_22.tex}
+  \caption{四氯化碳的拉曼光谱（上部为早期照相干版记录示意，下部为光电方法记录曲线示意；原图见原书 p.457）}
+  \label{fig:9-22}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig9_23.tex}
+  \caption{块状和纳米结构的硅与碳的拉曼光谱特征示意。(a)、(b) 分别为块状硅、碳的光谱；(c)、(d) 分别为硅纳米线和碳纳米管的光谱，呈现峰位红移与展宽不对称特征（原图见原书 p.458）}
+  \label{fig:9-23}
+\end{figure}
+
+% ============================================================
+\section*{习题}
+\addcontentsline{toc}{section}{习题}
+
+\begin{exercise}
+\textbf{9.1}\quad 有一介质其吸收系数 $\alpha$ 为 $0.32\,\mathrm{cm}^{-1}$，透射光强衰减为入射光强的 $10\%$、$20\%$、$50\%$ 和 $80\%$ 时，相应的介质厚度各为多少？
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.2}\quad 一玻璃管长 $3.50\,\mathrm{m}$，内存有标准大气压下的某种气体，其吸收系数为 $0.1650\,\mathrm{m}^{-1}$。
+\begin{enumerate}
+  \item[(1)] 若仅考量这气体的吸收，求出透射光强的百分比。
+  \item[(2)] 若再考量管口玻璃表面的反射，求出透射光强的百分比。设每个玻璃表面的反射率为 $4\%$，并忽略多次反射和干涉。
+\end{enumerate}
+\emph{答：}(1) $56\%$，(2) $52\%$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.3}\quad 某种无色透明玻璃的吸收系数为 $0.10\,\mathrm{m}^{-1}$，用以制成 $5\,\mathrm{mm}$ 厚的玻璃窗。
+\begin{enumerate}
+  \item[(1)] 若仅考量这玻璃的吸收，求出透射光强的百分比。
+  \item[(2)] 若再考量玻璃表面的反射，求出透射光强的百分比。设每个玻璃表面的反射率为 $4\%$，忽略多次反射和干涉。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.4}\quad 人眼能觉察到的最弱光强为地面阳光光强的 $1/10^{18}$，试问潜入多深的海底还能看见亮光？设海水吸收率 $\alpha$ 为 $1.0\,\mathrm{m}^{-1}$。
+
+\emph{答：}$41\,\mathrm{m}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.5}\quad 某玻璃对氦氖激光 $633\,\mathrm{nm}$ 的复折射率为 $\tilde{n} = 1.5 + 5\times 10^{-8}\mathrm{i}$，求出该玻璃的吸收系数，以及这激光束在玻璃中的光速。
+
+\emph{答：}(1) $\alpha = 1\,\mathrm{m}^{-1}$，(2) $2\times 10^8\,\mathrm{m/s}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.6}\quad 1908 年米氏以导体小球为模型建立了微粒对电磁波的散射理论，他设这小球的复折射率为 $\tilde{n} = 0.57 + 2.45\mathrm{i}$，针对真空中波长为 $550\,\mathrm{nm}$ 的光波，这导体材料的吸收系数为多少？若以光强衰减为入射光强的 $1/\mathrm{e}^2$ 作为透射深度的定义，试求光在这导体小球中的透射深度 $d$ 为多少？
+
+\emph{答：}(1) $5.6\times 10^7\,\mathrm{m}^{-1}$，(2) $35\,\mathrm{nm} \approx \lambda/15$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.7}\quad 水银灯光含有两条显著的谱线，一条蓝色 $\lambda = 435.8\,\mathrm{nm}$，另一条绿色 $\lambda = 546.1\,\mathrm{nm}$。某一种光学玻璃对这两波长的折射率分别为 $1.6525$ 和 $1.6245$。
+\begin{enumerate}
+  \item[(1)] 试根据以上数据定出柯西公式的两个常数 $A$ 和 $B$。
+  \item[(2)] 推算出这种玻璃对钠黄光 $\lambda_{\mathrm{D}} = 589.3\,\mathrm{nm}$ 的折射率。
+  \item[(3)] 进一步导出这种玻璃在钠黄光附近的色散率 $\mathrm{d}n/\mathrm{d}\lambda$。
+  \item[(4)] 钠黄光为双线结构，含 $\lambda_1 = 589.0\,\mathrm{nm}$ 和 $\lambda_2 = 589.6\,\mathrm{nm}$。试估算这两种波长的光在该玻璃中的相速之差 $\Delta v$ 与平均相速 $\bar{v}$ 之比值（数量级）；同时算出双线所形成的波包的群速 $v_{\mathrm{g}}$ 及其与 $\bar{v}$ 之比值（数量级）。
+\end{enumerate}
+\emph{答：}(1) $A = 1.575, B = 1.464\times 10^4\,\mathrm{nm}^2$；(2) $n_{\mathrm{D}} = 1.617$；(3) $(\mathrm{d}n/\mathrm{d}\lambda)_{\mathrm{D}} = -1.43\times 10^{-4}/\mathrm{nm}$；(4) $\Delta v/\bar{v} \approx 5\times 10^{-4}$，$v_{\mathrm{g}} \approx 0.95\bar{v}$，$(v_{\mathrm{g}} - \bar{v})/\bar{v} \approx -5\times 10^{-2}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.8}\quad 依据正文图~\ref{fig:9-3}(b) 中显示的水晶的正常色散曲线 $n(\lambda)$： % TODO: OCR待核对 (p.459) 图9.3(b) 实际曲线读取值需对照原书
+\begin{enumerate}
+  \item[(1)] 较精确地定出水晶对紫光 $\lambda = 400\,\mathrm{nm}$ 的折射率和色散率 $\mathrm{d}n/\mathrm{d}\lambda$。
+  \item[(2)] 若一波包其中心波长为 $400\,\mathrm{nm}$，它传播于水晶中的群速 $v_{\mathrm{g}}$ 为多少？
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.9}\quad 用折射法测得二硫化碳的折射率为：对 $\lambda = 527\,\mathrm{nm}$，$n = 1.642$；对 $589\,\mathrm{nm}$，$n = 1.629$；对 $656\,\mathrm{nm}$，$n = 1.620$。试求波长为 $589\,\mathrm{nm}$ 附近的光在二硫化碳中的相速 $v_{\mathrm{p}}$ 和群速 $v_{\mathrm{g}}$。
+
+\emph{答：}(1) $v_{\mathrm{p}} = 1.84\times 10^8\,\mathrm{m/s}$，(2) $v_{\mathrm{g}} = 1.74\times 10^8\,\mathrm{m/s}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.10}\quad 波长为 $0.67\,\mathrm{nm}$ 的 X 射线由真空入射到某种玻璃时，不发生全反射的最小掠射角为 $0.1^\circ$。试确定该玻璃对这 X 射线的折射率。
+
+\emph{答：}$n = 0.999\,998\,4$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.11}\quad 一棱镜的顶角为 $50^\circ$，其所用的玻璃材料的色散可由二常数的柯西公式给予描述，且 $A = 1.54$，$B = 4.653\times 10^3\,\mathrm{nm}^2$：
+\begin{enumerate}
+  \item[(1)] 求此棱镜对波长为 $550\,\mathrm{nm}$ 光束的最小偏向角 $\delta_{\mathrm{m}}$。
+  \item[(2)] 求对此波长且调节到 $\delta_{\mathrm{m}}$ 条件下该棱镜的角色散 $\mathrm{d}\delta_{\mathrm{m}}/\mathrm{d}\lambda$。
+  \item[(3)] 设该棱镜主截面的底边长 $B_0$ 为 $6\,\mathrm{cm}$，求出该棱镜对 $550\,\mathrm{nm}$ 光的色分辨本领 $\lambda/\Delta\lambda_{\mathrm{m}}$，以及相应的可分辨的最小波长间隔 $\Delta\lambda_{\mathrm{m}}$。
+\end{enumerate}
+\emph{答：}(1) $\delta_{\mathrm{m}} \approx 32^\circ$；(2) $|\mathrm{d}\delta_{\mathrm{m}}/\mathrm{d}\lambda| \approx 6.3\times 10^{-5}\,\mathrm{rad/nm}$；(3) $R_{\mathrm{p}} \approx 3.4\times 10^3$，$\Delta\lambda_{\mathrm{m}} \approx 1.6\,\text{\AA}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.12}\quad 自由电子气对电磁波的色散关系为
+\[
+n^2(\omega) = 1 - \frac{\omega_{\mathrm{p}}^2}{\omega^2},
+\]
+其中 $\omega_{\mathrm{p}}$ 为一特征频率，可视为一常数。
+\begin{enumerate}
+  \item[(1)] 试导出其色散关系的又一形式：
+  \[
+  \omega^2(k) = c^2 k^2 + \omega_{\mathrm{p}}^2.
+  \]
+  \item[(2)] 进而证明电磁波在自由电子气中的相速 $v$ 与群速 $v_{\mathrm{g}}$ 之乘积为一常数：
+  \[
+  v\cdot v_{\mathrm{g}} = c^2 \qquad (c\text{ 为真空中光速}).
+  \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.13}\quad 正文 9.5 节以谱密度函数为高斯线型的波包作对象，并计及二阶色散效应 $\ddot{\omega}$，而逐一导出波包中心速度 $v_0$、波包展宽 $\Delta x(t)$ 和波包前沿速度即讯号速度 $v_{\mathrm{f}}$。建议试以谱密度函数为方垒线型的波包作对象，依次导出 $v_0$、$\Delta x(t)$ 和 $v_{\mathrm{f}}$ 公式。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.14}\quad 用氩离子激光其波长为 $488.0\,\mathrm{nm}$ 照射金刚石，发现其散射光的波长中除 $488.0\,\mathrm{nm}$ 谱线外，还有 $\lambda'' = 458.21\,\mathrm{nm}$ 和 $\lambda' = 521.92\,\mathrm{nm}$ 两条拉曼谱线。问：金刚石的拉曼特征频移为多少（用波数 $\mathrm{cm}^{-1}$ 表示）？
+
+\emph{答：}$1332\,\mathrm{cm}^{-1}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.15}\quad 苯（$\mathrm{C}_6\mathrm{H}_6$）的拉曼光谱中较强的谱线与入射光的波数差分别有 $607\,\mathrm{cm}^{-1}$、$992\,\mathrm{cm}^{-1}$、$1178\,\mathrm{cm}^{-1}$、$1586\,\mathrm{cm}^{-1}$、$3047\,\mathrm{cm}^{-1}$ 和 $3062\,\mathrm{cm}^{-1}$。现以氩离子激光其波长为 $488\,\mathrm{nm}$ 入射，试计算靠近 $488\,\mathrm{nm}$ 谱线两侧前三个斯托克斯谱线和反斯托克斯谱线的波长。
+
+\emph{答：}(1) $502.9\,\mathrm{nm}$, $474.0\,\mathrm{nm}$；(2) $512.8\,\mathrm{nm}$, $465.5\,\mathrm{nm}$；(3) $517.8\,\mathrm{nm}$, $461.5\,\mathrm{nm}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.16}\quad 一个长 $30\,\mathrm{cm}$ 的管中充有含烟的气体，它能通过 $60\%$ 的光强，而将烟尘完全去除后，则可透过 $92\%$ 的光强。设烟尘对光只有散射而无吸收，试求出气体的吸收系数 $\alpha_{\mathrm{a}}$ 和烟尘的散射系数 $\alpha_{\mathrm{s}}$。
+
+\emph{答：}(1) $\alpha_{\mathrm{a}} = 2.78\times 10^{-3}\,\mathrm{cm}^{-1}$；(2) $\alpha_{\mathrm{a}} + \alpha_{\mathrm{s}} = 17\times 10^{-3}\,\mathrm{cm}^{-1}$，$\alpha_{\mathrm{s}} = 14.2\times 10^{-3}\,\mathrm{cm}^{-1}$。
+\end{exercise}
+
+\begin{exercise}
+\textbf{9.17}\quad 试在坐标纸上绘制出一条反映瑞利散射强度与波长关系的曲线。建议横坐标上波长值分别取 $300\,\mathrm{nm}$、$350\,\mathrm{nm}$、$400\,\mathrm{nm}$、$450\,\mathrm{nm}$、$550\,\mathrm{nm}$、$650\,\mathrm{nm}$、$750\,\mathrm{nm}$；纵坐标上选取 $300\,\mathrm{nm}$ 时的瑞利散射强度（相对值）为 $1$。
+\end{exercise}

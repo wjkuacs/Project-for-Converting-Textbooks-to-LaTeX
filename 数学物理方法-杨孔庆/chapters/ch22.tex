@@ -1,0 +1,911 @@
+\chapter{变分原理}
+
+\section{泛函的极值}
+
+\begin{definition}[泛函的极值]
+若泛函 $F[y(x)]$ 对与 $y=y_0(x)$ 接近的宗量 $y(x)$，都有
+\begin{equation}
+  \Delta F = F[y(x)] - F[y_0(x)] \geqslant 0, \tag{22.1.1}
+\end{equation}
+则称泛函 $F[y(x)]$ 在 $y=y_0(x)$ 上达到极小值.
+
+同样，若都有
+\begin{equation}
+  \Delta F = F[y(x)] - F[y_0(x)] \leqslant 0, \tag{22.1.2}
+\end{equation}
+则称泛函 $F[y(x)]$ 在 $y=y_0(x)$ 上达到极大值.
+\end{definition}
+
+\begin{theorem}
+如果具有变分的泛函 $F[y(x)]$ 在 $y=y_0(x)$ 达到极值（极大值或极小值），则在 $y=y_0(x)$ 上有
+\begin{equation}
+  \delta F[y_0(x)] = 0. \tag{22.1.3}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+取
+\begin{align}
+  y(x,\alpha) &= y_0(x) + \alpha \delta y(x) \nonumber\\
+              &= y_0(x) + \alpha\bigl[y(x) - y_0(x)\bigr], \tag{22.1.4}
+\end{align}
+即 $y(x,\alpha)$ 为由 $\alpha\in[0,1]$ 所确定的与 $y_0(x)$ 接近的一族函数，且有
+\begin{equation}
+  y(x,\alpha)\big|_{\alpha=0} = y_0(x), \qquad y(x,\alpha)\big|_{\alpha=1} = y(x). \tag{22.1.5}
+\end{equation}
+因此，可以把泛函 $F[y(x,\alpha)]$ 看成参数 $\alpha$ 的函数 $\varphi(\alpha)$：
+\begin{align}
+  F[y(x,\alpha)] &= F[y_0(x) + \alpha \delta y(x)] \nonumber\\
+                 &= \varphi(\alpha). \tag{22.1.6}
+\end{align}
+对这一 $\alpha$ 的函数（即泛函 $F[y(x,\alpha)]$）要取极值，必须有 $\varphi'(\alpha)=0$，即
+\begin{equation}
+  \frac{\partial}{\partial\alpha} F[y_0(x) + \alpha \delta y(x)] = 0. \tag{22.1.7}
+\end{equation}
+由假定，泛函 $F[y(x)]$ 在 $y=y_0(x)$ 上达到极值，即 $\alpha=0$ 时 $y(x,\alpha)=y_0(x)$，故有
+\begin{equation}
+  \left.\frac{\partial}{\partial\alpha} F[y_0(x) + \alpha \delta y(x)]\right|_{\alpha=0} = 0. \tag{22.1.8}
+\end{equation}
+由 (21.2.10) 式可知，
+\[
+  \delta F[y_0(x)] = 0.
+\]
+\end{proof}
+
+\section{变分原理、Euler--Lagrange（欧拉-拉格朗日）方程}
+
+在本节中，我们利用上节中的定理，来研究一类简单泛函的极值问题. 我们仅考虑如下以定积分形式出现的这一类简单泛函 $I[y(x)]$：
+\begin{equation}
+  I[y(x)] = \int_{x_A}^{x_B} f(x, y, y')\,\mathrm{d}x, \tag{22.2.1}
+\end{equation}
+其中 $f(x,y,y')$ 的函数形式为已知的，且 $f(x,y,y')$ 对其宗量 $x,y(x),y'(x)$ 具有二阶连续的偏导数，同时对 $x_A,x_B$，有 $y(x_A)=y_A$ 和 $y(x_B)=y_B$ 都是已知的，即在 $x$--$y$ 平面上 $(x_A,y_A)$ 和 $(x_B,y_B)$ 两点是固定的（图 22.2.1）. 我们要研究，当泛函 $I[y]$ 取极值时，$y(x)$ 所必须满足的微分方程.
+
+我们引入单参数比较函数族 $\bar{y}(x,\alpha)$，且 $\bar{y}(x,\alpha)$ 满足下列三个条件：
+
+\noindent\textbf{(1)}\quad $\bar{y}(x_A,\alpha)=y(x_A)=y_A$，$\bar{y}(x_B,\alpha)=y(x_B)=y_B$，对所有 $\alpha$ 都成立.
+
+\noindent\textbf{(2)}\quad $\bar{y}(x,0)=y(x)$ 为所期望的极值函数.
+
+\noindent\textbf{(3)}\quad $\bar{y}(x,\alpha)$ 及其对 $x,\alpha$ 的一、二阶偏微商都是连续函数.
+
+\begin{center}
+  \input{figures/tikz/fig22_2_1.tex}
+  \captionof{figure}{比较函数族与固定端点}
+  \label{fig:22.2.1}
+\end{center}
+
+因此，由比较函数所构成的泛函
+\begin{equation}
+  I(\alpha) = \int_{x_A}^{x_B} f\!\left[x, \bar{y}(x,\alpha), \frac{\partial}{\partial x}\bar{y}(x,\alpha)\right]\mathrm{d}x. \tag{22.2.2}
+\end{equation}
+由上节的定理可知，要使泛函 $I(\alpha)$ 在 $\bar{y}=y$ 时取极值的必要条件为
+\[
+  \left.\frac{\mathrm{d}}{\mathrm{d}\alpha} I(\alpha)\right|_{\alpha=0} = 0.
+\]
+这一条件便是对 (22.2.1) 式的泛函 $I[y(x)]$ 的变分为零，即 $\delta I[y(x)]=0$，亦可写成
+\begin{equation}
+  \delta I[y(x)] = \left.\frac{\mathrm{d}}{\mathrm{d}\alpha} I(\alpha)\right|_{\alpha=0} = 0. \tag{22.2.3}
+\end{equation}
+
+在这一条件下我们将导出泛函 $I[y(x)]$ 的宗量 $y(x)$ 满足的运动方程. 由
+\begin{align}
+  \frac{\mathrm{d}I(\alpha)}{\mathrm{d}\alpha}
+  &= \int_{x_A}^{x_B} \left[\frac{\partial f}{\partial\bar{y}}\cdot\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha} + \frac{\partial f}{\partial\bar{y}'}\cdot\frac{\mathrm{d}\bar{y}'}{\mathrm{d}\alpha}\right]\mathrm{d}x \nonumber\\
+  &= \int_{x_A}^{x_B} \left[\frac{\partial f}{\partial\bar{y}}\cdot\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha} + \frac{\partial f}{\partial\bar{y}'}\cdot\frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\right)\right]\mathrm{d}x. \tag{22.2.4}
+\end{align}
+对上式右端积分的第二项进行分部积分：
+\[
+  \int_{x_A}^{x_B} \frac{\partial f}{\partial\bar{y}'}\cdot\frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\right)\mathrm{d}x
+  = \left.\frac{\partial f}{\partial\bar{y}'}\cdot\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\right|_{x_A}^{x_B}
+  - \int_{x_A}^{x_B} \frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\cdot\frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\partial f}{\partial\bar{y}'}\right)\mathrm{d}x.
+\]
+由于 $\bar{y}(x_A,\alpha)=y_A$，$\bar{y}(x_B,\alpha)=y_B$，即在 $x=x_A$ 和 $x=x_B$ 处，$\bar{y}(x_A,\alpha)$ 和 $\bar{y}(x_B,\alpha)$ 对于 $\alpha$ 而言都是常数，故它们的微商为零，即 $\left.\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\right|_{x_A}=\left.\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\right|_{x_B}=0$，故上式右端的第一项为零. 因此可得
+\begin{equation}
+  \frac{\mathrm{d}I(\alpha)}{\mathrm{d}\alpha}
+  = \int_{x_A}^{x_B} \left[\frac{\partial f}{\partial\bar{y}} - \frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\partial f}{\partial\bar{y}'}\right)\right]\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\,\mathrm{d}x. \tag{22.2.5}
+\end{equation}
+由 (22.2.3) 式可知
+\begin{align}
+  \delta I[y(x)] &= \left.\frac{\mathrm{d}}{\mathrm{d}\alpha} I(\alpha)\right|_{\alpha=0} \nonumber\\
+  &= \int_{x_A}^{x_B} \left[\frac{\partial f}{\partial\bar{y}} - \frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\partial f}{\partial\bar{y}'}\right)\right]_{\alpha=0} \left[\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\right]_{\alpha=0}\mathrm{d}x = 0. \tag{22.2.6}
+\end{align}
+由 $\bar{y}(x,\alpha)$ 所满足的条件可知，$\bar{y}(x,\alpha)\big|_{\alpha=0}=y(x)$，$\bar{y}'(x,\alpha)\big|_{\alpha=0}=y'(x)$，且令 $\left.\frac{\mathrm{d}\bar{y}}{\mathrm{d}\alpha}\right|_{\alpha=0}=\eta(x)$. $\eta(x)$ 的性质由 $\bar{y}(x,\alpha)$ 满足的条件可知，除在 $x=x_A$ 和 $x=x_B$ 处为零外，在其自变量 $x$ 区域中为连续可微函数，是个不恒为零的任意函数. 因此由 (22.2.6) 式可知当 $\delta I[y(x)]=0$ 时，即导出 $y(x)$ 所满足的方程
+\begin{equation}
+  \frac{\partial f}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\partial f}{\partial y'}\right) = 0. \tag{22.2.7}
+\end{equation}
+这一方程称为 Euler--Lagrange 方程，它是 Euler 在 1744 年首先导出的. 一般情况下方程 (22.2.7) 是一个二阶常微分方程.
+
+通常我们把泛函取极值时，由泛函的变分为零可导出泛函宗量函数所满足的方程，这一原理称为变分原理.
+
+通过解 Euler--Lagrange 方程，我们可得到具体的 $y(x)$ 的形式，它是 (22.2.1) 式的泛函 $I[y(x)]$ 取得极值时期望的 $y(x)$ 的具体函数形式.
+
+\begin{example}
+对泛函极值问题的研究，一个著名的问题就是 1696 年 J. Bernoulli（伯努利）所提出的最速降线问题. 下面介绍此问题：
+
+在垂直平面内给定两点 $A$ 和 $B$，一质量为 $m$ 的物体在重力作用下，由 $A$ 沿轨道无摩擦地下滑至 $B$. 要求出由 $A$ 滑至 $B$ 所用时间最少的轨道.
+\end{example}
+
+\begin{proof}[解]
+如图 22.2.2，$A$ 为坐标原点，取定 $x$ 轴和 $y$ 轴（$y$ 轴向下），假设物体 $m$ 的初始速度为零，设所求的轨道为 $y=y(x)$，$m$ 沿轨道的速率为 $v=\frac{\mathrm{d}s}{\mathrm{d}t}$，$\mathrm{d}s$ 为轨道 $y(x)$ 的弧元.
+
+\begin{center}
+  \input{figures/tikz/fig22_2_2.tex}
+  \captionof{figure}{最速降线问题}
+  \label{fig:22.2.2}
+\end{center}
+
+由几何的关系可得
+\begin{align}
+  \mathrm{d}s^2 &= \mathrm{d}x^2 + \bigl(\mathrm{d}y(x)\bigr)^2 = (1 + y'^2)\,\mathrm{d}x^2, \nonumber\\
+  \mathrm{d}s &= \sqrt{1 + y'^2}\,\mathrm{d}x. \tag{22.2.8}
+\end{align}
+由牛顿力学可知
+\begin{align}
+  \frac{1}{2}mv^2 &= mgy, \nonumber\\
+  v &= \sqrt{2gy}. \tag{22.2.9}
+\end{align}
+则可得物体 $m$ 由 $A\to B$ 下滑的时间为
+\begin{equation}
+  T = \int_A^B \frac{\mathrm{d}s}{v} = \frac{1}{\sqrt{2g}} \int_{x_A=0}^{x_B} \sqrt{\frac{1+y'^2}{y}}\,\mathrm{d}x. \tag{22.2.10}
+\end{equation}
+这就变成求上式泛函 $T[y(x)]$ 的极小值问题.
+
+用变分原理来求这一极值问题，由泛函 (22.2.1) 式的形式可知，此问题中的 $f(x,y,y')$ 为
+\begin{equation}
+  f = \sqrt{\frac{1+y'^2}{y}}. \tag{22.2.11}
+\end{equation}
+函数 $f$ 中不显含 $x$. 对于不显含 $x$ 的 $f$，我们可采取如下的方法，观察 $y'\frac{\partial f}{\partial y'} - f$ 这个量，对 $x$ 求微商：
+\begin{align}
+  \frac{\mathrm{d}}{\mathrm{d}x}\!\left(y'\frac{\partial f}{\partial y'} - f\right)
+  &= y''\frac{\partial f}{\partial y'} + y'\frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\partial f}{\partial y'}\right) - \frac{\partial f}{\partial x} - \frac{\partial f}{\partial y}y' - \frac{\partial f}{\partial y'}y'' \nonumber\\
+  &= -y'\left[\frac{\partial f}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\partial f}{\partial y'}\right)\right], \tag{22.2.12}
+\end{align}
+其中 $\frac{\partial f}{\partial x}=0$，等式右端括号内为 Euler--Lagrange 方程的左端，故为零.
+
+因此由方程 (22.2.12) 可看出，对于不显含 $x$ 的函数 $f$，有方程
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}x}\!\left(y'\frac{\partial f}{\partial y'} - f\right) = 0 \tag{22.2.13}
+\end{equation}
+与 Euler--Lagrange 方程等价. 可得
+\begin{equation}
+  y'\frac{\partial f}{\partial y'} - f = C, \qquad C \text{ 为常数}. \tag{22.2.14}
+\end{equation}
+这一方程对所有 $f$ 不显含 $x$ 的泛函 (22.2.1) 式的求极值问题都是满足的.
+
+对最速降线问题，把 $f$ 的形式 (22.2.11) 式代入方程 (22.2.14) 式，有
+\begin{equation}
+  \frac{y'^2}{\sqrt{y(1+y'^2)}} - \sqrt{\frac{1+y'^2}{y}} = C. \tag{22.2.15}
+\end{equation}
+令 $C^2 = \frac{1}{2a}$，$a>0$，由上式方程可得
+\begin{equation}
+  y' = \sqrt{\frac{2a-y}{y}}. \tag{22.2.16}
+\end{equation}
+积分可得
+\begin{equation}
+  x - x_0 = \int \sqrt{\frac{y}{2a-y}}\,\mathrm{d}y, \tag{22.2.17}
+\end{equation}
+其中 $x_0$ 为积分常数. 取变量代换
+\begin{equation}
+  y = a(1 - \cos\theta), \tag{22.2.18}
+\end{equation}
+则有
+\[
+  x - x_0 = 2a \int \sin^2\frac{\theta}{2}\,\mathrm{d}\theta = a(\theta - \sin\theta),
+\]
+即
+\begin{equation}
+  x = a(\theta - \sin\theta) + x_0. \tag{22.2.19}
+\end{equation}
+以参数 $\theta$ 表示的 (22.2.18) 式和 (22.2.19) 式，就是最速降线问题所满足的轨道. 这是一个旋轮线（即摆线）的方程，是由半径为 $a$ 的圆周上一个固定点运动而生成，该圆周在 $x$ 轴下方沿 $x$ 轴作纯滚动. 只存在一条旋轮线通过原点即 $(x_A,y_A)$ 点和另一固定点 $(x_B,y_B)$ 点，由这两点的值（即边条件）定出常数 $a$ 和 $x_0$ 就可定出此摆线. 因此 Bernoulli 所提出的最速降线问题的轨道是一条旋轮线.
+\end{proof}
+
+下面讨论具有多个一元函数的泛函的变分. 若泛函 $I[y]$ 具有如下的形式：
+\begin{equation}
+  I = \int_{x_A}^{x_B} f(x, y_1, y_2, \dots, y_n;\, y_1', y_2', \dots, y_n')\,\mathrm{d}x, \tag{22.2.20}
+\end{equation}
+泛函 $I[y]$ 依赖于 $n$ 个函数 $y_1(x), y_2(x), \dots, y_n(x)$ 及其微商 $y_1'(x), y_2'(x), \dots, y_n'(x)$.
+
+我们要求当泛函 $I[y]$ 取得极值时，确定函数 $y_1(x), y_2(x), \dots, y_n(x)$ 的具体形式，并要求它们满足
+\begin{equation}
+  y_i(x_A) = y_{iA}, \qquad y_i(x_B) = y_{iB}, \qquad i = 1,2,\dots,n. \tag{22.2.21}
+\end{equation}
+这就是要对 $\delta I=0$，并满足上述条件时，求出 $y_1(x),\dots,y_n(x)$ 所满足的方程.
+
+可同样采取本节前面导出 Euler--Lagrange 方程的方法，引入 $n$ 个比较函数 $\bar{y}_i(x,\alpha_i)$，$i=1,2,\dots,n$，然后先假设 $n-1$ 个 $y_j(x)$ 已给出了使泛函达到极值的形式，对 $n-1$ 个之外的第 $i$ 个函数 $y_i(x)$ 采取进行变分使泛函取极值的方法，得到 $y_i(x)$ 满足的 Euler--Lagrange 方程. 按这样的程序进行，可得到一组 $n$ 个 Euler--Lagrange 方程组：
+\begin{equation}
+  \frac{\partial f}{\partial y_i} - \frac{\mathrm{d}}{\mathrm{d}x}\!\left(\frac{\partial f}{\partial y_i'}\right) = 0, \qquad i = 1,2,\dots,n, \tag{22.2.22}
+\end{equation}
+即求得了泛函 (22.2.20) 式取极值时，$y_1(x),y_2(x),\dots,y_n(x)$ 所满足的微分方程组.
+
+这一方程组同样也称为 Euler--Lagrange 方程. Euler--Lagrange 方程（有时只称 Euler 方程）是整个分析力学的基础.
+
+\section{Hamilton（哈密顿）原理}
+
+在分析力学（亦称 Lagrange 力学）中，一个经典力学体系由广义坐标 $q_1(t), q_2(t), \dots, q_n(t)$ 来描述，这一系统具有动能 $T(q_i,\dot{q}_i)$ 和势能 $V(q_i,t)$，其中 $\dot{q}_i = \frac{\mathrm{d}}{\mathrm{d}t}q_i(t)$，$i=1,2,\dots,n$. 则这一体系的拉氏量（Lagrangian）定义为
+\begin{equation}
+  L(q_i, \dot{q}_i, t) = T(q_i, \dot{q}_i) - V(q_i, t), \qquad i = 1,2,\dots,n. \tag{22.3.1}
+\end{equation}
+考虑体系在任意的固定时间 $t_A$ 和 $t_B$（$t_A < t_B$）这段时间内运动，当 $q_i(t_A)$ 和 $q_i(t_B)$（$i=1,2,\dots,n$）给定，则可由体系的拉氏量构造该条件下力学体系的泛函，亦称为力学体系的作用量，记为 $I$：
+\begin{equation}
+  I = \int_{t_A}^{t_B} L(q_i, \dot{q}_i, t)\,\mathrm{d}t, \qquad i = 1,2,\dots,n. \tag{22.3.2}
+\end{equation}
+
+Hamilton 原理指出：这一力学体系的运动应使得该力学体系的作用量 (22.3.2) 式取极值. 因此，在物理学中，通常把 Hamilton 原理称为最小作用量原理.
+
+按照 Hamilton 原理，由上一节变分原理的讨论，力学体系的运动所满足的微分方程，应由 (22.3.2) 式的作用量变分为零给出，即由 $\delta I=0$ 和 (22.2.22) 式，我们可得力学体系满足的运动方程
+\begin{equation}
+  \frac{\partial L}{\partial q_i} - \frac{\mathrm{d}}{\mathrm{d}t}\!\left(\frac{\partial L}{\partial\dot{q}_i}\right) = 0, \qquad i = 1,2,\dots,n. \tag{22.3.3}
+\end{equation}
+这组运动方程称为 Lagrange 方程，它是 $n$ 个联立的二阶微分方程组. 由它可得出具体的 $q_i(t)$（$i=1,2,\dots,n$），其中 $2n$ 个积分常数由所给定的 $q_i(t_A)$ 和 $q_i(t_B)$ 来确定. 这就给出了描述这一力学体系的 $n$ 个广义坐标随时间的变化关系，也就给出了整个力学体系的具体运动形式.
+
+当力学体系的拉氏量 $L$ 不显含 $t$ 时，即 (22.3.1) 式中的 $V=V(q_i)$ 时，则由上一节中讨论的 (22.2.14) 式（由对应关系 $L\leftrightarrow f$，$q(t)\leftrightarrow y(x)$，$t\leftrightarrow x$）可得
+\begin{equation}
+  \frac{\partial L}{\partial\dot{q}_i}\dot{q}_i - L = E, \qquad i \text{ 求和}, \quad i:1\to n, \tag{22.3.4}
+\end{equation}
+$E$ 为常数.
+
+由于 $V=V(q_i)$ 与 $t$ 无关，这是保守力场的条件，故对 (22.3.1) 式所定义的 $L$，有
+\begin{equation}
+  \frac{\partial L}{\partial\dot{q}_i}\dot{q}_i = \frac{\partial T}{\partial\dot{q}_i}\dot{q}_i. \tag{22.3.5}
+\end{equation}
+一般情况下，动能 $T(q_i,\dot{q}_i)$ 具有如下形式：
+\[
+  T = a_{ij}\dot{q}_i\dot{q}_j, \qquad a_{ij} = a_{ji}, \quad i,j = 1,2,\dots,n \text{ 求和},
+\]
+$a_{ij}$ 为系数，即可得
+\begin{equation}
+  \frac{\partial T}{\partial\dot{q}_i}\dot{q}_i = 2T. \tag{22.3.6}
+\end{equation}
+因此，由 (22.3.4) 式和 $L=T-V$ 可得
+\begin{equation}
+  2T - L = T + V = E. \tag{22.3.7}
+\end{equation}
+即当 $L$ 不显含时间 $t$ 时，常数 $E$ 为这一力学体系的总能量，是一个守恒量，也就是在保守力场中力学体系的机械能是守恒的.
+
+\begin{example}
+一质量为 $m$ 的质点，在 $V(x)=\frac{1}{2}kx^2$（$k>0$）的势场中，在 $t_A=0$ 和 $t_B=t_1$ 这一时间段内运动，已知 $x_A=x(t_A)=x_0$，$x_B=x(t_1)=x_1$，求此质点的运动.
+\end{example}
+
+\begin{proof}[解]
+我们知道，这是一个典型的一维谐振子的运动，动能 $T$ 和势能 $V$ 如下：
+\begin{equation}
+  T = \frac{1}{2}m\dot{x}^2, \qquad V = \frac{1}{2}kx^2. \tag{22.3.8}
+\end{equation}
+这一体系的拉氏量为
+\begin{equation}
+  L = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2. \tag{22.3.9}
+\end{equation}
+在已知条件下的泛函为
+\begin{equation}
+  I = \int_0^{t_1} L\,\mathrm{d}t = \int_0^{t_1}\left(\frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2\right)\mathrm{d}t. \tag{22.3.10}
+\end{equation}
+由 $\delta I=0$，得到体系的运动方程
+\begin{align*}
+  \frac{\partial L}{\partial x} - \frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{x}} &= 0, \\
+  -kx - m\ddot{x} &= 0,
+\end{align*}
+即
+\begin{equation}
+  \ddot{x} + \omega^2 x = 0, \qquad \omega^2 = \frac{k}{m}. \tag{22.3.11}
+\end{equation}
+这就是线性谐振子的运动方程，可得解
+\begin{equation}
+  x = A\cos(\omega t + \delta), \tag{22.3.12}
+\end{equation}
+其中 $A$ 和 $\delta$ 为积分常数，由 $x(0)=x_0$ 和 $x(t_1)=x_1$ 而定. 把 $x_0$ 和 $x_1$ 代入解 (22.3.12) 式中，有
+\begin{align}
+  x_0 &= A\cos\delta, \tag{22.3.13} \\
+  x_1 &= A\cos(\omega t_1 + \delta) = A(\cos\omega t_1\cos\delta - \sin\omega t_1\sin\delta). \tag{22.3.14}
+\end{align}
+两式相除，消去 $A$ 可得
+\[
+  \frac{x_1}{x_0} = \cos\omega t_1 - \sin\omega t_1\tan\delta,
+\]
+可得
+\begin{align}
+  \delta &= \arctan\!\left(\cot\omega t_1 - \frac{1}{\sin\omega t_1}\cdot\frac{x_1}{x_0}\right), \tag{22.3.15} \\
+  A &= \frac{x_0}{\cos\delta} = x_0\cdot\frac{1}{\cos\!\left[\arctan\!\left(\cot\omega t_1 - \frac{1}{\sin\omega t_1}\cdot\frac{x_1}{x_0}\right)\right]}. \tag{22.3.16}
+\end{align}
+同时可知，总能量 $E$ 守恒：
+\begin{equation}
+  E = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}kx^2. \tag{22.3.17}
+\end{equation}
+把 $\delta$ 和 $A$ 的值代入 $x$ 的表达式 (22.3.12) 和上式中即可得 $E$.
+\end{proof}
+
+\section{Hamilton 泛函和正则方程}
+
+上一节的 Hamilton 原理，在分析力学和量子物理中有着广泛的应用，在本课程只介绍基本原理，而不多涉及应用举例. 在本节中我们要介绍与由 Hamilton 原理所得的 Lagrange 方程并行的另一种力学体系的描述形式，即 Hamilton 力学的正则形式. 虽然它并不出于变分原理，但它与广泛的变分有密切的关系，同时它在量子物理学中也有广泛的应用. 因此我们在此简单介绍 Hamilton 力学中正则方程的导出.
+
+上一节中我们定义了一个经典力学体系的拉氏量 (22.3.1)、作用量 (22.3.2) 和由 Hamilton 原理所导出的运动方程 (22.3.3). 由此我们可以定义与这一力学体系的广义坐标 $q_i(t)$ 相对应的广义动量 $p_i(t)$：
+\begin{equation}
+  p_i(t) = \frac{\partial L}{\partial\dot{q}_i(t)}. \tag{22.4.1}
+\end{equation}
+则 $\bigl(p_i(t), q_i(t);\, i=1,2,\dots,n\bigr)$ 可构成这一力学体系的广义相空间. 在这个 $2n$ 维相空间上，我们可以定义这一体系的 Hamilton 泛函 $H$（通常称为力学体系的 Hamilton 函数，或简称 Hamilton 量）：
+\begin{equation}
+  H = p_i\dot{q}_i - L, \tag{22.4.2}
+\end{equation}
+其中 $L$ 为 (22.3.1) 式所定义. 当我们对泛函 $H$ 进行变分时，
+\begin{align}
+  \delta H &= \delta(p_i\dot{q}_i - L) \nonumber\\
+           &= \delta p_i\cdot\dot{q}_i + p_i\delta\dot{q}_i - \left(\frac{\partial L}{\partial q_i}\right)\delta q_i - \left(\frac{\partial L}{\partial\dot{q}_i}\right)\delta\dot{q}_i \nonumber\\
+           &= \dot{q}_i\delta p_i - \left(\frac{\partial L}{\partial q_i}\right)\delta q_i, \tag{22.4.3}
+\end{align}
+其中用到 (22.4.1) 式（右边的第二项与第四项相消）. 因此我们可以看出，对 $H$ 的变分只含有对 $p_i$ 和 $q_i$ 的变分，而不含有对 $\dot{q}_i$ 的变分，也就是说系统的 Hamilton 量 $H$ 只是 $p_i$ 和 $q_i$ 的泛函，这也说明 Hamilton 泛函是定义在相空间 $(p_i, q_i)$ 上的泛函：
+\begin{equation}
+  H = H(p_i, q_i). \tag{22.4.4}
+\end{equation}
+故一般对 $H=H(p_i,q_i)$ 的变分应该为
+\begin{equation}
+  \delta H(p_i, q_i) = \frac{\partial H}{\partial p_i}\delta p_i + \frac{\partial H}{\partial q_i}\delta q_i. \tag{22.4.5}
+\end{equation}
+比较 (22.4.3) 式和 (22.4.5) 式，我们可得
+\begin{equation}
+  \frac{\partial H}{\partial p_i} = \dot{q}_i, \qquad \frac{\partial H}{\partial q_i} = -\frac{\partial L}{\partial q_i}. \tag{22.4.6}
+\end{equation}
+而借助于方程 (22.3.3)，有
+\begin{equation}
+  \frac{\partial L}{\partial q_i} = \frac{\mathrm{d}}{\mathrm{d}t}\!\left(\frac{\partial L}{\partial\dot{q}_i}\right) = \frac{\mathrm{d}}{\mathrm{d}t}p_i = \dot{p}_i. \tag{22.4.7}
+\end{equation}
+故我们可得
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \frac{\partial H}{\partial p_i} &= \dot{q}_i, \\
+    \frac{\partial H}{\partial q_i} &= -\dot{p}_i.
+  \end{aligned}
+  \right. \tag{22.4.8}
+\end{equation}
+这就是 Hamilton 正则方程，它是一个力学体系运动的另一种描述形式.
+
+注意，通常大家所接触到的力学问题，很多都能由 Lagrange 力学给出 Hamilton 的正则表述. 但在有约束的情况下，问题就复杂很多. 由 $H$ 的定义式
+\[
+  H = p_i\dot{q}_i - L(q_i, \dot{q}_i, t) = H(p_i, q_i),
+\]
+我们必须由 Lagrange 方程中把 $\dot{q}_i$ 用 $(p_i,q_i)$ 表出，但在某些有约束的体系中，$\dot{q}_i$ 是不能用 $(p_i,q_i)$ 唯一确定的，即在 $2n$ 个变量的相空间 $(p_i,q_i)$ 中由于约束的存在，力学体系真正的物理相空间的维数是小于 $2n$ 维的，即对 $2n$ 维的相空间来说有了多余的非物理的自由度. 在这种情况下，要去掉多余的自由度，而得到真正描述体系运动的 Hamilton 正则方程要困难和复杂得多.
+
+在有约束存在的情况下，用 Lagrange 力学的体系来处理显得要简单一些和容易一些，因此一般都要用带约束的分析力学的方法来处理.
+
+\section{带约束条件的泛函变分}
+
+为了更好地理解用 Lagrange 乘子法求带约束条件的泛函极值问题，我们首先回顾一下数学分析中多元函数带约束条件的求极值问题，即条件极值问题.
+
+我们以定义在 $(x,y)$ 平面上的二元函数
+\begin{equation}
+  z = F(x, y) \tag{22.5.1}
+\end{equation}
+为例，求其在定义域范围内的极值. 如果没有约束，这是个无条件的极值问题，很容易求得. 但如果我们要求函数 $F(x,y)$ 在约束条件
+\begin{equation}
+  G(x, y) = 0 \tag{22.5.2}
+\end{equation}
+下来求得极值，也就是把原来函数的定义域约束到满足方程 (22.5.2) 的区域中来求极值（一般来说，约束条件是把原来函数的变量约束在满足方程的原来函数定义域的超曲面——即比原定义域低一维的曲面上. 在此二维问题中，是由方程 (22.5.2) 所定义的曲线上）. 由隐函数存在性定理，约束方程 (22.5.2) 可确定函数
+\begin{equation}
+  y = g(x), \tag{22.5.3}
+\end{equation}
+将其代入 (22.5.1) 式，可得在约束条件下的函数关系式
+\begin{equation}
+  z = F(x, y = g(x)). \tag{22.5.4}
+\end{equation}
+此式对 $x$ 求导：
+\begin{equation}
+  \frac{\mathrm{d}z}{\mathrm{d}x} = F_x(x,y) + F_y(x,y)\frac{\mathrm{d}g(x)}{\mathrm{d}x}. \tag{22.5.5}
+\end{equation}
+由隐函数求导规则，对 (22.5.2) 式求导，有
+\begin{equation}
+  G_x(x,y) + G_y(x,y)\frac{\mathrm{d}g(x)}{\mathrm{d}x} = 0, \tag{22.5.6}
+\end{equation}
+可得
+\begin{equation}
+  \frac{\mathrm{d}z}{\mathrm{d}x} = F_x(x,y) - F_y(x,y)\frac{G_x(x,y)}{G_y(x,y)}. \tag{22.5.7}
+\end{equation}
+若假设 $(x_0,y_0)$ 点为 $z=F(x,y=g(x))$ 的极值点，必有 $\left.\frac{\mathrm{d}z}{\mathrm{d}x}\right|_{(x_0,y_0)}=0$，可得
+\[
+  F_x(x_0,y_0) - F_y(x_0,y_0)\frac{G_x(x_0,y_0)}{G_y(x_0,y_0)} = 0,
+\]
+即
+\begin{equation}
+  \frac{F_x(x_0,y_0)}{G_x(x_0,y_0)} = \frac{F_y(x_0,y_0)}{G_y(x_0,y_0)}. \tag{22.5.8}
+\end{equation}
+此式表明，在 $(x_0,y_0)$ 点，$F(x,y)$ 的梯度 $\nabla F(x_0,y_0)$ 与 $G(x,y)$ 的梯度 $\nabla G(x_0,y_0)$ 平行，它们可相差一个常数 $\lambda$，即
+\begin{equation}
+  \nabla F(x_0,y_0) = \lambda \nabla G(x_0,y_0). \tag{22.5.9}
+\end{equation}
+这说明函数 $F(x,y)$ 和 $G(x,y)$ 在 $(x_0,y_0)$ 点应满足如下方程组：
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    F_x(x_0,y_0) - \lambda G_x(x_0,y_0) &= 0, \\
+    F_y(x_0,y_0) - \lambda G_y(x_0,y_0) &= 0, \\
+    G(x_0,y_0) &= 0.
+  \end{aligned}
+  \right. \tag{22.5.10}
+\end{equation}
+若构造一个带参数的辅助函数
+\begin{equation}
+  E(x, y, \lambda) = F(x, y) - \lambda G(x, y), \tag{22.5.11}
+\end{equation}
+则方程组
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    E_x(x_0, y_0, \lambda) &= 0, \\
+    E_y(x_0, y_0, \lambda) &= 0, \\
+    E_\lambda(x_0, y_0, \lambda) &= -G(x_0, y_0) = 0
+  \end{aligned}
+  \right. \tag{22.5.12}
+\end{equation}
+的解 $(x_0,y_0)$（可以不必求出 $\lambda$ 的具体值）满足方程组 (22.5.10)，就是函数 $z=F(x,y)$ 在约束条件 (22.5.2) 下的极值. 一般情况下，辅助函数的构造形式为
+\begin{equation}
+  E(x, y, \lambda) = F(x, y) + \lambda G(x, y). \tag{22.5.13}
+\end{equation}
+它与 (22.5.11) 式的 $\lambda$ 差一“负号”，这不影响对极值的求解. 我们通常称 $\lambda$ 为 Lagrange 不定乘子，或简称为 Lagrange 乘子.
+
+这种用 Lagrange 乘子 $\lambda$ 乘以约束条件函数来构造辅助函数，并通过辅助函数求极值来求解条件极值问题的方法称为 Lagrange 乘子法.
+
+对于一般 $n$ 元函数 $F(x_1, x_2, \dots, x_n)$，在 $r$（$\leqslant n-1$）个约束条件
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    G^1(x_1, x_2, \dots, x_n) &= 0, \\
+    G^2(x_1, x_2, \dots, x_n) &= 0, \\
+    &\;\;\vdots \\
+    G^r(x_1, x_2, \dots, x_n) &= 0
+  \end{aligned}
+  \right. \tag{22.5.14}
+\end{equation}
+下求极值点的 Lagrange 乘子法，其基本求解步骤如下：
+
+第一，加入 $r$ 个 Lagrange 乘子构造辅助函数：
+\begin{equation}
+  E(x_1, x_2, \dots, x_n, \lambda_1, \lambda_2, \dots, \lambda_r)
+  = F(x_1, x_2, \dots, x_n) + \lambda_1 G^1 + \lambda_2 G^2 + \dots + \lambda_r G^r. \tag{22.5.15}
+\end{equation}
+
+第二，求出 $E$ 的所有自变量和 $r$ 个参数 $\lambda$ 的一阶偏导数，并令其为零（这是辅助函数 $E$ 取得极值的必要条件），构成 $n+r$ 个方程的方程组：
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    E_{x_1} &= F_{x_1} + \lambda_1 G^1_{x_1} + \lambda_2 G^2_{x_1} + \dots + \lambda_r G^r_{x_1} = 0, \\
+    E_{x_2} &= F_{x_2} + \lambda_1 G^1_{x_2} + \lambda_2 G^2_{x_2} + \dots + \lambda_r G^r_{x_2} = 0, \\
+    &\;\;\vdots \\
+    E_{x_n} &= F_{x_n} + \lambda_1 G^1_{x_n} + \lambda_2 G^2_{x_n} + \dots + \lambda_r G^r_{x_n} = 0, \\
+    E_{\lambda_1} &= G^1(x_1, x_2, \dots, x_n) = 0, \\
+    E_{\lambda_2} &= G^2(x_1, x_2, \dots, x_n) = 0, \\
+    &\;\;\vdots \\
+    E_{\lambda_r} &= G^r(x_1, x_2, \dots, x_n) = 0.
+  \end{aligned}
+  \right. \tag{22.5.16}
+\end{equation}
+
+第三，解此方程组，求得自变量 $(x_1, x_2, \dots, x_n)$ 的解（可不必求出 $\lambda_1, \lambda_2, \dots, \lambda_r$ 的具体数值），这组解即为带 $r$ 个约束条件的 $n$ 元函数 $F$ 的极值点.
+
+以上介绍的是用 Lagrange 乘子法求带约束条件的函数的极值问题. 我们把这一思想和方法直接推广到带约束条件的泛函变分的求泛函极值的问题中.
+
+下面我们给出求解带约束条件的泛函极值的 Lagrange 乘子法. 考虑泛函
+\begin{equation}
+  I[y] = \int_{x_A}^{x_B} F(x, y, y')\,\mathrm{d}x, \tag{22.5.17}
+\end{equation}
+其中 $y(x_A)=y_A$，$y(x_B)=y_B$ 为定值，求在约束条件
+\begin{equation}
+  J[y] = \int_{x_A}^{x_B} G(x, y, y')\,\mathrm{d}x = C \tag{22.5.18}
+\end{equation}
+（$C$ 为常数）下，泛函 $I[y]$ 的极值问题.
+
+我们仍然用变分原理来求泛函的极值. 引入 Lagrange 乘子 $\lambda$，构造辅助泛函
+\begin{align}
+  E[y] &= I[y] + \lambda J[y] \nonumber\\
+       &= \int_{x_A}^{x_B} \bigl[F(x, y, y') + \lambda G(x, y, y')\bigr]\,\mathrm{d}x. \tag{22.5.19}
+\end{align}
+对辅助泛函用变分原理求其极值，由
+\[
+  \delta E = 0
+\]
+可得 Euler 方程
+\begin{equation}
+  \frac{\partial(F+\lambda G)}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial(F+\lambda G)}{\partial y'} = 0. \tag{22.5.20}
+\end{equation}
+解此方程，所得的 $y(x)$ 就是满足约束条件 $J[y]=C$ 的泛函 $I[y]$ 的极值. 对于所得的解 $y(x)$ 中的积分常数及不定乘子 $\lambda$，由边界条件 $y(x_A)=y_A$，$y(x_B)=y_B$ 及约束条件 $J[y]=C$ 确定. 这就是带约束条件的泛函求极值的 Lagrange 乘子法.
+
+\begin{example}
+在平面上，对给定周长 $l$ 的封闭曲线，求 $l$ 为何种曲线时可围成的面积最大. 这就是著名的等周长问题，是典型的带约束条件的泛函求极值问题.
+\end{example}
+
+\begin{proof}[解]
+如图 22.5.1 所示，封闭曲线 $l$ 所围成的面积为 $\Omega$，有
+\begin{equation}
+  \Omega = \iint_{\Omega} \mathrm{d}x\,\mathrm{d}y. \tag{22.5.21}
+\end{equation}
+
+\begin{center}
+  \input{figures/tikz/fig22_5_1.tex}
+  \captionof{figure}{等周长问题}
+  \label{fig:22.5.1}
+\end{center}
+
+由二维平面上的 Stokes（Green）定理
+\begin{equation}
+  \iint_{\Omega}\left[\frac{\partial Q(x,y)}{\partial x} - \frac{\partial P(x,y)}{\partial y}\right]\mathrm{d}x\,\mathrm{d}y
+  = \oint_l P(x,y)\,\mathrm{d}x + Q(x,y)\,\mathrm{d}y \tag{22.5.22}
+\end{equation}
+可知，当我们取 $P(x,y)=-y$，$Q(x,y)=x$ 时，上式左边的积分为 $2\Omega$，故 $l$ 所围的面积 $\Omega$ 的积分表达式为
+\begin{equation}
+  \Omega = \frac{1}{2}\oint_l x\,\mathrm{d}y - y\,\mathrm{d}x. \tag{22.5.23}
+\end{equation}
+这是面积依赖于曲线 $l$ 表达式的泛函.
+
+为了便于计算，我们把封闭曲线 $l$ 以参数 $t$ 的形式给出：
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    x &= x(t), \\
+    y &= y(t),
+  \end{aligned}
+  \right. \qquad t_A \leqslant t \leqslant t_B, \tag{22.5.24}
+\end{equation}
+则面积 $\Omega$ 依赖于 $x(t)$ 和 $y(t)$ 的泛函形式为
+\begin{equation}
+  \Omega[x,y] = \frac{1}{2}\int_{t_A}^{t_B} (x\dot{y} - \dot{x}y)\,\mathrm{d}t, \tag{22.5.25}
+\end{equation}
+其中 $\dot{x}=\frac{\mathrm{d}x}{\mathrm{d}t}$，$\dot{y}=\frac{\mathrm{d}y}{\mathrm{d}t}$.
+
+封闭曲线 $l$ 的长度的表达式为
+\begin{equation}
+  G[x,y] = \int_{t_A}^{t_B} \sqrt{\dot{x}^2 + \dot{y}^2}\,\mathrm{d}t = l, \tag{22.5.26}
+\end{equation}
+$l$ 为定值，这是一个约束泛函，是约束条件. (22.5.25) 式及 (22.5.26) 式构成了带约束条件求泛函变分的极值问题，即在闭曲线长度为定值 $l$ 的条件下，求当 $\delta\Omega=0$ 时 $\Omega$ 达到最大值的曲线 $l$ 所满足的方程，即可求出 $l$ 的形状.
+
+我们采用 Lagrange 乘子法，引入 Lagrange 乘子 $\lambda$，构造辅助泛函 $E$：
+\begin{align}
+  E[x, y, \lambda] &= \Omega[x,y] + \lambda G[x,y] \nonumber\\
+                   &= \int_{t_A}^{t_B} \left\{\frac{1}{2}(x\dot{y} - \dot{x}y) + \lambda\sqrt{\dot{x}^2 + \dot{y}^2}\right\}\mathrm{d}t. \tag{22.5.27}
+\end{align}
+对带 $\lambda$ 的二元泛函 $E$ 进行变分，并令 $\delta E=0$，得 Euler--Lagrange 方程组：
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \frac{1}{2}\dot{y} - \frac{\mathrm{d}}{\mathrm{d}t}\!\left[-\frac{1}{2}y + \frac{\lambda\dot{x}}{\sqrt{\dot{x}^2 + \dot{y}^2}}\right] &= 0, \\
+    -\frac{1}{2}\dot{x} - \frac{\mathrm{d}}{\mathrm{d}t}\!\left[\frac{1}{2}x + \frac{\lambda\dot{y}}{\sqrt{\dot{x}^2 + \dot{y}^2}}\right] &= 0.
+  \end{aligned}
+  \right. \tag{22.5.28}
+\end{equation}
+两式分别积分可得
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    y - \frac{\lambda\dot{x}}{\sqrt{\dot{x}^2 + \dot{y}^2}} &= c_1, \\
+    x + \frac{\lambda\dot{y}}{\sqrt{\dot{x}^2 + \dot{y}^2}} &= c_2,
+  \end{aligned}
+  \right. \tag{22.5.29}
+\end{equation}
+$c_1, c_2$ 为积分常数. 由上式可得
+\begin{equation}
+  (x - c_2)^2 + (y - c_1)^2 = \lambda^2. \tag{22.5.30}
+\end{equation}
+这是以 $(c_2,c_1)$ 为圆心、半径为 $|\lambda|$ 的圆的方程. 圆心位置 $(c_2,c_1)$ 由边界条件 $x(t_A), x(t_B), y(t_A), y(t_B)$ 定，而半径 $\lambda$ 的值由约束条件 $2\pi\lambda=l$，即可得 $\lambda=\frac{l}{2\pi}$.
+\end{proof}
+
+\section{Noether（诺特）定理}
+
+前面我们介绍的变分原理中，它要求比较函数要满足固定端点 $y(x_A)=y_A$，$y(x_B)=y_B$，即固定边界值的情况，这是一种较简单的泛函类型. 但在许多物理问题中，并不满足这种固定端点的条件，因此我们必须考虑更为普遍的情形.
+
+考虑一种变换
+\begin{equation}
+  y(x) \to \bar{y}(x) = y(x) + \varepsilon\eta(x). \tag{22.6.1}
+\end{equation}
+如果对两个端点 $x_A, x_B$，取消了对 $\bar{y}(x)$ 具有固定端点的限制，即取消了对 $\eta(x_A)=\eta(x_B)=0$ 的限制，例如一个经典粒子轨道的平移 $x(t)\to x(t)+\varepsilon$ 就属于这一类问题，则我们以前研究的固定端点的情况只是 (22.6.1) 式的特例. 而实际的物理问题比变换 (22.6.1) 式更复杂，它要求比较函数的变换式具有更加复杂的泛函形式：
+\begin{equation}
+  y(x) \to \bar{y}(x, y, y') = y(x) + \varepsilon\eta(x, y, y'), \tag{22.6.2}
+\end{equation}
+它并不要求端点固定.
+
+关于这类变端点的问题，在自由边界条件下，其泛函的变分与前面的讨论相类似，当泛函变分为零泛函取极值时，$y(x)$ 仍满足 Euler--Lagrange 方程. 本节不讨论这一问题，我们要讨论的是这类系统的对称性与系统守恒量的关系.
+
+考虑经典的力学系统，物理量依赖空间或时间自变量. 为讨论简单起见，自变量取一维 $x$（对三维空间或 $3+1$ 维时空问题可以以同样的方法进行讨论，只不过物理量对时空的偏微商复杂一点，最后的求和关系式复杂一些）. 我们考虑空间坐标 $x$ 的变换为
+\begin{equation}
+  x \to \bar{x} = x + \varepsilon\xi(x, y, y'), \tag{22.6.3}
+\end{equation}
+即空间点的变换不仅依赖于点本身，而且还与函数即物理量 $y(x)$ 和 $y'$ 有关. 而物理量 $y(x)$ 的变换满足 (22.6.2) 式. 而且我们考虑的这两个变换都是无穷小变换，即 (22.6.2) 式和 (22.6.3) 式中的 $\varepsilon$ 为无穷小量. 在这种变换下我们对物理体系的作用量泛函进行变分时，如果要求此变分为零，即体系的作用量在此变换下保持不变，则我们能够获得关于这个物理体系守恒量的信息，即得到了这个物理体系的重要特征，或称为对称性.
+
+我们现在对这一问题的讨论是 E. Noether 提出的 Noether 定理的一种特殊情况，我们仍称为 Noether 定理.
+
+\begin{theorem}[Noether 定理]
+若一个物理体系的作用量 $I$ 的泛函形式为
+\begin{equation}
+  I = \int_{x_A}^{x_B} L(x, y_1, \dots, y_n;\, y_1', \dots, y_n')\,\mathrm{d}x, \tag{22.6.4}
+\end{equation}
+在由
+\begin{equation}
+  \bar{x} = x + \varepsilon\xi(x, y_1, \dots, y_n;\, y_1', \dots, y_n') \tag{22.6.5}
+\end{equation}
+和
+\begin{equation}
+  \bar{y}_i(\bar{x}) = y_i(x) + \varepsilon\eta_i(x, y_1, \dots, y_n;\, y_1', \dots, y_n'), \qquad i = 1, \dots, n \tag{22.6.6}
+\end{equation}
+所产生的无穷小变换（即 $\varepsilon$ 是小量）下，作用量 $I$ 变为
+\begin{equation}
+  \bar{I}(\varepsilon) = \int_{\bar{x}_A}^{\bar{x}_B} L\bigl(\bar{x}, \bar{y}_1(\bar{x}), \dots, \bar{y}_n(\bar{x});\, \bar{y}_1'(\bar{x}), \dots, \bar{y}_n'(\bar{x})\bigr)\,\mathrm{d}\bar{x}. \tag{22.6.7}
+\end{equation}
+若
+\[
+  \delta I = \bar{I}(\varepsilon) - I = 0,
+\]
+即在无穷小变换 (22.6.5) 式和 (22.6.6) 式下，物理体系的作用量是不变的，则这一物理体系存在一个与这一变换相关的守恒量，它由下式给出：
+\begin{equation}
+  \sum_{i=1}^n \frac{\partial L}{\partial y_i'}\eta_i + \left(L - \sum_{i=1}^n y_i'\frac{\partial L}{\partial y_i'}\right)\xi = C, \tag{22.6.8}
+\end{equation}
+$C$ 为常数.
+\end{theorem}
+
+\begin{proof}
+为了方便，首先考虑单一函数为单变量的简单情况，即物理体系的作用量为
+\begin{equation}
+  I = \int_{x_A}^{x_B} L(x, y, y')\,\mathrm{d}x. \tag{22.6.9}
+\end{equation}
+在无穷小变换下
+\begin{align}
+  x \to \bar{x} &= x + \varepsilon\xi(x, y, y'), \tag{22.6.10} \\
+  y(x) \to \bar{y}(\bar{x}) &= y(x) + \varepsilon\eta(x, y, y'), \tag{22.6.11}
+\end{align}
+泛函 $I$ 变为
+\begin{equation}
+  \bar{I}(\varepsilon) = \int_{\bar{x}_A}^{\bar{x}_B} L\bigl(\bar{x}, \bar{y}(\bar{x}), \bar{y}'(\bar{x})\bigr)\,\mathrm{d}\bar{x}. \tag{22.6.12}
+\end{equation}
+注意，由于 $\varepsilon$ 为小量，我们关心 $\bar{I}(\varepsilon)$ 中关于 $\varepsilon$ 的一阶量的计算，对 $\varepsilon^2$ 项都可略去，因此在变换中的 $\varepsilon\eta$ 和 $\varepsilon\xi$ 项中的 $x\to\bar{x}$ 时只能取其零阶项，即在 $\varepsilon\eta$ 和 $\varepsilon\xi$ 项中的 $x$ 与 $\bar{x}$ 等同.
+
+为了便于计算，由 (22.6.10) 式，我们把 (22.6.11) 式写成
+\begin{align*}
+  \bar{y}(\bar{x}) &= y\bigl[\bar{x} - \varepsilon\xi(\bar{x}, y, y')\bigr] + \varepsilon\eta(\bar{x}, y, y') \\
+                   &= y(\bar{x}) - \varepsilon\frac{\partial y}{\partial\bar{x}}\xi(\bar{x}, y, y') + \varepsilon\eta(\bar{x}, y, y'),
+\end{align*}
+即等式右边全依赖于 $\bar{x}$，故写成
+\begin{equation}
+  \bar{y}(\bar{x}) = y(\bar{x}) + \varepsilon\rho(\bar{x}, y, y'), \tag{22.6.13}
+\end{equation}
+其中
+\begin{equation}
+  \rho(\bar{x}, y, y') = \eta(\bar{x}, y, y') - \frac{\partial y}{\partial\bar{x}}\xi(\bar{x}, y, y'). \tag{22.6.14}
+\end{equation}
+同时可得
+\begin{equation}
+  \bar{y}'(\bar{x}) = y'(\bar{x}) + \varepsilon\rho'(\bar{x}, y, y'), \tag{22.6.15}
+\end{equation}
+其中 $\rho'(\bar{x},y,y') = \frac{\mathrm{d}}{\mathrm{d}\bar{x}}\rho(\bar{x},y,y')$. 则泛函 $\bar{I}(\varepsilon)$ 可写为
+\begin{equation}
+  \bar{I}(\varepsilon) = \int_{\bar{x}_A}^{\bar{x}_B} L\bigl[\bar{x}, y(\bar{x}) + \varepsilon\rho(\bar{x},y,y'),\, y'(\bar{x}) + \varepsilon\rho'(\bar{x},y,y')\bigr]\,\mathrm{d}\bar{x}. \tag{22.6.16}
+\end{equation}
+由变换 (22.6.10) 式，两个端点的变化为
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \bar{x}_A &= x_A + \varepsilon\xi(x,y,y')\big|_{x=x_A} = x_A + \delta_A, \\
+    \bar{x}_B &= x_B + \varepsilon\xi(x,y,y')\big|_{x=x_B} = x_B + \delta_B,
+  \end{aligned}
+  \right. \tag{22.6.17}
+\end{equation}
+其中 $\delta_A = \varepsilon\xi(x,y,y')\big|_{x=x_A}$，$\delta_B = \varepsilon\xi(x,y,y')\big|_{x=x_B}$ 为小量.
+
+由于泛函 $\bar{I}(\varepsilon)$ 的积分限的变化，对于 $\delta I = \bar{I}(\varepsilon) - I$，不能采用前面固定端点（固定积分限）的泛函变分的计算，而要直接先计算 $\bar{I}(\varepsilon)$，并考虑积分限变化的影响. 因此我们对 $\bar{I}(\varepsilon)$ 的表达式 (22.6.16) 的积分限先做一个分析：
+\begin{align}
+  \int_{\bar{x}_A}^{\bar{x}_B} &= \int_{x_A+\delta_A}^{x_B+\delta_B} \nonumber\\
+  &= \int_{x_A}^{x_B} + \int_{x_B}^{x_B+\delta_B} - \int_{x_A}^{x_A+\delta_A}. \tag{22.6.18}
+\end{align}
+对最后两项积分的积分限，由于 $\delta_A$ 和 $\delta_B$ 是关于 $\varepsilon$ 的一阶小量，故可略去这两项积分被积函数中有关 $\varepsilon$ 的项.
+
+接下来计算 $\bar{I}(\varepsilon)$ 中的被积函数 $L$，展开至 $\varepsilon$ 的一次项：
+\begin{align}
+  &L\bigl[\bar{x}, y(\bar{x}) + \varepsilon\rho(\bar{x},y,y'),\, y'(\bar{x}) + \varepsilon\rho'(\bar{x},y,y')\bigr] \nonumber\\
+  &\quad = L(\bar{x},y,y') + \varepsilon\rho(\bar{x},y,y')\frac{\partial}{\partial y}L(\bar{x},y,y')
+          + \varepsilon\rho'(\bar{x},y,y')\frac{\partial}{\partial y'}L(\bar{x},y,y'). \tag{22.6.19}
+\end{align}
+代入泛函 $\bar{I}(\varepsilon)$ 中，并略去 $O(\varepsilon^2)$ 项，得
+\begin{align}
+  \bar{I}(\varepsilon)
+  &= \int_{x_A}^{x_B} L\bigl(\bar{x}, y(\bar{x}), y'(\bar{x})\bigr)\,\mathrm{d}\bar{x} \nonumber\\
+  &\quad + \varepsilon\int_{x_A}^{x_B}\left[\rho(\bar{x},y,y')\frac{\partial}{\partial y}L(\bar{x},y,y') + \rho'(\bar{x},y,y')\frac{\partial}{\partial y'}L(\bar{x},y,y')\right]\mathrm{d}\bar{x} \nonumber\\
+  &\quad + \delta_B\bigl[L(\bar{x},y,y')\bigr]_{\bar{x}=x_B} - \delta_A\bigl[L(\bar{x},y,y')\bigr]_{\bar{x}=x_A}, \tag{22.6.20}
+\end{align}
+最后两项是由积分的中值定理给出.
+
+上式右边的第一项积分，把积分元由 $\bar{x}$ 换成 $x$，该积分即是 (22.6.9) 式的作用量 $I$. 上式右边第二项积分为
+\begin{align*}
+  &\varepsilon\int_{x_A}^{x_B}\left[\rho(\bar{x},y,y')\frac{\partial}{\partial y}L(\bar{x},y,y') + \rho'(\bar{x},y,y')\frac{\partial}{\partial y'}L(\bar{x},y,y')\right]\mathrm{d}\bar{x} \\
+  &\quad = \varepsilon\int_{x_A}^{x_B}\rho(\bar{x},y,y')\frac{\partial}{\partial y}L(\bar{x},y,y')\,\mathrm{d}\bar{x}
+           + \varepsilon\left[\rho(\bar{x},y,y')\frac{\partial}{\partial y'}L(\bar{x},y,y')\right]_{x_A}^{x_B} \\
+  &\qquad - \varepsilon\int_{x_A}^{x_B}\rho(\bar{x},y,y')\frac{\mathrm{d}}{\mathrm{d}\bar{x}}\frac{\partial}{\partial y'}L(\bar{x},y,y')\,\mathrm{d}\bar{x} \\
+  &\quad = \varepsilon\left[\rho(\bar{x},y,y')\frac{\partial}{\partial y'}L(\bar{x},y,y')\right]_{x_A}^{x_B}
+           + \varepsilon\int_{x_A}^{x_B}\left[\frac{\partial}{\partial y}L(\bar{x},y,y') - \frac{\mathrm{d}}{\mathrm{d}\bar{x}}\frac{\partial}{\partial y'}L(\bar{x},y,y')\right]\rho(\bar{x},y,y')\,\mathrm{d}\bar{x}.
+\end{align*}
+再由 $\delta_A = \varepsilon\xi(x,y,y')\big|_{x=x_A}$，$\delta_B = \varepsilon\xi(x,y,y')\big|_{x=x_B}$，有
+\[
+  \delta_B\bigl[L(x,y,y')\bigr]_{x=x_B} - \delta_A\bigl[L(x,y,y')\bigr]_{x=x_A}
+  = \varepsilon\bigl[\xi(x,y,y')L(x,y,y')\bigr]_{x_A}^{x_B}.
+\]
+考虑到 (22.6.14) 式 $\rho(\bar{x},y,y') = \eta(\bar{x},y,y') - y'\xi(\bar{x},y,y')$，同时把积分式中的变元 $\bar{x}$ 都换成变元 $x$（积分与积分变元的写法无关），则泛函 (22.6.20) 式 $\bar{I}(\varepsilon)$ 可写为
+\begin{align}
+  \bar{I}(\varepsilon)
+  &= I + \varepsilon\int_{x_A}^{x_B}\left(\frac{\partial L}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial L}{\partial y'}\right)\bigl[\eta(x,y,y') - y'\xi(x,y,y')\bigr]\,\mathrm{d}x \nonumber\\
+  &\quad + \varepsilon\left[\frac{\partial L}{\partial y'}\eta(x,y,y') + \left(L - y'\frac{\partial L}{\partial y'}\right)\xi(x,y,y')\right]_{x_A}^{x_B}. \tag{22.6.21}
+\end{align}
+由 Euler--Lagrange 方程可知，上式右边第二项的积分被积函数中第一个因子正是 Euler--Lagrange 方程的左端，故此项为零. 由定理给的条件，要求
+\[
+  \delta I = \bar{I}(\varepsilon) - I = 0,
+\]
+故可得 (22.6.21) 式中的最后一项为零，即
+\[
+  \left[\frac{\partial L}{\partial y'}\eta(x,y,y') + \left(L - y'\frac{\partial L}{\partial y'}\right)\xi(x,y,y')\right]_{x_A}^{x_B} = 0,
+\]
+即
+\begin{align}
+  &\left[\frac{\partial L}{\partial y'}\eta(x,y,y') + \left(L - y'\frac{\partial L}{\partial y'}\right)\xi(x,y,y')\right]_{x_A} \nonumber\\
+  &\quad = \left[\frac{\partial L}{\partial y'}\eta(x,y,y') + \left(L - y'\frac{\partial L}{\partial y'}\right)\xi(x,y,y')\right]_{x_B}. \tag{22.6.22}
+\end{align}
+由于 $x_A, x_B$ 为任意给定的，因此我们有
+\begin{equation}
+  \frac{\partial L}{\partial y'}\eta(x,y,y') + \left(L - y'\frac{\partial L}{\partial y'}\right)\xi(x,y,y') = C, \tag{22.6.23}
+\end{equation}
+$C$ 为常数. 至此我们证明了在简单情况下，即作用量为 $L=L(x,y,y')$ 这一形式时的 Noether 定理.
+
+用同样的方法我们可以证明，当
+\[
+  L = L(x, y_1, \dots, y_n;\, y_1', \dots, y_n')
+\]
+时，若在无穷小变换 (22.6.5) 式和 (22.6.6) 式下，要求 $\delta I = \bar{I}(\varepsilon) - I = 0$，则存在
+\begin{align}
+  &\sum_{i=1}^n \frac{\partial L}{\partial y_i'}\eta_i(x, y_1, \dots, y_n;\, y_1', \dots, y_n') \nonumber\\
+  &\quad + \left(L - \sum_{i=1}^n y_i'\frac{\partial L}{\partial y_i'}\right)\xi(x, y_1, \dots, y_n;\, y_1', \dots, y_n') = C, \tag{22.6.24}
+\end{align}
+$C$ 为常数. 这一式子表明，其左边的表达式即是这一物理系统（以 $L$ 的形式表征）在无穷小变换 (22.6.5) 式和 (22.6.6) 式下经典力学中这一特殊情况下的 Noether 定理.
+\end{proof}
+
+下面我们给出两个例子来加深对经典力学中的 Noether 定理的理解.
+
+\begin{example}
+两个点粒子组成的体系，体系的势能只由两个粒子间的距离决定. 设第一粒子的质量为 $m_1$，其坐标为 $\bm{r}_1=(x_1,y_1,z_1)$；第二粒子的质量为 $m_2$，其坐标为 $\bm{r}_2=(x_2,y_2,z_2)$. 体系的势能为 $V(|\bm{r}_1-\bm{r}_2|)$，则体系的拉氏量为
+\begin{equation}
+  L = \frac{m_1}{2}(\dot{x}_1^2 + \dot{y}_1^2 + \dot{z}_1^2)
+    + \frac{m_2}{2}(\dot{x}_2^2 + \dot{y}_2^2 + \dot{z}_2^2)
+    - V(|\bm{r}_1 - \bm{r}_2|), \tag{22.6.25}
+\end{equation}
+其中 $\dot{x}=\frac{\mathrm{d}x}{\mathrm{d}t}$. 体系的作用量为
+\begin{equation}
+  I = \int_{t_A}^{t_B} L\,\mathrm{d}t, \qquad t_A < t_B. \tag{22.6.26}
+\end{equation}
+这一作用量在如下的无穷小平移变换下不变：
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \bar{t} &= t + \varepsilon\xi, \\
+    \bar{x}_1 &= x_1 + \varepsilon\eta_1^x, \quad \bar{y}_1 = y_1 + \varepsilon\eta_1^y, \quad \bar{z}_1 = z_1 + \varepsilon\eta_1^z, \\
+    \bar{x}_2 &= x_2 + \varepsilon\eta_2^x, \quad \bar{y}_2 = y_2 + \varepsilon\eta_2^y, \quad \bar{z}_2 = z_2 + \varepsilon\eta_2^z,
+  \end{aligned}
+  \right. \tag{22.6.27}
+\end{equation}
+其中 $\eta_1^x$ 表示粒子 1 在 $x$ 轴上的位移量，其他的 $\eta$ 都具有相应的意义.
+
+我们考虑一种简单的情况，即体系只有在 $x$ 轴方向上有一个整体的无穷小平移变换，即在上式的变换中取 $\eta_1^x=\eta_2^x=1$，而 $\xi=0$，$\eta_1^y=\eta_2^y=\eta_1^z=\eta_2^z=0$，则由 Noether 定理可得
+\[
+  \frac{\partial L}{\partial\dot{x}_1} + \frac{\partial L}{\partial\dot{x}_2} = C,
+\]
+即
+\begin{equation}
+  m_1\dot{x}_1 + m_2\dot{x}_2 = C. \tag{22.6.28}
+\end{equation}
+这就是说，当系统的作用量对 $x$ 轴的无穷小平移变换不变时，系统在 $x$ 轴方向上的总动量是个守恒量.
+
+同样，我们可以得到系统的作用量在 $y$ 轴方向和 $z$ 轴方向上对于相应的无穷小平移变换不变时，系统在 $y$ 轴方向和 $z$ 轴方向上的动量是守恒量.
+
+因此我们看到一个物理系统的动量守恒是这个物理系统的作用量具有平移变换（无穷小平移变换）不变性的结果. 这一平移不变性是由系统的作用量来定义的，这是物理上一个很重要的结论.
+\end{example}
+
+\begin{example}
+考虑一质量为 $m$ 的质点在中心势场（即球对称势场）中运动的物理系统. 该体系的拉氏量为
+\begin{equation}
+  L = \frac{m}{2}(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) - V(r), \tag{22.6.29}
+\end{equation}
+其中 $r = \sqrt{x^2 + y^2 + z^2}$. 体系的作用量为
+\begin{equation}
+  I = \int_{t_A}^{t_B} L\,\mathrm{d}t, \qquad t_A < t_B. \tag{22.6.30}
+\end{equation}
+我们现在先考虑质点绕 $z$ 轴的一个无穷小转动，这对应于如下变换：
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \bar{t} &= t, \\
+    \bar{x} &= x\cos\varepsilon + y\sin\varepsilon, \qquad \bar{y} = -x\sin\varepsilon + y\cos\varepsilon, \\
+    \bar{z} &= z.
+  \end{aligned}
+  \right. \tag{22.6.31}
+\end{equation}
+由于 $\varepsilon$ 为小量，此变换可写成
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    \bar{t} &= t, \\
+    \bar{x} &= x + \varepsilon y, \qquad \bar{y} = -\varepsilon x + y, \\
+    \bar{z} &= z,
+  \end{aligned}
+  \right. \tag{22.6.32}
+\end{equation}
+即对应于 $\xi=0$，$\eta_1=y$，$\eta_2=-x$，$\eta_3=0$.
+
+若体系的作用量在此无穷小变换下不变，由 Noether 定理，我们可得
+\[
+  \frac{\partial L}{\partial\dot{x}}\eta_1 + \frac{\partial L}{\partial\dot{y}}\eta_2 = C,
+\]
+即
+\begin{equation}
+  y\frac{\partial L}{\partial\dot{x}} - x\frac{\partial L}{\partial\dot{y}} = C. \tag{22.6.33}
+\end{equation}
+由于
+\begin{equation}
+  \frac{\partial L}{\partial\dot{x}} = p_x, \qquad \frac{\partial L}{\partial\dot{y}} = p_y, \tag{22.6.34}
+\end{equation}
+故有（取负号得）
+\begin{equation}
+  x p_y - y p_x = (\bm{r}\times\bm{p})_z = (\bm{L})_z = L_z = C'. \tag{22.6.35}
+\end{equation}
+这说明，当系统的作用量对绕 $z$ 轴转动的无穷小变换不变时，系统绕 $z$ 轴的角动量 $L_z$ 为守恒量. 同样也可证明，系统在绕 $x$ 轴和 $y$ 轴转动的无穷小变换下，若系统的作用量不变，则系统的 $L_x$ 和 $L_y$ 为守恒量. 也就是说，系统的势为球对称势时，粒子在此势下运动，则此系统的总角动量是守恒的. 这一守恒量是与系统作用量在空间无穷小转动下的不变性联系在一起的.
+\end{example}
+
+从这里我们可以看出，把守恒律与系统的对称性联系起来，这是用变分原理表述经典力学的优点之一，它也是人们对微观世界进行理论探讨的重要基石.
+
+\section*{第二十一、二十二章习题}
+\addcontentsline{toc}{section}{第二十一、二十二章习题}
+
+\begin{exercise}
+\textbf{22.1}\quad 对于 $y'=\frac{\mathrm{d}y}{\mathrm{d}x}\neq 0$，请证明以下两种形式的 Euler--Lagrange 方程
+\[
+  \frac{\partial f}{\partial x} - \frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial f}{\partial y'} = 0
+\]
+和
+\[
+  \frac{\partial f}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\!\left(f - y'\frac{\partial f}{\partial y'}\right) = 0
+\]
+是等价的.（Euler--Lagrange 方程具有多种形式.）
+% TODO: 原书印刷为 \partial f/\partial x 与 \partial f/\partial y 互换（正确等价形式应为 \partial f/\partial y - d/dx(\partial f/\partial y')=0 与 \partial f/\partial x - d/dx(f - y'\partial f/\partial y')=0）
+\end{exercise}
+
+\begin{exercise}
+\textbf{22.2}\quad 对含参数 $\alpha$ 的泛函
+\[
+  I(\alpha) = \int_{x_0}^{x_1} f\bigl[y(x,\alpha),\, y_x(x,\alpha),\, x\bigr]\,\mathrm{d}x,
+\]
+把被积函数 $f$ 在 $\alpha=0$ 点展成参数 $\alpha$ 的 Taylor 级数，由泛函取极值的条件 $\left.\frac{\partial I(\alpha)}{\partial\alpha}\right|_{\alpha=0}=0$，请导出 Euler--Lagrange 方程.
+\end{exercise}
+
+\begin{exercise}
+\textbf{22.3}\quad 求下列泛函取极值的 Euler--Lagrange 方程，并对方程进行求解.
+
+\noindent\textbf{(1)}\quad $\displaystyle I = \int_{x_0}^{x_1} \frac{x}{x + y'}\,\mathrm{d}x$;\qquad
+\textbf{(2)}\quad $\displaystyle I = \int_{x_0}^{x_1} \sqrt{1+x}\sqrt{1+y'^2}\,\mathrm{d}x$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{22.4}\quad 求下列不显含 $x$ 的泛函取极值时的 Euler--Lagrange 方程，并对方程进行求解.
+
+\noindent\textbf{(1)}\quad $\displaystyle I = \int_{x_0}^{x_1} \sqrt{1 + y^2 y'^2}\,\mathrm{d}x$;\qquad
+\textbf{(2)}\quad $\displaystyle I = \int_{x_0}^{x_1} (y^2 + y'^2)\,\mathrm{d}x$.
+\end{exercise}
+
+\begin{exercise}
+\textbf{22.5}\quad 请写出粒子作自由落体下落的 Hamilton 量，并给出这一系统的正则方程，说明这一正则方程与牛顿力学中自由落体运动方程的等价性.
+\end{exercise}
+
+\begin{exercise}
+\textbf{22.6}\quad 请写出线性谐振子的 Hamilton 量，并求出这一系统的 Hamilton 正则方程. 进一步说明这一正则方程与牛顿力学中得到的线性谐振子的运动方程的等价性.
+\end{exercise}
+
+\begin{exercise}
+\textbf{22.7}\quad 对于广义动能
+\[
+  T = a_{ij}\dot{q}_i\dot{q}_j, \qquad a_{ij} = a_{ji},
+\]
+请证明：
+\[
+  \frac{\partial T}{\partial\dot{q}_i}\dot{q}_i = 2T.
+\]
+\end{exercise}
+
+\begin{exercise}
+\textbf{22.8}\quad 试构造一个简单的物理系统的作用量，当该系统对时间 $t$ 进行无穷小平移变换时，若系统的作用量保持不变，请证明这一系统的能量是个守恒量.
+\end{exercise}

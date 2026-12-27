@@ -1,0 +1,27 @@
+\begin{tikzpicture}[scale=0.76, >=Stealth]
+  % Propagation axis (x / k)
+  \draw[->, thick] (0,0) -- (6.2,0) node[right] {$\bm{k}$};
+  % E axis (up)
+  \draw[->, thick] (0,0) -- (0,1.75) node[above] {$\bm{E}$};
+  % H axis (out/down-left oblique)
+  \draw[->, thick] (0,0) -- (-1.15,-1.05) node[below left] {$\bm{H}$};
+  % E wave (vertical sinusoidal plane)
+  \draw[blue!75!black, thick, domain=0:5.6, samples=120]
+    plot (\x, {1.25*sin(deg(\x*2*pi/2.8))});
+  \foreach \x in {0.35,0.7,1.05,1.75,2.1,2.45,3.15,3.5,3.85,4.55,4.9,5.25} {
+    \draw[blue!75!black, ->, thin] (\x,0) -- (\x, {1.25*sin(deg(\x*2*pi/2.8))});
+  }
+  % H wave (oblique sinusoidal plane)
+  \draw[red!75!black, thick, domain=0:5.6, samples=120]
+    plot ({\x - 0.72*sin(deg(\x*2*pi/2.8))}, {-0.62*sin(deg(\x*2*pi/2.8))});
+  \foreach \x in {0.35,0.7,1.05,1.75,2.1,2.45,3.15,3.5,3.85,4.55,4.9,5.25} {
+    \pgfmathsetmacro{\s}{sin(deg(\x*2*pi/2.8))}
+    \draw[red!75!black, ->, thin] (\x,0) -- ({\x - 0.72*\s}, {-0.62*\s});
+  }
+  % Wavelength label
+  \draw[<->, thin] (0,1.45) -- (2.8,1.45) node[midway, fill=white, inner sep=1pt, font=\footnotesize] {$\lambda$};
+  \draw[dashed, thin, gray] (2.8,0) -- (2.8,1.55);
+  % Labels
+  \node[blue!75!black, font=\footnotesize] at (1.05,1.55) {$\bm{E}$};
+  \node[red!75!black, font=\footnotesize] at (0.3,-1.0) {$\bm{H}$};
+\end{tikzpicture}

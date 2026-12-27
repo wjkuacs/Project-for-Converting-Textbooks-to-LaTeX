@@ -1,0 +1,42 @@
+% 图 7.2.3  alpha 衰变中势能曲线
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+  % 坐标轴
+  \draw[->] (0,-1.4) -- (0,3.2) node[left] {$V(r)$};
+  \draw[->] (0,0) -- (5.0,0) node[below] {$r$};
+  \node[left] at (0,0) {$0$};
+
+  % 核势 (r < R)
+  \draw[thick, blue!75!black] (0,-1.0) .. controls (0.5,-1.0) and (0.8,-0.95) .. (1.0,-0.75);
+  \draw[thick, blue!75!black] (1.0,-0.75) -- (1.0,2.5);
+  \node[left] at (0,-0.95) {$-V_0$};
+  \node[below right, font=\scriptsize] at (1.25,-0.65) {核势};
+  \draw[->] (1.35,-0.75) -- (0.95,-0.92);
+
+  % 库仑势 (r >= R)
+  \draw[thick, blue!75!black, domain=1.0:4.8, samples=100] plot (\x, {2.5/\x});
+  \node[right, font=\scriptsize] at (2.3,1.8) {库仑势};
+  \draw[->] (2.3,1.75) -- (1.85,1.38);
+
+  % V_B 虚线
+  \draw[dashed] (0,2.5) -- (1.0,2.5);
+  \node[left] at (0,2.5) {$V_{\mathrm{B}}$};
+
+  % E_d 线 (y = 0.78 => R_C = 2.5/0.78 = 3.205)
+  \draw[dashed] (0,0.78) -- (1.0,0.78);
+  \draw[thick, red!75!black] (1.0,0.78) -- (3.205,0.78);
+  \draw[dashed] (3.205,0.78) -- (4.7,0.78);
+  \node[left] at (0,0.78) {$E_{\mathrm{d}}$};
+
+  % R 和 R_C 标注
+  \node[below] at (1.0,0) {$R$};
+  \draw[dashed] (3.205,0.78) -- (3.205,0);
+  \node[below] at (3.205,0) {$R_{\mathrm{C}}$};
+
+  % 区域 I, II, III
+  \node at (0.5,1.65) {I};
+  \node at (1.45,1.65) {II};
+  \node at (2.5,1.15) {III};
+
+  % 右侧 E_d 双向箭头
+  \draw[<->] (4.3,0) -- (4.3,0.78) node[midway, right] {$E_{\mathrm{d}}$};
+\end{tikzpicture}

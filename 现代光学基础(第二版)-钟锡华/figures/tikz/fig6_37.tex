@@ -1,0 +1,28 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  \draw[dashed, gray] (-3.5,0) -- (3.9,0);
+  % Object plane (phase object)
+  \draw[thick, fill=cyan!12] (-2.6,-0.95) rectangle (-2.45,0.95);
+  \node[above] at (-2.52,0.98) {$(xy)$};
+  \node[below] at (-2.52,-1.0) {相位物};
+  % Incident plane wave
+  \foreach \y in {-0.55,0,0.55} {
+    \draw[->, blue!70!black] (-3.4,\y) -- (-2.65,\y);
+  }
+  % Lens
+  \draw[thick, fill=cyan!10] (-0.9,-1.2) .. controls (-0.65,-0.4) and (-0.65,0.4) .. (-0.9,1.2)
+    .. controls (-1.15,0.4) and (-1.15,-0.4) .. (-0.9,-1.2);
+  % Phase plate at Fourier plane
+  \draw[thick, fill=gray!15] (0.65,-1.05) rectangle (0.8,1.05);
+  \fill[red!60!black] (0.65,-0.12) rectangle (0.88,0.12);
+  \node[above] at (0.72,1.08) {$\mathscr{F}'$};
+  \node[below, font=\scriptsize] at (0.72,-1.08) {相位板（相移$\delta$）};
+  % Image plane
+  \draw[thick] (3.1,-1.05) -- (3.1,1.05);
+  \node[above] at (3.1,1.08) {$(x'y')$};
+  \node[below] at (3.1,-1.08) {像面};
+  % Rays: DC (solid red) and diffracted (dashed blue)
+  \draw[red!70!black, thick] (-2.45,0.55) -- (-0.9,0.55) -- (0.72,0) -- (3.1,-0.6);
+  \draw[red!70!black, thick] (-2.45,-0.55) -- (-0.9,-0.55) -- (0.72,0) -- (3.1,0.6);
+  \draw[blue!70!black, dashed] (-2.45,0) -- (-0.9,0.8) -- (0.72,0.65) -- (3.1,0);
+  \draw[blue!70!black, dashed] (-2.45,0) -- (-0.9,-0.8) -- (0.72,-0.65) -- (3.1,0);
+\end{tikzpicture}

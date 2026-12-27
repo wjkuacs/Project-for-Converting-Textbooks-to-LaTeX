@@ -1,0 +1,59 @@
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+% Helper macro to draw a tilted ellipse/bean unit
+\newcommand{\unitcell}[3]{% x, y, angle
+  \begin{scope}[shift={(#1,#2)},rotate=#3]
+    \fill[blue!60!black] (0,0) ellipse (0.14 and 0.06);
+  \end{scope}
+}
+
+% (a) Regular array, ordered orientation
+\begin{scope}[shift={(0,0)}]
+  \draw[thin,gray!50] (-0.4,-0.4) rectangle (2.2,2.2);
+  \foreach \x in {0,0.6,1.2,1.8} {
+    \foreach \y in {0,0.6,1.2,1.8} {
+      \unitcell{\x}{\y}{35}
+    }
+  }
+  \node[below] at (0.9,-0.5) {(a) 规则有序};
+\end{scope}
+
+% (b) Regular array, disordered orientation
+\begin{scope}[shift={(3.2,0)}]
+  \draw[thin,gray!50] (-0.4,-0.4) rectangle (2.2,2.2);
+  \foreach \x/\xi in {0/0,0.6/1,1.2/2,1.8/3} {
+    \foreach \y/\yi in {0/0,0.6/1,1.2/2,1.8/3} {
+      \pgfmathsetmacro{\ang}{mod(47*\xi+83*\yi+19,180)}
+      \unitcell{\x}{\y}{\ang}
+    }
+  }
+  \node[below] at (0.9,-0.5) {(b) 规则无序};
+\end{scope}
+
+% (c) Random array, ordered orientation
+\begin{scope}[shift={(6.4,0)}]
+  \draw[thin,gray!50] (-0.4,-0.4) rectangle (2.2,2.2);
+  \foreach \x/\y in {
+    0.05/0.15, 0.55/0.02, 1.35/0.25, 1.85/0.10,
+    -0.05/0.75, 0.72/0.58, 1.15/0.92, 1.75/0.65,
+    0.25/1.30, 0.85/1.45, 1.45/1.25, 1.92/1.60,
+    0.08/1.90, 0.60/1.88, 1.18/1.82, 1.68/1.98
+  } {
+    \unitcell{\x}{\y}{35}
+  }
+  \node[below] at (0.9,-0.5) {(c) 无规有序};
+\end{scope}
+
+% (d) Random array, disordered orientation
+\begin{scope}[shift={(9.6,0)}]
+  \draw[thin,gray!50] (-0.4,-0.4) rectangle (2.2,2.2);
+  \foreach \x/\y/\ang in {
+    0.05/0.15/15, 0.55/0.02/110, 1.35/0.25/60, 1.85/0.10/145,
+    -0.05/0.75/90, 0.72/0.58/25, 1.15/0.92/130, 1.75/0.65/75,
+    0.25/1.30/160, 0.85/1.45/40, 1.45/1.25/100, 1.92/1.60/10,
+    0.08/1.90/55, 0.60/1.88/125, 1.18/1.82/80, 1.68/1.98/170
+  } {
+    \unitcell{\x}{\y}{\ang}
+  }
+  \node[below] at (0.9,-0.5) {(d) 无规无序};
+\end{scope}
+\end{tikzpicture}

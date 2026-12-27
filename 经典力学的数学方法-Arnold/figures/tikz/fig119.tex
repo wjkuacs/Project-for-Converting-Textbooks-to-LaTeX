@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Stealth, scale=1.05, font=\small]
+  \def\a{2.1}
+  \def\b{1.25}
+  \def\t{42} % parametric angle on ellipse
+
+  % Inertia ellipsoid cross-section
+  \draw[thick, fill=blue!5] (0,0) ellipse [x radius=\a, y radius=\b];
+  \fill (0,0) circle (1.5pt) node[below left, inner sep=1.5pt] {$O$};
+
+  % Intersection point P on ellipse
+  \pgfmathsetmacro{\px}{\a*cos(\t)}
+  \pgfmathsetmacro{\py}{\b*sin(\t)}
+  \coordinate (P) at (\px,\py);
+  \fill (P) circle (1.7pt);
+
+  % Angular velocity vector \Omega along OP
+  \draw[->, thick, blue!75!black] (0,0) -- ({1.28*\px},{1.28*\py}) node[right, inner sep=2pt] {$\bm{\Omega}$};
+
+  % Tangent line at P: direction (-a sin t, b cos t)
+  \pgfmathsetmacro{\tx}{-\a*sin(\t)}
+  \pgfmathsetmacro{\ty}{\b*cos(\t)}
+  \pgfmathsetmacro{\tnorm}{sqrt(\tx*\tx+\ty*\ty)}
+  \pgfmathsetmacro{\ux}{\tx/\tnorm}
+  \pgfmathsetmacro{\uy}{\ty/\tnorm}
+  \draw[thick, gray!80] ({\px-1.15*\ux},{\py-1.15*\uy}) -- ({\px+1.15*\ux},{\py+1.15*\uy});
+
+  % Outward normal direction: (uy, -ux) -> verify dot with (px,py) > 0:
+  % (b cos t, a sin t) is outward normal!
+  \pgfmathsetmacro{\nx}{\b*cos(\t)/\tnorm}
+  \pgfmathsetmacro{\ny}{\a*sin(\t)/\tnorm}
+  \draw[->, thick, red!75!black] (P) -- ({\px+1.25*\nx},{\py+1.25*\ny}) node[above right, inner sep=1.5pt] {$\bm{M}$};
+
+  % Right-angle marker between tangent and normal
+  \draw[gray] ({\px+0.20*\ux},{\py+0.20*\uy})
+    -- ({\px+0.20*\ux+0.20*\nx},{\py+0.20*\uy+0.20*\ny})
+    -- ({\px+0.20*\nx},{\py+0.20*\ny});
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.92, >=Stealth, line cap=round, line join=round]
+  % Face A (input)
+  \begin{scope}[xshift=0cm]
+    \draw[thick] (0,0) circle (1.05);
+    \draw[->, very thick] (0,0) -- (0,1.05) node[above, font=\scriptsize] {$\bm{E}_A$};
+    \draw[->, thick, blue!70!black] (0,0) -- (-0.42,0.5) node[left, font=\scriptsize] {$\bm{E}_{\mathrm{L}}$};
+    \draw[->, thick, red!70!black] (0,0) -- (0.42,0.5) node[right, font=\scriptsize] {$\bm{E}_{\mathrm{R}}$};
+    \node[below, font=\small] at (0,-1.25) {$A$面};
+  \end{scope}
+
+  % Face B (output, same instant)
+  \begin{scope}[xshift=4.6cm]
+    \draw[thick] (0,0) circle (1.05);
+    \draw[->, thick, dashed, gray!70] (0,0) -- (0,1.05) node[above, font=\scriptsize] {$\bm{E}_A$};
+    % E_R lagged counterclockwise by alpha_R; E_L lagged clockwise by alpha_L (alpha_L > alpha_R)
+    \draw[->, thick, red!70!black] (0,0) -- ({1.05*cos(122)},{1.05*sin(122)}) node[above left, font=\scriptsize] {$\bm{E}_{\mathrm{R}}$};
+    \draw[->, thick, blue!70!black] (0,0) -- ({1.05*cos(22)},{1.05*sin(22)}) node[right, font=\scriptsize] {$\bm{E}_{\mathrm{L}}$};
+    % Resultant E_B at bisector (72 deg -> rotated right by psi=18 deg)
+    \draw[->, very thick, teal!70!black] (0,0) -- ({1.05*cos(72)},{1.05*sin(72)}) node[above, font=\scriptsize] {$\bm{E}_B$};
+    % Angle arcs
+    \draw[thin] (0,0.58) arc[start angle=90, end angle=122, radius=0.58];
+    \node[font=\tiny] at (-0.18,0.68) {$\alpha_{\mathrm{R}}$};
+    \draw[thin] (0,0.52) arc[start angle=90, end angle=22, radius=0.52];
+    \node[font=\tiny] at (0.38,0.44) {$\alpha_{\mathrm{L}}$};
+    \draw[thin, teal!70!black] (0,0.78) arc[start angle=90, end angle=72, radius=0.78];
+    \node[font=\tiny, teal!70!black] at (0.14,0.88) {$\psi_{\mathrm{R}}$};
+    \node[below, font=\small] at (0,-1.25) {$B$面};
+  \end{scope}
+
+  \node[below, font=\scriptsize] at (2.3,-1.25) {同一时刻看};
+\end{tikzpicture}

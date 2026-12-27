@@ -1,0 +1,53 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Vacuum glass bulb envelope
+  \draw[thick, fill=black!3]
+    (-2.8,0.45) -- (-1.35,0.45)
+    arc[start angle=153, end angle=27, radius=1.52]
+    -- (2.9,0.45) -- (2.9,-0.45) -- (1.35,-0.45)
+    arc[start angle=-27, end angle=-153, radius=1.52]
+    -- (-2.8,-0.45) -- cycle;
+
+  % Cathode K and filament
+  \draw[thick] (-2.8,0.18) -- (-1.55,0.18);
+  \draw[thick] (-2.8,-0.18) -- (-1.55,-0.18);
+  \draw[thick] (-1.55,0.18) arc[start angle=90, end angle=-90, radius=0.18];
+  \draw[thick] (-1.65,0.28) -- (-1.1,0.28) -- (-1.1,-0.28) -- (-1.65,-0.28);
+  \node at (-1.85,0) {K};
+  % Filament voltage U_f
+  \draw[thick] (-2.8,0.18) -- (-3.1,0.18);
+  \draw[thick] (-2.8,-0.18) -- (-3.1,-0.18);
+  \draw[thick] (-3.1,0.12) -- (-3.1,0.24);
+  \node[left] at (-3.1,0) {$U_f$};
+
+  % Electron beam arrow
+  \draw[->, thick] (-1.05,0) -- (0.12,0) node[midway, below=1pt] {$\mathrm{e}$};
+
+  % Anode A (copper block with slanted tungsten target)
+  \fill[gray!65] (0.15,-0.32) -- (0.15,0.32) -- (0.65,0.48) -- (1.25,0.48) -- (1.25,-0.48) -- (0.65,-0.48) -- cycle;
+  \draw[thick] (0.15,-0.32) -- (0.65,0.48);
+  % Cooling water channels inside anode
+  \draw[thick, fill=white] (1.25,0.22) -- (2.9,0.22) -- (2.9,-0.22) -- (1.25,-0.22) -- cycle;
+  \draw[thick] (1.25,0) -- (2.9,0);
+  \draw[->, thick] (2.9,-0.11) -- (2.3,-0.11);
+  \draw[<-, thick] (2.9,0.11) -- (2.3,0.11);
+  \draw[->, thick] (1.85,0.11) -- (1.55,0.11);
+  \draw[<-, thick] (1.85,-0.11) -- (1.55,-0.11);
+  \draw[thick] (1.25,-0.11) -- (1.25,0.11);
+  \node[right] at (3.0,0.0) {冷却水};
+  \node[white] at (0.72,0) {\small A};
+
+  % High-voltage supply U connecting K and A
+  \draw[thick] (-2.35,-0.18) -- (-2.35,-1.55) -- (-0.25,-1.55);
+  \draw[thick] (1.65,-0.45) -- (1.65,-1.55) -- (0.45,-1.55);
+  % Battery/HV source symbol
+  \foreach \x/\h in {-0.25/0.22, -0.10/0.11, 0.05/0.22, 0.20/0.11, 0.35/0.22, 0.45/0.11} {
+    \draw[thick] (\x,{-1.55-\h}) -- (\x,{-1.55+\h});
+  }
+  \node[below=0.22cm] at (0.1,-1.55) {$U$};
+
+  % X-ray beam emitted upward-left from slanted target
+  \draw[->, thick, densely dashed] (0.35,0.05) -- (-0.95,1.72);
+  \draw[->, thick, densely dashed] (0.42,0.12) -- (-0.65,1.82);
+  \draw[->, thick, densely dashed] (0.28,0.0) -- (-1.22,1.58);
+  \node[above left] at (-0.95,1.65) {X射线};
+\end{tikzpicture}

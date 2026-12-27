@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=1cm, y=1cm, font=\small]
+  % Optical center of sample cell C
+  \coordinate (O) at (0, 0);
+
+  % Sample cell C
+  \draw[thick] (-0.38, -0.55) rectangle (0.38, 0.55);
+  \node[above left] at (-0.42, 0.32) {$\mathrm{C}$};
+
+  % Lens L1 (bottom)
+  \draw[thick, fill=cyan!12] (-0.55, -1.75) arc (-130:-50:0.86) -- cycle;
+  \draw[thick, fill=cyan!12] (-0.55, -1.75) arc (130:50:0.86) -- cycle;
+  \node[left] at (-0.65, -1.75) {$\mathrm{L}_1$};
+
+  % Mirror M1 (top)
+  \draw[thick, fill=gray!25] (-0.52, 1.55) arc (125:55:0.90) -- (0.52, 1.72) -- (-0.52, 1.72) -- cycle;
+  \node[above] at (0, 1.76) {$\mathrm{M}_1$};
+
+  % Mirror M2 (left)
+  \draw[thick, fill=gray!25] (-2.15, 0.65) arc (35:-35:1.13) -- (-2.38, -0.65) -- (-2.38, 0.65) -- cycle;
+  \node[left] at (-2.42, 0) {$\mathrm{M}_2$};
+
+  % Lens L2 (right)
+  \draw[thick, fill=cyan!12] (1.65, -0.82) arc (-42:42:1.22) -- cycle;
+  \draw[thick, fill=cyan!12] (1.65, -0.82) arc (222:138:1.22) -- cycle;
+  \node[above] at (1.65, 0.86) {$\mathrm{L}_2$};
+
+  % Spectrometer box S (far right)
+  \draw[thick] (3.55, -0.52) rectangle (4.85, 0.52);
+  \node at (4.20, 0) {$\mathrm{S}$};
+  % Entrance slit notch
+  \fill[white] (3.50, -0.10) rectangle (3.60, 0.10);
+  \draw[thick] (3.55, 0.10) -- (3.38, 0.10);
+  \draw[thick] (3.55, -0.10) -- (3.38, -0.10);
+
+  % Incident rays from bottom -> L1 -> C -> M1
+  \foreach \x in {-0.40, 0.0, 0.40} {
+    \draw[-Latex, thin, blue!75!black] (\x, -2.55) -- (\x, -2.18);
+    \draw[thin, blue!75!black] (\x, -2.18) -- (\x, -1.75) -- (0, 0) -- ({-\x*0.9}, 1.56);
+  }
+
+  % Scattered rays C -> M2 (left) and C -> L2 -> S (right)
+  \draw[thin, red!75!black] (0, 0) -- (-1.92, 0.50) -- (1.65, 0.50) -- (3.55, 0);
+  \draw[thin, red!75!black] (0, 0) -- (-1.92, -0.50) -- (1.65, -0.50) -- (3.55, 0);
+  \draw[thin, red!75!black] (0, 0) -- (-1.85, 0);
+  \draw[thin, red!75!black] (0, 0) -- (3.55, 0);
+  \draw[thin, red!75!black] (0, 0) -- (1.65, 0.68) -- (3.55, 0);
+  \draw[thin, red!75!black] (0, 0) -- (1.65, -0.68) -- (3.55, 0);
+\end{tikzpicture}

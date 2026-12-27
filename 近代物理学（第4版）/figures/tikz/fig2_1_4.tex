@@ -1,0 +1,46 @@
+\begin{tikzpicture}
+  % 左图：固定 theta=50 deg，集电极电流 vs 动能(eV)
+  \begin{axis}[
+    width=5.4cm, height=4.4cm,
+    at={(0,0)},
+    axis lines=left,
+    axis line style={-},
+    xlabel={动能 (eV)},
+    ylabel={集电极电流},
+    xmin=35, xmax=75,
+    ymin=0, ymax=1.15,
+    xtick={35,40,45,50,55,60,65,70,75},
+    ytick={0.2,0.4,0.6,0.8,1.0},
+    yticklabels={},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    clip=true
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=35:75, samples=100]
+      {0.38 + 0.62*exp(-((x-54)/9.5)^2) - 0.001*(x-54)};
+    \node[font=\footnotesize] at (axis cs:64,0.98) {$\theta=50^\circ$};
+  \end{axis}
+
+  % 右图：固定 V=54 V，集电极电流 vs theta
+  \begin{axis}[
+    width=5.4cm, height=4.4cm,
+    at={(6.0cm,0)},
+    axis lines=left,
+    axis line style={-},
+    xlabel={$\theta$},
+    ylabel={集电极电流},
+    xmin=20, xmax=70,
+    ymin=0, ymax=1.15,
+    xtick={20,30,40,50,60,70},
+    xticklabels={$20^\circ$,$30^\circ$,$40^\circ$,$50^\circ$,$60^\circ$,$70^\circ$},
+    ytick={0.2,0.4,0.6,0.8,1.0},
+    yticklabels={},
+    tick label style={font=\scriptsize},
+    label style={font=\small},
+    clip=true
+  ]
+    \addplot[thick, blue!80!black, smooth, domain=20:70, samples=100]
+      {0.10 + 0.88*exp(-((x-50)/11)^2) + 0.62*exp(-((x-14)/9)^2)};
+    \node[font=\footnotesize] at (axis cs:50,1.02) {$V=54\,\mathrm{V}$};
+  \end{axis}
+\end{tikzpicture}

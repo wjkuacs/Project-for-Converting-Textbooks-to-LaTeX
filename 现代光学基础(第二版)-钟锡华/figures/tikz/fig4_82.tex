@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth,font=\small,scale=0.88]
+  % (a) 平面平行腔
+  \begin{scope}
+    \draw[ultra thick,blue!75!black] (0,-0.8) -- (0,0.8);
+    \draw[ultra thick,blue!75!black] (2.2,-0.8) -- (2.2,0.8);
+    \draw[dashed,gray] (-0.3,0) -- (2.5,0);
+    \node at (1.1,-1.25) {(a) 平面平行腔};
+  \end{scope}
+  % (b) 平凹腔
+  \begin{scope}[shift={(3.8,0)}]
+    \draw[ultra thick,blue!75!black] (0,-0.8) -- (0,0.8);
+    \draw[ultra thick,blue!75!black] (2.1,-0.8) arc (-32:32:1.51);
+    \draw[dashed,gray] (-0.3,0) -- (2.6,0);
+    \node at (1.1,-1.25) {(b) 平凹腔};
+  \end{scope}
+  % (c) 共心腔
+  \begin{scope}[shift={(7.6,0)}]
+    \draw[ultra thick,blue!75!black] (0.1,-0.8) arc (212:148:1.51);
+    \draw[ultra thick,blue!75!black] (2.1,-0.8) arc (-32:32:1.51);
+    \fill[red!75!black] (1.1,0) circle (1.5pt) node[above,font=\scriptsize] {$O$};
+    \node at (1.1,-1.25) {(c) 共心腔};
+  \end{scope}
+  % (d) 共焦腔
+  \begin{scope}[shift={(11.4,0)}]
+    \draw[ultra thick,blue!75!black] (0.1,-0.8) arc (205:155:1.9);
+    \draw[ultra thick,blue!75!black] (2.1,-0.8) arc (-25:25:1.9);
+    \fill[red!75!black] (1.1,0) circle (1.5pt) node[above,font=\scriptsize] {$F$};
+    \node at (1.1,-1.25) {(d) 共焦腔};
+  \end{scope}
+\end{tikzpicture}

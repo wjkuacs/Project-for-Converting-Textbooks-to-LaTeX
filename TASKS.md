@@ -74,3 +74,57 @@
 - [x] 扫描 `% TODO` 标记（共 12 处：11 处为原书印刷勘误注记，1 处为 `answers.tex:614` 附-25 待核对字样）
 - [x] 抽检生成的 `build/main.pdf` 封面、目录及正文渲染效果
 - [x] 同步更新 `README.md` 与 `TASKS.md`，提交并推送
+
+
+---
+
+## 第七本书：《经典力学的数学方法》（V. I. Arnold，齐民友译）
+
+> 对应原文件：`原书/GTM060.经典力学的数学方法，Arnold，齐民友译.pdf`（只读源，未修改）
+
+### 阶段 1：建档复制与环境勘察
+- [x] 确认 `原书/GTM060.经典力学的数学方法，Arnold，齐民友译.pdf` 存在（只读源，未修改）
+- [x] 创建 `经典力学的数学方法-Arnold/` 及子目录（`ocr/`、`chapters/`、`figures/tikz/`、`build/chapters/`）
+- [x] 将原 PDF 复制至工作目录 `经典力学的数学方法-Arnold/经典力学的数学方法-Arnold.pdf`（规范化书名）
+- [x] 记录该书基本信息（523 页纯扫描版 PDF，GTM 60 俄文 1974 年版中译本，齐民友译；偏移量 `PDF页码 = 书页码 + 1`，PDF p.1 为下载封页，PDF p.2–523 为书页码 p.1–522；共 3 部分 10 章 + 附录 1–13 + 参考文献 + 译后记 + 汉—英名词对照，计 26 个部分 522 页）
+
+### 阶段 2：Xiaomi-OCR 两阶段流水线转录（已完成）
+- [x] `ch01` 第一部分 牛顿力学 + 第1章 实验事实（PDF p.2–13，12 页，192 区域，0 错误）-> `ocr/ch01.md`（已重构 `chapters/ch01.tex` 386 行 + 8 幅原生 TikZ，0 错误 / 0 溢出）
+- [x] `ch02` 第2章 运动方程的研究（PDF p.14–52，39 页，602 区域，0 错误）-> `ocr/ch02.md`（已重构 `chapters/ch02.tex` 1,512 行 + 32 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `ch03` 第二部分 拉格朗日力学 + 第3章 变分原理（PDF p.53–74，22 页，338 区域，0 错误；尾行接 p.75 顶部）-> `ocr/ch03.md`（已重构 `chapters/ch03.tex` 797 行 + 13 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `ch04` 第4章 流形上的拉格朗日力学（PDF p.75–99，25 页，377 区域，0 错误；尾行接 ch05 开头）-> `ocr/ch04.md`（已重构 `chapters/ch04.tex` 881 行 + 21 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `ch05` 第5章 振动（PDF p.100–125，26 页，388 区域，0 错误；尾行接 p.126 上半）-> `ocr/ch05.md`（已重构 `chapters/ch05.tex` 1,012 行 + 28 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `ch06` 第6章 刚体（PDF p.126–165，40 页，613 区域，0 错误）-> `ocr/ch06.md`（已重构 `chapters/ch06.tex` 1,512 行 + 32 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `ch07` 第三部分 哈密顿力学 + 第7章 微分形式（PDF p.166–205，40 页，659 区域，0 错误；尾行接 p.206 上半）-> `ocr/ch07.md`（已重构 `chapters/ch07.tex` 1,798 行 + 31 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `ch08` 第8章 辛流形（PDF p.206–240，35 页，519 区域，0 错误；尾行接 p.241 上半）-> `ocr/ch08.md`（已重构 `chapters/ch08.tex` 1,290 行 + 14 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `ch09` 第9章 典则形式（PDF p.241–280，40 页，0 错误；尾行接 p.281 上半）-> `ocr/ch09.md`（已重构 `chapters/ch09.tex` 1,065 行 + 31 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `ch10` 第10章 微扰理论引论（PDF p.281–314，34 页，500 区域，0 错误）-> `ocr/ch10.md`（已重构 `chapters/ch10.tex` 1,160 行 + 19 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app01` 附录 1 黎曼曲率（PDF p.315–333，19 页，231 区域，0 错误）-> `ocr/app01.md`（已重构 `chapters/app01.tex` 474 行 + 6 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app02` 附录 2 李群上具不变度量的测地线与理想流体的流体动力学（PDF p.334–361，28 页，344 区域，0 错误）-> `ocr/app02.md`（已重构 `chapters/app02.tex` 672 行 + 2 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app03` 附录 3 代数流形上的辛构造（PDF p.362–368，7 页，101 区域，0 错误）-> `ocr/app03.md`（已重构 `chapters/app03.tex`，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app04` 附录 4 接触构造（PDF p.369–392，24 页，313 区域，0 错误）-> `ocr/app04.md`（已重构 `chapters/app04.tex` + 2 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app05` 附录 5 具有对称性的动力系统（PDF p.393–403，11 页，145 区域，0 错误）-> `ocr/app05.md`（已重构 `chapters/app05.tex` + 1 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app06` 附录 6 二次哈密顿函数的标准形式（PDF p.404–408，5 页，54 区域，0 错误）-> `ocr/app06.md`（已重构 `chapters/app06.tex`，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app07` 附录 7 哈密顿方程组在驻定点和闭轨附近的标准形式（PDF p.409–424，16 页，166 区域，0 错误）-> `ocr/app07.md`（已重构 `chapters/app07.tex` + 3 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `app08` 附录 8 条件周期运动的摄动理论和柯莫戈洛夫定理（PDF p.425–444，20 页，196 区域，0 错误）-> `ocr/app08.md`（已重构 `chapters/app08.tex` + 1 幅原生 TikZ，0 错误 / 0 溢出 / 0 缺字）
+- [x] `app09` 附录 9 庞加莱的几何定理，它的推广和应用（PDF p.445–454，10 页，117 区域，0 错误）-> `ocr/app09.md`（已重构 `chapters/app09.tex`，0 错误 / 0 缺字）
+- [x] `app10` 附录 10 依赖于参数的本征频率的重数以及椭球（PDF p.455–468，14 页，133 区域，0 错误）-> `ocr/app10.md`（已重构 `chapters/app10.tex` + 1 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `app11` 附录 11 短波渐近（PDF p.469–477，9 页，93 区域，0 错误）-> `ocr/app11.md`（已重构 `chapters/app11.tex` + 1 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `app12` 附录 12 拉格朗日奇点（PDF p.478–485，8 页，88 区域，0 错误）-> `ocr/app12.md`（已重构 `chapters/app12.tex` + 2 幅原生 TikZ，0 错误 / 0 缺字）
+- [x] `app13` 附录 13 Korteweg-de Vries 方程（PDF p.486–489，4 页，44 区域，0 错误）-> `ocr/app13.md`（已重构 `chapters/app13.tex`，0 错误 / 0 缺字）
+- [x] `references` 参考文献（PDF p.490–502，13 页，160 区域，0 错误）-> `ocr/references.md`（已重构 `chapters/references.tex`，俄/英/法/德/日文献规范化排版，0 缺字）
+- [x] `afterword` 译后记（PDF p.503–504，2 页，16 区域，0 错误）-> `ocr/afterword.md`（已重构 `chapters/afterword.tex`，0 缺字）
+- [x] `glossary` 汉—英名词对照（PDF p.505–523，19 页，163 区域，0 错误）-> `ocr/glossary.md`（已重构 `chapters/glossary.tex` 规范 `longtable` + `booktabs` 双栏对照表，补全扫描漏行）
+  - **OCR 汇总**：522 页，共 **7,082 个区域，0 错误**，稳态 **0.94 s/区域**（总耗时 6,629.7 s）
+
+### 阶段 3：ElegantBook 重构与原生 TikZ 绘图
+- [x] 初始化 `经典力学的数学方法-Arnold/main.tex` 与专属矢量封面 `figures/tikz/cover_art.tex` -> `figures/cover.jpg`（已完成视觉 QA）
+- [x] 全部 **26 个部分**（第一至第三部分共 10 章、附录 1–13、参考文献、译后记、汉—英名词对照）完成写入并挂载于 `main.tex`（共 **16,465 行** LaTeX 源码）
+- [x] 全部 **248 幅**正文与附录插图采用原生 TikZ / PGFPlots 重绘（加专属矢量封面共 **249 个** TikZ 源码，零 PDF 截图嵌入）
+
+### 阶段 4：编译校验与质量验收
+- [x] 全书双遍 `xelatex` 编译通过，输出 [main.pdf](file:///d:/Work/Project-for-Converting-Textbooks-to-LaTeX/经典力学的数学方法-Arnold/build/main.pdf)（**360 页，2.52 MB，0 errors，0 undefined references，0 Missing chars**；仅 20 处轻微 `Overfull \hbox`）
+- [x] 扫描 `% TODO` 标记（**0 处遗留**）
+- [x] 抽检封面、目录、正文、附录、参考文献、译后记与汉—英名词对照渲染效果
+- [x] 清理临时 `build/test_*` 编译产物，仅保留最终成稿 `build/main.pdf`
+- [x] 同步更新 `README.md` 与 `TASKS.md`

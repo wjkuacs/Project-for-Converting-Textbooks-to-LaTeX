@@ -1,0 +1,37 @@
+\begin{tikzpicture}[>=Stealth]
+\begin{axis}[
+    width=8.2cm,
+    height=5.8cm,
+    axis lines=left,
+    xmin=0, xmax=6.3,
+    ymin=0, ymax=2.45,
+    xtick={0, 2, 2.88, 4, 6},
+    xticklabels={$0$, $2$, $2.88$, $4$, $6$},
+    ytick={0, 1, 2},
+    xlabel={$(kT/J) \longrightarrow$},
+    ylabel={$C_0(T)/Nk \longrightarrow$},
+    xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north},
+    ylabel style={at={(axis description cs:-0.12,0.5)}, anchor=south, rotate=0},
+    clip=false
+]
+    % Curve 1: Bethe approximation for q = 4 (T_c = 2J / (k ln 2) ≈ 2.885)
+    \addplot[thick, smooth] coordinates {
+        (0.500,0.000) (0.907,0.012) (0.957,0.018) (1.020,0.026) (1.085,0.038)
+        (1.145,0.052) (1.219,0.072) (1.279,0.092) (1.350,0.120) (1.436,0.158)
+        (1.486,0.184) (1.542,0.216) (1.605,0.254) (1.676,0.302) (1.757,0.363)
+        (1.848,0.440) (1.954,0.539) (2.074,0.669) (2.212,0.839) (2.367,1.062)
+        (2.535,1.349) (2.704,1.692) (2.840,2.017) (2.885,2.135)
+    };
+    % Jump at T_c = 2.885 from 2.135 to 0.214
+    \draw[thick] (axis cs:2.885,2.135) -- (axis cs:2.885,0.214);
+    % High-temperature tail C_0/Nk = 2*(J/kT)^2 * sech^2(J/kT)
+    \addplot[thick, domain=2.885:6.0, samples=60, smooth] {2*(1/x)*(1/x) / (cosh(1/x)*cosh(1/x))};
+    \node[left, font=\small] at (axis cs:2.35,1.28) {$1$};
+
+    % Curve 2: Bragg-Williams approximation for q = 4 (T_c = 4J/k)
+    \addplot[thick, domain=0.05:6.0, samples=120, smooth]
+        ({4*tanh(x)/x}, {x*x / (cosh(x)*cosh(x) - x*cosh(x)/sinh(x))});
+    \draw[thick] (axis cs:4.0,1.5) -- (axis cs:4.0,0.0);
+    \node[right, font=\small] at (axis cs:3.45,1.15) {$2$};
+\end{axis}
+\end{tikzpicture}

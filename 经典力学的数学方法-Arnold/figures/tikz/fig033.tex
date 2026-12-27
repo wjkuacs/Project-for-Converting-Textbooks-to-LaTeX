@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Annulus bounding circles
+  \draw[thick, gray!80] (0,0) circle (0.72);
+  \draw[thick, gray!80] (0,0) circle (1.75);
+
+  % Quasi-periodic dense rosette orbit: r(t) = 1.235 + 0.515*cos(sqrt(2)*t)
+  % Using irrational-like ratio 1.4142 over 5 revolutions
+  \draw[blue!75!black, line width=0.65pt, domain=0:1800, samples=500, variable=\a]
+    plot ({(1.235 + 0.515*cos(1.4142*\a))*cos(\a)},
+          {(1.235 + 0.515*cos(1.4142*\a))*sin(\a)});
+\end{tikzpicture}

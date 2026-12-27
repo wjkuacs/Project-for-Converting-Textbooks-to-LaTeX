@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Corner axes
+  \draw[thick] (0,2.2) -- (0,0) -- (4.8,0);
+
+  % Phase curve with points M, M(t), M(t+s)
+  \draw[thick, blue!75!black]
+    (0.4,0.85) .. controls (1.1,1.75) and (2.6,1.9) .. (3.8,1.35);
+
+  % Flow arrows above curve
+  \draw[->, thick, blue!75!black]
+    (0.55,1.18) .. controls (1.0,1.62) and (1.5,1.78) .. (1.92,1.80)
+    node[midway, above left, font=\footnotesize] {$g^t$};
+  \draw[->, thick, blue!75!black]
+    (2.15,1.80) .. controls (2.65,1.80) and (3.1,1.68) .. (3.55,1.48)
+    node[midway, above right, font=\footnotesize] {$g^s$};
+
+  % Points
+  \fill[white, draw=black, thick] (0.4,0.85) circle (2pt);
+  \node[below, font=\footnotesize] at (0.4,0.75) {$M$};
+
+  \fill[white, draw=black, thick] (2.05,1.67) circle (2pt);
+  \node[below, font=\footnotesize] at (2.05,1.58) {$M(t)$};
+
+  \fill[white, draw=black, thick] (3.65,1.41) circle (2pt);
+  \node[below, font=\footnotesize] at (3.65,1.30) {$M(t+s)$};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.92, >=Latex]
+  \draw[->] (-0.2,0) -- (6.6,0) node[right, font=\small] {$x$};
+  \draw[->] (0,-1.1) -- (0,1.2) node[above, font=\small] {$y$};
+  % Sinusoidal meridional rays with slightly different periods (non-paraxial)
+  \draw[thick, blue!70!black, domain=0:6.3, samples=80] plot (\x, {0.85*sin(\x*180/3.0)});
+  \draw[thick, blue!60!black, domain=0:6.3, samples=80] plot (\x, {0.55*sin(\x*180/3.12)});
+  \draw[thick, blue!50!black, domain=0:6.3, samples=80] plot (\x, {0.28*sin(\x*180/3.18)});
+  \draw[thick, blue!70!black, domain=0:6.3, samples=80] plot (\x, {-0.85*sin(\x*180/3.0)});
+  \draw[thick, blue!60!black, domain=0:6.3, samples=80] plot (\x, {-0.55*sin(\x*180/3.12)});
+  \draw[thick, blue!50!black, domain=0:6.3, samples=80] plot (\x, {-0.28*sin(\x*180/3.18)});
+  % Labels
+  \fill (0,0) circle (1.5pt) node[left, font=\small] {$A$};
+  \fill (6.2,0) circle (1.5pt) node[above right, font=\small] {$A'$};
+  \draw (0,0.45) arc (90:42:0.45);
+  \node[font=\scriptsize] at (0.18,0.62) {$\theta_0$};
+  \draw (0.55,0) arc (0:42:0.55);
+  \node[font=\scriptsize] at (0.68,0.18) {$u_0$};
+\end{tikzpicture}

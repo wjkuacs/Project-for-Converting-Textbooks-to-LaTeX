@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small]
+  \begin{axis}[
+    width=11cm, height=4.8cm,
+    axis lines=middle,
+    xlabel={$\Delta L / \Delta L_0$},
+    ylabel={$I(\Delta L)/2I_0$},
+    xmin=0, xmax=3.2,
+    ymin=0, ymax=2.25,
+    xtick={0,1,2,3},
+    ytick={0,1,2},
+    samples=400,
+    domain=0:3.1,
+    grid=major,
+    grid style={dashed,gray!25}
+  ]
+    % 拍频曲线: 1 + cos(pi*x/2)*cos(12*pi*x)
+    \addplot[thick,blue!75!black] {1 + cos(deg(pi*x/2))*cos(deg(12*pi*x))};
+    % 包络线
+    \addplot[dashed,red!75!black,thick] {1 + abs(cos(deg(pi*x/2)))};
+    \addplot[dashed,red!75!black,thick] {1 - abs(cos(deg(pi*x/2)))};
+    \node[above,font=\footnotesize,red!75!black] at (axis cs:1,1.08) {$\gamma=0$};
+    \node[above,font=\footnotesize,red!75!black] at (axis cs:2,2.02) {$\gamma=1$};
+  \end{axis}
+\end{tikzpicture}

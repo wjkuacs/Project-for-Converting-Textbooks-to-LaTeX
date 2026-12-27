@@ -1,0 +1,38 @@
+\begin{tikzpicture}[scale=0.85, >=Latex]
+  % (a) Equal-height source and detector
+  \begin{scope}[shift={(0,0)}]
+    \draw[very thick] (-2.2,0) -- (2.2,0);
+    \node[below, font=\scriptsize] at (1.55,-0.08) {镜};
+    % Screen Q
+    \draw[fill=gray!30, thick] (-0.12,1.2) rectangle (0.12,1.85);
+    \node[above, font=\scriptsize] at (0,1.85) {屏};
+    \node[below, font=\scriptsize] at (0,1.2) {$Q$};
+    % Source S and Detector P
+    \coordinate (S) at (-1.8,1.5);
+    \coordinate (P) at (1.8,1.5);
+    \fill (S) circle (1.6pt) node[left, font=\scriptsize] {$S$};
+    \node[above, font=\scriptsize] at (S) {光源};
+    \fill (P) circle (1.6pt) node[right, font=\scriptsize] {$P$};
+    \node[above, font=\scriptsize] at (1.8,1.65) {探测器};
+    % Expected reflection path
+    \draw[thick, ->] (S) -- (0,0);
+    \draw[thick, ->] (0,0) -- (P);
+    \draw[dashed, thin] (0,0) -- (0,1.1);
+    \node[below left, font=\tiny] at (-0.15,0.45) {入射角};
+    \node[below right, font=\tiny] at (0.15,0.45) {反射角};
+    \node[font=\small] at (0,-0.65) {(a)};
+  \end{scope}
+
+  % (b) Different heights
+  \begin{scope}[shift={(5.4,0)}]
+    \draw[very thick] (-1.6,0) -- (1.6,0);
+    \coordinate (S) at (-1.2,1.2);
+    \coordinate (P) at (1.2,0.48);
+    \coordinate (R) at (0.514,0);
+    \fill (S) circle (1.6pt) node[left, font=\scriptsize] {$S$};
+    \fill (P) circle (1.6pt) node[right, font=\scriptsize] {$P$};
+    \draw[thick, ->] (S) -- (R);
+    \draw[thick, ->] (R) -- (P);
+    \node[font=\small] at (0,-0.65) {(b)};
+  \end{scope}
+\end{tikzpicture}

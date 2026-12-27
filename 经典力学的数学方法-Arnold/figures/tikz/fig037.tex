@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Vertical z-axis
+  \draw[->] (0,-1.2) -- (0,3.1) node[above] {$z$};
+
+  % Points O and O' on z-axis
+  \coordinate (O) at (0,0.4);
+  \coordinate (Op) at (0,-0.65);
+  \fill (O) circle (1.6pt) node[left, font=\footnotesize] {$O$};
+  \fill (Op) circle (1.6pt) node[left, font=\footnotesize] {$O'$};
+
+  % Unit vector e_z on z-axis
+  \draw[->, very thick, black] (O) -- (0,1.55) node[left, font=\footnotesize] {$\boldsymbol{e}_z$};
+
+  % Point x off-axis
+  \coordinate (X) at (2.4,1.35);
+  \fill (X) circle (1.6pt) node[below right, font=\footnotesize] {$x$};
+
+  % Position vectors r and r'
+  \draw[->, thick, blue!75!black] (O) -- (X) node[midway, above left, font=\footnotesize] {$\boldsymbol{r}$};
+  \draw[->, thick, blue!55!black, dashed] (Op) -- (X) node[midway, below right, font=\footnotesize] {$\boldsymbol{r}'$};
+
+  % Force vector F at x
+  \draw[->, very thick, red!75!black] (X) -- ++(0.95, 1.15) node[above right, font=\footnotesize] {$\boldsymbol{F}$};
+\end{tikzpicture}

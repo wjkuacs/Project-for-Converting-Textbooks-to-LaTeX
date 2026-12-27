@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Manifold M^n
+  \draw[thick]
+    (0.0, 1.1) .. controls (1.6, 1.35) and (3.8, 1.25) .. (4.6, 0.55)
+    .. controls (5.2, 0.0) and (4.9, -0.95) .. (3.6, -1.15)
+    .. controls (2.2, -1.35) and (0.2, -1.1) .. (-0.6, -0.5)
+    .. controls (-1.15, -0.05) and (-0.85, 0.95) .. cycle;
+  \node at (-0.65, 1.05) {$M^n$};
+
+  % Overlapping neighborhoods U_i along curve
+  \foreach \cx/\cy in {0.2/-0.15, 0.95/0.12, 1.75/0.25, 2.6/0.18, 3.45/-0.05, 4.15/-0.25} {
+    \fill[blue!8, opacity=0.7] (\cx, \cy) circle (0.58);
+    \draw[thin, blue!60!black] (\cx, \cy) circle (0.58);
+  }
+
+  % Curve connecting x_0 to x
+  \draw[thick]
+    (0.2, -0.15) .. controls (1.0, 0.22) and (2.2, 0.35) .. (3.1, 0.05)
+    .. controls (3.6, -0.1) and (3.9, -0.2) .. (4.15, -0.25);
+
+  \fill (0.2, -0.15) circle (1.7pt) node[below left=1pt] {$x_0$};
+  \fill (4.15, -0.25) circle (1.7pt) node[below right=1pt] {$x$};
+\end{tikzpicture}

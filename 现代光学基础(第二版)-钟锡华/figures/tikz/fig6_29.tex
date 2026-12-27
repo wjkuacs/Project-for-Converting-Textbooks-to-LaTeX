@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=Stealth, font=\small]
+  % Optical axis
+  \draw[dashed, gray] (-4.4,0) -- (4.4,0);
+
+  % Object plane O
+  \draw[thick] (-3.6,-1.1) -- (-3.6,1.1) node[above] {$(x,y)$};
+  \node[below] at (-3.6,-1.15) {O};
+  \fill (-3.6,0.5) circle (1.3pt) node[left] {$A$};
+  \fill (-3.6,0) circle (1.3pt) node[left] {$B$};
+  \fill (-3.6,-0.5) circle (1.3pt) node[left] {$C$};
+
+  % Lens L1
+  \draw[thick, fill=cyan!10] (-1.8,-1.25) .. controls (-1.55,-0.4) and (-1.55,0.4) .. (-1.8,1.25)
+    .. controls (-2.05,0.4) and (-2.05,-0.4) .. (-1.8,-1.25);
+  \node[above] at (-1.8,1.28) {$L_1$};
+
+  % Transform plane T
+  \draw[thick] (0,-1.1) -- (0,1.1) node[above] {$(u,v)$};
+  \node[below] at (0,-1.15) {T};
+
+  % Lens L2
+  \draw[thick, fill=cyan!10] (1.8,-1.25) .. controls (2.05,-0.4) and (2.05,0.4) .. (1.8,1.25)
+    .. controls (1.55,0.4) and (1.55,-0.4) .. (1.8,-1.25);
+  \node[above] at (1.8,1.28) {$L_2$};
+
+  % Image plane I
+  \draw[thick] (3.6,-1.1) -- (3.6,1.1) node[above] {$(x',y')$};
+  \node[below] at (3.6,-1.15) {I};
+  \fill (3.6,0.5) circle (1.3pt) node[right] {$C'$};
+  \fill (3.6,0) circle (1.3pt) node[right] {$B'$};
+  \fill (3.6,-0.5) circle (1.3pt) node[right] {$A'$};
+
+  % Rays
+  \draw[blue!70!black] (-3.6,0.5) -- (-1.8,0.5) -- (0,0) -- (1.8,-0.5) -- (3.6,-0.5);
+  \draw[blue!70!black] (-3.6,-0.5) -- (-1.8,-0.5) -- (0,0) -- (1.8,0.5) -- (3.6,0.5);
+  \draw[red!70!black] (-3.6,0) -- (-1.8,0.8) -- (0,0.8) -- (1.8,0.8) -- (3.6,0);
+  \draw[red!70!black] (-3.6,0) -- (-1.8,-0.8) -- (0,-0.8) -- (1.8,-0.8) -- (3.6,0);
+
+  % 4F markers
+  \draw[<->] (-3.6,-1.45) -- (-1.8,-1.45) node[midway, below] {$F$};
+  \draw[<->] (-1.8,-1.45) -- (0,-1.45) node[midway, below] {$F$};
+  \draw[<->] (0,-1.45) -- (1.8,-1.45) node[midway, below] {$F$};
+  \draw[<->] (1.8,-1.45) -- (3.6,-1.45) node[midway, below] {$F$};
+\end{tikzpicture}

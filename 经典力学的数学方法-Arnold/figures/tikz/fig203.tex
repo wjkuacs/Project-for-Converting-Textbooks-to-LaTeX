@@ -1,0 +1,43 @@
+\begin{tikzpicture}[>=Stealth, thick, scale=1.0]
+  % Top graph: multivalued S(q) with swallowtail cross-section
+  % Parametric: q(u) = 1.6*(u^3 - u), S(u) = 1.8*(0.75*u^4 - 0.5*u^2) + 0.55
+  \begin{scope}[shift={(0,2.3)}]
+    \draw[->] (-2.4,0) -- (2.4,0) node[right] {$q$};
+    \draw[->] (0,-0.5) -- (0,2.3) node[above] {$S$};
+
+    % Dashed vertical alignment line at q = 0
+    \draw[dashed, gray!70] (0,-0.5) -- (0,1.0);
+
+    % Swallowtail section curve
+    \draw[very thick, blue!75!black]
+      plot[domain=-1.32:1.32, samples=120]
+      ({1.6*(\x*\x*\x - \x)}, {1.8*(0.75*\x*\x*\x*\x - 0.5*\x*\x) + 0.55});
+
+    % Self-intersection point at u = +-1 -> (0, 1.0)
+    \fill[red!75!black] (0, 1.0) circle (2pt);
+  \end{scope}
+
+  % Bottom graph: multivalued p(q) with Maxwell line and equal shaded areas
+  % Parametric: q(u) = 1.6*(u^3 - u), p(u) = 1.05*u
+  \begin{scope}[shift={(0,-0.6)}]
+    \draw[->] (-2.4,0) -- (2.4,0) node[right] {$q$};
+    \draw[->] (0,-1.55) -- (0,1.65) node[above] {$p$};
+
+    % Shaded equal-area lobes between curve and Maxwell line q = 0
+    \fill[pattern=north east lines, pattern color=blue!55]
+      (0,0) -- plot[domain=0:1, samples=50] ({1.6*(\x*\x*\x - \x)}, {1.05*\x}) -- (0,1.05) -- cycle;
+    \fill[pattern=north east lines, pattern color=blue!55]
+      (0,0) -- plot[domain=0:-1, samples=50] ({1.6*(\x*\x*\x - \x)}, {1.05*\x}) -- (0,-1.05) -- cycle;
+
+    % Curve p(q)
+    \draw[very thick, blue!75!black]
+      plot[domain=-1.32:1.32, samples=100] ({1.6*(\x*\x*\x - \x)}, {1.05*\x});
+
+    % Maxwell vertical line q = 0 between p = -1.05 and p = 1.05
+    \draw[very thick, red!75!black] (0,-1.05) -- (0,1.05);
+    \fill[red!75!black] (0,-1.05) circle (1.6pt) (0,1.05) circle (1.6pt);
+  \end{scope}
+
+  % Connecting dashed vertical line between self-intersection of S and Maxwell line of p
+  \draw[dashed, gray!60] (0,1.05) -- (0,1.8);
+\end{tikzpicture}

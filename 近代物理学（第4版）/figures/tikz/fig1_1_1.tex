@@ -1,0 +1,94 @@
+% 图1.1.1 汤姆孙测量电子荷质比的实验装置示意图
+\begin{tikzpicture}[
+    >=Latex,
+    font=\small,
+    line width=0.65pt
+]
+    % 玻璃管轮廓
+    \draw[thick]
+        (-5.2, 0.14) -- (-4.7, 0.14) -- (-4.3, 0.42) -- (-3.6, 0.42)
+        -- (-3.6, 0.92) -- (-3.45, 0.92) -- (-3.45, 0.42) -- (-1.6, 0.42)
+        .. controls (-1.1, 0.42) and (-0.9, 0.56) .. (-0.5, 0.56)
+        -- (0.4, 0.56) -- (0.4, 1.15) -- (0.62, 1.15) -- (0.62, 0.56)
+        -- (2.3, 0.56)
+        .. controls (2.8, 0.56) and (3.2, 1.05) .. (3.85, 1.05)
+        arc[start angle=90, end angle=-90, radius=1.05]
+        .. controls (3.2, -1.05) and (2.8, -0.56) .. (2.3, -0.56)
+        -- (0.62, -0.56) -- (0.62, -1.15) -- (0.4, -1.15) -- (0.4, -0.56)
+        -- (-0.5, -0.56)
+        .. controls (-0.9, -0.56) and (-1.1, -0.42) .. (-1.6, -0.42)
+        -- (-4.3, -0.42) -- (-4.7, -0.14) -- (-5.2, -0.14);
+
+    % 阴极 C
+    \draw[line width=0.8pt] (-5.0, 0) -- (-4.1, 0);
+    \draw[fill=white] (-4.1, 0) ellipse (0.07 and 0.18);
+    \node[below] at (-4.1, -0.45) {C};
+    \node[left] at (-5.1, -0.05) {$-$};
+
+    % 阳极 A（带狭缝的圆柱）
+    \draw[thick] (-3.55, 0.85) -- (-3.55, 0.42);
+    \node[right] at (-3.45, 0.85) {$+$};
+    \draw[fill=white] (-3.05, 0) ellipse (0.11 and 0.34);
+    \draw[thick] (-3.05, 0.34) -- (-2.85, 0.34);
+    \draw[thick] (-3.05, -0.34) -- (-2.85, -0.34);
+    \draw (-2.85, 0.34) arc[start angle=90, end angle=-90, x radius=0.11, y radius=0.34];
+    \draw[fill=white] (-2.95, 0) ellipse (0.05 and 0.10);
+    \node[below] at (-2.95, -0.45) {A};
+
+    % 准直孔 B
+    \draw[fill=white] (-2.15, 0) ellipse (0.09 and 0.34);
+    \draw[thick] (-2.15, 0.34) -- (-2.0, 0.34);
+    \draw[thick] (-2.15, -0.34) -- (-2.0, -0.34);
+    \draw (-2.0, 0.34) arc[start angle=90, end angle=-90, x radius=0.09, y radius=0.34];
+    \draw[fill=white] (-2.08, 0) ellipse (0.04 and 0.09);
+    \node[below] at (-2.08, -0.45) {B};
+
+    % 极板 D 与 E
+    \draw[thick, fill=black!10] (-0.45, 0.25) rectangle (1.35, 0.37);
+    \draw[thick, fill=black!10] (-0.45, -0.37) rectangle (1.35, -0.25);
+    \node[right] at (1.38, 0.33) {D};
+    \node[right] at (1.38, -0.33) {E};
+
+    % 电源引线 (-V/2, +V/2)
+    \draw[thick] (0.51, 0.37) -- (0.51, 1.38);
+    \draw[thick] (0.51, -0.37) -- (0.51, -1.38);
+    \node[right] at (0.58, 1.30) {$-\dfrac{V}{2}$};
+    \node[right] at (0.58, -1.30) {$+\dfrac{V}{2}$};
+
+    % 中心参考虚线（无偏转）
+    \draw[dashed, dash pattern=on 5pt off 3pt] (-4.0, 0) -- (4.85, 0);
+
+    % 速度标注
+    \node[above, fill=white, inner sep=1pt] at (-1.45, 0.06) {$v$};
+
+    % 向下偏转的束流 v1（加电场）
+    \draw[dashed, dash pattern=on 4pt off 2.5pt, thick]
+        (-0.45, 0) .. controls (0.35, -0.02) and (0.95, -0.10) .. (1.35, -0.17) -- (4.76, -0.58);
+    \node[below] at (3.65, -0.50) {$v_1$};
+    \node[above] at (4.35, -0.46) {$v_2$};
+
+    % 极板长度 l 标注
+    \draw[thin] (-0.45, 0.45) -- (-0.45, 0.88);
+    \draw[thin] (1.35, 0.45) -- (1.35, 0.88);
+    \draw[<->] (-0.45, 0.72) -- (1.35, 0.72) node[midway, fill=white, inner sep=1pt] {$l$};
+
+    % 极板间距 d 标注
+    \draw[->] (-0.75, 0.60) -- (-0.75, 0.25);
+    \draw[->] (-0.75, -0.55) -- (-0.75, -0.25);
+    \node[left] at (-0.78, 0) {$d$};
+
+    % 极板中点到屏距离 L 标注
+    \draw[thin] (0.45, -0.40) -- (0.45, -1.55);
+    \draw[thin] (4.85, -0.68) -- (4.85, -1.55);
+    \draw[<->] (0.45, -1.38) -- (4.85, -1.38) node[midway, fill=white, inner sep=1pt] {$L$};
+
+    % 荧光屏偏转距离 h 标注
+    \draw[thin] (4.92, 0) -- (5.38, 0);
+    \draw[thin] (4.82, -0.58) -- (5.38, -0.58);
+    \draw[->] (5.20, 0.42) -- (5.20, 0);
+    \draw[->] (5.20, -1.00) -- (5.20, -0.58);
+    \node[right] at (5.22, -0.29) {$h$};
+    % 荧光屏刻度弧
+    \draw[thin] (4.80, -0.62) -- (4.88, -0.62);
+    \draw[thin] (4.84, 0.0) -- (4.92, 0.0);
+\end{tikzpicture}

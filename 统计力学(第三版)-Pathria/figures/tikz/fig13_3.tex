@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1.1]
+    \def\R{1.45}
+    \draw[thick] (0,0) circle (\R);
+    \foreach \ang/\lbl/\pos in {%
+        262/{$N$}/{below},%
+        278/{$1$}/{below},%
+        294/{$2$}/{below},%
+        310/{$3$}/{below right},%
+        326/{$4$}/{right},%
+        342/{$5$}/{right},%
+        246/{$N{-}1$}/{below left},%
+        230/{$N{-}2$}/{left},%
+        214/{$N{-}3$}/{left}%
+    }{
+        \coordinate (p) at (\ang:\R);
+        \fill[white] (p) circle (2.2pt);
+        \draw[thick] (p) circle (2.2pt);
+        \node[\pos, font=\footnotesize, inner sep=2.5pt] at (p) {\lbl};
+    }
+\end{tikzpicture}

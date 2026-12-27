@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=8.6cm, height=4.6cm,
+    xmin=-6.5, xmax=6.5,
+    ymin=0, ymax=4.35,
+    xlabel={$\dfrac{\pi a \sin\theta}{\lambda}$},
+    ylabel={相对光强 $I/I_0$},
+    xtick={-6.2832,-3.1416,0,3.1416,6.2832},
+    xticklabels={$-2\pi$,$-\pi$,$0$,$\pi$,$2\pi$},
+    grid=major,
+    grid style={dashed, gray!30},
+    legend pos=north east,
+    legend style={font=\scriptsize},
+    samples=220,
+    domain=-6.4:6.4
+  ]
+    \addplot[blue!75!black, thick] {abs(x)<0.001 ? 1 : (sin(deg(x))/x)^2};
+    \addlegendentry{缝宽 $a$}
+    \addplot[red!75!black, thick, dashed] {abs(x)<0.001 ? 4 : 4*(sin(deg(2*x))/(2*x))^2};
+    \addlegendentry{缝宽 $2a$}
+  \end{axis}
+\end{tikzpicture}

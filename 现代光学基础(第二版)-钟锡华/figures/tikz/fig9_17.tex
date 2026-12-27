@@ -1,0 +1,46 @@
+\begin{tikzpicture}[>=Latex, scale=0.96, font=\small]
+  % (a) 坐标系与偶极矩
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (0,0) -- (1.8,0) node[right] {$x$};
+    \draw[->] (0,0) -- (0,1.6) node[above] {$z$};
+    \draw[->] (0,0) -- (-1.05,-0.9) node[below left] {$y$};
+    % 散射矢量 r_s
+    \draw[->, red!75!black, thick] (0,0) -- (1.15,1.2) node[above right] {$\bm{r}_s$};
+    % 角度 alpha, beta, theta
+    \draw (0.55,0) arc (0:46:0.55);
+    \node[font=\scriptsize] at (0.72,0.28) {$\alpha$};
+    \draw (0,0.6) arc (90:46:0.6);
+    \node[font=\scriptsize] at (0.28,0.72) {$\theta$};
+    \draw (-0.38,-0.32) arc (220:46:0.5);
+    \node[font=\scriptsize] at (0.15,-0.4) {$\beta$};
+    % 偶极矩
+    \draw[<->, blue!75!black, line width=1.4pt] (-0.55,0) -- (0.55,0);
+    \node[below=2pt, blue!75!black, font=\scriptsize] at (0.45,-0.02) {$\bm{p}_x$};
+    \node[below=10pt] at (0.1,-1.15) {(a) 几何关系};
+  \end{scope}
+
+  % (b) 线偏振光入射: I_s(alpha) = I_0 sin^2(alpha)
+  \begin{scope}[shift={(4.4,0)}]
+    \draw[->] (-1.3,0) -- (1.4,0) node[right] {$x(\bm{p})$};
+    \draw[->] (0,-1.3) -- (0,1.4) node[above] {$z$};
+    % sin^2(alpha) 极坐标图 (alpha 从 x 轴量起)
+    \draw[red!75!black, very thick, domain=0:360, samples=160, smooth]
+      plot ({1.15*(sin(\x))^2*cos(\x)}, {1.15*(sin(\x))^2*sin(\x)});
+    % 旋转对称符号
+    \draw[->, gray] (1.0,-0.25) arc (-60:60:0.15 and 0.28);
+    \node[below=10pt] at (0,-1.15) {(b) 线偏振光入射};
+  \end{scope}
+
+  % (c) 自然光入射: I_s(theta) = I_0 (1 + cos^2(theta))
+  \begin{scope}[shift={(8.8,0)}]
+    \draw[->] (-1.2,0) -- (1.3,0) node[right] {$x$};
+    \draw[->] (0,-1.5) -- (0,1.6) node[above] {$z$（入射光）};
+    % (1 + cos^2(theta)) 极坐标图 (theta 从 z 轴量起)
+    \draw[blue!75!black, very thick, domain=0:360, samples=160, smooth]
+      plot ({0.65*(1+(sin(\x))^2)*cos(\x+90)}, {0.65*(1+(sin(\x))^2)*sin(\x+90)});
+    % 虚线圆 (1 = 垂直分量)
+    \draw[dashed, gray] (0,0) circle (0.65);
+    \draw[->, gray] (-0.25,1.45) arc (150:390:0.25 and 0.1);
+    \node[below=10pt] at (0,-1.15) {(c) 自然光入射};
+  \end{scope}
+\end{tikzpicture}

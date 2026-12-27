@@ -1,0 +1,49 @@
+\begin{tikzpicture}[font=\small]
+  % Column 1: H_0 (2p3p)
+  \draw[thick] (0,2.5) -- (1.8,2.5);
+  \node[above] at (0.9,2.5) {$2\mathrm{p}3\mathrm{p}$};
+
+  % Column 2: H_0 + H_1 (terms)
+  % Singlets: ^1S, ^1P, ^1D
+  \draw[thick] (3.0,4.8) -- (4.8,4.8); \node[above] at (3.9,4.8) {$^1\mathrm{S}$};
+  \draw[thick] (3.0,4.3) -- (4.8,4.3); \node[above] at (3.9,4.3) {$^1\mathrm{P}$};
+  \draw[thick] (3.0,3.8) -- (4.8,3.8); \node[above] at (3.9,3.8) {$^1\mathrm{D}$};
+  % Triplets: ^3S, ^3P, ^3D
+  \draw[thick] (3.0,2.2) -- (4.8,2.2); \node[above] at (3.9,2.2) {$^3\mathrm{S}$};
+  \draw[thick] (3.0,1.2) -- (4.8,1.2); \node[above] at (3.9,1.2) {$^3\mathrm{P}$};
+  \draw[thick] (3.0,0.0) -- (4.8,0.0); \node[above] at (3.9,0.0) {$^3\mathrm{D}$};
+
+  % Dashed connectors col1 -> col2
+  \foreach \y in {4.8,4.3,3.8,2.2,1.2,0.0} {
+    \draw[densely dashed, black!60] (1.8,2.5) -- (3.0,\y);
+  }
+
+  % Column 3: H_0 + H_1 + H_2 (fine structure levels, normal order, Lande interval rule)
+  % Singlets (no splitting)
+  \draw[thick] (6.0,4.8) -- (7.4,4.8); \node[right] at (7.4,4.8) {$^1\mathrm{S}_0$};
+  \draw[thick] (6.0,4.3) -- (7.4,4.3); \node[right] at (7.4,4.3) {$^1\mathrm{P}_1$};
+  \draw[thick] (6.0,3.8) -- (7.4,3.8); \node[right] at (7.4,3.8) {$^1\mathrm{D}_2$};
+  % ^3S_1
+  \draw[thick] (6.0,2.2) -- (7.4,2.2); \node[right] at (7.4,2.2) {$^3\mathrm{S}_1$};
+  % ^3P_{0,1,2}: ratio 1:2 (0 at 0.90, 1 at 1.15, 2 at 1.65)
+  \draw[thick] (6.0,1.65) -- (7.4,1.65); \node[right, font=\footnotesize] at (7.4,1.65) {$^3\mathrm{P}_2$};
+  \draw[thick] (6.0,1.15) -- (7.4,1.15); \node[right, font=\footnotesize] at (7.4,1.15) {$^3\mathrm{P}_1$};
+  \draw[thick] (6.0,0.88) -- (7.4,0.88); \node[right, font=\footnotesize] at (7.4,0.88) {$^3\mathrm{P}_0$};
+  % ^3D_{1,2,3}: ratio 2:3 (1 at -0.35, 2 at -0.05, 3 at 0.40)
+  \draw[thick] (6.0,0.40) -- (7.4,0.40); \node[right, font=\footnotesize] at (7.4,0.40) {$^3\mathrm{D}_3$};
+  \draw[thick] (6.0,-0.05) -- (7.4,-0.05); \node[right, font=\footnotesize] at (7.4,-0.05) {$^3\mathrm{D}_2$};
+  \draw[thick] (6.0,-0.35) -- (7.4,-0.35); \node[right, font=\footnotesize] at (7.4,-0.35) {$^3\mathrm{D}_1$};
+
+  % Dashed connectors col2 -> col3
+  \draw[densely dashed, black!60] (4.8,4.8) -- (6.0,4.8);
+  \draw[densely dashed, black!60] (4.8,4.3) -- (6.0,4.3);
+  \draw[densely dashed, black!60] (4.8,3.8) -- (6.0,3.8);
+  \draw[densely dashed, black!60] (4.8,2.2) -- (6.0,2.2);
+  \foreach \y in {1.65,1.15,0.88} {\draw[densely dashed, black!60] (4.8,1.2) -- (6.0,\y);}
+  \foreach \y in {0.40,-0.05,-0.35} {\draw[densely dashed, black!60] (4.8,0.0) -- (6.0,\y);}
+
+  % Column titles at bottom
+  \node at (0.9,-0.85) {$H_0$};
+  \node at (3.9,-0.85) {$H_0+H_1$};
+  \node at (6.7,-0.85) {$H_0+H_1+H_2$};
+\end{tikzpicture}

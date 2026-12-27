@@ -1,0 +1,56 @@
+\begin{tikzpicture}[>=Latex, scale=0.92, font=\small]
+  % 光源 S (白光)
+  \fill[orange!80!yellow] (-0.3,0) circle (0.18);
+  \draw[thick] (-0.3,0) circle (0.18);
+  \node[below=6pt] at (-0.3,-0.1) {白光源};
+
+  % 透镜 L1 (准直)
+  \draw[thick, fill=cyan!10] (1.1,-0.95) to[out=75,in=-75] (1.1,0.95) to[out=-105,in=105] (1.1,-0.95);
+  \node[above=2pt] at (1.1,0.95) {$\mathrm{L}_1$};
+
+  % 吸收介质槽
+  \fill[red!10] (2.2,-0.75) rectangle (4.3,0.75);
+  \draw[thick] (2.2,-0.75) rectangle (4.3,0.75);
+  \node[below=4pt] at (3.25,-0.75) {吸收介质};
+
+  % 狭缝 S1
+  \draw[very thick] (4.8,-1.0) -- (4.8,-0.12);
+  \draw[very thick] (4.8,0.12) -- (4.8,1.0);
+  \node[above=2pt] at (4.8,1.0) {狭缝};
+
+  % 透镜 L2
+  \draw[thick, fill=cyan!10] (5.7,-0.95) to[out=75,in=-75] (5.7,0.95) to[out=-105,in=105] (5.7,-0.95);
+  \node[above=2pt] at (5.7,0.95) {$\mathrm{L}_2$};
+
+  % 三棱镜 P
+  \fill[cyan!12] (6.8,-0.8) -- (7.6,0.85) -- (8.4,-0.8) -- cycle;
+  \draw[thick] (6.8,-0.8) -- (7.6,0.85) -- (8.4,-0.8) -- cycle;
+  \node[above=2pt] at (7.6,0.85) {棱镜 P};
+
+  % 透镜 L3
+  \draw[thick, fill=cyan!10] (9.3,-1.05) to[out=75,in=-75] (9.3,1.05) to[out=-105,in=105] (9.3,-1.05);
+  \node[above=2pt] at (9.3,1.05) {$\mathrm{L}_3$};
+
+  % 屏 / 底片 F（含暗吸收线）
+  \draw[very thick] (10.8,-1.1) -- (10.8,1.1);
+  \node[above=2pt] at (10.8,1.1) {光谱屏};
+  % 在屏旁画简易吸收谱条
+  \begin{scope}[shift={(11.0,-0.85)}]
+    \shade[bottom color=violet!70, top color=red!80] (0,0) rectangle (0.35,1.7);
+    \draw[thin] (0,0) rectangle (0.35,1.7);
+    \draw[black, line width=1.1pt] (0,0.42) -- (0.35,0.42);
+    \draw[black, line width=0.9pt] (0,0.86) -- (0.35,0.86);
+    \draw[black, line width=1.3pt] (0,1.25) -- (0.35,1.25);
+    \node[right=2pt, font=\scriptsize] at (0.35,0.86) {暗线};
+  \end{scope}
+
+  % 光路
+  \draw[orange!80!black, line width=0.6pt] (-0.12,0) -- (1.1,0.55) -- (4.8,0.55);
+  \draw[orange!80!black, line width=0.6pt] (-0.12,0) -- (1.1,-0.55) -- (4.8,-0.55);
+  \draw[orange!80!black, line width=0.6pt] (-0.12,0) -- (4.8,0);
+
+  \draw[->, orange!80!black, line width=0.6pt] (4.8,0) -- (5.7,0.42) -- (7.25,0.12) -- (8.0,-0.02) -- (9.3,-0.25) -- (10.8,-0.6);
+  \draw[->, red!75!black, line width=0.6pt] (5.7,0.42) -- (7.25,0.12) -- (8.08,0.08) -- (9.3,0.28) -- (10.8,0.68);
+  \draw[->, violet!80!black, line width=0.6pt] (5.7,-0.42) -- (7.2,-0.12) -- (7.95,-0.28) -- (9.3,-0.58) -- (10.8,-0.6);
+  \draw[->, red!75!black, line width=0.6pt] (5.7,-0.42) -- (7.2,-0.12) -- (8.08,0.08);
+\end{tikzpicture}

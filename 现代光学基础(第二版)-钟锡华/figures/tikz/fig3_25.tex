@@ -1,0 +1,32 @@
+\begin{tikzpicture}[font=\small]
+  \begin{semilogyaxis}[
+    width=8.6cm, height=6.4cm,
+    xmin=1800, xmax=2010, ymin=0.05, ymax=2500,
+    xlabel={年},
+    ylabel={分辨率\,/\,nm},
+    xtick={1800,1850,1900,1950,2000},
+    ytick={0.1,1,10,100,1000},
+    yticklabels={$0.1$,$1$,$10$,$100$,$1000$},
+    grid=major,
+    grid style={dashed,gray!30},
+    clip=false,
+  ]
+    % 光学显微镜
+    \addplot[thick,blue!75!black] coordinates {(1825,1100) (1875,600) (1900,320) (1950,230) (2000,200)};
+    \node[above right,font=\footnotesize,blue!75!black] at (axis cs:1860,1050) {光学显微镜};
+    % 电子显微镜
+    \addplot[thick,red!75!black] coordinates {(1931,50) (1940,5) (1955,1.0) (1975,0.2) (2000,0.12)};
+    \node[left,font=\footnotesize,red!75!black] at (axis cs:1930,45) {电子显微镜};
+    % 场离子显微镜
+    \addplot[thick,green!50!black] coordinates {(1951,0.4) (1965,0.2) (1985,0.15)};
+    \node[left,font=\footnotesize,green!50!black] at (axis cs:1952,0.42) {场离子显微镜};
+    % 电子扫描隧道显微镜 (STM)
+    \addplot[thick,purple!80!black] coordinates {(1981,0.25) (1995,0.1)};
+    \node[right,align=left,font=\footnotesize,purple!80!black] at (axis cs:2002,0.8) {电子扫描\\隧道显微镜};
+    \draw[->,thin,purple!80!black] (axis cs:2000,0.8) -- (axis cs:1985,0.22);
+    % 近场光学显微镜 (NSOM)
+    \addplot[thick,orange!85!black,dashed] coordinates {(1984,50) (1995,20) (2000,12)};
+    \node[right,align=left,font=\footnotesize,orange!85!black] at (axis cs:2002,22) {近场光学\\显微镜};
+    \draw[->,thin,orange!85!black] (axis cs:2000,22) -- (axis cs:1992,22);
+  \end{semilogyaxis}
+\end{tikzpicture}
