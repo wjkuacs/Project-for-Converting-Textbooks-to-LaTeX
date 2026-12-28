@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Latex, font=\footnotesize, scale=0.82]
+  % Cylinder bundle B
+  \draw[thick] (-1.35,0.95) -- (-1.35,2.7);
+  \draw[thick] (1.35,0.95) -- (1.35,2.7);
+  \draw[thick] (0,2.7) ellipse (1.35 and 0.35);
+  \draw[thick] (-1.35,0.95) arc (180:360:1.35 and 0.35);
+  \draw[dashed, thin] (1.35,0.95) arc (0:180:1.35 and 0.35);
+  % Cross-section curve s(M)
+  \draw[very thick] (-1.35,1.85) .. controls (-0.65,1.45) and (0.55,2.2) .. (1.35,1.85);
+  \draw[dashed, thin] (-1.35,1.85) .. controls (-0.45,2.25) and (0.55,1.5) .. (1.35,1.85);
+  \node[right] at (1.45,1.85) {$\mathcal{B}$};
+  % Base circle M
+  \draw[very thick] (0,0) ellipse (1.35 and 0.35);
+  \node[right] at (1.45,0) {$\mathcal{M}$};
+  % Lift arrows s
+  \foreach \x in {-0.95,-0.35,0.25,0.85} {
+    \draw[->, thick] (\x, {-0.35*sqrt(1-(\x/1.35)^2)}) -- (\x, {0.95 - 0.35*sqrt(1-(\x/1.35)^2)})
+      node[midway, right, font=\scriptsize] {$s$};
+  }
+\end{tikzpicture}

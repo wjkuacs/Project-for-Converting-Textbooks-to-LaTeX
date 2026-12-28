@@ -20,6 +20,7 @@ Project-for-Converting-Textbooks-to-LaTeX/
 ├── 近代物理学（第4版）/        # 已完成重构的教材工程（347 页，180 幅插图 + 原生 TikZ 封面）
 ├── 数学物理方法-杨孔庆/        # 已完成重构的教材工程（311 页，75 幅插图 + 原生 TikZ 封面）
 ├── 经典力学的数学方法-Arnold/  # 已完成重构的教材工程（360 页，248 幅插图 + 原生 TikZ 封面）
+├── General Relativity for the Gifted Amateur/ # 已完成重构的英文教材工程（716 页，305 幅原生 TikZ，双栏边注版式）
     ├── main.tex              # ElegantBook 主控文件
     ├── chapters/             # 按章节拆分的 11 个 .tex 源文件
     ├── figures/
@@ -101,6 +102,16 @@ Project-for-Converting-Textbooks-to-LaTeX/
   - 已配备原生 TikZ 绘制的专属辛几何/不变环面主题封面图（`figures/tikz/cover_art.tex` → `figures/cover.jpg`）
   - 经双遍 `xelatex` 编译通过：**360 页，2.52 MB，0 错误，0 未定义引用，0 Missing chars**
   - 输出成稿：`经典力学的数学方法-Arnold/build/main.pdf`
+
+### 8. *General Relativity for the Gifted Amateur*（Tom Lancaster, Stephen J. Blundell, Oxford University Press 2025）
+- **原书信息**：641 页，英文原生电子版 PDF（ISBN `978-0-19-286740-7`，DOI `10.1093/oso/9780192867407.001.0001`；原文件 `原书/General Relativity for the Gifted Amateur (Tom Lancaster, Stephen Blundell) (z-library.sk, 1lib.sk, z-lib.sk).pdf`）
+- **重构成果**：
+  - 两阶段 CPU+GPU OCR 流水线转录 **620/620 页、15,755 个区域，0 错误**
+  - 采用还原原书 Oxford GRGA 风格的**非对称双栏教材版式**（正文主栏 + 60 mm 宽外侧边栏，奇数页在右、偶数页在左，自动承载 `\grsidenote` 边注、`\mfig` 边栏插图与 `grtip` 提示框）
+  - 全部 **58 个部分**（前言、第 0–50 章跨 Part I–VI、附录 A–E、双栏索引）均已模块化写入 `chapters/`（共 **26,613 行** LaTeX 源码，**0 处 `% TODO` 遗留**）
+  - 全部 **305 个**原生 **TikZ / PGFPlots** 插图源码（`figures/tikz/`），无任何 PDF 局部截图嵌入
+  - 经双遍 `xelatex` 编译通过：**716 页，0 错误，0 未定义引用，0 Missing chars**
+  - 输出成稿：`General Relativity for the Gifted Amateur/build/main.pdf`
 
 ---
 

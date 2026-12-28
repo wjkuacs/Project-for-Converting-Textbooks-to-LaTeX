@@ -1,0 +1,304 @@
+\chapter{Embedding}
+\label{app:embedding}
+
+\begin{quote}
+\emph{When a blind beetle crawls over the surface of a curved branch, it doesn't notice that the track it has covered is indeed curved. I was lucky enough to notice what the beetle didn't notice.} --- Albert Einstein
+\end{quote}
+
+In everyday life, if an object shows some degree of curvature (like the surface of a bowl, for example) we know about the curvature because the object is embedded in the three-dimensional Euclidean space of our everyday experience.\footnote{Our discussion in this appendix follows Zee, which can be consulted for further details.} Mathematically, we can describe the geometry of the two-dimensional surface of the bowl using the three coordinates of the Euclidean space. It might therefore seem that a natural way to describe curved spacetime would be to embed it in a higher-dimensional Euclidean space. However, there is absolutely no evidence that this is how Nature works and so, to avoid introducing unnecessary structure to the geometry of spacetime, we seek a way to describe curved space using only the coordinates available to a geometer confined to that space. Our fate, as geometers of a spacetime that we cannot step outside of, is therefore a little like that of a beetle walking on the curved surface of the bowl. If the beetle is unable to escape the surface, then the coordinates it uses to measure lengths between points on the bowl will be two-dimensional. Despite this, we can use the notion of embedding to (i) work out the metric of a curved space in terms of those coordinates that a trapped geometer would use, and (ii) given a metric in terms of the coordinates within the surface, to visualize the space by embedding it in a Euclidean space. In order to embed a space, you need at least one more dimension in the Euclidean space than are used in the object's metric.\footnote{John Nash (1928--2015) is perhaps most famous for his Nobel Memorial Prize-winning work in Economics. His work in geometry includes the Nash Embedding Theorem, which demonstrates that any Riemannian manifold can be embedded in Euclidean space. Sylvia Nasar's biography of Nash, \emph{A Beautiful Mind}, comes highly recommended, but should not be confused with the film of the same name, to which it bears little resemblance.}
+
+In order to tackle embedding, we start by addressing a related problem. Say we already have an object in Euclidean space. We can then work out the metric on its surface in terms of the coordinates confined within that surface. We do this by relating the Euclidean coordinates to the internal, or object, coordinates, and the expression for the metric we then obtain, in terms of the object's coordinates, is known as an \emph{induced metric}.
+
+Recall that the distance between points in Euclidean 3-space $\mathbb{R}^3$ with coordinates $X^\alpha = (X, Y, Z)$ is given by
+\begin{equation}
+  \dd s^2 = \dd X^2 + \dd Y^2 + \dd Z^2.
+  \label{eq:D.1}
+\end{equation}
+This expression generalizes to
+\begin{equation}
+  \dd s^2 = \sum_{\alpha=1}^N (\dd X^\alpha)^2
+  \label{eq:D.2}
+\end{equation}
+for $N$-dimensional Euclidean space $\mathbb{R}^N$. In what follows, we shall embed objects from $D$-dimensional spaces into $\mathbb{R}^N$. There are two methods to consider to find the induced metric.
+
+\emph{Method I} is suitable for when we have an equation for each of the Euclidean coordinates $X^\alpha$ in terms of the coordinates of the $D$-dimensional object $x^\mu$. We write the coordinates $X^\alpha(x^1,\ldots,x^D)$, where $\alpha = 1,\ldots,N$. We start by saying
+\begin{equation}
+  X^\alpha + \dd X^\alpha = X^\alpha + \frac{\partial X^\alpha}{\partial x^\mu}\,\dd x^\mu.
+  \label{eq:D.3}
+\end{equation}
+Then we use eqn~\eqref{eq:D.1} to write
+\begin{equation}
+  \begin{aligned}
+    \dd s^2 &= \sum_\alpha (\dd X^\alpha)^2 \\
+    &= \sum_\alpha \frac{\partial X^\alpha}{\partial x^\mu}\,\dd x^\mu\,\frac{\partial X^\alpha}{\partial x^\nu}\,\dd x^\nu \\
+    &= g_{\mu\nu}\,\dd x^\mu\,\dd x^\nu,
+  \end{aligned}
+  \label{eq:D.4}
+\end{equation}
+where, in the final line, we have noted the general rule that $\dd s^2 = g_{\mu\nu}\,\dd x^\mu\,\dd x^\nu$. We deduce that the relationship between the metric in the object space $g_{\mu\nu}$ is related to the embedding coordinates via
+\begin{equation}
+  g_{\mu\nu} = \sum_\alpha \frac{\partial X^\alpha}{\partial x^\mu}\frac{\partial X^\alpha}{\partial x^\nu}.
+  \label{eq:D.5}
+\end{equation}
+
+\mfig{figures/tikz/figD_1.tex}{Circle embedded in $\mathbb{R}^2$.}{fig:D.1}
+
+\emph{Method II} is suitable for use when you can express the shape of the object you are trying to represent in Euclidean coordinates. Again we start with the metric line element in Euclidean space $\dd s^2 = \dd X^2 + \dd Y^2 + \dd Z^2$. We then write an equation describing the object $Z = f(X, Y)$ in terms of the embedding coordinates, which allows us to eliminate a coordinate $Z$. We then require an educated guess at some good object-space coordinates $x^\mu$ to reduce the metric to something convenient.
+
+\begin{example}
+(a) Consider a circle. If we confine ourselves to the surface of the circle it is a one-dimensional space, so $D = 1$. The coordinate of particular points on the circle can be specified by giving an object coordinate $\theta$.
+
+Start with Method~I. We can mount a circle in Euclidean ($N = 2$)-space (see Fig.~\ref{fig:D.1}) by writing
+\begin{equation}
+  X = a\cos\theta \quad\text{and}\quad Y = a\sin\theta,
+  \label{eq:D.6}
+\end{equation}
+where $a$ is the radius of the circle in the Euclidean space. We have therefore written a relationship between the circle's coordinate $\theta$ and the embedding coordinates $X^\alpha$. Differentiating, we have
+\begin{equation}
+  \frac{\partial X}{\partial \theta} = -a\sin\theta \quad\text{and}\quad \frac{\partial Y}{\partial \theta} = a\cos\theta.
+  \label{eq:D.7}
+\end{equation}
+This enables us to read out the metric component using eqn~\eqref{eq:D.5} as
+\begin{equation}
+  g_{\theta\theta} = a^2\sin^2\theta + a^2\cos^2\theta = a^2,
+  \label{eq:D.8}
+\end{equation}
+and we have the result
+\begin{equation}
+  \dd s^2 = g_{\theta\theta}\,\dd\theta\,\dd\theta = a^2\,\dd\theta^2.
+  \label{eq:D.9}
+\end{equation}
+
+Now try Method~II. We write
+\begin{equation}
+  \dd s^2 = \dd X^2 + \dd Y^2 = \dd X^2\left[1 + \left(\frac{\partial Y}{\partial X}\right)^2\right].
+  \label{eq:D.10}
+\end{equation}
+The equation for the circle in embedding coordinates is $Y = (a^2 - X^2)^{1/2}$, so we have
+\begin{equation}
+  \frac{\partial Y}{\partial X} = \frac{-X}{(a^2 - X^2)^{1/2}},
+  \label{eq:D.11}
+\end{equation}
+leading to
+\begin{equation}
+  \dd s^2 = \dd X^2\left(1 + \frac{X^2}{a^2 - X^2}\right).
+  \label{eq:D.12}
+\end{equation}
+Now, if we let $X = a\cos\theta$ and $\dd X = -a\sin\theta\,\dd\theta$, we find (as before)
+\begin{equation}
+  \dd s^2 = a^2\,\dd\theta^2.
+  \label{eq:D.13}
+\end{equation}
+
+(b) Let us now go up a dimension and embed the unit $D = 2$ sphere in $\mathbb{R}^3$ (see Fig.~\ref{fig:D.2}). We need two object-space coordinates $(x^1, x^2) = (\theta, \phi)$. Using spherical coordinates with $r = 1$ we write $(X, Y, Z) = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$. We plug in to find the metric induced by the embedding:
+\begin{equation}
+  \begin{aligned}
+    g_{\theta\theta} &= \left(\frac{\partial X}{\partial \theta}\right)^2 + \left(\frac{\partial Y}{\partial \theta}\right)^2 + \left(\frac{\partial Z}{\partial \theta}\right)^2 \\
+    &= \cos^2\theta\cos^2\phi + \cos^2\theta\sin^2\phi + \sin^2\theta = 1,
+  \end{aligned}
+  \label{eq:D.14}
+\end{equation}
+\begin{equation}
+  \begin{aligned}
+    g_{\phi\phi} &= \left(\frac{\partial X}{\partial \phi}\right)^2 + \left(\frac{\partial Y}{\partial \phi}\right)^2 + \left(\frac{\partial Z}{\partial \phi}\right)^2 \\
+    &= \sin^2\theta\sin^2\phi + \sin^2\theta\cos^2\phi = \sin^2\theta,
+  \end{aligned}
+  \label{eq:D.15}
+\end{equation}
+and find $g_{\phi\theta} = 0$. We conclude that the $D = 2$ sphere is described by the induced line element
+\begin{equation}
+  \dd s^2 = \dd\theta^2 + \sin^2\theta\,\dd\phi^2.
+  \label{eq:D.16}
+\end{equation}
+
+Let us now try Method~II. The equation of the spherical surface in $\mathbb{R}^3$ is $X^2 + Y^2 + Z^2 = 1$. Eliminating $Z$ we have
+\begin{equation}
+  \dd s^2 = \dd X^2 + \dd Y^2 + \frac{(X\,\dd X + Y\,\dd Y)^2}{1 - X^2 - Y^2}.
+  \label{eq:D.17}
+\end{equation}
+Now to check for consistency with some well-chosen coordinates. The metric looks cylindrically symmetric, so we replace $(X, Y)$ with cylindrical coordinates: $X = r\cos\phi$, $Y = r\sin\phi$, $X^2 + Y^2 = r^2$, and $X\,\dd X + Y\,\dd Y = r\,\dd r$. We find
+\begin{equation}
+  \dd s^2 = \frac{\dd r^2}{1 - r^2} + r^2\,\dd\phi^2.
+  \label{eq:D.18}
+\end{equation}
+This looks different from the Method-I answer, until we realize we can write $r = \sin\theta$; then $\dd r^2 = \cos^2\theta\,\dd\theta^2$ and so $\dd s^2 = \dd\theta^2 + \sin^2\theta\,\dd\phi^2$ as we had before.
+\end{example}
+
+\mfig{figures/tikz/figD_2.tex}{The 2-sphere, embedded in $\mathbb{R}^3$.}{fig:D.2}
+
+Let us now turn to the problem of visualizing metrics. Often we are faced with the situation where we are presented with a line element and we want to know what the surface looks like when it is embedded in a higher-dimensional Euclidean space. The next example shows an example of how to do this for the Einstein--Rosen bridge.
+
+\mfig{figures/tikz/figD_3.tex}{The function $Z(r) = \pm[4r_{\mathrm{S}}(r - r_{\mathrm{S}})]^{1/2}$.}{fig:D.3}
+
+\begin{example}
+The Einstein--Rosen bridge (also known as a wormhole) is described by a $D = 2$ metric
+\begin{equation}
+  \dd s^2 = \frac{r\,\dd r^2}{r - r_{\mathrm{S}}} + r^2\,\dd\phi^2,
+  \label{eq:D.19}
+\end{equation}
+where $r_{\mathrm{S}}$ is a constant length. Let us embed this into $\mathbb{R}^3$ using Method~I. We require
+\begin{equation}
+  \begin{aligned}
+    \left(\frac{\partial X^1}{\partial r}\right)^2 + \left(\frac{\partial X^2}{\partial r}\right)^2 + \left(\frac{\partial X^3}{\partial r}\right)^2 &= g_{rr} = \frac{r}{r - r_{\mathrm{S}}}, \\
+    \left(\frac{\partial X^1}{\partial \phi}\right)^2 + \left(\frac{\partial X^2}{\partial \phi}\right)^2 + \left(\frac{\partial X^3}{\partial \phi}\right)^2 &= g_{\phi\phi} = r^2.
+  \end{aligned}
+  \label{eq:D.20}
+\end{equation}
+We try a set of coordinates $(X^1, X^2, X^3) = (r\cos\phi, r\sin\phi, Z(r))$, which solve the second equation, as can be easily seen. The first equation then becomes
+\begin{equation}
+  1 + \left(\frac{\partial Z(r)}{\partial r}\right)^2 = \frac{r}{r - r_{\mathrm{S}}},
+  \label{eq:D.21}
+\end{equation}
+which is solved if we set $Z(r)^2 = 4r_{\mathrm{S}}(r - r_{\mathrm{S}})$. The function $Z(r)$ is graphed in Fig.~\ref{fig:D.3}. If it is rotated about the $z$-axis it generates the spacetime shown in Fig.~\ref{fig:D.4}. The wormhole metric, embedded in $\mathbb{R}^3$, appears to show two regions of flat\footnote{These regions are called \emph{asymptotically flat}: they are flat at large distances away from the throat.} spacetime joined by a throat. (The narrow hole down the middle explains the name wormhole, of course.) The metric tells us about the detailed geometry of spacetime, but tells us nothing about the topology of the spacetime, that is, the large-scale shape and connectivity of the space. As a result, the wormhole might link two completely different parts of a spacetime. One possibility is shown in Fig.~\ref{fig:D.5}(a), where the wormhole links two distant points in a spacetime. A topologically identical diagram is shown in Fig.~\ref{fig:D.5}(b), revealing that two distant patches of flat spacetime are linked by the wormhole. If the distance between the two regions via the flat space is greater than the distance through the throat, then we potentially have a shortcut between very distant points in spacetime. It has also been suggested that the wormhole might join two disconnected parts of spacetime, allowing an explorer to visit a different Universe entirely.\footnote{Like the Alcubierre warp drive from Chapter~5, the creation of a wormhole requires negative energies.}
+\end{example}
+
+\mfig{figures/tikz/figD_4.tex}{The wormhole embedded in $\mathbb{R}^3$.}{fig:D.4}
+
+\mfig{figures/tikz/figD_5.tex}{(a) The wormhole embedded in $\mathbb{R}^3$ showing a possible spacetime topology. (b) A topologically identical spacetime, showing the wormhole linking two distant points in spacetime.}{fig:D.5}
+
+There are some surfaces that cannot be embedded in Euclidean space. The most important example for us is hyperbolic space.
+
+\begin{example}
+Consider a space described by a metric
+\begin{equation}
+  \dd s^2 = \dd\chi^2 + \sinh^2\chi\,\dd\phi^2.
+  \label{eq:D.22}
+\end{equation}
+Using the Method-I rule, we need
+\begin{equation}
+  \begin{aligned}
+    1 &= \left(\frac{\partial X}{\partial \chi}\right)^2 + \left(\frac{\partial Y}{\partial \chi}\right)^2 + \left(\frac{\partial Z}{\partial \chi}\right)^2, \\
+    \sinh^2\chi &= \left(\frac{\partial X}{\partial \phi}\right)^2 + \left(\frac{\partial Y}{\partial \phi}\right)^2 + \left(\frac{\partial Z}{\partial \phi}\right)^2.
+  \end{aligned}
+  \label{eq:D.23}
+\end{equation}
+We can try some coordinates for $X$ and $Y$ that retain the cylindrical symmetry of this space, and determine the $Z$ coordinate. We try
+\begin{equation}
+  X = \sinh\chi\cos\phi, \qquad Y = \sinh\chi\sin\phi.
+  \label{eq:D.24}
+\end{equation}
+Plugging into the second equation, we see that $\partial Z/\partial\phi = 0$, so $Z$ is indeed cylindrically symmetric. The first equation tells us that
+\begin{equation}
+  \frac{\partial Z}{\partial \chi} = \left(1 - \cosh^2\chi\right)^{1/2} = \left(-\sinh^2\chi\right)^{1/2}.
+  \label{eq:D.25}
+\end{equation}
+This equation has no real solutions. The embedding has failed.
+\end{example}
+
+This embedding is indeed impossible. There are two options: the first is simply to embed part of the surface.\footnote{See Exercise~D.4.} Perhaps a more satisfactory solution is not to mount the space in Euclidean space, but rather in some other space. For hyperbolic spaces, the natural higher-dimensional space is known as \emph{pseudo-Euclidean space}, which has a metric
+\begin{equation}
+  \dd s^2 = \dd X^2 + \dd Y^2 - \dd W^2.
+  \label{eq:D.26}
+\end{equation}
+
+\begin{example}
+(a) Consider a surface $X^2 + Y^2 - W^2 = -1$, known as a two-sheet hyperboloid. This can be embedded in pseudo-Euclidean space.\footnote{See Exercise~D.5 for a generalization of Method~I to this case.} Use the coordinates
+\begin{equation}
+  X = \sinh\chi\cos\theta, \qquad Y = \sinh\chi\sin\theta, \qquad W = \cosh\chi,
+  \label{eq:D.27}
+\end{equation}
+which are consistent with the equation for the surface. Differentiating, we find that
+\begin{equation}
+  \begin{aligned}
+    \dd s^2 &= \dd X^2 + \dd Y^2 - \dd W^2 \\
+    &= \dd\chi^2 + \sinh^2\chi\,\dd\theta^2.
+  \end{aligned}
+  \label{eq:D.28}
+\end{equation}
+This is the metric we considered before. We conclude that the embedding is possible in the pseudo-Euclidean metric. The surface defined by these coordinates is shown in Fig.~\ref{fig:D.6}.
+
+(b) Now try the surface $X^2 + Y^2 - W^2 = 1$, known as the one-sheet hyperboloid. This one is solved for the coordinate choice
+\begin{equation}
+  X = \cosh\chi\cos\theta, \qquad Y = \cosh\chi\sin\theta, \qquad W = \sinh\chi,
+  \label{eq:D.29}
+\end{equation}
+resulting in the metric
+\begin{equation}
+  \dd s^2 = -\dd\chi^2 + \cosh^2\chi\,\dd\theta^2.
+  \label{eq:D.30}
+\end{equation}
+Interestingly, we can turn this into something more familiar by setting $\cosh\chi = r$, from which we find
+\begin{equation}
+  \dd s^2 = \frac{\dd r^2}{1 - r^2} + r^2\,\dd\theta^2,
+  \label{eq:D.31}
+\end{equation}
+which is simply the metric for the 2-sphere we had before. In fact, we could have generated this metric directly with the choice of coordinates
+\begin{equation}
+  X = r\cos\theta, \qquad Y = r\sin\theta, \qquad W = (r^2 - 1)^{1/2}.
+  \label{eq:D.32}
+\end{equation}
+The spherical line element that represents the one-sheet hyperboloid should not be misinterpreted to mean that the shape of the space is a sphere. We have eliminated $W$ leaving a set of concentric circles behind, with distances encoded in the difference between the circles. (Put another way, we have sliced the spacetime leaving circular cross-sections.) If we set $r = \sin\theta$ as we did for the 2-sphere then we would not be able to solve the equation that defines the surface: $r^2 - W^2 = 1$. Setting $r = \cosh\chi$ does not cause this problem. See Chapter~18 for more details on this space, which is very useful in cosmology.
+\end{example}
+
+\mfig{figures/tikz/figD_6.tex}{The 2-sheet hyperboloid embedded in pseudo-Euclidean space.}{fig:D.6}
+
+\begin{grtip}[Chapter summary]
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item Embedding allows us to visualize a metric space by mounting it in a higher-dimensional Euclidean space.
+\end{itemize}
+\end{grtip}
+
+\section*{Exercises}
+
+\begin{exercise}
+A parabolic 2-surface in Euclidean 3-space (see Fig.~\ref{fig:D.7}) is described by
+\begin{equation}
+  Z = \frac{a}{2}\left(X^2 + Y^2\right).
+  \label{eq:D.33}
+\end{equation}
+Using Method~II, show that this leads to the metric
+\begin{equation}
+  \dd s^2 = (1 + a^2 r^2)\,\dd r^2 + r^2\,\dd\theta^2.
+  \label{eq:D.34}
+\end{equation}
+\begin{center}
+  \adjustbox{max width=0.55\linewidth}{\input{figures/tikz/figD_7.tex}}
+  \captionof{figure}{A parabolic 2-surface embedded in $\mathbb{R}^3$.}\label{fig:D.7}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+Embed the $D = 3$ sphere in $\mathbb{R}^4$ using Method~II.
+\end{exercise}
+
+\begin{exercise}
+The $D = 2$ torus may be embedded in $\mathbb{R}^3$ (Fig.~\ref{fig:D.8}) using the equation for its surface
+\begin{equation}
+  \left[c - \left(X^2 + Y^2\right)^{1/2}\right]^2 + Z^2 = a^2.
+  \label{eq:D.35}
+\end{equation}
+Use Method~I to determine its induced metric.
+\begin{center}
+  \adjustbox{max width=0.55\linewidth}{\input{figures/tikz/figD_8.tex}}
+  \captionof{figure}{The torus embedded in $\mathbb{R}^3$.}\label{fig:D.8}
+\end{center}
+\end{exercise}
+
+\begin{exercise}
+We saw in Example~D.3 how embedding fails for a hyperbolic surface. However, we can embed part of this surface. Consider an alternative metric for a hyperbolic surface:
+\begin{equation}
+  \dd s^2 = \dd\chi^2 + \cosh^2\chi\,\dd\phi^2.
+  \label{eq:D.36}
+\end{equation}
+Using Method~I show that we have
+\begin{equation}
+  \frac{\partial Z}{\partial \chi} = \left(1 - \sinh^2\chi\right)^{1/2}.
+  \label{eq:D.37}
+\end{equation}
+This equation does enjoy real solutions for $\sinh\chi \leq 1$, corresponding to the range $0 \leq \chi \leq \sinh^{-1} 1$. So a partial embedding of this surface is possible. This was not the hyperbolic line element we started with, but like that line element, it does have a constant negative curvature. Minding's theorem [named after Ferdinand Minding (1806--1885)] says that all constant-curvature surfaces have the same local geometry, and so the geometry of this line element is representative of the hyperbolic spacetime.
+\end{exercise}
+
+\begin{exercise}
+Consider the Rindler coordinate system $(x^1, x^2) = (t, x)$, embedded in a two-dimensional Minkowski space $(T, X)$ via
+\begin{equation}
+  T = x\sinh t, \qquad X = x\cosh t.
+  \label{eq:D.38}
+\end{equation}
+Compute the components of the induced metric.
+
+\emph{Hint:} Since we want to work in Minkowski space, rather than Euclidean space, we must use
+\begin{equation}
+  g_{\mu\nu} = \eta_{\alpha\beta}\frac{\partial X^\alpha}{\partial x^\mu}\frac{\partial X^\beta}{\partial x^\nu}.
+  \label{eq:D.39}
+\end{equation}
+\end{exercise}

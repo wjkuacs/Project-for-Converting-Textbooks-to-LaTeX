@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Latex, scale=0.78]
+  % Lower asymptotically flat sheet
+  \draw[fill=gray!15, draw=black, thick] (-2.1,-1.15) -- (0.8,-1.65) -- (2.2,-0.85) -- (-0.6,-0.35) -- cycle;
+  % Throat back arcs
+  \draw[dashed, thin] (-0.65,0.0) arc (180:0:0.65 and 0.18);
+  % Smooth wormhole funnel connecting lower and upper sheets
+  \shade[left color=gray!25, right color=gray!45, middle color=gray!10, opacity=0.75]
+    (-1.25,-0.95) .. controls (-0.65,-0.55) and (-0.52,-0.22) .. (-0.52,0.0)
+    .. controls (-0.52,0.22) and (-0.65,0.55) .. (-1.25,0.95)
+    -- (1.25,0.95) .. controls (0.65,0.55) and (0.52,0.22) .. (0.52,0.0)
+    .. controls (0.52,-0.22) and (0.65,-0.55) .. (1.25,-0.95) -- cycle;
+  % Upper asymptotically flat sheet
+  \draw[fill=gray!12, draw=black, thick] (-2.1,0.85) -- (0.8,0.35) -- (2.2,1.15) -- (-0.6,1.65) -- cycle;
+  % Cut-out ellipses for throat mouths on both sheets
+  \draw[fill=white, draw=black, thick] (0.05,1.0) ellipse (0.72 and 0.24);
+  \draw[thick] (-0.67,-1.0) arc (180:360:0.72 and 0.24);
+  \draw[dashed, thin] (0.77,-1.0) arc (0:180:0.72 and 0.24);
+  % Throat contour lines
+  \draw[thick] (-0.72,1.0) .. controls (-0.55,0.45) and (-0.5,0.2) .. (-0.5,0)
+               .. controls (-0.5,-0.2) and (-0.55,-0.45) .. (-0.72,-1.0);
+  \draw[thick] (0.77,1.0) .. controls (0.6,0.45) and (0.55,0.2) .. (0.55,0)
+               .. controls (0.55,-0.2) and (0.6,-0.45) .. (0.77,-1.0);
+  % Ring circles along throat
+  \draw[thick] (-0.5,0) arc (180:360:0.525 and 0.16);
+  \draw[dashed, thin] (0.55,0) arc (0:180:0.525 and 0.16);
+  % Grid hint on upper sheet
+  \draw[thin, gray!70] (-1.35,0.72) -- (-0.25,1.35);
+  \draw[thin, gray!70] (0.95,0.45) -- (1.65,0.85);
+  \node[font=\small] at (1.85,1.5) {$\mathbb{R}^3$};
+\end{tikzpicture}

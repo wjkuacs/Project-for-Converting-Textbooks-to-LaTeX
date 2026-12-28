@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Latex, font=\footnotesize, scale=0.78]
+  % (a) Many-to-one
+  \begin{scope}[shift={(0,0)}]
+    \node at (-1.1,0.85) {(a)};
+    \node[above] at (0,1.0) {$\mathcal{M}$};
+    \node[above] at (2.4,1.0) {$\mathcal{N}$};
+    \draw[thick, fill=gray!10] (0,0) ellipse (0.65 and 0.95);
+    \draw[thick, fill=gray!10] (2.4,0) ellipse (0.65 and 0.95);
+    \draw[->, thick] (0.05,0.45) -- (2.3,0.45);
+    \draw[->, thick] (0.05,0.05) -- (2.3,0.38);
+    \draw[->, thick] (0.05,-0.35) -- (2.3,-0.3);
+    \draw[->, thick] (0.05,-0.6) -- (2.3,-0.38);
+  \end{scope}
+  % (b) Into (1-1, not onto)
+  \begin{scope}[shift={(0,-2.35)}]
+    \node at (-1.1,0.85) {(b)};
+    \draw[thick, fill=gray!10] (0,0) ellipse (0.65 and 0.95);
+    \draw[thick, fill=gray!10] (2.4,0) ellipse (0.65 and 0.95);
+    \draw[->, thick] (0.05,0.45) -- (2.3,0.55);
+    \draw[->, thick] (0.05,0.15) -- (2.3,0.25);
+    \draw[->, thick] (0.05,-0.15) -- (2.3,-0.05);
+    \draw[->, thick] (0.05,-0.45) -- (2.3,-0.35);
+    \fill (2.35,-0.68) circle (1.4pt);
+  \end{scope}
+  % (c) Bijection (1-1 and onto)
+  \begin{scope}[shift={(0,-4.7)}]
+    \node at (-1.1,0.85) {(c)};
+    \draw[thick, fill=gray!10] (0,0) ellipse (0.65 and 0.95);
+    \draw[thick, fill=gray!10] (2.4,0) ellipse (0.65 and 0.95);
+    \draw[->, thick] (0.05,0.5) -- (2.3,0.5);
+    \draw[->, thick] (0.05,0.17) -- (2.3,0.17);
+    \draw[->, thick] (0.05,-0.17) -- (2.3,-0.17);
+    \draw[->, thick] (0.05,-0.5) -- (2.3,-0.5);
+  \end{scope}
+\end{tikzpicture}

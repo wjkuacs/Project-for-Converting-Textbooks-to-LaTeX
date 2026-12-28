@@ -1,0 +1,444 @@
+\chapter{Manifolds and bundles}
+\label{app:manifolds}
+
+\begin{quote}
+\emph{Life is a short affair; We should try to make it smooth, and free from strife.} --- Euripides (c.\ 480--c.\ 406~\textsc{bc})
+\end{quote}
+
+Given a shape or a space to understand, such as a two-dimensional spherical surface, we are usually tempted to embed it in a higher-dimensional Euclidean space (e.g.\ three-dimensional space in this case) in order to examine its structure. However, in studying the spacetimes of general relativity, it is certainly not given that the spacetime of our Universe actually lives in some higher-dimensional Euclidean space. We must therefore come to terms with a more intrinsic, geometrical description of the fabric of spacetime in terms of a \emph{manifold}, without relying on the artifice of embedding it in a higher-dimensional space. A manifold has only a little mathematical structure of its own. We only insist that a manifold be a smooth space without awkward discontinuities or unusual joints. Manifolds fit naturally with physical models described in terms of classical field theory, which rely on this notion of smoothness. Thus, when we examine singularities, we can characterize them as places where the smooth manifold description breaks down.\footnote{The material in this appendix lies behind the mathematics presented in this book, particularly the material on differential geometry. Although we have tried to minimize its use in the main body of the book, this mathematics provides the reason why modern general relativity looks the way it does, and is therefore used in many modern books on general relativity. For example, the study of singularities used to understand the structure of black holes and cosmology is especially reliant on the use of many of the ideas introduced here.}
+
+A good working definition of a manifold is a space that looks locally flat and Euclidean. This constrains the space to change smoothly, since a space full of discontinuities cannot look Euclidean at each of its points. Coordinates, functions, and curves can be defined on manifolds. We can perform calculus on manifolds, use them to define vectors and, if we choose, define metrics on them in order to work out lengths and angles. Nature, as explained by general relativity, seems to be based on the metric and so these two separate ingredients, manifold and metric, form the basis of the geometrical description of Nature.
+
+\mfig{figures/tikz/figC_1.tex}{The Riemann manifold $(\mathcal{M},\bm{g})$, with its metric structure, exists at the top of a pyramid of concepts in mathematics.}{fig:C.1}
+
+The manifold point of view is a natural one for describing the geometry of physics. We call ordinary three-dimensional space the manifold $\mathbb{R}^3$; it is simply the space in which 3-vectors live. Space can then be thought of as the manifold $\mathbb{R}^3$ with a flat metric $\bm{d}(\,,\,)$ defined on it that can be used to measure lengths. Special relativity asserts that spacetime is the manifold $\mathbb{R}^4$ (i.e.\ the space of 4-vectors) with a flat metric $\bm{\eta}(\,,\,)$ defined on it. In general relativity, spacetime is a manifold, usually called $\mathcal{M}$, on which a Lorentz metric $\bm{g}(\,,\,)$ is defined. The curvature of the spacetime is related to the matter distribution in spacetime via Einstein's equation.
+
+In this book, we have been doing our physics on a (pseudo-)Riemann manifold, which possesses a connection and a metric. In fact, the Riemann manifold is built upon a series of concepts, as shown in Fig.~\ref{fig:C.1}. In this appendix, we take a step back, forgetting many of the mathematical notions we take for granted, such as the distances and times encoded in the metric. We shall deal with manifolds from the primitive point of view that everything needs to be built from scratch. Taking as little baggage as possible with us, we shall attempt to build a set of concepts suitable to describe the geometrical fabric of the Universe. This topic starts with simple notions of sets and intervals and then introduces the study of manifolds and their structure. We finish by describing some simple concepts of fibres and bundles that lie behind the tangent spaces of differential geometry and the physics of gauges.\footnote{For those not inclined to venture any further at this stage, here is an executive summary of the content of this appendix: general relativity takes place in smooth spacetime. The most basic mathematical structure that has this smoothness is a manifold. On a manifold, instead of a coordinate transformation we have the diffeomorphism and instead of the idea of a boundary we have the notion of compactness. Tangent vectors live in a manifold called a tangent space. The combination of a manifold and a tangent space is known as a fibre bundle.}
+
+\section{Preliminaries}
+\label{sec:C.1}
+
+A space with a metric defined on it is called a \emph{metric space}. The metric allows us to work out how far points are from other points. We call a space without a metric a \emph{topological space}. This has less structure, but we tend to describe points in the neighbourhood of other points in terms of parts of the space known as \emph{open subsets}, which encode its topology. We introduce some of the relevant ideas here and in Fig.~\ref{fig:C.2}. We start with some primitive notions of \emph{sets} (or collections of objects or points) and \emph{intervals} (i.e.\ a subset of points between two endpoints, or the neighbourhood of points between two endpoints). A manifold then turns out to be a set with some special properties. Let us start with some definitions:
+\begin{itemize}
+  \item The \emph{open interval} $a < x < b$, not including the endpoints $a$ and $b$, is written $(a,b)$ [Fig.~\ref{fig:C.2}(a)]. The \emph{closed interval} $a \leq x \leq b$, which includes the endpoints $a$ and $b$, is written $[a,b]$ [Fig.~\ref{fig:C.2}(b)].
+  \item The expression $p \in A$ denotes that $p$ is an element of the set $A$.
+  \item The expression $A \cup B$ denotes the \emph{union} of sets $A$ and $B$: the set of objects belonging to $A$, $B$, or both [Fig.~\ref{fig:C.2}(c)].
+  \item The expression $A \cap B$ denotes the \emph{intersection} of sets $A$ and $B$: the set of objects belonging to both $A$ and $B$ [Fig.~\ref{fig:C.2}(d)].
+  \item The expression $A \subset B$ denotes that $A$ is a \emph{subset} of $B$ [Fig.~\ref{fig:C.2}(e)].
+  \item The expression $\varnothing$ denotes the \emph{empty set}, containing no elements.
+  \item $\mathbb{R}$ is the set of real numbers.
+  \item We define $\mathbb{R}^n$ to be the $n$-dimensional Euclidean space we usually use for vector algebra. A point in $\mathbb{R}^n$ is a sequence of real numbers $(x^1, x^2, x^3, \ldots, x^n)$, sometimes called an $n$-tuple. The space $\mathbb{R}^n$ is a metric space, with the distance between points given by
+  \begin{equation}
+    |x - y| = \left[\sum_{\mu=1}^n (x^\mu - y^\mu)^2\right]^{1/2}.
+    \label{eq:C.1}
+  \end{equation}
+  An \emph{open ball} in $\mathbb{R}^n$ of radius $r$ centred around a point $y$ consists of the points $x$ such that $|x - y| < r$. This is an example of an \emph{open subset} of the set $\mathbb{R}^n$ [Fig.~\ref{fig:C.2}(f)]. It is some region, usually assumed close to $y$, that does not include its boundary.
+  \item A set of points $S$ of $\mathbb{R}^n$ is \emph{open} if every point in $S$ has an open neighbourhood entirely within $S$. Such a set can be expressed as a union of open balls. Any reasonable chunk of $\mathbb{R}^n$ is open if we do not include its boundary in the set. A collection $O$ of open sets is an \emph{open cover} of a set $A$ if every point in $A$ is in the collection $O$ [Fig.~\ref{fig:C.2}(g)].
+  \item The \emph{Hausdorff property} of a set in $\mathbb{R}^n$ is the feature that any two distinct points have neighbourhoods that do not intersect (i.e.\ any line can be infinitely subdivided). A non-Hausdorff space is typified by branching [Fig.~\ref{fig:C.2}(h)]. We shall only ever deal with Hausdorff spaces.
+\end{itemize}
+
+\mfig{figures/tikz/figC_2.tex}{(a) Open interval; (b) closed interval; (c) the union of $A$ and $B$; (d) the intersection of $A$ and $B$; (e) $A$ is a subset of $B$; (f) an open ball in $\mathbb{R}^2$; (g) an open cover of a set $A$, which is a subset of $\mathbb{R}^2$; (h) a non-Hausdorff space.}{fig:C.2}
+
+With these simple notions defined, we move on to discussing how to relate one element of a space to another element in another space.
+
+\section{Maps and functions}
+\label{sec:C.2}
+
+The basic tool for examining the properties of the various mathematical structures of use in physics is \emph{mapping}. A map $f$ from space $\mathcal{M}$ to space $\mathcal{N}$ is a rule that associates with an element $x$ of $\mathcal{M}$ a unique element $y$ of $\mathcal{N}$. The idea is shown in Fig.~\ref{fig:C.3}. The simplest map is a\footnote{In many texts, such as this one, the terms \emph{map} and \emph{function} are used interchangeably.} real function. For such a function, both $\mathcal{M}$ and $\mathcal{N}$ are elements of the set $\mathbb{R}$ (i.e.\ the set of real numbers). The function $f$ takes an element $x$ and spits out an element $y$. The notation saying that $f$ maps elements in $\mathcal{M}$ to elements in $\mathcal{N}$ is written as
+\begin{equation}
+  f: \mathcal{M} \to \mathcal{N},
+  \label{eq:C.2}
+\end{equation}
+or in terms of the elements themselves,
+\begin{equation}
+  f: x \mapsto y = f(x).
+  \label{eq:C.3}
+\end{equation}
+When a map is a real-valued function of $n$ variables we write $f: \mathbb{R}^n \to \mathbb{R}$. This simply amounts to saying that we input an $n$-tuple $(x^1, \ldots, x^n)$ to the function and output a single number.\footnote{Of course, we would usually write this as $f(x^1,\ldots,x^n) = y$.}
+
+\mfig{figures/tikz/figC_3.tex}{A function as a mapping: input an element $x$, output an element $y = f(x)$.}{fig:C.3}
+
+We can combine different mappings. If we have two maps $f$ and $g$, $f: \mathcal{M} \to \mathcal{N}$ and $g: \mathcal{N} \to \mathcal{L}$, then there is a map called the \emph{composition} of $f$ and $g$ denoted $g \circ f$, which maps $\mathcal{M}$ to $\mathcal{L}$. In ordinary algebra, $g \circ f$ would be written as $g(f(x))$.
+
+\section{One-to-one, into, and onto}
+\label{sec:C.3}
+
+The points mapped from the subset of points $S$ in $\mathcal{M}$ to points in $\mathcal{N}$ form a new set $T$ called the \emph{image} of $S$ under $f$, or $f(S)$. The set $S$ is called the \emph{inverse image}, i.e.\ $S = f^{-1}(T)$. Using the notion of images, we can identify several sorts of mapping.
+\begin{itemize}
+  \item If the map is \emph{many-to-one}, then the inverse image of some point of $\mathcal{N}$ is not a single point in $\mathcal{M}$ [Fig.~\ref{fig:C.4}(a)].
+  \item If every point in $f(S)$ has a unique inverse image point in $S$, then $f$ is said to be \emph{one-to-one} or \emph{1--1} [Fig.~\ref{fig:C.4}(b) and (c)].
+  \item If a map $\mathcal{M} \to \mathcal{N}$ is defined for all points in $\mathcal{M}$ (i.e.\ $S = \mathcal{M}$), then the mapping is from $\mathcal{M}$ \emph{into} $\mathcal{N}$ [Fig.~\ref{fig:C.4}(b) and (c)].
+  \item If every point in $\mathcal{N}$ has an inverse image (not necessarily a unique one), we say it is a mapping from $\mathcal{M}$ \emph{onto} $\mathcal{N}$.
+  \item A map that is both 1--1 and onto is called a \emph{bijection}\footnote{Other terms which are used in the mathematical literature to classify functions are: \emph{injective} = one-to-one; \emph{surjective} = onto; \emph{bijective} = both surjective and injective. The ``sur'' in ``surjective'' is from the French \emph{sur} meaning \emph{on}. The ``bi'' in \emph{bijective} reminds you that bijective combines two properties.} [Fig.~\ref{fig:C.4}(c)]. Only bijective maps have a unique inverse map, which we denote $f^{-1}: \mathcal{N} \to S$. This map is then also bijective.
+\end{itemize}
+
+\mfig{figures/tikz/figC_4.tex}{(a) Many-to-one and (b) into mappings. (c) A bijection, which is both 1--1 and onto.}{fig:C.4}
+
+\begin{example}
+Figure~\ref{fig:C.5} shows examples of functions $f: x \mapsto y = f(x)$, which can be thought of as maps from $\mathbb{R}$ to $\mathbb{R}$, i.e.\ $f: \mathbb{R} \to \mathbb{R}$.
+\begin{enumerate}
+  \item[(i)] Figure~\ref{fig:C.5}(a) is 1--1, but not onto.
+  \item[(ii)] Figure~\ref{fig:C.5}(b) is onto, but not 1--1.
+  \item[(iii)] Figure~\ref{fig:C.5}(c) is a bijection (i.e.\ both 1--1 and onto).
+  \item[(iv)] Figure~\ref{fig:C.5}(d) is neither 1--1 nor onto.
+\end{enumerate}
+\end{example}
+
+\mfig{figures/tikz/figC_5.tex}{Functions discussed in Example~C.1.}{fig:C.5}
+
+\section{Continuous maps}
+\label{sec:C.4}
+
+The mathematician is often looking for ways to say that two spaces or systems look the same, or at least similar, since this constitutes a useful method of classifying the structure of a space. The way this is done in mathematical physics is via the use of \emph{morphisms}. Roughly, a morphism is a type of map that preserves structure, allowing us to move between two spaces in order to compare them. Two sorts of morphisms are relevant in geometry: the \emph{homeomorphism} and the \emph{diffeomorphism}. The latter is the important morphism for general relativity. We shall first meet the homeomorphism, which can be used in this context to say that two spaces share the same sort of continuous structure. The diffeomorphism is similar, but also includes the idea that the spaces are differentiable.
+
+A map $\phi: \mathcal{M} \to \mathcal{N}$ is \emph{continuous} at point $x$ in $\mathcal{M}$ if any open set of $\mathcal{N}$ containing $\phi(x)$ contains the image of an open set of $\mathcal{M}$ containing $x$.
+
+A \emph{homeomorphism} is a 1--1, onto map from one space to another which is continuous and whose inverse is continuous.
+
+Two spaces with a homeomorphism between them are said to be \emph{homeomorphic}. Roughly speaking, a homeomorphism preserves the topological properties of a space, so that its overall shape or overall structure is preserved. In this sense, a homeomorphism allows us to say that one space is topologically equivalent to another. One example of a homeomorphism to keep in mind is a continuous deformation: if you imagine that objects are made from mouldable clay, then if you can deform one into another without breaking it, punching holes in it, gluing disparate parts, or healing up holes already there, the objects are homeomorphic.\footnote{This continuous deformation is only one example of a homeomorphism and the definition in terms of maps makes it rather more general.}
+
+\mfig{figures/tikz/figC_6.tex}{A coffee mug can be continuously deformed into a doughnut. Note that this only works because the coffee mug has a handle. A handleless coffee mug is not homeomorphic to the doughnut because, at some stage of the deformation, you would need to rip a hole in the ``deformable clay''. Hole-making is not a continuous deformation.}{fig:C.6}
+
+\begin{example}
+Some examples of things that are homeomorphisms and things that aren't are the following. [Some terminology (in italics) is explained later in the chapter.]
+\begin{enumerate}
+  \item[I] The unit disc is the interior of the unit circle. It is homeomorphic to the interior of a unit square, as the disc can be continuously deformed into the square.
+  \item[II] The graph of a differentiable function is homeomorphic to the domain of the function.
+  \item[III] A differentiable parametrization of a curve is a homeomorphism between the domain of parametrization and the curve.
+  \item[IV] A coffee mug and doughnut can be continuously deformed into one another (Fig.~\ref{fig:C.6}). This continuous deformation is one example of a homeomorphism, so the coffee mug and doughnut are homeomorphic.
+  \item[V] The set $\mathbb{R}^m$ is not homeomorphic to $\mathbb{R}^n$ if $m \neq n$.
+  \item[VI] The Euclidean real line is not homeomorphic to the circle. (This is because the unit circle is \emph{compact}, but the real line is not.)
+\end{enumerate}
+\end{example}
+
+\section{Manifolds, coordinates, and charts}
+\label{sec:C.5}
+
+As we have said, the symbol $\mathbb{R}^n$ represents the set of all $n$-tuples of real numbers $(x^1, x^2, x^3, \ldots, x^n)$. This is another way of saying it is the ordinary space in which vectors live. It is also known as flat, Euclidean space. We started with the idea that a manifold is a set of points that, locally, looks like $\mathbb{R}^n$. A more precise definition is as follows:
+
+\emph{The set $\mathcal{M}$ is a manifold if each point of $\mathcal{M}$ has an open neighbourhood that is homeomorphic to an open set of $\mathbb{R}^n$ for some $n$.}
+
+If an object has some point that at no level of magnification can be made to look like the flat space of $\mathbb{R}^n$, then it is not a manifold. Note that a manifold, on its own, does not preserve lengths, angles, or other geometric quantities.
+
+\mfig{figures/tikz/figC_7.tex}{(a) A circle $S^1$ looks locally like $\mathbb{R}$. Note that by ``circle'' we mean the one-dimensional space that is the boundary of a disc. (b) A sphere $S^2$ looks locally like $\mathbb{R}^2$. Note that by ``sphere'' we mean the two-dimensional space that is the boundary of a ball (i.e.\ what is often called a ``spherical surface''). (c) A torus $T^2$ is the product space $S^1 \times S^1$ obtained from two circles (shown here as the two circles in bold). It looks locally like $\mathbb{R}^2$. A torus is the space describing the surface of an (edible) doughnut.}{fig:C.7}
+
+\begin{example}
+Some examples of manifolds are the following:
+\begin{itemize}
+  \item The $m$-dimensional space $\mathbb{R}^m$ itself is a manifold. It looks locally like $\mathbb{R}^m$, after all!
+  \item The circle $S^1$ is a manifold. It looks locally like $\mathbb{R}$ [see Fig.~\ref{fig:C.7}(a)].
+  \item The sphere $S^2$ is a manifold, looking locally like $\mathbb{R}^2$ [see Fig.~\ref{fig:C.7}(b)].
+  \item The torus $T^2$ is a manifold, looking locally like $\mathbb{R}^2$ [see Fig.~\ref{fig:C.7}(c)].
+  \item A plane with a line jutting out of it (Fig.~31.1 in Chapter~31) is not a manifold. The point of intersection never looks smooth at any level of magnification.
+  \item The double cone (Fig.~31.1) is not a manifold. The position where the apex of one cone touches the other never looks smooth.
+\end{itemize}
+\end{example}
+
+A point $\mathcal{P}$ in an $m$-dimensional manifold $\mathcal{M}$ exists independently of any coordinates. However, we want to be able to identify points like $\mathcal{P}$ on the manifold using our familiar coordinates $(x^1, \ldots, x^m)$ which, to remind you, live in $\mathbb{R}^m$. To do this, we need to map between the manifold $\mathcal{M}$ and $\mathbb{R}^m$. However, that map will not necessarily be a homeomorphism since $\mathcal{M}$ and $\mathbb{R}^m$ might have different topologies. However, since $\mathcal{M}$ looks like $\mathbb{R}^m$ locally, a homeomorphism $\phi$ (which we call a \emph{coordinate function}) can be constructed which maps between $U$ and $\mathbb{R}^m$, where $U$ is called a \emph{coordinate neighbourhood}; this is an open set of the manifold, $U \subset \mathcal{M}$, which contains $\mathcal{P}$. In mathematical language, $\phi: U \to \mathbb{R}^m$, and this setup is shown pictorially in Fig.~\ref{fig:C.8}. The coordinate function $\phi$ is represented by $m$ real functions of the point $\mathcal{P}$, written as $\{x^1(\mathcal{P}), \ldots, x^m(\mathcal{P})\}$. This set is also often called a coordinate, for the sake of brevity. There is lots of scope for confusion here because we generally use $x$ to represent both the functions of $\mathcal{P}$ and the coordinates themselves. A simple shorthand equation to keep in mind is that the coordinates are given by
+\begin{equation}
+  x^\mu = \phi(\mathcal{P}).
+  \label{eq:C.4}
+\end{equation}
+In words: input a point $\mathcal{P}$ from $U$ and output a point $x^\mu$ in $\mathbb{R}^m$. Since $\phi$ is a homeomorphism and therefore has a unique inverse, we can write this the other way round:
+\begin{equation}
+  \mathcal{P} = \phi^{-1}(x^\mu),
+  \label{eq:C.5}
+\end{equation}
+which, in words, says that we input a coordinate $x^\mu$ to $\phi^{-1}$, which outputs a point $\mathcal{P}$ on the open set $U$ on the manifold.
+
+\mfig{figures/tikz/figC_8.tex}{An open set $U$ of the manifold $\mathcal{M}$ is mapped to the set $\phi(U)$ in $\mathbb{R}^m$.}{fig:C.8}
+
+We have to focus on the coordinate neighbourhood $U \subset \mathcal{M}$, rather than on the whole manifold, because the coordinate function $\phi$ often cannot be 1--1 over the entire manifold (because $\mathcal{M}$ only looks like $\mathbb{R}^m$ locally). We only need to be able to map the region of $\mathcal{M}$ close to the point $\mathcal{P}$ to $\mathbb{R}^m$ using our particular homeomorphism $\phi$. We can then map the manifold near other points to $\mathbb{R}^m$ using a different homeomorphism.
+
+\mfig{figures/tikz/figC_9.tex}{Coordinate neighbourhoods, chosen to cover the unit circle manifold. (a) The homeomorphism $\phi_1$ maps a point from the subset $U_1$ on the manifold to a value $\theta$. (b) We must exclude the point shown from $U_1$, since this could be mapped to both $0$ and $2\pi$. (c) A different subset $U_2$ excludes a different point from that excluded from $U_1$.}{fig:C.9}
+
+\begin{example}
+The unit circle is a manifold. We set up a map $\phi_1$ which takes points on the manifold to the coordinate $\theta$ in $\mathbb{R}$, assumed to vary between $0$ and $2\pi$ [see Fig.~\ref{fig:C.9}(a)]. However, this will not work for all points in the manifold since the point $\mathcal{P}$ which we describe in $\mathbb{R}$ as $\theta = 0$ is also ascribed the point in $\mathbb{R}$ called $\theta = 2\pi$. The map $\phi_1$ that takes points on the manifold to $\mathbb{R}$ is not 1--1 if we include this point, so we are forced to drop it completely. The subset $U_1$ of $\mathcal{M}$, for which $\phi_1$ is well defined, then encompasses all of the unit circle except this troublesome point $\mathcal{P}$ [see Fig.~\ref{fig:C.9}(b)].
+\end{example}
+
+In general, we may need a collection of open sets $U_i$ and a collection of maps $\phi_i$ to complete our description. We can then patch these together to smoothly cover the manifold.
+
+\begin{example}
+Returning to the unit circle, we can define an alternative subset of the manifold $\mathcal{M}$, called $U_2$. This one covers the whole of the circle except a point $\mathcal{Q} \neq \mathcal{P}$ at $\theta = \pi$. As drawn in Fig.~\ref{fig:C.9}(c), the map $\phi_2$ takes all points on $U_2$ into the open interval $(-\pi, \pi)$. By missing $\mathcal{Q}$ we capture the point $\mathcal{P}$ that was not covered by $U_1$. Taken together, $U_1$ and $U_2$ cover $\mathcal{M}$.
+\end{example}
+
+Generally, then, the subsets $U_i$ are a family of open subsets that, taken together, cover $\mathcal{M}$. The map $\phi_i$ maps from the subset $U_i$ onto an open subset of $\mathbb{R}^m$. The subset $U_i$ is called a \emph{coordinate neighbourhood}. The pair $(U_i, \phi_i)$ is called a \emph{chart}.\footnote{A chart is often called a \emph{coordinate system} by physicists.} The whole family of charts $\{(U_i, \phi_i)\}$ is called an \emph{atlas}.
+
+\begin{example}
+Consider two examples of spaces: (i) $m$-dimensional Euclidean space. A single chart covers all of this space. (ii) One-dimensional space. There are two possible manifolds: the line $\mathbb{R}^1$ and the circle $S^1$. A single chart covers the line. As we saw before, (at least) two charts are needed to cover the circle.
+\end{example}
+
+In having more than one set of coordinates (i.e.\ more than one chart), we ask that they be compatible. Consider a manifold $\mathcal{M}$ with overlapping subsets $U$ and $V$ (Fig.~\ref{fig:C.10}). The point $\mathcal{P}$ lies in the overlapping region. Homeomorphisms are defined such that $\phi: U \to \mathbb{R}^m$ and $\psi: V \to \mathbb{R}^m$. We have charts $(U, \phi)$ and $(V, \psi)$ and write $\phi(\mathcal{P}) = x^\mu$ and $\psi(\mathcal{P}) = y^\mu$. By defining a composite map that combines the two homeomorphisms, we are able to recover the idea of a coordinate transformation. In order to get from $x^\mu$ to $y^\mu$ (and motivated by the diagram in Fig.~\ref{fig:C.10}), we write
+\begin{equation}
+  y^\mu = \psi \circ \phi^{-1}(x^\mu).
+  \label{eq:C.6}
+\end{equation}
+In words, input a coordinate $x^\mu$ that is taken to a point $\mathcal{P}$ on $\mathcal{M}$ and output a coordinate $y^\mu$ that corresponds to the same point.
+
+\mfig{figures/tikz/figC_10.tex}{A coordinate transformation.}{fig:C.10}
+
+We are now in a position to put everything together and write down a more technical description of a manifold. A manifold $\mathcal{M}$ has the following properties:
+\begin{itemize}
+  \item Each $\mathcal{P} \in \mathcal{M}$ lies in at least one of the sets $U_i$ (i.e.\ the $\{U_i\}$ cover $\mathcal{M}$).
+  \item For each $i$ there is a homeomorphism $\phi_i: U_i \to \phi_i(U_i)$, where $\phi_i(U_i)$ is an open subset of $\mathbb{R}^m$.
+  \item Wherever any two sets $U_i$ and $U_j$ overlap, we have a composite map $\phi_i \circ \phi_j^{-1}$ which takes points in $\phi_j(U_i \cap U_j) \subset \mathbb{R}^m$ to points in $\phi_i(U_i \cap U_j) \subset \mathbb{R}^m$.
+\end{itemize}
+
+\section{Functions on the manifold}
+\label{sec:C.6}
+
+As introduced above, a function can be thought of as a map. In addition, a function can be thought of as living on a manifold. However, we really only have access to coordinates in $\mathbb{R}^m$ and so we often want to input and output these coordinates when interacting with objects defined on the manifold. Let us consider the function $f: \mathcal{M} \to \mathbb{R}$, that inputs some point $\mathcal{P}$ in the $m$-dimensional manifold $\mathcal{M}$ and outputs a number in $\mathbb{R}$. The point $\mathcal{P}$ lies in the subset $U$ of $\mathcal{M}$. The question then is how to tell how $f$ assigns a real number to each point in $\mathcal{M}$, while we only have access to coordinates in $\mathbb{R}^m$.
+
+\mfig{figures/tikz/figC_11.tex}{A function as a composite map $f \circ \phi^{-1}: \phi(U) \to \mathbb{R}$.}{fig:C.11}
+
+The answer is shown in Fig.~\ref{fig:C.11}. The homeomorphism $\phi$ takes $\mathcal{P}$ to coordinate $x^\mu = \phi(\mathcal{P})$ and $U$ to coordinate neighbourhood $\phi(U) \subset \mathbb{R}^m$. This means we can write a composition $f \circ \phi^{-1}: \phi(U) \to \mathbb{R}$. In words, we input a coordinate $x^\mu$ in the region of $\mathbb{R}^m$ called $\phi(U)$ and output a point on the real line $\mathbb{R}$. This is all we ask of this function, which is a machine that takes multidimensional points and outputs a number. The message then is that what we usually call $y = f(x^1, x^2, \ldots, x^m)$ should, when dealing with a function on a manifold that takes $\mathcal{M}$ to $\mathbb{R}$, be regarded as
+\begin{equation}
+  y = f \circ \phi^{-1}(x^1, \ldots, x^m).
+  \label{eq:C.7}
+\end{equation}
+Another way of saying this is that $f \circ \phi^{-1}(x^\mu)$ is the \emph{coordinate representation} of the function.
+
+\mfig{figures/tikz/figC_12.tex}{A function that maps between manifolds.}{fig:C.12}
+
+\begin{example}
+Consider a function that maps between two different $m$-dimensional manifolds $f: \mathcal{M} \to \mathcal{N}$ as shown in Fig.~\ref{fig:C.12}. That is, it takes a point $\mathcal{P}$ in the $m$-dimensional manifold $\mathcal{M}$ to a point $f(\mathcal{P})$ on the $m$-dimensional manifold $\mathcal{N}$. Take a chart $(U, \phi)$ on $\mathcal{M}$ and a chart $(V, \psi)$ on $\mathcal{N}$. Take $\mathcal{P}$ to be in $U$ and $f(\mathcal{P})$ to be in $V$. The function has a coordinate representation
+\begin{equation}
+  (y^1, \ldots, y^m) = \psi \circ f \circ \phi^{-1}(x^1, \ldots, x^m),
+  \label{eq:C.8}
+\end{equation}
+that is, it is an $m$-tuple-valued function $y^\mu = f(x^\mu)$ as shown in Fig.~\ref{fig:C.12}.
+\end{example}
+
+\section{Differentiation on the manifold}
+\label{sec:C.7}
+
+Let us consider an $m$-dimensional manifold $\mathcal{M}$ and a function $f: \mathcal{M} \to \mathbb{R}$. We differentiate functions by varying them with respect to coordinates $x^\mu$. It might seem like defining differentiation on manifolds should just rely on identifying a function $f$ and a chart $(U, \phi)$ to map onto $\mathbb{R}^m$. This would allow us to vary $f \circ \phi^{-1}$ with respect to coordinates $x^\mu$, giving partial derivatives like $\frac{\partial}{\partial x^\nu}(f \circ \phi^{-1})$. It is, unfortunately, not quite that simple. However, the fix we need provides the manifold with a rich structure that makes the extra effort involved in defining differentiation more than worth it.
+
+First, the problem: it would seem reasonable that $f$ should be differentiable if $f \circ \phi^{-1}$ is differentiable, but this is not the case. If $\psi$ is another homeomorphism such that $\psi: V \to \mathbb{R}^m$ and $U \cap V \neq \varnothing$, then it is not necessarily the case that $f \circ \psi^{-1}$ is also differentiable. Since we can write
+\begin{equation}
+  f \circ \psi^{-1} = f \circ \phi^{-1} \circ (\phi \circ \psi^{-1}),
+  \label{eq:C.9}
+\end{equation}
+we need the coordinate transformation $\phi \circ \psi^{-1}$ to be differentiable in order that $f \circ \psi^{-1}$ is also differentiable.
+
+Therefore, in order to define differentiation on a manifold with charts $(U_i, \phi_i)$, we insist that wherever charts overlap ($U_i \cap U_j \neq \varnothing$), the transition map
+\begin{equation}
+  \phi_i \circ \phi_j^{-1}
+  \label{eq:C.10}
+\end{equation}
+should be infinitely differentiable (a property denoted $C^\infty$).\footnote{If $f(x_1,\ldots,x_n)$ is a function defined on an open region $S$ of $\mathbb{R}^n$, then it is differentiable of class $C^k$ if all of the partial derivatives of order less than or equal to $k$ exist and are continuous functions on $S$. A special case is the $C^\infty$ (or \emph{smooth}) function: a map is $C^\infty$ if the coordinates of a point in $\mathcal{N}$ are infinitely differentiable functions of the coordinates of the inverse image of the point in $\mathcal{M}$. All polynomial functions are $C^\infty$. By contrast, a function like $x^{1/3}$ has a first derivative that is not continuous at the origin (where it blows up), so it is not $C^\infty$.} We call such homeomorphisms \emph{$C^\infty$-related}. The idea of compatible charts allows us to construct a \emph{maximal atlas}, which is the atlas that contains every compatible $C^\infty$-related chart. (This allows us to ensure that two equivalent spaces with different atlases are not actually two different manifolds.) A \emph{differentiable manifold} is then specified by the set $\mathcal{M}$ and its (unique, maximal) atlas of $C^\infty$-related charts $\{(U_i, \phi_i)\}$. Defined in this way, the differentiable manifold carries a significant amount of structure.
+
+\begin{example}
+Let us consider the simplest possible differentiable manifold. Take a manifold $\mathcal{N}$ to be $\mathbb{R}$ and a homeomorphism $\eta: \mathbb{R} \to \mathbb{R}$ to be the identity $x \mapsto x$ (or, more simply, $\eta(x) = x$). The manifold $\mathcal{N}$ taken with the maximal atlas that contains the identity is a differentiable manifold. This is because\footnote{The identity map $x \mapsto x$, i.e.\ $\eta(x) = x$, is continuous, and its first derivative is unity, which is continuous. Subsequent derivatives are zero, which are continuous too.} the identity $\eta(x) = x$ is indeed $C^\infty$.
+\end{example}
+
+Having fixed up differentiation on a manifold in terms of its charts, we can characterize a differentiable function between manifolds\footnote{We assume manifold $\mathcal{M}$ is $m$-dimensional and manifold $\mathcal{N}$ is $n$-dimensional.} (refer to Fig.~\ref{fig:C.12} again):
+
+A function $f: \mathcal{M} \to \mathcal{N}$ is differentiable if for every coordinate system $(U, \phi)$ in $\mathcal{M}$ and $(V, \psi)$ in $\mathcal{N}$, the coordinate representation $\psi \circ f \circ \phi^{-1}: \mathbb{R}^m \to \mathbb{R}^n$ is differentiable.
+
+We now have a concept of a differentiable manifold and a differentiable map between manifolds. If we further insist that the map $\psi \circ f \circ \phi^{-1}$ is invertible (i.e.\ that there exists a map $\phi \circ f^{-1} \circ \psi^{-1}$), and that both $y = \psi \circ f \circ \phi^{-1}(x)$ and $x = \phi \circ f^{-1} \circ \psi^{-1}(y)$ are $C^\infty$, then $\mathcal{M}$ is said to be \emph{diffeomorphic} to $\mathcal{N}$, and the map $f$ is called a \emph{diffeomorphism}. Because the map is invertible, the dimension of $\mathcal{M}$ has to equal that of $\mathcal{N}$, i.e.\ $m = n$. Two diffeomorphic manifolds can be regarded as essentially the same manifold.\footnote{A diffeomorphism can only apply to manifolds. This is because of the local smoothness of a manifold that follows from it resembling $\mathbb{R}^n$ locally. In contrast, a homeomorphism can apply between things that are not manifolds.}
+
+\begin{example}
+The map $f: \mathbb{R} \to \mathbb{R}$ given by $f(x) = x$ is a diffeomorphism. However, the map $g: \mathbb{R} \to \mathbb{R}$ given by $g(x) = x^2$ is not a diffeomorphism because it is not 1--1 (e.g.\ $g(2) = 4$, but also $g(-2) = 4$). The map $h: \mathbb{R} \to \mathbb{R}$ given by $h(x) = x^3$ is not a diffeomorphism either. Although $h$ is a 1--1 map, its inverse $h^{-1}(x) = x^{1/3}$ is not sufficiently smooth (i.e.\ $C^\infty$) at $x = 0$, since its first derivative is not defined. The map $\phi: \mathbb{R}^2 \to \mathbb{R}^2$ given by $\phi(x, y) = (x + \frac{y}{2}, y - \frac{x}{2})$ is a diffeomorphism; the determinant of the Jacobian of the map is non-zero everywhere\footnote{The Jacobian matrix of the map is the matrix of partial derivatives $(\partial\phi^i/\partial x^j)$, where in this case $\phi^1 = x^1 + \frac{x^2}{2}$ and $\phi^2 = x^2 - \frac{x^1}{2}$. The determinant of this matrix is called the Jacobian, and in this case it is equal to $\frac{5}{4}$, which, crucially, is non-zero.} and so the map is invertible.
+\end{example}
+
+Note that a homeomorphism is basically a diffeomorphism without the differentiability requirement. One way to think about it is that calling a map between two spaces a homeomorphism means that you can deform one space to the other continuously. Calling a map between two spaces a diffeomorphism tells you something extra: it means that it is possible to deform one space to the other smoothly, and that smoothness of the coordinate transformations is independent of the coordinates chosen.
+
+Why are diffeomorphisms so essential for general relativity? A diffeomorphism $\phi: \mathcal{M} \to \mathcal{M}$ maps a point to another point in the same manifold. Such diffeomorphisms are analogous to active coordinate transformations that transform from one point to another point. If the physics is unaffected by this transformation then this tells us about points that are the same (or indistinguishable). Diffeomorphisms therefore reveal the gauge symmetries of general relativity.\footnote{Beyond general relativity, diffeomorphisms are useful in mechanics where they allow an insightful geometrical description of Hamiltonian mechanics. See Geroch's book \emph{Geometrical Quantum Mechanics} for an introduction.} As a result, general relativity is sometimes called a \emph{diffeomorphism-invariant} theory. Moreover, diffeomorphisms allow us to compare tensors defined at different points on a manifold and so the definition of the Lie derivative $\mathcal{L}_{\bm{u}}$ (Chapter~33) is most generally given in terms of diffeomorphisms.\footnote{The very important Killing vector fields that tell us about conserved quantities are therefore also most generally given in terms of diffeomorphisms.} In this case, the flow along the integral curves is represented by a diffeomorphism, where the vector field $\bm{u}$ encoding this flow is referred to as the generator of the diffeomorphism. We use this in the next example.
+
+\begin{example}
+We can use invariance with respect to diffeomorphisms to justify one of the most fundamental equations in relativity: $\nabla\cdot\bm{T} = 0$. Let us use the machinery of Chapter~40 and examine the variation of the matter Lagrangian with the components of the metric:
+\begin{equation}
+  \delta S = \int \dd^4 x\,\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{m}})}{\delta g_{\mu\nu}}\,\delta g_{\mu\nu}.
+  \label{eq:C.11}
+\end{equation}
+If the variations in the metric components are generated by diffeomorphisms, we have\footnote{Recall that we had
+\begin{equation}
+  (\mathcal{L}_{\bm{u}}\bm{g})_{\alpha\beta} = u^\sigma g_{\alpha\beta;\sigma} + g_{\alpha\sigma} u^{\sigma}{}_{;\beta} + g_{\sigma\beta} u^{\sigma}{}_{;\alpha},
+  \label{eq:C.12}
+\end{equation}
+or $(\mathcal{L}_{\bm{u}}\bm{g})_{\alpha\beta} = 2u_{(\alpha;\beta)}$.} $\delta g_{\mu\nu} = (\mathcal{L}_{\bm{u}}\bm{g})_{\mu\nu} = 2u_{(\mu;\nu)}$. For a diffeomorphism-invariant theory we have $\delta S = 0$ and so, as a result, we write
+\begin{equation}
+  0 = \int \dd^4 x\,\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{m}})}{\delta g_{\mu\nu}}\,u_{\mu;\nu},
+  \label{eq:C.13}
+\end{equation}
+where we drop the symmetrization of the covariant derivative of $\bm{u}$, as $\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{m}})/\delta g_{\mu\nu}$ is symmetric, and so the integral is unaffected by the presence of the symmetrization. Integrating by parts, we find
+\begin{equation}
+  0 = -\int \dd^4 x\,\sqrt{-g}\,u_\nu\,\nabla_\mu\left[\frac{1}{\sqrt{-g}}\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{m}})}{\delta g_{\mu\nu}}\right].
+  \label{eq:C.14}
+\end{equation}
+This must be true for diffeomorphisms generated by an arbitrary field $\bm{u}$ and so, using the definition of $\bm{T}$ in terms of the action from Chapter~40, i.e.
+\begin{equation}
+  T^{\mu\nu} = \frac{2}{\sqrt{-g}}\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{m}})}{\delta g_{\mu\nu}},
+  \label{eq:C.15}
+\end{equation}
+we can see that the integrand is equivalent to $(\nabla_\mu T)^{\mu\nu} = T^{\mu\nu}{}_{;\mu} = 0$, or $\nabla\cdot\bm{T} = 0$.
+\end{example}
+
+\section{Compact regions}
+\label{sec:C.8}
+
+We have stated that a closed interval between points $a$ and $b$ on the real line $\mathbb{R}$ is written $[a,b]$. It has the nice property that it encompasses a finite interval, does not have any holes in it, and includes its boundary. This notion can be generalized for a region of a manifold and the general term we will use is \emph{compact}. If we say a region is compact, we mean that it does not do things like (i) go off to infinity; (ii) have bits removed; nor (iii) have bits of its boundary removed. One of the ways of achieving this is to insist that any sequence of points in our region must have a limit (or accumulation point) that also lies in the region.\footnote{An alternative, and rather grand and formal, way of defining a compact region is to say that a region $A$ is compact if every open cover $O$ contains a finite sub-collection of open sets which also cover $A$.}
+
+\begin{example}
+A closed interval $[0,1]$ on $\mathbb{R}$ is compact, as can be seen by considering the sequence of points defined by $1/n$ where $n > 0$ is a positive integer, each of which lies within that interval, but crucially so does its limit (the point reached when $n \to \infty$, which is $0$ and is a member of the set of points defined by $[0,1]$). This would not work if we removed the point $0$ on the boundary by considering $(0,1]$ instead of $[0,1]$. We conclude that $[0,1]$ is compact, but $(0,1]$ is not compact.
+\end{example}
+
+We have defined compactness as an ``upgrade'' of the notion of a closed interval $[a,b]$ on $\mathbb{R}$, so it is not surprising that such a closed interval is compact, but this statement is termed the \emph{Heine--Borel theorem}.\footnote{We state this theorem without proof here, but see e.g.\ Spivak's \emph{Calculus on Manifolds} for the full story on this and other theorems about topological spaces. The theorem is named in honour of the German mathematician Eduard Heine (1821--1881) and the French mathematician \'Emile Borel (1871--1956).} In fact, it is also possible to show that a subset of real numbers is compact if and only if it is closed and bounded.\footnote{The term \emph{bounded} means that the set does not run off to infinity, but is enclosed within some finite region; to define a region of a manifold as bounded requires a notion of distance, i.e.\ it applies only to spaces endowed with a metric.} A compact space can therefore be thought of as a space which, if it has a boundary, includes the boundary as part of the space, and it has no missing parts. Some examples of spaces that are and aren't compact are given below.
+
+\begin{example}
+\begin{itemize}
+  \item The closed unit disc is compact, as is the sphere $S^2$ and the torus $T^2$.
+  \item The Euclidean plane is not compact (it contains points that run off to infinity). Neither is the open unit disc (points on its boundary are not included in the space). Nor is the closed disc with a hole in it (it has a missing region).
+\end{itemize}
+\end{example}
+
+\section{Curves}
+\label{sec:C.9}
+
+A curve on a manifold can be described using a parametrization, with a real number $\lambda$ telling us how far we are along the curve. Thus, if we take the map $c: [a,b] \to \mathcal{M}$, the real number $\lambda$ on the real line $\mathbb{R}$ is mapped onto the point $c(\lambda) \in \mathcal{M}$, producing a curve on $\mathcal{M}$ as $\lambda$ runs from $a$ to $b$. As usual, the homeomorphism $\phi$ maps from $\mathcal{M}$ to a chart in $\mathbb{R}^m$. Therefore, the coordinate on the curve on $\mathcal{M}$ corresponding to some value of $\lambda$ is given by the composite map
+\begin{equation}
+  x^\mu = \phi \circ c(\lambda).
+  \label{eq:C.16}
+\end{equation}
+In short, input a parameter $\lambda$ and output a point on the curve $(x^1, \ldots, x^m) = \phi \circ c(\lambda)$ in $\mathbb{R}^m$ (see Fig.~\ref{fig:C.13}).
+
+\mfig{figures/tikz/figC_13.tex}{A curve $c(\lambda)$, expressed in $\mathbb{R}^m$ by a homeomorphism $\phi$.}{fig:C.13}
+
+\section{Tangent spaces}
+\label{sec:C.10}
+
+Next, we build up to the notion of a vector. An arrow does not properly represent a vector on a manifold. There is no origin or concept of straightness, after all. The vectors we shall discuss are \emph{tangent vectors}, that is, directional derivatives to curves that live in a manifold. A tangent vector does not live in the same manifold in which curves live, but instead lives in a manifold called a \emph{tangent space}. There is not one tangent space but many: one, in fact, for each point on the manifold. The tangent spaces can be thought of as floating above the manifold.\footnote{This is the idea of a \emph{fibre bundle}, examined in more detail in the next section.}
+
+\mfig{figures/tikz/figC_14.tex}{A vector field in terms of mappings.}{fig:C.14}
+
+We shall generalize the procedure of finding a tangent vector as the directional derivative along a curve by declaring:
+
+\emph{The tangent vector at $c(\lambda = 0)$ is defined as the directional derivative of a function $f(c(\lambda))$ along the curve $c(\lambda)$, evaluated at $\lambda = 0$.}
+
+A curve $c(\lambda)$ takes the parameter $\lambda$ from $\mathbb{R}$ and puts it on the manifold. To take it from the manifold back to $\mathbb{R}$ we need a function $f: \mathcal{M} \to \mathbb{R}$. Once we have this, we can evaluate the rate of change of the curve with the parameter $\lambda$ as follows:
+\begin{equation}
+  \left(\begin{array}{c}\text{Rate of change of } f(\lambda) \text{ along}\\\text{the curve, evaluated at } \lambda = 0\end{array}\right)
+  = \left.\frac{\dd f(c(\lambda))}{\dd\lambda}\right|_{\lambda=0}
+  = \left.\frac{\dd(f\circ c)}{\dd\lambda}\right|_{\lambda=0},
+  \label{eq:C.17}
+\end{equation}
+where, in the last part, we have written out the composition.
+
+Using the homeomorphism $\phi: \mathcal{M} \to \mathbb{R}^m$, we can map the point on the manifold into $\mathbb{R}^m$, as shown in Fig.~\ref{fig:C.14}, and then the combination $f \circ c$ can be written as
+\begin{equation}
+  f \circ c = (f \circ \phi^{-1}) \circ (\phi \circ c),
+  \label{eq:C.18}
+\end{equation}
+where the first bracket $(f \circ \phi^{-1})$ is a real-valued function of a point in $\mathbb{R}^m$ [that is, $f \circ \phi^{-1} = f(x^\mu)$] and the second bracket $(\phi \circ c)$ takes a point $\lambda$ from $\mathbb{R}$ and returns a point in $\mathbb{R}^m$ [that is, it maps out the curve in coordinate space and could therefore be written as $x^\mu(c(\lambda))$]. Since $f \circ \phi^{-1}$ and $\phi \circ c$ are coordinate representations of the function and curve respectively, we can write the derivative in terms of a Leibniz (or chain) rule:
+\begin{equation}
+  \begin{aligned}
+    \frac{\dd(f\circ c)}{\dd\lambda} &= \frac{\partial}{\partial x^\mu}(f\circ\phi^{-1})\,\frac{\dd}{\dd\lambda}(\phi\circ c(\lambda)) \\
+    &= \left.\frac{\partial f(x^\mu)}{\partial x^\mu}\frac{\dd x^\mu(c(\lambda))}{\dd\lambda}\right|_{\lambda=0}.
+  \end{aligned}
+  \label{eq:C.19}
+\end{equation}
+
+It is this expression that we use to define a vector $\bm{v}[f]$. It features the differential operator $\frac{\partial}{\partial x^\mu}$, which supplies the basis vectors, acting on a function $f$. It comes with a factor $\left.\frac{\dd x^\mu(c(\lambda))}{\dd\lambda}\right|_{\lambda=0}$, that we call the $\mu$th component and which tells us about the rate of change of the curve $c$ with $\lambda$, when it is projected into $\mathbb{R}^m$. As a result, the tangent vector $\bm{v}$ is defined as
+\begin{equation}
+  \bm{v}[f] = \left.\frac{\dd x^\mu(c(\lambda))}{\dd\lambda}\right|_{\lambda=0}\frac{\partial f}{\partial x^\mu},
+  \label{eq:C.20}
+\end{equation}
+where the order of the terms on the right-hand side has been swapped to conform to our usual convention of writing $\bm{v} = v^\mu \bm{e}_\mu$.
+
+\begin{example}
+The simplest example results if we let the function $f$ be the coordinate function $x^\nu = \phi^\nu \circ c(\lambda)$ or
+\begin{equation}
+  \phi^\nu \circ c(\lambda) = \phi^\nu(c(\lambda)) = x^\nu(\lambda).
+  \label{eq:C.21}
+\end{equation}
+The action of the vector on $x^\nu(\lambda)$ is
+\begin{equation}
+  \bm{v}[x^\nu] = \frac{\dd x^\mu}{\dd\lambda}\frac{\partial x^\nu(\lambda)}{\partial x^\mu} = \left.\frac{\dd x^\nu(\lambda)}{\dd\lambda}\right|_{\lambda=0},
+  \label{eq:C.22}
+\end{equation}
+thereby measuring the rate of change of the coordinate component $x^\nu$ with $\lambda$.
+\end{example}
+
+We can generalize and say that a tangent vector works on a number of functions (e.g.\ $f$ and $g$) taken from the set $\mathcal{F} = C^\infty(\mathcal{M})$ of all smooth functions from $\mathcal{M}$ to $\mathbb{R}$ (or $f, g \in \mathcal{F}$). We may then firm up the definition a little at this point and say that a tangent vector $\bm{v}$ at a point $\mathcal{P} \in \mathcal{M}$ is a map $\bm{v}: \mathcal{F} \to \mathbb{R}$, which is (i) linear and (ii) obeys the Leibniz rule, or
+\begin{equation*}
+  \begin{aligned}
+    \text{(i)} \quad & \bm{v}(\alpha f + \beta g) = \alpha \bm{v}(f) + \beta \bm{v}(g), \\
+    \text{(ii)} \quad & \bm{v}(fg) = f\bm{v}(g) + g\bm{v}(f),
+  \end{aligned}
+\end{equation*}
+where $\alpha$ and $\beta$ are arbitrary numbers and the functions are evaluated at the point $\mathcal{P}$. In this way of viewing tangent vectors, there is a one-to-one correspondence between vectors and derivatives. It is consistent, therefore, to adopt the view that instead of vectors, we can work with derivatives.
+
+There is a class of curves that all pass through $\mathcal{P}$. If they all have the same tangent vector, then we can identify them. If we have
+\begin{equation}
+  c_1(\lambda = 0) = c_2(\lambda = 0) = \mathcal{P},
+  \label{eq:C.23}
+\end{equation}
+and
+\begin{equation}
+  \left.\frac{\dd x^\mu(c_1(\lambda))}{\dd\lambda}\right|_{\lambda=0} = \left.\frac{\dd x^\mu(c_2(\lambda))}{\dd\lambda}\right|_{\lambda=0},
+  \label{eq:C.24}
+\end{equation}
+then these give the same vector component at $\mathcal{P}$. We identify the tangent vector $\bm{v}$ with the equivalence class of curves, rather than a single curve.
+
+Lots of curves passing through $\mathcal{P}$ will have different tangent vectors. All of the tangent vectors at $\mathcal{P}$, one for each class of curves, form a vector space called a \emph{tangent space} of the manifold $\mathcal{M}$ at point $\mathcal{P}$, denoted $\mathcal{T}_{\mathcal{P}}\mathcal{M}$. This is shown in Fig.~\ref{fig:C.15}. We examine the generalization of the tangent space in the next section.
+
+\mfig{figures/tikz/figC_15.tex}{The tangent space contains the tangent vectors at $\mathcal{P}$. (a) A set of tangent vectors at a point $\mathcal{P}$. (b) The point of view used earlier in the book of a tangent plane to a surface embedded in Euclidean space.}{fig:C.15}
+
+\section{Fibre bundles}
+\label{sec:C.11}
+
+\mfig{figures/tikz/figC_16.tex}{(a) The one-dimensional manifold with some tangent vectors identified at each point. (b) The tangent vectors represented as vertical lines. These are the fibres we use to form a bundle.}{fig:C.16}
+
+Consider a curve, which is itself a one-dimensional manifold $\mathcal{M}$. Take tangents at each point along the curve [some examples are shown in Fig.~\ref{fig:C.16}(a)]. Drawn in this way, neighbouring tangent vectors intersect each other, creating a certain amount of confusion. To avoid this, we could instead draw them as in Fig.~\ref{fig:C.16}(b), rotating them around so they no longer keep bumping into each other. Of course, in this new drawing they no longer so obviously resemble tangent vectors, but let us imagine that we could somehow still encode that information in them. Now lift the tangent vectors for each point off the line so that we have the state of affairs shown in Fig.~\ref{fig:C.17}. This shows the one-dimensional manifold $\mathcal{M}$. Above each and every point in $\mathcal{M}$ there is one (one-dimensional) manifold $\mathcal{V}$ floating above it. The particular tangent vector at a point in $\mathcal{M}$ is represented by a point on the particular manifold $\mathcal{V}$ (like beads on an abacus). We call the manifold $\mathcal{V}$ a \emph{fibre}. By combining the manifold $\mathcal{M}$ (the points) and all of the $\mathcal{V}$s (the fibres or tangent spaces) we obtain a new, two-dimensional manifold $\mathcal{V}\mathcal{M}$ known as a \emph{fibre bundle} $\mathcal{B}$ or, in this special case of tangent spaces, a \emph{tangent bundle} $\mathcal{T}\mathcal{M}$.
+
+\mfig{figures/tikz/figC_17.tex}{A fibre bundle $\mathcal{B}$ consisting of base space $\mathcal{M}$ and fibres $\mathcal{V}$. The projection $\pi$ collapses a fibre down to a point.}{fig:C.17}
+
+More generally, then, a fibre bundle $\mathcal{B}$ is a manifold defined in terms of two other manifolds $\mathcal{M}$ and $\mathcal{V}$. Manifold $\mathcal{M}$ is called the \emph{base space} and $\mathcal{V}$ is called the \emph{fibre}. The dimension of the fibre bundle $\mathcal{B}$ is always the sum of the dimensions of $\mathcal{M}$ and $\mathcal{V}$. There are many copies of $\mathcal{V}$ in $\mathcal{B}$. One complete copy of $\mathcal{V}$ stands above each point in $\mathcal{M}$.
+
+\mfig{figures/tikz/figC_18.tex}{A fibre bundle and its projection $\pi$.}{fig:C.18}
+
+We can undo the previous construction if we define a continuous map from $\mathcal{B}$ back down onto $\mathcal{M}$. This is called the \emph{canonical projection} $\pi$ from $\mathcal{B}$ to $\mathcal{M}$. This map collapses each fibre down to the corresponding point in $\mathcal{M}$. If you like, it forgets about the information stored in the fibre, remembering only the point on $\mathcal{M}$ which the fibre was floating above.
+
+The simplest example of a bundle is a product space of $\mathcal{M}$ with $\mathcal{V}$, which is written as $\mathcal{M} \times \mathcal{V}$. The points in $\mathcal{M} \times \mathcal{V}$ are pairs of elements $(a,b)$ where $a$ belongs to $\mathcal{M}$ and $b$ belongs to $\mathcal{V}$ (see Fig.~\ref{fig:C.18}). This is often called a \emph{trivial bundle}.
+
+\begin{example}
+Perhaps the simplest of all tangent bundles is formed by taking the base manifold to be the unit circle. The tangent bundle of the circle $S^1$ is identical to the product space $S^1 \times \mathbb{R}$ shown by the cylinder in Fig.~\ref{fig:C.19} (and is, of course, a trivial bundle). Moreover, $\mathcal{T}S^1$ is a two-dimensional manifold which we can cover with coordinates. A point in the base space is written by a coordinate $\theta$. A tangent vector $\bm{v}$ at any point can be written as $\bm{v} = y\frac{\partial}{\partial\theta} \equiv y\bm{e}_y$, where $y$ is a coordinate in $\mathcal{T}_\theta$ (e.g.\ an amplitude taken from the tangent space floating above the particular angle $\theta$). The coordinates $(\theta, y)$ thus tell us about the position on the base space and the coordinate along the fibre.
+\end{example}
+
+\mfig{figures/tikz/figC_19.tex}{The bundle $\mathcal{T}S^1$ floating above its base space $S^1$.}{fig:C.19}
+
+Bundles are said to be \emph{locally trivial} if they are formed from a product space locally. We can ask whether they are also \emph{globally trivial}: whether the whole bundle can be represented by a product $\mathcal{M} \times \mathcal{V}$. The example in Fig.~\ref{fig:C.19}, where the bundle resembles a cylinder, is indeed globally trivial. An interesting counterexample of a bundle that is not globally trivial is a \emph{twisted bundle}. This resembles $\mathcal{M} \times \mathcal{V}$ locally, but as we move around $\mathcal{M}$, the fibres twist, so that globally $\mathcal{B}$ is different from $\mathcal{M} \times \mathcal{V}$.
+
+\begin{example}
+Once again, take $\mathcal{M}$ to be the circle $S^1$ and $\mathcal{V}$ to be the real line $\mathbb{R}$. The trivial bundle simply resembles a two-dimensional cylinder. Now construct a twisted bundle, by forming the fibres into a M\"obius strip\footnote{August Ferdinand M\"obius (1790--1868). The M\"obius strip (a non-orientable two-dimensional surface that, when embedded in three dimensions, has only one side) was discovered by M\"obius and, independently, by Johann Benedict Listing.} (see Fig.~\ref{fig:C.20}). Locally, this is the same as the cylinder; globally it is not. To see the local similarity, remove a point $\mathcal{P}$ from the base space. We then have a segment $S^1 - \mathcal{P}$ and the bundle above this segment can be deformed to look the same as the cylinder. It is only when we look at the whole of the base space that we notice the difference. To see this, consider two segments: $S^1 - \mathcal{P}$ and $S^1 - \mathcal{Q}$, where $\mathcal{P}$ and $\mathcal{Q}$ are different points. Each is locally trivial (i.e.\ each can be deformed to look like the cylinder). However, on gluing them together (with a twist) to make a whole we form the M\"obius strip.
+\end{example}
+
+\mfig{figures/tikz/figC_20.tex}{(a) The globally trivial bundle. (b) The bundle with a twist, forming a M\"obius strip.}{fig:C.20}
+
+Formally, we characterize a bundle by looking at its \emph{cross section}. The cross section of the bundle $\mathcal{B}$ is a continuous image of the base space $\mathcal{M}$ in $\mathcal{B}$, which meets each fibre at a single point (Fig.~\ref{fig:C.21}). This is called the \emph{lift} of the base space into the bundle. So if we apply the lift via a continuous function $s: \mathcal{M} \to \mathcal{B}$, followed by the projection $\pi: \mathcal{B} \to \mathcal{M}$, we get the identity map from $\mathcal{M}$ into itself:
+\begin{equation}
+  \pi \circ s = I.
+  \label{eq:C.25}
+\end{equation}
+For the trivial bundle $\mathcal{M} \times \mathcal{V}$ the cross sections look like continuous functions on $\mathcal{M}$ which take values in the space $\mathcal{V}$. So a cross section of $\mathcal{M} \times \mathcal{V}$ assigns, in a continuous way, a point of $\mathcal{V}$ to each point on $\mathcal{M}$. This is like an extension of the ordinary idea of a graph of a function.
+
+\begin{example}
+Consider the cylindrical product bundle $\mathcal{M} \times \mathcal{V}$. The cross section looks like a curve intersecting each fibre once as it goes around the cylinder. We can also mark out the curve featuring at the zeros of the vectors, called the \emph{zero section}. There is no guarantee that any old curve intersects this line of zeros. The M\"obius bundle is more complicated, but one thing that can be said is that a curve has to cross the zero section. This gives us a way of characterizing the difference between the M\"obius strip and trivial bundle.
+\end{example}
+
+\mfig{figures/tikz/figC_21.tex}{The cross section of the bundle $\mathcal{B}$, formed from the lift $s$ of the base space $\mathcal{M}$. This can be thought of as a way of graphing a function on $\mathcal{M}$ in $\mathcal{B}$.}{fig:C.21}
+
+\begin{grtip}[Chapter summary]
+\begin{itemize}\setlength{\itemsep}{2pt}
+  \item The set $\mathcal{M}$ is a manifold if each point in $\mathcal{M}$ has an open neighbourhood which has a continuous 1--1 map onto an open set of $\mathbb{R}^n$ for some $n$.
+  \item Morphisms allow us to map between manifolds. A diffeomorphism relates two manifolds which are endowed with a differentiable structure (meaning that they are smooth) and is the most useful morphism in general relativity. A diffeomorphism that maps a manifold to itself is equivalent to an active coordinate transformation.
+  \item Compact regions do not go off to infinity, or have parts removed or missing on a boundary.
+  \item Vectors can be defined in terms of derivatives using curves on the manifold and mappings using the expression
+  \begin{equation}
+    \bm{v}[f] = \frac{\dd(f \circ c)}{\dd\lambda}.
+    \label{eq:C.26}
+  \end{equation}
+  \item A fibre bundle $\mathcal{B}$ is the combination of a base space $\mathcal{M}$ and a fibre space $\mathcal{V}$, with a fibre defined at each point in the base space.
+\end{itemize}
+\end{grtip}

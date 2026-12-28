@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Latex, scale=0.82]
+  % Axes
+  \draw[->, thick] (0,-0.3) -- (0,2.35) node[above] {$W$};
+  \draw[->, thick] (0,0) -- (2.35,0) node[right] {$X$};
+  \draw[->, thick] (0,0) -- (1.35,0.95) node[right] {$Y$};
+  % Upper sheet of 2-sheet hyperboloid
+  \draw[thick, fill=gray!20, fill opacity=0.65]
+    (-1.35,2.0) .. controls (-0.55,0.68) and (0.55,0.68) .. (1.35,2.0);
+  \draw[thick] (0,2.0) ellipse (1.35 and 0.25);
+  \draw[thin, gray!70] (0,1.45) ellipse (0.85 and 0.16);
+  % Vertical marker for height 1
+  \draw[<->, thin] (-0.42,0) -- (-0.42,0.98) node[midway, left, font=\small] {$1$};
+  % Angle chi label near axis
+  \node[font=\footnotesize] at (0.28,1.98) {$\chi$};
+\end{tikzpicture}

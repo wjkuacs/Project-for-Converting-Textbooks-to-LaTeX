@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\footnotesize, scale=0.78]
+  % Coffee mug
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick, fill=gray!18] (-0.55,0.45) -- (-0.55,-0.45) arc (180:360:0.55 and 0.16) -- (0.55,0.45);
+    \draw[thick, fill=gray!10] (0,0.45) ellipse (0.55 and 0.16);
+    \draw[thick] (0.55,0.22) .. controls (1.05,0.32) and (1.05,-0.32) .. (0.55,-0.22);
+    \draw[thick] (0.55,0.12) .. controls (0.88,0.18) and (0.88,-0.18) .. (0.55,-0.12);
+  \end{scope}
+  \node at (1.35,0) {$\cong$};
+  % Intermediate deformed mug
+  \begin{scope}[shift={(2.65,0)}]
+    \draw[thick, fill=gray!18] (-0.65,0.28) .. controls (-0.8,-0.35) and (0.1,-0.52) .. (0.42,-0.18)
+      .. controls (0.72,0.15) and (0.55,0.45) .. (0.12,0.45)
+      .. controls (-0.25,0.45) and (-0.52,0.4) .. (-0.65,0.28);
+    \draw[thick, fill=white] (0.12,0.08) ellipse (0.24 and 0.14);
+    \draw[thick, fill=gray!10] (-0.35,0.18) ellipse (0.2 and 0.08);
+  \end{scope}
+  \node at (3.85,0) {$\cong$};
+  % Doughnut (torus)
+  \begin{scope}[shift={(5.05,0)}]
+    \draw[thick, fill=gray!18, even odd rule]
+      (0,0) ellipse (0.85 and 0.48)
+      (0,0) ellipse (0.34 and 0.16);
+  \end{scope}
+\end{tikzpicture}

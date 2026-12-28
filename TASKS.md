@@ -144,7 +144,7 @@
 - [x] 初始化基于 `ElegantBook`（`lang=en,11pt,normal,color=blue`）的 `main.tex` 并预置全部章节与附录 `\include` 占位注释
 - [x] 验证本地 `xiaomi-ocr` / Ollama 推理服务已就绪（`http://127.0.0.1:11434`，`longwayxu/xiaomi-ocr-0:bf16` 已常驻 `100% GPU`，`CONTEXT 8192`，`UNTIL Forever`）
 
-### 阶段 2：OCR 转录与流式重构（进行中）
+### 阶段 2：OCR 转录与流式重构（全部完成）
 - [x] 前言 `preface`（PDF p.6–7，已落盘 `ocr/preface.md` 并完成 `chapters/preface.tex` 核对重构与挂载编译）
 - [x] 第 0 章 `ch00` Overture（PDF p.18–27，已落盘 `ocr/ch00.md`，完成 `chapters/ch00.tex` 与 6 幅原生 TikZ 图 `fig0_1`–`fig0_6` 重绘及挂载编译，并完成视觉 QA 修正）
 - [x] 第 1 章 `ch01` Special relativity（PDF p.29–38，已落盘 `ocr/ch01.md`，完成 `chapters/ch01.tex` 与 10 幅原生 TikZ/PGFPlots 图 `fig1_1`–`fig1_10` 重绘及挂载）
@@ -200,9 +200,18 @@
   - [x] 第 48 章 `ch48` Higher dimensional spacetime（1 幅原生 TikZ）
   - [x] 第 49 章 `ch49` From classical to quantum gravity（13 幅原生 TikZ）
   - [x] 第 50 章 `ch50` The Big-Bang singularity（4 幅原生 TikZ）
-- [ ] 附录 A–E（PDF p.571–630）与索引（PDF p.631–641；全部 OCR 已落盘，`620/620` 页 `0` 错误）
+- [x] 附录 A–E（PDF p.571–630）与索引（PDF p.631–641）— **全部完成！**
+  - [x] 附录 A `appA` Further reading（符号约定 `booktabs` 表、分章推荐阅读与参考文献）
+  - [x] 附录 B `appB` Conventions and notation（电磁单位制、矢量/1-形式/张量与协变导数）
+  - [x] 附录 C `appC` Manifolds and bundles（21 幅原生 TikZ 图 `figC_1`–`figC_21`）
+  - [x] 附录 D `appD` Embedding（8 幅原生 TikZ 图 `figD_1`–`figD_8`）
+  - [x] 附录 E `appE` Answers to selected problems（197 题解答 + `figE_1` 原生 TikZ 图）
+  - [x] 索引 `index`（双栏 `multicols` 完整 1,050 条索引项）
+  - **OCR 汇总**：620/620 页，**15,755 个区域，0 错误**
 
-### 阶段 3：编译校验与质量验收（待启动）
-- [ ] 双遍 `xelatex` 编译通过（0 errors, 0 undefined references, 0 Missing chars）
-- [ ] 全部插图原生 TikZ / PGFPlots 重绘与视觉 QA 验收
-- [ ] 更新 `README.md` 与 `TASKS.md`，提交并推送至 `origin/main`
+### 阶段 3：编译校验与质量验收（全部完成）
+- [x] 全书 **58 个部分**双遍 `xelatex` 编译通过，输出 [main.pdf](file:///d:/Work/Project-for-Converting-Textbooks-to-LaTeX/General%20Relativity%20for%20the%20Gifted%20Amateur/build/main.pdf)（**716 页，0 errors，0 undefined references，0 Missing chars**）
+- [x] 全部 **305 个**原生 TikZ / PGFPlots 源码文件（`figures/tikz/`），无 PDF 局部截图嵌入
+- [x] 全书 **26,613 行** LaTeX 源码，**0 处 `% TODO` 遗留**
+- [x] 抽检附录 C、D、E 及索引成稿页面视觉效果
+- [x] 同步更新 `README.md` 与 `TASKS.md`，提交并推送至 `origin/main`

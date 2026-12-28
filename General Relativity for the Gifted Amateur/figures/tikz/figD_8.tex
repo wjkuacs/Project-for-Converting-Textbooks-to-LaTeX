@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Latex, scale=0.8]
+  \draw[->, thick] (0,0) -- (0,2.35) node[above] {$z$};
+  \draw[->, thick] (0,0) -- (2.05,0.5) node[right] {$y$};
+  \draw[->, thick] (0,0) -- (0.7,-1.15) node[below] {$x$};
+  \node[font=\small] at (1.9,2.05) {$\mathbb{R}^3$};
+  % Torus tilted slightly
+  \begin{scope}[shift={(0.2,0.55)}, rotate=-12]
+    \draw[thick, fill=gray!28, even odd rule]
+      (0,0) ellipse (1.28 and 0.68)
+      (0,0) ellipse (0.58 and 0.24);
+    % Meridian hints
+    \draw[thin, gray!70] (0.58,0) arc (180:360:0.35 and 0.16);
+    \draw[thin, gray!70] (-1.28,0) arc (180:360:0.35 and 0.16);
+    \draw[thin, gray!70] (-0.35,0.65) .. controls (-0.18,0.4) and (-0.18,0.22) .. (-0.28,0.18);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Latex, font=\footnotesize, scale=0.72]
+  % (a) 1-1, not onto: e^x
+  \begin{scope}[shift={(0,0)}]
+    \node at (-1.15,1.0) {(a)};
+    \draw[->, thin] (-1.1,0) -- (1.2,0) node[right] {$x$};
+    \draw[->, thin] (0,-0.8) -- (0,1.2) node[above] {$y$};
+    \draw[thick, domain=-1.0:0.9, smooth] plot (\x, {0.35*exp(1.2*\x)});
+  \end{scope}
+  % (b) onto, not 1-1: x^3 - x
+  \begin{scope}[shift={(3.1,0)}]
+    \node at (-1.15,1.0) {(b)};
+    \draw[->, thin] (-1.1,0) -- (1.2,0) node[right] {$x$};
+    \draw[->, thin] (0,-0.9) -- (0,1.2) node[above] {$y$};
+    \draw[thick, domain=-1.05:1.05, smooth] plot (\x, {1.6*\x*\x*\x - 0.95*\x});
+  \end{scope}
+  % (c) bijection: x^3 + 0.5x
+  \begin{scope}[shift={(0,-2.6)}]
+    \node at (-1.15,1.0) {(c)};
+    \draw[->, thin] (-1.1,0) -- (1.2,0) node[right] {$x$};
+    \draw[->, thin] (0,-1.0) -- (0,1.2) node[above] {$y$};
+    \draw[thick, domain=-1.05:1.05, smooth] plot (\x, {0.6*\x*\x*\x + 0.45*\x});
+  \end{scope}
+  % (d) neither 1-1 nor onto: x^2
+  \begin{scope}[shift={(3.1,-2.6)}]
+    \node at (-1.15,1.0) {(d)};
+    \draw[->, thin] (-1.1,0) -- (1.2,0) node[right] {$x$};
+    \draw[->, thin] (0,-0.8) -- (0,1.2) node[above] {$y$};
+    \draw[thick, domain=-1.0:1.0, smooth] plot (\x, {1.05*\x*\x});
+  \end{scope}
+\end{tikzpicture}

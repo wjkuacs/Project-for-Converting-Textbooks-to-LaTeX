@@ -1,0 +1,25 @@
+\begin{tikzpicture}[>=Latex, font=\footnotesize, scale=0.82]
+  % Manifold M
+  \draw[thick, fill=gray!10] (0,0) ellipse (1.05 and 1.15);
+  \node[above] at (-0.75,0.95) {$\mathcal{M}$};
+  \draw[thick, fill=gray!22, fill opacity=0.7] (-0.1,0.32) ellipse (0.55 and 0.48);
+  \draw[thick, fill=gray!32, fill opacity=0.7] (-0.1,-0.32) ellipse (0.55 and 0.48);
+  \node at (-0.38,0.48) {$U$};
+  \node at (-0.38,-0.48) {$V$};
+  \fill (0.05,0) circle (1.5pt) node[left] {$\mathcal{P}$};
+  % R^m
+  \draw[thick] (2.6,-1.1) -- (4.55,-1.1);
+  \draw[thick] (2.6,-1.1) -- (2.6,1.1);
+  \node[above] at (2.95,0.95) {$\mathbb{R}^m$};
+  \draw[thick, fill=gray!22] (3.55,0.42) ellipse (0.62 and 0.42);
+  \draw[thick, fill=gray!32] (3.55,-0.52) ellipse (0.62 and 0.42);
+  \node at (3.55,0.68) {$\phi(U)$};
+  \node at (3.55,-0.78) {$\psi(V)$};
+  \fill (3.55,0.3) circle (1.4pt) node[right] {$x^\mu$};
+  \fill (3.55,-0.4) circle (1.4pt) node[right] {$y^\mu$};
+  % Arrows
+  \draw[->, thick] (0.2,0.5) .. controls (1.35,1.15) and (2.25,1.05) .. (3.45,0.35) node[midway, above] {$\phi$};
+  \draw[->, thick] (0.2,-0.5) .. controls (1.35,-1.15) and (2.25,-1.05) .. (3.45,-0.45) node[midway, below] {$\psi$};
+  \draw[->, thick] (3.55,0.24) -- (3.55,-0.32);
+  \node[left, font=\scriptsize] at (3.48,-0.04) {$\psi\circ\phi^{-1}$};
+\end{tikzpicture}

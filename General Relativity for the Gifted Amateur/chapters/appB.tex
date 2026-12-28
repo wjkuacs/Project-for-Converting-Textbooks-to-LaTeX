@@ -1,0 +1,101 @@
+\chapter{Conventions and notation}
+\label{app:conventions}
+
+This appendix contains a summary of some of the choices of conventions and notation we have made in the book.
+
+\section{Electromagnetic units}
+\label{sec:B.1}
+
+In SI units, Maxwell's equations in free space can be written as
+\begin{equation}
+  \begin{aligned}
+    \vec{\nabla}\cdot\vec{E} &= \frac{\rho}{\epsilon_0}, &\qquad
+    \vec{\nabla}\times\vec{E} &= -\frac{\partial \vec{B}}{\partial t}, \\
+    \vec{\nabla}\cdot\vec{B} &= 0, &\qquad
+    \vec{\nabla}\times\vec{B} &= \mu_0 \vec{J} + \frac{1}{c^2}\frac{\partial \vec{E}}{\partial t}.
+  \end{aligned}
+  \label{eq:B.1}
+\end{equation}
+Although SI units are preferable for many applications in physics, the desire to make our (admittedly often complicated) equations as simple as possible motivates a different choice of units for the discussion of electromagnetism in field theory.\footnote{Almost all books on classical and quantum field theories use Heaviside--Lorentz units, though the famous textbooks on electrodynamics by Landau and Lifshitz and by Jackson do not.} We therefore choose the Heaviside--Lorentz\footnote{These units are named after the English electrical engineer O. Heaviside (1850--1925) and the Dutch physicist H.\,A. Lorentz (1853--1928).} system of units (also known as the ``rationalized Gaussian CGS'' system), which can be obtained from SI by setting $\epsilon_0 = \mu_0 = 1$. Thus, the electrostatic potential $V(\vec{x}) = q/4\pi\epsilon_0|\vec{x}|$ of SI becomes $V(\vec{x}) = q/4\pi|\vec{x}|$ in Heaviside--Lorentz units, and Maxwell's equations can be written as
+\begin{equation}
+  \begin{aligned}
+    \vec{\nabla}\cdot\vec{E} &= \rho, &\qquad
+    \vec{\nabla}\times\vec{E} &= -\frac{1}{c}\frac{\partial \vec{B}}{\partial t}, \\
+    \vec{\nabla}\cdot\vec{B} &= 0, &\qquad
+    \vec{\nabla}\times\vec{B} &= \frac{1}{c}\left(\vec{J} + \frac{\partial \vec{E}}{\partial t}\right).
+  \end{aligned}
+  \label{eq:B.2}
+\end{equation}
+Using our other choice of $c = 1$ obviously removes the factors of $c$ too.
+
+\section{Vectors, 1-forms and tensors}
+\label{sec:B.2}
+
+In a particular basis, a vector is described by a set of components. If the basis is rotated, then the components will change, but the length of the vector will be unchanged.\footnote{We use passive transformations in this subject. That is to say, our transformations change the coordinates describing the position of an event, rather than changing the position of the event itself: the latter being an active transformation. Sidney Coleman notes that, in criminal circles, a passive transformation is analogous to an alias (the criminal is an event, after the transformation they remain at the position of the crime in spacetime, but they look different owing to the transformation), while the active transformation is like an alibi (the criminal/event is transformed to a different position in spacetime to the position of the crime).} Three-vectors (or 3-vectors) have three spatial components [such as $(A^x, A^y, A^z)$ in a Cartesian coordinate system] and are denoted by a letter with an arrow on top, such as $\vec{A}$ or $\vec{p}$. The components of 3-vectors are listed with a Roman index taken from the middle of the alphabet: e.g.\ $A^i$, with $i = 1,2,3$ so that we can write components $A^i = (A^1, A^2, A^3)$. We sometimes use the names of coordinates for the components: e.g.\ $A^i = (A^x, A^y, A^z)$. Component labels for vectors are always written in the upstairs position\footnote{Upstairs components are sometimes called covariant components. We mostly avoid this terminology.} (e.g.\ $A^i$) and never downstairs ($A_i$).
+
+In most applications, we deal with $(3+1)$-dimensional spacetime. A four-vector (or 4-vector) that lives in this spacetime is a vector-valued object with a single timelike component and three spacelike components, which themselves form a three-vector. Four-vectors are displayed in bold script (e.g.\ $\bm{v}$). All bold-script quantities are coordinate free, existing independently of a specific basis. When referred to a basis, four-vector components are given a Greek index: for example, $v^\mu$ where $\mu = 0,1,2,3$. We write $v^\mu = (v^0, v^1, v^2, v^3)$ or $(v^0, v^i)$ or $(v^0, \vec{v})$. The zeroth component, $v^0$, is the timelike part. Basis vectors are written as $\bm{e}_\mu$ (and sometimes $\partial/\partial x^\mu$), so we can write a vector in terms of its components as $\bm{v} = v^\mu \bm{e}_\mu$, with a bold part on both sides of the equality.\footnote{Also in $(3+1)$ dimensions we generally use $\mathcal{V}$ to denote a 4-volume and $V$ for a 3-volume. The invariant 4-volume is usually $\dd\mathcal{V}$ and the invariant 3-volume is $\dd\Sigma$. Some other texts use $\dd\Omega$ for the invariant 4-volume, but we reserve $\dd\Omega^2 = \dd\theta^2 + \sin^2\theta\,\dd\phi^2$ for the angular part of the spherical line element.}
+
+The vector's natural partner is the 1-form. These are written in frame-independent form using bold type with a tilde, e.g.\ $\tilde{\bm{A}}$. Like vectors they can be split into components and basis 1-forms, the latter written as $\bm{\omega}^\mu$ (and sometimes $\dd x^\mu$). In terms of components and basis 1-forms, we write $\tilde{\bm{A}} = A_\mu \bm{\omega}^\mu$. Components of 1-forms always have the index written in the down position.\footnote{These are sometimes called contravariant components.} An example of a familiar 1-form is the gradient of a function $f(x^\mu)$, whose components are the derivatives $\frac{\partial f}{\partial x^\mu}$, which is sometimes written as $\partial_\mu f$ and sometimes written using the comma notation such that $\frac{\partial f}{\partial x^\mu} = f_{,\mu}$.
+
+We use the Einstein convention that all indices repeated in both an up and down position are summed over. Inner products between 1-forms and tensors are written with angle brackets: $\langle \tilde{\bm{A}}, \bm{v} \rangle = A_\mu v^\mu$. Dot products (or, equivalently, scalar products) between two vectors are written as $\bm{v}\cdot\bm{u} = g_{\mu\nu} v^\mu u^\nu$, where $g_{\mu\nu}$ are the components of the metric.
+
+Tensors are treated as slot machines and given bold symbols like $\bm{T}(\,,\,)$. Their valence is specified separately in the form $(n,m)$, meaning $n$ slots for 1-forms and $m$ slots for vectors.\footnote{On the few occasions we want to make an argument about a general matrix, rather than about a tensor, we denote the matrix $\underline{X}$.} When the slots are filled, the tensor outputs a number. Components can be extracted using the basis vectors $\bm{e}_\mu$ and basis 1-forms $\bm{\omega}^\nu$ via equations such as the following for a $(2,2)$ tensor: $\bm{S}(\bm{\omega}^\mu, \bm{\omega}^\nu, \bm{e}_\alpha, \bm{e}_\beta) = S^{\mu\nu}{}_{\alpha\beta}$. Tensors can be combined using outer products denoted $\otimes$, or wedge products denoted $\wedge$, with the relationship $\bm{v}\wedge\bm{u} = \bm{v}\otimes\bm{u} - \bm{u}\otimes\bm{v}$. Tensors can also be written in terms of their components using this notation:
+\begin{equation}
+  \bm{S} = S^{\mu\nu}{}_{\alpha\beta}\left(\bm{e}_\mu \otimes \bm{e}_\nu \otimes \bm{\omega}^\alpha \otimes \bm{\omega}^\beta\right).
+  \label{eq:B.3}
+\end{equation}
+Symmetrization of components is denoted with a round bracket, such as
+\begin{equation}
+  T^{(\alpha\beta)} = \frac{1}{2}\left(T^{\alpha\beta} + T^{\beta\alpha}\right).
+  \label{eq:B.4}
+\end{equation}
+Antisymmetrization of components is denoted with a square bracket, such as
+\begin{equation}
+  T^{[\alpha\beta]} = \frac{1}{2}\left(T^{\alpha\beta} - T^{\beta\alpha}\right).
+  \label{eq:B.5}
+\end{equation}
+The trace of a tensor is denoted by an italic letter,\footnote{The most important tensor in this subject is the metric. This is a $(0,2)$ tensor $\bm{g}(\,,\,)$ with components $g_{\mu\nu} = \bm{g}(\bm{e}_\mu, \bm{e}_\nu) = \bm{e}_\mu\cdot\bm{e}_\nu$. In an exception to our rules, the determinant of the metric (not the trace) is denoted $g$. We use the signature $(-+++)$ and specify the components of diagonal matrices by saying, for example, that the components of the Minkowski tensor are $\eta_{\mu\nu} = \diag(-1,1,1,1)$. Indices are raised and lowered with the components of the metric.} e.g.\ $T = T^{\mu}{}_{\mu}$. Tensor components are sometimes denoted with the coordinates (e.g.\ $\mu = t, r, \theta, \phi$) and sometimes, equivalently, numbers (e.g.\ $\mu = 1\ldots 4$). Using the latter, ordered indices $|\mu\nu|$ are arranged such that $\mu < \nu$.
+
+Tensor fields are functions of position. We write a vector field $\bm{v}(x)$, meaning that at a point $x$ we output a vector $\bm{v}$. The point here could be an abstract point in a manifold $\mathcal{P}$ or the coordinates of this point $x^\mu(\mathcal{P})$. This is intended to prevent any confusion with the slots carried by the tensor (e.g.\ the single slot of a vector field that takes a 1-form).
+
+Position vectors, interpreted as pointing between points in spacetime, are not very useful in curved spacetime. Instead, we usually specify a general point in spacetime $\mathcal{P}$ or its coordinate $x^\mu(\mathcal{P})$, which are not treated as the components of a vector.\footnote{If, as in Chapter~30, we do write points on the world line in terms of a set of displacement vectors $\bm{X} = X^\mu \bm{e}_\mu$ then we could write the tangent as
+\begin{equation}
+  \bm{u} = \frac{\dd\bm{X}(\tau)}{\dd\tau} = \frac{\dd x^\mu}{\dd\tau}\frac{\partial\bm{X}(\tau)}{\partial x^\mu}, \label{eq:B.6}
+\end{equation}
+so that the components are $u^\mu = \frac{\dd x^\mu}{\dd\tau}$ and the basis vectors on the curve are $\bm{e}_\mu = \frac{\partial\bm{X}(\tau)}{\partial x^\mu}$. However, the displacement vector does not transform according to the tensor transformation law, so is not useful for general relativity. The modern way of looking at vectors (Chapter~31) is not to invoke the displacement vectors and instead specify the tangent field as
+\begin{equation}
+  \bm{u}(x) = \frac{\dd x^\mu}{\dd\tau}\frac{\partial}{\partial x^\mu}, \label{eq:B.7}
+\end{equation}
+so that the basis vectors are written as $\bm{e}_\mu = \frac{\partial}{\partial x^\mu}$.} The most important vector field in relativity is the velocity, which provides the tangents to a world line $x^\mu(\tau)$, which is a curve parametrized by an affine parameter such as the proper time $\tau$. The velocity field is given by $\bm{u}(x) = \left(\frac{\dd x^\mu(\tau)}{\dd\tau}\right)\bm{e}_\mu$, with the property $\bm{u}\cdot\bm{u} = -1$.
+
+In the orthonormal frame, we write components with a hat. So a vector is written as $\bm{A} = A^{\hat{\alpha}} \bm{e}_{\hat{\alpha}}$. Indices in an orthonormal frame are raised and lowered with the Minkowski metric with components $\eta_{\hat{\mu}\hat{\nu}} = \diag(-1,1,1,1)$. To translate between the orthonormal frame and a coordinate frame, we use the components of a vielbein, written using brackets in expressions such as
+\begin{equation}
+  \begin{aligned}
+    A^{\hat{\alpha}} &= (\bm{e}_\mu)^{\hat{\alpha}} A^\mu, &\qquad
+    A^\mu &= (\bm{e}_{\hat{\alpha}})^\mu A^{\hat{\alpha}}, \\
+    Z_\mu &= (\bm{e}_\mu)^{\hat{\alpha}} Z_{\hat{\alpha}}, &\qquad
+    Z_{\hat{\alpha}} &= (\bm{e}_{\hat{\alpha}})^\mu Z_\mu.
+  \end{aligned}
+  \label{eq:B.8}
+\end{equation}
+For a diagonal metric, with non-zero components $g_{\mu\mu}$, we have the useful square-root rule $(\bm{e}_\mu)^{\hat{\mu}} = \sqrt{|g_{\mu\mu}|}$, where no summation is implied.
+
+\section{Covariant derivatives}
+\label{sec:B.3}
+
+The most useful derivative in relativity is the covariant derivative, which is written in frame-independent form as $\nabla_{\bm{u}}$, which is equivalent to $\nabla_{\bm{u}} = u^\mu \nabla_{\bm{e}_\mu}$, where $\bm{u}$ is a vector. This is a directional derivative, taken along the direction of the vector $\bm{u}$. When the direction is given in terms of a basis vector we write $\nabla_{\bm{e}_\mu} = \nabla_\mu$. Confusingly, this is not a component expression: the $\mu$ subscript is short for $\bm{e}_\mu$, where $\mu$ labels the direction along which the derivative is taken. In terms of components and a basis, the covariant derivative can be written as
+\begin{equation}
+  \nabla_\mu \bm{v} = (\nabla_\mu \bm{v})^\alpha \bm{e}_\alpha = v^{\alpha}{}_{;\mu}\bm{e}_\alpha,
+  \label{eq:B.9}
+\end{equation}
+where the final expression uses semicolon notation. The latter is a component notation defined as
+\begin{equation}
+  v^{\alpha}{}_{;\mu} = \frac{\partial v^\alpha}{\partial x^\mu} + \Gamma^{\alpha}{}_{\mu\nu} v^\nu.
+  \label{eq:B.10}
+\end{equation}
+We also use a further notation for the covariant derivative made along a curve $x^\mu(\tau)$ with tangent $\bm{u}(x)$, which we write as $\mathrm{D}\bm{v}/\dd\tau = \nabla_{\bm{u}}\bm{v}$ and
+\begin{equation}
+  \left(\frac{\mathrm{D}\bm{v}}{\dd\tau}\right)^\alpha = u^\mu \left(\frac{\partial v^\alpha}{\partial x^\mu} + \Gamma^{\alpha}{}_{\mu\nu} v^\nu\right) = u^\mu v^{\alpha}{}_{;\mu},
+  \label{eq:B.11}
+\end{equation}
+where the velocity $\bm{u}$ is tangent to the curve parametrized by $\tau$.

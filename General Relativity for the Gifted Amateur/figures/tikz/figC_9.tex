@@ -1,0 +1,47 @@
+\begin{tikzpicture}[>=Latex, font=\footnotesize, scale=0.8]
+  % (a) phi_1 mapping circle to [0, 2pi]
+  \begin{scope}[shift={(0,0)}]
+    \node at (-1.05,0.85) {(a)};
+    \draw[thick] (0,0) circle (0.68);
+    \fill (0.68,0) circle (1.5pt) node[below left] {$\mathcal{P}$};
+    \node[below left] at (-0.42,-0.48) {$U_1$};
+    \draw[thick] (2.15,-0.85) -- (2.15,0.85);
+    \node[right] at (2.18,0.8) {$\theta = 2\pi$};
+    \node[right] at (2.18,-0.8) {$\theta = 0$};
+    \draw[->, thick] (0.52,0.5) .. controls (1.25,0.85) and (1.6,0.75) .. (2.1,0.35)
+      node[midway, above] {$\phi_1$};
+  \end{scope}
+  % (b) Excluding theta=0=2pi
+  \begin{scope}[shift={(0,-2.35)}]
+    \node at (-1.05,0.85) {(b)};
+    \draw[thick] (0,0) circle (0.68);
+    \fill[white] (0.68,0) circle (2.2pt);
+    \draw[thick] (0.68,0) circle (2.2pt);
+    \node[below left] at (-0.42,-0.48) {$U_1$};
+    \draw[thick] (2.15,-0.85) -- (2.15,0.85);
+    \fill[white] (2.15,-0.85) circle (2.2pt);
+    \draw[thick] (2.15,-0.85) circle (2.2pt);
+    \fill[white] (2.15,0.85) circle (2.2pt);
+    \draw[thick] (2.15,0.85) circle (2.2pt);
+    \node[right] at (2.22,0.8) {$\theta = 2\pi$};
+    \node[right] at (2.22,-0.8) {$\theta = 0$};
+  \end{scope}
+  % (c) U_2 excluding Q at theta=pi
+  \begin{scope}[shift={(0,-4.7)}]
+    \node at (-1.05,0.85) {(c)};
+    \draw[thick] (0,0) circle (0.68);
+    \fill[white] (-0.68,0) circle (2.2pt);
+    \draw[thick] (-0.68,0) circle (2.2pt);
+    \node[right] at (-0.62,0) {$\mathcal{Q}$};
+    \node[below left] at (-0.42,-0.48) {$U_2$};
+    \draw[thick] (2.15,-0.85) -- (2.15,0.85);
+    \fill[white] (2.15,-0.85) circle (2.2pt);
+    \draw[thick] (2.15,-0.85) circle (2.2pt);
+    \fill[white] (2.15,0.85) circle (2.2pt);
+    \draw[thick] (2.15,0.85) circle (2.2pt);
+    \node[right] at (2.22,0.8) {$\theta = \pi$};
+    \node[right] at (2.22,-0.8) {$\theta = -\pi$};
+    \draw[->, thick] (0.52,0.5) .. controls (1.25,0.85) and (1.6,0.75) .. (2.1,0.35)
+      node[midway, above] {$\phi_2$};
+  \end{scope}
+\end{tikzpicture}

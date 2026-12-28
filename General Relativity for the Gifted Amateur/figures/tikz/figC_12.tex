@@ -1,0 +1,29 @@
+\begin{tikzpicture}[>=Latex, font=\footnotesize, scale=0.8]
+  % Manifold M
+  \draw[thick, fill=gray!10] (-0.6,1.15) ellipse (0.95 and 0.72);
+  \node[above] at (-0.6,1.88) {$\mathcal{M}$};
+  \draw[thick, fill=gray!25] (-0.6,1.15) ellipse (0.38 and 0.3);
+  \node[above] at (-0.6,1.22) {$U$};
+  \fill (-0.6,1.08) circle (1.4pt) node[below] {$\mathcal{P}$};
+  % Manifold N
+  \draw[thick, fill=gray!10] (2.4,1.15) ellipse (0.95 and 0.72);
+  \node[above] at (2.4,1.88) {$\mathcal{N}$};
+  \draw[thick, fill=gray!25] (2.4,1.15) ellipse (0.38 and 0.3);
+  \node[above] at (2.4,1.22) {$V$};
+  \fill (2.4,1.08) circle (1.4pt) node[below] {$f(\mathcal{P})$};
+  % R^m left
+  \draw[->, thick] (-1.55,-0.95) -- (0.35,-0.95);
+  \draw[->, thick] (-1.25,-1.25) -- (-1.25,0.1);
+  \node[left] at (-1.25,-0.15) {$\mathbb{R}^m$};
+  \fill (-0.5,-0.95) circle (1.4pt) node[below] {$x$};
+  % R^m right
+  \draw[->, thick] (1.45,-0.95) -- (3.35,-0.95);
+  \draw[->, thick] (1.75,-1.25) -- (1.75,0.1);
+  \node[right] at (3.0,-0.15) {$\mathbb{R}^m$};
+  \fill (2.5,-0.95) circle (1.4pt) node[below] {$y$};
+  % Arrows
+  \draw[->, thick] (-0.25,1.2) .. controls (0.6,1.5) and (1.2,1.5) .. (2.05,1.2) node[midway, above] {$f$};
+  \draw[->, thick] (-0.6,0.82) -- (-0.5,-0.88) node[midway, left] {$\phi$};
+  \draw[->, thick] (2.4,0.82) -- (2.5,-0.88) node[midway, right] {$\psi$};
+  \draw[->, thick] (-0.42,-0.95) -- (2.4,-0.95) node[midway, above] {$\psi\circ f\circ\phi^{-1}$};
+\end{tikzpicture}
