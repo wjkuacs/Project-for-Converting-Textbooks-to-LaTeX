@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\scriptsize]
+  % Closed sphere representing Universe 6 (Big Bang -> Big Crunch)
+  \draw[thick] (0,0) circle (1.45);
+  \foreach \y/\r in {-0.85/1.17, 0/1.45, 0.85/1.17} {
+    \draw[thick, blue!65!black] (-\r,\y) arc (180:360:{\r} and 0.25);
+    \draw[dashed, blue!40] (\r,\y) arc (0:180:{\r} and 0.25);
+  }
+  \fill (0,-1.45) circle (1.8pt);
+  \fill (0,1.45) circle (1.8pt);
+  \draw[->, thick] (1.35,-0.9) to[out=55,in=-90] (1.68,0.15);
+  \node[right, rotate=65] at (1.58,-0.55) {\itshape time};
+\end{tikzpicture}

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  \draw[->, thick] (-0.1,0) -- (2.4,0) node[right] {$r$};
+  \draw[->, thick] (0,-0.1) -- (0,2.25) node[above] {$\hat{v}, v$};
+  \node[left] at (-0.05,0) {$0$};
+  \node[left] at (-0.05,1.5) {$1$};
+  \draw[densely dotted, thick] (0.42,0) node[below] {$r_{\mathrm{S}}$} -- (0.42,2.15);
+  % Coordinate velocity v = dr/dt (solid, goes to 0 at r_S)
+  \draw[very thick, blue!70!black, smooth] plot[domain=0.42:2.25, samples=60]
+    (\x, {0.72*(1 - 0.42/\x)});
+  % Local stationary observer velocity v_hat (dashed, approaches 1 at r_S)
+  \draw[dashed, very thick, red!70!black, smooth] plot[domain=0.42:2.25, samples=60]
+    (\x, {0.72 + 0.78*exp(-3.0*(\x-0.42))});
+\end{tikzpicture}

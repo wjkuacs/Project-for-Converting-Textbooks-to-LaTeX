@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Rindler wedge X > |T|
+  \fill[gray!28] (0,0) -- (1.6,1.6) -- (1.6,-1.6) -- cycle;
+
+  % Axes
+  \draw[->, thick] (-1.5,0) -- (1.9,0) node[right] {$X$};
+  \draw[->, thick] (0,-1.7) -- (0,1.9) node[above] {$T$};
+
+  % Null horizons T = +- X
+  \draw[thick] (-1.3,-1.3) -- (1.6,1.6);
+  \draw[thick] (-1.3,1.3) -- (1.6,-1.6);
+
+  % Accelerated observer hyperbola
+  \draw[thick, smooth, domain=-1.35:1.35, samples=50]
+    plot ({sqrt(0.32+\x*\x)}, \x);
+\end{tikzpicture}

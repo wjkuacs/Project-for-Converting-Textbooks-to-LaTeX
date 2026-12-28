@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.85, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (-0.1,0) -- (4.8,0) node[right] {$|\vec{r}|$};
+  \draw[->, thick] (0,-1.9) -- (0,2.2) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+  \node[left] at (0,0) {$0$};
+
+  % Plot exact effective potential (scaled in y for visual clarity matching textbook)
+  % V(x) = -1/x + L^2/(2x^2) - L^2/x^3, x = r/M
+  % Map x in [2.3, 22] -> u = (x - 2.0)*0.22 in [0.07, 4.4]
+  % Scale y by 22
+  % L = 4.3
+  \draw[thick, smooth, domain=2.55:21.5, samples=120]
+    plot ({(\x-2.0)*0.21}, {min(2.05, max(-1.75, 22*(-1/\x + 18.49/(2*\x*\x) - 18.49/(\x*\x*\x))))});
+  % L = 4.0
+  \draw[thick, smooth, domain=2.70:21.5, samples=120]
+    plot ({(\x-2.0)*0.21}, {min(2.05, max(-1.75, 22*(-1/\x + 16/(2*\x*\x) - 16/(\x*\x*\x))))});
+  % L = sqrt(12)
+  \draw[thick, smooth, domain=2.95:21.5, samples=120]
+    plot ({(\x-2.0)*0.21}, {min(2.05, max(-1.75, 22*(-1/\x + 12/(2*\x*\x) - 12/(\x*\x*\x))))});
+  % L = 3.0
+  \draw[thick, smooth, domain=3.20:21.5, samples=120]
+    plot ({(\x-2.0)*0.21}, {min(2.05, max(-1.75, 22*(-1/\x + 9/(2*\x*\x) - 9/(\x*\x*\x))))});
+
+  % Labels
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (1.55, -0.35) {$4.3$};
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (0.98, -0.60) {$4$};
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (1.15, -1.06) {$\sqrt{12}$};
+  \node[font=\scriptsize, fill=white, inner sep=0.8pt] at (1.92, -1.42) {$3$};
+\end{tikzpicture}

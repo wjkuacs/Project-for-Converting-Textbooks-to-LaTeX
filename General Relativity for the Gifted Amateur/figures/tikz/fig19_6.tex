@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\scriptsize]
+  % (a) Timelike surfaces (r = const) in Penrose diagram
+  \begin{scope}[shift={(0,1.8)}]
+    \node[left] at (-0.35,1.25) {(a)};
+    \draw[thick] (0,1.25) -- (1.25,0) -- (0,-1.25) -- cycle;
+    \draw[->, thick] (-0.25,0) -- (1.55,0) node[right] {$r'$};
+    \draw[->, thick] (0,-1.4) -- (0,1.55) node[above] {$t'$};
+    \foreach \c in {0.25,0.5,0.75,1.0} {
+      \draw[thin, blue!70!black] (0,-1.25) .. controls (\c*0.8,-0.25) and (\c*0.8,0.25) .. (0,1.25);
+    }
+    \node[right] at (0.04,1.2) {$i^+$};
+    \node[right] at (0.04,-1.2) {$i^-$};
+    \node[below] at (1.25,0) {$i^0$};
+  \end{scope}
+
+  % (b) Spacelike surfaces (t = const) in Penrose diagram
+  \begin{scope}[shift={(0,-1.55)}]
+    \node[left] at (-0.35,1.25) {(b)};
+    \draw[thick] (0,1.25) -- (1.25,0) -- (0,-1.25) -- cycle;
+    \draw[->, thick] (-0.25,0) -- (1.55,0) node[right] {$r'$};
+    \draw[->, thick] (0,-1.4) -- (0,1.55) node[above] {$t'$};
+    \foreach \c in {-0.85,-0.55,-0.28,0.28,0.55,0.85} {
+      \draw[thin, red!70!black] (0,\c) .. controls (0.45,\c*0.85) and (0.95,\c*0.3) .. (1.25,0);
+    }
+    \node[right] at (0.04,1.2) {$i^+$};
+    \node[right] at (0.04,-1.2) {$i^-$};
+    \node[below] at (1.25,0) {$i^0$};
+  \end{scope}
+\end{tikzpicture}

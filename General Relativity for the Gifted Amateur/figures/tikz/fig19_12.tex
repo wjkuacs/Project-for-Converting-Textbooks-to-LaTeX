@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\scriptsize]
+  % Einstein cylinder with Minkowski conformal diamond wrapped on front
+  \draw[thick] (-1.0,-1.8) -- (-1.0,1.8);
+  \draw[thick] (1.0,-1.8) -- (1.0,1.8);
+  \draw[thick] (0,1.8) ellipse (1.0 and 0.26);
+  \draw[thick] (-1.0,-1.8) arc (180:360:1.0 and 0.26);
+  \draw[dashed, gray!55] (1.0,-1.8) arc (0:180:1.0 and 0.26);
+
+  % Wrapped Minkowski diamond (i+ top front, i- bottom front, i0 back)
+  \fill[blue!15, opacity=0.8] (0,1.05) -- (1.0,0) -- (0,-1.05) -- (-1.0,0) -- cycle;
+  \draw[very thick, blue!70!black] (0,1.05) -- (1.0,0) -- (0,-1.05) -- (-1.0,0) -- cycle;
+  \fill (0,1.05) circle (1.5pt) node[above right=-1pt] {$i^+$};
+  \fill (0,-1.05) circle (1.5pt) node[below left=-1pt] {$i^-$};
+  \node[above right] at (0.45,0.45) {$\mathscr{I}^+$};
+  \node[below right] at (0.45,-0.45) {$\mathscr{I}^-$};
+  \node[right] at (1.02,1.05) {$t'=\pi$};
+  \node[right] at (1.02,0) {$t'=0$};
+  \node[right] at (1.02,-1.05) {$t'=-\pi$};
+\end{tikzpicture}

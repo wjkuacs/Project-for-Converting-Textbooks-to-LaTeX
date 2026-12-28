@@ -1,0 +1,594 @@
+\chapter{Classical curvature}
+\setcounter{grnote}{0}
+
+\noindent\textit{This paper will no doubt be found interesting by those who take an interest in it.}\\
+\null\hfill --- John Dalton (1766--1844)
+
+\begin{grtip}
+We call the approach outlined in this chapter \emph{classical} curvature to distinguish it from the more modern, coordinate-free approach outlined in the following chapters. As a result, this chapter can be skipped if so desired.
+\end{grtip}
+
+The study of curvature has a rich history in mathematics. Our knowledge of the curvature of a line was developed by applying calculus to geometry, thereby founding the study of \textbf{differential geometry}. In this chapter, we follow some of the key developments made by mathematicians such as Leonhard Euler and Augustin-Louis Cauchy that culminate in the Frenet--Serret equations, which represent an important milestone in our understanding of the curvature of paths in space. Our knowledge of the curvature of planes is largely based around the work of two mathematicians: Carl Friedrich Gauss and Bernhard Riemann. Gauss showed how the curvature of a two-dimensional plane can be described by measurements made by beings entirely confined to that plane. Riemann generalized the result to higher dimensions, and it is Riemann's toolkit of insights that are incorporated into general relativity.
+
+\section{Curvature of a line}
+
+\mfig{figures/tikz/fig30_1.tex}{The outline of this guitar traces out a path in space. The curvature of the upper region with radius $\rho_1$ is greater than that with radius $\rho_2$.}{fig:30.1}
+
+How do we measure the \textbf{curvature} of a path in two dimensions? The curved edge of the object shown in Fig.~\ref{fig:30.1} has lots of features, but it's reasonable to say that the part at the top has a larger curvature than the part at the bottom, since its tangent vectors turn more rapidly as we traverse that part of the curve. If this isn't obvious, imagine driving in a car traversing the two indicated bends of the curve at a constant speed and consider how much you would need to turn the steering wheel in each case.
+
+In order to quantify curvature, let's identify a figure, such as the circle, against which curvature can be compared. The circle, after all, involves a line element constantly changing its direction about the central point, so seems to have a suitably curvy quality. A small circle has greater curvature than a circle of larger radius, while a straight line has no curvature. This suggests we can use the reciprocal of a circle's radius as the measure of curvature. Let's see how we might do this systematically, by following Augustin-Louis Cauchy,\footnote{Augustin-Louis Cauchy (1789--1857).} and evaluate the curvature at a specific point $\mathcal{P}$ on the curve.
+
+\mfig{figures/tikz/fig30_2.tex}{The osculating circle for a point $\mathcal{P}$ on a curve. It is centred on $\mathcal{C}$ and has radius $\rho$.}{fig:30.2}
+
+A circle's centre can always be found by seeing where two normals to the circle intersect. We will use this fact to identify the \textbf{osculating circle},\footnote{Outside of mathematics, \emph{osculate} is a verb derived from the Latin verb \emph{osculare}, meaning to kiss (\emph{Da mihi osculum} $\equiv$ give me a kiss).} which will provide our measure of curvature. Referring to Fig.~\ref{fig:30.2} where we determine the curvature of the curve at point $\mathcal{P}$. We define the \textbf{centre of curvature} $\mathcal{C}$ as the point where two closely spaced normals to the curve intersect, allowing us to draw the osculating circle, centred at $\mathcal{C}$ and intersecting $\mathcal{P}$. The \textbf{radius of curvature} $\rho$ is then the distance from $\mathcal{P}$ to $\mathcal{C}$ and we define the curvature $\kappa$ to be $\kappa = 1/\rho$. Referring back to Fig.~\ref{fig:30.1}, we see how this does the job: the feature at the top has an osculating circle with a smaller radius and, therefore, a larger curvature $\kappa$, as we had suggested. The curvature of a curve at a point $\mathcal{P}$ may, therefore, be thought of as the inverse radius of a circle that locally follows the curve at $\mathcal{P}$. We could repeat this procedure as we move along the curve, assessing the curvature at different points.
+
+\mfig{figures/tikz/fig30_3.tex}{Length parametrization of the curve uses the distance $s$ along the curve as a parameter.}{fig:30.3}
+
+\mfig{figures/tikz/fig30_4.tex}{Top: a curve with unit tangent vectors evolving over a distance $\Delta s$. Bottom: arranging the tangent vectors in the unit circle provides a measure of $\Delta\theta$.}{fig:30.4}
+
+\begin{example}
+Recall that a curve is parametrized by some parameter $\lambda$ that varies along the curve. We shall choose to use length parametrization\footnote{See Chapter~9.} so that we set $\lambda$ equal to the distance $s$ measured along the curve (Fig.~\ref{fig:30.3}). An alternative way to find the curvature is to see how the directions of the normals, or equivalently,\footnote{The normals to a curve are simply the tangents rotated by $90^\circ$.} the tangent vectors to the curve, rotate as we traverse the curve. Specifically, we work out the tangent vectors at two ends of a short section of curve of length $\mathrm{d}s$ and measure the angle $\mathrm{d}\theta$ between the two tangents. Extracting the tangent vectors from the figure, normalizing them, and arranging them in the unit circle, as shown in Fig.~\ref{fig:30.4}, provides us with a method for calculating the curvature
+\begin{equation}
+  \kappa(s) = \lim_{\Delta s \to 0} \frac{\text{Angle } \Delta\theta \text{ swept out on the unit circle by normals or tangents}}{\text{Corresponding arc length } \Delta s \text{ on actual curve}}.
+  \label{eq:30.1}
+\end{equation}
+Putting this together we have
+\begin{equation}
+  \kappa(s) = \frac{1}{\rho(s)} = \frac{\mathrm{d}\theta(s)}{\mathrm{d}s}.
+  \label{eq:30.2}
+\end{equation}
+To see that this makes sense, consider a circle of radius $\rho$ shown in Fig.~\ref{fig:30.4}. The tangents (and normals) sweep out angle $\Delta\theta$ corresponding to the arc length $\rho\Delta\theta$. It's fairly easy to see that the curvature is $\kappa = 1/\rho$.
+\end{example}
+
+A slightly more coordinate-friendly method of assessing the curvature of a line is to measure the departure $y$ of the curve from a tangent line as a function of $x$. The curvature $\kappa$ is then written as
+\begin{equation}
+  \kappa = \frac{1}{\rho} = \frac{\mathrm{d}^2 y}{\mathrm{d}x^2}.
+  \label{eq:30.3}
+\end{equation}
+
+\begin{example}
+How does this latter method work? Consider the tangent to the curve at point $\mathcal{P}$ with coordinate $x_p$. If $x$ is the coordinate measured along the tangent relative to $x_p$, then $y(x)$ is the height of the curve above the tangent. For small $x$ we can expand
+\begin{equation}
+  y(x) = y(x_p) + \left.\frac{\mathrm{d}y}{\mathrm{d}x}\right|_{x_p}(x - x_p) + \left.\frac{\mathrm{d}^2 y}{\mathrm{d}x^2}\right|_{x_p}\frac{(x - x_p)^2}{2} + \cdots
+  \label{eq:30.4}
+\end{equation}
+As the tangent is defined by $\mathrm{d}y/\mathrm{d}x = 0$, taking $x_p = 0$ and $y(0) = 0$ we have $y(x) = \kappa x^2/2$.
+
+Next, imagine a circle of radius $\rho$ which is tangent to the curve at $p$. Its height is $y = \rho(1 - \cos\theta)$. For small $\theta$, we have $\theta = x/\rho$ and so $y = x^2/2\rho$ and we conclude that $\kappa = 1/\rho$ as we had before.\footnote{Notice that, because we measure curvature in terms of infinitesimals, in order to extract the curvature $\kappa$ in the coordinate version we compare the curve to a parabola (i.e.\ the height of the circle close to $x_p$ is $y = x^2/2\rho$) which has $\mathrm{d}^2 y/\mathrm{d}x^2 = \text{const.}$ We shall return to this when we look at the curvature of two-dimensional surfaces.}
+\end{example}
+
+\section{Curvature with vectors}
+
+A still more formal way of examining the curvature properties of a line is to invoke differential geometry. We will work in flat three-dimensional space, denoting 3-vectors by bold letters.\footnote{This is a temporary measure for this chapter.} As usual, we parametrize a curve using the distance parameter $s$. We say that the curve is defined by vectors $\bm{X}(s)$ (i.e.\ insert a value of $s$ giving the position on the curve and return a vector taking us from the origin to that point on the curve).\footnote{This use of the displacement $\bm{X}$ relies on the one-dimensional curve being embedded in flat three-dimensional space. We shall see in the next chapter that it is not a strategy that we shall attempt in curved spacetime.} This curve has a tangent
+\begin{equation}
+  \bm{t} = \frac{\mathrm{d}\bm{X}}{\mathrm{d}s}.
+  \label{eq:30.5}
+\end{equation}
+The tangent vector $\bm{t}$ can be expanded in terms of coordinates $x^\mu$ by using basis vectors defined along the curve and writing $\bm{t} = t^\mu \bm{e}_\mu$. Then we have
+\begin{equation}
+  \bm{t} = \frac{\mathrm{d}\bm{X}}{\mathrm{d}s} = \frac{\mathrm{d}x^\mu}{\mathrm{d}s}\frac{\partial\bm{X}}{\partial x^\mu} \equiv t^\mu \bm{e}_\mu.
+  \label{eq:30.6}
+\end{equation}
+The tangent vector's components are $t^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}s}$ and the basis vectors on the curve are $\bm{e}_\mu = \frac{\partial\bm{X}}{\partial x^\mu}$.
+
+\mfig{figures/tikz/fig30_5.tex}{The triplet formed from tangent $\bm{t}$, normal $\bm{p}$ and binormal $\bm{b} = \bm{t} \times \bm{p}$. The osculating plane is defined by $\bm{t}$ and $\bm{p}$.}{fig:30.5}
+
+If $s$ parametrizes length along the curve then $\mathrm{d}s^2 = \mathrm{d}\bm{X}\cdot\mathrm{d}\bm{X}$, and so we must have $\bm{t}\cdot\bm{t} = 1$, which is to say that the tangents are normalized to unity. Differentiation of $\bm{t}\cdot\bm{t} = 1$ implies that $\bm{t}\cdot\frac{\mathrm{d}\bm{t}}{\mathrm{d}s} = 0$. We therefore define
+\begin{equation}
+  \frac{\mathrm{d}\bm{t}}{\mathrm{d}s} = \kappa\bm{p},
+  \label{eq:30.7}
+\end{equation}
+where $\bm{p}$, known as the \textbf{principal normal vector}, is orthogonal to $\bm{t}$, and we also fix $\bm{p}\cdot\bm{p} = 1$. As we prove in the next example, the constant $\kappa$ is the curvature of the curve that we defined above. The vectors $\bm{t}$ and $\bm{p}$ span a two-dimensional surface known as the \textbf{osculating plane}, as shown in Fig.~\ref{fig:30.5}. The osculating plane is carried along as we traverse the curve. If the curve is confined to a plane (a so-called \textbf{plane curve}), the osculating plane will always be the same plane, although the directions of $\bm{p}$ and $\bm{t}$ will change.
+
+\begin{example}
+We pause to check that $\kappa$ in the previous equation is indeed the curvature of the curve. Let $\Delta\theta$ be the angle between tangent $\bm{t}(s)$ at $\bm{X}(s)$ and tangent $\bm{t}(s + \Delta s)$ at the point $\bm{X}(s + \Delta s)$. If the tangent is normalized to unity, the vector $|\bm{t}(s + \Delta s) - \bm{t}(s)|$ is the base of an isosceles triangle with unit sides. Hence,
+\begin{equation}
+  |\bm{t}(s + \Delta s) - \bm{t}(s)| = 2\sin\left(\frac{\Delta\theta}{2}\right) = \Delta\theta + O(\Delta\theta^3).
+  \label{eq:30.8}
+\end{equation}
+Then, noting that $|\bm{p}| = 1$ and writing\footnote{In this chapter, from here on, we will denote $\mathrm{d}/\mathrm{d}s$ by a dot.} $\dot{\bm{t}} = \mathrm{d}\bm{t}/\mathrm{d}s$, we have
+\begin{equation}
+  |\kappa| = |\dot{\bm{t}}| = \left|\lim_{\Delta s \to 0} \frac{\bm{t}(s + \Delta s) - \bm{t}(s)}{\Delta s}\right| = \lim_{\Delta s \to 0} \frac{\Delta\theta + O(\Delta\theta^3)}{\Delta s}.
+  \label{eq:30.9}
+\end{equation}
+This leads to
+\begin{equation}
+  |\kappa| = \lim_{\Delta s \to 0} \frac{\Delta\theta}{\Delta s} = \frac{\mathrm{d}\theta}{\mathrm{d}s},
+  \label{eq:30.10}
+\end{equation}
+demonstrating that $\kappa$ is the curvature of the curve, just as we had before.
+\end{example}
+
+\begin{grtip}
+By cyclic permutation, we have
+\begin{align*}
+  \bm{b} &= \bm{t} \times \bm{p}, \\
+  \bm{t} &= \bm{p} \times \bm{b}, \\
+  \bm{p} &= \bm{b} \times \bm{t}.
+\end{align*}
+\end{grtip}
+
+To describe curves in three dimensions (i.e.\ curves that are not plane curves) it would be useful to have an orthogonal triplet of vectors that spans the space. To make such a triplet, we also define the \textbf{binormal vector}, another unit vector ($\bm{b}\cdot\bm{b} = 1$), as
+\begin{equation}
+  \bm{b}(s) = \bm{t}(s) \times \bm{p}(s).
+  \label{eq:30.12}
+\end{equation}
+
+\begin{example}
+This definition fixes the direction of $\dot{\bm{b}} \equiv \mathrm{d}\bm{b}/\mathrm{d}s$. Since we define $\bm{b}\cdot\bm{b} = 1$, we must have $\bm{b}\cdot\dot{\bm{b}} = 0$. Noting also that $\bm{b}\cdot\bm{t} = 0$, we have
+\begin{align}
+  \dot{\bm{b}}\cdot\bm{t} + \bm{b}\cdot\dot{\bm{t}} &= 0 \nonumber \\
+  \dot{\bm{b}}\cdot\bm{t} = -\bm{b}\cdot\dot{\bm{t}} &= -\kappa\bm{b}\cdot\bm{p} = 0.
+  \label{eq:30.13}
+\end{align}
+We conclude that $\dot{\bm{b}}$ is perpendicular to $\bm{b}$ and $\bm{t}$, so must lie along $\bm{p}$.
+\end{example}
+
+Motivated by the previous example, we define
+\begin{equation}
+  \frac{\mathrm{d}\bm{b}}{\mathrm{d}s} = -\tau\bm{p},
+  \label{eq:30.14}
+\end{equation}
+where $\tau$ is known as the \textbf{torsion} of the curve. We can think of the vector $\bm{b}$ as measuring the rate of change of the osculating plane as we traverse the curve. This in turn is a measure of the rate at which the curve deviates from being a curve confined to a plane. Since the three vectors $\bm{t}$, $\bm{p}$ and $\bm{b}$ form an orthogonal triplet, $\bm{p}$ may be written $\bm{p} = \bm{b} \times \bm{t}$. Differentiating that equation, we find that
+\begin{equation}
+  \frac{\mathrm{d}\bm{p}}{\mathrm{d}s} = \frac{\mathrm{d}\bm{b}}{\mathrm{d}s} \times \bm{t} + \bm{b} \times \frac{\mathrm{d}\bm{t}}{\mathrm{d}s} = \tau\bm{b} - \kappa\bm{t}.
+  \label{eq:30.15}
+\end{equation}
+
+We now have a useful triplet to describe curves in three dimensions in terms of how the three quantities vary along the curve. Everything goes together to form\footnote{Jean Fr\'ed\'eric Frenet (1816--1900), Joseph Alfred Serret (1819--1885). The equations were obtained by Serret in 1851, but can be found in Frenet's 1847 thesis, an abstract of which was published in 1852. As a result of their slightly complicated birth, they are sometimes called the Serret--Frenet equations.} the \textbf{Frenet--Serret equations}. They are written in matrix form as
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}s}\begin{pmatrix} \bm{t} \\ \bm{p} \\ \bm{b} \end{pmatrix}
+  = \begin{pmatrix} 0 & \kappa & 0 \\ -\kappa & 0 & \tau \\ 0 & -\tau & 0 \end{pmatrix}
+  \begin{pmatrix} \bm{t} \\ \bm{p} \\ \bm{b} \end{pmatrix}.
+  \label{eq:30.16}
+\end{equation}
+These equations summarize the curvature of paths in three dimensions and are the key results, so far, for our investigations of classical curvature. They show that we need two parameters: $\kappa$ and $\tau$.
+
+\section{Two-dimensional surfaces}
+
+\mfig{figures/tikz/fig30_6.tex}{A curved, two-dimensional surface is embedded in three dimensions. We measure the curvature of the point using its tangent plane. The height of the surface above the tangent plane is $z$.}{fig:30.6}
+
+So far we have considered the curvature of lines in three dimensions. We now upgrade the discussion to deal with the curvature of two-dimensional surfaces embedded in flat three-dimensional space. For one-dimensional surfaces (i.e.\ curves) we started by comparing the behaviour near closely spaced points to that of points on a circle (and then, subsequently, on a parabola). For the two-dimensional surface, we might imagine a sphere would be the measure of curvature. However, we can't say that the curvature will be the same in two different directions, since this is generally not true. In fact, we must evaluate two curvature constants, $\kappa_1$ and $\kappa_2$, to characterize the curvature of a plane. It seems like a tough problem to determine these two constants, since we don't know in which directions to evaluate the curvature. The task is dramatically simplified by a discovery by Leonhard Euler.\footnote{Leonhard Euler (1707--1783). ``Read Euler, read Euler, he is the master of us all.'' Wait: ``The study of Euler's works will remain the best school for the different fields of mathematics and nothing else can replace it.'' So said Johann Carl Friedrich Gauss (1777--1855), another giant of mathematics whose work we will discuss shortly.} If the two curvature constants aren't equal then there will be some direction where the curvature will be a minimum and another where it is a maximum. Euler's discovery was that these directions are perpendicular. As a result, just as the curvature of a line is measured by the radius of a circle, the curvature of the two-dimensional plane is measured using the major and minor axes of an ellipse.
+
+We start with the coordinate approach, where we measure curvature by comparing the height of a curved surface above a plane which forms the tangent to the surface at some nearby point (Fig.~\ref{fig:30.6}). Taking our lead from our analysis of the curve, in two dimensions we have that the height $z$ of the curved surface, written in terms of coordinates $x^i$ in the tangent plane, is
+\begin{equation}
+  z = \frac{1}{2}K_{ij}x^i x^j,
+  \label{eq:30.17}
+\end{equation}
+where $K_{ij}$ are the components of a $2\times 2$ real symmetric tensor. This tensor is the key to understanding the classical curvature of curved surfaces since it defines the ellipse whose major and minor axes are the eigenvalues of $K_{ij}$. The inverse of these eigenvalues will give the two components of curvature, as we shall see below.
+
+\begin{example}
+Consider a surface embedded in three-dimensional space. The departure $z$ of the curved surface from the flat one can be expanded as
+\begin{equation}
+  z = \frac{1}{2}ax^2 + bxy + \frac{1}{2}cy^2,
+  \label{eq:30.18}
+\end{equation}
+or, equivalently,
+\begin{equation}
+  z = \frac{1}{2}\begin{pmatrix} x & y \end{pmatrix}\begin{pmatrix} a & b \\ b & c \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+  \label{eq:30.19}
+\end{equation}
+It is always possible to make a coordinate transformation, effectively by rotating the axes
+\begin{equation}
+  \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} \cos\alpha & \sin\alpha \\ -\sin\alpha & \cos\alpha \end{pmatrix}\begin{pmatrix} \xi \\ \eta \end{pmatrix}.
+  \label{eq:30.20}
+\end{equation}
+We choose the angle $\alpha$ to diagonalize the matrix, such that we have
+\begin{equation}
+  z = \frac{1}{2}\begin{pmatrix} \xi & \eta \end{pmatrix}\begin{pmatrix} \kappa_1 & 0 \\ 0 & \kappa_2 \end{pmatrix}\begin{pmatrix} \xi \\ \eta \end{pmatrix},
+  \label{eq:30.21}
+\end{equation}
+or equivalently
+\begin{equation}
+  z = \frac{1}{2}\kappa_1 \xi^2 + \frac{1}{2}\kappa_2 \eta^2.
+  \label{eq:30.22}
+\end{equation}
+The new variables, $\xi$ and $\eta$ are the coordinates on the \textbf{principal axes} of the ellipse. In this context, the eigenvalues $\kappa_i$ are called the \textbf{principal curvatures} and can be written in terms of radii of curvature $\rho_i$ as $\kappa_1 = 1/\rho_1$ and $\kappa_2 = 1/\rho_2$. The principal axes give us the largest (major) and smallest (minor) widths of the ellipse, which provide our measure of curvature.
+
+Let's apply this approach to a spherical surface of radius $a$. For the surface balanced on a plane we can write $z = -(a^2 - x^2 - y^2)^{\frac{1}{2}} + a$. Near the point of contact, we have $z \approx \frac{1}{2a}(x^2 + y^2)$ and so we have two principal curvatures of $1/a$, both with radius of curvature $a$, just as we would expect.
+\end{example}
+
+In order for the previous description to work, we have been forced to embed the two-dimensional surface in a three-dimensional space. However, the beings inhabiting a space are generally confined to that space, unable to jump into higher dimensions, i.e.\ to leave their space and observe it from afar. Gauss thought this was a serious problem in the description of curvature and set out to find a satisfactory solution.
+
+Gauss wanted\footnote{Gauss' own version can be found in his 1827 paper \emph{Disquisitiones generales circa superficies curvas} (\emph{General Investigations of Curved Surfaces}). A translation of the paper along with a running commentary given in terms of modern mathematical notation can be found in Volume~II of Michael Spivak's \emph{A Comprehensive Introduction to Differential Geometry} and comes highly recommended.} to confine measurements to the surface itself and come up with a complete description of curvature based only on the measurements that the inhabitants of a curved space could make. He successfully found just such a measure of curvature known now, appropriately, as the \textbf{Gaussian curvature} and given the symbol $K$. Specifically, Gauss proved what is now called the \emph{theorema egregium}, or `remarkable theorem',\footnote{Modern English usage of the word \emph{egregious}, which formerly meant `remarkable', usually implies that something is remarkably bad. H.\ W.\ Fowler (1858--1933) notes that it is especially applied to the nouns ``ass, coxcomb, liar, imposter, folly, blunder, waste'', and that ``Reversion to the original sense \ldots\ is mere pedantry.''} that says $K$ can be determined purely by making measurements confined within the surface. Gaussian curvature is therefore an \emph{intrinsic} measure of curvature, depending on the distances that are measured on the surface, not on the way it is embedded in a space.
+
+\begin{example}
+Here's a look at Gauss' remarkable result.\footnote{See the excellent book by Needham (2021) for more details and several proofs. Needham makes sense of the theorem which, in Gauss' original form (discussed here), admittedly looks like it was plucked magically from the air.} In two dimensions, the flat, Euclidean plane is described by a line element
+\begin{equation}
+  \mathrm{d}s^2 = (\mathrm{d}\xi^1)^2 + (\mathrm{d}\xi^2)^2.
+  \label{eq:30.23}
+\end{equation}
+Gauss assumed that in a sufficiently small (that is, infinitesimal) patch of a curved space, it would always be possible to describe the space using such a coordinate system. However, a general two-dimensional curved space will not be able to be described by the (flat-space) $\xi^i$ coordinates over a finite neighbourhood. Instead, there will be a perfectly good coordinate system $(x^1, x^2)$ that does cover the curved space. In this latter coordinate system, the line element is written as (just as we've had previously)
+\begin{equation}
+  \mathrm{d}s^2 = g_{ij}\,\mathrm{d}x^i\,\mathrm{d}x^j.
+  \label{eq:30.24}
+\end{equation}
+As usual, the values of $g_{ij}$ depend on the particular coordinate system chosen (although it will turn out that they also encode the intrinsic properties of the space).
+
+Gauss sought to define a measure of curvature in terms of a function of the components of the metric $g_{ij}$ and their derivatives that depends only on the intrinsic properties of the space and not on the particular coordinate system chosen. The formidable equation that Gauss discovered is (employing the comma notation for derivatives)
+\begin{align}
+  K(x^1, x^2) &= \frac{1}{2g}\left[2g_{12,12} - g_{11,22} - g_{22,11}\right] \nonumber \\
+  &\quad - \frac{g_{22}}{4g^2}\left[g_{11,1}(2g_{12,2} - g_{22,1}) - g_{11,2}^2\right] \nonumber \\
+  &\quad + \frac{g_{12}}{4g^2}\left[g_{11,1}g_{22,2} - 2g_{11,2}g_{22,1} + (2g_{12,1} - g_{11,2})(2g_{12,2} - g_{22,1})\right] \nonumber \\
+  &\quad - \frac{g_{11}}{4g^2}\left[g_{22,2}(2g_{12,1} - g_{11,2}) - g_{22,1}^2\right],
+  \label{eq:30.25}
+\end{align}
+where $g$ is the determinant
+\begin{equation}
+  g(x_1, x_2) = g_{11}g_{22} - g_{12}^2.
+  \label{eq:30.26}
+\end{equation}
+The significance of this is that someone in possession of the components of the metric also has a failsafe means of calculating the curvature of the surface that cannot be the consequence merely of a particular choice of coordinates. Gauss was, understandably, elated to have discovered this wonderful result.
+
+As a concrete example, we have for the sphere that $g_{\theta\theta} = a^2$ and $g_{\phi\phi} = a^2\sin^2\theta$. We find that
+\begin{equation}
+  K(\theta, \phi) = \frac{1}{a^2},
+  \label{eq:30.27}
+\end{equation}
+which is to say that the curvature function is $1/(\text{radius})^2$, which is only given in terms of a coordinate of the space itself, its radius. It is also heartening that the flat, Euclidean plane gives
+\begin{equation}
+  K(\xi^1, \xi^2) = 0.
+  \label{eq:30.28}
+\end{equation}
+\end{example}
+
+We will have more to say about Gaussian curvature, but happily we'll have access to Gauss' theorem via several alternative ways of treating $K$.
+
+\section{Gauss' equation}
+
+In one dimension, we considered lengths of lines, so it would seem natural to look at a region in two dimensions. In this spirit, we can define the curvature of a surface at a point as
+\begin{equation}
+  K(\mathcal{P}) = \frac{\mathrm{d}\Omega}{\mathrm{d}A} = \lim_{\Delta A \to 0} \frac{\text{dimensionless area swept out on unit sphere by normal}}{\text{corresponding area } \Delta A \text{ on actual surface}}.
+  \label{eq:30.29}
+\end{equation}
+Turning to the description in terms of vectors, we define a two-dimensional surface embedded in flat three-dimensional space by a vector-valued function $\bm{X}(x^1, x^2)$, where the coordinates $x^1$ and $x^2$ parametrize the surface [i.e.\ the coordinate system $(x^1, x^2)$ lies within the surface\footnote{This makes it similar to $s$ in the one-dimensional case.}]. That is, given a point with coordinates in the surface of $x^1$ and $x^2$, the vector-valued function $\bm{X}$ returns the vector from the origin to the surface at that point. The two-dimensional surface has two basis vectors, which are given by
+\begin{equation}
+  \bm{e}_1 = \frac{\partial\bm{X}}{\partial x^1}, \qquad \bm{e}_2 = \frac{\partial\bm{X}}{\partial x^2}.
+  \label{eq:30.30}
+\end{equation}
+
+\begin{example}
+Let's now use this expression to derive the Gaussian curvature using these two basis vectors. The normal to the surface is $\bm{n} = \bm{e}_1 \times \bm{e}_2$ and so the unit normal\footnote{It is the unit normal that is the useful quantity in this context, so we divide by the magnitude $|\bm{n}| = |\bm{e}_1 \times \bm{e}_2|$. There are several cases below where we differentiate $\hat{\bm{n}}$. However, although $|\bm{n}|$ can depend on the coordinates, we don't differentiate this normalization factor. Rather we scale $\bm{n}$ by a factor $1/|\bm{n}|$ at some position to make it a unit vector, and then treat the factor as a constant.} is
+\begin{equation}
+  \hat{\bm{n}} = \frac{\bm{e}_1 \times \bm{e}_2}{|\bm{e}_1 \times \bm{e}_2|}.
+  \label{eq:30.31}
+\end{equation}
+An element of area on the surface is given by
+\begin{equation}
+  \mathrm{d}A = |\bm{e}_1 \times \bm{e}_2|\,\mathrm{d}x^1\,\mathrm{d}x^2 = \left|\frac{\partial\bm{X}}{\partial x^1} \times \frac{\partial\bm{X}}{\partial x^2}\right|\mathrm{d}x^1\,\mathrm{d}x^2.
+  \label{eq:30.32}
+\end{equation}
+For the area swept out by the unit normals, we note that it will be proportional to
+\begin{equation}
+  \mathrm{d}\Omega \propto \left|\frac{\partial\hat{\bm{n}}}{\partial x^1} \times \frac{\partial\hat{\bm{n}}}{\partial x^2}\right|\mathrm{d}x^1\,\mathrm{d}x^2.
+  \label{eq:30.33}
+\end{equation}
+This makes it parallel to $\hat{\bm{n}}$ itself. To pick out the sign, we dot it with $\hat{\bm{n}}$ to obtain
+\begin{equation}
+  \mathrm{d}\Omega = \hat{\bm{n}}\cdot\left(\frac{\partial\hat{\bm{n}}}{\partial x^1} \times \frac{\partial\hat{\bm{n}}}{\partial x^2}\right)\mathrm{d}x^1\,\mathrm{d}x^2.
+  \label{eq:30.34}
+\end{equation}
+The Gaussian curvature is then given by
+\begin{equation}
+  K = \frac{\mathrm{d}\Omega}{\mathrm{d}A} = \frac{\hat{\bm{n}}\cdot\left(\frac{\partial\hat{\bm{n}}}{\partial x^1} \times \frac{\partial\hat{\bm{n}}}{\partial x^2}\right)}{|\bm{e}_1 \times \bm{e}_2|}.
+  \label{eq:30.35}
+\end{equation}
+We can now compute the curvature of a surface from knowledge of its basis vectors.
+\end{example}
+
+Although this is all very interesting, an approach even more closely based on modern differential geometry will be more useful to us. Consider the 3-vector $\bm{e}_\nu$ and its derivative $\frac{\partial\bm{e}_\nu}{\partial x^\mu}$. In general, we can choose to write the components of the derivative in the form
+\begin{equation}
+  \frac{\partial\bm{e}_\nu}{\partial x^\mu} = \Gamma^\lambda_{\mu\nu}\bm{e}_\lambda + K_{\mu\nu}\hat{\bm{n}}.
+  \label{eq:30.36}
+\end{equation}
+This has a part expressed in terms of vectors confined to the surface (the first term on the right) and a part expressed in terms of the bit sticking out of the surface (the second term). Since $\hat{\bm{n}}\cdot\hat{\bm{n}} = 1$ and $\hat{\bm{n}}\cdot\bm{e}_\nu = 0$, we also find an expression for the matrix $K_{\mu\nu}$
+\begin{equation}
+  K_{\mu\nu} = \frac{\partial\bm{e}_\nu}{\partial x^\mu}\cdot\hat{\bm{n}},
+  \label{eq:30.37}
+\end{equation}
+which is known\footnote{Gauss came up with a lot of equations, and so this name doesn't uniquely identify it!} as \textbf{Gauss' equation}. The matrix $K_{\mu\nu}$ is designed to look like the extrinsic curvature, a connection we make clear in the next section.
+
+\begin{example}
+Let's compute the components of $K_{\mu\nu}$ for a cylinder. The points on a cylinder's surface are described by vectors, with Cartesian components given by
+\begin{equation}
+  \bm{X}(\theta, z) = \begin{pmatrix} a\cos\theta \\ a\sin\theta \\ z \end{pmatrix}.
+  \label{eq:30.38}
+\end{equation}
+The basis vectors and unit normal are found to be\footnote{For later use, we also have metric components $g_{\mu\nu} = \bm{e}_\mu\cdot\bm{e}_\nu$ of $g_{\theta\theta} = a^2$ and $g_{zz} = 1$.}
+\begin{equation}
+  \bm{e}_\theta = \begin{pmatrix} -a\sin\theta \\ a\cos\theta \\ 0 \end{pmatrix}, \quad
+  \bm{e}_z = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}, \quad
+  \hat{\bm{n}} = \begin{pmatrix} \cos\theta \\ \sin\theta \\ 0 \end{pmatrix}.
+  \label{eq:30.39}
+\end{equation}
+Differentiating, the only non-zero component results from
+\begin{equation}
+  \frac{\partial\bm{e}_\theta}{\partial\theta} = \begin{pmatrix} -a\cos\theta \\ -a\sin\theta \\ 0 \end{pmatrix},
+  \label{eq:30.40}
+\end{equation}
+and dotting this with $\hat{\bm{n}}$ yields $-a$. We conclude $K_{\theta\theta} = -a$ and all other components of $K_{\mu\nu}$ vanish.
+\end{example}
+
+\section{Intrinsic and extrinsic curvature}
+
+\mfig{figures/tikz/fig30_7.tex}{A curve, passing through point $\mathcal{P}$, embedded in a two-dimensional surface.}{fig:30.7}
+
+We can now find out how the symmetric matrix $K_{\mu\nu} = \frac{\partial\bm{e}_\nu}{\partial x^\mu}\cdot\hat{\bm{n}}$, that we met in the last section, relates to the Gaussian curvature. Consider a curve lying in the surface that passes through a point $\mathcal{P}$ (Fig.~\ref{fig:30.7}), where it has tangent vector $\bm{t}$. As usual, we parametrize the curve with the arc-length parameter $s$, but we note for later that we also have access to the coordinates $x^\mu$ that lie within the surface. Differentiating the tangent vector along the curve, we have
+\begin{equation}
+  \frac{\mathrm{d}\bm{t}}{\mathrm{d}s} = \frac{\mathrm{d}t^\mu}{\mathrm{d}s}\bm{e}_\mu + t^\mu\frac{\mathrm{d}\bm{e}_\mu}{\mathrm{d}s}.
+  \label{eq:30.41}
+\end{equation}
+We expand this derivative in terms of two constants, $\kappa_{\mathrm{g}}$ and $\kappa_n$, as
+\begin{equation}
+  \frac{\mathrm{d}\bm{t}}{\mathrm{d}s} = \frac{\mathrm{d}t^\mu}{\mathrm{d}s}\bm{e}_\mu + t^\mu\frac{\mathrm{d}\bm{e}_\mu}{\mathrm{d}s} = \kappa_{\mathrm{g}}\bm{e} + \kappa_n\hat{\bm{n}},
+  \label{eq:30.42}
+\end{equation}
+where $\bm{e}$ is some unit vector formed from a linear combination of $\bm{e}_1$ and $\bm{e}_2$, and is, as such, perpendicular to $\hat{\bm{n}}$.
+
+Now consider the derivative $\frac{\mathrm{d}}{\mathrm{d}s}$. When represented in terms of the coordinates in the surface, this is
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}s} = \frac{\mathrm{d}x^\nu}{\mathrm{d}s}\frac{\partial}{\partial x^\nu} = t^\nu\frac{\partial}{\partial x^\nu}.
+  \label{eq:30.43}
+\end{equation}
+Therefore, a term $t^\mu\frac{\mathrm{d}\bm{e}_\mu}{\mathrm{d}s}$ can be written as $t^\mu t^\nu \frac{\partial\bm{e}_\mu}{\partial x^\nu}$. As a result, when we project eqn~\eqref{eq:30.42} along $\hat{\bm{n}}$ we can extract
+\begin{equation}
+  \frac{\mathrm{d}\bm{t}}{\mathrm{d}s}\cdot\hat{\bm{n}} = t^\mu t^\nu \frac{\partial\bm{e}_\mu}{\partial x^\nu}\cdot\hat{\bm{n}} = \kappa_n,
+  \label{eq:30.44}
+\end{equation}
+where we've used that $\hat{\bm{n}}\cdot\bm{e} = 0$ and $\hat{\bm{n}}\cdot\hat{\bm{n}} = 1$. Finally, from Gauss' equation $\frac{\partial\bm{e}_\mu}{\partial x^\nu}\cdot\hat{\bm{n}} = K_{\nu\mu} = K_{\mu\nu}$, which says that the part of $\partial\bm{e}_\mu/\partial x^\nu$ pointing along $\hat{\bm{n}}$ is $K_{\mu\nu}$, so\footnote{Some terminology in classical geometry includes the \textbf{first fundamental form}, defined as $F_1 = g_{\mu\nu}\,\mathrm{d}X^\mu\,\mathrm{d}X^\nu$. This is simply $\mathrm{d}s^2$ that we've written before. The \textbf{second fundamental form} is found by considering $\kappa_n = K_{\mu\nu}t^\mu t^\nu = K_{\mu\nu}(\mathrm{d}X^\mu/\mathrm{d}s)(\mathrm{d}X^\nu/\mathrm{d}s)$, and removing the path elements $\mathrm{d}s$ to write $F_2 = K_{\mu\nu}\,\mathrm{d}X^\mu\,\mathrm{d}X^\nu$. We won't have cause to use this terminology.}
+\begin{equation}
+  \kappa_n = t^\mu t^\nu K_{\mu\nu}.
+  \label{eq:30.47}
+\end{equation}
+To relate this expression to curvature, we will follow Gauss and look not just at this one curve, but at all of the curves passing through $\mathcal{P}$. For each, we calculate $\kappa_n$ and then find the extremal value, i.e.\ the largest and smallest values of $\kappa_n$.
+
+\begin{example}
+To do this, we extremize the quantity $K_{\mu\nu}t^\mu t^\nu$ subject to the constraint that the tangent vectors are properly normalized to unity, written\footnote{Note how the metric is needed here as the surface is, in general, curved.} as $g_{\mu\nu}t^\mu t^\nu = 1$. We can carry out this procedure using a Lagrange multiplier $k$. So, following the usual procedure, we calculate
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}t^\mu}\left[K_{\mu\nu}t^\mu t^\nu - k(g_{\mu\nu}t^\mu t^\nu - 1)\right] = 0.
+  \label{eq:30.48}
+\end{equation}
+The result is
+\begin{equation}
+  K_{\mu\nu}t^\nu - k g_{\mu\nu}t^\nu = 0.
+  \label{eq:30.49}
+\end{equation}
+Multiply through by the inverse metric components to find
+\begin{equation}
+  g^{\lambda\mu}K_{\mu\nu}t^\nu - k\delta^\lambda{}_\nu t^\nu = 0.
+  \label{eq:30.50}
+\end{equation}
+This is an eigenvalue equation for the matrix $\underline{\bm{A}}$ with components\footnote{Example: For the cylinder in Example~30.8 we write a matrix with components $K_{\mu\nu}$
+\[
+  \underline{\bm{K}} = \begin{pmatrix} -a & 0 \\ 0 & 0 \end{pmatrix},
+\]
+and a matrix with components $g^{\lambda\mu}$
+\[
+  \underline{\bm{g}}^{-1} = \begin{pmatrix} 1/a^2 & 0 \\ 0 & 1 \end{pmatrix},
+\]
+which gives the matrix
+\[
+  \underline{\bm{A}} = \begin{pmatrix} -1/a & 0 \\ 0 & 0 \end{pmatrix}.
+\]} $A^\lambda{}_\nu = g^{\lambda\mu}K_{\mu\nu}$. It is the eigenvalues $k_1$ and $k_2$ of $\underline{\bm{A}}$ that will be important. To see how, we multiply through by $t_\lambda = g_{\lambda\sigma}t^\sigma$ and contract the index $\lambda$ to obtain
+\begin{equation}
+  t^\mu K_{\mu\nu}t^\nu - k t_\nu t^\nu = 0,
+  \label{eq:30.54}
+\end{equation}
+and so
+\begin{equation}
+  k = K_{\mu\nu}t^\mu t^\nu = \kappa_n^{\mathrm{extremal}}.
+  \label{eq:30.55}
+\end{equation}
+We conclude that the two eigenvalues $k_1$ and $k_2$ of the matrix $\underline{\bm{A}}$ with components $g^{\lambda\mu}K_{\mu\nu}$ give the extremal values of the curvature $\kappa_n^{\mathrm{extremal}}$.
+\end{example}
+
+\mfig{figures/tikz/fig30_8.tex}{A cylinder (the tin can) looks curved, but it is not intrinsically curved. It is only curved extrinsically (by how it is embedded in three-dimensional space). The cylindrical surface can be unwound and placed on a flat surface without tearing or distorting it. For a cylinder of radius $a$, the eigenvalues of the matrix $\underline{\bm{A}}$ are $k_1 = -1/a$ and $k_2 = 0$, so we have zero intrinsic curvature $K = k_1 k_2 = 0$, even though the extrinsic curvature is non-zero ($k_1 + k_2 = -1/a$).}{fig:30.8}
+
+The approach from the last example gives us access to two invariants of the matrix $\underline{\bm{A}}$ that characterize the curvature: (i) the determinant $\det\underline{\bm{A}} = \det\underline{\bm{K}}/\det\underline{\bm{g}} = k_1 k_2$ and (ii) the trace $\mathrm{Tr}\,\underline{\bm{A}} = \mathrm{Tr}(\underline{\bm{g}}^{-1}\underline{\bm{K}}) = k_1 + k_2$. It turns out that the Gaussian curvature or \textbf{intrinsic curvature} that we previously called $K$ is given by the determinant $k_1 k_2$, while the trace $(k_1 + k_2)$ gives a quantity called the \textbf{extrinsic curvature}. What do these terms mean? A good example is a cylinder (see Fig.~\ref{fig:30.8}) which has extrinsic curvature by virtue of the way in which the two-dimensional surface is embedded in three-dimensional space. However, it is not intrinsically curved because that surface can easily be unwrapped and placed on a flat surface (as shown in the figure).
+
+Unlike the cylinder (see Fig.~\ref{fig:30.8}), a sphere cannot be made from a flat piece of paper (at least, not without cutting the paper) and so possesses both intrinsic and extrinsic curvature. The cylinder, on the other hand, has extrinsic curvature but zero intrinsic curvature. It is therefore intrinsic curvature that cannot be removed by unwrapping the surface without cutting the paper.\footnote{For one-dimensional curves, a notion of intrinsic curvature doesn't really make sense, since the curve can always be flattened out; however curved around your shoelaces are, you can always unthread them and lay them out in straight lines. Thus, one-dimensional curves only possess extrinsic curvature.}
+
+\begin{example}
+In this example, we evaluate the intrinsic and extrinsic curvature of two surfaces embedded in three-dimensional space.
+\begin{enumerate}[label=(\alph*)]
+  \item Consider a parabolic surface. This is described by coordinates $(x^1, x^2) = (x, y)$ with
+  \begin{equation}
+    \bm{X} = \begin{pmatrix} x \\ y \\ \frac{1}{2}ux^2 + \frac{1}{2}vy^2 \end{pmatrix}.
+    \label{eq:30.56}
+  \end{equation}
+  The metric is then described by the matrix
+  \begin{equation}
+    g_{\mu\nu} = \begin{pmatrix} 1 + u^2 x^2 & uvxy \\ uvxy & 1 + v^2 y^2 \end{pmatrix}.
+    \label{eq:30.57}
+  \end{equation}
+  We have the basis vectors and unit normal
+  \begin{equation}
+    \bm{e}_x = \begin{pmatrix} 1 \\ 0 \\ ux \end{pmatrix}, \quad
+    \bm{e}_y = \begin{pmatrix} 0 \\ 1 \\ vy \end{pmatrix}, \quad
+    \hat{\bm{n}} = \frac{1}{|\bm{n}|}\begin{pmatrix} -ux \\ -vy \\ 1 \end{pmatrix},
+    \label{eq:30.58}
+  \end{equation}
+  where $|\bm{n}| = (1 + u^2 x^2 + v^2 y^2)^{\frac{1}{2}}$. Taking derivatives yields
+  \begin{equation}
+    \frac{\partial\bm{e}_x}{\partial x} = \begin{pmatrix} 0 \\ 0 \\ u \end{pmatrix}, \quad
+    \frac{\partial\bm{e}_y}{\partial y} = \begin{pmatrix} 0 \\ 0 \\ v \end{pmatrix},
+    \label{eq:30.59}
+  \end{equation}
+  with other derivatives vanishing. Let's concentrate on the curvature evaluated at the origin, where we have that $g_{xx} = g_{yy} = 1$, $g_{xy} = g_{yx} = 0$, $K_{11} = u$ and $K_{22} = v$. We have that the intrinsic curvature is $K = uv$ and the extrinsic curvature is $u + v$.
+
+  \item Next, consider the spherical surface with coordinates $(x^1, x^2) = (\theta, \phi)$. The surface is written as\footnote{Recall that the metric tensor $\bm{g}$ has components
+  \[
+    g_{\mu\nu} = \begin{pmatrix} a^2 & 0 \\ 0 & a^2\sin^2\theta \end{pmatrix},
+  \]
+  so that $\det\bm{g} = a^4\sin^2\theta$. The inverse metric has components
+  \[
+    g^{\mu\nu} = \begin{pmatrix} \frac{1}{a^2} & 0 \\ 0 & \frac{1}{a^2\sin^2\theta} \end{pmatrix}.
+  \]}
+  \begin{equation}
+    \bm{X} = \begin{pmatrix} a\sin\theta\cos\phi \\ a\sin\theta\sin\phi \\ a\cos\theta \end{pmatrix}.
+    \label{eq:30.62}
+  \end{equation}
+  The basis vectors and unit normal follow as
+  \begin{equation}
+    \bm{e}_\theta = \begin{pmatrix} a\cos\theta\cos\phi \\ a\cos\theta\sin\phi \\ -a\sin\theta \end{pmatrix}, \quad
+    \bm{e}_\phi = \begin{pmatrix} -a\sin\theta\sin\phi \\ a\sin\theta\cos\phi \\ 0 \end{pmatrix}, \quad
+    \hat{\bm{n}} = \begin{pmatrix} \sin\theta\cos\phi \\ \sin\theta\sin\phi \\ \cos\theta \end{pmatrix}.
+    \label{eq:30.63}
+  \end{equation}
+  Taking derivatives we obtain
+  \begin{equation}
+    \frac{\partial\bm{e}_\theta}{\partial\theta} = -a\hat{\bm{n}}, \quad
+    \frac{\partial\bm{e}_\theta}{\partial\phi} = \frac{\partial\bm{e}_\phi}{\partial\theta} = a\cot\theta\,\bm{e}_\phi, \quad
+    \frac{\partial\bm{e}_\phi}{\partial\phi} = -a\sin\theta\cos\theta\,\bm{e}_\theta - a\sin^2\theta\,\hat{\bm{n}}.
+    \label{eq:30.64}
+  \end{equation}
+  We have non-zero components $K_{11} = -a$ and $K_{22} = -a\sin^2\theta$. We find an intrinsic curvature $\det\underline{\bm{K}}/\det\underline{\bm{g}} = 1/a^2$ and an extrinsic curvature $\mathrm{Tr}(\underline{\bm{g}}^{-1}\underline{\bm{K}}) = -2/a$.
+\end{enumerate}
+\end{example}
+
+\section{Riemann's project}
+
+Bernhard Riemann aimed to generalize Gauss' remarkable result so that any observer confined to an $n$-dimensional space would be able to evaluate the intrinsic curvature.\footnote{Riemann sets out his aims in his inaugural lecture delivered at the University of G\"ottingen in 1854. The lecture was intended to be accessible to the entire faculty and so contains minimal mathematical detail. Its immense significance is explained in Spivak, Vol.~II.} The success of his approach laid the foundations for general relativity.
+
+Broadly speaking, Riemann's method was to ask: when does the introduction of a new coordinate system change a metric $\bm{g}$ with components $g_{\mu\nu}$, defined in $n$-dimensional space, into some other metric $\bm{a}$ with components $a_{\mu\nu}$? Riemann argued that the metric $\bm{g}$ is determined by $n(n+1)/2$ functions\footnote{Why? Since $g_{\mu\nu} = g_{\nu\mu}$, the independent components are (i) the diagonal elements (of which there are $n$) and (ii) half of the off-diagonal elements (and there are $n^2 - n$ off-diagonal elements). Adding these we have $n + (n^2 - n)/2 = n(n+1)/2$, as claimed.} but that a new coordinate system can be defined using $n$ functions. As a result, the new metric must be determined by $n(n+1)/2 - n = n(n-1)/2$ functions. Riemann then claimed that there is a quadratic function\footnote{The function $Q$ is a function of $2n$ variables which take the form of two vectors $\bm{X}$ and $\bm{Y}$. We assume these two vectors span the two-dimensional space $W$ and simply write $Q(W)$ for simplicity here.} $Q$ that uniquely assigns a number to a two-dimensional space $W$ and that (i) for a two-dimensional manifold $-3Q(W)$ is the Gaussian curvature; (ii) that for higher dimensional manifolds, $-3Q(W)$ describes the Gaussian curvature of the two-dimensional subspace $W$ of the manifold; and (iii) there are $n(n-1)/2$ independent two-dimensional subspaces for an $n$-dimensional vector space; if $Q(W)$ is known for each of these, then the metric is completely determined. This all seems a little obscure, but was shortly to be reformulated into something more familiar.
+
+Some eight years later, in 1861, Riemann submitted a paper to the Paris Academy as an entry to a competition aiming to provide the answer to a question in the problem of heat conduction.\footnote{Riemann, whose health was poor at the time, didn't win the prize owing to the lack of detail in his paper. Nobody else won the prize and it was withdrawn in 1868.} The paper contains the first instance of (what we would now call) the Riemann curvature tensor $\bm{R}(\ ,\ ,\ ,\ )$ in terms of the components of the metric. Riemann's paper asked what conditions make a space flat and gave the answer that what is needed is that the components of $\bm{R}$ should vanish. The number $Q(W)$ turns out to be proportional to the output of the $(0,4)$ version of the tensor $\bm{R}$ when its slots are filled by linearly independent vectors $\bm{X}$ and $\bm{Y}$ that span the two-dimensional subspace $W$.\footnote{The explicit equation is $3Q(\bm{X}, \bm{Y}) = -\bm{R}(\bm{X}, \bm{Y}, \bm{X}, \bm{Y})$, where $\bm{R}$ is the $(0,4)$ version of the Riemann tensor, with components $R_{\mu\nu\alpha\beta}$.} The significance of this is that the curvature of space determines the metric.
+
+We shall not examine the details of Riemann's method in any more detail.\footnote{The interested reader should consult the masterful discussion in Spivak, Vol.~II.} The important point is that Riemann's curvature tensor, which can be written in terms of the components of the metric only, not only contains the Gaussian curvature as a special case in two dimensions but generalizes a notion of curvature to higher dimensional cases. The promised link in two dimensions between the Gaussian curvature $K$ and the Riemann tensor is
+\begin{equation}
+  K = \frac{R_{1212}}{g},
+  \label{eq:30.65}
+\end{equation}
+where $g = \det g_{\mu\nu}$, the determinant of the metric tensor $\bm{g}$.
+
+\begin{example}
+We can now justify the link between the Riemann tensor and the Gaussian curvature. The simplest route is to use eqn~\eqref{eq:30.65} to write $4g R_{1212} = 4g^2 K$. We then make use of the relationship from eqn~(11.22) between the coordinates of $\bm{R}$ and the metric
+\begin{equation}
+  R_{1212} = \frac{1}{2}\left(g_{12,21} - g_{11,22} + g_{21,12} - g_{22,11}\right) + g_{\sigma\rho}\left(\Gamma^\sigma_{21}\Gamma^\rho_{12} - \Gamma^\sigma_{22}\Gamma^\rho_{11}\right).
+  \label{eq:30.66}
+\end{equation}
+We also need the expression for the connection coefficients
+\begin{equation}
+  \Gamma^\rho{}_{\mu\sigma} = \frac{g^{\rho\lambda}}{2}\left(\frac{\partial g_{\lambda\mu}}{\partial x^\sigma} + \frac{\partial g_{\lambda\sigma}}{\partial x^\mu} - \frac{\partial g_{\mu\sigma}}{\partial x^\lambda}\right),
+  \label{eq:30.67}
+\end{equation}
+so that, for example,
+\begin{equation}
+  \Gamma^\rho_{12} = \frac{g^{\rho 1}}{2}\left(g_{11,2} + g_{12,1} - g_{12,1}\right) + \frac{g^{\rho 2}}{2}\left(g_{21,1} + g_{22,1} - g_{12,2}\right).
+  \label{eq:30.68}
+\end{equation}
+If we also use the result that
+\begin{equation}
+  g^{11} = g_{22}/g, \quad g^{12} = g^{21} = -g_{12}/g, \quad g^{22} = g_{11}/g,
+  \label{eq:30.69}
+\end{equation}
+then, putting all together with eqn~\eqref{eq:30.25} allows one to verify the claim. Try it and see!
+\end{example}
+
+This completes our review of classical curvature. In the next chapter, we shall begin to examine the modern approach to geometry that powers general relativity.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item The curvature of a line can be described in differential geometry using the Frenet--Serret equations.
+  \item Gaussian curvature allows the measurement of the intrinsic curvature of a two-dimensional surface, using measurements made entirely within the surface.
+  \item Riemann's result upgrades the Gaussian curvature to higher dimensions.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+A mechanical definition of the curvature of a curve is possible if we imagine a unit mass traversing the curve (confined to a plane) at unit speed. The curvature is the force perpendicular to the curve required to maintain this motion. Prove that this definition is equivalent to that used in this chapter.
+\end{exercise}
+
+\begin{exercise}
+Another method to compute Gaussian curvature is to use parallel transport to carry a vector around a loop on a surface. We then define
+\begin{equation}
+  \text{Gaussian curvature} = \frac{\text{angle vector turns through}}{\text{area of loop}}.
+  \label{eq:30.70}
+\end{equation}
+Show that for a loop on the surface of a 2-sphere
+\begin{equation}
+  \text{curvature} = \frac{1}{a^2}.
+  \label{eq:30.71}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+We first met the Bertrand--Diguet--Puiseux theorem in Exercise~3.3. Here we use it again.
+
+Another way of describing Gaussian curvature is to use the (normalized) difference between the circumference of a circle in the plane and a circle on the surface. The circumference of the circular locus of points a distance $\epsilon$ from a point differs from the Euclidean value $2\pi\epsilon$ by a correction factor. The curvature is defined as
+\begin{equation}
+  K = \lim_{\epsilon \to 0} \frac{6}{\epsilon^2}\left(1 - \frac{\text{circumference}}{2\pi\epsilon}\right).
+  \label{eq:30.72}
+\end{equation}
+Use this theorem to work out whether a space described by the following metric is flat:
+\begin{equation}
+  \mathrm{d}s^2 = \mathrm{d}r^2 + \sin^2 r\,\mathrm{d}\theta^2.
+  \label{eq:30.73}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+(a) Consider a matrix form of eqn~\eqref{eq:30.49}. Show that
+\begin{equation}
+  \det\left(\underline{\bm{g}}^{-1}\underline{\bm{K}} - k\underline{\bm{I}}\right) = 0.
+  \label{eq:30.74}
+\end{equation}
+(b) By expanding the previous equation in terms of a trace, show that
+\begin{equation}
+  k^2 - \mathrm{Tr}\left(\underline{\bm{g}}^{-1}\underline{\bm{K}}\right)k + \det\left(\underline{\bm{g}}^{-1}\underline{\bm{K}}\right) = 0.
+  \label{eq:30.75}
+\end{equation}
+(c) Use this to argue that
+\begin{equation}
+  \det\left(\underline{\bm{g}}^{-1}\underline{\bm{K}}\right) = \frac{\det\underline{\bm{K}}}{\det\underline{\bm{g}}},
+  \label{eq:30.76}
+\end{equation}
+gives the product of eigenvalues, and
+\begin{equation}
+  \mathrm{Tr}\left(\underline{\bm{g}}^{-1}\underline{\bm{K}}\right),
+  \label{eq:30.77}
+\end{equation}
+represents the sum of the eigenvalues.
+\end{exercise}
+
+\begin{exercise}
+(a) Consider a curve embedded in a surface. Differentiate the equation $\bm{t}\cdot\hat{\bm{n}} = 0$ along the curve and show that
+\begin{equation}
+  \bm{t}\cdot\frac{\mathrm{d}\hat{\bm{n}}}{\mathrm{d}s} = -\hat{\bm{n}}\cdot\frac{\mathrm{d}\bm{t}}{\mathrm{d}s} = -K_{\mu\nu}t^\mu t^\nu.
+  \label{eq:30.78}
+\end{equation}
+(b) The previous equation can be used to derive a relationship between $\hat{\bm{n}}$ and $K_{\mu\nu}$. Show that
+\begin{equation}
+  g_{\mu\sigma}\frac{\partial\hat{n}^\sigma}{\partial x^\nu} + K_{\mu\nu} = 0.
+  \label{eq:30.79}
+\end{equation}
+This is known as \textbf{Weingarten's equation}, which is usually written as
+\begin{equation}
+  K_{\mu\nu} = -\bm{e}_\mu\cdot\frac{\partial\hat{\bm{n}}}{\partial x^\nu},
+  \label{eq:30.80}
+\end{equation}
+and gives us another method of extracting $K_{\mu\nu}$.
+\begin{enumerate}[label=(\alph*), start=3]
+  \item Using Weingarten's equation in the form
+  \begin{equation}
+    \frac{\partial\hat{\bm{n}}}{\partial x^\nu} = -K^\mu{}_\nu \bm{e}_\mu,
+    \label{eq:30.81}
+  \end{equation}
+  show
+  \begin{equation}
+    K = \frac{\det\underline{\bm{K}}}{\det\underline{\bm{g}}},
+    \label{eq:30.82}
+  \end{equation}
+  as we had before.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+(a) Verify the result for the parabolic surface in Example~30.10 using Gauss's equation (eqn~\eqref{eq:30.37}) to compute the components $K_{\mu\nu}$ for a general point (i.e.\ not the origin).
+\begin{enumerate}[label=(\alph*), start=2]
+  \item Show that the same result is found using Weingarten's equation from the previous problem.
+  \item Verify the result is obtained for the intrinsic curvature $K$ using eqn~\eqref{eq:30.35}.
+\end{enumerate}
+\end{exercise}

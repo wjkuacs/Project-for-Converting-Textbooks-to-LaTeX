@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  % Bundle of slightly curving world lines
+  \foreach \x in {-1.2,-0.6,0,0.6,1.2} {
+    \draw[gray!55, thin] (\x,-1.2) to[out=82,in=240] (\x+0.35,1.4);
+  }
+  \coordinate (P) at (0.05,0.05);
+  \fill (P) circle (1.5pt) node[left=2pt] {$\mathcal{P}$};
+  % Tangent timelike vector e0 and two spacelike vectors e1, e2
+  \draw[->, very thick, blue!75!black] (P) -- ++(0.32,0.88) node[above] {$\bm{e}_0$};
+  \draw[->, very thick, red!70!black] (P) -- ++(0.08,-0.78) node[below] {$\bm{e}_1$};
+  \draw[->, very thick, red!70!black] (P) -- ++(0.65,0.22) node[right] {$\bm{e}_2$};
+\end{tikzpicture}

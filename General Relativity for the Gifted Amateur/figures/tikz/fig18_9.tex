@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.72, >=stealth, font=\scriptsize]
+  % (a) Universe 9: Lemaitre coasting model
+  \begin{scope}[shift={(0,4.8)}]
+    \node[left] at (-0.25,1.6) {(a)};
+    \draw[->, thick] (0,0) -- (2.6,0) node[right] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.7) node[above] {$a(t)$};
+    \draw[very thick, blue!70!black, smooth] plot[domain=0:2.25, samples=60]
+      (\x, {0.72 + 0.35*(\x - 1.05)^3 + 0.08*(\x - 1.05)});
+    \node[font=\tiny] at (0.85,1.35) {L};
+    \node[font=\tiny] at (1.55,0.25) {$\Lambda>\Lambda_{\mathrm{E}}, k=1$};
+  \end{scope}
+
+  % (b) Universe 8 (static E) and Universe 10 (Eddington-Lemaitre)
+  \begin{scope}[shift={(0,2.4)}]
+    \node[left] at (-0.25,1.6) {(b)};
+    \draw[->, thick] (0,0) -- (2.6,0) node[right] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.7) node[above] {$a(t)$};
+    \draw[thick, dashed] (0,0.75) -- (2.3,0.75) node[right, font=\tiny] {E};
+    \draw[very thick, red!70!black, smooth] plot[domain=0:2.15, samples=50]
+      (\x, {0.75 + 0.05*exp(1.45*\x)});
+    \draw[very thick, green!50!black, smooth] plot[domain=0:2.15, samples=50]
+      (\x, {0.75*(1 - exp(-2.8*\x))});
+    \node[font=\tiny] at (1.05,1.35) {E-L};
+    \node[font=\tiny] at (1.45,0.25) {$\Lambda=\Lambda_{\mathrm{E}}, k=1$};
+  \end{scope}
+
+  % (c) Universe 11: 0 < Lambda < Lambda_E
+  \begin{scope}[shift={(0,0)}]
+    \node[left] at (-0.25,1.6) {(c)};
+    \draw[->, thick] (0,0) -- (2.6,0) node[right] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.7) node[above] {$a(t)$};
+    % Bounce branch
+    \draw[very thick, blue!70!black, smooth] plot[domain=0:2.3, samples=50]
+      (\x, {0.92 + 0.42*(\x - 1.15)^2});
+    % Recollapsing branch
+    \draw[very thick, red!70!black, smooth] plot[domain=0:2.3, samples=50]
+      (\x, {0.62*(1 - ((\x-1.15)/1.15)^2)});
+    \node[font=\tiny, align=center] at (1.15,1.35) {$0<\Lambda<\Lambda_{\mathrm{E}}$\\$k=1$};
+  \end{scope}
+\end{tikzpicture}

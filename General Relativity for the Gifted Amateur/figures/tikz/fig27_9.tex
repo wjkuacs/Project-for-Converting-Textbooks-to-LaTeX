@@ -1,0 +1,75 @@
+\begin{tikzpicture}[scale=0.72, font=\scriptsize]
+  % (a) Clean Penrose diagram of Kruskal extension
+  \begin{scope}
+    \node at (-2.8,2.2) {(a)};
+    % Boundary
+    \draw[thick, double, double distance=1.5pt] (-1.2,1.2) -- (1.2,1.2);
+    \draw[thick, double, double distance=1.5pt] (-1.2,-1.2) -- (1.2,-1.2);
+    \draw[thick] (1.2,1.2) -- (2.4,0) node[right] {$i^0$} -- (1.2,-1.2);
+    \draw[thick] (-1.2,1.2) -- (-2.4,0) node[left] {$i^0$} -- (-1.2,-1.2);
+    % Horizons
+    \draw[thick] (-1.2,-1.2) -- (1.2,1.2);
+    \draw[thick] (-1.2,1.2) -- (1.2,-1.2);
+    % Axes
+    \draw[->, thin] (0,0) -- (2.7,0) node[right] {$X$};
+    \draw[->, thin] (0,0) -- (0,1.95) node[above] {$T$};
+    % Labels
+    \node at (0.95,0.22) {$\mathrm{I}$};
+    \node at (-0.95,0.22) {$\mathrm{I}'$};
+    \node at (0.22,0.75) {$\mathrm{II}$};
+    \node at (0.22,-0.75) {$\mathrm{II}'$};
+    \node[above right] at (1.8,0.6) {$\mathscr{I}^+$};
+    \node[below right] at (1.8,-0.6) {$\mathscr{I}^-$};
+    \node[above left] at (-1.8,0.6) {$\mathscr{I}^+$};
+    \node[below left] at (-1.8,-0.6) {$\mathscr{I}^-$};
+    \node[above] at (1.2,1.2) {$i^+$};
+    \node[above] at (-1.2,1.2) {$i^+$};
+    \node[below] at (1.2,-1.2) {$i^-$};
+    \node[below] at (-1.2,-1.2) {$i^-$};
+    \node[above, font=\tiny] at (0.25,1.22) {$r=0$};
+    \node[below, font=\tiny] at (0.25,-1.22) {$r=0$};
+    \node[rotate=45, above, font=\tiny] at (0.65,0.65) {$r=2M$};
+    \node[rotate=-45, above, font=\tiny] at (-0.65,0.65) {$r=2M$};
+  \end{scope}
+
+  % (b) With constant r and t curves
+  \begin{scope}[xshift=0cm, yshift=-4.5cm]
+    \node at (-2.8,2.2) {(b)};
+    \draw[thick, double, double distance=1.5pt] (-1.2,1.2) -- (1.2,1.2);
+    \draw[thick, double, double distance=1.5pt] (-1.2,-1.2) -- (1.2,-1.2);
+    \draw[thick] (1.2,1.2) -- (2.4,0) node[right] {$i^0$} -- (1.2,-1.2);
+    \draw[thick] (-1.2,1.2) -- (-2.4,0) node[left] {$i^0$} -- (-1.2,-1.2);
+    \draw[thick] (-1.2,-1.2) -- (1.2,1.2);
+    \draw[thick] (-1.2,1.2) -- (1.2,-1.2);
+
+    % Constant r curves in I and I'
+    \foreach \bx in {0.45, 0.95, 1.45, 1.95} {
+      \draw[gray!75, thin] (1.2,1.2) .. controls (\bx,0.4) and (\bx,-0.4) .. (1.2,-1.2);
+      \draw[gray!75, thin] (-1.2,1.2) .. controls (-\bx,0.4) and (-\bx,-0.4) .. (-1.2,-1.2);
+    }
+    % Constant r curves in II and II'
+    \foreach \by in {0.45, 0.85, 1.08} {
+      \draw[gray!75, thin] (-1.2,1.2) .. controls (-0.4,\by) and (0.4,\by) .. (1.2,1.2);
+      \draw[gray!75, thin] (-1.2,-1.2) .. controls (-0.4,-\by) and (0.4,-\by) .. (1.2,-1.2);
+    }
+    % Constant t curves in I and I'
+    \foreach \by in {-0.75, -0.35, 0.35, 0.75} {
+      \draw[gray!75, thin] (0,0) .. controls (0.9,\by) and (1.7,0.4*\by) .. (2.4,0);
+      \draw[gray!75, thin] (0,0) .. controls (-0.9,\by) and (-1.7,0.4*\by) .. (-2.4,0);
+    }
+    % Constant t curves in II and II'
+    \foreach \bx in {-0.75, -0.35, 0.35, 0.75} {
+      \draw[gray!75, thin] (0,0) .. controls (\bx,0.5) and (0.7*\bx,0.9) .. (0.6*\bx,1.2);
+      \draw[gray!75, thin] (0,0) .. controls (\bx,-0.5) and (0.7*\bx,-0.9) .. (0.6*\bx,-1.2);
+    }
+
+    \draw[->, thin] (0,0) -- (2.7,0) node[right] {$X$};
+    \draw[->, thin] (0,0) -- (0,1.95) node[above] {$T$};
+    \node[fill=white, inner sep=0.8pt] at (0.95,0.22) {$\mathrm{I}$};
+    \node[fill=white, inner sep=0.8pt] at (-0.95,0.22) {$\mathrm{I}'$};
+    \node[fill=white, inner sep=0.8pt] at (0.22,0.75) {$\mathrm{II}$};
+    \node[fill=white, inner sep=0.8pt] at (0.22,-0.75) {$\mathrm{II}'$};
+    \node[above, font=\tiny] at (0,1.25) {Future singularity $r=0$};
+    \node[below, font=\tiny] at (0,-1.25) {Past singularity $r=0$};
+  \end{scope}
+\end{tikzpicture}

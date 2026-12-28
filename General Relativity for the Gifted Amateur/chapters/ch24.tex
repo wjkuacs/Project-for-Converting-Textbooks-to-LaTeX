@@ -1,0 +1,350 @@
+\chapter{Photons in the Schwarzschild geometry}
+\setcounter{grnote}{0}
+
+\noindent\textit{Music is the arithmetic of sounds as optics is the geometry of light.}\\
+\null\hfill --- Claude Debussy (1862--1918)
+
+In Newtonian gravitation, as we have described it, the photon does not interact with the gravitational field and so the paths of all photons in free space are straight lines.\footnote{In cylindrical polar coordinates, straight lines have the equation
+\[
+  u = \frac{1}{r} = -\frac{m\cos\theta - \sin\theta}{c},
+\]
+where $m$ is the gradient and $c$ the intercept on the $y$-axis.} There had, however, been predictions of the bending of starlight around massive objects, notably by Johann Soldner\footnote{Johann Georg von Soldner (1776--1833). Other neglected predictions of gravitational effects on light rays were made by Henry Cavendish (1731--1810), John Michell (1724--1793) and Newton himself. Michell in particular has been described as one of the greatest unsung scientific heroes of all time, and was also the first person to suggest the existence of black holes, to explain the existence of double stars in terms of gravitation, and to apply statistics to cosmology.} who used Newton's corpuscular theory of light to predict that starlight passing close to the Sun would cause an apparent shift in the position of stars of around $0.8$ arc seconds. In this chapter, we see what general relativity has to say about the gravitational interaction of light and matter.
+
+\begin{example}
+So why should light rays be affected by gravity? To get an idea, we consider a static, diagonal metric. For the world line of a light ray, we have $0 = c^2 g_{00}\,\mathrm{d}t^2 + g_{ij}\,\mathrm{d}x^i\,\mathrm{d}x^j$, or
+\begin{equation}
+  -c^2 g_{00} = g_{ij}\frac{\mathrm{d}x^i}{\mathrm{d}t}\frac{\mathrm{d}x^j}{\mathrm{d}t} = c'^2.
+  \label{eq:24.2}
+\end{equation}
+That is to say that the speed of light $c'$ determined using the coordinate time varies.\footnote{Since in the weak-field limit we write $\sqrt{-g_{00}} \approx 1 + 2\Phi$, we see that this coordinate speed $c'$ varies with the gravitational potential $\Phi$.} Although the world line of a light ray is a null geodesic in spacetime, it is not necessarily a geodesic in space. In fact, $\sqrt{-g_{00}}$ looks a lot like a refractive index and it can be shown that the spatial part of the trajectory obeys a version of Fermat's principle of least time that says
+\begin{equation}
+  \delta \int \left(\frac{g_{ij}\,\mathrm{d}x^i\,\mathrm{d}x^j}{-g_{00}}\right)^{\frac{1}{2}} = 0.
+  \label{eq:24.3}
+\end{equation}
+This provides at least some justification for the bending of light in a static gravitational field.
+\end{example}
+
+\section{Photon trajectories}
+
+In general relativity, the curvature of spacetime due to the presence of massive objects causes a photon trajectory to be deflected compared to its path in flat spacetime. One immediate complication with understanding the motion of photons is the impossibility of defining a proper time $\tau$. Instead we must make use of an affine parameter $\lambda$ that marks off regular intervals along the world line of the photon. Key to computing the influence of gravitation on light is the observation that photons travel along null geodesics. These are paths whose velocity tangent vector $\bm{u}$ has the property
+\begin{equation}
+  \bm{u}\cdot\bm{u} = g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}\frac{\mathrm{d}x^\nu}{\mathrm{d}\lambda} = 0 \quad (\text{photons}),
+  \label{eq:24.4}
+\end{equation}
+where $\lambda$ is an affine parameter. We can write the null condition for photons in the Schwarzschild geometry in order to derive an equation of motion. Written out in terms of conserved quantities\footnote{The conserved quantities followed from geometric considerations in the last chapter and so apply for photons as well as for massive particles, although we cannot parametrize the world lines of photons with the proper time.} $\tilde{E}$ and $\tilde{L}$, the null condition becomes
+\begin{equation}
+  -\left(1 - \frac{2M}{r}\right)^{-1}\tilde{E}^2 + \left(1 - \frac{2M}{r}\right)^{-1}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + \frac{\tilde{L}^2}{r^2} = 0.
+  \label{eq:24.5}
+\end{equation}
+Multiplying by $(1 - 2M/r)$, dividing by $\tilde{L}^2$ and following the algebra through, we end up with an effective energy equation for photons, just as we had for massive particles. We cast this in the form $\mathcal{E} = \mathcal{T} + W_{\mathrm{eff}}$, where $\mathcal{T}$ is the kinetic-energy-like contribution.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+The effective energy equation for photons is
+\begin{equation}
+  \frac{1}{b^2} = \frac{1}{\tilde{L}^2}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + W_{\mathrm{eff}}(r),
+  \label{eq:24.6}
+\end{equation}
+where $b(\equiv \mathcal{E}^{-1/2}) = \tilde{L}/\tilde{E}$ and there is an effective potential $W_{\mathrm{eff}}$ for photons of
+\begin{equation}
+  W_{\mathrm{eff}}(r) = \frac{1}{r^2}\left(1 - \frac{2M}{r}\right).
+  \label{eq:24.7}
+\end{equation}
+\end{tcolorbox}
+
+So the quantity $1/b^2$ plays the role analogous to total effective energy $\mathcal{E}$, while the role of kinetic energy $\mathcal{T}$ is taken by $(\mathrm{d}r/\mathrm{d}\lambda)^2/\tilde{L}^2$.
+
+\mfig{figures/tikz/fig24_1.tex}{The geometry defining the impact parameter.}{fig:24.1}
+
+\begin{example}
+In order to interpret the physical meaning of $b$, consider the geometry in Fig.~\ref{fig:24.1}. A photon is initially moving parallel to the $x$-axis, a perpendicular distance $d$ away from it, such that $y = d$ at infinity. This defines the \textbf{impact parameter} $d$. Far from any source of curvature the photon moves in a straight line, so for $r \gg 2M$ we have
+\begin{equation}
+  b = \left|\frac{\tilde{L}}{\tilde{E}}\right| = \frac{r^2\,\mathrm{d}\phi/\mathrm{d}\lambda}{\mathrm{d}t/\mathrm{d}\lambda} = r^2\frac{\mathrm{d}\phi}{\mathrm{d}t}.
+  \label{eq:24.8}
+\end{equation}
+At large $r$ we also have $\phi = \sin^{-1}(d/r) \approx d/r$ and $\mathrm{d}r/\mathrm{d}t \approx -1$ so that
+\begin{equation}
+  \frac{\mathrm{d}\phi}{\mathrm{d}t} = \frac{\mathrm{d}\phi}{\mathrm{d}r}\frac{\mathrm{d}r}{\mathrm{d}t} = \frac{d}{r^2}.
+  \label{eq:24.9}
+\end{equation}
+We conclude that $b = d$. That is, $b$ is the impact parameter for a light ray that reaches infinity.
+\end{example}
+
+The definition of $b$ makes sense physically in that the impact parameter is a measure of the angular momentum: it evaluates how far from the origin a trajectory is, but decreases with increasing energy, since there is less scattering of an energetic particle by the gravitational potential compared to one with less energy.
+
+\mfig{figures/tikz/fig24_2.tex}{The relativistic effective potential for photons.}{fig:24.2}
+
+The most important quantity in understanding the trajectories of light rays is the effective potential $W_{\mathrm{eff}}$ which is shown in Fig.~\ref{fig:24.2}. Unlike the analogous case for massive particles, the effective potential is independent of $\tilde{L}$ for photons. Like the relativistic $V_{\mathrm{eff}}$, the potential $W_{\mathrm{eff}}$ has a maximum; this occurs at $r_0 = 3M$ where $W_{\mathrm{eff}}(r_0) = \frac{1}{27M^2}$. When an incoming photon has a large impact parameter, such that $1/b^2 < W(r_0) = 1/27M^2$, then the photon will always be deflected by the potential. However, if an incoming photon has a small enough impact parameter such that $1/b^2 > W(r_0)$ then the photon will spiral in towards $r = 0$ where it is destroyed. Also unlike both the relativistic and Newtonian effective potentials for massive particles, $W_{\mathrm{eff}}$ has no local minimum, so we should not expect any stable circular orbits for photons. However, at the maximum at $r_0$ circular orbits of light are possible, with impact parameter $b^2 = 27M^2$, in a region of space called the \textbf{photon sphere}. Since this solution lies at the maximum of $W_{\mathrm{eff}}$ these trajectories are unstable.
+
+Using the same techniques as we employed for massive particles, we can come up with an equation of motion for the photons, again using the variable $u = M/r$.
+
+\begin{example}
+Let's examine light rays in the $\theta = \pi/2$ plane so we have that $u^\theta = 0$. The equation providing the trajectory (the change in radius with $\phi$) is given by
+\begin{equation}
+  \frac{\mathrm{d}r}{\mathrm{d}\phi} = \frac{\mathrm{d}r}{\mathrm{d}\lambda}\frac{\mathrm{d}\lambda}{\mathrm{d}\phi} = \frac{u^r}{u^\phi}.
+  \label{eq:24.10}
+\end{equation}
+Since all light rays are null, we have $\bm{u}\cdot\bm{u} = 0$ and so
+\begin{equation}
+  g_{tt}(u^t)^2 + g_{rr}(u^r)^2 + g_{\phi\phi}(u^\phi)^2 = 0,
+  \label{eq:24.11}
+\end{equation}
+or, dividing through by $(u^\phi)^2$, we find
+\begin{equation}
+  g_{tt}\frac{(u^t)^2}{(u^\phi)^2} + g_{rr}\left(\frac{\mathrm{d}r}{\mathrm{d}\phi}\right)^2 + g_{\phi\phi} = 0.
+  \label{eq:24.12}
+\end{equation}
+The first term can be rewritten\footnote{This step involves a little rearrangement of the indices:
+\[
+  g_{tt}\frac{(u^t)^2}{(u^\phi)^2} = \frac{g^{tt}(u_t)^2}{(g^{\phi\phi})^2(u_\phi)^2}.
+\]} using $(u_t/u_\phi)^2 = 1/b^2$. On inserting the metric components, we have
+\begin{equation}
+  \left(\frac{\mathrm{d}r}{\mathrm{d}\phi}\right)^2 = \left(1 - \frac{2M}{r}\right)\left[\frac{1}{b^2}\left(1 - \frac{2M}{r}\right)^{-1} r^4 - r^2\right].
+  \label{eq:24.13}
+\end{equation}
+Now introduce the variable $u = M/r$ and find
+\begin{equation}
+  \frac{M^2}{u^4}\left(\frac{\mathrm{d}u}{\mathrm{d}\phi}\right)^2 = (1 - 2u)\left[\frac{1}{b^2}(1 - 2u)^{-1}\left(\frac{M}{u}\right)^4 - \left(\frac{M}{u}\right)^2\right],
+  \label{eq:24.14}
+\end{equation}
+or
+\begin{equation}
+  \left(\frac{\mathrm{d}u}{\mathrm{d}\phi}\right)^2 = \frac{M^2}{b^2} - u^2 + 2u^3.
+  \label{eq:24.15}
+\end{equation}
+Differentiating this latter equation, we find an equation of motion
+\begin{equation}
+  \left(\frac{\mathrm{d}^2 u}{\mathrm{d}\phi^2}\right) + u = 3u^2.
+  \label{eq:24.16}
+\end{equation}
+The Newtonian analogue of this equation can be extracted from eqn~(20.33) by setting $m = 0$, yielding $u'' + u = 0$. The right-hand side of eqn~\eqref{eq:24.16} therefore provides the relativistic correction.
+\end{example}
+
+The equation of motion allows us to evaluate how light rays are deflected by gravitation. In fact, this effect is the second of our classical solar-system tests of general relativity. The geometry for light deflection is shown in Fig.~\ref{fig:24.3}.
+
+\mfig{figures/tikz/fig24_3.tex}{The geometry for the deflection of a photon.}{fig:24.3}
+
+\begin{example}
+Consider the equation of motion. In the limit $M/b \ll 1$, we expect the straight line solution
+\begin{equation}
+  u_0 = \frac{M}{b}\sin\phi,
+  \label{eq:24.17}
+\end{equation}
+which solves the Newtonian equation $u_0'' + u_0 = 0$. We can expand the equation of motion in terms of perturbations to this straight line as $u(\phi) \approx u_0(\phi) + u_1(\phi)$. Doing this in eqn~\eqref{eq:24.16}, we find
+\begin{align}
+  u_1'' + u_1 \approx 3u_0^2 &= 3\left(\frac{M}{b}\right)^2\sin^2\phi \label{eq:24.18} \\
+  &= \frac{3}{2}\left(\frac{M}{b}\right)^2(1 - \cos 2\phi), \label{eq:24.19}
+\end{align}
+where we have retained only the largest term on the right (i.e.\ $u_0$) in the first of these expressions. The solution to this equation is given by
+\begin{equation}
+  u_1 = \frac{1}{2}\left(\frac{M}{b}\right)^2(3 + \cos 2\phi),
+  \label{eq:24.20}
+\end{equation}
+so that we have a trajectory given by
+\begin{equation}
+  u \approx \left(\frac{M}{b}\right)\sin\phi + \frac{1}{2}\left(\frac{M}{b}\right)^2(3 + \cos 2\phi).
+  \label{eq:24.21}
+\end{equation}
+\end{example}
+
+A deflection angle can be found by calculating the two angles for which $u = 1/r = 0$. We find $u = 0$ for
+\begin{equation}
+  2\sin\phi \approx -\left(\frac{M}{b}\right)(3 + 2\cos\phi).
+  \label{eq:24.22}
+\end{equation}
+Angles that approximately satisfy this condition are found at $\phi \approx -2(M/b)$ and $\phi \approx \pi + 2(M/b)$. Our conclusion is that the total deflection angle $\Delta\phi$ for light is therefore $4M/b$.
+
+\mfig{figures/tikz/fig24_4.tex}{An illustration of how curved space bends starlight around the Sun.}{fig:24.4}
+
+\begin{example}
+For light that just grazes the Sun,\footnote{The solar radius is usually taken to be $\approx 696{,}000\ \mathrm{km}$.} we have $b = 6.9 \times 10^8\ \mathrm{m}$ and we compute a deflection (with constants restored) of
+\begin{equation}
+  \Delta\phi = \frac{4GM}{c^2 b} \approx 8.6 \times 10^{-6}\ \mathrm{rad},
+  \label{eq:24.23}
+\end{equation}
+which is equivalent to a prediction of $1.8$ arc seconds (around twice Soldner's prediction based on Newtonian corpuscular theory). This was the prediction of general relativity that was tested by Arthur Eddington's 1919 observation of the shift in stellar positions during a solar eclipse, when starlight that had passed close to the Sun would become temporarily visible.\footnote{For an account of the history, see J.\ Earman and C.\ Glymour, \emph{Historical Studies in the Physical Sciences} \textbf{11}, 175 (1980).} The expedition gave measurements that agreed with the prediction within estimated experimental uncertainties. This made Einstein an internationally celebrated figure. Some later analyses of the Eddington results have questioned the systematic errors involved in the measurements. Later high-precision measurements using radio sources have confirmed that the measured shifts are in excellent agreement with the predictions of general relativity (and the picture shown in Fig.~\ref{fig:24.4} is a common way of illustrating the effect).
+\end{example}
+
+\mfig{figures/tikz/fig24_5.tex}{(a) Light bent by a gravitating mass is not focussed to a point. (b) An `Einstein ring' is formed by the deflection of light originating from a source $s$ around a mass at $\ell$. The trajectory of the light is such that an observer at $O$ will trace the rays back via straight lines to form the circular image in the same plane as $s$.}{fig:24.5}
+
+The deflection of light rays due to gravity allows us to treat gravitating masses a little like lenses. However, as discussed in the next example, the analogy is not an exact one.
+
+\begin{example}
+Consider the setup in Fig.~\ref{fig:24.5}(a) where light coming from infinity is bent by a gravitating mass at $\ell$ to reach the observer. Working in the small-angle approximation, light is detected a distance $D$ from $\ell$ where $D = b/\theta$. The deflection angle $\theta$ for a gravitating mass $M$ is $4M/b$ and so we obtain
+\begin{equation}
+  D = b^2/4M.
+  \label{eq:24.24}
+\end{equation}
+This shows that the light rays are focussed down to different points depending on how far they are from the axis. They are not, therefore, focussed down to a point. This is examined further in the exercises.
+\end{example}
+
+In the case that the source, lens, and observer are all in a line, the image takes the form of a ring,\footnote{The consequences of this are examined in the exercises.} known as the \textbf{Einstein ring}, as demonstrated in Fig.~\ref{fig:24.5}(b).
+
+\section{Looking around}
+
+The passage of light rays in a gravitational field determines what observers can see. To investigate this we must consider the momentum of photons. Recall that owing to photons being massless, the components of the photon momentum vector in flat spacetime are related to the velocity components of the photon via $p^\mu = E u^\mu$, where $E$ is the photon energy. Our first task is to update this for the curved spacetime we experience in the Schwarzschild geometry.
+
+\begin{example}
+A momentum vector $\bm{p}$ for a particle of mass $m$ has components in the coordinate frame of
+\begin{equation}
+  p^\mu = m\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau} = m\frac{\mathrm{d}x^\mu}{\mathrm{d}t}\frac{\mathrm{d}t}{\mathrm{d}\tau} = m\frac{\mathrm{d}x^\mu}{\mathrm{d}t}u^t.
+  \label{eq:24.25}
+\end{equation}
+For motion in the Schwarzschild geometry, we have
+\begin{equation}
+  \tilde{E} = \left(1 - \frac{2M}{r}\right)u^t,
+  \label{eq:24.26}
+\end{equation}
+and so we can write
+\begin{equation}
+  p^\mu = \left(1 - \frac{2M}{r}\right)^{-1} m\tilde{E}\frac{\mathrm{d}x^\mu}{\mathrm{d}t}.
+  \label{eq:24.27}
+\end{equation}
+The quantity $m\tilde{E}$ is the energy of the particle at infinity. If we write this quantity as $\varepsilon$ we have an expression
+\begin{equation}
+  p^\mu = \left(1 - \frac{2M}{r}\right)^{-1}\varepsilon\frac{\mathrm{d}x^\mu}{\mathrm{d}t}.
+  \label{eq:24.28}
+\end{equation}
+This is well defined in the limit $m \to 0$ and so is suitable as a definition of the momentum components for the photon. The price we have paid is the inclusion of the coordinate $t$. In a coordinate system $(t, r, \theta, \phi)$, the momentum components become
+\begin{equation}
+  \begin{array}{ll}
+    p^t = \varepsilon\left(1 - \frac{2M}{r}\right)^{-1}, & p^r = \varepsilon\left(1 - \frac{2M}{r}\right)^{-1}\frac{\mathrm{d}r}{\mathrm{d}t}, \\[6pt]
+    p^\theta = 0, & p^\phi = \varepsilon\left(1 - \frac{2M}{r}\right)^{-1}\frac{\mathrm{d}\phi}{\mathrm{d}t}.
+  \end{array}
+  \label{eq:24.29}
+\end{equation}
+We also have $b = r^2(1 - 2M/r)^{-1}\mathrm{d}\phi/\mathrm{d}t$ and, from the null condition for photons, we can write
+\begin{equation}
+  0 = -\left(1 - \frac{2M}{r}\right) + \left(1 - \frac{2M}{r}\right)^{-1}\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2 + r^2\left(\frac{\mathrm{d}\phi}{\mathrm{d}t}\right)^2,
+  \label{eq:24.30}
+\end{equation}
+or
+\begin{equation}
+  1 = \left(1 - \frac{2M}{r}\right)^{-2}\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2 + \left(1 - \frac{2M}{r}\right)\frac{b^2}{r^2},
+  \label{eq:24.31}
+\end{equation}
+which gives us an expression for $\mathrm{d}r/\mathrm{d}t$. Collecting these facts, the final result for the momentum components of light is
+\begin{equation}
+  \begin{array}{ll}
+    p^t = \varepsilon\left(1 - \frac{2M}{r}\right)^{-1}, & p^r = \pm\varepsilon\left[1 - \frac{b^2}{r^2}\left(1 - \frac{2M}{r}\right)\right]^{\frac{1}{2}}, \\[6pt]
+    p^\theta = 0, & p^\phi = \varepsilon\frac{b}{r^2}.
+  \end{array}
+  \label{eq:24.32}
+\end{equation}
+\end{example}
+
+\mfig{figures/tikz/fig24_6.tex}{The geometry for photons emitted from a point at radius $r$.}{fig:24.6}
+
+\mfig{figures/tikz/fig24_7.tex}{A photon with $1/b^2 > W_{\mathrm{eff}}(r_0)$ will spiral into the origin of the coordinate system.}{fig:24.7}
+
+The geometry for photons emitted from a point at some radius $r$ is shown in Fig.~\ref{fig:24.6}. The most striking thing here is that photons emitted beyond a particular angle $\psi$ will have $(1/b^2) > W(r_0)$ (see Fig.~\ref{fig:24.7}) and will therefore spiral into the origin, where they are destroyed. The function $\sin\psi$ equals the sideways component of the coordinate velocity of the photon. Referring to the figure, we see that, in the observer's local frame, this can be written as
+\begin{equation}
+  \sin\psi = \frac{u^{\hat{\phi}}}{u^{\hat{t}}} = \frac{p^{\hat{\phi}}}{p^{\hat{t}}},
+  \label{eq:24.33}
+\end{equation}
+where, in the second step, we've used $p^{\hat{\mu}} = E u^{\hat{\mu}}$ in the local frame. In order to use this, we need the conventional vielbein components for an orthonormal frame\footnote{The vielbein components for $\theta = \pi/2$ are
+\begin{align*}
+  (\bm{e}_t)^{\hat{t}} &= \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}, \\
+  (\bm{e}_r)^{\hat{r}} &= \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}}, \\
+  (\bm{e}_\theta)^{\hat{\theta}} &= r, \\
+  (\bm{e}_\phi)^{\hat{\phi}} &= r.
+\end{align*}} to shift components via
+\begin{equation}
+  \sin\psi = \frac{(\bm{e}_\phi)^{\hat{\phi}} p^\phi}{(\bm{e}_t)^{\hat{t}} p^t}.
+  \label{eq:24.34}
+\end{equation}
+Plugging in from the previous example we have
+\begin{equation}
+  \sin\psi = \frac{b}{r}\left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}.
+  \label{eq:24.35}
+\end{equation}
+The geometry is such that if the angle $\psi$ is greater than a critical angle $\psi_{\mathrm{c}}$ then $1/b^2 > W(r_0)$ and the photon will spiral into the origin. This critical angle occurs when $1/b^2 = W(r_0)$, or $b = \sqrt{27}\,M$. [When the equality holds we expect the photons to (unstably) orbit the central mass.] Substituting, we conclude that those photons with angles greater than $\sin\psi_{\mathrm{c}} = (\sqrt{27}\,M/r)(1 - 2M/r)^{\frac{1}{2}}$ are condemned to fall into the central mass, where they are destroyed. Photons with angles $\psi < \psi_{\mathrm{c}}$ escape, but as the radius $r$ decreases, more and more of the photons are captured since the critical angle becomes smaller. The critical angle vanishes for $r = 2M$ and all photons are captured.
+
+The Schwarzschild geometry is invariant with respect to time reversal. That is, if we play a film of the trajectories in reverse, the geometry is unchanged and so this same physics largely applies to the photons received by an observer at position $r$. The exception is the behaviour of those photons that were destroyed by spiralling into the origin: when we play the film backwards, these photons are not emitted and that part of space at angles $\psi > \psi_{\mathrm{c}}$ is black. We will see the consequence of this in the next chapter, whose subject is black holes.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item Photons are deflected by gravitating objects in general relativity.
+  \item An effective-energy equation allows deflection to be calculated.
+  \item The deflection of light by gravitating stars is one of the classical tests of general relativity. The theory predicts results in excellent agreement with experiment.
+\end{itemize}
+\end{tcolorbox}
+
+It is useful at this stage to summarize the equations for motion in the Schwarzschild geometry for massive particles and for photons, where we assume the motion takes place in the equatorial plane.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Massive particles}} \\
+\midrule
+Useful constants & $\tilde{E} = \left(1 - \frac{2M}{r}\right)\frac{\mathrm{d}t}{\mathrm{d}\tau}$ \\[6pt]
+                 & $\tilde{L} = r^2\frac{\mathrm{d}\phi}{\mathrm{d}\tau}$ \\[6pt]
+$\dfrac{\mathrm{d}r}{\mathrm{d}\tau}$ & $\pm\left[\tilde{E}^2 - \left(1 - \frac{2M}{r}\right)\left(1 + \frac{\tilde{L}^2}{r^2}\right)\right]^{\frac{1}{2}}$ \\[8pt]
+$\dfrac{\mathrm{d}r}{\mathrm{d}t}$ & $\pm\left(1 - \frac{2M}{r}\right)\left[1 - \frac{1}{\tilde{E}^2}\left(1 - \frac{2M}{r}\right)\left(1 + \frac{\tilde{L}^2}{r^2}\right)\right]^{\frac{1}{2}}$ \\[8pt]
+$\dfrac{\mathrm{d}\phi}{\mathrm{d}t}$ & $\dfrac{\tilde{L}}{r^2\tilde{E}}\left(1 - \frac{2M}{r}\right)$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Photons}} \\
+\midrule
+Useful constant & $b = \dfrac{\tilde{L}}{\tilde{E}} = r^2\left(1 - \frac{2M}{r}\right)^{-1}\dfrac{\mathrm{d}\phi}{\mathrm{d}t}$ \\[8pt]
+$\dfrac{\mathrm{d}r}{\mathrm{d}t}$ & $\pm\left(1 - \frac{2M}{r}\right)\left[1 - \left(1 - \frac{2M}{r}\right)\frac{b^2}{r^2}\right]^{\frac{1}{2}}$ \\[8pt]
+$\dfrac{\mathrm{d}\phi}{\mathrm{d}t}$ & $\dfrac{b}{r^2}\left(1 - \frac{2M}{r}\right)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Exercises}
+
+\begin{exercise}
+Confirm eqns~\eqref{eq:24.6} and~\eqref{eq:24.7}.
+\end{exercise}
+
+\begin{exercise}
+Confirm that eqn~\eqref{eq:24.21} solves eqn~\eqref{eq:24.19}.
+\end{exercise}
+
+\begin{center}
+  \input{figures/tikz/fig24_8.tex}
+  \captionof{figure}{Ray diagram for Exercise~24.3, showing a source $s$, a lensing mass $\ell$ and an observer $O$.}
+  \label{fig:24.8}
+\end{center}
+
+\begin{exercise}
+Consider the optical diagram in Fig.~\ref{fig:24.8}.
+\begin{enumerate}[label=(\alph*)]
+  \item Using the small-angle approximation, show that
+  \begin{equation}
+    \theta_{\mathrm{i}} = \theta_{\mathrm{s}} + \frac{\theta_{\mathrm{E}}^2}{\theta_{\mathrm{i}}},
+    \label{eq:24.36}
+  \end{equation}
+  where we have defined the \textbf{Einstein angle} $\theta_{\mathrm{E}}^2 = 4M D_{\ell\mathrm{s}}/D_\ell D_{\mathrm{s}}$.
+  \item Find an expression for the angular size of the Einstein ring for the case that the source is at infinity and the source, lensing mass and observer are collinear.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+A light ray travels along a radial line in a spacetime described by the Robertson--Walker line element
+\begin{equation}
+  \mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left(\frac{\mathrm{d}r^2}{1 - kr^2} + r^2\mathrm{d}\Omega^2\right),
+  \label{eq:24.37}
+\end{equation}
+where $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that, when considering trajectories along the ray, the metric can be rewritten as
+  \begin{equation}
+    \mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\mathrm{d}\chi^2,
+    \label{eq:24.38}
+  \end{equation}
+  where $\chi$ is a function of $r$ only.
+  \item Show that the velocity component $u^\chi$ for this metric can be written as
+  \begin{equation}
+    -u^\chi = \frac{C}{a(t)^2},
+    \label{eq:24.39}
+  \end{equation}
+  where $C$ is a constant.
+  \item Show further that the affine parameter evolves along the light ray according to
+  \begin{equation}
+    \lambda = \int \frac{1}{C}\frac{a(t)^2\,\mathrm{d}r}{(1 - kr^2)^{\frac{1}{2}}}.
+    \label{eq:24.40}
+  \end{equation}
+\end{enumerate}
+\emph{The knowledge of how the affine parameter varies along a geodesic is often useful. See Exercise~26.4 for an example.}
+\end{exercise}

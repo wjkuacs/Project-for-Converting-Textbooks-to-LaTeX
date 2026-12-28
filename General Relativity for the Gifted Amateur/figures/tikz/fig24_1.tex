@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.82, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (-0.2,0) -- (2.9,0) node[right] {$x$};
+  \draw[->, thick] (0,-0.2) -- (0,2.2) node[above] {$y$};
+  \fill (0,0) circle (2.2pt) node[below left] {$M$};
+
+  % Incoming photon path deflected around M
+  \draw[thick, ->] (2.6, 1.05) .. controls (1.2, 1.05) and (0.2, 0.95) .. (-0.35, 0.35)
+    .. controls (-0.75, -0.1) and (-1.05, -0.65) .. (-1.35, -1.25);
+  % Arrow along incoming top segment
+  \draw[->, thick] (2.2,1.05) -- (1.15,1.05);
+
+  % Impact parameter d
+  \draw[<->, thin] (2.15, 0) -- (2.15, 1.05) node[midway, right] {$d$};
+
+  % Position vector r and angle phi
+  \draw[thin] (0,0) -- (1.55, 1.03);
+  \draw[->, thin] (0.55,0) arc (0:33:0.55);
+  \node at (0.78, 0.22) {$\phi$};
+\end{tikzpicture}

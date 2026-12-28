@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\scriptsize]
+  % Closed timelike loop with tilted light cones tangent to the curve
+  \draw[very thick, blue!70!black] (0,0) ellipse (1.55 and 0.95);
+  \foreach \ang in {0,60,120,180,240,300} {
+    \begin{scope}[shift={({1.55*cos(\ang)},{0.95*sin(\ang)})}, rotate={\ang}]
+      \fill[gray!30] (0,0) -- (-0.32,-0.22) -- (-0.32,0.22) -- cycle;
+      \fill[gray!60] (0,0) -- (0.32,-0.22) -- (0.32,0.22) -- cycle;
+      \draw[thin] (-0.32,-0.22) -- (0.32,0.22);
+      \draw[thin] (-0.32,0.22) -- (0.32,-0.22);
+    \end{scope}
+  }
+\end{tikzpicture}

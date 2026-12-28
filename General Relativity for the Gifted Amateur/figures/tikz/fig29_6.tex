@@ -1,0 +1,47 @@
+\begin{tikzpicture}[scale=0.80, font=\scriptsize]
+  % Equatorial slice light-cone structure of Kerr geometry
+  % Ergosphere shaded annulus
+  \fill[gray!28] (0,0) circle (2.0);
+  \fill[white] (0,0) circle (1.42);
+  \draw[thick] (0,0) circle (2.0);
+  \draw[thick] (0,0) circle (1.42);
+  \draw[thick] (0,0) circle (0.78);
+  % Singularity inner ring
+  \draw[thick] (0,0) circle (0.28);
+
+  % Light circles (cross-sections of future light cones dragged by rotation)
+  % Outside ergosphere: centered on base point
+  \foreach \ang in {10, 170, 215, 315} {
+    \fill (\ang:2.42) circle (1.1pt);
+    \draw[thin] (\ang:2.42) circle (0.14);
+  }
+  % On stationary limit: tangent to circle, shifted counter-clockwise
+  \foreach \ang in {35, 145, 255, 335} {
+    \fill (\ang:2.0) circle (1.1pt);
+    \draw[thin] ({\ang+5}:2.0) circle (0.14);
+  }
+  % Inside ergosphere: shifted fully in direction of rotation
+  \foreach \ang in {85, 200} {
+    \fill (\ang:1.70) circle (1.1pt);
+    \draw[thin] ({\ang+8}:1.68) circle (0.14);
+  }
+  % On outer horizon r_+
+  \foreach \ang in {115, 285} {
+    \fill (\ang:1.42) circle (1.1pt);
+    \draw[thin] ({\ang+8}:1.30) circle (0.13);
+  }
+  % Inside r_-
+  \foreach \ang in {60, 180, 290} {
+    \fill (\ang:0.54) circle (1.1pt);
+    \draw[thin] ({\ang+15}:0.44) circle (0.12);
+  }
+
+  % Labels
+  \node[rotate=90, font=\tiny] at (-1.72, 0.05) {ergosphere};
+  \node[rotate=90, font=\tiny] at (-1.22, -0.05) {$r=r_+$};
+  \node[rotate=90, font=\tiny] at (-0.60, -0.05) {$r=r_-$};
+  \node[above right, font=\tiny] at (1.55, 1.85) {singularity};
+  \draw[->, thin] (1.62, 1.82) -- (0.20, 0.22);
+  \node[below, font=\tiny] at (0.35, -2.25) {stationary limit surface};
+  \draw[->, thin] (1.1, -2.18) -- (1.15, -1.68);
+\end{tikzpicture}

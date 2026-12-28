@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.88, >=stealth, font=\small]
+  % (a) Observer A sees B in front and C behind
+  \begin{scope}[shift={(-1.55,0)}]
+    \node[above left] at (-1.05,1.05) {(a)};
+    \draw[thick] (0,0) circle (1.05);
+    \fill (1.05,0) circle (1.8pt) node[left=2pt] {A};
+    \fill (0.35,0.99) circle (1.8pt) node[below left=1pt] {B};
+    \fill (-0.96,-0.42) circle (1.8pt) node[right=2pt] {C};
+    \draw[->, thick, blue!70!black] (0.35,0.99) arc (70.5:6:1.05);
+    \draw[->, thick, red!70!black] (-0.96,-0.42) arc (203.5:354:1.05);
+  \end{scope}
+
+  % (b) Light traverses the whole closed universe back to A
+  \begin{scope}[shift={(1.55,0)}]
+    \node[above left] at (-1.05,1.05) {(b)};
+    \draw[thick] (0,0) circle (1.05);
+    \fill (1.05,0) circle (1.8pt) node[left=2pt] {A};
+    \draw[->, thick, blue!70!black] (1.05,0) arc (0:353:0.93);
+  \end{scope}
+\end{tikzpicture}

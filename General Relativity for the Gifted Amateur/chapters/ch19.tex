@@ -1,0 +1,410 @@
+\chapter{Causality, infinity, and horizons}
+\label{ch:causality}
+
+\begin{quote}
+\itshape
+I cannot help it; --- in spite of myself, infinity torments me.
+\begin{flushright}
+--- Alfred de Musset (1810--1857)
+\end{flushright}
+\end{quote}
+
+\begin{quote}
+\itshape
+Space is almost infinite. As a matter of fact, we think it is infinite.
+\begin{flushright}
+--- Dan Quayle (1947--)
+\end{flushright}
+\end{quote}
+
+We have now seen several examples of the universes predicted by Einstein's equation. In this chapter, we ask if there's a general way to understand the spacetime structure of these universes and the consequences of this on the observations that are made by observers. We shall call this the spacetime's \textbf{causal structure}.
+
+\begin{grtip}
+This is a mathematical chapter dealing with the treatment of infinities. Readers eager to explore more of the mechanics of general relativity can skip it on a first reading.
+\end{grtip}
+
+In order to discuss causal structure, we need to be able to identify what is in the future and what is in the past. Technically, this involves being able to consistently classify vectors into those that point forward in time and those that point backwards, just as we can do in flat Minkowski spacetime [a single point of which is shown in Fig.~\ref{fig:19.1}(a)]. A spacetime is said to be \textbf{time-orientable} if this is possible. [Examples of orientable and non-orientable spacetimes are shown in Fig.~\ref{fig:19.1}(b,c).] In practice, we might try to work out which direction coincides with an increase of entropy and assign that as the forward time direction.
+
+\mfig{figures/tikz/fig19_1.tex}{(a)~A light cone in Minkowski space distinguishes past from future. (b)~In an orientable spacetime (here think of wrapping this sheet of spacetime around into a cylinder by identifying the left and right sides), we can uniquely identify future-pointing and past-pointing directions. (c)~In a non-orientable spacetime, there is no way of uniquely determining a future direction and a past direction.}{fig:19.1}
+
+The idea that no signal can propagate faster than light sets strong limitations on matters related to causality. If some event causes another to occur then these two events must have a time ordering in which the cause precedes the effect. In addition, the spacetime interval between the events must be null or timelike. As a result, a particle can only influence points that appear inside its local forward light cone (and it cannot therefore itself appear outside this light cone), and can only be influenced by events in its local backward light cone. In a curved spacetime where light cones tip over due to the curvature, we saw in Chapter~5 that light cones can be drawn at each point along a world line, with the resulting light-cone structure telling us about the limitations imposed by causality. The only way that causality could be violated is if a timelike curve were to close, forming a timelike loop as shown in Fig.~\ref{fig:19.2}. In this case, a particle could always remain in its local forward light cone, but meet itself again at some event in its history. That is to say, we would have the science fiction conceit that (i)~an observer's future could become their past, and (ii)~the observer could conceivably influence their past, causing all manner of contradictions (e.g.\ killing one's ancestors). Fortunately, there are very few regions of spacetime that can support timelike loops;\footnote{We shall meet some, for example, in the interior of certain types of black hole.} instead, timelike curves are generally open, joining events far in the past to events far in the future, allowing us to distinguish past and future owing to the orientation of the light cones along the curve.
+
+\mfig{figures/tikz/fig19_2.tex}{Closed timelike curves.}{fig:19.2}
+
+In addition to causality, when we investigate which events can possibly occur, we are also forced to understand what we mean by \textbf{infinity}: the limiting behaviour over large intervals of spacetime. What does it mean for a signal to come from very far, or infinitely far, away? If we wait long enough, can we potentially receive signals from the entire universe? Do we have an unlimited realm of influence or, even if we wait forever, are there regions of the universe we cannot, even in principle, contact with a light signal? In this and future chapters, it will become clear that the answers to these questions depend on the large-scale structure of spacetime and, in general, our domain of influence as observers is limited. Just as the horizon on the skyline marks the boundary between those parts of the world we can see and those we cannot, we shall identify \textbf{horizons} that divide events in spacetime into those that observers can access and those they cannot.
+
+One thing we have largely neglected so far in our discussion of the model universes is the presence and nature of infinities. In this chapter, we introduce a toolkit for understanding infinity that was developed in the 1960s, largely by Roger Penrose.\footnote{Roger Penrose (1931--). His influence in modern general relativity is difficult to overstate, including contributions to the theory of singularities and the physics of black holes for which he was awarded the Nobel Prize in Physics in 2020.} This involves classifying different types of infinity according to whether they represent the limiting behaviour of null, timelike, or spacelike curves. In order to understand infinities, we use coordinate transformations to map infinities back to finite coordinates. We then compare the structure of the resulting metrics using the idea of \textbf{conformal structure}.\footnote{Conformal transformations are those that locally preserve angles.} This allows us to remove some of the extraneous geometrical baggage in our descriptions and simply analyse the topology of the universes via their conformal structure.
+
+\begin{grtip}
+Topology, the study of those properties of shapes or spaces that are preserved despite deformations, is introduced in Appendix~C.
+\end{grtip}
+
+In this spirit, the conformal structure can be presented using a \textbf{Penrose diagram}, which is a cartoon of the infinities in a space that presents their causal consequences.\footnote{These are sometimes known as Penrose--Carter diagrams, also crediting Brandon Carter (1942--). Carter also contributed to the proof of the no-hair theorem described in Chapter~29, and named the anthropic principle.} Although the origin of the mathematical tricks used to generate Penrose diagrams can sometimes look obscure, the idea is simple: a Penrose diagram represents all of spacetime in a two-dimensional sketch. Its boundaries are the infinities and light travels along lines at $45^\circ$ to the vertical, making the light-cone structure look like that of flat space. Let's make a start investigating infinities in spacetime.
+
+\section{Penrose diagrams}
+
+The first tool we shall need is a method of comparing model universes. We are interested in the causal structure of our models, encoded in the arrangement of light cones. We therefore seek a method to compare metrics that preserves this light-cone structure, and hence also the causal structure of the universe. This is where conformal structure comes in.
+
+Two metrics $\bm{g}$ and $\hat{\bm{g}}$ are said to be \textbf{conformally related} if
+\begin{equation}
+\hat{\bm{g}}(x) = \Omega(x)^2 \bm{g}(x),
+\end{equation}
+for some differentiable function of spacetime coordinates $\Omega(x)$, known as a \textbf{conformal factor}. This allows us to write
+\begin{equation}
+\frac{\hat{\bm{g}}(\bm{x},\bm{y})}{\hat{\bm{g}}(\bm{v},\bm{w})} = \frac{\bm{g}(\bm{x},\bm{y})}{\bm{g}(\bm{v},\bm{w})},
+\end{equation}
+for vectors $\bm{x},\bm{y},\bm{v}$ and $\bm{w}$. With these definitions, both (i)~the angles between vectors,\footnote{The cosine angle between vectors $\bm{x}$ and $\bm{y}$ is defined in terms of the metric as
+\[\frac{\bm{g}(\bm{x},\bm{y})}{|\bm{g}(\bm{x},\bm{x})\bm{g}(\bm{y},\bm{y})|^{\frac{1}{2}}}.\]} and (ii)~the ratios of the magnitudes of vectors, are identical for two conformally related metrics.\footnote{See exercises.} A null vector in a metric therefore remains null in a conformally related metric, so the light-cone structure of the spacetime described by both metrics is identical. We conclude that using this idea of conformally related metrics to compare the structure of spacetimes allows us to investigate the causal structure and infinities in our cosmological models.
+
+\mfig{figures/tikz/fig19_3.tex}{A conformal representation of the hyperbolic plane.}{fig:19.3}
+
+\begin{example}
+We have met hyperbolic spacetimes several times. In the hyperbolic (sometimes called Lobachevskian) geometry, Euclid's parallel postulate fails and the internal angles of triangles sum to less than $\pi$. The hyperbolic plane is represented using the Poincar\'e disc in Fig.~\ref{fig:19.3}, a mathematical image inspired by the famous woodcut by M.~C.~Escher (1898--1972). Notice how the straight lines of this geometry all meet the circular boundary at right angles, and each black triangle is in an equivalent environment to every other. The representation shown in this figure is a conformal one, which ensures that all of the angles in the triangles are maintained throughout the picture.
+\end{example}
+
+\mfig{figures/tikz/fig19_4.tex}{A simple representation of Minkowski spacetime with a radial coordinate $r$ and a time coordinate $t$. Horizontal lines are spacelike surfaces. Vertical lines are timelike surfaces. The diagonal lines (dotted) are null surfaces, on which photons can travel.}{fig:19.4}
+
+Before ploughing into the details of conformal transformations, let's start to think intuitively about spacetime, and start with flat Minkowski spacetime. We suppress two angular coordinates, leaving a radial coordinate $r$ and a time coordinate $t$, allowing us to represent Minkowski space on a two-dimensional half-plane ($r \geq 0$), as shown in Fig.~\ref{fig:19.4}. In such a diagram, horizontal lines represent spacelike surfaces; vertical lines represent timelike surfaces; diagonal lines lying at $45^\circ$ to the vertical (shown dotted in Fig.~\ref{fig:19.4}) are null surfaces, on which photons can travel.
+
+Buzz Lightyear may have said `To Infinity, and beyond!', but where exactly is infinity? Standing at the origin in our Minkowski diagram, we can identify five distinct types of infinity. These are shown in Fig.~\ref{fig:19.5}(a), and we will go through them carefully in turn:
+\begin{itemize}
+  \item Standing at the origin, we can think about the far, far future. What will happen as time goes to infinity at our present location? This is a future we can potentially influence, as it falls within our light cone. We will label this point $i^+$ and call it \textbf{future timelike infinity}.
+  \item Similarly, we can ask where we came from in the far, far past. In flat Minkowski spacetime, there is no Big Bang. The Universe was always here and so out there in the distant past, shown by the downward arrows in Fig.~\ref{fig:19.5}(a), is a point we will label $i^-$, the \textbf{past timelike infinity}.
+  \item We can also identify a region far away from us in a spatial sense, out at infinite distance. This region has no causal connection to us, since light would never reach us from this distance, and so we will label this point $i^0$ and call it \textbf{spacelike infinity}.
+  \item What if we send light rays out from around the origin? They will travel on lines at $45^\circ$ to the horizontal and will end up in the region indicated by the arrows travelling towards a surface labelled\footnote{The symbol $\mathscr{I}^+$ is a script I and is pronounced `scri plus', when said out loud.} $\mathscr{I}^+$, known as \textbf{future null infinity}.
+  \item We can also receive light signals from a surface $\mathscr{I}^-$ called \textbf{past null infinity}.
+\end{itemize}
+
+\mfig{figures/tikz/fig19_5.tex}{(a)~The different types of infinity in Minkowski spacetime. (b)~The same information, now plotted on a Penrose diagram. All the points in Minkowski space are mapped into the shaded region in the Penrose diagram.}{fig:19.5}
+
+Pointing in the general direction of these five different infinities is not a very grown-up way of dealing with the mathematics. What we want to do is to find a way of mapping infinite Minkowski space into a finite region,\footnote{In other words, we need to find a conformal mapping of the Minkowski spacetime coordinates $(t,r)$ into some new coordinates $(t',r')$ that sends Fig.~\ref{fig:19.5}(a) into Fig.~\ref{fig:19.5}(b).} and this will result in the Penrose diagram shown in Fig.~\ref{fig:19.5}(b). The Penrose diagram has exactly the same information as the Minkowski space picture, but the points at infinity have been mapped to particular points ($i^+, i^0$ and $i^-$) or lines ($\mathscr{I}^+$ and $\mathscr{I}^-$) in the Penrose diagram. The whole of Minkowski space has been squeezed into the shaded region in Fig.~\ref{fig:19.5}(b), which means that the horizontal and vertical lines in Minkowski space are now mapped into curves in the Penrose diagram. The boundary of the shaded region represents the `dangerous' infinities of the Minkowski spacetime, which are now `tamed' (well, at least made finite) in the Penrose diagram.
+
+\mfig{figures/tikz/fig19_6.tex}{The Penrose diagram for Minkowski space showing (a)~timelike surfaces and (b)~spacelike surfaces.}{fig:19.6}
+
+Let's see how particular features in Minkowski space are mapped into the Penrose diagram:
+\begin{itemize}
+  \item Vertical lines in Minkowski space (the timelike surfaces) are mapped to the curves shown in Fig.~\ref{fig:19.6}(a). Each curve starts at $i^-$ and ends at $i^+$. Since all massive particles follow timelike world lines, we note that every particle's world line must also start at $i^-$ and end at $i^+$.
+  \item Horizontal lines in Minkowski space (the spacelike surfaces) are mapped to the curves shown in Fig.~\ref{fig:19.6}(b). All spacelike geodesics start and end at $i^0$.
+  \item Collecting these two results, the horizontal and vertical lines of Minkowski space (Fig.~\ref{fig:19.4}) become the curves of Fig.~\ref{fig:19.7}(a).
+  \item Light rays from any point in Minkowski space are lines at $\pm 45^\circ$ and our mapping will preserve this feature in the Penrose diagram. Consider first the forward light cone of a point on the vertical axis ($r' = 0$). Outgoing, future-directed rays meet the surface $\mathscr{I}^+$ as shown in Fig.~\ref{fig:19.7}(b). Incoming, future-directed rays meet the vertical axis. However, since the diagram is symmetric about the vertical axis when considered in three dimensions, the forward light cone from any point meets some part of the boundary at $\mathscr{I}^+$. Similarly, all rays forming the backward light cone meet the surface $\mathscr{I}^-$. Thus, we conclude that future-directed null geodesics all start on $\mathscr{I}^-$ and end on $\mathscr{I}^+$.
+\end{itemize}
+
+\mfig{figures/tikz/fig19_7.tex}{(a)~The Penrose diagram for Minkowski space is criss-crossed by timelike and spacelike surfaces. (b)~The null surfaces, showing how rays of light travel, remain straight lines and connect $\mathscr{I}^-$ and $\mathscr{I}^+$.}{fig:19.7}
+
+\mfig{figures/tikz/fig19_8.tex}{The Penrose diagram for Minkowski space, showing the backward light cone from point $\mathcal{P}$.}{fig:19.8}
+
+\begin{example}
+Now consider the state of affairs shown in Fig.~\ref{fig:19.8}. The shaded region shows the parts of spacetime from which light signals can reach point $\mathcal{P}$. An observer at $\mathcal{P}$ can only have knowledge of events that have occurred in the shaded region, but has no knowledge of events outside this region. Since all timelike geodesics must end at $i^+$, this implies that in Minkowski space an observer on a timelike geodesic eventually reaches a point where light signals can have reached them from any point in spacetime. It is also the case that the backward light cone from $\mathcal{P}$ always includes $i^-$ and so there are no particles in the Minkowski Universe from whom the observer at $\mathcal{P}$ can't receive light signals if she waits long enough. The observer in Minkowski space can therefore potentially see every particle in the universe.
+\end{example}
+
+Now let's try and work out some of the details of the conformal mapping. As a first step, we express Minkowski space in light-cone coordinates.
+
+\begin{example}
+Minkowski space has the usual metric $\bm{\eta}$ with line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2.
+\end{equation}
+In spherical polar coordinates, this becomes
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+Since we're interested in the light-cone structure, we re-express the metric line element in \textbf{light-cone coordinates}
+\begin{equation}
+u = t - r, \qquad v = t + r,
+\end{equation}
+where $r^2 = x^2 + y^2 + z^2$. In terms of these coordinates, outgoing light rays (which have $r$ increasing and $t$ increasing) are lines of constant $u$, while incoming light rays ($r$ decreasing for increasing time $t$) are lines of constant $v$. If we express the Minkowski metric in light-cone coordinates, we obtain
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}u\,\mathrm{d}v + \frac{1}{4}(v - u)^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+The part of the metric $(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2)$ is simply that of a 2-sphere. If we suppress two dimensions, as we did when discussing Minkowski spacetime, then we can draw the two-dimensional plot of this spacetime shown in Fig.~\ref{fig:19.9}, as long as we interpret each point as representing a 2-sphere of radius $r$.
+\end{example}
+
+\mfig{figures/tikz/fig19_9.tex}{Minkowski spacetime in light-cone coordinates. Each point represents a sphere of radius $r$.}{fig:19.9}
+
+Minkowski space is covered by light-cone coordinates $-\infty < u, v < \infty$, but we want to avoid letting our coordinates go to infinity. Our Penrose diagram will need to be constructed to deal with the structure of spacetime at infinity; the idea is that we would like to be able to grab hold of the metric at infinity and bring it back to finite coordinates where it can be studied. One way of doing this would be to use a function like $\tan^{-1} x$, shown in Fig.~\ref{fig:19.10}. This function allows us to map the whole of the $x$ axis (including $\pm\infty$) to the coordinate range $-\pi/2 \leq y \leq \pi/2$. We attempt this strategy in the next example.
+
+\mfig{figures/tikz/fig19_10.tex}{The function $y = \tan^{-1} x$ can be used to map infinities in $x$ back to an angle-like variable $y$.}{fig:19.10}
+
+\begin{example}
+To examine an infinity in the Minkowski metric $\bm{\eta}$, we could try the simple tactic of using a new coordinate $V = 1/v$, since this maps infinite $v$ to $V = 0$. However, if we try substituting this we end up with a line element for Minkowski space of
+\begin{equation}
+\mathrm{d}s^2 = \frac{1}{V^2}\,\mathrm{d}u\,\mathrm{d}V + \frac{1}{4}\left(\frac{1}{V} - u\right)^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+This metric is still the Minkowski metric $\bm{\eta}$, but in these coordinates it is singular at $V = 0$, where the line element blows up. This first attempt has failed.
+\end{example}
+
+Undeterred, we make a sidestep and consider a new, \textbf{unphysical metric} $\bar{\bm{g}}$ such that
+\begin{equation}
+\bm{\eta} = \frac{1}{V^2}\bar{\bm{g}},
+\end{equation}
+which is to say that the metrics $\bm{\eta}$ and $\bar{\bm{g}}$ are conformally related (i.e.\ $\bar{\bm{g}} = \Omega^2\bm{\eta}$ with a conformal factor $\Omega(x) = V$). As a result, the line element of the unphysical metric is given by $\mathrm{d}\bar{s}^2 = V^2\mathrm{d}s^2$, or
+\begin{equation}
+\mathrm{d}\bar{s}^2 = \mathrm{d}u\,\mathrm{d}V + \frac{1}{4}(1 - uV)^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr),
+\end{equation}
+which is well behaved at $V = 0$.\footnote{Technically, what we have done here is to extend Minkowski space by adding points represented by $V = 0$. Unlike $\eta_{\mu\nu}$, the unphysical metric components $\bar{g}_{\mu\nu}$ can be extended to $V = 0$.} Since the unphysical metric $\bar{\bm{g}}$ and the Minkowski metric $\bm{\eta}$ are related by a conformal transformation, they share the same light-cone structure and so we can equally well study $\bar{\bm{g}}$ as a more convenient alternative to $\bm{\eta}$.
+
+Our strategy is now clear: (i)~use coordinates that map infinities to finite points and then (ii)~identify an unphysical, conformally related metric that does not have any problems with its coordinates. We can then study the unphysical metric since the conformal relationship guarantees it has the same causal structure.
+
+\begin{example}
+The same strategy employed in the last example can be enacted more cleverly by defining $\bar{\bm{g}} = \Omega^2\bm{\eta}$ with
+\begin{equation}
+\Omega^2 = \frac{4}{(1 + v^2)(1 + u^2)}.
+\end{equation}
+Now define $p$ and $q$ by
+\begin{equation}
+v = \tan p, \qquad u = \tan q,
+\end{equation}
+where $-\pi/2 < p < \pi/2$, $-\pi/2 < q < \pi/2$, and $p \geq q$. Using $\sec^2\theta = 1 + \tan^2\theta$, the function $\Omega^2$ becomes $\Omega^2 = 4/(\sec^2 p\sec^2 q)$, and the metric can be rewritten as
+\begin{align}
+\mathrm{d}s^2 &= \sec^2 p\sec^2 q\left[-\mathrm{d}p\,\mathrm{d}q + \frac{1}{4}\sin^2(p - q)\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right] \nonumber\\
+  &= \frac{1}{\Omega^2}\left[-4\,\mathrm{d}p\,\mathrm{d}q + \sin^2(p - q)\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right].
+\end{align}
+We therefore identify the line element $\mathrm{d}\bar{s}^2$ of the unphysical metric $\bar{\bm{g}}$ as being given by
+\begin{equation}
+\mathrm{d}\bar{s}^2 = -4\,\mathrm{d}p\,\mathrm{d}q + \sin^2(p - q)\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+This is the metric whose causal structure can be investigated. The line element $\mathrm{d}\bar{s}^2$ can be reduced to a more familiar form by defining
+\begin{equation}
+t' = p + q, \qquad r' = p - q,
+\end{equation}
+where $-\pi < t' + r' < \pi$, $-\pi < t' - r' < \pi$, and $r' \geq 0$. With this choice of coordinates, the metric becomes
+\begin{equation}
+\mathrm{d}\bar{s}^2 = -(\mathrm{d}t')^2 + (\mathrm{d}r')^2 + \sin^2 r'\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+This is the line element of Universe~8 (the Einstein static Universe, a closed $k = 1$ cosmology) which has a metric line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{d}\chi^2 + \sin^2\chi\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr),
+\end{equation}
+and has spatial hypersurfaces that are all spherical. Specifically, these are 3-spheres covered by the coordinates $0 \leq \chi \leq \pi$, $0 \leq \theta \leq \pi$, $-\pi < \phi \leq \pi$. Since the Einstein model is static, the spheres are unchanging in time.
+\end{example}
+
+\mfig{figures/tikz/fig19_11.tex}{The Einstein static Universe represented as a cylinder to demonstrate its topology. Each circle represents a 3-sphere.}{fig:19.11}
+
+It will turn out that the Einstein Universe will be a very useful model against which to compare our other model spacetimes. Let's therefore attempt to draw Einstein spacetime with its unchanging 3-spheres. Owing to the spherical symmetry of the model, we can suppress two of the spatial dimensions and just consider circles (or 1-spheres) as a function of time. The overall shape or topology of the spacetime manifold now comprises circles of constant radius (representing the 3-spheres) repeated as a function of time. We say that the topology of the manifold is \textbf{cylindrical}. The space can be represented\footnote{This is achieved technically by embedding the cylinder $x^2 + y^2 = 1$ in $(2+1)$-dimensional Minkowski spacetime. The full Einstein Universe is embedded as the cylinder $x^2 + y^2 + z^2 + w^2 = 1$ in $(4+1)$-dimensional Minkowski spacetime (see Appendix~D).} in the diagram shown in Fig.~\ref{fig:19.11}, where $\theta$ and $\phi$ have been suppressed.
+
+\mfig{figures/tikz/fig19_12.tex}{The causal structure of Minkowski space mapped onto a limited region of a larger space. The larger space is the Einstein static Universe.}{fig:19.12}
+
+The last example shows how the whole of Minkowski space can be mapped to a limited region of the Einstein static metric. This allows us to draw a representation of Minkowski space on the cylinder in Fig.~\ref{fig:19.11}. The result is Fig.~\ref{fig:19.12}. The fact that it only covers a limited region means that the boundary of Minkowski space represents the infinities of this space. Strictly, it represents the conformal structure of infinity. The structure in Fig.~\ref{fig:19.12} can be pared down to its bare essentials, and it is this that leads to the Penrose diagram that we saw in Fig.~\ref{fig:19.5}(b) which depicts the boundary in Fig.~\ref{fig:19.12} plotted in the $(t',r')$ plane.
+
+\begin{example}
+Referring to the labelled points in Fig.~\ref{fig:19.12} we see that, in terms of the variables $(t',r')$, we have labelled
+\begin{equation}
+i^0 = (0,\pi), \qquad i^+ = (\pi,0), \qquad i^- = (-\pi,0).
+\end{equation}
+It follows that the line labelled $\mathscr{I}^+$ is the line $t' + r' = \pi$ and $\mathscr{I}^-$ is the line $t' - r' = -\pi$. Since future-directed outgoing rays have $t' - r' = 2q = \mathrm{const.}$, all future-directed light rays terminate on $\mathscr{I}^+$. Similarly, the line $\mathscr{I}^-$ also represents a null surface and all past-directed incoming rays terminate on $\mathscr{I}^-$ (i.e.\ rays for which $t' + r' = 2p = \mathrm{const.}$).
+\end{example}
+
+The definitions and rules introduced so far, suitably expanded and generalized, can be used as the foundation of a set of global techniques that can also be used to make very powerful and general arguments about singularities.\footnote{We discuss an example in Chapter~50. See Penrose (1973) for the full story.}
+
+\section{The de Sitter spacetime}
+
+Now that we have a picture of Minkowski space and its conformal structure, let's examine Universe~1 (de Sitter spacetime). This is the spacetime described by the line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{e}^{2Ht}\bigl[\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\bigr].
+\end{equation}
+With a little algebra it can be shown\footnote{See exercises.} that the line element for Universe~1 can be rewritten in terms of a new timelike variable $t'$ as
+\begin{equation}
+\mathrm{d}s^2 = \alpha^2\sec^2 t'\,\mathrm{d}\bar{s}^2,
+\label{eq:19.23}
+\end{equation}
+where $\mathrm{d}\bar{s}^2$ is the line element for the Einstein Universe [with coordinates $(t',\chi,\theta,\phi)$], where $-\frac{\pi}{2} < t' < \frac{\pi}{2}$, $\alpha^2 = 1/H^2$, and the other coordinates take the same values as in the Einstein static Universe. This means that de Sitter space is conformal to the Einstein static Universe, but only for times $-\frac{\pi}{2} < t' < \frac{\pi}{2}$.
+
+\mfig{figures/tikz/fig19_13.tex}{Penrose diagram for de Sitter spacetime.}{fig:19.13}
+
+The resulting Penrose diagram is shown in Fig.~\ref{fig:19.13}. Strikingly, there are no unique timelike ($i^\pm$) or spacelike ($i^0$) infinities on which world lines terminate, as we had for Minkowski spacetime. Instead, there is a past null infinity surface $\mathscr{I}^-$ and a future null infinity surface $\mathscr{I}^+$. These are \emph{spacelike}: they link up all of $\chi$ at a single instant ($t' = \pm\pi/2$). As a result of this difference in conformal structure, causality in de Sitter spacetime is rather different to that in Minkowski spacetime and provides the possibility of some new features: \textbf{particle horizons} and \textbf{event horizons}. Since, in de Sitter spacetime, all timelike geodesics start at $\mathscr{I}^-$ and end at $\mathscr{I}^+$, the past light cone of an observer at a point $\mathcal{P}$ does not, generally, capture all points in the past. This means that there are events, and even whole world lines of events, that an observer never sees. An example is shown in Fig.~\ref{fig:19.14}: some free particles fall along world lines that lie outside the backward light cone of the observer at $\mathcal{P}$. This leads to a division between those geodesics that can be seen by the observer at $\mathcal{P}$ and those that can't. This division is known as the \textbf{particle horizon} at $\mathcal{P}$.
+
+\begin{center}
+  \input{figures/tikz/fig19_14.tex}
+  \captionof{figure}{The particle horizon for an observer at point $\mathcal{P}$, in a spacetime with a spacelike past null infinity $\mathscr{I}^-$. There exist particles whose world lines do not intersect the past null cone of $\mathcal{P}$ and so are not yet visible to the observer.}
+  \label{fig:19.14}
+\end{center}
+
+As the observer moves along their world line, they are able to see more and more particle geodesics, so this horizon is observer dependent. Moreover, when the observer in de Sitter space finally meets the future null infinity $\mathscr{I}^+$, their past light cone does not sweep out all of spacetime. (As shown in Fig.~\ref{fig:19.15}, the backward light cone of an observer whose world line coincides with the origin of the radial coordinate $\chi = 0$ sweeps out the shaded region.\footnote{It is perhaps tempting to think that an observer at $\chi = \pi/2$ can have seen events from the entire $\chi$ axis at the earlier time $t' = 0$. However, there cannot be a difference since each value of $\chi$ is equivalent.}) There are, therefore, events that can never be seen by the observer. The surface formed from the backward light cone on the future infinity $\mathscr{I}^+$ is known as the \textbf{future event horizon}. By contrast, since the observer in Minkowski space can see all of spacetime when they reach $i^+$, there is no future event horizon in Minkowski spacetime.
+
+\mfig{figures/tikz/fig19_15.tex}{The observer whose world line coincides with the origin of the radial coordinate $\chi = 0$ at $t' = \pi/2$ has a light cone that sweeps out the whole $\chi$ axis.}{fig:19.15}
+
+\mfig{figures/tikz/fig19_16.tex}{The future event horizon for an observer travelling along a world line O. The shaded region lies outside O's future event horizon and events in this region will never be seen by O.}{fig:19.16}
+
+\begin{example}
+Consider the Penrose diagram in Fig.~\ref{fig:19.16}. The observer at point $\mathcal{P}$ on world line O can see signals emitted from part of a world line Q originating at $\mathscr{I}^-$. In other words, since part of curve Q is inside the particle horizon at $\mathcal{P}$, a particle travelling along world line Q is sometimes visible to the observer at $\mathcal{P}$. Owing to the existence of future event horizons in this spacetime, there is a point $\mathcal{R}$, where the world line Q meets the observer's future event horizon. The observer on O has no possibility of seeing events any further in the future along Q than $\mathcal{R}$. Imagine travelling along the observer's world line O. They can only see the event $\mathcal{R}$ when they (the observer) are at infinity (since this is the first time that the event at $\mathcal{R}$ lies on their past light cone).
+\end{example}
+
+Just as we have a future event horizon, we can also define a \textbf{past event horizon}.\footnote{Sit at a point at future infinity and draw a backward light cone to get the future event horizon; sit at past infinity and cast the forward light cone to get the past event horizon.} This is the surface traced out by the forward light cone of a point on the past null infinity $\mathscr{I}^-$ as shown in Fig.~\ref{fig:19.17}. This surface divides up all of the events that can be influenced or contacted by an observer from those that can't (with events outside the past event horizon unable to be influenced by the observer).
+
+\mfig{figures/tikz/fig19_17.tex}{Past and future event horizons for a world line $W$, dividing up spacetime.}{fig:19.17}
+
+\begin{example}
+Consider the Penrose diagram shown in Fig.~\ref{fig:19.17}. Region~I contains events that can be both seen and influenced by the observer; region~II contains events that can be influenced, but never seen, and region~III contains events that can be seen, but never influenced.
+\end{example}
+
+\section{Big-Bang singularities}
+
+Finally, we turn to the conformal structure of the universes based on the Robertson--Walker geometries. The Robertson--Walker spaces are defined by a metric with line element\footnote{The function $\Sigma(\chi)$ is given by $\Sigma(\chi) = \sin\chi$ ($k = +1$), $\Sigma(\chi) = \chi$ ($k = 0$), $\Sigma(\chi) = \sinh\chi$ ($k = -1$).}
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\bigl[\mathrm{d}\chi^2 + \Sigma(\chi)^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\bigr].
+\end{equation}
+These solutions have a new feature: the initial Big-Bang singularity when $a(t = 0) = 0$. We should therefore expect that they should cover a limited region of the cylinder covered by the Einstein static Universe, and that there must be a boundary representing the Big Bang.
+
+To investigate the conformal structure we start by using a new \textbf{conformal time} coordinate $\tau$ defined by
+\begin{equation}
+\mathrm{d}t = a(t)\,\mathrm{d}\tau.
+\label{eq:19.25}
+\end{equation}
+The idea is that we then have $\mathrm{d}s^2 = a(t)^2\mathrm{d}\bar{s}^2$, with
+\begin{equation}
+\mathrm{d}\bar{s}^2 = -\mathrm{d}\tau^2 + \mathrm{d}\chi^2 + \Sigma(\chi)^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+This line element is in a form that can be compared to the Einstein static Universe.
+
+\begin{example}
+We can show that the Robertson--Walker spaces with $p = \Lambda = 0$ are conformal to the Einstein static Universe. We first set $\chi = r'$ and $\tau = t'$, where the primed coordinates are those from Example~19.5. For $k = 1$ the line element is then conformal to the Einstein Universe but, since $\tau$ is defined for $0 < \tau < \infty$, we find that the space is mapped into the Einstein Universe for $t' = 0$ (when $\tau = 0$) to $t' = \pi$ (when $\tau = \infty$). For $k = 0$ we have flat space, so, using the same coordinates and the procedure from Example~19.5, we again obtain a diamond-shaped region on the cylindrical surface, but this time with $0 < t' < \pi$. For $k = -1$ things are more tricky and we must make a coordinate transformation\footnote{The transformation turns out to be
+\[t' = \tan^{-1}\!\left[\tanh\tfrac{1}{2}(t + \chi)\right] + \tan^{-1}\!\left[\tanh\tfrac{1}{2}(t - \chi)\right],\]
+\[r' = \tan^{-1}\!\left[\tanh\tfrac{1}{2}(t + \chi)\right] - \tan^{-1}\!\left[\tanh\tfrac{1}{2}(t - \chi)\right].\]} with the result that the metric becomes conformal to the region
+\begin{equation}
+-\frac{\pi}{2} \leq t' + r' \leq \frac{\pi}{2}, \qquad -\frac{\pi}{2} \leq t' - r' \leq \frac{\pi}{2}.
+\end{equation}
+The causal structure is shown on the Einstein cylinder in Fig.~\ref{fig:19.18}.
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig19_18.tex}
+  \captionof{figure}{Causal structure of the Robertson--Walker spacetimes.}
+  \label{fig:19.18}
+\end{center}
+
+With the causal structure of the Robertson--Walker spaces determined, we draw their Penrose diagrams. As predicted, these feature a singularity. In terms of their conformal structure, the singularity is not represented as a point, but as a surface. Specifically, the Robertson--Walker spacetimes have a \textbf{singular surface} at $t' = 0$ representing the Big Bang, from which all world lines must originate. This surface is spacelike, so we say that it represents a \textbf{spacelike singularity}.
+
+\mfig{figures/tikz/fig19_19.tex}{Penrose diagram for the $k = 0$ and $k = -1$ Robertson--Walker spacetimes. The spacelike singularity is shown as a double line.}{fig:19.19}
+
+For the flat $k = 0$ and hyperbolic $k = -1$ spaces, the Penrose diagram (Fig.~\ref{fig:19.19}) resembles the upper half of the Penrose diagram for Minkowski space, but starting from the Big-Bang singularity. Timelike geodesics start at any point on the surface $\mathscr{I}^-$, but all terminate at the point $i^+$. There is therefore a past event horizon for an observer on a timelike geodesic, but there is not a future event horizon: when they reach $i^+$ the observer can see every event in the spacetime. (There is also a particle horizon in this spacetime.) Like massive particles, light rays also start on $\mathscr{I}^-$, but these terminate on $\mathscr{I}^+$.
+
+\mfig{figures/tikz/fig19_20.tex}{Penrose diagram for the $k = 1$ Robertson--Walker spacetime. The spacelike singularities are depicted by double lines.}{fig:19.20}
+
+The situation is different for a spherical (closed) $k = 1$ space: this is because the radial variable is constrained to lie in the range $0 < \chi < \pi$. In this case, the universe expands from an initial singularity (the Big Bang) and then contracts towards a second singularity (the Big Crunch). There are therefore two singular surfaces in the Penrose diagram, as shown in Fig.~\ref{fig:19.20}. All world lines start on the line $\mathscr{I}^-$ and terminate on $\mathscr{I}^+$. Like the conformal structure of the de Sitter spacetime, the $k = 1$ space allows past and future event horizons.
+
+\begin{example}
+Consider Universe~6 ($k = 1, \Lambda = 0$) from Chapter~18, with its Big Bang, expansion, contraction and Big Crunch, and causal structure depicted in Fig.~\ref{fig:19.20}. Since this universe is closed with $\Sigma(\chi) = \sin\chi$, the $\chi$ axis is periodic. We therefore identify $\chi = 0$ and $\chi = \pi$ in the Penrose diagram, so that light rays meeting the edges at $\chi = 0$ and $\chi = \pi$ wrap around the diagram. As shown in Fig.~\ref{fig:19.21}(a), this allows us (the observers at the origin) to see signals from all points on the $\chi$ axis at time $t' = \pi/2$. If there were always a star at each point on the $\chi$ grid, we would see all of the stars in the universe at this time. As shown in Fig.~\ref{fig:19.22}(a), this corresponds to radial light rays travelling to reach us by traversing the two halves of the unit circle that represents the angle-like radial coordinate $\chi$.
+
+During the expansion of this universe, we therefore see more and more stars [Fig.~\ref{fig:19.21}(a)] until, at the time $t' = \pi/2$ when the universe has its maximum radius $a(t' = \pi/2)$, we see all of the stars: half in front of us, and half behind. As the universe subsequently contracts, our backward light cone continues to get larger, and we start to see duplicates of the more distant stars, as light travelling over more than half of the circle begins to reach us. [An example of a duplicate is shown in Fig.~\ref{fig:19.21}(b) and Fig.~\ref{fig:19.22}(b).] As the contraction of the universe continues, we come to see duplicates of more and more of the stars. We expect eventually to be able to see the back of our own heads (as they appeared shortly after the Big Bang!), when radial light rays from the base of our own world lines at $t' = 0$ reach us after traversing the entire universe. However, the observation of these rays coincides with the Big Crunch, and so we are crushed to death at exactly this moment (see Exercise~19.8). Moreover, since nothing can travel faster than light, there is no possibility of any particle traversing the whole of the closed universe.
+
+We can also analyse the story in terms of the red- and blueshifts that the observer measures. Initially, all of the stars seen will be redshifted since $a(t_{\mathrm{em}}) < a(t_{\mathrm{ob}})$. During the collapsing period, there will be times when starlight traversing the most direct route will be blueshifted, while light from the duplicate image, traversing the longer route, will be redshifted. During the final stages of the collapse, most of the light received will be blueshifted since $a(t_{\mathrm{em}}) > a(t_{\mathrm{ob}})$.
+\end{example}
+
+\mfig{figures/tikz/fig19_21.tex}{(a)~In Universe~6, the observer at $\chi = 0$ can see events from each point on the $\chi$ grid at $t' = \pi/2$. This is because $\chi = 0$ is identified with $\chi = \pi$. (b)~An example of the two images of a single star seen by the observer.}{fig:19.21}
+
+\mfig{figures/tikz/fig19_22.tex}{(a)~For the closed Universe~6 at the point of maximum expansion, light can reach us (at point A) from stars in the whole spherical universe, with half going one way (appearing in front of us, say) and half going the other way (appearing behind us). (b)~As the universe contracts, light from B can reach us via the direct route (anticlockwise, as shown) and the indirect route (clockwise), so we see two images of B.}{fig:19.22}
+
+We have now seen how to describe the incorporation of singularities like the Big Bang into the conformal structure of spacetime. Singularities can now be understood in the same way that we understand infinities: they represent the boundaries of spacetime. They are different from infinities in that they could exist at a finite interval from an observer. (By definition this is not the case for an infinity!) Singularities are still potentially a cause for concern since, as they are regions where the laws of physics break down, you never know what will come out of a singularity. However, the toolkit offered by conformal structure allows us to tame them geometrically and Penrose diagrams give us a convenient way to visualize them. We shall encounter Penrose diagrams again in Chapter~25 when we examine black holes and where, once again, their usefulness in incorporating a singularity will be important.
+
+Finally, we are finishing Part~III on cosmology without saying too much about which universe we are actually in, and what evidence might exist for determining that. This is because this is a book on general relativity as a theory, rather than a primer on cosmology. But we will return to this important issue at the end of the book in Chapter~50.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item The conformal structure of a model universe allows us to treat its infinities as points or surfaces at the edge of spacetime.
+  \item Penrose diagrams allow us to visualize the conformal structure of a spacetime, revealing particle and event horizons.
+  \item Singularities can be incorporated into Penrose diagrams: they form boundaries to spacetime that can be separated from an observer by a finite interval.
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+In Minkowski spacetime in $(1+1)$ dimensions, light-cone coordinates are defined by the transformation
+\[
+u = t - x, \qquad v = t + x.
+\]
+\begin{enumerate}
+  \item[(a)] Confirm that the metric line element, expressed in these coordinates, becomes
+  \[\mathrm{d}s^2 = -\mathrm{d}u\,\mathrm{d}v.\]
+  \item[(b)] How are proper lengths and proper times computed in these coordinates?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a particle moving at constant velocity along the $x$ axis such that $x = \beta t$.
+\begin{enumerate}
+  \item[(a)] Transform to light-cone coordinates ($u = t - x, v = t + x$) and show that the light-cone velocity is
+  \[\frac{\mathrm{d}u}{\mathrm{d}v} = \frac{1 - \beta}{1 + \beta}.\]
+  \item[(b)] Investigate the light-cone velocities of particles with different values of $\beta$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The cosine angle between vectors $\bm{u}$ and $\bm{v}$ is defined as
+\[
+\frac{\bm{g}(\bm{u},\bm{v})}{[\bm{g}(\bm{u},\bm{u})\bm{g}(\bm{v},\bm{v})]^{\frac{1}{2}}}.
+\]
+\begin{enumerate}
+  \item[(a)] Show that a conformal transformation $g_{\mu\nu} \to f(x)g_{\mu\nu}$ preserves all angles.
+  \item[(b)] Show that all null curves remain null under this transformation.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider the de Sitter line element in Cartesian coordinates
+\[
+\mathrm{d}s^2 = -\mathrm{d}\hat{t}^2 + \mathrm{e}^{2\hat{t}/\alpha}\bigl(\mathrm{d}\hat{x}^2 + \mathrm{d}\hat{y}^2 + \mathrm{d}\hat{z}^2\bigr),
+\]
+where $\alpha = H^{-1}$. In the exercises of Chapter~18, we claimed that de Sitter space can be represented on a hyperboloid embedded in five-dimensional Minkowski space, given by the equation
+\[
+-v^2 + w^2 + x^2 + y^2 + z^2 = \alpha^2.
+\]
+\begin{enumerate}
+  \item[(a)] By making the transformations
+  \[\hat{t} = \alpha\ln\frac{w + v}{\alpha}, \qquad \hat{x} = \frac{\alpha x}{w + v}, \qquad \hat{y} = \frac{\alpha y}{w + v}, \qquad \hat{z} = \frac{\alpha z}{w + v},\]
+  show that $\mathrm{d}s^2$ can be recast as the Minkowski line element
+  \[\mathrm{d}s^2 = -\mathrm{d}v^2 + \mathrm{d}w^2 + \mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2.\]
+  \item[(b)] Now consider a set of coordinates on the hyperboloid given by
+  \begin{align*}
+  v &= \alpha\sinh(Ht), \\
+  w &= \alpha\cosh(Ht)\cos\chi, \\
+  x &= \alpha\cosh(Ht)\sin\chi\cos\theta, \\
+  y &= \alpha\cosh(Ht)\sin\chi\sin\theta\cos\phi, \\
+  z &= \alpha\cosh(Ht)\sin\chi\sin\theta\sin\phi.
+  \end{align*}
+  Show that the de Sitter Universe takes on the metric line element
+  \[\mathrm{d}s^2 = -\mathrm{d}t^2 + \alpha^2\cosh^2(\alpha^{-1}t)\bigl[\mathrm{d}\chi^2 + \sin^2\chi(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2)\bigr].\]
+  \item[(c)] Using the result of the previous problem, use the transformation
+  \[\tan\left(\frac{t'}{2} + \frac{\pi}{4}\right) = \mathrm{e}^{t/\alpha},\]
+  where $-\pi/2 < t' < \pi/2$, to show that de Sitter spacetime can be recast as in eqn~\eqref{eq:19.23}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The action for the electromagnetic field is invariant with respect to conformal transformations. Consider a Robertson--Walker spacetime for which we make a transformation $\mathrm{d}t = a(t)\mathrm{d}\tau$ leading to the conformal transformation $\mathrm{d}s^2 = a(t)^2\mathrm{d}\bar{s}^2$.
+\begin{enumerate}
+  \item[(a)] Consider a solution to the electromagnetic wave equation of the form $\mathrm{e}^{\mathrm{i}\omega_0\tau}$ (with $\omega_0$ a constant) in the space with line element $\mathrm{d}\bar{s}^2$. What form will this solution take in the spacetime with line element $\mathrm{d}s^2$ in terms of the variable $t$?
+  \item[(b)] Explain why this implies that the instantaneous frequency of radiation $\omega(t)$ obeys $\omega(t)a(t) = \mathrm{const.}$
+\end{enumerate}
+\emph{This equation is another demonstration of the cosmological redshift for light emitted at time $t_1$ and observed at time $t_2$, for an expanding universe with $a(t_2) > a(t_1)$.}
+\end{exercise}
+
+\begin{exercise}
+What is the relationship between coordinates $(t,x)$ and $(t',x')$ in the Penrose diagram for Minkowski space? Use this to justify the behaviour of the geodesics in Fig.~\ref{fig:19.6}.
+\end{exercise}
+
+\begin{exercise}
+Consider the Penrose diagram for Minkowski space and those geodesics starting at the origin moving radially outwards.
+\begin{enumerate}
+  \item[(a)] Draw the null geodesic followed by a light pulse.
+  \item[(b)] Draw the timelike geodesic followed by a particle with a speed $\beta = 0.3$.
+  \item[(c)] Draw the spacelike geodesic for $\beta = 1.1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider the story told in Example~19.10. We shall analyse this using Sidney Coleman's method (explained further in Coleman, 2022).
+\begin{enumerate}
+  \item[(a)] Show that the Friedmann equation predicts that during the evolution, we have
+  \[\mathrm{d}t = \frac{\mathrm{d}a}{(C/a - 1)^{\frac{1}{2}}}.\]
+  \item[(b)] Define the comoving distance $\eta$ via $\mathrm{d}t = a\,\mathrm{d}\eta$ and show that a radial light ray traverses a distance given by $\eta$.
+
+  \emph{This comoving distance $\eta$ is identical to the conformal time coordinate in eqn~\eqref{eq:19.25}.}
+  \item[(c)] Show further that
+  \[\cos\eta = 1 - \frac{2a}{C}\]
+  solves the equation of motion.
+  \item[(d)] Finally, show that, as parametrized by $\eta$, we have
+  \[a(\eta) = \frac{C}{2}(1 - \cos\eta), \qquad t(\eta) = \frac{C}{2}(\eta - \sin\eta).\]
+  \item[(e)] Use this parametrization to verify the story in the example.
+\end{enumerate}
+\end{exercise}

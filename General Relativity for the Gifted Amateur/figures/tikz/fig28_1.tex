@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Event horizon strip with singularity in the middle
+  \fill[gray!12] (-0.85,0) rectangle (0.85,3.2);
+  \draw[thick] (-0.85,0) -- (-0.85,3.2);
+  \draw[thick] (0.85,0) -- (0.85,3.2);
+  \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=1.3pt}] (0,0) -- (0,3.2);
+
+  % Vertical labels
+  \node[rotate=90, below, font=\scriptsize] at (-0.85,0.65) {horizon};
+  \node[rotate=90, below, font=\scriptsize] at (0.85,0.65) {horizon};
+  \node[rotate=90, above, font=\scriptsize, fill=gray!12, inner sep=0.8pt] at (0,0.68) {singularity};
+
+  % Axes
+  \draw[->, thin] (-2.1,0.1) -- (-2.1,0.8) node[above] {$t$};
+  \draw[->, thin] (-2.1,0.1) -- (-1.4,0.1) node[right] {$x$};
+
+  % Closed virtual pair loops far from horizon
+  \draw[thick, ->] (-1.7,0.6) .. controls (-1.95,0.85) and (-1.85,1.2) .. (-1.55,1.35);
+  \draw[thick, ->] (-1.7,0.6) .. controls (-1.45,0.85) and (-1.45,1.15) .. (-1.55,1.35);
+
+  \draw[thick, ->] (-1.85,1.8) .. controls (-2.1,1.95) and (-2.05,2.2) .. (-1.75,2.3);
+  \draw[thick, ->] (-1.85,1.8) .. controls (-1.65,1.9) and (-1.6,2.15) .. (-1.75,2.3);
+
+  \draw[thick, ->] (1.65,0.75) .. controls (1.45,1.0) and (1.45,1.25) .. (1.7,1.4);
+  \draw[thick, ->] (1.65,0.75) .. controls (1.9,0.95) and (1.9,1.2) .. (1.7,1.4);
+
+  \draw[thick, ->] (1.6,2.15) .. controls (1.35,2.35) and (1.4,2.65) .. (1.65,2.8);
+  \draw[thick, ->] (1.6,2.15) .. controls (1.85,2.35) and (1.85,2.65) .. (1.65,2.8);
+
+  % Pair crossing horizon (Hawking radiation!) - left side
+  \draw[thick, ->] (-1.15,2.25) -- (-0.42,2.65);
+  \draw[thick, ->] (-1.15,2.25) -- (-1.65,2.95);
+  \draw[dotted, thick] (-1.65,2.95) -- (-1.85,3.25);
+
+  % Pair crossing horizon - right side
+  \draw[thick, ->] (1.12,1.65) -- (0.45,2.25);
+  \draw[thick, ->] (1.12,1.65) -- (1.68,2.15);
+  \draw[dotted, thick] (1.68,2.15) -- (1.98,2.45);
+\end{tikzpicture}

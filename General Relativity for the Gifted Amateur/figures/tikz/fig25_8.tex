@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.78, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (0,0) -- (3.4,0) node[right] {$r$};
+  \draw[->, thick] (0.3,0.15) -- (0.3,0.85);
+  \node[left] at (0.3,0.45) {$t$};
+
+  % Singularity zigzag along r=0
+  \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=1.3pt}] (0,0) -- (0,3.8);
+  \node[rotate=90, above] at (-0.15, 2.75) {singularity};
+
+  % Event horizon r = 2M
+  \draw[thick] (1.15,1.45) -- (1.15,3.8);
+  \node[rotate=90, below] at (1.30, 2.85) {$r=2M$};
+
+  % Collapsing star shaded region
+  \fill[pattern=north east lines, pattern color=gray!65]
+    (0,0) -- (2.15,0) .. controls (2.0,1.0) and (0.95,1.85) .. (0,2.35) -- cycle;
+  \draw[thick] (2.15,0) .. controls (2.0,1.0) and (0.95,1.85) .. (0,2.35);
+
+  % Light cones: outside (upright), at horizon (vertical), inside (tipped inward)
+  % Outside r > 2M
+  \draw[thin] (2.35,2.55) -- (2.20,2.95) -- (2.50,2.95) -- cycle;
+  \draw[thin] (2.35,2.95) ellipse (0.15 and 0.05);
+  % On horizon r = 2M
+  \draw[thin] (1.15,2.95) -- (1.15,3.40) -- (0.92,3.30) -- cycle;
+  \draw[thin] (1.035,3.35) ellipse (0.12 and 0.05);
+  % Inside r < 2M
+  \draw[thin] (0.52,3.25) -- (0.18,3.48) -- (0.36,3.70) -- cycle;
+  \draw[thin] (0.27,3.59) ellipse (0.09 and 0.09);
+\end{tikzpicture}

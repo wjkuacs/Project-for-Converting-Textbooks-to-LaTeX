@@ -1,0 +1,242 @@
+\chapter{Kruskal--Szekeres coordinates}
+\setcounter{grnote}{0}
+
+\noindent\textit{And to add a new awareness to what the sky possesses in its size and formlessness, there is involved the quality of decay. For all the wonder of these everlasting stars, eternal spheres, and what not, they are not everlasting, they are not eternal; they burn out like candles.}\\
+\null\hfill --- Thomas Hardy (1840--1928), \textit{Two on a Tower}
+
+In this chapter, we introduce the solution to the main problem of the last chapter: defining a set of coordinates that are continuous over the event horizon and intuitively useful. These are the Kruskal\footnote{Martin Kruskal (1925--2006) made several contributions across a wide range of subjects in mathematical physics and was especially noted for his work on solitons.}--Szekeres\footnote{In addition to George Szekeres' (1911--2005) contribution to relativity was his work with Esther Klein on an important problem in combinatorial geometry. This was dubbed the `Happy-Ending problem' by Paul Erd\H{o}s after the collaboration resulted in Szekeres and Klein's marriage.} coordinates.
+
+\section{Enter the Kruskal metric}
+
+The problem with Eddington--Finkelstein coordinates is that they represent two coordinate systems, neither satisfactory. For the outgoing version, incoming light rays are discontinuous at $r_{\mathrm{S}}$ (and vice-versa). Recall that, in the last chapter, we paused our programme of removing the singularity at $r_{\mathrm{S}} = 2M$ at the point of having massaged the Schwarzschild metric into the form
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}U\,\mathrm{d}V + r^2\mathrm{d}\Omega^2,
+  \label{eq:27.1}
+\end{equation}
+where\footnote{The term $r^2\mathrm{d}\Omega^2$ is unchanged by our various manipulations and so we drop it in the next example, before restoring it in the solution.} $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$. We will now complete the process of removing this singularity.
+
+\begin{example}
+Use the fact that $r^* = r + 2M\ln|r/2M - 1| = (V - U)/2$ and rewrite the two-dimensional version of the metric as
+\begin{equation}
+  \mathrm{d}s^2 = -\left(\frac{2M}{r}\mathrm{e}^{-\frac{r}{2M}}\right)\mathrm{e}^{\frac{(V - U)}{4M}}\mathrm{d}U\,\mathrm{d}V.
+  \label{eq:27.2}
+\end{equation}
+The message here is that we have factorized the metric into a function of $r$ that is non-singular as $r \to 2M$, multiplied by (i) an exponential function of $U$ and $V$ and (ii) the Minkowski light-cone metric $-\mathrm{d}U\,\mathrm{d}V$. Following exactly the same path as we did in the Rindler case in the last chapter, we transform away the exponential dependence on $U$ and $V$ using a change in coordinates
+\begin{align}
+  u &= -\mathrm{e}^{-U/4M}, \nonumber \\
+  v &= \mathrm{e}^{V/4M}.
+  \label{eq:27.3}
+\end{align}
+This gives a metric
+\begin{equation}
+  \mathrm{d}s^2 = -\frac{32M^3\mathrm{e}^{-r/2M}}{r}\mathrm{d}u\,\mathrm{d}v.
+  \label{eq:27.4}
+\end{equation}
+Once again, we can make the (now familiar) final transformation
+\begin{align}
+  T &= (u + v)/2, \nonumber \\
+  X &= (v - u)/2.
+  \label{eq:27.5}
+\end{align}
+\end{example}
+
+\mfig{figures/tikz/fig27_1.tex}{Kruskal spacetime. The thick lines show the physical singularities at $r = 0$. Regions I and II are the parts through which a collapsing star moves. Regions $\mathrm{I}'$ and $\mathrm{II}'$ are described in Section~27.2.}{fig:27.1}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+From the argument in the last example we obtain the \textbf{Kruskal metric}
+\begin{equation}
+  \mathrm{d}s^2 = \frac{32M^3\mathrm{e}^{-r/2M}}{r}\left(-\mathrm{d}T^2 + \mathrm{d}X^2\right) + r^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+  \label{eq:27.6}
+\end{equation}
+\end{tcolorbox}
+\grsidenote{The relation between old and new coordinates is
+\begin{align*}
+  \left(1 - \frac{r}{2M}\right)\mathrm{e}^{r/2M} &= T^2 - X^2, \\
+  \frac{t}{4M} &= \tanh^{-1}\left(\frac{T}{X}\right).
+\end{align*}}
+
+The Kruskal metric is not singular at $r = 2M$, demonstrating that this point is indeed a coordinate singularity, as we had previously claimed. The metric's structure is represented in Fig.~\ref{fig:27.1} in the $X$--$T$ plane with two coordinates suppressed, in a so-called \textbf{Kruskal diagram}. (Suppressing two coordinates means that each point in the Kruskal diagram represents a two-dimensional sphere of radius $r$.) By construction, all null geodesics are $45^\circ$ lines, not just half of them as we had in Eddington--Finkelstein coordinates. Therefore, the light-cone structure is that of Minkowski space with future light cones heading towards positive $T$, and past light cones heading towards negative $T$. Inward-directed rays head towards small $X$, outward-directed rays head towards large $X$. Note that the metric becomes flat, asymptotically, in the limit $X \to \infty$.
+
+\mfig{figures/tikz/fig27_2.tex}{Kruskal spacetime with lines of constant $r$ plotted. They obey $T^2 - X^2 = (1 - r/2M)\mathrm{e}^{r/2M}$.}{fig:27.2}
+
+\mfig{figures/tikz/fig27_3.tex}{Kruskal spacetime with (straight) lines of constant $t$ plotted. They obey $T/X = \tanh(t/4M)$ in region~I and $X/T = \tanh(t/4M)$ in region~II.}{fig:27.3}
+
+Let's look at some of the features of the Kruskal diagram.
+\begin{itemize}
+  \item In the Kruskal diagram, lines of constant $r$ are curves of constant $X^2 - T^2 = -(1 - r/2M)\mathrm{e}^{r/2M}$ and are therefore hyperbolae, as shown in Fig.~\ref{fig:27.2}. One notable hyperbola is found for $r = 2M$, for which $X^2 - T^2 = 0$, resulting in the lines $X = \pm T$, which cut the plane into four regions, labelled I, II, $\mathrm{I}'$ and $\mathrm{II}'$ on the diagram in Fig.~\ref{fig:27.1}. Another notable hyperbola is that for $r = 0$, which is a physical singularity shown conventionally by thick (or sometimes jagged) lines which represent $X^2 - T^2 = -1$. There are two $r = 0$ singularities: one in the past (at the bottom of the diagram) and one in the future (at the top).
+  \item The spacetime covered by Schwarzschild coordinates $r > 0$ and $-\infty < t < \infty$ is represented by that half of the Kruskal diagram with $T > -X$, comprising regions I and II. Schwarzschild coordinates outside of the event horizon ($2M < r < \infty$ and $-\infty < t < \infty$) cover region~I with $X > 0$ and $-X < T < X$. In contrast, region~II covers that part within the event horizon ($0 < r < 2M$ and $-\infty < t < \infty$) where $T > 0$ and $-T < X < T$.
+  \item Spacelike hypersurfaces of constant $t$ are represented by lines of constant $T/X$ and so are straight lines, as shown in Fig.~\ref{fig:27.3}. The line corresponding to the surface $t = 0$ has $T = 0$ for $r > 2M$, but $X = 0$ for $r < 2M$. The coordinate $t = \infty$ is represented by $X = T$ and the coordinate $t = -\infty$ is represented by $X = -T$. In each quadrant, the $t$ coordinate advances between $t = -\infty$ and $\infty$.
+\end{itemize}
+
+Clearly, these coordinates take a little getting used to.\footnote{If you're tempted to give up at this point, remember the motivation: these coordinates ultimately make things as simple as possible, not least as they remove the coordinate singularity evident in the Schwarzschild coordinates at $r_{\mathrm{S}}$. In the words of J.\ L.\ Synge, ``If the problem of spherical symmetry had been attacked originally in this way, it would never have occurred to anyone to think of a singularity here.''} However, the fact that the light rays all travel at $45^\circ$ to the vertical simplifies things nicely. Let's look at an example of using the coordinates.
+
+\mfig{figures/tikz/fig27_4.tex}{Kruskal diagram showing an in-falling timelike world line.}{fig:27.4}
+
+\mfig{figures/tikz/fig27_5.tex}{Kruskal diagram showing light pulses emitted by an astronaut falling rapidly into a black hole, received by an observer at a fixed radius.}{fig:27.5}
+
+\begin{example}
+The path of the in-falling astronaut is shown in a Kruskal diagram in Fig.~\ref{fig:27.4}. The world line shows the astronaut passing from region~I, through the horizon into region~II, and then falling towards the singularity at $r = 0$. Remember that light rays travel at $45^\circ$, so on passing the $r = 2M$ horizon, all light rays emitted along the astronaut's path will end up hitting the $r = 0$ singularity or, if you like, they fall into the hole.
+
+An illustration of the light signals emitted by the in-falling victim is shown in Fig.~\ref{fig:27.5}. The observer in region~I remains at a fixed value of $r$ (presumably maintained by firing a rocket, or some such) and their world line is therefore a hyperbola. The astronaut falls into the hole (rather fast, as shown, although the angle is less than $45^\circ$ to maintain a subluminal speed). As the astronaut falls they regularly emit light pulses. Since the observer follows a hyperbolic path on the Kruskal diagram, we see that the observer receives the signals less and less frequently. The last ones are received after long intervals of coordinate time, with the ones emitted just above the horizon not reaching the observer until $t \to \infty$. Pulses emitted after the astronaut has fallen into the hole are seen to hit the singularity at $r = 0$, as indeed the astronaut does, where they are destroyed.
+\end{example}
+
+It is immediately apparent that Schwarzschild coordinates only cover regions I and II of the Kruskal diagram, and so the other half-plane (with $T < -X$) doesn't yet seem of much physical significance. However, it is possible to interpret the whole of the $X$--$T$ plane as a meaningful coordinate patch. Taking all of the Kruskal coordinates to describe spacetime involves the extension of Schwarzschild space into the $T < -X$ half plane (the previously mysterious regions $\mathrm{I}'$ and $\mathrm{II}'$ in Fig.~\ref{fig:27.1}), and is therefore known as the \textbf{Kruskal extension}. Before exploring this feature, let's try to make ourselves a little more comfortable with the Kruskal coordinates in the next example.
+
+\begin{center}
+  \input{figures/tikz/fig27_6.tex}
+  \captionof{figure}{(a) Hyperbolae in region~I showing accelerating particles in Minkowski space. Horizontal lines linking two coordinate values of $x$ at fixed $T$ show how the back of a rigid object appears to accelerate faster than the front. (b) The accelerating coordinate system in regions~I (constant $x$) and~II (constant $t$). The resulting picture resembles the Kruskal diagram.}
+  \label{fig:27.6}
+\end{center}
+
+\begin{example}
+We can understand the physical basis of the (still admittedly rather mysterious) Kruskal coordinates with an analogy made by Wolfgang Rindler. We consider the acceleration of a particle in Minkowski space using coordinates $(T, X, Y, Z)$. The particle's world line is $X^2 - T^2 = x^2$, which corresponds to a proper acceleration in the $X$ direction of $1/x$. [This problem is discussed in Chapter~2. Some example hyperbolic world lines are shown in Fig.~\ref{fig:27.6}(a).] Now consider a change of variables to a set of coordinates $(t, x, y, z)$ where
+\begin{equation}
+  T = x\sinh t, \quad X = x\cosh t, \quad Y = y, \quad Z = z.
+  \label{eq:27.7}
+\end{equation}
+This transformation itself obeys the world-line equation for an accelerating particle and so $(t, x, y, z)$ represent an accelerating set of coordinates.\footnote{Specifically, each choice of $x$ represents the trajectory of an accelerating particle in the $(T, X, Y, Z)$ system, with acceleration $1/x$. Region~I of the plane can also be used to represent the acceleration of a rigid body. Moreover, in the $(T, X, Y, Z)$ system we see from the horizontal bars in Fig.~\ref{fig:27.6}(a) that if the front of a rocket has some acceleration $a = 1/x$, then the back must have greater acceleration leading to increasing length contraction.} Lines of constant $x$, when graphed in region~I of the $(T, X, Y, Z)$ coordinate system on a Minkowski diagram in the $T$--$X$ plane, give hyperbolic curves [Fig.~\ref{fig:27.6}(b)].\footnote{Since we also have $X/T = \coth t$, lines of constant $t$ are straight in the $T$--$X$ plane.} So, it is as if the coordinates $(t, x, y, z)$ are the coordinates used inside a rocket that accelerates in the $X$-direction. (By the same token, region~$\mathrm{I}'$ corresponds to a rocket accelerating in the $-X$ direction.)
+
+In order to describe regions II and $\mathrm{II}'$ in the same way, we make the transformation
+\begin{equation}
+  T = x\cosh t, \quad X = x\sinh t, \quad Y = y, \quad Z = z,
+  \label{eq:27.8}
+\end{equation}
+which obeys $X^2 - T^2 = -x^2$, showing an exchange in roles of the $T$ and $X$ coordinates in these regions. The resulting accelerating world lines in regions I and II are shown in Fig.~\ref{fig:27.6}(b).
+
+Using the $(t, x, y, z)$ coordinate system in regions I and $\mathrm{I}'$ causes the Minkowski metric to change to the Rindler metric
+\begin{equation}
+  \mathrm{d}s^2 = -x^2\mathrm{d}t^2 + \mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2,
+  \label{eq:27.9}
+\end{equation}
+while in regions II and $\mathrm{II}'$ we have
+\begin{equation}
+  \mathrm{d}s^2 = x^2\mathrm{d}t^2 - \mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2.
+  \label{eq:27.10}
+\end{equation}
+If we then make the change of variables $x^2 = (2r - 1)$ in regions I and $\mathrm{I}'$ and $-x^2 = (2r - 1)$ in regions II and $\mathrm{II}'$, then we can describe the whole of Minkowski space with the accelerating coordinates and a metric
+\begin{equation}
+  \mathrm{d}s^2 = -(2r - 1)\mathrm{d}t^2 + (2r - 1)^{-1}\mathrm{d}r^2 + \mathrm{d}y^2 + \mathrm{d}z^2.
+  \label{eq:27.11}
+\end{equation}
+This previous equation rather closely resembles the Schwarzschild metric line element! So the accelerating coordinate system (used as a natural choice inside a rocket) can be likened to the Schwarzschild system, while Minkowski space is analogous to the Kruskal system. We therefore identify the accelerating coordinate system $(t, x, y, z)$ with Schwarzschild coordinates and the Minkowski space [with coordinates $(T, X, Y, Z)$] with Kruskal space and we have the analogy:
+\begin{equation}
+  \begin{pmatrix} \text{Minkowski} \\ \text{coordinates} \\ \text{Kruskal} \\ \text{coordinates} \end{pmatrix}
+  \longleftrightarrow
+  \begin{pmatrix} \text{Accelerating Minkowski} \\ \text{coordinates} \\ \text{Schwarzschild} \\ \text{coordinates} \end{pmatrix}.
+  \label{eq:27.12}
+\end{equation}
+We can use the analogy to say that, in region~I, analogous to the accelerating rocket system in a Minkowski coordinate system, is a Schwarzschild system held outside $r = r_{\mathrm{S}}$ represented in the Kruskal system.
+\end{example}
+
+The last example shows that rather than regarding the Kruskal coordinates as a complicated and contrived system, we should perhaps think of them as being as natural a system as the Minkowski coordinates are in flat space. The Schwarzschild coordinates are then like the `difficult' coordinates of an accelerating frame.
+
+\section{Wormholes}
+
+\begin{center}
+  \input{figures/tikz/fig27_7.tex}
+  \captionof{figure}{A timelike slice of Kruskal spacetime taken at $T = 0$. This shows the spacetime throat between the universe~I (top) and universe~$\mathrm{I}'$ (bottom).}
+  \label{fig:27.7}
+\end{center}
+
+Let's now return to the idea of taking the Kruskal system to cover all of spacetime, previously named the Kruskal extension. Intriguingly, the Kruskal extension describes the spacetime of a \textbf{wormhole}. Large positive values of $X$ in region~I correspond to flat spacetime and so, in the same way, large, negative $X$ in region~$\mathrm{I}'$ also corresponds to a flat spacetime. Region~$\mathrm{I}'$ therefore looks very much like the spacetime for a spherical mass, outside the Schwarzschild radius. It is therefore interpreted as \emph{another universe} outside of a black hole. Since time increases up the page, region~$\mathrm{II}'$ is that part of spacetime that some past-directed world lines will fall into from region~$\mathrm{I}'$ (just as future-directed light rays can fall from region~I into the black hole in region~II). This implies that the primed universe (regions $\mathrm{I}'$ and $\mathrm{II}'$) is time-reversed compared to the universe comprising regions I and II, which is to say that the coordinate $t$ advances in the opposite sense. Region~$\mathrm{II}'$ has its own $r = 0$ singularity and so any particle in region~$\mathrm{II}'$ must have been `created' at this past singularity, just as any particle in region~II must be destroyed at the future singularity. From this point of view, the past singularity in region~$\mathrm{II}'$ might be characterized as a \textbf{white hole} from which all particles and light in region~$\mathrm{II}'$ must originate.
+
+The two singular $r = 0$ lines in regions II and $\mathrm{II}'$ form a \textbf{throat} in spacetime separating the two asymptotically flat universes in regions I and $\mathrm{I}'$. A spacelike hypersurface at $T = 0$ is shown in Fig.~\ref{fig:27.7} where the throat, of radius $2M$ at this point, is shown.
+
+Is it possible to travel between the two universes? That is, can a traveller traverse the throat in Fig.~\ref{fig:27.7}? The short answer is no: there are no null or timelike geodesics linking regions I and $\mathrm{I}'$, and so all photons and massive particles crossing the line $r = 2M$ are doomed to fall towards a singularity. This can be seen in Fig.~\ref{fig:27.1}, where we can see that no non-spacelike (i.e.\ $\le 45^\circ$ to the vertical) curve can get from region~I to region~$\mathrm{I}'$. (Notice how the Kruskal coordinates, now proving their worth, allow this to be seen relatively simply.) Despite the impossibility of a trip between universes, there are some intriguing features connected with the wormhole that we examine in the next example.
+
+\begin{center}
+  \input{figures/tikz/fig27_8.tex}
+  \captionof{figure}{Evolution of timelike slices of Kruskal spacetime with $T$.}
+  \label{fig:27.8}
+\end{center}
+
+\begin{example}
+We usually regard the Schwarzschild geometry as static, with increments $\delta t$ in time $t$ causing no change in the geometry. This enables us to identify spacelike hypersurfaces, such as that shown in Fig.~\ref{fig:27.7} for $T = 0$, showing a throat linking the two asymptotically flat universes. However, the idea of the static metric only makes sense in regions I and $\mathrm{I}'$. In regions II and $\mathrm{II}'$, increments in the coordinate $t$ are actually increments in space and so spacelike hypersurfaces are not really static. Instead, they can be thought of as evolving in the increasing $T$ direction (i.e.\ the future, according to light cones). From this point of view we can trace the evolution of an arbitrary spacelike slice\footnote{There is no meaningful, special spacelike slice we can take. We simply select an arbitrary one to show the evolution.} as a function of $T$.
+
+Consider, for example, the spacelike slice $\mathrm{A}'$--$\mathrm{A}$ shown in Fig.~\ref{fig:27.8}. We see (right) that the two universes are unlinked. Each slice curves towards the singularity at $r = 0$ represented by a cusp, which occurs where the slice hits the singularity. At a larger value of $T$, when the slice just touches the singularity, the universes must meet at a pinch point and then, as $T$ increases, the universes are linked by a throat that avoids $r = 0$. The throat takes its maximum size of $r = 2M$ at $T = 0$ ($\mathrm{B}'$--$\mathrm{B}$) before contracting. The universes then reach a pinch point again before separating ($\mathrm{C}'$--$\mathrm{C}$). Although it might look temptingly like a particle or signal could be sent from region~I, through the throat of the wormhole to region~$\mathrm{I}'$, it cannot. From the point of view of the spacelike surfaces, the particle cannot move fast enough to traverse the throat. The spacelike slices of the spacetime evolve so fast that the universes pinch off before the signal (or traveller) has reached the middle of the throat. The signal is doomed to hit the $r = 0$ singularity where it will be destroyed.
+\end{example}
+
+\section{Another Penrose diagram}
+
+The Penrose diagram for the Kruskal extension is shown in Fig.~\ref{fig:27.9}(a). It shows regions I, II, $\mathrm{I}'$ and $\mathrm{II}'$. There are two spacelike singularities, one in the past and one in the future. Notice how these exist at the edges of the diagram or, if you prefer, the edges of spacetime. Unlike the case of the Robertson--Walker spacetimes in Chapter~19, not all world lines meet the singularities. In fact there are future and past null surfaces along with future timelike ($i^+$), past timelike ($i^-$) and spacelike ($i^0$) infinities. The existence of these infinities in this case is due to the fact that the spacetime is asymptotically flat, and so we expect to recover something like the Minkowski conformal structure at large distances from $r = 0$. We also see how the singularity in the past is visible to observers in region~I. This is known as a \textbf{naked singularity}, and can influence events in the future. Naked singularities are not a feature of normal physical processes and so its presence here is likely the result of the artificial extension we have made.
+
+\begin{center}
+  \input{figures/tikz/fig27_9.tex}
+  \captionof{figure}{(a) Penrose diagram of the Kruskal extension. (b) The same, but showing lines of constant $r$ and $t$.}
+  \label{fig:27.9}
+\end{center}
+
+In Fig.~\ref{fig:27.9}(b), we have added to the Penrose diagram some lines of constant $t$ (which run side to side in region~I and up and down in region~II) and lines of constant $r$ (which run up and down in region~I and side to side in region~II). We can now justify the presence of trapped surfaces that we used to motivate the last chapter.
+
+\begin{example}
+In region~I, a light pulse is emitted at point $\mathcal{B}$. At a later instant, defined by the future light line (found by moving up to the next line running side to side), the outgoing wavefront has a larger radius (further to the right in the diagram). The ingoing wavefront has a smaller radius (further to the left). This contrasts with the situation in region~II. Here a light pulse is emitted at point $\mathcal{Q}$. At a later instant (again defined by moving up to the next line running side to side) both outgoing and incoming wavefronts are at a smaller value of $r$. This is because the next line that runs side to side is a line of constant $r$ and is smaller since $r$ decreases towards $r = 0$, which is the singularity at the top of the diagram. We conclude that the areas of the spherical wavefronts decrease with time. These are trapped surfaces and warn us that the wavefronts will meet a singularity in the future, as indeed they shall at $r = 0$.
+\end{example}
+
+After two rather geometry-heavy chapters discussing the spacetime theory of Schwarzschild black holes, we turn to the physics of the thermodynamics of black holes in the next chapter.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item Kruskal--Szekeres coordinates successfully remove the singularity at $r_{\mathrm{S}}$. They suggest that the coordinates can be extended to cover apparently unphysical regions of spacetime.
+  \item Kruskal coordinates and their relation to Schwarzschild coordinates can be understood by analogy to the relation between Minkowski coordinates and accelerating Minkowski coordinates.
+  \item The conformal structure of the system reveals how a physical singularity can be thought of as living at the edge of spacetime.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Verify eqn~\eqref{eq:27.2}.
+\end{exercise}
+
+\begin{exercise}
+Show that the Kruskal coordinates are related to the Schwarzschild ones via
+\begin{align}
+  T^2 - X^2 &= \left(1 - \frac{r}{2M}\right)\mathrm{e}^{r/2M}, \nonumber \\
+  \tanh^{-1}\left(\frac{T}{X}\right) &= \frac{t}{4M}.
+  \label{eq:27.13}
+\end{align}
+\end{exercise}
+
+\begin{exercise}
+An accelerating particle in Minkowski space with coordinates $(T, X)$ follows a world line $X^2 - T^2 = g^{-2}$ with
+\begin{align}
+  T(\tau) &= \frac{1}{g}\sinh g\tau, \nonumber \\
+  X(\tau) &= \frac{1}{g}\cosh g\tau.
+  \label{eq:27.14}
+\end{align}
+Show that accelerating observers follow world lines with constant $x$ in Rindler spacetime, which is described by a line element $\mathrm{d}s^2 = -x^2\mathrm{d}t^2 + \mathrm{d}x^2$.
+\end{exercise}
+
+\begin{exercise}
+Consider Rindler spacetime again with the metric given in the last question. Compute directly the components of the acceleration $\bm{a} = \nabla_{\bm{u}}\bm{u}$ for a particle held at constant $x = x_0$.
+
+\emph{Hint: The relevant connection coefficients are given in the answers to Exercise~9.4.}
+\end{exercise}
+
+\begin{exercise}
+We saw in this chapter that light from the event horizon was exponentially redshifted. We also saw that Schwarzschild coordinates can be thought of as accelerating Minkowski coordinates; we can link these ideas in very general terms, as we demonstrate here.
+
+An observer moves in an inertial frame with trajectory $X = vT$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that the observer's world line can be parametrized using $T(\tau) = \gamma\tau$ and $X(\tau) = \gamma v\tau$.
+
+  Now consider a light wave propagating with amplitude $A = \mathrm{e}^{\mathrm{i}\Omega(T - X)}$, with angular frequency $\Omega$.
+  \item By using the parametrization in terms of $\tau$, show that the frequency measured by the observer will be
+  \begin{equation}
+    \Omega' = \Omega\left(\frac{1 - v}{1 + v}\right)^{\frac{1}{2}}.
+    \label{eq:27.15}
+  \end{equation}
+  This is just the expected result for relativistic Doppler shift.
+  \item Now consider a uniformly accelerated observer with
+  \begin{equation}
+    T(\tau) = \frac{1}{g}\sinh g\tau, \qquad X(\tau) = \frac{1}{g}\cosh g\tau.
+    \label{eq:27.16}
+  \end{equation}
+  Using the same procedure as above, show that the observer now measures the frequency of the wave as being exponentially redshifted according to
+  \begin{equation}
+    \omega(\tau) = \Omega\mathrm{e}^{-g\tau}.
+    \label{eq:27.17}
+  \end{equation}
+  We conclude that the frequency decreases exponentially with proper time for the accelerated observer.
+\end{enumerate}
+\end{exercise}

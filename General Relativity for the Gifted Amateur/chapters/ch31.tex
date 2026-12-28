@@ -1,0 +1,482 @@
+\chapter{A reintroduction to geometry}
+\setcounter{grnote}{0}
+
+\noindent\textit{It is no matter what you teach them first, any more than what leg you shall put into your breeches first.}\\
+\null\hfill --- Samuel Johnson (1709--1784)
+
+In this chapter, we once again meet the geometry of vectors and 1-forms. Our goal is to more thoroughly define an approach that is free from the shackles of coordinates. This will hinge on the observation that each vector is equivalent to a derivative.
+
+Although not essential for our purposes here, it is worth keeping the idea in mind that the arena in which we work in this chapter is a \textbf{manifold}. This is a space, often called $\mathcal{M}$, that is smooth: locally resembling the smoothness of $\mathbb{R}^n$, the usual Euclidean (i.e.\ flat) $n$-dimensional space. It is this smoothness that characterizes a manifold, since we leave out the rest of the rich structure\footnote{That is to say, we leave out the structure given by the metric, its vector-space structure and also its topological structure. We shall gradually reintroduce these features in the following chapters.} of $\mathbb{R}^n$. In this smooth space, there are points called things like $\mathcal{P}$, $\mathcal{Q}$, $\mathcal{A}$ and $\mathcal{B}$. We can cover patches of this space with coordinates, so that $\mathcal{P}$ can be described by a set of $n$ coordinates $(x^1\ldots x^n)$, although this won't always be necessary. Curves are well-defined objects in our manifolds, parametrized by some quantity $\lambda$ that varies monotonically along the curve. Differentiation, which measures changes along curves, is also a well-defined operation.
+
+\mfig{figures/tikz/fig31_1.tex}{Left: some manifolds, smooth enough that the region around any point looks locally flat; right: some non-manifolds with points whose neighbourhood does not look smooth at any level of magnification.}{fig:31.1}
+
+\begin{example}
+It is useful to consider which spaces are smooth enough to qualify as a manifold. Examples of spaces that are manifolds include all of the $n$-dimensional Euclidean spaces called $\mathbb{R}^n$, which are $\mathbb{R}^1$ (a line), $\mathbb{R}^2$ (a plane) etc. (These clearly are locally identical to $\mathbb{R}^n$, since they \emph{are} the spaces $\mathbb{R}^n$.) Other good examples which are smooth enough to look locally flat are (i) the one-dimensional circle, called $S^1$; (ii) the two-dimensional surface of a sphere, called $S^2$; and (iii) the two-dimensional surface of a torus. Some of these are shown on the left-hand side of Fig.~\ref{fig:31.1}. Perhaps more illuminating are spaces that \emph{aren't} smooth enough to qualify as manifolds. Examples of these include (i) a line that juts out of a plane; (ii) a double cone; (iii) a line with a kink; (iv) a line that crosses itself. All of these structures have a point which, even when blown up to a very large size, will never look locally flat. These latter examples are shown on the right-hand side of Fig.~\ref{fig:31.1}.
+\end{example}
+
+Our first task in this chapter will be to identify vectors and 1-forms. These don't actually live in the manifold $\mathcal{M}$ itself, but in related manifolds. Specifically, a vector defined at a point $\mathcal{P}$ lives in a manifold called a \textbf{tangent space}, while 1-forms live in a \textbf{dual space}. For now, we will keep things as simple as possible and put these subtleties aside, retaining only the notion of points in a smooth manifold $\mathcal{M}$ that, locally, looks like flat Euclidean space. So forget, temporarily, about the metric, and also the covariant derivatives and curvature tensors that the metric field can generate, as we look at how a smooth space, with a minimum of structure, can host a powerful geometry that will allow us many insights into the physics of relativity.
+
+\begin{grtip}
+A more complete description of manifolds can be found in Appendix~C.
+\end{grtip}
+
+\section{Old notions of vectors and gradients}
+
+We want to define vectors and describe surfaces in space. Let's review the old technology for doing this.
+
+\mfig{figures/tikz/fig31_2.tex}{A vector stretching between points $\mathcal{A}$ and $\mathcal{B}$.}{fig:31.2}
+
+\begin{example}
+The first time we meet vectors we are taught to picture them as a directed straight line linking two points. For example, the line from point $\mathcal{A}$ to point $\mathcal{B}$ (Fig.~\ref{fig:31.2}). We then write a vector in terms of coordinates as
+\begin{equation}
+  \bm{u} = u^\alpha \bm{e}_\alpha = u^0 \bm{e}_0 + u^1 \bm{e}_1 + u^2 \bm{e}_2 + u^3 \bm{e}_3 + \cdots
+  \label{eq:31.1}
+\end{equation}
+or $\bm{u} = u^\alpha \bm{e}_\alpha$, where the $\bm{e}_\alpha$ make an appropriate basis, spanning the space in which we're working. Often we use an orthonormal basis such that $\bm{e}_\alpha \cdot \bm{e}_\beta = \delta_{\alpha\beta}$.
+
+If we are presented with a curved surface defined, in three spatial dimensions, by a function such as $z = f(x, y)$, a particularly useful object is the \textbf{gradient vector} of the surface. We find this by rewriting $f$ as a function $h(x, y, z) = 0$, whose gradient vector is
+\begin{equation}
+  \bm{\nabla} h(x, y, z) = \frac{\partial h}{\partial x}\bm{e}_x + \frac{\partial h}{\partial y}\bm{e}_y + \frac{\partial h}{\partial z}\bm{e}_z.
+  \label{eq:31.2}
+\end{equation}
+More generally we could write
+\begin{equation}
+  \bm{\nabla} h = \frac{\partial h}{\partial x^\alpha}\bm{e}_\alpha.
+  \label{eq:31.3}
+\end{equation}
+This defines\footnote{Interpreting this as a vector immediately looks wrong from our tensor conventions of summing over one up and one down index, since it appears that we have components $h_{,\alpha}\bm{e}_\alpha$.} a vector pointing normal to the tangent plane of the surface. If we combine a vector $\bm{v}$ and the gradient vector using the dot product, we obtain a useful object: the \textbf{directional derivative} of $h$, often denoted $\partial_{\bm{v}} h$, given by
+\begin{equation}
+  \partial_{\bm{v}} h = \bm{v}\cdot\bm{\nabla} h = v^\alpha\frac{\partial h}{\partial x^\alpha},
+  \label{eq:31.4}
+\end{equation}
+which tells us the change in the function $h$ along the direction of the vector $\bm{v}$. That is, the value of $h$ at the tip of the vector $\bm{v}$, minus the value of $h$ at the base of $\bm{v}$. The output of the directional derivative is a number.
+\end{example}
+
+For our purposes this old technology simply will not do. However, these ideas, when taken together with some new ones, allow us to tighten up the definitions and come up with a more useful geometry. For example, we will see how having 1-forms allows us to abandon this rather forced (and non-covariant) notion of the gradient outputting a vector normal to a surface.
+
+\section{Vectors and vector fields}
+
+We often think of a vector as a directed line $\mathcal{B} - \mathcal{A}$, joining two points $\mathcal{A}$ and $\mathcal{B}$ as in Fig.~\ref{fig:31.2}. Defining a vector in terms of two points is cumbersome. We would prefer to have the concept of a vector at a single point $\mathcal{P}$. Let's parametrize a straight line with a parameter $\lambda$ by writing $\mathcal{P}(\lambda) = \mathcal{A} + \lambda(\mathcal{B} - \mathcal{A})$. This allows us to extract the vector as the difference between tip and base via
+\begin{equation}
+  \frac{\mathrm{d}\mathcal{P}(\lambda)}{\mathrm{d}\lambda} = \mathcal{B} - \mathcal{A}.
+  \label{eq:31.5}
+\end{equation}
+This idea of a vector as equivalent to a derivative is the key one in this chapter.
+
+\mfig{figures/tikz/fig31_3.tex}{A vector as a derivative of a parametrized curve.}{fig:31.3}
+
+\mfig{figures/tikz/fig31_4.tex}{A vector as a derivative in a coordinate system. We use the relation between the point and the direction and also between the coordinates and the parametrization of the curve. These are linked by the chain rule.}{fig:31.4}
+
+Advancing beyond straight lines, we can define a curve in terms of another parametrized path\footnote{In words, input a value of $\lambda$ and output a position $\mathcal{P}$ on the curve.} $\mathcal{P}(\lambda)$, as we have in Fig.~\ref{fig:31.3}. The derivative formulation of vectors in the previous equation allows us to define a \textbf{tangent vector} to this curve via
+\begin{equation}
+  \bm{v} = \frac{\mathrm{d}\mathcal{P}(\lambda)}{\mathrm{d}\lambda}.
+  \label{eq:31.6}
+\end{equation}
+An interpretation of this expression, due to \'Elie Cartan, is that the vector represents the movement of the point $\mathcal{P}$ with the derivative evaluating the difference between the point at the tip of the tangent vector, and the point at the base of this vector. Of course, we don't only have access to the parameter $\lambda$. We often describe curves in the manner shown in Fig.~\ref{fig:31.4} using a coordinate system like $x^\alpha$. Using these coordinates, the parametrized path is written as $x^\alpha(\lambda)$, and we use the chain rule to say that our vector is expressed as
+\begin{equation}
+  \bm{v} = \frac{\mathrm{d}\mathcal{P}}{\mathrm{d}\lambda} = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda}\frac{\partial\mathcal{P}}{\partial x^\alpha}.
+  \label{eq:31.7}
+\end{equation}
+The next step is to realize that, instead of interpreting a vector as the movement of the point $\mathcal{P}$, we could strip off the point to make a more general \textbf{vector operator} along the curve
+\begin{equation}
+  \bm{v}[\ ] = \frac{\mathrm{d}}{\mathrm{d}\lambda} = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda}\frac{\partial}{\partial x^\alpha},
+  \label{eq:31.8}
+\end{equation}
+where the brackets in $\bm{v}[\ ]$ indicate that we need to provide a point on the curve as an input to the vector operator. In other words, the tangent vector $\bm{v}$ at a point is identified with a derivative $\mathrm{d}/\mathrm{d}\lambda$ at that point.\footnote{Or, if you prefer, the tangent vector $\bm{v}$ is a derivative $\mathrm{d}/\mathrm{d}\lambda$.} Therefore, we don't need to view the vector as an arrow representing the movement of a point, but rather as an object that is attached to a particular point on the curve. The vector will vary as you evaluate it at different points along the curve.
+
+Finally, we return to our old notion of a vector, written as $\bm{v} = v^\alpha \bm{e}_\alpha$. Comparison with our new formulation of a vector in eqn~\eqref{eq:31.8} allows us to identify components and basis vectors as follows:
+\begin{equation}
+  \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda} = v^\alpha, \qquad \frac{\partial}{\partial x^\alpha} = \bm{e}_\alpha,
+  \label{eq:31.9}
+\end{equation}
+where we note that $\bm{e}_\alpha$ could be written as $\bm{e}_\alpha[\ ]$, since this is the part in which we input points on the curve.\footnote{In other words, the components tell us how the coordinates $x^\alpha$ change with the curve's parameter $\lambda$; the basis vectors represent the rate of change with respect to our choice of coordinates.} Mixing this notation allows us to write our vector
+\begin{equation}
+  \bm{v}[\ ] \equiv \frac{\mathrm{d}}{\mathrm{d}\lambda} = v^\alpha\frac{\partial}{\partial x^\alpha} = \partial_{\bm{v}},
+  \label{eq:31.10}
+\end{equation}
+where we've introduced the directional derivative operator $\partial_{\bm{v}}$ in the last step.
+
+We therefore have a new definition of a vector as identified with a directional derivative operator. This is sloganized as \emph{every vector can be identified with a derivative}. We summarize our progress in the next box:
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+A vector $\bm{v}$ that is tangent to a curve $\mathcal{P}(\lambda)$ can be written as a derivative operator
+\begin{equation}
+  \bm{v}[\ ] = \frac{\mathrm{d}}{\mathrm{d}\lambda} = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda}\frac{\partial}{\partial x^\alpha} = v^\alpha \bm{e}_\alpha,
+  \label{eq:31.11}
+\end{equation}
+where $\lambda$ parametrizes the curve. The vector's components are $v^\alpha = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda}$ and the basis vectors are $\bm{e}_\alpha = \frac{\partial}{\partial x^\alpha}$.
+\end{tcolorbox}
+
+The derivative in the definition of the vector could continue to be fed points like $\mathcal{P}$ on the curve as it was in eqn~\eqref{eq:31.6}. However, its real value is that we can input functions into this vector operator. We shall write the action of a vector field on a function\footnote{We continue to use square brackets for this, and round brackets for the vector's slot that inputs a 1-form.} $f(x)$ as
+\begin{align}
+  \bm{v}[f(x)] &= \frac{\mathrm{d}f(x)}{\mathrm{d}\lambda} = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda}\frac{\partial f(x)}{\partial x^\alpha} \nonumber \\
+  &= v^\alpha\frac{\partial f(x)}{\partial x^\alpha} = \partial_{\bm{v}} f(x).
+  \label{eq:31.12}
+\end{align}
+This object evaluates the change in the function $f(x)$ along the direction of the vector $\bm{v}$, that is, the directional derivative.\footnote{It might sometimes help to continue to think of this as the value of the function at the tip of the vector, minus the value at the base of the vector.} So to recap:
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+Every vector is equivalent to a differential operator that inputs a function and outputs the directional derivative with respect to the vector.
+\end{tcolorbox}
+
+\mfig{figures/tikz/fig31_5.tex}{Links between geometry and analysis.}{fig:31.5}
+
+This idea that \textbf{every vector is a derivative} links the concepts of geometry and analysis, as shown in Fig.~\ref{fig:31.5}. This helps explain the power of these techniques in the study of general relativity.
+
+\mfig{figures/tikz/fig31_6.tex}{Two of the many curves passing through point $\mathcal{P}$ parametrized by $\lambda$ and $\mu$, respectively. Their tangents at $\mathcal{P}$ are shown.}{fig:31.6}
+
+We can show that tangent vectors defined via derivatives evaluated at a point $\mathcal{P}$ give a vector space. This relies on the notion that lots of curves can pass through a given point $\mathcal{P}$, allowing us to compare the different tangent vectors to each curve evaluated at $\mathcal{P}$ (Fig.~\ref{fig:31.6}).
+
+\begin{example}
+A vector $\bm{u}$, tangent to the curve parametrized by $\mu$, is written in coordinate space
+\begin{equation}
+  \bm{u} = \frac{\mathrm{d}}{\mathrm{d}\mu} = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\mu}\frac{\partial}{\partial x^\alpha}.
+  \label{eq:31.13}
+\end{equation}
+Consider adding two different vectors at the same point $\mathcal{P}$ (Fig.~\ref{fig:31.6}). In the derivative language, these vectors are tangent to two different curves at $\mathcal{P}$: a curve $x(\lambda)$ and a curve $x(\mu)$. We write a linear combination, in terms of constants $a$ and $b$, as
+\begin{equation}
+  a\bm{v} + b\bm{u} = a\frac{\mathrm{d}}{\mathrm{d}\lambda} + b\frac{\mathrm{d}}{\mathrm{d}\mu} = \left(a\frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda} + b\frac{\mathrm{d}x^\alpha}{\mathrm{d}\mu}\right)\frac{\partial}{\partial x^\alpha},
+  \label{eq:31.14}
+\end{equation}
+where we've expanded both vectors in terms of our choice of coordinates $x^\alpha$ in the second step, so that they're referred to the same set of basis vectors $\bm{e}_\alpha = \partial/\partial x^\alpha$. The previous equation defines a new vector $\bm{w}$, with components $\left(a\frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda} + b\frac{\mathrm{d}x^\alpha}{\mathrm{d}\mu}\right)$. This new vector must be tangent to some other curve through $\mathcal{P}$ with, say, a parameter $\phi$, so we write
+\begin{equation}
+  \bm{w} = \frac{\mathrm{d}}{\mathrm{d}\phi} = \left(a\frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda} + b\frac{\mathrm{d}x^\alpha}{\mathrm{d}\mu}\right)\frac{\partial}{\partial x^\alpha} = w^\alpha \bm{e}_\alpha.
+  \label{eq:31.15}
+\end{equation}
+We conclude that
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}\phi} = a\frac{\mathrm{d}}{\mathrm{d}\lambda} + b\frac{\mathrm{d}}{\mathrm{d}\mu},
+  \label{eq:31.16}
+\end{equation}
+or $\bm{w} = a\bm{v} + b\bm{u}$. This means that the directional derivatives do indeed form a vector space\footnote{Roughly speaking, a vector space is characterized by linear combinations of vectors and has the property of closure (so that any linear combination of vectors belonging to the vector space can only produce a vector which is itself a member of the vector space). The defining features of a vector space include the existence of a zero vector and the existence of an inverse of any non-zero vector, and also properties such as associativity, distributivity and commutativity. There must be a basis of linearly independent vectors that spans the space, the number of which is equal to the number of dimensions of the space.} at $\mathcal{P}$. Why? It is because linear combinations of a set of vectors ($\mathrm{d}/\mathrm{d}\lambda$ and $\mathrm{d}/\mathrm{d}\mu$ here) at $\mathcal{P}$ can express the directional derivatives of other curves at this point.
+\end{example}
+
+To summarize, our new formulation of vectors as derivative operators has been based on evaluating tangent vectors along a curve at a point such as $\mathcal{P}$. The vector $\bm{v} = \mathrm{d}/\mathrm{d}\lambda|_{\mathcal{P}}$ is tangent to the curve parametrized by $\lambda$ at point\footnote{We write this $\mathrm{d}/\mathrm{d}\lambda|_{\mathcal{P}}$ to remove any ambiguity about which point we mean. Note that we don't write this $\mathrm{d}\mathcal{P}/\mathrm{d}\lambda$ since we don't any longer need to input the point $\mathcal{P}$ into the derivative and generally, we won't. The vector will most often operate on a function to deliver the function's directional derivative along the vector.} $\mathcal{P}$. Many other curves pass through point $\mathcal{P}$ and we have seen how the vectors defined at this point make a vector space. We can express an arbitrary vector at $\mathcal{P}$ as a superposition of other vectors at $\mathcal{P}$.
+
+\mfig{figures/tikz/fig31_7.tex}{A congruence of curves fills the space but the curves never intersect. Their tangent vectors form a vector field.}{fig:31.7}
+
+Now let's imagine there being a large family of curves that fill the space, but don't intersect, as shown in Fig.~\ref{fig:31.7}. Each curve is parametrized by parameter $\lambda$. (However, a point such as $\lambda = 2$ should be expected to label points different distances along each curve.) Such a set of space-filling curves that never intersect each other is called a \textbf{congruence}.\footnote{These are important in physics. For example, we shall see in Chapter~39 how the congruence represents the streamlines of a fluid.} The existence of a congruence means that at any point in space there is a curve with a unique derivative. Since derivatives are equivalent to tangent vectors, this gives us the notion of a \textbf{vector field}: at any point in a space we can identify a unique vector. At point $\mathcal{Q}$, for example, we call that vector $\mathrm{d}/\mathrm{d}\lambda|_{\mathcal{Q}}$. It is the tangent to that curve from the congruence that exists at point $\mathcal{Q}$. Put the other way around, we can pick a point and the vector field will input this point and output a vector. The vector-field machine works out what the vector is by computing the tangent to that curve found in the congruence at that particular point.
+
+In this formulation, it only makes sense to compare different vectors defined at a single point, such as $\mathcal{Q}$. There is no obvious way to compare vectors defined at another point $\mathcal{P}$ with those at $\mathcal{Q}$. In order to do this, we would need a way of moving vectors around, such that they can be compared at a single point. The method of moving vectors would require the extra information on how vectors change as they move throughout the space, in order to make the comparison a meaningful one. In the previous chapters, we saw that this requires the notion of the connection that led to the covariant derivative. The connection allowed us to formulate a notion of parallelism: how to move a vector through space such that the only changes would be due to how that space varied.\footnote{In the following chapters, we will see that there is another derivative that can also be used to compare vector fields at different points: this is the so-called Lie derivative.} For now, we will continue to compare objects defined at only a single point.
+
+\section{Linear slot machines again}
+
+Next, we shall expand the menu of objects to which we have access by considering \textbf{1-forms}. These are members of a family of objects called `differential forms' or simply `forms' that will occupy us for the remainder of this part of the book. Forms were proposed (or discovered) by \'Elie Cartan in around 1900. While vectors have become an essential tool whose properties are taught to all undergraduate physicists, forms do not currently share this status. This is arguably a mistake, since they are no more complicated than vectors, and allow access to a far more simple and clear path to understanding geometry than is often presented.
+
+We have, from our progress in this chapter, the notion of vector fields as derivatives that act on functions at a particular point in space. Quite separately from this, each vector has another possible input: vectors have a slot $\bm{v}(\ )$ that accepts a 1-form and returns a scalar. Calling a typical 1-form $\tilde{\bm{\sigma}}$, we have $\bm{v}(\tilde{\bm{\sigma}}) \equiv \langle \tilde{\bm{\sigma}}, \bm{v} \rangle = (\text{number})$.\footnote{We shall maintain the symmetry of the operation, so that the 1-form has a slot in which we can insert a vector $\tilde{\bm{\sigma}}(\bm{v}) = (\text{number})$, where, in all cases we shall examine, $\bm{v}(\tilde{\bm{\sigma}}) = \tilde{\bm{\sigma}}(\bm{v})$. This is just how we define the inner product between a vector and a 1-form. This is sometimes denoted by a dot, and when the dot would be confusing (as it usually denotes the scalar product of two vectors), more often by angle brackets $\tilde{\bm{\sigma}}\cdot\bm{v} \equiv \langle \tilde{\bm{\sigma}}, \bm{v} \rangle$. In summary,
+\[
+  \tilde{\bm{\sigma}}\cdot\bm{v} \equiv \langle \tilde{\bm{\sigma}}, \bm{v} \rangle = \bm{v}(\tilde{\bm{\sigma}}) = \tilde{\bm{\sigma}}(\bm{v}) = (\text{number}).
+\]}
+
+\mfig{figures/tikz/fig31_8.tex}{Vectors live in a tangent space, 1-forms in a dual space and numbers along the real line $\mathbb{R}^1$. A vector maps a 1-form onto a number; a 1-form maps a vector onto a number.}{fig:31.8}
+
+Vectors, 1-forms and numbers live, in a sense, in different spaces. We mentioned how vectors live in a tangent space and, by the same token, 1-forms live in a dual space. In addition, scalar numbers live on the real line $\mathbb{R}^1$, giving a situation shown in Fig.~\ref{fig:31.8}. The important thing about the inner product summarized in the last equation is that it allows us to map between these spaces.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+A 1-form maps a vector onto a number; a vector maps a 1-form onto a number.
+\end{tcolorbox}
+
+This mapping onto a number (i.e.\ a point on the real line) is what we mean when we say that a vector is \textbf{dual} to a 1-form. An important property of the mapping/inner product operation is \textbf{linearity}, which is to say
+\begin{equation}
+  \langle (a\tilde{\bm{\sigma}} + b\tilde{\bm{\rho}}), \bm{v} \rangle = a\langle \tilde{\bm{\sigma}}, \bm{v} \rangle + b\langle \tilde{\bm{\rho}}, \bm{v} \rangle
+  \label{eq:31.18}
+\end{equation}
+and similarly, $\langle \tilde{\bm{\sigma}}, (n\bm{v} + m\bm{u}) \rangle = n\langle \tilde{\bm{\sigma}}, \bm{v} \rangle + m\langle \tilde{\bm{\sigma}}, \bm{u} \rangle$.
+
+\mfig{figures/tikz/fig31_9.tex}{The 1-form $\tilde{\bm{A}}$ represented as a set of repeating surfaces. The inner product $\langle \tilde{\bm{A}}, \bm{X} \rangle$ tells us how many surfaces are pierced by vector $\bm{X}$.}{fig:31.9}
+
+We saw in Chapter~4 that while a vector can be thought of as a directed arrow, a 1-form can be thought of as an infinite set of equally spaced surfaces (Fig.~\ref{fig:31.9}). In this picture, the inner product of a vector and a 1-form outputs a number that corresponds to the number of surfaces that the vector pierces.
+
+\begin{example}
+Consider a 1-form $\tilde{\bm{A}}$. Working in Euclidean space we find the number of surfaces pierced by a unit vector in the $x$-direction is $\langle \tilde{\bm{A}}, \bm{e}_1 \rangle = A_1$. This implies that the spacing of the surfaces along this direction is $1/A_1$. Multiplying the form by some factor $F$ causes the density of surfaces to be increased by the factor $F$.
+\end{example}
+
+Just as a vector can be written in terms of components and basis vectors, a 1-form $\tilde{\bm{\sigma}}$ is written in terms of components $\sigma_\alpha$ and basis 1-forms $\bm{\omega}^\alpha$ as $\tilde{\bm{\sigma}} = \sigma_\alpha \bm{\omega}^\alpha$. To allow the map between vectors, 1-forms and numbers, we define an inner product between basis 1-forms and basis vectors as
+\begin{equation}
+  \langle \bm{\omega}^\beta, \bm{e}_\alpha \rangle = \delta^\beta{}_\alpha.
+  \label{eq:31.19}
+\end{equation}
+In the new philosophy of having a vector correspond to a derivative, we have basis vectors $\bm{e}_\mu = \frac{\partial}{\partial x^\mu}$, where $x^\mu$ are a set of coordinates. We might also ask ourselves whether the 1-form corresponds to another operation? Of course it does: it is the operation that is dual to the operation of taking a derivative. Specifically, each basis 1-form corresponds to a differential\footnote{Recall that the differential $\mathrm{d}f$ of a function $f(x, y)$ is written as
+\[
+  \mathrm{d}f = \left(\frac{\partial f}{\partial x}\right)_y \mathrm{d}x + \left(\frac{\partial f}{\partial y}\right)_x \mathrm{d}y.
+\]
+We use a bold $\bm{d}$ here to denote the differential operation. The reason for this will be explained in a few chapters.}
+\begin{equation}
+  \bm{\omega}^\alpha = \bm{d}x^\alpha.
+  \label{eq:31.21}
+\end{equation}
+This works in our coordinate basis since
+\begin{equation}
+  \langle \bm{\omega}^\mu, \bm{e}_\nu \rangle = \left\langle \bm{d}x^\mu, \frac{\partial}{\partial x^\nu} \right\rangle = \frac{\partial x^\mu}{\partial x^\nu} = \delta^\mu{}_\nu.
+  \label{eq:31.22}
+\end{equation}
+The simplest example of a 1-form $\tilde{\bm{\sigma}}$ is the differential of a function $f(x)$, which we write
+\[
+  \tilde{\bm{\sigma}} = \bm{d}f = \frac{\partial f}{\partial x^\alpha}\bm{d}x^\alpha = \frac{\partial f}{\partial x^\alpha}\bm{\omega}^\alpha.
+\]
+The identification of the 1-form as a differential allows us to reconcile the two sets of slots we have given the vector $\bm{u}$: square brackets that accept a function and round ones that accept a 1-form. We have that to operate on a function $f(x)$ with the vector $\bm{u}[\ ]$, to make $\bm{u}[f]$, we can equivalently take an inner product between the vector $\bm{u}$ and the 1-form $\bm{d}f$, written as $\bm{u}(\bm{d}f)$ or, more helpfully, $\langle \bm{d}f, \bm{u} \rangle$. This is to say that we write\footnote{As a result of this manipulation we are able to effectively retire the vector's square bracket slot and rely on the combination of the vector and 1-form to make numbers via tensor operations.}
+\begin{align}
+  \bm{u}[f] \equiv \langle \bm{d}f, \bm{u} \rangle &= \left\langle \frac{\partial f}{\partial x^\alpha}\bm{\omega}^\alpha, u^\beta \bm{e}_\beta \right\rangle \nonumber \\
+  &= u^\beta\frac{\partial f}{\partial x^\alpha}\langle \bm{\omega}^\alpha, \bm{e}_\beta \rangle \nonumber \\
+  &= u^\beta\frac{\partial f}{\partial x^\alpha}\delta^\alpha{}_\beta = u^\alpha\frac{\partial f}{\partial x^\alpha}.
+  \label{eq:31.23}
+\end{align}
+We conclude that the inner product gives the same directional derivative as before (telling us how the function changes along the vector $\bm{u}$), and in terms of the directional derivative operator, we write
+\begin{equation}
+  \bm{u}[f] = \partial_{\bm{u}} f = \langle \bm{d}f, \bm{u} \rangle.
+  \label{eq:31.24}
+\end{equation}
+Finally, we note that we have been dealing with vectors and 1-forms defined at the same point in space $\mathcal{P}$. Just as we define a vector field we also define a \textbf{1-form field}. That is to say, at every point in space we have access to a unique 1-form. This can be combined with the vector we obtain at this point from a vector field to make a number. The numbers evaluated at each point in space themselves form a scalar field.
+
+\section{Tensors again}
+
+Tensors can be regarded as generalized slot machines.\footnote{Tensor calculus was developed mainly by Gregorio Ricci-Curbastro (1853--1925). His most famous work on the calculus of tensors was co-authored with his former student, Tullio Levi-Civita (1873--1941), and signed Gregorio Ricci. (Curiously, all of Ricci's other works feature his full name, Ricci-Curbastro.) This work \emph{M\'ethodes de calcul diff\'erentiel absolu et leurs applications} from 1901 greatly simplified the presentation of Riemannian geometry and gave us the version of geometry that Einstein used as the basis for his general relativity.} They are machines in which we insert combinations of vectors and 1-forms in order to return numbers. Generally, a valence $(n, m)$ tensor has slots for the insertion of $n$ lots of 1-forms and $m$ lots of vectors, in order to return a number. We have the defining rule for an $(n, m)$ tensor that
+\begin{equation}
+  \bm{T}\left(\tilde{\bm{\sigma}}^1, \ldots, \tilde{\bm{\sigma}}^n, \bm{v}^1, \ldots, \bm{v}^m\right) = (\text{number}).
+  \label{eq:31.25}
+\end{equation}
+Tensors can be built using a \textbf{tensor product}. The tensor product\footnote{Recall that $\otimes$ simply tells us to retain the order of the slots.} $\otimes$ of two vectors gives us a $(2, 0)$ tensor
+\begin{equation}
+  \bm{T}(\ ,\ ) = \bm{u} \otimes \bm{v} = \bm{u}(\ ) \otimes \bm{v}(\ ).
+  \label{eq:31.26}
+\end{equation}
+This object has two slots into which 1-forms can be inserted. To find the components of the tensor (which are simply numbers), insert basis 1-forms into each of the tensor's slots.
+
+\begin{example}
+How do we extract the components of the $(2, 0)$ tensor $\bm{T} = \bm{u} \otimes \bm{v}$? We just insert the basis 1-forms into the slots. Here's how it goes:
+\begin{align}
+  T^{\alpha\beta} &= \bm{T}(\bm{\omega}^\alpha, \bm{\omega}^\beta) = \langle \bm{\omega}^\alpha, \bm{u} \rangle \langle \bm{\omega}^\beta, \bm{v} \rangle \nonumber \\
+  &= u^\alpha v^\beta.
+  \label{eq:31.27}
+\end{align}
+We conclude $T^{\alpha\beta} = u^\alpha v^\beta$. We can reconstruct the tensor from the components using
+\begin{equation}
+  \bm{T} = u^\alpha v^\beta \bm{e}_\alpha \otimes \bm{e}_\beta,
+  \label{eq:31.28}
+\end{equation}
+which is a shorthand for a version written with the slots:
+\begin{equation}
+  \bm{T}(\ ,\ ) = u^\alpha v^\beta \bm{e}_\alpha(\ ) \otimes \bm{e}_\beta(\ ).
+  \label{eq:31.29}
+\end{equation}
+\end{example}
+
+We can use the tensor product to build objects out of 1-forms too.
+
+\begin{example}
+Consider a set of basis 1-forms $\bm{d}x^\mu = \bm{\omega}^\mu$. The metric is written as a $(0, 2)$ tensor
+\begin{equation}
+  \bm{g} = g_{\mu\nu}\bm{d}x^\mu \otimes \bm{d}x^\nu = g_{\mu\nu}\bm{\omega}^\mu \otimes \bm{\omega}^\nu.
+  \label{eq:31.30}
+\end{equation}
+This is sometimes called $\mathrm{d}s^2$. With this the metric becomes a two-slot, $(0, 2)$ object called $\bm{g}(\ ,\ )$, into which we insert vectors to return a number.
+\end{example}
+
+An arbitrary $(n, m)$ tensor can be built from $n$ vectors and $m$ 1-forms
+\begin{equation}
+  \bm{T} = \bm{u}^1 \otimes \cdots \otimes \bm{u}^n \otimes \tilde{\bm{\sigma}}^1 \otimes \cdots \otimes \tilde{\bm{\sigma}}^m.
+  \label{eq:31.31}
+\end{equation}
+To find the tensor's components, insert $n$ basis 1-forms and $m$ basis vectors:
+\begin{equation}
+  T^{\mu_1\ldots\mu_n}{}_{\nu_1\ldots\nu_m} = \bm{u}^1(\bm{\omega}^{\mu_1})\cdots \bm{u}^n(\bm{\omega}^{\mu_n})\tilde{\bm{\sigma}}^1(\bm{e}_{\nu_1})\cdots \tilde{\bm{\sigma}}^m(\bm{e}_{\nu_m}).
+  \label{eq:31.32}
+\end{equation}
+If we know the components, we can recreate the tensor by expanding
+\begin{equation}
+  \bm{T} = T^{\mu_1\ldots\mu_n}{}_{\nu_1\ldots\nu_m}\left(\bm{e}_{\mu_1} \otimes \cdots \otimes \bm{e}_{\mu_n} \otimes \bm{\omega}^{\nu_1} \otimes \cdots \otimes \bm{\omega}^{\nu_m}\right).
+  \label{eq:31.33}
+\end{equation}
+We will frequently encounter tensors built using tensor products from a selection of vectors and 1-forms. One useful rule is that, although you can't alter the order of tensors or vectors amongst themselves, the 1-form parts and vector parts commute.\footnote{The tensor product sign tells us to maintain the order of the vector parts and, separately, the 1-form parts. However, it doesn't matter if you list the basis vectors first or the basis 1-forms first, as long as you know which is which.}
+
+It should be no surprise that in the same way that we defined vector fields and 1-form fields, we can also define \textbf{tensor fields}. That is, at each point in space, we have a unique tensor that can be combined with vectors and 1-forms found at that same point to make a number.
+
+\section{Examples of tensor operations}
+
+Once we have our tensors we can apply a range of tools to manipulate them. Some of the common operations are described in the example below.\footnote{Our presentation here follows Misner, Thorne and Wheeler, which can be consulted for further details.}
+
+\begin{example}
+Consider, for example, a tensor $\bm{P}$ of rank $(0, 3)$, which we can write
+\begin{equation}
+  \bm{P}(\ ,\ ,\ ) = P_{\alpha\beta\gamma}\bm{\omega}^\alpha \otimes \bm{\omega}^\beta \otimes \bm{\omega}^\gamma.
+  \label{eq:31.34}
+\end{equation}
+In words: $\bm{P}$ has three slots which all take vectors. If we fill the slots with vectors we output a scalar given by
+\begin{align}
+  \bm{P}(\bm{u}, \bm{v}, \bm{w}) &= P_{\alpha\beta\gamma}\bm{\omega}^\alpha(\bm{u})\bm{\omega}^\beta(\bm{v})\bm{\omega}^\gamma(\bm{w}) \nonumber \\
+  &= P_{\alpha\beta\gamma}u^\alpha v^\beta w^\gamma.
+  \label{eq:31.35}
+\end{align}
+Here is a list of things one can do with a tensor.
+\begin{itemize}
+  \item \textbf{Take the gradient.} The gradient operation $\nabla$ adds an extra $(0, 1)$ slot to the tensor. Therefore, $\nabla\bm{P}$ has four slots that accept vectors. We interpret this as meaning
+  \begin{equation}
+    \nabla\bm{P}(\bm{u}, \bm{v}, \bm{w}, \bm{z}) \approx \begin{pmatrix} \bm{P}(\bm{u}, \bm{v}, \bm{w}) \text{ at tip of } \bm{z} \\ -\bm{P}(\bm{u}, \bm{v}, \bm{w}) \text{ at base of } \bm{z} \end{pmatrix}.
+    \label{eq:31.36}
+  \end{equation}
+  In flat space, we write $\nabla\bm{P}(\bm{u}, \bm{v}, \bm{w}, \bm{z})$ in component form as
+  \begin{equation}
+    \frac{\partial P_{\alpha\beta\gamma}}{\partial x^\mu}u^\alpha v^\beta w^\gamma z^\mu = P_{\alpha\beta\gamma,\mu}u^\alpha v^\beta w^\gamma z^\mu.
+    \label{eq:31.37}
+  \end{equation}
+
+  \item \textbf{Contraction} reduces the rank of a tensor by two. We do this by inserting a basis vector and basis 1-form and summing over corresponding components. Let's do this to the $(1, 3)$ tensor $\bm{S}$, defined as
+  \begin{equation}
+    \bm{S} = S^\mu{}_{\alpha\beta\gamma}\bm{e}_\mu \otimes \bm{\omega}^\alpha \otimes \bm{\omega}^\beta \otimes \bm{\omega}^\gamma,
+    \label{eq:31.38}
+  \end{equation}
+  to make a $(0, 2)$ tensor $\bm{Q}$ with components $Q_{\alpha\gamma}$. We can write an expression for a scalar given by
+  \begin{equation}
+    \bm{Q}(\bm{u}, \bm{v}) = \bm{S}(\bm{\omega}^\mu, \bm{u}, \bm{e}_\mu, \bm{v}),
+    \label{eq:31.39}
+  \end{equation}
+  where a sum over the repeated index is assumed. In components, this is written as
+  \begin{equation}
+    \bm{Q}(\bm{u}, \bm{v}) = Q_{\alpha\gamma}u^\alpha v^\gamma = S^\mu{}_{\alpha\mu\gamma}u^\alpha v^\gamma.
+    \label{eq:31.40}
+  \end{equation}
+  The summing over a common up and down index is often called `contracting an index'.
+
+  \item \textbf{Divergence.} Contract the gradient with a slot on the tensor. Let's consider our $(1, 3)$ tensor $\bm{S}$ again. We'll assume we're taking a divergence with respect to the first slot
+  \begin{align}
+    \nabla\cdot\bm{S}(\bm{u}, \bm{v}, \bm{w}) &= \nabla\bm{S}(\bm{u}, \bm{v}, \bm{w}, \bm{e}_\mu) \nonumber \\
+    &= \frac{\partial S^\mu{}_{\alpha\beta\gamma}}{\partial x^\mu}u^\alpha v^\beta w^\gamma = S^\mu{}_{\alpha\beta\gamma,\mu}u^\alpha v^\beta w^\gamma,
+    \label{eq:31.41}
+  \end{align}
+  where the component version applies in flat space.
+
+  \item \textbf{Transpose.} This swaps the contents of two slots
+  \begin{equation}
+    \bm{P}(\bm{u}, \bm{v}, \bm{w}) \to \bm{P}(\bm{v}, \bm{u}, \bm{w}).
+    \label{eq:31.42}
+  \end{equation}
+  What this does to a tensor depends on the properties of that tensor. A tensor is \textbf{symmetric} if it is unaffected by the transpose of two slots.\footnote{If a $(2, 0)$ tensor is symmetric then the components obey $T^{\mu\nu} = T^{\nu\mu}$.} If it is unaffected by the swap of any two slots it is \textbf{totally symmetric}:
+  \begin{equation}
+    \bm{P}(\bm{u}, \bm{v}, \bm{w}) = \bm{P}(\bm{v}, \bm{u}, \bm{w}) = \bm{P}(\bm{w}, \bm{u}, \bm{v}) = \cdots
+    \label{eq:31.43}
+  \end{equation}
+  A tensor is \textbf{antisymmetric} if the sign is reversed when two slots are swapped.\footnote{If a $(2, 0)$ tensor is antisymmetric then the components obey $A^{\mu\nu} = -A^{\nu\mu}$.} It is \textbf{totally antisymmetric} if the sign is reversed if any two slots are swapped:
+  \begin{equation}
+    \bm{P}(\bm{u}, \bm{v}, \bm{w}) = -\bm{P}(\bm{v}, \bm{u}, \bm{w}) = +\bm{P}(\bm{w}, \bm{u}, \bm{v}) = \cdots
+    \label{eq:31.44}
+  \end{equation}
+
+  \item \textbf{Symmetrization.} In components, the symmetrization of a $(2, 0)$ tensor $\bm{T}$ involves the following action on the components:
+  \begin{equation}
+    T^{(\mu\nu)} = \frac{1}{2!}\left(T^{\mu\nu} + T^{\nu\mu}\right).
+    \label{eq:31.45}
+  \end{equation}
+  A symmetric tensor then has the property $T^{(\mu\nu)} = T^{\mu\nu}$. An antisymmetric tensor has the property $A^{(\mu\nu)} = 0$. Symmetrization therefore extracts the symmetric part of a tensor. For an $(n, m)$ tensor we have the rule
+  \begin{equation}
+    T^{(\alpha\ldots\kappa)}{}_{\mu\ldots\sigma} = \frac{1}{n!}\left(\text{Sum over all permutations of the } n \text{ indices } \alpha\ldots\kappa\right).
+    \label{eq:31.46}
+  \end{equation}
+
+  \item \textbf{Antisymmetrization.} In components the antisymmetrization of a tensor involves the following action on the components:
+  \begin{equation}
+    T^{[\mu\nu]} = \frac{1}{2!}\left(T^{\mu\nu} - T^{\nu\mu}\right).
+    \label{eq:31.47}
+  \end{equation}
+  A symmetric tensor has the property $T^{[\mu\nu]} = 0$. An antisymmetric tensor has the property $A^{[\mu\nu]} = A^{\mu\nu}$. Antisymmetrization therefore extracts the antisymmetric part of a tensor. For an $(n, m)$ tensor we have the rule for antisymmetrization that
+  \begin{equation}
+    T^{[\alpha\ldots\kappa]}{}_{\mu\ldots\sigma} = \frac{1}{n!}\left(\text{Alternating sum over all permutations of the } n \text{ indices } \alpha\ldots\kappa\right).
+    \label{eq:31.48}
+  \end{equation}
+
+  \item \textbf{The wedge product} is an antisymmetrized tensor product. Take vectors $\bm{u}$ and $\bm{v}$ and build the bivector $\bm{b}$ using the wedge product
+  \begin{equation}
+    \bm{b} = \bm{u} \wedge \bm{v} = \bm{u} \otimes \bm{v} - \bm{v} \otimes \bm{u}.
+    \label{eq:31.49}
+  \end{equation}
+  The components of the bivector are
+  \begin{align}
+    b^{\mu\nu} = \bm{b}(\bm{\omega}^\mu, \bm{\omega}^\nu) &= \bm{u}(\bm{\omega}^\mu)\bm{v}(\bm{\omega}^\nu) - \bm{v}(\bm{\omega}^\mu)\bm{u}(\bm{\omega}^\nu) \nonumber \\
+    &= u^\mu v^\nu - v^\mu u^\nu.
+    \label{eq:31.50}
+  \end{align}
+\end{itemize}
+\end{example}
+
+We shall use these tricks in the chapters that follow.
+
+We now have a set of vectors, 1-forms and tensors with which to describe geometry. They can be written in a coordinate-independent form (i.e.\ $\bm{v}, \tilde{\bm{\sigma}}, \bm{T}$) or we can write them in terms of a set of coordinates by invoking basis vectors and components. By combining the objects using the relevant slots we can map between them and numbers. Each of these objects is useful in describing physical quantities commonly found in Nature.
+
+In the next chapter, we will treat a special class of tensor that are created from a special combination of 1-forms. These are called differential forms and are of particular importance owing to their use in describing curvature.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item Vectors can be identified with derivatives. The tangent vector at a point of a curve parametrized by $\lambda$ is $\bm{v} = \mathrm{d}/\mathrm{d}\lambda$. A vector field gives a vector at each point.
+  \item A vector can be combined with a 1-form $\tilde{\bm{\sigma}}$ to make a number. A 1-form field gives a 1-form at every point in space. It only makes sense to combine vectors and 1-forms defined at the same point.
+  \item Tensors generalize the notion of vectors and 1-forms. Tensors can be manipulated in a large number of ways to produce tensors of different valences.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+The basis vectors and basis 1-forms for a coordinate frame are given by $\partial/\partial x^\mu$ and $\bm{d}x^\mu$, respectively. Evaluate:
+\begin{enumerate}[label=(\alph*)]
+  \item $\langle \bm{d}x^1, \partial/\partial x^1 \rangle$,
+  \item $\langle \bm{d}x^1, \partial/\partial x^0 \rangle$,
+  \item $\partial/\partial x^\alpha \cdot \partial/\partial x^\beta$,
+  \item $\bm{d}x^\alpha \cdot \bm{d}x^\beta$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Find a 1-form $\tilde{\bm{V}}$ that acts on a displacement $\bm{X}$ to give the work done by a force $\bm{f}$ in Euclidean space.
+\end{exercise}
+
+\begin{exercise}
+Expand (a) $T^{(\alpha\beta\gamma)}{}_{\delta\epsilon\zeta}$; (b) $T^{\alpha\beta\gamma}{}_{[\delta\epsilon\zeta]}$.
+\end{exercise}
+
+\begin{exercise}
+Consider the contraction $A^{\mu\nu}T_{\mu\nu}$, where $T_{\mu\nu}$ are the components of some general tensor.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that if $A^{\mu\nu}$ is symmetric, only the symmetric part of $T_{\mu\nu}$ contributes to the contraction.
+  \item Show that if $A^{\mu\nu}$ is antisymmetric, only the antisymmetric part of $T_{\mu\nu}$ contributes to the contraction.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+(a) Expand $F_{[\mu\nu;\lambda]}$ if $F_{\mu\nu}$ is an antisymmetric tensor.
+\begin{enumerate}[label=(\alph*), start=2]
+  \item Show that
+  \begin{equation}
+    F^{\mu\nu}\eta_{\mu\alpha}\eta_{\nu\beta}u^\alpha u^\beta = 0,
+    \label{eq:31.51}
+  \end{equation}
+  where $F^{\mu\nu}$ are the components of an antisymmetric tensor.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+By removing the point $\xi^\mu$, show that the expression
+\begin{equation}
+  \frac{\partial^2 \xi^\mu}{\partial x^\lambda \partial x^\sigma} = \Gamma^\nu_{\lambda\sigma}\frac{\partial \xi^\mu}{\partial x^\nu},
+  \label{eq:31.52}
+\end{equation}
+is equivalent to
+\begin{equation}
+  \frac{\partial \bm{e}_\sigma}{\partial x^\lambda} = \Gamma^\nu_{\lambda\sigma}\bm{e}_\nu.
+  \label{eq:31.53}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Roger Penrose has invented a diagrammatic notation for tensor equations that provides an entertaining way of visualizing complicated expressions. Tensors are represented by shapes. The rules are that a valence $(n, m)$ tensor has $n$ lines emerging from its top and $m$ lines from the bottom. The position of the page allows one to keep track of indices. A thick bar denotes antisymmetrization and a wiggly bar denotes symmetrization (although the numerical factors associated with these operations are not conventionally included, so can be drawn on the diagrams).
+\begin{enumerate}[label=(\alph*)]
+  \item Using these rules and referring to Fig.~\ref{fig:31.10}, explain why diagram (i) represents the component expression $A^{\mu\nu}{}_{\alpha\beta\gamma} + 2A^{\mu\nu}{}_{\beta\gamma\alpha}$.
+  \item What expression does diagram (ii) represent? What about (iii)?
+  \item If covariant derivatives are represented by a large circle around the tensor, suggest which equations of electromagnetism are represented by diagrams (iv) and (v).
+  \item Which expression involving the Riemann tensor is represented by diagram (vi)?
+\end{enumerate}
+\emph{See Penrose (2004) for more details.}
+\end{exercise}
+
+\begin{center}
+  \input{figures/tikz/fig31_10.tex}
+  \captionof{figure}{Tensor diagrams from Exercise~31.7.}
+  \label{fig:31.10}
+\end{center}

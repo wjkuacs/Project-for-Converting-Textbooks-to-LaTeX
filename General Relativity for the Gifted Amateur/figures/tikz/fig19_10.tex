@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=0.9, >=stealth, font=\scriptsize]
+  \draw[->, thick] (-1.8,0) -- (1.8,0) node[right] {$x$};
+  \draw[->, thick] (0,-1.45) -- (0,1.55) node[above] {$\tan^{-1} x$};
+  \draw[densely dotted] (-1.65,1.0) -- (1.65,1.0);
+  \draw[densely dotted] (-1.65,-1.0) -- (1.65,-1.0);
+  \node[left] at (0,1.0) {$\frac{\pi}{2}$};
+  \node[right] at (0,-1.0) {$-\frac{\pi}{2}$};
+  \draw[very thick, blue!70!black, smooth] plot[domain=-1.65:1.65, samples=60]
+    (\x, {(2/pi)*rad(atan(2.2*\x))});
+\end{tikzpicture}

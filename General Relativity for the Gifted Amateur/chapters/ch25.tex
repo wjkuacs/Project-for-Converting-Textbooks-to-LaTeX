@@ -1,0 +1,310 @@
+\chapter{Black holes}
+\setcounter{grnote}{0}
+
+\noindent\textit{When black clouds envelop stars which shone bright,}\\
+\textit{They can no longer pour forth their light.}\\
+\null\hfill --- Boethius (c.480--c.524/6), \textit{The Consolation of Philosophy}
+
+A \textbf{black hole}\footnote{John Michell, and subsequently Pierre-Simon Laplace (1749--1827), had suggested the possibility of a dark star whose gravitation would be such that not even light would have the necessary velocity to escape the star's surface. The modern concept of a black hole was investigated by Robert Oppenheimer (1904--1967) and coworkers in the late 1930s, who proposed that the gravitational collapse of neutron stars could potentially cause them to become black holes (although the term `black hole' was not used at this point; it was popularized by John Wheeler in the 1960s). The key paper on gravitational collapse, co-authored by Oppenheimer and Hartland Snyder (1913--1962) was published in 1939 on the eve of World War~II, a conflict in which Oppenheimer would, of course, play a significant role.} is a part of spacetime where gravitational effects are so severe that light cannot escape from the inside of the region. It is likely that a black hole is the state of matter that, if massive enough, a star can adopt at the end of its life. Spacetime with a non-rotating black hole at its centre is spherically symmetric and must therefore, by Birkhoff's theorem, be described by the Schwarzschild metric.
+
+The Schwarzschild geometry for the spacetime outside a gravitating object with mass $M$ is represented by the line element
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+  \label{eq:25.1}
+\end{equation}
+It is notable that the Schwarzschild line element looks to be very badly behaved at two coordinate values: $r = 0$ and also at $r = r_{\mathrm{S}} = 2M$, where $r_{\mathrm{S}}$ is known as the \textbf{Schwarzschild radius}.\footnote{The radius $r_{\mathrm{S}}$ corresponds to a two-dimensional spherical surface. Since it is drawn here on a one-dimensional radial line, it is sometimes called a coordinate singularity. The Schwarzschild singularity is sometimes also called the Hadamard catastrophe, referring to Jacques Hadamard's concerns about singular solutions.} On the three-dimensional spherical surface defined by $r_{\mathrm{S}}$, trouble comes from two places: (i) the vanishing of the first term tells us that clocks at the Schwarzschild radius measure no time, which causes light signals to be infinitely redshifted;\footnote{That is, frequency goes to zero since an oscillation takes infinite time.} (ii) the divergence of the second term means that $\partial s/\partial r$ is infinite: a small change in $r$ leads to a divergent change in the invariant interval $\mathrm{d}s$. When Schwarzschild's solution was first discussed, it was expected that since the singularity at $r = 0$ was hidden deep inside objects like stars, its effects should be unobservable. The singularity at $r_{\mathrm{S}}$ originally had a similar status: if we restore units and plug numbers in, we find
+\begin{equation}
+  r_{\mathrm{S}} = \frac{2GM}{c^2} \approx \frac{3M}{M_\odot}\ \mathrm{km},
+  \label{eq:25.2}
+\end{equation}
+where $M_\odot \approx 2 \times 10^{30}\ \mathrm{kg}$ is the solar mass. For objects with masses of order a solar mass, it appeared that this badly behaved point was buried well within the innards of the star. However, the discovery of incredibly massive, dense objects with very strong gravitational fields has forced relativists to confront the details of the singular coordinate $r_{\mathrm{S}}$ head on. Specifically, the mass distribution for a black hole is actually confined to an infinitely dense point at the origin, with the result that the region $0 < r < 2M$ lies outside of the mass that forms the hole.
+
+It is the behaviour of massive particles and of light close to the radius $r_{\mathrm{S}} = 2M$ that leads to many of the most notable features of a black hole. We shall see that although the metric at $r_{\mathrm{S}} = 2M$ has several interesting features, it does not lead to any bad behaviour in the local physical fields. The curvature of spacetime, for example, varies smoothly over this region. An astronaut travelling towards the origin would not notice anything strange in their trajectory as they passed this point, with their watch continuing to tick regularly as they cross the surface $r = r_{\mathrm{S}}$ in a finite interval of proper time. (Indeed, we saw in Chapter~22 that any point in the geometry can be reached, via a radial plunge, in a finite interval of proper time.) In fact, the threat of an infinity at $r_{\mathrm{S}}$ is actually the consequence of our choice of coordinates in the Schwarzschild geometry and much of our task of the next chapter will be to identify a set of coordinates that elucidates the behaviour of light and particles near black holes. In this chapter, our task is to examine the behaviour of geodesics that pass close to $r = 2M$ using the Schwarzschild geometry.\footnote{It's perhaps worth stressing that the picture of a black hole as an entity relentlessly sucking in all of the matter in the Universe is not an accurate one. Its exterior geometry is no different to that of any other star. As long as an observer has access to some means of propulsion, they can always escape a black hole (although, as we shall see, this is as long as they never get closer than $r = r_{\mathrm{S}}$).}
+
+\mfig{figures/tikz/fig25_1.tex}{An image of the supermassive black hole, Sagittarius A*, at the centre of the Milky Way, captured by an array of eight radio observatories distributed around Earth, networked together as the Event Horizon Telescope (EHT). The image shows a dark central region (called a shadow) surrounded by a bright ring-like structure. A mass of $4 \times 10^6 M_\odot$ is shoehorned into a region of space of diameter of only $0.3\ \mathrm{AU}$. (Schematic TikZ reconstruction.)}{fig:25.1}
+
+\begin{example}
+What is the evidence for the existence of black holes? As they cannot be directly seen (since, of course, light cannot escape their vicinity), the evidence for them is necessarily somewhat indirect. The observational evidence falls into four main categories.
+\begin{itemize}
+  \item \emph{Stars close to the centre of the Milky Way} have proper motions that indicate that they are whirling around a very compact radio source, believed to be a supermassive black hole of mass around $4 \times 10^6 M_\odot$, named Sagittarius A*. The accretion disc around this was imaged by the Event Horizon Telescope in 2022 (see Fig.~\ref{fig:25.1}).
+  \item \emph{Binary star systems that are strong sources of X-rays.} The mass of an unseen partner in a \textbf{binary star system} can be determined by its influence on the visible partner and can be inferred to be too massive to be a white dwarf or a neutron star. The X-ray emission occurs owing to the mass at the centre of the unseen part of the binary accreting an energetic disc of massive material from its partner. This matter orbits around the mass (at a distance larger than the event horizon, see below). Owing to the large velocities of the matter in the accretion disc, (which are caused by the large amount of angular momentum involved in the formation of the disc), the material in the disc has a temperature high enough to radiate strongly in the X-ray region of the electromagnetic spectrum.
+
+  The most famous example is Cygnus-X1, an X-ray source found in the Cygnus constellation. The object is partnered with the blue supergiant HDE 226868 in a binary system. The X-ray emission is consistent with a source with diameter smaller than several hundred kilometres. The mass at the centre of Cygnus-X1 is estimated to be $\approx 15M_\odot$, which is far too large to be a neutron star.
+  \item \emph{Anomalous behaviour close to the centre of a galaxy}, that can be explained by an enormous, massive, but unseen, object. Such objects can also be sources of large amounts of energy. \textbf{Quasars}\footnote{This curious word is a contraction of quasi-stellar radio sources. As the name suggests, they were originally thought to be stars. In spite of this, their large energies, large redshifts and the jets that they can emit are good evidence that they cannot be stars.} are very luminous (and therefore hugely energetic) objects that lie at the centre of galaxies. They are thought to comprise a supermassive black hole (i.e.\ black holes of millions to billions of $M_\odot$) surrounded by an accretion disc. The most distant quasar known is ULAS J1342+0928, which is expected to comprise the oldest known supermassive black hole, with a mass estimated at $8 \times 10^8 M_\odot$.
+  \item \emph{Gravitational wave observations that can be explained by the collision of black holes.} We will return to these when we discuss gravitational waves in Chapter~46.
+\end{itemize}
+\end{example}
+
+\section{The surface $r = 2M$}
+
+Let's consider the regions close to the spherical surface defined by $r_{\mathrm{S}} = 2M$. First, we look at the geometry outside this surface, where $r > 2M$. Light cones in the Schwarzschild geometry, like all light cones, have $\mathrm{d}s^2 = 0$, so we have from eqn~\eqref{eq:25.1} that, for constant $\theta$ and $\phi$, they are described by
+\begin{equation}
+  \frac{\mathrm{d}t}{\mathrm{d}r} = \pm\left(1 - \frac{2M}{r}\right)^{-1}.
+  \label{eq:25.3}
+\end{equation}
+
+\mfig{figures/tikz/fig25_2.tex}{Starting at large $r$, light cones eclipse as $r$ decreases on the approach to a black hole, before turning over for $r < r_{\mathrm{S}}$.}{fig:25.2}
+
+The light cones have slope $\pm 1$ for large $r$ where spacetime becomes (asymptotically) flat. As we approach the surface $r_{\mathrm{S}}$ from $r > 2M$ (denoted $r \to 2M^+$ below) the slope of the light cone approaches $\pm\infty$ (meaning that the null surfaces of the cone point vertically in a standard $r$ vs.\ $t$ plot), closing up (or eclipsing) as shown in Fig.~\ref{fig:25.2}. As always, massive particles cannot travel faster than light, so are confined to the timelike part of the cone. The consequence of the narrowing of the light cones as $r \to 2M^+$ is that the trajectories of particles become more vertical in the $r$--$t$ plane, which is to say that $r$ cannot change as much for a given time interval. Therefore, as the particle approaches $r_{\mathrm{S}} = 2M$ it seems to take longer and longer in coordinate time $t$ to make a change in $r$. In fact, this is the effect we saw in Chapter~22 where it takes an infinite amount of coordinate time to reach the surface at $r_{\mathrm{S}}$ during a radial plunge.\footnote{As we saw in Chapter~22, coordinate time and the proper time of the observer travelling towards the surface are very different.}
+
+Let's now examine the geometry of spacetime just inside the surface at $r_{\mathrm{S}}$. Introducing the coordinate $\varepsilon$ via $r = 2M - \varepsilon$, the line element can be written as
+\begin{equation}
+  \mathrm{d}s^2 = \frac{\varepsilon}{2M - \varepsilon}\mathrm{d}t^2 - \frac{2M - \varepsilon}{\varepsilon}\mathrm{d}\varepsilon^2 + (2M - \varepsilon)^2\mathrm{d}\Omega^2.
+  \label{eq:25.4}
+\end{equation}
+We see that if we fix $t$, $\theta$ and $\phi$ at constant values, the interval is $\mathrm{d}s^2 = -(2M - \varepsilon)\mathrm{d}\varepsilon^2/\varepsilon$. Remarkably, despite our having fixed things so that $\mathrm{d}t = 0$, this interval has $\mathrm{d}s^2 < 0$, which is to say that it is timelike! This implies that $\varepsilon$ (the `radial' coordinate inside the surface) is timelike, rather than spacelike as we expect for spatial coordinates. A timelike $\varepsilon$ is doomed to constantly increase (like time in flat spacetime), causing the radial coordinate $r$ to decrease until eventually we meet the singularity at $r = 0$. By the same token, the `time' coordinate $t$ in eqn~\eqref{eq:25.4} has become spacelike\footnote{This is a vivid manifestation of the lack of any metric significance of coordinates in general relativity: a variable called $t$ has no more claim to tell the time than one called $u$ or $\chi$.} inside the surface $r_{\mathrm{S}} = 2M$.
+
+A physical consequence of this topsy-turvy state of affairs can be seen by considering an astronaut at radius $r < 2M$ who sends out a photon. As shown in Fig.~\ref{fig:25.2}, the light cones inside $r = 2M$ tip over, spitting particles towards the singularity at $r = 0$. That is to say that the photon must go forward in time, which means $r$ decreases and the photon has no option but to fall towards the origin. This means that for any observer within the event horizon, the future points towards $r = 0$ or, to sloganize: \emph{the future is inwards}.\footnote{This section should therefore really have been called `Inside and after the surface $r = 2M$'.} Photons inside the surface $r = 2M$ are therefore \textbf{trapped} and, as a consequence, so are all massive particles. With the impossibility of photons escaping the $r_{\mathrm{S}}$ surface, it is impossible for anything inside $r_{\mathrm{S}}$ to be seen. In the same way that we cannot see beyond the Earth's horizon, we call the surface at $r_{\mathrm{S}}$ the \textbf{event horizon} of the black hole.
+
+\mfig{figures/tikz/fig25_3.tex}{Light cones in the Schwarzschild geometry.}{fig:25.3}
+
+Taking the above considerations into account, we can plot the light cones in Schwarzschild coordinates, which are shown in Fig.~\ref{fig:25.3}. The light cones have the alarming feature that null trajectories appear singular at $r_{\mathrm{S}}$ with incoming trajectories shooting off to infinite $t$ before returning. It will turn out that this is not, in fact, real physical behaviour and in the next chapter we shall use an alternative coordinate description to understand the illusory nature of this feature.
+
+\section{The tortoise coordinate}
+
+The investigation of black holes in general relativity is, in large part, an exercise in finding the right coordinates with which to describe them. In evaluating the coordinate time $t$ measured by some observer, we will often have cause to integrate equations like eqn~\eqref{eq:25.3}. Integrals of the form
+\begin{equation}
+  \Delta t = \int \frac{\mathrm{d}r}{1 - \frac{2M}{r}},
+  \label{eq:25.5}
+\end{equation}
+lead to logarithmic contributions to the coordinate-time interval. To understand these logarithms, an interesting coordinate that we can employ is the \textbf{tortoise coordinate} $r^*$, defined by
+\begin{equation}
+  \frac{\mathrm{d}r^*}{\mathrm{d}r} = \left(1 - \frac{2M}{r}\right)^{-1},
+  \label{eq:25.6}
+\end{equation}
+so that we find (Fig.~\ref{fig:25.4})
+\begin{equation}
+  r^* = r + 2M\ln\left|\frac{r}{2M} - 1\right| + \text{const.}
+  \label{eq:25.7}
+\end{equation}
+
+\mfig{figures/tikz/fig25_4.tex}{A plot of eqn~\eqref{eq:25.7}.}{fig:25.4}
+
+\begin{example}
+This coordinate is named in honour of the story of Achilles\footnote{Achilles was a hero of the Trojan war and has a starring role in Homer's \emph{Iliad}. Achilles is played by Brad Pitt in the film \emph{Troy}, and even appears in the title of the Led Zeppelin track `Achilles Last Stand'. The philosopher Zeno of Elea (fifth century BC) picked Achilles for his paradox because, with regards to land speed, the slowly moving tortoise would be expected to be no match for the supremely athletic Achilles.} who races the tortoise and, despite moving at a high speed, apparently can never overtake it. This is because when Achilles catches up with the tortoise, the tortoise has moved to a new location. Achilles catches up again, but again, by the time he does, the tortoise has moved a bit further along the race track.
+
+In our coordinates, we imagine a rather contrived race between Achilles, whose separation from the tortoise is given by $d = r - r_{\mathrm{S}}$, so that when $r = r_{\mathrm{S}} = 2M$ Achilles expects to pass the tortoise. We track progress in the race using the coordinate $r^*$ which one can think of as a curious sort of race timer, that starts at positive values of $r^*$ and monotonically decreases, with the possibility of taking all values $-\infty \le r^* \le \infty$.\footnote{Since coordinates have no intrinsic metric significance, we don't worry about exactly what this means in terms of the workings of the clock.} We start with $r^*$ taking a large, positive value, corresponding to the athletes being well separated (i.e.\ large $d = r - r_{\mathrm{S}}$). As we time-evolve the race, we allow the timer $r^*$ to decrease, and Achilles closes on the tortoise, with $r$ approaching $r_{\mathrm{S}}$. As the race coordinate $r^*$ becomes large and negative and $r$ gets close to $r_{\mathrm{S}}$, we see from eqn~\eqref{eq:25.6} that $r$ changes more and more slowly with the race time $r^*$, since the race velocity $\mathrm{d}r/\mathrm{d}r^* \to 0$. We continue to time-evolve the race, making the $r^*$ choice more and more negative. However, Achilles never reaches the tortoise.
+\end{example}
+
+The tortoise coordinate is useful as it can be used to prevent the eclipse of the light cones that we saw occurring in the Schwarzschild coordinates as $r \to 2M^+$ owing to the property that $\mathrm{d}t/\mathrm{d}r = \pm(1 - 2M/r)^{-1} \to \infty$. The solution is to note that the light cones can be described by setting
+\begin{equation}
+  t = \pm r^* + \text{const.},
+  \label{eq:25.8}
+\end{equation}
+where $r^*$ is the tortoise coordinate. If we then rewrite the metric we obtain
+\begin{equation}
+  \mathrm{d}s^2 = \left(1 - \frac{2M}{r}\right)\left[-\mathrm{d}t^2 + (\mathrm{d}r^*)^2\right] + r^2\mathrm{d}\Omega^2,
+  \label{eq:25.9}
+\end{equation}
+with $r$ a function of $r^*$. This solves the problem of the light cones closing at $r = 2M$ and it also prevents the metric having any bad behaviour around $r = 2M$. Nonetheless, it is not an easy set of coordinates to work with, since the point $r = 2M$ now occurs at infinite $r^*$. We return to the problem of finding better coordinates in the next chapter.
+
+\section{Death of an astronaut}
+
+\mfig{figures/tikz/fig25_5.tex}{Motion of an astronaut falling into a black hole as a function of proper time.}{fig:25.5}
+
+\mfig{figures/tikz/fig25_6.tex}{Motion of an astronaut falling into a black hole as a function of Schwarzschild coordinate time.}{fig:25.6}
+
+We observe an astronaut undergoing a radial plunge towards a black hole. She has a torch that emits light pulses. We saw in the last chapter that, from her point of view, the proper time during a radial plunge changes with the $r$ coordinate via
+\begin{equation}
+  \tau = \tau_* + \frac{2}{3}\frac{r^{\frac{3}{2}}}{r_{\mathrm{S}}^{\frac{1}{2}}}.
+  \label{eq:25.10}
+\end{equation}
+The proper time for the astronaut to fall through the horizon is finite, and is shown by a solid line in Fig.~\ref{fig:25.5}. The astronaut notices nothing special about her clock as she passes the point of no return at $r_{\mathrm{S}}$.
+
+However, from our point of view as observers at spatial infinity, our spacetime is flat and our proper time coincides with the coordinate time $t$. Using the result from the last chapter, the coordinate time during a radial plunge evolves according to
+\begin{equation}
+  t = t_* + r_{\mathrm{S}}\left[-\frac{2}{3}\left(\frac{r}{r_{\mathrm{S}}}\right)^{\frac{3}{2}} - 2\left(\frac{r}{r_{\mathrm{S}}}\right)^{\frac{1}{2}} + \ln\left|\frac{\left(\frac{r}{r_{\mathrm{S}}}\right)^{\frac{1}{2}} + 1}{\left(\frac{r}{r_{\mathrm{S}}}\right)^{\frac{1}{2}} - 1}\right|\right].
+  \label{eq:25.11}
+\end{equation}
+This quantity diverges as $r \to r_{\mathrm{S}}$ and so, we see the astronaut taking an infinite amount of time to cross the boundary. This is shown in Fig.~\ref{fig:25.6}.
+
+\begin{example}
+What does the astronaut feel as she falls?\footnote{The equation of motion for the separation of two points is given, in the orthonormal frame, by
+\[
+  \frac{\mathrm{d}^2\chi^{\hat{i}}}{\mathrm{d}\tau^2} = -R^{\hat{i}}{}_{\hat{\tau}\hat{j}\hat{\tau}}\chi^{\hat{j}}.
+\]
+The components of the Riemann tensor are
+\begin{align*}
+  R_{\hat{\tau}\hat{r}\hat{\tau}\hat{r}} &= -\frac{2M}{r^3}, \\
+  R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} &= +\frac{2M}{r^3}, \\
+  R_{\hat{\tau}\hat{\theta}\hat{\tau}\hat{\theta}} = R_{\hat{\tau}\hat{\phi}\hat{\tau}\hat{\phi}} &= +\frac{M}{r^3}, \\
+  R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} = R_{\hat{r}\hat{\phi}\hat{r}\hat{\phi}} &= -\frac{M}{r^3}.
+\end{align*}
+Notice that the curvature has no notable behaviour at $r = 2M$.} We evaluated the forces that act on an astronaut in the Schwarzschild geometry in the orthonormal frame in Chapter~11. These are
+\begin{equation}
+  \frac{\mathrm{d}^2\chi^{\hat{r}}}{\mathrm{d}\tau^2} = \frac{2M}{r^3}\chi^{\hat{r}}, \quad
+  \frac{\mathrm{d}^2\chi^{\hat{\theta}}}{\mathrm{d}\tau^2} = -\frac{M}{r^3}\chi^{\hat{\theta}}, \quad
+  \frac{\mathrm{d}^2\chi^{\hat{\phi}}}{\mathrm{d}\tau^2} = -\frac{M}{r^3}\chi^{\hat{\phi}}.
+  \label{eq:25.12}
+\end{equation}
+The astronaut is stretched out like spaghetti in the $\hat{r}$ direction, and compressed in the $\hat{\theta}$ and $\hat{\phi}$ directions. Notice that there are no special forces that the astronaut feels as she passes $r_{\mathrm{S}}$. Nevertheless, the astronaut is doomed to be stretched out (and compressed) to death by the forces whose magnitudes all diverge as $r \to 0$.
+\end{example}
+
+The last example suggests that, whatever the status of the bad behaviour at $r_{\mathrm{S}}$, we should take the singular behaviour of the metric at $r = 0$ very seriously. This is indeed the case as the point $r = 0$ does represent a \textbf{physical singularity}. Any body that meets the point $r = 0$ must be destroyed by the infinite forces at this point. Meeting this point is the fate of anything that finds itself within the event horizon of a black hole.
+
+What about the light pulses that the astronaut emits? Light rays travel along null geodesics and so, assuming the pulses are emitted radially, the interval between two events on the world line of the photons emitted by the astronaut are given by
+\begin{equation}
+  0 = -\left(1 - \frac{r_{\mathrm{S}}}{r}\right)\mathrm{d}t^2 + \frac{\mathrm{d}r^2}{1 - \frac{r_{\mathrm{S}}}{r}},
+  \label{eq:25.13}
+\end{equation}
+or
+\begin{equation}
+  \frac{\mathrm{d}t}{\mathrm{d}r} = \pm\frac{1}{1 - \frac{r_{\mathrm{S}}}{r}}.
+  \label{eq:25.14}
+\end{equation}
+The photons of interest are those travelling radially outwards, so we choose the $+$ sign (i.e.\ $r$ increases as $t$ increases). The journey time for a photon emitted at $(t_1, r_1)$ and detected at $(t_2, r_2)$ is
+\begin{align}
+  t_2 - t_1 &= \int_{r_1}^{r_2}\frac{\mathrm{d}r}{1 - \frac{r_{\mathrm{S}}}{r}} \nonumber \\
+            &= (r_2 - r_1) + r_{\mathrm{S}}\ln\left(\frac{r_2 - r_{\mathrm{S}}}{r_1 - r_{\mathrm{S}}}\right).
+  \label{eq:25.15}
+\end{align}
+
+\mfig{figures/tikz/fig25_7.tex}{Equation~\eqref{eq:25.15}, giving an interval $\Delta t = t_2 - t_1$, plotted as a function of $r_2$ for given values of $r_1$.}{fig:25.7}
+
+The coordinate-time interval is therefore corrected from the usual (flat space) value $(r_2 - r_1)$, with the journey time increased by the logarithmic correction (Fig.~\ref{fig:25.7}). The logarithm gets larger and larger as the point of emission $r_1$ gets closer to $r_{\mathrm{S}}$, causing the interval to diverge. As seen by us distant observers, the light pulses from the astronaut become less and less frequent. If we are able to see the astronaut during her descent then she will appear to never quite reach the horizon owing to the coordinate time interval getting larger and larger as we saw above. In addition to the light pulses emitted from the astronaut becoming less frequent, they will also become dimmer as light is severely redshifted by the gravitational effect.\footnote{Since this observer is falling, we can not simply use the result from eqn~22.16 which assumes a stationary observer. In fact, we will examine just how severe the shift is in the next chapter after we have identified a more suitable set of coordinates to describe the situation.}
+
+\section{Looking around near a black hole}
+
+What does the astronaut see as she plunges towards the hole? Recall from the previous chapter that there is a critical angle for photons emerging from a point at radius $r$ in the Schwarzschild geometry, given by
+\begin{equation}
+  \sin\psi_{\mathrm{c}} = \frac{\sqrt{27}\,M}{r}\left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}.
+  \label{eq:25.16}
+\end{equation}
+At angles greater than $\psi_{\mathrm{c}}$, the photons spiral into the origin and are captured. Notice how the angle decreases to zero for $r = 2M$: we cannot see any light signal from this point as all photons are captured.
+
+The Schwarzschild metric is invariant with respect to time reversal, which means that this argument also applies to photons arriving at the location $r$ where the astronaut finds herself. This affects what the astronaut observes: photons from $r \le 2M$ cannot reach her since photons do not emerge from a black hole. For photons from elsewhere, $\psi_{\mathrm{c}}$ represents a limit to what the astronaut outside the hole can see, with incoming photons from angles less than $\psi_{\mathrm{c}}$ being the only ones that she is able to detect. The rest of her field of vision is black: this is the astronaut `seeing' the black hole.
+
+\begin{example}
+For example, when $r = 3M$ we have $\sin\psi_{\mathrm{c}} = 1$ and $\psi_{\mathrm{c}} = \pi/2$. The black hole then occupies exactly half of the sky.\footnote{Interestingly, since when the equality holds we expect the photons to orbit the central mass, photons emitted from an observer at $r = 3M$ and $\psi_{\mathrm{c}}$ can be observed by that same observer after completing an orbit. This implies that the astronaut can see the back of her head.} As the astronaut gets closer to the black hole, the hole takes up more and more of the sky, until, very close to the horizon, light from the rest of the universe is only experienced through a small cone.
+\end{example}
+
+The photons that do reach the astronaut from other stars have their energies increased (or blueshifted) compared to the energies of these photons at infinity. This can be seen by evaluating\footnote{The use of the vielbein components here is equivalent to the usual rule that $E = -\bm{p}\cdot\bm{u}_{\mathrm{obs}}$ that we used to work out the gravitational redshift in Chapter~22. Recall also that our conventional vielbein corresponds to a stationary observer's local rest frame.} the energy measured by a stationary observer at radius $r$, which is
+\begin{equation}
+  E_{\mathrm{obs}} = p^{\hat{t}} = (\bm{e}_t)^{\hat{t}} p^t,
+  \label{eq:25.17}
+\end{equation}
+with $(\bm{e}_t)^{\hat{t}} = \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}$. Recall that $p_t$ is conserved along the geodesics, so\footnote{That is, $p_t(r) = (1 - 2M/r)p^t(r)$ is conserved. Therefore, $p^t(\infty) = \hbar\omega_\infty = (1 - 2M/r)p^t(r)$, so $p^t(r) = \hbar\omega_\infty (1 - 2M/r)^{-1}$.} $p^t(r) = \hbar\omega_\infty (1 - 2M/r)^{-1}$. This yields
+\begin{equation}
+  E_{\mathrm{obs}} = \hbar\omega_\infty\left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}},
+  \label{eq:25.18}
+\end{equation}
+which is simply eqn~22.16 for the gravitational redshift rearranged. The final thing the astronaut sees is a tiny chink of blue light. Bon voyage.
+
+\section{Gravitational collapse}
+
+How are black holes created? When a main-sequence (i.e.\ a fairly average-sized) star exhausts its nuclear fuel, it generally expands to form a red giant, and subsequently collapses under its own gravitational attraction to form a white dwarf star. However, when a star of mass $\gtrsim 1.4M_\odot$ uses up its nuclear fuel,\footnote{Subrahmanyan Chandrasekhar (1910--1995) computed that a white dwarf with a mass $\gtrsim 1.4M_\odot$ (the \textbf{Chandrasekhar limit}) would be unstable to further gravitational collapse. This results in a neutron star or, if the star is still more massive, a black hole. The most massive known neutron star is $\approx 2.4M_\odot$; the least massive black hole is thought to be $\approx 4M_\odot$.} then things can proceed differently.
+
+\mfig{figures/tikz/fig25_8.tex}{Gravitational collapse with two spatial dimensions suppressed. Each point represents a 2-sphere.}{fig:25.8}
+
+\mfig{figures/tikz/fig25_9.tex}{Gravitational collapse with one spatial dimension suppressed.}{fig:25.9}
+
+If the star remains massive enough (i.e.\ it does not shed its outer layers of mass) it does not achieve the equilibrium state of a stable white dwarf. Instead, it will continue to collapse. If massive enough it contracts through the Schwarzschild radius $r = 2M$ as shown in Figs.~\ref{fig:25.8} and~\ref{fig:25.9}. It then continues to collapse further until it is compressed to infinite density. That is, its mass is compressed to a point at the origin, with the result being a singularity in spacetime at $r = 0$.
+
+Can an observer ever hope to observe this singularity? Not at all. We saw in the last section that regular light signals from an in-falling astronaut become less frequent (and also highly redshifted) as the astronaut nears $r_{\mathrm{S}}$. This is also true of photons from the surface of a collapsing star. The image of the shrinking star appears to slow and darken. It freezes, becoming completely black in appearance as its outer surface approaches $r_{\mathrm{S}} = 2M$ from above. The light cones of the photons emitted from the surface of the star are shown in Figs.~\ref{fig:25.8} and~\ref{fig:25.9}. Light emitted as the surface of the star passes through $r_{\mathrm{S}}$ has an ingoing wavefront that falls into the singularity at $r = 0$ and an outgoing wavefront that remains at the radius $r_{\mathrm{S}} = 2M$ for ever. Light emitted as the surface collapses further is drawn in towards the black hole, no matter whether it was directed towards larger or smaller $r$. (As explained in the next chapter, this curious situation leads to the formation of a so-called closed trapped surface.) At this point, the star itself is something of an irrelevance for the outside world which can no longer interact with it in any way. It is as if the star has now entered a Universe of its own. What matters for the outside Universe is now only the event horizon and the exterior geometry. By the same token, the singularity is hidden from the outside world.
+
+\mfig{figures/tikz/fig25_10.tex}{Penrose diagram showing the structure of spacetime containing a black hole with event horizon $\mathrm{H}$.}{fig:25.10}
+
+\mfig{figures/tikz/fig25_11.tex}{Penrose diagram showing the gravitational collapse of a star (hatched area) to form a black hole.}{fig:25.11}
+
+Recall from Chapter~19 that we can map the presence of infinities and singularities in a spacetime using a Penrose diagram to depict the conformal structure. The conformal structure of spacetime that follows from the gravitational collapse that results in a black hole is shown in the Penrose diagram in Fig.~\ref{fig:25.10}. The black-hole singularity at $r = 0$ is shown by the double line, along with the event horizon $\mathrm{H}$ at $r_{\mathrm{S}} = 2M$. The black-hole singularity is a spacelike surface (just as we had for the $t = 0$ point in the Robertson--Walker Penrose diagram in Chapter~19.) The reason for this is the swapped roles of time and space inside the event horizon. This means we describe $r = 0$ as a spacelike singularity.
+
+For travellers on timelike geodesics that end up at $i^+$ all of spacetime is visible, except the region for which $r < 2M$. For those unlucky enough to have fallen through the event horizon, all light rays (which, remember, travel at $45^\circ$ in these diagrams) will meet the singularity. There is a future horizon at the singularity: the observer in the region $r < 2M$ cannot access photons from the whole of the space. The Penrose diagram in Fig.~\ref{fig:25.11} also shows the surface of a star as it collapses, passing through $r_{\mathrm{S}}$ and eventually meeting the singularity.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item Black holes are regions of spacetime where gravitational curvature doesn't allow light to escape. The spacetime of spherically symmetric black holes is described by the Schwarzschild metric.
+  \item The Schwarzschild radius $r_{\mathrm{S}} = 2M$ represents the event horizon for the black hole. Inside the event horizon, the gravity means that all matter will inevitably meet the singularity in spacetime at $r = 0$.
+  \item An astronaut will not notice anything special when passing the point $r = r_{\mathrm{S}}$ since this does not represent a physical singularity in spacetime. They will experience huge radially stretching gravitational forces as they approach $r = 0$.
+  \item Although it takes an astronaut a finite proper time to meet the singularity, the coordinate time diverges.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Consider the Schwarzschild metric in the form
+\begin{equation}
+  \mathrm{d}s^2 = -(1 - v^2)\mathrm{d}t^2 + (1 - v^2)^{-1}\mathrm{d}r^2 + r^2\mathrm{d}\Omega^2,
+  \label{eq:25.19}
+\end{equation}
+where $v^2 = 2M/r$ and $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$.
+\begin{enumerate}[label=(\alph*)]
+  \item Compute the metric that results from a coordinate transformation $\mathrm{d}t = \mathrm{d}T - R(r)\,\mathrm{d}r$, where $R(r)$ is a function of $r$ only.
+  \item What function $R(r)$ is required to give $g_{rr} = 1$?
+  \item Using the function from (b), show that the metric becomes
+  \begin{equation}
+    \mathrm{d}s^2 = -\mathrm{d}T^2 + \left[\mathrm{d}r + \left(\frac{2M}{r}\right)^{\frac{1}{2}}\mathrm{d}T\right]^2 + r^2\mathrm{d}\Omega^2.
+    \label{eq:25.20}
+  \end{equation}
+  \item Comment on the form of the metric describing a hypersurface of constant $T$.
+  \item What are the velocities $\mathrm{d}r/\mathrm{d}\tau$ and $\mathrm{d}r/\mathrm{d}T$ for a radial plunge in these coordinates?
+
+  \emph{Hint: Make use of the radial plunge results from Chapter~22.}
+  \item How do light cones behave in these coordinates?
+  \item Show that the coordinate speed for a falling observer is always less than the coordinate speed of light.
+\end{enumerate}
+\emph{The coordinates used in eqn~\eqref{eq:25.20} are known as \textbf{Painlev\'e--Gullstrand coordinates} or \textbf{global rain coordinates} and demonstrate that there is no physical singularity at $r = 2M$ (see the next chapter). The line element in these coordinates was independently proposed in 1922 by Paul Painlev\'e (twice Prime Minister of the French Third Republic) and Allvar Gullstrand (winner of the Nobel Prize in Physiology in 1911). Both were concerned that the solution to the Einstein equation they had discovered showed that relativity allowed infinite numbers of solutions, and so was incomplete. Lema\^itre showed in 1933 that these newly discovered solutions were simply the results of a coordinate transformation of the Schwarzschild line element, as the problem demonstrates. Incidentally, Gullstrand had also blocked Einstein from receiving the Nobel Prize in Physics for his formulation of special relativity in 1905, as he believed that theory to be incorrect.}
+\end{exercise}
+
+\begin{exercise}
+We shall derive, and justify the name of, the global rain coordinates from the previous problem using an array of in-falling clocks. See the books by Taylor, Wheeler, and Bertschinger, and by Moore (whose approach we follow here) for more details.
+
+The synchronized clocks are dropped at a steady rate from rest at infinity (where their readings coincide with the Schwarzschild coordinate time $t$), and fall radially into the black hole. Observers travel with the falling clocks and when they coincide with an event, they read off the time $\breve{t}$ and record the value of $r$, $\theta$ and $\phi$. To compute the metric line element in these coordinates we note that $\breve{t} = \breve{t}(r, t)$ and so
+\begin{equation}
+  \mathrm{d}\breve{t} = \left(\frac{\partial\breve{t}}{\partial t}\right)\mathrm{d}t + \left(\frac{\partial\breve{t}}{\partial r}\right)\mathrm{d}r.
+  \label{eq:25.21}
+\end{equation}
+\begin{enumerate}[label=(\alph*)]
+  \item Argue that, from the setup, we must have
+  \begin{equation}
+    \left(\frac{\partial\breve{t}}{\partial t}\right) = 1.
+    \label{eq:25.22}
+  \end{equation}
+  Next, we want to work out $\left(\frac{\partial\breve{t}}{\partial r}\right)$, which we interpret as the difference in $\breve{t}$ measured by two clocks, separated by a distance $\mathrm{d}r$ evaluated at coordinate time $t$.
+  \item Consider a pair of events separated by $\mathrm{d}r$ that occur at the same $t$. Show that for the observers attached to the clocks at these events
+  \begin{equation}
+    \frac{\mathrm{d}r}{\mathrm{d}\tau} = -\left(\frac{2M}{r}\right)^{\frac{1}{2}},
+    \label{eq:25.23}
+  \end{equation}
+  and
+  \begin{equation}
+    \frac{\mathrm{d}r}{\mathrm{d}t} = -\left(1 - \frac{2M}{r}\right)\left(\frac{2M}{r}\right)^{\frac{1}{2}}.
+    \label{eq:25.24}
+  \end{equation}
+  \item Call the time interval in $t$ between the clocks being dropped from infinity $\mathrm{d}t_{\mathrm{d}}$. Show that
+  \begin{equation}
+    \mathrm{d}t_{\mathrm{d}} = \frac{\mathrm{d}r}{(1 - 2M/r)(2M/r)^{\frac{1}{2}}}.
+    \label{eq:25.25}
+  \end{equation}
+  \item Show that the proper time measured for a clock that falls radially from $r_{\mathrm{A}}$ to $r_{\mathrm{B}}$ is given by
+  \begin{equation}
+    \Delta\tau = \frac{2}{3}\frac{\left(r_{\mathrm{A}}^{\frac{3}{2}} - r_{\mathrm{B}}^{\frac{3}{2}}\right)}{(2M)^{\frac{1}{2}}}.
+    \label{eq:25.26}
+  \end{equation}
+  \item Explain why $\mathrm{d}\breve{t} = \mathrm{d}t_{\mathrm{d}} + \mathrm{d}\tau$.
+  \item Show that
+  \begin{equation}
+    \frac{\partial\breve{t}}{\partial r} = \left(\frac{2M}{r}\right)^{\frac{1}{2}}\left(1 - \frac{2M}{r}\right)^{-1}.
+    \label{eq:25.27}
+  \end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Using the result of the previous problem, show that the metric for the global rain coordinates is
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}\breve{t}^2 + 2\left(\frac{2M}{r}\right)^{\frac{1}{2}}\mathrm{d}\breve{t}\,\mathrm{d}r + \mathrm{d}r^2 + r^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+  \label{eq:25.28}
+\end{equation}
+How can this metric be used to argue that objects following timelike geodesics inside the event horizon must move inwards?
+\end{exercise}
+
+\begin{exercise}
+A particle in the Schwarzschild geometry around a black hole starts in the $\theta = \pi/2$ plane at radius $r$, moving purely tangentially with a local velocity of magnitude $v_0$, as measured by a stationary observer.
+\begin{enumerate}[label=(\alph*)]
+  \item Using the fact that the relative velocity $v$ for observers with velocities $\bm{u}$ and $\bm{v}$ is determined by $\bm{u}\cdot\bm{v} = -\gamma(v)$, determine the components of the particle's velocity $\bm{v}$ in Schwarzschild coordinates at $r$.
+  \item Assuming the particle moves freely, what are its values of the constants of the motion $\tilde{E}$ and $\tilde{L}$ in terms of $v_0$?
+  \item If $r = 4M$, will a value of $v_0 = 1/\sqrt{2}$ be sufficient to prevent the particle falling into the hole?
+\end{enumerate}
+\emph{See Blennow and Ohlsson for a more complete discussion of this problem.}
+\end{exercise}

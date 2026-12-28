@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.76, font=\scriptsize]
+  % Schematic cylinder unwrapped onto a flat sheet (zero intrinsic curvature)
+  % Flat unwrapped sheet
+  \draw[thick, fill=gray!10] (-1.8,-0.8) -- (1.8,-0.8) -- (2.5,0.35) -- (-1.1,0.35) -- cycle;
+  \node[align=left, font=\tiny] at (-0.95,-0.28) {surface\\looks\\curved};
+  \node[align=left, font=\tiny] at (1.15,-0.22) {\ldots but it is not\\intrinsically\\curved!};
+
+  % Upright cylinder resting on the sheet
+  \draw[thick, fill=gray!22] (-0.55,0.05) rectangle (0.55,1.65);
+  \draw[thick, fill=gray!30] (0,1.65) ellipse (0.55 and 0.16);
+  \draw[thick] (-0.55,0.05) arc (180:360:0.55 and 0.16);
+  \node[align=center, font=\tiny] at (0,0.85) {surface\\looks\\curved};
+\end{tikzpicture}

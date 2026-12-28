@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.82, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (-0.1,0) -- (4.2,0) node[right] {$|\vec{r}|$};
+  \draw[->, thick] (0,-1.4) -- (0,1.9) node[above] {$W_{\mathrm{eff}}(\vec{r})$};
+  \node[left] at (0,0) {$0$};
+
+  % W_eff(x) = (1/x^2)*(1 - 2/x) with M=1, peak at x=3, W(3)=1/27
+  % Scale x in [1.45, 14] -> u = (x-1.2)*0.31
+  % Scale y by 36
+  \draw[thick, smooth, domain=1.55:13.2, samples=120]
+    plot ({(\x-1.2)*0.31}, {min(1.7, max(-1.25, 36*(1/(\x*\x))*(1 - 2/\x)))});
+\end{tikzpicture}

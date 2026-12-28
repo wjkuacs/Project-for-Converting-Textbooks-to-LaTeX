@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Concentric 2-spheres S1, S, S2
+  \draw[thick] (0,0) circle (0.72);
+  \draw[thick] (0,0) circle (1.22);
+  \draw[thick] (0,0) circle (1.72);
+
+  % Sample light pulse spheres T centered on S
+  \foreach \ang in {62, 145, -108} {
+    \fill (\ang:1.22) circle (1.6pt);
+    \draw[thin] (\ang:1.22) circle (0.50);
+  }
+
+  % Labels
+  \node[below left] at (58:1.18) {$\mathcal{P}$};
+  \node[right] at (32:1.62) {$T$};
+  \node[below right] at (-35:0.72) {$S_1$};
+  \node[below right] at (-35:1.22) {$S$};
+  \node[below right] at (-35:1.72) {$S_2$};
+\end{tikzpicture}

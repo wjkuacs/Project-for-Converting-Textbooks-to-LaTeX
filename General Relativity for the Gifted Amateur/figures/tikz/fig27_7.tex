@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.72, font=\footnotesize]
+  % Embedding diagram of Einstein-Rosen bridge (wormhole throat) at T=0
+  % Upper sheet (Universe I)
+  \draw[thick] (-2.1,1.1) -- (0.9,1.1) -- (2.1,1.85) -- (-0.9,1.85) -- cycle;
+  % Lower sheet (Universe I')
+  \draw[thick] (-2.1,-1.85) -- (0.9,-1.85) -- (2.1,-1.1) -- (-0.9,-1.1) -- cycle;
+
+  % Throat connecting the two sheets (Flamm paraboloid double funnel)
+  \fill[white] (-0.42,-1.1) rectangle (0.42,1.1);
+  \draw[thick] (-1.05,1.45) .. controls (-0.65,1.1) and (-0.42,0.55) .. (-0.42,0)
+    .. controls (-0.42,-0.55) and (-0.65,-1.1) .. (-1.05,-1.45);
+  \draw[thick] (1.05,1.45) .. controls (0.65,1.1) and (0.42,0.55) .. (0.42,0)
+    .. controls (0.42,-0.55) and (0.65,-1.1) .. (1.05,-1.45);
+
+  % Horizontal rings along throat
+  \foreach \y/\rx/\ry in {0/0.42/0.12, 0.45/0.48/0.14, -0.45/0.48/0.14, 0.90/0.64/0.18, -0.90/0.64/0.18} {
+    \draw[gray!75, thin] (\rx,\y) arc (0:-180:{\rx} and {\ry});
+    \draw[gray!75, densely dotted, thin] (\rx,\y) arc (0:180:{\rx} and {\ry});
+  }
+  % Mouth ellipses
+  \draw[thick] (0,1.45) ellipse (1.05 and 0.28);
+  \draw[thick] (0,-1.45) ellipse (1.05 and 0.28);
+
+  % Label R^3
+  \node at (2.1,2.05) {$\mathbb{R}^3$};
+\end{tikzpicture}

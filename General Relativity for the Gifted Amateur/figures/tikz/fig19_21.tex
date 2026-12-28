@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\scriptsize]
+  % (a) Observer at chi=0 at t'=pi/2 sees all stars
+  \begin{scope}[shift={(0,2.6)}]
+    \node[left] at (-0.35,1.8) {(a)};
+    \draw[gray!50, thin, step=0.45] (0,0) grid (1.8,1.8);
+    \draw[thick, double, double distance=1.5pt] (0,0) -- (1.8,0);
+    \draw[thick, double, double distance=1.5pt] (0,1.8) -- (1.8,1.8);
+    \draw[->, thick] (0,0) -- (2.2,0) node[right] {$\chi$};
+    \draw[->, thick] (0,0) -- (0,2.15) node[above] {$t'$};
+    \draw[->, thick, blue!70!black] (0.9,0) -- (0,0.9);
+    \draw[->, thick, blue!70!black] (0.9,0) -- (1.8,0.9);
+    \node[above] at (0.9,1.84) {$\mathscr{I}^+(t'=\pi)$};
+    \node[below] at (0.9,-0.05) {$\mathscr{I}^-(t'=0)$};
+  \end{scope}
+
+  % (b) Duplicate image of a star
+  \begin{scope}[shift={(0,0)}]
+    \node[left] at (-0.35,1.8) {(b)};
+    \draw[gray!50, thin, step=0.45] (0,0) grid (1.8,1.8);
+    \draw[thick, double, double distance=1.5pt] (0,0) -- (1.8,0);
+    \draw[thick, double, double distance=1.5pt] (0,1.8) -- (1.8,1.8);
+    \draw[->, thick] (0,0) -- (2.2,0) node[right] {$\chi$};
+    \draw[->, thick] (0,0) -- (0,2.15) node[above] {$t'$};
+    \draw[->, thick, red!70!black] (1.35,0) -- (0,1.35);
+    \draw[->, thick, blue!70!black] (1.35,0) -- (1.8,0.45);
+    \draw[->, thick, blue!70!black] (0,0.45) -- (1.8,1.35);
+    \node[above] at (0.9,1.84) {$\mathscr{I}^+(t'=\pi)$};
+    \node[below] at (0.9,-0.05) {$\mathscr{I}^-(t'=0)$};
+  \end{scope}
+\end{tikzpicture}

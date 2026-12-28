@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.88, >=stealth, font=\small]
+  % de Sitter hyperboloid -T^2 + X^2 + Y^2 = alpha^2
+  \draw[very thick, blue!70!black] plot[domain=-1.45:1.45, samples=60, variable=\t]
+    ({sqrt(0.65 + 0.78*\t*\t)}, {\t});
+  \draw[very thick, blue!70!black] plot[domain=-1.45:1.45, samples=60, variable=\t]
+    ({-sqrt(0.65 + 0.78*\t*\t)}, {\t});
+
+  % Elliptical cross-sections (3-spheres)
+  \foreach \y/\r in {-1.2/1.33, -0.6/0.96, 0/0.81, 0.6/0.96, 1.2/1.33} {
+    \draw[thick, gray!75!black] (-\r,\y) arc (180:360:{\r} and 0.22);
+    \draw[dashed, gray!45] (\r,\y) arc (0:180:{\r} and 0.22);
+  }
+
+  % Axes T, X, Y
+  \draw[->, thick] (0,-1.85) -- (0,2.15) node[above] {$T$};
+  \draw[->, thick] (0,0) -- (2.1,0) node[right] {$X$};
+  \draw[->, thick] (0,0) -- (1.85,1.25) node[above right] {$Y$};
+\end{tikzpicture}

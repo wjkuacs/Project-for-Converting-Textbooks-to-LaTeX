@@ -1,0 +1,50 @@
+\begin{tikzpicture}[scale=0.68, >=stealth, font=\scriptsize]
+  % (a) Minkowski light cone
+  \begin{scope}[shift={(0,2.3)}]
+    \node[left] at (-1.1,1.0) {(a)};
+    \draw[->, thick] (-1.2,0) -- (1.35,0) node[right] {$x$};
+    \draw[->, thick] (0,-1.05) -- (0,1.25) node[above] {$t$};
+    \draw[->, thin] (-0.75,-0.5) -- (0.85,0.58) node[right] {$y$};
+    % Future and past cones
+    \draw[thick, blue!70!black] (0,0) -- (-0.82,0.88);
+    \draw[thick, blue!70!black] (0,0) -- (0.82,0.88);
+    \draw[thick, blue!70!black] (0,0.88) ellipse (0.82 and 0.22);
+    \node[font=\tiny] at (0,0.45) {FUTURE};
+    \draw[thick, red!70!black] (0,0) -- (-0.82,-0.88);
+    \draw[thick, red!70!black] (0,0) -- (0.82,-0.88);
+    \draw[thick, red!70!black] (-0.82,-0.88) arc (180:360:0.82 and 0.22);
+    \draw[dashed, red!50] (0.82,-0.88) arc (0:180:0.82 and 0.22);
+    \node[font=\tiny] at (0,-0.45) {PAST};
+  \end{scope}
+
+  % (b) Orientable spacetime (cylinder)
+  \begin{scope}[shift={(-1.5,-0.8)}]
+    \node[above left] at (-0.95,0.95) {(b)};
+    \draw[thick] (-0.95,-0.95) -- (-0.95,0.95);
+    \draw[thick] (0.95,-0.95) -- (0.95,0.95);
+    \foreach \x in {-0.6,-0.2,0.2,0.6} {
+      \foreach \y in {-0.55,0,0.55} {
+        \draw[thin, blue!70!black] (\x-0.13,\y-0.14) -- (\x+0.13,\y+0.14) -- (\x-0.13,\y+0.14) -- (\x+0.13,\y-0.14) -- cycle;
+      }
+    }
+    \node[below, font=\tiny] at (0,-0.98) {identify};
+    \draw[<->, very thin] (-0.9,-1.0) -- (0.9,-1.0);
+  \end{scope}
+
+  % (c) Non-orientable spacetime (Mobius strip)
+  \begin{scope}[shift={(1.5,-0.8)}]
+    \node[above left] at (-0.95,0.95) {(c)};
+    \draw[thick] (-0.95,-0.95) -- (-0.95,0.95);
+    \draw[thick] (0.95,-0.95) -- (0.95,0.95);
+    \foreach \y in {-0.55,0,0.55} {
+      % Left vertical hourglass
+      \draw[thin, blue!70!black] (-0.72,\y-0.14) -- (-0.46,\y+0.14) -- (-0.72,\y+0.14) -- (-0.46,\y-0.14) -- cycle;
+      % Middle horizontal bowtie (rotated 90 deg!)
+      \draw[thin, red!70!black] (-0.15,\y-0.12) -- (0.15,\y+0.12) -- (0.15,\y-0.12) -- (-0.15,\y+0.12) -- cycle;
+      % Right flipped hourglass
+      \draw[thin, blue!70!black] (0.46,\y-0.14) -- (0.72,\y+0.14) -- (0.46,\y+0.14) -- (0.72,\y-0.14) -- cycle;
+    }
+    \node[below, font=\tiny] at (0,-0.98) {identify};
+    \draw[<->, very thin] (-0.9,-1.0) -- (0.9,-1.0);
+  \end{scope}
+\end{tikzpicture}

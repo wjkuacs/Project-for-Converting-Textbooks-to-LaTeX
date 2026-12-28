@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  \draw[->, thick] (-0.1,0) -- (2.5,0) node[right] {$|\vec{r}|$};
+  \draw[->, thick] (0,-1.05) -- (0,1.65) node[above] {$U_{\mathrm{eff}}(\vec{r})$};
+  \node[left] at (-0.05,0) {$0$};
+  \draw[very thick, blue!70!black, smooth] plot[domain=0.23:2.3, samples=60]
+    (\x, {0.28/(\x*\x) - 0.72/\x});
+  % E1 < 0 bound orbit
+  \draw[<->, densely dotted, thick, red!70!black] (0.55,-0.38) -- (1.42,-0.38);
+  \node[left] at (0,-0.38) {$E_1$};
+  % E2 > 0 unbound trajectory
+  \draw[<->, densely dotted, thick, green!50!black] (0.31,0.75) -- (2.25,0.75);
+  \node[left] at (0,0.75) {$E_2$};
+\end{tikzpicture}

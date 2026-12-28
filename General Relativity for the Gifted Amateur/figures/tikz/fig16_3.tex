@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\small]
+  % (a) Spherical triangle (angle sum > pi)
+  \begin{scope}[shift={(0,1.6)}]
+    \node[above left] at (-1.2,1.1) {(a)};
+    \draw[thick] (0,0) circle (1.2);
+    \draw[thick, gray!60] (-1.2,0) arc (180:360:1.2 and 0.38);
+    \draw[dashed, gray!40] (1.2,0) arc (0:180:1.2 and 0.38);
+    % Great-circle triangle
+    \fill[blue!20, opacity=0.7]
+      (0,1.05) to[out=-135,in=95] (-0.72,-0.32)
+      to[out=12,in=190] (0.55,-0.32)
+      to[out=105,in=-45] (0,1.05);
+    \draw[thick, blue!70!black] (0,1.05) to[out=-135,in=95] (-0.72,-0.32);
+    \draw[thick, blue!70!black] (-0.72,-0.32) to[out=12,in=190] (0.55,-0.32);
+    \draw[thick, blue!70!black] (0.55,-0.32) to[out=105,in=-45] (0,1.05);
+  \end{scope}
+
+  % (b) Hyperbolic triangle in Poincare disc (angle sum < pi)
+  \begin{scope}[shift={(0,-1.6)}]
+    \node[above left] at (-1.2,1.1) {(b)};
+    \draw[thick] (0,0) circle (1.2);
+    % Three orthogonal circular arcs forming a hyperbolic triangle
+    \draw[thick, red!70!black] (-0.98,0.68) to[out=-30,in=115] (0.28,-1.16);
+    \draw[thick, red!70!black] (0.98,0.68) to[out=-150,in=65] (-0.28,-1.16);
+    \draw[thick, red!70!black] (-1.18,0.22) to[out=-12,in=-168] (1.18,0.22);
+    \fill[red!18, opacity=0.6] (-0.42,0.08) -- (0.42,0.08) -- (0,-0.45) -- cycle;
+  \end{scope}
+\end{tikzpicture}

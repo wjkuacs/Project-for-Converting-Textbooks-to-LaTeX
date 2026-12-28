@@ -1,0 +1,355 @@
+\chapter{Orbits in the Schwarzschild geometry}
+\setcounter{grnote}{0}
+
+\noindent\textit{I am about to make my last voyage, a great leap in the dark}\\
+\null\hfill --- Thomas Hobbes (1588--1679)
+
+\begin{grtip}
+The Schwarzschild line element is given by
+\[
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+\]
+The conserved quantities are
+\[
+  \tilde{E} = \left(1 - \frac{2M}{r}\right)u^t,
+\]
+and
+\[
+  \tilde{L} = r^2 \sin^2\theta\,u^\phi.
+\]
+\end{grtip}
+
+The description of orbits given in Chapter~20 proved a crowning triumph of Newtonian mechanics. One of the first successes of general relativity was to provide predictions of orbits that, although similar to Kepler and Newton's ellipses, actually provided closer agreement with observation. We now turn to the possible orbits in the Schwarzschild geometry. These are a special class of geodesic, where a particle executes periodic motion by freely falling along a closed path in space. As in the last chapter, we will make use of the Schwarzschild line element and the conserved quantities $\tilde{E}$ and $\tilde{L}$. Previously, we have confined our attention to those plunging motions with $\tilde{L} = 0$. We now relax that constraint in order to allow angular motion. Our discussion of the resulting stable orbits will yield the famous prediction of the precession of the perihelion of an orbit in the Schwarzschild geometry.
+
+\section{Orbits for massive particles}
+
+Orbits made by massive particles are on geodesics parametrized by their proper time $\tau$. For simplicity, we restrict our attention to particles moving in an equatorial plane, so that we can set $\theta = \pi/2$ and so $u^\theta = \mathrm{d}\theta/\mathrm{d}\tau = 0$. There is no loss of generality here since, as in the Newtonian case, orbiting particles are confined to a plane, as we shall now prove.
+
+\begin{example}
+If we consider the geodesic equation found by varying the Schwarzschild line element with respect to the angle\footnote{See Exercise~22.2.} $\theta$, we obtain
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}\tau}\left(r^2 \frac{\mathrm{d}\theta}{\mathrm{d}\tau}\right) = r^2 \sin\theta \cos\theta \left(\frac{\mathrm{d}\phi}{\mathrm{d}\tau}\right)^2.
+  \label{eq:23.1}
+\end{equation}
+This equation of motion is solved by $\theta = \pi/2$ for all $\tau$. At this angle the right-hand side of the equation is zero and so the quantity $r^2 \mathrm{d}\theta/\mathrm{d}\tau$ is conserved. Since we initially fix $\frac{\mathrm{d}}{\mathrm{d}\tau}\theta = 0$, the particle never acquires any acceleration, and the motion is confined to the plane. Just as in the Newtonian case, the confinement to the plane can be attributed to conservation of angular momentum. That is, if we rotate our coordinates such that we initially have $\theta = \frac{\pi}{2}$, then the equation of motion for $u^\phi$ gives $\frac{\mathrm{d}}{\mathrm{d}\tau}\tilde{L} = 0$ on the whole geodesic.
+\end{example}
+
+Our strategy will be to understand the possible orbits by analysing an effective potential, much as we did both in the Newtonian case and also in the last chapter. Using the effective energy variable $\mathcal{E} = (\tilde{E}^2 - 1)/2$,
+\begin{equation}
+  \mathcal{E} = \frac{1}{2}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 + V_{\mathrm{eff}}(r).
+  \label{eq:23.2}
+\end{equation}
+Using the results from Example~22.1 we have an effective potential for particles in the Schwarzschild geometry, given by
+\begin{equation}
+  V_{\mathrm{eff}}(r) = -\frac{M}{r} + \frac{\tilde{L}^2}{2r^2} - \frac{M\tilde{L}^2}{r^3}.
+  \label{eq:23.3}
+\end{equation}
+As we noted in the last chapter, this setup is designed to look as much like the Newtonian version as possible.\footnote{Recall the Newtonian effective potential energy is given by $U_{\mathrm{eff}}(r) = \frac{L^2}{2mr^2} - \frac{GMm}{r}$.} Here, the extra attractive term $-M\tilde{L}^2/r^3$ is the source of the richness of relativistic trajectories. This term is largest for large $M$ and $\tilde{L}$ and small values of $r$.
+
+\mfig{figures/tikz/fig23_1.tex}{The relativistic effective potential for given values of $\tilde{L}/M$.}{fig:23.1}
+
+An example of the effective potential $V_{\mathrm{eff}}$ is shown in Fig.~\ref{fig:23.1}, where we see its two characteristic extrema: (i) a minimum at a radius $r_+$, which resembles the minimum in the Newtonian effective potential; and (ii) a maximum at a smaller radius $r_-$, which has no analogue in Newtonian physics. These turning points in the relativistic potential, occurring for $V_{\mathrm{eff}}'(r_\pm) = 0$, are found at
+\begin{equation}
+  r_\pm = \frac{\tilde{L}^2}{2M}\left[1 \pm \left(1 - \frac{12M^2}{\tilde{L}^2}\right)^{\frac{1}{2}}\right].
+  \label{eq:23.4}
+\end{equation}
+This equation implies that the nature of the extrema depends on the ratio $\tilde{L}/M$. That is, a combination of the angular momentum of the particle in motion and the mass of the gravitating object determines the effective potential, just as in Newtonian physics.
+
+\mfig{figures/tikz/fig23_2.tex}{Some allowed trajectories in the relativistic potential (computed using eqn~\eqref{eq:23.15}). (a) Circular; (b) an encounter with the star leading to scattering; (c) a spiral into the star.}{fig:23.2}
+
+\begin{example}
+In Fig.~\ref{fig:23.2}, we show some examples of motion in the potential determined by one choice of $M$ and (non-zero) $\tilde{L}$. In these plots, we represent $V_{\mathrm{eff}}(r)$ and the particle's value of $\mathcal{E}$. Where $\mathcal{E} = V_{\mathrm{eff}}$ and the lines meet, the particle has no velocity in the radial direction, although it is important to note that the particle has a non-zero value of $\tilde{L}$ (and therefore $u^\phi$) and so is still in motion.
+\begin{itemize}
+  \item Figure~\ref{fig:23.2}(a) shows a circular orbit, with a particle sat at the minimum of $V_{\mathrm{eff}}$ at a (constant) radius $r_+$. The particle has effective energy $\mathcal{E} = V_{\mathrm{eff}}(r_+)$, which takes a negative value, corresponding to the particle being bound in a potential.
+  \item Figure~\ref{fig:23.2}(b) shows a particle in-falling from infinity (so therefore having a positive effective energy\footnote{Recall that particles arriving from infinity have $\tilde{E} > 1$ so $\mathcal{E} = (\tilde{E}^2 - 1)/2 > 0$.} $\mathcal{E}$), but colliding with the peak in the potential, which scatters it back off to infinity.
+  \item Figure~\ref{fig:23.2}(c) shows the motion of a particle with a still higher energy. This one is not scattered since its effective energy is too high for it to hit the peak in the potential $V_{\mathrm{eff}}(r_-)$. Instead, this particle spirals towards the centre of the gravitating mass, where it presumably crashes into the mass distribution at some small radius. This trajectory is a consequence of the relativistic potential being distinct from the Newtonian version, in that the latter has an energetic barrier at small $r$. This means that a Newtonian particle with positive energy, as long as it has some angular momentum, will always be deflected by the potential (assuming it doesn't crash into the source of the potential first!).
+\end{itemize}
+\end{example}
+
+One thing that we can spot from eqn~\eqref{eq:23.4} and Fig.~\ref{fig:23.1} is that if $\tilde{L}/M < \sqrt{12}$ ($= 3.464\ldots$) then there is only one extremum, a point of inflection. For the corresponding motions at low $\tilde{L}/M$ there is not enough angular momentum to stabilize an orbit. The stable orbits are only possible for $\tilde{L}/M \ge \sqrt{12}$ and, as we shall discover below, these stable orbits are almost, but not quite, elliptical. The difference between these orbits and their Newtonian analogues is that the motion can precess, such that the near-ellipses traced by the trajectories rotate.
+
+It is also the case that if $\tilde{L}/M = 4$, then the maximum of $V_{\mathrm{eff}}$ occurs at $r_- = 4M$ where $V_{\mathrm{eff}} = 0$, which is significant as it means that particles coming in from infinity, which have $\mathcal{E} > 0$, can never be scattered by such a potential.\footnote{These particles will simply spiral into the origin.} If the angular momentum is greater than $4M$ then there are possible trajectories that can scatter particles coming in from infinity. Less angular momentum than this implies a spiral into the origin for $\mathcal{E} > 0$ particles.
+
+\section{Stable circular orbits}
+
+In the Newtonian case, we saw how the minimum of the effective potential gave us the circular orbits. We can repeat the computation for the relativistic case and show the properties of circular orbits here too.\footnote{In addition to the minimum, it's notable that the maximum of $V_{\mathrm{eff}}$ also represents a possible circular orbit. Being a maximum, it is manifestly unstable. The analogous trajectory will be considered for photons in the next chapter.} Stable circular orbits occur when $r = r_+$ in eqn~\eqref{eq:23.4}. These depend on $\tilde{L}/M$, with the minimum angular momentum occurring for $\tilde{L}/M = \sqrt{12}$, for which we have $r_+ = 6M$. This represents a minimum radius for stable circular orbits in the Schwarzschild geometry.
+
+\begin{example}
+From Chapter~20 we know that for a circular orbit we have that the effective potential is a minimum and that the effective energy $\mathcal{E} = (\tilde{E}^2 - 1)/2$ equals the value of the effective potential $V_{\mathrm{eff}}(r_+)$. Rearranging eqn~\eqref{eq:23.2}, this amounts to the condition
+\begin{equation}
+  \tilde{E}^2 = \left(1 - \frac{2M}{r}\right)\left(1 + \frac{\tilde{L}^2}{r_+^2}\right).
+  \label{eq:23.5}
+\end{equation}
+This equation, along with eqn~\eqref{eq:23.4}, can be usefully combined to find the ratio $\tilde{L}/\tilde{E}$ for a circular orbit. From eqn~\eqref{eq:23.4} we have
+\begin{equation}
+  \left(2Mr_+ - \tilde{L}^2\right)^2 = \tilde{L}^4\left(1 - \frac{12M^2}{\tilde{L}^2}\right),
+  \label{eq:23.6}
+\end{equation}
+from which, on rearranging, we obtain
+\begin{equation}
+  \frac{\tilde{L}^2}{r_+^2} = \frac{M}{r_+ - 3M}.
+  \label{eq:23.7}
+\end{equation}
+Combining with eqn~\eqref{eq:23.5}, we find
+\begin{equation}
+  \tilde{E}^2 = \left(1 - \frac{2M}{r_+}\right)\left(\frac{r_+ - 2M}{r_+ - 3M}\right),
+  \label{eq:23.8}
+\end{equation}
+from which we can write
+\begin{equation}
+  \left(\frac{\tilde{L}}{\tilde{E}}\right)^2 = Mr_+^2\left(1 - \frac{2M}{r_+}\right)^{-2}.
+  \label{eq:23.9}
+\end{equation}
+\end{example}
+
+The result of the previous example is useful, since it shows that the angular velocity of a particle in an equatorial orbit is given by\footnote{We make use of $u^\mu = \left(\frac{\mathrm{d}t}{\mathrm{d}\tau}, \frac{\mathrm{d}r}{\mathrm{d}\tau}, \frac{\mathrm{d}\theta}{\mathrm{d}\tau}, \frac{\mathrm{d}\phi}{\mathrm{d}\tau}\right)$, and the equations for conserved quantities $\tilde{E} = \left(1 - \frac{2M}{r}\right)u^t$ and $\tilde{L} = r^2 u^\phi$.}
+\begin{equation}
+  \frac{\mathrm{d}\phi}{\mathrm{d}t} = \frac{\mathrm{d}\phi/\mathrm{d}\tau}{\mathrm{d}t/\mathrm{d}\tau} = \frac{1}{r^2}\left(1 - \frac{2M}{r}\right)\left(\frac{\tilde{L}}{\tilde{E}}\right).
+  \label{eq:23.10}
+\end{equation}
+Plugging the result for $\tilde{L}/\tilde{E}$ into eqn~\eqref{eq:23.10} leads to the relativistic version of Kepler's law given by
+\begin{equation}
+  \left(\frac{\mathrm{d}\phi}{\mathrm{d}t}\right)^2 = \frac{M}{r^3}.
+  \label{eq:23.11}
+\end{equation}
+This is, of course, the same as Kepler's original version of this law, and so we conclude that Kepler's third law for circular orbits is not altered by relativity.
+
+\section{Precession of the perihelion}
+
+\begin{grtip}
+The three classical solar system tests of relativity are:
+\begin{itemize}
+  \item Precession of the perihelion of mercury;
+  \item Bending of light by the sun;
+  \item Gravitational redshift.
+\end{itemize}
+We met gravitational redshift in Chapter~6. In Chapter~9, we also met a fourth test: Shapiro time delay.
+\end{grtip}
+
+The power of general relativity lies partially in explaining effects we find in observations that could not occur in Newtonian gravity. Historically, one of the most important was the precession of the perihelion of mercury. This is one of the three \textbf{classical solar-system tests of general relativity}. Below we shall derive the equation for the trajectory of a particle in the relativistic effective potential. The general idea is illustrated in the following example.
+
+\mfig{figures/tikz/fig23_3.tex}{The precessing orbit in the relativistic potential calculated using eqn~\eqref{eq:23.15}. The motion is bounded at the points shown on the left, represented by the dotted lines on the right.}{fig:23.3}
+
+\begin{example}
+The precessing orbit is shown in Fig.~\ref{fig:23.3} (for a vastly exaggerated angle of precession compared to what we will compute below). The particle oscillates between two points on the effective potential curve, hitting maximum and minimum distances from the origin. As it does so, the trajectories resemble ellipses whose axes precess in the plane of motion.
+\end{example}
+
+\begin{grtip}
+The components of the inverse Schwarzschild metric are
+\begin{align*}
+  g^{tt} &= -\left(1 - \frac{2M}{r}\right)^{-1}, \\
+  g^{rr} &= \left(1 - \frac{2M}{r}\right), \\
+  g^{\theta\theta} &= r^{-2}, \\
+  g^{\phi\phi} &= (r\sin\theta)^{-2}.
+\end{align*}
+\end{grtip}
+
+Since our trajectories are confined to the plane $\theta = \pi/2$, then in order to find the shape of planetary orbits we must write an equation for the coordinate $r$ in terms of $\phi$ (or vice-versa). Since we are not solving the full geodesic equations, but instead exploiting (i) the square of $\bm{u}$ and (ii) the conserved quantities $\tilde{E}$ and $\tilde{L}$, the way to do this is to find $\mathrm{d}r/\mathrm{d}\tau$ and $\mathrm{d}\phi/\mathrm{d}\tau$ and take their ratio to find $\mathrm{d}r/\mathrm{d}\phi$.
+
+Starting with the velocity identity $\bm{u}\cdot\bm{u} = -1$, for fixed $\theta$ we have
+\begin{equation}
+  g^{tt}(u_t)^2 + g^{\phi\phi}(u_\phi)^2 + g^{rr}(u_r)^2 = -1.
+  \label{eq:23.12}
+\end{equation}
+Noting that $g^{rr}(u_r)^2 = g_{rr}(u^r)^2$ for this diagonal metric,\footnote{That is, $g^{rr}(u_r)^2 = g^{rr}(g_{rr}u^r)^2$ and $g_{rr}g^{rr} = 1$.} we have
+\begin{equation}
+  (u^r)^2 = \left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 = \frac{-1 - g^{tt}\tilde{E}^2 - g^{\phi\phi}\tilde{L}^2}{g_{rr}},
+  \label{eq:23.13}
+\end{equation}
+and so
+\begin{equation}
+  \frac{\mathrm{d}r}{\mathrm{d}\tau} = \pm\left\{\left[-1 + \tilde{E}^2\left(1 - \frac{2M}{r}\right)^{-1} - \frac{\tilde{L}^2}{r^2}\right]\left(1 - \frac{2M}{r}\right)\right\}^{\frac{1}{2}}.
+  \label{eq:23.14}
+\end{equation}
+Since we also know from $u^\phi = g^{\phi\phi}\tilde{L}$ that $\frac{\mathrm{d}\phi}{\mathrm{d}\tau} = \frac{\tilde{L}}{r^2}$, we are able to isolate the equation that gives us the trajectories in the Schwarzschild geometry through the multiplication $\frac{\mathrm{d}r}{\mathrm{d}\tau}\frac{\mathrm{d}\tau}{\mathrm{d}\phi}$, which gives
+\begin{equation}
+  \frac{\mathrm{d}r}{\mathrm{d}\phi} = \pm\frac{r^2}{\tilde{L}}\left\{\left[-1 + \tilde{E}^2\left(1 - \frac{2M}{r}\right)^{-1} - \frac{\tilde{L}^2}{r^2}\right]\left(1 - \frac{2M}{r}\right)\right\}^{\frac{1}{2}}.
+  \label{eq:23.15}
+\end{equation}
+This is our basic equation that tells us the paths in Schwarzschild coordinates that particles can take.\footnote{The Newtonian version of this equation is
+\[
+  \frac{\mathrm{d}r}{\mathrm{d}\theta} = \pm\frac{r^2}{L}\left\{2m\left[E + \frac{GMm}{r}\right] - \frac{L^2}{r^2}\right\}^{\frac{1}{2}},
+\]
+or, using $u = 1/r$,
+\[
+  (u')^2 + u^2 - \frac{2GMm^2}{L^2}u - \frac{2Em}{L^2} = 0.
+\]
+Recall that we defined $u_0 = GMm^2/L^2$ and $u_0(1-\epsilon^2) = -2Em/L^2$ and wrote $(u')^2 + (u - u_0)^2 - u_0^2\epsilon^2 = 0$.} We can analyse this equation using some of the same techniques that we used in Chapter~20, where we introduced the variable\footnote{Don't confuse $u = 1/r$ with the components of the velocity $\bm{u}$, despite their sharing a symbol.} $u = 1/r$.
+
+\begin{example}
+Here we introduce the scaled variable $u = M/r$ and find
+\begin{equation}
+  \left(\frac{\mathrm{d}u}{\mathrm{d}\phi}\right)^2 = \frac{\tilde{E}^2 - (1 - 2u)\left[1 + (\tilde{L}/M)^2 u^2\right]}{(\tilde{L}/M)^2}.
+  \label{eq:23.17}
+\end{equation}
+This equation can be rewritten in a form compatible with the Newtonian version. Specifically, it can be massaged into the expression
+\begin{equation}
+  \left(\frac{\mathrm{d}u}{\mathrm{d}\phi}\right)^2 + (u - u_0)^2 = 6u_0(u - u_0)^2 + 2(u - u_0)^3 + \frac{M^2}{\tilde{L}^2}\left(\tilde{E}^2 - \tilde{E}_0^2\right).
+  \label{eq:23.18}
+\end{equation}
+Expanding out and comparing with eqn~\eqref{eq:23.17}, we find that
+\begin{equation}
+  6u_0 = 1 \pm \left(1 - \frac{12M^2}{\tilde{L}^2}\right)^{\frac{1}{2}},
+  \label{eq:23.19}
+\end{equation}
+and
+\begin{equation}
+  \tilde{E}_0^2 = (1 - 2u_0)\left(1 + \frac{\tilde{L}^2}{M^2}u_0^2\right).
+  \label{eq:23.20}
+\end{equation}
+These expressions are consistent with the intuitions we built up about which orbits are possible. In order to compare more closely to the Newtonian version, we write $\epsilon^2 u_0^2 = \frac{M^2}{\tilde{L}^2}(\tilde{E}^2 - \tilde{E}_0^2)$ and we have
+\begin{equation}
+  \left(\frac{\mathrm{d}u}{\mathrm{d}\phi}\right)^2 + (u - u_0)^2 - \epsilon^2 u_0^2 = 6u_0(u - u_0)^2 + 2(u - u_0)^3.
+  \label{eq:23.21}
+\end{equation}
+The terms on the right are relativistic corrections to the Newtonian expression on the left. The Newtonian solution is $u = u_0(1 + \epsilon\cos\phi)$. The first-order correction term is $6u_0(u - u_0)^2$, which is of order $O(u_0^3\epsilon^2) = O(M^3\epsilon^2/r_0^3)$. In contrast, the second-order term is $2(u - u_0)^3$, which is of order $O(u_0^3\epsilon^3) = O(M^3\epsilon^3/r_0^3)$. For small eccentricities, the second-order correction can be ignored.
+\end{example}
+
+From the last example we conclude that the orbits are almost Newtonian ellipses with $u = u_0(1 + \epsilon\cos\phi)$, but are slightly perturbed by the correction terms. Considering only the larger, first-order corrections, we must solve
+\begin{equation}
+  (u')^2 + (1 - 6u_0)(u - u_0)^2 = u_0^2\epsilon^2.
+  \label{eq:23.22}
+\end{equation}
+To solve the equation, define $\psi = (1 - 6u_0)^{\frac{1}{2}}\phi$ and $\mu = (u - u_0)$. In terms of these variables, we have an equation of motion
+\begin{equation}
+  \left(\frac{\mathrm{d}\mu}{\mathrm{d}\psi}\right)^2 + \mu^2 = \frac{u_0^2\epsilon^2}{1 - 6u_0}.
+  \label{eq:23.23}
+\end{equation}
+The solution to this equation of motion is periodic in $\psi$. This means that for each orbit $\Delta\psi = 2\pi$. However, for the angle $\phi$ in which we are interested, $\Delta\phi \neq 2\pi$. Instead, from the definition of $\psi$, we can infer that an orbit corresponds to a change in $\phi$ of
+\begin{equation}
+  \Delta\phi = \frac{2\pi}{\left(1 - \frac{6M}{r_0}\right)^{\frac{1}{2}}} \approx 2\pi\left(1 + \frac{3M}{r_0}\right).
+  \label{eq:23.24}
+\end{equation}
+
+\mfig{figures/tikz/fig23_4.tex}{The geometry for the precession of the perihelion.}{fig:23.4}
+
+The geometry for this effect is shown in Fig.~\ref{fig:23.4}. It implies that the change in the position of the perihelion can be written as $\Delta\phi = 2\pi + \delta\phi$ where for each orbit
+\begin{equation}
+  \frac{\delta\phi}{2\pi} = \frac{3M}{r_0}.
+  \label{eq:23.25}
+\end{equation}
+This provides the basis of our estimate for the precession of the perihelion of mercury.
+
+\begin{example}
+The orbit of Mercury has a period of 88 days ($\approx 7.6 \times 10^6\ \mathrm{s}$). If we take $r_0 = 5.8 \times 10^{10}\ \mathrm{m}$ and $M_\odot = 2 \times 10^{30}\ \mathrm{kg}$ then, restoring constants, we compute
+\begin{equation}
+  \delta\phi = 6\pi\frac{GM_\odot}{c^2 r_0} \approx 4.8 \times 10^{-7}\ \mathrm{rad\ per\ orbit}.
+  \label{eq:23.26}
+\end{equation}
+This is equivalent to $\approx 2 \times 10^{-4}$ radians per century, or about 41 seconds of arc per century. A more accurate computation (also using general relativity, but with less severe approximations) predicts 43.0 seconds. The observed additional precession is $43.1 \pm 0.5$ seconds. Mercury's orbit actually precesses by around 575 arcseconds per century. Most of this is due to the tug from other bodies in the Solar System, and a precession of 532 arcseconds per century could be deduced by including the effects of the other planets. The oblateness of the Sun gives an additional contribution of about 0.03 arcseconds per century. But until the advent of general relativity, the remaining 43 arcseconds per century could not be accounted for, however much people tried to tweak the existing (Newtonian) models.\footnote{Others had attempted to resolve the puzzle by tweaking Venus' mass up by 10\%, which was way more than was believable, or by positing a vast swarm of asteroids close to Mercury, which had never been observed. As reported in Abraham Pais' biography, Einstein was strongly affected by the remarkable agreement between the prediction of his theory and the astronomical observations. This instantly resolved a mystery which had stubbornly resisted solution since the 1850s. Einstein wrote to Paul Ehrenfest after his discovery, saying that ``For a few days, I was beside myself with joyous excitement,'' and told another colleague that the discovery had given him heart palpitations. He also said that when he saw the agreement between his calculations and the unexplained observations, he had the feeling that something actually snapped in him.}
+\end{example}
+
+The reason for precession is partly an effect of the curvature of space. This causes the length of the orbiting trajectory to be shorter than our flat-space intuition tells us, so that we can think of there not being enough path length to complete a precession-free Newtonian orbit. However, the larger share of the effect is also due to the curvature effects on the time-coordinate part of the Schwarzschild geometry, so this really is a \emph{spacetime} effect.\footnote{One lesson here is that although it is possible to think of curvature in terms of a rubber sheet model, this only tells us about spatial curvature and neglects half of the story. Indeed, the time part is the only part that matters for stationary particles. This point is examined in the exercises.}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item Orbits of massive particles in the Schwarzschild geometry can be computed using the conservation of $\tilde{E}$ and $\tilde{L}$ and the identity $\bm{u}^2 = -1$.
+  \item The precession of the perihelion of Mercury is one of the classical tests of general relativity. The theory predicts results in excellent agreement with experiment.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Consider a planet in a circular orbit, with radius $r$, around a spherically symmetric star in the $\theta = \pi/2$ plane of a set of Schwarzschild coordinates.
+\begin{enumerate}[label=(\alph*)]
+  \item If the planet has a constant coordinate velocity $v = r\mathrm{d}\phi/\mathrm{d}t$, use the line element to find the proper time taken to complete an orbit. Give your answer in terms of $v$ and $r$.
+  \item Using the conservation laws in this chapter, show that the proper time to complete a circular orbit is given more generally as $\Delta\tau = 2\pi r\left(\frac{r}{M} - 3\right)^{\frac{1}{2}}$, and show that this is compatible with the answer in (a).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider circular motion in a de Sitter geometry with metric
+\begin{equation}
+  \mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left(\mathrm{d}r^2 + r^2\mathrm{d}\phi^2\right).
+  \label{eq:23.27}
+\end{equation}
+Calculate the proper time taken to complete an orbit, assuming constant velocity $v = a(t)R\mathrm{d}\phi/\mathrm{d}t$ and a factor $a(t) = \mathrm{e}^t$.
+\end{exercise}
+
+\begin{exercise}
+For a free particle at a constant radial coordinate in the Schwarzschild geometry, how does the $t$ variable vary with proper time $\tau$?
+\end{exercise}
+
+\begin{exercise}
+A particle moves at a fixed radius in a Schwarzschild geometry at constant angular speed, such that it follows a world line given by
+\[
+  \begin{array}{ll}
+    t = C\tau & r = r_0 \\
+    \theta = \pi/2 & \phi = \omega\tau,
+  \end{array}
+\]
+where $\tau$ is the proper time and $r_0$, $C$ and $\omega$ are constants.
+\begin{enumerate}[label=(\alph*)]
+  \item Use the constraint on the velocity to find an expression for $C$.
+  \item Compute the components of the acceleration of the particle.
+  \item Under what circumstances does the acceleration vanish?
+\end{enumerate}
+\emph{There are more complex (solved) problems of this sort in Blennow and Ohlsson, from which the preceding ones have been adapted.}
+\end{exercise}
+
+\begin{exercise}
+The precession of the perihelion results from two curvature effects: $g_{tt}$ affects the rate of clock ticks and $g_{rr}$ leads to a curvature of space. This latter effect can be isolated.
+\begin{enumerate}[label=(\alph*)]
+  \item The spatial slice of the Schwarzschild spacetime with $t = \text{const.}$ and $\theta = \pi/2$ has line element
+  \begin{equation}
+    \mathrm{d}s^2 = \frac{\mathrm{d}r^2}{1 - \frac{2M}{r}} + r^2\mathrm{d}\phi^2.
+    \label{eq:23.28}
+  \end{equation}
+  Show that this slice can be embedded in flat spacetime with cylindrical coordinates and
+  \begin{equation}
+    z(r)^2 = \pm\left[8M(r - 2M)\right].
+    \label{eq:23.29}
+  \end{equation}
+  \emph{Hint: This is one of the cases we meet in Appendix D. The resulting surface is called \textbf{Flamm's paraboloid} [after Ludwig Flamm (1885--1964)].}
+
+  The particle orbits, not in flat space, but instead on the surface represented by the paraboloid. This resembles, at least approximately, a cone that is tangent to the paraboloid as shown in Fig.~\ref{fig:23.5}. The distance from the origin in this approximation is $R$. For a circular orbit therefore, the apparent flat-space trajectory seems to have length $2\pi R$, but this is too long when curvature is taken into account. This is because the real radius of the orbit is $2\pi r = 2\pi R\cos\alpha$. We must therefore cut out a slice of angle $\delta$ to turn the circle of radius $R$ into the circle of radius $r$.
+
+  \begin{center}
+    \input{figures/tikz/fig23_5.tex}
+    \captionof{figure}{(a) The flat-space radius $R$ and the real radius $R\cos\alpha$. (b) A wedge of angular size $\delta$ must be cut out of the large circle so that its circumference matches the smaller one.}
+    \label{fig:23.5}
+  \end{center}
+
+  \item Using the fact that the tangent to the paraboloid is $\tan\alpha = \mathrm{d}z/\mathrm{d}r$, show that
+  \begin{equation}
+    \delta \approx \frac{2\pi M}{r}.
+    \label{eq:23.30}
+  \end{equation}
+  \item If the orbit is elliptical, argue that the perihelion must advance by an amount $\delta$ on every orbit.
+  \item How much of the perihelion shift is accounted for by the spatial curvature?
+\end{enumerate}
+\emph{See the book by Moore for more details of this approach.}
+\end{exercise}
+
+\begin{exercise}
+Consider the flat-space (but curved spacetime) metric
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \mathrm{d}r^2 + r^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+  \label{eq:23.31}
+\end{equation}
+This can be used to calculate the contribution to the perihelion shift from the time component of the metric.
+\begin{enumerate}[label=(\alph*)]
+  \item Using the usual velocity identity, find an expression for $\mathrm{d}r/\mathrm{d}\phi$ for motion in the equatorial plane in this spacetime.
+  \item Show that this leads to an equation of motion
+  \begin{equation}
+    \frac{\mathrm{d}^2 u}{\mathrm{d}\phi^2} + u = \frac{M\tilde{E}^2}{\tilde{L}^2(1 - 2Mu)^2}.
+    \label{eq:23.32}
+  \end{equation}
+  \item Expand this in the limit $r \gg 2M$ to show that for a circular orbit, with radius $r_{\mathrm{c}}$ we have
+  \begin{equation}
+    \left[1 - 4\left(\frac{M\tilde{E}}{\tilde{L}}\right)^2\right]u_{\mathrm{c}} \approx \frac{M\tilde{E}^2}{\tilde{L}^2},
+    \label{eq:23.33}
+  \end{equation}
+  and use this to derive an approximate expression for $u_{\mathrm{c}} = 1/r_{\mathrm{c}}$ in terms of the constants in the problem.
+  \item By expanding in terms of a perturbation to the circular orbit $u(\phi) = u_{\mathrm{c}} + u_{\mathrm{c}}w(\phi)$, find an equation for the perturbation $w(\phi)$.
+  \item Hence, show that the perihelion shift for this metric accounts for $2/3$ of the total perihelion shift for the Schwarzschild metric.
+\end{enumerate}
+\emph{Hint: You should obtain a harmonic oscillator equation for $w(\phi)$ with characteristic frequency $\omega_0$. Argue that the distance of closest approach is found when $\omega_0\phi = 2\pi n$, where $n$ is an integer, and use this to determine the shift $\Delta\phi$ between successive closest approaches. This method can be used to compute the perihelion shift for the Schwarzschild metric and is discussed in many books.}
+\end{exercise}
+
+\begin{exercise}
+Write a simple program to compute trajectories using eqn~\eqref{eq:23.15} for the case $\tilde{L}/M = 4.3$.
+
+\emph{Hint: Consider how to choose the sign in front of the equation, as this changes depending on whether the orbiting particle is heading towards or away from the point of closest approach.}
+\end{exercise}

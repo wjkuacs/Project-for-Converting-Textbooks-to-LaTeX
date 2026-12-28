@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.68, font=\scriptsize]
+  % Penrose diagram of charged hole showing surfaces of constant r (solid) and t (dashed)
+  \def\h{1.45}
+  \draw[thick, double, double distance=1.4pt] (-\h, 0) -- (-\h, 2*\h);
+  \draw[thick, double, double distance=1.4pt] (\h, 0) -- (\h, 2*\h);
+  \draw[thick] (\h, 0) -- (2*\h, \h) -- (\h, 2*\h);
+  \draw[thick] (-\h, 0) -- (-2*\h, \h) -- (-\h, 2*\h);
+  \draw[dotted, thick] (-\h, 0) -- (\h, 2*\h);
+  \draw[dotted, thick] (-\h, 2*\h) -- (\h, 0);
+
+  % Constant r curves (solid) in I and II
+  \foreach \bx in {0.4, 0.9, 1.4} {
+    \draw[gray!75, thin] (\h,0) .. controls ({\h+\bx*0.6},0.6*\h) and ({\h+\bx*0.6},1.4*\h) .. (\h,2*\h);
+    \draw[gray!75, thin] (-\h,0) .. controls ({-\h-\bx*0.6},0.6*\h) and ({-\h-\bx*0.6},1.4*\h) .. (-\h,2*\h);
+  }
+  \foreach \by in {0.35, 0.7} {
+    \draw[gray!75, thin] (-\h,2*\h) .. controls (-0.3*\h, {2*\h-\by*\h}) and (0.3*\h, {2*\h-\by*\h}) .. (\h,2*\h);
+    \draw[gray!75, thin] (-\h,0) .. controls (-0.3*\h, {\by*\h}) and (0.3*\h, {\by*\h}) .. (\h,0);
+  }
+  % Constant t curves (dashed)
+  \foreach \s in {-0.5, 0, 0.5} {
+    \draw[gray!65, dashed, thin] (0,\h) -- (2*\h, {\h+\s*\h});
+    \draw[gray!65, dashed, thin] (0,\h) -- (-2*\h, {\h+\s*\h});
+  }
+  \node[fill=white, inner sep=0.8pt] at (1.15*\h, \h) {I};
+  \node[fill=white, inner sep=0.8pt] at (-1.15*\h, \h) {I};
+  \node[fill=white, inner sep=0.8pt] at (0, 1.55*\h) {II};
+  \node[fill=white, inner sep=0.8pt] at (0, 0.45*\h) {II};
+  \node[right] at (2*\h,\h) {$i^0$};
+  \node[left] at (-2*\h,\h) {$i^0$};
+\end{tikzpicture}

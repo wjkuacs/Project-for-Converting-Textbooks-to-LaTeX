@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.85, >=stealth, font=\scriptsize]
+  % Spacelike I+ and I-
+  \draw[very thick] (-1.8,1.15) to[out=-12,in=192] (1.8,1.15);
+  \draw[very thick] (-1.8,-0.85) to[out=12,in=168] (1.8,-0.85);
+  \node[above left] at (-1.0,1.18) {$\mathscr{I}^+$};
+  \node[below left] at (-1.0,-0.88) {$\mathscr{I}^-$};
+
+  % World line O and world line Q
+  \draw[very thick, blue!75!black] (0.15,-0.78) to[out=88,in=262] (0.45,1.08);
+  \draw[thick, green!50!black] (-0.35,-0.78) to[out=85,in=265] (-0.15,1.08);
+  \node[below] at (0.15,-0.8) {O};
+  \node[below] at (-0.35,-0.8) {Q};
+
+  % Future event horizon from top of O
+  \fill[gray!22, opacity=0.7] (0.45,1.08) -- (-1.6,-0.78) -- (-1.8,-0.78) -- (-1.8,1.15) -- (0.45,1.08) -- cycle;
+  \draw[thick, red!70!black] (0.45,1.08) -- (-1.6,-0.78);
+  \draw[thick, red!70!black] (0.45,1.08) -- (1.8,-0.15);
+  \fill (-0.23,0.46) circle (1.6pt) node[left=2pt] {$\mathcal{R}$};
+  \fill (0.30,0.12) circle (1.6pt) node[right=2pt] {$\mathcal{P}$};
+\end{tikzpicture}

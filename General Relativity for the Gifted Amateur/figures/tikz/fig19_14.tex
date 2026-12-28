@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\scriptsize]
+  % Spacelike past null infinity I-
+  \draw[very thick] (-1.8,-0.9) to[out=22,in=158] (1.8,-0.9);
+  \node[below left] at (-1.1,-0.95) {$\mathscr{I}^-$};
+  % Family of world lines
+  \foreach \x in {-1.4,-1.0,-0.6,-0.2,0.2,0.6,1.0,1.4} {
+    \draw[gray!60, thin] (\x,-0.8) to[out=80,in=260] (\x+0.15,1.4);
+  }
+  % Observer world line passing through P
+  \draw[very thick, blue!75!black] (-0.15,-0.85) to[out=82,in=250] (0.05,0.45) to[out=70,in=260] (0.25,1.5);
+  \coordinate (P) at (0.05,0.45);
+  \fill (P) circle (1.8pt) node[left=2pt] {$\mathcal{P}$};
+  % Past null cone of P
+  \draw[thick, red!70!black] (P) -- (-0.95,-0.75);
+  \draw[thick, red!70!black] (P) -- (1.05,-0.75);
+  \node[below] at (0,-1.05) {Past null cone of $\mathcal{P}$};
+  \node[above, align=center] at (0.15,1.52) {Observer's\\world line};
+\end{tikzpicture}

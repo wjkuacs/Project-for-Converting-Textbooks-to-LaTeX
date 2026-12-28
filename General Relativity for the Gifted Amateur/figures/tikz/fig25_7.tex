@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.82, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (0,0) -- (3.8,0) node[right] {$r_2$};
+  \draw[->, thick] (0,0) -- (0,3.4) node[above] {$\Delta t$};
+
+  % Curves for r_1 = 1.1 r_S, 2 r_S, 5 r_S (with r_S = 0.25)
+  \draw[thick, smooth, domain=0.28:3.25, samples=80]
+    plot (\x, {max(0, min(3.2, (\x - 0.275) + 0.25*ln((\x - 0.25)/0.025)))})
+    node[right, font=\scriptsize] {$1.1r_{\mathrm{S}}$};
+  \draw[thick, smooth, domain=0.52:3.25, samples=80]
+    plot (\x, {max(0, min(3.2, (\x - 0.50) + 0.25*ln((\x - 0.25)/0.25)))})
+    node[right, font=\scriptsize] {$2r_{\mathrm{S}}$};
+  \draw[thick, smooth, domain=1.28:3.25, samples=60]
+    plot (\x, {max(0, min(3.2, (\x - 1.25) + 0.25*ln((\x - 0.25)/1.0)))})
+    node[right, font=\scriptsize] {$5r_{\mathrm{S}}$};
+\end{tikzpicture}

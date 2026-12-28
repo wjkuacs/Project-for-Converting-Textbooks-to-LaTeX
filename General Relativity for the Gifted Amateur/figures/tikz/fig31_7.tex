@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.78]
+  % Congruence of non-intersecting smooth curves filling a rectangle
+  \draw[gray!60, thin] (-2.0,-1.45) rectangle (2.0,1.45);
+  \begin{scope}
+    \clip (-2.0,-1.45) rectangle (2.0,1.45);
+    \foreach \yy in {-1.25, -0.85, -0.45, -0.05, 0.35, 0.75, 1.15} {
+      \draw[thick, smooth, domain=-2.1:2.1, samples=50]
+        plot (\x, {\yy + 0.22*sin(95*\x) + 0.14*exp(-0.7*(\x-0.6)*(\x-0.6))*cos(70*\x)});
+    }
+  \end{scope}
+\end{tikzpicture}

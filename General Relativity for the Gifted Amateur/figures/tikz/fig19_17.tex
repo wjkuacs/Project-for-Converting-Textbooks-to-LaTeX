@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.88, >=stealth, font=\scriptsize]
+  % Shaded region III
+  \fill[gray!25] (-1.6,-0.8) -- (-0.8,0) -- (0,-0.8) -- cycle;
+  \fill[gray!25] (0,-0.8) -- (0.8,0) -- (1.6,-0.8) -- cycle;
+  % Outer box
+  \draw[thick] (-1.6,-0.8) rectangle (1.6,0.8);
+  % Vertical world line W
+  \draw[thick, dashed] (0,-0.8) -- (0,0.8);
+  \draw[->, very thick, blue!75!black] (0,-0.2) -- (0,0.15);
+  \node[right] at (0.04,-0.25) {$W$};
+  % Diagonals (past and future event horizons)
+  \draw[thick] (-1.6,-0.8) -- (0,0.8) -- (1.6,-0.8);
+  \draw[thick] (-1.6,0.8) -- (0,-0.8) -- (1.6,0.8);
+  % Region labels
+  \node at (-0.22,0.12) {I};
+  \node at (-0.8,0.42) {II};
+  \node at (0.8,0.42) {II};
+  \node at (-0.8,-0.48) {III};
+  \node at (0.8,-0.48) {III};
+\end{tikzpicture}

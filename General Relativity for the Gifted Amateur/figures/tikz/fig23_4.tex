@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.82, font=\footnotesize]
+  % Shared focus (Sun)
+  \def\a{1.65}
+  \def\e{0.42}
+  % Draw rotated ellipses representing perihelion precession
+  \foreach \ang in {0, 14, 28, 42, 56, 70} {
+    \begin{scope}[rotate=\ang]
+      \draw[thin] (-\a*\e, 0) ellipse ({\a} and {\a*sqrt(1-\e*\e)});
+    \end{scope}
+  }
+  % Mark perihelia for first and second ellipses
+  \def\rp{\a*(1-\e)}
+  \fill (0,0) circle (2.2pt);
+  \fill ({ \rp*cos(0) }, { \rp*sin(0) }) circle (1.8pt);
+  \fill ({ \rp*cos(14) }, { \rp*sin(14) }) circle (1.8pt);
+  \fill ({ \rp*cos(28) }, { \rp*sin(28) }) circle (1.8pt);
+  \fill ({ \rp*cos(42) }, { \rp*sin(42) }) circle (1.8pt);
+  \fill ({ \rp*cos(56) }, { \rp*sin(56) }) circle (1.8pt);
+  \fill ({ \rp*cos(70) }, { \rp*sin(70) }) circle (1.8pt);
+
+  % Draw rays and delta phi angle
+  \draw[thin] (0,0) -- ({1.05*cos(0)}, {1.05*sin(0)});
+  \draw[thin] (0,0) -- ({1.05*cos(14)}, {1.05*sin(14)});
+  \draw[->, thin] ({0.55*cos(-12)}, {0.55*sin(-12)}) arc (-12:14:0.55);
+  \node[above right] at (0.18, 0.28) {$\delta\phi$};
+\end{tikzpicture}

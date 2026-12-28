@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.72, font=\footnotesize]
+  \begin{scope}
+    \clip (-2.2,-2.2) rectangle (2.2,2.2);
+    \fill[gray!65] (-2.2,2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {sqrt(0.8+\x*\x)}) -- (2.2,2.2) -- cycle;
+    \fill[gray!65] (-2.2,-2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {-sqrt(0.8+\x*\x)}) -- (2.2,-2.2) -- cycle;
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {sqrt(0.8+\x*\x)});
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {-sqrt(0.8+\x*\x)});
+    \draw[thick] (-2.2,-2.2) -- (2.2,2.2);
+    \draw[thick] (-2.2,2.2) -- (2.2,-2.2);
+
+    % Stationary observer hyperbola at fixed r
+    \draw[thick, domain=-1.8:1.8, samples=40] plot ({sqrt(0.55+\x*\x)}, \x);
+    % Rapidly falling astronaut world line
+    \draw[thick] (1.65,-1.85) -- (0.35,0.95);
+    % Regular 45 deg outgoing light pulses from astronaut to observer
+    \foreach \t in {0.0, 0.25, 0.50, 0.75, 1.0, 1.25} {
+      \pgfmathsetmacro{\ax}{1.35 - 0.55*\t}
+      \pgfmathsetmacro{\ay}{-1.2 + 1.18*\t}
+      \draw[thin] (\ax,\ay) -- ({\ax+0.95},{\ay+0.95});
+    }
+  \end{scope}
+
+  \draw[->, thick] (-2.3,0) -- (2.5,0) node[right] {$X$};
+  \draw[->, thick] (0,-2.3) -- (0,2.5) node[above] {$T$};
+  \node[rotate=45, right, font=\scriptsize] at (1.95,2.0) {$r=2M$};
+\end{tikzpicture}

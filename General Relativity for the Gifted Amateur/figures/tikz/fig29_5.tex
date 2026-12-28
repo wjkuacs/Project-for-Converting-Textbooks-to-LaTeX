@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.76, font=\scriptsize]
+  % (a) Side view (theta = pi/2)
+  \begin{scope}
+    \node at (-1.8, 1.45) {(a)};
+    % Ergosphere: two lobes touching at poles of r_+ circle
+    \fill[gray!30] (0,0) ellipse (1.65 and 1.05);
+    \fill[white] (0,0) circle (1.05);
+    \draw[thick] (0,0) ellipse (1.65 and 1.05);
+    \draw[thick] (0,0) circle (1.05);
+    % Rotation axis
+    \draw[thin] (0,-1.55) -- (0,1.65);
+    \draw[->, thick] (-0.28,1.52) arc (180:480:0.28 and 0.10);
+    % Radius r_+ and angle theta
+    \draw[->, thin] (0,0) -- (55:1.05) node[midway, below right] {$r_+$};
+    \draw[thin] (0,0.35) arc (90:55:0.35);
+    \node at (0.14,0.46) {$\theta$};
+  \end{scope}
+
+  % (b) Top view (theta = 0)
+  \begin{scope}[xshift=0cm, yshift=-3.65cm]
+    \node at (-1.8, 1.55) {(b)};
+    \fill[gray!30] (0,0) circle (1.58);
+    \fill[white] (0,0) circle (1.05);
+    \draw[thick] (0,0) circle (1.58);
+    \draw[thick] (0,0) circle (1.05);
+    % Rotation arrow
+    \draw[->, thick] (115:0.52) arc (115:405:0.52);
+  \end{scope}
+\end{tikzpicture}

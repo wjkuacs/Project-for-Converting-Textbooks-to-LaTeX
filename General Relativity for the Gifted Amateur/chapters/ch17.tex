@@ -1,0 +1,286 @@
+\chapter{The Friedmann equations}
+\label{ch:friedmann}
+
+\begin{quote}
+\itshape
+Now hast thou but one bare hour to live,\\
+And then thou must be damn'd perpetually!\\
+Stand still, you ever-moving spheres of heaven,\\
+That time may cease, and midnight never come.
+\begin{flushright}
+--- Christopher Marlowe (1564--1593), \emph{Doctor Faustus}
+\end{flushright}
+\end{quote}
+
+\begin{quote}
+\itshape
+Margaret Fuller: I accept the Universe.\\
+Thomas Carlyle: Gad! she'd better!
+\end{quote}
+
+Our mission remains to determine the origin and fate of model universes with Einstein's equation. With the Robertson--Walker metric supplied by the previous chapter, we have access to the left-hand side of Einstein's equation. Now we need to fill in the right-hand side of the equation by specifying the matter content of the universe. This is our task in this chapter. Filling model universes with different idealized distributions of matter will lead to two (equivalent) equations of motion for the expansion factor $a(t)$, known as the \textbf{Friedmann equations}. This allows us access to a wealth of different models with which to amuse ourselves in the next chapter.
+
+\begin{example}
+Before ploughing into the general-relativistic version, here is a simple argument that gives some physical insight, albeit working things out in the Newtonian limit. The total energy $U = T + V$ of a particle at radius $r$ from the centre of an expanding homogeneous medium of density $\rho$ is the sum of kinetic energy $T = \frac{1}{2}m\dot{r}^2$ and potential energy $V = -GMm/r$. Writing $\vec{r} = a(t)\vec{x}$, where $\vec{x}$ is a comoving coordinate, and $M = \frac{4}{3}\pi r^3\rho$, we have
+\begin{equation}
+U = \frac{1}{2}m\dot{a}^2 x^2 - \frac{4\pi G}{3}\rho a^2 x^2 m,
+\end{equation}
+which rearranges to
+\begin{equation}
+\left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} = \frac{8\pi G\rho}{3},
+\label{eq:17.2}
+\end{equation}
+where $k = -\frac{2U}{mx^2}$ is a time-independent constant. Remarkably, eqn~\eqref{eq:17.2} is essentially the first Friedmann equation (that we shall shortly derive), and so one can already appreciate that it arises from energy considerations. But after this warm-up exercise, it's time to derive the Friedmann equations using the general-relativistic techniques that we've built up.
+\end{example}
+
+\section{Enter energy-momentum}
+
+Following the pioneering work of Alexander Friedmann,\footnote{Alexander Friedmann (1888--1925). Friedmann died tragically young from typhoid. Legend has it that this was brought on by eating an unwashed pear that he had bought at a station on the way back from his honeymoon. The conventional spelling of Friedmann's surname is apparently due to a mistake of Einstein's. In a note Einstein published in 1923, Einstein referred to him as `Friedmann', although he had signed himself `Friedman' in his own paper of 1922.} we shall fill the Robertson--Walker spaces with both vacuum energy (with cosmological constant $\Lambda$) and a perfect fluid (i.e.\ a fluid without any dissipation). Written in spherical polars in the orthonormal frame, the energy-momentum tensor for a perfect fluid is\footnote{We saw the same components for the energy-momentum tensor in the orthonormal frame in Chapter~10 for the $k = 0$ case. See Exercise~17.1 for verification that they're appropriate for $k = \pm 1$.}
+\begin{equation}
+T_{\hat{t}\hat{t}} = \rho, \qquad T_{\hat{r}\hat{r}} = T_{\hat{\theta}\hat{\theta}} = T_{\hat{\phi}\hat{\phi}} = p,
+\end{equation}
+where $\rho$ is the mass-energy density and $p$ is the pressure. Armed with this, and the Ricci tensor for the Robertson--Walker spaces from the previous chapter, we can write down the components of the Einstein equation that governs the kinematics of these spaces. This results in two famous equations of motion known as the \textbf{Friedmann equations}.
+
+\begin{grtip}[Robertson--Walker recap]
+Line element:
+\[\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 - kr^2} + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2)\right].\]
+Ricci tensor (orthonormal frame):
+\[R_{\hat{t}\hat{t}} = -3\frac{\ddot{a}}{a}, \quad R_{\hat{i}\hat{i}} = \frac{\ddot{a}}{a} + 2\left(\frac{\dot{a}}{a}\right)^2 + 2\frac{k}{a^2}.\]
+Ricci scalar:
+\[R = 6\left(\frac{\ddot{a}}{a} + \frac{\dot{a}^2}{a^2} + \frac{k}{a^2}\right).\]
+\end{grtip}
+
+\begin{example}
+We work in the orthonormal frame with basis vectors $\bm{e}_{\hat{t}}, \bm{e}_{\hat{r}}, \bm{e}_{\hat{\theta}}, \bm{e}_{\hat{\phi}}$. Equating the $\hat{0}\hat{0}$th components of the Einstein equation, we have
+\begin{align}
+R_{\hat{0}\hat{0}} - \frac{\eta_{\hat{0}\hat{0}}}{2} R &= 8\pi T_{\hat{0}\hat{0}} - \Lambda \eta_{\hat{0}\hat{0}}, \nonumber\\
+-3\frac{\ddot{a}}{a} + 3\left[\frac{\ddot{a}}{a} + \left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2}\right] &= 8\pi\rho + \Lambda, \nonumber\\
+\left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} &= \frac{8\pi\rho}{3} + \frac{\Lambda}{3}.
+\end{align}
+Next, we equate the $\hat{i}\hat{i}$th components and find
+\begin{align}
+\left[\frac{\ddot{a}}{a} + 2\left(\frac{\dot{a}}{a}\right)^2 + 2\frac{k}{a^2}\right] - 3\left[\frac{\ddot{a}}{a} + \left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2}\right] &= 8\pi p - \Lambda, \nonumber\\
+2\frac{\ddot{a}}{a} + \left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} &= -8\pi p + \Lambda.
+\end{align}
+We are left with two simple equations for the evolution of the Robertson--Walker spaces.
+\end{example}
+
+The two equations of motion from the last example, giving $a(t)$ in terms of energy density, pressure, and cosmological constant, are repeated below:
+
+\begin{theorem}[Friedmann equation 1: the initial value equation]
+\begin{equation}
+\left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} = \frac{8\pi}{3}\rho + \frac{\Lambda}{3}.
+\label{eq:17.6}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Friedmann equation 2: the dynamic equation]
+\begin{equation}
+2\frac{\ddot{a}}{a} + \left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} = -8\pi p + \Lambda.
+\label{eq:17.7}
+\end{equation}
+\end{theorem}
+
+So far the relationship between $\rho$ and $p$ has not been given. These quantities are linked by an equation of state which is determined by the thermodynamics of the matter comprising the perfect fluid that fills the model universe. Since the scale of space itself depends on the radius-like expansion factor $a(t)$, this will also come into play in determining the volume in which our matter is confined (and therefore also its density). This is our next topic.
+
+\section{Enter thermodynamics}
+
+In order to make further progress, we need to consider how the effective radius of the universe $a$ is linked to the thermodynamic variables $\rho$ and $p$. General relativity is not the only place where geometry and mass-energy are linked: they are also tied together in the thermodynamic laws of physics. In the next example, we consider the first law of thermodynamics.
+
+\begin{grtip}
+Thermodynamics is explored in more detail in Chapter~39.
+\end{grtip}
+
+\begin{example}
+The first law of thermodynamics says
+\begin{equation}
+\mathrm{d}U = T\,\mathrm{d}S - p\,\mathrm{d}V,
+\end{equation}
+linking the internal energy $U$, temperature $T$ and entropy $S$ in a volume $V$. We shall often assume an adiabatic evolution of the universe,\footnote{This amounts to an assumption that the fluid remains in thermal equilibrium and there are no transverse shock waves. In the case of a shock wave, the kinetic energy of the fluid elements can be converted to heat, generating entropy.} so we can set $\mathrm{d}S = 0$. Taking the volume $V = b a(t)^3$, where $b$ is a dimensionless constant, we then have $U = \rho V = b\rho a(t)^3$. Taking a time derivative of the first law of thermodynamics, we find (cancelling factors of $b$)
+\begin{align}
+\frac{\mathrm{d}U}{\mathrm{d}t} &= -p\frac{\mathrm{d}V}{\mathrm{d}t}, \nonumber\\
+\frac{\mathrm{d}}{\mathrm{d}t}\bigl(\rho a^3\bigr) &= -p\frac{\mathrm{d}}{\mathrm{d}t}\bigl(a^3\bigr), \nonumber\\
+\frac{\mathrm{d}\rho}{\mathrm{d}t} a^3 + 3\rho a^2\frac{\mathrm{d}a}{\mathrm{d}t} &= -3p a^2\frac{\mathrm{d}a}{\mathrm{d}t},
+\end{align}
+or, on rearranging,
+\begin{equation}
+\frac{1}{\rho + p}\frac{\mathrm{d}\rho}{\mathrm{d}t} = -\frac{3}{a}\frac{\mathrm{d}a}{\mathrm{d}t}.
+\end{equation}
+\end{example}
+
+Using the result of the previous example, we have an alternative statement of the conservation of energy in a form directly applicable to Friedmann's models:
+
+\begin{note}
+The first law of thermodynamics can be written as
+\begin{equation}
+\frac{\mathrm{d}\rho}{\rho + p} = -3\frac{\mathrm{d}a}{a}.
+\label{eq:17.11}
+\end{equation}
+\end{note}
+
+Armed with this, we can show that the two Friedmann equations actually represent the same information.
+
+\begin{example}
+Start with a slight rearrangement of the first Friedmann equation:
+\begin{equation}
+\dot{a}^2 + k = \left(\frac{\Lambda}{3} + \frac{8\pi\rho}{3}\right) a^2,
+\end{equation}
+and differentiate to find
+\begin{equation}
+2\dot{a}\ddot{a} = 2a\dot{a}\left(\frac{\Lambda}{3} + \frac{8\pi\rho}{3}\right) + a^2\frac{8\pi\dot{\rho}}{3}.
+\end{equation}
+Combine this with the first law of thermodynamics in the form
+\begin{equation}
+\dot{\rho} = -3(\rho + p)\frac{\dot{a}}{a},
+\end{equation}
+to give
+\begin{equation}
+2\frac{\ddot{a}}{a} = \frac{2\Lambda}{3} + \frac{8\pi\rho}{3} - 8\pi p.
+\end{equation}
+Finally, substitute for $8\pi\rho/3$ using the first Friedmann equation and we find the second Friedmann equation:
+\begin{equation}
+2\frac{\ddot{a}}{a} + \left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} = -8\pi p + \Lambda.
+\end{equation}
+\emph{Conclusion:} The two Friedmann equations are actually telling us the same thing.
+\end{example}
+
+The first law of thermodynamics links density and pressure. To specify the equation of state, we must decide what type of matter fills the universe, which is our task in the next section.
+
+\section{Dust and radiation}
+
+All matter contributes to the energy-momentum tensor and hence affects the geometry of the universe. On the length scales over which we are working, the matter is continuous and so is well described as a classical fluid giving rise to an energy-momentum field. We now divide the matter in the fluid that fills the universe into two sorts:
+\begin{enumerate}
+  \item \textbf{Matter with mass.} This is also called \textbf{dust}. It is simply continuous matter with negligible pressure ($p = 0$). The energy density of dust is written as $\rho_{\mathrm{d}}$.
+  \item \textbf{Massless matter.} This is also a form of \textbf{radiation} and is assumed to be a gas of photons with uniform energy density $\rho_{\mathrm{r}}$ and non-zero pressure.
+\end{enumerate}
+The total energy density of the universe is a sum $\rho = \rho_{\mathrm{d}} + \rho_{\mathrm{r}}$.
+
+Considering dust first, setting $p = 0$, the first law of thermodynamics (eqn~\eqref{eq:17.11}) implies the equation of state for dust is
+\begin{equation}
+\rho_{\mathrm{d}}(t) \propto a(t)^{-3},
+\end{equation}
+or, if we make measurements relative to some state at a time $t = t_0$,\footnote{This is often taken to be the time right now, when we make our measurements. The time $t$ at which we evaluate our expressions can be greater or less than $t_0$. The Hubble parameter evaluated at $t_0$ is often called the Hubble constant $H_0 = H(t = t_0)$.} we have
+\begin{equation}
+\frac{\rho_{\mathrm{d}}(t)}{\rho_{\mathrm{d}}^{(0)}} = \left[\frac{a(t_0)}{a(t)}\right]^3,
+\end{equation}
+where we use the notation $\rho_{\mathrm{d}}^{(0)} = \rho_{\mathrm{d}}(t_0)$. We deduce\footnote{We can rationalize this result as follows: in thermal equilibrium, particle number is conserved, and so the density of matter must be inversely proportional to the volume which is proportional to $a(t)^3$. The energy of the matter is just its time-independent mass. Hence, the energy density $\rho_{\mathrm{d}} \propto a(t)^{-3}$.} $\rho_{\mathrm{d}} \propto a(t)^{-3}$.
+
+Now for radiation.\footnote{See also Exercise~17.2.} The equation of state for radiation is a fundamental result of thermodynamics and is given by
+\begin{equation}
+p = \frac{\rho}{3}.
+\end{equation}
+Equation~\eqref{eq:17.11} then gives us
+\begin{equation}
+\frac{\mathrm{d}\rho}{\rho} = -4\frac{\mathrm{d}a}{a},
+\end{equation}
+or, again making measurements relative to conditions at $t_0$,
+\begin{equation}
+\frac{\rho_{\mathrm{r}}(t)}{\rho_{\mathrm{r}}^{(0)}} = \left[\frac{a(t_0)}{a(t)}\right]^4,
+\end{equation}
+where $\rho_{\mathrm{r}}^{(0)} = \rho_{\mathrm{r}}(t_0)$. We deduce\footnote{We can rationalize this result as follows: in thermal equilibrium, particle number is conserved, and so the density of photons must be inversely proportional to the volume which is proportional to $a(t)^3$. However, the energy of each photon is inversely proportional to $a(t)$ because of the effect of redshift. Hence, the energy density $\rho_{\mathrm{r}} \propto a(t)^{-4}$.} $\rho_{\mathrm{r}} \propto a(t)^{-4}$. We conclude that in both cases, dust and radiation, an increasing $a(t)$ leads to a power-law drop in the energy density of the universe. In other words, the universe becomes emptier as a function of time, but the energy density due to radiation drops off fastest.
+
+Using this thermodynamic information, we can rewrite the Friedmann equations for a universe filled with dust, radiation, and vacuum energy. They become
+\begin{align}
+\left[\frac{\dot{a}(t)}{a(t)}\right]^2 + \frac{k}{a(t)^2} &= \frac{8\pi}{3}\left\{\rho_{\mathrm{d}}^{(0)}\left[\frac{a(t_0)}{a(t)}\right]^3 + \rho_{\mathrm{r}}^{(0)}\left[\frac{a(t_0)}{a(t)}\right]^4\right\} + \frac{\Lambda}{3},
+\label{eq:17.22} \\
+\frac{\ddot{a}}{a} &= -\frac{4\pi}{3}\left\{\rho_{\mathrm{d}}^{(0)}\left[\frac{a(t_0)}{a(t)}\right]^3 + 2\rho_{\mathrm{r}}^{(0)}\left[\frac{a(t_0)}{a(t)}\right]^4\right\} + \frac{\Lambda}{3}.
+\end{align}
+These equations tell us that if we know the values of the densities and the scale factor at some time $t_0$, we can find the behaviour of the effective radius function $a(t)$ at all times.
+
+With the Friedmann equations in hand we can continue our survey of possible universes. The Friedmann equations now allow us to fill each of the Robertson--Walker spaces with different sorts of matter (that is, radiation, dust, and vacuum energy) and examine the consequences.
+
+\begin{example}
+It is sometimes useful to express the energy density as a fraction of a \textbf{critical density} $\rho_{\mathrm{c}}$, defined by\footnote{Equivalently, $\rho_{\mathrm{c}} = \frac{3}{8\pi} H(t)^2$.}
+\begin{equation}
+\rho_{\mathrm{c}} = \frac{3}{8\pi}\left(\frac{\dot{a}}{a}\right)^2.
+\label{eq:17.25}
+\end{equation}
+Substituting for $\dot{a}/a$ in the first Friedmann equation, we find
+\begin{equation}
+\frac{8\pi}{3}\rho_{\mathrm{c}} + \frac{k}{a^2} = \frac{8\pi}{3}(\rho_{\mathrm{d}} + \rho_{\mathrm{r}}) + \frac{\Lambda}{3}.
+\end{equation}
+Next, we define a density of vacuum energy $\rho_\Lambda = \Lambda/8\pi$ and obtain
+\begin{equation}
+1 + \frac{k}{a^2 H^2} = \frac{\rho_{\mathrm{d}}}{\rho_{\mathrm{c}}} + \frac{\rho_{\mathrm{r}}}{\rho_{\mathrm{c}}} + \frac{\rho_\Lambda}{\rho_{\mathrm{c}}}.
+\label{eq:17.27}
+\end{equation}
+One way forward is to substitute for $a^2$ from eqn~\eqref{eq:17.25}, giving
+\begin{equation}
+1 + \frac{k}{\dot{a}^2} = \frac{\rho_{\mathrm{d}}}{\rho_{\mathrm{c}}} + \frac{\rho_{\mathrm{r}}}{\rho_{\mathrm{c}}} + \frac{\rho_\Lambda}{\rho_{\mathrm{c}}}.
+\end{equation}
+We conclude that the first Friedmann equation can be rewritten to read
+\begin{align}
+\frac{k}{\dot{a}^2} &= \frac{\rho_{\mathrm{d}}}{\rho_{\mathrm{c}}} + \frac{\rho_{\mathrm{r}}}{\rho_{\mathrm{c}}} + \frac{\rho_\Lambda}{\rho_{\mathrm{c}}} - 1 \nonumber\\
+  &= \Omega_{\mathrm{d}} + \Omega_{\mathrm{r}} + \Omega_\Lambda - 1,
+\end{align}
+where in the last step we have written the ratio $\Omega_j = \rho_j / \rho_{\mathrm{c}}$. The usefulness of this equation is that it provides a straightforward means of telling us which of the possible geometries ($k = 0, \pm 1$) must result from a universe with a given total density ratio $\Omega = \Omega_{\mathrm{d}} + \Omega_{\mathrm{r}} + \Omega_\Lambda$. Since $\dot{a}^2 > 0$, we can read off:
+\begin{itemize}
+  \item If $\Omega < 1$ then $k = -1$ and the space is hyperbolic.
+  \item If $\Omega = 1$ then $k = 0$ and the space is flat.
+  \item If $\Omega > 1$ then $k = 1$ and the space is spherical.
+\end{itemize}
+We can now see why $\rho_{\mathrm{c}}$ is called a critical density: it's only if the total density $\rho = \rho_{\mathrm{c}}$ that we have $k = 0$.
+
+Another way of expressing things is to relate everything to measurements taken at $t = t_0$, as we did in eqn~\eqref{eq:17.22}. First we write $\rho_{\mathrm{c}}^{(0)} = 3H_0^2/(8\pi)$ and $\Omega_j^{(0)} = \rho_j^{(0)}/\rho_{\mathrm{c}}^{(0)}$. Then define $\Omega_k^{(0)} = -k/\bigl(a(t_0)^2 H_0^2\bigr)$, so that we have, from eqn~\eqref{eq:17.27},
+\begin{equation}
+\Omega_{\mathrm{d}}^{(0)} + \Omega_{\mathrm{r}}^{(0)} + \Omega_\Lambda^{(0)} + \Omega_k^{(0)} = 1.
+\end{equation}
+Returning to eqn~\eqref{eq:17.22} we then write
+\begin{equation}
+\left[\frac{\dot{a}(t)}{a(t)}\right]^2 + \frac{k}{a(t)^2} = H_0^2\left\{\Omega_{\mathrm{d}}^{(0)}\left[\frac{a(t_0)}{a(t)}\right]^3 + \Omega_{\mathrm{r}}^{(0)}\left[\frac{a(t_0)}{a(t)}\right]^4 + \Omega_\Lambda^{(0)}\right\}.
+\end{equation}
+Simplifying by writing $x = a(t)/a(t_0)$ we have
+\begin{equation}
+\frac{1}{x^2}\left(\frac{\mathrm{d}x}{\mathrm{d}t}\right)^2 = H_0^2\left(\frac{\Omega_k^{(0)}}{x^2} + \frac{\Omega_{\mathrm{d}}^{(0)}}{x^3} + \frac{\Omega_{\mathrm{r}}^{(0)}}{x^4} + \Omega_\Lambda^{(0)}\right).
+\end{equation}
+The usefulness of this expression is that it can be related to light reaching us with some value of redshift $z$. If light was emitted at a time $t$ and observed at the current time $t_0$, then we have, by eqn~(16.48), that $x = a(t)/a(t_0) = (1 + z)^{-1}$. This means that if we define the zero of time as corresponding to infinite redshift, then the time at which light was emitted that reaches us with redshift $z$ is given by
+\begin{equation}
+t(z) = \frac{1}{H_0} \int_0^{(z+1)^{-1}} \frac{\mathrm{d}x}{x\left(\Omega_k^{(0)} x^{-2} + \Omega_{\mathrm{d}}^{(0)} x^{-3} + \Omega_{\mathrm{r}}^{(0)} x^{-4} + \Omega_\Lambda^{(0)}\right)^{\frac{1}{2}}}.
+\end{equation}
+Notably, if we set $z = 0$, this equation outputs the present age of the Universe.
+\end{example}
+
+We now have equations that link the matter content of the universe and its geometry. This is a central goal of cosmology. We are, therefore, now ready for the payoff in the following chapter: a description of the possible Robertson--Walker universes, their evolution, origin, and fate.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item Filling the Robertson--Walker universes with a perfect fluid gives us the Friedmann equations for the evolution of $a(t)$ with time. These can be given in terms of the dust, radiation and vacuum-energy content of the universe.
+  \item The Friedmann equations are given by
+  \[\left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} = \frac{8\pi}{3}\rho + \frac{\Lambda}{3},\]
+  \[2\frac{\ddot{a}}{a} + \left(\frac{\dot{a}}{a}\right)^2 + \frac{k}{a^2} = -8\pi p + \Lambda.\]
+  \item The energy density of matter $\rho_{\mathrm{d}} \propto a(t)^{-3}$ and the energy density of radiation $\rho_{\mathrm{r}} \propto a(t)^{-4}$.
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+We had in Chapter~10 that $T_{\hat{\chi}\hat{\chi}} = p$.
+\begin{enumerate}
+  \item[(a)] Using the transformation from the previous chapter that said $\mathrm{d}\chi^2 = \mathrm{d}r^2/(1 - kr^2)$, compute $\Lambda^\chi{}_r = \partial\chi/\partial r$.
+  \item[(b)] Verify that
+  \[(\bm{e}_\chi)^{\hat{\chi}}(\bm{e}_{\hat{r}})^r = (1 - kr^2)^{\frac{1}{2}}.\]
+  \item[(c)] Use the previous results to show that $T_{\hat{r}\hat{r}} = T_{\hat{\chi}\hat{\chi}} = p$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+We can check the thermodynamic results for photons using statistical mechanics. The single-particle partition function for a gas of ultra-relativistic indistinguishable particles (i.e.\ photons) in a 3-volume $V$ is
+\[
+Z = \frac{V}{\pi^2}\left(\frac{k_{\mathrm{B}} T}{\hbar}\right)^3,
+\]
+where $T$ is the temperature.
+\begin{enumerate}
+  \item[(a)] Compute the internal energy of the gas.
+  \item[(b)] Compute its pressure.
+  \item[(c)] Verify that $p = \rho/3$ as claimed in the chapter.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a flat universe filled only with matter with an equation of state $\rho \propto a(t)^{-2}$. How does $a(t)$ evolve?
+\end{exercise}
+
+\begin{exercise}
+For a flat, dust-dominated model universe, calculate the age of the universe when an observed photon was emitted from a galaxy with redshift $z$.
+\end{exercise}

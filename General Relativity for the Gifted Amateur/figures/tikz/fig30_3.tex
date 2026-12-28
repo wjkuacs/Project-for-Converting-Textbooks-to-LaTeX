@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=0.82, font=\footnotesize]
+  % Curve with arc-length ticks s_1, s_2, ...
+  \draw[thick, smooth] (0,0) .. controls (0.3,0.9) and (1.1,1.15) .. (2.1,1.1)
+    .. controls (2.9,1.06) and (3.3,1.25) .. (3.7,1.65);
+  \draw[dotted, thick] (0,0) -- (-0.18,-0.32);
+  \draw[dotted, thick] (3.7,1.65) -- (3.92,1.95);
+  % Tick marks and labels
+  \foreach \x/\y/\lbl in {0.10/0.22/$s_1$, 0.25/0.52/$s_2$, 0.48/0.78/$s_3$, 0.78/0.96/$s_4$, 1.12/1.07/$s_5$} {
+    \draw[thin] (\x-0.05,\y+0.05) -- (\x+0.05,\y-0.05);
+    \node[below right, font=\scriptsize] at (\x,\y) {\lbl};
+  }
+  \foreach \x/\y in {1.50/1.10, 1.90/1.10, 2.30/1.08, 2.70/1.12, 3.05/1.22, 3.38/1.38} {
+    \draw[thin] (\x,\y-0.06) -- (\x,\y+0.06);
+  }
+\end{tikzpicture}

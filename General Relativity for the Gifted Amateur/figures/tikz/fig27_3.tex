@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.72, font=\footnotesize]
+  \begin{scope}
+    \clip (-2.2,-2.2) rectangle (2.2,2.2);
+    \fill[gray!65] (-2.2,2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {sqrt(0.8+\x*\x)}) -- (2.2,2.2) -- cycle;
+    \fill[gray!65] (-2.2,-2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {-sqrt(0.8+\x*\x)}) -- (2.2,-2.2) -- cycle;
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {sqrt(0.8+\x*\x)});
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {-sqrt(0.8+\x*\x)});
+
+    % Constant t lines in I (T = X tanh(t/4M))
+    \foreach \s in {-0.55, -0.25, 0.25, 0.55} {
+      \draw[thin] (0,0) -- (2.2, {2.2*\s});
+    }
+    % Constant t lines in II (X = T tanh(t/4M))
+    \foreach \s in {-0.55, -0.25, 0.25, 0.55} {
+      \draw[thin] (0,0) -- ({2.2*\s}, 2.2);
+    }
+
+    % Horizons
+    \draw[thick] (-2.2,-2.2) -- (2.2,2.2);
+    \draw[thick] (-2.2,2.2) -- (2.2,-2.2);
+  \end{scope}
+
+  \draw[->, thick] (-2.3,0) -- (2.5,0) node[right] {$X$};
+  \draw[->, thick] (0,-2.3) -- (0,2.5) node[above] {$T$};
+
+  % Labels
+  \node[font=\tiny, rotate=90, right] at (-1.2,2.1) {$t=-2.5M$};
+  \node[font=\tiny, rotate=90, right] at (-0.55,2.1) {$t=-M$};
+  \node[font=\tiny, rotate=90, right] at (0.0,2.1) {$t=0$};
+  \node[font=\tiny, rotate=90, right] at (0.55,2.1) {$t=M$};
+  \node[font=\tiny, rotate=90, right] at (1.2,2.1) {$t=2.5M$};
+
+  \node[font=\tiny, right] at (2.15,1.2) {$t=2.5M$};
+  \node[font=\tiny, right] at (2.15,0.55) {$t=M$};
+  \node[font=\tiny, below] at (2.15,0.0) {$t=0$};
+  \node[font=\tiny, right] at (2.15,-0.55) {$t=-M$};
+  \node[font=\tiny, right] at (2.15,-1.2) {$t=-2.5M$};
+  \node[font=\tiny, rotate=45, right] at (1.85,1.88) {$t=\infty$};
+  \node[font=\tiny, rotate=-45, right] at (1.85,-1.88) {$t=-\infty$};
+\end{tikzpicture}

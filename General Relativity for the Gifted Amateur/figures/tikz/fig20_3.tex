@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.88, >=stealth, font=\small]
+  % Ellipse
+  \draw[thick, blue!70!black] (0,0) ellipse (1.8 and 1.15);
+  % Axes
+  \draw[->, thick] (-2.1,0) -- (2.2,0) node[right] {$x$};
+  \draw[->, thick] (0,-1.4) -- (0,1.5) node[above] {$y$};
+  % Foci
+  \def\c{1.38}
+  \fill (-\c,0) circle (1.6pt) node[below left] {$F$};
+  \fill (\c,0) circle (1.6pt) node[below right] {$F'$};
+  % Point P and radius r
+  \coordinate (P) at (0.85,1.01);
+  \fill (P) circle (1.6pt) node[above right] {$\mathcal{P}$};
+  \draw[thick, red!70!black] (-\c,0) -- (P) node[midway, below right=-1pt] {$r$};
+  \draw[thin] (-1.0,0) arc (0:24.5:0.38);
+  \node[above] at (-0.92,0.12) {$\theta$};
+  % Semi-major and semi-minor labels
+  \draw[<->, thin] (-1.8,-1.45) -- (0,-1.45) node[midway, below] {$a$};
+  \draw[<->, thin] (0,-1.45) -- (\c,-1.45) node[midway, below] {$\epsilon a$};
+  \draw[<->, thin] (1.98,0) -- (1.98,1.15) node[midway, right] {$b$};
+\end{tikzpicture}

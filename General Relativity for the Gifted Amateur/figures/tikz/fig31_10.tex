@@ -1,0 +1,96 @@
+\begin{tikzpicture}[scale=0.78, font=\small]
+  % (i) A^{\mu\nu}_{\alpha\beta\gamma} + 2 A^{\mu\nu}_{\beta\gamma\alpha}
+  \begin{scope}[xshift=0cm, yshift=0cm]
+    \node[anchor=east] at (-0.85,0.8) {(i)};
+    % First tensor circle
+    \draw[thick] (0,0) circle (0.34);
+    \draw[thick] (-0.18,0.29) .. controls (-0.25,0.58) .. (-0.38,0.72);
+    \draw[thick] (0.18,0.29) .. controls (0.25,0.58) .. (0.38,0.72);
+    \draw[thick] (-0.22,-0.26) -- (-0.32,-0.75);
+    \draw[thick] (0,-0.34) -- (0,-0.75);
+    \draw[thick] (0.22,-0.26) -- (0.32,-0.75);
+    \node at (0.88,0) {$+2$};
+    % Second tensor circle with permuted lower legs
+    \begin{scope}[xshift=1.8cm]
+      \draw[thick] (0,0) circle (0.34);
+      \draw[thick] (-0.18,0.29) .. controls (-0.25,0.58) .. (-0.38,0.72);
+      \draw[thick] (0.18,0.29) .. controls (0.25,0.58) .. (0.38,0.72);
+      \draw[thick] (-0.22,-0.26) .. controls (-0.22,-0.55) and (0.32,-0.45) .. (0.32,-0.75);
+      \draw[thick] (0,-0.34) -- (-0.32,-0.75);
+      \draw[thick] (0.22,-0.26) -- (0,-0.75);
+    \end{scope}
+  \end{scope}
+
+  % (ii) Triangle contracted with box
+  \begin{scope}[xshift=0cm, yshift=-2.15cm]
+    \node[anchor=east] at (-0.85,0.35) {(ii)};
+    \draw[thick] (0,0.45) -- (-0.28,-0.05) -- (0.28,-0.05) -- cycle;
+    \draw[thick] (0,0.45) -- (0,0.90);
+    \draw[thick] (-0.18,-0.05) -- (-0.18,-0.42);
+    \draw[thick] (-0.30,-0.42) rectangle (-0.06,-0.80);
+    \draw[thick] (0.18,-0.05) -- (0.18,-0.82);
+  \end{scope}
+
+  % (iii) Triangle + circle + antisymmetrization bar
+  \begin{scope}[xshift=2.15cm, yshift=-2.15cm]
+    \node[anchor=east] at (-0.75,0.35) {(iii)};
+    \draw[thick] (-0.25,0.45) -- (-0.50,-0.05) -- (0.0,-0.05) -- cycle;
+    \draw[thick] (-0.25,0.45) -- (-0.25,0.90);
+    \draw[thick] (0.65,0.12) circle (0.22);
+    \draw[thick] (-0.38,-0.05) -- (-0.38,-0.65);
+    \draw[thick] (-0.12,-0.05) .. controls (0.05,-0.25) and (0.38,-0.25) .. (0.48,0.0);
+    \draw[thick] (0.52,-0.08) -- (0.42,-0.72);
+    \draw[thick] (0.78,-0.08) -- (0.86,-0.72);
+    \draw[thick, fill=black!35] (0.30,-0.52) rectangle (0.98,-0.40);
+  \end{scope}
+
+  % (iv) Maxwell inhomogeneous equation (nabla_mu F^{mu nu} = J^nu)
+  \begin{scope}[xshift=0cm, yshift=-4.15cm]
+    \node[anchor=east] at (-0.85,0.35) {(iv)};
+    \draw[dashed, thick] (0,0) circle (0.68);
+    \draw[thick] (0,-0.32) -- (-0.28,0.22) -- (0.28,0.22) -- cycle;
+    \draw[thick] (-0.14,0.22) .. controls (-0.14,0.52) and (-0.42,0.52) .. (-0.48,0.28)
+      .. controls (-0.58,-0.1) and (-0.35,-0.58) .. (-0.05,-0.58);
+    \fill (-0.05,-0.58) circle (1.8pt);
+    \draw[thick] (0.14,0.22) -- (0.14,0.78);
+    \node at (1.02,0) {$=$};
+    \draw[thick] (1.42,-0.25) rectangle (1.82,0.22);
+    \draw[thick] (1.62,0.22) -- (1.62,0.78);
+  \end{scope}
+
+  % (v) Maxwell Bianchi identity (nabla_[lambda F_mu nu] = 0)
+  \begin{scope}[xshift=4.3cm, yshift=-1.0cm]
+    \node[anchor=east] at (-0.85,0.35) {(v)};
+    \draw[dashed, thick] (0,0) circle (0.68);
+    \draw[thick] (0,0.32) -- (-0.28,-0.22) -- (0.28,-0.22) -- cycle;
+    \draw[thick] (-0.14,-0.22) -- (-0.14,-0.88);
+    \draw[thick] (0.14,-0.22) -- (0.14,-0.88);
+    \draw[thick] (-0.42,-0.38) -- (-0.42,-0.88);
+    \fill (-0.42,-0.38) circle (1.8pt);
+    \draw[thick, fill=black!35] (-0.55,-0.74) rectangle (0.30,-0.62);
+    \node at (1.08,0) {$= 0$};
+  \end{scope}
+
+  % (vi) Second Bianchi identity / Ricci identity for Riemann tensor
+  \begin{scope}[xshift=4.3cm, yshift=-3.65cm]
+    \node[anchor=east] at (-0.85,0.35) {(vi)};
+    \draw[dashed, thick] (0,0) circle (0.72);
+    \draw[dashed, thick] (0,0) circle (0.50);
+    \draw[thick] (-0.22,-0.22) rectangle (0.22,0.22);
+    \draw[thick] (0,0.22) -- (0,0.85);
+    \draw[thick] (-0.40,-0.25) -- (-0.40,-0.95);
+    \draw[thick] (-0.12,-0.45) -- (-0.12,-0.95);
+    \fill (-0.40,-0.25) circle (1.8pt);
+    \fill (-0.12,-0.45) circle (1.8pt);
+    \draw[thick, fill=black!35] (-0.52,-0.82) rectangle (0.04,-0.70);
+    \node at (0.98,0) {$=$};
+    \begin{scope}[xshift=1.85cm]
+      \draw[thick] (-0.30,-0.30) rectangle (0.30,0.30);
+      \draw[thick] (-0.15,0.30) -- (-0.15,0.82);
+      \draw[thick] (-0.22,-0.30) -- (-0.22,-0.55);
+      \draw[thick] (-0.34,-0.55) rectangle (-0.10,-0.88);
+      \draw[thick] (0.02,-0.30) -- (0.02,-0.90);
+      \draw[thick] (0.22,-0.30) -- (0.22,-0.90);
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

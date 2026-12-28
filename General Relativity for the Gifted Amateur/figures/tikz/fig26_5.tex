@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=0.76, font=\footnotesize]
+  % Incoming Eddington-Finkelstein (tbar, r) diagram
+  \draw[->, thick] (0,0) -- (3.8,0) node[right] {$r$};
+  \draw[->, thick] (0,0) -- (0,4.5) node[above] {$\bar{t}$};
+  \node[below] at (0,0) {$0$};
+
+  % Singularity zigzag at r = 0
+  \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=1.3pt}] (0,0) -- (0,4.35);
+
+  % Event horizon r = 2M
+  \draw[dashed, thick] (0.72,0) -- (0.72,4.35);
+  \node[below] at (0.72,0) {$2M$};
+
+  % Incoming null rays: tbar + r = const (45 deg lines to the upper-left)
+  \foreach \c in {1.0, 2.0, 3.0, 4.0, 5.0, 6.0} {
+    \draw[gray!75, thin] ({max(0,\c-4.3)}, {min(4.3,\c)}) -- ({min(3.6,\c)}, {max(0,\c-3.6)});
+  }
+
+  % Outgoing null rays outside horizon: tbar = r + 4M ln(r/2M - 1) + C
+  \foreach \c in {-1.0, 0.0, 1.0, 2.0} {
+    \draw[gray!75, thin, smooth, domain=0.74:3.55, samples=50]
+      plot (\x, {max(0, min(4.3, \c + \x + 0.72*ln((\x/0.72)-1)))});
+  }
+  % Outgoing null rays inside horizon
+  \foreach \c in {0.8, 1.8, 2.8, 3.8} {
+    \draw[gray!75, thin, smooth, domain=0.04:0.70, samples=30]
+      plot (\x, {max(0, min(4.3, \c + \x + 0.72*ln(1-(\x/0.72))))});
+  }
+
+  % Sample light cones tilting inward
+  \begin{scope}[xshift=2.65cm, yshift=2.0cm]
+    \draw[thin, fill=white] (0,0) -- (-0.28,0.28) -- (0.14,0.34) -- cycle;
+  \end{scope}
+  \begin{scope}[xshift=1.45cm, yshift=2.6cm]
+    \draw[thin, fill=white] (0,0) -- (-0.28,0.28) -- (0.04,0.38) -- cycle;
+  \end{scope}
+  \begin{scope}[xshift=0.72cm, yshift=3.2cm]
+    \draw[thin, fill=white] (0,0) -- (-0.28,0.28) -- (0.0,0.40) -- cycle;
+  \end{scope}
+  \begin{scope}[xshift=0.38cm, yshift=3.75cm]
+    \draw[thin, fill=white] (0,0) -- (-0.28,0.28) -- (-0.12,0.36) -- cycle;
+  \end{scope}
+\end{tikzpicture}

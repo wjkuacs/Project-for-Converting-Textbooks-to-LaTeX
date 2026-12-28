@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.78, >=stealth, font=\small]
+  % (a) 3-sphere embedded in 4D Euclidean space
+  \begin{scope}[shift={(-1.75,0)}]
+    \node[above left] at (-1.15,1.25) {(a)};
+    \draw[thick] (0,0) circle (1.05);
+    \draw[thick, blue!65!black] (-1.05,0) arc (180:360:1.05 and 0.35);
+    \draw[dashed, blue!45] (1.05,0) arc (0:180:1.05 and 0.35);
+    \draw[->, thick] (0,0) -- (0,1.55) node[above] {$w$};
+    \draw[->, thick] (0,0) -- (1.35,-0.55) node[right] {$x$};
+    \draw[->, thick] (0,0) -- (-1.15,-0.62) node[left] {$y$};
+  \end{scope}
+
+  % (b) Hyperboloid embedded in 4D Minkowski space
+  \begin{scope}[shift={(1.75,0)}]
+    \node[above left] at (-1.15,1.25) {(b)};
+    \draw[very thick, red!70!black, smooth] plot[domain=-1.15:1.15, samples=40]
+      (\x, {sqrt(0.32 + \x*\x)});
+    \draw[thick, red!65!black] (-1.15,1.28) arc (180:360:1.15 and 0.25);
+    \draw[dashed, red!45] (1.15,1.28) arc (0:180:1.15 and 0.25);
+    \draw[->, thick] (0,-0.45) -- (0,1.65) node[above] {$w$};
+    \draw[->, thick] (0,-0.45) -- (1.25,-0.95) node[right] {$x$};
+    \draw[->, thick] (0,-0.45) -- (-1.15,-0.95) node[left] {$y$};
+    \node[right, font=\scriptsize] at (0.04,0.35) {$a$};
+  \end{scope}
+\end{tikzpicture}

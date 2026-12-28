@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (0,0) -- (4.2,0) node[right] {$r$};
+  \draw[->, thick] (0,0) -- (0,3.8) node[above] {$t$};
+  \node[below] at (0,0) {$0$};
+
+  % Event horizon r_S
+  \draw[dashed, thick] (1.65,0) -- (1.65,3.7);
+  \node[below] at (1.65,0) {$r_{\mathrm{S}}$};
+
+  % Exterior null rays r > r_S: t = +- r* + C, r_S = 1.65
+  \foreach \c in {-0.8, 0.2, 1.2, 2.2, 3.2} {
+    % Outgoing (+)
+    \draw[gray!80, thin, smooth, domain=1.72:3.95, samples=50]
+      plot (\x, {max(0, min(3.65, \c + 0.55*(\x + 1.65*ln((\x/1.65)-1))))});
+    % Incoming (-)
+    \draw[gray!80, thin, smooth, domain=1.72:3.95, samples=50]
+      plot (\x, {max(0, min(3.65, \c + 1.4 - 0.55*(\x + 1.65*ln((\x/1.65)-1))))});
+  }
+
+  % Interior null rays r < r_S
+  \foreach \c in {0.4, 1.4, 2.4, 3.4} {
+    \draw[gray!80, thin, smooth, domain=0.05:1.58, samples=40]
+      plot (\x, {max(0, min(3.65, \c + 0.55*(\x + 1.65*ln(1-(\x/1.65)))))});
+    \draw[gray!80, thin, smooth, domain=0.05:1.58, samples=40]
+      plot (\x, {max(0, min(3.65, \c - 0.55*(\x + 1.65*ln(1-(\x/1.65)))))});
+  }
+
+  % Highlighted incoming/outgoing labels
+  \node[above, font=\scriptsize, fill=white, inner sep=0.8pt] at (1.65,3.75) {incoming};
+  \node[rotate=-55, font=\scriptsize, fill=white, inner sep=0.8pt] at (3.72,2.75) {outgoing};
+\end{tikzpicture}

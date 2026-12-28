@@ -1,0 +1,39 @@
+\begin{tikzpicture}[scale=0.78, font=\scriptsize]
+  % (a) Not focussed to a point
+  \begin{scope}
+    \node at (-1.8, 1.6) {(a)};
+    \fill (0,0.6) circle (2pt) node[right] {$\ell$};
+    % Outer rays (larger b, larger D)
+    \draw[thick] (-1.35,1.8) -- (-1.35,0.6) -- (0,-1.45);
+    \draw[thick] (1.35,1.8) -- (1.35,0.6) -- (0,-1.45);
+    % Inner rays (smaller b, smaller D)
+    \draw[thick] (-0.85,1.8) -- (-0.85,0.6) -- (0,-0.55);
+    \draw[thick] (0.85,1.8) -- (0.85,0.6) -- (0,-0.55);
+    % Focus points
+    \fill (0,-0.55) circle (1.5pt);
+    \fill (0,-1.45) circle (1.5pt);
+    % Axis and labels
+    \draw[thin, densely dotted] (0,0.6) -- (0,-1.55);
+    \draw[<->, thin] (-0.85,0.6) -- (0,0.6) node[midway, above] {$b$};
+    \node[left] at (-0.1, -0.05) {$D$};
+    \draw[thin] (0,-0.15) arc (90:58:0.35);
+    \node[right] at (0.04,-0.02) {$\theta$};
+  \end{scope}
+
+  % (b) Einstein ring
+  \begin{scope}[xshift=0cm, yshift=-3.6cm]
+    \node at (-1.8, 1.3) {(b)};
+    % Einstein ring ellipse at source plane
+    \draw[thick] (0,1.15) ellipse (1.35 and 0.30);
+    % Source s, lens l, observer O
+    \fill (0,1.15) circle (2pt) node[above right] {$s$};
+    \fill (0,0.0) circle (2pt) node[right] {$\ell$};
+    \fill (0,-1.25) circle (2pt) node[right] {$O$};
+    % Apparent cone lines to ring
+    \draw[thin] (0,-1.25) -- (-1.35,1.15);
+    \draw[thin] (0,-1.25) -- (1.35,1.15);
+    % Bent rays from s around l to O
+    \draw[thick] (0,1.15) .. controls (-0.45,0.5) and (-0.45,-0.5) .. (0,-1.25);
+    \draw[thick] (0,1.15) .. controls (0.45,0.5) and (0.45,-0.5) .. (0,-1.25);
+  \end{scope}
+\end{tikzpicture}

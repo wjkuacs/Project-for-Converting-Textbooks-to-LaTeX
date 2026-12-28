@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=0.78, >=stealth, font=\scriptsize]
+  % (a) Five infinities in Minkowski space
+  \begin{scope}[shift={(-1.85,0)}]
+    \node[above left] at (-0.8,1.5) {(a)};
+    \draw[->, thick] (-0.6,0) -- (0.8,0) node[right] {$r$};
+    \draw[->, thick] (-0.6,-1.1) -- (-0.6,1.4) node[left] {$t$};
+    % Up arrows (i+)
+    \foreach \x in {-0.2,0,0.2} {\draw[->, thin] (\x,1.0) -- (\x,1.55);}
+    \node[above] at (0,1.55) {$i^+$};
+    % Down arrows (i-)
+    \foreach \x in {-0.2,0,0.2} {\draw[->, thin] (\x,-1.0) -- (\x,-1.55);}
+    \node[below] at (0,-1.55) {$i^-$};
+    % Right arrows (i^0)
+    \foreach \y in {-0.2,0,0.2} {\draw[->, thin] (1.1,\y) -- (1.65,\y);}
+    \node[right] at (1.65,0) {$i^0$};
+    % Upper diagonal arrows (I+)
+    \foreach \d in {-0.15,0,0.15} {\draw[->, thin] (0.55+\d,0.85-\d) -- (0.98+\d,1.28-\d);}
+    \node[above right] at (0.85,1.2) {$\mathscr{I}^+$};
+    % Lower diagonal arrows (I-)
+    \foreach \d in {-0.15,0,0.15} {\draw[->, thin] (0.55+\d,-0.85+\d) -- (0.98+\d,-1.28+\d);}
+    \node[below right] at (0.85,-1.2) {$\mathscr{I}^-$};
+  \end{scope}
+
+  % (b) Penrose diagram of Minkowski space
+  \begin{scope}[shift={(1.75,0)}]
+    \node[above left] at (-0.6,1.5) {(b)};
+    \fill[gray!30] (0,1.25) -- (1.25,0) -- (0,-1.25) -- cycle;
+    \draw[thick] (0,1.25) -- (1.25,0) -- (0,-1.25) -- cycle;
+    \draw[->, thick] (-0.25,0) -- (1.55,0) node[right] {$r'$};
+    \draw[->, thick] (0,-1.45) -- (0,1.65) node[above] {$t'$};
+    \node[left] at (0,1.25) {$i^+$};
+    \node[left] at (0,-1.25) {$i^-$};
+    \node[below] at (1.25,0) {$i^0$};
+    \node[above right] at (0.62,0.62) {$\mathscr{I}^+$};
+    \node[below right] at (0.62,-0.62) {$\mathscr{I}^-$};
+  \end{scope}
+\end{tikzpicture}

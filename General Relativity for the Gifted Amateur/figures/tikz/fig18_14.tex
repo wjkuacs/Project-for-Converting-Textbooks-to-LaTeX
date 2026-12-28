@@ -1,0 +1,25 @@
+\begin{tikzpicture}
+  \begin{semilogyaxis}[
+    width=5.4cm,
+    height=4.0cm,
+    xmin=1920, xmax=2040,
+    ymin=30, ymax=1500,
+    xtick={1920,1960,2000,2040},
+    ytick={100,1000},
+    yticklabels={100,1000},
+    xlabel={Year},
+    ylabel={$H_0\ (\mathrm{km\,s^{-1}\,Mpc^{-1}})$},
+    label style={font=\scriptsize},
+    tick label style={font=\scriptsize},
+    clip=false
+  ]
+    \draw[densely dotted, thick] (axis cs:1920,70) -- (axis cs:2040,70)
+      node[right, font=\scriptsize] {$70$};
+    \addplot[only marks, mark=x, mark size=2pt, blue!70!black] coordinates {
+      (1929,500) (1931,558) (1936,526) (1956,180) (1958,75)
+      (1972,55) (1999,71) (2001,72) (2003,71) (2006,70)
+      (2009,74) (2011,73.8) (2013,67.3) (2015,67.8) (2018,67.4)
+      (2019,74.0) (2021,73.0) (2023,70.0)
+    };
+  \end{semilogyaxis}
+\end{tikzpicture}

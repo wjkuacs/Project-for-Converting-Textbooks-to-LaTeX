@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.8, >=stealth, font=\scriptsize]
+  % Eddington-Lemaitre model: starts asymptotic to Einstein cylinder, then expands
+  \draw[thick, blue!70!black] plot[domain=0:2.9, samples=50, variable=\t]
+    ({0.78 + 0.08*exp(0.95*\t)}, {\t});
+  \draw[thick, blue!70!black] plot[domain=0:2.9, samples=50, variable=\t]
+    ({-(0.78 + 0.08*exp(0.95*\t))}, {\t});
+  \foreach \y/\r in {0.3/0.89, 1.0/0.99, 1.8/1.22, 2.7/1.82} {
+    \draw[thick, red!60!black] (-\r,\y) arc (180:360:{\r} and 0.25);
+    \draw[dashed, red!35] (\r,\y) arc (0:180:{\r} and 0.25);
+  }
+  \draw[->, thick] (1.35,0.6) -- (1.65,1.8) node[midway, right=1pt, rotate=74] {\itshape time};
+\end{tikzpicture}

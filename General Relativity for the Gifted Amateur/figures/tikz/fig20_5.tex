@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  \draw[->, thick] (-0.1,0) -- (2.5,0) node[right] {$|\vec{r}|$};
+  \draw[->, thick] (0,-1.1) -- (0,1.65) node[above] {$U_{\mathrm{eff}}(\vec{r})$};
+  \node[left] at (-0.05,0) {$0$};
+  % Angular momentum barrier +1/r^2
+  \draw[densely dotted, thick, red!70!black, smooth] plot[domain=0.35:2.3, samples=50]
+    (\x, {0.22/(\x*\x)});
+  % Attractive -1/r
+  \draw[densely dotted, thick, blue!70!black, smooth] plot[domain=0.32:2.3, samples=50]
+    (\x, {-0.55/\x});
+  % Total effective potential
+  \draw[very thick, black, smooth] plot[domain=0.22:2.3, samples=60]
+    (\x, {0.22/(\x*\x) - 0.55/\x});
+\end{tikzpicture}

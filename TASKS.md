@@ -161,9 +161,23 @@
 - [x] 第 12 章 `ch12` The energy-momentum tensor（PDF p.148–157，已落盘 `ocr/ch12.md`，完成 `chapters/ch12.tex` 与 4 幅原生 TikZ 图 `fig12_1`–`fig12_4` 重绘及边栏挂载）
 - [x] 第 13 章 `ch13` The gravitational field equations（PDF p.158–167，已落盘 `ocr/ch13.md`，完成 `chapters/ch13.tex` 与 2 幅原生 TikZ 图 `fig13_1`–`fig13_2` 重绘及边栏挂载）
 - [x] 第 14 章 `ch14` The triumphs of general relativity（PDF p.168–173，已落盘 `ocr/ch14.md`，完成 `chapters/ch14.tex` 与 3 幅原生 TikZ 图 `fig14_1`–`fig14_3` 重绘及边栏挂载） — **Part II 全部完成！（187 页，0 errors, 0 undefined, 0 missing chars，78 个原生 TikZ 源码）**
-- [ ] Part III: Cosmology — 第 15–19 章（PDF p.174–233）
-- [ ] Part IV: Orbits, stars, and black holes — 第 20–29 章（PDF p.234–323）
-- [ ] Part V: Geometry — 第 30–38 章（PDF p.324–427）
+- [x] 第 15 章 `ch15` An introduction to cosmology（PDF p.175–185，已落盘 `ocr/ch15.md`，完成 `chapters/ch15.tex` 与 5 幅原生 TikZ 图 `fig15_1`–`fig15_5` 重绘及边栏挂载）
+- [x] 第 16 章 `ch16` Robertson--Walker spaces（PDF p.186–197，已落盘 `ocr/ch16.md`，完成 `chapters/ch16.tex` 与 6 幅原生 TikZ 图 `fig16_1`–`fig16_6` 重绘及边栏挂载）
+- [x] 第 17 章 `ch17` The Friedmann equations（PDF p.198–204，已落盘 `ocr/ch17.md`，完成 `chapters/ch17.tex` 及边栏挂载）
+- [x] 第 18 章 `ch18` Universes of the past and future（PDF p.205–217，已落盘 `ocr/ch18.md`，完成 `chapters/ch18.tex` 与 15 幅原生 TikZ/PGFPlots 图 `fig18_1`–`fig18_15` 重绘及边栏挂载）
+- [x] 第 19 章 `ch19` Causality, infinity, and horizons（PDF p.218–233，已落盘 `ocr/ch19.md`，完成 `chapters/ch19.tex` 与 22 幅原生 TikZ 图 `fig19_1`–`fig19_22` 重绘及边栏挂载） — **Part III 全部完成！（249 页，0 errors, 0 undefined, 0 missing chars）**
+- [x] Part IV: Orbits, stars, and black holes — 第 20–29 章（PDF p.234–323）
+  - [x] 第 20 章 `ch20` Newtonian orbits（8 幅原生 TikZ）
+  - [x] 第 21 章 `ch21` The Schwarzschild geometry
+  - [x] 第 22 章 `ch22` Motion in the Schwarzschild geometry（7 幅原生 TikZ）
+  - [x] 第 23 章 `ch23` Orbits in the Schwarzschild geometry（5 幅原生 TikZ）
+  - [x] 第 24 章 `ch24` Photons in the Schwarzschild geometry（8 幅原生 TikZ）
+  - [x] 第 25 章 `ch25` Black holes（11 幅原生 TikZ）
+  - [x] 第 26 章 `ch26` Black-hole singularities（7 幅原生 TikZ）
+  - [x] 第 27 章 `ch27` Kruskal--Szekeres coordinates（9 幅原生 TikZ）
+  - [x] 第 28 章 `ch28` Hawking radiation（3 幅原生 TikZ）
+  - [x] 第 29 章 `ch29` Charged and rotating black holes（6 幅原生 TikZ）
+- [ ] Part V: Geometry — 第 30–38 章（PDF p.324–427；`ch30`–`ch31` 已完成并通过 381 页零错误双遍编译验收）
 - [ ] Part VI: Classical and quantum fields — 第 39–50 章（PDF p.428–570）
 - [ ] 附录 A–E（PDF p.571–630）与索引（PDF p.631–641）
 

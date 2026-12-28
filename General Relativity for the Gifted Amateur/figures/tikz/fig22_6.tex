@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  \draw[->, thick] (-0.1,0) -- (2.35,0) node[right] {$r$};
+  \draw[->, thick] (0,-0.1) -- (0,2.25) node[above] {$t$};
+  \node[left] at (-0.05,0) {$0$};
+  \draw[densely dotted, thick] (0.45,0) node[below] {$r_{\mathrm{S}}$} -- (0.45,2.1);
+  \draw[very thick, blue!70!black, smooth] plot[domain=0.47:2.15, samples=70]
+    (\x, {0.35 + 1.55*exp(-2.8*(\x-0.45))});
+\end{tikzpicture}

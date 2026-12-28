@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.8, >=stealth, font=\scriptsize]
+  % Bouncing Universe 11: hyperboloid neck
+  \draw[thick, blue!70!black] plot[domain=-1.45:1.45, samples=50, variable=\t]
+    ({sqrt(0.62 + 0.72*\t*\t)}, {\t});
+  \draw[thick, blue!70!black] plot[domain=-1.45:1.45, samples=50, variable=\t]
+    ({-sqrt(0.62 + 0.72*\t*\t)}, {\t});
+  \foreach \y/\r in {-1.25/1.32, 0/0.79, 1.25/1.32} {
+    \draw[thick, red!60!black] (-\r,\y) arc (180:360:{\r} and 0.24);
+    \draw[dashed, red!35] (\r,\y) arc (0:180:{\r} and 0.24);
+  }
+  \draw[->, thick] (1.12,-0.55) -- (1.12,0.55) node[midway, right=1pt] {\itshape time};
+\end{tikzpicture}

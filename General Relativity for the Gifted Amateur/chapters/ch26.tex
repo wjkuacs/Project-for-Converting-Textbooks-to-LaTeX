@@ -1,0 +1,355 @@
+\chapter{Black-hole singularities}
+\setcounter{grnote}{0}
+
+\noindent\textit{If the doors of perception were cleansed every thing would appear to man as it is, Infinite. For man has closed himself up, till he sees all things thro' narrow chinks of his cavern.}\\
+\null\hfill --- William Blake (1757--1827)
+
+\begin{grtip}
+This chapter and the next one deal with the technicalities of finding good coordinates suitable to deal with black-hole physics. Those wanting to see more of the physical consequences of black holes can skip to Chapter~28.
+\end{grtip}
+
+\mfig{figures/tikz/fig26_1.tex}{A construction to illustrate closed trapped surfaces, which occur when the area of both $S_1$ and $S_2$ are smaller than that of $S$.}{fig:26.1}
+
+In 1965, Roger Penrose described the geometry of the inner region of a black hole's event horizon using the concept of a \textbf{closed trapped surface}. The argument goes like this. The 2-sphere $S$ encloses a large spherical distribution of mass. Let a point $\mathcal{P}$ on $S$ emit light pulses. At some later time the pulse will form a sphere $T$ around $\mathcal{P}$. If all points on $S$ emit pulses then the incoming and outgoing wavefronts will have envelopes forming two 2-spheres, $S_1$ and $S_2$, respectively, as shown in Fig.~\ref{fig:26.1}. Normally the area of the sphere $S_1$ (formed from all of the incoming parts) must be less than that of $S$, while $S_2$, formed from the outgoing parts, will be larger. However, when the amount of mass enclosed by $S$ is sufficiently large, the areas of $S_1$ and $S_2$ will \emph{both} be less than $S$. The surface $S$ is then known as a \textbf{trapped surface} and all outward-going light rays will converge towards the centre of the mass distribution. Clearly something significant has caused the trapped surface: here it is a singularity at the centre of a black hole.
+
+This argument illustrates some of the strange behaviour that can occur near a physical singularity in spacetime.\footnote{Although closed trapped surfaces were conceived as part of the discussion of singularities, the existence of a trapped surface doesn't necessarily imply that there is a singularity present. However, when a trapped surface is formed, it does at least suggest the presence of a singularity.} In this chapter, we look in more detail at the singularities occurring in the physics of black holes. As we shall see, the identification of genuine singularities is rather difficult, hence the need for physical arguments like the one above.
+
+\section{Singularities}
+
+One difficulty in dealing with the metric field of general relativity is the occurrence of singularities. A singularity is, roughly speaking, a point where a mathematical object is undefined, or fails to be well-behaved in some way. An example might be curvature blowing up or some other pathological behaviour in the metric line element. Near a true, \textbf{physical singularity} in the curvature of the metric, it is impossible to find an area small enough that space looks locally flat. (If in doubt consider the surface of a cone close to its apex). We therefore lose the smoothness property of spacetime, putting our description in terms of fields at risk. Physically, such a singularity is a point where our laws of physics break down.
+
+Some singularities are more harmful than others. The less harmful variety, known as a \textbf{coordinate singularity} simply reflect our choice of coordinates. These are still a problem since they affect our ability to work with the geometry near the singular point, but they can effectively be eliminated. An instance of a coordinate singularity is given in the next example.\footnote{We follow the approach of Wald in the examples in this chapter, which can be consulted for further details.}
+
+\begin{example}
+Two-dimensional cylindrical coordinates have line element
+\begin{equation}
+  \mathrm{d}s^2 = \mathrm{d}r^2 + r^2\mathrm{d}\theta^2.
+  \label{eq:26.1}
+\end{equation}
+These coordinates become singular at the point $r = 0$. Here, changes in $\theta$ become meaningless, all values of $\theta$ apparently labelling a single point at $r = 0$. Put more vividly: there is a breakdown in the meaning of our coordinates. However, expressed in two-dimensional Cartesian coordinates, we have the usual line element $\mathrm{d}s^2 = \mathrm{d}x^2 + \mathrm{d}y^2$. The Cartesian coordinates are well behaved around the origin, showing that the problem we identified from the cylindrical coordinate description does not reflect a problem with the spacetime.\footnote{In many cases, coordinate singularities mean that several sets of overlapping coordinates are needed to cover a region of spacetime.}
+\end{example}
+
+The Schwarzschild metric\footnote{Reminder: The Schwarzschild metric line element is given by
+\[
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\mathrm{d}\Omega^2,
+\]
+where $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$. The components of the Riemann tensor in the orthonormal frame are
+\begin{align*}
+  R_{\hat{\tau}\hat{r}\hat{\tau}\hat{r}} &= -\frac{2M}{r^3}, \\
+  R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} &= +\frac{2M}{r^3}, \\
+  R_{\hat{\tau}\hat{\theta}\hat{\tau}\hat{\theta}} = R_{\hat{\tau}\hat{\phi}\hat{\tau}\hat{\phi}} &= +\frac{M}{r^3}, \\
+  R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} = R_{\hat{r}\hat{\phi}\hat{r}\hat{\phi}} &= -\frac{M}{r^3}.
+\end{align*}
+Notice that the curvature has no unusual behaviour at $r = 2M$, but that the components do blow up at $r = 0$.} with which we are concerned in this chapter is singular in two places: at $r = 0$ and at $r_{\mathrm{S}} = 2M$. The singularity at $r = 0$ is a genuine physical singularity reflecting an infinite curvature of spacetime. (In this case, it turns out this can be demonstrated by evaluating a scalar\footnote{Why? A scalar is the same in any coordinate system, so if a scalar diverges it suggests there is really a singularity in the physics.} $R_{\mu\nu\alpha\beta}R^{\mu\nu\alpha\beta}$ built from the components of the Riemann tensor, which diverges there.) In contrast, the singularity at the event horizon at $r_{\mathrm{S}} = 2M$ is a coordinate singularity, reflecting a breakdown in the Schwarzschild-coordinate description of the spacetime. The point of this section is to examine how to remove the apparent singularity so that we can describe the physical behaviour close to the event horizon at $r_{\mathrm{S}}$.
+
+\mfig{figures/tikz/fig26_2.tex}{(a) A geodesically complete space where all geodesics can be extended to infinity. (b) A geodesically incomplete space. The hatched area represents a singularity, through which the geodesics can't be extended.}{fig:26.2}
+
+To understand coordinate singularities it's useful to have access to another conceptual tool. Some metric spaces are \textbf{geodesically complete}. This means that a geodesic, described by a function $x^\mu(\lambda)$, can be continued out to arbitrary points in space by varying the affine parameter $\lambda$. In contrast, some spaces are \textbf{geodesically incomplete}: an attempt to extend the geodesics hits a badly defined point. This is shown in Fig.~\ref{fig:26.2}. In general relativity, this idea allows a more robust definition of a singularity than the rough one offered so far: a singularity occurs in a spacetime if there are incomplete geodesics.
+
+\begin{example}
+Consider a spacetime with line element
+\begin{equation}
+  \mathrm{d}s^2 = -\frac{1}{t^4}\mathrm{d}t^2 + \mathrm{d}x^2,
+  \label{eq:26.3}
+\end{equation}
+which appears to be badly behaved at $t = 0$ and $t = \infty$. First, there appears to be a singularity at $t = 0$. However, if we make the coordinate transformation $y = \frac{1}{t}$, we find that
+\begin{equation}
+  \mathrm{d}s^2 = -\mathrm{d}y^2 + \mathrm{d}x^2,
+  \label{eq:26.4}
+\end{equation}
+that is, the metric in eqn~\eqref{eq:26.3} is Minkowski space in disguise. The apparent singularity at $t = 0$ corresponds to the point $y \to \infty$ in the Minkowski space. The cause of the problem was that all points at infinity in the Minkowski space were being mapped to $t = 0$ in the original coordinate system of eqn~\eqref{eq:26.3}, and were therefore not given unique labels.
+\end{example}
+
+\mfig{figures/tikz/fig26_3.tex}{The part of Minkowski space covered by the coordinate system in eqn~\eqref{eq:26.3}. To cover the whole of Minkowski spacetime we need to add on the part below $y = 0$.}{fig:26.3}
+
+We can also carry out an analysis using geodesics, which are straight lines in this flat space.\footnote{We can write $y(\lambda) = mx(\lambda) + c$ and use the parametrization $x = \lambda$ so $t = (m\lambda + c)^{-1}$. Make $\lambda$ arbitrarily large and $t \to 0$. The geodesics are complete around here: we can make $\lambda$ as large as we like and we still return a valid geodesic. On the other hand, as we send $\lambda$ towards $-c/m$ we have a problem. Do this from above ($\lambda = -c/m + \varepsilon$, for $\varepsilon \to 0^+$) and $t \to \infty$; do it from below and $t \to -\infty$. The geodesics are therefore not complete when $t$ becomes very large. They must stop at positive infinity, preventing us setting $\lambda < -c/m$.} The metric in eqn~\eqref{eq:26.3} is geodesically complete as $y \to \infty$, or as $t \to 0$, confirming that $t = 0$ is merely a coordinate singularity. However, we are not out of the woods since, in the original coordinates, the space is not geodesically complete for large $t$. Specifically, because of the form of the metric, the geodesics stop as $t \to \infty$. In Minkowski coordinates, $t \to \infty$ is equivalent to the point $y = 0$, implying that those original coordinates cannot access the parts of the space corresponding to negative $y$.
+
+The cause of this singularity is that the metric in eqn~\eqref{eq:26.3} does not cover all of Minkowski space; only that portion with $y > 0$, since $y \to 0$ for $t \to \infty$ as shown in Fig.~\ref{fig:26.3}. However, we can extend the spacetime \emph{beyond} $t = \infty$. This is achieved by considering the transformed spacetime in eqn~\eqref{eq:26.4} and \emph{adding} the portion $y \le 0$ to the spacetime. We see that we were misled by the original coordinate description of this well-behaved spacetime. There is nothing singular about it beyond the coordinate singularity.
+
+The previous example gives us a clue of how to identify, interpret and, where possible, eliminate coordinate singularities. In many applications, such as the black holes examined in this chapter, coordinate singularities are transformed away with an inspired choice of coordinates. Although this often looks like magic, it is well motivated by a sensible method. In the next example, we show how a tricky spacetime with an apparent singularity can be understood with a change of coordinates that aims to use null geodesics as a coordinate system. We will sketch out a generalizable strategy to remove the singular-looking parts of a spacetime. The key is to examine the incoming and outgoing null geodesics and use these as a grid.\footnote{We already did this setting up light-cone coordinates in Minkowski space. These coordinates rely on the definitions $u = t - x$ and $v = t + x$. The line element for Minkowski spacetime can be written as $\mathrm{d}s^2 = -\mathrm{d}u\,\mathrm{d}v$. Notice that this is not a diagonal metric. Null geodesics are defined by $\mathrm{d}s^2 = 0$. Outgoing null geodesics, for which $x$ increases as $t$ increases, have $u = \text{const.}$ and $\mathrm{d}u = 0$; incoming null geodesics have $v = \text{const.}$ and $\mathrm{d}v = 0$. The null geodesics can therefore be used to make a grid covering flat space.}
+
+\begin{example}
+Consider Rindler spacetime,\footnote{See Chapter~5 for a picture of the light-cone structure for this metric.} which has line element
+\begin{equation}
+  \mathrm{d}s^2 = -x^2\mathrm{d}t^2 + \mathrm{d}x^2.
+  \label{eq:26.5}
+\end{equation}
+This appears to have a singularity at $x = 0$. At this point, the determinant of the matrix representing the metric $g(= -x^2)$ vanishes, making the inverse components, $g^{\mu\nu}$, singular. In two dimensions, null geodesics divide up into incoming and outgoing. Within each class they do not cross, so make a natural grid that can be used as a coordinate system. The null geodesics in Rindler spacetime may be found by considering $\mathrm{d}s^2 = 0$, or
+\begin{equation}
+  \left(\frac{\mathrm{d}t}{\mathrm{d}x}\right)^2 = \frac{1}{x^2},
+  \label{eq:26.6}
+\end{equation}
+so that, along the geodesics,
+\begin{equation}
+  t = \pm\ln x + \text{const.},
+  \label{eq:26.7}
+\end{equation}
+where the constant is arbitrary. The plus sign gives the outgoing geodesics, the minus sign the incoming ones. The equations for the light cones, by analogy with the version for Minkowski space, allow us to define a set of \textbf{null coordinates} $(u, v)$
+\begin{align}
+  u &= t - \ln x, \nonumber \\
+  v &= t + \ln x.
+  \label{eq:26.8}
+\end{align}
+Using the null coordinates, we write the metric as
+\begin{equation}
+  \mathrm{d}s^2 = -\mathrm{e}^{v-u}\mathrm{d}u\,\mathrm{d}v.
+  \label{eq:26.9}
+\end{equation}
+This looks rather like the Minkowski metric expression in light-cone coordinates $\mathrm{d}s^2 = -\mathrm{d}u\,\mathrm{d}v$ (albeit with a prefactor). However, it's notable that the coordinates $u$ and $v$ only extend over the regions of $x > 0$, so we need to re-parametrize the spacetime in order to make it geodesically complete by introducing new variables $U(u)$ and $V(v)$. Given the resemblance to Minkowski space, it is possible to guess a set of coordinates that will do this. The answer is to transform $u$ and $v$ into
+\begin{equation}
+  U = -\mathrm{e}^{-u}, \qquad V = \mathrm{e}^{v}.
+  \label{eq:26.10}
+\end{equation}
+The coordinates $U$ and $V$ are allowed to take all values from $-\infty \le U, V \le \infty$. The metric line element then becomes
+\begin{equation}
+  \mathrm{d}s^2 = -\mathrm{d}U\,\mathrm{d}V,
+  \label{eq:26.11}
+\end{equation}
+which we recognize as the interval for Minkowski space expressed in light-cone coordinates. This space is geodesically complete and free from singularities. To confirm this, we could make a final transformation
+\begin{equation}
+  T = \frac{(U + V)}{2}, \qquad X = \frac{(V - U)}{2},
+  \label{eq:26.12}
+\end{equation}
+and conclude that\footnote{The original coordinates in terms of the final coordinates are
+\begin{align*}
+  x &= (X^2 - T^2)^{\frac{1}{2}}, \\
+  t &= \tanh^{-1}\left(\frac{T}{X}\right).
+\end{align*}
+It would have been quite mysterious to have picked these coordinates out of nowhere.}
+\begin{equation}
+  \mathrm{d}s^2 = -\mathrm{d}T^2 + \mathrm{d}X^2.
+  \label{eq:26.14}
+\end{equation}
+We were dealing with flat space all along!
+\end{example}
+
+\mfig{figures/tikz/fig26_4.tex}{The part of Minkowski space $(T, X)$ covered by the Rindler metric coordinates.}{fig:26.4}
+
+So what was the reason for the coordinate singularity in Rindler spacetime? Rindler spacetime covers only a wedge of Minkowski space: that part with $X > |T|$, as shown in Fig.~\ref{fig:26.4}. The transformation to $U$ and $V$ allowed us to break through the coordinate barrier and extend our coordinates over all of the spacetime.
+
+\section{Eddington--Finkelstein coordinates}
+
+After taming Rindler space, we need to do the same for the space described by the Schwarzschild metric. Our aim is to find a new set of coordinates that shows that the singularity at $r_{\mathrm{S}} = 2M$ can be eliminated, just as we eliminated coordinate singularities in Rindler space. Taking tentative steps, we start with a warm-up exercise.
+
+\begin{example}
+Consider the following two-dimensional metric line element (for a sort of baby-Schwarzschild metric)
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2,
+  \label{eq:26.15}
+\end{equation}
+and repeat the argument from Rindler space. The null geodesics, found from setting $\mathrm{d}s^2 = 0$, are written as
+\begin{equation}
+  \left(\frac{\mathrm{d}t}{\mathrm{d}r}\right)^2 = \left(\frac{1}{1 - \frac{2M}{r}}\right)^2.
+  \label{eq:26.16}
+\end{equation}
+Integrating, we find that the radial null geodesics satisfy
+\begin{equation}
+  t = \pm r^*,
+  \label{eq:26.17}
+\end{equation}
+where $r^*$ is the tortoise coordinate.\footnote{Recall from Chapter~25 that
+\[
+  r^* = r + 2M\ln\left|\frac{r}{2M} - 1\right| + \text{const.}
+\]
+We will set the constant to zero here.} Define null coordinates by
+\begin{align}
+  U &= t - r^*, \nonumber \\
+  V &= t + r^*.
+  \label{eq:26.18}
+\end{align}
+Outgoing null geodesics are given by $U = \text{const.}$ Incoming null geodesics are given by $V = \text{const.}$ In these coordinates, the metric becomes
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}U\,\mathrm{d}V,
+  \label{eq:26.19}
+\end{equation}
+where $r$ is defined implicitly by
+\begin{equation}
+  r + 2M\ln\left|\frac{r}{2M} - 1\right| = r^* = \frac{(V - U)}{2}.
+  \label{eq:26.20}
+\end{equation}
+Equation~\eqref{eq:26.19} has the form of a function multiplied by the Minkowski light-cone metric, just as we had in the last example. Although we could push through to complete the process, we pause at this point to examine a useful set of halfway-house coordinates.
+\end{example}
+
+\mfig{figures/tikz/fig26_5.tex}{Light cones in incoming Eddington--Finkelstein coordinates. Here we set $\bar{t} = V - r$ and plot the $\bar{t}$--$r$ plane.}{fig:26.5}
+
+Inspired by the argument above, one set of coordinates that are often used in the study of black holes are \textbf{incoming Eddington--Finkelstein coordinates}.\footnote{David Finkelstein (1929--2016). In addition to his work on quantum gravity, Finkelstein also worked on ball lightning and provided a detailed analysis of Albrecht D\"urer's \emph{Melencolia I}. He was also responsible for naming the sine-Gordon model: a joke, based on the Klein--Gordon model, that he later regretted.} These coordinates are particularly useful for describing things that fall into black holes. They are a hybrid set of coordinates that use $r$ and (the incoming null coordinate) $V$ in place of $r$ and $t$. That is, we substitute for the time coordinate $t$ in the Schwarzschild metric with
+\begin{equation}
+  t = V - r^*.
+  \label{eq:26.21}
+\end{equation}
+The Schwarzschild metric line element becomes
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}V^2 + 2\,\mathrm{d}V\,\mathrm{d}r + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2).
+  \label{eq:26.22}
+\end{equation}
+This metric is not diagonal: it has the cross term $2\,\mathrm{d}V\,\mathrm{d}r$. There is no component $\mathrm{d}r^2$, but we shouldn't forget the presence of $r$ in the calculations.\footnote{As in Schwarzschild coordinates we have the conserved quantity $\tilde{L}$. Notice also that there's no dependence on $V$ in the metric and so in place of a conserved quantity $\tilde{E} = -u_t$, we have the conserved quantity $\tilde{E} = -u_V$.}
+
+\begin{example}
+What do the light cones look like using these coordinates? To see them, set $\mathrm{d}s^2 = 0$ and find
+\begin{equation}
+  -\left(1 - \frac{2M}{r}\right)\mathrm{d}V^2 + 2\,\mathrm{d}V\,\mathrm{d}r = 0.
+  \label{eq:26.23}
+\end{equation}
+Incoming rays have $V = \text{const.}$ (as we should have expected). The other solution is
+\begin{equation}
+  -\left(1 - \frac{2M}{r}\right)\mathrm{d}V + 2\,\mathrm{d}r = 0,
+  \label{eq:26.24}
+\end{equation}
+which we integrate to find that outgoing rays follow
+\begin{equation}
+  V - 2\left(r + 2M\ln\left|\frac{r}{2M} - 1\right|\right) = \text{const.}
+  \label{eq:26.25}
+\end{equation}
+The Eddington--Finkelstein coordinates therefore use one incoming null coordinate and one tortoise-like coordinate to form a grid for the light cones. Incoming Eddington--Finkelstein coordinates have the advantage that incoming light rays are simply continuous straight lines that head towards the singularity at $r = 0$, as shown in Fig.~\ref{fig:26.5}. They show no unusual behaviour passing through $r_{\mathrm{S}}$. The price we pay is that outgoing rays still look singular at $r_{\mathrm{S}}$. The `outgoing' rays reach infinity if they start outside the horizon, but fall into the $r = 0$ singularity if they start inside the horizon. Notice from eqn~\eqref{eq:26.23} that if $r = 2M$ then we have $V = r = \text{const.}$ The light rays are then trapped at the horizon, neither falling into the hole, nor emerging from it.
+\end{example}
+
+\mfig{figures/tikz/fig26_6.tex}{Light pulses, shown in incoming Eddington--Finkelstein coordinates, sent outwards by an astronaut stood on the surface of a collapsing star.}{fig:26.6}
+
+Having a well-behaved incoming coordinate $V$ allows us to continuously describe things falling through the horizon at $r_{\mathrm{S}}$.
+
+\begin{example}
+Consider an astronaut standing on the surface of a collapsing star. This is shown in incoming Eddington--Finkelstein coordinates in Fig.~\ref{fig:26.6}. The surface of the star shrinks radially and, because of the choice of coordinates, looks intuitively as expected. If the astronaut sends out regular light pulses, these follow the lines of constant $V - 2r^*$ as shown. We see that the interval between light pulses being received at a large distance from the hole increases. Once the astronaut has fallen through $r_{\mathrm{S}}$ the light pulses do not emerge from the hole.
+\end{example}
+
+We can also define \textbf{outgoing Eddington--Finkelstein coordinates}, by using $r$ and $U$ in place of $r$ and $t$ (i.e.\ we set $t = U + r^*$). The Schwarzschild metric in these coordinates becomes
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}U^2 + 2\,\mathrm{d}U\,\mathrm{d}r + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2).
+  \label{eq:26.26}
+\end{equation}
+By evaluating the light cones, we see that one solution to $\mathrm{d}s^2 = 0$ has $U = \text{const.}$ and the other has
+\begin{equation}
+  \frac{\mathrm{d}U}{\mathrm{d}r} = -\frac{2}{1 - \frac{2M}{r}}.
+  \label{eq:26.27}
+\end{equation}
+Comparing with the incoming version, we see that (as is easily guessed) outgoing Eddington--Finkelstein coordinates have continuous null geodesics for outgoing light rays and singular ones for incoming rays.
+
+One interesting use of Eddington--Finkelstein coordinates is to investigate the radiation sent out by our astronaut colleague from Chapter~25 as she falls into the black hole.\footnote{In this example, we follow the approach used in the book of problems by Lightman \emph{et al.}}
+
+\mfig{figures/tikz/fig26_7.tex}{An astronaut falling in the Schwarzschild geometry, emitting light pulses. These are shown in outgoing Eddington--Finkelstein coordinates where we set $\bar{t} = U + r$ and view the $\bar{t}$--$r$ plane.}{fig:26.7}
+
+\begin{example}
+Using outgoing Eddington--Finkelstein coordinates, the outgoing radial photons travel along lines of constant $U$, as shown in Fig.~\ref{fig:26.7}. The astronaut, whose proper time is $\tau$, undergoes a radial plunge with velocity $\bm{u}$ with components $u^\mu = (u^U, u^r, 0, 0)$. The astronaut emits regular light pulses which are received by an observer at infinity, whose proper time is $t$.
+
+Let's start by finding the velocity components $\frac{\mathrm{d}U}{\mathrm{d}\tau} = u^U$ and $\frac{\mathrm{d}r}{\mathrm{d}\tau} = u^r$. Notice how the metric doesn't depend on $U$, in exactly the manner in which it doesn't depend on $t$, so we have a constant of the motion $u_t = u_U = -\tilde{E}$. Notice also that the cross term in the Eddington--Finkelstein coordinates means we need to be slightly careful in dealing with up and down components. We have, expressing the $(U, r)$ part of the metric in matrix form,
+\begin{equation}
+  g_{\mu\nu} = \begin{pmatrix} -\left(1 - \frac{2M}{r}\right) & -1 \\ -1 & 0 \end{pmatrix},
+  \label{eq:26.28}
+\end{equation}
+whose inverse is
+\begin{equation}
+  g^{\mu\nu} = \begin{pmatrix} 0 & -1 \\ -1 & \left(1 - \frac{2M}{r}\right) \end{pmatrix}.
+  \label{eq:26.29}
+\end{equation}
+Normalization tells us that $\bm{u}\cdot\bm{u} = -1$, so we have
+\begin{equation}
+  g^{rr}(u_r)^2 + 2g^{rU}u_U u_r + g^{UU}u_U u_U = -1,
+  \label{eq:26.30}
+\end{equation}
+from which, on substituting $\tilde{E} = -u_U$, we obtain
+\begin{equation}
+  \left(1 - \frac{2M}{r}\right)(u_r)^2 + 2\tilde{E}u_r + 1 = 0,
+  \label{eq:26.31}
+\end{equation}
+and so
+\begin{equation}
+  u_r = \frac{-\tilde{E} - \left[\tilde{E}^2 - \left(1 - \frac{2M}{r}\right)\right]^{\frac{1}{2}}}{1 - \frac{2M}{r}}.
+  \label{eq:26.32}
+\end{equation}
+We then have
+\begin{align}
+  u^U &= g^{UU}u_U + g^{Ur}u_r = 0 + \frac{\tilde{E} + \left(\tilde{E}^2 - 1 + \frac{2M}{r}\right)^{\frac{1}{2}}}{1 - \frac{2M}{r}}, \label{eq:26.33} \\
+  u^r &= g^{Ur}u_U + g^{rr}u_r = \tilde{E} + \left[-\tilde{E} - \left(\tilde{E}^2 - 1 + \frac{2M}{r}\right)^{\frac{1}{2}}\right] = -\left(\tilde{E}^2 - 1 + \frac{2M}{r}\right)^{\frac{1}{2}}. \label{eq:26.34}
+\end{align}
+This completes our analysis of the velocity in these coordinates.
+
+Now consider the light pulses in Fig.~\ref{fig:26.7}. The astronaut sends (by her reckoning) regular pulses of light at intervals $(\Delta\tau)_{\mathrm{em}}$ to the observer at infinity who detects them separated by intervals $(\Delta t)_\infty$. We are interested in the ratio of wavelengths\footnote{Since $t = U + r^*$ and the observations are made at the same position, we have $\Delta t_\infty = \Delta U_\infty$.}
+\begin{equation}
+  \frac{\lambda_\infty}{\lambda_{\mathrm{em}}} = \frac{(\Delta t)_\infty}{(\Delta\tau)_{\mathrm{em}}} = \frac{(\Delta U)_\infty}{(\Delta\tau)_{\mathrm{em}}}.
+  \label{eq:26.35}
+\end{equation}
+Now we receive the payoff for using these coordinates: since $U$ is constant along the null geodesic then the change between the pulses at the astronaut's position and at infinity is the same (so $\Delta U_{\mathrm{em}} = \Delta U_\infty$, see Fig.~\ref{fig:26.7}). We therefore have
+\begin{equation}
+  \frac{\lambda_\infty}{\lambda_{\mathrm{em}}} = \frac{(\Delta U)_{\mathrm{em}}}{(\Delta\tau)_{\mathrm{em}}} = \left.\frac{\mathrm{d}U}{\mathrm{d}\tau}\right|_{\mathrm{em}}.
+  \label{eq:26.36}
+\end{equation}
+The ratio is equal to the velocity component $u^U$ of the emitter. This is good progress, but is rather difficult to interpret. However, we can massage this into something more enlightening by using
+\begin{equation}
+  \frac{u^r}{u^U} = \frac{\mathrm{d}r}{\mathrm{d}U} = \frac{-\left(\tilde{E}^2 - 1 + \frac{2M}{r}\right)^{\frac{1}{2}}\left(1 - \frac{2M}{r}\right)}{\tilde{E} + \left(\tilde{E}^2 - 1 + \frac{2M}{r}\right)^{\frac{1}{2}}}.
+  \label{eq:26.37}
+\end{equation}
+This latter expression can be expanded near $r = 2M$ to yield the shift in the pulses emitted close to the horizon. We obtain
+\begin{equation}
+  \mathrm{d}U \approx -2\left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r \approx -2\left(\frac{r}{2M} - 1\right)^{-1}\mathrm{d}r,
+  \label{eq:26.38}
+\end{equation}
+so that
+\begin{equation}
+  U \approx -4M\ln\left(\frac{r}{2M} - 1\right) + \text{const.},
+  \label{eq:26.39}
+\end{equation}
+or
+\begin{equation}
+  1 - \frac{2M}{r} \sim \mathrm{e}^{-\frac{U}{4M}}.
+  \label{eq:26.40}
+\end{equation}
+From which we predict from eqn~\eqref{eq:26.33}, that in the limit $r \to 2M$ we have
+\begin{equation}
+  u^U \propto \mathrm{e}^{U/4M}.
+  \label{eq:26.41}
+\end{equation}
+Finally, we note that for an observer at large $r$ we have $U \approx t + \text{const.}$ and so
+\begin{equation}
+  \frac{\omega_\infty}{\omega_{\mathrm{em}}} = \frac{\lambda_{\mathrm{em}}}{\lambda_\infty} \approx \mathrm{e}^{-\frac{t}{4M}}.
+  \label{eq:26.42}
+\end{equation}
+We conclude that the light at infinity is redshifted: the detected frequency $\omega_\infty$ drops to zero exponentially with a time constant $4M$, that depends on the mass of the black hole.
+\end{example}
+
+So, from the point of view of the observer at infinity, not only does it take an infinite interval in coordinate time for the astronaut to fall through the event horizon, the light that comes from the observer is redshifted, eventually by an infinite amount. We, while sat safely at infinity, would see the astronaut simultaneously slowing and fading as she approaches the Schwarzschild radius.
+
+Although useful, Eddington--Finkelstein coordinates do not provide a solution to the central problem of this chapter: finding a coordinate system to describe the whole of the Schwarzschild geometry. That solution is the subject of the next chapter.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item The Schwarzschild black hole has a physical singularity located at $r = 0$, whose presence gives rise to closed trapped surfaces. It has a coordinate singularity at $r_{\mathrm{S}}$ that can be removed by a change in coordinates.
+  \item Eddington--Finkelstein coordinates remove the coordinate singularity for either incoming or outgoing rays, but not for both.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Show that for the Schwarzschild metric we have
+\begin{equation}
+  R^{\mu\nu\alpha\beta}R_{\mu\nu\alpha\beta} = \frac{12M^2}{r^6}.
+  \label{eq:26.43}
+\end{equation}
+Use this to discuss the nature of the singularities at (i) $r = 2M$ and (ii) $r = 0$.
+\end{exercise}
+
+\begin{exercise}
+Show that the Eddington--Finkelstein metric has determinant $g = -r^4\sin^2\theta$.
+\end{exercise}
+
+\begin{exercise}
+Verify eqn~\eqref{eq:26.29}.
+\end{exercise}
+
+\begin{exercise}
+In Example~26.3, we guessed that $U(u) = -\mathrm{e}^{-u}$ and $V(v) = \mathrm{e}^{v}$. The guesswork isn't necessary: there's a method we can use by considering how the affine parameter $\lambda$ must vary along the null geodesics.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that we can write a constant of the motion
+  \begin{equation}
+    \tilde{E} = x^2\frac{\mathrm{d}t}{\mathrm{d}\lambda}.
+    \label{eq:26.44}
+  \end{equation}
+  \item Setting $u$ constant, show that this leads to
+  \begin{equation}
+    \lambda = C + \left(\frac{\mathrm{e}^{-u}}{2\tilde{E}}\right)\mathrm{e}^{v},
+    \label{eq:26.45}
+  \end{equation}
+  with $C$ a constant, showing that $\lambda_{\mathrm{out}} = \mathrm{e}^{v}$ is an affine parameter along the outgoing geodesics.
+  \item Show that a similar calculation yields $\lambda_{\mathrm{in}} = -\mathrm{e}^{-u}$ for the incoming geodesics.
+\end{enumerate}
+\emph{We can then reparametrize the null coordinate $u$ and $v$ using the affine coordinates in the hope of simplifying them.}
+\end{exercise}

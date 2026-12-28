@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.68, font=\scriptsize]
+  % Curved spacetime grid (rubber-sheet perspective funnel)
+  \begin{scope}
+    % Grid lines along x
+    \foreach \j in {-3,-2,-1,0,1,2,3} {
+      \draw[gray!75, thin, smooth, domain=-3.2:3.2, samples=40]
+        plot ({\x + 0.38*\j}, {0.38*\j - 0.85*exp(-0.55*(\x*\x + \j*\j))});
+    }
+    % Grid lines along y
+    \foreach \i in {-3,-2,-1,0,1,2,3} {
+      \draw[gray!75, thin, smooth, domain=-2.8:2.8, samples=40]
+        plot ({\i + 0.38*\x}, {0.38*\x - 0.85*exp(-0.55*(\i*\i + \x*\x))});
+    }
+    % Outer diamond border
+    \draw[gray!85, thin] (-4.3,-1.1) -- (2.1,-1.1) -- (4.3,1.1) -- (-2.1,1.1) -- cycle;
+
+    % Sun sphere
+    \fill[white] (0,-0.45) circle (0.34);
+    \draw[thick] (0,-0.45) circle (0.34);
+
+    % Actual star and apparent image
+    \draw[thick] (-0.35, 1.55) circle (0.09) node[above=2pt] {Actual star};
+    \draw[thick] (1.15, 1.55) circle (0.09) node[above=2pt] {Image of star};
+
+    % Light rays
+    \draw[thick] (-0.35, 1.46) .. controls (0.05, 0.5) and (0.45, -0.3) .. (0.62, -1.05);
+    \draw[densely dotted, thin] (1.12, 1.46) -- (0.62, -1.05);
+  \end{scope}
+\end{tikzpicture}

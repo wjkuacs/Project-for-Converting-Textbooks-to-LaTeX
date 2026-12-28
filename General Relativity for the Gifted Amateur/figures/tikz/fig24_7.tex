@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (-0.1,0) -- (3.8,0) node[right] {$|\vec{r}|$};
+  \draw[->, thick] (0,-1.2) -- (0,1.9) node[above] {$W_{\mathrm{eff}}(\vec{r})$};
+  \node[left] at (0,0) {$0$};
+
+  % W_eff(x) = (1/x^2)*(1 - 2/x) with M=1, peak at x=3
+  \draw[thick, smooth, domain=1.55:11.8, samples=100]
+    plot ({(\x-1.2)*0.31}, {min(1.75, max(-1.1, 32*(1/(\x*\x))*(1 - 2/\x)))});
+
+  % Peak r0 line
+  \draw[densely dotted, thin] (0.56,0) -- (0.56,1.18) node[below=32pt, font=\scriptsize] {$r_0$};
+  % Incoming energy 1/b^2 > W(r0)
+  \draw[->, thin] (3.4,1.35) -- (0,1.35) node[left] {$\frac{1}{b^2}$};
+  \draw[densely dotted, thin] (0,1.18) -- (0.56,1.18);
+\end{tikzpicture}

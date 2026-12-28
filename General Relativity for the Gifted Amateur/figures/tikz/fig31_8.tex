@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=0.76, font=\scriptsize]
+  % Top plane: tangent space
+  \draw[thick, fill=gray!10] (-1.8,1.0) -- (1.2,1.0) -- (2.0,1.6) -- (-1.0,1.6) -- cycle;
+  \node[above left, font=\tiny] at (1.55,1.38) {tangent space};
+  \fill (-0.25,1.30) circle (1.5pt);
+  \node[left, font=\tiny] at (-0.30,1.22) {vectors};
+
+  % Middle line: real numbers R
+  \draw[thick] (-1.9,0) -- (1.9,0) node[above left, font=\tiny] {$\mathbb{R}$};
+  \node[above right, font=\tiny] at (-1.85,0.02) {numbers};
+  \fill (0.25,0) circle (1.5pt);
+
+  % Bottom plane: dual space
+  \draw[thick, fill=gray!10] (-1.8,-1.6) -- (1.2,-1.6) -- (2.0,-1.0) -- (-1.0,-1.0) -- cycle;
+  \node[above left, font=\tiny] at (1.45,-1.22) {dual space};
+  \fill (-0.35,-1.30) circle (1.5pt);
+  \node[left, font=\tiny] at (-0.42,-1.38) {1-forms};
+
+  % Mapping arrows
+  \draw[->, thick] (-0.25,1.30) -- (0.23,0.05);
+  \node[rotate=-65, above, font=\tiny] at (0.05,0.72) {1-form$(\,)$};
+  \draw[->, thick] (-0.35,-1.30) -- (0.23,-0.05);
+  \node[rotate=65, above, font=\tiny] at (-0.08,-0.62) {vector$(\,)$};
+\end{tikzpicture}

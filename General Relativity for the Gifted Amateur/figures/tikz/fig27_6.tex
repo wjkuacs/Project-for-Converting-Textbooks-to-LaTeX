@@ -1,0 +1,42 @@
+\begin{tikzpicture}[scale=0.68, font=\scriptsize]
+  % (a) Hyperbolae of constant x in Minkowski space
+  \begin{scope}
+    \node at (-1.8,2.2) {(a)};
+    \draw[->, thick] (-1.8,0) -- (2.3,0) node[right] {$X$};
+    \draw[->, thick] (0,-1.8) -- (0,2.3) node[above] {$T$};
+    \draw[thick] (-1.8,-1.8) -- (1.8,1.8);
+    \draw[thick] (-1.8,1.8) -- (1.8,-1.8);
+    % Hyperbolae x = 1, 2, 3 (scaled by 0.45)
+    \foreach \xr in {0.45, 0.90, 1.35} {
+      \draw[thin, domain=-1.35:1.35, samples=40] plot ({sqrt(\xr*\xr+\x*\x)}, \x);
+    }
+    % Horizontal bars showing differential acceleration
+    \foreach \yy in {0.35, 0.70, 1.05} {
+      \draw[thin] ({sqrt(0.45*0.45+\yy*\yy)}, \yy) -- ({sqrt(1.35*1.35+\yy*\yy)}, \yy);
+    }
+    \node[right, font=\tiny] at (1.55,1.55) {$x=1$};
+    \node[right, font=\tiny] at (1.68,1.35) {$x=2$};
+    \node[right, font=\tiny] at (1.82,1.12) {$x=3$};
+  \end{scope}
+
+  % (b) Full Kruskal-like Rindler grid
+  \begin{scope}[xshift=0cm, yshift=-4.7cm]
+    \node at (-1.8,2.2) {(b)};
+    \draw[->, thick] (-1.8,0) -- (2.3,0) node[right] {$X$};
+    \draw[->, thick] (0,-1.8) -- (0,2.3) node[above] {$T$};
+    \draw[thick] (-1.8,-1.8) -- (1.8,1.8);
+    \draw[thick] (-1.8,1.8) -- (1.8,-1.8);
+    \foreach \xr in {0.45, 0.90, 1.35} {
+      \draw[thin, domain=-1.35:1.35, samples=40] plot ({sqrt(\xr*\xr+\x*\x)}, \x);
+      \draw[thin, domain=-1.35:1.35, samples=40] plot ({-sqrt(\xr*\xr+\x*\x)}, \x);
+    }
+    \foreach \s in {0.3, 0.6, 0.85} {
+      \draw[thin] (0,0) -- ({1.65*\s}, 1.65);
+      \draw[thin] (0,0) -- (1.65, {1.65*\s});
+    }
+    \node[fill=white, inner sep=1pt, draw=gray!50] at (0.85,0.28) {$\mathrm{I}$};
+    \node[fill=white, inner sep=1pt, draw=gray!50] at (-0.85,0.28) {$\mathrm{I}'$};
+    \node[fill=white, inner sep=1pt, draw=gray!50] at (0.25,0.75) {$\mathrm{II}$};
+    \node[fill=white, inner sep=1pt, draw=gray!50] at (0.25,-0.75) {$\mathrm{II}'$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Curve passing beneath osculating circle
+  \draw[very thick, smooth] (-1.9,0.2) .. controls (-1.1,0.15) and (-0.7,-0.75) .. (0,-0.75)
+    .. controls (0.7,-0.75) and (1.1,0.15) .. (1.8,0.65);
+  % Osculating circle centered at C=(0,0.15) with radius rho=0.90
+  \draw[thick] (0,0.15) circle (0.90);
+  \fill (0,0.15) circle (1.5pt) node[above] {$\mathcal{C}$};
+  \draw[->, thin] (0,0.15) -- (0,-0.75) node[midway, left] {$\rho$};
+  % Right angle marker
+  \draw[thin] (-0.15,-0.75) -- (-0.15,-0.60) -- (0,-0.60);
+  \node[below] at (0,-0.78) {$\mathcal{P}$};
+\end{tikzpicture}

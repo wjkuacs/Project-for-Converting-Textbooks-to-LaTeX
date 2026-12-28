@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=0.88, >=stealth, font=\scriptsize]
+  % (a) Observer A sees whole closed universe
+  \begin{scope}[shift={(-1.55,0)}]
+    \node[above left] at (-1.0,1.0) {(a)};
+    \draw[thick] (0,0) circle (1.0);
+    \fill (1.0,0) circle (1.6pt) node[left=2pt] {A};
+    \foreach \a in {60,120,180,240,300} {\fill ({\a}:1.0) circle (1.4pt);}
+    \draw[->, thick, blue!70!black] (-0.98,0.18) arc (170:8:0.98);
+    \draw[->, thick, blue!70!black] (-0.98,-0.18) arc (190:352:0.98);
+  \end{scope}
+
+  % (b) Duplicate images of star B
+  \begin{scope}[shift={(1.55,0)}]
+    \node[above left] at (-1.0,1.0) {(b)};
+    \draw[thick] (0,0) circle (1.0);
+    \fill (1.0,0) circle (1.6pt) node[left=2pt] {A};
+    \fill (0.35,-0.94) circle (1.6pt) node[above=2pt] {B};
+    \draw[->, thick, red!70!black] (0.35,-0.94) arc (-70:-6:0.92);
+    \draw[->, thick, blue!70!black] (0.35,-0.94) arc (290:8:0.92);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.72, font=\scriptsize]
+  % Left: Effective potential with bound energy line
+  \draw[->, thick] (-0.1,0) -- (2.6,0) node[right] {$|\vec{r}|$};
+  \draw[->, thick] (0,-1.35) -- (0,1.6) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+  \node[left] at (0,0) {$0$};
+  \draw[thick, smooth, domain=2.6:20.0, samples=100]
+    plot ({(\x-2.1)*0.135}, {min(1.48, max(-1.25, 22*(-1/\x + 18.49/(2*\x*\x) - 18.49/(\x*\x*\x))))});
+  % Bound energy line intersecting potential at two turning points
+  \draw[thin] (0,-0.46) -- (2.5,-0.46);
+  \fill (0.64,-0.46) circle (1.8pt);
+  \fill (2.28,-0.46) circle (1.8pt);
+
+  % Right: Precessing rosette orbit
+  \begin{scope}[xshift=4.6cm, yshift=0.1cm]
+    \def\rmin{0.38}
+    \def\rmax{1.35}
+    \def\a{0.865}
+    \def\e{0.56}
+    \draw[densely dotted, thin] (0,0) circle (\rmin);
+    \draw[densely dotted, thin] (0,0) circle (\rmax);
+    \draw[thick, domain=0:7.1*pi, samples=420, variable=\t]
+      plot ({(\a*(1-\e*\e)/(1+\e*cos(0.76*\t r)))*cos(\t r)},
+            {(\a*(1-\e*\e)/(1+\e*cos(0.76*\t r)))*sin(\t r)});
+    \fill (0,0) circle (2pt);
+  \end{scope}
+\end{tikzpicture}

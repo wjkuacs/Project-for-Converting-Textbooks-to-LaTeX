@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.72, >=stealth, font=\scriptsize]
+  % Spindle shape: Big Bang at bottom to Big Crunch at top
+  \draw[thick, blue!70!black] (0,0) to[out=55,in=-90] (1.1,2.2) to[out=90,in=-55] (0,4.4);
+  \draw[thick, blue!70!black] (0,0) to[out=125,in=-90] (-1.1,2.2) to[out=90,in=-125] (0,4.4);
+  \fill (0,0) circle (1.8pt);
+  \fill (0,4.4) circle (1.8pt);
+
+  \foreach \y/\w in {1.0/0.62, 2.0/0.92, 3.0/0.72} {
+    \draw[thick, fill=white, opacity=0.9] (-\w,\y) -- (\w,\y) -- (\w+0.22,\y+0.28) -- (-\w+0.22,\y+0.28) -- cycle;
+    \draw[thin, gray!50] (-0.33*\w,\y) -- (-0.33*\w+0.22,\y+0.28) (0.33*\w,\y) -- (0.33*\w+0.22,\y+0.28);
+    \draw[thin, gray!50] (-\w+0.11,\y+0.14) -- (\w+0.11,\y+0.14);
+  }
+  \draw[->, thick] (0.95,0.6) -- (1.28,1.5) node[midway, right=1pt, rotate=70] {\itshape time};
+\end{tikzpicture}

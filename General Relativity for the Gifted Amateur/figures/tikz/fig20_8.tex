@@ -1,0 +1,31 @@
+\begin{tikzpicture}[scale=0.72, >=stealth, font=\scriptsize]
+  % (a) n < -3 (unstable maximum)
+  \begin{scope}[shift={(-2.4,0)}]
+    \node[above left] at (-0.1,1.75) {(a)};
+    \draw[->, thick] (0,-0.8) -- (0,1.75) node[above] {$V_{\mathrm{eff}}$};
+    \draw[->, thick] (-0.1,0) -- (1.8,0) node[right] {$r$};
+    \draw[very thick, blue!70!black, smooth] plot[domain=0.3:1.65, samples=40]
+      (\x, {0.35/(\x*\x) - 0.14/(\x*\x*\x*\x)});
+    \draw[densely dotted] (0.58,0) node[below] {$r_0$} -- (0.58,0.18);
+  \end{scope}
+
+  % (b) -3 < n < -1 (stable minimum)
+  \begin{scope}[shift={(0,0)}]
+    \node[above left] at (-0.1,1.75) {(b)};
+    \draw[->, thick] (0,-0.8) -- (0,1.75) node[above] {$V_{\mathrm{eff}}$};
+    \draw[->, thick] (-0.1,0) -- (1.8,0) node[right] {$r$};
+    \draw[very thick, blue!70!black, smooth] plot[domain=0.28:1.65, samples=40]
+      (\x, {0.22/(\x*\x) - 0.65/\x});
+    \draw[densely dotted] (0.68,0) node[below] {$r_0$} -- (0.68,-0.48);
+  \end{scope}
+
+  % (c) n > -1 (confining well)
+  \begin{scope}[shift={(2.4,0)}]
+    \node[above left] at (-0.1,1.75) {(c)};
+    \draw[->, thick] (0,-0.8) -- (0,1.75) node[above] {$V_{\mathrm{eff}}$};
+    \draw[->, thick] (-0.1,0) -- (1.8,0) node[right] {$r$};
+    \draw[very thick, blue!70!black, smooth] plot[domain=0.32:1.45, samples=40]
+      (\x, {0.22/(\x*\x) + 0.55*\x*\x - 0.2});
+    \draw[densely dotted] (0.8,0) node[below] {$r_0$} -- (0.8,0.49);
+  \end{scope}
+\end{tikzpicture}

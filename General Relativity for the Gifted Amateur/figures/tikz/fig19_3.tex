@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.9, font=\small]
+  % Stylized conformal Poincare disc tiling
+  \draw[thick] (0,0) circle (1.45);
+  \clip (0,0) circle (1.45);
+  % Central alternating black/white sectors
+  \foreach \k in {0,2,4,6} {
+    \fill[black!85] (0,0) -- ({\k*45}:1.45) arc ({\k*45}:{\k*45+45}:1.45) -- cycle;
+  }
+  % Concentric hyperbolic rings (approximated)
+  \foreach \r in {1.15, 0.78, 0.42} {
+    \draw[white, thick] (0,0) circle (\r);
+    \draw[black, thin] (0,0) circle (\r);
+  }
+  % Orthogonal arcs near boundary
+  \foreach \ang in {0,45,...,315} {
+    \draw[thick, gray!40] ({\ang}:1.45) to[out={\ang+180},in={\ang-90}] ({\ang+45}:1.45);
+  }
+\end{tikzpicture}

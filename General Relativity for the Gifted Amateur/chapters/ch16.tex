@@ -1,0 +1,448 @@
+\chapter{Robertson--Walker spaces}
+\label{ch:robertson-walker}
+
+\begin{quote}
+\itshape
+The universe ought to be presumed too vast to have any character.
+\begin{flushright}
+--- C.~S.~Peirce (1839--1914)
+\end{flushright}
+\end{quote}
+
+In the last chapter, we looked at two spatially flat universes. We now relax the geometrical constraint of spatial flatness. This will allow us to identify a large class of geometries that can serve as the basis for modelling universes. These will not yet be fully fledged models, since we are only treating the left-hand (geometrical) half of Einstein's equation. It will be the job of the next chapter to fill the universes with matter to complete the modelling process.
+
+The geometries in this chapter have constant spatial curvature.\footnote{That is, the curvature is the same at all points in space and so can be characterized using a single number. This feature is examined further below and also in Exercises~16.5 and~15.3.} We shall find that these geometries can be divided into three different types, according to whether the curvature is positive, zero, or negative.\footnote{Reminder: A simple example of constant curvature in two dimensions is a sphere. Positive curvature means the circumference of a circle of radius $r$ is less than $2\pi r$ (so flattening the surface onto a plane causes it to tear, with gaps left in its projection). Negative curvature has circles with circumference larger than $2\pi r$ (so flattening onto a plane causes folds due to overlaps in the projection).} The three types of geometry share many features; perhaps the most dramatic is a consequence of time dependence: the three geometries can shrink to a point at some value of the time coordinate $t$. At this point the curvature of spacetime becomes infinite and we have a \textbf{singularity} in the geometry. Singularities have a number of worrying features for the description of Nature in terms of fields that will occupy us in several contexts in the remainder of this book. However, perhaps we should not be too jumpy: it is likely that our Universe emerged from an initial singularity, the Big Bang, and in identifying it in these geometries, we might well have taken a step closer to uncovering the origin of spacetime itself.
+
+\section{Spaces with constant curvature}
+
+In order to allow the spatial part of the metric to take different functional forms, we write the line element in the form we derived in the last chapter by demanding homogeneity and isotropy:
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2 \gamma_{ij}\,\mathrm{d}x^i\,\mathrm{d}x^j.
+\end{equation}
+It's worth keeping in mind that the constraints on the geometry demanded by homogeneity and isotropy, rather than anything about general relativity, give us this metric. The flat spatial universes (i.e.\ Universes~0 and~1) turn out to be special cases of the more general spaces described by this metric.
+
+Consider the part of the geometry defined by the line element of three-dimensional space $\mathrm{d}\sigma^2 = \gamma_{ij}\,\mathrm{d}x^i\,\mathrm{d}x^j$. Recall that this is the geometry of the three-dimensional, spacelike hypersurfaces we have constructed at each fixed value of the time coordinate $t$. We shall construct the three-dimensional Riemann curvature tensor, denoted ${}^{(3)}\bm{R}$, that describes the curvature of these slices of spacetime.\footnote{This can only be built out of $\gamma_{ij}$ and the only other 3-tensor available that maintains homogeneity and isotropy, the Levi-Civita tensor $\varepsilon_{ijk}$. All other tensors at our disposal lead to a preferred direction and therefore violate isotropy. In fact, we find that we only need $\gamma_{ij}$.} The form of the components of ${}^{(3)}\bm{R}$ is fixed, not only by homogeneity and isotropy, but also by the usual symmetries of the Riemann tensor.\footnote{See Chapter~11.} There is only one arrangement that obeys all of these symmetries and it is written as
+\begin{equation}
+{}^{(3)}R_{ijkl} = K(\gamma_{ik}\gamma_{jl} - \gamma_{il}\gamma_{jk}),
+\end{equation}
+where $K$ is the \textbf{Gaussian curvature}: a constant with dimensions $1/(\mathrm{length})^2$.
+
+\begin{grtip}
+We discuss Gaussian curvature in detail in Chapter~30. For now, we can simply regard $K$ as a constant whose sign ultimately describes the possible classes of spacetime.
+\end{grtip}
+
+If we contract the components ${}^{(3)}R_{ijkl}$ using the 3-metric $\gamma^{ik}$ we obtain the components of the three-dimensional Ricci tensor, ${}^{(3)}R_{jl}$, which are\footnote{This relies on the computation
+\[\gamma^{ik}(\gamma_{ik}\gamma_{jl} - \gamma_{il}\gamma_{jk}) = 3\gamma_{jl} - \gamma_{jl} = 2\gamma_{jl}.\]}
+\begin{equation}
+{}^{(3)}R_{jl} = 2K\gamma_{jl}.
+\end{equation}
+It follows that the three-dimensional Ricci scalar is ${}^{(3)}R = 6K$.\footnote{Be careful to note these are three-dimensional expressions for the spatial part of this spacetime. They are not the spacetime expressions that feed into the Einstein equation.}
+
+Having argued what the three-curvature must be from homogeneity, isotropy and the properties of the Riemann tensor, we next need to find the metric that gives this three-curvature. Robertson and Walker showed that there is only one metric that is consistent with the constraints. It is the one where the function $\gamma_{ij}$ takes the form
+\begin{equation}
+\gamma_{ij} = \left[1 + \frac{K}{4}(x^2 + y^2 + z^2)\right]^{-2}\delta_{ij}.
+\end{equation}
+Spaces with this metric are called \textbf{spaces of constant curvature}.\footnote{Note here that we're discussing \emph{space} only, and not \emph{spacetime}. In the last chapter, Exercise~15.3, we said that the de Sitter universe (Universe~1) was a spacetime of constant curvature with $R_{\mu\nu} = \frac{1}{4}Rg_{\mu\nu}$. An equivalent description of a spacetime of constant curvature has Riemann tensor components
+\[R_{\mu\nu\alpha\beta} = C(g_{\mu\alpha}g_{\nu\beta} - g_{\mu\beta}g_{\nu\alpha}),\]
+with $C$ a constant. (This is usually denoted $K$, but we are reserving $K$ here for the value of the constant in the three-dimensional case to avoid any conflict.) The link between the descriptions is made in the exercises of this chapter.}
+
+\begin{example}
+The metric line element using the above form of $\gamma_{ij}$ is written as
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2 \frac{\mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2}{\left[1 + \frac{K}{4}(x^2 + y^2 + z^2)\right]^2}.
+\end{equation}
+Written in polar coordinates, this becomes
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2 \frac{\mathrm{d}R^2 + R^2\mathrm{d}\Omega^2}{\left(1 + \frac{KR^2}{4}\right)^2},
+\end{equation}
+where $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$ and the radial coordinate here is written as $R$ ($= \sqrt{x^2 + y^2 + z^2}$). This expression can be simplified if we exploit the freedom to choose a new radial coordinate $r$. This choice is constrained by our wanting the proper circumference to look like $a(t) \times (2\pi r)$, which we can achieve if the $\theta$-dependent term in the metric has the form $a^2 r^2 \mathrm{d}\theta^2$. We are therefore motivated to choose
+\begin{equation}
+r = \frac{R}{1 + \frac{KR^2}{4}}.
+\end{equation}
+Substituting for this coordinate, we find, after some algebra,\footnote{See Exercise~16.4.} that
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left(\frac{\mathrm{d}r^2}{1 - Kr^2} + r^2\mathrm{d}\Omega^2\right).
+\label{eq:16.10}
+\end{equation}
+\end{example}
+
+The resulting \textbf{Robertson--Walker metric} is written in terms of a line element as
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 - Kr^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right].
+\end{equation}
+Note that this metric has the useful property that if the Gaussian curvature vanishes, i.e.\ if $K = 0$, it reduces back to the flat spacetime of the de Sitter model (or Universe~1) of the previous chapter.
+
+The Gaussian curvature can be zero, but can also take positive or negative values. If it is positive, the geometry is spherical (the Gaussian curvature of a sphere of radius $r$ is $K = +1/r^2$); if it is negative, the geometry is hyperbolic. We will deal with these geometrical aspects in more detail below (and also in Part~V), but for now we would like to simplify the metric a bit further by rescaling variables so that the rescaled curvature $k$ can only take three values: $k = 0$ (flat), $k = +1$ (spherical) and $k = -1$ (hyperbolic). We do this by setting $k = K/|K|$ if $K \neq 0$, and setting $k = 0$ if $K = 0$. Next we introduce a rescaled, dimensionless radial coordinate $\bar{r} = |K|^{\frac{1}{2}} r$, so we have
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \frac{a(t)^2}{|K|}\left[\frac{\mathrm{d}\bar{r}^2}{1 - k\bar{r}^2} + \bar{r}^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right].
+\end{equation}
+The part in the square brackets is now dimensionless and so the prefactor has dimensions $(\mathrm{length})^2$. Finally, we redefine the scale factor $a(t)$ so that it becomes
+\begin{equation}
+a(t) :=
+\begin{cases}
+a(t)/\sqrt{|K|} & K \neq 0, \\
+a(t) & K = 0.
+\end{cases}
+\end{equation}
+This implies that $a(t)$, which was previously a dimensionless scaling factor, has taken on the dimensions of length. The curvature of the universe is now given by $K = k/a(t)^2$. Motivated by the result that the Gaussian curvature of a sphere is $K = 1/r^2$, the factor $a(t)$ is sometimes known as the \emph{radius of the universe} in this context.
+
+Dropping the bar from $\bar{r}$ (purely to save on writing), we have the final result for the \textbf{Robertson--Walker metric}:
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 - kr^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right],
+\label{eq:16.14}
+\end{equation}
+where $k = 1, 0$ or $-1$.
+
+\begin{grtip}[Robertson--Walker summary]
+Coordinates are comoving, so a galaxy has fixed $(r,\theta,\phi)$. Metric components:
+\[g_{tt} = -1, \quad g_{rr} = \frac{a^2}{1 - kr^2},\]
+\[g_{\theta\theta} = a^2 r^2, \quad g_{\phi\phi} = a^2 r^2\sin^2\theta.\]
+Vielbein:
+\[(\bm{e}_t)^{\hat{t}} = 1, \quad (\bm{e}_r)^{\hat{r}} = \frac{a}{(1 - kr^2)^{1/2}},\]
+\[(\bm{e}_\theta)^{\hat{\theta}} = ar, \quad (\bm{e}_\phi)^{\hat{\phi}} = ar\sin\theta.\]
+Non-zero connection coefficients:
+\[\Gamma^t{}_{rr} = \frac{a\dot{a}}{1 - kr^2}, \quad \Gamma^t{}_{\theta\theta} = a\dot{a}r^2,\]
+\[\Gamma^t{}_{\phi\phi} = a\dot{a}r^2\sin^2\theta, \quad \Gamma^r{}_{rr} = \frac{kr}{1 - kr^2},\]
+\[\Gamma^i{}_{tj} = \frac{\dot{a}}{a}\delta^i{}_j, \quad \Gamma^r{}_{\theta\theta} = -r(1 - kr^2),\]
+\[\Gamma^r{}_{\phi\phi} = -r(1 - kr^2)\sin^2\theta,\]
+\[\Gamma^\theta{}_{r\theta} = \Gamma^\phi{}_{r\phi} = \frac{1}{r},\]
+\[\Gamma^\theta{}_{\phi\phi} = -\sin\theta\cos\theta, \quad \Gamma^\phi{}_{\phi\theta} = \cot\theta.\]
+Ricci tensor (orthonormal frame):
+\[R_{\hat{t}\hat{t}} = -3\frac{\ddot{a}}{a}, \quad R_{\hat{i}\hat{i}} = \frac{\ddot{a}}{a} + 2\left(\frac{\dot{a}}{a}\right)^2 + 2\frac{k}{a^2}.\]
+Ricci scalar:
+\[R = 6\left(\frac{\ddot{a}}{a} + \frac{\dot{a}^2}{a^2} + \frac{k}{a^2}\right).\]
+\end{grtip}
+
+In order to visualize the three possibilities presented by the values of the curvature parameter $k$ (which may be $\pm 1$ or $0$), we shall, in Section~16.2, consider the result of embedding the 3-spaces described by line element $\mathrm{d}\sigma^2$ into four-dimensional flat space.
+
+\begin{example}
+Before we get there, we can make some progress by noting the similarity between the Robertson--Walker spaces and the 2-spaces discussed in Appendix~D. There we present an example analogous to the $k = 1$ Robertson--Walker space, which is a sphere. We also meet an example analogous to the $k = -1$ Robertson--Walker space, which can't, as a whole, be embedded in Euclidean space, but can be represented as a 2-sheet hyperboloid when embedded in Minkowski space. As might be expected, we shall see below how we can also characterize the $k = 1$ Robertson--Walker case as a sort of spherical space, and the $k = -1$ case as a hyperbolic space. The $k = 0$ case is a flat space. Also similar to what we present in Appendix~D, the factor $(1 - kr^2)$ can be removed from eqn~\eqref{eq:16.14} if we replace the (now dimensionless) variable $r$ with a convenient alternative variable $\chi$\footnote{In Appendix~D, it is shown that for the $k = 1$ case, $r = \sin\chi$ simplifies the line element. The corresponding choice for $k = -1$ is $r = \sinh\chi$, while we simply take $r = \chi$ for $k = 0$.} which leads to the substitution $\mathrm{d}\chi^2 = \mathrm{d}r^2/(1 - kr^2)$.
+\end{example}
+
+In terms of the new dimensionless variable $\chi$ from the last example, we are able to summarize the Robertson--Walker spaces in a form that's very useful for applications, where the coordinates resemble ordinary spherical coordinates. These are given in the box below.
+
+\begin{note}
+In spherical coordinates, the three Robertson--Walker spacetimes are written as
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\bigl[\mathrm{d}\chi^2 + \Sigma(\chi)^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\bigr],
+\end{equation}
+where
+\begin{align}
+\Sigma(\chi) &= \sin\chi && (k = +1), \nonumber\\
+\Sigma(\chi) &= \chi && (k = 0), \nonumber\\
+\Sigma(\chi) &= \sinh\chi && (k = -1).
+\end{align}
+The spatial hypersurfaces are swept out with coordinates
+\begin{align}
+0 \leq \chi \leq \pi, &\quad 0 \leq \theta \leq \pi, \quad -\pi \leq \phi \leq \pi, && (k = 1), \nonumber\\
+0 \leq \chi < \infty, &\quad 0 \leq \theta \leq \pi, \quad -\pi \leq \phi \leq \pi, && (k = 0, -1).
+\label{eq:16.17}
+\end{align}
+\end{note}
+
+Notice the difference in the range of $\chi$ for $k = 1$ compared to the other cases. This tells us that the properties of $k = 1$ space are rather different from the others. Of course, to understand the effect of a metric field we insert it into the Einstein equation. For this purpose we extract the components of the Riemann tensor $\bm{R}$ and use these to compute the Ricci tensor and scalar. These are given in the margin box on the previous page.
+
+The Robertson--Walker metric is written in terms of comoving coordinates: the time $t$ is the cosmic time variable, and the spatial variables are carried along with galaxies.\footnote{Recall that comoving coordinates must have $g_{00,i} = g_{0i,0} = 0$, which these certainly do.} In the next example, we deal with the \emph{proper length} as a measure of the spacelike interval between two points on a spacelike hypersurface. This interval varies with time (so is different on different hypersurfaces) owing to the presence of the radius factor $a(t)$. It also differs for different choices of the constant $k$.
+
+\begin{example}
+Consider two points along a radial line: $(r,\theta,\phi)$ and $(r + \mathrm{d}r,\theta,\phi)$. The element of proper distance along the line between the points is
+\begin{equation}
+\mathrm{d}l = a(t)\frac{\mathrm{d}r}{(1 - kr^2)^{\frac{1}{2}}}.
+\end{equation}
+If the two points are separated by fixed radial comoving coordinate $\xi$, they have a total spacelike interval between them of
+\begin{equation}
+l(t) = \int_0^\xi a(t)\frac{\mathrm{d}r}{(1 - kr^2)^{\frac{1}{2}}},
+\end{equation}
+which, on integration with the different choices of $k$, gives intervals
+\begin{equation}
+l(t) =
+\begin{cases}
+a(t)\sin^{-1}\xi & (k = 1), \\
+a(t)\xi & (k = 0), \\
+a(t)\sinh^{-1}\xi & (k = -1).
+\end{cases}
+\label{eq:16.20}
+\end{equation}
+These proper distances are shown in Fig.~\ref{fig:16.1}. Notice that for $k = 1$ the proper distance reaches a finite limit for $\xi \to 1$ where $\sin^{-1}\xi = \pi/2$.
+
+We can also define a proper radial velocity, measuring the rate of change of the interval, via the time derivative of $l(t)$, from which we have
+\begin{equation}
+\frac{\mathrm{d}l}{\mathrm{d}t} =
+\begin{cases}
+\frac{\mathrm{d}a}{\mathrm{d}t}\sin^{-1}\xi & (k = 1), \\
+\frac{\mathrm{d}a}{\mathrm{d}t}\xi & (k = 0), \\
+\frac{\mathrm{d}a}{\mathrm{d}t}\sinh^{-1}\xi & (k = -1).
+\end{cases}
+\end{equation}
+Notice how the part that depends on $\xi$ can be replaced by $l(t)/a(t)$ in each case. Following from this, we have the result for the proper length that
+\begin{equation}
+\frac{\mathrm{d}l(t)}{\mathrm{d}t} = \frac{1}{a(t)}\frac{\mathrm{d}a(t)}{\mathrm{d}t}\,l(t).
+\end{equation}
+This equation describes the change in the proper spacelike interval as a function of time and therefore describes the expansion of space itself. It is usually rewritten in terms of a proper velocity $v_{\mathrm{p}} = \mathrm{d}l(t)/\mathrm{d}t$ and proper distance $d_{\mathrm{p}} = l(t)$ as Hubble's law:
+\begin{equation}
+v_{\mathrm{p}} = H(t)\,d_{\mathrm{p}},
+\end{equation}
+where the function $H(t)$ is the Hubble parameter $H(t) = \frac{1}{a}\frac{\mathrm{d}a}{\mathrm{d}t}$, as introduced in Chapter~15.
+\end{example}
+
+\mfig{figures/tikz/fig16_1.tex}{The ratio of the proper distance $l(t)$ to the expansion factor $a(t)$ as a function of radial coordinate $\xi$.}{fig:16.1}
+
+These notions of proper distance are useful in giving a more complete geometrical description of the Robertson--Walker spaces, which is our next topic.
+
+\section{Three Robertson--Walker spaces}
+
+The Robertson--Walker metric provides us with three classes of expanding spacetime with line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 - kr^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right].
+\end{equation}
+The three spaces are characterized by the choice of curvature parameter $k = 0$ or $k = \pm 1$. Next, we examine each of the spaces in turn in terms of their geometrical properties. To do this we compare the proper circumference of a circle to its proper radius. This yields $2\pi$ if the space is flat, but differs from this value if it is not. Recall that a galaxy at radial coordinate $\xi$ is separated from a galaxy at the origin by a spacelike interval $l(t)$. Taking $\theta = \pi/2$, the integral of the line element over a circle of coordinate radius $\xi$ gives a circumference $2\pi a(t)\xi$ for each of the spaces.
+
+\begin{grtip}
+Classical curvature of spherical, flat and hyperbolic spaces is described in Chapter~30. Embedding is discussed in Appendix~D.
+\end{grtip}
+
+\subsection*{The case $k = 0$}
+
+We describe $k = 0$ universes as \textbf{flat}. The line element is given by
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\bigl[\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\bigr].
+\end{equation}
+This is identical to Universe~1 discussed in the last chapter. If $k = 0$ and $a(t)$ is a constant, then we have a Riemann tensor $\bm{R} = 0$ for all time and the result is that the spacetime (as well as space) is flat, which is to say it has zero curvature. On the other hand, if $k = 0$ and $a(t) \neq \mathrm{const.}$, then three-dimensional \emph{space} is flat, but this flat space expands as a function of the time coordinate. In this case, some components of $\bm{R}$ are non-zero and so \emph{spacetime} is curved.
+
+\begin{example}
+The geometry to have in mind for the $k = 0$ case is the flat, Euclidean plane, with all of its familiar features such as (i)~parallel lines remaining parallel forever, and (ii)~triangles with internal angles summing to $\pi$.
+
+Since, for our three-dimensional space, we have $l(t) = a(t)\xi$ then the ratio
+\begin{equation}
+\left(\frac{\text{Proper circumference of circle}}{\text{proper radius}}\right) = 2\pi,
+\end{equation}
+just as we have in flat two-dimensional space.
+\end{example}
+
+\subsection*{The case $k = 1$}
+
+If $k = 1$ then the line element is given by
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 - r^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right].
+\end{equation}
+The curvature of $k = 1$ space is positive. In Appendix~D, we show how the spatial part of this metric can be embedded in four-dimensional Euclidean space as a sphere.\footnote{The embedding required is
+\[w = a\cos\chi, \qquad x = a\sin\chi\sin\theta\cos\phi,\]
+\[y = a\sin\chi\sin\theta\sin\phi, \qquad z = a\sin\chi\cos\theta.\]} It is shown with a dimension suppressed in Fig.~\ref{fig:16.2}(a).
+
+\mfig{figures/tikz/fig16_2.tex}{(a)~The three-dimensional $k = 1$ (closed) universe in four-dimensional Euclidean space, with one rotational degree of freedom suppressed. The embedding is $w^2 + x^2 + y^2 + z^2 = a^2$ (the equation of a four-dimensional sphere). (b)~The three-dimensional $k = -1$ (hyperbolic) universe in four-dimensional Minkowski space with one rotational degree of freedom suppressed. The embedding is $w^2 - x^2 - y^2 - z^2 = a^2$ (the equation of a four-dimensional hyperboloid).}{fig:16.2}
+
+\begin{example}
+The $k = 1$ geometry is sometimes called \textbf{elliptic} or \textbf{spherical}. The example to have in mind is the two-dimensional surface of a sphere. Parallel lines in this geometry will eventually meet. A triangle in a two-dimensional space with elliptic geometry has internal angles that add up to greater than $\pi$. In fact, we saw in Chapter~3 that if we draw a triangle on a 2-sphere of radius $R$ [Fig.~\ref{fig:16.3}(a)] its area obeys Girard's theorem:
+\begin{equation}
+(\mathrm{Area}) = R^2(\alpha_1 + \alpha_2 + \alpha_3 - \pi),
+\label{eq:16.29}
+\end{equation}
+where $\alpha_i$ are the internal angles of the triangle.
+
+Returning to three spatial dimensions and using the result that the proper circumference of a circle in the plane $\theta = \pi/2$ is $2\pi a(t)\xi$, we have, on substituting for $l(t)$ from eqn~\eqref{eq:16.20},
+\begin{equation}
+\left(\frac{\text{Proper circumference of circle}}{\text{proper radius}}\right) = \frac{2\pi a(t)\xi}{a(t)\sin^{-1}\xi} \leq 2\pi.
+\end{equation}
+This is also the case if we take this ratio for a circle drawn on a 2-sphere, just as we did in Chapter~3, justifying the intuition of our embedding argument.
+\end{example}
+
+\mfig{figures/tikz/fig16_3.tex}{(a)~A triangle on a 2-sphere, whose angles sum to $> \pi$. The geodesics of this space are great circles on the sphere. (b)~A triangle on the Poincar\'e disc representation of hyperbolic space, whose angles add to $< \pi$. The geodesics meet the boundary of the disc at right angles.}{fig:16.3}
+
+The volume of the $k = 1$ universe is given by
+\begin{equation}
+V = \int_{\chi=0}^\pi 4\pi a(t)^3 \sin^2\chi\,\mathrm{d}\chi = 2\pi^2 a(t)^3.
+\end{equation}
+Since the space has this finite proper volume (owing to the limits on the variable $\chi$ in eqn~\eqref{eq:16.17}, which ranges from $0 \leq \chi \leq \pi$), it is said to be \textbf{closed}. However, what it does not have is a well-defined boundary, edge, or centre. This is similar to the situation for beings confined to the surface of a 2-sphere. It's only when we embed the 2-sphere in three-dimensional space that we're able to characterize the ball as having a centre or boundary.
+
+\begin{example}
+The oddest feature of the closed space is that the dimensionless radial coordinate has become an angle-like variable. As a result, purely radial light rays from distant points in a closed universe can be thought of as traversing the surface of a unit circle to reach the observer, as shown in Fig.~\ref{fig:16.4}(a). This creates the intriguing possibility that if you wait long enough, light bouncing off the back of your head could eventually reach your eyes after traversing the whole of the universe [Fig.~\ref{fig:16.4}(b)], with the result that you can see the back of your own head.\footnote{We show in Chapter~19 that in a physically realistic model there is not enough time for this to actually occur!} Keep in mind also that a scaling factor $a(t)$ that increases with $t$ implies that the geometrical distance between comoving points on the unit sphere is increasing with time.
+\end{example}
+
+\mfig{figures/tikz/fig16_4.tex}{(a)~Radial light rays in a closed universe reach an observer at A, who sees a star at B in front of them and one at C behind them. (b)~If we wait long enough, radial light can potentially traverse the whole universe.}{fig:16.4}
+
+\subsection*{The case $k = -1$}
+
+If $k = -1$ then the line element is given by
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 + r^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right].
+\end{equation}
+The spatial part of this metric can be embedded in Minkowski space where it becomes a 2-sheet hyperboloid as shown in Fig.~\ref{fig:16.2}(b).\footnote{The embedding required is
+\[w = a\cosh\chi, \qquad x = a\sinh\chi\sin\theta\cos\phi,\]
+\[y = a\sinh\chi\sin\theta\sin\phi, \qquad z = a\sinh\chi\cos\theta.\]
+The hyperboloid is defined by $w^2 - x^2 - y^2 - z^2 = a^2$. Remember that it is possible to embed part of the space in Euclidean space, but not all of it.} This is a space with negative curvature.
+
+\begin{example}
+The geometry for the $k = -1$ case is sometimes called \textbf{hyperbolic}.\footnote{Hyperbolic geometry is described in Penrose (2004) and Needham (1997). It was independently discovered by several people, but is sometimes called Lobachevskian geometry after Nikolai I.~Lobachevsky (1792--1856).} Parallel lines in this geometry will eventually diverge. A triangle in a two-dimensional space with hyperbolic geometry has angles that add up to less than $\pi$. In this case, the area of a triangle obeys Lambert's\footnote{Johann Heinrich Lambert (1728--1777).} formula:
+\begin{equation}
+(\mathrm{Area}) = -R^2(\alpha_1 + \alpha_2 + \alpha_3 - \pi),
+\end{equation}
+with $R$ a constant. Comparing with eqn~\eqref{eq:16.29} we realize that the rule can be interpreted as giving the area of a triangle on a 2-sphere of radius $\sqrt{-R^2}$, implying negative curvature. The triangle is visualized in Fig.~\ref{fig:16.3}(b) in a representation of hyperbolic geometry known as the \textbf{Poincar\'e disc}.\footnote{This is an example of a \emph{conformal} representation. Conformal geometry is discussed in Chapter~19. Despite its name, the Poincar\'e disc was originally formulated by Eugenio Beltrami (1835--1900) in 1868, but was rediscovered by Henri Poincar\'e fourteen years later.} This is a representation of a hyperbolic space where the geodesics meet the boundary at right angles. The Poincar\'e disc can be thought of as a projection from a two-sheet hyperboloid, as shown in Fig.~\ref{fig:16.5}.
+
+For our circle in three-dimensional $k = -1$ space we now have
+\begin{equation}
+\left(\frac{\text{Proper circumference of circle}}{\text{proper radius}}\right) = \frac{2\pi a(t)\xi}{a(t)\sinh^{-1}\xi} \geq 2\pi.
+\end{equation}
+This is also the state of affairs for two-dimensional surfaces with negative curvature embedded in Euclidean 3-space.
+\end{example}
+
+\mfig{figures/tikz/fig16_5.tex}{Curves on a hyperboloid can be projected down onto the Poincar\'e disc where the geodesics meet the boundary at right angles.}{fig:16.5}
+
+It is notable that $k = -1$ space does not have a finite proper volume: the integral for the volume diverges. This is because $\chi$ ranges from $0 \leq \chi < \infty$ in eqn~\eqref{eq:16.17} for $k = -1$. As a result of its infinite volume, $k = -1$ space is said to be \textbf{open}. (The $k = 0$ space is also open.)\footnote{We shall generally refer to hyperbolic ($k = -1$), flat ($k = 0$) and spherical ($k = 1$) spaces below. They are sometimes respectively called open, flat and closed in the literature, although this is slightly ambiguous since flat space with $k = 0$ is also open.}
+
+Although useful for understanding intervals in the spacelike hypersurfaces, proper distances are not directly measurable quantities. In the next section, we turn to the key observable in cosmology: the redshift.
+
+\section{Redshift and cosmic expansion}
+
+In the last section, we saw how the evolution of a model universe is determined by the expansion factor $a(t)$. The expansion of a universe is not something we can simply measure with a ruler. The problem, of course, is that a measuring device of a suitable size to measure the scales over which space expands will also be subject to the same expansion of space itself. In this section, we investigate the key observable in cosmology: a shift in frequency of light signals propagating over large distances that occurs due to changes in the geometry of spacetime. The shift is to lower frequencies for an expanding universe, and so is called a \textbf{redshift}. We have seen two reasons for redshift previously: the Doppler effect in special relativity, and the gravitational effect described in Chapter~6. Here we meet a third cause of redshift, the expansion of the universe itself. Such a redshift allows us to make measurements of the cosmological radius $a(t)$.
+
+\begin{grtip}
+The second cause of redshift, due to light climbing out of a relativistic potential, is discussed further in Chapter~22 in the next part of the book.
+\end{grtip}
+
+An observer sits at the origin of our comoving coordinates at coordinate $x^\mu = (t_{\mathrm{ob}}, 0, 0, 0)$, observing light signals sent from a distant galaxy at a (fixed) radial coordinate $r = \chi$, such that emission of photons occurs at coordinates $(t_{\mathrm{em}}, \chi, 0, 0)$. Light travels on null geodesics so that $\mathrm{d}s^2 = 0$ and, consequently, the crests of the light wave have an equation of motion given by
+\begin{equation}
+\mathrm{d}t^2 - a(t)^2\frac{\mathrm{d}r^2}{1 - kr^2} = 0.
+\end{equation}
+We examine the consequences of this in the following example.
+
+\begin{example}
+Rearranging and integrating along the null geodesic taken by the light ray, we have for a photon that\footnote{It's useful to note that a time-independent measure of the \textbf{comoving distance} $\eta$ to the galaxy from which the photon was emitted is
+\[\eta = \int_{t_{\mathrm{em}}}^{t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)} = \int_0^\chi \frac{\mathrm{d}r}{(1 - kr^2)^{\frac{1}{2}}}.\]
+This is a constant, unlike the geometrical distance $a(t)\eta$, which changes with time.}
+\begin{equation}
+\int_{t_{\mathrm{em}}}^{t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)} = \int_0^\chi \frac{\mathrm{d}r}{(1 - kr^2)^{\frac{1}{2}}}.
+\end{equation}
+Now we imagine a second photon emitted at a time $t_{\mathrm{em}} + \delta t_{\mathrm{em}}$ and detected at $t_{\mathrm{ob}} + \delta t_{\mathrm{ob}}$. As above, we have an equation that describes the null geodesic:
+\begin{equation}
+\int_{t_{\mathrm{em}} + \delta t_{\mathrm{em}}}^{t_{\mathrm{ob}} + \delta t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)} = \int_0^\chi \frac{\mathrm{d}r}{(1 - kr^2)^{\frac{1}{2}}}.
+\end{equation}
+The integral over the radial coordinate on the right-hand side of these two equations is identical (it should be: we're just describing two identical photon emission and detection events). Equating the left-hand sides of the equations we have
+\begin{equation}
+\int_{t_{\mathrm{em}}}^{t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)} = \int_{t_{\mathrm{em}} + \delta t_{\mathrm{em}}}^{t_{\mathrm{ob}} + \delta t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)}.
+\label{eq:16.40}
+\end{equation}
+Next, we use a trick: splitting the integrals up and summing. The idea is illustrated in Fig.~\ref{fig:16.6}. We write the left-hand side of eqn~\eqref{eq:16.40} as
+\begin{equation}
+\int_{t_{\mathrm{em}}}^{t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)} = \int_{t_{\mathrm{em}}}^{t_{\mathrm{em}} + \delta t_{\mathrm{em}}} \frac{\mathrm{d}t}{a(t)} + \int_{t_{\mathrm{em}} + \delta t_{\mathrm{em}}}^{t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)}.
+\end{equation}
+Likewise, the integral on the right-hand side of eqn~\eqref{eq:16.40} can be written as
+\begin{equation}
+\int_{t_{\mathrm{em}} + \delta t_{\mathrm{em}}}^{t_{\mathrm{ob}} + \delta t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)} = \int_{t_{\mathrm{em}} + \delta t_{\mathrm{em}}}^{t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)} + \int_{t_{\mathrm{ob}}}^{t_{\mathrm{ob}} + \delta t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)}.
+\end{equation}
+This sleight of hand allows us to cancel out the identical parts (i.e.\ the limits represent the long period between the emission of the second photon and the observation of the first one, which is common to both sides of the equation, as shown in Fig.~\ref{fig:16.6}). This leaves
+\begin{equation}
+\int_{t_{\mathrm{em}}}^{t_{\mathrm{em}} + \delta t_{\mathrm{em}}} \frac{\mathrm{d}t}{a(t)} = \int_{t_{\mathrm{ob}}}^{t_{\mathrm{ob}} + \delta t_{\mathrm{ob}}} \frac{\mathrm{d}t}{a(t)},
+\end{equation}
+which, in words, tells us that the comoving distance covered by the first photon before the emission of the second is the same as the comoving distance covered by the second photon after the detection of the first. The time between emission (or detection) of the two light photons is assumed very small on cosmological scales, and so each of the integrands is very nearly constant over the limits. We can therefore replace the integrals with the approximate expression
+\begin{equation}
+\frac{\delta t_{\mathrm{em}}}{a(t_{\mathrm{em}})} = \frac{\delta t_{\mathrm{ob}}}{a(t_{\mathrm{ob}})}.
+\end{equation}
+This provides us with a relationship between intervals at the observer and emitter of the signal and the expansion factor evaluated at their respective coordinate times.
+\end{example}
+
+\mfig{figures/tikz/fig16_6.tex}{The derivation of the cosmological redshift relies on equating the comoving distance $\int \mathrm{d}t/a(t)$ for a ray emitted at $t_{\mathrm{em}}$ and observed at $t_{\mathrm{ob}}$ to one emitted at $t_{\mathrm{em}} + \delta t_{\mathrm{em}}$ and observed at $t_{\mathrm{ob}} + \delta t_{\mathrm{ob}}$. The part between $t_{\mathrm{em}} + \delta t_{\mathrm{em}}$ and $t_{\mathrm{ob}}$ (dashed) is common to both sides of the equation, and therefore cancels.}{fig:16.6}
+
+Rearranging the previous expression we have
+\begin{equation}
+\frac{\delta t_{\mathrm{em}}}{\delta t_{\mathrm{ob}}} = \frac{a(t_{\mathrm{em}})}{a(t_{\mathrm{ob}})}.
+\end{equation}
+If $\delta t$ represents a proper period for oscillations of the light (i.e.\ the crests of a light wave, separated in emission time by $\delta t_{\mathrm{em}}$ and in observation time by $\delta t_{\mathrm{ob}}$), we can convert this ratio to a ratio of frequencies and write
+\begin{equation}
+\frac{\omega_{\mathrm{ob}}}{\omega_{\mathrm{em}}} = \frac{a(t_{\mathrm{em}})}{a(t_{\mathrm{ob}})}.
+\end{equation}
+Notice that the shift depends only on the radius function $a(t)$ evaluated at the time of emission and of observation.
+
+\begin{example}
+For an expanding universe, we have $a(t_{\mathrm{ob}}) > a(t_{\mathrm{em}})$ and so $\omega_{\mathrm{ob}} < \omega_{\mathrm{em}}$. Each point is receding away from every other point and light signals are redshifted. Conversely, for a contracting universe, light signals will be blueshifted. Referring back to our closed universe in Fig.~\ref{fig:16.4}(a), if $a(t)$ increases with time, the light received via the route shown between the stars at B and C and the observer at A is redshifted. If $a(t)$ decreases with time, these light rays will be blueshifted.
+\end{example}
+
+We have found that the frequency of the photon is inversely proportional to the scale factor, meaning that the wavelength of the photon is proportional to the scale factor. Another way of thinking of the cosmological redshift is that it is as if the wavelength of a photon is frozen into the Universe and stretches with it.\footnote{It turns out that this property, $\lambda \propto a$, works not only for photons, but also for neutrinos and gravitational waves.} Conventionally, redshifts are written in terms of a \textbf{redshift parameter} $z$ defined in terms of the wavelength at emission and observation as
+\begin{equation}
+z = \frac{\lambda_{\mathrm{ob}} - \lambda_{\mathrm{em}}}{\lambda_{\mathrm{em}}},
+\end{equation}
+from which we find\footnote{Very often, we will take the scale factor at the time of observation to be unity, so this simplifies to
+\[1 + z = \frac{1}{a(t_{\mathrm{em}})}.\]}
+\begin{equation}
+1 + z = \frac{\lambda_{\mathrm{ob}}}{\lambda_{\mathrm{em}}} = \frac{a(t_{\mathrm{ob}})}{a(t_{\mathrm{em}})}.
+\end{equation}
+We conclude that a measurement of $z$ gives us access to information about the expansion factor $a(t)$. Note that when discussing expanding model universes, we often define the zero of time such that light emitted then has infinite redshift $z$ [i.e.\ $a(t = 0) = 0$].
+
+\section{The initial singularity}
+
+Robertson--Walker spacetime can be used to describe expanding universes that are either flat, spherical or hyperbolic. In the next chapter we look at the consequences of filling these spaces with matter that obeys homogeneity and isotropy. We shall find that for many models the scale factor decreases as time runs backwards, with the density of the universe increasing. We shall find that for most of our models the factor $a(t)$ reaches zero at some time $t_0$, a finite length of time ago. The density of the universe increases without bound as $t_0$ is approached, and this results in a singularity in the physical field at time $t_0$, which can reasonably be assigned to be the time of the beginning of the universe. This is, of course, the \textbf{Big Bang}. The singularity is even worse than it would appear in a Newtonian model of this physics, where the density of the universe becomes infinite. Since the metric field is the key field in general relativity, a singularity in the density of matter implies a singularity in the very fabric of space and time, which amounts to an infinite curvature. This is something with which our classical field theory of gravitation cannot cope; and so we are forced to cut this point out of our description of spacetime. No known physical laws can apply at this initial singularity.
+
+The initial singularity in spacetime is one of the most interesting things about the Robertson--Walker spacetimes. We shall not dwell on it in the next chapters, where we solve the Einstein equation for several distributions of matter filling these spaces. We return to the singularities in Chapter~19, where we shall find a way of treating the singularity as an effective edge of spacetime.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item There are three Robertson--Walker geometries described by the metric
+  \[\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 - kr^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right].\]
+  They are all isotropic and homogeneous and are classified as spherical ($k = 1$), flat ($k = 0$) and hyperbolic ($k = -1$). They evolve as a function of time.
+  \item The evolution of the universes is given in terms of the effective radius $a(t)$, which is related to the measured redshift $z$ via
+  \[1 + z = \frac{a(t_{\mathrm{ob}})}{a(t_{\mathrm{em}})}.\]
+  \item The Robertson--Walker universes have, at their start, the potential for an initial Big-Bang singularity.
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Verify that ${}^{(3)}R_{ijkl} = K(\gamma_{ik}\gamma_{jl} - \gamma_{il}\gamma_{jk})$ has the expected symmetries of the Riemann tensor.
+\end{exercise}
+
+\begin{exercise}
+Verify eqn~\eqref{eq:16.10}.
+\end{exercise}
+
+\begin{exercise}
+Compute the connection coefficients for the Robertson--Walker spacetimes and verify they are those given in this chapter.
+\end{exercise}
+
+\begin{exercise}
+Starting with $\mathrm{d}\sigma^2 = \gamma_{ij}\,\mathrm{d}x^i\,\mathrm{d}x^j$ and transforming to spherical coordinates results in the general three-dimensional metric
+\[
+\mathrm{d}\sigma^2 = \mathrm{e}^{2\Lambda(r)}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr),
+\]
+where $\mathrm{e}^{2\Lambda(r)}$ is some function of $r$ that we shall determine.
+\begin{enumerate}
+  \item[(a)] Identify a vielbein that transforms from the coordinate frame to the orthonormal frame.
+  \item[(b)] Comparing with the results from Exercise~11.1 in Chapter~11, show that the components of the Riemann tensor in the orthonormal frame can be written as
+  \[R^{\hat{\theta}\hat{\phi}}{}_{\hat{\theta}\hat{\phi}} = F, \qquad R^{\hat{r}\hat{\phi}}{}_{\hat{r}\hat{\phi}} = \bar{F}, \qquad R^{\hat{r}\hat{\theta}}{}_{\hat{r}\hat{\theta}} = \bar{F},\]
+  where
+  \[F = \frac{1}{r^2}\bigl(1 - \mathrm{e}^{-2\Lambda}\bigr), \qquad \bar{F} = \frac{1}{r}\mathrm{e}^{-2\Lambda}\Lambda'.\]
+  \item[(c)] What are the components of the Ricci tensor in the orthonormal frame? Show that in the coordinate frame they are
+  \[R_{rr} = \frac{2\Lambda'}{r}, \qquad R_{\theta\theta} = \frac{R_{\phi\phi}}{\sin^2\theta} = \bigl(1 - \mathrm{e}^{-2\Lambda}\bigr) + r\Lambda'\mathrm{e}^{-2\Lambda}.\]
+  \item[(d)] Show that for a space of constant curvature, where $R_{ij} = 2K g_{ij}$, we have
+  \[\Lambda' = K r\,\mathrm{e}^{2\Lambda}, \qquad \bigl(1 - \mathrm{e}^{-2\Lambda}\bigr) + r\Lambda'\mathrm{e}^{-2\Lambda} = 2K r^2.\]
+  \emph{Hint: It's easiest to work in the orthonormal frame.}
+  \item[(e)] By solving the equations given in (d), show that we must have a line element
+  \[\mathrm{d}\sigma^2 = \frac{\mathrm{d}r^2}{1 - Kr^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).\]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Using the arguments from this chapter, we can say that if the curvature of a spacetime is isotropic, the components of the Riemann tensor can always be written in the form
+\[
+R_{\mu\nu\alpha\beta} = C(g_{\mu\alpha}g_{\nu\beta} - g_{\mu\beta}g_{\nu\alpha}).
+\]
+Use the Bianchi identity from Chapter~13, along with the compatibility constraint that $g_{\mu\nu;\alpha} = 0$ (from Chapter~7), to show that $C$ must be a constant.
+\end{exercise}
+
+\begin{exercise}
+In the last chapter, we described $(3+1)$-dimensional spaces of constant curvature as having $R_{\mu\nu} = \frac{1}{4} R g_{\mu\nu}$. Show this is the case by contracting the expression in the previous problem. Generalize the result for $d$-dimensional spacetime.
+\end{exercise}
+
+\begin{exercise}
+What is the three-dimensional Ricci scalar ${}^{(3)}R$ for the spatial part of the Robertson--Walker spacetime, written in terms of $a(t)$? How can this be used to write ${}^{(3)}R_{ij}$ in terms of $\gamma_{ij}$?
+\end{exercise}
+
+\begin{exercise}
+A galaxy with redshift $z$ is observed to be at a proper distance $l_{\mathrm{ob}}$ away from us. What was the proper distance $l_{\mathrm{em}}$ to the galaxy at the time when its light was emitted?
+\end{exercise}
+
+\begin{exercise}
+Show that if we differentiate $1 + z = a(t_{\mathrm{ob}})/a(t_{\mathrm{em}})$ with respect to the time at the observer $t_{\mathrm{ob}}$, we find that the rate of expansion of the Universe at the time of light emission is given by
+\[
+H(t_{\mathrm{em}}) = H(t_{\mathrm{ob}})(1 + z) - \frac{\partial z}{\partial t_{\mathrm{ob}}}.
+\]
+\end{exercise}

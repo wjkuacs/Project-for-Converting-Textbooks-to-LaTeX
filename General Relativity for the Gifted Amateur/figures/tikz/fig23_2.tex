@@ -1,0 +1,57 @@
+\begin{tikzpicture}[scale=0.72, font=\scriptsize]
+  % (a) Circular orbit
+  \begin{scope}[yshift=4.2cm]
+    \node[anchor=north west] at (-0.6,1.65) {(a)};
+    \draw[->, thick] (-0.1,0) -- (2.5,0) node[right] {$|\vec{r}|$};
+    \draw[->, thick] (0,-1.25) -- (0,1.5) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+    \node[left] at (0,0) {$0$};
+    \draw[thick, smooth, domain=2.6:18.0, samples=90]
+      plot ({(\x-2.1)*0.145}, {min(1.38, max(-1.18, 22*(-1/\x + 18.49/(2*\x*\x) - 18.49/(\x*\x*\x))))});
+    % Minimum dot and energy line
+    \fill (1.83,-0.64) circle (2pt);
+    \draw[thin] (0,-0.64) -- (1.83,-0.64);
+    % Circular orbit diagram
+    \begin{scope}[xshift=4.3cm, yshift=0.1cm]
+      \draw[thick] (0,0) circle (0.95);
+      \fill (0,0) circle (1.8pt);
+    \end{scope}
+  \end{scope}
+
+  % (b) Scattering orbit
+  \begin{scope}[yshift=0.0cm]
+    \node[anchor=north west] at (-0.6,1.65) {(b)};
+    \draw[->, thick] (-0.1,0) -- (2.5,0) node[right] {$|\vec{r}|$};
+    \draw[->, thick] (0,-1.25) -- (0,1.5) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+    \node[left] at (0,0) {$0$};
+    \draw[thick, smooth, domain=2.6:18.0, samples=90]
+      plot ({(\x-2.1)*0.145}, {min(1.38, max(-1.18, 22*(-1/\x + 18.49/(2*\x*\x) - 18.49/(\x*\x*\x))))});
+    % Energy line hitting barrier
+    \draw[thin] (0,0.40) -- (2.3,0.40);
+    \fill (0.31,0.40) circle (2pt);
+    % Scattering trajectory with loop
+    \begin{scope}[xshift=4.3cm, yshift=0.1cm, scale=0.82]
+      \fill (0,0) circle (2pt);
+      \draw[thick] (-1.2,0.85) .. controls (-0.2,0.85) and (0.9,0.55) .. (0.9,-0.15)
+        .. controls (0.9,-0.85) and (-0.4,-0.95) .. (-0.6,-0.25)
+        .. controls (-0.75,0.35) and (-0.1,0.85) .. (0.95,0.95);
+    \end{scope}
+  \end{scope}
+
+  % (c) Spiral into star
+  \begin{scope}[yshift=-4.2cm]
+    \node[anchor=north west] at (-0.6,1.65) {(c)};
+    \draw[->, thick] (-0.1,0) -- (2.5,0) node[right] {$|\vec{r}|$};
+    \draw[->, thick] (0,-1.25) -- (0,1.5) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+    \node[left] at (0,0) {$0$};
+    \draw[thick, smooth, domain=2.6:18.0, samples=90]
+      plot ({(\x-2.1)*0.145}, {min(1.38, max(-1.18, 22*(-1/\x + 18.49/(2*\x*\x) - 18.49/(\x*\x*\x))))});
+    % Energy line above barrier
+    \draw[thin] (0,0.82) -- (2.3,0.82);
+    % Spiral into origin
+    \begin{scope}[xshift=4.3cm, yshift=0.1cm, scale=0.82]
+      \fill (0,0) circle (2pt);
+      \draw[thick, domain=1.1:13.5, samples=120, variable=\t]
+        plot ({(1.05*exp(-0.18*\t))*cos(\t r)}, {(1.05*exp(-0.18*\t))*sin(\t r)});
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

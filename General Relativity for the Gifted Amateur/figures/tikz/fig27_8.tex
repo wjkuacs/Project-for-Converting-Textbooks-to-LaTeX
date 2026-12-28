@@ -1,0 +1,61 @@
+\begin{tikzpicture}[scale=0.72, font=\scriptsize]
+  % Left: Kruskal diagram with slices A'-A, B'-B, C'-C
+  \begin{scope}
+    \draw[->, thick] (-2.2,0) -- (2.4,0) node[below] {$X$};
+    \node[below] at (-1.5,0) {$-X$};
+    \draw[->, thick] (0,-2.0) -- (0,2.2) node[right] {$T$};
+    \draw[thick] (-1.9,-1.9) -- (1.9,1.9);
+    \draw[thick] (-1.9,1.9) -- (1.9,-1.9);
+    % Singularity hyperbolae
+    \draw[thick, domain=-1.8:1.8, samples=40] plot (\x, {sqrt(0.95+\x*\x)});
+    \draw[thick, domain=-1.8:1.8, samples=40] plot (\x, {-sqrt(0.95+\x*\x)});
+    % Slice A'-A (past, touching singularity -> unlinked)
+    \node[left] at (-2.1,-1.65) {$\mathrm{A}'$};
+    \node[right] at (2.1,-1.65) {$\mathrm{A}$};
+    % Slice B'-B (T=0, connected throat)
+    \draw[thick] (-2.1,0) -- (2.1,0);
+    \node[left] at (-2.1,0) {$\mathrm{B}'$};
+    \node[right] at (2.1,0) {$\mathrm{B}$};
+    % Slice C'-C (future, pinched off)
+    \node[left] at (-2.1,1.65) {$\mathrm{C}'$};
+    \node[right] at (2.1,1.65) {$\mathrm{C}$};
+  \end{scope}
+
+  % Right: 3 schematic embedding slices
+  % C'-C (top, pinched off)
+  \begin{scope}[xshift=4.2cm, yshift=1.55cm, scale=0.48]
+    \draw[thick] (-2.0,0.4) -- (1.0,0.4) -- (2.0,1.1) -- (-1.0,1.1) -- cycle;
+    \draw[thick] (-0.9,0.75) .. controls (-0.4,0.6) and (-0.2,0.2) .. (0,0.1);
+    \draw[thick] (0.9,0.75) .. controls (0.4,0.6) and (0.2,0.2) .. (0,0.1);
+    \node[right, font=\scriptsize] at (2.0,0.75) {$\mathrm{C}$};
+    \draw[thick] (-2.0,-1.1) -- (1.0,-1.1) -- (2.0,-0.4) -- (-1.0,-0.4) -- cycle;
+    \draw[thick] (-0.9,-0.75) .. controls (-0.4,-0.6) and (-0.2,-0.2) .. (0,-0.1);
+    \draw[thick] (0.9,-0.75) .. controls (0.4,-0.6) and (0.2,-0.2) .. (0,-0.1);
+    \node[right, font=\scriptsize] at (2.0,-0.75) {$\mathrm{C}'$};
+  \end{scope}
+
+  % B'-B (middle, connected throat)
+  \begin{scope}[xshift=4.2cm, yshift=0.0cm, scale=0.48]
+    \draw[thick] (-2.0,0.6) -- (1.0,0.6) -- (2.0,1.3) -- (-1.0,1.3) -- cycle;
+    \draw[thick] (-2.0,-1.3) -- (1.0,-1.3) -- (2.0,-0.6) -- (-1.0,-0.6) -- cycle;
+    \fill[white] (-0.4,-0.6) rectangle (0.4,0.6);
+    \draw[thick] (-0.9,0.95) .. controls (-0.5,0.6) and (-0.35,0.3) .. (-0.35,0)
+      .. controls (-0.35,-0.3) and (-0.5,-0.6) .. (-0.9,-0.95);
+    \draw[thick] (0.9,0.95) .. controls (0.5,0.6) and (0.35,0.3) .. (0.35,0)
+      .. controls (0.35,-0.3) and (0.5,-0.6) .. (0.9,-0.95);
+    \node[right, font=\scriptsize] at (2.0,0.95) {$\mathrm{B}$};
+    \node[right, font=\scriptsize] at (2.0,-0.95) {$\mathrm{B}'$};
+  \end{scope}
+
+  % A'-A (bottom, pinched off)
+  \begin{scope}[xshift=4.2cm, yshift=-1.55cm, scale=0.48]
+    \draw[thick] (-2.0,0.4) -- (1.0,0.4) -- (2.0,1.1) -- (-1.0,1.1) -- cycle;
+    \draw[thick] (-0.9,0.75) .. controls (-0.4,0.6) and (-0.2,0.2) .. (0,0.1);
+    \draw[thick] (0.9,0.75) .. controls (0.4,0.6) and (0.2,0.2) .. (0,0.1);
+    \node[right, font=\scriptsize] at (2.0,0.75) {$\mathrm{A}$};
+    \draw[thick] (-2.0,-1.1) -- (1.0,-1.1) -- (2.0,-0.4) -- (-1.0,-0.4) -- cycle;
+    \draw[thick] (-0.9,-0.75) .. controls (-0.4,-0.6) and (-0.2,-0.2) .. (0,-0.1);
+    \draw[thick] (0.9,-0.75) .. controls (0.4,-0.6) and (0.2,-0.2) .. (0,-0.1);
+    \node[right, font=\scriptsize] at (2.0,-0.75) {$\mathrm{A}'$};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,57 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Axes
+  \draw[->, thick] (0,0) -- (4.6,0) node[right] {$r$};
+  \draw[->, thick] (0,0) -- (0,2.5) node[above] {$t$};
+  \node[below left] at (0,0) {$0$};
+
+  % Event horizon line r = r_S
+  \draw[densely dotted, thin] (1.15,0) -- (1.15,2.4);
+  \node[below] at (1.15,0) {$r_{\mathrm{S}}$};
+
+  % Far away: 45 deg light cone
+  \begin{scope}[xshift=4.0cm, yshift=0.95cm]
+    \draw[thick] (-0.42,-0.42) -- (0.42,0.42);
+    \draw[thick] (-0.42,0.42) -- (0.42,-0.42);
+    \draw[thick] (-0.42,0.42) -- (0.42,0.42);
+    \draw[thick] (-0.42,-0.42) -- (0.42,-0.42);
+  \end{scope}
+
+  % Intermediate r > r_S: narrowing
+  \begin{scope}[xshift=2.75cm, yshift=0.95cm]
+    \draw[thick] (-0.26,-0.42) -- (0.26,0.42);
+    \draw[thick] (-0.26,0.42) -- (0.26,-0.42);
+    \draw[thick] (-0.26,0.42) -- (0.26,0.42);
+    \draw[thick] (-0.26,-0.42) -- (0.26,-0.42);
+  \end{scope}
+
+  % Closer to r_S: even narrower
+  \begin{scope}[xshift=1.85cm, yshift=0.95cm]
+    \draw[thick] (-0.14,-0.42) -- (0.14,0.42);
+    \draw[thick] (-0.14,0.42) -- (0.14,-0.42);
+    \draw[thick] (-0.14,0.42) -- (0.14,0.42);
+    \draw[thick] (-0.14,-0.42) -- (0.14,-0.42);
+  \end{scope}
+
+  % Very close to r_S: nearly vertical
+  \begin{scope}[xshift=1.35cm, yshift=0.95cm]
+    \draw[thick] (-0.06,-0.42) -- (0.06,0.42);
+    \draw[thick] (-0.06,0.42) -- (0.06,-0.42);
+    \draw[thick] (-0.06,0.42) -- (0.06,0.42);
+    \draw[thick] (-0.06,-0.42) -- (0.06,-0.42);
+  \end{scope}
+
+  % Inside horizon r < r_S: tipped over sideways (opening inward)
+  \begin{scope}[xshift=0.92cm, yshift=0.95cm]
+    \draw[thick] (-0.12,-0.14) -- (0.12,0.14);
+    \draw[thick] (-0.12,0.14) -- (0.12,-0.14);
+    \draw[thick] (-0.12,-0.14) -- (-0.12,0.14);
+    \draw[thick] (0.12,-0.14) -- (0.12,0.14);
+  \end{scope}
+
+  \begin{scope}[xshift=0.44cm, yshift=0.95cm]
+    \draw[thick] (-0.30,-0.16) -- (0.30,0.16);
+    \draw[thick] (-0.30,0.16) -- (0.30,-0.16);
+    \draw[thick] (-0.30,-0.16) -- (-0.30,0.16);
+    \draw[thick] (0.30,-0.16) -- (0.30,0.16);
+  \end{scope}
+\end{tikzpicture}

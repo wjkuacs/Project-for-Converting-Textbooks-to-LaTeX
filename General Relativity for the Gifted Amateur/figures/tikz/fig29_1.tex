@@ -1,0 +1,60 @@
+\begin{tikzpicture}[scale=0.66, font=\scriptsize]
+  % Penrose diagram for Reissner-Nordstrom charged black hole (repeating tower)
+  \def\h{1.45}
+  % Bottom III-III block
+  \draw[thick, double, double distance=1.4pt] (-\h, -2*\h) -- (-\h, -\h);
+  \draw[thick, double, double distance=1.4pt] (\h, -2*\h) -- (\h, -\h);
+  \draw[dashed, thick] (-\h, -\h) -- (0, -2*\h) -- (\h, -\h);
+  \draw[dashed, thick] (-\h, -2*\h) -- (0, -\h) -- (\h, -2*\h);
+  \node[font=\tiny] at (-0.42, -1.5*\h) {III};
+  \node[font=\tiny] at (0.42, -1.5*\h) {III};
+
+  % First I-II-I block
+  \draw[thick] (\h, -\h) -- (2*\h, 0) -- (\h, \h);
+  \draw[thick] (-\h, -\h) -- (-2*\h, 0) -- (-\h, \h);
+  \draw[dotted, thick] (-\h, \h) -- (0, 0) -- (\h, \h);
+  \draw[dotted, thick] (-\h, -\h) -- (0, 0) -- (\h, -\h);
+  \draw[thick] (\h, -\h) -- (0, -\h+\h); % invisible
+  \node at (\h, 0) {I};
+  \node at (-\h, 0) {I};
+  \node at (0, 0.55*\h) {II};
+  \node at (0, -0.55*\h) {II};
+  \node[right] at (2*\h, 0) {$i^0$};
+  \node[left] at (-2*\h, 0) {$i^0$};
+  \node[above right] at (1.5*\h, 0.5*\h) {$\mathscr{I}^+$};
+  \node[below right] at (1.5*\h, -0.5*\h) {$\mathscr{I}^-$};
+  \node[above left] at (-1.5*\h, 0.5*\h) {$\mathscr{I}^+$};
+  \node[below left] at (-1.5*\h, -0.5*\h) {$\mathscr{I}^-$};
+  \node[right, font=\tiny] at (\h, \h) {$i^+$};
+  \node[left, font=\tiny] at (-\h, \h) {$i^+$};
+  \node[right, font=\tiny] at (\h, -\h) {$i^-$};
+  \node[left, font=\tiny] at (-\h, -\h) {$i^-$};
+
+  % Middle III-III block
+  \draw[thick, double, double distance=1.4pt] (-\h, \h) -- (-\h, 2*\h);
+  \draw[thick, double, double distance=1.4pt] (\h, \h) -- (\h, 2*\h);
+  \draw[dashed, thick] (-\h, \h) -- (0, 2*\h) -- (\h, \h);
+  \draw[dashed, thick] (-\h, 2*\h) -- (0, \h) -- (\h, 2*\h);
+  \node[font=\tiny] at (-0.42, 1.5*\h) {III};
+  \node[font=\tiny] at (0.42, 1.5*\h) {III};
+  \node[rotate=45, above, font=\tiny] at (0.35, 1.25*\h) {$r=r_-$};
+
+  % Second I-II-I block
+  \draw[thick] (\h, 2*\h) -- (2*\h, 3*\h) -- (\h, 4*\h);
+  \draw[thick] (-\h, 2*\h) -- (-2*\h, 3*\h) -- (-\h, 4*\h);
+  \draw[dotted, thick] (-\h, 2*\h) -- (0, 3*\h) -- (\h, 2*\h);
+  \draw[dotted, thick] (-\h, 4*\h) -- (0, 3*\h) -- (\h, 4*\h);
+  \node at (\h, 3*\h) {I};
+  \node at (-\h, 3*\h) {I};
+  \node at (0, 3.55*\h) {II};
+  \node at (0, 2.45*\h) {II};
+  \node[rotate=45, below, font=\tiny] at (0.42, 3.4*\h) {$r=r_+$};
+
+  % Labels for r=0
+  \node[rotate=90, below, font=\tiny] at (1.06*\h, 1.5*\h) {$r=0$};
+  \node[rotate=90, above, font=\tiny] at (-1.06*\h, 1.5*\h) {$r=0$};
+
+  % Continuation dots
+  \draw[densely dotted] (0, -2.1*\h) -- (0, -2.35*\h);
+  \draw[densely dotted] (0, 4.1*\h) -- (0, 4.35*\h);
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=0.78, >=stealth, font=\scriptsize]
+  % Lemaitre model: Big Bang -> coasting neck -> exponential expansion
+  \draw[thick, blue!70!black] plot[domain=0:3.2, samples=60, variable=\t]
+    ({0.55 + 0.35*(\t - 1.55)^3*0.28 + 0.22*\t}, {\t});
+  \draw[thick, blue!70!black] plot[domain=0:3.2, samples=60, variable=\t]
+    ({-(0.55 + 0.35*(\t - 1.55)^3*0.28 + 0.22*\t)}, {\t});
+  \foreach \y/\r in {0.7/0.62, 1.55/0.89, 2.4/1.12, 3.2/1.46} {
+    \draw[thick, red!60!black] (-\r,\y) arc (180:360:{\r} and 0.24);
+    \draw[dashed, red!35] (\r,\y) arc (0:180:{\r} and 0.24);
+  }
+  \draw[->, thick] (1.42,1.1) -- (1.78,2.2) node[midway, right=1pt, rotate=70] {\itshape time};
+\end{tikzpicture}

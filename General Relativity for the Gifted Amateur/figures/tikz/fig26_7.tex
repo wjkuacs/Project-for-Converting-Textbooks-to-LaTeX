@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Outgoing Eddington-Finkelstein (tbar, r) diagram
+  % Axes inset
+  \draw[->, thick] (-0.2,2.2) -- (-0.2,2.9) node[above] {$\bar{t}$};
+  \draw[->, thick] (-0.2,2.2) -- (0.5,2.2) node[right] {$r$};
+
+  % Distant observer line
+  \draw[thick] (2.6,0) node[below] {$\infty$} -- (2.6,3.4) node[above] {obs};
+
+  % Falling astronaut world line r(tau)
+  \draw[thick] (1.3,0) node[below] {$r(\tau)$} .. controls (0.95,0.8) and (0.55,1.5) .. (-0.2,1.95);
+
+  % Outgoing null rays U = const (45 deg lines to upper right)
+  \draw[thin] (1.12,0.4) -- (2.6,1.88);
+  \draw[thin] (0.92,0.85) -- (2.6,2.53);
+  \draw[thin] (0.72,1.22) -- (2.6,3.10);
+  \node[rotate=45, above, font=\scriptsize] at (1.55,0.85) {$U=\mathrm{const.}$};
+\end{tikzpicture}

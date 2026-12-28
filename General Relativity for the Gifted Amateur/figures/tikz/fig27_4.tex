@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.72, font=\footnotesize]
+  \begin{scope}
+    \clip (-2.2,-2.2) rectangle (2.2,2.2);
+    \fill[gray!65] (-2.2,2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {sqrt(0.8+\x*\x)}) -- (2.2,2.2) -- cycle;
+    \fill[gray!65] (-2.2,-2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {-sqrt(0.8+\x*\x)}) -- (2.2,-2.2) -- cycle;
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {sqrt(0.8+\x*\x)});
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {-sqrt(0.8+\x*\x)});
+    \draw[thick] (-2.2,-2.2) -- (2.2,2.2);
+    \draw[thick] (-2.2,2.2) -- (2.2,-2.2);
+
+    % In-falling timelike world line
+    \draw[thick, ->] (1.65,-1.95) .. controls (1.4,-0.8) and (1.1,0.15) .. (0.65,1.10);
+    % Light cones along the world line (always 45 deg in Kruskal!)
+    \foreach \x/\y in {1.38/-0.95, 1.12/0.0, 0.85/0.82} {
+      \draw[thin, fill=white] (\x,\y) -- (\x-0.22,\y+0.22) -- (\x+0.22,\y+0.22) -- cycle;
+      \draw[thin, fill=white] (\x,\y) -- (\x-0.22,\y-0.22) -- (\x+0.22,\y-0.22) -- cycle;
+    }
+  \end{scope}
+
+  \draw[->, thick] (-2.3,0) -- (2.5,0) node[right] {$X$};
+  \draw[->, thick] (0,-2.3) -- (0,2.5) node[above] {$T$};
+\end{tikzpicture}

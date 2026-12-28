@@ -1,0 +1,353 @@
+\chapter{Motion in the Schwarzschild geometry}
+\label{ch:schwarzschild-motion}
+
+\begin{quote}
+\itshape
+We are merely the stars' tennis-balls, struck and bandied\\
+Which way please them.
+\begin{flushright}
+--- John Webster (1580--1625), \emph{The Duchess of Malfi}
+\end{flushright}
+\end{quote}
+
+\begin{quote}
+\itshape
+Thanne longen folk to goon on pilgrimages.
+\begin{flushright}
+--- Geoffrey Chaucer (c.1343--1400), Prologue to \emph{The Canterbury Tales}
+\end{flushright}
+\end{quote}
+
+We found in the last chapter that the Schwarzschild line element is given by
+\begin{equation}
+\mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\label{eq:22.2}
+\end{equation}
+This equation represents the metric field outside a spherically symmetric object, such as a star, of mass $M$. In this chapter and the following ones, we shall examine the free-falling motion of particles in this metric field, where the particles follow the geodesics of this geometry. We will find that general relativity allows a richer range of possible motions than are found in the Newtonian problem, including, in addition to the interesting trajectories of massive particles, effects on the motion of photons: the particles of light.
+
+\begin{grtip}[Schwarzschild metric components]
+In this chapter, we'll need the components of the Schwarzschild metric:
+\[g_{tt} = -\left(1 - \frac{2M}{r}\right), \quad g_{rr} = \left(1 - \frac{2M}{r}\right)^{-1},\]
+\[g_{\theta\theta} = r^2, \quad g_{\phi\phi} = r^2\sin^2\theta.\]
+\end{grtip}
+
+At first glance the problem of relativistic motion looks like a formidable one involving deriving solutions to the geodesic equation,\footnote{This is the differential equation
+\[\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} + \Gamma^{\mu}{}_{\alpha\beta}\frac{\mathrm{d}x^\alpha}{\mathrm{d}\tau}\frac{\mathrm{d}x^\beta}{\mathrm{d}\tau} = 0,\]
+with the connection coefficients determined from the metric.} with terms provided by the connection coefficients found from eqn~\eqref{eq:22.2}. However, just as problems involving Newtonian orbits are greatly simplified by knowing about conserved quantities, we shall see how an analysis of conserved quantities, along with simple facts about the velocity $\bm{u}$, allow us to solve a variety of key problems. In particular, we make a lot of use of the identity\footnote{Reminder: A massive particle's world line is parametrized by proper time so that, in coordinates $x^\mu = (t,r,\theta,\phi)$, the velocity $\bm{u}$ has components $u^\mu = (\mathrm{d}t/\mathrm{d}\tau, \mathrm{d}r/\mathrm{d}\tau, \mathrm{d}\theta/\mathrm{d}\tau, \mathrm{d}\phi/\mathrm{d}\tau)$.} $\bm{u}\cdot\bm{u} = -1$ for massive particles and $\bm{u}\cdot\bm{u} = 0$ for massless ones. In addition, just as energy and angular momentum are conserved in the Newtonian potential, we will see that something very much like these is also conserved in the relativistic case, as we might naively expect. We turn first, therefore, to the method for extracting conserved quantities.
+
+\section{Constants of the motion}
+
+One of the most important factors in analysing motion in mechanics is the identification of constants of the motion. In geometrical problems, exemplified by the physics of gravitation, conserved quantities can be identified by finding a set of fields known as the \textbf{Killing vector fields} $\bm{\xi}$ of the metric. These are very simply identified by inspection, by noting which coordinates do not feature in the components of the metric. For now we will give (but not prove) a simple recipe for identifying conserved quantities.
+
+\begin{grtip}
+Killing vectors are discussed in detail in Chapter~33 in the context of geometry.
+\end{grtip}
+
+\begin{note}[To find a conserved quantity from a metric field]
+\begin{itemize}
+  \item \textbf{Step 1:} Look at the metric components and identify those coordinates on which none of the metric components depend.
+  \item \textbf{Step 2:} If the variable $x^\alpha$ does not feature, we have a Killing vector $\bm{\xi} = \bm{e}_\alpha$.
+  \item \textbf{Step 3:} Particles travelling along a geodesic have a velocity $\bm{u} = u^\mu\bm{e}_\mu$, which is the tangent to a geodesic. The quantity
+  \[\bm{\xi}\cdot\bm{u} = g_{\mu\nu}\xi^\mu u^\nu\]
+  is conserved along the geodesic.
+\end{itemize}
+\end{note}
+
+To identify the Killing vectors for the Schwarzschild geometry, we spot (step~1) that the metric components are all independent of the coordinates $t$ and $\phi$. Ordering the coordinates $(t,r,\theta,\phi)$ we identify two corresponding Killing vectors (step~2). First, from the independence of $t$ we extract a Killing vector $\bm{\xi}$ via
+\begin{equation}
+\bm{\xi} = \bm{e}_t, \qquad \xi^\mu = (1,0,0,0) \qquad (\text{time independence}),
+\end{equation}
+and from the independence of $\phi$ we identify a Killing vector $\bm{\eta}$ as
+\begin{equation}
+\bm{\eta} = \bm{e}_\phi, \qquad \eta^\mu = (0,0,0,1) \qquad (\text{rotational symmetry}).
+\end{equation}
+We now use the fact that $\bm{\xi}\cdot\bm{u}$ is a constant along a geodesic (step~3) to identify the conserved quantities. The first is identified as\footnote{Remember the very useful fact that $g_{\mu\nu} = \bm{e}_\mu\cdot\bm{e}_\nu$.}
+\begin{equation}
+\bm{\xi}\cdot\bm{u} = u^\mu\bm{e}_\mu\cdot\bm{e}_t = u^\mu g_{\mu t} = u_t,
+\end{equation}
+or equivalently
+\begin{equation}
+\bm{\xi}\cdot\bm{u} = g_{tt} u^t = -\left(1 - \frac{2M}{r}\right) u^t = -\left(1 - \frac{2M}{r}\right)\frac{\mathrm{d}t}{\mathrm{d}\tau},
+\end{equation}
+which is conventionally named $-\tilde{E}$, so that we have a conserved quantity
+\begin{equation}
+\tilde{E} = -\bm{\xi}\cdot\bm{u} = \left(1 - \frac{2M}{r}\right) u^t.
+\end{equation}
+This quantity $\tilde{E}$ tells us about the energy per unit rest mass;\footnote{In general, for a timelike geodesic, $\tilde{E}$ can be interpreted as the total energy per unit rest mass as measured by an observer at infinity.} in particular, it is conserved along the entire geodesic.
+
+The other conserved quantity, called $\tilde{L}$, is also straightforward to pick out as $\bm{\eta}\cdot\bm{u} = u_\phi$, or, from $u_\phi = g_{\phi\phi} u^\phi$,
+\begin{equation}
+\tilde{L} = \bm{\eta}\cdot\bm{u} = r^2\sin^2\theta\,u^\phi.
+\end{equation}
+We interpret this as angular momentum per unit rest mass. Note that for equatorial motion (i.e.\ with $\theta = \pi/2$) this becomes $\tilde{L} = r^2\dot{\phi}$, which looks just like the expression for angular momentum per unit mass in cylindrical coordinates.
+
+So far we have considered only the geometry, and not what sort of particle is in free fall. This information is supplied via the square of the velocity vector $\bm{u}\cdot\bm{u}$. Massive particles move along timelike geodesics and so we fix the magnitude of the velocity vector by saying
+\begin{equation}
+\bm{u}\cdot\bm{u} = g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau} = -1 \qquad (\text{massive particles}),
+\end{equation}
+where the proper time $\tau$ has been employed as an affine parameter along the geodesic. Photons move along null geodesics, whose tangent vector has the property
+\begin{equation}
+\bm{u}\cdot\bm{u} = g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}\frac{\mathrm{d}x^\nu}{\mathrm{d}\lambda} = 0 \qquad (\text{massless photons}),
+\end{equation}
+where $\lambda$ is an affine parameter for the photon world line.
+
+\section{Gravitational redshift}
+
+With these preliminaries, we can derive some results. The first is a result for photons: the \textbf{gravitational redshift} caused by the Schwarzschild geometry.\footnote{Here we revisit our second cause of frequency shifts discussed earlier in Chapter~6. (The others are the Doppler effect and the cosmological redshift.)} To analyse this, we consider the motion of a photon with null momentum $\bm{p}$ propagating along a radial line. By symmetry, this is a geodesic. The photon has the property\footnote{This follows since we take $\bm{p}$ to be parallel to $\bm{u}$ for light and $\bm{p}$ is therefore tangent to the geodesic. (For a more careful discussion of photon momentum, see Section~24.7.)} that $\bm{p}\cdot\bm{\xi}$ is conserved along the geodesic, which implies that, in this geometry, $g_{tt} p^t = -(1 - 2M/r)p^t(r)$ is conserved as $r$ is varied (rather than the flat-space energy $p^t$, as we might naively have expected). Remember, however, that an observer at $r$ does not measure $p^t$; they measure the local value $p^{\hat{t}} = \hbar\omega$.
+
+We can find out how the photon's measured frequency $\omega$ changes as the photon moves radially outwards from a massive star. We consider two static observers, one at radius $r = R$ and one at $r = \infty$ (Fig.~\ref{fig:22.1}). Being observers, their world lines have tangents that are timelike velocity vectors. The energy of a photon with momentum $\bm{p}$, measured by an observer\footnote{An alternative rule would be to use the vielbein components to say that the measured energy $p^{\hat{t}}$ is related to $p^t$ via
+\[p^{\hat{t}}(r) = (\bm{e}_\mu)^{\hat{t}}(r)\,p^\mu(r).\]
+This alternative approach is examined in the exercises. Here, instead, we use the conservation law encoded in the Killing vector $\bm{\xi}$.} with velocity $\bm{u}_{\mathrm{obs}}$ is
+\begin{equation}
+\hbar\omega = -\bm{p}\cdot\bm{u}_{\mathrm{obs}}.
+\end{equation}
+If the observer is at rest with respect to the star, then $u_{\mathrm{obs}}^i = 0$ and we can determine the timelike component of $\bm{u}_{\mathrm{obs}}$ using the velocity identity
+\begin{equation}
+g_{tt}\bigl(u_{\mathrm{obs}}^t\bigr)^2 = -1.
+\end{equation}
+
+\mfig{figures/tikz/fig22_1.tex}{A photon world line meets an observer at $R$ and one at infinity.}{fig:22.1}
+
+With the Schwarzschild metric component $g_{tt}$, this gives a velocity component at a radius $r$ of
+\begin{equation}
+u_{\mathrm{obs}}^t(r) = \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}},
+\end{equation}
+or in terms of the Killing vector,\footnote{Recall that $\bm{\xi}$ has components $\xi^\mu = (1,0,0,0)$.} $\bm{u}_{\mathrm{obs}}(r) = (1 - 2M/r)^{-\frac{1}{2}}\bm{\xi}$, which is the key equation. Specifically, the energy measured by the stationary observer sitting at a radius $R$ is
+\begin{equation}
+\hbar\omega_R = \left(1 - \frac{2M}{R}\right)^{-\frac{1}{2}}(-\bm{\xi}\cdot\bm{p})_R,
+\end{equation}
+where subscript $R$ implies the quantity is evaluated at this radius. For the energy measured by the observer at infinity, the factor $(1 - 2M/r)^{-\frac{1}{2}} \to 1$ and so $\hbar\omega_\infty = (-\bm{\xi}\cdot\bm{p})_\infty$. However, since the photon is moving along a geodesic, the quantity $\bm{\xi}\cdot\bm{p}$ is conserved in the motion, and so $(-\bm{\xi}\cdot\bm{p})_R = (-\bm{\xi}\cdot\bm{p})_\infty$ and we must therefore have
+\begin{equation}
+\omega_\infty = \omega_R\left(1 - \frac{2M}{R}\right)^{\frac{1}{2}}.
+\label{eq:22.16}
+\end{equation}
+The frequency at infinity is less than the frequency at the point $R$ (see Fig.~\ref{fig:22.2}). One can rationalize this result by saying that the photon's energy is lowered through its climbing of the gravitational potential.
+
+\mfig{figures/tikz/fig22_2.tex}{A plot of $\omega_R$ against $R$ for $R > 2M$.}{fig:22.2}
+
+\begin{grtip}[Summary of trajectory tools]
+\begin{itemize}
+  \item For massive particles, $\bm{u}\cdot\bm{u} = -1$.
+  \item For photons, $\bm{u}\cdot\bm{u} = 0$. The interval $\mathrm{d}s = 0$ on the world line provides a useful constraint.
+  \item Killing rule: if the metric components are independent of variable $x^\alpha$, the component $u_\alpha$ is conserved along a geodesic.
+  \item Coordinate velocity:
+  \[\frac{\mathrm{d}x^i}{\mathrm{d}t} = \frac{\mathrm{d}x^i}{\mathrm{d}\tau}\frac{\mathrm{d}\tau}{\mathrm{d}t} = \frac{1}{u^0}\frac{\mathrm{d}x^i}{\mathrm{d}\tau}.\]
+\end{itemize}
+\end{grtip}
+
+\section{Motion in Schwarzschild spacetime}
+
+We now turn to the motion of massive particles in the Schwarzschild geometry.\footnote{The approach described here is covered in many books, but beware that conventions for defining some of the terms differ. We follow the approach and notation used in Hartle.} It might be assumed that we need to solve the full geodesic equation to understand the motion of particles and photons. Fortunately for us, the only ingredients needed are the constants of the motion given by the Killing vectors, and the velocity identity $\bm{u}\cdot\bm{u} = -1$.
+
+\begin{example}
+For simplicity, we assume motion in the equatorial plane of the geometry, which is to say that we fix $\theta = \pi/2$ and so $u^\theta = 0$. To analyse the motion of a particle we start by using the velocity identity $\bm{u}\cdot\bm{u} = g_{\mu\nu} u^\mu u^\nu = -1$, to write
+\begin{equation}
+-\left(1 - \frac{2M}{r}\right)(u^t)^2 + \left(1 - \frac{2M}{r}\right)^{-1}(u^r)^2 + r^2(u^\phi)^2 = -1.
+\end{equation}
+This can be rewritten using the conserved quantities $\tilde{E}$ and $\tilde{L}$ as
+\begin{equation}
+-\left(1 - \frac{2M}{r}\right)^{-1}\tilde{E}^2 + \left(1 - \frac{2M}{r}\right)^{-1}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 + \frac{\tilde{L}^2}{r^2} = -1.
+\end{equation}
+A little massaging of the above expression gives
+\begin{equation}
+\frac{\tilde{E}^2 - 1}{2} = \frac{1}{2}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 + \frac{1}{2}\left[\left(1 - \frac{2M}{r}\right)\left(1 + \frac{\tilde{L}^2}{r^2}\right) - 1\right].
+\end{equation}
+Now we introduce a new constant energy-like variable,\footnote{Particles coming in from infinity have $\tilde{E} > 1$ and so have effective energy $\mathcal{E} > 0$.} $\mathcal{E} = (\tilde{E}^2 - 1)/2$, and define an effective potential for motion in the Schwarzschild geometry:
+\begin{equation}
+V_{\mathrm{eff}}(r) = \frac{1}{2}\left[\left(1 - \frac{2M}{r}\right)\left(1 + \frac{\tilde{L}^2}{r^2}\right) - 1\right] = -\frac{M}{r} + \frac{\tilde{L}^2}{2r^2} - \frac{M\tilde{L}^2}{r^3},
+\end{equation}
+and we end up with the familiar equation $\mathcal{E} = \frac{1}{2}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 + V_{\mathrm{eff}}(r)$.
+\end{example}
+
+The result of the last example is that the motion of a massive particle obeys the effective-potential equation
+\begin{equation}
+\mathcal{E} = \frac{1}{2}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 + V_{\mathrm{eff}}(r),
+\label{eq:22.22}
+\end{equation}
+with $\mathcal{E} = (\tilde{E}^2 - 1)/2$ and
+\begin{equation}
+V_{\mathrm{eff}}(r) = -\frac{M}{r} + \frac{\tilde{L}^2}{2r^2} - \frac{M\tilde{L}^2}{r^3}.
+\end{equation}
+This is similar to the equation for motion in an effective potential that we saw\footnote{The Newtonian version has $V_{\mathrm{eff}}(r) = -\frac{M}{r} + \frac{\tilde{L}^2}{2r^2}$. The relativistic version has an extra term with a $1/r^3$ dependence.} in Chapter~20 for Newtonian motion. The potential for the Schwarzschild geometry is shown in Fig.~\ref{fig:22.3}. Compared to the Newtonian potential, this one has more structure: specifically, with increasing $r$, an initial increase in $V_{\mathrm{eff}}$ to a maximum, followed by behaviour that looks similar to its Newtonian cousin. This new structure leads to the richness of the new trajectories allowed by relativity.
+
+\mfig{figures/tikz/fig22_3.tex}{The relativistic effective potential for a particle (solid line, with $\tilde{L}/M = 4.3$), compared to the Newtonian one (dotted line).}{fig:22.3}
+
+\begin{example}
+We can restore factors of $c$ and $G$ to find
+\begin{equation}
+V_{\mathrm{eff}} = \frac{1}{c^2}\left(-\frac{GM}{r} + \frac{\tilde{L}^2}{2r^2} - \frac{GM\tilde{L}^2}{c^2 r^3}\right).
+\end{equation}
+Now define the non-relativistic, Newtonian energy $E_{\mathrm{N}}$ via
+\begin{equation}
+\tilde{E} = \frac{mc^2 + E_{\mathrm{N}}}{mc^2}.
+\end{equation}
+This allows us to write
+\begin{equation}
+E_{\mathrm{N}} = \frac{m}{2}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 + \frac{L^2}{2mr^2} - \frac{GMm}{r} - \frac{GML^2}{mc^2 r^3},
+\label{eq:22.26}
+\end{equation}
+where $L = m\tilde{L}$. We conclude that the usual Newtonian energy equation is augmented at order $1/c^2$ by the relativistic $1/r^3$ term.
+\end{example}
+
+\begin{grtip}[Stationary observer vielbein]
+For an observer stationary with respect to the coordinate frame:
+\[(\bm{e}_t)^{\hat{t}} = \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}, \quad (\bm{e}_r)^{\hat{r}} = \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}},\]
+\[(\bm{e}_\theta)^{\hat{\theta}} = r, \quad (\bm{e}_\phi)^{\hat{\phi}} = r\sin\theta.\]
+\end{grtip}
+
+We are now in a position to provide a description of the motion. If we are interested in what would be measured by an observer, we will need access to the vielbein components for the Schwarzschild geometry in order to shift into the orthonormal frame of the observer. The vielbein for a stationary observer is given in the margin. It is worth noting that for this observer at infinity, measurements of the $\hat{t}$ and $\hat{r}$ components of a vector will give the coordinate values as both of the relevant vielbein components are unity at infinity.
+
+\section{Example: the radial plunge}
+
+Let's consider a massive particle that starts at rest at infinity and plunges towards a star along a radial line (Fig.~\ref{fig:22.4}). This line is a geodesic.
+
+\mfig{figures/tikz/fig22_4.tex}{The radial plunge.}{fig:22.4}
+
+\begin{example}
+We have immediately that the angular momentum $\tilde{L} = 0$ since the plunge is radial. `At rest at infinity' implies that at a great distance from the gravitating object we have\footnote{At infinity, spacetime is flat and the particle is at rest, so $u^\mu(r = \infty) = (1,0,0,0)$, giving $\tilde{E} = 1$ and $\mathcal{E} = (\tilde{E}^2 - 1)/2 = 0$.} $u^t = \mathrm{d}t/\mathrm{d}\tau = 1$ and so, for the duration of the free fall, $\tilde{E} = 1$ and $\mathcal{E} = 0$. The fact that $\tilde{E} = 1$ allows us to pick out, at later times, that
+\begin{equation}
+u^t = \frac{\mathrm{d}t}{\mathrm{d}\tau} = \left(1 - \frac{2M}{r}\right)^{-1}.
+\end{equation}
+The effective energy $\mathcal{E}$ in eqn~\eqref{eq:22.22} for a radial plunge with $\tilde{L} = 0$ and $\mathcal{E} = 0$ gives us an equation of motion
+\begin{equation}
+0 = \frac{1}{2}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 - \frac{M}{r},
+\label{eq:22.28}
+\end{equation}
+which provides us with an expression for the radial velocity $u^r = \mathrm{d}r/\mathrm{d}\tau = -(2M/r)^{\frac{1}{2}}$, where the sign is chosen so that the particle is falling towards the gravitating star. We conclude that the velocity during the fall is given by a vector $\bm{u}$ with components in the coordinate frame of\footnote{There is no mechanism to pick up angular velocity, hence the zeros for the $\theta$ and $\phi$ components.}
+\begin{equation}
+u^\mu = \left(\left(1 - \frac{2M}{r}\right)^{-1}, -\left(\frac{2M}{r}\right)^{\frac{1}{2}}, 0, 0\right).
+\end{equation}
+The vielbein components for this observer's frame can also be computed.\footnote{The falling observer's local frame has $\bm{e}_{\hat{t}} = \bm{u}$, $(\bm{e}_{\hat{\theta}})^\mu = (0,0,1/r,0)$, $(\bm{e}_{\hat{\phi}})^\mu = (0,0,0,1/(r\sin\theta))$, and
+\[(\bm{e}_{\hat{r}})^\mu = \left(-\frac{\sqrt{2M/r}}{1 - 2M/r},\; 1,\; 0,\; 0\right).\]}
+\end{example}
+
+Let's consider how much proper time and coordinate time elapse for the falling particle.
+
+\begin{example}
+First the proper time. We rewrite eqn~\eqref{eq:22.28} as an integral:
+\begin{equation}
+\int_r^0 r^{\frac{1}{2}}\,\mathrm{d}r = -\int_\tau^{\tau_*} (2M)^{\frac{1}{2}}\,\mathrm{d}\tau,
+\end{equation}
+where the negative square root has been chosen for an inward-travelling particle and $\tau_*$ fixes the value of the proper time\footnote{In this section, it is necessary to fix the value of $\tau$ at some value of $r$ in order to fix the integration constant.} at the end of the plunge, when $r = 0$. This can be integrated with the result that
+\begin{equation}
+r(\tau) = \left(\frac{3}{2}\right)^{\frac{2}{3}}(2M)^{\frac{1}{3}}(\tau_* - \tau)^{\frac{2}{3}}.
+\end{equation}
+We can then say that the proper time for a falling astronaut is given by
+\begin{equation}
+\tau(r) = \tau_* - \left(\frac{2}{3}\right)\left(\frac{1}{2M}\right)^{\frac{1}{2}} r^{\frac{3}{2}}.
+\end{equation}
+The variation of $\tau$ with the Schwarzschild radius coordinate $r$ is shown in Fig.~\ref{fig:22.5}. Notice that, from an arbitrary starting value of $r$ it takes a \emph{finite} amount of proper time to reach any value of $r$, as we might expect.
+
+Next, the amount of elapsed coordinate time $t$. Since $(\bm{e}_t)^{\hat{t}} = 1$ at infinity, this is also the time measured by an observer at infinity watching the particle plunge. We have\footnote{A useful quantity to note for computations is the coordinate velocity
+\[\frac{\mathrm{d}r}{\mathrm{d}t} = -\left(1 - \frac{2M}{r}\right)\left(\frac{2M}{r}\right)^{\frac{1}{2}}.\]
+The magnitude of this quantity is the coordinate escape velocity of a particle, as discussed in the exercises.}
+\begin{equation}
+\frac{\mathrm{d}t}{\mathrm{d}r} = \frac{\mathrm{d}t}{\mathrm{d}\tau}\frac{\mathrm{d}\tau}{\mathrm{d}r} = \frac{u^t}{u^r} = -\left(\frac{2M}{r}\right)^{-\frac{1}{2}}\left(1 - \frac{2M}{r}\right)^{-1}.
+\end{equation}
+This equation can be integrated to give
+\begin{equation}
+t = t_* + 2M\left[-\frac{2}{3}\left(\frac{r}{2M}\right)^{\frac{3}{2}} - 2\left(\frac{r}{2M}\right)^{\frac{1}{2}} + \ln\left|\frac{(r/2M)^{\frac{1}{2}} + 1}{(r/2M)^{\frac{1}{2}} - 1}\right|\right],
+\end{equation}
+where $t_*$ gives the time coordinate when $r = 0$. This function is graphed in Fig.~\ref{fig:22.6}.
+\end{example}
+
+\mfig{figures/tikz/fig22_5.tex}{The evolution of the coordinate $r$ with the proper time $\tau$ for the radial plunge.}{fig:22.5}
+
+\mfig{figures/tikz/fig22_6.tex}{The evolution of the coordinate $r$ with the coordinate time $t$ for the radial plunge. The dotted line shows $r_{\mathrm{S}} = 2M$.}{fig:22.6}
+
+There are some curious facts about the result from the last example: the most notable being that, from the point of view of an observer at infinity, it takes an \emph{infinite} amount of coordinate time for an infalling astronaut to reach $r = 2M$ (but a finite proper time). We will return to this point in Chapter~25.
+
+Finally, let's examine the coordinate velocity of the particle that plunges radially in a Schwarzschild metric.
+
+\begin{example}
+We won't assume the particle starts from rest this time. The velocity identity gives us
+\begin{align}
+-1 = \bm{u}\cdot\bm{u} &= -\left(1 - \frac{2M}{r}\right)(u^t)^2 + \left(1 - \frac{2M}{r}\right)^{-1}(u^r)^2 \nonumber\\
+  &= \left[-\left(1 - \frac{2M}{r}\right) + \left(1 - \frac{2M}{r}\right)^{-1}\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2\right](u^t)^2 \nonumber\\
+  &= \left[-\left(1 - \frac{2M}{r}\right) + \left(1 - \frac{2M}{r}\right)^{-1}\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2\right](u_t)^2\left(1 - \frac{2M}{r}\right)^{-2},
+\end{align}
+where, in the final line we've written the equation in terms of the constant of the motion $\bm{u}\cdot\bm{\xi} = u_t$. Solving for $(\mathrm{d}r/\mathrm{d}t)^2$ we find
+\begin{equation}
+\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2 = \left(1 - \frac{2M}{r}\right)^2\left[1 - \left(1 - \frac{2M}{r}\right)\frac{1}{(u_t)^2}\right].
+\end{equation}
+This coordinate velocity vanishes as the particle approaches $r = 2M$ (Fig.~\ref{fig:22.7}).
+
+What does a stationary observer determine as the coordinate velocity? We shift to the orthonormal frame using the vielbein. Remember that for 1-forms like $\mathrm{d}t$ and $\mathrm{d}r$ we have $\bm{\omega}^{\hat{\mu}} = (\bm{e}_\mu)^{\hat{\mu}}\bm{\omega}^\mu$. We find
+\begin{align}
+\mathrm{d}\hat{t} &= \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}\mathrm{d}t, \nonumber\\
+\mathrm{d}\hat{r} &= \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}}\mathrm{d}r.
+\end{align}
+We therefore obtain that the stationary observer observes a plunge with a velocity
+\begin{equation}
+\frac{\mathrm{d}\hat{r}}{\mathrm{d}\hat{t}} = \left(1 - \frac{2M}{r}\right)^{-1}\frac{\mathrm{d}r}{\mathrm{d}t}.
+\end{equation}
+Irrespective of $u_t$, and hence the initial velocity, this locally measured velocity approaches unity or, in real units, the speed of light, as $r \to 2M$ (Fig.~\ref{fig:22.7}).
+\end{example}
+
+\mfig{figures/tikz/fig22_7.tex}{Example evolution of the coordinate velocity $v = \mathrm{d}r/\mathrm{d}t$ with radial coordinate $r$ for the radial plunge (solid line). The dashed line shows the velocity $\hat{v} = \mathrm{d}\hat{r}/\mathrm{d}\hat{t}$ measured by a stationary observer.}{fig:22.7}
+
+Using only the velocity identity and the conservation of energy and angular momentum, we have shown a number of curious relativistic effects in a particle's motion. We'll pick up these points in a few chapters' time. In the next chapter, we turn to orbits.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item Motion in the Schwarzschild geometry can often be computed using the velocity $\bm{u}$, subject to the constraint that $\bm{u}\cdot\bm{u} = -1$. The constants of the motion $\tilde{E}$ and $\tilde{L}$ follow from the independence of the metric components from coordinates $t$ and $\phi$.
+  \item The effective potential method allows motion to be analysed in terms of a relativistic $V_{\mathrm{eff}}$.
+  \item A particle that plunges from rest at infinity has $\mathcal{E} = 0$ and a velocity $\bm{u}$ with components
+  \[u^\mu = \left(\left(1 - \frac{2M}{r}\right)^{-1}, -\left(\frac{2M}{r}\right)^{\frac{1}{2}}, 0, 0\right).\]
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Consider the acceleration $\bm{a} = \nabla_{\bm{u}}\bm{u}$. By the geodesic equation, the components of the acceleration $a^\mu = u^\alpha u^{\mu}{}_{;\alpha}$ vanish in free fall.
+\begin{enumerate}
+  \item[(a)] What are the components of the acceleration for a particle at rest in a static gravitational field with metric components $g_{\mu\nu}$?
+  \item[(b)] What are the components of the acceleration of a particle at rest at a fixed value of $r$, in a Schwarzschild coordinate system?
+  \item[(c)] What is the proper acceleration $\alpha$ (i.e.\ the acceleration measured in the frame of the particle)?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Although we have used a variety of shortcuts to compute the equations of motion, the same information is available from the geodesic equation.
+\begin{enumerate}
+  \item[(a)] Compute the components of the geodesic equation for the Schwarzschild geometry with line element given in the form of eqn~\eqref{eq:22.2}.
+  \item[(b)] How do these expressions simplify for motion in the plane with $\theta = \pi/2$?
+  \item[(c)] Show that the equation of motion for the $r$ coordinate is consistent with eqn~\eqref{eq:22.22}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Derive eqn~\eqref{eq:22.16} using the vielbein components, and the fact that $p_t$ is conserved on the geodesic.
+\end{exercise}
+
+\begin{exercise}
+Verify eqn~\eqref{eq:22.26} in the Newtonian limit.
+\end{exercise}
+
+\begin{exercise}
+A stationary observer on the surface of a spherical mass $M$ of radius $R$ launches a projectile at its escape velocity. It does not experience any force during its motion and so it follows a geodesic.
+\begin{enumerate}
+  \item[(a)] What is the escape velocity of the projectile measured in the observer's rest frame?
+  \item[(b)] What is the energy of the projectile as measured by the observer?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\textbf{Gravitational clock effect:} Consider the Schwarzschild geometry describing the gravitational field of the Earth, which is rotating on its axis with angular velocity $\omega$.
+\begin{enumerate}
+  \item[(a)] For an observer at rest on the Earth's surface at the equator, show that the proper time interval is given approximately by
+  \[\mathrm{d}\tau_1 \approx \left(1 - \frac{M}{r} - \frac{r^2\omega^2}{2}\right)\mathrm{d}t.\]
+  \item[(b)] Now consider a second observer who flies eastward around the equator with velocity $v$ at height $h$, who measures a proper time interval such that
+  \[\mathrm{d}\tau_1 - \mathrm{d}\tau_2 \approx \left[-\frac{Mh}{r^2} + \frac{(2r\omega + v)v}{2}\right]\mathrm{d}t.\]
+  \item[(c)] Define $\Delta = (\mathrm{d}\tau_1 - \mathrm{d}\tau_2)/\mathrm{d}\tau_1$ and estimate this quantity for an eastward flight around the Earth.
+  \item[(d)] Contrast the value of $\Delta$ for a similar flight in a westward direction.
+\end{enumerate}
+\emph{This experiment was carried out in the early 1970s by Hafele and Keating, whose results were consistent with this prediction.}
+\end{exercise}
+
+\begin{exercise}
+Two observers start on the same radial line in the Schwarzschild geometry, one at rest at $r_1$ and another at rest at $r_2 > r_1$. At $t = 0$, the observer at $r_2$ begins to fall freely. What is the relative velocity of the observers as they meet?
+
+\emph{Hint: Recall from Chapter~2 that $\gamma$ corresponding to the instantaneous relative velocity $v_{\mathrm{rel}}$ can be found by taking the dot product of two observers' velocity vectors: $-\gamma(v_{\mathrm{rel}}) = \bm{u}\cdot\bm{v}$.}
+\end{exercise}

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.8, >=stealth, font=\scriptsize]
+  % Expanding hyperbolic bowl representing Universe 7 (k=-1, Lambda=0)
+  \draw[thick, blue!70!black] (0,0) to[out=15,in=-105] (1.5,2.6);
+  \draw[thick, blue!70!black] (0,0) to[out=165,in=-75] (-1.5,2.6);
+  \fill (0,0) circle (1.8pt);
+  \foreach \y/\r in {0.8/0.78, 1.7/1.18, 2.6/1.5} {
+    \draw[thick, red!60!black] (-\r,\y) arc (180:360:{\r} and 0.28);
+    \draw[dashed, red!35] (\r,\y) arc (0:180:{\r} and 0.28);
+  }
+  \draw[->, thick] (1.3,0.45) -- (1.72,1.45) node[midway, right=1pt, rotate=65] {\itshape time};
+\end{tikzpicture}

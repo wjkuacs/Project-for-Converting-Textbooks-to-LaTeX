@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.64, font=\scriptsize]
+  % Penrose diagram for Kerr black hole (regions I, II, III with ring singularity bypassed)
+  \def\h{1.45}
+  % Two stacked repeating units
+  \foreach \yoff in {0, 2.9} {
+    % Diamond boundaries
+    \draw[thick] (0,\yoff) -- (\h,\yoff+\h) -- (2*\h,\yoff) -- (\h,\yoff-\h) -- cycle;
+    \draw[thick] (0,\yoff) -- (-\h,\yoff+\h) -- (-2*\h,\yoff) -- (-\h,\yoff-\h) -- cycle;
+    % Dotted r_+ and dot-dashed r_-
+    \draw[dotted, thick] (-\h,\yoff-\h) -- (\h,\yoff+\h);
+    \draw[dotted, thick] (-\h,\yoff+\h) -- (\h,\yoff-\h);
+    % Dashed constant-r curves
+    \draw[gray!70, dashed, thin] (\h,\yoff-\h) .. controls (1.35*\h,\yoff) .. (\h,\yoff+\h);
+    \draw[gray!70, dashed, thin] (-\h,\yoff-\h) .. controls (-1.35*\h,\yoff) .. (-\h,\yoff+\h);
+    \node[fill=white, inner sep=0.6pt] at (\h,\yoff) {I};
+    \node[fill=white, inner sep=0.6pt] at (-\h,\yoff) {I};
+    \node[above right, font=\tiny] at (1.5*\h,\yoff+0.5*\h) {$\mathscr{I}^+$};
+    \node[below right, font=\tiny] at (1.5*\h,\yoff-0.5*\h) {$\mathscr{I}^-$};
+  }
+  % Region II & III connectors
+  \node[fill=white, inner sep=0.6pt] at (0, 1.45) {II};
+  \node[fill=white, inner sep=0.6pt] at (0, 4.35) {II};
+  \node[fill=white, inner sep=0.6pt] at (-0.6, 2.2) {III};
+  \node[fill=white, inner sep=0.6pt] at (0.6, 2.2) {III};
+  \draw[dash dot, thick] (-\h, 1.45) -- (0, 2.9) -- (\h, 1.45);
+  \draw[thick] (-\h, 1.45) .. controls (-0.85*\h, 2.2) .. (-\h, 2.9);
+  \draw[thick] (\h, 1.45) .. controls (0.85*\h, 2.2) .. (\h, 2.9);
+\end{tikzpicture}

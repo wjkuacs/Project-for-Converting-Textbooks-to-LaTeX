@@ -1,0 +1,307 @@
+\chapter{The Schwarzschild geometry}
+\label{ch:schwarzschild}
+
+\begin{quote}
+\itshape
+As you see the war treated me kindly enough, in spite of heavy gunfire, to allow me to get away from it all and take this walk in the land of your ideas.
+\begin{flushright}
+--- Karl Schwarzschild (1873--1916) in a 1915 letter to Einstein
+\end{flushright}
+\end{quote}
+
+After Einstein wrote down the field equation of general relativity he did not expect it to admit exact solutions owing to its complexity. He himself used an approximate solution in his 1915 article about the perihelion of Mercury. It therefore came as something of a surprise when Einstein received a letter from Karl Schwarzschild at the end of 1915 detailing a rather simple exact solution.\footnote{In 1915, Schwarzschild started suffering from pemphigus, a rare autoimmune skin disease that likely led to his death in 1916. The name Schwarzschild literally means `black shield' rather than `black child', in any case.} Schwarzschild was, despite being over forty years old, then serving as a soldier in World War~I and carried out his work while at the Russian front.
+
+The Schwarzschild solution is a solution of the Einstein field equation for the geometry \emph{outside} a spherically symmetric, gravitating mass distribution. (We will find that the solution inside a mass distribution is different.) The Schwarzschild solution gives us a useful metric tensor that we will use to describe the spacetime outside stars and black holes, along with the motion of objects orbiting these bodies. First, the answer: the Schwarzschild metric line element for the space outside a static, spherically symmetric gravitating body of mass $M$ at the origin of a set of coordinates $(t,r,\theta,\phi)$ is written as\footnote{Our choice of units in this part of the book is $G = c = 1$. To obtain real-world units in the metric substitute $M \to GM/c^2$ and $t \to ct$.}
+\begin{equation}
+\mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+Notable features of this line element include: (i)~it is \textbf{static}: none of the components\footnote{The non-zero components of the metric tensor are
+\[g_{tt} = -\left(1 - \frac{2M}{r}\right), \quad g_{rr} = \left(1 - \frac{2M}{r}\right)^{-1}, \quad g_{\theta\theta} = r^2, \quad g_{\phi\phi} = r^2\sin^2\theta.\]} $g_{\mu\nu}$ of the metric field depend on time; (ii)~it is \textbf{asymptotically flat}: as $r \to \infty$ it looks like the Minkowski metric; and (iii)~it appears badly behaved at the origin, and also when $r = 2M$, where the second term becomes singular. One additional reason why this line element is so special is that \textbf{Birkhoff's theorem}\footnote{George David Birkhoff (1884--1944). Birkhoff's theorem says that any spherically symmetric solution of the vacuum field equations must be static and asymptotically flat.} tells us that any spherically symmetric solution to the Einstein equation outside a gravitating object (they don't need to be static, for example) will be identical to Schwarzschild's static solution.
+
+In this chapter, we will examine where the Schwarzschild solution comes from, and how we justify its form. Our results will be useful in the later chapters in this part of the book, where we will apply the metric and use the curvature tensor to examine motion such as orbits and objects like black holes.\footnote{We'll postpone examining the light-cone structure of this metric field until then.}
+
+\begin{grtip}[SI units]
+In non-natural units, the Schwarzschild metric is given by
+\[\mathrm{d}s^2 = -\left(1 - \frac{2GM}{c^2 r}\right)c^2\mathrm{d}t^2 + \left(1 - \frac{2GM}{c^2 r}\right)^{-1}\mathrm{d}r^2 + r^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2).\]
+Note that, unlike the coordinate systems we met in the previous part of the book, Schwarzschild coordinates are not comoving, since $g_{tt,r} \neq 0$. Physically, this is because the Schwarzschild coordinates privilege the rest frame of the spherically symmetric mass distribution that acts as the source of the curvature.
+\end{grtip}
+
+\section{Justifying the solution}
+
+We seek a solution to the Einstein equation for a static, spherically symmetric mass distribution centred on the origin of a set of spherical coordinates $(t,r,\theta,\phi)$. Although, as we have discussed, the names of these components have no intrinsic metric significance, it will be helpful to give them some temporarily in an effort to make sensible assumptions. We start by assuming that the metric field $\bm{g}$ is static. This means that intervals between events are time independent and so components obey $\partial g_{\alpha\beta}/\partial t = 0$. We assume that the spherical symmetry means that world lines of constant $r,\theta$ and $\phi$ are orthogonal to $t = (\mathrm{const.})$ hypersurfaces. We also assume asymptotic flatness, which is to say that as $r \to \infty$, we must have flat spacetime (that is, the gravitational forces vanish at infinity).
+
+A good place to start is therefore with spherically symmetric, flat spacetime, which obeys the above assumptions and has a metric line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{d}r^2 + r^2\mathrm{d}\Omega^2,
+\end{equation}
+where $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$. The simplest way to proceed is then to guess that these components assume different values close to the gravitating object, subject to obeying the constraints of the previous paragraph. Owing to spherical symmetry, the new components can only depend on the radius coordinate $r$ and so we write an expression with three functions:
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{e}^{2\Phi(r)}\mathrm{d}t^2 + \mathrm{e}^{2\Lambda(r)}\mathrm{d}r^2 + R(r)^2\mathrm{d}\Omega^2.
+\end{equation}
+We can immediately restrict the number of variables from three to two. This is because we can simply reinterpret $R(r)$ as the $r$ coordinate and restate the other functions.\footnote{Recall our slogan that coordinates have no intrinsic significance in the metric field, so one radius-like variable is just as good as another.} So we have a general line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{e}^{2\Phi(r)}\mathrm{d}t^2 + \mathrm{e}^{2\Lambda(r)}\mathrm{d}r^2 + r^2\mathrm{d}\Omega^2,
+\label{eq:21.5}
+\end{equation}
+where we constrain $\Phi(\infty) = \Lambda(\infty) = 0$.
+
+Expressions for $\Phi(r)$ and $\Lambda(r)$ will come from linking the line element in eqn~\eqref{eq:21.5} to the physics of gravitating objects, which we do below. However, we can immediately gain an insight into the function $\Phi(r)$ by comparison with the weak-field metric, which has a line element, expressed in spherical coordinates, of
+\begin{equation}
+\mathrm{d}s^2 = -(1 + 2\Phi)\,\mathrm{d}t^2 + \mathrm{d}r^2 + r^2\mathrm{d}\Omega^2,
+\end{equation}
+where $\Phi$ is the Newtonian gravitational potential. In eqn~\eqref{eq:21.5}, we observe that in the limit of small $\Phi$ we have that $-\mathrm{e}^{2\Phi} \approx -(1 + 2\Phi)$, suggesting that this is the same gravitational potential $\Phi$ that features in the weak-field metric.\footnote{This also provides us with an operational definition of when a field can be characterized as being weak (i.e.\ restoring factors, we want $2|\Phi|/c^2 \ll 1$).}
+
+Now that we have, in eqn~\eqref{eq:21.5}, a candidate metric, we can feed it through the Einstein field equation $\bm{G} = 8\pi\bm{T}$. This allows us to discover that the metric does indeed solve the problem and also how to provide expressions for $\Phi$ and $\Lambda$ in terms of physically meaningful quantities.
+
+\section{Components of the Riemann tensor}
+
+We start by finding the left-hand side of the Einstein field equation. This involves finding the curvature tensor $\bm{R}$ for the metric field in eqn~\eqref{eq:21.5} and then generating the Einstein tensor $\bm{G}$. The components of $\bm{R}$ can be generated in a number of ways. To maximize simplicity, we will work in the orthonormal frame.\footnote{Remember that one advantage of this is that components can be raised and lowered with the Minkowski tensor $\bm{\eta}$. The vielbein components for observers in the stationary orthonormal frame are
+\[(\bm{e}_t)^{\hat{t}} = \mathrm{e}^{\Phi}, \quad (\bm{e}_r)^{\hat{r}} = \mathrm{e}^{\Lambda}, \quad (\bm{e}_\theta)^{\hat{\theta}} = r, \quad (\bm{e}_\phi)^{\hat{\phi}} = r\sin\theta.\]
+In the Schwarzschild case, we can safely call the observer in this frame stationary, since they are stationary relative to the mass at the origin.}
+
+\begin{example}
+Written in its general form, the spherically symmetric metric line element looks like
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{e}^{2\Phi}\mathrm{d}t^2 + \mathrm{e}^{2\Lambda}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr),
+\end{equation}
+where $\Phi$ and $\Lambda$ are functions of $r$ only. Feeding this into the equations to find the components of the Riemann tensor, we obtain\footnote{See the exercises at the end of Chapter~11 and also Chapter~36.}
+\begin{align}
+R^{\hat{t}\hat{r}}{}_{\hat{t}\hat{r}} &= E, & R^{\hat{t}\hat{\theta}}{}_{\hat{t}\hat{\theta}} &= \bar{E}, & R^{\hat{t}\hat{\phi}}{}_{\hat{t}\hat{\phi}} &= \bar{E}, \nonumber\\
+R^{\hat{\theta}\hat{\phi}}{}_{\hat{\theta}\hat{\phi}} &= F, & R^{\hat{r}\hat{\phi}}{}_{\hat{r}\hat{\phi}} &= \bar{F}, & R^{\hat{r}\hat{\theta}}{}_{\hat{r}\hat{\theta}} &= \bar{F},
+\end{align}
+where
+\begin{align}
+E &= -\mathrm{e}^{-2\Lambda}\bigl(\Phi'' + (\Phi')^2 - \Phi'\Lambda'\bigr), \nonumber\\
+\bar{E} &= -\frac{1}{r}\mathrm{e}^{-2\Lambda}\Phi', \nonumber\\
+F &= \frac{1}{r^2}\bigl(1 - \mathrm{e}^{-2\Lambda}\bigr), \nonumber\\
+\bar{F} &= \frac{1}{r}\mathrm{e}^{-2\Lambda}\Lambda',
+\end{align}
+and we have used the dash notation for derivatives with respect to $r$.
+
+These components of the Riemann tensor $\bm{R}$ give us the non-zero components of the Einstein tensor:\footnote{The simplest way to compute these is to use the useful rules
+\[G^0{}_0 = -(R^{12}{}_{12} + R^{23}{}_{23} + R^{31}{}_{31}),\]
+\[G^1{}_1 = -(R^{02}{}_{02} + R^{03}{}_{03} + R^{23}{}_{23}),\]
+\[G^0{}_1 = R^{02}{}_{12} + R^{03}{}_{13}, \qquad G^1{}_2 = R^{10}{}_{20} + R^{13}{}_{23},\]
+where other components can be found using cyclic permutations (see Exercise~21.3).}
+\begin{align}
+G^{\hat{t}}{}_{\hat{t}} &= -G_{\hat{t}\hat{t}} = -(F + 2\bar{F}), \nonumber\\
+G^{\hat{r}}{}_{\hat{r}} &= G_{\hat{r}\hat{r}} = -(F + 2\bar{E}), \nonumber\\
+G^{\hat{\theta}}{}_{\hat{\theta}} &= G^{\hat{\phi}}{}_{\hat{\phi}} = -(E + \bar{E} + \bar{F}).
+\label{eq:21.10}
+\end{align}
+Note that $\bm{G}$ will vanish outside a mass distribution, although we can have curvature (i.e.\ non-zero $\bm{R}$) in this region. The tensor $\bm{G}$ is zero here because the Einstein equation forces $\bm{G}$ to be proportional to the energy-momentum tensor $\bm{T}$, which itself vanishes in the vacuum.
+\end{example}
+
+This gives us the left-hand (geometrical) side of the Einstein equation. In the next section, we look at the right-hand (physical) side.
+
+\section{A gravitating object}
+
+Now for the right-hand side of the Einstein equation. We make a spherically symmetric distribution of static perfect fluid so that, in the orthonormal frame, the inside of the mass distribution is described by $T^{\hat{\mu}\hat{\nu}} = \mathrm{diag}(\rho,p,p,p)$,\footnote{That is, in the orthonormal frame with basis vectors $\bm{e}_{\hat{t}}, \bm{e}_{\hat{r}}, \bm{e}_{\hat{\theta}}, \bm{e}_{\hat{\phi}}$, we have $T^{\hat{\mu}\hat{\nu}} = \mathrm{diag}(\rho,p,p,p)$.} where $\rho$ is the mass density and $p$ is the pressure. We'll take the total mass of the distribution giving rise to the metric to be $M$, and stipulate that the mass distribution stretches out to some maximum radius $r = R$. Outside this radius there is no matter and so the components of $\bm{T}$ must vanish locally.
+
+The function $\Lambda(r)$ can be determined by considering the $\hat{t}\hat{t}$th component of the Einstein equation. We have, from the previous section, that $G_{\hat{t}\hat{t}} = 8\pi T_{\hat{t}\hat{t}}$ can be written as
+\begin{equation}
+\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\bigl[r(1 - \mathrm{e}^{-2\Lambda})\bigr] = 8\pi\rho.
+\end{equation}
+We will see very shortly that it makes sense to call the quantity in the square brackets $2m(r)$, which is to say\footnote{This implies that $\mathrm{e}^{2\Lambda} = \bigl(1 - \frac{2m(r)}{r}\bigr)^{-1}$.}
+\begin{equation}
+r\bigl(1 - \mathrm{e}^{-2\Lambda}\bigr) = 2m(r).
+\end{equation}
+Returning to the Einstein equation, this definition of $m(r)$ gives us
+\begin{equation}
+\frac{2}{r^2}\frac{\mathrm{d}m(r)}{\mathrm{d}r} = 8\pi\rho,
+\end{equation}
+whose solution is
+\begin{equation}
+m(r) = \int_0^r \mathrm{d}r'\,4\pi (r')^2 \rho(r') + m(0).
+\end{equation}
+Since $\rho$ is a density, this expression makes physical sense for a spherically symmetric object if we interpret $m(r)$ to be the mass contained in a sphere of radius $r$.
+
+In order to find $\Phi(r)$, we need only consider the $\hat{r}\hat{r}$ component of the Einstein equation, which gives us
+\begin{equation}
+-\frac{1}{r^2} + \frac{1}{r^2}\mathrm{e}^{-2\Lambda} + \frac{2}{r}\mathrm{e}^{-2\Lambda}\frac{\mathrm{d}\Phi}{\mathrm{d}r} = G_{\hat{r}\hat{r}} = 8\pi p.
+\label{eq:21.17}
+\end{equation}
+Substituting for $\Lambda$ with $m(r)$, this expression becomes\footnote{In the Newtonian limit, the potential becomes $\frac{\mathrm{d}\Phi}{\mathrm{d}r} = \frac{m}{r^2}$, as we might expect.}
+\begin{equation}
+\frac{\mathrm{d}\Phi}{\mathrm{d}r} = \frac{m(r) + 4\pi r^3 p}{r[r - 2m(r)]}.
+\label{eq:21.19}
+\end{equation}
+This looks complicated, but if we concentrate on the field \emph{outside} of the mass distribution, where $p = 0$, then we can solve eqn~\eqref{eq:21.19} straightforwardly. In the region $r > R$, we deduce that the mass function $m(r > R)$ must be constant. This constant must, of course, be the total mass $M$ and so we exchange $m(r)$ for $M$, set $p = 0$ and write an expression valid outside the mass distribution:
+\begin{equation}
+\frac{\mathrm{d}\Phi}{\mathrm{d}r} = \frac{M}{r(r - 2M)}.
+\end{equation}
+The solution to the latter expression is\footnote{This gives us $\mathrm{e}^{2\Phi(r)} = \left(1 - \frac{2M}{r}\right)$.}
+\begin{equation}
+\Phi(r) = \frac{1}{2}\ln\left(1 - \frac{2M}{r}\right) \qquad (\text{outside the mass}).
+\end{equation}
+The resulting expressions for $\mathrm{e}^{2\Lambda}$ and $\mathrm{e}^{2\Phi}$ justify the form of the Schwarzschild line element outside a gravitating body:\footnote{In a letter to Schwarzschild in 1916, Einstein wrote ``I had not expected that one could formulate the exact solution of the problem so simply. The analytical treatment of the problem seems to me to be excellent.''}
+\begin{equation}
+\mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+
+\begin{grtip}[Schwarzschild connection coefficients]
+Where a dash denotes a derivative with respect to $r$ (see Exercise~9.7):
+\[\Gamma^t{}_{rt} = \Phi', \quad \Gamma^r{}_{tt} = \Phi'\mathrm{e}^{2\Phi - 2\Lambda},\]
+\[\Gamma^r{}_{rr} = \Lambda', \quad \Gamma^r{}_{\theta\theta} = -r\mathrm{e}^{-2\Lambda},\]
+\[\Gamma^r{}_{\phi\phi} = -r\mathrm{e}^{-2\Lambda}\sin^2\theta,\]
+\[\Gamma^\theta{}_{r\theta} = \Gamma^\phi{}_{r\phi} = \frac{1}{r},\]
+\[\Gamma^\theta{}_{\phi\phi} = -\sin\theta\cos\theta, \quad \Gamma^\phi{}_{\theta\phi} = \cot\theta.\]
+\end{grtip}
+
+\begin{example}
+Substituting the more familiar variables $M$ and $r$, we find
+\begin{align}
+\Phi &= \frac{1}{2}\ln\left(1 - \frac{2M}{r}\right), & \Phi' &= \frac{M}{r(r - 2M)}, & \Phi'' &= \frac{-2M(r - M)}{r^2(r - 2M)^2}, \nonumber\\
+\Lambda &= \frac{1}{2}\ln\left(\frac{r}{r - 2M}\right), & \Lambda' &= \frac{-M}{r(r - 2M)},
+\end{align}
+and also
+\begin{align}
+E &= \frac{2M}{r^3}, & \bar{E} &= -\frac{M}{r^3}, \nonumber\\
+F &= \frac{2M}{r^3}, & \bar{F} &= -\frac{M}{r^3}.
+\label{eq:21.25}
+\end{align}
+In terms of the familiar variables $M$ and $r$, the useful components of the Riemann curvature tensor are\footnote{Achieved by lowering indices using the Minkowski tensor (i.e.\ lowering a $\hat{t}$ gives a minus sign, lowering everything else has no effect).}
+\begin{align}
+R_{\hat{t}\hat{r}\hat{t}\hat{r}} &= -\frac{2M}{r^3}, & R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}} &= \frac{M}{r^3}, & R_{\hat{t}\hat{\phi}\hat{t}\hat{\phi}} &= \frac{M}{r^3}, \nonumber\\
+R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} &= \frac{2M}{r^3}, & R_{\hat{r}\hat{\phi}\hat{r}\hat{\phi}} &= -\frac{M}{r^3}, & R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} &= -\frac{M}{r^3}.
+\end{align}
+We also observe that components of $\bm{G}$ vanish as they must, since we're in a region with $\rho = p = 0$ and so $0 = 8\pi\bm{T} = \bm{G}$.
+\end{example}
+
+\begin{example}
+The arguments in this section can also be used to derive the \textbf{Tolman--Oppenheimer--Volkoff (TOV) equations}\footnote{Richard C.~Tolman (1881--1948), J.~Robert Oppenheimer (1904--1967), and George Volkoff (1914--2000).} that describe the structure of a static, spherical perfect fluid, and which therefore provide us with a relativistic model of a star. Starting with the stress-energy tensor for a perfect fluid, we can use $\bm{\nabla}\cdot\bm{T} = 0$ to show\footnote{See Exercise~39.5.} that in the Schwarzschild geometry
+\begin{equation}
+\frac{\partial p}{\partial r} + (p + \rho)\frac{\partial\Phi}{\partial r} = 0.
+\end{equation}
+This equation can be combined with eqn~\eqref{eq:21.19} to give the first TOV equation:
+\begin{equation}
+\frac{\partial p}{\partial r} = -\frac{[p(r) + \rho(r)][m(r) + 4\pi r^3 p(r)]}{r^2\bigl[1 - \frac{2m(r)}{r}\bigr]}.
+\end{equation}
+The second TOV equation gives us a quantity to be interpreted as the mass:
+\begin{equation}
+m(r) = 4\pi \int_0^r \mathrm{d}r'\,(r')^2 \rho(r'),
+\end{equation}
+where we have fixed the integration constant $m(0) = 0$. The solution to these equations requires a choice of equation of state (that is, a link between $p$ and $\rho$). They are generally integrated numerically from the origin outwards until $p(r = R) = 0$, which we take to give the surface of the star, with $m(R)$ giving us the stellar mass.
+\end{example}
+
+To interpret the first TOV equation it can be rewritten as
+\begin{equation}
+4\pi r^2\,\mathrm{d}p(r) = -\frac{m(r)\,\mathrm{d}m}{r^2}\left[1 + \frac{p(r)}{\rho(r)}\right]\left[1 + \frac{4\pi r^3 p(r)}{m(r)}\right]\left[1 - \frac{2m(r)}{r}\right]^{-1}.
+\end{equation}
+The first term on the right is the Newtonian prediction\footnote{As examined in the exercises, the Newtonian prediction for hydrostatic equilibrium is $4\pi r^2\,\mathrm{d}p = -\frac{m\,\mathrm{d}m}{r^2}$.} with the remaining terms giving the relativistic corrections. In low-mass stars, the largest contribution to $\rho$ is from baryons (i.e.\ nuclear matter), which don't contribute significantly to the pressure (which turns out to be provided by electrons). This means $p/\rho \approx 0$ and $p/m \approx 0$, so that the relativistic corrections are not large. In larger stars, the pressure and energy density increase the right-hand side of the equation, steepening the pressure gradient. This ultimately causes the radius of large stars to be reduced compared to the prediction of Newtonian physics.
+
+\begin{grtip}[Stellar evolution]
+Stars are formed from gas clouds that collapse under gravity until reaching equilibrium where collapse is balanced by outward radiation pressure from nuclear fusion of hydrogen in the core. Once exhausted, stars of $\sim 1 M_\odot$ collapse to white dwarfs supported by electron degeneracy pressure. Above $\sim 1.5 M_\odot$ (Chandrasekhar limit), electron degeneracy fails and electrons/protons fuse into neutrons, forming neutron stars (observed as pulsars, discovered by Jocelyn Bell Burnell in 1967). Even more massive remnants form black holes (Chapter~25).
+\end{grtip}
+
+\section{The meaning of the coordinates}
+
+In general relativity, coordinates have no intrinsic metric significance. However, we can relate the coordinates to quantities of interest in describing stars and black holes. This is our next task.
+
+\begin{example}
+Let's consider a circle in the equatorial plane ($\theta = \pi/2$) at an instant in time ($\mathrm{d}t = 0$). We then have
+\begin{equation}
+\mathrm{d}s^2 = r^2\mathrm{d}\phi^2.
+\end{equation}
+Taking a square root and integrating, we find the circumference of the circle is
+\begin{equation}
+C = \int_{\phi=0}^{2\pi} r\,\mathrm{d}\phi = 2\pi r.
+\end{equation}
+We can therefore call $r$ a radius, in that it supplies the correct scaling to work out the circumference of circles. We must be careful, since if we attempt to compute the distance between two events along a radial line, we obtain
+\begin{equation}
+\Delta s = \int_{r_{\mathrm{A}}}^{r_{\mathrm{B}}} \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}}\mathrm{d}r,
+\end{equation}
+which will be greater than $r_{\mathrm{B}} - r_{\mathrm{A}}$. We conclude that $r$ does not give the distance from the origin in the Schwarzschild geometry. Since it does give the radius of circles it is sometimes known as the \textbf{circumferential radial coordinate}.
+
+Next, we turn to the time. We find that the proper time between two events at fixed $(r,\theta,\phi)$ is
+\begin{equation}
+\Delta\tau = \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}\Delta t.
+\end{equation}
+For $r \to \infty$ we have $\Delta\tau = \Delta t$. We conclude that the $t$ coordinate is the time between events as measured by a clock at infinity.\footnote{We will often invoke the observer at infinity, whose proper time $\tau = t$.}
+\end{example}
+
+Now that we have a suitable metric field we can use it to examine the motion that is possible in the curved spacetime that it describes. In the next chapter, we look at general properties of motion in the Schwarzschild geometry before, in Chapter~23, turning to the question of orbits.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item The Schwarzschild geometry refers to static, spherically symmetric spacetime.
+  \item The metric field in the Schwarzschild geometry is given by the Schwarzschild line element
+  \[\mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).\]
+  \item The Schwarzschild metric is static, asymptotically flat and is badly behaved at $r = 0$ and $r = 2M$.
+  \item Birkhoff's theorem says that any spherically symmetric solution to Einstein's equation is identical to the Schwarzschild solution.
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Use the vielbein components to express the components of the energy-momentum tensor $\bm{T}$ for a perfect fluid in a $(t,r,\theta,\phi)$ coordinate system.
+\end{exercise}
+
+\begin{exercise}
+(a)~Verify eqns~\eqref{eq:21.10} using the method suggested in the text.
+
+(b)~Using eqns~\eqref{eq:21.25}, write the components of $\bm{G}$ in the orthonormal frame using the familiar polar coordinates and show that each component vanishes.
+\end{exercise}
+
+\begin{exercise}
+Using the symmetries of $\bm{R}$, prove the useful rule in Sidenote~10.
+\end{exercise}
+
+\begin{exercise}
+(a)~Confirm that eqn~\eqref{eq:21.19} follows from eqn~\eqref{eq:21.17}.
+
+(b)~Show that eqn~\eqref{eq:21.19} implies $\mathrm{d}\Phi/\mathrm{d}r = m/r^2$ in the Newtonian limit.
+\end{exercise}
+
+\begin{exercise}
+(a)~By computing the relevant determinant $g$, compute the area of a spherical surface of fixed $r$ and $t$ in the Schwarzschild geometry.
+
+(b)~Compute a circumference at fixed $r$, $t$ and $\theta$.
+\end{exercise}
+
+\begin{exercise}
+Show that in Newtonian gravity, hydrostatic equilibrium requires that
+\[
+4\pi r^2\,\mathrm{d}p = -\frac{Gm\,\mathrm{d}m}{r^2},
+\]
+where $\mathrm{d}m = 4\pi r^2 \rho\,\mathrm{d}r$.
+
+\emph{Hint: Generalize the usual derivation of Pascal's law of hydrostatics in a uniform gravitational field for the case of a non-uniform field.}
+\end{exercise}
+
+\begin{exercise}
+\textbf{Justification of Birkhoff's theorem.} The most general spherically symmetric line element has the form
+\[
+\mathrm{d}s^2 = -A(r,t)\,\mathrm{d}t^2 + 2B(r,t)\,\mathrm{d}r\,\mathrm{d}t + C(r,t)\,\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\]
+\begin{enumerate}
+  \item[(a)] Show that a transformation $t \to t + h(r,t)$ allows us to eliminate the cross term so that
+  \[\mathrm{d}s^2 = -\mathrm{e}^{2\Phi(r,t)}\mathrm{d}t^2 + \mathrm{e}^{2\Lambda(r,t)}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).\]
+  In Exercise~36.8, we compute the curvature properties of this spacetime. It follows from these that the components of the Einstein tensor are
+  \begin{align*}
+  G_{\hat{t}\hat{t}} &= r^{-2}(1 - \mathrm{e}^{-2\Lambda}) + 2(\Lambda_{,r}/r)\mathrm{e}^{-2\Lambda}, \\
+  G_{\hat{r}\hat{t}} &= 2(\Lambda_{,t}/r)\mathrm{e}^{-(\Lambda + \Phi)}, \\
+  G_{\hat{r}\hat{r}} &= 2(\Phi_{,r}/r)\mathrm{e}^{-2\Lambda} + r^{-2}(\mathrm{e}^{-2\Lambda} - 1), \\
+  G_{\hat{\theta}\hat{\theta}} = G_{\hat{\phi}\hat{\phi}} &= \bigl(\Phi_{,rr} + \Phi_{,r}^2 - \Phi_{,r}\Lambda_{,r} + \Phi_{,r}/r - \Lambda_{,r}/r\bigr)\mathrm{e}^{-2\Lambda} - \bigl(\Lambda_{,tt} + \Lambda_{,t}^2 - \Phi_{,t}\Lambda_{,t}\bigr)\mathrm{e}^{-2\Phi}.
+  \end{align*}
+  \item[(b)] Show that if we are in a vacuum, then $\Lambda(r,t)$ is independent of time.
+  \item[(c)] Use the remaining components of the Einstein equation to show that
+  \[\Lambda = -\frac{1}{2}\ln\left|1 - \frac{2M}{r}\right|.\]
+  \item[(d)] Show further that
+  \[\Phi(r,t) = -\Lambda(r) + f(t),\]
+  where $f(t)$ is a function of time.
+  \item[(e)] Use this to prove Birkhoff's theorem, which shows that the Schwarzschild geometry is the unique spherically symmetric vacuum solution of the Einstein equation.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider filling a universe described by the line element in eqn~\eqref{eq:21.5} with energy density $\zeta$, such that we have $T_{\hat{t}\hat{t}} = \zeta$ and $T_{\hat{i}\hat{i}} = -\zeta$.
+\begin{enumerate}
+  \item[(a)] Use the results from this chapter to show that this energy density is consistent with $\Phi = -\Lambda$.
+  \item[(b)] Show that the line element
+  \[\mathrm{d}s^2 = -(1 - H^2 r^2)\,\mathrm{d}t^2 + (1 - H^2 r^2)^{-1}\,\mathrm{d}r^2 + r^2\mathrm{d}\Omega^2\]
+  is a solution to the Einstein equation. Here $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$ and $H$ is a constant you should determine.
+\end{enumerate}
+\emph{This solution is actually the de Sitter model (Universe~1 from Chapter~15), expressed in a different coordinate system. The link is made in Exercise~18.8.}
+\end{exercise}

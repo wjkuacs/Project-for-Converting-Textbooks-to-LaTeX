@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.72, >=stealth, font=\scriptsize]
+  % (a) Universe 6: k = 1, recollapsing
+  \begin{scope}[shift={(0,4.6)}]
+    \node[left] at (-0.25,1.6) {(a)};
+    \draw[->, thick] (0,0) -- (2.6,0) node[right] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.7) node[above] {$a(t)$};
+    \draw[very thick, blue!70!black, smooth] plot[domain=0:180, samples=50, variable=\t]
+      ({0.85*(1 - cos(\t))*0.95 + 0.0*sin(\t)}, {0.85*sin(\t)});
+    \node[font=\tiny] at (1.55,1.25) {$\Lambda=0, k=1$};
+  \end{scope}
+
+  % (b) Universe 3: k = 0 (E-dS)
+  \begin{scope}[shift={(0,2.3)}]
+    \node[left] at (-0.25,1.6) {(b)};
+    \draw[->, thick] (0,0) -- (2.6,0) node[right] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.7) node[above] {$a(t)$};
+    \draw[very thick, red!70!black, smooth] plot[domain=0:2.35, samples=50] (\x, {0.72*(\x)^(0.667)});
+    \node[font=\tiny] at (1.2,1.35) {E-dS};
+    \node[font=\tiny] at (1.65,0.35) {$\Lambda=0, k=0$};
+  \end{scope}
+
+  % (c) Universe 7: k = -1
+  \begin{scope}[shift={(0,0)}]
+    \node[left] at (-0.25,1.6) {(c)};
+    \draw[->, thick] (0,0) -- (2.6,0) node[right] {$t$};
+    \draw[->, thick] (0,0) -- (0,1.7) node[above] {$a(t)$};
+    \draw[very thick, green!50!black, smooth] plot[domain=0:2.2, samples=50] (\x, {0.72*\x + 0.14*sqrt(\x)});
+    \node[font=\tiny] at (1.55,0.35) {$\Lambda=0, k=-1$};
+  \end{scope}
+\end{tikzpicture}

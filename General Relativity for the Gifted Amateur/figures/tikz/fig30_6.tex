@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Tangent plane
+  \draw[thick, fill=gray!10] (-2.0,-0.45) -- (1.1,-0.45) -- (2.1,0.45) -- (-1.0,0.45) -- cycle;
+  \node[below] at (0,-0.48) {tangent plane};
+
+  % Paraboloid bowl tangent to plane at (0,0)
+  \draw[thick] (-1.35,1.15) .. controls (-1.15,0.18) and (-0.45,0.0) .. (0,0)
+    .. controls (0.45,0.0) and (1.15,0.18) .. (1.35,1.15);
+  \draw[thick] (0,1.15) ellipse (1.35 and 0.30);
+
+  % Axes
+  \draw[->, thin] (0,0) -- (0,1.85);
+  \draw[->, thin] (0,0) -- (2.05,0) node[right] {$x$};
+
+  % Point P and height z
+  \fill (0.95,0.68) circle (1.5pt) node[above left] {$\mathcal{P}$};
+  \draw[<->, thin] (0.95,0.0) -- (0.95,0.68) node[midway, left] {$z$};
+\end{tikzpicture}

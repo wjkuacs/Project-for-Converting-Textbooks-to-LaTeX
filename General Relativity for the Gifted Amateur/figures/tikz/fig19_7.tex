@@ -1,0 +1,34 @@
+\begin{tikzpicture}[scale=0.82, >=stealth, font=\scriptsize]
+  % (a) Combined timelike and spacelike grid
+  \begin{scope}[shift={(-1.5,0)}]
+    \node[left] at (-0.2,1.25) {(a)};
+    \draw[thick] (0,1.25) -- (1.25,0) -- (0,-1.25) -- cycle;
+    \draw[->, thick] (-0.2,0) -- (1.5,0) node[right] {$r'$};
+    \draw[->, thick] (0,-1.4) -- (0,1.55) node[above] {$t'$};
+    \foreach \c in {0.25,0.5,0.75,1.0} {
+      \draw[thin, blue!60!black] (0,-1.25) .. controls (\c*0.8,-0.25) and (\c*0.8,0.25) .. (0,1.25);
+    }
+    \foreach \c in {-0.8,-0.45,0.45,0.8} {
+      \draw[thin, red!60!black] (0,\c) .. controls (0.45,\c*0.85) and (0.95,\c*0.3) .. (1.25,0);
+    }
+    \node[above right] at (0.58,0.58) {$\mathscr{I}^+$};
+    \node[below right] at (0.58,-0.58) {$\mathscr{I}^-$};
+    \node[right] at (0.02,1.2) {$i^+$};
+    \node[right] at (0.02,-1.2) {$i^-$};
+    \node[below] at (1.25,0) {$i^0$};
+  \end{scope}
+
+  % (b) Null rays remain straight lines at 45 deg
+  \begin{scope}[shift={(1.5,0)}]
+    \node[left] at (-0.2,1.25) {(b)};
+    \draw[thick] (0,1.25) -- (1.25,0) -- (0,-1.25) -- cycle;
+    \draw[->, thick] (-0.2,0) -- (1.5,0) node[right] {$r'$};
+    \draw[->, thick] (0,-1.4) -- (0,1.55) node[above] {$t'$};
+    \draw[thick, blue!70!black] (0,-0.45) -- (0.85,0.40);
+    \draw[thick, blue!70!black] (0,0.45) -- (0.85,-0.40);
+    \draw[thick, red!70!black] (0,-0.05) -- (0.65,0.60);
+    \draw[thick, red!70!black] (0,0.05) -- (0.65,-0.60);
+    \node[above right] at (0.58,0.58) {$\mathscr{I}^+$};
+    \node[below right] at (0.58,-0.58) {$\mathscr{I}^-$};
+  \end{scope}
+\end{tikzpicture}

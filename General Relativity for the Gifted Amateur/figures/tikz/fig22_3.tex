@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  \draw[->, thick] (-0.1,0) -- (2.6,0) node[right] {$|\vec{r}|$};
+  \draw[->, thick] (0,-1.05) -- (0,1.65) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+  \node[left] at (-0.05,0) {$0$};
+  % Relativistic effective potential with L/M = 4.3
+  \draw[very thick, blue!70!black, smooth] plot[domain=0.31:2.45, samples=70]
+    (\x, {-1.0/\x + 1.85/(\x*\x) - 0.65/(\x*\x*\x)});
+  % Newtonian effective potential (dotted)
+  \draw[densely dotted, thick, red!70!black, smooth] plot[domain=0.52:2.45, samples=60]
+    (\x, {-1.0/\x + 1.85/(\x*\x)});
+\end{tikzpicture}

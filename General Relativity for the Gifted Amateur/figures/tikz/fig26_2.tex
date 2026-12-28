@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % (a) Geodesically complete
+  \begin{scope}
+    \node at (-0.45, 2.2) {(a)};
+    \draw[thick] (-0.2,-0.5) .. controls (-0.6,0.2) and (0.5,0.6) .. (0.05,1.2)
+      .. controls (-0.25,1.55) and (0.35,1.9) .. (0.45,2.2);
+    \draw[dotted, thick] (-0.2,-0.5) -- (-0.28,-0.85);
+    \draw[dotted, thick] (0.45,2.2) -- (0.50,2.52);
+  \end{scope}
+
+  % (b) Geodesically incomplete (singularity hatched disk)
+  \begin{scope}[xshift=2.2cm]
+    \node at (-0.45, 2.2) {(b)};
+    \draw[thick] (-0.2,-0.5) .. controls (-0.6,0.2) and (0.5,0.6) .. (0.05,1.2)
+      .. controls (-0.25,1.55) and (0.28,1.82) .. (0.36,1.98);
+    \draw[dotted, thick] (-0.2,-0.5) -- (-0.28,-0.85);
+    \fill[pattern=north east lines, pattern color=gray!70] (0.42,2.14) circle (0.18);
+    \draw[thick] (0.42,2.14) circle (0.18);
+  \end{scope}
+\end{tikzpicture}

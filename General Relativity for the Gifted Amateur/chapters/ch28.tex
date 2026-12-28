@@ -1,0 +1,277 @@
+\chapter{Hawking radiation}
+\setcounter{grnote}{0}
+
+\noindent\textit{All nature wears one universal grin}\\
+\null\hfill --- Henry Fielding (1707--1754)
+
+In 1974, Stephen Hawking\footnote{Stephen Hawking's advanced-level book \emph{The Large Scale Structure of Space-Time}, cowritten with George F.\ R.\ Ellis (1939--), is warmly recommended for its clarity, insight, and beautiful diagrams. Hawking is now celebrated to the extent that he was voted the 25th greatest-ever Briton in a poll conducted by the BBC in 2002, one place below Queen Elizabeth~II. Of the other scientists mentioned in this book, Newton polled 6th, Faraday 22nd and Maxwell 91st. The poll was noted for several surprising results, including the placing of the actor Michael Crawford at seventeen, one place above Queen Victoria.} showed that black holes are not simply holes in the Universe that consume matter. In fact, they continuously emit radiation just as a thermodynamic black body does. This effect is properly explained using quantum field theory: in particular, the notion that the ground state of a quantum field, known as the \textbf{vacuum} due to the absence of particles, allows \textbf{vacuum fluctuations}. The idea here is that it is possible to produce particle--antiparticle pairs that exist fleetingly before annihilating. The energy borrowed from the vacuum to produce the particles $\Delta E$ and the lifetime of the pair $\Delta t$ are constrained by an uncertainty relation $\Delta E\Delta t \approx \hbar$. The reason for this is that these \textbf{virtual particles} exist \textbf{off mass shell}, which is to say that for a particle with momentum $\bm{p}$ and mass $m$, we no longer have the invariant relation $\bm{p}\cdot\bm{p} = -m^2$. As a result, the energy of a particle is not determined by its usual dispersion relationship. Quantum uncertainty sets a time limit $\Delta t \approx \hbar/\Delta E$ on how long this can be accommodated, leading to the finite lifetime of the virtual particle and antiparticle pair.
+
+\section{Hawking radiation}
+
+\mfig{figures/tikz/fig28_1.tex}{Particle--antiparticle fluctuations near the event horizon of a black hole.}{fig:28.1}
+
+The mechanism for black holes to radiate relies on a particle--antiparticle pair being produced just outside the event horizon of the hole, as shown in Fig.~\ref{fig:28.1}. One particle falls into the hole and is destroyed; the other propagates freely out to infinity and therefore constitutes the radiation. The idea is that if one particle from the pair crosses the event horizon to the region $r < 2M$ then the status of the pair can change. They were previously virtual particles forced to recombine within a time $\Delta t \approx \hbar/E$. However, within the event horizon the changing roles of time and space can allow the (previously virtual) in-falling particle to propagate freely, no longer subject to the constraint on its lifetime. This also frees the outgoing particle. The resulting stream of real, outgoing particles from such processes transport energy from the hole and form \textbf{Hawking radiation}. This radiation has yet to be measured experimentally.
+
+The key to understanding why this can occur is to examine the energy-momentum of the virtual particle. For a particle to propagate with a momentum vector $\bm{p}$ the observed energy $E_{\mathrm{obs}} = -\bm{p}\cdot\bm{u}$, as measured by a local observer with velocity $\bm{u}$, must be positive.\footnote{It is often claimed that antiparticles have negative energy. In fact, all particles and antiparticles that have been observed have positive energy. The confusion arises as the antiparticles come from considering the two solutions to the dispersion relation equation $E = \pm(\vec{p}^2 + m^2)^{\frac{1}{2}}$, which seems to allow negative energy states. In order to make physical sense, we must reinterpret the negative antiparticle solution with four-momentum $p^\mu = (-E, \vec{p})$. This, which describes a negative energy particle with outgoing momentum, is reinterpreted as a positive energy particle with incoming momentum $p^\mu = (E, -\vec{p})$, that is, we switch the sign of the momentum, so the antiparticle's direction is reversed, in order to guarantee positive energy.} If we do not make this stipulation, particles could travel backwards in time along timelike geodesics, which could allow violations of causality.\footnote{The link between the sign of energy and the passage of time can be seen in quantum mechanics by noting that quantum particles propagate with their wavefunction carrying a phase $\mathrm{e}^{-\mathrm{i}Et/\hbar}$. From the point of view of the wavefunction, a positive-energy particle propagating forward in time is equivalent to a negative energy one propagating backward in time.} The positivity of energy will be important in demonstrating the possibility of propagation inside the event horizon.
+
+\begin{example}
+We start by considering photons. A photon is identical to an antiphoton, so we can consider one member of a pair of virtual photons created by a vacuum fluctuation just outside a black hole of mass $M$ at $r = 2M$. We will show how it can propagate inside the horizon at radius $r < 2M$.
+
+To do this, we put ourselves in the (unenviable) position of an observer inside the horizon, undergoing a radial plunge that follows a curve with tangent vector $\bm{u}$. To make things as simple as possible we choose a plunging path with $u^0 = 0$, so that the only non-zero component of $\bm{u}$ is\footnote{Such a path is timelike owing to the change in status of time and space inside the event horizon.} $u^r$. From the identity $\bm{u}\cdot\bm{u} = -1$, we have, for $r < 2M$, that
+\begin{equation}
+  u^r = -\left(\frac{2M}{r} - 1\right)^{\frac{1}{2}}.
+  \label{eq:28.1}
+\end{equation}
+The condition for a photon trajectory to be allowed is that the photon has a positive energy, as measured by us locally. This means that we require that its energy obeys $E_{\mathrm{obs}} = -\bm{p}\cdot\bm{u} > 0$. Let's consider a photon that, like us, is on a $\tilde{L} = 0$ radial plunge and has\footnote{Recall the effective energy equation for a photon is
+\[
+  \frac{1}{b^2} = \frac{1}{\tilde{L}^2}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + \frac{1}{r^2}\left(1 - \frac{2M}{r}\right),
+\]
+with $b = \tilde{L}/\tilde{E}$. For $\tilde{L} \to 0$, we have that $\tilde{E} = \pm\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right) = \pm p^r$.} $\tilde{E} = \pm p^r$. Its energy, measured by us, is then
+\begin{equation}
+  E_{\mathrm{obs}} = -\bm{p}\cdot\bm{u} = -g_{rr}p^r u^r = -\left(\frac{2M}{r} - 1\right)^{-\frac{1}{2}}p^r.
+  \label{eq:28.2}
+\end{equation}
+This is only positive if $p^r < 0$, which is always true for an in-falling photon. The key here is that this puts no constraint on $E = p^t$, the timelike component of the photon momentum in flat spacetime. This effectively frees the photon from the constraints of the uncertainty relation: it can propagate freely inside the event horizon. The other member of the particle--antiparticle pair, an outgoing photon, is also then free to propagate.
+
+We conclude that virtual photons can propagate inside the event horizon, effectively removing the constraint that the particle--antiparticle pair has a limited lifespan.
+\end{example}
+
+In order to understand how this leads to outgoing radiation, and hence energy being transported out of the hole, we now consider the fate of a massive particle and antiparticle pair, and the energy measured by an observer at rest at infinity. Since this observer's velocity\footnote{The observer has velocity with components $u^\mu = (1, 0, 0, 0)$; the Killing vector $\bm{\xi}$ has components $\xi^\mu = (1, 0, 0, 0)$. The quantity $-\bm{\xi}\cdot\bm{u}$ is the energy per unit mass (hence a tilde on the $E$). Therefore, $E = -\bm{\xi}\cdot\bm{p}$ gives us the energy (no tilde) since $\bm{p} = m\bm{u}$, where $m$ is the rest mass.} is identical to the Killing vector $\bm{\xi}$, the observer measures the energy $E_{\mathrm{obs}}^\infty = -\bm{p}\cdot\bm{\xi}$, which is a quantity conserved along the particle's geodesic. However, the status of the Killing vector $\bm{\xi} = \bm{e}_t$ changes from timelike outside the horizon to spacelike within it.\footnote{That is, $\bm{\xi}\cdot\bm{\xi} = \bm{e}_t\cdot\bm{e}_t = g_{tt} = -(1 - 2M/r)$ changes sign on either side of the horizon at $r = 2M$.} This allows the possibility that the quantity $-\bm{p}\cdot\bm{\xi}$ is negative inside the event horizon without it being unphysical.\footnote{Of course, the observer is at infinity where they make measurements locally, and so they are not measuring this latter quantity.} Therefore, if a particle--antiparticle pair is produced close to the event horizon, to ensure the positivity of $-\bm{p}\cdot\bm{\xi}$ for the particle measured by the observer at infinity, we require that the particle with negative $-\bm{p}\cdot\bm{\xi}$ falls into the hole, while one with positive $-\bm{p}\cdot\bm{\xi}$ (of equal magnitude) travels out to infinity, where it is measured, locally, by the observer. This guarantees that the observer at infinity measures a positive energy particle and that, for the observer at infinity, energy has been conserved. This might seem to contradict the idea that we do not interpret any particles/antiparticles in Nature as carrying negative energy. However, it is really a symptom of the geometrical property of the quantity $-\bm{p}\cdot\bm{\xi}$, unique to black holes, rather than an admission of negative energy particles as measured locally. As we saw in the last example, measured locally, the energy of propagating particles and antiparticles is necessarily positive.
+
+This curious state of the pair allows the outgoing photon in the pair to go outside the horizon and carry its energy out to infinity. We compute its energy in the next example.
+
+\begin{example}
+We, the observers, will watch a single vacuum fluctuation that creates a photon pair just outside the horizon. We work in a freely falling reference frame that is momentarily at rest at $r = 2M + \varepsilon$, that subsequently falls inwards following a trajectory with $\tilde{L} = 0$ and\footnote{Recall that
+\[
+  \frac{\tilde{E}^2 - 1}{2} = \frac{1}{2}(u^r)^2 + V_{\mathrm{eff}}(r),
+\]
+and so in this case, where $\tilde{L} = 0$, we have
+\[
+  \left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 = \tilde{E}^2 - 1 + \frac{2M}{r}.
+\]
+If $u^r = 0$ at $r = 2M + \varepsilon$ we obtain the quoted result.}
+\begin{equation}
+  \tilde{E} = \left(1 - \frac{2M}{2M + \varepsilon}\right)^{\frac{1}{2}} \approx \left(\frac{\varepsilon}{2M}\right)^{\frac{1}{2}}.
+  \label{eq:28.4}
+\end{equation}
+The proper time for the frame to fall to the horizon is given (rearranging eqn~(28.3)) by
+\begin{equation}
+  \Delta\tau = -\int_{2M+\varepsilon}^{2M} \frac{\mathrm{d}r}{\left(\frac{2M}{r} - \frac{2M}{2M+\varepsilon}\right)^{\frac{1}{2}}} \sim 2(2M\varepsilon)^{\frac{1}{2}}.
+  \label{eq:28.5}
+\end{equation}
+The photon must, at this stage of the process, exist subject to the Heisenberg uncertainty relation $\Delta E\Delta\tau \approx \hbar$, which means it has an energy, as measured in our local inertial frame, of
+\begin{equation}
+  E_{\mathrm{obs}} \approx \frac{\hbar}{2(2M\varepsilon)^{\frac{1}{2}}}.
+  \label{eq:28.6}
+\end{equation}
+Once the in-falling particle has crossed the horizon, the outgoing photon disappears to infinity taking its energy with it. Let's find this energy at infinity. The conserved quantity on the photon's trajectory is $\bm{p}\cdot\bm{\xi} = p_t$, which is also minus the energy $E_{\mathrm{obs}}^\infty$ measured by the observer at infinity. This can be linked with the energy measured by us locally in the frame just outside the horizon. We have that the energy in the local frame $E_{\mathrm{obs}} = -\bm{p}\cdot\bm{u}$ with the only non-zero component of our instantaneous velocity\footnote{Recall that $\tilde{E} = -\bm{\xi}\cdot\bm{u} = -u_t$.} $-u_t = \tilde{E} \approx (\varepsilon/2M)^{\frac{1}{2}}$. We therefore have
+\begin{equation}
+  E_{\mathrm{obs}} = -g^{tt}p_t u_t = -g^{tt}E_{\mathrm{obs}}^\infty \tilde{E},
+  \label{eq:28.7}
+\end{equation}
+where $g^{tt}$ is evaluated at $r = 2M + \varepsilon$. For a Schwarzschild black hole
+\begin{equation}
+  g^{tt} = -\left[1 - \frac{2M}{2M + \varepsilon}\right]^{-1} = -\left(1 + \frac{2M}{\varepsilon}\right) \approx -\frac{2M}{\varepsilon}.
+  \label{eq:28.8}
+\end{equation}
+This gives us, plugging into eqn~\eqref{eq:28.7},
+\begin{equation}
+  \frac{\hbar}{2(2M\varepsilon)^{\frac{1}{2}}} = \left(\frac{2M}{\varepsilon}\right) E_{\mathrm{obs}}^\infty \left(\frac{\varepsilon}{2M}\right)^{\frac{1}{2}},
+  \label{eq:28.9}
+\end{equation}
+or
+\begin{equation}
+  E_{\mathrm{obs}}^\infty = \frac{\hbar}{4M}.
+  \label{eq:28.10}
+\end{equation}
+In conclusion, the photon takes an amount of energy out to infinity which is inversely proportional to the mass of the black hole.
+\end{example}
+
+Although we have been dealing with a vastly simplified picture, the rigorous quantum field theory computation gives a result that is (perhaps surprisingly) fairly close to the estimate from the previous example. We examine the consequences of this in the next section.
+
+\section{Black-hole thermodynamics}
+
+The rigorous result is that the typical outgoing photon energy measured at infinity is actually $E_{\mathrm{obs}}^\infty = \hbar/8\pi M$, but that they can be detected with exactly the range of energies that one would expect for a thermodynamic black body. As a result, black holes are black bodies with a characteristic temperature
+\begin{equation}
+  k_{\mathrm{B}}T \approx \frac{\hbar}{8\pi M}.
+  \label{eq:28.11}
+\end{equation}
+Since the hole is emitting radiation, it must be losing energy and consequently mass. This is consistent with the negativity of $-\bm{p}\cdot\bm{\xi}$ for the member of the particle--antiparticle pair that falls into the hole. Let's look into this.
+
+\begin{example}
+The temperature of a black hole is proportional to $M^{-1}$. For any black body, the rate of emission of energy varies as $AT^4$, where $A$ is the area of the emitter, in this case the area of the black hole's event horizon.\footnote{The area $A$ can be computed from the Schwarzschild metric (see exercises).} For the Schwarzschild black hole, the area is $A = 16\pi M^2$. The luminosity therefore goes as $M^{-2}$, and is the result of a decrease in the mass of the hole, and so we can write
+\begin{equation}
+  \frac{\mathrm{d}M}{\mathrm{d}t} \propto -\frac{1}{M^2}.
+  \label{eq:28.12}
+\end{equation}
+Solving this we see that the decrease in mass of the hole with time leads us to conclude that the lifetime $\tau$ of a black hole must vary as\footnote{We have assumed here that the black hole is not consuming energy from the outside Universe as it emits Hawking radiation. However, our Universe is aglow with the left-over radiation from the Big Bang: the cosmic microwave background (CMB, Chapter~15) with a black-body temperature of $T_{\mathrm{CMB}} = 2.73\ \mathrm{K}$, and this radiation continually feeds any black hole. (This is in addition to the effect of nearby dust or gas, which dominates the growth of black holes that have been observed in the Universe.) Black holes with temperatures $T < T_{\mathrm{CMB}}$ therefore cannot actually shrink due to Hawking radiation, even in principle, but must continue to grow, at least until that point in time when the CMB and other sources of cosmic radiation sufficiently cool down to temperatures below that of the black hole. This is compatible with the second law of thermodynamics, which tells us that heat flows from a hotter object to a colder one, and not the other way round. To get a sense of how small a black hole would have to be such that its temperature would exceed that of the present-day CMB, we can use eqn~\eqref{eq:28.11} to calculate the Hawking temperature of a black hole with one solar mass, $M_\odot = 1.99 \times 10^{30}\ \mathrm{kg}$. This yields a temperature of just $62\ \mathrm{nK} \ll T_{\mathrm{CMB}}$. In fact, using eqn~\eqref{eq:28.11} to calculate the upper bound on the black hole's mass such that its temperature would at least match that of the CMB, i.e.\ setting $T = T_{\mathrm{CMB}}$, we obtain $M_{\mathrm{CMB}} = 4.5 \times 10^{23}\ \mathrm{kg} = 2.3 \times 10^{-8} M_\odot$. Any black hole with a mass larger than $M_{\mathrm{CMB}}$ will thus continue to grow for quite some time yet, at least in the present-day universe.} $\tau \sim M^3$.
+\end{example}
+
+The last example demonstrates that black-hole radiation causes an isolated black hole to effectively evaporate, with its mass decreasing and temperature increasing until, presumably, it disappears. We return to the consequence of this later.
+
+We have the result that, through Hawking's proposed mechanism, a black hole radiates such that it is a black body with a temperature $T$. In fact, this is only the start of a complete set of thermodynamic laws that govern the mechanics of black holes. These follow from the fact that the temperature $T$ is equivalent to another property of the black hole: the \textbf{surface gravity} $\kappa$. This is defined geometrically as the quantity
+\begin{equation}
+  \xi^\mu \xi^\nu{}_{;\mu} = \kappa\xi^\nu,
+  \label{eq:28.13}
+\end{equation}
+evaluated at the event horizon. Here $\bm{\xi}$ is a suitably chosen linear combination of Killing vectors.\footnote{A \textbf{Killing horizon} is a sort of generalized geometrical upgrade of the idea of an event horizon. It is a null hypersurface defined by the vanishing of the norm of a Killing vector field $\bm{\xi}$. This bit of formalism allows a physical definition of the surface gravity $\kappa$ of a Killing horizon: it is the acceleration, exerted at infinity, needed to keep an object at the Killing horizon. See Poisson for proof of this and justification of eqn~\eqref{eq:28.13}. The logic here is to choose $\bm{\xi}$ to give a suitable Killing horizon on which we evaluate the surface gravity.}
+
+\begin{example}
+For the Schwarzschild solution we have a Killing vector in Schwarzschild coordinates $(t, r, \theta, \phi)$ of $\xi^\mu = (1, 0, 0, 0)$. Using the incoming Eddington--Finkelstein coordinates $(V, r, \theta, \phi)$ examined in Chapter~26, we find that this quantity has components $\xi^\nu = (1, 0, 0, 0)$.\footnote{Since we need to take a derivative, it turns out that we need to compute the components of the corresponding 1-form to obtain
+\[
+  \xi_\nu = \left(-1 + \frac{2M}{r}, 1, 0, 0\right).
+\]
+This computation is discussed in the Exercises. We can see that this Killing field is null on the event horizon, giving us the Killing horizon on which we evaluate the surface gravity.} On carrying out the necessary computation using eqn~\eqref{eq:28.13}, we obtain
+\begin{equation}
+  -\frac{\partial}{\partial r}\left(-1 + \frac{2M}{r}\right) - \frac{M}{r^2} = \kappa,
+  \label{eq:28.15}
+\end{equation}
+giving, on the surface $r = 2M$, a surface gravity
+\begin{equation}
+  \kappa = \frac{1}{4M}.
+  \label{eq:28.16}
+\end{equation}
+Since the temperature is given by $k_{\mathrm{B}}T = \hbar/8\pi M$, we can relate the temperature and the surface gravity by
+\begin{equation}
+  k_{\mathrm{B}}T = \frac{\hbar\kappa}{2\pi}.
+  \label{eq:28.17}
+\end{equation}
+So surface gravity and temperature are proportional.
+\end{example}
+
+The last example shows that surface gravity and temperature are effectively equivalent for a black hole.
+
+In classical thermodynamics,\footnote{See Chapter~39 for further discussion of thermodynamics.} the conjugate variable of temperature is entropy $S$. The property of the black hole analogous to the entropy is the area $A$ of the event horizon. To see this we start with the first law of thermodynamics, which says that, in the absence of any work being done, we have $\mathrm{d}U = T\mathrm{d}S$. Taking the mass $M$ of the hole as a measure of its internal energy, we have for a Schwarzschild black hole that the area $A = 16\pi M^2$ and so we can write
+\begin{equation}
+  \mathrm{d}M = \frac{\mathrm{d}A}{32\pi M} = \frac{\hbar}{8\pi k_{\mathrm{B}}M}\,\mathrm{d}\left(\frac{Ak_{\mathrm{B}}}{4\hbar}\right).
+  \label{eq:28.18}
+\end{equation}
+Since $T = \hbar/8\pi k_{\mathrm{B}}M$ is the temperature, we can use the resemblance to $\mathrm{d}U = T\mathrm{d}S$ to link entropy $S$ and area $A$ via
+\begin{equation}
+  S = \frac{Ak_{\mathrm{B}}}{4\hbar}.
+  \label{eq:28.19}
+\end{equation}
+We now generalize by stating the four laws of black-hole mechanics. For a black hole of mass $M$, angular momentum $L$, charge $q$, horizon area $A$ and surface gravity $\kappa$, we have the laws:\footnote{The laws of thermodynamics are:
+\begin{itemize}
+  \item \textbf{0th law} The temperature is the same in interacting systems at equilibrium,
+  \item \textbf{1st law} $\mathrm{d}U = T\mathrm{d}S - p\mathrm{d}V$,
+  \item \textbf{2nd law} $\mathrm{d}S(t) \ge 0$,
+  \item \textbf{3rd law} It is impossible to reduce $T$ to zero in a finite number of steps.
+\end{itemize}}
+\begin{description}
+  \item[\textbf{0th law}] The surface gravity $\kappa$ is constant over the horizon.
+  \item[\textbf{1st law}] For two stationary black holes that differ only by small variations in $M$, $L$ and $q$, we have
+  \begin{equation}
+    \mathrm{d}M = \frac{\kappa}{8\pi}\mathrm{d}A + \Omega\mathrm{d}L + \Phi\mathrm{d}q,
+    \label{eq:28.20}
+  \end{equation}
+  where $\Omega$ and $\Phi$ are, respectively, the angular velocity and electric potential at the horizon.
+  \item[\textbf{2nd law}] The area $A$ of the horizon never decreases, which is to say that $\mathrm{d}A \ge 0$, as a function of cosmic time.
+  \item[\textbf{3rd law}] It is impossible to reduce the surface gravity to zero in a finite number of steps.
+\end{description}
+
+These four laws bear an intended resemblance to the four laws of thermodynamics.\footnote{We have the correspondences with conventional thermodynamics (assuming a sign convention for the work term $\mathrm{d}\mkern-6mu\mathchar'26 W = -p\mathrm{d}V$):
+\begin{align*}
+  M &\equiv U, \\
+  \kappa &\equiv T, \\
+  A &\equiv S, \\
+  \Omega\mathrm{d}L &\equiv -\mathrm{d}\mkern-6mu\mathchar'26 W, \\
+  \Phi\mathrm{d}q &\equiv -\mathrm{d}\mkern-6mu\mathchar'26 W.
+\end{align*}} One quite dramatic consequence of the second law is that two colliding black holes must give rise to a hole that has a horizon area that is greater than or equal to the areas of the two holes we started with.
+
+The second law demonstrates that when matter falls into a black hole, even though we lose the entropy of this matter (we no longer have access to its thermodynamic degrees of freedom), the increase in the black hole's mass $M$ leads to an increase in area $A$ and hence entropy $S$ which means the entropy of the Universe has a net increase. We might wonder whether the second law of thermodynamics is still compatible with the decrease in mass, and hence area, that occurs when the black hole radiates; this process clearly violates $\mathrm{d}A \ge 0$, the formulation of the second law we have given above. For this reason, we need to invoke a \textbf{generalized second law} which applies to the physical situation more holistically than just considering only the black hole. This new law states that the total entropy of a black hole \emph{and its environment} cannot decrease. Once the emitted radiation from a black hole has thermalized to the temperature of the external heat bath (one can perhaps assume the rest of the Universe acts as some kind of thermal reservoir) then the law implies that the entropy resulting from the radiation should at least compensate the decrease in entropy of the shrinking black hole. This result can be proved rigorously, albeit by making certain assumptions.\footnote{For more on black-hole thermodynamics, see the excellent review articles by Page (2005) and Carlip (2014) in the Further Reading in Appendix~A.}
+
+We might also wonder about the status of information. Since objects cannot be seen after passing into the event horizon of a black hole, the information about them seems to be lost. As the black hole evaporates, it seems that this loss might be permanent. This is a worry since, in quantum mechanics, wavefunctions evolve unitarily so that the state of the system at a later time can always be deduced from that at an earlier time, and vice versa. Irreversible destruction of information about a physical system appears to break this property. This has been deemed so potentially disturbing that it has led some to propose that the end point of an evaporating black hole might not be its disappearance. There have been proposals that the information is permanently stored in a nugget, left over at the end of the evaporation, or that the death of a black hole is accompanied by an explosion that returns the information to the Universe. Hawking's own opinion was that the loss was permanent.\footnote{Hawking offered two quotations for inclusion on the cover of the spoof newspaper \emph{The Framley Examiner}: `This is absolute rubbish' and `Laughed briefly'. The first was used.}
+
+\mfig{figures/tikz/fig28_2.tex}{Penrose diagram showing spacetime featuring a completely evaporating black hole.}{fig:28.2}
+
+\begin{example}
+As the black hole radiates its mass reduces and the hole effectively evaporates. Whether this can continue until the black hole ceases to exist is another open question. This is because, as the black hole becomes small, a classical theory such as general relativity should not be expected to describe the physics and so we expect to need to employ quantum gravity (Chapter~49), which does not yet exist as a complete theory. Nevertheless, if we accept that the black hole will vanish, spacetime will be described by the Penrose diagram shown in Fig.~\ref{fig:28.2}.
+\end{example}
+
+Before moving on, it's worth pausing to recall from Chapter~26 that Schwarzschild coordinates can be thought of as being equivalent to accelerating Minkowski coordinates. This suggests that some of the subtle behaviour that occurs near a black hole might have an analogy in a system of accelerating particles. This is the basis of the \textbf{Unruh effect}\footnote{W.\ G.\ `Bill' Unruh (1945--). Speaking about his effect, Unruh quipped that it shows that you could cook your steak just by accelerating it. He also admitted that an acceleration of $10^{24}\ \mathrm{cm\,s}^{-2}$ would be required to achieve a temperature of $300\,^\circ\mathrm{C}$, which one could also obtain from a good charcoal grill.} which predicts that owing to quantum fluctuations in the vacuum, an observer accelerating through empty space with no other heat sources present will still observe black-body radiation (i.e.\ the observer will think they are moving through a thermal bath), whereas an unaccelerated (inertial) observer will not observe any temperature. The \textbf{Unruh temperature} of this perceived black-body radiation is given by $\hbar a/(2\pi c k_{\mathrm{B}})$, where $a$ is the acceleration of the observer.
+
+\mfig{figures/tikz/fig28_3.tex}{An accelerated observer follows a hyperbolic path in Minkowski spacetime. At elevated values of acceleration they are close to a horizon that results from Rindler coordinates only covering a wedge of Minkowski spacetime.}{fig:28.3}
+
+\begin{example}
+Close to the event horizon of a Schwarzschild black hole, the spacetime can be expressed in terms of Rindler coordinates which has line element
+\begin{equation}
+  \mathrm{d}s^2 = -x^2\mathrm{d}t^2 + \mathrm{d}x^2.
+  \label{eq:28.22}
+\end{equation}
+Accelerated observers in Minkowski spacetime\footnote{As in our previous discussions of Rindler spacetime, we describe Minkowski spacetime with coordinates $(T, X)$ and line element $\mathrm{d}s^2 = -\mathrm{d}T^2 + \mathrm{d}X^2$.} have world lines that coincide with lines of constant $x$ in the Rindler spacetime. As discussed in Chapter~26, and shown in Fig.~\ref{fig:28.3}, Rindler coordinates only cover that part of Minkowski spacetime with $X > |T|$. Nothing at $X < |T|$ can ever catch up with the accelerated observer, so the line $T = \pm X$ is an effective event horizon for the accelerated observer. With this setup we can rerun the argument for Hawking radiation. A particle--antiparticle pair is created at the event horizon $T = X$. One of the pair passes through the horizon into the region $X < T$ where it is lost to the observer, leaving the other free to escape into the allowed region $X > |T|$. This free particle is then responsible for the Unruh radiation. The temperature of the radiation for an observer with acceleration $a$ can be estimated via dimensional analysis to be $k_{\mathrm{B}}T \sim \hbar a/c$.
+\end{example}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item Black holes radiate Hawking radiation through a process where a particle--antiparticle pair is created at the event horizon. Energy is transported out to infinity.
+  \item Black holes are thermodynamic black bodies with temperatures $T \propto M^{-1}$, where $M$ is the mass of the hole.
+  \item A set of laws of black-hole mechanics can be formulated that closely resemble the laws of thermodynamics. Surface gravity is analogous to temperature and the area of the event horizon is analogous to entropy.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Compute the area of the event horizon of a Schwarzschild black hole.
+\end{exercise}
+
+\begin{exercise}
+Show that the heat capacity $C$ of a Schwarzschild black hole is given by
+\begin{equation}
+  C = T\frac{\mathrm{d}S}{\mathrm{d}T} = -\frac{\hbar^2}{16\pi k_{\mathrm{B}}T^2}.
+  \label{eq:28.23}
+\end{equation}
+Explain why the minus sign makes physical sense.
+\end{exercise}
+
+\begin{exercise}
+We shall carry out the computation sketched in Example~28.4.
+\begin{enumerate}[label=(\alph*)]
+  \item Using incoming Eddington--Finkelstein coordinates, show that the vector with components $\xi^\mu = (1, 0, 0, 0)$ corresponds to the 1-form with components
+  \begin{equation}
+    \xi_\mu = \left(-1 + \frac{2M}{r}, 1, 0, 0\right).
+    \label{eq:28.24}
+  \end{equation}
+  \item All Killing vectors obey Killing's equation $\xi_{\mu;\nu} + \xi_{\nu;\mu} = 0$. Use this to show that an alternative expression for the surface gravity is
+  \begin{equation}
+    -\xi^\mu \xi_\mu{}^{;\sigma} = \kappa\xi^\sigma.
+    \label{eq:28.25}
+  \end{equation}
+  \item Hence, show that the differential equation we need to solve is
+  \begin{equation}
+    \xi_{V;r} = -\kappa.
+    \label{eq:28.26}
+  \end{equation}
+  \item The necessary connection coefficients are $\Gamma^V_{rV} = 0$ and $\Gamma^r_{rV} = -M/r^2$. Use these and the rule
+  \begin{equation}
+    X_{\alpha;\mu} = X_{\alpha,\mu} - \Gamma^\sigma_{\alpha\mu}X_\sigma,
+    \label{eq:28.27}
+  \end{equation}
+  to obtain eqn~\eqref{eq:28.15}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+(a) Show that near the event horizon, the Schwarzschild metric takes the form
+\begin{equation}
+  \mathrm{d}s^2 = -\frac{(r - 2M)}{2M}\mathrm{d}t^2 + \frac{2M}{r - 2M}\mathrm{d}r^2 + 4M^2\mathrm{d}\Omega^2,
+  \label{eq:28.28}
+\end{equation}
+with $\mathrm{d}\Omega^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$.
+\begin{enumerate}[label=(\alph*), start=2]
+  \item By changing variables to $\rho^2 = 8M(r - 2M)$, show that we obtain a line element
+  \begin{equation}
+    \mathrm{d}s^2 = -\frac{\rho^2}{16M^2}\mathrm{d}t^2 + \mathrm{d}\rho^2 + 4M^2\mathrm{d}\Omega^2.
+    \label{eq:28.29}
+  \end{equation}
+  \emph{Readers with a background in quantum field theory will be aware that to compute thermodynamic effects in a field theory we must transform from evolution in time to evolution in Euclidean time, by making a \textbf{Wick rotation}. This takes the time evolution from coordinate time to a periodic imaginary time $t_{\mathrm{E}}$ which in turn corresponds to a temperature $T$ via $t_{\mathrm{E}} = \hbar/k_{\mathrm{B}}T$. See the book by Zee for further discussion.}
+  \item Carry out the Wick rotation by setting $t = -\mathrm{i}t_{\mathrm{E}}$ and make a change of variable $t_{\mathrm{E}} = 4M\psi$ to obtain the line element
+  \begin{equation}
+    \mathrm{d}s^2 \approx \mathrm{d}\rho^2 + \rho^2\mathrm{d}\psi^2 + 4M^2\mathrm{d}\Omega^2.
+    \label{eq:28.30}
+  \end{equation}
+  For fixed $\Omega$ this is simply flat space in cylindrical coordinates $(\rho, \psi)$. The final term puts a 2-sphere of radius $2M$ at every point in spacetime.
+  \item Interpreting $\psi$ as an angle, identify the period of $t_{\mathrm{E}}$ and determine the Hawking temperature near the horizon of the black hole.
+\end{enumerate}
+\end{exercise}

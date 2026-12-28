@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=0.72, font=\footnotesize]
+  % Clip to square box
+  \begin{scope}
+    \clip (-2.5,-2.5) rectangle (2.5,2.5);
+    % Shaded singular regions beyond r=0 (T^2 - X^2 > 1)
+    \fill[gray!65] (-2.5,2.5) -- plot[domain=-2.3:2.3, samples=50] (\x, {sqrt(1+\x*\x)}) -- (2.5,2.5) -- cycle;
+    \fill[gray!65] (-2.5,-2.5) -- plot[domain=-2.3:2.3, samples=50] (\x, {-sqrt(1+\x*\x)}) -- (2.5,-2.5) -- cycle;
+
+    % Constant r hyperbolae in I, I' (r > 2M)
+    \foreach \c in {0.3, 0.7, 1.2} {
+      \draw[thin, domain=-2.2:2.2, samples=40] plot ({sqrt(\c+\x*\x)}, \x);
+      \draw[thin, domain=-2.2:2.2, samples=40] plot ({-sqrt(\c+\x*\x)}, \x);
+    }
+    % Constant r hyperbolae in II, II' (r < 2M)
+    \foreach \c in {0.3, 0.65} {
+      \draw[thin, domain=-2.2:2.2, samples=40] plot (\x, {sqrt(\c+\x*\x)});
+      \draw[thin, domain=-2.2:2.2, samples=40] plot (\x, {-sqrt(\c+\x*\x)});
+    }
+    % Singularity thick curves (r = 0)
+    \draw[very thick, domain=-2.3:2.3, samples=50] plot (\x, {sqrt(1+\x*\x)});
+    \draw[very thick, domain=-2.3:2.3, samples=50] plot (\x, {-sqrt(1+\x*\x)});
+
+    % Horizons r = 2M
+    \draw[thick] (-2.5,-2.5) -- (2.5,2.5);
+    \draw[thick] (-2.5,2.5) -- (2.5,-2.5);
+  \end{scope}
+
+  % Axes
+  \draw[->, thick] (-2.6,0) -- (2.8,0) node[right] {$X$};
+  \draw[->, thick] (0,-2.6) -- (0,2.8) node[above] {$T$};
+
+  % Region labels
+  \node[fill=white, inner sep=1.2pt, draw=gray!50] at (1.15,0.42) {$\mathrm{I}$};
+  \node[fill=white, inner sep=1.2pt, draw=gray!50] at (-1.15,0.42) {$\mathrm{I}'$};
+  \node[fill=white, inner sep=1.2pt, draw=gray!50] at (0.35,0.72) {$\mathrm{II}$};
+  \node[fill=white, inner sep=1.2pt, draw=gray!50] at (0.35,-0.78) {$\mathrm{II}'$};
+
+  % Boundary labels
+  \node[rotate=45, above, font=\scriptsize] at (1.7,2.15) {$r=0$};
+  \node[rotate=45, right, font=\scriptsize] at (2.05,2.12) {$r<2M$};
+  \node[rotate=45, right, font=\scriptsize] at (2.35,2.0) {$r=2M$};
+  \node[rotate=45, below right, font=\scriptsize] at (2.4,1.8) {$r>2M$};
+\end{tikzpicture}

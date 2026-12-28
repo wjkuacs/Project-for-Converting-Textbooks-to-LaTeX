@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  \draw[->, thick] (-0.1,0) -- (2.35,0) node[right] {$r$};
+  \draw[->, thick] (0,-0.1) -- (0,2.25) node[above] {$\tau$};
+  \node[left] at (-0.05,0) {$0$};
+  % Finite proper time reaches r=0 smoothly (singularity zigzag on tau axis)
+  \draw[very thick, blue!70!black, smooth] plot[domain=0:2.05, samples=60]
+    (\x, {1.95 - 0.65*(\x)^1.5});
+  \draw[thick, decorate, decoration={zigzag, amplitude=1.2pt, segment length=5pt}] (0,0) -- (0,1.95);
+\end{tikzpicture}

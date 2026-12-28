@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95, >=stealth, font=\scriptsize]
+  \draw[thick] (0,1.35) -- (1.35,0) -- (0,-1.35) -- cycle;
+  % Backward light cone from point P = (0.45, 0.25)
+  \coordinate (P) at (0.45,0.25);
+  \fill[gray!30] (P) -- (0,-0.20) -- (0,-1.35) -- (1.02,-0.32) -- cycle;
+  \draw[thick, blue!70!black] (P) -- (0,-0.20);
+  \draw[thick, blue!70!black] (P) -- (1.02,-0.32);
+  \fill (P) circle (1.6pt) node[above] {$\mathcal{P}$};
+
+  \draw[->, thick] (-0.25,0) -- (1.62,0) node[right] {$r'$};
+  \draw[->, thick] (0,-1.52) -- (0,1.65) node[above] {$t'$};
+  \node[left] at (0,1.35) {$i^+$};
+  \node[left] at (0,-1.35) {$i^-$};
+  \node[below] at (1.35,0) {$i^0$};
+  \node[above right] at (0.65,0.65) {$\mathscr{I}^+$};
+  \node[below right] at (0.65,-0.65) {$\mathscr{I}^-$};
+\end{tikzpicture}

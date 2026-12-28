@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.72, font=\scriptsize]
+  % 2+1D gravitational collapse cylinder (event horizon) + shrinking star base
+  \draw[thick] (-1.95,-0.95) arc (180:360:1.95 and 0.48);
+  \draw[gray!65, dashed] (-1.95,-0.95) arc (180:0:1.95 and 0.48);
+
+  % Shrinking star surface tapering to horizon cylinder
+  \draw[thick] (-1.95,-0.95) .. controls (-1.65,-0.15) and (-0.95,0.45) .. (-0.68,1.2);
+  \draw[thick] (1.95,-0.95) .. controls (1.65,-0.15) and (0.95,0.45) .. (0.68,1.2);
+  % Event horizon cylinder
+  \draw[thick] (-0.68,1.2) -- (-0.68,2.65);
+  \draw[thick] (0.68,1.2) -- (0.68,2.65);
+  \draw[thick] (0,2.65) ellipse (0.68 and 0.22);
+  \draw[gray!65, dashed] (0,1.2) ellipse (0.68 and 0.22);
+
+  % Central singularity zigzag
+  \draw[thick, decorate, decoration={zigzag, segment length=4pt, amplitude=1.2pt}] (0,0.95) -- (0,2.65);
+
+  % Surrounding light cones tilting inward near horizon
+  \foreach \x/\y/\dx in {-2.1/0.6/0.0, -1.5/1.6/0.12, -0.95/2.0/0.22, 2.1/0.6/0.0, 1.5/1.6/-0.12, 0.95/2.0/-0.22} {
+    \draw[thin, fill=white] (\x,\y) -- (\x-0.14+\dx,\y+0.36) -- (\x+0.14+\dx,\y+0.36) -- cycle;
+    \draw[thin] (\x+\dx,\y+0.36) ellipse (0.14 and 0.045);
+  }
+  % Tipped cone inside horizon
+  \draw[thin, fill=white] (0.38,1.85) -- (0.12,2.10) -- (0.28,2.24) -- cycle;
+  \draw[thin, fill=white] (-0.38,1.85) -- (-0.12,2.10) -- (-0.28,2.24) -- cycle;
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[scale=0.72, font=\footnotesize]
+  \begin{scope}
+    \clip (-2.2,-2.2) rectangle (2.2,2.2);
+    \fill[gray!65] (-2.2,2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {sqrt(0.8+\x*\x)}) -- (2.2,2.2) -- cycle;
+    \fill[gray!65] (-2.2,-2.2) -- plot[domain=-2.0:2.0, samples=50] (\x, {-sqrt(0.8+\x*\x)}) -- (2.2,-2.2) -- cycle;
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {sqrt(0.8+\x*\x)});
+    \draw[very thick, domain=-2.0:2.0, samples=50] plot (\x, {-sqrt(0.8+\x*\x)});
+
+    % Constant r in I
+    \draw[thin, domain=-1.8:1.8, samples=40] plot ({sqrt(0.25+\x*\x)}, \x);
+    \draw[thin, domain=-1.8:1.8, samples=40] plot ({sqrt(0.7+\x*\x)}, \x);
+    \draw[thin, domain=-1.8:1.8, samples=40] plot ({sqrt(1.4+\x*\x)}, \x);
+    % Constant r in II
+    \draw[thin, domain=-1.8:1.8, samples=40] plot (\x, {sqrt(0.2+\x*\x)});
+    \draw[thin, domain=-1.8:1.8, samples=40] plot (\x, {sqrt(0.48+\x*\x)});
+
+    % Horizons
+    \draw[thick] (-2.2,-2.2) -- (2.2,2.2);
+    \draw[thick] (-2.2,2.2) -- (2.2,-2.2);
+  \end{scope}
+
+  \draw[->, thick] (-2.3,0) -- (2.5,0) node[right] {$X$};
+  \draw[->, thick] (0,-2.3) -- (0,2.5) node[above] {$T$};
+
+  \node[font=\tiny, rotate=45, right] at (1.55,1.88) {$r=1.4M$};
+  \node[font=\tiny, rotate=45, right] at (1.80,1.80) {$r=1.8M$};
+  \node[font=\tiny, right] at (1.92,1.52) {$r=2M$};
+  \node[font=\tiny, right] at (1.95,1.18) {$r=2.4M$};
+  \node[font=\tiny, right] at (1.95,0.68) {$r=2.8M$};
+\end{tikzpicture}

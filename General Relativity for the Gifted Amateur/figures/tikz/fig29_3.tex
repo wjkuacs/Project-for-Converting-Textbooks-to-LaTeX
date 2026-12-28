@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Cutaway cartoon of Kerr black hole singular surfaces
+  % Rotation axis
+  \draw[thick] (0,-2.05) -- (0,2.15);
+  \draw[->, thick] (-0.22,2.08) arc (180:480:0.22 and 0.08);
+  \node[left] at (-0.28,2.12) {Rotation axis};
+
+  % Static limit (outer oblate spheroid)
+  \draw[thick] (0,0) ellipse (2.6 and 1.48);
+  % Outer event horizon r_+
+  \draw[thick] (0,0) circle (1.48);
+  % Inner event horizon r_-
+  \draw[thick] (0,0) circle (0.88);
+
+  % Equatorial plane dashed ring / cutaway
+  \draw[densely dotted, thin] (-2.6,0) -- (2.6,0);
+  % Physical ring singularity at r=0 (horizontal ellipse)
+  \draw[very thick] (0,0) ellipse (0.52 and 0.14);
+
+  % Cutaway wedge shading for visual clarity
+  \fill[gray!18, opacity=0.45] (0,0) -- (2.6,0) arc (0:55:2.6 and 1.48) -- cycle;
+
+  % Labels with clean pointers
+  \node[above right] at (0.8, 1.85) {Static limit};
+  \draw[->, thin] (1.15, 1.82) -- (1.05, 1.32);
+
+  \node[above left] at (-1.85, 1.25) {Ergosphere};
+  \draw[->, thin] (-1.95, 1.20) -- (-1.92, 0.45);
+
+  \node[below left, align=center] at (-1.55, -1.55) {Physical ring\\singularity};
+  \draw[->, thin] (-1.2, -1.42) -- (-0.42, -0.12);
+
+  \node[right, align=left, font=\scriptsize] at (1.85, -1.15) {Outer event\\horizon $r_+$};
+  \draw[->, thin] (1.82, -1.05) -- (1.18, -0.82);
+
+  \node[right, align=left, font=\scriptsize] at (1.15, -1.75) {Inner event\\horizon $r_-$};
+  \draw[->, thin] (1.12, -1.65) -- (0.62, -0.62);
+
+  % Region labels
+  \node[fill=white, inner sep=0.8pt, font=\scriptsize] at (1.05, 0.48) {I};
+  \node[fill=white, inner sep=0.8pt, font=\scriptsize] at (0.42, 1.05) {II};
+  \node[fill=white, inner sep=0.8pt, font=\scriptsize] at (0.32, 0.48) {III};
+\end{tikzpicture}

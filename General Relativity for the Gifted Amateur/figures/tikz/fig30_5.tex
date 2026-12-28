@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % 3D curve X(s)
+  \draw[very thick, smooth] (-1.4,-0.8) .. controls (-0.6,-0.2) and (0.2,0.5) .. (1.6,1.1);
+  \draw[dotted, very thick] (-1.4,-0.8) -- (-1.8,-1.1);
+  \draw[dotted, very thick] (1.6,1.1) -- (2.0,1.3);
+
+  % Osculating plane spanned by t and p
+  \coordinate (O) at (0,0.22);
+  \fill[gray!18, opacity=0.7] (O) -- ++(0.95,0.55) -- ++(-0.85,0.78) -- ++(-0.95,-0.55) -- cycle;
+  \draw[thin] (O) -- ++(0.95,0.55) -- ++(-0.85,0.78) -- ++(-0.95,-0.55) -- cycle;
+
+  % Frenet-Serret triplet (t, p, b)
+  \draw[->, thick] (O) -- ++(0.85,0.50) node[below right] {$\bm{t}$};
+  \draw[->, thick] (O) -- ++(-0.62,0.55) node[below left] {$\bm{p}$};
+  \draw[->, thick] (O) -- ++(0,1.15) node[above] {$\bm{b}$};
+  \node[below right] at (-0.6,-0.45) {$\bm{X}(s)$};
+\end{tikzpicture}
