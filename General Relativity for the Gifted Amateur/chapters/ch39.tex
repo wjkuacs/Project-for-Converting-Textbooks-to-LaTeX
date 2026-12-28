@@ -1,0 +1,793 @@
+\chapter{Fluids as dry water}
+\setcounter{grnote}{0}
+\label{ch:39}
+
+The material in this chapter fills in some background on how fluids are treated in physics. It can be skipped on a first reading.
+
+A particularly satisfying classical field theory is that of the fluid.\footnote{This approach is adopted in Vol.~II, Lecture~40 of the \emph{Feynman Lectures on Physics}, R.~P.~Feynman, R.~Leighton, and M.~Sands. In the lecture after this, Feynman examines some of the consequences of including viscosity, and the interested reader is advised to look there in the first instance.} In this chapter, we start by examining a non-relativistic fluid in flat spacetime, and formulate mass conservation and an equation of motion, and then look at the consequences of energy conservation. We then turn to the problem of the relativistic fluid. At the risk of being perverse, we shall ignore exactly that feature that gives fluids their characteristic wetness: viscosity. This omission is made because the fluids we describe in the context of relativity are well described as \textbf{inviscid} (i.e., viscosity-free). This approach has the attractive property of making the subject as straightforward as possible.
+
+A \textbf{fluid} is matter that continuously deforms if it is subject to a shear stress. In modelling a fluid, we identify elements of the fluid, initially at some coordinate $x^\mu = (t,\vec{x})$, that we expect to move around. This movement is called a \textbf{flow}. To describe a fluid, we specify its mass density,\footnote{We shall distinguish the mass density $\rho_0$ of the fluid and the energy density $\rho c^2$, which includes a contribution from $\rho_0 c^2$ and also sources of internal energy.} described by a scalar field $\rho_0(t,\vec{x})$, and its velocity, which is described by a vector field $\vec{v}(t,\vec{x})$.
+
+\mfig{figures/tikz/fig39_1.tex}{Flow lines form a congruence of curves. The tangents give the velocity field.}{fig:39.1}
+
+The velocity is best thought of as being a tangent field. The tangents in question are tangents to a congruence of curves. As usual, the congruence fills all of the space, so that there is a single tangent at a particular point. This tangent is identical to the velocity vector field evaluated at that point (Fig.~\ref{fig:39.1}). The congruent curves are known as the \textbf{streamlines} of the fluid. (They are also known as the \textbf{flow lines}, and they do indeed describe the flow of the fluid.) Defined in this way, the flow lines tell us about the velocities of the elements of the fluid, rather than their trajectories. Flow lines are only identical to the trajectories of the fluid elements in the case of \textbf{steady flow} of the fluid.
+
+We want to ensure that the mass of the fluid is locally conserved, which is to say that (in the absence of sources and sinks of mass) the change of fluid mass in a particular volume is accounted for by the flow of mass into or out of that volume. We define the fluid's mass current vector $\bm{J}$, which has components $J^\mu = (\rho_0, \rho_0\vec{v})$. Conservation of mass is then written as $\nabla\cdot\bm{J} = 0$, or in components:
+\begin{equation}
+\frac{\partial \rho_0}{\partial t} + \vec{\nabla}\cdot(\rho_0\vec{v}) = 0.
+\label{eq:39.1}
+\end{equation}
+Finally, a useful quantity known as the \textbf{vorticity} of the fluid is defined as
+\begin{equation}
+\vec{\omega} = \vec{\nabla}\times\vec{v}.
+\label{eq:39.2}
+\end{equation}
+A fluid with $\vec{\omega} = 0$ is called \textbf{irrotational}.
+
+\section{Euler's equation}
+
+We would like to identify an equation of motion for the fluid. We shall do this non-relativistically by using Newton's second law. If a volume of fluid has a pressure $p(t,\vec{x})$, then we have access to the local force on an element of fluid:
+\begin{equation}
+\vec{F} = -\oint \mathrm{d}\vec{S}\,p(t,\vec{x}) = -\int \mathrm{d}^3x\,\vec{\nabla}p,
+\label{eq:39.3}
+\end{equation}
+where $\mathrm{d}\vec{S}$ is a directed element of area of the fluid element, and $\mathrm{d}^3x$ is an element of volume (Fig.~\ref{fig:39.2}).\footnote{The surface integral in eqn~(\ref{eq:39.3}) is taken over the surface of the element, on which the pressure of the rest of the fluid acts. From the volume integral we see immediately that if there is no gradient in the pressure field, there is no net force on the element, which makes sense.}
+
+\mfig{figures/tikz/fig39_2.tex}{An outwardly directed element of fluid surface at pressure $p$ used to define the force.}{fig:39.2}
+
+The equation effectively defines the pressure of the fluid in terms of it providing an inward-directed force (hence the minus sign) on an element. The product of mass and acceleration of the fluid is
+\begin{equation}
+\int \mathrm{d}^3x\,\rho_0\frac{\mathrm{d}\vec{v}}{\mathrm{d}t}.
+\label{eq:39.4}
+\end{equation}
+Equating these two expressions\footnote{That is, we find that
+\begin{equation*}
+\int \mathrm{d}^3x\left(\rho_0\frac{\mathrm{d}\vec{v}}{\mathrm{d}t} + \vec{\nabla}p\right) = 0,
+\end{equation*}
+and so the integrand must vanish.} gives an equation of motion:
+\begin{equation}
+\rho_0\frac{\mathrm{d}\vec{v}}{\mathrm{d}t} = -\vec{\nabla}p.
+\label{eq:39.6}
+\end{equation}
+
+At this point, we need to pause and consider the details of the frames of reference we are using. The velocity field is a function of time and position. The total time derivative $\mathrm{d}/\mathrm{d}t$ we have assumed does not fix the space coordinates like a partial derivative does.\footnote{The partial derivative with respect to time should be interpreted as reading
+\begin{equation*}
+\left(\frac{\partial}{\partial t}\right)_{\substack{\text{fixed}\\ \text{position}}}.
+\end{equation*}} The total derivative therefore corresponds to the rate of change of velocity as measured by an observer who travels along with the fluid, so that spatial coordinates are carried with the element of fluid under consideration. This is the same situation we had in Chapter~15 where we described the moving observer as \textbf{comoving}. We conclude that the comoving observer probes the fluid using the total derivative $\mathrm{d}/\mathrm{d}t$.
+
+The total derivative describes the rate of change measured by an observer moving locally with the fluid. However, we typically have access to the partial derivative: the rate of change of the fluid from our fixed frame of reference, relative to which the fluid is moving. We can relate these quantities.
+
+\begin{example}
+Starting with the differential for the $i$th component of a vector field $\vec{A}(t,\vec{x})$, we find
+\begin{align}
+\mathrm{d}A^i &= \frac{\partial A^i}{\partial t}\,\mathrm{d}t + \frac{\partial A^i}{\partial x^j}\,\mathrm{d}x^j, \nonumber \\
+\frac{\mathrm{d}A^i}{\mathrm{d}t} &= \frac{\partial A^i}{\partial t} + \frac{\partial A^i}{\partial x^j}\frac{\mathrm{d}x^j}{\mathrm{d}t} \nonumber \\
+&= \frac{\partial A^i}{\partial t} + v^j\frac{\partial A^i}{\partial x^j} = \left(\frac{\partial}{\partial t} + v^j\frac{\partial}{\partial x^j}\right)A^i,
+\label{eq:39.7}
+\end{align}
+where $v^j = \mathrm{d}x^j/\mathrm{d}t$ is a component of the fluid's velocity. This expression provides a useful link between total derivative (appropriate for the comoving observer) and partial derivative (appropriate for the stationary observer).
+\end{example}
+
+Using the previous example, we have the useful equation in vector notation:
+\begin{equation}
+\frac{\mathrm{d}\vec{A}}{\mathrm{d}t} = \frac{\partial \vec{A}}{\partial t} + (\vec{v}\cdot\vec{\nabla})\vec{A}.
+\label{eq:39.8}
+\end{equation}
+This allows us to define the \textbf{convective derivative operator}:
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}t} = \frac{\partial}{\partial t} + \vec{v}\cdot\vec{\nabla}.
+\label{eq:39.9}
+\end{equation}
+Using this operator, we can convert our equations between comoving and stationary frames. Notice how the right-hand side of this equation has two contributions: (i) the rate of change of the vector field at a fixed spatial coordinate, added to (ii) the directional derivative (i.e., the derivative directed along the velocity vector $\vec{v}$). Another way of describing the directional derivative is that $\vec{v}\cdot\vec{\nabla}$ represents a spatial derivative taken along the flow lines.
+
+\begin{example}
+Our mass conservation equation $\nabla\cdot\bm{J} = 0$ was previously written in terms of partial derivatives and so corresponds to the viewpoint of a stationary observer. We can use the convective derivative equation to shift this into the comoving frame. First expand the conservation equation, and then use the convective derivative to yield
+\begin{align*}
+\frac{\partial \rho_0}{\partial t} + (\vec{\nabla}\rho_0)\cdot\vec{v} + \rho_0\vec{\nabla}\cdot\vec{v} &= 0 && \text{(expanding)}, \\
+\frac{\mathrm{d}\rho_0}{\mathrm{d}t} &= -\rho_0\vec{\nabla}\cdot\vec{v} && \text{(using convective derivative)}.
+\end{align*}
+In the comoving frame, the observer who follows the fluid is able to identify a fixed mass of fluid $M$, which should not vary as a function of time. The mass of fluid instantaneously fills some volume $V$ and has a density $\rho_0$ with $M = \rho_0 V$. We have, therefore, that
+\begin{equation}
+\frac{\mathrm{d}M}{\mathrm{d}t} = \frac{\mathrm{d}\rho_0}{\mathrm{d}t}V + \rho_0\frac{\mathrm{d}V}{\mathrm{d}t} = 0.
+\label{eq:39.10}
+\end{equation}
+Combining the previous two expressions allows us to conclude that the divergence of the velocity is given in terms of the fluid's volume by\footnote{We summarize two useful rules for non-relativistic fluid dynamics:
+\begin{enumerate}
+\item[(i)] The derivative rule: we use $\mathrm{d}/\mathrm{d}t$ in the comoving frame and $\partial/\partial t + \vec{v}\cdot\vec{\nabla}$ in the stationary frame.
+\item[(ii)] The divergence rule: the velocity's divergence (a quantity evaluated in the stationary frame) is given in the comoving frame in terms of the rate of change of the volume of a fluid element, viz.\ $\vec{\nabla}\cdot\vec{v} = \frac{1}{V}\frac{\mathrm{d}V}{\mathrm{d}t}$.
+\end{enumerate}}
+\begin{equation}
+\vec{\nabla}\cdot\vec{v} = \frac{1}{V}\frac{\mathrm{d}V}{\mathrm{d}t}.
+\label{eq:39.11}
+\end{equation}
+\end{example}
+
+Expanding eqn~(\ref{eq:39.6}) in terms of the convective derivative results in \textbf{Euler's equation} for a fluid for the stationary observer, which reads
+\begin{equation}
+\frac{\partial \vec{v}}{\partial t} + (\vec{v}\cdot\vec{\nabla})\vec{v} = -\frac{1}{\rho_0}\vec{\nabla}p.
+\label{eq:39.12}
+\end{equation}
+If gravity is also present then this provides an additional acceleration $\vec{g}$ and we write
+\begin{equation}
+\frac{\partial \vec{v}}{\partial t} + (\vec{v}\cdot\vec{\nabla})\vec{v} = -\frac{1}{\rho_0}\vec{\nabla}p + \vec{g}.
+\label{eq:39.13}
+\end{equation}
+
+\begin{example}
+Hydrostatics refers to an equilibrium state of affairs where we have a vanishing velocity field, so we then have a hydrostatic equation:
+\begin{equation}
+\vec{\nabla}p = \rho_0\vec{g} \qquad (\text{hydrostatic fluid}).
+\label{eq:39.14}
+\end{equation}
+The existence of a hydrostatic fluid allows us to derive\footnote{Blaise Pascal (1623--1662), mathematician, physicist, philosopher, theologian, and inventor.} Pascal's law. Expanding the last expression in Cartesian coordinates and assuming gravity acts in the $-z$-direction, we have
+\begin{equation}
+\frac{\partial p}{\partial x} = \frac{\partial p}{\partial y} = 0, \qquad \frac{\partial p}{\partial z} = -\rho_0 g,
+\label{eq:39.15}
+\end{equation}
+which we integrate to give
+\begin{equation}
+p(z) = -\rho_0 g z + \text{const},
+\label{eq:39.16}
+\end{equation}
+which is \textbf{Pascal's law}, giving the variation of pressure with depth in a hydrostatic fluid.
+\end{example}
+
+The gravitational field can be written in terms of a gravitational potential $\vec{g} = -\vec{\nabla}\Phi$, allowing us to convert our description of fluids into terms of energy.
+
+\begin{example}
+Consider the cross product of the velocity and the vorticity ($\vec{\omega} = \vec{\nabla}\times\vec{v}$):
+\begin{align}
+\vec{v}\times\vec{\omega} &= \vec{v}\times(\vec{\nabla}\times\vec{v}) \nonumber \\
+&= \frac{1}{2}\vec{\nabla}v^2 - (\vec{v}\cdot\vec{\nabla})\vec{v},
+\label{eq:39.17}
+\end{align}
+where we have used the rule for a double cross product in the second line. This expression can be used to remove the directional derivative term from Euler's equation (eqn~\ref{eq:39.12}). We also take the opportunity to replace $\vec{g}$ with $-\vec{\nabla}\Phi$, with the result
+\begin{equation}
+\frac{\partial \vec{v}}{\partial t} + \vec{\nabla}\left(\frac{1}{2}v^2 + \Phi\right) + \frac{\vec{\nabla}p}{\rho_0} - \vec{v}\times\vec{\omega} = 0.
+\label{eq:39.18}
+\end{equation}
+This is a restatement of the Euler equation, and is also the most general form of what is known as \textbf{Bernoulli's equation}.\footnote{Daniel Bernoulli (1700--1782) was the son of Johann Bernoulli (famed for his developments in calculus) and the nephew of Jacob Bernoulli (who founded the study of probability). Daniel's work on fluids was published as \emph{Hydrodynamica}.} We shall see how this equation arises from energetic considerations in the next section.
+\end{example}
+
+The Euler equation gives the equations of motion for the fluid. However, lots of additional insight can be gained if we consider the energy of the fluid. These considerations are our next topic.
+
+\section{Energy and Bernoulli's equation}
+
+The thermodynamics of the fluid at an equilibrium temperature $T$ may be investigated using the first law of thermodynamics:
+\begin{equation}
+\mathrm{d}U = T\,\mathrm{d}S - p\,\mathrm{d}V,
+\label{eq:39.19}
+\end{equation}
+where $U(S,V)$ is the internal energy and $S$ is the entropy.\footnote{Writing $U(S,V)$ implies that entropy and volume are the natural variables of $U$. These are the quantities that appear as differentials in the first law.} Of course, the first law simply expresses energy conservation. We want to work with the first law in units where the internal energy and the entropy are given per unit mass (these quantities are denoted by lower-case letters). Unit mass implies that volume $V$ can be replaced with $1/\rho_0$, and we have a unit-mass version of the first law written as
+\begin{equation}
+\mathrm{d}u = T\,\mathrm{d}s - p\,\mathrm{d}\left(\frac{1}{\rho_0}\right).
+\label{eq:39.20}
+\end{equation}
+The natural variables of $u$ are $s$ and $\rho_0$. In situations where the natural variables of a problem are $s$ and $p$, it is often useful to describe the physics using the \textbf{enthalpy} $H(S,p) = U + pV$, and so we have, in unit-mass form,
+\begin{equation}
+\mathrm{d}h = T\,\mathrm{d}s + \frac{1}{\rho_0}\,\mathrm{d}p,
+\label{eq:39.21}
+\end{equation}
+where $h$ is enthalpy per unit mass. This implies we can write the enthalpy as $h = u + p/\rho_0$.
+
+In a \textbf{perfect fluid}, there is no dissipation, and so we must have no entropy production, i.e., $\mathrm{d}s = 0$. In this case,
+\begin{equation}
+\left.
+\begin{aligned}
+\mathrm{d}u &= -p\,\mathrm{d}\left(\frac{1}{\rho_0}\right), \\
+\mathrm{d}h &= \frac{1}{\rho_0}\,\mathrm{d}p
+\end{aligned}
+\right\}
+\quad (\text{perfect fluid}).
+\label{eq:39.22}
+\end{equation}
+From the former expression for the first law, $\mathrm{d}u = -p\,\mathrm{d}(1/\rho_0)$, we find an expression for the pressure of a perfect fluid, which is
+\begin{equation}
+p = \rho_0^2\frac{\mathrm{d}u}{\mathrm{d}\rho_0} \qquad (\text{perfect fluid}).
+\label{eq:39.23}
+\end{equation}
+
+\begin{example}
+Evaluated in the comoving frame, the entropy is constant for a perfect fluid: $\mathrm{d}s/\mathrm{d}t = 0$. In the static frame (where we use the convective derivative $\partial/\partial t + \vec{v}\cdot\vec{\nabla}$), for steady flow we obtain
+\begin{equation}
+\frac{\mathrm{d}s}{\mathrm{d}t} = (\vec{v}\cdot\vec{\nabla})s = 0 \qquad (\text{perfect fluid}).
+\label{eq:39.24}
+\end{equation}
+This latter equation is useful in specifying our thermodynamic description of a perfect fluid.
+\end{example}
+
+For the special case of steady flow, we have the defining property $\frac{\partial}{\partial t}(\text{anything}) = 0$. As a result, we can use a simplifying expression:
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}t} = \vec{v}\cdot\vec{\nabla} \qquad (\text{steady flow}).
+\label{eq:39.25}
+\end{equation}
+This simply says that when the flow is steady, the rate of change of quantities for the comoving observer is given by the spatial derivative along the flow lines.
+
+For the perfect fluid in a state of steady flow, eqn~(\ref{eq:39.22}) implies two thermodynamic equations, for the comoving frame and the stationary frame, respectively:
+\begin{equation}
+\left.
+\begin{aligned}
+\frac{\mathrm{d}h}{\mathrm{d}t} &= \frac{1}{\rho_0}\frac{\mathrm{d}p}{\mathrm{d}t}, \\
+\rho_0(\vec{v}\cdot\vec{\nabla})h &= (\vec{v}\cdot\vec{\nabla})p
+\end{aligned}
+\right\}
+\quad (\text{perfect fluid, steady flow}).
+\label{eq:39.26}
+\end{equation}
+We can use the latter of these to obtain a more memorable version of Bernoulli's equation (eqn~\ref{eq:39.18}) for steady flow in a perfect fluid.
+
+\begin{example}
+Dot Bernoulli's equation, in the form of eqn~(\ref{eq:39.18}), with the velocity vector to obtain
+\begin{equation}
+\vec{v}\cdot\frac{\partial \vec{v}}{\partial t} + \vec{v}\cdot\vec{\nabla}\left(\frac{1}{2}v^2 + \Phi\right) + \vec{v}\cdot\frac{\vec{\nabla}p}{\rho_0} - \vec{v}\cdot(\vec{v}\times\vec{\omega}) = 0.
+\label{eq:39.27}
+\end{equation}
+Spot that $\vec{v}\cdot(\vec{v}\times\vec{\omega}) = 0$ and then consider the case for steady flow by setting $\partial/\partial t = 0$ to obtain
+\begin{align}
+0 &= \vec{v}\cdot\vec{\nabla}\left(\frac{1}{2}v^2 + \Phi\right) + \vec{v}\cdot\vec{\nabla}h \nonumber \\
+&= \vec{v}\cdot\vec{\nabla}\left(\frac{1}{2}v^2 + \Phi + h\right),
+\label{eq:39.28}
+\end{align}
+where we have used the second of eqn~(\ref{eq:39.26}) to substitute the pressure with the enthalpy for the case of a perfect fluid. This resulting expression requires a little unpacking at this stage.
+\end{example}
+
+From the last example, we have a result given in terms of the operator $\vec{v}\cdot\vec{\nabla}$ appropriate for the stationary observer. Since this is steady flow, we can switch to the comoving frame using the rule that $\vec{v}\cdot\vec{\nabla} \to \mathrm{d}/\mathrm{d}t$ as we move along the flow lines. This gives an alternative form for Bernoulli's equation for steady flow of a perfect fluid in the comoving frame as
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}t}\left(\tfrac{1}{2}v^2 + \Phi + h\right) = 0 \qquad (\text{perfect fluid, steady flow}).
+\label{eq:39.29}
+\end{equation}
+Notice how the terms in the bracket represent kinetic energy, gravitational energy, and enthalpy. We conclude that for steady flow, Bernoulli's equation, which we introduced as a restatement of Euler's equation, simply expresses conservation of energy. It applies for the comoving observer, which is to say that conservation of energy in the form
+\begin{equation}
+\frac{1}{2}v^2 + \Phi + h = \text{const.} \qquad (\text{perfect fluid, steady flow}),
+\label{eq:39.30}
+\end{equation}
+applies along the flow lines. Since $h = u + p/\rho_0$, we can rewrite this as
+\begin{equation}
+\frac{1}{2}v^2 + \Phi + u + \frac{p}{\rho_0} = \text{const.} \qquad (\text{perfect fluid, steady flow}).
+\label{eq:39.31}
+\end{equation}
+
+To complete our look at the flows of a fluid, we consider irrotational flow where $\vec{\nabla}\times\vec{v} = 0$. In this case we can introduce a \textbf{velocity potential} via
+\begin{equation}
+\vec{v} = \vec{\nabla}\phi,
+\label{eq:39.32}
+\end{equation}
+which has the property $\vec{\nabla}\times\vec{\nabla}\phi = 0$. Let's see how this works in Bernoulli's equation.
+
+\begin{example}
+From the first law for enthalpy we have $\mathrm{d}h = T\,\mathrm{d}s + \mathrm{d}p/\rho_0$; taking derivatives with respect to the spatial coordinate we have
+\begin{equation}
+\vec{\nabla}h = T\vec{\nabla}s + \frac{1}{\rho_0}\vec{\nabla}p.
+\label{eq:39.33}
+\end{equation}
+If the flow is isentropic, the middle term falls out and we have $\vec{\nabla}h = \vec{\nabla}p/\rho_0$. As a result, we now write an expression for unsteady, isentropic, irrotational flow of a perfect fluid. Once again, start with Bernoulli's equation:
+\begin{equation}
+0 = \frac{\partial \vec{v}}{\partial t} + \vec{\nabla}\left(\frac{1}{2}v^2 + \Phi\right) + \frac{\vec{\nabla}p}{\rho_0} - (\vec{v}\times\vec{\omega}),
+\label{eq:39.34}
+\end{equation}
+and then use $\vec{v} = \vec{\nabla}\phi$, $\vec{\omega} = 0$, and $\vec{\nabla}h = \vec{\nabla}p/\rho_0$ to say
+\begin{align}
+0 &= \vec{\nabla}\frac{\partial \phi}{\partial t} + \vec{\nabla}\left(\frac{1}{2}v^2 + \Phi\right) + \vec{\nabla}h \label{eq:39.35} \\
+&= \vec{\nabla}\left(\frac{1}{2}v^2 + \Phi + h + \frac{\partial \phi}{\partial t}\right).
+\label{eq:39.36}
+\end{align}
+To guarantee that the right-hand side of this last equation vanishes, the part in the bracket must be constant in space.
+\end{example}
+
+The result of the last example is Bernoulli's equation for unsteady flow of an irrotational, perfect fluid. Notice how the operator on the bracket was $\vec{\nabla}$ and not $\vec{v}\cdot\vec{\nabla}$. This implies that the equation does not just apply along the flow lines (identified with $\vec{v}\cdot\vec{\nabla}$) but everywhere. That is to say, throughout the fluid, we have
+\begin{equation}
+\frac{1}{2}v^2 + \Phi + h + \frac{\partial \phi}{\partial t} = \text{const.} \qquad (\text{irrotational perfect fluid, unsteady flow}).
+\label{eq:39.37}
+\end{equation}
+This differs from the steady flow version through the time derivative of the velocity potential and in its realm of applicability.
+
+\section{Energy-momentum tensor}
+
+We have already seen the importance of the energy-momentum tensor. Here we consider its form in the non-relativistic fluid. The main message here is that we can solve many matter-field problems using the key equation\footnote{See Chapter~12 for a discussion.}
+\begin{equation}
+\nabla\cdot\bm{T} = 0,
+\label{eq:39.38}
+\end{equation}
+which expresses conservation of energy-momentum.
+
+Recall that the energy-momentum tensor for the relativistic fluid was given by
+\begin{equation}
+\bm{T} = (\rho + p)\bm{v}\otimes\bm{v} + p\bm{g},
+\label{eq:39.39}
+\end{equation}
+where 4-vectors are used for velocity $\bm{v}$ and $\bm{g}$ is the metric. Here $\rho$ is the energy density of the fluid (as measured in its local rest frame). In general, it will receive contributions from the mass density $\rho_0$ and also the internal energy density $\rho_0 u$, where $u$ is the specific internal energy of the fluid.\footnote{Restoring factors of $c$, we have an energy density $\rho c^2 = \rho_0 c^2 + \rho_0 u$. In natural units, we write $\rho = \rho_0(1+u)$.} In the case of flat spacetime, we have $\bm{g} = \bm{\eta}$ and so, if the fluid has a non-relativistic velocity $\bm{v}$, we have $\rho \gg p/c^2$ and
+\begin{equation}
+\bm{T} = \rho\,\bm{v}\otimes\bm{v} + p\bm{\eta},
+\label{eq:39.40}
+\end{equation}
+or, in components,
+\begin{equation}
+T^{\mu\nu} = \rho v^\mu v^\nu + p\eta^{\mu\nu}.
+\label{eq:39.41}
+\end{equation}
+
+\begin{example}
+The last expression for $\bm{T}$ can be plugged into the key equation $\nabla\cdot\bm{T} = 0$ to yield
+\begin{equation}
+\frac{\partial T^{\mu\nu}}{\partial x^\mu} = \frac{\partial \rho}{\partial x^\mu}v^\mu v^\nu + \rho\frac{\partial v^\mu}{\partial x^\mu}v^\nu + \rho v^\mu\frac{\partial v^\nu}{\partial x^\mu} + \frac{\partial p}{\partial x^\mu}\eta^{\mu\nu} = 0.
+\label{eq:39.42}
+\end{equation}
+Next, we use the non-relativistic expression for the components of velocity, $v^\mu = (1,\vec{v})$, to write
+\begin{equation}
+\frac{\partial T^{\mu\nu}}{\partial x^\mu} = \frac{\partial \rho}{\partial t}v^\nu + (\vec{v}\cdot\vec{\nabla}\rho)v^\nu + (\rho\vec{\nabla}\cdot\vec{v})v^\nu + \rho\frac{\partial v^\nu}{\partial t} + \rho(\vec{v}\cdot\vec{\nabla})v^\nu - \frac{\partial p}{\partial t}\delta^\nu_t + (\vec{\nabla}p)^i\delta^\nu_i = 0.
+\label{eq:39.43}
+\end{equation}
+When $\nu = t$ we have\footnote{The untidy justification presented here can be made more respectable by projecting out parts of the divergence using the velocity vector. That method is presented in the next section.}
+\begin{align}
+\frac{\partial p}{\partial t} &= \frac{\partial \rho}{\partial t} + \vec{v}\cdot\vec{\nabla}\rho + \rho\vec{\nabla}\cdot\vec{v} \nonumber \\
+&= \frac{\partial \rho}{\partial t} + \vec{\nabla}\cdot(\rho\vec{v}).
+\label{eq:39.44}
+\end{align}
+This is a statement of conservation of energy.
+
+Considering next the spatial components of eqn~(\ref{eq:39.43}) (by setting $\nu = i$), we find
+\begin{equation}
+\frac{\partial \rho}{\partial t}v^i + (\vec{v}\cdot\vec{\nabla}\rho)v^i + (\rho\vec{\nabla}\cdot\vec{v})v^i + \rho\frac{\partial v^i}{\partial t} + \rho(\vec{v}\cdot\vec{\nabla})v^i + (\vec{\nabla}p)^i = 0.
+\label{eq:39.45}
+\end{equation}
+If we assume that the internal energy density contribution to $\rho$ is small in the non-relativistic limit, then the first three terms express local conservation of mass density. Setting them to zero (i.e., assuming conservation of mass), the final three terms yield
+\begin{equation}
+\rho\frac{\partial \vec{v}}{\partial t} + \rho(\vec{v}\cdot\vec{\nabla})\vec{v} = -\vec{\nabla}p,
+\label{eq:39.46}
+\end{equation}
+which is Euler's equation.
+\end{example}
+
+We see how the conservation of energy-momentum approach yields both (i) the conservation of mass-energy and (ii) the equations of motion. We shall find the same idea applies for relativistic fluids, allowing us to extract a wealth of information from $\nabla\cdot\bm{T} = 0$.
+
+\section{Relativistic fluids}
+
+We shall apply the same methodology that we applied to the non-relativistic fluid to its relativistic counterpart. In particular, we require relativistic upgrades of the appropriate derivatives, expressions for energy, and for the energy-momentum tensor.
+
+Mathematically, relativistic fluids are described by an energy density and a set of flow lines. The flow lines are the integral curves of the velocity field\footnote{Put another way, the flow lines have tangent vector $\mathrm{d}/\mathrm{d}\tau$ where $\tau$ is proper time; normalizing gives $\bm{u}^2 = -1$.} $\bm{u}$. The $(3+1)$-dimensional derivative along the flow lines is given by the covariant derivative $\bm{u}\cdot\nabla = \nabla_{\bm{u}}$. In general, the flow lines are not geodesics described by $\nabla_{\bm{u}}\bm{u} = 0$. We shall see that the equation of motion (a relativistic Euler equation) tells us directly how much the flow lines depart from being geodesics. The departure is caused by gradients in pressure.
+
+The relativistic fluid in which we're interested is unlikely to be very fast-moving water, or similar. Rather, we are interested in the cosmological fluid filling spacetime, or the energetic matter inside stars. This is made up, principally, of massive particles we'll call \textbf{baryons}.\footnote{Baryon derives from the Greek word for heavy and describes those composite particles comprising $\ge 3$ quarks. This includes protons and neutrons and excludes free electrons and neutrinos.} We also need to be slightly more careful about our definitions of thermodynamic variables. Let's define a set of objects $n$, $\rho$, $p$, $T$, $s$. These are scalar fields and so vary as a function of position in spacetime. In the rest frame of an element of fluid, they correspond to the results of measurements of the following physical quantities:\footnote{As the quantities are scalars, their values are frame independent, depending only on the point $\mathcal{P}$ in spacetime at which they are evaluated. However, they are defined in terms of what would be measured in the local frame of a comoving observer, at rest with respect to an element of the fluid.}
+\begin{itemize}
+\item The number density of baryons is $n$. If the average rest mass per baryon is $\bar{m}_{\mathrm{b}}$, then the rest-mass density of baryons is $\rho_0 = \bar{m}_{\mathrm{b}}n$.
+\item The total energy density is $\rho$. This includes the mass density of baryons, and internal energy. If the specific internal energy is $u$ then we have a total energy density\footnote{This means that the Lagrangian density for the relativistic fluid is $\mathcal{L} = -\rho = -\rho_0(1+u)$. This is used in Chapter~40.}
+\begin{equation}
+\rho = \rho_0(1+u).
+\label{eq:39.48}
+\end{equation}
+\item The isotropic pressure is $p$.
+\item The temperature is $T$.
+\item The entropy per baryon is $s$.
+\end{itemize}
+
+\begin{grtip}
+To summarize:
+\begin{enumerate}
+\item[(i)] comoving observers measure $\mathrm{D}/\mathrm{d}\tau$, and we use $\nabla_{\bm{u}}$ in a general coordinate frame.
+\item[(ii)] The divergence rule is
+\begin{equation}
+\frac{1}{V}\frac{\mathrm{d}V}{\mathrm{d}\tau} = \nabla\cdot\bm{u},
+\label{eq:39.49}
+\end{equation}
+where $V$ is the 3-volume.
+\end{enumerate}
+\end{grtip}
+
+In non-relativistic fluid dynamics, we had two useful rules: (i) the derivative rule, that we use $\mathrm{d}/\mathrm{d}t$ in the comoving frame and $\partial/\partial t + \vec{v}\cdot\vec{\nabla}$ otherwise, and (ii) the divergence rule $\vec{\nabla}\cdot\vec{v} = (1/V)(\mathrm{d}V/\mathrm{d}t)$. These have memorable relativistic counterparts: (i) a comoving observer measures rates of change using their proper time\footnote{This is simply $\mathrm{d}/\mathrm{d}\tau$ when acting on a scalar field.} $\mathrm{D}/\mathrm{d}\tau$, while the natural upgrade for the convective derivative is the covariant derivative $\nabla_{\bm{u}}$; (ii) the divergence rule becomes $\nabla\cdot\bm{u} = (1/V)\mathrm{d}V/\mathrm{d}\tau$.
+
+\begin{example}
+Let's examine the rules in more detail. For rule~(i), we consider a particle that moves along a world line parametrized by proper time $\tau$ which has a tangent vector $\bm{u}$. In the comoving frame in flat space, we recall that the rate of change of a vector quantity like $\bm{A}$ is
+\begin{equation}
+\frac{\mathrm{D}\bm{A}}{\mathrm{d}\tau} = \nabla_{\bm{u}}\bm{A} = u^\alpha\left(\frac{\partial A^\beta}{\partial x^\alpha}\right)\bm{e}_\beta,
+\label{eq:39.50}
+\end{equation}
+where we've used the fact that $\Gamma^\mu{}_{\alpha\beta} = 0$ for flat space. Expanding components we have
+\begin{equation}
+\frac{\mathrm{D}\bm{A}}{\mathrm{d}\tau} = \nabla_{\bm{u}}\bm{A} = \left(u^t\frac{\partial}{\partial t} + u^i\vec{\nabla}_i\right)\bm{A},
+\label{eq:39.51}
+\end{equation}
+which, recalling that $\bm{u}$ has components $(\gamma(u),\gamma(u)\vec{v})$, illustrates how the covariant derivative, with its directional property in spacetime, supplies the natural relativistic analogue of our previous expression for the convective derivative.
+
+For rule~(ii), we seek an upgrade of the rule to convert between the divergence of velocity and fluid volume whose form in non-relativistic Euclidean space was $\frac{1}{V}\frac{\mathrm{d}V}{\mathrm{d}t} = \vec{\nabla}\cdot\vec{v}$. To justify our proposed upgrade, we note that non-relativistically $u^t = \mathrm{d}t/\mathrm{d}\tau = 1$ and so, motivated by rule~(i), we can suggest the compatible expression\footnote{Recall that $\vec{\nabla}\cdot\vec{v} = v^i{}_{,i}$ and $\nabla\cdot\bm{u} = u^\mu{}_{;\mu}$.}
+\begin{equation}
+\frac{1}{V}\frac{\mathrm{d}V}{\mathrm{d}\tau} = \nabla\cdot\bm{u},
+\label{eq:39.52}
+\end{equation}
+where $\bm{u}$ is the 4-velocity of the fluid. Since our expressions are valid covariant statements in flat spacetime, they must, by the principle of covariance, be the case in curved spacetime. With this in hand, we can check the conservation equation.
+\end{example}
+
+As we've seen previously, the relativistic energy-momentum tensor $\bm{T}$ for a perfect fluid is given by
+\begin{equation}
+\bm{T} = (\rho + p)\bm{u}\otimes\bm{u} + p\bm{g}, \qquad T^{\mu\nu} = (\rho + p)u^\mu u^\nu + p g^{\mu\nu}.
+\label{eq:39.53}
+\end{equation}
+In the fluid's rest frame, we have $T^{00} = \rho$, $T^{j0} = 0$, and $T^{ij} = p\delta^{ij}$. The conservation equation takes the form
+\begin{equation}
+\nabla\cdot\bm{T} = 0, \qquad T^{\mu\nu}{}_{;\nu} = 0,
+\label{eq:39.54}
+\end{equation}
+where we've generalized to the version appropriate to curved spacetime using the semicolon notation.
+
+\begin{example}
+As in Chapter~12, taking the divergence of $\bm{T}$ and using the Leibniz rule gives
+\begin{equation}
+(\rho + p)_{,\beta}u^\alpha u^\beta + (\rho + p)(u^\alpha{}_{;\beta}u^\beta + u^\alpha u^\beta{}_{;\beta}) + p_{,\beta}g^{\alpha\beta} = 0.
+\label{eq:39.55}
+\end{equation}
+This expression is very useful in what follows.
+\end{example}
+
+With the above concepts in place, we can discuss the key ideas that govern relativistic fluid dynamics.
+
+\textbf{I: Baryon conservation} is perhaps the most primitive conservation law we can specify. It is written in the comoving frame as\footnote{Of course, we could equivalently write this as the conservation of rest mass by multiplying by $\bar{m}_{\mathrm{b}}$ and writing $\mathrm{d}(\rho_0 V)/\mathrm{d}\tau = 0$.}
+\begin{equation}
+\frac{\mathrm{d}(nV)}{\mathrm{d}\tau} = 0.
+\label{eq:39.57}
+\end{equation}
+In general curved spacetime, this is written in terms of the covariant derivative as
+\begin{equation}
+\nabla\cdot(n\bm{u}) = 0, \qquad (nu^\alpha)_{;\alpha} = 0,
+\label{eq:39.58}
+\end{equation}
+where the semicolon notation has been employed in the component version on the right.
+
+\begin{example}
+We prove this using our rules. The comoving baryon conservation equation becomes
+\begin{equation}
+0 = \frac{\mathrm{d}n}{\mathrm{d}\tau} + \frac{n}{V}\frac{\mathrm{d}V}{\mathrm{d}\tau}.
+\label{eq:39.59}
+\end{equation}
+Consider the terms on the right, using rule~(i) on the first term and rule~(ii) on the second to get\footnote{Also recall that $\nabla_{\bm{u}} \equiv \bm{u}\cdot\nabla$.}
+\begin{align}
+0 &= \nabla_{\bm{u}}n + n(\nabla\cdot\bm{u}) \nonumber \\
+&= \bm{u}\cdot\nabla n + n(\nabla\cdot\bm{u}) = \nabla\cdot(n\bm{u}).
+\label{eq:39.61}
+\end{align}
+The vanishing of the final expression, whose coordinate version is $(nu^\alpha)_{;\alpha}$, is what we wanted to prove.\footnote{It's also useful to note that we have $\nabla\cdot\bm{u} = -\frac{1}{\rho_0}\frac{\mathrm{d}\rho_0}{\mathrm{d}\tau}$.}
+\end{example}
+
+\textbf{II: Entropy conservation.} The amount of entropy in a volume $V$ is $S = nsV$. In a perfect fluid, we assume that there is no heat flow between flow lines, which implies
+\begin{equation}
+\frac{\mathrm{d}(nsV)}{\mathrm{d}\tau} \ge 0.
+\label{eq:39.62}
+\end{equation}
+This can be combined with the conservation of baryons $\mathrm{d}(nV)/\mathrm{d}\tau = 0$ to allow us to conclude that $\mathrm{d}s/\mathrm{d}\tau \ge 0$, which is the second law of thermodynamics. In many cases, we consider a perfect fluid, where we have $\mathrm{d}s/\mathrm{d}\tau = 0$.
+
+\textbf{III: Energy conservation} is expressed via $\nabla\cdot\bm{T} = 0$. As in the non-relativistic example, this powerful equation actually outputs too much when we substitute the expression for the energy-momentum tensor of the relativistic fluid: it outputs both energy conservation and the equation of motion. To restrict the result to energy conservation we use a contracted version of this equation:
+\begin{equation}
+u_\alpha T^{\alpha\beta}{}_{;\beta} = 0.
+\label{eq:39.63}
+\end{equation}
+This projection along the velocity direction is enough to extract energy conservation.
+
+\begin{example}
+We project eqn~(\ref{eq:39.55}), describing $T^{\alpha\beta}{}_{;\beta}$ for the perfect fluid, along $u_\alpha$ and find\footnote{Useful here is the ever-trusty condition $|\bm{u}|^2 = u^\alpha u_\alpha = -1$.}
+\begin{align}
+0 &= (\rho + p)_{,\beta}|\bm{u}|^2 u^\beta + (\rho + p)(u^\alpha{}_{;\beta}u^\beta u_\alpha + |\bm{u}|^2 u^\beta{}_{;\beta}) + p_{,\beta}u^\beta \nonumber \\
+&= -(\rho + p)_{,\beta}u^\beta + (\rho + p)(u^\alpha{}_{;\beta}u^\beta u_\alpha - u^\beta{}_{;\beta}) + p_{,\beta}u^\beta \nonumber \\
+&= -\rho_{,\beta}u^\beta + (\rho + p)(u^\alpha{}_{;\beta}u^\beta u_\alpha - u^\beta{}_{;\beta}).
+\label{eq:39.64}
+\end{align}
+To break this down further, concentrate on the term $u^\alpha{}_{;\beta}u^\beta u_\alpha$. Translating back into vector notation, this is rewritten as
+\begin{equation}
+u^\alpha{}_{;\beta}u^\beta u_\alpha \equiv \bm{u}\cdot\nabla_{\bm{u}}\bm{u}.
+\label{eq:39.65}
+\end{equation}
+This is useful since we can spot that, in the same way as for vectors in flat space where $\bm{v}\cdot(\mathrm{d}\bm{v}/\mathrm{d}x) = \frac{1}{2}\mathrm{d}(\bm{v}^2)/\mathrm{d}x$, we have here that
+\begin{equation}
+\bm{u}\cdot\nabla_{\bm{u}}\bm{u} = \frac{1}{2}\nabla_{\bm{u}}(\bm{u}^2) = 0,
+\label{eq:39.66}
+\end{equation}
+which again relies on $\bm{u}^2 = -1$. This allows us to say
+\begin{equation}
+-\rho_{,\beta}u^\beta - (\rho + p)u^\beta{}_{;\beta} = 0.
+\label{eq:39.67}
+\end{equation}
+\end{example}
+
+Written in coordinate-free notation, the projection of $\nabla\cdot\bm{T} = 0$ along the velocity direction is
+\begin{equation}
+\nabla_{\bm{u}}\rho + (\rho + p)\nabla\cdot\bm{u} = 0.
+\label{eq:39.68}
+\end{equation}
+This does not look much like conservation of energy, but it can be rewritten in a more enlightening form as shown in the next example.
+
+\begin{example}
+Using our rule~(ii), $\nabla\cdot\bm{u} = (1/V)\mathrm{d}V/\mathrm{d}\tau$, we write
+\begin{equation}
+\frac{\mathrm{d}\rho}{\mathrm{d}\tau} + \frac{\rho + p}{V}\frac{\mathrm{d}V}{\mathrm{d}\tau} = 0.
+\label{eq:39.69}
+\end{equation}
+Then, using $\mathrm{d}(nV)/\mathrm{d}\tau = 0$, we have
+\begin{equation}
+\frac{\mathrm{d}\rho}{\mathrm{d}\tau} - \frac{\rho + p}{n}\frac{\mathrm{d}n}{\mathrm{d}\tau} = 0.
+\label{eq:39.70}
+\end{equation}
+We shall see very shortly that this expression does indeed describe energy conservation.
+\end{example}
+
+Let's link the result of the previous example to energy conservation. In relativity, the first law of thermodynamics may be expressed as\footnote{Interesting here is that the differential in this expression can be interpreted as the exterior derivative $\bm{d}$. There is no assumption made in the first law about following the flow of the fluid.}
+\begin{equation}
+\mathrm{d}\begin{pmatrix}\text{Energy in a volume element}\\ \text{with fixed number }N\text{ of baryons}\end{pmatrix} = -p\,\mathrm{d}V + T\,\mathrm{d}S.
+\label{eq:39.71}
+\end{equation}
+We evaluate
+\begin{equation}
+\mathrm{d}\left(\frac{\rho N}{n}\right) = -p\,\mathrm{d}\left(\frac{N}{n}\right) + T\,\mathrm{d}(Ns),
+\label{eq:39.72}
+\end{equation}
+where $V = N/n$. We note that the factor of $N$ cancels out, so rearranging gives the first law in terms of relativistic variables as
+\begin{equation}
+\mathrm{d}\rho = \frac{p + \rho}{n}\,\mathrm{d}n + nT\,\mathrm{d}s.
+\label{eq:39.73}
+\end{equation}
+Setting $\mathrm{d}s = 0$ and taking derivatives with respect to the proper time $\tau$, we obtain eqn~(\ref{eq:39.70}).
+
+\textbf{IV: Momentum conservation.} As in the non-relativistic case, this comes from a projection of $\nabla\cdot\bm{T} = 0$. This time we project out the part of the divergence perpendicular to the velocity $\bm{u}$ using the $(0,2)$ projection-operator tensor\footnote{To find the part of a vector $\bm{v}$ perpendicular to a velocity vector $\bm{u}$ we write
+\begin{equation*}
+\bm{v} - \frac{\bm{u}\cdot\bm{v}}{\bm{u}\cdot\bm{u}}\bm{u} = \bm{v} + (\bm{u}\cdot\bm{v})\bm{u}.
+\end{equation*}
+Comparing the action of $\bm{P}$ we find $P_{\alpha\mu}v^\mu = v_\alpha + (u_\mu v^\mu)u_\alpha$, which is the down-index version of the simple prescription above.} $\bm{P}$, which has components $P_{\alpha\mu} = g_{\alpha\mu} + u_\alpha u_\mu$, and write
+\begin{equation}
+P_{\alpha\mu}T^{\mu\nu}{}_{;\nu} = 0.
+\label{eq:39.76}
+\end{equation}
+This expresses momentum conservation and, as we shall see, results in the equation of motion for the fluid: the relativistic analogue of the Euler equation.
+
+\begin{grtip}
+Some equations of state for fluids that we consider in this book include the following:
+\begin{itemize}
+\item vacuum energy: $p = -\rho$,
+\item radiation: $p = \rho/3$,
+\item dust: $p = 0$,
+\item spatially homogeneous scalar field:
+\[
+p = \frac{\dot{\phi}^2/2 - V(\phi)}{\dot{\phi}^2/2 + V(\phi)}\rho.
+\]
+\end{itemize}
+\end{grtip}
+
+\begin{example}
+Applying the projection operator, we obtain
+\begin{align}
+0 &= P_{\alpha\mu}T^{\mu\nu}{}_{;\nu} \nonumber \\
+&= (\rho + p)u_{\alpha;\nu}u^\nu + p_{;\alpha} + p_{;\nu}u^\nu u_\alpha.
+\label{eq:39.77}
+\end{align}
+In vector notation, this looks like
+\begin{equation}
+(\rho + p)\nabla_{\bm{u}}\tilde{\bm{u}} = -[\nabla p + (\nabla_{\bm{u}}p)\tilde{\bm{u}}].
+\label{eq:39.78}
+\end{equation}
+This may also be written, in vector notation using the $(2,0)$ version of $\bm{P}$, as\footnote{This can be seen by expanding $(g^{\alpha\beta} + u^\alpha u^\beta)\frac{\partial p}{\partial x^\beta} = g^{\alpha\beta}\frac{\partial p}{\partial x^\beta} + u^\alpha(\bm{u}\cdot\nabla p)$. You can quickly check that $\bm{P}(\nabla p, \tilde{\bm{u}}) = 0$, which guarantees $\bm{u}\cdot\nabla_{\bm{u}}\bm{u} = 0$.}
+\begin{equation}
+(\rho + p)\nabla_{\bm{u}}\bm{u} + \bm{P}\cdot\nabla p = 0.
+\label{eq:39.79}
+\end{equation}
+\end{example}
+
+The result is that the \textbf{relativistic Euler equation} is written as
+\begin{equation}
+(\rho + p)\nabla_{\bm{u}}\bm{u} = -\bm{P}\cdot\nabla p.
+\label{eq:39.80}
+\end{equation}
+Comparing this to the non-relativistic version, $\rho[\partial\vec{u}/\partial t + (\vec{v}\cdot\vec{\nabla})\vec{u}] = -\vec{\nabla}p$, we see that swapping convective for covariant derivatives appears on the left-hand side.
+
+Important here is a comparison with the geodesic equation $\nabla_{\bm{u}}\bm{u} = 0$. We see from eqn~(\ref{eq:39.80}) how, in the relativistic fluid, it is pressure gradients $\nabla p$ perpendicular to the velocity that cause the flow lines to deviate from describing geodesics. A fluid with a uniform pressure simply describes particles that all follow geodesics. A special case of this is the pressureless dust that we often use to describe the cosmological fluid. So, once more with emphasis: \textbf{dust is a pressureless fluid where all particles follow geodesics}.
+
+\textbf{V: Equation of state.} The thermodynamics of a fluid is described by an equation of state. The nature of the equation of state depends on the circumstances and the resulting natural variables for the problem at hand.
+
+\begin{example}
+An example equation of state for the relativistic fluid might be written as
+\begin{equation}
+\rho = \rho(n,s),
+\label{eq:39.81}
+\end{equation}
+that is, we specify the total energy density as a function of baryon density and specific entropy. With this assignment, we can use the first law (eqn~\ref{eq:39.73}) to give us an expression for pressure in terms of energy. Taking the derivative with respect to $n$ at constant $s$ leads to
+\begin{equation}
+p(n,s) = n\left(\frac{\partial \rho}{\partial n}\right)_s - \rho.
+\label{eq:39.82}
+\end{equation}
+An alternative might be to specify a free energy function $a$ such as
+\begin{equation}
+a = a(n,T),
+\label{eq:39.83}
+\end{equation}
+where the natural variables are $n$ and $T$. Again, we can derive an expression for pressure. In this case,
+\begin{equation}
+p(n,T) = n^2\left(\frac{\partial a}{\partial n}\right)_T.
+\label{eq:39.84}
+\end{equation}
+\end{example}
+
+This completes our review of fluid dynamics. Some further extensions to curved spacetime are explored in the exercises.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Fluid mechanics relies on the velocity field of the fluid or, equivalently, its integral curves.
+\item Euler's equation expresses the equations of motion of the fluid; Bernoulli's equation describes the conservation of energy; both expressions follow from $\nabla\cdot\bm{T} = 0$.
+\item In relativistic fluid mechanics, Euler's equation expresses the deviation from geodesic behaviour caused by gradients in the pressure perpendicular to the local velocity.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Use Bernoulli's theorem to work out how fast fluid flows from a pipe at the bottom of a reservoir. Give your answer in terms of the heights of the top of the fluid $y_2$ and the outlet pipe $y_1$.
+\end{exercise}
+
+\begin{exercise}
+In special relativity, we write the components of the velocity vector as $u^\mu = (u^0,\vec{u}) = (\gamma,\gamma\vec{v})$, where $\gamma = (1-|\vec{v}|^2)^{-1/2}$. The flat-space relativistic version of Bernoulli's equation for steady flow is given by
+\begin{equation}
+\frac{\mathrm{d}B}{\mathrm{d}\tau} = \gamma\vec{v}\cdot\vec{\nabla}B = 0,
+\label{eq:39.85}
+\end{equation}
+where $B = \gamma(\rho+p)/\rho_0$. We shall prove this.
+\begin{enumerate}
+\item[(a)] Start by showing that $T^{0\mu}{}_{,\mu} = 0$ leads to
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\tau}[\gamma(\rho+p)] + (p+\rho)\gamma\vec{\nabla}\cdot\vec{u} = 0.
+\label{eq:39.86}
+\end{equation}
+\item[(b)] Next, use the conservation of rest mass equation, $\nabla\cdot\bm{u} = -\frac{1}{\rho_0}\frac{\mathrm{d}\rho_0}{\mathrm{d}\tau}$, to prove eqn~(\ref{eq:39.85}).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The speed of sound in a static, perfect fluid. Consider a density wave in flat spacetime, defined by
+\begin{equation}
+\begin{aligned}
+n &= n_* + \delta n, & \rho &= \rho_* + \delta\rho, \\
+p &= p_* + \delta p, & s &= s_* + \delta s,
+\end{aligned}
+\qquad \text{and} \qquad \vec{v} = \delta\vec{v},
+\label{eq:39.87}
+\end{equation}
+where the subscript $*$ denotes the constant equilibrium values.
+\begin{enumerate}
+\item[(a)] Show that the baryon conservation law yields
+\begin{equation}
+\frac{\partial}{\partial t}\delta n + n_*\vec{\nabla}\cdot\delta\vec{v} = 0.
+\label{eq:39.88}
+\end{equation}
+\item[(b)] Show further that
+\begin{equation}
+(\rho_* + p_*)\frac{\partial}{\partial t}\delta\vec{v} + \vec{\nabla}\delta p = 0.
+\label{eq:39.89}
+\end{equation}
+\item[(c)] Explain why we must also have
+\begin{equation}
+n_*\delta\rho = (\rho_* + p_*)\delta n.
+\label{eq:39.90}
+\end{equation}
+We define the speed of sound as
+\begin{equation}
+c_{\mathrm{s}}^2 = \left(\frac{\partial p}{\partial \rho}\right)_s.
+\label{eq:39.91}
+\end{equation}
+\item[(d)] Use the expressions above to show that the equation of motion for $\delta n$ is the wave equation
+\begin{equation}
+\frac{1}{c_{\mathrm{s}}^2}\frac{\partial^2}{\partial t^2}\delta n = \vec{\nabla}^2\delta n.
+\label{eq:39.92}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Define the mass current of point particles as
+\begin{equation}
+J_{\mathrm{m}}^\alpha = \int \mathrm{d}\tau\,\frac{m}{\sqrt{-g}}\frac{\mathrm{d}z^\alpha}{\mathrm{d}\tau}\delta^{(4)}[x - z(\tau)].
+\label{eq:39.93}
+\end{equation}
+Use the useful identity $\nabla_\mu A^\mu = \frac{1}{\sqrt{-g}}\frac{\partial}{\partial x^\mu}(\sqrt{-g}A^\mu)$ (proved in Exercise~34.3) to show that the mass current is divergenceless.
+
+\emph{Hint:} Use the distributional identity
+\begin{equation}
+u^\alpha\partial_\alpha\delta^{(4)}[x - z(\tau)] = -\frac{\mathrm{d}}{\mathrm{d}\tau}\delta^{(4)}[x - z(\tau)].
+\label{eq:39.94}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Using the connection coefficients for the Schwarzschild geometry given in Chapter~21, show that $\nabla\cdot\bm{T} = 0\) implies that, for a perfect fluid,
+\begin{equation}
+\frac{\partial p}{\partial r} + (p + \rho)\frac{\partial \Phi}{\partial r} = 0.
+\label{eq:39.95}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+In a non-relativistic fluid, conservation of mass is expressed as
+\begin{equation}
+\frac{\partial \rho_0}{\partial t} + \vec{\nabla}\cdot(\rho_0\vec{v}) = 0.
+\label{eq:39.96}
+\end{equation}
+The comoving observer is carried along by the fluid's 3-velocity field $\vec{v}$ and measures the change in the mass field $\rho_0 V$. We first define a volume element 3-form $\tilde{\bm{\omega}} = \bm{d}x\wedge\bm{d}y\wedge\bm{d}z$.
+\begin{enumerate}
+\item[(a)] Show, using components, that
+\begin{equation}
+\pounds_{\vec{v}}(\rho_0\tilde{\bm{\omega}}) = [\vec{\nabla}\cdot(\rho_0\vec{v})]\tilde{\bm{\omega}}.
+\label{eq:39.97}
+\end{equation}
+\item[(b)] For the Lie derivatives of $p$-forms, there is a useful rule that says
+\begin{equation}
+\pounds_{\bm{v}}\tilde{\bm{\omega}} = \bm{d}\langle\tilde{\bm{\omega}},\bm{v}\rangle + \langle\bm{d}\tilde{\bm{\omega}},\bm{v}\rangle,
+\label{eq:39.98}
+\end{equation}
+where $\bm{v}$ is a vector field. [This is proved in Schutz (1980), whose discussion we follow here.] Use this rule to confirm the result in part~(a).
+\item[(c)] Comparing the result proved in the first parts of the question to the conservation of mass equation, show that
+\begin{equation}
+\left(\frac{\partial}{\partial t} + \pounds_{\vec{v}}\right)(\rho_0\tilde{\bm{\omega}}) = 0.
+\label{eq:39.99}
+\end{equation}
+\end{enumerate}
+See Schutz (1980) for further details.
+\end{exercise}
+
+\begin{exercise}
+We can write the non-relativistic Euler equation in flat space as
+\begin{equation}
+\frac{\partial}{\partial t}v_i + v^j\frac{\partial}{\partial x^j}v_i + \frac{1}{\rho_0}\frac{\partial}{\partial x^i}p + \frac{\partial}{\partial x^i}\Phi = 0.
+\label{eq:39.100}
+\end{equation}
+Show that, with $\tilde{\bm{v}} = v_i\,\bm{d}x^i$, this can be rewritten in terms of Lie and exterior derivatives as
+\begin{equation}
+\left(\frac{\partial}{\partial t} + \pounds_{\vec{v}}\right)\tilde{\bm{v}} + \frac{1}{\rho_0}\,\bm{d}p + \bm{d}(\Phi - v^2/2) = 0.
+\label{eq:39.101}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+If $\vec{v}$ is a uniform velocity field for a fluid in Euclidean space, find a 2-form $\tilde{\bm{f}}$ that outputs the flux of the fluid through a parallelogram formed by two displacements $\vec{a}$ and $\vec{b}$.
+\end{exercise}
+
+\begin{exercise}
+We can use fluid mechanics to compute the behaviour of the cosmological fluid in the Einstein--de Sitter universe (Universe~3 in Chapter~18), whose dynamics we can assume is Newtonian.
+\begin{enumerate}
+\item[(a)] Show that for a Hubble-law expansion with $\vec{v} = (\dot{a}/a)\vec{r}$ we expect a non-relativistic Euler equation of
+\begin{equation}
+-\vec{\nabla}\Phi = \frac{\partial \vec{v}}{\partial t} + (\vec{v}\cdot\vec{\nabla})\vec{v} = \left(\frac{\ddot{a}}{a}\right)\vec{r},
+\label{eq:39.102}
+\end{equation}
+where $\Phi$ is the potential.
+\item[(b)] Show that this is consistent with (i) the Friedmann equations, and (ii) a Poisson equation with potential $\Phi = 2\pi\rho r^2/3$.
+
+Now consider a perturbation
+\begin{equation}
+\rho \to \rho + \delta\rho, \qquad \vec{v} \to \vec{v} + \delta\vec{v}, \qquad \Phi \to \Phi + \delta\Phi.
+\label{eq:39.103}
+\end{equation}
+\item[(c)] Show that the linearized mass-continuity equation becomes
+\begin{equation}
+0 = \left[\frac{\partial}{\partial t} + (\vec{v}\cdot\vec{\nabla})\right]\frac{\delta\rho}{\rho} + \vec{\nabla}\cdot\delta\vec{v}.
+\label{eq:39.104}
+\end{equation}
+\item[(d)] Show that the linearized equation of motion becomes
+\begin{equation}
+0 = \left[\frac{\partial}{\partial t} + (\vec{v}\cdot\vec{\nabla})\right]\delta\vec{v} + \frac{\dot{a}}{a}\delta\vec{v} = -\vec{\nabla}\delta\Phi.
+\label{eq:39.105}
+\end{equation}
+\item[(e)] We can explicitly make a change to comoving coordinates with the transformation
+\begin{equation}
+t = t', \qquad x^i = a(t')x^{i'}.
+\label{eq:39.106}
+\end{equation}
+Show that this is consistent with the expected rule
+\begin{equation}
+\frac{\partial}{\partial t} + \vec{v}\cdot\vec{\nabla} = \frac{\partial}{\partial t'}.
+\label{eq:39.107}
+\end{equation}
+\item[(f)] In terms of these new coordinates, verify that eqns~(\ref{eq:39.104}) and~(\ref{eq:39.105}) can be combined to give
+\begin{equation}
+\left[\frac{\partial^2}{\partial t'^2} + \frac{2\dot{a}}{a}\frac{\partial}{\partial t'}\right]\frac{\delta\rho}{\rho} = \frac{1}{a^2}\vec{\nabla}'^2\delta\Phi.
+\label{eq:39.108}
+\end{equation}
+\item[(g)] By invoking the properties of the Einstein--de Sitter universe, show that this in turn reduces to
+\begin{equation}
+\left[\frac{\partial^2}{\partial t'^2} + \frac{4}{3t'}\frac{\partial}{\partial t'} - \frac{2}{3t'^2}\right]\frac{\delta\rho}{\rho} = 0.
+\label{eq:39.109}
+\end{equation}
+\item[(h)] Demonstrate that the equation has two solutions: one that decays as $1/t'$ and another that grows as $t'^{2/3}$.
+\end{enumerate}
+This is important as it shows that any perturbation to the universe either decays or grows very slowly.
+\end{exercise}

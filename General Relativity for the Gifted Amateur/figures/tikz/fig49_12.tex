@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.85]
+    % Anti-de Sitter hyperboloid (rotated 90 deg compared to dS)
+    \draw[line width=0.85pt] (1.65,0) ellipse (0.25 and 1.35);
+    \draw[line width=0.85pt] (-1.65,-1.35) arc (270:90:0.25 and 1.35);
+    \draw[dashed, line width=0.55pt] (-1.65,-1.35) arc (-90:90:0.25 and 1.35);
+    \draw[line width=0.75pt] (0,-0.72) arc (-90:90:0.14 and 0.72);
+    \draw[dashed, line width=0.55pt] (0,-0.72) arc (270:90:0.14 and 0.72);
+
+    \draw[line width=0.95pt, domain=-1.65:1.65, samples=60] plot ({\x}, {0.72*sqrt(1+\x*\x/1.08)});
+    \draw[line width=0.95pt, domain=-1.65:1.65, samples=60] plot ({\x}, {-0.72*sqrt(1+\x*\x/1.08)});
+
+    % Axes
+    \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,-1.85) -- (0,1.95) node[above, font=\small] {$T$};
+    \draw[-{Stealth[length=4pt]}, line width=0.6pt] (-2.05,0) -- (2.15,0) node[right, font=\small] {$X$};
+    \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,0) -- (0.95,0.65) node[above right, font=\small] {$Y$};
+\end{tikzpicture}

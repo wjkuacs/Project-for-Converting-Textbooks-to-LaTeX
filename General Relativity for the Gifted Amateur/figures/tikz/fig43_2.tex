@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=0.88]
+    % Cube
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (1.8,0);
+    \coordinate (C) at (1.8,1.8);
+    \coordinate (D) at (0,1.8);
+    \coordinate (E) at (0.85,2.45);
+    \coordinate (F) at (2.65,2.45);
+    \coordinate (G) at (2.65,0.65);
+
+    \fill[black!10] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.8pt] (D) -- (E) -- (F) -- (C);
+    \draw[line width=0.8pt] (B) -- (G) -- (F);
+    \draw[dashed, line width=0.5pt] (A) -- (0.85,0.65) -- (E);
+    \draw[dashed, line width=0.5pt] (0.85,0.65) -- (G);
+
+    % Anticlockwise circulation arrow on front face
+    \draw[-{Stealth[length=4pt]}, line width=0.8pt] (1.35,0.9) arc (0:315:0.45);
+
+    % Labels
+    \node[below left, font=\scriptsize] at (A) {$x,y,z$};
+    \node[below, font=\scriptsize] at (B) {$x,y,z+\mathrm{d}z$};
+    \node[above right, font=\scriptsize] at (F) {$x+\mathrm{d}x,y+\mathrm{d}y,z+\mathrm{d}z$};
+\end{tikzpicture}

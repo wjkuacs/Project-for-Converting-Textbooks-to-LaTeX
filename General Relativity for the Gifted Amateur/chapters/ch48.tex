@@ -1,0 +1,253 @@
+\chapter{Higher dimensional spacetime}
+\setcounter{grnote}{0}
+\label{ch:48}
+
+\begin{quote}
+\itshape ``The idea that this can be achieved through a five-dimensional cylinder-world has never occurred to me and would seem to be altogether new. I like your idea at first sight very much.''\\
+\normalfont\hfill --- Albert Einstein, letter to Theodor Kaluza (1919)
+\end{quote}
+
+General relativity presents us with a classical field theory of gravitation expressed using the tools of geometry. In Chapter~42, we met the classical field theory of electromagnetism expressed in similar geometric language. It's natural to ask whether gravitation and electromagnetism can be combined in such a way that they naturally arise as different facets of some master theory. This is the project of unification which, in a broader, modern sense, involves a combination of gravity and the Standard Model of particle physics. In this chapter, we examine an attempt, originally made by Theodor Kaluza\footnote{Theodor Kaluza (1885--1954). It is said that he taught himself to swim by reading a book, resulting in his swimming successfully on his first attempt.} in 1919, to use the gauge structure of electromagnetism and gravity to combine these interactions. The solution, known as \textbf{Kaluza--Klein theory},\footnote{We follow the approach of Zee in this chapter. Kaluza's theory was rediscovered and developed by Oskar Klein (1894--1977) in 1926, who provided a quantum-mechanical description of the theory. Gunnar Nordstr\"om had also independently developed a related theory before Kaluza.} involves adding an extra spatial dimension to spacetime.
+
+Since, in this chapter, we shall be comparing theories in different numbers of dimensions, it will be helpful to make the action of our gravitation theory dimensionless. We do this by employing some dimensional analysis. We use units where $c=1$ and also where Planck's constant\footnote{Max Planck (1858--1947) was an early champion of special relativity, extending the theory by formulating the relativistic action.} $\hbar = 1$. In such units, a mass has units of $1/(\text{length})$, or $1/L$. The Einstein--Hilbert action was previously written as
+\begin{equation}
+S_{\mathrm{EH}} = \int \mathrm{d}^4x\,\sqrt{-g}\,R(\bm{g}),
+\label{eq:48.1}
+\end{equation}
+where we write the Ricci scalar as $R(\bm{g})$ to remind us that it is derived from the first and second derivatives of the components of the metric tensor.\footnote{Remember the conceptual equation $\partial g + \partial^2 g \to R$.} The components of the metric tensor $\bm{g}$ are dimensionless. The Ricci scalar $R$ involves two derivatives of the metric and therefore carries units of $1/L^2$. As a result, $S_{\mathrm{EH}}$ with its four contributions of length from $\mathrm{d}^4x$ has units $L^2$. In order to make it dimensionless, we multiply by two powers of mass $m_{\mathrm{P}}$ with the result that
+\begin{equation}
+S_{\mathrm{EH}} = \int \mathrm{d}^4x\,\sqrt{-g}\,m_{\mathrm{P}}^2 R(\bm{g}).
+\label{eq:48.2}
+\end{equation}
+The mass we choose sets the scale of gravitational interactions and is known as the \textbf{Planck mass}. We shall discuss this quantity further in Chapter~49.
+
+\section{Gauge transformations in five dimensions}
+
+Kaluza's scheme for unifying electromagnetism and gravity can be understood by (once again) comparing the structure of the gauge transformations in electromagnetism and in gravitation. We saw in Chapter~42 that the gauge transformation in electromagnetism\footnote{Remember that this arose from demanding local phase invariance for the matter fields that fill spacetime.} can be written in terms of the components of the electromagnetic 1-form $\tilde{\bm{A}}$ as
+\begin{equation}
+A_\mu \to A_\mu - \chi_{,\mu}.
+\label{eq:48.3}
+\end{equation}
+This transformation has no effect on the Faraday 2-form $\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}$, nor on the underlying equations of motion of the electromagnetic fields.
+
+From the point of view of Chapter~44, the field $\tilde{\bm{A}}$ was mandated by changes made in the internal phase variable $\theta(\mathcal{P}) \to \theta(\mathcal{P}) + \alpha(\mathcal{P})$, where $\mathcal{P}$ labels a point in space. This variable has its information stored in a bundle of fibres, one at each point $\mathcal{P}$, floating above the spacetime. In the weak-field limit of gravitation, we recall that the gauge structure is derived by considering invariance under a set of infinitesimal coordinate transformations $x^\mu(\mathcal{P}) \to x^\mu(\mathcal{P}) + \xi^\mu(\mathcal{P})$, which causes the components of the tensor $\bm{h}$ to change according to
+\begin{equation}
+h_{\mu\nu} \to h_{\mu\nu} - \xi_{\mu,\nu} - \xi_{\nu,\mu}.
+\label{eq:48.4}
+\end{equation}
+The key to unification is to treat the internal variable $\theta$ as describing a coordinate in spacetime. That is, we regard a coordinate that was previously stored in a fibre as now describing a position in spacetime. This allows us to combine the electromagnetic and gravitational gauge transformations in a manner where they all derive from a single set of infinitesimal coordinate transformations, and reveals the structure needed to unify the two interactions.
+
+Kaluza's inspired idea was therefore to add to our four-dimensional coordinates $x^\mu = (x^0,x^1,x^2,x^3)$ a fifth coordinate $x^5$ to form the five-dimensional coordinate set\footnote{In what follows we always let $\mu$ run over $0\le\mu\le 3$ and let $a = 0,1,2,3,5$.} $X^a = (x^0,x^1,x^2,x^3,x^5)$. We now demand invariance under the infinitesimal coordinate transformation
+\begin{equation}
+X^a(\mathcal{P}) \to X^a(\mathcal{P}) + \xi^a(\mathcal{P}).
+\label{eq:48.5}
+\end{equation}
+In the new $(4+1)$-dimensional spacetime, we have a five-dimensional weak-field metric $\bm{H}$ with components
+\begin{equation}
+H_{ab} = \eta_{ab} + h_{ab},
+\label{eq:48.6}
+\end{equation}
+where the five-dimensional version of the Minkowski metric is $\eta_{ab} = \operatorname{diag}(-1,1,1,1,1)$. The transformation property of the perturbation is $h_{ab} \to h_{ab} - \xi_{a,b} - \xi_{b,a}$.
+
+We now use the fifth dimension to accommodate the electromagnetic gauge freedom. To see this, set the index $b=5$ and we have
+\begin{equation}
+h_{\mu 5} \to h_{\mu 5} - \xi_{\mu,5} - \xi_{5,\mu}.
+\label{eq:48.7}
+\end{equation}
+We then (i) set $h_{\mu 5} = \ell A_\mu$, where $\ell$ is an arbitrary length; and (ii) assume $\xi_\mu$ is independent of $x^5$. The result is that eqn~(\ref{eq:48.7}) becomes
+\begin{equation}
+\ell A_\mu \to \ell A_\mu - \xi_{5,\mu},
+\label{eq:48.8}
+\end{equation}
+which is identical to the electromagnetic gauge transformation in eqn~(\ref{eq:48.3}) if we set $\chi = \xi_5/\ell$. In fact, in the case $\xi_\mu = 0$, the electromagnetic gauge transformation becomes
+\begin{equation}
+x^\mu \to x^\mu, \qquad x^5 \to x^5 + \ell\chi(x^\mu).
+\label{eq:48.9}
+\end{equation}
+In summary, the electromagnetic gauge transformation has been absorbed into the infinitesimal coordinate transformation. Specifically, we recall that the 1-form $\tilde{\bm{A}} = A_\mu\,\bm{d}x^\mu$ transforms according to
+\begin{equation}
+\tilde{\bm{A}} \to \tilde{\bm{A}} - \bm{d}\chi.
+\label{eq:48.10}
+\end{equation}
+Since the coordinate $x^5$ transforms according to $x^5 \to x^5 + \ell\chi$, we have $\bm{d}x^5 \to \bm{d}x^5 + \ell\,\bm{d}\chi$, and we spot that the combination $(\bm{d}x^5 + \ell\tilde{\bm{A}})$ is gauge-invariant. This quantity, linking a spatial coordinate and the electromagnetic field, is key to unification.
+
+From the point of view of the gauge structure, the extra dimension can be used to bring the electromagnetic gauge transformation down from the fibre bundle and into the heart of spacetime itself. Motivated by this, we shall see in the next section how the extra structure can be used to build a metric that incorporates electromagnetism and gravitation.
+
+\section{Unifying electromagnetism and gravitation}
+
+To simplify our notation a little, let's call the $x^5$ coordinate $z$. We write the action for the enlarged spacetime as
+\begin{equation}
+S = \int \mathrm{d}^4x\,\mathrm{d}z\,\sqrt{-H}\,m_{\mathrm{K}}^3 R(\bm{H}),
+\label{eq:48.11}
+\end{equation}
+where an extra mass factor $m_{\mathrm{K}}$ has been included since there are now 5 powers of length in $\mathrm{d}^4x\,\mathrm{d}z$. The mass $m_{\mathrm{K}}$ sets the scale for five-dimensional gravity, just as the Planck mass $m_{\mathrm{P}}$ did in four dimensions. The form of the metric is strongly constrained if we stipulate that it must be gauge-invariant. Since the gauge transformation changes $z \to z + \ell\chi$, there is only one way a gauge-invariant metric line element can be constructed:\footnote{Greek indices like $\mu$ run over $0$--$3$ only.}
+\begin{equation}
+\mathrm{d}s^2 = g_{\mu\nu}\,\mathrm{d}x^\mu\,\mathrm{d}x^\nu + (\mathrm{d}z + \ell A_\mu\,\mathrm{d}x^\mu)^2.
+\label{eq:48.12}
+\end{equation}
+Expanding the bracket, we can read off the components of the metric, which take the form of a matrix:\footnote{The usual $(3+1)$ dimensions live in the top-left block, with the fifth dimension in the bottom-right component.}
+\begin{equation}
+H_{ab} =
+\begin{pmatrix}
+g_{\mu\nu} + \ell^2 A_\mu A_\nu & \ell A_\mu \\
+\ell A_\nu & 1
+\end{pmatrix}.
+\label{eq:48.13}
+\end{equation}
+
+\begin{example}
+The $(4+1)$ metric can be used to generate a Ricci scalar $R(\bm{H})$, with the result that\footnote{See the exercises and also the book by Zee (2013) for the details of how this is done.}
+\begin{equation}
+R(\bm{H}) = R(\bm{g}) - \frac{1}{4}F^{\mu\nu}F_{\mu\nu}.
+\label{eq:48.14}
+\end{equation}
+This gives us contributions to the action from gravitation and from electromagnetism:
+\begin{equation}
+S = \int \mathrm{d}^4x\,\mathrm{d}z\,\sqrt{-H}\left(R(\bm{g}) - \frac{1}{4}F^{\mu\nu}F_{\mu\nu}\right),
+\label{eq:48.15}
+\end{equation}
+where $H = \det H_{ab}$, with the electromagnetic part having the Lagrangian $\mathcal{L} = -\frac{1}{4}F^{\mu\nu}F_{\mu\nu}$ that we met in Chapter~42.
+\end{example}
+
+\mfig{figures/tikz/fig48_1.tex}{Spacetime in the Kaluza--Klein theory. At every point in three-dimensional space an extra dimension can be found, wound up into a small circle of radius $a$.}{fig:48.1}
+
+We have seen that for the cost of adding an extra dimension to space, gravitation and electromagnetism can be combined. But if this is a description of reality, where is this extra dimension and, since we don't appear to have detected it in our measurements, how can it be explored?
+
+Taking our lead from the structure of our fibres in Chapter~44, we propose that the extra dimension is hidden from us by virtue of its being wound, or \textbf{compactified}, into a very small circle of radius $a$. As a result, $z \equiv x^5$ varies in the range $0 \le x^5 \le 2\pi a$. This curvature of space is permitted by general relativity and, since in our units energy has units $1/L$, potentially enormous energies would be needed to experimentally resolve the dimension if it is small enough.\footnote{This theme of hidden, compactified dimensions is one we pick up in Chapter~49.} Put another way, in order to escape into this dimension, a particle would need a huge momentum of order $p \approx 1/a$. We therefore have the picture of spacetime in Fig.~\ref{fig:48.1}. It has, at each point $x^\mu$ in its $(3+1)$-dimensional subspace, a dimension resembling a tiny, circular knob. The electromagnetic gauge transformation $x^5 \to x^5 + \ell\chi(x^\mu)$ corresponds to a rotation of the knobs by different amounts at each point.
+
+\begin{example}
+Using this idea we can link the interaction scale $m_{\mathrm{K}}$ to the Planck mass $m_{\mathrm{P}}$. In the absence of an electromagnetic field, we have $H_{\mu\nu} = g_{\mu\nu}$, $H_{\mu 5} = 0$, and $H_{55} = 1$. The action then becomes
+\begin{equation}
+S = 2\pi a m_{\mathrm{K}}^3 \int \mathrm{d}^4x\,\sqrt{-g}\,R(\bm{g}),
+\label{eq:48.16}
+\end{equation}
+and so we recognize from eqn~(\ref{eq:48.2}) that $m_{\mathrm{P}}^2 = 2\pi a m_{\mathrm{K}}^3$.
+\end{example}
+
+We can use the Kaluza--Klein metric $\bm{H}$ to work out the equations of motion for a particle in flat $(3+1)$-dimensional spacetime.
+
+\begin{example}
+We start from the action for a particle,\footnote{This is simply an extension of the usual action for a particle in an electromagnetic field from Chapter~42.} including the coordinate $z$, written as
+\begin{equation}
+S = -m\int \bigl[-\eta_{\mu\nu}\,\mathrm{d}x^\mu\,\mathrm{d}x^\nu + (\mathrm{d}z + \ell A_\mu\,\mathrm{d}x^\mu)^2\bigr]^{1/2}.
+\label{eq:48.17}
+\end{equation}
+Using the Euler--Lagrange equations, we end up with two equations of motion. The first says that the momentum $p^z$ in the $z$-direction is constant and given by
+\begin{equation}
+p^z = m\left(\frac{\mathrm{d}z}{\mathrm{d}\tau} + \ell A_\mu\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\right).
+\label{eq:48.18}
+\end{equation}
+The second equation of motion is
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\tau}\left(-\eta_{\mu\nu}m\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau} + (p^z\ell)A_\nu\right) = (p^z\ell)\frac{\partial A_\lambda}{\partial x^\nu}\frac{\mathrm{d}x^\lambda}{\mathrm{d}\tau},
+\label{eq:48.19}
+\end{equation}
+which becomes, on collecting the components of the Faraday tensor\footnote{These are $F_{\mu\nu} = A_{\nu,\mu} - A_{\mu,\nu}$.} $\bm{F}$ and simplifying,
+\begin{equation}
+m\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} = (p^z\ell)F^\mu{}_\nu u^\nu,
+\label{eq:48.20}
+\end{equation}
+where $u^\nu$ are components of the particle's velocity $\bm{u}$. Comparing with what we had in Chapter~42, we see that the electromagnetic charge is given by $q = p^z\ell$. In words: the momentum along the $z$-direction tells us $q$, the strength of the interaction between the particle and the electromagnetic field $\tilde{\bm{A}}$. Finally, since the wavefunction for a particle confined to a circle has the form $\psi(z) \propto \mathrm{e}^{\mathrm{i}p^z z}$, where single-valuedness requires a quantized $(p^z)_n = 2\pi n/(2\pi a) = n/a$ ($n \in \mathbb{Z}$), electric charge in this picture must be quantized in units of
+\begin{equation}
+q = \frac{\ell}{a},
+\label{eq:48.21}
+\end{equation}
+that is, the ratio of the length $\ell$ and the radius of the extra dimension $a$.
+\end{example}
+
+The unification that Kaluza--Klein theory achieves is very interesting, but ultimately we still lack a quantum theory of gravitation that combines gravity and the Standard Model of particle physics. The search for one is the subject of our next chapter. Before closing this chapter, we can use the tools we have developed to address a different extension of general relativity: what if, instead of extra dimensions, there are extra interactions?
+
+\begin{example}
+The field-theory approach allows us to treat general relativity as an \textbf{effective theory}.\footnote{Effective theories are described in more detail in Zee. This point of view has been influential in condensed matter and particle physics, where it follows from renormalization group (RG) techniques. See \emph{Quantum Field Theory for the Gifted Amateur} (2014).} The idea here is that our observations are made at low energies and long length scales (relative to some very small length scale $\ell$, for example).\footnote{In the last chapter, we saw that graviton--graviton scattering diverges once $E \gtrsim G^{-1/2}$. As discussed in the next chapter, this limiting energy scale is the Planck mass $m_{\mathrm{P}}$.} As a result, the terms in the gravitational action that determine the equations of motion we can probe are those where the fields vary most slowly. It might be that there are really higher-order terms in the relativistic action, and the Einstein--Hilbert action represents an effective, low-energy approximation to a more complete theory:
+\begin{equation}
+S'_{\mathrm{EH}} = m_{\mathrm{P}}^2 \int \mathrm{d}^4x\,\sqrt{-g}\bigl[R + \ell^2(\alpha R^2 + \beta R_{\mu\nu}R^{\mu\nu} + \gamma R_{\mu\nu\sigma\rho}R^{\mu\nu\sigma\rho}) + \cdots\bigr],
+\label{eq:48.22}
+\end{equation}
+where $\ell$ is a length and $\alpha,\beta,\gamma$ are constants. The introduction of $\ell$ is required on dimensional grounds, since the terms in brackets involve two more derivatives of the metric than $R$ does. This length fixes the scale at which these extra interactions become important.
+\end{example}
+
+Fixing a probable value of $\ell$ will occupy us in the next chapter.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Kaluza--Klein theory combines electromagnetism and gravitation via their gauge structure by adding an extra spatial dimension $x^5$.
+\item A metric for the resulting $(4+1)$-dimensional spacetime incorporates the metric for $(3+1)$-dimensional spacetime along with the electromagnetic field $\tilde{\bm{A}}(x)$.
+\item The extra dimension is wound into a tiny circle. Escaping into this dimension costs enormous amounts of energy.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+We shall use the metric in eqn~(\ref{eq:48.13}) to show eqn~(\ref{eq:48.14}), using the method from Chapter~36. We follow the steps in the textbook by Zee.
+
+We absorb the factor of $\ell$ into $A_\mu$ so that the metric is
+\begin{equation}
+\bm{ds}^2 = g_{\mu\nu}\,\bm{\omega}^\mu\otimes\bm{\omega}^\nu + (\bm{d}z + A_\mu\,\bm{d}x^\mu)^2,
+\label{eq:48.23}
+\end{equation}
+where Greek indices range from $0$ to $3$. In the orthonormal frame,
+\begin{equation}
+\bm{ds}^2 = \eta_{\hat{\alpha}\hat{\beta}}\,\bm{\omega}^{\hat{\alpha}}\otimes\bm{\omega}^{\hat{\beta}} + \bm{\omega}^{\hat{5}}\otimes\bm{\omega}^{\hat{5}},
+\label{eq:48.24}
+\end{equation}
+and
+\begin{equation}
+\bm{\omega}^{\hat{5}} = \bm{d}z + A_{\hat{\alpha}}\,\bm{\omega}^{\hat{\alpha}}.
+\label{eq:48.25}
+\end{equation}
+\begin{enumerate}
+\item[(a)] Evaluate $\bm{d}\bm{\omega}^{\hat{5}}$ to show (using Idea~1 from Chapter~36) that
+\begin{equation}
+\bm{\omega}^{\hat{5}}{}_{\hat{\alpha}} = \frac{1}{2}F_{\hat{\alpha}\hat{\beta}}\,\bm{\omega}^{\hat{\beta}}.
+\label{eq:48.26}
+\end{equation}
+\item[(b)] Show further that
+\begin{equation}
+\bm{\omega}^{\hat{\alpha}}{}_{\hat{\beta}} = \bm{\Omega}^{\hat{\alpha}}{}_{\hat{\beta}} - \frac{1}{2}F^{\hat{\alpha}}{}_{\hat{\beta}}\,\bm{\omega}^{\hat{5}},
+\label{eq:48.27}
+\end{equation}
+where $\bm{\Omega}^{\hat{\alpha}}{}_{\hat{\beta}}$ are the connection 1-forms for the usual four-dimensional metric.
+\item[(c)] By using Idea~2 from Chapter~36, verify that
+\begin{align}
+\mathcal{R}^{\hat{\alpha}}{}_{\hat{\beta}}
+&= \bm{d}\bm{\Omega}^{\hat{\alpha}}{}_{\hat{\beta}} - \frac{1}{2}F^{\hat{\alpha}}{}_{\hat{\beta},\hat{\gamma}}\,\bm{\omega}^{\hat{\gamma}}\wedge\bm{\omega}^{\hat{5}} - \frac{1}{2}F^{\hat{\alpha}}{}_{\hat{\beta}}\,\bm{d}\bm{\omega}^{\hat{5}} \nonumber \\
+&\quad + \left(\bm{\Omega}^{\hat{\alpha}}{}_{\hat{\gamma}} - \frac{1}{2}F^{\hat{\alpha}}{}_{\hat{\gamma}}\,\bm{\omega}^{\hat{5}}\right)\wedge\left(\bm{\Omega}^{\hat{\gamma}}{}_{\hat{\beta}} - \frac{1}{2}F^{\hat{\gamma}}{}_{\hat{\beta}}\,\bm{\omega}^{\hat{5}}\right) \nonumber \\
+&\quad - \left(\frac{1}{2}F^{\hat{\alpha}}{}_{\hat{\gamma}}\,\bm{\omega}^{\hat{\gamma}}\right)\wedge\left(\frac{1}{2}F_{\hat{\beta}\hat{\delta}}\,\bm{\omega}^{\hat{\delta}}\right).
+\label{eq:48.28}
+\end{align}
+\item[(d)] Since we are only trying to compute the Ricci scalar, terms containing $\bm{\omega}^{\hat{5}}$ do not contribute here. Show that the useful part of the curvature 2-form is
+\begin{equation}
+\mathcal{R}^{\hat{\alpha}}{}_{\hat{\beta}} = \tilde{\mathcal{R}}^{\hat{\alpha}}{}_{\hat{\beta}} - \frac{1}{4}F^{\hat{\alpha}}{}_{\hat{\beta}}F_{\hat{\gamma}\hat{\delta}}\,\bm{\omega}^{\hat{\gamma}}\wedge\bm{\omega}^{\hat{\delta}} - \frac{1}{8}\bigl(F^{\hat{\alpha}}{}_{\hat{\gamma}}F_{\hat{\beta}\hat{\delta}} - F^{\hat{\alpha}}{}_{\hat{\delta}}F_{\hat{\beta}\hat{\gamma}}\bigr)\bm{\omega}^{\hat{\gamma}}\wedge\bm{\omega}^{\hat{\delta}} + \cdots,
+\label{eq:48.29}
+\end{equation}
+where $\tilde{\mathcal{R}}^{\hat{\alpha}}{}_{\hat{\beta}}$ is the four-dimensional part.
+\item[(e)] Use this to show that the components of the Riemann tensor are given by
+\begin{equation}
+R^{\hat{\alpha}}{}_{\hat{\beta}\hat{\gamma}\hat{\delta}} = \tilde{R}^{\hat{\alpha}}{}_{\hat{\beta}\hat{\gamma}\hat{\delta}} - \frac{1}{2}F^{\hat{\alpha}}{}_{\hat{\beta}}F_{\hat{\gamma}\hat{\delta}} - \frac{1}{4}\bigl(F^{\hat{\alpha}}{}_{\hat{\gamma}}F_{\hat{\beta}\hat{\delta}} - F^{\hat{\alpha}}{}_{\hat{\delta}}F_{\hat{\beta}\hat{\gamma}}\bigr),
+\label{eq:48.30}
+\end{equation}
+where $\tilde{R}^{\hat{\alpha}}{}_{\hat{\beta}\hat{\gamma}\hat{\delta}}$ is again the four-dimensional part.
+\item[(f)] Turning now to the $\hat{5}$-components, verify that
+\begin{equation}
+\mathcal{R}^{\hat{5}}{}_{\hat{\alpha}} = \frac{1}{2}F_{\hat{\alpha}\hat{\beta},\hat{\gamma}}\,\bm{\omega}^{\hat{\gamma}}\wedge\bm{\omega}^{\hat{\beta}} - \frac{1}{2}F_{\hat{\alpha}\hat{\beta}}\,\bm{\Omega}^{\hat{\beta}}{}_{\hat{\gamma}}\wedge\bm{\omega}^{\hat{\gamma}} - \frac{1}{2}F_{\hat{\beta}\hat{\gamma}}\,\bm{\Omega}^{\hat{\beta}}{}_{\hat{\alpha}}\wedge\bm{\omega}^{\hat{\gamma}} - \frac{1}{4}F_{\hat{\beta}\hat{\gamma}}F^{\hat{\beta}}{}_{\hat{\alpha}}\,\bm{\omega}^{\hat{\gamma}}\wedge\bm{\omega}^{\hat{5}}.
+\label{eq:48.31}
+\end{equation}
+\item[(g)] Use the previous results to compute
+\begin{equation}
+R^{\hat{5}}{}_{\hat{\alpha}\hat{5}\hat{\gamma}} = \frac{1}{4}F_{\hat{\beta}\hat{\gamma}}F^{\hat{\beta}}{}_{\hat{\alpha}}.
+\label{eq:48.32}
+\end{equation}
+\item[(h)] Now compute the components of the Ricci tensor to find
+\begin{equation}
+R_{\hat{\beta}\hat{\delta}} = \tilde{R}_{\hat{\beta}\hat{\delta}} - \frac{1}{2}F^{\hat{\alpha}}{}_{\hat{\beta}}F_{\hat{\alpha}\hat{\delta}}, \qquad R_{\hat{5}\hat{5}} = \frac{1}{4}F_{\hat{\gamma}\hat{\alpha}}F^{\hat{\gamma}\hat{\alpha}}.
+\label{eq:48.33}
+\end{equation}
+\item[(i)] Finally, put these previous two equations together to show
+\begin{equation}
+R = \tilde{R} - \frac{1}{4}F^{\mu\nu}F_{\mu\nu}.
+\label{eq:48.34}
+\end{equation}
+\end{enumerate}
+\end{exercise}

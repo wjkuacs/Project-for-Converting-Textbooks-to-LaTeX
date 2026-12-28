@@ -1,0 +1,239 @@
+\chapter{The Big-Bang singularity}
+\setcounter{grnote}{0}
+\label{ch:50}
+
+\begin{quote}
+\itshape ``I have shown that all the realms of the universe\\
+Are mortal and the substance of the heaven\\
+Had birth; and I have explained most of those things\\
+That in heaven occur and must occur.''\\
+\normalfont\hfill --- Lucretius (c.~99 BC--c.~55 BC), \emph{On the Nature of Things}
+\end{quote}
+
+The Robertson--Walker spaces, and many of the Friedmann universes that we have built from them, have one particularly notable feature: an initial Big-Bang singularity. In this chapter, we ask whether this is an artefact of our theory, or whether we should regard the Big Bang as a realistic event in our Universe. We shall show that, with a minimal set of assumptions, a singularity occurring at some time in the past is indeed a realistic, and possibly even an inevitable, prospect.\footnote{In this chapter, we follow the argument in the form given by Geroch in \emph{General Relativity, 1972 Lecture Notes} (2013). The techniques sketched here (global techniques in their generalized form) are described in detail in Penrose (1973), Wald (1984), and Hawking and Ellis (1973).}
+
+Let's construct a spacelike hypersurface $S$ in our spacetime at some fixed value of the cosmic time. We assume that it is a special sort of hypersurface known as a \textbf{Cauchy surface}. Such a surface has the property that the events on it completely determine some future region, lying in what is known as the \textbf{domain of dependence} of $S$. If this is the case then it turns out there must exist a \emph{longest} timelike curve from $S$ to some point in the domain of dependence.\footnote{This follows from the fact that the collection of all timelike and null curves from a point in the domain of dependence to $S$ is compact (see Appendix~C), so length is a continuous function on a compact space and must achieve a maximum.}
+
+The existence of such a longest timelike curve doesn't seem especially scandalous, but it is the subject of the argument in this chapter that reveals, in general terms, the necessity for a Big-Bang singularity to have started our Universe. Let's go to work.
+
+\section{Facts about Euclidean geometry}
+
+\mfig{figures/tikz/fig50_1.tex}{Curve $\gamma$ does not meet the surface $S$ at a right angle. The curve $\gamma'$ that does is shorter.}{fig:50.1}
+
+Let's first review a few useful facts about Euclidean 3-space. (We will then apply similar ideas to curved $(3+1)$-dimensional spacetime.) We shall deal with a class of geodesics that all meet points on the surface $S$. Although these, being geodesics, all represent the shortest distance between some point $q$ and some specific point on $S$, some will be shorter than others, depending on the point on $S$ on which they end.
+
+Consider a path $\gamma$ between point $p$ and surface $S$. If the path is the shortest one possible between $p$ and $S$ then $\gamma$ must intersect $S$ orthogonally. If it doesn't, as in the curve $\gamma$ shown in Fig.~\ref{fig:50.1}, then there is a shorter path $\gamma'$ that does meet the surface at right angles. We shall use the term `orthogonal' to describe those geodesics that meet surfaces at right angles (they are also known as normal geodesics).
+
+\mfig{figures/tikz/fig50_2.tex}{The shortest path between $q$ and the surface $S$ involves travelling along $\gamma$, rounding off the corner to avoid the crossing point at $r$, and then following $\gamma'$ down to the surface $S$.}{fig:50.2}
+
+Now consider two orthogonal geodesics $\gamma$ and $\gamma'$ that cross at a point $r$ (Fig.~\ref{fig:50.2}). In this case, $\gamma$ can't be the shortest path from $q$ to $S$, because we can construct a shorter curve by following $\gamma$ down to just before $r$, rounding off the corner to avoid the crossing point, and then following $\gamma'$ down to $S$, as shown in Fig.~\ref{fig:50.2}. In the language of Chapter~8, the crossing point $r$ is a conjugate point along the trajectory, guaranteeing that it does not represent a minimum.
+
+We now turn to spacetime, where these facts will be used in a slightly modified form.
+
+\section{Orthogonal geodesics in spacetime}
+
+\mfig{figures/tikz/fig50_3.tex}{The function $\phi$ measures the distance along the orthogonal geodesics from the surface $S$.}{fig:50.3}
+
+In curved spacetime, recall that the \emph{longest} lines are the straightest: owing to the sign of the metric, the most proper time elapses along the lines with least acceleration. We therefore use the results argued for Euclidean space above, but with \emph{longest} replacing \emph{shortest}.
+
+Consider again a surface $S$ and its orthogonal geodesics in spacetime. We want a way of measuring the proper time from $S$ along all of the orthogonal geodesics. To do this, we define a function $\phi(x)$ that provides a measure of this proper time for the geodesic passing through the point $x^\mu$, as shown in Fig.~\ref{fig:50.3}. We then define a velocity 1-form field $\tilde{\bm{u}}(x)$ for the orthogonal geodesics with components $u_\mu = \nabla_\mu\phi$. Raising indices with the metric gives a velocity vector field $\bm{u}(x)$ with components $u^\mu$, satisfying $u^\mu u_\mu = -1$. Since $u_\mu = \partial\phi/\partial x^\mu$, the covariant derivative $u_{\nu;\mu}$ is symmetric\footnote{Writing $u_{\mu;\nu} = \frac{\partial^2\phi}{\partial x^\nu\partial x^\mu} - \Gamma^\alpha{}_{\nu\mu}\frac{\partial\phi}{\partial x^\alpha}$, which is manifestly symmetric since $\Gamma^\alpha{}_{\mu\nu} = \Gamma^\alpha{}_{\nu\mu}$.} with respect to exchange of $\mu$ and $\nu$, and so
+\begin{equation}
+(\nabla_{\bm{u}}\tilde{\bm{u}})_\nu = u^\mu u_{\nu;\mu} = u^\mu u_{\mu;\nu} = \frac{1}{2}(u^\mu u_\mu)_{;\nu} = 0,
+\label{eq:50.1}
+\end{equation}
+since $u^\mu u_\mu = -1$. Raising the $\nu$ index yields $\nabla_{\bm{u}}\bm{u} = 0$. This implies that $\bm{u}(x)$ is the tangent field of all of the orthogonal geodesics. We shall study the \textbf{convergence} $c$ of this field, defined as minus the divergence:
+\begin{equation}
+c = -\nabla\cdot\bm{u} = -u^\mu{}_{;\mu}.
+\label{eq:50.2}
+\end{equation}
+
+\begin{example}
+Consider the directional derivative of the scalar function $c$ along our geodesics:
+\begin{equation}
+\nabla_{\bm{u}}c = u^\nu\nabla_\nu c = -u^\nu u^\alpha{}_{;\alpha\nu}.
+\label{eq:50.3}
+\end{equation}
+This can be linked to curvature by using eqn~(\ref{eq:35.13}) from Chapter~35:
+\begin{equation}
+u^\alpha{}_{;\nu\mu} - u^\alpha{}_{;\mu\nu} = R^\alpha{}_{\beta\mu\nu}u^\beta,
+\label{eq:50.4}
+\end{equation}
+which can be contracted to read
+\begin{equation}
+u^\alpha{}_{;\nu\alpha} - u^\alpha{}_{;\alpha\nu} = R^\alpha{}_{\beta\alpha\nu}u^\beta = R_{\beta\nu}u^\beta.
+\label{eq:50.5}
+\end{equation}
+We have, then, that
+\begin{equation}
+\nabla_{\bm{u}}c = -u^\nu u^\alpha{}_{;\nu\alpha} + R_{\beta\nu}u^\nu u^\beta.
+\label{eq:50.6}
+\end{equation}
+Rewriting the first term using the product rule gives
+\begin{equation}
+\nabla_{\bm{u}}c = -(u^\nu u^\alpha{}_{;\nu})_{;\alpha} + (u^\nu{}_{;\alpha})(u^\alpha{}_{;\nu}) + R_{\beta\nu}u^\nu u^\beta.
+\label{eq:50.7}
+\end{equation}
+The first term on the right is zero, since $\bm{u}$ is tangent to the geodesics, and so we have
+\begin{equation}
+\nabla_{\bm{u}}c = (u^\nu{}_{;\alpha})(u^\alpha{}_{;\nu}) + R_{\beta\nu}u^\nu u^\beta.
+\label{eq:50.8}
+\end{equation}
+\end{example}
+
+The result from the last example can be rewritten as
+\begin{equation}
+\nabla_{\bm{u}}c = (u^{\nu;\alpha})(u_{\alpha;\nu}) + R_{\beta\nu}u^\nu u^\beta.
+\label{eq:50.9}
+\end{equation}
+This tells us about the change in convergence of the world lines of the orthogonal geodesics as we move along them. It depends on two terms: the curvature term $R_{\beta\nu}u^\nu u^\beta$, and the square of the symmetric tensor $u_{\alpha;\nu}$.
+
+\begin{example}
+We separate out the trace and trace-free parts of $u_{\alpha;\nu}$ using the transverse projection operator\footnote{See Chapter~39 for a description of the transverse projection operator. Note that: (i) both $P^{\alpha\beta}$ and $u_{\alpha;\beta}$ are symmetric; (ii) $\frac{c}{3}P_{\alpha\nu}g^{\alpha\nu} = c$; (iii) $g^{\alpha\nu}(u_{\alpha;\nu} + \frac{c}{3}P_{\alpha\nu}) = -c + c = 0$; (iv) $P^{\alpha\beta}P_{\alpha\beta} = 3$; and (v) $P^{\alpha\beta}u_{\alpha;\beta} = -c$.} $P_{\alpha\beta} = g_{\alpha\beta} + u_\alpha u_\beta$:
+\begin{equation}
+u_{\alpha;\nu} = -\frac{c}{3}P_{\alpha\nu} + \left(u_{\alpha;\nu} + \frac{c}{3}P_{\alpha\nu}\right).
+\label{eq:50.10}
+\end{equation}
+This decomposition yields
+\begin{align}
+(u^{\nu;\alpha})(u_{\alpha;\nu})
+&= \left[-\frac{c}{3}P^{\nu\alpha} + \left(u^{\nu;\alpha} + \frac{c}{3}P^{\nu\alpha}\right)\right]\left[-\frac{c}{3}P_{\alpha\nu} + \left(u_{\alpha;\nu} + \frac{c}{3}P_{\alpha\nu}\right)\right] \nonumber \\
+&= \frac{c^2}{3} + \left(u^{\nu;\alpha} + \frac{c}{3}P^{\nu\alpha}\right)\left(u_{\alpha;\nu} + \frac{c}{3}P_{\alpha\nu}\right).
+\label{eq:50.11}
+\end{align}
+Since the second term is the square of a purely spatial symmetric tensor, it is non-negative, leading to the key inequality
+\begin{equation}
+(u^{\nu;\alpha})(u_{\alpha;\nu}) \ge \frac{c^2}{3}.
+\label{eq:50.12}
+\end{equation}
+\end{example}
+
+Now consider the second term in eqn~(\ref{eq:50.9}). Using the Einstein equation,
+\begin{equation}
+u^\mu u^\nu R_{\mu\nu} = 8\pi\left(T_{\mu\nu} - \frac{1}{2}g_{\mu\nu}T\right)u^\mu u^\nu.
+\label{eq:50.13}
+\end{equation}
+By the strong energy condition (see Exercise~50.3), this quantity is non-negative. Combining with eqn~(\ref{eq:50.12}) gives
+\begin{equation}
+\nabla_{\bm{u}}c \ge \frac{c^2}{3}.
+\label{eq:50.14}
+\end{equation}
+Physically, this says that gravity acts attractively, making world lines tend to converge along their length. Parametrizing by proper time $\tau$, this reads
+\begin{equation}
+\frac{\mathrm{d}c}{\mathrm{d}\tau} \ge \frac{c^2}{3}.
+\label{eq:50.15}
+\end{equation}
+With boundary condition $c(\tau=0) = c_0$ on $S$, integrating yields
+\begin{equation}
+c(\tau) \ge \frac{3}{3/c_0 - \tau}.
+\label{eq:50.16}
+\end{equation}
+Thus the convergence becomes infinite by a proper time $\tau = 3/c_0$, where neighbouring orthogonal geodesics cross to form a \textbf{caustic}.
+
+By our crossing argument, if one orthogonal geodesic crosses another, it cannot be the longest timelike curve from a point beyond the crossing to $S$. Hence, if we go farther than $\tau = 3/c_0$ from $S$ along any timelike curve to some point $p$, there is no longest timelike curve from $p$ to $S$. Yet if $S$ is a Cauchy surface, there \emph{must} be a longest timelike curve to any point in its domain of dependence. This contradiction has only one resolution: \emph{it must simply not be possible to get more than $3/c_0$ away from $S$ along any timelike curve}.
+
+\section{Our Universe}
+
+\mfig{figures/tikz/fig50_4.tex}{We are forced to cut out a singular point from a manifold, which must be a smooth space.}{fig:50.4}
+
+We now apply this result to our Universe, well described by a Friedmann model. For a small comoving 3-volume $\mathcal{V} \propto a(t)^3$, the convergence is
+\begin{equation}
+c = -\frac{\dot{\mathcal{V}}}{\mathcal{V}} = -\frac{3\dot{a}(t)}{a(t)}.
+\label{eq:50.17}
+\end{equation}
+Since $\dot{a}(t)$ and $a(t)$ are positive, the world lines of galaxies are diverging rather than converging. However, if we play time \emph{backwards}, the sign of $\dot{a}$ flips while $a$ does not, so the argument applies to the \emph{past} of our Universe.
+
+Taking $S$ to be the current spacelike hypersurface of the Universe, it follows that it is not possible to trace a timelike curve backwards in time further than a proper time interval $\tau = 3/c_0$. Because our theory takes place on a smooth manifold, the only way a timelike curve can terminate after a finite proper time is by hitting a point that does not belong to the manifold at all: a \textbf{singularity} (Fig.~\ref{fig:50.4}). In a Universe well approximated by the assumptions above, a singular point in the past is therefore an inevitability. We conclude that the Universe starts (and this book ends) not with a whimper, but with a Big Bang.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item A Cauchy surface $S$ has a longest timelike curve from $S$ to any point $p$ in its domain of dependence.
+\item If a point $p$ is farther from $S$ than $\tau = 3/c_0$ along any timelike curve, then there is no longest timelike curve from $S$ to $p$.
+\item A singularity in the spacetime manifold is the reason we cannot follow a timelike curve farther back in proper time than $3/c_0$ in a Robertson--Walker Universe.
+\item An initial Big-Bang singularity is therefore expected for a Robertson--Walker Universe on general grounds.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+The $(0,2)$ projection tensor is given by
+\begin{equation}
+\bm{P}(,) = \bm{g}(,) + \tilde{\bm{u}}()\otimes\tilde{\bm{u}}(),
+\label{eq:50.18}
+\end{equation}
+where $\bm{u}$ is a timelike unit velocity vector.
+\begin{enumerate}
+\item[(a)] Write the tensor in component form.
+\item[(b)] Show that inserting a vector $\bm{v}$ into $\bm{P}$ projects $\bm{v}$ into the 3-surface orthogonal to $\bm{u}$.
+\item[(c)] Evaluate $P^{\mu\nu}P_{\mu\nu}$.
+\item[(d)] Evaluate $P^{\alpha\beta}u_{\alpha;\beta}$ for the case that $\bm{u}$ is tangent to a geodesic.
+\item[(e)] If $\bm{n}$ is a unit spacelike vector, show that $\bm{P} = \bm{g}(,) - \tilde{\bm{n}}()\otimes\tilde{\bm{n}}()$ is the corresponding projection operator.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The conventional derivation of the \textbf{Raychaudhuri equation} uses a similar argument to Section~50.2 (following Zee).
+
+Consider a congruence of timelike geodesics, parametrized by proper time $\tau$, with coordinates $x^\mu(\tau,\sigma^1,\sigma^2,\sigma^3)$ and tangent vectors $\bm{u} = (\partial x^\mu/\partial\tau)\bm{e}_\mu$. The vectors $\bm{W}_i = (\partial x^\mu/\partial\sigma^i)\bm{e}_\mu$ span a three-dimensional subspace projected by $\bm{P}$.
+\begin{enumerate}
+\item[(a)] Show that the rate of change of $\bm{W}_i$ along the congruence is
+\begin{equation}
+(\nabla_{\bm{u}}\bm{W}_i)^\mu = B^\mu{}_\nu W_i^\nu,
+\label{eq:50.19}
+\end{equation}
+where $B_{\mu\nu} = u_{\mu;\nu}$.
+\item[(b)] Show that $u^\mu B_{\mu\nu} = 0$ and $B_{\mu\nu}u^\nu = 0$.
+
+The tensor $\bm{B}$ is split into: (i) a trace (expansion)
+\begin{equation}
+\theta = P^{\mu\nu}B_{\mu\nu} = u^\mu{}_{;\mu},
+\label{eq:50.20}
+\end{equation}
+(ii) a symmetric, traceless part (shear)
+\begin{equation}
+\sigma_{\mu\nu} = \frac{1}{2}(B_{\mu\nu} + B_{\nu\mu}) - \frac{1}{3}\theta P_{\mu\nu},
+\label{eq:50.21}
+\end{equation}
+and (iii) an antisymmetric part (rotation)
+\begin{equation}
+\omega_{\mu\nu} = \frac{1}{2}(B_{\mu\nu} - B_{\nu\mu}),
+\label{eq:50.22}
+\end{equation}
+so that
+\begin{equation}
+B_{\mu\nu} = \sigma_{\mu\nu} + \frac{1}{3}\theta P_{\mu\nu} + \omega_{\mu\nu}.
+\label{eq:50.23}
+\end{equation}
+\item[(c)] Show that
+\begin{equation}
+(\nabla_{\bm{u}}\bm{B})_{\mu\nu} = -B_{\mu\alpha}B^\alpha{}_\nu - R_{\beta\mu\alpha\nu}u^\beta u^\alpha,
+\label{eq:50.24}
+\end{equation}
+which is known as the \textbf{Raychaudhuri equation}.
+\item[(d)] Show that
+\begin{equation}
+g^{\mu\nu}B_{\mu\alpha}B^\alpha{}_\nu = \sigma_{\mu\nu}\sigma^{\mu\nu} + \frac{1}{3}\theta^2 - \omega_{\mu\nu}\omega^{\mu\nu}.
+\label{eq:50.25}
+\end{equation}
+\item[(e)] Use the previous result to obtain
+\begin{equation}
+\frac{\mathrm{D}\theta}{\mathrm{d}\tau} = -\frac{1}{3}\theta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu} + \omega_{\mu\nu}\omega^{\mu\nu} - R_{\mu\nu}u^\mu u^\nu.
+\label{eq:50.26}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+In the case that $\omega_{\mu\nu} = 0$, the tensor $\sigma_{\mu\nu}$ is purely spatial, implying
+\begin{equation}
+\frac{\mathrm{D}\theta}{\mathrm{d}\tau} \le -\frac{1}{3}\theta^2 - R_{\mu\nu}u^\mu u^\nu.
+\label{eq:50.27}
+\end{equation}
+Show that if we adopt the \textbf{strong energy condition}
+\begin{equation}
+T_{\mu\nu}v^\mu v^\nu \ge \frac{1}{2}T\,v^\mu v_\mu
+\label{eq:50.28}
+\end{equation}
+for all timelike vectors $\bm{v}$, then all of the geodesics approach each other, i.e., gravitation has a focusing effect on the congruence.
+\end{exercise}

@@ -1,0 +1,491 @@
+\chapter{From classical to quantum gravity}
+\setcounter{grnote}{0}
+\label{ch:49}
+
+\begin{quote}
+\itshape ``What are the stars? \dots\ They are bits of fire a few kilometres away. We could reach them if we wanted to. Or we could blot them out. The earth is the centre of the universe. The sun and the stars go round it.''\\
+\normalfont\hfill --- George Orwell (1903--1950), \emph{Nineteen Eighty-Four}
+\end{quote}
+
+The fundamental interactions in Nature are gravitational, electromagnetic, weak, and strong. In the last chapter, we met a scheme aimed at unifying electromagnetism and gravitation into a single master theory, using the concept of a gauge field. It relied on having access to an extra dimension in which to work. The project to combine the fundamental forces of Nature into a single theory was one of the greatest triumphs of twentieth-century physics. Quantum field theory (QFT) allowed (i) electromagnetism along with (ii) the weak and (iii) the strong interactions to be combined into a quantum gauge field theory known as the Standard Model of particle physics. The fundamental force that resists being incorporated into this scheme on the same basis as the others is gravitation.\footnote{If we accept the effective-field point of view from the last chapter, it is possible to incorporate gravitation into this scheme (even though, unlike the other forces, gravitation isn't renormalizable) as long as we accept it as a low-energy approximation that we expect to break down at sufficiently high energy.} Starting from the attempt of the last chapter to accommodate gravitation through extra spatial dimensions, we shall introduce some more recent attempts that try to make sense of the place of gravitation in the quantum world.\footnote{Following an argument by Sidney Coleman, invoking a little quantum mechanics gives a quick route to gravitational redshift. In a uniform gravitational field, the free-particle Hamiltonian $H = p^0 = m$ picks up an extra potential energy term $mgh$, where $V = gh$, so $H \to H + HV$. The time evolution operator then transforms as $\hat{U} = \mathrm{e}^{-\mathrm{i}\hat{H}t/\hbar} \to \mathrm{e}^{-\mathrm{i}\hat{H}(1+V)t/\hbar}$, corresponding to $t \to (1+V)t$: clocks run slowest deep down in the potential.}
+
+\section{Extra dimensions}
+
+We saw in the last chapter the power of having extra spatial dimensions available in formulating theories. If these extra dimensions exist, we should ask ourselves why we haven't yet been able to detect them through their quantum-mechanical effects, given the ease with which we have detected the three spatial dimensions and single time dimension of conventional field theory. In the last chapter, we guessed that this was due to the large energies involved in their small scale, an intuition we confirm in the next example.
+
+\mfig{figures/tikz/fig49_1.tex}{(a) Two-dimensional square well. (b) The well compactified in the $y$-direction.}{fig:49.1}
+
+\begin{example}
+Consider a particle in a one-dimensional square well, extended to include an extra dimension. The resulting two-dimensional well is shown in Fig.~\ref{fig:49.1}(a). It has length $L$ in the $x$-direction. We suppose that the reason the extra ($y$) dimension is not apparent is that it has been compactified, or curled up into a circle. To describe this we identify $(x,y)$ and $(x,y+2\pi a)$, giving the cylinder shown in Fig.~\ref{fig:49.1}(b). The Schr\"odinger equation for a particle confined in this space is
+\begin{equation}
+-\frac{\hbar^2}{2m}\left(\frac{\partial^2\psi}{\partial x^2} + \frac{\partial^2\psi}{\partial y^2}\right) = E\psi.
+\label{eq:49.2}
+\end{equation}
+The solutions are
+\begin{equation}
+\psi = a_n\sin\!\left(\frac{n\pi x}{L}\right)\left[b_l\sin\!\left(\frac{ly}{a}\right) + c_l\cos\!\left(\frac{ly}{a}\right)\right],
+\label{eq:49.3}
+\end{equation}
+where $a_n, b_l, c_l$ are constants and $n, l$ are integer quantum numbers. The corresponding energies are
+\begin{equation}
+E_{nl} = \frac{\hbar^2}{2m}\left[\left(\frac{n\pi}{L}\right)^2 + \left(\frac{l}{a}\right)^2\right].
+\label{eq:49.4}
+\end{equation}
+Setting $l=0$ recovers the usual one-dimensional energy levels. New energy levels only arise for $l>0$. If $a \ll L$, the extra energy levels lie at $E \approx \hbar^2/(2ma^2)$, which is potentially a very large energy indeed.
+\end{example}
+
+The last example shows how extra dimensions, if compactified on a very small scale, might not give rise to measurable effects since they occur at such high energies compared to the capabilities of our measurements.
+
+To get an idea of the length scales involved, we can use a set of units originally formulated by Max Planck, combining three fundamental constants of Nature ($G$, $c$, and $\hbar$) to link gravity, relativity, and quantum mechanics.
+
+\begin{example}
+Using dimensional analysis to express $G$, $c$, and $\hbar$ in terms of a basic length, mass, and time scale ($\ell_{\mathrm{P}}$, $m_{\mathrm{P}}$, and $t_{\mathrm{P}}$), we find
+\begin{equation}
+G = \frac{\ell_{\mathrm{P}}^3}{m_{\mathrm{P}}t_{\mathrm{P}}^2}, \qquad c = \frac{\ell_{\mathrm{P}}}{t_{\mathrm{P}}}, \qquad \hbar = \frac{m_{\mathrm{P}}\ell_{\mathrm{P}}^2}{t_{\mathrm{P}}}.
+\label{eq:49.5}
+\end{equation}
+The Planck scales are defined (in SI units) as
+\begin{equation}
+\begin{aligned}
+\ell_{\mathrm{P}} &= \left(\frac{G\hbar}{c^3}\right)^{1/2} = 1.616 \times 10^{-35}\,\mathrm{m}, \\
+t_{\mathrm{P}} &= \left(\frac{G\hbar}{c^5}\right)^{1/2} = 5.391 \times 10^{-44}\,\mathrm{s}, \\
+m_{\mathrm{P}} &= \left(\frac{\hbar c}{G}\right)^{1/2} = 2.176 \times 10^{-8}\,\mathrm{kg}.
+\end{aligned}
+\label{eq:49.6}
+\end{equation}
+The fact that $\ell_{\mathrm{P}}$ is so small gives us reason to pause: the combined effects of quantum mechanics ($\hbar$) and gravity ($G$) are likely only to become clear at this scale.\footnote{The Planck energy scale $E_{\mathrm{P}} = m_{\mathrm{P}}c^2 \approx 1.22 \times 10^{19}\,\mathrm{GeV}$ is vastly larger than the LHC's $\sim 7\,\mathrm{TeV}$ per beam.}
+\end{example}
+
+In natural units ($\hbar = c = 1$), exploring a length scale of $10^{-35}\,\mathrm{m}$ implies exploring energies of $10^{19}\,\mathrm{GeV}$, well beyond any existing accelerator. What happens at the Planck scale remains mysterious; extra dimensions might well be compactified on scales of $\ell_{\mathrm{P}}$.
+
+If extra spatial dimensions exist, how does Newtonian gravitation change? In $(3+1)$ dimensions we have
+\begin{equation}
+\nabla^2\Phi^{(4)} = 4\pi G\rho.
+\label{eq:49.7}
+\end{equation}
+In $D$-dimensional spacetime ($d = D-1$ spatial dimensions), the constant of gravitation changes to $G^{(D)}$:
+\begin{equation}
+\nabla^2\Phi^{(D)} = 4\pi G^{(D)}\rho.
+\label{eq:49.8}
+\end{equation}
+On dimensional grounds, the gravitational force falls off as $1/r^{d-1}$. The Planck length in $D$ dimensions obeys\footnote{Using dimensional analysis, $(\ell_{\mathrm{P}}^{(D)})^{D-2} = \frac{\hbar G^{(D)}}{c^3} = \ell_{\mathrm{P}}^2\frac{G^{(D)}}{G}$.}
+\begin{equation}
+\bigl(\ell_{\mathrm{P}}^{(D)}\bigr)^{D-2} = \frac{\hbar G^{(D)}}{c^3} = \ell_{\mathrm{P}}^2\frac{G^{(D)}}{G}.
+\label{eq:49.9}
+\end{equation}
+
+\begin{example}
+If there were five dimensions, with one compactified with radius $a$, we would have
+\begin{equation}
+\nabla^2\Phi^{(5)} = 4\pi G^{(5)}\rho^{(5)} = 4\pi\frac{G^{(5)}}{2\pi a}\rho^{(4)}.
+\label{eq:49.10}
+\end{equation}
+This implies $G = G^{(5)}/(2\pi a)$, so
+\begin{equation}
+\frac{G^{(5)}}{G} = 2\pi a = \ell_{\mathrm{c}},
+\label{eq:49.11}
+\end{equation}
+where $\ell_{\mathrm{c}}$ is the characteristic circumference of the compactified dimension.
+\end{example}
+
+Generalizing to $D$-dimensional spacetime, we have
+\begin{equation}
+\frac{G^{(D)}}{G} = \ell_{\mathrm{c}}^{D-4}.
+\label{eq:49.12}
+\end{equation}
+The quantity on the right is the volume of the extra dimensions.
+
+\section{String theory}
+
+\mfig{figures/tikz/fig49_2.tex}{String ending on a 2-brane.}{fig:49.2}
+
+The idea of extra dimensions is taken up in the formalism of \textbf{string theory}. This theory shares many of the techniques of QFT, but replaces fundamental particle-like excitations of fields with excitations of fundamental one-dimensional strings. Strings can be open (ends do not join) or closed (forming loops). Open strings can have free or fixed endpoints; the objects on which strings terminate are called \textbf{D-branes}.\footnote{`D' stands for Dirichlet (Peter Gustav Lejeune Dirichlet, 1805--1859): fixed string ends correspond to Dirichlet boundary conditions.} An example of a string ending on a 2-brane is shown in Fig.~\ref{fig:49.2}.
+
+\mfig{figures/tikz/fig49_3.tex}{(a) A particle decay process in quantum field theory. (b) A particle decay in string theory.}{fig:49.3}
+
+\begin{example}
+A problem that bedevils QFT is the divergence of quantities and the consequent need for renormalization. A particle decay process in QFT is depicted in the Feynman diagram in Fig.~\ref{fig:49.3}(a), involving the interaction of fields at a single point. This is the source of the divergences, which fail to renormalize in perturbative quantum gravity. In string theory, particle processes resemble Fig.~\ref{fig:49.3}(b): closed strings never meet at a single point, softening the ultraviolet divergences.\footnote{String theory also naturally contains a massless spin-$2$ excitation (the graviton), leading many to suggest that gravity is built into it.}
+\end{example}
+
+Let's incorporate strings into relativistic field theory. A free particle of mass $m$ has a world line found by extremizing the action
+\begin{equation}
+S = -m\int \mathrm{d}\tau\left(-g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\right)^{1/2},
+\label{eq:49.13}
+\end{equation}
+parametrized by $\tau$. For a one-dimensional string, its evolution traces out a two-dimensional \textbf{world sheet}, parametrized by two coordinates $\xi^1 = \tau$ (timelike) and $\xi^2 = \sigma$ (spacelike along the string). Points on the world sheet embedded in Minkowski spacetime are written $X^\mu(\tau,\sigma)$. The induced metric on the world sheet (see Appendix~D) is
+\begin{equation}
+\gamma_{\alpha\beta} = \eta_{\mu\nu}\frac{\partial X^\mu}{\partial\xi^\alpha}\frac{\partial X^\nu}{\partial\xi^\beta}.
+\label{eq:49.14}
+\end{equation}
+Writing $\dot{X}^\mu = \partial X^\mu/\partial\tau$ and $(X^\mu)' = \partial X^\mu/\partial\sigma$, the induced metric is the $2\times 2$ matrix
+\begin{equation}
+\gamma_{\alpha\beta}(\tau,\sigma) =
+\begin{pmatrix}
+(\dot{\bm{X}})^2 & \dot{\bm{X}}\cdot\bm{X}' \\
+\dot{\bm{X}}\cdot\bm{X}' & (\bm{X}')^2
+\end{pmatrix}.
+\label{eq:49.16}
+\end{equation}
+Some examples of world sheets are shown in Fig.~\ref{fig:49.4}.
+
+\mfig{figures/tikz/fig49_4.tex}{(a) Open string world sheet. (b) Closed string world sheet.}{fig:49.4}
+
+Just as the action for a particle is proportional to the proper time along the world line, the action for a string is proportional to the area of the world sheet:
+\begin{equation}
+A = \int \mathrm{d}\tau\,\mathrm{d}\sigma\,\sqrt{-\gamma},
+\label{eq:49.17}
+\end{equation}
+where $\gamma = \det\gamma_{\alpha\beta} = (\dot{\bm{X}})^2(\bm{X}')^2 - (\dot{\bm{X}}\cdot\bm{X}')^2$. Multiplying by minus the string tension $T_0$ gives the \textbf{Nambu--Goto string action}:\footnote{Yoichiro Nambu (1921--2015) and Tetsuo Goto (1931--1982).}
+\begin{equation}
+S = -T_0\int \mathrm{d}\tau\,\mathrm{d}\sigma\bigl[(\dot{\bm{X}}\cdot\bm{X}')^2 - (\dot{\bm{X}})^2(\bm{X}')^2\bigr]^{1/2},
+\label{eq:49.18}
+\end{equation}
+with Lagrangian density
+\begin{equation}
+\mathcal{L} = -T_0\bigl[(\dot{\bm{X}}\cdot\bm{X}')^2 - (\dot{\bm{X}})^2(\bm{X}')^2\bigr]^{1/2}.
+\label{eq:49.19}
+\end{equation}
+
+\begin{example}
+Defining the momentum-like variables $\mathcal{P}^\nu_\mu = \partial\mathcal{L}/\partial X^\mu{}_{,\nu}$ ($\nu = \tau,\sigma$), the Euler--Lagrange equation is $\partial_\tau \mathcal{P}^\tau_\mu + \partial_\sigma \mathcal{P}^\sigma_\mu = 0$. We find
+\begin{equation}
+\mathcal{P}^\tau_\mu = \frac{\partial\mathcal{L}}{\partial\dot{X}^\mu} = -\frac{T_0^2}{\mathcal{L}}\bigl[(\dot{\bm{X}}\cdot\bm{X}')X'_\mu - (\bm{X}')^2\dot{X}_\mu\bigr],
+\label{eq:49.23}
+\end{equation}
+and
+\begin{equation}
+\mathcal{P}^\sigma_\mu = \frac{\partial\mathcal{L}}{\partial(X')^\mu} = -\frac{T_0^2}{\mathcal{L}}\bigl[(\dot{\bm{X}}\cdot\bm{X}')\dot{X}_\mu - (\dot{\bm{X}})^2 X'_\mu\bigr].
+\label{eq:49.24}
+\end{equation}
+The equations of motion are therefore
+\begin{equation}
+\frac{\partial \mathcal{P}^\tau_\mu}{\partial\tau} + \frac{\partial \mathcal{P}^\sigma_\mu}{\partial\sigma} = 0.
+\label{eq:49.25}
+\end{equation}
+\end{example}
+
+\section{Parametrizing the string}
+
+\mfig{figures/tikz/fig49_5.tex}{Static gauge involves setting $\tau = t$. The plane $t = \mathrm{const}$ then cuts the world sheet at $\tau = t$.}{fig:49.5}
+
+We can choose the parametrization (a choice of gauge) to simplify the equations of motion. First, we fix \textbf{static gauge} by setting $\tau = t$, as shown in Fig.~\ref{fig:49.5}. Then for $X^\mu = (t,\vec{X})$,
+\begin{equation}
+\frac{\partial X^\mu}{\partial\sigma} = \left(0, \frac{\partial\vec{X}}{\partial\sigma}\right), \qquad \frac{\partial X^\mu}{\partial\tau} = \left(1, \frac{\partial\vec{X}}{\partial t}\right).
+\label{eq:49.26}
+\end{equation}
+
+\begin{example}
+At fixed $t=\tau$, an element of string length is $\mathrm{d}s = |\partial\vec{X}/\partial\sigma|\,\mathrm{d}\sigma$, so $\partial\vec{X}/\partial s$ is a unit tangent vector to the string. Projecting out the transverse velocity $\vec{v}_\perp$ perpendicular to the string tangent gives
+\begin{equation}
+\vec{v}_\perp = \frac{\partial\vec{X}}{\partial t} - \left(\frac{\partial\vec{X}}{\partial t}\cdot\frac{\partial\vec{X}}{\partial s}\right)\frac{\partial\vec{X}}{\partial s}.
+\label{eq:49.29}
+\end{equation}
+Using $\dot{\bm{X}}^2 = -1 + (\partial\vec{X}/\partial t)^2$ and $(\bm{X}')^2 = (\partial\vec{X}/\partial\sigma)^2$, the expression inside the square root of eqn~(\ref{eq:49.19}) simplifies to
+\begin{equation}
+(\dot{\bm{X}}\cdot\bm{X}')^2 - (\dot{\bm{X}})^2(\bm{X}')^2 = \left(\frac{\mathrm{d}s}{\mathrm{d}\sigma}\right)^2(1 - v_\perp^2).
+\label{eq:49.31}
+\end{equation}
+\end{example}
+
+Hence the simplified string action is
+\begin{equation}
+S = -T_0\int \mathrm{d}\tau\,\mathrm{d}\sigma\left[\frac{\mathrm{d}s}{\mathrm{d}\sigma}(1 - v_\perp^2)^{1/2}\right].
+\label{eq:49.32}
+\end{equation}
+
+\begin{example}
+Choosing the parametrization of $\sigma$ such that the string velocity is perpendicular to the string tangent,
+\begin{equation}
+\frac{\partial\vec{X}}{\partial t}\cdot\frac{\partial\vec{X}}{\partial\sigma} = 0,
+\label{eq:49.33}
+\end{equation}
+gives $\vec{v}_\perp = \partial\vec{X}/\partial t$, and the momenta become
+\begin{equation}
+\begin{aligned}
+\mathcal{P}^{\tau\mu} &= T_0(1 - v_\perp^2)^{-1/2}\frac{\mathrm{d}s}{\mathrm{d}\sigma}\frac{\partial X^\mu}{\partial t}, \\
+\mathcal{P}^{\sigma\mu} &= -T_0(1 - v_\perp^2)^{1/2}\frac{\partial X^\mu}{\partial s}.
+\end{aligned}
+\label{eq:49.34}
+\end{equation}
+The Euler--Lagrange equation yields
+\begin{equation}
+\frac{\partial^2\vec{X}}{\partial t^2} = (1 - v_\perp^2)^{1/2}\frac{\mathrm{d}\sigma}{\mathrm{d}s}\frac{\partial}{\partial\sigma}\left[(1 - v_\perp^2)^{1/2}\frac{\mathrm{d}\sigma}{\mathrm{d}s}\frac{\partial\vec{X}}{\partial\sigma}\right].
+\label{eq:49.35}
+\end{equation}
+Finally, fixing
+\begin{equation}
+\frac{\mathrm{d}s}{\mathrm{d}\sigma}(1 - v_\perp^2)^{-1/2} = 1
+\label{eq:49.36}
+\end{equation}
+reduces eqn~(\ref{eq:49.35}) to the simple wave equation
+\begin{equation}
+\frac{\partial^2\vec{X}}{\partial t^2} = \frac{\partial^2\vec{X}}{\partial\sigma^2}.
+\label{eq:49.37}
+\end{equation}
+\end{example}
+
+Thus, with the right choice of world-sheet parametrization, strings support wave-like excitations. Quantizing these oscillations yields particle states; in particular, the graviton emerges as a vibrational mode of a closed string.\footnote{See Zwiebach (2009) for a clear introduction.}
+
+\section{Strings in relativity}
+
+Most modern formulations of string theory are \textbf{superstrings}, living in higher dimensions with supersymmetry.
+
+\begin{example}
+Observations suggest that most matter in the Universe is dark matter, interacting gravitationally with ordinary matter.\footnote{Galaxy rotation curves reveal dark-matter haloes around galaxies, though direct detection experiments have not yet found dark-matter particles.} One candidate arises from \textbf{supersymmetry}, in which every boson has a fermionic superpartner and vice versa:
+\begin{equation}
+\hat{Q}|\text{boson}\rangle = |\text{fermion}\rangle, \qquad \hat{Q}|\text{fermion}\rangle = |\text{boson}\rangle.
+\label{eq:49.38}
+\end{equation}
+For example, a photon $\gamma$ would have a fermionic partner (the photino $\tilde{\gamma}$), and a quark $q$ would have a bosonic partner (the squark $\tilde{q}$). There is currently no experimental evidence for supersymmetric particles.
+\end{example}
+
+A generalization of superstring models is \textbf{M-theory}, incorporating higher-dimensional $p$-branes. However, a well-known problem is that string/M-theory has not yet produced testable, falsifiable predictions at accessible energy scales.
+
+In a completely different context, \textbf{cosmic strings} are macroscopic one-dimensional topological defects that could have formed during phase transitions in the early Universe and been stretched by cosmic expansion.
+
+\mfig{figures/tikz/fig49_6.tex}{The potential discussed in Chapter~41: (a) the high-temperature potential; (b) the broken-symmetry potential at low temperature.}{fig:49.6}
+
+\mfig{figures/tikz/fig49_7.tex}{A domain wall linking two regions where symmetry is broken in different ways.}{fig:49.7}
+
+\begin{example}
+Consider a real scalar field with the broken-symmetry potential from Chapter~41 (Fig.~\ref{fig:49.6}). Different regions of space can fall into different minima ($+\phi_0$ or $-\phi_0$), forming a domain wall or kink (Fig.~\ref{fig:49.7}) where $\phi(x)$ smoothly interpolates between $-\phi_0$ and $+\phi_0$.
+\end{example}
+
+\mfig{figures/tikz/fig49_8.tex}{The broken-symmetry potential for the complex scalar field. (a) Three-dimensional `Mexican hat' profile. (b) Circle of degenerate minima in the complex plane.}{fig:49.8}
+
+\mfig{figures/tikz/fig49_9.tex}{The vortex field configuration.}{fig:49.9}
+
+For a complex scalar field $\psi(x)$, the broken-symmetry potential is the `Mexican-hat' potential shown in Fig.~\ref{fig:49.8}, with a circle of degenerate minima at $|\phi_0|\mathrm{e}^{\mathrm{i}\theta}$. In two spatial dimensions, the topological defects are \textbf{vortices} (Fig.~\ref{fig:49.9}), where $\nabla\theta$ diverges at the core. Stacking these in three dimensions produces a one-dimensional defect line: a cosmic string.
+
+\section{Superspace}
+
+A very different strategy for reconciling general relativity and quantum mechanics is to accept that rigid $(3+1)$-dimensional spacetime is itself only a classical approximation to a probabilistic quantum state. We decompose spacetime into three-dimensional spacelike slices ${}^{(3)}\mathcal{C}$, and collect all possible 3-geometries into an abstract space called \textbf{superspace}, assigning each configuration a quantum amplitude $\psi({}^{(3)}\mathcal{C})$.
+
+\begin{example}
+In Feynman's sum-over-histories formulation of quantum mechanics,\footnote{Each possible history contributes a phase $\mathrm{e}^{\mathrm{i}S/\hbar}$ to the quantum amplitude.} the phase of each 3-geometry is determined by its classical action:
+\begin{equation}
+\psi({}^{(3)}\mathcal{C}) \sim \exp\!\left[\frac{\mathrm{i}S({}^{(3)}\mathcal{C})}{\hbar}\right].
+\label{eq:49.39}
+\end{equation}
+Constructive interference occurs along wavefronts of constant action, governed by the \textbf{Einstein--Hamilton--Jacobi equation}:
+\begin{equation}
+\frac{1}{\sqrt{\gamma}}\left(\frac{1}{2}\gamma_{ij}\gamma_{kl} - \gamma_{ik}\gamma_{jl}\right)\frac{\delta S}{\delta\gamma_{ij}}\frac{\delta S}{\delta\gamma_{kl}} + \sqrt{\gamma}\,{}^{(3)}R = 0,
+\label{eq:49.40}
+\end{equation}
+where $\gamma_{ij}$ is the 3-metric of the hypersurface, $\gamma = \det\gamma_{ij}$, and ${}^{(3)}R$ is its 3D Ricci scalar. Remarkably, this single equation contains the same information as the Einstein field equation.
+\end{example}
+
+Quantum fluctuations in the metric at the Planck scale blur out the classical notion of a smooth spacetime geometry.
+
+\section{Loop quantum gravity}
+
+An alternative approach to quantum gravity is \textbf{loop quantum gravity} (LQG), which attempts to quantize the geometry of spacetime itself. Combining Heisenberg uncertainty ($L\Delta p \gtrsim \hbar$) with the Schwarzschild radius ($R = GM/c^2$) shows that trying to localize a particle to a region smaller than the Planck length $\ell_{\mathrm{P}}$ creates a mini-black hole: spacetime below $\ell_{\mathrm{P}}$ is hidden inside its own horizon.\footnote{This phrase is from Rovelli and Vidotto (2015), a readable introduction to LQG.}
+
+\mfig{figures/tikz/fig49_10.tex}{(a) The quantization of a tetrahedral region of spacetime. (b) Overlapping volumes can be reduced to a graph in which closed paths over the nodes are the loops of the theory.}{fig:49.10}
+
+In ordinary quantum mechanics, the angular momentum operators obey
+\begin{equation}
+[\hat{L}^i, \hat{L}^j] = \mathrm{i}\hbar\varepsilon^{ijk}\hat{L}^k,
+\label{eq:49.41}
+\end{equation}
+leading to quantized eigenvalues. In LQG, we consider a tetrahedral region of space [Fig.~\ref{fig:49.10}(a)] described by four outward normal area vectors $\vec{L}_a$ ($a=1,2,3,4$) satisfying the closure relation
+\begin{equation}
+\sum_{a=1}^{4}\vec{L}_a = 0,
+\label{eq:49.42}
+\end{equation}
+with volume $V^2 = \frac{2}{9}|\vec{L}_1\times\vec{L}_2\cdot\vec{L}_3|$. Promoting these to operators with commutation relations
+\begin{equation}
+[\hat{L}_a^i, \hat{L}_b^j] = \mathrm{i}\delta_{ab}\ell_0^2\varepsilon^{ijk}\hat{L}_a^k
+\label{eq:49.43}
+\end{equation}
+(where $\ell_0$ is proportional to $\ell_{\mathrm{P}}$) implies that the area of each face is quantized:
+\begin{equation}
+A_a = \ell_0^2\sqrt{j_a(j_a+1)}, \qquad j_a = 0, \tfrac{1}{2}, 1, \tfrac{3}{2}, \ldots.
+\label{eq:49.44}
+\end{equation}
+Just as with angular momentum, different Cartesian components of the area vectors fail to commute, making geometry fuzzy at the Planck scale. A curved spacetime is built from a network (graph) of such quanta of volume; the closed paths around the nodes form the loops of LQG [Fig.~\ref{fig:49.10}(b)]. LQG remains under construction and has not yet recovered a full semiclassical limit reproducing general relativity.
+
+\section{Anti-de Sitter spacetime}
+
+\mfig{figures/tikz/fig49_11.tex}{de Sitter spacetime as a hyperboloid embedded in $(4+1)$-dimensional Minkowski spacetime.}{fig:49.11}
+
+A remarkable feature of $d$-dimensional \textbf{Anti-de Sitter (AdS) spacetime} is that it possesses a flat spatial boundary of one fewer dimension, forming the stage for the \textbf{AdS/CFT correspondence}\footnote{Proposed by Juan Maldacena (1968--), relating certain quantum gravity theories in $\mathrm{AdS}^5$ to conformal field theories (CFTs) without gravity on the $(3+1)$-dimensional boundary. This is a vivid example of Gerard 't Hooft's holographic principle.} between gravity in the bulk and a conformal field theory on the boundary.
+
+First recall de Sitter spacetime, a hyperboloid
+\begin{equation}
+-T^2 + X^2 + Y^2 + Z^2 + W^2 = \alpha^2
+\label{eq:49.45}
+\end{equation}
+embedded in $(4+1)$-dimensional flat space (Fig.~\ref{fig:49.11}):
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}T^2 + \mathrm{d}X^2 + \mathrm{d}Y^2 + \mathrm{d}Z^2 + \mathrm{d}W^2.
+\label{eq:49.46}
+\end{equation}
+Eliminating one coordinate gives
+\begin{equation}
+\mathrm{d}s^2 = \left(\eta_{\mu\nu} - \frac{\eta_{\mu\alpha}\eta_{\nu\beta}X^\alpha X^\beta}{\eta_{\rho\sigma}X^\rho X^\sigma - \alpha^2}\right)\mathrm{d}x^\mu\,\mathrm{d}x^\nu,
+\label{eq:49.47}
+\end{equation}
+a maximally symmetric space of constant positive curvature\footnote{$R_{\mu\nu\alpha\beta} = K(g_{\mu\alpha}g_{\nu\beta} - g_{\mu\beta}g_{\nu\alpha})$ with $K = \alpha^{-2}$.} with topology $\mathbb{R}^1 \times S^3$ and $\Lambda = R/4$.
+
+\mfig{figures/tikz/fig49_12.tex}{Anti-de Sitter spacetime as a hyperboloid embedded in $(3+2)$-dimensional Minkowski spacetime.}{fig:49.12}
+
+Anti-de Sitter spacetime has constant negative curvature ($R<0$, negative $\Lambda$), topology $S^1 \times \mathbb{R}^3$, and is embedded as the hyperboloid
+\begin{equation}
+-T^2 + X^2 + Y^2 + Z^2 - U^2 = -\alpha^2
+\label{eq:49.50}
+\end{equation}
+in $(3+2)$-dimensional flat space with two timelike coordinates (Fig.~\ref{fig:49.12}):
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}T^2 + \mathrm{d}X^2 + \mathrm{d}Y^2 + \mathrm{d}Z^2 - \mathrm{d}U^2,
+\label{eq:49.51}
+\end{equation}
+yielding
+\begin{equation}
+\mathrm{d}s^2 = \left(\eta_{\mu\nu} - \frac{\eta_{\mu\alpha}\eta_{\nu\beta}X^\alpha X^\beta}{\eta_{\rho\sigma}X^\rho X^\sigma + \alpha^2}\right)\mathrm{d}x^\mu\,\mathrm{d}x^\nu.
+\label{eq:49.52}
+\end{equation}
+For $\mathrm{AdS}^3$, introducing
+\begin{equation}
+T = (1+r^2)^{1/2}\cos t, \quad U = (1+r^2)^{1/2}\sin t, \quad X = r\cos\theta, \quad Y = r\sin\theta
+\label{eq:49.53}
+\end{equation}
+gives
+\begin{equation}
+\mathrm{d}s^2 = -(1+r^2)\,\mathrm{d}t^2 + \frac{\mathrm{d}r^2}{1+r^2} + r^2\,\mathrm{d}\theta^2.
+\label{eq:49.54}
+\end{equation}
+
+\begin{example}
+Setting $r = \tan\psi$ puts eqn~(\ref{eq:49.54}) into conformal form:
+\begin{equation}
+\mathrm{d}s^2 = \frac{1}{\cos^2\psi}\bigl(-\mathrm{d}t^2 + \mathrm{d}\psi^2 + \sin^2\psi\,\mathrm{d}\theta^2\bigr).
+\label{eq:49.55}
+\end{equation}
+As $r$ runs from $0$ to $\infty$, $\psi$ runs from $0$ to $\pi/2$: we have found the boundary of AdS spacetime!
+\end{example}
+
+\mfig{figures/tikz/fig49_13.tex}{(a) Anti-de Sitter spacetime with its boundary. (b) A massive particle bounces owing to the effective potential near the boundary.}{fig:49.13}
+
+In Poincar\'e coordinates, $\mathrm{AdS}^3$ takes the form
+\begin{equation}
+\mathrm{d}s^2 = \frac{1}{w^2}\bigl(-\mathrm{d}t^2 + \mathrm{d}x^2 + \mathrm{d}w^2\bigr),
+\label{eq:49.56}
+\end{equation}
+with the flat Minkowski boundary at $w=0$ [Fig.~\ref{fig:49.13}(a)].
+
+\begin{example}
+A light beam sent from $w_0$ to the boundary $w=0$ and reflected returns in coordinate time $2w_0$. For a massive particle, $\bm{u}\cdot\bm{u} = -1$ gives
+\begin{equation}
+\dot{t}^2 - \dot{w}^2 = w^2.
+\label{eq:49.57}
+\end{equation}
+The Killing vector $\partial/\partial t$ yields conservation of $u_t = -\dot{t}/w^2 = \text{const.}$, so we write $\dot{t} = w^2/b$. Substituting into eqn~(\ref{eq:49.57}) gives
+\begin{equation}
+\left(\frac{\mathrm{d}w}{\mathrm{d}t}\right)^2 + \frac{b^2}{w^2} = 1.
+\label{eq:49.59}
+\end{equation}
+The effective potential $V(w) = b^2/w^2$ diverges at $w=0$, so a massive particle never reaches the boundary: it turns around at $w = b$ [Fig.~\ref{fig:49.13}(b)].
+\end{example}
+
+\section{Our current best guess}
+
+In recent decades, cosmology has entered the era of precision measurement. Observations from COBE (1992), WMAP (2001), and the Planck satellite (2009) show that the cosmic microwave background (CMB) has a blackbody spectrum at $T = 2.725\,\mathrm{K}$ with anisotropies $\delta T/T \sim 10^{-5}$. These data fit remarkably well with the \textbf{$\Lambda$CDM} cosmological model ($\Lambda$ for the cosmological constant, CDM for cold dark matter), with $\Omega_0 = 0.999(2)$, baryonic matter $\Omega_{\mathrm{B}} \approx 0.05$, total matter $\Omega_{\mathrm{M}} \approx 0.31$ (mostly CDM), and dark energy $\Omega_\Lambda \approx 0.69$.
+
+In the standard timeline: inflation occurs around $t \sim 10^{-32}\,\mathrm{s}$, followed by reheating, hadronization ($t \sim 10^{-5}\,\mathrm{s}$), baryogenesis, Big-Bang nucleosynthesis ($0.01\,\mathrm{s}$ to $20\,\mathrm{min}$), recombination and CMB emission ($\sim 380{,}000\,\mathrm{yr}$), matter domination, and finally dark-energy-driven acceleration starting around $5\,\mathrm{Gyr}$ ago. Today the Universe is believed to be $13.80(2)\,\mathrm{Gyr}$ old and accelerating.
+
+Despite its success, open puzzles remain: the $^7\mathrm{Li}$ abundance, baryogenesis, the Hubble tension ($67$--$74\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$), the microscopic origin of inflation, the nature of dark matter, and the mystery of dark energy. Yet whatever theory succeeds general relativity, an initial singularity seems an inescapable feature of the classical theory. In our final chapter, we prove why.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Extra dimensions could exist if compactified near the Planck scale ($\ell_{\mathrm{P}} \sim 10^{-35}\,\mathrm{m}$), modifying the gravitational force law at short distances.
+\item String theory replaces point particles with one-dimensional strings described by the Nambu--Goto action; quantization yields excitations including the graviton.
+\item Superspace replaces classical spacetime with a quantum superposition of 3-geometries governed by the Einstein--Hamilton--Jacobi equation.
+\item Loop quantum gravity quantizes geometry itself, yielding discrete spectra for areas and volumes at the Planck scale.
+\item Anti-de Sitter spacetime has negative constant curvature and a flat Minkowski boundary, central to the AdS/CFT correspondence.
+\item $\Lambda$CDM is the current standard model of cosmology, strongly supported by observations yet still containing deep open questions.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Show that the wavelength of a particle with an energy equal to $m_{\mathrm{P}}c^2$ would be around the Planck length $\ell_{\mathrm{P}}$. Estimate the gravitational self-energy of such a particle, as well as its Compton wavelength and Schwarzschild radius. (Ignore factors of $2$ and $\pi$.)
+\end{exercise}
+
+\begin{exercise}
+By considering the string action, show that our string theory is invariant with respect to reparametrization.
+\end{exercise}
+
+\begin{exercise}
+Verify eqn~(\ref{eq:49.9}).
+\end{exercise}
+
+\begin{exercise}
+Show that
+\begin{equation}
+\vec{v}_\perp^2 = \left(\frac{\partial\vec{X}}{\partial t}\right)^2 - \left(\frac{\partial\vec{X}}{\partial s}\cdot\frac{\partial\vec{X}}{\partial t}\right)^2.
+\label{eq:49.60}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Starting from the Lagrangian expressed within static gauge, compute the canonical momentum of the string:
+\begin{equation}
+\vec{\mathcal{P}}(t,\sigma) = \frac{\partial\mathcal{L}}{\partial(\partial_t\vec{X})}.
+\label{eq:49.61}
+\end{equation}
+\item[(b)] Compute the Hamiltonian $H = \int \mathrm{d}\sigma\,\mathcal{H}$, where $\mathcal{H}$ is the Hamiltonian density.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Verify eqn~(\ref{eq:49.35}).
+\end{exercise}
+
+\begin{exercise}
+Consider a very narrow tube around a cosmic string with $T_{\mu\nu} = \operatorname{diag}(\rho,0,0,-\rho)$, described by the line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + r_0^2(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2) + \mathrm{d}z^2,
+\label{eq:49.63}
+\end{equation}
+with constant $r_0$.
+\begin{enumerate}
+\item[(a)] Compute the components of the Ricci tensor and Ricci scalar and show that Einstein's equation is satisfied.
+\item[(b)] If the outer surface of the string occurs at $\theta_{\mathrm{m}}$, compute the cross-sectional area of the string and hence its mass per unit length.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Following from the previous problem, the metric outside the string is
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + r_0^2\left(\frac{\cos^2\theta}{\cos^2\theta_{\mathrm{m}}}\,\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right) + \mathrm{d}z^2.
+\label{eq:49.64}
+\end{equation}
+\begin{enumerate}
+\item[(a)] By making a suitable transformation, show that this metric describes flat spacetime in cylindrical polar coordinates.
+\item[(b)] What is the circumference of a large circle in this spacetime with $r' \gg r_0$?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a tetrahedron in three-dimensional space whose vertices are $\vec{0}$, $\vec{a}$, $\vec{b}$, and $\vec{c}$. Derive expressions for the four area vectors $\vec{L}_1, \vec{L}_2, \vec{L}_3, \vec{L}_4$, and show that they satisfy the closure property (eqn~\ref{eq:49.42}).
+\end{exercise}
+
+\begin{exercise}
+Show that the volume of the tetrahedron in the previous exercise is $V = \frac{1}{6}|\vec{a}\times\vec{b}\cdot\vec{c}|$, and hence that $V^2 = \frac{2}{9}|\vec{L}_1\times\vec{L}_2\cdot\vec{L}_3|$.
+\end{exercise}
+
+\begin{exercise}
+Show that de Sitter space solves an Einstein equation with components $G_{\mu\nu} = -(3/\alpha^2)g_{\mu\nu}$. How does this differ for anti-de Sitter space?
+\end{exercise}
+
+\begin{exercise}
+Consider $\mathrm{AdS}^3$ defined by $(T^2 - X^2) + (W^2 - Y^2) = 1$, parametrized by $T = t/w$, $X = x/w$, $Y = \frac{1}{2w}(x^2 - t^2 + w^2 - 1)$, and $W = \frac{1}{2w}(x^2 - t^2 + w^2 + 1)$. Use these coordinates to confirm the Poincar\'e line element in eqn~(\ref{eq:49.56}).
+\end{exercise}
+
+\begin{exercise}
+Verify the expressions in Example~49.12.
+\end{exercise}

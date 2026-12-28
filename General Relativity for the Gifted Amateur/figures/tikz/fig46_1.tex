@@ -1,0 +1,40 @@
+\begin{tikzpicture}[scale=0.68]
+    % (a) Circle of masses
+    \begin{scope}[xshift=0cm, yshift=0cm]
+        \node[font=\small] at (-1.35,1.2) {(a)};
+        \draw[line width=0.5pt, black!40] (0,0) circle (1.0);
+        \foreach \a in {0,30,...,330} {
+            \fill ({cos(\a)}, {sin(\a)}) circle (0.09);
+        }
+    \end{scope}
+
+    % (b) + polarization (horizontal & vertical ellipses)
+    \begin{scope}[xshift=0cm, yshift=-2.8cm]
+        \node[font=\small] at (-1.35,1.2) {(b)};
+        \draw[line width=0.5pt, black!40] (0,0) ellipse (1.35 and 0.65);
+        \foreach \a in {0,30,...,330} {
+            \fill ({1.35*cos(\a)}, {0.65*sin(\a)}) circle (0.08);
+        }
+    \end{scope}
+    \begin{scope}[xshift=2.9cm, yshift=-2.8cm]
+        \draw[line width=0.5pt, black!40] (0,0) ellipse (0.65 and 1.35);
+        \foreach \a in {0,30,...,330} {
+            \fill ({0.65*cos(\a)}, {1.35*sin(\a)}) circle (0.08);
+        }
+    \end{scope}
+
+    % (c) x polarization (45-deg rotated ellipses)
+    \begin{scope}[xshift=0cm, yshift=-5.8cm, rotate=45]
+        \node[font=\small] at (-1.35,1.2) {(c)};
+        \draw[line width=0.5pt, black!40] (0,0) ellipse (1.35 and 0.65);
+        \foreach \a in {0,30,...,330} {
+            \fill ({1.35*cos(\a)}, {0.65*sin(\a)}) circle (0.08);
+        }
+    \end{scope}
+    \begin{scope}[xshift=2.9cm, yshift=-5.8cm, rotate=-45]
+        \draw[line width=0.5pt, black!40] (0,0) ellipse (1.35 and 0.65);
+        \foreach \a in {0,30,...,330} {
+            \fill ({1.35*cos(\a)}, {0.65*sin(\a)}) circle (0.08);
+        }
+    \end{scope}
+\end{tikzpicture}

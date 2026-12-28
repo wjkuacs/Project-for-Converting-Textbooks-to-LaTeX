@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.72]
+    % (a) varying angles
+    \begin{scope}[yshift=0cm]
+        \node[font=\small] at (-0.6,2.3) {(a)};
+        \foreach \x/\y/\a in {0/0/90, 0.9/0/70, 1.8/0/105, 2.7/0/80,
+                              0/0.9/110, 0.9/0.9/85, 1.8/0.9/60, 2.7/0.9/95,
+                              0/1.8/75, 0.9/1.8/100, 1.8/1.8/85, 2.7/1.8/110} {
+            \draw[-{Stealth[length=3.5pt,width=2.8pt]}, line width=0.7pt] (\x,\y) -- ++(\a:0.58);
+        }
+    \end{scope}
+    % (b) all rotated by alpha
+    \begin{scope}[yshift=-2.8cm]
+        \node[font=\small] at (-0.6,2.3) {(b)};
+        \foreach \x/\y/\a in {0/0/20, 0.9/0/0, 1.8/0/35, 2.7/0/10,
+                              0/0.9/40, 0.9/0.9/15, 1.8/0.9/-10, 2.7/0.9/25,
+                              0/1.8/5, 0.9/1.8/30, 1.8/1.8/15, 2.7/1.8/40} {
+            \draw[-{Stealth[length=3.5pt,width=2.8pt]}, line width=0.7pt] (\x,\y) -- ++(\a:0.58);
+        }
+    \end{scope}
+\end{tikzpicture}

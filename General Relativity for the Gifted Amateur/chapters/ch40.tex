@@ -1,0 +1,779 @@
+\chapter{Lagrangian field theory}
+\setcounter{grnote}{0}
+\label{ch:40}
+
+\begin{quote}
+\itshape ``The reader will find no figures in this work. The methods which I set forth do not require either constructions or geometrical or mechanical reasonings: but only algebraic operations, subject to a regular and uniform rule of procedure. Those who love Analysis will see with pleasure that Mechanics has become a branch of it, and will be grateful to me for having thus extended its domain.''\\
+\normalfont\hfill --- Joseph Lagrange (1736--1813), \emph{M\'ecanique Analytique}
+\end{quote}
+
+The material in this chapter is useful for understanding inflation (Chapter~41) and electromagnetism (Chapter~42). It also forms the basis for string theory (Chapter~49).
+
+A classical field can be thought of as a machine whose input is a position in spacetime and whose output is the amplitude of the field. General relativity is a classical field theory, and so we should be able to deal with it using the machinery of Lagrangian field theory. This approach has many advantages, not least that it represents a systematic means of deriving information about the fields and their interactions. Previously, for example, we have had to make educated guesses about the shape and contents of the energy-momentum tensor $\bm{T}$. This is rather unsatisfactory given the importance of $\bm{T}$ in supplying the right-hand side of the Einstein field equation. In contrast to this \emph{ad hoc} approach, Lagrangian field theory has an inbuilt turn-the-handle device for deriving the energy-momentum tensor. We need only supply the matter fields and the Lagrangian-field-theory machine outputs a suitable tensor $\bm{T}$ containing all of the information about the energy content of the fields we have inputted. In this chapter, we rederive the Einstein equation systematically by following the Lagrangian method. When general relativity was being formulated, David Hilbert\footnote{David Hilbert (1862--1943) was one of the most influential mathematicians of the nineteenth and twentieth centuries. An example of his influence was the collection of mathematical problems, presented in 1900, that largely set the agenda for research in the twentieth century. The Einstein--Hilbert action was proposed by Hilbert in 1915.} sought a Lagrangian formulation that would describe gravitating systems. He found it (and it is now named in his honour), only to discover that Einstein had already derived his field equations via a less systematic route, beating Hilbert to the solution by a short margin.
+
+Before starting, it is worth a reminder of the fields with which we are concerned. General relativity couples the geometry of spacetime to the matter fields of the Universe. One class of fields is therefore the matter fields that describe the distribution of both massive and massless matter throughout spacetime. (This class of matter fields also includes the 1-form field $\tilde{\bm{A}}(x)$ that describes electromagnetism.) These matter fields go together to form $\bm{T}(x)$. The other class has a single member: it is the field that governs the curvature of spacetime. This is the $(0,2)$ metric field $\bm{g}(x)$. A Lagrangian field theory version of general relativity must couple these fields.
+
+Let's now build a general Lagrangian formulation of classical field theory. We do this in such a way as to maximize the resemblance of field theory to the Lagrangian formulation of classical particle mechanics that we have already met. Our procedure will involve writing down a Lagrangian that describes the metric field, the matter fields, and their interactions. The Lagrangian can then be fed through a set of Euler--Lagrange equations to output a generalized form of the Einstein field equations.
+
+\section{Matter fields}
+
+Every particle in the Universe is an excitation of a matter field. This statement is the basis of quantum field theory (QFT), which describes the properties of matter fields on a quantum level. It does this by taking a classical description of the matter fields and quantizing it. That is, it turns the fields into quantum-mechanical operators that have commutation relations with each other. The quantum-field operators act on quantum states, creating or annihilating excitations.\footnote{See Lancaster and Blundell, \emph{Quantum Field Theory for the Gifted Amateur} (2014), for a full account.}
+
+General relativity deals with classical fields, without the step of quantization described above. However, we still start by following the same route as in QFT, where we write down a description of the matter in the Universe in terms of classical matter fields. We might wonder what the fields represent. We've said that a field can be thought of as a machine that inputs a position in spacetime and outputs an amplitude; in a classical field theory this amplitude typically describes the mass-energy density of matter.
+
+\begin{example}
+We shall meet several kinds of classical field in this chapter.
+\begin{itemize}
+\item A \textbf{scalar field} inputs a position in spacetime $x$ and outputs a scalar amplitude that describes the distribution of the particle. Specifically, the scalar field $\phi(x)$ gives an amplitude whose square determines the energy or probability density of the field in a region $\mathrm{d}\Sigma$ centred on $\vec{x}$. This field is quantized in QFT to describe excitations which are spinless particles.
+\item A \textbf{vector field} or \textbf{1-form field} inputs a position in spacetime and outputs a vector-valued quantity or 1-form-valued quantity, respectively. An important example is the electromagnetic 1-form gauge field $\tilde{\bm{A}}(x)$ that can be used to determine the electric and magnetic fields at a point in spacetime. It is quantized in QFT into photons, the massless particle excitations of light.
+\item In general relativity, we most often deal with the mass density field $\rho(x)$ for a perfect fluid. This tells us the density of fluid at a point $x$ in spacetime, such that the mass of fluid in a volume $\mathrm{d}\Sigma$ centred at $\vec{x}$ at a particular time is $\rho(x)\,\mathrm{d}\Sigma$. This is not a field that features in most standard treatments of QFT.
+\end{itemize}
+\end{example}
+
+Knowing a field locally (that is, at our position in spacetime $x$) gives us access to the distribution of matter described by the field close to us (that is, the fields are \textbf{local}). If we also have the field's equation of motion, we shall be able to make predictions about the behaviour of the field at other points in spacetime, and the consequences of its interactions with other fields. The first step towards finding this equation is to write down the action that describes the system, and it is to this we now turn.
+
+\section{Action and equations of motion}
+
+We have met the action of a system in particle mechanics. Mathematically, the action is a functional $S[\,]$: a machine that inputs a function $\phi(x)$ (or possibly several functions), and outputs a number $S[\phi]$ with units of (energy) $\times$ (time). Classical particle mechanics involves writing the action $S$ of a system in terms of the coordinates $q_i$ of the particles involved and their time derivatives $\dot{q}_i$. The action is found using the Lagrangian $L(q_i,\dot{q}_i)$, which is a function that we integrate with respect to time to obtain the action itself. Specifically, for $N$ particles we have
+\begin{equation}
+S[q_1,q_2,\ldots,q_N] = \int \mathrm{d}t\,L(q_1,q_2,\ldots,q_N,\dot{q}_1,\dot{q}_2,\ldots,\dot{q}_N).
+\label{eq:40.1}
+\end{equation}
+In particle mechanics, the action is simply the time integral of the difference between the kinetic and potential energies of the system.
+
+We now start upgrading this to fields in $(3+1)$-dimensional flat space. The Lagrangian is related to the \textbf{Lagrangian density} by
+\begin{equation}
+L = \int \mathrm{d}^3x\,\mathcal{L},
+\label{eq:40.2}
+\end{equation}
+so that
+\begin{equation}
+S = \int \mathrm{d}^4x\,\mathcal{L}.
+\label{eq:40.3}
+\end{equation}
+The Lagrangian is so important that we often use a shorthand and call a Lagrangian or action that describes fields and their interactions a \emph{field theory}.
+
+Classical field theory involves writing the action $S$ of a system in terms of the matter field $\phi$ involved and its derivatives with respect to space and time.\footnote{Some often-used notation is that, in flat space, partial derivatives with respect to a coordinate $x^\mu$ are often written as $\partial_\mu\phi \equiv \frac{\partial\phi}{\partial x^\mu}$. In comma notation, we write $\partial_\mu\phi \equiv \phi_{,\mu}$. The advantage of this latter notation is that in curved space, commas can be upgraded to semicolons to signify a covariant derivative.} This allows us to identify a Lagrangian density for the matter fields $\mathcal{L}_{\mathrm{m}}(\phi,\partial_\mu\phi)$: a function of the field and its derivatives that we integrate over all space and time to obtain the action. In flat space, we have, therefore, that
+\begin{equation}
+S[\phi] = \int \mathrm{d}^4x\,\mathcal{L}_{\mathrm{m}}(\phi,\partial_\mu\phi).
+\label{eq:40.5}
+\end{equation}
+The Lagrangian density of matter fields is analogous to the Lagrangian in particle mechanics: it reflects the difference in kinetic and potential energy densities of a field. In order to describe the matter fields in the Universe, we need to be able to write their Lagrangian densities in terms of the fields and their derivatives.\footnote{`Lagrangian density' is usually shortened to `Lagrangian' to save effort, which we'll do from here.}
+
+\mfig{figures/tikz/fig40_1.tex}{Displacements of a string. The displacement from equilibrium is $\psi(x,t)$ and the equation of motion can be derived by considering an element of the string of length $\mathrm{d}x$ and mass $\rho\,\mathrm{d}x$. The figure shows a short section in the middle of the string which is assumed to be tethered at either end so that $\psi(0,t) = \psi(\ell,t)$.}{fig:40.1}
+
+\begin{example}
+Consider waves on a string of mass $m$ and length $\ell$. We define the mass density $\rho = m/\ell$, tension $\mathcal{T}$, and displacement $\psi(x,t)$ from equilibrium (see Fig.~\ref{fig:40.1}). The kinetic energy $T$ can then be written as $T = \frac{1}{2}\int_0^\ell \mathrm{d}x\,\rho(\partial\psi/\partial t)^2$ and the potential energy $V = \frac{1}{2}\int_0^\ell \mathrm{d}x\,\mathcal{T}(\partial\psi/\partial x)^2$. The action is then
+\begin{equation}
+S[\psi(x,t)] = \int \mathrm{d}t\,(T - V) = \int \mathrm{d}t\,\mathrm{d}x\,\mathcal{L}_{\mathrm{m}}\!\left(\psi,\frac{\partial\psi}{\partial t},\frac{\partial\psi}{\partial x}\right),
+\label{eq:40.6}
+\end{equation}
+where
+\begin{equation}
+\mathcal{L}_{\mathrm{m}}\!\left(\psi,\frac{\partial\psi}{\partial t},\frac{\partial\psi}{\partial x}\right) = \frac{\rho}{2}\left(\frac{\partial\psi}{\partial t}\right)^2 - \frac{\mathcal{T}}{2}\left(\frac{\partial\psi}{\partial x}\right)^2
+\label{eq:40.7}
+\end{equation}
+is the Lagrangian density.
+\end{example}
+
+In most cases we assume a form for the Lagrangian such as those discussed in the next example.
+
+\begin{example}
+A \textbf{free scalar field} has the Lagrangian
+\begin{equation}
+\mathcal{L}_{\mathrm{m}} = -\frac{1}{2}(\partial_\mu\phi)^2 - \frac{m^2\phi^2}{2},
+\label{eq:40.8}
+\end{equation}
+where $m$ is a constant and
+\begin{equation}
+(\partial_\mu\phi)^2 = (\partial_\mu\phi)\cdot(\partial_\mu\phi) = g^{\mu\nu}(\partial_\mu\phi)(\partial_\nu\phi).
+\label{eq:40.9}
+\end{equation}
+In Minkowski space, this yields
+\begin{equation}
+\mathcal{L}_{\mathrm{m}} = \frac{1}{2}\left(\frac{\partial\phi}{\partial t}\right)^2 - \frac{1}{2}(\vec{\nabla}\phi)^2 - \frac{m^2}{2}\phi^2.
+\label{eq:40.10}
+\end{equation}
+This can be interpreted as the difference between a kinetic energy density $T$ and a potential energy density $V$. The first term is the kinetic energy, proportional to the time derivative of the field. The second is the potential energy cost for a field changing in space. The third term represents the energy cost of the field existing in spacetime at all.
+\end{example}
+
+It is important to note that, if there is more than one field present, we must write the action for all of the fields in terms of the sum of their Lagrangians along with a Lagrangian for any interactions between the fields. So if we have two fields $\phi$ and $\psi$, then the action is written
+\begin{equation}
+S = \int \mathrm{d}^4x\,\mathcal{L} = \int \mathrm{d}^4x\,\bigl[\mathcal{L}_{\mathrm{m}}(\phi,\phi_{,\mu}) + \mathcal{L}_{\mathrm{m}}(\psi,\psi_{,\mu}) + \mathcal{L}_{\mathrm{int}}(\phi,\psi)\bigr],
+\label{eq:40.11}
+\end{equation}
+where $\mathcal{L}_{\mathrm{int}}$ encodes the interaction between the fields. This can also be written as a sum of actions:
+\begin{equation}
+S = S[\phi] + S[\psi] + S_{\mathrm{int}}[\phi,\psi].
+\label{eq:40.12}
+\end{equation}
+
+As for particles, the equations of motion of a field are found by extremizing the total action by varying the fields and setting the variation in the action to zero. Extremizing the action $S$ amounts to the condition\footnote{This only works assuming that the integration measure doesn't change when we vary the matter field. This latter point is where the complication comes in gravitation, since we vary the action with respect to the components of the metric field, which in turn changes the integration measure.} $\delta S = \delta\int \mathrm{d}^4x\,\mathcal{L} = \int \mathrm{d}^4x\,\delta\mathcal{L} = 0$, where the variation in the Lagrangian can be calculated by using the well-known rule for differentials.\footnote{For a function $f(x,y)$ we write
+\begin{equation*}
+\delta f = \left(\frac{\partial f}{\partial x}\right)_y \delta x + \left(\frac{\partial f}{\partial y}\right)_x \delta y.
+\end{equation*}}
+
+\begin{example}
+We vary the action $S$ by changing the fields within a $(3+1)$-dimensional region $\mathcal{D}$ of flat spacetime, subject to the condition that the variation of the fields $\delta\phi$ vanishes at the boundary of $\mathcal{D}$. The variation $\delta S$ yields
+\begin{equation}
+\delta S = \int \mathrm{d}^4x\left[\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi}\delta\phi + \frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}}\delta(\phi_{,\mu})\right] = 0.
+\label{eq:40.14}
+\end{equation}
+However, we note that $\delta(\phi_{,\mu}) = (\delta\phi)_{,\mu}$, so the product rule says that this second term becomes
+\begin{equation}
+\int \mathrm{d}^4x\left[\left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}}\delta\phi\right)_{,\mu} - \left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}}\right)_{,\mu}\delta\phi\right].
+\label{eq:40.15}
+\end{equation}
+The first term in eqn~(\ref{eq:40.15}) is a total derivative and can, using the divergence theorem, be rewritten as
+\begin{equation}
+\int \mathrm{d}^4x\left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}}\delta\phi\right)_{,\mu} = \int_{\partial\mathcal{D}} \mathrm{d}\sigma_\mu\left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}}\delta\phi\right),
+\label{eq:40.16}
+\end{equation}
+where $\mathrm{d}\sigma_\mu$ labels elements of the (three-dimensional) surface on the boundary $\partial\mathcal{D}$ of our region $\mathcal{D}$. This integral must be zero since $\delta\phi$ vanishes at the boundary $\partial\mathcal{D}$. Collecting the remaining terms from eqns~(\ref{eq:40.14}) and~(\ref{eq:40.15}), we see that
+\begin{equation}
+\int \mathrm{d}^4x\left[\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi} - \left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}}\right)_{,\mu}\right]\delta\phi = 0.
+\label{eq:40.17}
+\end{equation}
+This integral is guaranteed to be zero if the integrand vanishes, which yields the Euler--Lagrange equation for fields.
+\end{example}
+
+In Minkowski space, this leads to the \textbf{Euler--Lagrange equations}:\footnote{Recall that for a particle the Euler--Lagrange equation is $\frac{\partial L}{\partial q} = \frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{q}}\right)$.}
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi} = \left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}}\right)_{,\mu},
+\label{eq:40.20}
+\end{equation}
+or, in alternative notation,
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi} = \partial_\mu\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial(\partial_\mu\phi)}.
+\label{eq:40.18}
+\end{equation}
+This closely resembles the version for particles we've used previously.
+
+\begin{example}
+For the string in Example~40.2 we then have
+\begin{align}
+0 &= \frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \psi} - \frac{\partial}{\partial x}\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial(\partial\psi/\partial x)} - \frac{\partial}{\partial t}\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial(\partial\psi/\partial t)} \nonumber \\
+&= 0 + \mathcal{T}\frac{\partial^2\psi}{\partial x^2} - \rho\frac{\partial^2\psi}{\partial t^2},
+\label{eq:40.21}
+\end{align}
+and so the wave equation $\partial^2\psi/\partial x^2 = (1/v^2)(\partial^2\psi/\partial t^2)$ with $v = \sqrt{\mathcal{T}/\rho}$ emerges almost effortlessly.\footnote{Note for later that the general wave equation can be written (in units where the wave speed is normalized to unity) as $-\frac{\partial^2\psi}{\partial t^2} + \vec{\nabla}^2\psi = 0$, or $\partial^2\psi = 0$ for short. In Chapter~46, we shall see how excitations in the metric field obey this equation, giving us gravitational waves.} We say that the field $\psi$ hosts wave-like excitations.
+\end{example}
+
+\begin{example}
+For the free scalar field in Minkowski space from Example~40.3 we find
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi} = -m^2\phi, \qquad \frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{,\mu}} = -\partial^\mu\phi,
+\label{eq:40.23}
+\end{equation}
+leading to the equation of motion
+\begin{equation}
+(-\partial^2 + m^2)\phi = 0,
+\label{eq:40.24}
+\end{equation}
+where $\partial^2\phi = \partial_\mu\partial^\mu\phi = g^{\mu\nu}\partial_\mu\partial_\nu\phi = -\frac{\partial^2\phi}{\partial t^2} + \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} + \frac{\partial^2\phi}{\partial z^2}$. This equation of motion is known as the \textbf{Klein--Gordon equation}.
+\end{example}
+
+\section{Fields in curved spacetime}
+
+When spacetime is curved, the usual flat-space volume element $\mathrm{d}^4x$ is replaced by the invariant element\footnote{The volume 4-form, written in the coordinate frame, is $\tilde{\bm{\omega}} = \sqrt{-g}\,\bm{d}t()\wedge\bm{d}x()\wedge\bm{d}y()\wedge\bm{d}z()$. Inserting Cartesian infinitesimal vectors $\mathrm{d}t\,\bm{e}_t$, $\mathrm{d}x\,\bm{e}_x$, $\mathrm{d}y\,\bm{e}_y$, and $\mathrm{d}z\,\bm{e}_z$ yields the volume element $\sqrt{-g}\,\mathrm{d}t\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$.} $\sqrt{-g}\,\mathrm{d}^4x$. For a scalar matter field $\phi$, the action functional is given by
+\begin{equation}
+S[\phi] = \int \mathrm{d}^4x\,\sqrt{-g}\,\mathcal{L}_{\mathrm{m}}\!\left(\phi,\frac{\partial\phi}{\partial x^\mu}\right).
+\label{eq:40.25}
+\end{equation}
+When spacetime is curved, the partial derivative $\partial_\mu$ is upgraded to the covariant derivative $\nabla_\mu$. For a scalar we note that $\partial_\mu\phi = \nabla_\mu\phi$, and so our previous equation for the action remains valid with $\mathcal{L}_{\mathrm{m}}(\phi,\phi_{,\mu}) \to \mathcal{L}_{\mathrm{m}}(\phi,\phi_{;\mu})$. We might guess that with the inclusion of the covariant derivative, the Euler--Lagrange equations for scalar fields should look like
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi} = \nabla_\mu\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial(\nabla_\mu\phi)}.
+\label{eq:40.26}
+\end{equation}
+It does.
+
+When applied to vector or tensor fields, the Euler--Lagrange equation outputs the equations of motion for each component of a field. This is because the Lagrangian machinery works in terms of components. In generalizing the above equation, we therefore need a notation that picks out the components of the covariant derivative. This is the useful semicolon notation,\footnote{Remember $A^\nu{}_{;\mu} = \partial_\mu A^\nu + \Gamma^\nu{}_{\mu\beta}A^\beta$ and $A_{\nu;\mu} = \partial_\mu A_\nu - \Gamma^\beta{}_{\mu\nu}A_\beta$.} which allows us to write the Euler--Lagrange equation for scalar fields as
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi} = \left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{;\mu}}\right)_{;\mu}.
+\label{eq:40.27}
+\end{equation}
+We therefore infer that the equations of motion for the components of a vector field $\bm{A}$ are given by the Euler--Lagrange equation:
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial A^\nu} = \left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial A^\nu{}_{;\mu}}\right)_{;\mu}.
+\label{eq:40.28}
+\end{equation}
+Dealing with the equations of motion of matter fields is fairly straightforward in curved spacetime, the complication compared to Minkowski space being that we must be careful to include the components of the metric field in our manipulations.\footnote{Here it is helpful to remember that the partial derivative $\partial_\mu$ naturally carries a down index, as does $\nabla_\mu$. We therefore contract using the inverse metric $g^{\mu\nu}$. Note that only when the metric is diagonal do we have $g_{\mu\nu} = 1/g^{\mu\nu}$.}
+
+\begin{example}
+For the scalar field in curved spacetime we have the Lagrangian density
+\begin{equation}
+\mathcal{L}_{\mathrm{m}} = -\frac{1}{2}\phi_{;\mu}\phi_{;\nu}g^{\mu\nu} - \frac{m^2}{2}\phi^2.
+\label{eq:40.29}
+\end{equation}
+We have $\partial\mathcal{L}_{\mathrm{m}}/\partial\phi = -m^2\phi$. Differentiating $\mathcal{L}_{\mathrm{m}}$ with respect to $\nabla_\mu\phi = \phi_{;\mu}$ gives us
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{;\mu}} = -g^{\mu\nu}\phi_{;\nu},
+\label{eq:40.30}
+\end{equation}
+from which we conclude\footnote{The semicolon notation is especially useful here. Explicitly we have $\phi_{;\mu\nu} = (\partial_\nu\phi)_{;\mu} = \partial_\mu\partial_\nu\phi - \Gamma^\sigma{}_{\mu\nu}\partial_\sigma\phi$.}
+\begin{equation}
+\left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \phi_{;\mu}}\right)_{;\mu} = -g^{\mu\nu}\phi_{;\nu\mu}.
+\label{eq:40.32}
+\end{equation}
+The equation of motion is, therefore,
+\begin{equation}
+g^{\mu\nu}\phi_{;\nu\mu} - m^2\phi = 0.
+\label{eq:40.33}
+\end{equation}
+We therefore have a systematic means of dealing with matter fields in curved spacetime.
+\end{example}
+
+\section{Motivating the Einstein equation}
+
+How do we deal with the geometry of spacetime, expressed via $\bm{g}(x)$, in the Lagrangian formalism? This is the problem that was solved by David Hilbert, with the solution (now called) the \textbf{Einstein--Hilbert action} $S_{\mathrm{EH}}$. The idea is that we need to add this new term $S_{\mathrm{EH}}$ that reflects the $\bm{g}(x)$ field to the action $S_{\mathrm{m}}$ of the system of matter fields. The total action is then
+\begin{equation}
+S = S_{\mathrm{EH}} + \alpha S_{\mathrm{m}},
+\label{eq:40.34}
+\end{equation}
+where $\alpha$ is a constant\footnote{The constant is used here to ensure that however we have defined the matter fields, when combined with the Einstein--Hilbert action they correctly produce the $8\pi$ term in the Einstein equation $\bm{G} = 8\pi\bm{T}$.} and $S_{\mathrm{m}}$ contains the contributions from all of the matter fields in the Universe. The equation of motion (a.k.a.\ the Einstein equation) then results from the variation of the total action, found by setting $\delta S = 0$. The variation of the matter fields should supply the right-hand side of the Einstein equation reflecting the mass-energy in the Universe, while the variation of the Einstein--Hilbert action should give us the geometrical left-hand side.
+
+A complication here is that, unfortunately, we can't simply guess a total Lagrangian and feed this into the Euler--Lagrange equations to extract the Einstein equation. This is because the field that we must vary, subject to the condition that $\delta S = 0$, is the metric field $\bm{g}(x)$. The variation therefore has the effect of changing the intervals between points in spacetime itself and, in particular, changing the volume element $\sqrt{-g}\,\mathrm{d}^4x$ in the action integral. We must therefore vary the total action with respect to the components $g_{\mu\nu}$ of the metric from first principles, such that $\delta S$ vanishes. It is also important that we vary the action with respect to $g_{\mu\nu}$ and not the all-up components $g^{\mu\nu}$. (This is because the gravitational field is most directly represented by the $(0,2)$ tensor field $\bm{g}(,)$ in which we input vectors.) We therefore seek
+\begin{equation}
+\delta S = \int \mathrm{d}^4x\,\frac{\partial(\sqrt{-g}\,\mathcal{L})}{\partial g_{\mu\nu}}\delta g_{\mu\nu} = 0.
+\label{eq:40.35}
+\end{equation}
+
+After all of these preliminaries, we are now ready to meet Hilbert's famous result, in which the Lagrangian density is given by the Ricci scalar field $R(x)$.\footnote{We state this without proof, but the inclusion of the Ricci scalar field $R(x)$ is perhaps not completely unexpected. By the principle of general covariance, we would be looking for a field which transforms properly, and we might expect something fairly simple and fundamental to appear there. As we shall see though, the proof of the pudding is that it produces the right answer.} The Einstein--Hilbert action is written as
+\begin{equation}
+S_{\mathrm{EH}} = \int \mathrm{d}^4x\,\sqrt{-g(x)}\,R(x).
+\label{eq:40.36}
+\end{equation}
+This is added to the matter action $\alpha S_{\mathrm{m}} = \int \mathrm{d}^4x\,\sqrt{-g(x)}\,\alpha\mathcal{L}_{\mathrm{m}}$, where $\alpha$ is the constant discussed above. Varying this total Lagrangian with respect to the components of the metric results in the Einstein equations describing the dynamics that link matter fields and geometrical fields.
+
+In order to vary the geometry Lagrangian in eqn~(\ref{eq:40.36}), we shall need three new mathematical tricks: two are rules for the variation of the metric tensor and a third is for varying the Riemann tensor. The first comes from our need to vary the action with respect to the components $g_{\mu\nu}$. It turns out that this forces us to also consider the result of varying components $g^{\mu\nu}$. The rule we need is that there is an extra minus sign relating the variation of the up and down versions of the metric:
+\begin{equation}
+\delta g^{\sigma\rho} = -g^{\sigma\mu}\,\delta g_{\mu\nu}\,g^{\nu\rho} \qquad (\text{Rule 1}).
+\label{eq:40.37}
+\end{equation}
+We prove this below.
+
+\begin{example}
+The identity can be proven by considering the variation of the matrix equation $\underline{M}\underline{M}^{-1} = \underline{I}$ to give
+\begin{equation}
+(\delta\underline{M})\underline{M}^{-1} + \underline{M}\,\delta\underline{M}^{-1} = 0.
+\label{eq:40.38}
+\end{equation}
+From this we derive the matrix equation
+\begin{equation}
+\delta\underline{M}^{-1} = -\underline{M}^{-1}(\delta\underline{M})\underline{M}^{-1}.
+\label{eq:40.39}
+\end{equation}
+Note the important minus sign! Representing the components of the metric as a matrix with $\underline{M}_{\mu\nu} = g_{\mu\nu}$ and $(\underline{M}^{-1})^{\mu\nu} = g^{\mu\nu}$, we must then have
+\begin{equation}
+\delta g^{\alpha\delta} = -g^{\alpha\beta}\,\delta g_{\beta\gamma}\,g^{\gamma\delta}.
+\label{eq:40.40}
+\end{equation}
+Conclusion: there is an extra minus sign when you vary the up-index version of the metric.
+\end{example}
+
+The second rule we need is for the variation of a determinant:
+\begin{equation}
+\delta\sqrt{-g} = \frac{1}{2}\sqrt{-g}\,g^{\mu\nu}\,\delta g_{\mu\nu} \qquad (\text{Rule 2}).
+\label{eq:40.41}
+\end{equation}
+
+\begin{example}
+To prove this we use the identity\footnote{The proof of this identity is left as an exercise. Alternatively, one can follow Exercise~34.3.} $\ln\det\underline{M} = \operatorname{Tr}\ln\underline{M}$. Differentiate the identity to find
+\begin{align}
+\delta\det\underline{M} &= \det\underline{M}\,\delta(\operatorname{Tr}\ln\underline{M}) \nonumber \\
+&= \det\underline{M}\,\operatorname{Tr}(\underline{M}^{-1}\delta\underline{M}).
+\label{eq:40.42}
+\end{align}
+Plugging in the metric leads to the equation claimed above.
+\end{example}
+
+The third and final rule we shall need is the \textbf{Palatini identity},\footnote{Attilio Palatini (1889--1949) showed that the variations of the connection coefficients are the coordinate components of a tensor.} which says that the variation of components of the Ricci tensor $R_{\alpha\beta}$ can be written in terms of covariant derivatives of the variation of the connection coefficients. The identity reads
+\begin{equation}
+\delta R_{\alpha\beta} = \nabla_\mu(\delta\Gamma^\mu{}_{\alpha\beta}) - \nabla_\beta(\delta\Gamma^\mu{}_{\alpha\mu}) \qquad (\text{Rule 3}).
+\label{eq:40.43}
+\end{equation}
+With these three identities under our belts, we can vary the Einstein--Hilbert action. There's nothing for it now but to plunge into the algebra.
+
+\begin{example}
+Written out in terms of components of the Ricci tensor,\footnote{That is, we start from $R = g^{\alpha\beta}R_{\alpha\beta}$.} the Einstein--Hilbert action comprises three objects:
+\begin{equation}
+S_{\mathrm{EH}} = \int \mathrm{d}^4x\,\sqrt{-g}\,g^{\sigma\rho}R_{\sigma\rho}.
+\label{eq:40.44}
+\end{equation}
+Varying the action gets us three terms, one for each object:
+\begin{align}
+\delta S_{\mathrm{EH}} &= \int \mathrm{d}^4x\,\bigl[\sqrt{-g}\,g^{\sigma\rho}\,\delta R_{\sigma\rho} + \sqrt{-g}\,\delta g^{\sigma\rho}\,R_{\sigma\rho} + \delta(\sqrt{-g})\,R\bigr] \nonumber \\
+&= \delta I_1 + \delta I_2 + \delta I_3 = 0.
+\label{eq:40.45}
+\end{align}
+We deal with these in reverse order. For $\delta I_3$ we need Rule~2 from eqn~(\ref{eq:40.41}), which yields
+\begin{align}
+\delta I_3 &= \int \mathrm{d}^4x\,\delta(\sqrt{-g})\,R \nonumber \\
+&= \frac{1}{2}\int \mathrm{d}^4x\,\sqrt{-g}\,g^{\mu\nu}\,\delta g_{\mu\nu}\,R \nonumber \\
+&= \int \mathrm{d}^4x\,\sqrt{-g}\left(\frac{1}{2}g^{\mu\nu}R\right)\delta g_{\mu\nu}.
+\label{eq:40.46}
+\end{align}
+For $\delta I_2$ we need Rule~1 (eqn~\ref{eq:40.37}) and the usual rules of raising indices with the metric. Applying this, we obtain
+\begin{align}
+\delta I_2 &= \int \mathrm{d}^4x\,\sqrt{-g}\,R_{\sigma\rho}(-g^{\sigma\mu}\,\delta g_{\mu\nu}\,g^{\nu\rho}) \nonumber \\
+&= -\int \mathrm{d}^4x\,\sqrt{-g}\,R^{\mu\nu}\,\delta g_{\mu\nu}.
+\label{eq:40.47}
+\end{align}
+The result in terms of $\delta g_{\mu\nu}$ and $R^{\mu\nu}$ confirms that writing $\delta I_2$ in terms of $R_{\sigma\rho}$ and not $R^{\sigma\rho}$ was the correct choice: the latter would not have had indices consistent with the term from $\delta I_3$.
+
+The most problematic part is the remaining integral $\delta I_1$. Fortunately, this only contributes a surface term which vanishes. The key to seeing this is to use the Palatini identity (Rule~3), which says
+\begin{equation}
+\delta R_{\nu\beta} = \delta R^\mu{}_{\nu\mu\beta} = \nabla_\mu\,\delta\Gamma^\mu{}_{\nu\beta} - \nabla_\beta\,\delta\Gamma^\mu{}_{\nu\mu}.
+\label{eq:40.48}
+\end{equation}
+Integrating this gives
+\begin{align}
+\delta I_1 &= \int \mathrm{d}^4x\,\sqrt{-g}\,g^{\nu\beta}(\nabla_\mu\,\delta\Gamma^\mu{}_{\nu\beta} - \nabla_\beta\,\delta\Gamma^\mu{}_{\nu\mu}) \nonumber \\
+&= -\int \mathrm{d}^4x\,\sqrt{-g}\,\nabla_\beta(g^{\nu\beta}\,\delta\Gamma^\mu{}_{\nu\mu} - g^{\nu\mu}\,\delta\Gamma^\beta{}_{\nu\mu}),
+\label{eq:40.49}
+\end{align}
+using $\nabla_\alpha g^{\mu\nu} = 0$. Finally, we use the divergence theorem to say that the derivative may be written as a surface integral over the boundary. This vanishes because the variation vanishes on the boundary by definition, and so this term does not contribute. The result is that the contribution to the equations of motion is
+\begin{equation}
+\delta I_2 + \delta I_3 = -\int \mathrm{d}^4x\,\sqrt{-g}\left(R^{\mu\nu} - \frac{1}{2}g^{\mu\nu}R\right)\delta g_{\mu\nu}.
+\label{eq:40.50}
+\end{equation}
+The variation of the action should vanish, so we must have $\delta S_{\mathrm{EH}} = \delta I_2 + \delta I_3 = 0$. The way to guarantee this is that the integrand must vanish.
+\end{example}
+
+The conclusion of this lengthy set of manipulations is that the components of the Einstein tensor $G^{\mu\nu} = R^{\mu\nu} - \frac{1}{2}g^{\mu\nu}R$ emerge as the contribution to the (Einstein) equation of motion and that they must vanish. This gives the Einstein equation in the slightly stripped-down form $R^{\mu\nu} - \frac{1}{2}g^{\mu\nu}R = 0$. This simplified form arises because we have not yet included the matter fields in the action. The matter fields must therefore spit out the energy-momentum tensor, and so we now turn to examine how the energy-momentum tensor can be derived from the action.
+
+\section{Energy-momentum tensor}
+
+Often the energy-momentum tensor is determined \emph{ad hoc}, using all of the physical insight we can muster. However, field theory tells us that there should be a way to simply and mechanically extract it from the Lagrangian. There is, as we see in the next example.
+
+\begin{example}
+We can gain access to the energy-momentum tensor if we vary the action with respect to the components of the metric. The action is given by
+\begin{equation}
+S = S_{\mathrm{EH}} + \alpha S_{\mathrm{m}} = \int \mathrm{d}^4x\,\sqrt{-g}\,(\mathcal{L}_{\mathrm{EH}} + \alpha\mathcal{L}_{\mathrm{m}}).
+\label{eq:40.51}
+\end{equation}
+If we vary with respect to the components of the metric, we obtain
+\begin{equation}
+\int \mathrm{d}^4x\left[\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{EH}})}{\delta g_{\mu\nu}} + \alpha\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{m}})}{\delta g_{\mu\nu}}\right]\delta g_{\mu\nu} = 0.
+\label{eq:40.52}
+\end{equation}
+We have from the previous section that
+\begin{equation}
+\int \mathrm{d}^4x\,\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{EH}})}{\delta g_{\mu\nu}}\delta g_{\mu\nu} = -\int \mathrm{d}^4x\,\sqrt{-g}\,G^{\mu\nu}\,\delta g_{\mu\nu},
+\label{eq:40.53}
+\end{equation}
+where we have used the components of the Einstein tensor $G^{\mu\nu} = R^{\mu\nu} - \frac{1}{2}g^{\mu\nu}R$. Comparing eqn~(\ref{eq:40.52}) with the Einstein equation, we make the suggestion
+\begin{equation}
+T^{\mu\nu} = \frac{2}{\sqrt{-g}}\frac{\delta(\sqrt{-g}\,\mathcal{L}_{\mathrm{m}})}{\delta g_{\mu\nu}}.
+\label{eq:40.54}
+\end{equation}
+We immediately see that this is a good choice: setting the integrand of eqn~(\ref{eq:40.52}) to zero leads to
+\begin{equation}
+-\sqrt{-g}\,G^{\mu\nu} + \alpha\frac{\sqrt{-g}\,T^{\mu\nu}}{2} = 0.
+\label{eq:40.55}
+\end{equation}
+We choose $\alpha = 16\pi$, which leads to the Einstein equation $G_{\mu\nu} = 8\pi T_{\mu\nu}$, which is what the variation must produce. We conclude that the action
+\begin{equation}
+S = \int \mathrm{d}^4x\,\sqrt{-g}\,\bigl[R(x) + 16\pi\mathcal{L}_{\mathrm{m}}\bigr],
+\label{eq:40.56}
+\end{equation}
+when varied with respect to the components of the metric, leads to the Einstein equation.
+\end{example}
+
+Expanding eqn~(\ref{eq:40.54}), we have a final prescription for calculating the energy-momentum tensor from the matter action:
+\begin{equation}
+T^{\mu\nu} = 2\frac{\delta \mathcal{L}_{\mathrm{m}}}{\delta g_{\mu\nu}} + g^{\mu\nu}\mathcal{L}_{\mathrm{m}}.
+\label{eq:40.57}
+\end{equation}
+We use this below. However, because the derivative operator $\partial_\mu$ is naturally an object with a down index, the action for matter fields is most simply written in terms of a derivative with respect to $g^{\mu\nu}$. It's then easiest to use an analogous expression for the all-down components of $\bm{T}$, which is\footnote{To prove this, use the chain rule to say
+\begin{equation*}
+T^{\mu\nu} = 2\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial g^{\alpha\beta}}\frac{\partial g^{\alpha\beta}}{\partial g_{\mu\nu}} + g^{\mu\nu}\mathcal{L}_{\mathrm{m}} = -2g^{\alpha\mu}g^{\nu\beta}\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial g^{\alpha\beta}} + g^{\mu\nu}\mathcal{L}_{\mathrm{m}}.
+\end{equation*}
+Then lower indices in the usual way:
+\begin{equation*}
+T_{\gamma\sigma} = T^{\mu\nu}g_{\mu\gamma}g_{\nu\sigma} = -2\delta^\alpha_\gamma\delta^\beta_\sigma\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial g^{\alpha\beta}} + g_{\gamma\sigma}\mathcal{L}_{\mathrm{m}}.
+\end{equation*}}
+\begin{equation}
+T_{\mu\nu} = -2\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial g^{\mu\nu}} + g_{\mu\nu}\mathcal{L}_{\mathrm{m}}.
+\label{eq:40.59}
+\end{equation}
+Let's see some examples.
+
+\begin{example}
+The scalar field Lagrangian is given by
+\begin{equation}
+\mathcal{L}_{\mathrm{m}} = -\frac{1}{2}g^{\mu\nu}\phi_{;\mu}\phi_{;\nu} - \frac{m^2}{2}\phi^2.
+\label{eq:40.60}
+\end{equation}
+We have
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial g^{\mu\nu}} = -\frac{1}{2}\phi_{;\mu}\phi_{;\nu},
+\label{eq:40.61}
+\end{equation}
+leading to the energy-momentum tensor
+\begin{equation}
+T_{\mu\nu} = \phi_{;\mu}\phi_{;\nu} - g_{\mu\nu}\left(\frac{1}{2}g^{\alpha\beta}\phi_{;\alpha}\phi_{;\beta} + \frac{m^2}{2}\phi^2\right).
+\label{eq:40.62}
+\end{equation}
+In flat space, this becomes
+\begin{equation}
+T_{\mu\nu} = \partial_\mu\phi\,\partial_\nu\phi - \frac{1}{2}\eta_{\mu\nu}(\partial_\alpha\phi)^2 - \eta_{\mu\nu}\frac{m^2}{2}\phi^2,
+\label{eq:40.63}
+\end{equation}
+which has timelike component $T_{00} = \frac{1}{2}(\partial_0\phi)^2 + \frac{1}{2}(\vec{\nabla}\phi)^2 + \frac{m^2}{2}\phi^2$, which simply reflects the sum of kinetic energy and potential energy.
+
+Electromagnetism (discussed in detail in Chapter~42) is described by the Lagrangian
+\begin{equation}
+\mathcal{L}_{\mathrm{m}} = -\frac{1}{4}F_{\alpha\beta}F_{\gamma\delta}g^{\alpha\gamma}g^{\beta\delta}.
+\label{eq:40.64}
+\end{equation}
+We have
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial g^{\alpha\gamma}} = -\frac{1}{2}F_{\alpha\beta}F_{\gamma\delta}g^{\beta\delta}.
+\label{eq:40.65}
+\end{equation}
+The energy-momentum tensor is, therefore,
+\begin{equation}
+T_{\alpha\gamma} = F_{\alpha\beta}F_{\gamma\delta}g^{\beta\delta} - \frac{1}{4}g_{\alpha\gamma}F_{\sigma\rho}F_{\mu\nu}g^{\sigma\mu}g^{\rho\nu}.
+\label{eq:40.66}
+\end{equation}
+\end{example}
+
+The previous example shows how we can extract the energy-momentum tensor for the fields in the Universe. An exception is gravitation itself. In the same way that general relativity removes the notion of a gravitational force, it also prevents us from identifying a local energy-momentum tensor for a gravitational field.
+
+\section{Noether's theorem}
+
+One of the most profound statements in field theory is \textbf{Noether's theorem}.\footnote{Amalie Emmy Noether (1882--1935).} It says that if a field theory has a symmetry then there is a corresponding conservation equation corresponding to a conserved quantity. Noether's theorem elegantly reveals these conservation equations, and we will consider how it can be used on the metric field.
+
+Consider the differential of the Lagrangian in Minkowski space:
+\begin{equation}
+\delta\mathcal{L} = \frac{\partial \mathcal{L}}{\partial \phi}\delta\phi + \frac{\partial \mathcal{L}}{\partial(\partial_\mu\phi)}\delta(\partial_\mu\phi) + \frac{\partial \mathcal{L}}{\partial \eta_{\mu\nu}}\delta\eta_{\mu\nu}.
+\label{eq:40.67}
+\end{equation}
+If we make a continuous transformation of the variables in the Lagrangian and find that the action doesn't change,\footnote{Strictly, if it doesn't change up to a surface term.} we say that the transformation represents a symmetry. In order to examine the symmetries corresponding to the geometric features of the theory, we are going to pull this Lagrangian along a vector $\bm{\xi}$ and compare the result with our original Lagrangian.
+
+The mathematical tool for comparing a field after it has been transported by a vector is, of course, the Lie derivative. We therefore upgrade the differential $\delta\mathcal{L}$ to a Lie derivative:
+\begin{equation}
+\delta\mathcal{L} = \pounds_{\bm{\xi}}\mathcal{L} = \xi^\alpha\partial_\alpha\mathcal{L},
+\label{eq:40.68}
+\end{equation}
+where the final equality holds because $\mathcal{L}$ is a scalar function. Exchanging $\delta$ for the Lie derivative, eqn~(\ref{eq:40.67}) becomes
+\begin{equation}
+\xi^\alpha\partial_\alpha\mathcal{L} = \frac{\partial \mathcal{L}}{\partial \phi}\pounds_{\bm{\xi}}\phi + \frac{\partial \mathcal{L}}{\partial(\partial_\mu\phi)}\pounds_{\bm{\xi}}(\partial_\mu\phi) + \frac{\partial \mathcal{L}}{\partial \eta_{\mu\nu}}\pounds_{\bm{\xi}}\eta_{\mu\nu}.
+\label{eq:40.69}
+\end{equation}
+We have seen that in examining geometry (encoded in the metric field), symmetries are described in terms of isometries in the metric, which give rise to Killing fields. So we set $\bm{\xi}$ to be a Killing field, defined by $\pounds_{\bm{\xi}}\eta_{\alpha\beta} = 0$, which wipes out the final term in eqn~(\ref{eq:40.69}). We can then use the Euler--Lagrange equation\footnote{The Euler--Lagrange equation is $\frac{\partial\mathcal{L}}{\partial\phi} = \partial_\alpha\frac{\partial\mathcal{L}}{\partial(\partial_\alpha\phi)}$.} to substitute for $\partial\mathcal{L}/\partial\phi$. Rearranging then gives
+\begin{equation}
+\partial_\alpha\left[\frac{\partial \mathcal{L}}{\partial(\partial_\alpha\phi)}\pounds_{\bm{\xi}}\phi - \xi^\alpha\mathcal{L}\right] = 0.
+\label{eq:40.71}
+\end{equation}
+This is a conservation equation\footnote{This is an equation of continuity, telling us that the divergence of something is zero. In some cases, we may have to worry about the global boundary conditions to show that there is no effect of a surface term. We will not worry about that here.} that tells us the quantity in the bracket is conserved. This is Noether's theorem: a symmetry (identified via the Killing vector $\bm{\xi}$) has given rise to a conserved \textbf{Noether current} $\bm{J}_{\mathrm{N}}$ with components
+\begin{equation}
+J_{\mathrm{N}}^\alpha = \frac{\partial \mathcal{L}}{\partial(\partial_\alpha\phi)}\pounds_{\bm{\xi}}\phi - \xi^\alpha\mathcal{L}.
+\label{eq:40.72}
+\end{equation}
+In particular, we note that for the Minkowski space that we're considering, translation vectors in each of the Cartesian directions are Killing vectors.
+
+\begin{example}
+Translations in the $x$-direction leave the metric unchanged and so we have a Killing vector
+\begin{equation}
+\bm{\xi} = \bm{e}_x = \frac{\partial}{\partial x}.
+\label{eq:40.73}
+\end{equation}
+This gives a Noether current with components
+\begin{equation}
+J_{\mathrm{N}}^\alpha = \frac{\partial \mathcal{L}}{\partial(\partial_\alpha\phi)}\frac{\partial \phi}{\partial x} - \delta^\alpha_x\mathcal{L}.
+\label{eq:40.74}
+\end{equation}
+We can group the four currents that result from translations into a single tensor $\bm{S}$, the \textbf{canonical energy-momentum tensor}, with components
+\begin{equation}
+S^{\alpha\beta} = \frac{\partial \mathcal{L}}{\partial(\partial_\alpha\phi)}\partial^\beta\phi - g^{\alpha\beta}\mathcal{L},
+\label{eq:40.75}
+\end{equation}
+so that $\partial_\alpha S^{\alpha\beta} = 0$.
+\end{example}
+
+The tensor $\bm{S}$ and the energy-momentum tensor $\bm{T}$ are the same for scalar fields, but differ for more complicated matter fields. Generally, $\bm{S}$ isn't symmetrical and doesn't generalize cleanly for curved spacetimes, so is generally unsuitable for incorporation into Einstein's equation.\footnote{The need for a symmetrical energy-momentum tensor is discussed in the exercises.}
+
+\section{The perfect fluid}
+
+Since the algebra is rather involved, the technical detail of this section is all contained in Example~40.14, which can be skipped if so desired.
+
+Fluids were examined in detail in Chapter~39. Here we show how the perfect-fluid equation of motion and energy-momentum tensor can be derived directly from a Lagrangian. The perfect fluid has zero viscosity and moves adiabatically. In field theory, a fluid is described by two features: (i) its mass-energy field $\rho$ and (ii) a congruent set of curves called flow lines with timelike tangent vectors $\bm{w}$. When normalized, the tangent $\bm{w}$ becomes the velocity field $\bm{v}$ of the fluid:
+\begin{equation}
+\bm{v} = \frac{\bm{w}}{[-\bm{g}(\bm{w},\bm{w})]^{1/2}},
+\label{eq:40.76}
+\end{equation}
+so that $\bm{v}^2 = \bm{g}(\bm{v},\bm{v}) = -1$, as we require for a velocity field. The mass current is $\bm{J} = \rho_0\bm{v}$ and we impose the condition that $\nabla\cdot\bm{J} = 0$ or equivalently $J^\alpha{}_{;\alpha} = 0$, which is to say that the current is conserved. The fluid has a Lagrangian
+\begin{equation}
+\mathcal{L}_{\mathrm{m}} = -\rho = -\rho_0(1+u),
+\label{eq:40.77}
+\end{equation}
+where $u$ is the specific internal energy, a function of $\rho_0$ [i.e., $u = u(\rho_0)$].\footnote{Under these conditions, the pressure is $p = \rho_0^2\frac{\partial u}{\partial \rho_0}$.} The quantity $\rho = \rho_0(1+u)$ is the total energy density of the fluid.
+
+To derive the equations of motion we need to vary the action, which involves varying the flow lines. This changes $\bm{v}$; while we vary the flow lines, we imagine adjusting $\rho_0$ to ensure that the current $\bm{J}$ is conserved throughout. This enables us to continue using the conservation law. The variation of the flow lines can be followed by defining $\bm{K}$ as the displacement vector of a point on a flow line as we vary the flow. How much the flow has changed can then be measured by carrying the flow pattern along the vector field $\bm{K}$ and comparing the tangent fields before and after. That is to say, the effect of the variation is contained in the variation in $\bm{w}$, which is measured by a Lie derivative:
+\begin{equation}
+\delta\bm{w} = \pounds_{\bm{K}}\bm{w}.
+\label{eq:40.79}
+\end{equation}
+What follows is a long computation that we split into several steps.\footnote{We follow the approach of Hawking and Ellis (1973), filling in some intermediate steps that are left out of their discussion.}
+
+\begin{example}
+\textbf{Step 0:} Write the variation in $S$ in terms of a differential $\delta\rho_0$ in the usual way:
+\begin{align}
+\delta S &= -\int \mathrm{d}^4x\,\sqrt{-g}\,\frac{\mathrm{d}\rho}{\mathrm{d}\rho_0}\delta\rho_0 \nonumber \\
+&= -\int \mathrm{d}^4x\,\sqrt{-g}\left(1 + \frac{\mathrm{d}(\rho_0 u)}{\mathrm{d}\rho_0}\right)\delta\rho_0 = 0.
+\label{eq:40.80}
+\end{align}
+
+\textbf{Step I:} In order to use the expression for $\delta S$, we need an expression for $\delta\rho_0$. One can be found from our conservation of current equation. Since $\delta(J^\alpha{}_{;\alpha}) = 0 = (\delta J^\alpha)_{;\alpha}$, we have
+\begin{align}
+(\delta J^\alpha)_{;\alpha} &= [(\delta\rho_0)v^\alpha + \rho_0\,\delta v^\alpha]_{;\alpha} \nonumber \\
+&= (\delta\rho_0)_{;\alpha}v^\alpha + \delta\rho_0\,v^\alpha{}_{;\alpha} + (\rho_0)_{;\alpha}\delta v^\alpha + \rho_0(\delta v^\alpha)_{;\alpha} = 0.
+\label{eq:40.81}
+\end{align}
+
+\textbf{Step II:} In order to use the previous equation, we next need an expression for $\delta\bm{v}$. This can be extracted from $\delta\bm{w}$, which was given by the Lie derivative. Since $\bm{v} = [-\bm{g}(\bm{w},\bm{w})]^{-1/2}\bm{w}$, we have, using the chain rule,
+\begin{equation}
+\delta v^\alpha = \frac{1}{2}[-\bm{g}(\bm{w},\bm{w})]^{-3/2}[\delta\bm{g}(\bm{w},\bm{w})]w^\alpha + [-\bm{g}(\bm{w},\bm{w})]^{-1/2}\delta w^\alpha.
+\label{eq:40.82}
+\end{equation}
+This is simplified by considering the term
+\begin{equation}
+\delta\bm{g}(\bm{w},\bm{w}) = 2\frac{\partial \bm{g}(\bm{w},\bm{w})}{\partial w^\gamma}\delta w^\gamma = 2g_{\beta\gamma}w^\beta\,\delta w^\gamma.
+\label{eq:40.83}
+\end{equation}
+We note further that, by definition of the Lie derivative,
+\begin{equation}
+\delta w^\alpha = (\pounds_{\bm{K}}\bm{w})^\alpha = w^\alpha{}_{;\beta}K^\beta - K^\alpha{}_{;\beta}w^\beta.
+\label{eq:40.84}
+\end{equation}
+Putting this together gives the result of Step~II, an expression for $\delta v^\alpha$:
+\begin{align}
+\delta v^\alpha &= [-\bm{g}(\bm{w},\bm{w})]^{-3/2}g_{\beta\gamma}w^\beta(w^\gamma{}_{;\sigma}K^\sigma - K^\gamma{}_{;\sigma}w^\sigma)w^\alpha \nonumber \\
+&\quad + [-\bm{g}(\bm{w},\bm{w})]^{-1/2}(w^\alpha{}_{;\beta}K^\beta - K^\alpha{}_{;\beta}w^\beta) \nonumber \\
+&= v^\alpha{}_{;\beta}K^\beta - K^\alpha{}_{;\beta}v^\beta - v^\alpha v^\beta K_{\beta;\gamma}v^\gamma,
+\label{eq:40.85}
+\end{align}
+where, in the final line, we've written everything in terms of components of $\bm{v}$ and the displacement field $\bm{K}$.
+
+\textbf{Step III:} Substitute for $\delta v^\alpha$ in eqn~(\ref{eq:40.81}) (which, remember, only describes the conservation law $J^\alpha{}_{;\alpha} = 0$). We find:
+\begin{align}
+0 &= (\delta\rho_0)_{;\alpha}v^\alpha + \delta\rho_0\,v^\alpha{}_{;\alpha} + (\rho_0)_{;\alpha}(v^\alpha{}_{;\beta}K^\beta - K^\alpha{}_{;\beta}v^\beta - v^\alpha v^\beta K_{\beta;\gamma}v^\gamma) \nonumber \\
+&\quad + \rho_0\bigl(v^\alpha{}_{;\beta\alpha}K^\beta + v^\alpha{}_{;\beta}K^\beta{}_{;\alpha} - K^\alpha{}_{;\beta\alpha}v^\beta - K^\alpha{}_{;\beta}v^\beta{}_{;\alpha} \nonumber \\
+&\quad - v^\alpha{}_{;\alpha}v^\beta K_{\beta;\gamma}v^\gamma - v^\alpha v^\beta{}_{;\alpha}K_{\beta;\gamma}v^\gamma - v^\alpha v^\beta K_{\beta;\gamma\alpha}v^\gamma - v^\alpha v^\beta K_{\beta;\gamma}v^\gamma{}_{;\alpha}\bigr).
+\label{eq:40.86}
+\end{align}
+This looks truly formidable, but can be simplified dramatically if we integrate along the flow lines. The key here is that covariant derivatives are directional derivatives along the flow lines. Integrating along the flow lines allows us to integrate by parts, effectively changing the positions of the semicolons, and invoke local mass conservation\footnote{In general, the flow lines don't obey the geodesic equation and so $v^\beta v^\alpha{}_{;\beta} \ne 0$, due to pressure gradients perpendicular to the flow lines.} $J^\alpha{}_{;\alpha} = (\rho_0 v^\alpha)_{;\alpha} = 0$.\footnote{As an example of integration by parts, consider $\int v^\alpha{}_{;\beta\alpha}K^\beta = [v^\alpha{}_{;\alpha}K^\beta]_{-\infty}^{\infty} - \int v^\alpha{}_{;\alpha}K^\beta{}_{;\beta}$, where the boundary term vanishes as all fields vanish at infinity.} The terms contributing a factor $v^\alpha{}_{;\alpha}$ satisfy
+\begin{equation}
+\int_{\text{flow lines}} (\delta\rho_0\,v^\alpha{}_{;\alpha} + \rho_0 v^\alpha{}_{;\beta\alpha}K^\beta - \rho_0 v^\alpha{}_{;\alpha}v^\beta K_{\beta;\gamma}v^\gamma) = 0.
+\label{eq:40.88}
+\end{equation}
+Integrating the second term by parts yields $-\int (\rho_0 K^\beta)_{;\beta}v^\alpha{}_{;\alpha}$. Collecting all terms with a factor $v^\alpha{}_{;\alpha}$ gives an equation for $\delta\rho_0$:
+\begin{equation}
+\delta\rho_0 = (\rho_0 K^\beta)_{;\beta} + \rho_0 K_{\beta;\gamma}v^\beta v^\gamma.
+\label{eq:40.89}
+\end{equation}
+We can plug this into eqn~(\ref{eq:40.80}), which expresses the variation of the action.
+
+\textbf{Step IV:} The variation in the action is therefore
+\begin{equation}
+\delta S = -\int \mathrm{d}^4x\,\sqrt{-g}\,\bigl[(\rho_0 K^\beta)_{;\beta} + \rho_0 K_{\beta;\gamma}v^\beta v^\gamma\bigr]\!\left[1 + \frac{\mathrm{d}(\rho_0 u)}{\mathrm{d}\rho_0}\right] = 0.
+\label{eq:40.90}
+\end{equation}
+
+\textbf{Step V:} In the final step, we integrate this equation by parts, moving the semicolons from the factors of $K^\beta$ onto the other terms, in such a way that they have a common factor of $K_\alpha$. The result is
+\begin{equation}
+\delta S = \int \mathrm{d}^4x\,\sqrt{-g}\left\{\rho_0\left[1 + \frac{\mathrm{d}(\rho_0 u)}{\mathrm{d}\rho_0}\right]v^\alpha{}_{;\beta}v^\beta + \rho_0\left[\frac{\mathrm{d}(\rho_0 u)}{\mathrm{d}\rho_0}\right]_{,\gamma}(g^{\gamma\alpha} + v^\gamma v^\alpha)\right\}K_\alpha = 0.
+\label{eq:40.91}
+\end{equation}
+Since $K_\alpha$ is arbitrary, the expression in braces must vanish. Finally, we interpret $\dot{v}^\alpha = v^\alpha{}_{;\beta}v^\beta$ as the acceleration of the flow lines and recall that the pressure of the fluid is given by $p = \rho_0^2\,\partial u/\partial\rho_0$.
+\end{example}
+
+We conclude that the equation of motion for the fluid is given by
+\begin{equation}
+(\rho + p)\dot{v}^\alpha = -p_{,\beta}(g^{\alpha\beta} + v^\beta v^\alpha),
+\label{eq:40.92}
+\end{equation}
+where the energy density is written as $\rho = \rho_0(1+u)$.\footnote{This is eqn~(\ref{eq:39.77}) from the last chapter.} This is the equation of motion for the fluid, Euler's equation, written for curved spacetime. As promised, the geodesic equation $\dot{v}^\alpha = 0$ is not obeyed: the flow lines accelerate in response to transverse pressure gradients.
+
+Next, we extract the energy-momentum tensor using our prescription from earlier (eqn~\ref{eq:40.57}), $T^{\mu\nu} = 2\frac{\delta\mathcal{L}_{\mathrm{m}}}{\delta g_{\mu\nu}} + g^{\mu\nu}\mathcal{L}_{\mathrm{m}}$.
+
+\begin{example}
+Starting with the matter Lagrangian $\mathcal{L}_{\mathrm{m}} = -\rho_0(1+u)$, we have
+\begin{equation}
+\left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial g_{\alpha\beta}}\right)_{\mathcal{L}} = \left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial \rho_0}\right)_{g_{\alpha\beta}}\left(\frac{\partial \rho_0}{\partial g_{\alpha\beta}}\right) = -\left(1 + u + \rho_0\frac{\mathrm{d}u}{\mathrm{d}\rho_0}\right)\frac{\partial \rho_0}{\partial g_{\alpha\beta}}.
+\label{eq:40.93}
+\end{equation}
+We need access to the final term. This is achieved with a trick: the divergence of the current can be written in terms of the determinant of the metric matrix as\footnote{This is discussed in Exercise~34.3.}
+\begin{equation}
+(J^\alpha)_{;\alpha} = \frac{1}{(-g)^{1/2}}\frac{\partial}{\partial x^\alpha}\bigl[(-g)^{1/2}J^\alpha\bigr] = 0.
+\label{eq:40.94}
+\end{equation}
+This is helpful as it tells us that the quantity $(-g)^{1/2}J^\alpha$ is unchanged as the metric is varied. Dotting two currents together we have
+\begin{equation}
+\rho_0^2 = g^{-1}\bigl[(-g)^{1/2}J^\alpha\,(-g)^{1/2}J^\beta\,g_{\alpha\beta}\bigr],
+\label{eq:40.95}
+\end{equation}
+and so
+\begin{align}
+2\rho_0\,\delta\rho_0 &= (J^\alpha J^\beta - J^\gamma J_\gamma g^{\alpha\beta})\delta g_{\alpha\beta} \nonumber \\
+&= \rho_0^2(v^\alpha v^\beta - v^\gamma v_\gamma g^{\alpha\beta})\delta g_{\alpha\beta},
+\label{eq:40.96}
+\end{align}
+giving
+\begin{equation}
+2\,\delta\rho_0 = \rho_0(v^\alpha v^\beta + g^{\alpha\beta})\delta g_{\alpha\beta}.
+\label{eq:40.97}
+\end{equation}
+Using $\delta\rho_0 = \frac{\partial\rho_0}{\partial g_{\alpha\beta}}\delta g_{\alpha\beta}$, we extract the result we were after:
+\begin{equation}
+\frac{\partial \rho_0}{\partial g_{\alpha\beta}} = \frac{1}{2}\rho_0(v^\alpha v^\beta + g^{\alpha\beta}).
+\label{eq:40.98}
+\end{equation}
+The first term in the energy-momentum tensor becomes
+\begin{equation}
+2\frac{\delta \mathcal{L}_{\mathrm{m}}}{\delta g_{\alpha\beta}} = -\left(1 + u + \rho_0\frac{\mathrm{d}u}{\mathrm{d}\rho_0}\right)\rho_0(v^\alpha v^\beta + g^{\alpha\beta}).
+\label{eq:40.99}
+\end{equation}
+We add to this the term
+\begin{equation}
+g^{\alpha\beta}\mathcal{L}_{\mathrm{m}} = -\rho_0(1+u)g^{\alpha\beta}.
+\label{eq:40.100}
+\end{equation}
+Putting this all together (with the sign convention of the fluid Lagrangian), we conclude that the components of the energy-momentum tensor are given by
+\begin{equation}
+T^{\alpha\beta} = \left[\rho_0(1+u) + \rho_0^2\frac{\mathrm{d}u}{\mathrm{d}\rho_0}\right]v^\alpha v^\beta + \rho_0^2\frac{\mathrm{d}u}{\mathrm{d}\rho_0}g^{\alpha\beta}.
+\label{eq:40.101}
+\end{equation}
+We may reinterpret this using the symbols defined above, to find that the components of the energy-momentum tensor for the perfect fluid are given by
+\begin{equation}
+T^{\alpha\beta} = (\rho + p)v^\alpha v^\beta + p g^{\alpha\beta}.
+\label{eq:40.102}
+\end{equation}
+\end{example}
+
+This completes our review of the Lagrangian formulation. We shall use it in the next two chapters, where we apply it to symmetry breaking in cosmology (Chapter~41) and then meet one of the most successful field theories: electromagnetism (Chapter~42).
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Equations of motion for matter fields can be found using
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial A^\nu} = \left(\frac{\partial \mathcal{L}_{\mathrm{m}}}{\partial A^\nu{}_{;\mu}}\right)_{;\mu}.
+\label{eq:40.103}
+\end{equation}
+\item The Einstein--Hilbert action is given by
+\begin{equation}
+S_{\mathrm{EH}} = \int \mathrm{d}^4x\,\sqrt{-g(x)}\,R(x).
+\label{eq:40.104}
+\end{equation}
+\item The components of the energy-momentum tensor can be found using the expression
+\begin{equation}
+T^{\mu\nu} = 2\frac{\delta \mathcal{L}_{\mathrm{m}}}{\delta g_{\mu\nu}} + g^{\mu\nu}\mathcal{L}_{\mathrm{m}}.
+\label{eq:40.105}
+\end{equation}
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Consider the Lagrangian for a particle of unit mass: $L(x^\mu,\dot{x}^\mu) = \frac{1}{2}g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$, where dots denote a derivative with respect to proper time $\tau$.
+\begin{enumerate}
+\item[(a)] Confirm that the equation of motion for the particle is the geodesic law.
+\end{enumerate}
+Recall from Chapter~2 that we define the canonical momentum as
+\begin{equation}
+p_\mu \doteq \frac{\partial L}{\partial \dot{x}^\mu},
+\label{eq:40.106}
+\end{equation}
+and the Hamiltonian as the function
+\begin{equation}
+H(x^\mu,p_\mu) = p_\mu\dot{x}^\mu - L(x^\mu,\dot{x}^\mu).
+\label{eq:40.107}
+\end{equation}
+\begin{enumerate}
+\item[(b)] Show that the Hamiltonian derived from our example Lagrangian is
+\begin{equation}
+H = \frac{1}{2}g^{\mu\nu}p_\mu p_\nu.
+\label{eq:40.108}
+\end{equation}
+\end{enumerate}
+The Hamiltonian allows access to another route to finding the equations of motion in terms of $p_\mu$ and $x^\mu$ via a pair of first-order derivatives:
+\begin{equation}
+\frac{\partial H}{\partial p_\mu} = \dot{x}^\mu, \qquad \frac{\partial H}{\partial x^\mu} = -\dot{p}_\mu.
+\label{eq:40.109}
+\end{equation}
+These are \textbf{Hamilton's equations}.
+\begin{enumerate}
+\item[(c)] Use Hamilton's equations to compute the geodesic equation again.
+\item[(d)] What happens to the equation of motion if a metric coefficient is independent of one of the coordinates?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Assuming a Lagrangian of the same form as used in the last question, for a particle in a Schwarzschild geometry,
+\begin{equation}
+L = \frac{1}{2}\left[-\left(1-\frac{2M}{r}\right)\dot{t}^2 + \left(1-\frac{2M}{r}\right)^{-1}\dot{r}^2 + r^2\dot{\theta}^2 + r^2\sin^2\theta\,\dot{\phi}^2\right].
+\label{eq:40.110}
+\end{equation}
+\begin{enumerate}
+\item[(a)] Compute the momenta and show that the Hamiltonian $H = L$.
+\item[(b)] Use Hamilton's equations to show that $p_t$ and $p_\phi$ are constants of the motion.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider the Lagrangian density
+\begin{equation}
+\mathcal{L} = \frac{1}{2}\dot{\phi}^2 - \frac{1}{2}(\vec{\nabla}\phi)^2 - \frac{1}{2}m^2\phi^2,
+\label{eq:40.111}
+\end{equation}
+restricted to Minkowski space. By analogy with the previous question, we define the momentum density as
+\begin{equation}
+\pi = \frac{\partial \mathcal{L}}{\partial \dot{\phi}}.
+\label{eq:40.112}
+\end{equation}
+\begin{enumerate}
+\item[(a)] Show that the momentum density for our Lagrangian is given by
+\begin{equation}
+\pi = \dot{\phi}.
+\label{eq:40.113}
+\end{equation}
+Again, by analogy, we define the Hamiltonian density as
+\begin{equation}
+\mathcal{H} = \pi\dot{\phi} - \mathcal{L}.
+\label{eq:40.114}
+\end{equation}
+\item[(b)] Show that, for our example, we find
+\begin{equation}
+\mathcal{H} = \frac{1}{2}\dot{\phi}^2 + \frac{1}{2}(\vec{\nabla}\phi)^2 + \frac{1}{2}m^2\phi^2.
+\label{eq:40.115}
+\end{equation}
+\item[(c)] We also define the momentum-like quantities
+\begin{equation}
+\Pi^\mu = \frac{\partial \mathcal{L}}{\partial(\partial_\mu\phi)}.
+\label{eq:40.116}
+\end{equation}
+Show that $\Pi^\mu = \partial^\mu\phi$ and $\Pi^0 = \pi = \dot{\phi}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The symmetry of $\bm{T}$ is necessary for angular momentum to be conserved. We define an antisymmetric four-dimensional angular-momentum tensor for a particle as $J^{ik} = x^i p^k - x^k p^i$. In flat space and Cartesian coordinates, the continuous version is then
+\begin{equation}
+J^{ik} = \int \mathrm{d}^3x\,(x^i T^{k0} - x^k T^{i0}).
+\label{eq:40.117}
+\end{equation}
+We then define a tensor with components $M^{\mu\nu\sigma} = x^\mu T^{\nu\sigma} - x^\nu T^{\mu\sigma}$. Conservation of angular momentum in $(3+1)$-dimensional spacetime is then expressed via
+\begin{equation}
+\frac{\partial M^{\mu\nu\sigma}}{\partial x^\sigma} = \frac{\partial}{\partial x^\sigma}(x^\mu T^{\nu\sigma} - x^\nu T^{\mu\sigma}) = 0.
+\label{eq:40.118}
+\end{equation}
+Show that for this to be true, $\bm{T}$ must be symmetric.
+\end{exercise}
+
+\begin{exercise}
+Show that eqn~(\ref{eq:40.88}) is consistent with local mass conservation, as described in eqn~(\ref{eq:40.86}).
+\end{exercise}

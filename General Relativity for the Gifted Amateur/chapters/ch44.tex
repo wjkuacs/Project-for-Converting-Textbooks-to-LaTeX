@@ -1,0 +1,300 @@
+\chapter{Gauge fields}
+\setcounter{grnote}{0}
+\label{ch:44}
+
+\begin{quote}
+\itshape ``If you leave a thing alone you leave it to a torrent of change.''\\
+\normalfont\hfill --- G.~K.~Chesterton (1874--1936), \emph{Heretics}
+\end{quote}
+
+Gauge theory is very helpful for understanding weak gravitational fields (Chapter~45) and gravitational waves (Chapter~46). It also forms the basis of higher-dimensional theories (Chapter~48).
+
+Suppose you move through some distance in space and you measure a change in a vector. There are two possible reasons for the change: (i) the intrinsic change of the vector field with position and (ii) the change, with position, of the coordinate system you are using. In Chapter~7, these factors led to our definition of the covariant derivative, in words and coordinates respectively, as
+\begin{equation}
+\begin{aligned}
+\begin{pmatrix}\text{Covariant}\\ \text{derivative}\end{pmatrix} &= \begin{pmatrix}\text{Change}\\ \text{in vector}\end{pmatrix} - \begin{pmatrix}\text{Change due to}\\ \text{coordinate system}\end{pmatrix}, \\
+(\nabla_\alpha\bm{v})^\mu &= \frac{\partial v^\mu}{\partial x^\alpha} + \Gamma^\mu{}_{\alpha\beta}v^\beta.
+\end{aligned}
+\label{eq:44.1}
+\end{equation}
+This effect of two contributions to the change in a vector with position is closely related to the physics of phases and gauges\footnote{`Gauge' is an unfortunate term in this context, referring originally to the thickness of metal wires and rails, but we are stuck with it. In field theory, it derives from Hermann Weyl's use of the term in general relativity that we discuss in Chapter~45.} in field theory. In particular, there is an illuminating analogy between the covariant derivative $\nabla_\mu$ in relativity and the covariant derivative $D_\mu$ used to describe field theories with local symmetries. In this chapter, we explore this link.
+
+\section{Fibre bundles and gauge invariance}
+
+\mfig{figures/tikz/fig44_1.tex}{(a) A representation of the field $\rho(x)\mathrm{e}^{\mathrm{i}\theta(x)}$, where the angle of each arrow to the vertical represents $\theta(x)$ at a particular point. (b) The effect of a global phase transformation $\theta(x) \to \theta(x) + \alpha$.}{fig:44.1}
+
+Fields depend on variables like $x$, the position in spacetime. We can think of the field $\psi$ stretching out over all time and space, such that there is a value of $\psi(x)$ at each point in spacetime. A field theory is described by a Lagrangian $\mathcal{L}$. If we perform a transformation of the coordinates that feature in the theory and obtain the same value of $\mathcal{L}$, then the equations of motion that one derives from the Lagrangian are unchanged, and we say that the theory has a symmetry. In addition to their dependence on coordinate variables like $x$, fields can have other, internal variables such as a phase $\theta$ that causes the field to carry around a factor $\mathrm{e}^{\mathrm{i}\theta}$. An example is a field $\psi(x) = \rho(x)\mathrm{e}^{\mathrm{i}\theta(x)}$, which could be visualized as having an amplitude $\rho$ at each point in space, as well as a phase $\theta$, represented in a diagram by a phasor arrow, as shown in Fig.~\ref{fig:44.1}(a). We can perform transformations on the phase itself, perhaps by making the change $\theta(x) \to \theta(x) + \alpha$, which amounts to a rotation of all of the arrows by an angle $\alpha$ as shown in Fig.~\ref{fig:44.1}(b). If the Lagrangian does not change under this transformation then we say that we have an \textbf{internal symmetry}.
+
+\mfig{figures/tikz/fig44_2.tex}{A one-dimensional manifold $\mathcal{M}$ has a fibre $\mathcal{V}$ floating above each point. The combination of an $\mathcal{M}$ worth of $\mathcal{V}$'s makes the bundle $\mathcal{B}$.}{fig:44.2}
+
+Mathematically speaking, despite being a function of the position in spacetime $x$, the phase $\theta(x)$ does not itself live in $(3+1)$-dimensional spacetime. So the change in the phase does not correspond to any change in the spatial coordinates, which is to say that the rotation of the arrows is a rotation in the internal space of the field. To understand these internal variables, we make use of the mathematical notion of a \textbf{fibre bundle} over spacetime.\footnote{Fibre bundles are described more mathematically in Appendix~C.} We imagine that floating above each point in spacetime is another space called a \textbf{fibre}, described by the internal variables. In the mathematical language, we call the usual $(3+1)$-dimensional spacetime the \textbf{base space} $\mathcal{M}$. The fibre bundle $\mathcal{B}$ is a structure formed from combining a fibre $\mathcal{V}$ at each point in $\mathcal{M}$ (or, in Roger Penrose's words, `an $\mathcal{M}$ worth of $\mathcal{V}$'s'). The bundle $\mathcal{B}$ can then be thought of as comprising $\mathcal{M}$ with the structure floating above $\mathcal{M}$, as shown in Fig.~\ref{fig:44.2}.
+
+\begin{example}
+\begin{itemize}
+\item We have met such a structure before when we considered tangent vectors. A vector $\bm{v}$ that is tangent to a curve at a point $\mathcal{P}$ in a spacetime manifold $\mathcal{M}$ lives in a vector space known as a tangent space, denoted $\mathcal{T}_{\mathcal{P}}$, that can be thought of as floating above the point. The components of the vector can then be thought of as being stored in a fibre (that is, in the tangent space $\mathcal{T}_{\mathcal{P}}$) above $\mathcal{P}$. There is a different tangent space for each point in the spacetime. Combining all of the tangent spaces, we make a tangent bundle $\mathcal{T}\mathcal{M}$.
+\item Another example of a bundle in physics is isospin. Many matter fields act as if they carry an internal switch that allows us to change the identity of particle excitations at a particular point. This internal variable is isospin and can be treated in terms of fibres.
+\item A slightly different example is Newtonian spacetime, which is formed from a one-dimensional manifold $\mathbb{R}$ that corresponds to points in time. Floating above each point in time is a three-dimensional space that gives the configuration of the system in space at that time.\footnote{This structure is what general relativity replaces with our notion of metrics defined on a manifold.}
+\end{itemize}
+\end{example}
+
+\mfig{figures/tikz/fig44_3.tex}{View from above of a two-dimensional space with a circular fibre (or knob) floating above each point.}{fig:44.3}
+
+In our example of a field $\psi$ with a phase, it is the phase variable $\theta$ that is stored in a fibre above each point in spacetime. Since we want the field to be single-valued, the angle $\theta$ must be the same as $\theta + 2\pi$, and we can visualize each of the fibres as a unit circle floating above a point in spacetime as shown (for two spatial dimensions) in Fig.~\ref{fig:44.3}. (This is, of course, equivalent to our picture of arrows in Fig.~\ref{fig:44.1}, but making the unit circles explicit is helpful for later applications.) The global rotation of the phases by an amount $\alpha$ simply adds $\alpha$ to the values stored in each of the fibres. If in doubt, think of each unit-circle fibre as a knob that can be turned. The global rotation corresponds to twisting all of the knobs by the same angle $\alpha$.
+
+A very special property of fields is revealed if we examine the transformation of the internal phase variable in detail. Let's confine ourselves to flat space and consider the so-called \textbf{complex scalar field theory}. This theory is built from complex-number-valued fields $\psi$ that are described by the matter-field Lagrangian\footnote{To keep our expressions brief and manageable, we use the familiar $\partial_\mu = \partial/\partial x^\mu$ notation, and interpret $\partial^\mu = \eta^{\mu\nu}\partial_\nu$.}
+\begin{equation}
+\mathcal{L} = -(\partial^\mu\psi)^\dagger(\partial_\mu\psi) - m^2\psi^\dagger\psi,
+\label{eq:44.2}
+\end{equation}
+where $m$ is a constant. The theory has an internal symmetry known as \textbf{global $U(1)$ symmetry}. This is shown if we make the replacement
+\begin{equation}
+\psi(x) \to \psi(x)\mathrm{e}^{\mathrm{i}\alpha},
+\label{eq:44.3}
+\end{equation}
+since then the Lagrangian $\mathcal{L}$ (and hence the equation of motion) does not change.\footnote{This is of course because $\psi^\dagger \to \psi^\dagger\mathrm{e}^{-\mathrm{i}\alpha}$ and so the angle $\alpha$ cancels in the combinations of the field and its Hermitian conjugate in $\mathcal{L}$.} The transformation in eqn~(\ref{eq:44.3}) is a \emph{global} transformation in that the phase changes by the same amount (i.e., an addition of $\alpha$) at every point in spacetime.
+
+We can now ask an interesting question: what if we attempt to change the phase by \emph{different} amounts at each point in spacetime? This would imply we change the phases $\theta(x)$ by an amount $\alpha(x)$, that is, by an amount that depends in some arbitrary (but smoothly varying) manner on position in spacetime. This is known as a \textbf{local transformation}.
+
+\begin{example}
+Let's see how this unfolds. We have
+\begin{align}
+\partial_\mu\psi(x)
+&\to \partial_\mu[\psi(x)\mathrm{e}^{\mathrm{i}\alpha(x)}] \nonumber \\
+&= \mathrm{e}^{\mathrm{i}\alpha(x)}\partial_\mu\psi(x) + \psi(x)\mathrm{e}^{\mathrm{i}\alpha(x)}\mathrm{i}\partial_\mu\alpha(x) \nonumber \\
+&= \mathrm{e}^{\mathrm{i}\alpha(x)}\bigl\{\partial_\mu + \mathrm{i}[\partial_\mu\alpha(x)]\bigr\}\psi(x).
+\label{eq:44.4}
+\end{align}
+Similarly,
+\begin{equation}
+\partial^\mu\psi^\dagger(x) \to \mathrm{e}^{-\mathrm{i}\alpha(x)}\bigl\{\partial^\mu - \mathrm{i}[\partial^\mu\alpha(x)]\bigr\}\psi^\dagger(x).
+\label{eq:44.5}
+\end{equation}
+The first term in the Lagrangian becomes
+\begin{equation}
+(\partial^\mu\psi^\dagger)(\partial_\mu\psi) - \mathrm{i}\psi^\dagger(\partial^\mu\alpha)(\partial_\mu\psi) + \mathrm{i}\psi(\partial^\mu\psi^\dagger)(\partial_\mu\alpha) + \psi^\dagger\psi(\partial^\mu\alpha)(\partial_\mu\alpha),
+\label{eq:44.6}
+\end{equation}
+which is not what we started with.
+\end{example}
+
+The message is that, perhaps unsurprisingly, the theory is not invariant with respect to local phase transformations. However, we can fix things to guarantee local invariance, by adding another field into the mix. To that end we introduce a 1-form field $\tilde{\bm{A}}(x) = A_\mu(x)\,\bm{d}x^\mu$. This field, whose job is to cancel out the effect of the change in internal variable $\alpha(x)$ with position, is known as a \textbf{gauge field}. This enters into a new \textbf{covariant field derivative} $D_\mu$, defined by
+\begin{equation}
+D_\mu\psi(x) = \partial_\mu\psi(x) + \mathrm{i}qA_\mu(x)\psi(x).
+\label{eq:44.7}
+\end{equation}
+We define the gauge field such that when we change the phase by angle $\alpha(x)$, the components of the gauge field transform according to
+\begin{equation}
+A_\mu(x) \to A_\mu(x) - \frac{1}{q}\partial_\mu\alpha(x).
+\label{eq:44.8}
+\end{equation}
+Let's see how things unfold now.
+
+\begin{example}
+If $\psi(x) \to \psi(x)\mathrm{e}^{\mathrm{i}\alpha(x)}$, then $\partial_\mu\psi \to \mathrm{e}^{\mathrm{i}\alpha}(\partial_\mu\psi) + \mathrm{i}\psi\mathrm{e}^{\mathrm{i}\alpha}(\partial_\mu\alpha)$ and so
+\begin{align}
+D_\mu\psi = (\partial_\mu + \mathrm{i}qA_\mu)\psi
+&\to \mathrm{e}^{\mathrm{i}\alpha}(\partial_\mu\psi) + \mathrm{i}\psi\mathrm{e}^{\mathrm{i}\alpha}(\partial_\mu\alpha) + \mathrm{i}qA_\mu\psi\mathrm{e}^{\mathrm{i}\alpha} - \mathrm{i}\psi\mathrm{e}^{\mathrm{i}\alpha}(\partial_\mu\alpha) \nonumber \\
+&= \mathrm{e}^{\mathrm{i}\alpha}D_\mu\psi.
+\label{eq:44.9}
+\end{align}
+This property makes the Lagrangian invariant if we replace ordinary derivatives by covariant ones:
+\begin{equation}
+\mathcal{L} = -(D^\mu\psi)^\dagger(D_\mu\psi) - m^2\psi^\dagger\psi,
+\label{eq:44.10}
+\end{equation}
+since now with $D_\mu\psi \to \mathrm{e}^{\mathrm{i}\alpha}D_\mu\psi$, the first term is invariant.
+\end{example}
+
+The message is that if the phase $\alpha(x)$ is a function of $x$ then, in order to account for local phase changes, a new gauge field $\tilde{\bm{A}}(x)$ with components $A_\mu(x)$ is required to build the covariant derivative. Furthermore, we recognize this transformation from Chapter~42:
+\begin{equation}
+A_\mu(x) \to A_\mu(x) - \partial_\mu\chi(x),
+\label{eq:44.11}
+\end{equation}
+which is known as a \textbf{gauge transformation}. We see from eqn~(\ref{eq:44.8}) that if we identify $\chi(x)$ with $\alpha(x)/q$, then the transformation demanded in eqn~(\ref{eq:44.8}) is simply gauge invariance, confirming that $\tilde{\bm{A}}$ has the usual properties of a gauge field as defined in electromagnetism.
+
+To summarize, the complex scalar field theory can be made to have a local phase symmetry [that is, an invariance of the Lagrangian under a transformation $\theta(x) \to \theta(x) + \alpha(x)$] by introducing a gauge field $\tilde{\bm{A}}(x)$ to build a covariant derivative with components $D_\mu = \partial_\mu + \mathrm{i}qA_\mu$. The theory, made locally phase invariant by replacing $\partial_\mu \to D_\mu$ in the Lagrangian, is known as a \textbf{gauge theory}. The gauge field transforms via a gauge transformation $A_\mu \to A_\mu - \partial_\mu\alpha/q$. Gauge theories are the basis of particle physics as well as the physics of superconductivity and topological states of matter like the fractional quantum Hall fluid.\footnote{In the case we have examined, if we interpret $q$ as the electric charge, $\tilde{\bm{A}}$ is the electromagnetic field.}
+
+In terms of our picture of the fibre bundle, the local transformation $\theta(x) \to \theta(x) + \alpha(x)$ corresponds to a shift in the value of the phase stored in the fibre floating above point $x$. Since the shifts are different on different fibres, the resulting bundle is often called a \textbf{strained bundle}, in the same way that a strained solid has atoms displaced by different amounts as a function of position. The derivative $\partial_\mu$ connects the different fibres in that it forces us to consider differences between variables stored in different fibres. In order to take account of the strain in the bundle that we have produced, we introduce a connection via the field $\tilde{\bm{A}}(x)$. This all sounds reminiscent of the connection coefficients in geometry. In fact, a further insight into gauge fields is revealed if we compare the covariant derivative from relativity $\nabla_\mu$ with the covariant field derivative $D_\mu$, which is our next subject for discussion.
+
+\section{Parallel transport and field strength}
+
+Let's revisit the covariant derivative $\nabla_\mu$ and the parallel transport that it allows from the point of view of fields. Move from $x$ to $x + \mathrm{d}x$ and a field $\psi$ changes by an amount $\mathrm{d}\psi$. The way to make sense of the change is to note that $\psi(x)$ and $\psi(x + \mathrm{d}x)$ are measured in different coordinate systems. Thus, the apparently innocent equation
+\begin{equation}
+\mathrm{d}\psi = \psi(x + \mathrm{d}x) - \psi(x),
+\label{eq:44.12}
+\end{equation}
+that describes the total change in the field in moving through a distance $\mathrm{d}x$, carries information about two coordinate systems.
+
+We want to isolate properties that change due to changes in the internal space of the field as the field is moved around. To do this we make use of parallel transport. In the geometric description of Chapter~7, we made sense of the covariant derivative conceptually as
+\begin{equation}
+\begin{pmatrix}\text{Covariant}\\ \text{derivative of }\bm{v}\end{pmatrix}_{\bm{u}} = \begin{pmatrix}\text{total change}\\ \text{in vector }\bm{v}\end{pmatrix} - \begin{pmatrix}\text{change due to}\\ \text{coordinate system}\end{pmatrix}.
+\label{eq:44.13}
+\end{equation}
+The condition for the parallel transport of a vector $\bm{v}$ along a path whose tangent vector is $\bm{u}$ is that $\nabla_{\bm{u}}\bm{v} = 0$, which is to say that the change in the vector components ($\partial v^\mu/\partial x^\nu$) reflects only the change in the coordinate system (which changes by an amount measured by $-\Gamma^\mu{}_{\nu\alpha}v^\alpha$).
+
+\begin{example}
+We write $\nabla_{\bm{u}}\bm{v} = 0$ in components as
+\begin{equation}
+u^\nu\frac{\partial v^\mu}{\partial x^\nu} + \Gamma^\mu{}_{\nu\beta}v^\beta u^\nu = 0.
+\label{eq:44.14}
+\end{equation}
+Cancelling $u^\nu$, we see that the change in the vector components on parallel transport $\delta v^\mu$ is given by
+\begin{equation}
+\delta v^\mu = -\Gamma^\mu{}_{\nu\beta}v^\beta\,\mathrm{d}x^\nu.
+\label{eq:44.15}
+\end{equation}
+The change in the components of the vector field is given by the connection coefficients, which encode how the coordinates change as we move around spacetime.
+\end{example}
+
+In the same way that geometrical parallel transport allows us access to the change in the vector component $\delta v^\mu$ due only to the change in underlying coordinates, parallel transport also allows us access to the change in the scalar field $\delta\psi$ due only to the effect of the change in coordinate system on the field's internal coordinates. For the complex scalar field theory described above, we write the change in parallel transport as\footnote{We see the direct analogy: in eqn~(\ref{eq:44.15}), $\Gamma^\mu{}_{\nu\beta}v^\beta$ corresponds here to $\mathrm{i}qA_\nu\psi$.}
+\begin{equation}
+\delta\psi(x) = -\mathrm{i}qA_\nu(x)\psi(x)\,\mathrm{d}x^\nu.
+\label{eq:44.16}
+\end{equation}
+We therefore arrive at a general description of the covariant derivative as evaluating $\mathrm{d}\psi$, the total change in the scalar field on translation, minus $\delta\psi$, the change due to the effects of the change in coordinate system on the internal variables of the field. In words and symbols:
+\begin{align}
+D\psi &= \begin{pmatrix}\text{Change}\\ \text{in field}\end{pmatrix} - \begin{pmatrix}\text{Change due to}\\ \text{coordinate system}\end{pmatrix} \nonumber \\
+&= \mathrm{d}\psi - \delta\psi \nonumber \\
+&= \mathrm{d}\psi + \mathrm{i}qA_\mu\psi\,\mathrm{d}x^\mu.
+\label{eq:44.17}
+\end{align}
+We then have a general covariant derivative fit for a description of internal variables of
+\begin{equation}
+\frac{D\psi}{\mathrm{d}x^\mu} \equiv D_\mu\psi = \partial_\mu\psi + \mathrm{i}qA_\mu\psi.
+\label{eq:44.18}
+\end{equation}
+Comparing this to the geometric version, we see how the components of the gauge field $\tilde{\bm{A}}$ play the role of the connections $\Gamma^\mu{}_{\alpha\beta}$.
+
+\mfig{figures/tikz/fig44_4.tex}{The bundle $\mathcal{B}$ floats above the manifold $\mathcal{M}$. The analogue of parallel transport is horizontal transport through $\mathcal{B}$.}{fig:44.4}
+
+\begin{example}
+Returning once more to the fibre bundle picture, the idea of parallel transport can be generalized. As usual, we picture the fibres floating above the base space. Instead of parallel transport, we now ask that a quantity found in a fibre that doesn't change as we move through spacetime be connected by a horizontal curve as shown in Fig.~\ref{fig:44.4}. We therefore have a notion of \textbf{horizontal transport}, expressed mathematically by saying that for horizontal transport $D_\mu\psi = 0$, or $\partial_\mu\psi = -\mathrm{i}qA_\mu\psi$.
+\end{example}
+
+\begin{example}
+One use of parallel transport in Chapter~11 was to parallel-transport a vector around a loop. This resulted in a measure of the curvature of spacetime. Now that we have a general prescription for the covariant derivative of a gauge field $\psi$, we will try it out by transporting the field $\psi$ around a closed infinitesimal quadrilateral loop $\mathcal{ABCDA}$ and see what happens. Expanding to second order, the change in the field in moving from $\mathcal{A}$ to $\mathcal{B}$ along a line element $\Delta x^\mu$ is found by considering
+\begin{align}
+\psi(x_{\mathcal{B}})
+&= \psi(x_{\mathcal{A}}) + D_\mu\psi(x_{\mathcal{A}})\,\Delta x^\mu + \frac{1}{2}D_\mu D_\nu\psi(x_{\mathcal{A}})\,\Delta x^\mu\Delta x^\nu \nonumber \\
+&= \left(1 + \Delta x^\mu D_\mu + \frac{1}{2}\Delta x^\mu\Delta x^\nu D_\mu D_\nu\right)\psi(x_{\mathcal{A}}).
+\label{eq:44.19}
+\end{align}
+We agree to keep all terms to second order in going around the rest of the loop. The process is then repeated for the line section leading from $\mathcal{B}$ to $\mathcal{C}$, which has length $\delta x^\mu$. Denoting $\psi(x_{\mathcal{B}})$ as $\psi_{\mathcal{B}}$ we write
+\begin{align}
+\psi_{\mathcal{C}}
+&= \left(1 + \delta x^\mu D_\mu + \frac{1}{2}\delta x^\mu\delta x^\nu D_\mu D_\nu\right)\psi_{\mathcal{B}} \nonumber \\
+&= \left[1 + (\delta x^\mu + \Delta x^\mu)D_\mu + \left(\frac{1}{2}\delta x^\mu\delta x^\nu + \delta x^\mu\Delta x^\nu + \frac{1}{2}\Delta x^\mu\Delta x^\nu\right)D_\mu D_\nu\right]\psi_{\mathcal{A}}.
+\end{align}
+Moving now from $\mathcal{C}$ to $\mathcal{D}$ (separation $-\Delta x^\mu$), we have
+\begin{align}
+\psi_{\mathcal{D}}
+&= \left(1 - \Delta x^\mu D_\mu + \frac{1}{2}\Delta x^\mu\Delta x^\nu D_\mu D_\nu\right)\psi_{\mathcal{C}} \nonumber \\
+&= \left[1 + \delta x^\mu D_\mu + \frac{1}{2}\delta x^\mu\delta x^\nu D_\mu D_\nu + (\delta x^\mu\Delta x^\nu - \Delta x^\mu\delta x^\nu)D_\mu D_\nu\right]\psi_{\mathcal{A}},
+\end{align}
+and finally back to $\mathcal{A}$, with the result that
+\begin{equation}
+\psi'_{\mathcal{A}} = (1 + \delta x^\mu\Delta x^\nu[D_\mu, D_\nu])\psi_{\mathcal{A}},
+\label{eq:44.20}
+\end{equation}
+where the commutator is $[D_\mu, D_\nu] = D_\mu D_\nu - D_\nu D_\mu$. Notice that the area of the loop is $\delta x^\mu\Delta x^\nu$ and so the change in the field is given by the action of $[D_\mu, D_\nu]$ on the field, multiplied by the area of the loop.
+\end{example}
+
+It is striking and significant that the parallel transport around an infinitesimal loop has resulted in a change determined by the action of a linear operator $[D_\mu, D_\nu]$ on the field $\psi$. This commutator is often given the name the \textbf{gauge field strength}, or
+\begin{equation}
+Q_{\mu\nu} = [D_\mu, D_\nu].
+\label{eq:44.21}
+\end{equation}
+
+\begin{example}
+For our example of the complex scalar field, the gauge field strength is
+\begin{equation}
+Q_{\mu\nu} = [D_\mu, D_\nu] = [(\partial_\mu + \mathrm{i}qA_\mu), (\partial_\nu + \mathrm{i}qA_\nu)].
+\label{eq:44.22}
+\end{equation}
+We obtain
+\begin{equation}
+[D_\mu, D_\nu] = \mathrm{i}q(\partial_\mu A_\nu - \partial_\nu A_\mu) = \mathrm{i}qF_{\mu\nu},
+\label{eq:44.23}
+\end{equation}
+where $F_{\mu\nu}$ are the components of the Faraday tensor $\tilde{\bm{F}}$.
+\end{example}
+
+We see from the last example that the commutator of the covariant derivative gives us access to the tensor $\tilde{\bm{F}}$ that tells us about the strength and dynamics of the gauge fields $\tilde{\bm{A}}$. In the fibre-bundle language, we can say that $[D_\mu, D_\nu]$ is a curvature operator that tells us about the local strain in the bundle. This local strain is represented by the components of the curvature tensor $\tilde{\bm{F}}$.
+
+What about the version for curved spacetime, rather than internal space? We saw in Chapter~35 that, when working in a coordinate system, parallel transport of a vector $\bm{Z}$ around an infinitesimal loop also resulted in the action of the commutator of the covariant derivative $\nabla_\mu$. In direct analogy, we had the coordinate-frame expression
+\begin{equation}
+[\nabla_\mu, \nabla_\nu]Z^\rho = R^\rho{}_{\sigma\mu\nu}Z^\sigma.
+\label{eq:44.24}
+\end{equation}
+It is clear that the Riemann tensor $\bm{R}$ is analogous to the Faraday tensor $\tilde{\bm{F}}$ in that it gives access to the local curvature. The difference is that the field strength $\bm{R}$ describes the curvature of spacetime, while the field strength $\mathrm{i}q\tilde{\bm{F}}$ describes the curvature of the fibre bundle containing the internal variables. We summarize the analogy in Table~\ref{tab:44.1}, where we also link in the terminology of the fibre-bundle picture.
+
+\begin{table}[ht]
+\centering
+\caption{Analogies between general relativity, gauge theory, and fibre bundles.}
+\label{tab:44.1}
+\begin{tabular}{lll}
+\toprule
+General relativity & Gauge theory & Fibre bundles \\
+\midrule
+coordinate transformation & local phase transformation & strained bundle \\
+connection coefficient $\Gamma^\mu{}_{\alpha\beta}$ & gauge field $A_\mu$ & bundle connection \\
+curvature $R^\mu{}_{\nu\alpha\beta}$ & field strength $\mathrm{i}qF_{\mu\nu}$ & bundle curvature \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In this chapter, we have shown one example of a gauge theory: complex scalar field theory [also known as $U(1)$ theory]. In this case the gauge field is exactly the gauge field that describes electromagnetism. There are many more examples of gauge theories of which the complex scalar field is the simplest. They all share the structure presented here, with the field strength being provided by the commutator of the covariant derivative. In later chapters, we will describe attempts to unify these ideas. Most dramatically, we will see in Chapter~48 an attempt to add a dimension into spacetime in order to accommodate an internal parameter.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Internal variables carried by fields can be thought of as living in fibres, stored above each point in spacetime. The fibres combine to make the fibre bundle.
+\item A field can be made invariant with respect to local changes of phase by introducing a gauge field $\tilde{\bm{A}}(x)$. This leads to a covariant derivative $D_\mu = \partial_\mu + \mathrm{i}qA_\mu$.
+\item Parallel transport of a field around a loop results in a contribution to the field proportional to the action of the linear operator $[D_\mu, D_\nu] = \mathrm{i}qF_{\mu\nu}$ on the field. This is analogous to the case of gravitation, where the Riemann tensor $\bm{R}$ takes the place of $\tilde{\bm{F}}$.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+We saw in Chapter~43 how the Bianchi identity followed from the fact that the sum of curvature-induced rotations associated with the six faces of an elementary cube is zero. Following the approach of Ryder (1985), we can repeat this for a gauge field with field strength $[D_\mu, D_\nu] = -\mathrm{i}gG_{\mu\nu}$.
+
+\begin{center}
+\adjustbox{max width=0.55\linewidth}{\input{figures/tikz/fig44_5.tex}}
+\captionof{figure}{A path around the faces of a cube.}
+\label{fig:44.5}
+\end{center}
+
+Referring to Fig.~\ref{fig:44.5}, the path around the cube is
+\begin{equation}
+\begin{aligned}
+&(\mathcal{ABCDAPSRQPA}) \\
+&+ (\mathcal{ADSPABQRCBA}) \\
+&+ (\mathcal{APQBADCRSDA}).
+\end{aligned}
+\label{eq:44.25}
+\end{equation}
+We will evaluate the effect of traversing the first of these paths.
+\begin{enumerate}
+\item[(a)] Find the effect on a field $\psi$ of traversing the path $\mathcal{ABCDA}$.
+\item[(b)] Next, compute the effect of traversing the path $\mathcal{AP}$.
+\item[(c)] Now the circuit $\mathcal{PSRQP}$.
+\item[(d)] Then the return path $\mathcal{PA}$.
+\item[(e)] Finally, combine all of the paths together to obtain the result to leading order in the interaction strength $g$.
+\item[(f)] Show that if the procedure is repeated around each of the three paths, the result is that the field changes by a factor
+\begin{equation}
+1 - \mathrm{i}g\Delta V^{\rho\mu\nu}(D_\rho G_{\mu\nu} + D_\mu G_{\nu\rho} + D_\nu G_{\rho\mu}),
+\label{eq:44.26}
+\end{equation}
+where $\Delta V^{\rho\mu\nu}$ is the volume of the cube.
+\item[(g)] Show that the previous expression is consistent with the Jacobi identity
+\begin{equation}
+[D_\rho, [D_\mu, D_\nu]] + [D_\mu, [D_\nu, D_\rho]] + [D_\nu, [D_\rho, D_\mu]] = 0.
+\label{eq:44.27}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Compute the energy-momentum tensor for complex scalar field theory in flat space.
+\end{exercise}

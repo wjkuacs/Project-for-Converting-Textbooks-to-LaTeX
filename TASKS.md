@@ -187,7 +187,19 @@
   - [x] 第 36 章 `ch36` Cartan's method（1 幅原生 TikZ）
   - [x] 第 37 章 `ch37` Duality and the volume form（1 幅原生 TikZ）
   - [x] 第 38 章 `ch38` Forms, chains, and Stokes' theorem（2 幅原生 TikZ）
-- [ ] Part VI: Classical and quantum fields — 第 39–50 章（PDF p.428–570；全部 OCR 已落盘）
+- [x] Part VI: Classical and quantum fields — 第 39–50 章（PDF p.428–570，已全部完成并通过 **601 页** 零错误双遍编译验收）
+  - [x] 第 39 章 `ch39` Fluids as dry water（2 幅原生 TikZ）
+  - [x] 第 40 章 `ch40` Lagrangian field theory（1 幅原生 TikZ）
+  - [x] 第 41 章 `ch41` Inflation（7 幅原生 TikZ）
+  - [x] 第 42 章 `ch42` The electromagnetic field（3 幅原生 TikZ）
+  - [x] 第 43 章 `ch43` Charge conservation and the Bianchi identity（3 幅原生 TikZ）
+  - [x] 第 44 章 `ch44` Gauge fields（5 幅原生 TikZ）
+  - [x] 第 45 章 `ch45` Weak gravitational fields
+  - [x] 第 46 章 `ch46` Gravitational waves（5 幅原生 TikZ/PGFPlots）
+  - [x] 第 47 章 `ch47` The properties of gravitons（2 幅原生 TikZ）
+  - [x] 第 48 章 `ch48` Higher dimensional spacetime（1 幅原生 TikZ）
+  - [x] 第 49 章 `ch49` From classical to quantum gravity（13 幅原生 TikZ）
+  - [x] 第 50 章 `ch50` The Big-Bang singularity（4 幅原生 TikZ）
 - [ ] 附录 A–E（PDF p.571–630）与索引（PDF p.631–641；全部 OCR 已落盘，`620/620` 页 `0` 错误）
 
 ### 阶段 3：编译校验与质量验收（待启动）

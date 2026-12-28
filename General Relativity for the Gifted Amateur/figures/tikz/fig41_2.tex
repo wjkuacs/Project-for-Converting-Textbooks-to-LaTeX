@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.68]
+    % (a) random spins T > Tc
+    \begin{scope}[xshift=0cm]
+        \node[font=\small] at (-0.3,2.35) {(a)};
+        \foreach \x/\y/\dir in {0/0/1, 0.7/0/-1, 1.4/0/-1, 2.1/0/1,
+                                0/0.8/-1, 0.7/0.8/1, 1.4/0.8/1, 2.1/0.8/-1,
+                                0/1.6/1, 0.7/1.6/-1, 1.4/1.6/-1, 2.1/1.6/1,
+                                0/2.4/-1, 0.7/2.4/1, 1.4/2.4/1, 2.1/2.4/-1} {
+            \draw[-{Stealth[length=3.5pt,width=3pt]}, line width=0.7pt] (\x,\y-0.25*\dir) -- (\x,\y+0.25*\dir);
+        }
+    \end{scope}
+    % (b) rotated 180 deg
+    \begin{scope}[xshift=3.4cm]
+        \node[font=\small] at (-0.3,2.35) {(b)};
+        \foreach \x/\y/\dir in {0/0/-1, 0.7/0/1, 1.4/0/1, 2.1/0/-1,
+                                0/0.8/1, 0.7/0.8/-1, 1.4/0.8/-1, 2.1/0.8/1,
+                                0/1.6/-1, 0.7/1.6/1, 1.4/1.6/1, 2.1/1.6/-1,
+                                0/2.4/1, 0.7/2.4/-1, 1.4/2.4/-1, 2.1/2.4/1} {
+            \draw[-{Stealth[length=3.5pt,width=3pt]}, line width=0.7pt] (\x,\y-0.25*\dir) -- (\x,\y+0.25*\dir);
+        }
+    \end{scope}
+\end{tikzpicture}

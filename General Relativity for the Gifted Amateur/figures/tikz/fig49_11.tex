@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.85]
+    % de Sitter hyperboloid
+    \draw[line width=0.85pt] (0,1.65) ellipse (1.35 and 0.25);
+    \draw[dashed, line width=0.55pt] (-0.72,0) arc (180:0:0.72 and 0.14);
+    \draw[line width=0.75pt] (-0.72,0) arc (180:360:0.72 and 0.14);
+    \draw[line width=0.85pt] (-1.35,-1.65) arc (180:360:1.35 and 0.25);
+    \draw[dashed, line width=0.55pt] (-1.35,-1.65) arc (180:0:1.35 and 0.25);
+
+    \draw[line width=0.95pt, domain=-1.65:1.65, samples=60] plot ({0.72*sqrt(1+\x*\x/1.08)}, {\x});
+    \draw[line width=0.95pt, domain=-1.65:1.65, samples=60] plot ({-0.72*sqrt(1+\x*\x/1.08)}, {\x});
+
+    % Axes
+    \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,-2.05) -- (0,2.15) node[above, font=\small] {$T$};
+    \draw[-{Stealth[length=4pt]}, line width=0.6pt] (-1.7,0) -- (1.85,0) node[right, font=\small] {$X$};
+    \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,0) -- (0.95,0.65) node[above right, font=\small] {$Y$};
+\end{tikzpicture}

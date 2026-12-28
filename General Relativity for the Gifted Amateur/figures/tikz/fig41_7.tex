@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=0.85]
+    % (a) shallow flat-top potential
+    \begin{scope}[yshift=0cm]
+        \node[font=\small] at (1.5,1.5) {(a)};
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (-1.8,0) -- (1.85,0) node[right, font=\small] {$\phi$};
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,-0.15) -- (0,1.75) node[left, font=\small] {$U(\phi)$};
+        \draw[line width=1pt] plot[smooth] coordinates {(-1.55,1.55) (-1.25,0.2) (-0.95,0.12) (-0.6,0.5) (-0.25,0.6) (0,0.6) (0.25,0.6) (0.6,0.5) (0.95,0.12) (1.25,0.2) (1.55,1.55)};
+    \end{scope}
+    % (b) slow rolling ball
+    \begin{scope}[yshift=-2.4cm]
+        \node[font=\small] at (1.5,1.2) {(b)};
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (-0.2,0) -- (2.8,0) node[right, font=\small] {$\phi$};
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,-0.15) -- (0,1.65) node[above, font=\small] {$U(\phi)$};
+        \draw[line width=1pt] plot[smooth] coordinates {(0,1.1) (0.4,1.08) (0.85,1.03) (1.25,0.85) (1.6,0.3) (1.9,0.08) (2.15,0.25) (2.4,1.15)};
+        \filldraw[fill=black!25, draw=black] (0.55,1.14) circle (0.1);
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0.72,1.16) -- (1.05,1.1);
+    \end{scope}
+\end{tikzpicture}

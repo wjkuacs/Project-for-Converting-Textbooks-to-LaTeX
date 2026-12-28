@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.95]
+    \coordinate (O) at (0,0);
+    \coordinate (XP) at (1.55,1.0);
+    \coordinate (X) at (0.65,2.55);
+
+    % Shaded volume V'
+    \draw[fill=black!10, draw=black, line width=0.8pt]
+        plot [smooth cycle, tension=0.7] coordinates {
+            (1.1,0.5) (1.95,0.4) (2.3,1.15) (1.85,1.8) (1.05,1.5) (0.85,0.95)
+        };
+    \node at (2.5,1.45) {$\mathcal{V}'$};
+
+    % Vectors x, x', x - x'
+    \draw[-{Stealth[length=5pt]}, line width=0.85pt] (O) -- (X) node[midway, left=2pt] {$\vec{x}$};
+    \draw[-{Stealth[length=5pt]}, line width=0.85pt] (O) -- (XP) node[midway, below right=1pt] {$\vec{x}'$};
+    \draw[-{Stealth[length=5pt]}, line width=0.85pt] (XP) -- (X) node[midway, right=2pt] {$\vec{x}-\vec{x}'$};
+
+    \node[below left=1pt, font=\small] at (O) {$0$};
+\end{tikzpicture}

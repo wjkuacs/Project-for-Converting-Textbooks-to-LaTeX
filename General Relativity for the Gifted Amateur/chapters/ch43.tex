@@ -1,0 +1,440 @@
+\chapter{Charge conservation and the Bianchi identity}
+\setcounter{grnote}{0}
+\label{ch:43}
+
+\begin{quote}
+\itshape ``For I have wings equipped to fly,\\
+Up to the high vault of the sky.\\
+Once these are harnessed, your swift mind\\
+Views earth with nothing far behind.''\\
+\normalfont\hfill --- Boethius (c.~480--c.~524), \emph{The Consolation of Philosophy}
+\end{quote}
+
+The conservation of charge, when described using geometry, leads to a mathematical expression known as the \textbf{Bianchi identity}. In electromagnetism, a Bianchi identity generates two of the Maxwell equations: the homogeneous equations of motion of the electromagnetic fields. In the case of gravitation, the analogous equation (also called a Bianchi identity) encodes conservation of energy, and provides the constraint that tells us how matter couples to the curvature of spacetime. In this chapter, we follow a geometrical path, originally beaten by Misner, Thorne, and Wheeler, from charge conservation to the electromagnetic and then gravitational Bianchi identity.\footnote{Luigi Bianchi (1856--1928) rediscovered the identity for the Riemann tensor in 1902. This had (according to Tullio Levi-Civita) been discovered by Gregorio Ricci-Curbastro around 1889, who had supposedly forgotten about it. A contracted version (examined in the exercises) had been derived in 1880 by Aurel Voss (1845--1931).} The tools we need are mostly taken from Chapter~38 and the arguments in this chapter are mostly geometrical ones involving several computations. As a result, the chapter can be skipped on a first reading if you're happy to take the Bianchi identity on trust and without a physical or geometrical justification.
+
+\section{Conserving electric charge}
+
+Conservation of charge can be written as a divergence $\nabla\cdot\bm{J} = 0$. In flat spacetime,\footnote{We work in flat spacetime for simplicity, but remember that our valid tensor equations also apply in curved space.} we can write this as the component equation\footnote{In a more familiar form, we write this as the flat-space continuity equation
+\begin{equation*}
+\frac{\partial\rho}{\partial t} + \vec{\nabla}\cdot\vec{J} = 0.
+\end{equation*}}
+\begin{equation}
+J^\mu{}_{,\mu} = \frac{\partial J^\mu}{\partial x^\mu} = 0 \qquad (\text{flat space}).
+\label{eq:43.2}
+\end{equation}
+This expresses the fact that charge is \emph{locally} conserved, so no spontaneous generation of charges can take place in a given 4-volume $\mathcal{V}$. This is important in relativity. Global conservation of charge would mean that no charges can be created or destroyed, but would allow a charge to disappear at one end of the Universe and reappear at some arbitrary point in spacetime. This would allow superluminal transport of charges, and so is forbidden. We must therefore have the stronger condition of local charge conservation enshrined in eqn~(\ref{eq:43.2}).
+
+Let's unpack\footnote{As a warm-up, consider the integral over a volume $V$ in 3-space with boundary $S$, of
+\begin{equation*}
+\int_V \mathrm{d}V\left(\frac{\partial\rho}{\partial t} + \vec{\nabla}\cdot\vec{J}\right) = 0.
+\end{equation*}
+The first term gives us the rate of change of the total charge $Q$ in the volume and, applying the divergence theorem, we obtain
+\begin{equation*}
+\frac{\partial Q}{\partial t} + \int_S \mathrm{d}\vec{S}\cdot\vec{J} = 0.
+\end{equation*}
+This states that the rate of change of the amount of charge in the volume is equal to minus the flux of current through the surface.} eqn~(\ref{eq:43.2}) a little more. We are free to integrate the conservation equation over the 4-volume $\mathcal{V}$ and then apply Stokes' theorem, to yield
+\begin{equation}
+0 = \int_{\mathcal{V}} \frac{\partial J^\mu}{\partial x^\mu}\,\mathrm{d}\mathcal{V} = \int_{\partial\mathcal{V}} J^\mu\,\mathrm{d}\Sigma_\mu,
+\label{eq:43.5}
+\end{equation}
+where $\partial\mathcal{V}$ is the boundary of the 4-volume and $\mathrm{d}\Sigma_\mu$ is a 3-volume element. The right-hand side of eqn~(\ref{eq:43.5}) is a statement that conservation means that the integral of currents across a boundary $\partial\mathcal{V}$ is zero. Charges enter and exit a given volume, but no new charge is generated in the volume $\mathcal{V}$. We shall now see how this fact is accounted for naturally in geometry.
+
+The current of electric charge $\bm{J}$ is the source of the electromagnetic field $\tilde{\bm{F}}$. The link between the source $\bm{J}$ and the field $\tilde{\bm{F}}$ encodes the fact that charge conservation flows from the geometrical law we met in Chapter~38: that \textbf{the boundary of a boundary is zero}. To see this, we need to work with a slightly different version of the conservation law. Rather than $\nabla\cdot\bm{J} = 0$, we shall use the equivalent version $\bm{d}\star\bm{J} = 0$. We start by extracting the dual $\star\bm{J}$.
+
+\begin{example}
+In flat $(3+1)$-dimensional spacetime, the vector $\bm{J}$ has components $J^\mu = (\rho, J^x, J^y, J^z)$ and so we have a dual 3-form $\star\bm{J}$, with components
+\begin{equation}
+(\star\bm{J})_{\nu\sigma\rho} = \varepsilon_{\mu\nu\sigma\rho}J^\mu.
+\label{eq:43.6}
+\end{equation}
+For example, as we saw in the last chapter,
+\begin{equation}
+(\star\bm{J})_{012}\,\bm{d}t\wedge\bm{d}x\wedge\bm{d}y = \varepsilon_{3012}J^z\,\bm{d}t\wedge\bm{d}x\wedge\bm{d}y.
+\label{eq:43.7}
+\end{equation}
+Explicitly, we have
+\begin{align}
+\star\bm{J}
+&= (\star\bm{J})_{123}\,\bm{d}x^1\wedge\bm{d}x^2\wedge\bm{d}x^3 + (\star\bm{J})_{023}\,\bm{d}x^0\wedge\bm{d}x^2\wedge\bm{d}x^3 \nonumber \\
+&\quad + (\star\bm{J})_{031}\,\bm{d}x^0\wedge\bm{d}x^3\wedge\bm{d}x^1 + (\star\bm{J})_{012}\,\bm{d}x^0\wedge\bm{d}x^1\wedge\bm{d}x^2 \nonumber \\
+&= \rho\,\bm{d}x^1\wedge\bm{d}x^2\wedge\bm{d}x^3 - J^1\,\bm{d}x^0\wedge\bm{d}x^2\wedge\bm{d}x^3 \nonumber \\
+&\quad + J^2\,\bm{d}x^0\wedge\bm{d}x^1\wedge\bm{d}x^3 - J^3\,\bm{d}x^0\wedge\bm{d}x^1\wedge\bm{d}x^2.
+\label{eq:43.8}
+\end{align}
+It is simple to verify that the dual of the source field $\bm{J}$ can also be written as\footnote{We saw in Chapter~38 that the 3-volume element can be written as the 3-form
+\begin{equation*}
+\mathrm{d}\tilde{\bm{\Sigma}}_\mu = \varepsilon_{\mu|\alpha\beta\gamma|}\,\bm{d}x^\alpha\wedge\bm{d}x^\beta\wedge\bm{d}x^\gamma = \frac{1}{3!}\varepsilon_{\mu\alpha\beta\gamma}\,\bm{d}x^\alpha\wedge\bm{d}x^\beta\wedge\bm{d}x^\gamma.
+\end{equation*}}
+\begin{equation}
+\star\bm{J} = J^\mu\,\mathrm{d}\tilde{\bm{\Sigma}}_\mu = J^\mu\varepsilon_{\mu|\alpha\beta\gamma|}\,\bm{d}x^\alpha\wedge\bm{d}x^\beta\wedge\bm{d}x^\gamma,
+\label{eq:43.9}
+\end{equation}
+which is the integrand in eqn~(\ref{eq:43.5}). The exterior derivative of this quantity may be calculated straightforwardly by following the usual rules:
+\begin{align}
+\bm{d}\star\bm{J}
+&= \frac{\partial(\star\bm{J})_{123}}{\partial x^0}\,\bm{d}x^0\wedge\bm{d}x^1\wedge\bm{d}x^2\wedge\bm{d}x^3 + \frac{\partial(\star\bm{J})_{023}}{\partial x^1}\,\bm{d}x^1\wedge\bm{d}x^0\wedge\bm{d}x^2\wedge\bm{d}x^3 \nonumber \\
+&\quad + \frac{\partial(\star\bm{J})_{031}}{\partial x^2}\,\bm{d}x^2\wedge\bm{d}x^0\wedge\bm{d}x^3\wedge\bm{d}x^1 + \frac{\partial(\star\bm{J})_{012}}{\partial x^3}\,\bm{d}x^3\wedge\bm{d}x^0\wedge\bm{d}x^1\wedge\bm{d}x^2.
+\label{eq:43.10}
+\end{align}
+In the same way that $\star\bm{J}$ represents $J^\mu\,\mathrm{d}\Sigma_\mu$ in eqn~(\ref{eq:43.5}), this latter equation for $\bm{d}\star\bm{J}$ expresses the integrand $J^\mu{}_{,\mu}\,\mathrm{d}\mathcal{V}$. This is because the 4-volume element can be replaced with the 4-form $\varepsilon_{0123}\,\bm{d}t\wedge\bm{d}x\wedge\bm{d}y\wedge\bm{d}z$, and so we can write
+\begin{align}
+\bm{d}\star\bm{J}
+&= (\nabla\cdot\bm{J})\varepsilon_{|\alpha\beta\gamma\delta|}\,\bm{d}x^\alpha\wedge\bm{d}x^\beta\wedge\bm{d}x^\gamma\wedge\bm{d}x^\delta \nonumber \\
+&= \frac{1}{4!}(\nabla\cdot\bm{J})\varepsilon_{\alpha\beta\gamma\delta}\,\bm{d}x^\alpha\wedge\bm{d}x^\beta\wedge\bm{d}x^\gamma\wedge\bm{d}x^\delta.
+\label{eq:43.11}
+\end{align}
+\end{example}
+
+\mfig{figures/tikz/fig43_1.tex}{Conservation of charge tells us that the rate of change of the amount of charge in volume $\mathcal{V}$ is equal to minus the flux of $\star\bm{J}$ over the surface $\partial\mathcal{V}$.}{fig:43.1}
+
+We conclude that conservation of charge in eqn~(\ref{eq:43.5}) may be written as
+\begin{equation}
+0 = \int_{\mathcal{V}} \bm{d}\star\bm{J} = \int_{\partial\mathcal{V}} \star\bm{J}.
+\label{eq:43.12}
+\end{equation}
+The conservation law is shown schematically in Fig.~\ref{fig:43.1}.
+
+The point of this section is that the vanishing of these two integrals follows inevitably from (i) Maxwell's equations and (ii) the geometric fact that the boundary of a boundary is zero. Specifically, we can relate the dual of the source $\star\bm{J}$ to the dual of the electromagnetic field $\bm{F}$ using the Maxwell equation $\star\bm{J} = \bm{d}\star\bm{F}$. All we need do now is write the conservation law in terms of an integral over $\bm{d}\star\bm{F}$ rather than $\star\bm{J}$ and then apply Stokes' theorem:
+\begin{equation}
+0 = \int_{\partial\mathcal{V}} \star\bm{J} = \int_{\partial\mathcal{V}} \bm{d}\star\bm{F} = \int_{\partial\partial\mathcal{V}} \star\bm{F}.
+\label{eq:43.13}
+\end{equation}
+In this final equation we see that, since the boundary of the boundary $\partial\partial\mathcal{V}$ is zero, this integral must itself yield zero (since it's being computed over a chain that vanishes). Working backwards then, we can view the conservation of the source field, encoded in $\bm{d}\star\bm{J} = 0$, as following from the fact that $\partial\partial\mathcal{V} = 0$.\footnote{This explanation can be found in Cartan, although this was something Richard Feynman was not aware of, as shown by his remark in his \emph{Lectures on Gravitation} that ``I do not, off-hand, know the geometric significance of the Bianchi identity.'' The version we describe here is taken from Misner, Thorne, and Wheeler.}
+
+\section{Electromagnetic gauge field}
+
+The argument sketched in the last section can be applied to the electromagnetic gauge field $\tilde{\bm{A}}$ to extract a Bianchi identity for electromagnetism. We write the electromagnetic 2-form field in terms of the gauge 1-form field as $\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}$. Consider how the expression $\bm{d}\tilde{\bm{F}}$ is modified through the application of Stokes' theorem:
+\begin{equation}
+\int_{\mathcal{V}} \bm{d}\tilde{\bm{F}} = \int_{\partial\mathcal{V}} \tilde{\bm{F}}.
+\label{eq:43.14}
+\end{equation}
+Now, inserting the gauge field, we see
+\begin{equation}
+\int_{\partial\mathcal{V}} \tilde{\bm{F}} = \int_{\partial\mathcal{V}} \bm{d}\tilde{\bm{A}} = \int_{\partial\partial\mathcal{V}} \tilde{\bm{A}} = 0.
+\label{eq:43.15}
+\end{equation}
+In words, the facts that (i) the boundary of a boundary is zero, and (ii) $\tilde{\bm{F}}$ is exact, mean that it is inevitable that $\bm{d}\tilde{\bm{F}} = 0$.\footnote{Of course this was also mandated by $\bm{d}\bm{d} = 0$ (via $\bm{d}\bm{d}\tilde{\bm{A}} = \bm{d}\tilde{\bm{F}} = 0$), and we can see here the sense in which this is dual to $\partial\partial = 0$.} This is the Bianchi identity for electromagnetism.
+
+There are two ways to see the consequences of this, examined in the next examples.
+
+\mfig{figures/tikz/fig43_2.tex}{A contribution to the integral over the boundary $\partial\partial\mathcal{V}$.}{fig:43.2}
+
+\begin{example}
+We examine the term $\int_{\partial\partial\mathcal{V}}\tilde{\bm{A}}$, integrating the 1-form $\tilde{\bm{A}} = A_\mu\,\bm{d}x^\mu$ over the boundary of a cube in flat spacetime. That is to say, we examine
+\begin{equation}
+\int_{\partial\partial\mathcal{V}} A_\mu\,\bm{d}x^\mu,
+\label{eq:43.16}
+\end{equation}
+as we traverse each edge of the cube. Consider the face shown in Fig.~\ref{fig:43.2}. Labelling the corners of the square anticlockwise as $\mathcal{A},\mathcal{B},\mathcal{C},\mathcal{D}$ in the $xy$-plane, we find that in traversing the square we obtain a contribution
+\begin{align}
+&A_x(\mathcal{A})\,\mathrm{d}x + A_y(\mathcal{B})\,\mathrm{d}y - A_x(\mathcal{C})\,\mathrm{d}x - A_y(\mathcal{D})\,\mathrm{d}y \nonumber \\
+&\quad = [A_x(\mathcal{A}) - A_x(\mathcal{C})]\,\mathrm{d}x + [A_y(\mathcal{B}) - A_y(\mathcal{D})]\,\mathrm{d}y \nonumber \\
+&\quad = \left[A_x(\mathcal{A}) - A_x(\mathcal{A}) - \frac{\partial A_x}{\partial y}\,\mathrm{d}y\right]\mathrm{d}x + \left[A_y(\mathcal{D}) + \frac{\partial A_y}{\partial x}\,\mathrm{d}x - A_y(\mathcal{D})\right]\mathrm{d}y \nonumber \\
+&\quad = \left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y.
+\label{eq:43.18}
+\end{align}
+The contribution from the face shown is therefore given by
+\begin{equation}
+\int \left(\frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y = \int F_{xy}\,\mathrm{d}x\,\mathrm{d}y.
+\label{eq:43.19}
+\end{equation}
+Repeating this procedure and adding to this the contribution from the opposite face, which is traversed in the other direction, we obtain
+\begin{equation}
+\int [F_{xy}(z+\mathrm{d}z) - F_{xy}(z)]\,\mathrm{d}x\,\mathrm{d}y = \int \frac{\partial F_{xy}}{\partial z}\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z.
+\label{eq:43.20}
+\end{equation}
+Adding all of the contributions, we obtain
+\begin{equation}
+\int_{\partial\partial\mathcal{V}} A_\mu\,\bm{d}x^\mu = \int \left(\frac{\partial F_{xy}}{\partial z} + \frac{\partial F_{zx}}{\partial y} + \frac{\partial F_{yz}}{\partial x}\right)\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z.
+\end{equation}
+The integrand on the right must be zero, since we know that $\int_{\partial\partial\mathcal{V}}\tilde{\bm{A}} = 0$. The cube can then be reoriented in the $(3+1)$ dimensions in which we're working, and the argument repeated for different coordinates.
+\end{example}
+
+We conclude that in flat spacetime the components of the Faraday tensor obey the constraining equation\footnote{This flat-spacetime equation can be written using comma notation as $F_{[\alpha\beta,\gamma]} = 0$. The commas-go-to-semicolons rule for curved spacetime then says $F_{[\alpha\beta;\gamma]} = 0$.}
+\begin{equation}
+F_{\alpha\beta,\gamma} + F_{\gamma\alpha,\beta} + F_{\beta\gamma,\alpha} = 0.
+\label{eq:43.21}
+\end{equation}
+This equation, a consequence of the fact that a boundary of a boundary is zero, is the Bianchi identity in component form. It gives us the two Maxwell equations which, as we saw in the last chapter, are contained in $\bm{d}\tilde{\bm{F}} = 0$.
+
+\begin{example}
+Another way to approach this problem, which is very useful when we consider gravity, is to evaluate $\int_{\partial\mathcal{V}}\tilde{\bm{F}}$ directly over each face of the cube in the spirit of Chapter~38. On the $xy$-face at $z$, the contribution is
+\begin{equation}
+I_{xy} = \int_{\Delta x\,\bm{e}_x \wedge \Delta y\,\bm{e}_y} \tilde{\bm{F}} = \int \langle\tilde{\bm{F}}, \bm{e}_x\wedge\bm{e}_y\rangle\,\Delta x\,\Delta y.
+\label{eq:43.22}
+\end{equation}
+Using the expression for the inner product of a bivector and a 2-form,\footnote{The rule from Chapter~32 is $\langle\tilde{\bm{F}},\bm{e}_x\wedge\bm{e}_y\rangle = F_{|i_1 i_2|}(\bm{e}_x\wedge\bm{e}_y)^{i_1 i_2}$, which yields $F_{xy} = \tilde{\bm{F}}(\bm{e}_x,\bm{e}_y)$.} we have
+\begin{equation}
+I_{xy} = \int F_{xy}\,\Delta x\,\Delta y.
+\label{eq:43.23}
+\end{equation}
+Repeating the argument for the opposite face, as in the last example, and adding gives the contribution
+\begin{equation}
+\int \frac{\partial F_{xy}}{\partial z}\,\Delta x\,\Delta y\,\Delta z.
+\label{eq:43.24}
+\end{equation}
+Repeating and adding the contributions from the other faces gives us the Bianchi identity in component form once again.
+\end{example}
+
+\section{Gravitational curvature}
+
+We saw in Chapter~13 that the Bianchi identity for gravitation was an essential part of justifying the Einstein equation. Just like its electromagnetic analogue, the gravitational Bianchi identity follows from considering the consequence of the boundary of a boundary being zero. In the electromagnetic case, we evaluated the effect of this on the 2-form field $\tilde{\bm{F}}$. For gravitation, the analogous quantity is the $(1,3)$ Riemann tensor $\bm{R}$. Instead of working with $\bm{R}$ directly, it is easiest to use Cartan's method (Chapter~36) to find the curvature 2-form, which allows us to act on vectors using the operator equation
+\begin{equation}
+\bm{d}^2\bm{v} = \mathcal{R}(\bm{v}),
+\label{eq:43.25}
+\end{equation}
+where the curvature operator is $\mathcal{R}() = \bm{\omega}^\nu()\otimes\bm{e}_\mu\otimes\mathcal{R}^\mu{}_\nu$ and $\mathcal{R}^\mu{}_\nu$ is the all-important curvature 2-form given in terms of the connection 1-forms\footnote{We also have the equation that determines the connection 1-forms: $\bm{d}\bm{\omega}^\mu + \bm{\omega}^\mu{}_\nu\wedge\bm{\omega}^\nu = 0$.} via
+\begin{equation}
+\mathcal{R}^\mu{}_\nu = \bm{d}\bm{\omega}^\mu{}_\nu + \bm{\omega}^\mu{}_\alpha\wedge\bm{\omega}^\alpha{}_\nu.
+\label{eq:43.27}
+\end{equation}
+
+Why focus on $\mathcal{R}$? The answer is that, just as the electromagnetic Bianchi identity can be written as $\bm{d}\tilde{\bm{F}} = 0$, the gravitational version is
+\begin{tcolorbox}[colback=black!5,colframe=black!35,boxrule=0.4pt,arc=1pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+\textbf{The Bianchi identity for gravitation:}
+\begin{equation}
+\bm{d}\mathcal{R} = 0.
+\label{eq:43.28}
+\end{equation}
+\end{tcolorbox}
+We prove this important result in three steps, each involving a computation.
+
+\textbf{Step I:} The result of taking an exterior derivative of the curvature 2-form is
+\begin{equation}
+\bm{d}\mathcal{R}^\mu{}_\nu = \mathcal{R}^\mu{}_\alpha\wedge\bm{\omega}^\alpha{}_\nu - \bm{\omega}^\mu{}_\alpha\wedge\mathcal{R}^\alpha{}_\nu.
+\label{eq:43.29}
+\end{equation}
+
+\begin{example}
+Equation~(\ref{eq:43.29}) can be proved as follows. We work in the orthonormal frame,\footnote{We won't put hats on the indices in this chapter, to prevent clutter.} so that we have $\bm{\omega}_{\mu\nu} = -\bm{\omega}_{\nu\mu}$. Take the exterior derivative of $\mathcal{R}^\mu{}_\nu$ to find
+\begin{align}
+\bm{d}\mathcal{R}^\mu{}_\nu
+&= \bm{d}(\bm{\omega}^\mu{}_\alpha\wedge\bm{\omega}^\alpha{}_\nu) \nonumber \\
+&= \bm{d}\bm{\omega}^\mu{}_\alpha\wedge\bm{\omega}^\alpha{}_\nu - \bm{\omega}^\mu{}_\alpha\wedge\bm{d}\bm{\omega}^\alpha{}_\nu \nonumber \\
+&= (\mathcal{R}^\mu{}_\alpha - \bm{\omega}^\mu{}_\beta\wedge\bm{\omega}^\beta{}_\alpha)\wedge\bm{\omega}^\alpha{}_\nu - \bm{\omega}^\mu{}_\alpha\wedge(\mathcal{R}^\alpha{}_\nu - \bm{\omega}^\alpha{}_\beta\wedge\bm{\omega}^\beta{}_\nu).
+\label{eq:43.30}
+\end{align}
+We find that the triple wedge products cancel and we have
+\begin{equation}
+\bm{d}\mathcal{R}^\mu{}_\nu - \mathcal{R}^\mu{}_\alpha\wedge\bm{\omega}^\alpha{}_\nu + \bm{\omega}^\mu{}_\alpha\wedge\mathcal{R}^\alpha{}_\nu = 0.
+\label{eq:43.31}
+\end{equation}
+\end{example}
+
+\textbf{Step II:} We need the result of taking the exterior derivative of a bivector formed from the basis vectors.\footnote{We need the rule that if $\tilde{\bm{p}}$ is a $p$-form and $\tilde{\bm{q}}$ is a $q$-form then $\tilde{\bm{p}}\wedge\tilde{\bm{q}} = (-1)^{pq}\tilde{\bm{q}}\wedge\tilde{\bm{p}}$. We also have the rule that tensor products of 1-forms and vectors commute, allowing us to write $\bm{e}_\mu\otimes\bm{\omega}^\nu = \bm{\omega}^\nu\otimes\bm{e}_\mu$.}
+
+\begin{example}
+Compute as follows:
+\begin{align}
+\bm{d}(\bm{e}_\mu\wedge\bm{e}_\nu)
+&= \bm{d}(\bm{e}_\mu\otimes\bm{e}_\nu - \bm{e}_\nu\otimes\bm{e}_\mu) \nonumber \\
+&= \bm{de}_\mu\otimes\bm{e}_\nu + \bm{e}_\mu\otimes\bm{de}_\nu - \bm{de}_\nu\otimes\bm{e}_\mu - \bm{e}_\nu\otimes\bm{de}_\mu \nonumber \\
+&= \bm{\omega}^\alpha{}_\mu\otimes\bm{e}_\alpha\otimes\bm{e}_\nu + \bm{e}_\mu\otimes\bm{\omega}^\beta{}_\nu\otimes\bm{e}_\beta - \bm{\omega}^\beta{}_\nu\otimes\bm{e}_\beta\otimes\bm{e}_\mu - \bm{e}_\nu\otimes\bm{\omega}^\alpha{}_\mu\otimes\bm{e}_\alpha \nonumber \\
+&= \bm{\omega}^\alpha{}_\mu\otimes(\bm{e}_\alpha\wedge\bm{e}_\nu) + \bm{\omega}^\beta{}_\nu\otimes(\bm{e}_\mu\wedge\bm{e}_\beta).
+\label{eq:43.33}
+\end{align}
+\end{example}
+
+\mfig{figures/tikz/fig43_3.tex}{Boundary of a boundary arguments for electromagnetism (top) and gravity (bottom).}{fig:43.3}
+
+\textbf{Step III:} Working in the orthonormal frame, we define $\mathcal{R}^{\mu\nu} = \mathcal{R}^\mu{}_\alpha\eta^{\alpha\nu}$. We can then consider an alternative definition of the curvature operator:
+\begin{equation}
+\mathcal{R} = \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\nu)\mathcal{R}^{\mu\nu},
+\label{eq:43.34}
+\end{equation}
+where\footnote{Remember that, in an orthonormal frame, $\bm{\omega}^{\mu\nu} = -\bm{\omega}^{\nu\mu}$.}
+\begin{equation}
+\mathcal{R}^{\mu\nu} = \bm{d}\bm{\omega}^{\mu\nu} - \bm{\omega}^\mu{}_\alpha\wedge\bm{\omega}^{\nu\alpha}.
+\label{eq:43.35}
+\end{equation}
+Using this, we can combine the results of Steps~I and~II to prove our result.
+
+\begin{example}
+Take the exterior derivative of $\mathcal{R}$ to find
+\begin{align}
+\bm{d}\mathcal{R}
+&= \frac{1}{2}\bm{d}(\bm{e}_\mu\wedge\bm{e}_\nu)\wedge\mathcal{R}^{\mu\nu} + \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\nu)\bm{d}\mathcal{R}^{\mu\nu} \nonumber \\
+&= \frac{1}{2}(\bm{e}_\alpha\wedge\bm{e}_\nu)(\bm{\omega}^\alpha{}_\mu\wedge\mathcal{R}^{\mu\nu}) + \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\beta)(\bm{\omega}^\beta{}_\nu\wedge\mathcal{R}^{\mu\nu}) + \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\nu)\bm{d}\mathcal{R}^{\mu\nu} \nonumber \\
+&= \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\nu)(\bm{\omega}^\mu{}_\alpha\wedge\mathcal{R}^{\alpha\nu} + \bm{\omega}^\nu{}_\beta\wedge\mathcal{R}^{\mu\beta} - \mathcal{R}^\mu{}_\beta\wedge\bm{\omega}^{\nu\beta} + \bm{\omega}^\mu{}_\alpha\wedge\mathcal{R}^{\nu\alpha}) \nonumber \\
+&= \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\nu)(\bm{\omega}^\nu{}_\beta\wedge\mathcal{R}^{\mu\beta} - \mathcal{R}^\mu{}_\beta\wedge\bm{\omega}^{\nu\beta}) \nonumber \\
+&= \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\nu)(\bm{\omega}^\nu{}_\beta\wedge\mathcal{R}^{\mu\beta} - \bm{\omega}^{\nu\beta}\wedge\mathcal{R}^\mu{}_\beta) = 0.
+\label{eq:43.36}
+\end{align}
+In the last line, we've used the fact that $\bm{\omega}^\mu{}_\alpha\wedge\mathcal{R}^{\nu\alpha} = -\bm{\omega}^\mu{}_\alpha\wedge\mathcal{R}^{\alpha\nu}$, and that $\mathcal{R}^\mu{}_\beta$ is a 2-form and $\bm{\omega}^{\nu\beta}$ is a 1-form, so inverting the wedge product does not pick up a sign.
+\end{example}
+
+Although the computation was rather lengthy, we have established the Bianchi identity $\bm{d}\mathcal{R} = 0$. This allows us to repeat the general argument above (and in Fig.~\ref{fig:43.3}) involving the boundary of a boundary. Since $\bm{d}\mathcal{R} = 0$, we have that
+\begin{equation}
+0 = \int_{\mathcal{V}} \bm{d}\mathcal{R} = \int_{\partial\mathcal{V}} \mathcal{R}.
+\label{eq:43.37}
+\end{equation}
+Here, $\mathcal{R}$ is defined by the double derivative of a vector field $\bm{w}$ by writing $\bm{d}^2\bm{w} = \mathcal{R}(\bm{w})$. So we're now suggesting that $0 = \int_{\partial\mathcal{V}}\bm{d}^2\bm{w} = \int_{\partial\partial\mathcal{V}}\bm{d}\bm{w}$. So we might expect to be able to derive a component version of the Bianchi identity by evaluating the vector-valued 1-form $\bm{d}\bm{w} = \nabla\bm{w}$ round a boundary, and setting it equal to zero. Equivalently, we can evaluate the surface integral of $\bm{d}^2\bm{w}$ and obtain the same answer. We shall do the latter.\footnote{The former approach is followed in Misner, Thorne, and Wheeler. You can see how taking $\nabla\bm{w}$ around the boundary resembles the process in Example~35.5 for obtaining the components of $\bm{R}$. In this case, each loop comprises the face of the infinitesimal cube, and opposite faces are taken in different directions, leading to the derivatives. The details are left as an exercise.}
+
+To evaluate our integral, we need the result of the inner product of the form $\bm{d}^2\bm{w}$ and a surface element, as examined in the next example.
+
+\begin{example}
+Let's consider $\langle\bm{d}\tilde{\bm{\alpha}},\bm{u}\wedge\bm{v}\rangle$, where $\tilde{\bm{\alpha}}$ is a 1-form and $\bm{u}$ and $\bm{v}$ are vectors. This object counts the number of cells of the 2-form $\bm{d}\tilde{\bm{\alpha}}$ in the parallelogram formed by the bivector $\bm{u}\wedge\bm{v}$.\footnote{As mentioned in Chapter~32, this quantity is equivalent to $\bm{d}\tilde{\bm{\alpha}}(\bm{u},\bm{v})$.} It can be rewritten as\footnote{If in doubt, think of $\bm{d}\tilde{\bm{\alpha}}$ as an object with two slots, which we'll fill with vectors $\bm{u}$ and $\bm{v}$ in order, via $\bm{u}\otimes\bm{v}$. Putting $\bm{u}$ in the first ($\bm{d}$) slot gives $\bm{u}\cdot\bm{d} \equiv \bm{u}\cdot\nabla = \nabla_{\bm{u}}$. This was verified in Exercise~34.6.}
+\begin{align}
+\langle\bm{d}\tilde{\bm{\alpha}},\bm{u}\wedge\bm{v}\rangle
+&= \langle\bm{d}\tilde{\bm{\alpha}},\bm{u}\otimes\bm{v}\rangle - \langle\bm{d}\tilde{\bm{\alpha}},\bm{v}\otimes\bm{u}\rangle \nonumber \\
+&= \langle\nabla_{\bm{u}}\tilde{\bm{\alpha}},\bm{v}\rangle - \langle\nabla_{\bm{v}}\tilde{\bm{\alpha}},\bm{u}\rangle.
+\label{eq:43.38}
+\end{align}
+Expanding the actions of the covariant derivative on forms, we have\footnote{We note the recipe for taking the covariant derivative of a 1-form like $\tilde{\bm{\alpha}}$ is given by considering the inner product $\nabla_{\bm{u}}\langle\tilde{\bm{\alpha}},\bm{w}\rangle = \langle\nabla_{\bm{u}}\tilde{\bm{\alpha}},\bm{w}\rangle + \langle\tilde{\bm{\alpha}},\nabla_{\bm{u}}\bm{w}\rangle$.}
+\begin{align}
+\langle\nabla_{\bm{u}}\tilde{\bm{\alpha}},\bm{v}\rangle - \langle\nabla_{\bm{v}}\tilde{\bm{\alpha}},\bm{u}\rangle
+&= \nabla_{\bm{u}}\langle\tilde{\bm{\alpha}},\bm{v}\rangle - \langle\tilde{\bm{\alpha}},\nabla_{\bm{u}}\bm{v}\rangle - \nabla_{\bm{v}}\langle\tilde{\bm{\alpha}},\bm{u}\rangle + \langle\tilde{\bm{\alpha}},\nabla_{\bm{v}}\bm{u}\rangle \nonumber \\
+&= \nabla_{\bm{u}}\langle\tilde{\bm{\alpha}},\bm{v}\rangle - \nabla_{\bm{v}}\langle\tilde{\bm{\alpha}},\bm{u}\rangle - \langle\tilde{\bm{\alpha}},[\bm{u},\bm{v}]\rangle.
+\label{eq:43.39}
+\end{align}
+This result generalizes to any tensor-valued 1-form $\bm{S}$, giving
+\begin{equation}
+\langle\bm{d}\bm{S},\bm{u}\wedge\bm{v}\rangle = \nabla_{\bm{u}}\langle\bm{S},\bm{v}\rangle - \nabla_{\bm{v}}\langle\bm{S},\bm{u}\rangle - \langle\bm{S},[\bm{u},\bm{v}]\rangle.
+\label{eq:43.40}
+\end{equation}
+For the special case at hand, involving the vector-valued 1-form $\bm{d}\bm{w}$, we use $\langle\bm{d}\bm{w},\bm{u}\rangle = \nabla_{\bm{u}}\bm{w}$ and find
+\begin{align}
+\langle\bm{d}^2\bm{w},\bm{u}\wedge\bm{v}\rangle
+&= \nabla_{\bm{u}}\nabla_{\bm{v}}\bm{w} - \nabla_{\bm{v}}\nabla_{\bm{u}}\bm{w} - \nabla_{[\bm{u},\bm{v}]}\bm{w} \nonumber \\
+&= \hat{\bm{R}}(\bm{u},\bm{v})\bm{w},
+\label{eq:43.41}
+\end{align}
+where, as before, $\hat{\bm{R}}$ is the covariant Riemann curvature operator $[\nabla_{\bm{u}},\nabla_{\bm{v}}] - \nabla_{[\bm{u},\bm{v}]}$.
+\end{example}
+
+In the electromagnetic case we examined in Example~43.3, we had $\langle\tilde{\bm{F}},\bm{u}\wedge\bm{v}\rangle = \tilde{\bm{F}}(\bm{u},\bm{v})$, allowing us to evaluate the surface integral over a closed surface. The Bianchi identity $\bm{d}\tilde{\bm{F}} = 0$ allowed us to set this to zero. In the same way, we have the equation
+\begin{equation}
+\langle\bm{d}^2\bm{w},\bm{u}\wedge\bm{v}\rangle = \hat{\bm{R}}(\bm{u},\bm{v})\bm{w},
+\label{eq:43.42}
+\end{equation}
+which allows us to do the surface integral, which we know from $\bm{d}\mathcal{R} = 0$ must be zero. This provides a coordinate version of the Bianchi identity.
+
+All that's left to do is to rerun the experiment in Example~43.3. For simplicity we work in a local inertial frame.\footnote{See Chapter~35 for a description of the local inertial frame with vanishing connection coefficients at the origin.} The contribution from the $yz$-face at $x+\Delta x$ is given by
+\begin{equation}
+\hat{\bm{R}}(\bm{e}_y,\bm{e}_z)\bm{w}\,\Delta y\,\Delta z.
+\label{eq:43.43}
+\end{equation}
+In coordinates, this is
+\begin{equation}
+R^\alpha{}_{\beta yz}(\text{at }x+\Delta x)w^\beta\,\Delta y\,\Delta z.
+\label{eq:43.44}
+\end{equation}
+The opposite face gives a similar contribution, except that the sign is reversed and we evaluate at $x$ rather than $x+\Delta x$. The combination yields
+\begin{equation}
+\frac{\partial R^\alpha{}_{\beta yz}}{\partial x}w^\beta\,\Delta x\,\Delta y\,\Delta z.
+\label{eq:43.45}
+\end{equation}
+Repeating for all of the other faces, summing, and setting equal to zero, we obtain the Bianchi identity for gravitation in component form:
+\begin{equation}
+R^{\hat{\alpha}}{}_{\hat{\beta}\hat{y}\hat{z},\hat{x}} + R^{\hat{\alpha}}{}_{\hat{\beta}\hat{z}\hat{x},\hat{y}} + R^{\hat{\alpha}}{}_{\hat{\beta}\hat{x}\hat{y},\hat{z}} = 0,
+\label{eq:43.46}
+\end{equation}
+where we've reinstated hats to stress that this is true in the local inertial frame. This valid tensor equation is also true in a general coordinate frame on using the, by now familiar, commas-go-to-semicolons rule.\footnote{That is, we have the curved-spacetime equation $R^\alpha{}_{\beta yz;x} + R^\alpha{}_{\beta zx;y} + R^\alpha{}_{\beta xy;z} = 0$.} Finally, we can generalize the cube so that it's described by any set of coordinate axes. This gives a final expression for the Bianchi identity of\footnote{In tensor notation, we can also write $R^\alpha{}_{\beta[\mu\nu;\lambda]} = 0$.}
+\begin{equation}
+R^\alpha{}_{\beta\mu\nu;\lambda} + R^\alpha{}_{\beta\nu\lambda;\mu} + R^\alpha{}_{\beta\lambda\mu;\nu} = 0.
+\label{eq:43.49}
+\end{equation}
+This is the version of the equation we used in Chapter~13.
+
+This chapter has given us a geometrical sense of where the Bianchi identity comes from, both in electromagnetism and in gravitation. There is one final link that we can make between these theories using the Bianchi identity. It is tempting to identify the Einstein field equation with the Maxwell equations, since these are the key equations of motion for both theories. However, a closer analogy can be made between the Maxwell equations and the Weyl tensor $\bm{C}$ that we met in Chapter~35.\footnote{The components of $\bm{C}$ are given by
+\begin{equation*}
+C_{\mu\nu\alpha\beta} = R_{\mu\nu\alpha\beta} - \frac{1}{2}R_{\mu\alpha}g_{\nu\beta} + \frac{1}{2}R_{\mu\beta}g_{\nu\alpha} + \frac{1}{2}R_{\nu\alpha}g_{\mu\beta} - \frac{1}{2}R_{\nu\beta}g_{\mu\alpha} + \frac{1}{6}R(g_{\mu\alpha}g_{\nu\beta} - g_{\mu\beta}g_{\nu\alpha}).
+\end{equation*}} This is examined in the next example.
+
+\begin{example}
+Since the Weyl tensor collects those parts of the Riemann tensor that do not appear in the Einstein field equation, it would seem that $\bm{C}$ represents that part of the spacetime curvature that is not generated locally by the matter distribution. The components of the Riemann tensor obey the Bianchi identity, which can be rewritten\footnote{See Exercise~43.2.} in terms of the components of $\bm{C}$ as
+\begin{equation}
+C^{\mu\nu\alpha\beta}{}_{;\beta} = J^{\mu\nu\alpha},
+\label{eq:43.51}
+\end{equation}
+where $J^{\mu\nu\alpha} = R^{\alpha[\mu;\nu]} + \frac{1}{6}g^{\alpha[\nu}R^{;\mu]}$. Since eqn~(\ref{eq:43.51}) looks so much like the Maxwell equations $F^{\alpha\beta}{}_{;\beta} = J^\alpha$, we can think of the Bianchi identity as a field equation for the Weyl tensor, telling us how matter determines curvature at other points in spacetime, just as currents determine electromagnetic field lines in other parts of spacetime.
+\end{example}
+
+In the next chapter, we turn to another important notion of classical field theory that plays a major role in modern physics: the notion of a gauge field.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Charge conservation can be written as
+\begin{equation}
+0 = \int_{\mathcal{V}} \bm{d}\star\bm{J} = \int_{\partial\mathcal{V}} \star\bm{J}.
+\label{eq:43.52}
+\end{equation}
+\item The Bianchi identity of electromagnetism is a component version of the equation $\bm{d}\tilde{\bm{F}} = 0$. The flat-space component equation reads
+\begin{equation}
+F_{\alpha\beta,\gamma} + F_{\gamma\alpha,\beta} + F_{\beta\gamma,\alpha} = 0.
+\label{eq:43.53}
+\end{equation}
+\item The gravitational Bianchi identity can be written as
+\begin{equation}
+\bm{d}\mathcal{R} = 0.
+\label{eq:43.54}
+\end{equation}
+In components, this yields a curved-space equation
+\begin{equation}
+R^\alpha{}_{\beta\mu\nu;\lambda} + R^\alpha{}_{\beta\nu\lambda;\mu} + R^\alpha{}_{\beta\lambda\mu;\nu} = 0.
+\label{eq:43.55}
+\end{equation}
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Verify that the Bianchi identity can also be written as
+\begin{equation}
+R^\alpha{}_{\beta[\mu\nu;\lambda]} = 0.
+\label{eq:43.56}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Using the contracted Bianchi identity
+\begin{equation}
+R^\alpha{}_{\lambda;\alpha} = \frac{1}{2}R_{;\lambda},
+\label{eq:43.57}
+\end{equation}
+that was derived in Chapter~13, verify that eqn~(\ref{eq:43.51}) reduces to (a contraction of) the Bianchi identity.
+\end{exercise}
+
+\begin{exercise}
+Conservation of the source of gravitational curvature is written as $\nabla\cdot\bm{T} = 0$, but it can also be written as
+\begin{equation}
+\bm{d}\star\bm{T} = 0.
+\label{eq:43.58}
+\end{equation}
+Since the Einstein equations are simply $\bm{G} = 8\pi\bm{T}$, the dual form is
+\begin{equation}
+\star\bm{G} = 8\pi\star\bm{T}.
+\label{eq:43.59}
+\end{equation}
+We shall find expressions for $\star\bm{T}$ and $\star\bm{G}$. Take the dual of the vector part of the $(1,1)$ version of $\bm{T} = T^\mu{}_\nu\bm{e}_\mu\otimes\bm{\omega}^\nu$ to show that
+\begin{equation}
+\star\bm{T} = T^{\mu\nu}(\bm{e}_\mu\otimes\mathrm{d}\tilde{\bm{\Sigma}}_\nu),
+\label{eq:43.60}
+\end{equation}
+and
+\begin{equation}
+\star\bm{G} = G^{\mu\nu}(\bm{e}_\mu\otimes\mathrm{d}\tilde{\bm{\Sigma}}_\nu),
+\label{eq:43.61}
+\end{equation}
+where $\mathrm{d}\tilde{\bm{\Sigma}}_\nu$ is the surface 3-form.
+\end{exercise}
+
+\begin{exercise}
+Recall the identity from Exercise~34.3, valid in a coordinate frame, that
+\begin{equation}
+\Gamma^\alpha{}_{\beta\alpha} = \frac{\partial}{\partial x^\beta}\ln(\sqrt{-g}).
+\label{eq:43.62}
+\end{equation}
+Use this to show that $\bm{d}\star\bm{T} = 0$, as we claimed in the previous question.
+\end{exercise}
+
+\begin{exercise}
+Show that we must have
+\begin{equation}
+\int_{\partial\mathcal{V}} \star\bm{G} = 0.
+\label{eq:43.63}
+\end{equation}
+See Misner, Thorne, and Wheeler for a discussion of the physical content of this equation.
+\end{exercise}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.68]
+    % (a) all up
+    \begin{scope}[xshift=0cm]
+        \node[font=\small] at (-0.3,2.35) {(a)};
+        \foreach \x in {0,0.7,1.4,2.1} {
+            \foreach \y in {0,0.8,1.6,2.4} {
+                \draw[-{Stealth[length=3.5pt,width=3pt]}, line width=0.7pt] (\x,\y-0.25) -- (\x,\y+0.25);
+            }
+        }
+    \end{scope}
+    % (b) all down
+    \begin{scope}[xshift=3.4cm]
+        \node[font=\small] at (-0.3,2.35) {(b)};
+        \foreach \x in {0,0.7,1.4,2.1} {
+            \foreach \y in {0,0.8,1.6,2.4} {
+                \draw[-{Stealth[length=3.5pt,width=3pt]}, line width=0.7pt] (\x,\y+0.25) -- (\x,\y-0.25);
+            }
+        }
+    \end{scope}
+\end{tikzpicture}

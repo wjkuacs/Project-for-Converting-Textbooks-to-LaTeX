@@ -1,0 +1,690 @@
+\chapter{Gravitational waves}
+\setcounter{grnote}{0}
+\label{ch:46}
+
+\begin{quote}
+\itshape ``Like as the waves make towards the pebbled shore,\\
+So do our minutes hasten to their end.''\\
+\normalfont\hfill --- William Shakespeare (1564--1616), \emph{Sonnet 60}
+\end{quote}
+
+In this chapter, we discuss the waves that can propagate as excitations of the gravitational field. These waves were predicted by Einstein in 1916 on the basis of general relativity (they had been suggested previously by Henri Poincar\'e) and have been the subject of two relatively recent Nobel prizes: the 1993 award to Hulse and Taylor whose work on binary pulsars offered indirect evidence for the waves, and the 2017 prize for Weiss, Thorne, and Barish. The latter was awarded in the wake of the direct observation (by the LIGO\footnote{LIGO stands for Laser Interferometer Gravitational-Wave Observatory.} collaboration) of gravitational waves that resulted from the merger of two black holes. We describe the LIGO experiment at the end of the chapter. We start, however, with a review of electromagnetic waves, before repeating the argument for waves in a weak gravitational field.
+
+\section{Waves in a gauge theory}
+
+We saw in Chapter~42 that, in flat spacetime with no sources, an equation of motion for the electromagnetic field can be written as\footnote{In the presence of sources, the equation is $-\partial_\nu(\partial_\mu A^\mu) + \partial^2 A_\nu = -J_\nu$.}
+\begin{equation}
+-\partial_\nu(\partial_\mu A^\mu) + \partial^2 A_\nu = 0.
+\label{eq:46.1}
+\end{equation}
+This equation tells us that the electromagnetic field has dynamics of its own, independent of the presence of electric charges. These dynamics are wave-like excitations of the field.
+
+As usual, we're free to make gauge changes $A_\mu(x) \to A_\mu(x) - \partial_\mu\chi(x)$, since such changes do not alter the dynamics of the electromagnetic field, nor the things coupled to that field.
+
+\begin{example}
+As discussed in Chapter~42, we choose the Lorenz gauge, which means we define a new, but physically equivalent, gauge field with components $A'_\mu$ which obey the constraint $\partial_\mu A'^\mu = 0$, helpfully knocking out the first term in eqn~(\ref{eq:46.1}). This leaves us with a simpler-looking equation of motion:
+\begin{equation}
+\partial^2 A'^\mu = 0,
+\label{eq:46.2}
+\end{equation}
+whose solutions are plane waves of the form\footnote{The term $k_\mu x^\mu$ is written here as $\bm{k}\cdot\bm{x}$. We also drop the prime on the field $A'^\mu$.}
+\begin{equation}
+A^\mu = \operatorname{Re}\bigl[\epsilon^\mu(\bm{k})\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}}\bigr],
+\label{eq:46.3}
+\end{equation}
+where $\omega = |\vec{k}|$ and $\operatorname{Re}[\cdot]$ reminds us to take the real part of a complex expression. However, we also saw in Chapter~42 that since the Lorenz gauge still leaves some freedom,\footnote{Recall that we can make a further shift $A'_\mu \to A''_\mu = A'_\mu - \partial_\mu\xi$ as long as $\partial^2\xi = 0$ (so that both $A'_\mu$ and $A''_\mu$ satisfy the Lorenz condition).} we could then impose the Coulomb gauge, upgrading to a new gauge field with components $A''_\mu$ where $A''_0 = 0$. With this further choice, the Lorenz condition then becomes $\vec{\nabla}\cdot\vec{A}'' = 0$, which further reduces the number of independent field components by one. This makes it clear that although the electromagnetic field has four components, the physics allows only two independent components.
+
+The equations of motion\footnote{We now focus on $A''_\mu$, so we drop the double prime from now on. We also suppress the $\operatorname{Re}[\cdot]$ notation, which is assumed for the wave solutions.} in the Lorenz gauge read $\partial^2 A^\mu = 0$, which, with $A^0 = 0$, has plane-wave solutions $\vec{A} = \vec{\epsilon}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}}$. The equation encoding the Coulomb gauge condition, $\vec{\nabla}\cdot\vec{A} = 0$, leads to
+\begin{equation}
+\vec{k}\cdot\vec{A} = \vec{k}\cdot\vec{\epsilon} = 0,
+\label{eq:46.4}
+\end{equation}
+which tells us that the direction of propagation of the wave is perpendicular to the polarization vector: the wave is transverse. For a wave propagating along $z$ with null momentum components $k^\mu = [k,0,0,k]$, the components of the electromagnetic field must be functions of the form
+\begin{equation}
+A^t = 0, \quad A^x = A^x(-\omega t + |\vec{k}|z), \quad A^y = A^y(-\omega t + |\vec{k}|z), \quad A^z = 0.
+\label{eq:46.5}
+\end{equation}
+Comparing our plane wave, we spot solutions such as $A^j = \epsilon^j(\bm{k})\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}$, for $j = x$ and $y$, with\footnote{Of course, this implies that in SI units $\omega/|\vec{k}| = c$.} $\omega/|\vec{k}| = 1$. Putting everything together, we see that two possible choices of basis polarization vectors are simply
+\begin{equation}
+\vec{\epsilon}_1(\bm{k}) = \begin{pmatrix}1\\ 0\\ 0\end{pmatrix}, \qquad \vec{\epsilon}_2(\bm{k}) = \begin{pmatrix}0\\ 1\\ 0\end{pmatrix},
+\label{eq:46.6}
+\end{equation}
+corresponding to linear polarization along $x$ or $y$, respectively. This explains, in classical terms, the propagation of light waves in the electromagnetic field.\footnote{The polarization vectors introduced here carry information about the spin state of the photon. Further aspects of the quantum-mechanical treatment are the topic of the following chapter.}
+\end{example}
+
+Now we repeat the argument for gravitation in the weak-field limit. Using the gravitational version of the Lorenz gauge $\partial^\nu\bar{h}_{\mu\nu} = 0$, we have a wave equation in the absence of sources that says\footnote{Remember that when sources are present, the key equation is $-\partial^2\bar{h}_{\mu\nu} = 16\pi T_{\mu\nu}$. We will return to this later when we put the sources back in; see eqn~(\ref{eq:46.39}).}
+\begin{equation}
+\partial^2\bar{h}_{\mu\nu} = 0.
+\label{eq:46.8}
+\end{equation}
+The good news is that this looks a lot like the wave equation for the electromagnetic field. It does, however, involve a second index, meaning that the polarizations of the fields that solve this wave equation have to be represented as square matrices, rather than simply as column vectors, as we had in the case of the electromagnetic field.
+
+Let's consider an ansatz in the form of a plane gravitational wave. This can be written as
+\begin{equation}
+\bar{h}_{\mu\nu} = \operatorname{Re}\bigl[A_{\mu\nu}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}}\bigr],
+\label{eq:46.9}
+\end{equation}
+where $\operatorname{Re}[\cdot]$ again reminds us that we must take the real part of this plane-wave solution to describe the physical amplitude of the wave.
+
+\begin{example}
+For this to work within the Lorenz gauge we require $\partial^\nu\bar{h}_{\mu\nu} = 0$, or
+\begin{equation}
+\bar{h}_{\mu\nu}{}^{,\nu} = \mathrm{i}k^\nu A_{\mu\nu}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}} = 0.
+\label{eq:46.10}
+\end{equation}
+To satisfy the field equations we must also have $\partial^2\bar{h}_{\mu\nu} = 0$ (eqn~\ref{eq:46.8}), so that
+\begin{equation}
+-k_\sigma k^\sigma A_{\mu\nu}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}} = 0.
+\label{eq:46.11}
+\end{equation}
+\end{example}
+
+As a consequence of the last example, the amplitude $A_{\mu\nu}$ and wavevector $k^\mu$ components obey two constraints:
+\begin{equation}
+A_{\alpha\mu}k^\mu = 0, \qquad \bm{k}\cdot\bm{k} = 0.
+\label{eq:46.12}
+\end{equation}
+We conclude from the second expression that the gravitational wave is null, implying that the gravitational field propagates at the speed of light.\footnote{A photon moving in the direction of the null vector $\bm{k}$ travels on $x^\mu(\lambda) = k^\mu\lambda + l^\mu$, where $l^\mu$ is constant. Dotting with $k_\mu$ and noting $\bm{k}\cdot\bm{k} = 0$ gives $k_\mu x^\mu = k_\mu l^\mu = \text{const.}$ Thus the photon and gravitational wave share constant-phase surfaces and move in lockstep at the speed of light.} From the first condition we have that the wave's amplitude is orthogonal to its direction of propagation, making it a transverse plane wave. Analogous to the electromagnetic plane wave travelling along the $z$-direction, the components of the gravitational field are given by functions
+\begin{equation}
+\begin{aligned}
+\bar{h}_{xx} &= \bar{h}_{xx}(-\omega t + |\vec{k}|z), & \bar{h}_{xy} &= \bar{h}_{yx} = \bar{h}_{xy}(-\omega t + |\vec{k}|z), \\
+\bar{h}_{yy} &= \bar{h}_{yy}(-\omega t + |\vec{k}|z), & \bar{h}_{\mu z} &= 0 \quad \text{for all }\mu.
+\end{aligned}
+\label{eq:46.15}
+\end{equation}
+Also by analogy with the plane wave, we would like to make a further choice of gauge to guarantee that $\bar{h}_{\mu 0} = 0$, and we can do exactly this, as we will see in the next section.
+
+\section{Lorenz gauge for gravitational waves}
+
+We have already chosen the Lorenz gauge to guarantee the wave equation, but, just as in the electromagnetic case, this doesn't exhaust the gauge freedom. Remembering that the gauge transformation we are considering is $x^\mu \to x^\mu + \xi^\mu$, we note by analogy with electromagnetism that we can still obey Lorenz gauge as long as we have\footnote{The analogous expression for electromagnetism was $\partial^2\xi = 0$.}
+\begin{equation}
+\partial^2\xi_\alpha = 0.
+\label{eq:46.16}
+\end{equation}
+Gravitational waves are a little more complicated than their electromagnetic cousins, so we shall proceed step by step.
+
+\begin{example}
+We choose $\xi_\alpha = B_\alpha\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}}$, so that the transformation is oscillatory in spacetime with amplitude $B_\alpha$. The usual change in $\bm{h}$ resulting from a gauge transformation is given by
+\begin{equation}
+h'_{\alpha\beta} = h_{\alpha\beta} - \xi_{\alpha,\beta} - \xi_{\beta,\alpha},
+\label{eq:46.17}
+\end{equation}
+which means, for the trace-reversed components, that
+\begin{equation}
+\bar{h}'_{\alpha\beta} = \bar{h}_{\alpha\beta} - \xi_{\alpha,\beta} - \xi_{\beta,\alpha} + \eta_{\alpha\beta}\xi^\mu{}_{,\mu}.
+\label{eq:46.18}
+\end{equation}
+Substituting the gauge choice gives a condition on the solution that
+\begin{equation}
+A'_{\alpha\beta} = A_{\alpha\beta} - \mathrm{i}(B_\alpha k_\beta + B_\beta k_\alpha - \eta_{\alpha\beta}B^\mu k_\mu).
+\label{eq:46.19}
+\end{equation}
+This satisfies our previous constraint $k^\alpha A'_{\alpha\beta} = 0$, as long as $A_{\alpha\beta}$ does too.
+\end{example}
+
+The amplitude of the transformation $B_\alpha$ is then chosen in such a way as to impose two additional simplifying conditions on the amplitude components:
+\begin{equation}
+A^\alpha{}_\alpha = 0, \qquad A_{\alpha\beta}u^\beta = 0,
+\label{eq:46.20}
+\end{equation}
+where, in the second expression, $u^\beta$ are the components of a fixed velocity. The first condition tells us that the wave is traceless, which means that, in this gauge, $h_{\mu\nu} = \bar{h}_{\mu\nu}$. The second says that the wave is orthogonal to a velocity vector $\bm{u}$. This state of affairs is known as \textbf{transverse-traceless gauge} (TT gauge).
+
+\begin{example}
+Choosing a local inertial frame in which $\bm{u} = (1,0,0,0)$, we have from $A_{\alpha\beta}u^\beta = 0$ (eqn~\ref{eq:46.20}) that all $A_{\alpha 0} = 0$. Combining this with the transversality condition $A_{\alpha\mu}k^\mu = 0$ (for a wave propagating along $z$), symmetry $A_{\alpha\beta} = A_{\beta\alpha}$, and tracelessness $A_{xx} + A_{yy} = 0$, we obtain
+\begin{equation}
+A_{\alpha\beta} =
+\begin{pmatrix}
+0 & 0 & 0 & 0 \\
+0 & A_{xx} & A_{xy} & 0 \\
+0 & A_{xy} & -A_{xx} & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}.
+\label{eq:46.21}
+\end{equation}
+We then have a simplified solution to the wave equation $\bar{h}_{\alpha\beta} = A_{\alpha\beta}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}}$, with $\omega = |\vec{k}|$. Remembering that $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$, and also that $\bar{h}_{\mu\nu} = h_{\mu\nu}$ with our choice of gauge, we deduce that this solution results in a metric line element
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \bigl(1 + A_{xx}\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}\bigr)\mathrm{d}x^2 + 2A_{xy}\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}\mathrm{d}x\,\mathrm{d}y + \bigl(1 - A_{xx}\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}\bigr)\mathrm{d}y^2 + \mathrm{d}z^2.
+\label{eq:46.22}
+\end{equation}
+The two independent solutions represented here can be disentangled as follows. If $A_{xy} = 0$, then our metric reduces to
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \bigl(1 + A_{xx}\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}\bigr)\mathrm{d}x^2 + \bigl(1 - A_{xx}\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}\bigr)\mathrm{d}y^2 + \mathrm{d}z^2.
+\label{eq:46.23}
+\end{equation}
+On the other hand, if $A_{xx} = 0$, our metric reduces to
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{d}x^2 + 2A_{xy}\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}\mathrm{d}x\,\mathrm{d}y + \mathrm{d}y^2 + \mathrm{d}z^2.
+\label{eq:46.24}
+\end{equation}
+Each of these solutions represents a plane gravitational wave, and eqns~(\ref{eq:46.23}) and~(\ref{eq:46.24}) are related to one another by a $45^\circ$ rotation.
+\end{example}
+
+The metric line element has oscillatory terms in it, but what does this mean? Does this mean that individual masses suspended in space will bob up and down as a gravitational wave goes past, just like boats on the ocean do when ocean waves go past? It's a bit more complicated than that, as shown in the next example.
+
+\begin{example}
+Place a test mass at rest at the origin. Its velocity is then $\dot{x}^\mu = (1,0,0,0)$. The geodesic equation is $\ddot{x}^\mu + \Gamma^\mu{}_{\alpha\beta}\dot{x}^\alpha\dot{x}^\beta = 0$, so that
+\begin{equation}
+\ddot{x}^i + \Gamma^i{}_{00}\dot{x}^0\dot{x}^0 = \ddot{x}^i + \Gamma^i{}_{00} = 0.
+\label{eq:46.25}
+\end{equation}
+However, for a gravitational wave we must have $\Gamma^i{}_{00} = 0$ since $\Gamma^i{}_{ab} = \frac{1}{2}\eta^{ic}(\partial_a h_{cb} + \partial_b h_{ca} - \partial_c h_{ab}) = 0$ because $h_{0a} = 0$. This implies that $\ddot{x}^i = 0$ so that the particle doesn't move. Oh dear; this is not what we wanted!
+\end{example}
+
+However, the fact that the \emph{coordinate} of our test mass does not change as the gravitational wave rolls past does not mean anything. By now, we have learned to be suspicious of coordinates which can be chosen in lots of different ways. We know the metric line element does oscillate, so for example if we put a first test mass at the origin and a second test mass displaced a distance $L$ in the $x$-direction, then the proper distance between them is
+\begin{equation}
+\int_0^L \sqrt{g_{xx}}\,\mathrm{d}x = \operatorname{Re}\!\left[L\sqrt{1 + A_{xx}\mathrm{e}^{-\mathrm{i}(\omega t - |\vec{k}|z)}}\right] \approx L + \frac{LA_{xx}}{2}\cos(\omega t - |\vec{k}|z).
+\label{eq:46.26}
+\end{equation}
+Happily this does oscillate and also suggests a method of detecting gravitational-wave signals by measuring the distance between pairs of masses as a function of time.
+
+We can therefore understand gravitational waves by assessing their influence on groups of tiny test masses. Let's examine in more detail the geodesic deviation of a set of particles. Geodesic deviation is described by the equation
+\begin{equation}
+\frac{\mathrm{D}^2\bm{n}}{\mathrm{d}\tau^2} + \bm{R}(,\bm{u},\bm{n},\bm{u}) = 0,
+\label{eq:46.27}
+\end{equation}
+where $\bm{n}$ is the separation vector of the particles and the velocity $\bm{u}$ is tangent to the world lines formed by the geodesics. We will work in the local frame of the particles, amounting to a choice of the components of $\bm{u}$ as $u^\mu = (1,0,0,0)$, so all we need to do is compute the relevant components of $\bm{R}$ from the components of the $\bm{h}$-field.
+
+\begin{example}
+With our choice of $\bm{u}$ the geodesic deviation expression becomes the component equation
+\begin{equation}
+\frac{\mathrm{D}^2 n^\mu}{\mathrm{d}\tau^2} = -R^\mu{}_{0\alpha 0}n^\alpha.
+\label{eq:46.28}
+\end{equation}
+For simplicity, let's choose $\bm{n}$ to initially have components $n^\mu = (0,a,0,0)$, implying that the two masses are separated by the spacelike interval $a$ at the start of the motion. From the last chapter, we have that
+\begin{equation}
+R_{\alpha\beta\mu\nu} = \frac{1}{2}(h_{\alpha\nu,\beta\mu} - h_{\alpha\mu,\beta\nu} + h_{\beta\mu,\alpha\nu} - h_{\beta\nu,\alpha\mu}).
+\label{eq:46.29}
+\end{equation}
+Recalling also that we raise and lower indices in the weak-field limit using $\eta_{\mu\nu} = \operatorname{diag}(-1,1,1,1)$, we find that the components of the Riemann tensor relevant to the geodesic deviation equation become
+\begin{equation}
+\begin{aligned}
+R^x{}_{0x0} &= R_{x0x0} = -\frac{1}{2}\frac{\partial^2 h_{xx}}{\partial t^2}, \\
+R^y{}_{0x0} &= R_{y0x0} = -\frac{1}{2}\frac{\partial^2 h_{xy}}{\partial t^2}, \\
+R^y{}_{0y0} &= R_{y0y0} = -\frac{1}{2}\frac{\partial^2 h_{yy}}{\partial t^2} = -R^x{}_{0x0}.
+\end{aligned}
+\label{eq:46.30}
+\end{equation}
+A further simplification is that, to first order in $h_{\mu\nu}$, we can make the replacement $\tau = t$. This means that the separation vector of two particles originally separated along the $x$-direction by an interval $a$ obeys the equations of motion
+\begin{equation}
+\frac{\partial^2 n^x}{\partial t^2} = \frac{1}{2}a\frac{\partial^2 h_{xx}}{\partial t^2}, \qquad \frac{\partial^2 n^y}{\partial t^2} = \frac{1}{2}a\frac{\partial^2 h_{xy}}{\partial t^2}.
+\label{eq:46.31}
+\end{equation}
+By the same token, two particles initially separated along $y$ by a spacelike interval $a$ obey
+\begin{equation}
+\frac{\partial^2 n^y}{\partial t^2} = -\frac{1}{2}a\frac{\partial^2 h_{xx}}{\partial t^2}, \qquad \frac{\partial^2 n^x}{\partial t^2} = \frac{1}{2}a\frac{\partial^2 h_{xy}}{\partial t^2}.
+\label{eq:46.32}
+\end{equation}
+On integrating these differential equations twice, we find that the separation $n^i$ of particles can be described in terms of the components of the $\bm{h}$-field in transverse-traceless gauge by writing
+\begin{equation}
+n^i = \frac{1}{2}h_{ij}^{\mathrm{TT}}x^j,
+\label{eq:46.33}
+\end{equation}
+where $h_{xx}^{\mathrm{TT}} = -h_{yy}^{\mathrm{TT}} = h_+$ and $h_{xy}^{\mathrm{TT}} = h_{yx}^{\mathrm{TT}} = h_\times$.
+\end{example}
+
+\mfig{figures/tikz/fig46_1.tex}{Polarizations of gravitational waves. (a) Circle of masses. (b) The $+$ polarization. (c) The $\times$ polarization.}{fig:46.1}
+
+The equations from the previous example allow us to understand the polarization of the gravitational waves as causing motion of particles arranged in a circle in Fig.~\ref{fig:46.1}(a). If the waves have $h_{xy} = 0$ and $h_{xx} \neq 0$, then the pattern of displacements corresponds to that shown in Fig.~\ref{fig:46.1}(b), with the masses moving along the $x$ and $y$ directions out of phase by $180^\circ$. This is sometimes called the \textbf{$+$ polarization}. If, instead, we have $h_{xx} = 0$ and $h_{xy} \neq 0$, then the pattern of displacements is that shown in Fig.~\ref{fig:46.1}(c). This is simply the pattern from Fig.~\ref{fig:46.1}(b) rotated by $45^\circ$, hence the name: \textbf{$\times$ polarization}. Notice how the two different polarizations are related by a $45^\circ$ rotation,\footnote{As we found in Example~46.4.} unlike the two electromagnetic linear polarizations, which are related by a $90^\circ$ rotation. This is a consequence of the tensorial nature of the $(0,2)$ gravitational $\bm{h}$-field, as opposed to the 1-form field $\tilde{\bm{A}}$ that expresses electromagnetism.
+
+\mfig{figures/tikz/fig46_2.tex}{Quadrupolar field lines representing the accelerations produced by a gravitational wave (a) with the $+$ polarization and (b) with the $\times$ polarization.}{fig:46.2}
+
+\begin{example}
+We can define the tidal field $\bm{\mathcal{E}}$ with components $\mathcal{E}_{ij} = R_{0i0j}$, which can be written in terms of the two possible polarizations of the waves as
+\begin{align}
+\bm{\mathcal{E}} &= -\frac{1}{2}\ddot{\bm{h}}^{\mathrm{TT}} \nonumber \\
+&= -\frac{1}{2}(\ddot{h}_+\bm{e}_+ + \ddot{h}_\times\bm{e}_\times),
+\label{eq:46.34}
+\end{align}
+where
+\begin{equation}
+\bm{e}_+ = \bm{e}_x\otimes\bm{e}_x - \bm{e}_y\otimes\bm{e}_y
+\label{eq:46.35}
+\end{equation}
+and
+\begin{equation}
+\bm{e}_\times = \bm{e}_x\otimes\bm{e}_y + \bm{e}_y\otimes\bm{e}_x
+\label{eq:46.36}
+\end{equation}
+are polarization tensors.
+\end{example}
+
+We can also depict the two polarizations by looking at the accelerations produced by the field. This is shown in the diagrams in Fig.~\ref{fig:46.2}, where the field lines represent the acceleration field $\mathrm{D}^2\bm{n}/\mathrm{d}\tau^2$. The four diagrams display the field at different points in the wave cycle for the two polarizations. The field diagrams are reminiscent of the magnetic field from a quadrupolar magnet. In fact these indeed represent quadrupolar fields.
+
+\begin{example}
+\textbf{(i) Electromagnetic waves:} In the study of electromagnetic radiation, the multipole expansion of a source is a useful technique. Consider some object sitting in empty space, and assume it is made up of various charges, perhaps both positive and negative. The multipole expansion involves writing the charge distribution of this bounded object at a particular instant in time as a sum of terms of increasing complexity: monopole, dipole, quadrupole, etc. To get electromagnetic radiation out of this object the charges have to accelerate. We cannot vary the total charge (the monopole moment), because charge is conserved. The lowest-order oscillating moment is therefore the electric dipole moment, which is how radio transmitters work.
+
+\textbf{(ii) Gravitational waves:} In the context of gravitation, we can consider an analogous multipole expansion of the mass distribution of an array of masses $m_i$ at positions $\vec{x}_i$. (For simplicity, we put the origin of our coordinates at the centre of mass of this distribution.) The monopole contribution is the total mass $\sum_i m_i$ (zeroth mass moment $\mathcal{I}_0$), which is constant owing to mass conservation. The dipole moment (first mass moment $\mathcal{I}_1$) is given by $\sum_i m_i\vec{x}_i$, which is constant because of momentum conservation. The gravitational analogue of the magnetic dipole moment is the angular momentum $\vec{L} = \sum_i m_i(\vec{x}_i\times\dot{\vec{x}}_i)$, which is conserved because of angular momentum conservation. This implies that the lowest-order contribution to gravitational radiation can only be from the next term: the \textbf{quadrupolar} field.
+
+In expanding the metric close to the source in the weak-field regime, the $00$ component can be expanded as a sum of the mass moments:
+\begin{equation}
+g_{00} = -1 + a_0\frac{\mathcal{I}_0}{r} + a_1\frac{\mathcal{I}_1}{r^2} + a_2\frac{\mathcal{I}_2}{r^3} + \cdots,
+\label{eq:46.37}
+\end{equation}
+where $\mathcal{I}_\ell$ is the $\ell$th mass moment and $a_i$ are constants. Similarly, the $0j$ components of the metric can be expanded in terms of the current moments:
+\begin{equation}
+g_{0j} = b_1\frac{\mathcal{S}_1}{r^2} + b_2\frac{\mathcal{S}_2}{r^3} + \cdots,
+\label{eq:46.38}
+\end{equation}
+where $\mathcal{S}_\ell$ are current moments and $b_i$ are constants. On dimensional grounds, $\mathcal{I}_\ell \propto ML^\ell$ and $\mathcal{S}_\ell \propto MvL^\ell$. We infer that the leading-order time-varying contribution is from the quadrupolar mass term $\mathcal{I}_2$, with the other terms contributing higher-order corrections.
+\end{example}
+
+\section{Quadrupolar radiation}
+
+We will now derive a description of the quadrupolar radiation directly. We rewrite our wave equation with a source of radiation, so that
+\begin{equation}
+-\partial^2\bar{h}_{\mu\nu} = 16\pi G T_{\mu\nu},
+\label{eq:46.39}
+\end{equation}
+where the factor of $G$ has been restored. By analogy with the electromagnetic case,\footnote{In electromagnetism, $-\partial^2 A_\mu = \mu_0 J_\mu$ has the retarded solution $A_\mu(t,\vec{x}) = \frac{\mu_0}{4\pi}\int \mathrm{d}^3y\,\frac{J_\mu(t-|\vec{x}-\vec{y}|,\vec{y})}{|\vec{x}-\vec{y}|}$.} we can write down the solution to this weak-field gravitation equation:
+\begin{equation}
+\bar{h}_{\mu\nu}(t,\vec{x}) = 4G\int \mathrm{d}^3y\,\frac{T_{\mu\nu}(t-|\vec{x}-\vec{y}|,\vec{y})}{|\vec{x}-\vec{y}|}.
+\label{eq:46.41}
+\end{equation}
+Assuming that the source is compact, concentrated in a small region a distance $R$ away, the spatial components $\bar{h}_{ij}$ are given by
+\begin{equation}
+\bar{h}_{ij}(t) \approx \frac{4G}{R}\int_\Sigma \mathrm{d}^3y\,T_{ij}(t-R,\vec{y}).
+\label{eq:46.42}
+\end{equation}
+Using the conservation law $\partial_\mu T^{\mu\nu} = 0$, we can rewrite eqn~(\ref{eq:46.42}) as\footnote{This is worked out in detail in Exercise~46.3.}
+\begin{equation}
+\bar{h}_{ij}(t) \approx \frac{2G}{R}\partial_0^2\int_\Sigma \mathrm{d}^3y\,y_i y_j T^{00}(t-R,\vec{y}).
+\label{eq:46.43}
+\end{equation}
+The integral is just the second moment of the mass distribution, which is (in energy units) the moment of inertia tensor $I_{ij}$, so we can write this equation in the simple form
+\begin{equation}
+\bar{h}_{ij}(t) \approx \frac{2G}{R}\ddot{I}_{ij}(t-R).
+\label{eq:46.44}
+\end{equation}
+This is known as the \textbf{Einstein quadrupole formula}.\footnote{Restoring the factors of $c$, one writes $\bar{h}_{ij}(t) \approx \frac{2G}{c^4 R}\ddot{I}_{ij}(t - R/c)$, where $I_{ij}$ is in mass units.} Note that the moment of inertia tensor $I_{ij} = \int_\Sigma \mathrm{d}^3y\,\rho\,y_i y_j$ differs from the quadrupole moment $Q_{ij} = \int_\Sigma \mathrm{d}^3y\,\rho(y_i y_j - \frac{1}{3}r^2\delta_{ij}) = I_{ij} - \frac{1}{3}\delta_{ij}\operatorname{Tr}I$ solely by its trace. Since we are working in the transverse-traceless gauge, we are insensitive to the trace and hence we can think of the moment of inertia as a quadrupole moment.
+
+\begin{example}
+Let's put some numbers in to see how big an effect this could be. With a source at a distance $R = 100\,\mathrm{Mpc}$ away from us, consisting of two black holes each of mass $M = 30M_\odot$ orbiting each other with $f = \omega/(2\pi) = 10\,\mathrm{Hz}$ and separated by $2a = 200\,\mathrm{km}$, using $\ddot{I} \approx 4Ma^2\omega^2$ then
+\begin{equation}
+|\bar{h}| \approx \frac{2G}{c^4 R}4Ma^2\omega^2 = \frac{32\pi^2 GMa^2 f^2}{c^4 R} \approx 5\times 10^{-21}.
+\label{eq:46.46}
+\end{equation}
+This will be a small effect!
+\end{example}
+
+The value of $\bar{h} \approx 10^{-21}$ is very small, and much tinier even than the Newtonian potential on the surface of the Earth, where $|h_{00}| = 2GM_\oplus/(R_\oplus c^2) \approx 10^{-9}$, and this highlights an issue with our approach so far. The gravitational waves that are detected in experiments to date have frequencies in the tens of Hz to a few kHz range and consequently have wavelengths (tens to thousands of km) which are short compared to a terrestrial scale. These ripples in spacetime are superimposed on a larger, more slowly varying background due to astrophysical objects (including the Earth!). We have described the waves using a metric $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$, expanding around flat spacetime, whereas we really should write something like
+\begin{equation}
+g_{\mu\nu} = g_{\mu\nu}^{\mathrm{b}} + h_{\mu\nu},
+\label{eq:46.47}
+\end{equation}
+where $g_{\mu\nu}^{\mathrm{b}}$ describes some background curved metric. Moreover, gravitational waves carry energy and momentum and so this also acts as a source of curvature of spacetime. Our linearized theory has ignored this effect, and one way of including this is to say that our linearized Einstein tensor $G_{\mu\nu}^{(1)}$ is modified to
+\begin{equation}
+G_{\mu\nu}^{(1)} = 8\pi(T_{\mu\nu} + t_{\mu\nu}),
+\label{eq:46.48}
+\end{equation}
+where $T_{\mu\nu}$ is due to matter and $t_{\mu\nu}$ is due to the effect of the gravitational field itself. Our exact Einstein equation is
+\begin{equation}
+G_{\mu\nu} = 8\pi T_{\mu\nu},
+\label{eq:46.49}
+\end{equation}
+where the exact Einstein tensor is written as
+\begin{equation}
+G_{\mu\nu} \equiv G_{\mu\nu}^{(1)} + G_{\mu\nu}^{(2)} + \cdots,
+\label{eq:46.50}
+\end{equation}
+where the sum is over a linear term $G_{\mu\nu}^{(1)}$, a quadratic term $G_{\mu\nu}^{(2)}$, etc. Truncating at the quadratic term gives
+\begin{equation}
+t_{\mu\nu} = -\frac{1}{8\pi}G_{\mu\nu}^{(2)}.
+\label{eq:46.51}
+\end{equation}
+It turns out that this quantity is not gauge-invariant, and you probably wouldn't expect it to be.\footnote{After all, the energy-momentum of the gravitational field has no real meaning locally since you can always transform to a freely falling frame and gravity disappears.} The trick is to average this quantity over a region of spacetime that is spatially larger than the wavelength of a gravitational wave and temporally larger than the reciprocal of a gravitational-wave frequency. Thus, we arrive at
+\begin{equation}
+t_{\mu\nu} = -\frac{c^4}{8\pi G}\langle G_{\mu\nu}^{(2)}\rangle,
+\label{eq:46.52}
+\end{equation}
+where the angle brackets denote this averaging process and we have restored the factors of $G$ and $c$.
+
+\section{Radiated energy and power}
+
+The evaluation of the expansion in eqn~(\ref{eq:46.52}) is rather tedious,\footnote{The calculation is laid out in detail in Exercise~46.2.} but in the transverse-traceless gauge it produces the rather pleasing result
+\begin{equation}
+t_{\mu\nu} = \frac{c^4}{32\pi G}\langle\partial_\mu h_{\alpha\beta}^{\mathrm{TT}}\,\partial_\nu h_{\mathrm{TT}}^{\alpha\beta}\rangle.
+\label{eq:46.53}
+\end{equation}
+In particular, the energy density is given by\footnote{When focusing on spatial indices, the distinction between up and down indices is unnecessary, so we write $\langle\dddot{I}_{ij}^{\mathrm{TT}}\dddot{I}_{ij}^{\mathrm{TT}}\rangle$ with the Einstein summation convention still in force.}
+\begin{equation}
+t_{00} = \frac{c^4}{32\pi G}\langle\partial_0 h_{\alpha\beta}^{\mathrm{TT}}\,\partial_0 h_{\mathrm{TT}}^{\alpha\beta}\rangle = \frac{G}{8\pi c^6 R^2}\langle\dddot{I}_{ij}^{\mathrm{TT}}\dddot{I}_{ij}^{\mathrm{TT}}\rangle,
+\label{eq:46.54}
+\end{equation}
+where we have used the Einstein quadrupole formula, eqn~(\ref{eq:46.44}). We can work out the total flux of power from our source, namely the energy passing per second through a spherical surface of radius $R$, using the fact that the energy inside a volume $V$ is $\int \mathrm{d}^3x\,T^{00}$, so that
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}t}\int \mathrm{d}^3x\,T^{00} = \int \mathrm{d}^3x\,\partial_t T^{00} = -c\int \mathrm{d}^3x\,\partial_i T^{0i},
+\label{eq:46.55}
+\end{equation}
+where we have used $\partial_\mu T^{\mu\nu} = 0$ and $\partial_t = c\partial_0$. The energy carried by the gravitational wave is the negative of this, so together with Stokes' theorem we have
+\begin{equation}
+\frac{\mathrm{d}E}{\mathrm{d}t} = c\int_S T^{0i}\,\mathrm{d}\Sigma_i = cR^2\int T^{0r}\,\mathrm{d}\Omega,
+\label{eq:46.56}
+\end{equation}
+where the final result is an integral over solid angle. Using $t^{0r} = t^{00}$ (since $\bar{h}_{ij}$ is a function of $t - R/c$, so $\partial_r\bar{h}_{ij} = -\partial_0\bar{h}_{ij} = \partial^0\bar{h}_{ij}$), the rate of change of energy carried away by gravitational waves is
+\begin{equation}
+\frac{\mathrm{d}E}{\mathrm{d}t} = cR^2\int_\Omega t^{00}\,\mathrm{d}\Omega = \frac{G}{8\pi c^5}\int_\Omega \langle\dddot{I}_{ij}^{\mathrm{TT}}\dddot{I}_{ij}^{\mathrm{TT}}\rangle\,\mathrm{d}\Omega.
+\label{eq:46.58}
+\end{equation}
+To evaluate this, we can use the identity\footnote{See Exercise~46.5(d).}
+\begin{equation}
+M_{ij}^{\mathrm{TT}}M_{ij}^{\mathrm{TT}} = M_{ij}M_{ij} - 2n_a n_b M_{ia}M_{ib} + \frac{1}{2}n_a n_b n_c n_d M_{ab}M_{cd}.
+\label{eq:46.59}
+\end{equation}
+The integral evaluates\footnote{See Exercise~46.5(e). A spherically symmetric source has zero $\langle\dddot{I}_{ij}\dddot{I}_{ij}\rangle$ and will not emit gravitational waves.} to
+\begin{equation}
+\frac{\mathrm{d}E}{\mathrm{d}t} = \frac{G}{5c^5}\langle\dddot{I}_{ij}\dddot{I}_{ij}\rangle.
+\label{eq:46.60}
+\end{equation}
+The prefactor $G/(5c^5)$ is extremely small, and hence most potential sources of gravitational radiation produce very weak emitted power.
+
+\begin{example}
+Returning to the numbers in Example~46.9,\footnote{As shown in Exercise~46.4, the radiated power for ordinary orbiting systems is tiny. High-frequency signals from coalescing black holes or neutron stars are needed because $L \propto \omega^6$.} we estimate (using $\langle\dddot{I}_{ij}\dddot{I}_{ij}\rangle = 128M^2 a^4\omega^6$, from Exercise~46.6) that the gravitational luminosity $L$ of our binary black-hole system is
+\begin{equation}
+L = \frac{128G}{5c^5}M^2 a^4\omega^6 \approx 10^{47}\,\mathrm{W},
+\label{eq:46.61}
+\end{equation}
+although the power flux on Earth works out to be less than $1\,\mathrm{mW}\,\mathrm{m}^{-2}$.
+\end{example}
+
+One can also show that not only is energy carried away by gravitational waves but also angular momentum. By analogy with eqn~(\ref{eq:46.56}), the rate of change of angular momentum is given by
+\begin{equation}
+\frac{\mathrm{d}J_i}{\mathrm{d}t} = -\int_S \varepsilon_{ijk}x^j T^{km}\,\mathrm{d}\Sigma_m,
+\label{eq:46.62}
+\end{equation}
+and this can be used to show that the rate of change of angular momentum carried by the waves from the source is\footnote{The derivation is in Maggiore, Section~3.3.3. Note that this expression implies that angular momentum will not be emitted if the source is axisymmetric.}
+\begin{equation}
+\frac{\mathrm{d}J^i}{\mathrm{d}t} = \frac{2G}{5c^5}\varepsilon_{ijk}\langle\ddot{I}_{j\ell}\dddot{I}_{k\ell}\rangle.
+\label{eq:46.63}
+\end{equation}
+For both eqn~(\ref{eq:46.60}) and eqn~(\ref{eq:46.63}), the quantities are evaluated at the retarded time $t_{\mathrm{r}} = t - R/c$.
+
+\mfig{figures/tikz/fig46_3.tex}{The orbital decay of the Hulse--Taylor binary pulsar system PSR~B1913+16, together with the prediction from general relativity (schematic curve based on Weisberg and Huang, \emph{ApJ} 829, 55, 2016).}{fig:46.3}
+
+\begin{example}
+An orbiting pair of black holes has a gravitational-wave luminosity $L = \frac{128G}{5c^5}M^2 a^4\omega^6$, while the two objects (assuming Newtonian mechanics holds) have gravitational potential energy $-GM^2/(2a)$ and kinetic energy $2\times\frac{1}{2}Mv^2 = GM^2/(4a)$, so the total energy is $E = -GM^2/(4a) = -Ma^2\omega^2$ and
+\begin{equation}
+\omega = \sqrt{\frac{GM}{4a^3}}.
+\label{eq:46.64}
+\end{equation}
+This allows us to rearrange eqn~(\ref{eq:46.61}) to give
+\begin{equation}
+L = \frac{\mathrm{d}E}{\mathrm{d}t} = \frac{128G}{5c^5}M^2 a^4\omega^6 = \frac{2}{5}\frac{G^4 M^5}{a^5 c^5}.
+\label{eq:46.65}
+\end{equation}
+Expressing $a$ in terms of the orbital period $P = 2\pi/\omega$ gives
+\begin{equation}
+E = -\left(\frac{G^2 M^5 \pi^2}{4}\right)^{1/3}P^{-2/3},
+\label{eq:46.66}
+\end{equation}
+and hence the rate of change of orbital period is
+\begin{equation}
+\frac{\mathrm{d}P}{\mathrm{d}t} = -\frac{3}{2}\frac{P}{E}\frac{\mathrm{d}E}{\mathrm{d}t},
+\label{eq:46.67}
+\end{equation}
+so that using eqn~(\ref{eq:46.65}) we have
+\begin{equation}
+\frac{\mathrm{d}P}{\mathrm{d}t} = -\frac{3}{5}4^{11/3}\pi^{8/3}\left(\frac{GM}{P}\right)^{5/3}.
+\label{eq:46.68}
+\end{equation}
+\end{example}
+
+Note that the two orbiting black holes are in a bound state so that the total energy $E$ is negative. Therefore, when energy is lost via emission of gravitational waves, the energy becomes more negative and $|E|$ increases. This causes the orbital period $P$ to decrease (hence the minus sign in eqn~\ref{eq:46.68}) and the orbiting becomes faster. This speed-up of the orbital motion (`spin-up') was observed in a binary pulsar system in 1974 by Hulse and Taylor and was the first (indirect) discovery of gravitational waves (see Fig.~\ref{fig:46.3}). We receive radio emission only from one of the pulsars (which has a $59\,\mathrm{ms}$ period), and the Doppler shift allows us to measure the orbital period of about $7.75\,\mathrm{hours}$ and its slow decrease of around $76.5\,\mu\mathrm{s}\,\mathrm{yr}^{-1}$.
+
+As $|E|$ increases, the two objects get closer together and $a$ decreases. From eqn~(\ref{eq:46.63}), the only non-zero component of angular-momentum loss is perpendicular to the orbital plane:\footnote{See Exercise~46.7.}
+\begin{equation}
+\frac{\mathrm{d}J^z}{\mathrm{d}t} = \frac{128GM^2 a^4\omega^5}{5c^5} = \frac{4G^{7/2}M^{9/2}}{5a^{7/2}c^5}.
+\label{eq:46.69}
+\end{equation}
+The angular momentum of our orbiting pair is $J = 2Ma^2\omega = \sqrt{GMa^3} = -2E/\omega$. Eliminating $a$ and $\omega$ gives $E = -G^2 M^5/(4J^2)$, hence $\mathrm{d}J/\mathrm{d}t = -(J/2E)\mathrm{d}E/\mathrm{d}t$, yielding
+\begin{equation}
+\frac{\mathrm{d}J}{\mathrm{d}t} = -\frac{4G^{7/2}M^{9/2}}{5a^{7/2}c^5},
+\label{eq:46.70}
+\end{equation}
+in agreement with eqn~(\ref{eq:46.69}).
+
+Our treatment has assumed Newtonian dynamics and linearized gravity. Here we encounter a big difference with electromagnetism: the photon has no charge, so there is no nonlinear effect in free space. For gravity, gravitational waves carry energy, which is itself a source of gravity; thus, the theory is inherently nonlinear. We take a brief moment in the next section to examine an exact nonlinear solution.
+
+\section{An exact solution}
+
+So far we have only examined gravitational waves in the linear approximation. Will they survive in the exact, nonlinear theory? We can show that they do.
+
+We argued in Section~46.2 that solutions are functions of $\phi = (-\omega t + kz)$ with $\omega = |k|$. Since gravitational waves are null, it is useful to work in light-cone coordinates $u = t - z$ and $v = t + z$, in which the Minkowski line element is
+\begin{equation}
+\mathrm{d}s^2 = \eta_{\mu\nu}\,\mathrm{d}x^\mu\,\mathrm{d}x^\nu = -\mathrm{d}u\,\mathrm{d}v + \mathrm{d}x^2 + \mathrm{d}y^2.
+\label{eq:46.71}
+\end{equation}
+We can therefore look for an exact, wavelike solution to the Einstein field equation with metric
+\begin{equation}
+\mathrm{d}s^2 = (\eta_{\mu\nu} + h_{\mu\nu})\,\mathrm{d}x^\mu\,\mathrm{d}x^\nu = -\mathrm{d}u\,\mathrm{d}v + F(u)^2\,\mathrm{d}x^2 + G(u)^2\,\mathrm{d}y^2,
+\label{eq:46.72}
+\end{equation}
+where $F$ and $G$ are functions to be determined by the Einstein equation.
+
+\begin{example}
+Using the metric from this line element, the non-zero connection coefficients and Riemann components are
+\begin{equation}
+\Gamma^x{}_{xu} = \frac{1}{F}\frac{\partial F}{\partial u}, \quad \Gamma^y{}_{yu} = \frac{1}{G}\frac{\partial G}{\partial u}, \quad \Gamma^v{}_{xx} = 2F\frac{\partial F}{\partial u}, \quad \Gamma^v{}_{yy} = 2G\frac{\partial G}{\partial u},
+\label{eq:46.73}
+\end{equation}
+and
+\begin{equation}
+R^x{}_{uxu} = -\frac{1}{F}\frac{\partial^2 F}{\partial u^2}, \qquad R^y{}_{uyu} = -\frac{1}{G}\frac{\partial^2 G}{\partial u^2}.
+\label{eq:46.74}
+\end{equation}
+The vacuum Einstein equation is therefore
+\begin{equation}
+\frac{1}{F}\frac{\partial^2 F}{\partial u^2} + \frac{1}{G}\frac{\partial^2 G}{\partial u^2} = 0.
+\label{eq:46.75}
+\end{equation}
+If $F(u) = 1 + \varepsilon(u)$, where $\varepsilon(u)$ is assumed small, then eqn~(\ref{eq:46.75}) is approximately solved by $G(u) = 1 - \varepsilon(u)$, since
+\begin{equation}
+\frac{\varepsilon''(u)}{1+\varepsilon(u)} - \frac{\varepsilon''(u)}{1-\varepsilon(u)} \approx \varepsilon''(u)[1 - \varepsilon(u) + \cdots] - \varepsilon''(u)[1 + \varepsilon(u) + \cdots] \approx 0.
+\label{eq:46.76}
+\end{equation}
+Since in this case we have $h_{xx} = 2\varepsilon(u)$ and $h_{yy} = -2\varepsilon(u)$, this is just the case shown in Fig.~\ref{fig:46.1}(b) of a $+$-polarized wave.
+\end{example}
+
+We conclude that the exact, nonlinear case supports solutions similar to the ones found for the linear, weak-field theory.
+
+\section{The discovery of gravitational waves}
+
+Gravitational waves were for a hundred years detected only indirectly via the binary pulsar spin-up, until ground-based laser interferometers achieved the sensitivity required to probe the high-frequency portion of the gravitational-wave spectrum from about $10\,\mathrm{Hz}$ to over $10\,\mathrm{kHz}$, dominated by coalescing black holes and neutron stars.
+
+\mfig{figures/tikz/fig46_4.tex}{(a) A schematic of a gravitational-wave detector. (b,c) The gravitational wave's effect on a test-mass system and its corresponding effect on the arms of the interferometer.}{fig:46.4}
+
+The idea is to detect the quadrupolar oscillations of mirrored test masses using a Michelson\footnote{Albert A.~Michelson (1852--1931).} interferometer in the $xy$-plane, as shown in Fig.~\ref{fig:46.4}. Laser light is split by a beam-splitting mirror and travels along the two arms of the interferometer. The lengths of the arms are defined by mirrored masses, which reflect the light back to where the beams are recombined and detected via a photodetector. Even for merging neutron stars or collapsing supernovae, we only expect fractional changes in displacement of order $10^{-21}$.
+
+\begin{example}
+The intensity at the photodetector is determined by the phase shift between the light combined from each arm. Taking the arms to have lengths $L_x$ and $L_y$ varying by $\delta x$ and $\delta y$, the phase shift is $\Delta\phi = \omega_0(2\delta y - 2\delta x)$, where $\omega_0$ is the laser frequency. Using eqn~(\ref{eq:46.33}), we can write (in units with $\omega_0 = 1$)
+\begin{equation}
+\Delta\phi(t) = (L_x + L_y)h_+(t).
+\label{eq:46.77}
+\end{equation}
+Assuming the arms are roughly the same length $L$, the measured intensity shift is
+\begin{equation}
+I \propto \Delta\phi(t) \approx 2Lh_+(t).
+\label{eq:46.78}
+\end{equation}
+We conclude that the length of the arms must be maximized to have a chance of seeing the effect.
+\end{example}
+
+LIGO comprises two identical detectors: one in Livingston, Louisiana and one in Hanford, Washington. The arms of the interferometers are $4\,\mathrm{km}$ in length (compared to $1.3\,\mathrm{m}$ in the Michelson--Morley experiment), with Fabry--P\'erot cavities increasing the effective optical path length to $\approx 1200\,\mathrm{km}$. The merger of two black holes (estimated at $36M_\odot$ and $29M_\odot$, leaving a $62M_\odot$ black hole with $3M_\odot c^2$ radiated as gravitational waves) produced the signal GW150914 detected on 14 September 2015 by both LIGO interferometers (Fig.~\ref{fig:46.5}).
+
+\begin{center}
+\adjustbox{max width=0.82\linewidth}{\input{figures/tikz/fig46_5.tex}}
+\captionof{figure}{Schematic representation of the gravitational-wave event GW150914 observed by the LIGO Hanford (H1) and Livingston (L1, inverted) detectors on 14 September 2015 (adapted from B.~P.~Abbott \emph{et al.}, \emph{Phys.\ Rev.\ Lett.}\ 116, 061102, 2016).}
+\label{fig:46.5}
+\end{center}
+
+The Nobel lectures by Weiss, Barish, and Thorne are published in \emph{Rev.\ Mod.\ Phys.}\ 90, 040501, 040502, and 040503 (2018). Planned next-generation observatories include the Einstein Telescope, Cosmic Explorer, the space-based Laser Interferometer Space Antenna (LISA, probing $100\,\mu\mathrm{Hz}$ to $100\,\mathrm{mHz}$), and pulsar timing arrays probing the nanohertz to microhertz band.
+
+In the next chapter, we examine gravitational waves from the viewpoint of quantum fields, where these waves are quantized into force-carrying particles known as gravitons.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item A gravitational-wave solution to the linearized Einstein equation has the form $\bar{h}_{\mu\nu} = \operatorname{Re}[A_{\mu\nu}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}}]$, with null $\bm{k}$ and amplitude orthogonal to the direction of propagation.
+\item Transverse-traceless gauge simplifies the solutions to $+$ and $\times$ polarizations, related by a $45^\circ$ rotation.
+\item There are exact wave solutions in the nonlinear Einstein equations.
+\item The gravitational-wave luminosity of a source is given by
+\begin{equation*}
+L = \frac{\mathrm{d}E}{\mathrm{d}t} = \frac{G}{5c^5}\langle\dddot{I}_{ij}\dddot{I}_{ij}\rangle,
+\end{equation*}
+and the radiation is quadrupolar.
+\item Gravitational-wave astronomy is a rapidly growing area in astrophysics, spanning ground-based interferometers (LIGO), space-based observatories (LISA), and pulsar timing arrays.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Verify the components in eqn~(\ref{eq:46.30}).
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Recall that the connection coefficients are
+\begin{equation}
+\Gamma^\alpha{}_{\mu\nu} = \frac{1}{2}g^{\alpha\lambda}(\partial_\mu g_{\nu\lambda} + \partial_\nu g_{\lambda\mu} - \partial_\lambda g_{\mu\nu}),
+\label{eq:46.79}
+\end{equation}
+and the Ricci tensor is
+\begin{equation}
+R_{\mu\nu} = \partial_\alpha\Gamma^\alpha{}_{\nu\mu} - \partial_\nu\Gamma^\alpha{}_{\alpha\mu} + \Gamma^\beta{}_{\beta\alpha}\Gamma^\alpha{}_{\nu\mu} - \Gamma^\beta{}_{\nu\alpha}\Gamma^\alpha{}_{\beta\mu}.
+\end{equation}
+In linearized gravity, we take $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}$ so that $g^{\mu\nu} = \eta^{\mu\nu} - h^{\mu\nu}$. Show that the quadratic contribution to the Ricci tensor is
+\begin{align}
+R_{\mu\nu}^{(2)}
+&= -\frac{1}{2}\partial_\alpha\bigl(h^{\alpha\lambda}[\partial_\nu h_{\mu\lambda} + \partial_\mu h_{\lambda\nu} - \partial_\lambda h_{\nu\mu}]\bigr) \nonumber \\
+&\quad + \frac{1}{2}\partial_\nu\bigl(h^{\alpha\lambda}[\partial_\alpha h_{\mu\lambda} + \partial_\mu h_{\lambda\alpha} - \partial_\lambda h_{\alpha\mu}]\bigr) \nonumber \\
+&\quad + \frac{1}{4}\eta^{\beta\lambda}\eta^{\alpha\xi}(\partial_\beta h_{\alpha\lambda} + \partial_\alpha h_{\lambda\beta} - \partial_\lambda h_{\beta\alpha})(\partial_\nu h_{\mu\xi} + \partial_\mu h_{\xi\nu} - \partial_\xi h_{\nu\mu}) \nonumber \\
+&\quad - \frac{1}{4}\eta^{\beta\lambda}\eta^{\alpha\xi}(\partial_\nu h_{\alpha\lambda} + \partial_\alpha h_{\lambda\nu} - \partial_\lambda h_{\nu\alpha})(\partial_\beta h_{\mu\xi} + \partial_\mu h_{\xi\beta} - \partial_\xi h_{\beta\mu}).
+\label{eq:46.81}
+\end{align}
+\item[(b)] Group the terms in eqn~(\ref{eq:46.81}) and show that it reduces to
+\begin{align}
+R_{\mu\nu}^{(2)}
+&= \frac{1}{2}\biggl[\frac{1}{2}\partial_\mu h_{\alpha\beta}\partial_\nu h^{\alpha\beta} + h^{\alpha\beta}\partial_\nu\partial_\mu h_{\alpha\beta} - h^{\alpha\beta}\partial_\nu\partial_\alpha h_{\mu\beta} - h^{\alpha\beta}\partial_\beta\partial_\mu h_{\alpha\nu} \nonumber \\
+&\quad + h^{\alpha\beta}\partial_\alpha\partial_\beta h_{\mu\nu} + \partial^\alpha h^\beta_\mu\partial_\alpha h_{\beta\nu} - \partial^\alpha h^\beta_\mu\partial_\beta h_{\alpha\nu} - \partial_\beta h^{\alpha\beta}\partial_\nu h_{\mu\alpha} \nonumber \\
+&\quad + \partial_\alpha h^{\alpha\beta}\partial_\beta h_{\mu\nu} - \partial_\alpha h^{\alpha\beta}\partial_\mu h_{\beta\nu} - \frac{1}{2}\partial_\alpha h_{\mu\nu}\partial^\alpha h + \frac{1}{2}\partial_\nu h_{\alpha\mu}\partial^\alpha h + \frac{1}{2}\partial_\mu h^\alpha_\nu\partial_\alpha h\biggr],
+\label{eq:46.82}
+\end{align}
+where $h = h^\alpha{}_\alpha$.
+\item[(c)] Using tracelessness ($h=0$), the gauge condition $\partial_\mu h^{\mu\nu} = 0$, the vanishing of total divergences under averaging, and the vacuum field equation $\partial^2 h_{\alpha\mu} = 0$, show that only the first two terms survive and that the Ricci scalar vanishes.
+\item[(d)] Hence, show that
+\begin{equation}
+\langle G_{\mu\nu}^{(2)}\rangle = -\frac{1}{4}\langle\partial_\mu h_{\alpha\beta}\partial_\nu h^{\alpha\beta}\rangle.
+\label{eq:46.83}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Expand the conservation law $T^{\mu\nu}{}_{,\mu} = 0$ and show that
+\begin{equation}
+\partial_0 T^{00} = -\partial_k T^{k0}, \qquad \partial_0 T^{0i} = -\partial_k T^{ki}.
+\label{eq:46.85}
+\end{equation}
+\item[(b)] Define the tensor field $\mathfrak{I}^{ij} = x^i x^j T^{00}$, related to the moment of inertia tensor by $I_{ij} = \int_\Sigma \mathrm{d}^3y\,\mathfrak{I}_{ij}$. Using (a), show that
+\begin{equation}
+\dot{\mathfrak{I}}_{ij} = -\partial_k(x^i x^j T^{k0}) + x^j T^{i0} + x^i T^{j0},
+\label{eq:46.88}
+\end{equation}
+and further that
+\begin{equation}
+\ddot{\mathfrak{I}}_{ij} = -\partial_k(x^i x^j \partial_0 T^{k0} + x^j T^{ik} + x^i T^{jk}) + 2T^{ij}.
+\label{eq:46.89}
+\end{equation}
+\item[(c)] Integrate eqn~(\ref{eq:46.89}) over $\Sigma$ and show that
+\begin{equation}
+\ddot{I}_{ij} = \int_\Sigma \mathrm{d}^3y\,\ddot{\mathfrak{I}}_{ij} = 2\int_\Sigma \mathrm{d}^3y\,T_{ij}.
+\label{eq:46.90}
+\end{equation}
+\item[(d)] Use eqn~(\ref{eq:46.90}) to prove eqn~(\ref{eq:46.43}):
+\begin{equation}
+\bar{h}_{ij}(t,\vec{x}) = \frac{2G}{R}\frac{\partial^2}{\partial t^2}\int_\Sigma \mathrm{d}^3y\,\bigl[y_i y_j T^{00}(t-R,\vec{y})\bigr].
+\label{eq:46.91}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+In Newtonian gravitation, typical velocities and accelerations are $v^2 \approx Gm/r$ and $a \approx Gm/r^2$.
+\begin{enumerate}
+\item[(a)] Show that we expect $h \approx (Gm/R)v^2$.
+\item[(b)] The second-order terms suggest gravitational energy density $t \approx (\dot{h})^2/G$. Show that $t \approx \frac{1}{R^2}\frac{G^4 m^5}{r^5}$.
+\item[(c)] Integrating over a sphere of radius $R$ and restoring factors, show that the radiated power is approximately $P \approx \frac{G^4 m^5}{r^5 c^5}$.
+\item[(d)] Estimate the power radiated by (i) the solar system, (ii) a binary neutron star, and (iii) a binary black hole.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Show that $P_{ij} = \delta_{ij} - n_i n_j$ acts as a projection operator on a vector $\vec{v}$ so that $n_i P_{ij} v_j = 0$, $\operatorname{Tr}P = P_{ii} = 2$, and $P_{ij}P_{jk} = P_{ik}$.
+\item[(b)] Define $M'_{k\ell} = P_{ik}P_{j\ell}M_{ij}$ and show that $M'_{k\ell}n_k = M'_{k\ell}n_\ell = 0$, while $M'_{kk} = P_{ij}M_{ij}$.
+\item[(c)] Define the transverse-traceless projection operator
+\begin{equation}
+M_{k\ell}^{\mathrm{TT}} = \left(P_{ik}P_{j\ell} - \frac{1}{2}P_{k\ell}P_{ij}\right)M_{ij},
+\label{eq:46.96}
+\end{equation}
+and show that $M_{kk}^{\mathrm{TT}} = 0$.
+\item[(d)] If $\bm{M}$ is symmetric and traceless, show that
+\begin{equation}
+M_{ij}^{\mathrm{TT}}M_{\mathrm{TT}}^{ij} = M_{ij}M_{ij} - 2n_a n_b M_{ia}M_{ib} + \frac{1}{2}n_a n_b n_c n_d M_{ab}M_{cd}.
+\end{equation}
+\item[(e)] Using $\int \mathrm{d}\Omega = 4\pi$, $\int n_i n_j\,\mathrm{d}\Omega = \frac{4\pi}{3}\delta_{ij}$, and $\int n_i n_j n_k n_\ell\,\mathrm{d}\Omega = \frac{4\pi}{15}(\delta_{ij}\delta_{k\ell} + \delta_{ik}\delta_{j\ell} + \delta_{i\ell}\delta_{jk})$, show that
+\begin{equation}
+\int \langle\dddot{I}_{ij}^{\mathrm{TT}}\dddot{I}_{ij}^{\mathrm{TT}}\rangle\,\mathrm{d}\Omega = \frac{24\pi}{15}\langle\dddot{I}_{ij}\dddot{I}_{ij}\rangle.
+\label{eq:46.100}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider two black holes of the same mass $M$ in a circular orbit of radius $a$ around their common centre of mass: $(a\cos\omega t, a\sin\omega t, 0)$ and $(-a\cos\omega t, -a\sin\omega t, 0)$.
+\begin{enumerate}
+\item[(a)] Show that $\omega = (GM/4a^3)^{1/2}$.
+\item[(b)] Show that
+\begin{equation}
+I^{ij} = Ma^2
+\begin{pmatrix}
+1+\cos 2\omega t & \sin 2\omega t & 0 \\
+\sin 2\omega t & 1-\cos 2\omega t & 0 \\
+0 & 0 & 0
+\end{pmatrix}.
+\label{eq:46.103}
+\end{equation}
+\item[(c)] Show that the oscillating gravitational field a distance $R$ away is
+\begin{equation}
+\bar{h}_{\mu\nu}(t,R) = -\frac{8MGa^2\omega^2}{R}
+\begin{pmatrix}
+0 & 0 & 0 & 0 \\
+0 & \cos 2\omega t_{\mathrm{r}} & \sin 2\omega t_{\mathrm{r}} & 0 \\
+0 & \sin 2\omega t_{\mathrm{r}} & -\cos 2\omega t_{\mathrm{r}} & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix},
+\label{eq:46.104}
+\end{equation}
+where $t_{\mathrm{r}} = t - R$.
+\item[(d)] Show finally that
+\begin{equation}
+\dddot{I}^{ij} = 8Ma^2\omega^3
+\begin{pmatrix}
+\sin 2\omega t & -\cos 2\omega t & 0 \\
+-\cos 2\omega t & -\sin 2\omega t & 0 \\
+0 & 0 & 0
+\end{pmatrix},
+\label{eq:46.105}
+\end{equation}
+and hence
+\begin{equation}
+\langle\dddot{I}^{ij}\dddot{I}_{ij}\rangle = 128M^2 a^4\omega^6.
+\label{eq:46.106}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Using the results of the previous problem, derive eqn~(\ref{eq:46.69}) using the expression given in eqn~(\ref{eq:46.63}).
+\end{exercise}

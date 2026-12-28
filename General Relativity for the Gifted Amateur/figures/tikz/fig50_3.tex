@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.88]
+    % Nested constant-phi surfaces
+    \foreach \y/\lab in {0.0/{\phi = 0}, 0.7/{\phi = 1}, 1.4/{\phi = 2}, 2.1/{\phi = 3}} {
+        \draw[line width=0.85pt] (-1.8,\y) .. controls (-0.6,\y+0.25) and (0.6,\y+0.25) .. (1.8,\y);
+        \node[right, font=\small] at (1.8,\y) {$\lab$};
+    }
+    % Orthogonal geodesic curves with arrows
+    \foreach \x in {-1.2,-0.4,0.4,1.2} {
+        \draw[-{Stealth[length=4pt]}, line width=0.7pt] (\x,0.08) -- (\x,0.68);
+        \draw[-{Stealth[length=4pt]}, line width=0.7pt] (\x,0.78) -- (\x,1.38);
+        \draw[-{Stealth[length=4pt]}, line width=0.7pt] (\x,1.48) -- (\x,2.08);
+    }
+    \node[above, font=\small] at (-0.85,1.65) {$\bm{u}^\mu$};
+\end{tikzpicture}

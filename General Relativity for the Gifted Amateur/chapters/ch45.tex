@@ -1,0 +1,490 @@
+\chapter{Weak gravitational fields}
+\setcounter{grnote}{0}
+\label{ch:45}
+
+\begin{quote}
+\itshape ``We must touch his weaknesses with a delicate hand. There are some faults so nearly allied to excellence, that we scarce weed out the fault without eradicating the virtue.''\\
+\normalfont\hfill --- Oliver Goldsmith (1728--1774), \emph{The Good-Natured Man}
+\end{quote}
+
+We have previously met applications of gravitation in circumstances in which gravity is at its strongest. This is exemplified by the physics of the black hole, where the extreme gravitational effects lead to a singularity. In this chapter, we discuss the opposite limit: \textbf{weak gravitational fields}. The subject is particularly important since this is the limit we experience most often in our interactions with Nature. Here we examine how best to treat gravitation in the limit that its effects are weak, and we shall build an approximate field theory that is notable in that it hosts wave-like excitations. As a warm-up, we start by examining how the Einstein equations map onto Newton's theory of gravity in the limit of weak fields.\footnote{Some of the arguments presented in this chapter were trailed back in Section~14.1.}
+
+\section{The Newtonian limit}
+
+The \textbf{Newtonian limit} is the limit of velocities which are small compared to $c$ (as measured by a particular\footnote{Not all observers will agree that a particular velocity is in the Newtonian limit.} observer). This corresponds to a velocity vector $\bm{u}$, with components $(u^0,u^1,u^2,u^3)$, for which the timelike component $u^0$ is much larger than the spacelike components $u^i$. In other words, slow-moving objects have velocities with components written approximately as $(1,\vec{u})$ with\footnote{That is to say, of course, that $u^i \ll c$. Using dimensional analysis we can replace $v^2/c^2$ with $\varepsilon = GM/(c^2 r)$. When $\varepsilon$ is of order $1$, relativistic effects are important; when $\varepsilon \ll 1$, we are in the Newtonian limit.} $u^i \ll 1$. In order that gravitational effects do not cause masses to attain high velocities, this limit also implies that the gravitational field is limited in strength. Since it is mass-energy that causes spacetime to curve, a limitation of the strength of gravitational curvature constrains the energy-momentum tensor. Specifically, we demand that in the Newtonian limit, all stresses $T^{ij}$ must be small compared to the density of mass-energy $T^{00}$, so that\footnote{See Section~14.1 for further justification of this point.}
+\begin{equation}
+\frac{|T^{ij}|}{T^{00}} \ll 1.
+\label{eq:45.2}
+\end{equation}
+This provides a working definition of what we mean by weak gravitation.
+
+In the weak-field limit, spacetime is almost flat. Perfectly flat spacetime is described by the Minkowski metric $\bm{\eta}$, and so the weak field causes a small perturbation to this underlying geometry. The deviation from near-flatness is encoded in a small additive correction to the Minkowski metric, such that the components of the full metric $\bm{g}$ are written as
+\begin{equation}
+g_{\alpha\beta} = \eta_{\alpha\beta} + h_{\alpha\beta},
+\label{eq:45.3}
+\end{equation}
+with $|h_{\alpha\beta}| \ll 1$. The small additional components $h_{\alpha\beta}$ will act as a symmetric tensor field. To see this, consider a Lorentz transformation of coordinates $x^\mu = \Lambda^\mu{}_{\nu'}x^{\nu'}$. Equation~(\ref{eq:45.3}) is altered when we transform the components of $\bm{g}$ from a frame with unprimed indices into a frame with primed indices using the Lorentz transformations. We have
+\begin{align}
+g_{\alpha'\beta'} = \eta_{\alpha'\beta'} + h_{\alpha'\beta'}
+&= \Lambda^\mu{}_{\alpha'}\Lambda^\nu{}_{\beta'}(\eta_{\mu\nu} + h_{\mu\nu}) \nonumber \\
+&= \eta_{\alpha'\beta'} + \Lambda^\mu{}_{\alpha'}\Lambda^\nu{}_{\beta'}h_{\mu\nu}.
+\label{eq:45.4}
+\end{align}
+We conclude that the corrections $h_{\mu\nu}$ transform like the components of a tensor in flat spacetime with
+\begin{equation}
+h_{\alpha'\beta'} = \Lambda^\mu{}_{\alpha'}\Lambda^\nu{}_{\beta'}h_{\mu\nu}.
+\label{eq:45.5}
+\end{equation}
+It is convenient, therefore, to conceptualize weak gravitational fields as existing in a flat spacetime with Minkowski metric $\bm{\eta}$, filled with a symmetric tensor field\footnote{This allows gravitation to be treated in the same way as the other classical field theories, such as electromagnetism, using the tools from Chapter~40.} $\bm{h}(x)$.
+
+It should be stressed though that this picture is a fiction! It is not possible within general relativity to exactly describe a curved spacetime as flat Minkowski space with an additional field defined on it, hence the reason for Einstein's geometrical theory in the first place. So we should keep in mind that the spacetime is actually curved and it is only an approximation to treat it as flat. Indeed, $\bm{h}$ only looks like a tensor when we assume flat spacetime, and if we were forced to consider coordinate transformations other than the Lorentz transformations, then $\bm{h}$ would not necessarily transform as a tensor. Nonetheless, this picture of a flat spacetime with a field $\bm{h}(x)$ overlaid is a very useful one that allows us to compute the effects of gravitation using $\bm{h}(x)$, while raising and lowering indices using the components of the Minkowski metric. In addition, in order to match the boundary condition that the gravitational field dies away at infinity [i.e., the potential $\Phi(r\to\infty) = 0$], we will also demand that $h_{\mu\nu}(r\to\infty) = 0$.
+
+We have said several times how unique gravitation is in its treatment of the metric field. The weak-field approximation has the great advantage that it gives us an approximate theory that closely resembles all other classical theories of fields (in flat spacetime) in which classical fields fill all of spacetime. So now, instead of gravitation determining the metric field, gravitation is described by the field $\bm{h}$ in flat spacetime, and it is the dynamics of this $\bm{h}$-field that we seek to describe. This is a really useful simplification. The next step in our argument is to find a linear version of the Einstein equation that involves the $\bm{h}$-field, rather than the Einstein tensor $\bm{G}$, and this linearized approximation to general relativity, which is valid in the weak-field limit, will also set us up for exploring the properties of gravitational waves.
+
+\section{Linearized theory of gravitation}
+
+General relativity is a nonlinear field theory. This may be traced back to the products of the connection coefficients that feature in the expression for the Riemann tensor.\footnote{Recall that
+\begin{equation*}
+R^\alpha{}_{\beta\mu\nu} = \Gamma^\alpha{}_{\nu\beta,\mu} - \Gamma^\alpha{}_{\mu\beta,\nu} + \Gamma^\alpha{}_{\mu\sigma}\Gamma^\sigma{}_{\nu\beta} - \Gamma^\alpha{}_{\nu\sigma}\Gamma^\sigma{}_{\mu\beta}.
+\end{equation*}
+Terms three and four on the right-hand side lead to nonlinearity.} In the limit of small interaction strength, many nonlinear field theories can be linearized by dropping nonlinear terms rendered small by the small size of the interaction strength. This is what we shall do here.
+
+In the last section, we saw that the components of the metric may be written as $g_{\alpha\beta} = \eta_{\alpha\beta} + h_{\alpha\beta}$, where we agree to raise and lower indices with $\eta^{\mu\nu}$ and $\eta_{\mu\nu}$, respectively. With this in mind, the connection coefficients are given by
+\begin{align}
+\Gamma^\mu{}_{\alpha\beta}
+&= \frac{1}{2}\eta^{\mu\nu}(h_{\alpha\nu,\beta} + h_{\beta\nu,\alpha} - h_{\alpha\beta,\nu}) \nonumber \\
+&= \frac{1}{2}(h^\mu{}_{\alpha,\beta} + h^\mu{}_{\beta,\alpha} - h_{\alpha\beta}{}^{,\mu}),
+\label{eq:45.6}
+\end{align}
+where we have extended the comma notation to take in up indices as well as down ones. We'll use this expression for the connections to compute the components of the Riemann tensor. However, since we are seeking a linearized theory, we ignore terms that are products of the $\Gamma$'s, leaving us with a simplified expression for the components of $\bm{R}$ that reads
+\begin{equation}
+R_{\alpha\mu\beta\nu} \approx \eta_{\alpha\lambda}(\Gamma^\lambda{}_{\mu\nu,\beta} - \Gamma^\lambda{}_{\mu\beta,\nu}).
+\label{eq:45.7}
+\end{equation}
+
+\begin{example}
+In terms of the metric perturbation components, we obtain (after some reordering)
+\begin{equation}
+R_{\alpha\mu\beta\nu} = \frac{1}{2}(h_{\mu\beta,\nu\alpha} + h_{\nu\alpha,\mu\beta} - h_{\mu\nu,\alpha\beta} - h_{\alpha\beta,\mu\nu}).
+\label{eq:45.8}
+\end{equation}
+At the same level of approximation, the Ricci tensor is given by
+\begin{align}
+R_{\mu\nu} &= \Gamma^\alpha{}_{\nu\mu,\alpha} - \Gamma^\alpha{}_{\alpha\mu,\nu} \nonumber \\
+&= \frac{1}{2}(h^\alpha{}_{\mu,\nu\alpha} + h^\alpha{}_{\nu,\mu\alpha} - h_{\mu\nu,\alpha}{}^\alpha - h_{,\mu\nu}),
+\label{eq:45.9}
+\end{align}
+where in the final term we have defined the trace $h = h^\alpha{}_\alpha = \eta^{\alpha\beta}h_{\alpha\beta}$.
+\end{example}
+
+The tools from the last example allow us to work out the Einstein equation $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R = 8\pi T_{\mu\nu}$. We obtain the rather unmemorable expression
+\begin{equation}
+h_{\mu\alpha,\nu}{}^\alpha + h_{\nu\alpha,\mu}{}^\alpha - h_{\mu\nu,\alpha}{}^\alpha - h_{,\mu\nu} - \eta_{\mu\nu}(h_{\alpha\beta}{}^{,\alpha\beta} - h_{,\beta}{}^\beta) = 16\pi T_{\mu\nu}.
+\label{eq:45.10}
+\end{equation}
+To simplify this, we define the bar notation for \textbf{trace-reversed} quantities:\footnote{Recall that the name `trace-reversed' comes from the fact that
+\begin{equation*}
+\bar{h} = \bar{h}^\alpha{}_\alpha = -h.
+\end{equation*}
+Note that $\bar{\bar{h}}_{\mu\nu} = h_{\mu\nu}$, so that $h_{\mu\nu} = \bar{h}_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}\bar{h}$.}
+\begin{equation}
+\bar{h}_{\mu\nu} = h_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}h.
+\label{eq:45.13}
+\end{equation}
+Using the trace-reversed fields, we find the Einstein tensor becomes
+\begin{equation}
+G_{\mu\nu} = -\frac{1}{2}\bigl[\bar{h}_{\mu\nu,\alpha}{}^\alpha + \eta_{\mu\nu}\bar{h}_{\alpha\beta}{}^{,\alpha\beta} - \bar{h}_{\mu\alpha,\nu}{}^\alpha - \bar{h}_{\nu\alpha,\mu}{}^\alpha\bigr],
+\label{eq:45.14}
+\end{equation}
+so that we have another formidable-looking expression:
+\begin{equation}
+-\bar{h}_{\mu\nu,\alpha}{}^\alpha - \eta_{\mu\nu}\bar{h}_{\alpha\beta}{}^{,\alpha\beta} + \bar{h}_{\mu\alpha,\nu}{}^\alpha + \bar{h}_{\nu\alpha,\mu}{}^\alpha = 16\pi T_{\mu\nu}.
+\label{eq:45.15}
+\end{equation}
+We have succeeded in writing down a linearized version of the Einstein equation in terms of the $\bm{h}$-field. It has the disadvantage of looking rather complicated. However, a drastic simplification is possible, by exploiting the notion of gauge freedom discussed in Chapters~42 and~44.
+
+\section{Exploiting gauges}
+
+In simplifying the Einstein equation, it would be very helpful to us if we were allowed to write
+\begin{equation}
+\bar{h}^{\mu\alpha}{}_{,\alpha} = 0,
+\label{eq:45.16}
+\end{equation}
+since this would kill off several terms in eqn~(\ref{eq:45.15}). It turns out that this is a condition we can indeed impose. The reason is the gauge invariance of the Einstein equation.\footnote{Recall the situation in electromagnetism where we are free to make the transformation $A_\mu \to A_\mu - \chi_{,\mu}$ without making any changes to Maxwell's equations. We can therefore pick the function $\chi$ in such a way as to simplify the problem at hand.}
+
+In order to see the gauge transformation properties, we allow the coordinates to transform via an infinitesimal coordinate transformation:\footnote{Unlike the internal transformation in Chapter~44, $\theta(x) \to \theta(x) + \alpha(x)$, here the spacetime coordinates themselves are being transformed. This choice of coordinates was originally called a `gauge' by Hermann Weyl.}
+\begin{equation}
+x^{\mu'}(\mathcal{P}) = x^\mu(\mathcal{P}) + \xi^\mu(\mathcal{P}),
+\label{eq:45.17}
+\end{equation}
+where $\mathcal{P}$ is some point and the shifts $\xi^\mu(\mathcal{P})$ are small enough that the components of $\bm{h}$ in the primed frame obey $|h_{\mu'\nu'}| \ll 1$. This tiny transformation is designed to make only tiny changes to the smoothly varying fields that exist in the almost-flat spacetime. However, there is one field where they cannot be ignored: the metric. This is because it is exactly the very small variations in the metric that describe gravitation in this limit. Recall that metric components have the transformation law
+\begin{equation}
+g_{\rho'\sigma'}[x^{\alpha'}(\mathcal{P})] = g_{\mu\nu}[x^\alpha(\mathcal{P})]\frac{\partial x^\mu}{\partial x^{\rho'}}\frac{\partial x^\nu}{\partial x^{\sigma'}}.
+\label{eq:45.18}
+\end{equation}
+Substitute from eqns~(\ref{eq:45.3}) and~(\ref{eq:45.17}), and we see that
+\begin{equation}
+g_{\rho'\sigma'}(x^{\alpha'} = a^\alpha) = \eta_{\rho'\sigma'} + h_{\rho'\sigma'}(x^{\alpha'} = a^\alpha) - \xi_{\rho',\sigma'} - \xi_{\sigma',\rho'} + (\text{corrections}).
+\label{eq:45.19}
+\end{equation}
+
+\begin{example}
+Let's check this last expression. We have
+\begin{equation}
+x^\mu = x^{\mu'} - \xi^\mu,
+\label{eq:45.20}
+\end{equation}
+and so
+\begin{equation}
+\frac{\partial x^\mu}{\partial x^{\rho'}} = \delta^{\mu'}_{\rho'} - \xi^\mu{}_{,\rho'},
+\label{eq:45.21}
+\end{equation}
+giving the combination
+\begin{equation}
+\frac{\partial x^\mu}{\partial x^{\rho'}}\frac{\partial x^\nu}{\partial x^{\sigma'}} = \delta^\mu_{\rho'}\delta^\nu_{\sigma'} - \xi^\mu{}_{,\rho'}\delta^\nu_{\sigma'} - \xi^\nu{}_{,\sigma'}\delta^\mu_{\rho'} + \cdots,
+\label{eq:45.22}
+\end{equation}
+where we ignore higher-order terms in the derivatives of the transformation components $\xi^\mu$. We then have a right-hand side of eqn~(\ref{eq:45.18}) given by
+\begin{align}
+(\eta_{\mu\nu} + h_{\mu\nu})\frac{\partial x^\mu}{\partial x^{\rho'}}\frac{\partial x^\nu}{\partial x^{\sigma'}}
+&= \eta_{\rho'\sigma'} + h_{\rho'\sigma'} - \xi^\mu{}_{,\rho'}\eta_{\mu\sigma'} - \xi^\nu{}_{,\sigma'}\eta_{\rho'\nu} + \cdots \nonumber \\
+&= \eta_{\rho'\sigma'} + h_{\rho'\sigma'} - \xi_{\sigma',\rho'} - \xi_{\rho',\sigma'} + \cdots,
+\label{eq:45.23}
+\end{align}
+where we've retained the lowest-order terms only.
+\end{example}
+
+Hence, under the infinitesimal coordinate change, the metric perturbation transforms as
+\begin{equation}
+h_{\mu\nu}^{\mathrm{new}} = h_{\mu\nu}^{\mathrm{old}} - \xi_{\mu,\nu} - \xi_{\nu,\mu}.
+\label{eq:45.24}
+\end{equation}
+All other fields in the linearized theory are not changed appreciably by our infinitesimal coordinate transformation. We check this property for the Riemann tensor in the next example.
+
+\begin{example}
+We need to show $R_{\mu\nu\alpha\beta}^{\mathrm{new}} = R_{\mu\nu\alpha\beta}^{\mathrm{old}}$. Under the gauge transformation we have
+\begin{equation}
+h_{\mu\nu}^{\mathrm{new}} = h_{\mu\nu}^{\mathrm{old}} - 2\xi_{(\mu,\nu)},
+\label{eq:45.25}
+\end{equation}
+where we've used the useful bracket notation for symmetrization. We find
+\begin{equation}
+R_{\alpha\mu\beta\nu}^{\mathrm{new}} = R_{\alpha\mu\beta\nu}^{\mathrm{old}} - \xi_{\alpha[,\nu,\beta],\mu} + \xi_{\mu[,\nu,\beta],\alpha} - \xi_{\beta[,\mu,\alpha],\nu} + \xi_{\nu[,\mu,\alpha],\beta},
+\label{eq:45.26}
+\end{equation}
+where here the bracket notation for antisymmetrization has been used. The added terms are all zero (since partial derivatives commute) and the Riemann tensor is left unchanged.
+\end{example}
+
+We are therefore free to make infinitesimal coordinate transformations without changing the physics.\footnote{We can compare gravitation, where $x^{\mu'}(\mathcal{P}) = x^\mu(\mathcal{P}) + \xi^\mu(\mathcal{P})$ gives $h_{\mu\nu} \to h_{\mu\nu} - \xi_{\mu,\nu} - \xi_{\nu,\mu}$, with electromagnetism, where $\theta(\mathcal{P}) \to \theta(\mathcal{P}) + \alpha(\mathcal{P})$ gives $A_\mu \to A_\mu - \frac{1}{q}\alpha_{,\mu}$.} Using the analogy from Chapter~44, we note that our choice of coordinates in this context is the same as a choice of gauge. We therefore choose coordinates such that
+\begin{equation}
+\bar{h}^{\mu\alpha}{}_{,\alpha} = 0.
+\label{eq:45.27}
+\end{equation}
+This is analogous to the Lorenz gauge in electromagnetism, which is the condition $A^\mu{}_{,\mu} = 0$. This gauge causes the Einstein equation to reduce to the friendly expression
+\begin{equation}
+-\bar{h}_{\mu\nu,\alpha}{}^\alpha = 16\pi T_{\mu\nu}.
+\label{eq:45.28}
+\end{equation}
+Written in another way, we have\footnote{We use the notation $\partial^2 = -\frac{\partial^2}{\partial t^2} + \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} = -\frac{\partial^2}{\partial t^2} + \vec{\nabla}^2$.}
+\begin{equation}
+-\partial^2\bar{h}_{\mu\nu} = 16\pi T_{\mu\nu},
+\label{eq:45.29}
+\end{equation}
+where $\bar{h}_{\mu\nu} = h_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}h$.
+
+We have therefore derived a linear field theory of gravitation. It has the form of a wave equation\footnote{Reminder: a wave equation has the form $\partial^2\phi = -\frac{\partial^2\phi}{\partial t^2} + \vec{\nabla}^2\phi = 0$. Its solutions are plane waves of the form $\phi = A\mathrm{e}^{-\mathrm{i}(\omega t - \vec{k}\cdot\vec{x})}$.} in the absence of the source term $16\pi T_{\mu\nu}$.
+
+The analogous expression (retarded potential) in electromagnetism that solves this wave equation with source $J^\mu$ is
+\begin{equation}
+A^\mu(t,\vec{x}) = \frac{1}{4\pi}\int \mathrm{d}^3y\,\frac{J^\mu(t-|\vec{x}-\vec{y}|,\vec{y})}{|\vec{x}-\vec{y}|}.
+\label{eq:45.30}
+\end{equation}
+This suggests that the solution to the weak-field gravitation equation should be given by the retarded function
+\begin{equation}
+\bar{h}_{\mu\nu}(t,\vec{x}) = 4G\int \mathrm{d}^3y\,\frac{T_{\mu\nu}(t-|\vec{x}-\vec{y}|,\vec{y})}{|\vec{x}-\vec{y}|},
+\label{eq:45.31}
+\end{equation}
+where the factor of $G$ has been restored. We shall examine this further in the next two chapters.
+
+\begin{example}
+Let's check out eqn~(\ref{eq:45.31}) in the limit of a non-relativistic stationary source (i.e., a static distribution of mass). This problem has no time dependence and so eqn~(\ref{eq:45.31}) reduces to
+\begin{equation}
+\bar{h}_{\mu\nu}(\vec{x}) = 4G\int \mathrm{d}^3y\,\frac{T_{\mu\nu}(\vec{y})}{|\vec{x}-\vec{y}|},
+\label{eq:45.32}
+\end{equation}
+and in the weak-field limit the only significant term in $T_{\mu\nu}(\vec{y})$ is $T_{00}(\vec{y}) \approx \rho(\vec{y})$, where $\rho(\vec{y})$ is the density distribution of the source. Hence, we only have to worry about
+\begin{equation}
+\bar{h}_{00}(\vec{x}) = 4G\int \mathrm{d}^3y\,\frac{\rho(\vec{y})}{|\vec{x}-\vec{y}|}.
+\label{eq:45.33}
+\end{equation}
+However, this equation reminds us of the equation for the gravitational scalar potential $\Phi(\vec{x})$, which is
+\begin{equation}
+\Phi(\vec{x}) = -G\int \mathrm{d}^3y\,\frac{\rho(\vec{y})}{|\vec{x}-\vec{y}|},
+\label{eq:45.34}
+\end{equation}
+so we identify
+\begin{equation}
+\bar{h}_{00}(\vec{x}) = -4\Phi(\vec{x}).
+\label{eq:45.35}
+\end{equation}
+This is exactly the same conclusion we came to in Example~14.2, and following the same argument we can quickly deduce that
+\begin{equation}
+h_{00} = h_{11} = h_{22} = h_{33} = -2\Phi,
+\label{eq:45.36}
+\end{equation}
+so that the metric can be written as
+\begin{equation}
+\mathrm{d}s^2 = -(1 + 2\Phi)\,\mathrm{d}t^2 + (1 - 2\Phi)(\mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2),
+\label{eq:45.37}
+\end{equation}
+which is, of course, the weak-field metric (derived in Section~14.1).
+\end{example}
+
+\begin{example}
+The energy-momentum tensor for dust takes the form $T^{\mu\nu} = \rho u^\mu u^\nu$, and so we only keep the dominant term $T^{00} = \rho$ in the weak-field limit. The next-most important terms are $T^{0i} = \rho u^i$, and these terms are smaller than $T^{00}$ by a factor\footnote{Recall that, inserting factors of $c$, $T^{00} = \rho c^2$ and $T^{0i} = \rho c u^i$.} $v/c$. The terms $T^{ij} = \rho u^i u^j$ are smaller than $T^{00}$ by a factor of $(v/c)^2$ and so can be safely ignored, but now let's consider the effect of the $T^{0i}$ terms. We can relate $\bar{h}_{0i}$ to a gravitational analogue of the vector potential $\vec{A}_{\mathrm{g}}$ by writing
+\begin{equation}
+A_{\mathrm{g}}^i(\vec{x}) = -G\int \mathrm{d}^3y\,\frac{J^i(\vec{y})}{|\vec{x}-\vec{y}|},
+\label{eq:45.38}
+\end{equation}
+where $J^i(\vec{y}) = \rho(\vec{y})u^i(\vec{y})$ is the current density, in which case we deduce that (on lowering indices, and using $h_{0i} = \bar{h}_{0i}$)
+\begin{equation}
+\bar{h}_{0i}(\vec{x}) = -4A_{\mathrm{g}i}(\vec{x}).
+\label{eq:45.39}
+\end{equation}
+Now, using our linearized equation of gravitation (eqn~\ref{eq:45.29}), and ignoring the smaller time-dependent term, we have
+\begin{equation}
+\nabla^2\Phi = 4\pi G\rho \qquad \text{and} \qquad \nabla^2\vec{A}_{\mathrm{g}} = 4\pi G\vec{J},
+\label{eq:45.40}
+\end{equation}
+which are the Poisson equations for the gravitational scalar and vector potentials. These are, of course, reminiscent of the analogous equations for electromagnetism, namely
+\begin{equation}
+\nabla^2 V = -\frac{\rho}{\epsilon_0} \qquad \text{and} \qquad \nabla^2\vec{A} = -\mu_0\vec{J},
+\label{eq:45.41}
+\end{equation}
+where the minus signs reflect the fact that like charges repel in electromagnetism but masses attract in gravity. Pursuing this analogy, we can define the gravitoelectric field $\vec{E}_{\mathrm{g}} = -\vec{\nabla}\Phi$ and the gravitomagnetic field $\vec{B}_{\mathrm{g}} = \vec{\nabla}\times\vec{A}_{\mathrm{g}}$ and, by analogy with electromagnetism, these will satisfy the gravitational Maxwell equations:
+\begin{equation}
+\vec{\nabla}\cdot\vec{E}_{\mathrm{g}} = -4\pi G\rho, \quad \vec{\nabla}\cdot\vec{B}_{\mathrm{g}} = 0, \quad \vec{\nabla}\times\vec{E}_{\mathrm{g}} = 0, \quad \vec{\nabla}\times\vec{B}_{\mathrm{g}} = -4\pi G\vec{J}.
+\label{eq:45.42}
+\end{equation}
+These are analogous to the electromagnetic Maxwell equations ignoring any time dependence. This analogy between gravity and electromagnetism can be taken further and it can be shown that, just as a charge current in electromagnetism creates a magnetic field that exerts a $\vec{v}\times\vec{B}$ force, so a current of mass creates a gravitomagnetic field that exerts a $\vec{v}\times\vec{B}_{\mathrm{g}}$ force. This is the basis of the \textbf{Lense--Thirring effect} in which a spinning mass (in which you have rotational currents of mass) will drag objects around with the rotation.\footnote{See Exercise~45.9 for more details.}
+\end{example}
+
+Weak-field gravitation is a very useful limit for a lot of the Universe we encounter for which gravity is a relatively small perturbation. After all, most of the Universe is pretty empty of matter. In the next chapter, we will solve eqn~(\ref{eq:45.29}) in matter-free spacetime, so that the energy-momentum tensor $\bm{T} = 0$ and we then have $-\partial^2\bar{h}_{\mu\nu} = (\frac{\partial^2}{\partial t^2} - \vec{\nabla}^2)\bar{h}_{\mu\nu} = 0$. This is a wave equation and predicts the existence of gravitational waves!
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Weak-field gravitation can be approximately described using a Minkowski metric with a small addition given by the weak-field metric $\bm{h}(x)$.
+\item In terms of the weak-field metric, the Einstein equation is
+\begin{equation}
+-\partial^2\bar{h}_{\mu\nu} = 16\pi T_{\mu\nu},
+\label{eq:45.43}
+\end{equation}
+where $\bar{h}_{\mu\nu} = h_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}h$. This is a wave equation in the absence of sources of mass-energy.
+\item Under an infinitesimal coordinate change $x^{\mu'} = x^\mu + \xi^\mu$, we have
+\begin{equation}
+h_{\mu\nu} \to h_{\mu\nu} - 2\xi_{(\mu,\nu)}.
+\label{eq:45.44}
+\end{equation}
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Verify (a) eqn~(\ref{eq:45.10}); (b) eqn~(\ref{eq:45.14}); (c) eqn~(\ref{eq:45.26}).
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Take a trace to show that
+\begin{equation}
+\partial^2 h = 16\pi T,
+\label{eq:45.45}
+\end{equation}
+where $h$ is the trace of the tensor $\bm{h}$.
+\item[(b)] Show that the weak-field, linearized Einstein equation can be rewritten as
+\begin{equation}
+-\partial^2 h_{\mu\nu} = 16\pi\left(T_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}T\right).
+\label{eq:45.46}
+\end{equation}
+\item[(c)] For a stationary source, explain why the solution to the Einstein equation
+\begin{equation}
+\vec{\nabla}^2 h_{\mu\nu} = -16\pi\left(T_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}T\right)
+\label{eq:45.47}
+\end{equation}
+takes the form
+\begin{equation}
+h_{\mu\nu}(\vec{x}) = 2\int \mathrm{d}\Sigma\,\frac{2T_{\mu\nu} - \eta_{\mu\nu}T}{|\vec{x}-\vec{x}'|},
+\label{eq:45.48}
+\end{equation}
+where $\mathrm{d}\Sigma$ is an element of 3-volume and the energy-momentum tensor is evaluated at position $\vec{x}'$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+For a low-velocity perfect fluid in the weak-field limit, show the following:
+\begin{enumerate}
+\item[(a)] The gravitoelectric energy density, defined as $\rho_{\mathrm{g}} = 2T_{tt} - \eta_{tt}T$, is given by
+\begin{equation}
+\rho_{\mathrm{g}} \approx \rho + 3p.
+\label{eq:45.49}
+\end{equation}
+\item[(b)] The gravitomagnetic current density, $\Pi_i = -T_{ti} + \frac{1}{2}\eta_{ti}T$, is given by
+\begin{equation}
+\Pi_i \approx (\rho + p)u_i,
+\label{eq:45.50}
+\end{equation}
+where $u_i$ are velocity 1-form components.
+\item[(c)] The curvature energy density, $\rho_{\mathrm{c}} = 2T_{ii} - \eta_{ii}T$, is given by
+\begin{equation}
+\rho_{\mathrm{c}} \approx \rho - p.
+\label{eq:45.51}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Show that a particle moving in the weak, stationary field obeys the geodesic equation
+\begin{equation}
+\frac{\mathrm{d}^2 x^i}{\mathrm{d}t^2} \approx \eta^{ij}(-\partial_j\Phi + F_{jk}v^k),
+\label{eq:45.52}
+\end{equation}
+where $v^k = \mathrm{d}x^k/\mathrm{d}t$ and
+\begin{equation}
+\Phi = -h_{tt}/2, \qquad F_{ij} = \partial_i h_{tj} - \partial_j h_{ti}.
+\label{eq:45.53}
+\end{equation}
+\item[(b)] Show that the source of $\Phi$ is given by evaluating
+\begin{equation}
+\Phi(\vec{x}) = -\int \mathrm{d}^3x'\,\frac{\rho_{\mathrm{g}}(\vec{x}')}{|\vec{x}-\vec{x}'|},
+\label{eq:45.54}
+\end{equation}
+where $\rho_{\mathrm{g}}$ was defined in the previous question.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Show that in a Universe filled with only vacuum energy, the gravitoelectric energy density is negative, making gravity repulsive.
+\item[(b)] Show further that in terms of the potential $\Phi$, we obtain Poisson's equation $\vec{\nabla}^2\Phi = -2\Lambda$ (or $\nabla^2\Phi = \alpha\Lambda$, determining the coefficient $\alpha$).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+We shall demonstrate the precession of angular momentum in a gravitational field. We follow the approach of Ryder (2009).
+
+In the weak-field limit, the geometry outside a rotating object leads to a metric with components
+\begin{equation}
+g_{\mu\nu} =
+\begin{pmatrix}
+-(1+2\phi) & \zeta_1 & \zeta_2 & \zeta_3 \\
+\zeta_1 & 1-2\phi & 0 & 0 \\
+\zeta_2 & 0 & 1-2\phi & 0 \\
+\zeta_3 & 0 & 0 & 1-2\phi
+\end{pmatrix},
+\label{eq:45.55}
+\end{equation}
+where
+\begin{equation}
+\phi = -\frac{M}{r}, \qquad \zeta_i = \frac{2}{r^3}\varepsilon_{ijk}x^j J^k,
+\label{eq:45.56}
+\end{equation}
+where $J^i$ are components of the angular momentum of the source, which has mass $M$.
+\begin{enumerate}
+\item[(a)] Assuming that, for application to the Earth, the quantities $\phi^2$, $\phi\zeta_i$, and $\zeta_i\zeta_j$ can be ignored, show that the components of $g^{\mu\nu}$ are the same as those of $g_{\mu\nu}$ with the sign in front of $\phi$ reversed.
+\item[(b)] Show that, to leading order, the connection coefficients are
+\begin{equation}
+\begin{aligned}
+\Gamma^0{}_{i0} &= \nabla_i\phi, \\
+\Gamma^k{}_{i0} &= \frac{1}{2}(\zeta_{k,i} - \zeta_{i,k}), \\
+\Gamma^k{}_{im} &= \delta_{im}\eta^{lk}\nabla_l\phi - \delta^k_i\nabla_m\phi - \delta^k_m\nabla_i\phi, \\
+\Gamma^0{}_{im} &= -\frac{1}{2}(\zeta_{i,m} + \zeta_{m,i}).
+\end{aligned}
+\label{eq:45.57}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Define a $(3+1)$-dimensional spin by a 1-form with components $S_\mu$ which is orthogonal to the velocity.
+\begin{enumerate}
+\item[(a)] Show that $S_0 = -(\mathrm{d}x^i/\mathrm{d}t)S_i$.
+\item[(b)] If such a spin is parallel-transported along a geodesic, show further that
+\begin{equation}
+\frac{\mathrm{d}S_i}{\mathrm{d}t} = \left(-\Gamma^0{}_{0i}\frac{\mathrm{d}x^k}{\mathrm{d}t} - \Gamma^0{}_{ji}\frac{\mathrm{d}x^j}{\mathrm{d}t}\frac{\mathrm{d}x^k}{\mathrm{d}t} + \Gamma^k{}_{0i} + \Gamma^k{}_{ji}\frac{\mathrm{d}x^j}{\mathrm{d}t}\right)S_k.
+\label{eq:45.58}
+\end{equation}
+\item[(c)] Using the result of Exercise~45.6, show that the evolution of the spin in orbit around the Earth follows the equation of motion
+\begin{equation}
+\frac{\mathrm{d}S_i}{\mathrm{d}t} = \left[-(\nabla_i\phi)v^k + \frac{1}{2}(\zeta_{k,i} - \zeta_{i,k}) + (\delta_{im}\eta^{lk}\nabla_l\phi - \delta_{ki}\nabla_m\phi - \delta_{km}\nabla_i\phi)v^m\right]S_k.
+\label{eq:45.59}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Using the metric in Exercise~45.6, show that to order $v^2\vec{S}^2$ or $\phi\vec{S}^2$, the quantity
+\begin{equation}
+\vec{S}^2 + 2\phi\vec{S}^2 - (\vec{v}\cdot\vec{S})^2
+\label{eq:45.60}
+\end{equation}
+is a constant when parallel-transported.
+\end{exercise}
+
+\begin{exercise}
+Define a new 3-vector $\vec{\Sigma}$ by
+\begin{equation}
+\vec{S} = (1-\phi)\vec{\Sigma} + \frac{1}{2}(\vec{v}\cdot\vec{\Sigma})\vec{v}.
+\label{eq:45.61}
+\end{equation}
+Working to order $\vec{v}^2\vec{S}^2$ and $\phi\vec{S}^2$, and using the fact that the spin 4-vector is parallel-transported, show that:
+\begin{enumerate}
+\item[(a)] $\phi\vec{S}^2 = \phi\vec{\Sigma}^2$,
+\item[(b)] $(\vec{v}\cdot\vec{S})^2 = (\vec{v}\cdot\vec{\Sigma})^2$,
+\end{enumerate}
+and hence that
+\begin{enumerate}
+\item[(c)] $\vec{\Sigma}^2 = \text{const}$.
+\end{enumerate}
+This new 3-vector has a constant length and so is suitable for demonstrating precession.
+\begin{enumerate}
+\item[(d)] Explain why
+\begin{equation}
+\frac{\mathrm{d}\phi}{\mathrm{d}t} = \vec{\nabla}\phi\cdot\vec{v},
+\label{eq:45.62}
+\end{equation}
+and $\mathrm{d}\vec{v}/\mathrm{d}t = -\vec{\nabla}\phi$.
+
+At the level of approximation we're using, we have
+\begin{equation}
+\vec{\Sigma} = (1+\phi)\vec{S} - \frac{1}{2}(\vec{v}\cdot\vec{S})\vec{v}.
+\label{eq:45.63}
+\end{equation}
+\item[(e)] Use the results from part~(d) to show that if we ignore terms of order $v^2\,\mathrm{d}\vec{S}/\mathrm{d}t$ or $\phi\,\mathrm{d}\vec{S}/\mathrm{d}t$, we obtain
+\begin{equation}
+\frac{\mathrm{d}\vec{\Sigma}}{\mathrm{d}t} = \frac{\mathrm{d}\vec{S}}{\mathrm{d}t} + (\vec{\nabla}\phi\cdot\vec{v})\vec{S} + \frac{1}{2}(\vec{v}\cdot\vec{S})\vec{\nabla}\phi + \frac{1}{2}(\vec{\nabla}\phi\cdot\vec{S})\vec{v}.
+\label{eq:45.64}
+\end{equation}
+\item[(f)] Using the result of Exercise~45.7, show finally that
+\begin{equation}
+\frac{\mathrm{d}\vec{\Sigma}}{\mathrm{d}t} = \vec{\Omega}\times\vec{\Sigma},
+\label{eq:45.65}
+\end{equation}
+where
+\begin{equation}
+\vec{\Omega} = -\frac{1}{2}\vec{\nabla}\times\vec{\zeta} - \frac{3}{2}\vec{v}\times\vec{\nabla}\phi.
+\label{eq:45.66}
+\end{equation}
+\emph{Hint:} It is permissible to swap $\vec{S}$ for $\vec{\Sigma}$ in the final step to obtain the quoted equation of motion.
+
+This is the equation of motion for the precession of a vector $\vec{\Sigma}$ with angular velocity $\vec{\Omega}$.
+\item[(g)] Using $\phi = -M/r$ and $\zeta_i = (2/r^3)\varepsilon_{ikm}x^k J^m$, show that
+\begin{equation}
+\vec{\Omega} = \frac{1}{r^3}\left[\frac{3(\vec{J}\cdot\vec{r})\vec{r}}{r^2} - \vec{J}\right] + \frac{3M}{2r^3}\vec{r}\times\vec{v}.
+\label{eq:45.67}
+\end{equation}
+\end{enumerate}
+The first term in this equation depends on the angular momentum of the Earth $\vec{J}$ and gives rise to the \textbf{Lense--Thirring effect}. The second term gives the \textbf{de Sitter--Fokker effect}, usually called \textbf{geodetic precession}. Geodetic precession is a precession effect caused by the motion of the gyroscope around a geodesic and implies that on completing an orbit of a non-rotating mass, a gyroscope will precess. The Lense--Thirring precession is more remarkable as it arises purely from the rotation of the Earth. Notice how the field $\vec{\Omega}$ causing the precession has the form of a magnetic dipole.
+\end{exercise}

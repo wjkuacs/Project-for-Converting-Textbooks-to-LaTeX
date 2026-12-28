@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.82]
+    % (a) 2D square well
+    \begin{scope}[yshift=0cm]
+        \node[font=\small] at (-0.65,1.8) {(a)};
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,0) -- (3.8,0) node[right, font=\small] {$x$};
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (0,0) -- (0,2.2) node[left, font=\small] {$y$};
+        \draw[line width=0.9pt] (0,0) rectangle (3.1,1.65);
+        \node[below, font=\scriptsize] at (0,0) {$0$};
+        \node[below, font=\scriptsize] at (3.1,0) {$L$};
+        \node[right, font=\scriptsize] at (3.1,1.65) {$2\pi a$};
+    \end{scope}
+    % (b) Compactified cylinder
+    \begin{scope}[yshift=-1.65cm]
+        \node[font=\small] at (-0.65,0.4) {(b)};
+        \draw[line width=0.9pt] (0,0.45) -- (3.1,0.45);
+        \draw[line width=0.9pt] (0,-0.45) -- (3.1,-0.45);
+        \draw[line width=0.8pt] (0,0) ellipse (0.22 and 0.45);
+        \draw[line width=0.8pt] (3.1,-0.45) arc (-90:90:0.22 and 0.45);
+        \draw[dashed, line width=0.55pt] (3.1,-0.45) arc (270:90:0.22 and 0.45);
+        \node[below, font=\scriptsize] at (0,-0.45) {$0$};
+        \node[below, font=\scriptsize] at (3.1,-0.45) {$L$};
+    \end{scope}
+\end{tikzpicture}

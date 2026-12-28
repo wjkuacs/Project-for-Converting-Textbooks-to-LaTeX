@@ -1,0 +1,238 @@
+\chapter{Inflation}
+\setcounter{grnote}{0}
+\label{ch:41}
+
+\begin{quote}
+\itshape ``Before she had drunk half the bottle, she found her head pressing against the ceiling, and had to stoop to save her neck from being broken. She hastily put down the bottle, remarking, `That's quite enough---I hope I sha'n't grow any more.'\,''\\
+\normalfont\hfill --- Lewis Carroll (1832--1898), \emph{Alice's Adventures in Wonderland}
+\end{quote}
+
+Our story so far is that the Universe can be described, to a good approximation, as a Robertson--Walker spacetime that started in an initial Big-Bang singularity. However, there are some problems with an explanation of the current state of our Universe using this standard model of cosmology. We mentioned in Chapter~18 that observations suggest the Universe appears very close to being a spatially flat, or $k=0$, spacetime. This can be expressed using the form of the Friedmann equation that reads
+\begin{equation}
+\frac{k}{\dot{a}^2} = \Omega - 1.
+\label{eq:41.1}
+\end{equation}
+The implication is either that $k=0$ for all time, or that the current density ratio $\Omega = \rho/\rho_{\mathrm{c}} \approx 1$. Our observations provide an estimate of $\Omega_{\mathrm{m}} \approx 0.3$ (and with dark energy $\Omega \approx 1$), which is remarkably close to unity. In the case that $k=0$, we might ask how and why the Universe was set up to be flat. If $\Omega \approx 1$ now, but was not so in the past, this would seem quite a coincidence, given the need for the Universe to be very finely tuned in the past to conspire to give this result only now.\footnote{The implications of the apparent finely tuned nature of the Universe have generated a lot of debate. For more on this issue, see the book \emph{A Fortunate Universe} by Lewis and Barnes (listed in the Further Reading in Appendix~A) or the article on this subject in the \emph{Stanford Encyclopedia of Philosophy} (\url{https://plato.stanford.edu/}).} So what is the reason that we find $\Omega \approx 1$? This collection of questions is known as the \textbf{flatness problem}.
+
+A further problem is that the Universe is also observed to be surprisingly homogeneous at earlier times.\footnote{The Cosmic Background Explorer (COBE) satellite showed that the cosmic microwave background (CMB) has a near-perfect black-body spectrum with average temperature $T = 2.73\,\mathrm{K}$, with faint anisotropies at the level of $10^{-5}$.} This is especially surprising in the context of a hot Big Bang model in which the matter in our Universe cools very rapidly as it expands.
+
+\begin{example}
+A rough picture of the earliest stages of the Universe can be summarized as follows. Evolution occurs via several phase transitions, the phenomena that form the basis of this chapter.
+\begin{itemize}
+\item At a time $t \approx 10^{-43}\,\mathrm{s}$ after the Big Bang, the temperature scale of the Universe is $T \approx 10^{32}\,\mathrm{K}$ and the corresponding energy scale is $E \approx 10^{19}\,\mathrm{GeV}$. Under these conditions, the strong and electroweak interactions are unified into a single interaction. On cooling below this scale (at time $t \approx 10^{-36}\,\mathrm{s}$, energy $10^{15}\,\mathrm{GeV}$, or temperature $10^{27}\,\mathrm{K}$) a phase transition\footnote{This is known as the `GUT phase transition', referencing putative Grand Unified Theories (GUTs) that describe the combination of the strong and electroweak interactions.} takes place causing the strong and electroweak interactions to separate.
+\item At $t \approx 10^{-11}\,\mathrm{s}$ (or $T \approx 10^{15}\,\mathrm{K}$, $E \approx 10^2\,\mathrm{GeV}$) another phase transition occurs causing the Higgs scalar field to take on a finite value. The result is that the electromagnetic and weak interactions separate. The Higgs mechanism causes some of the leptons and quarks to become massive. This is known as the \textbf{electroweak symmetry-breaking transition}.
+\item After $t \approx 10^{-5}\,\mathrm{s}$ the Universe is cool enough ($T \approx 10^{12}\,\mathrm{K}$, $E \approx 100\,\mathrm{MeV}$) for a further phase transition to occur. This one allows the strong interaction to increase in strength, leading to quark confinement.
+\end{itemize}
+\end{example}
+
+\mfig{figures/tikz/fig41_1.tex}{(a) Penrose diagram showing the horizon problem. The dotted line represents a phase transition (P.T.), and B.B. labels the Big-Bang singularity. Events $q$ and $r$ share no common history, neither do $s$ and $t$ taking place at the instant of the phase transition. (b) Inflation effectively pushes back the Big Bang, so that events $q$ and $r$ share a region of common history.}{fig:41.1}
+
+The expansion of the early Universe implies that regions of space that cannot have been causally connected\footnote{By `not causally connected' we mean that photons from one region have not had time to travel to another region, much less establish thermal equilibrium.} in the early stages of the cooling and expansion of the Universe are now found to be at almost exactly the same temperature. This is known as the \textbf{horizon problem}. Figure~\ref{fig:41.1}(a) shows a Penrose diagram illustrating the problem. An observer at $p$ can see two events ($q$ and $r$) by looking in different directions. These events are not causally connected, in that they don't have histories that overlap at any period after the Big Bang. It is therefore a problem if the regions of spacetime around the events are near-identical.
+
+\mfig{figures/tikz/fig41_2.tex}{The magnet at $T > T_{\mathrm{c}}$. The magnetization, or average moment, is zero in (a) and, after rotation of each spin through $180^\circ$, is still zero in (b).}{fig:41.2}
+
+To explain these problems we might suggest that the Universe underwent a period of very rapid expansion in its early history, known as \textbf{inflation}.\footnote{Inflation was originally suggested by Alan Guth (1947--), who examined the case of a scalar field in a spatially flat Universe as we do in this chapter.} This involves an acceleration of the scale factor $a(t)$ of the Universe. (This is in contrast to most of the results we have examined in which $a(t)$ is decelerating.) Inflation allows causally connected regions of spacetime to separate rapidly enough to give the homogeneous temperature distribution that is observed. As illustrated in Fig.~\ref{fig:41.1}(b), it effectively pushes back the Big Bang, allowing events taking place at a phase transition to have some region of shared history. It is notable that this does not necessarily solve the horizon problem completely, as although there is some communication in the past, events such as $s$ and $t$ do not share much of their history, so might well be rather different at the point of the phase transition.\footnote{See Penrose (2004) for a discussion.} Inflation also results in a spatially flat Universe.
+
+Inflation can be understood using the machinery of field theory that we discussed in the last chapter. The key concept is one familiar from thermodynamics that has been invoked in the evolution of the early Universe: the symmetry-breaking phase transition.
+
+\section{Symmetry breaking}
+
+An intuitive and powerful description of a continuous phase transition was developed by Lev Landau.\footnote{L.~D.~Landau (1908--1968), famed for fundamental work in condensed matter physics, also made major contributions to relativistic astrophysics, including an independent computation of the Chandrasekhar limit (the maximum mass of a stable white dwarf) in 1932.} Our discussion of Landau's theory of phase transitions begins with a simple observation about magnets. We imagine a magnet whose spin moments can point either up or down. At high temperatures each spin is equally likely to be found up or down. This system is shown in Fig.~\ref{fig:41.2}(a). Its magnetization, that is, the spatial average of the magnetic moment, is zero. The system has a symmetry: turn all of the spins through $180^\circ$ [as in Fig.~\ref{fig:41.2}(b)] and the magnetization is still zero. Of course, each individual moment is pointing in the opposite direction, but the number pointing in the upwards direction is still half of the total and the magnetization is still zero. The symmetry here is a global one: we rotate all of the spins through the same angle, here $180^\circ$.
+
+\mfig{figures/tikz/fig41_3.tex}{For temperatures $T < T_{\mathrm{c}}$ the spins align along a single direction. The magnetization in (a) is different in (b), where each spin has been rotated by $180^\circ$.}{fig:41.3}
+
+It is found experimentally that upon cooling the system through a critical temperature $T_{\mathrm{c}}$, the system undergoes a phase transition and the magnetization $M$ becomes non-zero as all of the spins line up along a single direction, as shown in Fig.~\ref{fig:41.3}(a). The direction along which the spins align could either be all in the up direction or all in the down direction. If we rotate each spin of the aligned system through $180^\circ$ [Fig.~\ref{fig:41.3}(b)], $M$ is obviously reversed. We say that the system has broken (or lowered) its symmetry in the ordered phase.
+
+\mfig{figures/tikz/fig41_4.tex}{The Euler strut. (a) The symmetrical vertical state can buckle either (b) to the left or (c) to the right, in each case breaking the symmetry. In practice, some small perturbation will tip the system towards its choice of ground state.}{fig:41.4}
+
+One puzzling feature of this description is the reason why the system chose to point all of the spins in one direction rather than the other. After all, there's nothing in the Hamiltonian which describes the system that distinguishes between up and down.\footnote{For the magnet this Hamiltonian could be $\hat{H} = -J\sum_i \hat{S}_i^z \hat{S}_{i+1}^z$, where $J$ is a coupling constant, $\hat{S}_i^z$ is the spin operator for the $i$th spin, and the up direction is along $z$. This Hamiltonian has no bias favouring the spins pointing up or down, only for them pointing in the same direction.} The result is that the ground state does not have the symmetry of the Hamiltonian describing the system. The original symmetry of the system appears to have \textbf{spontaneously broken}. The same thing happens in the Euler strut shown in Fig.~\ref{fig:41.4}. A weight is balanced on top of an elastic strut. If the weight is large enough the strut will buckle. The buckling can be either to the left or to the right. There is nothing in the underlying physics of the strut and weight that allows one to predict which way it will go.
+
+\mfig{figures/tikz/fig41_5.tex}{The Landau free energy for (a) $T > T_{\mathrm{c}}$ with a minimum at $M=0$ and (b) $T < T_{\mathrm{c}}$ with minima at $\pm M_0$.}{fig:41.5}
+
+Since equilibrium in thermodynamic systems relies on both minimizing the internal energy $U$ and maximizing the entropy $S$ of a system, Landau considered the free energy $F = U - TS$. To find the equilibrium state of the system we need to minimize $F$. The free energy is a function of the \textbf{order parameter}, namely some field describing the system whose thermal average is zero in the $T > T_{\mathrm{c}}$ unbroken-symmetry state and non-zero in the $T < T_{\mathrm{c}}$ broken-symmetry state. For a magnet this parameter is simply the magnetization field $M$. With deliberate ignorance of the microscopic state of the system, Landau wrote $F(M)$ as a power series:
+\begin{equation}
+F = F_0 + aM^2 + bM^4 + \cdots,
+\label{eq:41.2}
+\end{equation}
+where $a$ and $b$ (the latter assumed $>0$) are parameters which are independent of $M$, but may in principle depend on the temperature. This free energy has the symmetry $M \to -M$, that is, reversing the magnetization doesn't affect the energy. If $a$ and $b$ are positive we have the free energy shown in Fig.~\ref{fig:41.5}(a), which is minimized at $M=0$, the correct prediction for the high-temperature regime. If, however, the parameter $a$ is negative then we have the free energy shown in Fig.~\ref{fig:41.5}(b), which has two minima at non-zero values of magnetization. These minima correspond to the spins all aligning up ($M = +M_0$) or all aligning down ($M = -M_0$). The previous minimum $M=0$ is now at a position of unstable equilibrium.\footnote{This means that any slight perturbation of the system prepared in an $M=0$ state will drop it into one or other of the new minima at $\pm M_0$.} If we take $a = a_0(T - T_{\mathrm{c}})$ (with $a_0$ a constant) and $b$ ($>0$) to be $T$-independent, then clearly $a$ is positive for $T > T_{\mathrm{c}}$ and negative for $T < T_{\mathrm{c}}$, and so we predict a phase transition at a temperature $T = T_{\mathrm{c}}$.
+
+\begin{example}
+We can find the minima of $F$ straightforwardly for $T < T_{\mathrm{c}}$. We set
+\begin{equation}
+\frac{\partial F}{\partial M} = 2aM + 4bM^3 = 0,
+\label{eq:41.3}
+\end{equation}
+from which we conclude that the minima occur at $M = \pm M_0$ where
+\begin{equation}
+M_0^2 = -\frac{a}{2b}.
+\label{eq:41.4}
+\end{equation}
+The square root gives a real $M_0$ since $a < 0$. There is also a maximum at $M = 0$.
+
+For $T < T_{\mathrm{c}}$ we have two minima at $M = \pm M_0$. The system will fall into one of these as its ground state and the symmetry will be broken.
+\end{example}
+
+\mfig{figures/tikz/fig41_6.tex}{Equation~(\ref{eq:41.6}) for (a) $\mu^2 > 0$ with a minimum at $\phi=0$ and (b) $\mu^2 < 0$ with minima at $\pm\sqrt{6\mu^2/\lambda}$.}{fig:41.6}
+
+Let's now apply the arguments developed for magnets to our Lagrangian treatment of field theory. Here, instead of following the ground-state magnetization, we're interested in the equilibrium-state value of $\phi(x)$, which is the order parameter for the field theory. We start with a scalar field theory:
+\begin{equation}
+\mathcal{L} = -\frac{1}{2}(\partial_\mu\phi)^2 - U(\phi),
+\label{eq:41.5}
+\end{equation}
+where we've split off all of the potential-energy-like terms and called them the potential energy density $U(\phi)$. For the so-called $\phi^4$ theory we have
+\begin{equation}
+U(\phi) = \frac{\mu^2}{2}\phi^2 + \frac{\lambda}{4!}\phi^4,
+\label{eq:41.6}
+\end{equation}
+where $\mu$ and $\lambda$ ($>0$) are parameters. This function resembles the free energy in our magnet example above. It admits the global symmetry $\phi(x) \to -\phi(x)$. Assuming $\mu^2$ is positive, we have a potential with a minimum at $\phi=0$ as shown in Fig.~\ref{fig:41.6}(a). The minimum corresponds to a ground state, also known as the \textbf{vacuum}, of $\phi(x) = 0$.
+
+What if we swap the sign in front of $\mu^2$ so that $U(\phi) = -\frac{1}{2}\mu^2\phi^2 + \frac{\lambda}{4!}\phi^4$ and a potential that looks like Fig.~\ref{fig:41.6}(b)? The minima\footnote{From $\partial U/\partial\phi = 0$ we find $0 = -\mu^2\phi + \frac{\lambda}{3!}\phi^3$, giving stationary points at $(0, \pm\sqrt{6\mu^2/\lambda})$. The second derivative, $\frac{\partial^2 U}{\partial\phi^2} = -\mu^2 + \frac{\lambda\phi^2}{2}$, is negative ($-\mu^2$) at $\phi=0$ and positive ($+2\mu^2$) at $\phi_0 = \pm\sqrt{6\mu^2/\lambda}$.} of the potential now occur at
+\begin{equation}
+\phi_0 = \pm\left(\frac{6\mu^2}{\lambda}\right)^{1/2},
+\label{eq:41.7}
+\end{equation}
+so we have the choice of two new vacua. Once the temperature has been lowered such that we have the characteristic broken-symmetry potential, we imagine the system lowering its energy by adopting one of the states $\phi_0$ consistent with one of the minima. This can be thought of as the system rolling down the potential towards a minimum of the potential function $U(\phi_0) = U_0$.
+
+This mechanism, involving a scalar field that breaks a symmetry, is the one responsible for the Higgs mechanism that leads to the generation of mass in the electroweak part of the Standard Model. Since there is good evidence for the existence of a scalar Higgs field, there is certainly motivation to examine the effect of scalar fields on the expansion of the Universe. This combination of a field and an expanding spacetime will provide a model of inflation.
+
+\section{Effective potentials}
+
+Our model for inflation involves the phase transition of a scalar field similar to that discussed above. Let's consider a scalar field $\phi(t)$ in the Universe before the GUT phase transition.\footnote{This field should not be identified with the Higgs field, but is rather some other field in the Universe. Confusingly, it is sometimes called a Higgs field.} We'll use the $\phi^4$ Lagrangian:
+\begin{equation}
+\mathcal{L} = -\frac{1}{2}(\partial_\mu\phi)^2 - \frac{\mu^2(T)}{2}\phi^2 - \frac{\lambda}{4!}\phi^4,
+\label{eq:41.8}
+\end{equation}
+so that the potential is $U = \frac{\mu^2(T)}{2}\phi^2 + \frac{\lambda}{4!}\phi^4$. This field has an equation of motion:
+\begin{equation}
+\phi_{;\mu\nu}g^{\mu\nu} = \frac{\partial U}{\partial \phi} = \mu^2(T)\phi + \frac{\lambda}{3!}\phi^3.
+\label{eq:41.9}
+\end{equation}
+In eqn~(\ref{eq:41.8}), $T(t)$ is the time-dependent temperature which causes $\mu^2(T)$ to change sign as a function of time below a critical temperature $T_{\mathrm{c}}$. At this point the field $\phi$ undergoes a phase transition. In the cosmology we're dealing with, we shall assume that the field $\phi$ is always uniform in space, so that $\vec{\nabla}\phi = 0$ at all times. Crucially, $\phi$ will vary as a function of time as the phase transition takes place.
+
+We shall now show how the expansion of a Robertson--Walker spacetime causes a frictional term in the equation of motion for $\phi$, that depends on the rate of expansion of spacetime. The energy density and pressure of the $\phi$ field must also have an effect on the evolution of the Universe, determining the rate of expansion. Taken together, the resulting coupled equations of motion can lead to the rapid expansion of the Universe we're looking for. In the example below, we shall simplify the description to that appropriate to a flat Universe.\footnote{This simplifying approximation is discussed in the next section.}
+
+\begin{example}
+Consider the scalar field Lagrangian
+\begin{equation}
+\mathcal{L} = -\frac{1}{2}(\partial_\mu\phi)^2 - U(\phi),
+\label{eq:41.10}
+\end{equation}
+in a spatially flat Robertson--Walker spacetime\footnote{See Chapter~15 and Exercise~15.2. This spatially flat, expanding Universe has $\Gamma^0{}_{ij} = a\dot{a}\delta_{ij}$ and $\Gamma^i{}_{j0} = (\dot{a}/a)\delta^i_j$.} with diagonal metric $g^{tt} = -1$ and $g^{ii} = 1/a(t)^2$. The equation of motion is
+\begin{equation}
+\phi_{;\mu\nu}g^{\mu\nu} = \frac{\partial U(\phi)}{\partial \phi},
+\label{eq:41.11}
+\end{equation}
+and since $\phi$ is a scalar we have $\phi_{;\mu} = \partial_\mu\phi$. We can then compute the second covariant derivative as
+\begin{equation}
+\phi_{;\mu\nu} = (\partial_\mu\phi)_{;\nu} = \partial_\nu\partial_\mu\phi - \Gamma^\sigma{}_{\nu\mu}\partial_\sigma\phi.
+\label{eq:41.12}
+\end{equation}
+Since we shall trace over the tensor $\phi_{;\mu\nu}$, we need only compute the diagonal elements, and so we find
+\begin{equation}
+\phi_{;00} = \frac{\partial^2\phi}{\partial t^2}, \qquad \phi_{;ii} = \partial_i^2\phi - a\dot{a}\frac{\partial\phi}{\partial t}.
+\label{eq:41.13}
+\end{equation}
+Since we only deal with spatially uniform fields, we retain the time derivatives only. Tracing using our metric $g^{\mu\nu}$ we obtain
+\begin{equation}
+\frac{\partial^2\phi}{\partial t^2} + 3\frac{1}{a}\frac{\partial a}{\partial t}\frac{\partial\phi}{\partial t} + \frac{\partial U}{\partial\phi} = 0.
+\label{eq:41.14}
+\end{equation}
+The second term of the latter equation supplies an effective drag factor $3H = 3\dot{a}/a$ that damps the motion of the $\phi$ field. Our theory has an energy-momentum tensor given by
+\begin{equation}
+T_{\mu\nu} = \partial_\mu\phi\,\partial_\nu\phi - g_{\mu\nu}\left[\frac{1}{2}g^{\alpha\beta}\partial_\alpha\phi\,\partial_\beta\phi + U(\phi)\right].
+\label{eq:41.15}
+\end{equation}
+Again assuming spatially uniform $\phi$, and working in the local frame of an observer, we can pick out an energy density
+\begin{equation}
+\rho = \frac{1}{2}\dot{\phi}^2 + U(\phi),
+\label{eq:41.16}
+\end{equation}
+and also a pressure
+\begin{equation}
+p = \frac{1}{2}\dot{\phi}^2 - U(\phi).
+\label{eq:41.17}
+\end{equation}
+In the event that the fields are constant in time, we have $\rho = -p$, which, comparing to the case of a fluid,\footnote{For the fluid we had $T_{\mu\nu} = (\rho+p)u_\mu u_\nu + p g_{\mu\nu}$.} gives us an effective cosmological constant $\Lambda = 8\pi U(\phi)$. This is promising, since it implies that the non-zero scalar field can potentially cause the sort of rapid expansion we saw in the de Sitter spacetime of Universe~1 in Chapter~18. We also need to find the equation of motion for $a(t)$. The Friedmann equation for $k=0$ tells us that
+\begin{equation}
+\left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi\rho}{3},
+\label{eq:41.19}
+\end{equation}
+or, using our result for $\rho$ for the scalar field,
+\begin{equation}
+\left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi}{3}\left[\frac{1}{2}\dot{\phi}^2 + U(\phi)\right].
+\label{eq:41.20}
+\end{equation}
+This completes the necessary ingredients to describe inflation.
+\end{example}
+
+\mfig{figures/tikz/fig41_7.tex}{(a) The shallow potential below the transition temperature, required by the inflation model. (b) The slow-rolling approximation where the field $\phi$ slowly finds the potential minimum.}{fig:41.7}
+
+The two most important equations in our analysis of a scalar field in an expanding universe are (i) the damped equation of motion for the field:
+\begin{equation}
+\ddot{\phi} + 3\frac{\dot{a}}{a}\dot{\phi} + \frac{\partial U}{\partial\phi} = 0,
+\label{eq:41.21}
+\end{equation}
+and (ii) the equation of motion for the expansion factor of a Universe filled with $\phi$-field energy density:
+\begin{equation}
+\left(\frac{\dot{a}}{a}\right)^2 = \frac{8\pi}{3}\left(\frac{1}{2}\dot{\phi}^2 + U\right).
+\label{eq:41.22}
+\end{equation}
+The key now is to look at the phase transition in the $\phi$ field and how $\phi$ makes its way to its new minimum as a function of time for $T < T_{\mathrm{c}}$. To make the description simple we make the \textbf{slow-rolling approximation}, that at temperatures below the transition, the $\phi$ field will change slowly in time. This requires a shallow potential $U(\phi)$, as shown in Fig.~\ref{fig:41.7}.
+
+Slow rolling means that we have a negligible value of $\ddot{\phi}$ so that the equation of motion for the $\phi$ field (eqn~\ref{eq:41.21}) becomes $3(\dot{a}/a)\dot{\phi} = -\partial U/\partial\phi$. Near the transition the flat potential takes a near-constant value $U(\phi) \approx U(\phi_0) = U_0$, which implies that $\dot{\phi}$ also becomes small. What we're really interested in is the equation of motion for the expansion factor of the Universe $a(t)$, and so, considering eqn~(\ref{eq:41.22}) with small $\dot{\phi}$, we deduce that
+\begin{equation}
+\frac{\dot{a}}{a} \approx \left(\frac{8\pi U_0}{3}\right)^{1/2}.
+\label{eq:41.23}
+\end{equation}
+The solution to this latter equation is an exponential growth of $a(t)$ with
+\begin{equation}
+a(t) \propto \exp\!\left[\left(\frac{8\pi U_0}{3}\right)^{1/2}t\right].
+\label{eq:41.24}
+\end{equation}
+The theory therefore predicts an inflationary period where, owing to the behaviour of the $\phi$ field close to its phase transition and the consequences on its energy density, the expansion factor $a(t)$ of the Universe increases exponentially.
+
+\section{Why flat?}
+
+In the above discussion, we have assumed the starting point of inflation was a $k=0$ universe.\footnote{Inflation occurs at the start of the expansion of the Universe so the effect of a particular value of $k$ will be difficult to detect before the Universe has evolved sufficiently. Other values of $k$ can be treated in the same spirit, but the differences in the predictions are small compared to the observables. Treating $k=0$ is therefore a good approximation.} In this section, we shall see that the result of inflation is a flat Universe and, in fact, the end result of an inflationary expansion is always a flat space, no matter which curvature we start with. To understand this we first note that rapid expansion is always seen in models with a cosmological constant $\Lambda$ and we can therefore compare our exponential expansion to these other analogous universes with cosmological-constant-driven expansion. These models predict expansions
+\begin{equation}
+a(t) \propto
+\begin{cases}
+\cosh Ht & (k = +1), \\
+\mathrm{e}^{Ht} & (k = 0), \\
+\sinh Ht & (k = -1),
+\end{cases}
+\label{eq:41.25}
+\end{equation}
+with $H^2 = \Lambda/3$. Owing to the behaviour of the hyperbolic functions, each of these cases evolves towards an exponential expansion. That is, they are eventually all consistent with the $\Omega = 1$ case that results in $k=0$ flat space. So, even if $\Omega$ is not initially set close to $1$, exponential expansion forces $\Omega$ towards this value very rapidly.
+
+The Friedmann equations tell us that in the absence of other sources of cosmological constant $\Lambda$, the acceleration of the Universe obeys
+\begin{equation}
+\frac{\ddot{a}}{a} = -4\pi\left(p + \frac{\rho}{3}\right),
+\label{eq:41.26}
+\end{equation}
+so in order to achieve the requisite acceleration for inflation we require $p < -\rho/3$. In terms of $\rho$ and $p$ for the scalar field (eqns~\ref{eq:41.16} and~\ref{eq:41.17}), this condition is equivalent to
+\begin{equation}
+\dot{\phi}^2 < U(\phi).
+\label{eq:41.27}
+\end{equation}
+This condition provides a means for inflation to cease during the rolling of the field $\phi$ along the potential: that is, when the speed becomes large enough and/or the value of $U(\phi)$ is sufficiently small. One possibility is that $\phi$ reaches the minimum at $U_0$ and then oscillates about this value as the damping term reduces the kinetic energy $\frac{1}{2}\dot{\phi}^2$ until the field is at rest. If $U_0 \le 0$ at the minimum then inflation stops.\footnote{The condition therefore also provides a means for inflation to continue indefinitely if the field comes to rest at the minimum and $U_0 > 0$.} In practice, the presence of coupling to other fields will cause \textbf{reheating}, where the scalar field decays during the roll, producing other particle excitations. At the end of the period of inflation we are then left with a flat Universe filled with normal matter and radiation, allowing a standard-model expansion of the Universe afterwards.
+
+Although the inflationary model has been hugely influential over the last few decades, it is not accepted by absolutely all cosmologists. Is it the correct model of the early Universe? It is probably fair to say that the jury is still out. However, cosmic inflation remains the reigning paradigm. As we've seen in this chapter, it solves some knotty problems in cosmology and it is likely to continue to remain our best picture of the Universe just after the Big Bang, unless of course some other revolutionary new idea or piece of contradictory observational evidence turns up. We discuss the current status of the field in Chapter~49.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item To solve the flatness and horizon problems of cosmology, inflation theory provides a rapid period of expansion in the early life of the Universe.
+\item The theory relies on the notion of a symmetry-breaking phase transition that takes place as the Universe cools.
+\item The slow-rolling approximation predicts an exponential expansion of the Universe for a limited period, leading to a spatially flat Universe.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Compute the equation of motion for a scalar field $\Phi$ described by the Lagrangian in eqn~(\ref{eq:41.5}) in a Robertson--Walker universe with $k \neq 0$. Use the connection coefficients given in Chapter~16.
+\item[(b)] Verify that the equation of motion reduces to the expected form for $k=0$.
+\end{enumerate}
+\end{exercise}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.88]
+    \shade[ball color=black!10, opacity=0.65] (0,0) circle (1.35);
+    \draw[line width=0.85pt] (0,0) circle (1.35);
+    \draw[dashed, line width=0.5pt] (-1.35,0) arc (180:0:1.35 and 0.38);
+    \draw[line width=0.5pt] (-1.35,0) arc (180:360:1.35 and 0.38);
+    \node at (0,0.45) {$\mathcal{V}$};
+    \node at (1.0,-0.55) {$\partial\mathcal{V}$};
+    % Outward and inward flux arrows
+    \foreach \ang/\len in {35/0.6, 75/0.65, 115/0.6, 160/0.55, 210/0.6, 260/0.6, 310/0.6} {
+        \draw[-{Stealth[length=4pt]}, line width=0.6pt] (\ang:1.32) -- (\ang:{1.32+\len});
+    }
+    \node[above right, font=\small] at (55:1.9) {$\star\bm{J}$};
+    \node[below left, font=\small] at (235:1.85) {$\star\bm{J}$};
+\end{tikzpicture}

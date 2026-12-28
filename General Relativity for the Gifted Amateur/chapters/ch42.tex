@@ -1,0 +1,768 @@
+\chapter{The electromagnetic field}
+\setcounter{grnote}{0}
+\label{ch:42}
+
+\begin{quote}
+\itshape ``Electrical force is defined as something which causes motion of electrical charge; an electrical charge is something which exerts electric force.''\\
+\normalfont\hfill --- Arthur Eddington (1882--1944), \emph{The Nature of the Physical World}
+\end{quote}
+
+\begin{quote}
+\itshape ``O'er the wires the electric message came,\\
+`He is no better; he is much the same.'\,''\\
+\normalfont\hfill --- Alfred Austin (1835--1913) (attrib.), \emph{On the Illness of the Prince of Wales}
+\end{quote}
+
+In this chapter, we use the geometrical techniques from the previous part of the book to reformulate electromagnetism. In some ways, electromagnetism can be viewed as one of the simplest and most successful field theories in Nature. Einstein certainly thought so, and would return to electromagnetism regularly for inspiration throughout his formulation of relativity. In much the same way that in Chapter~0 we characterized gravitation with John Wheeler's slogan
+\begin{center}
+\emph{spacetime tells matter how to move; matter tells spacetime how to curve,}
+\end{center}
+we can similarly sloganize electromagnetism by saying
+\begin{center}
+\emph{electromagnetic fields tell electric charges how to move;\\
+electric charges tell electromagnetic fields where to go.}
+\end{center}
+We shall return to the analogy between electromagnetism and gravitation repeatedly in the coming chapters. This chapter aims to set the scene. We start by working in flat, Minkowski spacetime.\footnote{Remember, of course, that valid tensor equations in flat space are also valid in curved space, so this simplification does not limit our results significantly.} We shall produce a Lagrangian description of electromagnetism in terms of the components of its field. We then formulate a description of electromagnetism using the coordinate-free, geometrical machinery of tensors.
+
+\section{Electric charge in a field}
+
+A charge can be thought of as that property of a particle that couples to a field. How could a tensor field cause a charge to move? We have seen the answer for the case of the metric field, where curvature causes the movement of massive particles. However, there are other ways that a field can cause a change in motion of a charge. We might ask what the simplest method of coupling a particle and a field might be. This, it turns out, is how electromagnetism manifests itself in Nature.
+
+The relativistic action for a free massive particle is given by
+\begin{equation}
+S_{\mathrm{m}} = -m\int \sqrt{-\mathrm{d}s^2},
+\label{eq:42.1}
+\end{equation}
+where in flat, Minkowski space the interval is $\mathrm{d}s^2 = \eta_{\mu\nu}\,\mathrm{d}x^\mu\,\mathrm{d}x^\nu$. We would like this particle to interact with another field. Perhaps the simplest coupling that obeys Lorentz symmetry couples the displacement of the particle $\mathrm{d}x^\mu$ to the components of a 1-form field $\tilde{\bm{A}}(x)$. This results in a contribution to the action of\footnote{Recall that the Lagrangian description of fields relies on the components of tensors. We return to our coordinate-free, geometrical description below.}
+\begin{equation}
+S_{\mathrm{em}} = q\int A_\sigma(x)\,\mathrm{d}x^\sigma,
+\label{eq:42.2}
+\end{equation}
+where the charge $q$ tells us the strength of the coupling between the field and the displacement. This action describes the interaction between the electromagnetic field\footnote{We explain the link between the 1-form field $\tilde{\bm{A}}$ and the $\vec{E}$- and $\vec{B}$-fields of electromagnetism in the next section.} $\tilde{\bm{A}}(x)$ and a particle with electric charge $q$. The particle is assumed massive and so we choose to parametrize its path with an affine parameter $\tau$. We then have a total action $S$ for a particle in the field $\tilde{\bm{A}}(x)$ given by the sum of the free-particle action and the interaction of the particle and the electromagnetic field,\footnote{This action does not include the dynamics of the electromagnetic fields themselves. We deal with this a little later.} $S = S_{\mathrm{m}} + S_{\mathrm{em}}$, or
+\begin{equation}
+S = \int \left[-m\left(-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\right)^{1/2} + qA_\sigma\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau}\right]\mathrm{d}\tau.
+\label{eq:42.3}
+\end{equation}
+
+\begin{example}
+If the action is given by $S = \int L\,\mathrm{d}\tau$, then we can write the Lagrangian as $L = L_{\mathrm{m}} + L_{\mathrm{em}}$. We then utilize the Euler--Lagrange equations for each part in turn. The kinetic energy contribution of the free particle is
+\begin{align}
+\frac{\partial L_{\mathrm{m}}}{\partial(\mathrm{d}x^\alpha/\mathrm{d}\tau)}
+&= \frac{m}{2(-L_{\mathrm{m}}/m)}\left(\eta_{\mu\nu}\delta^\mu_\alpha\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau} + \eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\delta^\nu_\alpha\right) \nonumber \\
+&= -\frac{m^2}{L_{\mathrm{m}}}\eta_{\mu\alpha}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}.
+\label{eq:42.4}
+\end{align}
+Using the usual routine for proper-time parametrization ($L_{\mathrm{m}} = -m$), we have
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\tau}\frac{\partial L_{\mathrm{m}}}{\partial(\mathrm{d}x^\alpha/\mathrm{d}\tau)} = m\eta_{\mu\alpha}\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2}.
+\label{eq:42.5}
+\end{equation}
+Turning to the second, interaction, term:
+\begin{equation}
+\frac{\partial L_{\mathrm{em}}}{\partial(\mathrm{d}x^\alpha/\mathrm{d}\tau)} = qA_\sigma\delta^\sigma_\alpha = qA_\alpha,
+\label{eq:42.6}
+\end{equation}
+and so
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\tau}\frac{\partial L_{\mathrm{em}}}{\partial(\mathrm{d}x^\alpha/\mathrm{d}\tau)} = q\frac{\mathrm{d}A_\alpha}{\mathrm{d}\tau} = q\frac{\mathrm{d}x^\beta}{\mathrm{d}\tau}\frac{\partial A_\alpha}{\partial x^\beta}.
+\label{eq:42.7}
+\end{equation}
+Finally,
+\begin{equation}
+\frac{\partial L_{\mathrm{em}}}{\partial x^\alpha} = q\frac{\partial A_\sigma}{\partial x^\alpha}\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau}.
+\label{eq:42.8}
+\end{equation}
+Putting the parts together using the Euler--Lagrange equations gives
+\begin{equation}
+m\eta_{\mu\alpha}\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} + q\frac{\mathrm{d}x^\beta}{\mathrm{d}\tau}\frac{\partial A_\alpha}{\partial x^\beta} = q\frac{\partial A_\sigma}{\partial x^\alpha}\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau},
+\label{eq:42.9}
+\end{equation}
+or
+\begin{equation}
+m\eta_{\mu\alpha}\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} = q\left(\frac{\partial A_\beta}{\partial x^\alpha} - \frac{\partial A_\alpha}{\partial x^\beta}\right)\frac{\mathrm{d}x^\beta}{\mathrm{d}\tau},
+\label{eq:42.10}
+\end{equation}
+where we've reindexed the terms in the final line.
+\end{example}
+
+We can rewrite the final expression from the last example as\footnote{As examined in the exercises, the spatial components of the right-hand side of this equation give the relativistic version of the Lorentz force law $\vec{F} = q(\vec{E} + \vec{v}\times\vec{B})$.}
+\begin{equation}
+m\eta_{\mu\alpha}\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} = qF_{\alpha\beta}u^\beta,
+\label{eq:42.12}
+\end{equation}
+where $u^\beta = \mathrm{d}x^\beta/\mathrm{d}\tau$ are the components of the velocity, and the interaction is encoded in the tensor components
+\begin{equation}
+F_{\alpha\beta} = A_{\beta,\alpha} - A_{\alpha,\beta}.
+\label{eq:42.13}
+\end{equation}
+In fact, the $F_{\alpha\beta}$ are the components of the \textbf{Faraday tensor}.\footnote{Michael Faraday (1791--1867).} This is a $(0,2)$ tensor which can be written in a basis as
+\begin{equation}
+\bm{F}(,) = F_{\alpha\beta}\,\bm{d}x^\alpha \otimes \bm{d}x^\beta.
+\label{eq:42.14}
+\end{equation}
+Note from the definition of the components that the tensor is antisymmetric, and so the Faraday tensor can be written as the 2-form\footnote{Remember that the factor $1/2$ arises because $\frac{1}{2}F_{\alpha\beta}\,\bm{d}x^\alpha\wedge\bm{d}x^\beta = \frac{1}{2}(F_{\alpha\beta}\,\bm{d}x^\alpha\otimes\bm{d}x^\beta - F_{\alpha\beta}\,\bm{d}x^\beta\otimes\bm{d}x^\alpha) = F_{\alpha\beta}\,\bm{d}x^\alpha\otimes\bm{d}x^\beta$, using the antisymmetry of $F_{\alpha\beta}$.}
+\begin{equation}
+\tilde{\bm{F}}(,) = \frac{1}{2}F_{\alpha\beta}\,\bm{d}x^\alpha \wedge \bm{d}x^\beta.
+\label{eq:42.15}
+\end{equation}
+We shall see that it is this tensor which gives us access to the electromagnetic fields. We can summarize the equation of motion symbolically as\footnote{That is, we lower the index with $x_\alpha = \eta_{\alpha\mu}x^\mu$ so that the left-hand side becomes $m\,\mathrm{d}\tilde{\bm{u}}/\mathrm{d}\tau = \mathrm{d}\tilde{\bm{p}}/\mathrm{d}\tau$. Note also that since $\tilde{\bm{F}}(\bm{u},\bm{u}) = 0$ by antisymmetry, we have $\bm{u}\cdot\bm{a} = 0$. The upgrade to curved space simply swaps commas for semicolons to give
+\begin{equation*}
+\frac{\mathrm{D}\tilde{\bm{p}}}{\mathrm{d}\tau} \equiv m\nabla_{\bm{u}}\tilde{\bm{u}} = q\tilde{\bm{F}}(,\bm{u}).
+\end{equation*}
+The equation of motion tells us that the departure from geodesic free fall is given by the combination of the charge, Faraday tensor, and particle velocity.}
+\begin{equation}
+\frac{\mathrm{d}\tilde{\bm{p}}}{\mathrm{d}\tau} = q\tilde{\bm{F}}(,\bm{u}),
+\label{eq:42.17}
+\end{equation}
+where the momentum 1-form features on the left-hand side and the velocity $\bm{u}$ has been inserted into the second slot of the tensor $\tilde{\bm{F}}$ (corresponding to contracting against the second index of $F_{\alpha\beta}$ in eqn~\ref{eq:42.12}). Since this expression is a valid tensor expression in flat space, it must also be applicable to curved space and represents the answer to our question of how a charge couples to the electromagnetic field. Next, we turn to the dynamics of the 1-form field $\tilde{\bm{A}}$ and the 2-form $\tilde{\bm{F}}$, as these provide the equations of motion of the electromagnetic fields, also known as Maxwell's equations.\footnote{James Clerk Maxwell (1831--1879).}
+
+\section{Faraday tensor and Maxwell equations}
+
+The field $\tilde{\bm{A}}(x) = A_\mu(x)\,\bm{d}x^\mu$ is a 1-form field known as the \textbf{electromagnetic gauge field}. The four components $A_\mu = (A_0, A_i)$ may, in flat space, be mapped with the metric $\bm{\eta}$ onto a $(1,0)$ vector field $\bm{A}(x)$ with components $A^\mu = (A^0, A^i)$, where $A_0 = -A^0$ and $A_i = A^i$.\footnote{As usual, $A^i$ are the components of the spatial 3-vector $\vec{A}$.} The timelike component $A^0$ is often called the electrostatic potential $V$.
+
+We then define the 3-vector electric field $\vec{E}$ in terms of the components of the gauge field as
+\begin{equation}
+\vec{E} = -\vec{\nabla}A^0 - \frac{\partial \vec{A}}{\partial t},
+\label{eq:42.18}
+\end{equation}
+and the magnetic field $\vec{B}$ as
+\begin{equation}
+\vec{B} = \vec{\nabla}\times\vec{A}.
+\label{eq:42.19}
+\end{equation}
+An important property of these equations is that there is some freedom in how the components $A_\mu$ are specified. In fact, if we make the \textbf{gauge transformation}
+\begin{equation}
+A_\mu(x) \to A_\mu(x) - \frac{\partial \chi(x)}{\partial x^\mu},
+\label{eq:42.20}
+\end{equation}
+where $\chi(x)$ is some arbitrary smooth function, then the $\vec{E}$- and $\vec{B}$-fields are unchanged. This turns out to be of fundamental importance to the theory and is discussed further in the next section. Our task here is to derive the equations of motion of the electromagnetic field.
+
+Since the components of the Faraday tensor are given by $F_{\mu\nu} = A_{\nu,\mu} - A_{\mu,\nu}$, in terms of the components of the $\vec{E}$- and $\vec{B}$-fields we can write the matrix as\footnote{Note that in flat space we can also transform these to the components of a $(2,0)$ tensor $\bm{F} = F^{\mu\nu}\bm{e}_\mu\otimes\bm{e}_\nu = \frac{1}{2}F^{\mu\nu}\bm{e}_\mu\wedge\bm{e}_\nu$, where
+\begin{equation*}
+F^{\mu\nu} = \begin{pmatrix}
+0 & E^x & E^y & E^z \\
+-E^x & 0 & B^z & -B^y \\
+-E^y & -B^z & 0 & B^x \\
+-E^z & B^y & -B^x & 0
+\end{pmatrix}.
+\end{equation*}
+Notice how the components of the $\vec{E}$-field change sign, but those of the $\vec{B}$-field do not.}
+\begin{equation}
+F_{\mu\nu} =
+\begin{pmatrix}
+0 & -E^x & -E^y & -E^z \\
+E^x & 0 & B^z & -B^y \\
+E^y & -B^z & 0 & B^x \\
+E^z & B^y & -B^x & 0
+\end{pmatrix}.
+\label{eq:42.22}
+\end{equation}
+
+Recall that Maxwell's equations are written in natural units as
+\begin{equation}
+\begin{aligned}
+\vec{\nabla}\cdot\vec{E} &= \rho, & \vec{\nabla}\cdot\vec{B} &= 0, \\
+\vec{\nabla}\times\vec{E} &= -\frac{\partial\vec{B}}{\partial t}, & \vec{\nabla}\times\vec{B} &= \vec{J} + \frac{\partial\vec{E}}{\partial t}.
+\end{aligned}
+\label{eq:42.23}
+\end{equation}
+We combine the charge density $\rho$ and the current density $\vec{J}$ to create the current 4-vector $\bm{J}$ with components $J^\mu = (\rho,\vec{J})$. This vector represents the source of the electromagnetic fields (i.e., charges and currents) and also the bodies that are set in motion by the fields.\footnote{It is therefore $\bm{J}$ that tells the field lines where to go (and the field lines tell $\bm{J}$ how to evolve in spacetime).}
+
+Maxwell's equations can be re-expressed in terms of the components of the Faraday tensor. It can be checked that the Bianchi identity\footnote{This is related to the Bianchi identity for gravitation that we met in Chapter~13. The link will be discussed in detail in Chapter~43, but we shall show how the identity arises geometrically in electromagnetism at the end of this chapter.}
+\begin{equation}
+F_{\alpha\beta,\gamma} + F_{\gamma\alpha,\beta} + F_{\beta\gamma,\alpha} = 0
+\label{eq:42.24}
+\end{equation}
+yields the Maxwell equations $\vec{\nabla}\cdot\vec{B} = 0$ (set $\alpha=1,\beta=2,\gamma=3$) and $-\partial\vec{B}/\partial t = \vec{\nabla}\times\vec{E}$ (set one of the indices equal to zero). The other two Maxwell equations (involving the components of the current $\bm{J}$) can be recreated using the equation
+\begin{equation}
+F^{\mu\nu}{}_{,\nu} = J^\mu.
+\label{eq:42.25}
+\end{equation}
+
+\begin{example}
+Returning to the Lagrangian point of view, we claimed in Chapter~40 that the Lagrangian density for the electromagnetic field itself is $\mathcal{L} = -\frac{1}{4}F_{\mu\nu}F^{\mu\nu}$. We can also include a generalized version of the coupling with Lagrangian $L = q\,\mathrm{d}x^\mu A_\mu$, which becomes a contribution to the Lagrangian density of $\mathcal{L}_{\mathrm{int}} = J^\mu A_\mu$. We then have the action for the electromagnetic fields and their coupling to charges as
+\begin{align}
+S_{\mathrm{em}} &= \int \mathrm{d}^4x\left(-\frac{1}{4}F_{\mu\nu}F^{\mu\nu} + J^\mu A_\mu\right) \nonumber \\
+&= \int \mathrm{d}^4x\left[-\frac{1}{4}(\partial_\mu A_\nu - \partial_\nu A_\mu)(\partial^\mu A^\nu - \partial^\nu A^\mu) + J^\mu A_\mu\right].
+\label{eq:42.26}
+\end{align}
+Feeding the Lagrangian density in the integrand through the Euler--Lagrange equations yields the Maxwell equations.
+\end{example}
+
+This is all very well, but in order to understand the Maxwell equations in the context of gravitation, we should examine the geometrical interpretation of electromagnetism. Indeed, we shall shortly see how a geometrical viewpoint leads to the Maxwell equations.
+
+\begin{example}
+Before we get to a coordinate-free formulation, we can get an idea of how curvature enhances electromagnetism.\footnote{The electromagnetic field itself generates curvature via its energy-momentum tensor, as discussed below.} For simplicity we set the currents $J^\mu$ to zero. In curved space with metric components $g_{\mu\nu}$, we produce the Faraday tensor using the commas-go-to-semicolons rule, to give
+\begin{equation}
+F_{\mu\nu} = A_{\nu;\mu} - A_{\mu;\nu} \ (= 2A_{[\nu;\mu]}).
+\label{eq:42.27}
+\end{equation}
+Since we must be careful to use the metric to raise indices, we rewrite the flat-space Lagrangian density $\mathcal{L}_{\mathrm{em}} = -\frac{1}{4}F^{\mu\nu}F_{\mu\nu}$ as
+\begin{equation}
+\mathcal{L}_{\mathrm{em}} = -\frac{1}{4}F_{\alpha\beta}F_{\gamma\delta}g^{\alpha\gamma}g^{\beta\delta}.
+\label{eq:42.28}
+\end{equation}
+The equations of motion can then be found using the E--L equations. We have
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{em}}}{\partial A_\alpha} = 0,
+\label{eq:42.29}
+\end{equation}
+and
+\begin{equation}
+\frac{\partial \mathcal{L}_{\mathrm{em}}}{\partial A_{\alpha;\beta}} = (A_{\delta;\gamma} - A_{\gamma;\delta})g^{\alpha\gamma}g^{\beta\delta},
+\label{eq:42.30}
+\end{equation}
+from which we find
+\begin{align}
+\left(\frac{\partial \mathcal{L}_{\mathrm{em}}}{\partial A_{\alpha;\beta}}\right)_{;\beta}
+&= (A_{\delta;\gamma} - A_{\gamma;\delta})_{;\beta}g^{\alpha\gamma}g^{\beta\delta} \nonumber \\
+&= F_{\gamma\delta;\beta}g^{\alpha\gamma}g^{\beta\delta} = 0,
+\label{eq:42.31}
+\end{align}
+where the last equality follows from the E--L equations. Since the $g^{\alpha\gamma}$ simply multiplies all of the terms in the sum, it can be dropped. The equation is then equivalent to
+\begin{equation}
+F_{\gamma\delta;\beta}g^{\beta\delta} = 0.
+\label{eq:42.32}
+\end{equation}
+This expression gives two of the Maxwell equations in curved space, in the absence of sources.\footnote{The other two Maxwell equations are given by employing the commas-go-to-semicolons rule on eqn~(\ref{eq:42.24}), to yield
+\begin{equation*}
+F_{\alpha\beta;\gamma} + F_{\gamma\alpha;\beta} + F_{\beta\gamma;\alpha} = 0.
+\end{equation*}}
+\end{example}
+
+Central to the role of fields in general relativity is the energy-momentum tensor $\bm{T}(,)$. We met a method in Chapter~40 that allows us to derive this object from the Lagrangian of the electromagnetic fields. In Minkowski spacetime, the $(2,0)$ energy-momentum tensor $\bm{T}$ for the electromagnetic field has components
+\begin{equation}
+T^{\mu\nu} = F^{\mu\alpha}F^\nu{}_\alpha - \frac{1}{4}\eta^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}.
+\label{eq:42.34}
+\end{equation}
+
+\begin{example}
+The components of this tensor can be recast in terms of the $\vec{E}$- and $\vec{B}$-fields. We find that the energy density is
+\begin{equation}
+T^{00} = \frac{1}{2}(\vec{E}^2 + \vec{B}^2),
+\label{eq:42.35}
+\end{equation}
+while the momentum density has components
+\begin{equation}
+T^{0j} = (\vec{E}\times\vec{B})^j.
+\label{eq:42.36}
+\end{equation}
+These latter components are often given the name the \textbf{Poynting vector}.\footnote{The Poynting vector, named after J.~H.~Poynting (1852--1914) who invented it, is defined in classical electromagnetism as $\vec{S} = \vec{E}\times\vec{H}$ (equivalently $\vec{S} = \vec{E}\times\vec{B}/\mu_0$). Its magnitude gives the energy flux (the energy flow per unit time, per unit area) and its direction indicates the direction of the energy flow. Our expression for $T^{0j}$ gives the $j$th component of $\vec{S}$, with $\mu_0$ disappearing in our units.} Finally, the all-spatial components of $\bm{T}$ are
+\begin{equation}
+T^{jk} = -\left[(E^j E^k + B^j B^k) - \frac{1}{2}(\vec{E}^2 + \vec{B}^2)\delta^{jk}\right].
+\label{eq:42.37}
+\end{equation}
+\end{example}
+
+In curved spacetime, we can write the $(0,2)$ version of the energy-momentum tensor $\bm{T}$ in terms of
+\begin{equation}
+T_{\mu\nu} = F_{\mu\alpha}F_{\nu\beta}g^{\alpha\beta} - \frac{1}{4}g_{\mu\nu}F_{\gamma\delta}F_{\lambda\rho}g^{\gamma\lambda}g^{\delta\rho}.
+\label{eq:42.38}
+\end{equation}
+It is the tensor $\bm{T}(,)$ with these components that couples to the curvature of spacetime.
+
+\section{Gauge freedom}
+
+The concept of gauges is important for describing several topics in the coming chapters, including gravitational waves. Gauges are explained in more detail in Chapter~44.
+
+The electromagnetic 1-form field $\tilde{\bm{A}}(x)$ is an important one. In several forthcoming chapters, we shall have cause to invoke the principle of \textbf{gauge freedom}, by using eqn~(\ref{eq:42.20}). The principle says that no physics changes if we make the change $A_\mu(x) \to A_\mu(x) - \chi_{,\mu}(x)$. That is to say, the gauge transformation cannot change the result of any measurement. The choice of the smooth function $\chi(x)$ is known as a choice of gauge.\footnote{It might be helpful to think of the choice of gauge as a choice of language, where we are able to communicate the same message no matter which language we choose.} A sensible choice of the function $\chi(x)$ can simplify a problem.
+
+\begin{example}
+Consider how the expression $\partial_\nu F^{\mu\nu} = J^\mu$ can be rewritten in terms of the components $A^\mu$ as\footnote{The notation here makes use of $\partial^2 \equiv -\frac{\partial^2}{\partial t^2} + \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} = -\frac{\partial^2}{\partial t^2} + \vec{\nabla}^2$.}
+\begin{equation}
+\partial^\mu(\partial_\nu A^\nu) - \partial^2 A^\mu = J^\mu.
+\label{eq:42.40}
+\end{equation}
+It would simplify our use of this equation of motion if the first term on the left-hand side could be made to go away through a sensible choice of $\chi$. To do this we write $A_\mu \to A'_\mu = A_\mu - \partial_\mu\chi$. What we want is then
+\begin{equation}
+\partial^\mu A'_\mu = \partial^\mu A_\mu - \partial^\mu\partial_\mu\chi = 0,
+\label{eq:42.41}
+\end{equation}
+which we can satisfy by setting $\partial^2\chi = \partial^\mu A_\mu$. The equation of motion for the electromagnetic field then becomes
+\begin{equation}
+\partial^2 A^\mu = -J^\mu.
+\label{eq:42.42}
+\end{equation}
+Note that in the absence of sources, this tells us $\partial^2 A^\mu = 0$, which is a wave equation\footnote{A wave equation has the form $\partial^2\phi = -\frac{\partial^2\phi}{\partial t^2} + \vec{\nabla}^2\phi = 0$. Its solutions are plane waves of the form $\phi = C\mathrm{e}^{-\mathrm{i}(\omega t - \vec{k}\cdot\vec{x})}$.} for the components $A^\mu$, which is to say
+\begin{equation}
+-\frac{\partial^2 A^\mu}{\partial t^2} + \vec{\nabla}^2 A^\mu = 0.
+\label{eq:42.43}
+\end{equation}
+The electromagnetic field propagates through space at the speed of light.
+\end{example}
+
+The choice of $\chi$ such that $\partial_\mu A^\mu = 0$ is known as the \textbf{Lorenz gauge}.\footnote{Actually it's more usually (and incorrectly) known as Lorentz gauge due to its misattribution to Hendrik Lorentz (1853--1928) rather than to the less famous Ludwig Lorenz (1829--1891), who used it first. See J.~D.~Jackson and L.~B.~Okun, \emph{Rev.\ Mod.\ Phys.}\ 73, 663 (2001), for details of the history. In gravitation, the analogous choice of gauge is sometimes known as the harmonic gauge or de Donder gauge [the latter named after Th\'eophile de Donder (1872--1957)].} In fact, the Lorenz gauge does not exhaust the gauge freedom.
+
+\begin{example}
+This is because we can make a further shift $A'_\mu \to A''_\mu = A'_\mu - \partial_\mu\xi$ as long as $\partial^2\xi = 0$ (so that both $A'_\mu$ and $A''_\mu$ satisfy the Lorenz condition). To make $A''^\mu$ unique, we shall choose
+\begin{equation}
+\partial_0\xi = A'_0,
+\label{eq:42.44}
+\end{equation}
+which implies $A''_0 = 0$. With this further choice, the Lorenz condition then reduces to $\vec{\nabla}\cdot\vec{A}'' = 0$. This choice is known as \textbf{Coulomb gauge}.\footnote{Charles-Augustin de Coulomb (1736--1806).}
+\end{example}
+
+Similar choices of gauge will be important when we come to examine gravitational waves in Chapter~46. For now, it's useful to note that we can write down the solutions to the equation of motion for the electromagnetic field: $\partial^2 A^\mu = -J^\mu$.
+
+\mfig{figures/tikz/fig42_1.tex}{The geometry for Example~42.7. The field at $\vec{x}$ results from a distribution of currents and charges with elements at positions $\vec{x}'$ in a three-volume $\mathcal{V}'$.}{fig:42.1}
+
+\begin{example}
+Consider the electromagnetic field at position $\vec{x}$ that results from a source at $\vec{x}'$, as shown in Fig.~\ref{fig:42.1}. In the static case, we have
+\begin{equation}
+\vec{\nabla}^2 A^\mu = -J^\mu \qquad (\text{static}),
+\label{eq:42.45}
+\end{equation}
+and so, for $A^\mu = (A^0,\vec{A})$ and $J^\mu = (\rho,\vec{J})$ we write
+\begin{equation}
+\vec{\nabla}^2 A^0 = -\rho, \qquad \vec{\nabla}^2\vec{A} = -\vec{J} \qquad (\text{static}).
+\label{eq:42.46}
+\end{equation}
+We arrange the currents and charges in a three-volume $\mathcal{V}'$ as shown in Fig.~\ref{fig:42.1}. These latter equations then have solutions\footnote{See Exercise~42.7, where useful identities are given for filling in the algebra in this example.}
+\begin{equation}
+A^0(\vec{x}) = \frac{1}{4\pi}\int \mathrm{d}\mathcal{V}'\,\frac{\rho(\vec{x}')}{|\vec{x}-\vec{x}'|}, \qquad
+\vec{A}(\vec{x}) = \frac{1}{4\pi}\int \mathrm{d}\mathcal{V}'\,\frac{\vec{J}(\vec{x}')}{|\vec{x}-\vec{x}'|} \qquad (\text{static}).
+\label{eq:42.47}
+\end{equation}
+In words: the charges and currents at positions $\vec{x}'$ are added up to give the fields at $\vec{x}$. Since the electromagnetic field propagates at the speed of light, adding time dependence requires us to evaluate the charge and current distribution at the \textbf{retarded time}
+\begin{equation}
+t_{\mathrm{r}} = t - \frac{|\vec{x}-\vec{x}'|}{c},
+\label{eq:42.48}
+\end{equation}
+where we temporarily reinstate the speed of light $c$. This says that the field experienced at $x^\mu = (t,\vec{x})$ is determined by adding up the charges and currents at $\vec{x}'$ at a time $t_{\mathrm{r}}$, since it takes $|\vec{x}-\vec{x}'|/c$ seconds for the field to propagate to $\vec{x}$. The solutions are then given by the \textbf{retarded potentials}:
+\begin{equation}
+A^0(t,\vec{x}) = \frac{1}{4\pi}\int \mathrm{d}\mathcal{V}'\,\frac{\rho(t_{\mathrm{r}},\vec{x}')}{|\vec{x}-\vec{x}'|}, \qquad
+\vec{A}(t,\vec{x}) = \frac{1}{4\pi}\int \mathrm{d}\mathcal{V}'\,\frac{\vec{J}(t_{\mathrm{r}},\vec{x}')}{|\vec{x}-\vec{x}'|},
+\label{eq:42.49}
+\end{equation}
+or
+\begin{equation}
+A^\mu(t,\vec{x}) = \frac{1}{4\pi}\int \mathrm{d}\mathcal{V}'\,\frac{J^\mu(t_{\mathrm{r}},\vec{x}')}{|\vec{x}-\vec{x}'|}.
+\label{eq:42.50}
+\end{equation}
+\end{example}
+
+We shall later use analogous potentials to describe the gravitational metric field generated by a distribution of masses and energies.
+
+\section{Geometrical electromagnetism}
+
+We now, finally, re-express the equations of electromagnetism in coordinate-free language.\footnote{Our coordinate-free expressions can be straightforwardly written in coordinates in flat or curved spacetime. We shall continue to assume flat spacetime in our discussion.} We start with the electromagnetic 1-form gauge field $\tilde{\bm{A}}(x)$. We take its exterior derivative and find that we obtain the 2-form $\tilde{\bm{F}}$, or
+\begin{equation}
+\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}.
+\label{eq:42.51}
+\end{equation}
+
+\begin{example}
+We pause to prove the assertion above. We have $\tilde{\bm{A}} = A_\nu\,\bm{d}x^\nu$. The exterior derivative gives a 2-form
+\begin{align}
+\bm{d}\tilde{\bm{A}}
+&= \frac{\partial A_\nu}{\partial x^\mu}\,\bm{d}x^\mu \wedge \bm{d}x^\nu \nonumber \\
+&= \frac{1}{2}\frac{\partial A_\nu}{\partial x^\mu}\,\bm{d}x^\mu \wedge \bm{d}x^\nu - \frac{1}{2}\frac{\partial A_\nu}{\partial x^\mu}\,\bm{d}x^\nu \wedge \bm{d}x^\mu \nonumber \\
+&= \frac{1}{2}\left(\frac{\partial A_\nu}{\partial x^\mu} - \frac{\partial A_\mu}{\partial x^\nu}\right)\bm{d}x^\mu \wedge \bm{d}x^\nu.
+\label{eq:42.52}
+\end{align}
+We see that $\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}$, where $\tilde{\bm{F}} = \frac{1}{2}F_{\mu\nu}\,\bm{d}x^\mu\wedge\bm{d}x^\nu$ and
+\begin{equation}
+F_{\mu\nu} = \frac{\partial A_\nu}{\partial x^\mu} - \frac{\partial A_\mu}{\partial x^\nu},
+\label{eq:42.53}
+\end{equation}
+as we had identified originally.
+\end{example}
+
+Recall that the expression $\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}$ means that the 2-form $\tilde{\bm{F}}$ is exact and, therefore, closed, with the property that $\bm{d}\tilde{\bm{F}} = \bm{d}\bm{d}\tilde{\bm{A}} = 0$.
+
+\mfig{figures/tikz/fig42_2.tex}{A $B$-field in the geometrical language circulates in the tubes of a 2-form. The field $\tilde{\bm{F}} = B^x\,\bm{d}y\wedge\bm{d}z$ is represented here, with the field component $B^x$ circulating in the tube formed by $\bm{d}y$ and $\bm{d}z$.}{fig:42.2}
+
+Expressing electromagnetism in terms of the 2-form $\tilde{\bm{F}}$ allows us to illustrate the theory in a slightly different manner to the usual field lines of $\vec{E}$ and $\vec{B}$, by using the idea from Chapter~32 that a 2-form looks like a set of intersecting planes. Using the wedge product, we can identify the components of the Faraday 2-form with the components of the electric and magnetic 3-vectors\footnote{We choose to write the indices for the components of $\vec{E}$ and $\vec{B}$ 3-vectors in the up position. These are not components of 4-vectors, so there is no implied difference between up and down versions.} thus:
+\begin{equation}
+\begin{aligned}
+\tilde{\bm{F}} &= E^x\,\bm{d}x\wedge\bm{d}t + E^y\,\bm{d}y\wedge\bm{d}t + E^z\,\bm{d}z\wedge\bm{d}t \\
+&\quad + B^x\,\bm{d}y\wedge\bm{d}z + B^y\,\bm{d}z\wedge\bm{d}x + B^z\,\bm{d}x\wedge\bm{d}y.
+\end{aligned}
+\label{eq:42.54}
+\end{equation}
+We can therefore picture tubes composed from $E^i$ and $B^i$ forming in the tubes of the intersecting basis forms $\bm{d}x^\mu$. An example is shown in Fig.~\ref{fig:42.2}.
+
+Equation~(\ref{eq:42.54}) allows us access to the components of the equations of motion via eqn~(\ref{eq:42.12}). Specifically, we start with the momentum 1-form $\tilde{\bm{p}} = p_\mu\,\bm{d}x^\mu$ and the velocity of the particle $\bm{u}$, which is tangent to its world line (parametrized by the proper time $\tau$). The equation of motion is then $\mathrm{d}\tilde{\bm{p}}/\mathrm{d}\tau = q\tilde{\bm{F}}(,\bm{u})$. That is, we fill one of the slots of the 2-form $\tilde{\bm{F}}$ with the velocity $\bm{u}$.
+
+\mfig{figures/tikz/fig42_3.tex}{Helical motion of a charged particle in a $B$-field.}{fig:42.3}
+
+\begin{example}
+A particle moves along the $z$-axis. In a region where there is a constant magnetic field in the $x$-direction, we have a Faraday tensor
+\begin{equation}
+\tilde{\bm{F}}(,) = B^x\,\bm{d}y\wedge\bm{d}z(,).
+\label{eq:42.55}
+\end{equation}
+We find the equation of motion:
+\begin{align}
+\frac{\mathrm{d}\tilde{\bm{p}}}{\mathrm{d}\tau}
+&= q\tilde{\bm{F}}(,\bm{u}) = qB^x\,\bm{d}y\wedge\bm{d}z(,\bm{u}) \nonumber \\
+&= qB^x[\bm{d}y()\,\bm{d}z(\bm{u}) - \bm{d}z()\,\bm{d}y(\bm{u})] \nonumber \\
+&= qB^x(\bm{d}y\,u^z - \bm{d}z\,u^y).
+\label{eq:42.56}
+\end{align}
+We extract equations in component form:
+\begin{equation}
+\begin{aligned}
+\frac{\mathrm{d}p_x}{\mathrm{d}\tau} &= 0, \\
+\frac{\mathrm{d}p_y}{\mathrm{d}\tau} &= qB^x u^z = qB^x\frac{\mathrm{d}z}{\mathrm{d}\tau}, \\
+\frac{\mathrm{d}p_z}{\mathrm{d}\tau} &= -qB^x u^y = -qB^x\frac{\mathrm{d}y}{\mathrm{d}\tau}.
+\end{aligned}
+\label{eq:42.57}
+\end{equation}
+The solutions to these equations are the helical trajectories typical for a charge in a magnetic field, as shown in Fig.~\ref{fig:42.3}.
+\end{example}
+
+The geometrical version of the Faraday tensor is also helpful in understanding the gauge transformation in eqn~(\ref{eq:42.20}), which can be rewritten as
+\begin{equation}
+A_\mu\,\bm{d}x^\mu \to A_\mu\,\bm{d}x^\mu - \frac{\partial \chi}{\partial x^\mu}\,\bm{d}x^\mu,
+\label{eq:42.58}
+\end{equation}
+or
+\begin{equation}
+\tilde{\bm{A}} \to \tilde{\bm{A}} - \bm{d}\chi.
+\label{eq:42.59}
+\end{equation}
+It is clear from this geometrical expression that a gauge transformation cannot have any effect on the Faraday 2-form $\tilde{\bm{F}}$, since
+\begin{equation}
+\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}} \to \bm{d}\tilde{\bm{A}} - \bm{d}\bm{d}\chi,
+\label{eq:42.60}
+\end{equation}
+and, since $\bm{d}\bm{d} = 0$, we see that $\tilde{\bm{F}} \to \tilde{\bm{F}}$ under a gauge transformation. Since a gauge transformation has no effect on the Faraday form, it cannot affect the $\vec{E}$- and $\vec{B}$-fields that make up its components.
+
+We now turn to the Maxwell equations. The first two Maxwell equations may be written in terms of the Faraday 2-form as
+\begin{equation}
+\bm{d}\tilde{\bm{F}} = 0,
+\label{eq:42.61}
+\end{equation}
+which we know to be true by virtue of the definition $\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}$ and the fact that $\bm{d}\bm{d} = 0$. To obtain the Maxwell equations in a familiar guise, we explicitly take an exterior derivative:
+\begin{equation}
+\bm{d}\tilde{\bm{F}} = \frac{1}{2}\frac{\partial F_{\alpha\beta}}{\partial x^\sigma}\,\bm{d}x^\sigma \wedge \bm{d}x^\alpha \wedge \bm{d}x^\beta = 0.
+\label{eq:42.62}
+\end{equation}
+
+\begin{example}
+Doing this, we see
+\begin{align}
+2\,\bm{d}\tilde{\bm{F}}
+&= \left(\frac{\partial B^x}{\partial x} + \frac{\partial B^y}{\partial y} + \frac{\partial B^z}{\partial z}\right)\bm{d}x\wedge\bm{d}y\wedge\bm{d}z \nonumber \\
+&\quad + \left(\frac{\partial B^x}{\partial t} + \frac{\partial E^z}{\partial y} - \frac{\partial E^y}{\partial z}\right)\bm{d}t\wedge\bm{d}y\wedge\bm{d}z \nonumber \\
+&\quad + \left(\frac{\partial B^y}{\partial t} + \frac{\partial E^x}{\partial z} - \frac{\partial E^z}{\partial x}\right)\bm{d}t\wedge\bm{d}z\wedge\bm{d}x \nonumber \\
+&\quad + \left(\frac{\partial B^z}{\partial t} + \frac{\partial E^y}{\partial x} - \frac{\partial E^x}{\partial y}\right)\bm{d}t\wedge\bm{d}x\wedge\bm{d}y = 0.
+\label{eq:42.63}
+\end{align}
+Set each of the coefficients to zero, to guarantee that the expression always vanishes, and we extract
+\begin{equation}
+\vec{\nabla}\cdot\vec{B} = 0, \qquad \vec{\nabla}\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}.
+\label{eq:42.64}
+\end{equation}
+\end{example}
+
+Another way to express the sum of components in $\bm{d}\tilde{\bm{F}} = 0$ is to note that, owing to the properties of the wedge product, any term with a repeated index in eqn~(\ref{eq:42.62}) vanishes. As a result, we must have that the sum of the $\partial F_{\alpha\beta}/\partial x^\gamma$ with indices all different vanishes. We therefore write an equivalent version of the first two Maxwell equations as
+\begin{equation}
+\frac{\partial F_{\alpha\beta}}{\partial x^\gamma} + \frac{\partial F_{\gamma\alpha}}{\partial x^\beta} + \frac{\partial F_{\beta\gamma}}{\partial x^\alpha} = 0,
+\label{eq:42.65}
+\end{equation}
+which is the Bianchi identity for electromagnetism that we gave in eqn~(\ref{eq:42.24}). We'll examine its physical and geometrical significance further in the next chapter.
+
+In order to recreate the other two Maxwell equations, we must find out how the current $\bm{J}$ is coupled to the electromagnetic fields. The way to couple the fields is not to use $\tilde{\bm{F}}$, but the 2-form that results from taking the dual of the $(2,0)$ tensor $\bm{F}$, which is\footnote{See Chapter~37 for the recipe for forming duals. An alternative method to the one used here is to take the dual of the $(0,2)$ Faraday 2-form $\tilde{\bm{F}}$ to make the $(2,0)$ Maxwell tensor $\star\tilde{\bm{F}}$, then lower the indices to construct the components of the 2-form.}
+\begin{equation}
+\star\bm{F} = \frac{1}{2}(\star\bm{F})_{\alpha\beta}\,\bm{d}x^\alpha \wedge \bm{d}x^\beta.
+\label{eq:42.66}
+\end{equation}
+The object $\star\bm{F}$ is known as the \textbf{Maxwell tensor}.
+
+\begin{example}
+The dual of the $(2,0)$ Faraday tensor $\bm{F} = \frac{1}{2}F^{\mu\nu}(\bm{e}_\mu\wedge\bm{e}_\nu)$ is a 2-form with components
+\begin{equation}
+(\star\bm{F})_{\alpha\beta} \equiv \frac{1}{2}\varepsilon_{\mu\nu\alpha\beta}F^{\mu\nu} = \varepsilon_{|\mu\nu|\alpha\beta}F^{\mu\nu}.
+\label{eq:42.67}
+\end{equation}
+We obtain
+\begin{equation}
+\begin{aligned}
+(\star\bm{F})_{01} &= \varepsilon_{2301}F^{23} = B^x, \\
+(\star\bm{F})_{02} &= \varepsilon_{1302}F^{13} = B^y, \\
+(\star\bm{F})_{03} &= \varepsilon_{1203}F^{12} = B^z, \\
+(\star\bm{F})_{23} &= \varepsilon_{0123}F^{01} = E^x, \\
+(\star\bm{F})_{13} &= \varepsilon_{0213}F^{02} = -E^y, \\
+(\star\bm{F})_{12} &= \varepsilon_{0312}F^{03} = E^z.
+\end{aligned}
+\label{eq:42.68}
+\end{equation}
+This 2-form has components\footnote{The corresponding $(2,0)$ tensor has components
+\begin{equation*}
+(\star\bm{F})^{\mu\nu} = \begin{pmatrix}
+0 & -B^x & -B^y & -B^z \\
+B^x & 0 & E^z & -E^y \\
+B^y & -E^z & 0 & E^x \\
+B^z & E^y & -E^x & 0
+\end{pmatrix}.
+\end{equation*}}
+\begin{equation}
+(\star\bm{F})_{\mu\nu} =
+\begin{pmatrix}
+0 & B^x & B^y & B^z \\
+-B^x & 0 & E^z & -E^y \\
+-B^y & -E^z & 0 & E^x \\
+-B^z & E^y & -E^x & 0
+\end{pmatrix}.
+\label{eq:42.69}
+\end{equation}
+So the change from the 2-form $\tilde{\bm{F}}$ to the 2-form $\star\bm{F}$ can be achieved by making a transformation of components corresponding to $\vec{E} \to -\vec{B}$ and $\vec{B} \to \vec{E}$. It is also straightforward to show that $\star\star\bm{F} = -\bm{F}$.
+\end{example}
+
+The Maxwell 2-form is written in terms of the 3-vector $\vec{E}$- and $\vec{B}$-fields as
+\begin{equation}
+\begin{aligned}
+\star\bm{F} &= E^x\,\bm{d}y\wedge\bm{d}z + E^y\,\bm{d}z\wedge\bm{d}x + E^z\,\bm{d}x\wedge\bm{d}y \\
+&\quad + B^x\,\bm{d}t\wedge\bm{d}x + B^y\,\bm{d}t\wedge\bm{d}y + B^z\,\bm{d}t\wedge\bm{d}z.
+\end{aligned}
+\label{eq:42.70}
+\end{equation}
+We shall see in the next chapter that the conservation of charge that is so fundamental to electromagnetism is expressed by the dual of the current $\star\bm{J}$. It is this $(0,3)$ tensor that couples to the 2-form $\star\bm{F}$ to give the second pair of Maxwell's equations.
+
+\begin{example}
+Let's take the dual of the current vector $\bm{J}$. In $n=4$ dimensions, this results in a 3-form with components $(\star\bm{J})_{\alpha\beta\gamma} = \varepsilon_{\mu\alpha\beta\gamma}J^\mu$ given by
+\begin{equation}
+\begin{aligned}
+(\star\bm{J})_{123} &= \varepsilon_{0123}J^0 = \rho, \\
+(\star\bm{J})_{023} &= \varepsilon_{1023}J^1 = -J^x, \\
+(\star\bm{J})_{031} &= \varepsilon_{2031}J^2 = -J^y, \\
+(\star\bm{J})_{012} &= \varepsilon_{3012}J^3 = -J^z.
+\end{aligned}
+\label{eq:42.71}
+\end{equation}
+So we have the 3-form
+\begin{equation}
+\begin{aligned}
+\star\bm{J} &= \rho\,\bm{d}x\wedge\bm{d}y\wedge\bm{d}z - J^x\,\bm{d}t\wedge\bm{d}y\wedge\bm{d}z \\
+&\quad - J^y\,\bm{d}t\wedge\bm{d}z\wedge\bm{d}x - J^z\,\bm{d}t\wedge\bm{d}x\wedge\bm{d}y.
+\end{aligned}
+\label{eq:42.72}
+\end{equation}
+\end{example}
+
+The final piece of the puzzle is to derive how to couple the 2-form to the 3-form. The answer is to take the exterior derivative of the Maxwell form\footnote{The only other 3-form available is $\bm{d}\tilde{\bm{F}} = \bm{d}\bm{d}\tilde{\bm{A}} = 0$.} $\star\bm{F}$.
+
+\begin{example}
+Take the exterior derivative of the Maxwell 2-form to make a 3-form:
+\begin{align}
+\bm{d}\star\bm{F}
+&= \left(\frac{\partial E^x}{\partial x} + \frac{\partial E^y}{\partial y} + \frac{\partial E^z}{\partial z}\right)\bm{d}x\wedge\bm{d}y\wedge\bm{d}z \nonumber \\
+&\quad + \left(\frac{\partial E^x}{\partial t} + \frac{\partial B^y}{\partial z} - \frac{\partial B^z}{\partial y}\right)\bm{d}t\wedge\bm{d}y\wedge\bm{d}z \nonumber \\
+&\quad + \left(\frac{\partial E^y}{\partial t} + \frac{\partial B^z}{\partial x} - \frac{\partial B^x}{\partial z}\right)\bm{d}t\wedge\bm{d}z\wedge\bm{d}x \nonumber \\
+&\quad + \left(\frac{\partial E^z}{\partial t} + \frac{\partial B^x}{\partial y} - \frac{\partial B^y}{\partial x}\right)\bm{d}t\wedge\bm{d}x\wedge\bm{d}y.
+\label{eq:42.73}
+\end{align}
+Match each component with that of the 3-form $\star\bm{J}$:
+\begin{equation}
+\begin{aligned}
+\star\bm{J} &= \rho\,\bm{d}x\wedge\bm{d}y\wedge\bm{d}z - J^x\,\bm{d}t\wedge\bm{d}y\wedge\bm{d}z \\
+&\quad - J^y\,\bm{d}t\wedge\bm{d}z\wedge\bm{d}x - J^z\,\bm{d}t\wedge\bm{d}x\wedge\bm{d}y.
+\end{aligned}
+\label{eq:42.74}
+\end{equation}
+This results in the remaining Maxwell equations.
+\end{example}
+
+We conclude that the second two Maxwell equations are given by
+\begin{equation}
+\bm{d}\star\bm{F} = \star\bm{J}.
+\label{eq:42.75}
+\end{equation}
+We have now built a geometrical version of the Maxwell equations. In the next chapter, we shall look a little more closely at the notion of charge conservation and see how this allows us to understand the Maxwell equations in their geometric form.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item Interactions of charges with electromagnetic fields are described in flat space by the equation of motion
+\begin{equation}
+\frac{\mathrm{d}\tilde{\bm{p}}}{\mathrm{d}\tau} = q\tilde{\bm{F}}(,\bm{u}).
+\label{eq:42.76}
+\end{equation}
+\item The Faraday tensor is the 2-form $\tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}$, where $\tilde{\bm{A}}$ is the gauge field.
+\item In coordinate-free notation, the Maxwell equations can be expressed as
+\begin{equation}
+\bm{d}\tilde{\bm{F}} = 0, \qquad \bm{d}\star\bm{F} = \star\bm{J}.
+\label{eq:42.77}
+\end{equation}
+\item The $(0,2)$ energy-momentum tensor $\bm{T}(,)$ for the electromagnetic field has components
+\begin{equation}
+T_{\mu\nu} = F_{\mu\alpha}F_{\nu\beta}g^{\alpha\beta} - \frac{1}{4}g_{\mu\nu}F_{\gamma\delta}F_{\lambda\rho}g^{\gamma\lambda}g^{\delta\rho}.
+\label{eq:42.78}
+\end{equation}
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Show that the equation of motion in eqn~(\ref{eq:42.12}) is consistent with the Lorentz force law.
+\end{exercise}
+
+\begin{exercise}
+Use the fact that under a Lorentz transformation
+\begin{equation}
+F^{\mu\nu} \to (F')^{\mu\nu} = \Lambda^\mu{}_\alpha\Lambda^\nu{}_\beta F^{\alpha\beta},
+\label{eq:42.79}
+\end{equation}
+to show how the components of $\vec{E}$ and $\vec{B}$ transform when a boost is made along the $x$-axis.
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Why in electronics are we free to set the zero of electric potential? Are we allowed to set zero voltage differently in London and in Manchester?
+\item[(b)] What is the effect on the equations for the $\vec{E}$- and $\vec{B}$-fields of making the changes to the components $A^\mu = (V,\vec{A})$ of the electromagnetic field $\bm{A}(x)$ of
+\begin{equation}
+V \to V - \frac{\partial\chi}{\partial t}, \qquad \vec{A} \to \vec{A} + \vec{\nabla}\chi,
+\label{eq:42.80}
+\end{equation}
+where $\chi$ is a function of space and time coordinates?
+\item[(c)] Consider Maxwell's equations given in terms of the field $\bm{A}$. What happens to the equations if we choose $V$ and $\vec{A}$ such that
+\begin{equation}
+\vec{\nabla}\cdot\vec{A} + \frac{\partial V}{\partial t} = 0?
+\label{eq:42.81}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] In flat space, what $\vec{B}$-field results from a vector potential with components $\vec{A} = (0,Cx,0)$, where $C$ is a constant? (This is known as Landau gauge.)
+\item[(b)] What $\vec{B}$-field results from a vector potential $\vec{A} = \frac{1}{2}(-Cy,Cx,0)$, where $C$ is a constant?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Show that $F_{\alpha\beta,\gamma} + F_{\gamma\alpha,\beta} + F_{\beta\gamma,\alpha} = 0$ yields two Maxwell equations.
+\item[(b)] Show that $F^{\mu\nu}{}_{,\nu} = J^\mu$ yields the other two.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Derive the expressions linking the components of $\bm{T}$ to the $\vec{E}$- and $\vec{B}$-fields.
+\end{exercise}
+
+\begin{exercise}
+By considering the spatial Laplacian of a component $\vec{\nabla}^2 A^\mu$, show that the retarded potential in eqn~(\ref{eq:42.50}) satisfies the inhomogeneous wave equation $\partial^2 A^\mu(t,\vec{x}) = -J^\mu(t,\vec{x})$.
+
+\emph{Hint:} Use the identities $\vec{\nabla}R = \hat{\vec{R}}$, $\vec{\nabla}(1/R) = -\hat{\vec{R}}/R^2$, $\vec{\nabla}\cdot(\hat{\vec{R}}/R) = 1/R^2$, and $\vec{\nabla}\cdot(\hat{\vec{R}}/R^2) = 4\pi\delta^{(3)}(\vec{R})$, where $R = |\vec{x}-\vec{x}'|$.
+\end{exercise}
+
+\begin{exercise}
+We can show that eqn~(\ref{eq:42.50}) transforms as a 4-vector in flat space. Consider the field $A^\mu$ at point $\mathcal{P}$ at $(0,0,0,0)$ resulting from light travelling from the current $J^\mu$ at points $\mathcal{Q}$ at $(-t,x,y,z)$. We have
+\begin{equation}
+A^\mu(\mathcal{P}) = \frac{1}{4\pi}\int \mathrm{d}\mathcal{V}\,\frac{J^\mu(\mathcal{Q})}{|\vec{r}|},
+\label{eq:42.82}
+\end{equation}
+where $r^2 = x^2+y^2+z^2$ (we drop the primed notation for the volume element to avoid confusion with the primed coordinates examined in this problem).
+\begin{enumerate}
+\item[(a)] In a primed frame moving at speed $v$ along the $x$-direction relative to the unprimed frame, show that
+\begin{equation}
+r' = \gamma r(1 + v\cos\theta),
+\label{eq:42.83}
+\end{equation}
+where $\gamma = (1-v^2)^{-1/2}$ and $\theta$ is the angle between $\vec{r}$ and the $x$-axis.
+\item[(b)] The three-volume $\mathrm{d}\mathcal{V}$ captures all of the events that intersect a spherical light wave launched backward in time from $\mathcal{P}$. Show that the volume element in the primed frame is given by $\mathrm{d}\mathcal{V}' = \mathrm{d}x'\,\mathrm{d}y'\,\mathrm{d}z' = \mathrm{d}x'\,\mathrm{d}y\,\mathrm{d}z$, with
+\begin{equation}
+\mathrm{d}x' = \gamma(\mathrm{d}x - v\,\mathrm{d}t).
+\label{eq:42.84}
+\end{equation}
+\item[(c)] In the previous equation, $\mathrm{d}t$ gives the difference in times for measuring the extremities of the interval $\mathrm{d}x$. Use this to show that
+\begin{equation}
+\mathrm{d}x' = \gamma\,\mathrm{d}x\,(1 + v\cos\theta),
+\label{eq:42.85}
+\end{equation}
+and, as a result, that eqn~(\ref{eq:42.50}) transforms as a 4-vector.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Show that the solutions to the equations of motion in eqn~(\ref{eq:42.57}) are helices.
+\end{exercise}
+
+\begin{exercise}
+We define projection tensors with components
+\begin{equation}
+P_{\mathrm{L}}^{\mu\nu} = \frac{p^\mu p^\nu}{p^2} \qquad \text{and} \qquad P_{\mathrm{T}}^{\mu\nu} = g^{\mu\nu} - \frac{p^\mu p^\nu}{p^2},
+\label{eq:42.86}
+\end{equation}
+where $p^\mu$ are the components of a momentum vector. Verify that $\bm{P}_{\mathrm{L}}$ and $\bm{P}_{\mathrm{T}}$ are indeed projection operators by showing that $\bm{P}^2 = \bm{P}$.
+\end{exercise}
+
+\begin{exercise}
+The Lagrangian for electromagnetism in vacuo is, in Minkowski space, $\mathcal{L} = -\frac{1}{4}F^{\mu\nu}F_{\mu\nu}$.
+\begin{enumerate}
+\item[(a)] Show that this can be rewritten as
+\begin{equation}
+\mathcal{L} = -\frac{1}{2}(\partial_\mu A_\nu\,\partial^\mu A^\nu - \partial_\mu A_\nu\,\partial^\nu A^\mu).
+\label{eq:42.87}
+\end{equation}
+\item[(b)] We define a generalized momentum density with components $\Pi^{\sigma\rho}$. Show that
+\begin{equation}
+\Pi^{\sigma\rho} \equiv \frac{\partial \mathcal{L}}{\partial(\partial_\sigma A_\rho)} = -F^{\sigma\rho}.
+\label{eq:42.88}
+\end{equation}
+\item[(c)] Hence, show that the canonical energy-momentum tensor
+\begin{equation}
+S^\mu{}_\nu = -\Pi^{\mu\sigma}\partial_\nu A_\sigma + \delta^\mu{}_\nu\mathcal{L}
+\label{eq:42.89}
+\end{equation}
+can be written as
+\begin{equation}
+S^{\mu\nu} = F^{\mu\sigma}\partial^\nu A_\sigma - \frac{1}{4}\eta^{\mu\nu}F^{\alpha\beta}F_{\alpha\beta}.
+\label{eq:42.90}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The canonical energy-momentum tensor from the last question is not symmetric (and so cannot be used for general relativity). However, we can symmetrize it by adding an extra term $\partial_\lambda X^{\lambda\mu\nu}$, where $X^{\lambda\mu\nu} = -F^{\mu\lambda}A^\nu$. Show that a symmetrized energy-momentum tensor $T^{\mu\nu} = S^{\mu\nu} + \partial_\lambda X^{\lambda\mu\nu}$ can be written as
+\begin{equation}
+T^{\mu\nu} = F^{\mu\sigma}F^\nu{}_\sigma - \frac{1}{4}\eta^{\mu\nu}F^{\alpha\beta}F_{\alpha\beta},
+\label{eq:42.91}
+\end{equation}
+as we had before.
+\end{exercise}
+
+\begin{exercise}
+We can attempt to formulate a scalar field theory for gravitation using the same method we used for electromagnetism. We follow the approach of Padmanabhan.
+
+Consider the action for the coupling between the scalar field $\phi(x^\mu)$ and matter:
+\begin{equation}
+S = -\int \mathrm{d}\tau\,(m + \lambda\phi)\left(-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\right)^{1/2}.
+\label{eq:42.92}
+\end{equation}
+\begin{enumerate}
+\item[(a)] Verify that this is a sensible suggestion by restoring factors of $c$, and expanding the Lagrangian in the non-relativistic limit to $\mathcal{O}(1/c^2)$.
+\item[(b)] Show that the equation of motion for a particle is given by
+\begin{equation}
+\frac{\mathrm{d}u_\mu}{\mathrm{d}\tau} = -\frac{\lambda}{m + \lambda\phi}(\phi_{,\mu} + u_\mu u^\sigma\phi_{,\sigma}).
+\label{eq:42.93}
+\end{equation}
+\item[(c)] If $\phi$ describes gravitation then the equation of motion must obey the principle of equivalence. By rescaling the field $\phi$, show that the action must take the form
+\begin{equation}
+S = -\int \mathrm{d}\tau\,(1 + \Phi)\left(-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\right)^{1/2}.
+\label{eq:42.94}
+\end{equation}
+The latter equation implies that the effect of gravitation can be accounted for by a change in the metric $\bm{\eta} \to \bm{g}$ with
+\begin{equation}
+g_{\mu\nu} = (1 + \Phi)^2\eta_{\mu\nu}.
+\label{eq:42.95}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+We can examine the equation of motion of the field $\Phi$ from the previous question.
+\begin{enumerate}
+\item[(a)] Show that a Lagrangian density
+\begin{equation}
+\mathcal{L} = -\frac{1}{8\pi G}(\partial_\mu\Phi)^2 - \rho\Phi,
+\label{eq:42.96}
+\end{equation}
+where $\rho$ is the mass density of particles, leads to Poisson's equation for the gravitational field.
+\item[(b)] How must this Lagrangian be altered to take into account gravitational coupling to energy in addition to mass?
+\end{enumerate}
+\end{exercise}

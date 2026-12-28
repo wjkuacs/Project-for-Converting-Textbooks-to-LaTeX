@@ -1,0 +1,300 @@
+\chapter{The properties of gravitons}
+\setcounter{grnote}{0}
+\label{ch:47}
+
+\begin{quote}
+\itshape ``Though free to think and act, we are held together, like the stars in the firmament, with ties inseparable. These ties cannot be seen, but we can feel them.''\\
+\normalfont\hfill --- Nikola Tesla (1856--1943)
+\end{quote}
+
+Since this chapter discusses a hypothetical particle (i.e., the graviton), it can be skipped on a first reading.
+
+Imagine a parallel world where civilization had formulated quantum field theory (QFT) but had no geometrical theory of gravitation. In seeking to describe gravity with the tools at hand, where would their reasoning take them?\footnote{This is a question Richard Feynman (1918--1988) asked himself in his course on gravity. Our approach in this chapter follows Feynman's resulting \emph{Lectures on Gravitation} (1995). This was also one of the early paths taken by several scientists (including Feynman) attempting to formulate a quantum theory of gravity.} We shall suggest in this chapter that gravitational excitations would be a natural place for them to start. This would lead to the idea of a \textbf{graviton}, a force-carrying particle derived from the quantization of gravitational waves.
+
+In this chapter, we therefore pick up the discussion of the gravitational interactions between masses from the point of view of field theory. We shall work in the weak-field limit, where gravitation is described by a field $\bm{h}(x)$ and indices are raised and lowered by the Minkowski metric $\bm{\eta}$. Our plan is to work out as much as we can about gravity waves by drawing on the concepts of QFT,\footnote{We won't assume any familiarity with the techniques of quantum field theory in this chapter.} where the waves are quantized into force-carrying graviton particles. Although we do not yet have a quantum field theory of gravitation, we can still make progress using the tools from field theory and, indeed, some candidate theories of gravitation predict the existence of gravitons. We shall see that, as in the previous two chapters, we can gain a certain amount of insight by comparing gravity waves to light waves, or in this quantum context, comparing photons to gravitons. The result will be a rather different way to think about gravitational interactions from that we have considered thus far.
+
+\section{Force-carrying particles}
+
+One of the most interesting things about particles is that they interact with each other. Hideki Yukawa's\footnote{Hideki Yukawa (1907--1981).} great insight was his suggestion that this interaction process itself involves particles. These force-carrying particles are slightly different from their more familiar cousins with whom we're already acquainted. Yukawa's idea centres around one key notion:
+\begin{center}
+\emph{Particles interact by exchanging virtual, force-carrying particles.}
+\end{center}
+Recall that a virtual particle is one defined as existing `off mass-shell'.\footnote{See Chapter~28. Quantum mechanics allows a particle to violate the classical dispersion relation as long as it lives for a short time $\Delta t \lesssim \hbar/\Delta E$. Virtual particles therefore have a finite range.}
+
+Interactions are described by field theories. The pattern we've seen in classical field theories (such as electromagnetism and gravitation) is (i) that sources of a field tell the field how to arrange itself; (ii) the field then acts on the sources, via virtual particles, telling them how to move. In quantum electrodynamics (or QED, which is the quantum upgrade of classical electromagnetism), the sources of the fields are electric charges and currents, arranged into a current 4-vector $\bm{J}$. The force-carrying particles are photons, which are the massless particle excitations of the electromagnetic field $\tilde{\bm{A}}(x)$. One explanation for the photon having zero mass is that a massless virtual particle is the only way to produce the Coulomb interaction potential $V(r) \propto 1/r$. A massive force-carrying particle would lead to a potential that falls off more rapidly with distance, as examined in the next example.
+
+\begin{example}
+The role of mass can be understood by considering the mathematical form of the interaction mediated by Yukawa's force-carrying particles. The Yukawa potential is written as $U(\vec{r}) \propto -\frac{\mathrm{e}^{-\alpha m|\vec{r}|}}{4\pi|\vec{r}|}$, where $m$ is the mass of a force-carrying particle and $\alpha$ is a parameter. This potential obeys the Green's function\footnote{A Green's function $G$ is the solution of a differential equation of the form $\hat{L}G = \delta$, where $\hat{L}$ is a linear operator and $\delta$ is a delta function.} equation
+\begin{equation}
+(\vec{\nabla}^2 - \alpha^2 m^2)U(\vec{r}) = \delta^{(3)}(\vec{r}).
+\label{eq:47.1}
+\end{equation}
+This equation is a static form of the Klein--Gordon equation (see Chapter~40), which is the equation of motion for massive, spinless ($S=0$) particles. The effective potential representing the interaction mediated by such particles must also obey this equation of motion.
+
+What is the analogous expression for electromagnetism? We know that the Coulomb potential $V(\vec{r}) \propto 1/|\vec{r}|$ must obey Poisson's equation, which is the name we give the Green's function equation
+\begin{equation}
+\vec{\nabla}^2 V(\vec{r}) = \delta^{(3)}(\vec{r}).
+\label{eq:47.2}
+\end{equation}
+We see that everything is consistent if we set $m=0$ for the case of electromagnetism (corresponding to a massless photon). Conversely, if $m \neq 0$, then the electromagnetic interaction would have an exponential factor $\mathrm{e}^{-\alpha m|\vec{r}|}$, which it does not.
+\end{example}
+
+A massless photon necessarily has only two polarization states, corresponding to the two polarizations of light. The photon also has spin $S=1$, which is related to the fact that it is described by a vector/1-form field $\tilde{\bm{A}}(x)$.\footnote{We summarize the different spins and tensors associated with different field theories:
+\begin{align*}
+S = 0 &\quad \phi(x) && \text{scalar}, \\
+S = 1 &\quad A_\mu(x) && \text{vector/1-form}, \\
+S = 2 &\quad h_{\mu\nu}(x) && \text{second-rank tensor}.
+\end{align*}} What about the graviton that mediates the gravitational potential $\Phi(r) \propto -1/r$? Since this is also a $1/r$ potential, the graviton must also be massless ($m=0$). What is the spin of the graviton? An $S=1$ theory yields a force where like charges repel and unlike charges attract. This is incompatible with gravity, which is purely attractive. For even-integer spin exchange ($S=0,2,4,\ldots$), like charges attract. A scalar field $\phi(x)$ has $S=0$, which turns out to be too simple to capture gravitation\footnote{See Exercise~42.13.} (for instance, it fails to couple properly to light). We shall therefore assume that the graviton is an $S=2$ particle and, as a result, must be described by a symmetric tensor field.
+
+\section{Photon propagation and polarization}
+
+\mfig{figures/tikz/fig47_1.tex}{The exchange of a virtual photon causes two currents to interact.}{fig:47.1}
+
+We know that two electrons have interacted if, on approaching each other, their motion is altered by each other's presence. This is a rough description of \textbf{scattering}, where incoming particles change their momentum states owing to interactions. The probability of scattering is encoded in a quantum-mechanical amplitude, and it is this that we shall compute in this section. A useful method of understanding and computing these amplitudes makes use of \textbf{Feynman diagrams}. These are momentum-space cartoons of the scattering processes that encode the equations involved in a perturbation expansion of the underlying quantum field theory. The simplest Feynman diagram for electromagnetic electron--electron interaction is shown in Fig.~\ref{fig:47.1}. Conceptually, the diagram can be understood in terms of the current representing the motion of one electron (the $b$-particle) being the source of the field $\tilde{\bm{A}}(x)$ with which the current $\bm{J}_a(x)$ representing the other electron (the $a$-particle) interacts, as shown in Fig.~\ref{fig:47.2}.\footnote{Owing to the symmetry of the interaction in Fig.~\ref{fig:47.1}, each particle actually plays both the role of the scattered particle and that of the source. However, this argument gets us to the right answer.}
+
+\mfig{figures/tikz/fig47_2.tex}{One current acting as the source of the field with which the other interacts.}{fig:47.2}
+
+In general, an electromagnetic field $\tilde{\bm{A}}$ interacts with a current at a point $x$ via a term in the Lagrangian $\mathcal{L} = J^\mu(x)A_\mu(x)$. The source of the electromagnetic field in this case is the current of the $b$-particle with components $(\bm{J}_b)^\mu$. The resulting $\tilde{\bm{A}}$ field obeys (in Lorenz gauge) $\partial^2 A^\mu = -(\bm{J}_b)^\mu$ or, equivalently, the momentum-space equation
+\begin{equation}
+A^\mu(\bm{k}) = \frac{1}{\bm{k}^2}(\bm{J}_b)^\mu.
+\label{eq:47.3}
+\end{equation}
+We can understand the interaction of this field with the other current by computing a scattering amplitude $\mathcal{A}$ for the current of $b$-electrons ($\bm{J}_b$) to interact with a current of $a$-electrons ($\bm{J}_a$). This has the component form\footnote{We can see the motivation for this by combining eqn~(\ref{eq:47.3}) with the interaction Lagrangian $\mathcal{L} = A_\mu(x)J^\mu(x)$, leading to an interaction of the form $J_a\frac{1}{\bm{k}^2}J_b$.}
+\begin{equation}
+\mathrm{i}\mathcal{A} = (\text{Current})_a^\mu \begin{pmatrix}\text{Virtual-particle}\\ \text{propagator}\end{pmatrix}_{\mu\nu} (\text{Current})_b^\nu.
+\label{eq:47.4}
+\end{equation}
+The part in the middle, called the \textbf{propagator}, tells us the probability amplitude for a virtual, force-carrying particle to travel between current $a$ and current $b$.
+
+Working in momentum space, the flat-space photon propagator for a photon with wavevector $\bm{k}$ is given by\footnote{The $\mathrm{i}\varepsilon$ prescription won't be important to us here, apart from the $1/\bm{k}^2$ factor.}
+\begin{equation}
+\tilde{D}_{\mu\nu}(\bm{k}) = \frac{-\mathrm{i}\eta_{\mu\nu}}{\bm{k}^2 + \mathrm{i}\varepsilon}.
+\label{eq:47.5}
+\end{equation}
+We therefore consider the amplitude
+\begin{equation}
+\mathcal{A} = -J_a^\mu\left(\frac{\eta_{\mu\nu}}{\bm{k}^2}\right)J_b^\nu.
+\label{eq:47.6}
+\end{equation}
+We shall use this to discuss the nature of the interaction and the polarization states of the photon.
+
+\begin{example}
+If we work in a frame where $k^\mu = (k^0,0,0,k^3)$, then the amplitude looks like
+\begin{equation}
+\mathcal{A} = -\frac{-J_a^0 J_b^0 + \vec{J}_a\cdot\vec{J}_b}{-(k^0)^2 + (k^3)^2}.
+\label{eq:47.7}
+\end{equation}
+We can immediately reduce the number of components using the momentum-space representation of the conservation of current $\nabla\cdot\bm{J} = 0$, which implies $k_\mu J^\mu = 0$. We then have $-k^0 J^0 + k^3 J^3 = 0$, which allows us to eliminate $J^3$ to yield
+\begin{equation}
+\mathcal{A} = \frac{J_a^0 J_b^0}{(k^3)^2} - \frac{J_a^1 J_b^1 + J_a^2 J_b^2}{-(k^0)^2 + (k^3)^2}.
+\label{eq:47.8}
+\end{equation}
+Now for some interpretation. The first term is written in terms of $J^0 = \rho$, the electromagnetic charge density. If we (inverse) Fourier transform this quantity we obtain an instantaneously acting Coulomb potential, which is repulsive between like charges:
+\begin{equation}
+\int \frac{\mathrm{d}^4k}{(2\pi)^4}\,\mathrm{e}^{-\mathrm{i}\bm{k}\cdot\bm{x}}\frac{J_a^0 J_b^0}{(k^3)^2} \propto \frac{q^2}{4\pi|\vec{r}|}\delta(t_a - t_b).
+\label{eq:47.9}
+\end{equation}
+This only looks (unphysically) instantaneous because we've split up the propagator in a non-covariant manner. Moreover, this is the Coulomb term that dominates in the non-relativistic regime.
+
+The part left over is retarded: it depends on the finite time taken for the photon to propagate. For photons propagating along the $z$- (or $3$-) direction, we see from the second term that there are two sorts of photon: those that couple $J^1$ currents and those that couple $J^2$ currents. These are the two physical transverse photon polarizations. To see this, we decompose $(J_a^1 J_b^1 + J_a^2 J_b^2)$ into a different basis by writing
+\begin{equation}
+J_a^1 J_b^1 + J_a^2 J_b^2 = \frac{1}{\sqrt{2}}(J_a^1 + \mathrm{i}J_a^2)\frac{1}{\sqrt{2}}(J_b^1 + \mathrm{i}J_b^2)^\dagger + \frac{1}{\sqrt{2}}(J_a^1 - \mathrm{i}J_a^2)\frac{1}{\sqrt{2}}(J_b^1 - \mathrm{i}J_b^2)^\dagger.
+\label{eq:47.10}
+\end{equation}
+This implies that two sorts of photons couple to the $J^1 + \mathrm{i}J^2$ and $J^1 - \mathrm{i}J^2$ states. These are circularly polarized photons, related to the linearly polarized states discussed in the last chapter.
+\end{example}
+
+If, in the last example, we use polar coordinates $J_a^1 = j\cos\phi$ and $J_a^2 = j\sin\phi$, we see that the two polarizations can be represented as $j\mathrm{e}^{\mathrm{i}\phi}$ and $j\mathrm{e}^{-\mathrm{i}\phi}$. Using the angular momentum operator $L_z = -\mathrm{i}\partial/\partial\phi$, they have spin $\pm 1$, respectively.
+
+This concludes our round-up of the properties of photons. Next, we turn to gravitons.
+
+\section{Graviton propagation and polarization}
+
+We examine the case of the graviton by following exactly the steps that we followed for the photon. By analogy with the electromagnetic case, the gravitational field $\bm{h}(x)$, which exists by virtue of a mass distribution being present, has components
+\begin{equation}
+h_{\mu\nu}(\bm{k}) \propto \frac{1}{\bm{k}^2}T_{\mu\nu}.
+\label{eq:47.11}
+\end{equation}
+The interaction of this field with another mass distribution can be examined by considering two distributions of mass-energy described by energy-momentum tensors $\bm{T}_a$ and $\bm{T}_b$ interacting via a propagator that reflects a massless gravity-carrying particle. Since $\bm{T}$ is a second-rank tensor, we need to deal with the extra indices, so the analogous scattering amplitude is given by
+\begin{equation}
+\mathcal{A} = -T_a^{\alpha\beta}\left(\frac{\eta_{\alpha\mu}\eta_{\beta\nu}}{\bm{k}^2 + \mathrm{i}\varepsilon}\right)T_b^{\mu\nu}.
+\label{eq:47.12}
+\end{equation}
+In the same way that $\tilde{\bm{A}}$ interacts with current $\bm{J}$ via an interaction term $A_\mu J^\mu$, we expect the interaction of the gravitational field $\bm{h}$ and the energy-momentum tensor $\bm{T}$ to take the form
+\begin{equation}
+\mathcal{L} = h_{\mu\nu}T^{\mu\nu},
+\label{eq:47.13}
+\end{equation}
+where $h_{\mu\nu}$ are the components of the weak-field tensor $\bm{h}(x)$.
+
+Newton's law can be expressed in terms of the instantaneous part of this interaction. Since we know the $T^{00}$ density, we expect Newton's law to be
+\begin{equation}
+-\frac{T_a^{00}T_b^{00}}{(k^3)^2},
+\label{eq:47.14}
+\end{equation}
+where the sign ensures gravity is attractive. This equation is the Fourier transform of the Newtonian potential energy. The retarded term then gives us information on the graviton polarizations. Expanding out the amplitude, we find
+\begin{align}
+-T_a^{\alpha\beta}\frac{\eta_{\alpha\mu}\eta_{\beta\nu}}{\bm{k}^2}T_b^{\mu\nu}
+&= \frac{-1}{-(k^0)^2 + (k^3)^2}\bigl(T_a^{00}T_b^{00} - 2T_a^{03}T_b^{03} - 2T_a^{02}T_b^{02} \nonumber \\
+&\quad - 2T_a^{01}T_b^{01} + 2T_a^{23}T_b^{23} + 2T_a^{31}T_b^{31} + 2T_a^{21}T_b^{21} \nonumber \\
+&\quad + T_a^{33}T_b^{33} + T_a^{22}T_b^{22} + T_a^{11}T_b^{11}\bigr).
+\label{eq:47.15}
+\end{align}
+
+One complication in dealing with a second-rank tensor $\bm{T}$ is that it carries around an invariant (i.e., scalar and therefore $S=0$) part: its trace $T$. The consequence of this is that when we split up the amplitude $\mathcal{A}$ in terms of the components of $\bm{T}$, it can erroneously appear that the graviton has three polarizations, rather than the two it must have. The remedy is to cancel this trace part by adding to our amplitude a multiple of the trace:
+\begin{equation}
+\alpha T_a\left(\frac{1}{\bm{k}^2}\right)T_b,
+\label{eq:47.16}
+\end{equation}
+where $\alpha$ is a constant that we are free to choose in order to cancel any $S=0$ contribution, leaving only the $S=2$ gravitons.
+
+\begin{example}
+As in the photon case, we use the momentum-space version of conservation of mass-energy, $\nabla\cdot\bm{T} = 0$, to write
+\begin{equation}
+k_\mu T_b^{\mu\nu} = 0,
+\label{eq:47.17}
+\end{equation}
+which gives us
+\begin{equation}
+k^0 T_b^{0\nu} = k^3 T_b^{3\nu}.
+\label{eq:47.18}
+\end{equation}
+Using this to eliminate $T^{3\nu}$, we find that the instantaneous part becomes
+\begin{equation}
+-\frac{1}{(k^3)^2}\left[T_a^{00}T_b^{00}\left(1 - \frac{(k^0)^2}{(k^3)^2}\right) - 2T_a^{01}T_b^{01} - 2T_a^{02}T_b^{02}\right].
+\label{eq:47.19}
+\end{equation}
+The retarded term is then given by
+\begin{equation}
+\frac{-1}{-(k^0)^2 + (k^3)^2}\bigl(T_a^{11}T_b^{11} + T_a^{22}T_b^{22} + 2T_a^{21}T_b^{21}\bigr).
+\label{eq:47.20}
+\end{equation}
+To remove the $S=0$ contribution we add the term in eqn~(\ref{eq:47.16}), which contributes a piece to the retarded term of
+\begin{equation}
+\alpha\frac{1}{-(k^0)^2 + (k^3)^2}(T_a^{11} + T_a^{22})(T_b^{11} + T_b^{22}).
+\label{eq:47.21}
+\end{equation}
+Now we choose $\alpha$ so that there are only two terms in the $S=2$ retarded part (reflecting the two polarizations). This is achieved by setting $\alpha = 1/2$, and so we obtain
+\begin{equation}
+\frac{-1}{-(k^0)^2 + (k^3)^2}\left[\frac{1}{2}(T_a^{11} - T_a^{22})(T_b^{11} - T_b^{22}) + 2T_a^{12}T_b^{12}\right].
+\label{eq:47.22}
+\end{equation}
+Since we can use the symmetry of $\bm{T}$ to rewrite $2T_b^{12} = (T_b^{12} + T_b^{21})$, we can write the retarded part of the amplitude as
+\begin{equation}
+\frac{-1}{-(k^0)^2 + (k^3)^2}\left[\frac{1}{2}(T_a^{11} - T_a^{22})(T_b^{11} - T_b^{22}) + \frac{1}{2}(T_a^{12} + T_a^{21})(T_b^{12} + T_b^{21})\right].
+\label{eq:47.23}
+\end{equation}
+\end{example}
+
+We conclude that there are two graviton polarizations: $(T_b^{11} - T_b^{22})$ and $(T_b^{12} + T_b^{21})$. The field required to generate these gravitons takes the form
+\begin{equation}
+h^{\mu\nu}(x) = A^{\mu\nu}\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}},
+\label{eq:47.24}
+\end{equation}
+with amplitudes corresponding to
+\begin{equation}
+A^{11} = -A^{22} = \frac{1}{\sqrt{2}}, \qquad A^{12} = A^{21} = \frac{1}{\sqrt{2}}.
+\label{eq:47.25}
+\end{equation}
+
+How do we know the expressions identified in the last example are the correct polarizations for an $S=2$ field? For circularly polarized gravitons, we must be able to shift to a coordinate system where the phases behave as $\mathrm{e}^{2\mathrm{i}\theta}$ and $\mathrm{e}^{-2\mathrm{i}\theta}$. As can be checked, it is possible to rewrite the polarization part of the retarded term as
+\begin{equation}
+\begin{aligned}
+&\frac{1}{4}\bigl(T_a^{11} - T_a^{22} + 2\mathrm{i}T_a^{12}\bigr)\bigl(T_b^{11} - T_b^{22} - 2\mathrm{i}T_b^{12}\bigr) \\
+&\quad + \frac{1}{4}\bigl(T_a^{11} - T_a^{22} - 2\mathrm{i}T_a^{12}\bigr)\bigl(T_b^{11} - T_b^{22} + 2\mathrm{i}T_b^{12}\bigr).
+\end{aligned}
+\label{eq:47.26}
+\end{equation}
+Each bracket has the form $(xx - yy \pm 2\mathrm{i}xy)$, which is equivalent to $(x \pm \mathrm{i}y)^2$. Since each factor $(x \pm \mathrm{i}y)$ transforms with a phase $\mathrm{e}^{\pm\mathrm{i}\theta}$, their product has the required $\mathrm{e}^{\pm 2\mathrm{i}\theta}$ phase.\footnote{This is examined further in the exercises.}
+
+\begin{example}
+From the last example we see that the amplitude can be written as
+\begin{equation}
+\mathcal{A} = \frac{-(T_a)_{\mu\nu}T_b^{\mu\nu} + \frac{1}{2}(T_a)^\mu{}_\mu (T_b)^\nu{}_\nu}{\bm{k}^2}.
+\label{eq:47.27}
+\end{equation}
+We can then spot two things. The first is that the amplitude $\mathcal{A}$ can be rewritten in terms of the graviton propagator as $\mathcal{A} = T_a^{\sigma\tau}D_{\sigma\tau\mu\nu}T_b^{\mu\nu}$, from which we find an expression for the propagator of
+\begin{equation}
+D_{\sigma\tau\mu\nu} = -\frac{1}{2}\frac{\eta_{\mu\sigma}\eta_{\nu\tau} + \eta_{\mu\tau}\eta_{\nu\sigma} - \eta_{\mu\nu}\eta_{\sigma\tau}}{\bm{k}^2}.
+\label{eq:47.28}
+\end{equation}
+Since the amplitude $\mathcal{A}$ is also proportional to $h_{\mu\nu}T_a^{\mu\nu}$, we conclude that the amplitude of gravitons emitted from a source can be written in terms of a field as
+\begin{equation}
+h_{\mu\nu}(\bm{k}) \propto \frac{1}{\bm{k}^2}\left(T_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}T\right).
+\label{eq:47.29}
+\end{equation}
+The part in brackets is, of course, familiar from the Einstein equation, so it is heartening to see it appear from this completely different approach. In fact, this equation is recognizable as the momentum-space version of the weak-field Einstein equation.
+\end{example}
+
+Although we might feel pleased with the progress made in this chapter, it's sobering to remember that nobody has yet quantized gravity consistently. The approach suggested here, which has perturbation theory at its root, has been attempted several times, but does not lead to a consistent theory.\footnote{The problem here is related to \emph{renormalization}. Unlike QED or QCD, the infinities encountered in gravitational perturbation theory cannot be removed by renormalization. For example, graviton--graviton scattering at energy $E$ gives a series of the form $G[1 + GE^2 + (GE^2)^2 + \cdots]$, which diverges once $E \gtrsim G^{-1/2}$. The infinities are avoided to an extent in string theory, described in Chapter~49.} A successful quantum field theory of gravity might still be expected to predict graviton excitations with properties something like those that we have discussed here. In Chapter~49, we shall look at some possible avenues for this project of finding quantum gravity. In order to get there, we shall need to make some more room in spacetime by considering the possibility of spacetime with more than $(3+1)$ dimensions, which is our next subject.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item The graviton is a force-carrying particle with spin $S=2$ and two polarizations.
+\item The graviton has spin $S=2$ because its source is a second-rank tensor $\bm{T}$, just as the photon has spin $S=1$ because its source is a first-rank tensor $\bm{J}$.
+\item In scattering theory, the gravitational interaction between masses can be written in terms of an amplitude as
+\begin{equation}
+\mathcal{A} = -T_a^{\alpha\beta}\left(\frac{\eta_{\alpha\mu}\eta_{\beta\nu}}{\bm{k}^2 + \mathrm{i}\varepsilon}\right)T_b^{\mu\nu}.
+\label{eq:47.30}
+\end{equation}
+\item The perturbative scattering approach fails to describe gravitation at higher orders of perturbation theory.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Verify that eqn~(\ref{eq:47.26}) is equivalent to the retarded term in the graviton amplitude.
+\end{exercise}
+
+\begin{exercise}
+The polarization vectors of a spin-1 particle change according to $(\epsilon'_\mu)^i = R^i{}_j(\theta)(\epsilon_\mu)^j$, where the rotation matrix is given by
+\begin{equation}
+R(\theta) =
+\begin{pmatrix}
+\cos\theta & \sin\theta & 0 \\
+-\sin\theta & \cos\theta & 0 \\
+0 & 0 & 1
+\end{pmatrix}.
+\label{eq:47.31}
+\end{equation}
+Find combinations of the linear polarization vectors that obey the transformation law
+\begin{equation}
+R^i{}_j(\theta)(\epsilon_h)^j = \mathrm{e}^{\mathrm{i}h\theta}(\epsilon_h)^i,
+\label{eq:47.32}
+\end{equation}
+for helicities $h = 1, 0$, and $-1$. (For photons, only the $h=1$ and $h=-1$ helicities are found in Nature.)
+\end{exercise}
+
+\begin{exercise}
+For gravitons, polarizations are expressed as $(0,2)$ tensors $\bm{\epsilon}$ with components $\epsilon_{ij}$ that transform as
+\begin{equation}
+(\epsilon')_{ij} = R^m{}_i(\theta)R^n{}_j(\theta)\epsilon_{mn},
+\label{eq:47.33}
+\end{equation}
+where the rotation matrix is the same as in the last question. For a graviton travelling along $z$, the only non-zero components are $\epsilon_{11} = -\epsilon_{22}$ and $\epsilon_{12} = \epsilon_{21}$.
+\begin{enumerate}
+\item[(a)] Show that under the transformation we obtain
+\begin{equation}
+\begin{aligned}
+\epsilon'_{11} &= (\cos^2\theta - \sin^2\theta)\epsilon_{11} + 2\sin\theta\cos\theta\,\epsilon_{12}, \\
+\epsilon'_{12} &= -2\sin\theta\cos\theta\,\epsilon_{11} + (\cos^2\theta - \sin^2\theta)\epsilon_{12}.
+\end{aligned}
+\label{eq:47.34}
+\end{equation}
+\item[(b)] Find linear combinations of the polarization tensors that yield the two polarization states of the graviton with $h = \pm 2$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] Show that the gravitational-wave power $L$ from a binary system of two masses, $m_1$ and $m_2$, separated by distance $a$, and in a circular orbit about their centre of mass, is given by
+\begin{equation}
+L = \frac{32G^4 m_1^2 m_2^2(m_1 + m_2)}{5c^5 a^5}.
+\label{eq:47.35}
+\end{equation}
+Estimate this quantity for the Earth--Sun system. Also, estimate the number of gravitons emitted per second.
+\item[(b)] Estimate how long it would take you to emit a single graviton by frantically waving your arms around in the air.
+\end{enumerate}
+\end{exercise}
