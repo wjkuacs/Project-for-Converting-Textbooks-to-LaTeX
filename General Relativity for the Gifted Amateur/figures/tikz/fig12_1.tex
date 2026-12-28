@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=0.95, >=stealth, font=\small]
+  % Tilted plane representing surface parallel to omega^j
+  \fill[gray!12] (-1.8,-0.5) -- (0.6,-0.5) -- (1.8,0.5) -- (-0.6,0.5) -- cycle;
+  \draw[thick] (-1.8,-0.5) -- (0.6,-0.5) -- (1.8,0.5) -- (-0.6,0.5) -- cycle;
+
+  % Normal vector e_j and tangent vector e_i
+  \draw[->, thick, blue!75!black] (1.05,0.12) -- (1.05,0.92) node[above] {$\bm{e}_{\hat{j}}$};
+  \draw[->, thick, blue!75!black] (1.05,0.12) -- (1.68,0.12) node[right] {$\bm{e}_{\hat{i}}$};
+  % Right-angle mark
+  \draw[thin] (1.05,0.28) -- (1.21,0.28) -- (1.21,0.12);
+
+  % Momentum arrows piercing the plane
+  \foreach \x/\y in {-1.05/-0.08, -0.35/0.12, 0.25/-0.12} {
+    \draw[->, thick, red!70!black] (\x,\y) -- ++(0.32,0.72) node[right, font=\scriptsize] {$p^{\hat{i}}$};
+  }
+  \foreach \x/\y in {-0.85/-0.95, -0.15/-0.82, 0.45/-0.95} {
+    \draw[->, thick, red!70!black] (\x,\y) -- ++(0.24,0.50);
+    \node[right, font=\scriptsize] at (\x+0.12,\y+0.2) {$p^{\hat{i}}$};
+  }
+\end{tikzpicture}

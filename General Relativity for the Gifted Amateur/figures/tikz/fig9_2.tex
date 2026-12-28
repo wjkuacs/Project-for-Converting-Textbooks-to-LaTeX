@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=0.95, >=stealth, font=\small]
+  % Axes
+  \draw[->, thick] (-2.2,0) -- (2.6,0) node[right] {$x$};
+  \draw[->, thick] (0,0) -- (0,2.5) node[above] {$r$};
+
+  % Equivalent proper-length horizontal segments on the left: Delta x = r * Delta s
+  \foreach \r in {0.25, 0.55, 0.85, 1.15, 1.45, 1.75, 2.05} {
+    \pgfmathsetmacro{\len}{\r * 0.9}
+    \draw[thick, blue!60!black] (-\len,\r) -- (0,\r);
+  }
+
+  % Semicircular geodesic centred at (x0, 0)
+  \def\xzero{1.0}
+  \def\rad{1.15}
+  \draw[thick, red!75!black] (\xzero+\rad,0) arc (0:180:\rad);
+  \fill (\xzero,0) circle (1.5pt) node[below=2pt] {$x_0$};
+\end{tikzpicture}

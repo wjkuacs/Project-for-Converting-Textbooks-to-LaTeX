@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % (a) Frame of the players
+  \begin{scope}[shift={(0, 2.35)}]
+    \node[anchor=east, font=\small] at (-0.95, 1.35) {(a)};
+    % Post
+    \draw[thick] (0, -0.35) -- (0, 1.35);
+    % Circular orbit path
+    \draw[dotted, thick] (0, -0.15) ellipse (0.95 and 0.22);
+    % String & ball
+    \coordinate (B) at (0.95, -0.15);
+    \draw[thick, blue!70!black] (0, 1.35) -- (B) node[midway, above right, black] {$\vec{T}$};
+    \draw[thin] (0, 0.88) arc (-90:-55:0.47);
+    \node[font=\scriptsize] at (0.14, 0.72) {$\theta$};
+    % Forces on ball
+    \draw[thick, ->] (B) -- (0.95, -0.82) node[below] {$mg$};
+    \draw[thick, ->, red!70!black] (B) -- (0.32, -0.15);
+    \fill[black] (B) circle (0.09);
+  \end{scope}
+
+  % (b) Frame of the ball
+  \begin{scope}[shift={(0, 0)}]
+    \node[anchor=east, font=\small] at (-0.95, 0.85) {(b)};
+    \coordinate (B2) at (0, 0);
+    \draw[thick, ->] (B2) -- (0, 0.92) node[above] {$|\vec{T}|\cos\theta$};
+    \draw[thick, ->] (B2) -- (0, -0.92) node[below] {$mg$};
+    \draw[thick, ->] (B2) -- (-0.92, 0) node[left] {$|\vec{T}|\sin\theta$};
+    \draw[thick, ->, red!70!black] (B2) -- (0.92, 0) node[right, black] {$F$};
+    \fill[black] (B2) circle (0.09);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,451 @@
+\chapter{Parallel lines and the covariant derivative}
+
+\begin{quote}
+\itshape
+We never remark any passion or principle in others, of which, in some degree or other, we may not find a parallel in ourselves.\\
+\normalfont\hfill --- David Hume (1711--1776), \emph{A Treatise of Human Nature}
+\end{quote}
+
+\begin{quote}
+\itshape
+Comparisons are odorous\\
+\normalfont\hfill --- William Shakespeare (1564--1616), \emph{Much Ado About Nothing} III:5
+\end{quote}
+
+In order to describe physical quantities in general relativity, we shall need to evaluate mathematical objects (functions, vector and tensor fields, and so forth) at particular points in spacetime. We shall also identify differential equations for these objects to understand how they change with position in spacetime. This requires the notion of a derivative. When spacetime is curved, some of our basic assumptions about vectors and their derivatives break down. This chapter is concerned with finding a method to take derivatives of vectors with respect to position in spacetime in cases where the spacetime is curved.
+
+\begin{example}
+Probably the most familiar example of a curved space is the one in which we live: the Earth's surface. In navigating around our home town, we might use a street map the coordinates for which are based on a two-dimensional rectangular grid based on north--south and east--west axes. But this street map only works locally and can't be extended to the whole planet because of the curvature of the Earth. Nevertheless, we can imagine smoothly transitioning between lots of small rectangular maps to cover the whole surface of the globe.
+
+In much the same way, $(3+1)$-dimensional spacetime can be covered smoothly using lots of locally flat maps based on four coordinates. A spacetime that can be covered by a smoothly changing set of coordinates is known in mathematics as a \textbf{manifold}.\footnote{We can think of a two-dimensional manifold as being made of rubber. It could be a sphere or a torus, but the critical thing about it is that it shouldn't be punctured in any way: it should be smooth and continuous. Smoothness is a property we'll return to regularly.} The study of smoothly changing spaces is known as \textbf{differential geometry} and is the subject of Part~V of this book. Owing to its smoothness, a manifold describing spacetime is necessarily flat over a sufficiently small region, across which it looks identical to the Minkowski spacetime encountered in the first part of this book. Over larger distances however, the spacetime might be curved, and it is this curvature that we describe over the next few chapters, with the derivative formulated in this chapter an essential first step.
+\end{example}
+
+\section{Parallelism}
+
+Consider a curved spacetime where observers are confined. The picture to have in mind is of ants confined to a two-dimensional surface such as a football, or of humans confined to the surface of the Earth. All measurements are to be made in the surface, so the observers are not allowed to float above it to take advantage of its being embedded in three-dimensional space. The idea of a vector as a directed straight line joining two points is fine for flat space, but ceases to be of much use in a curved space.\footnote{For example, if we think of the surface of the Earth then a straight-line path from New York to Paris would plough through the Earth, burrowing hundreds of kilometres underground. This directed straight-line path is then outside the space we are trying to describe.} The notion of a vector as a \textbf{tangent} to a path is, however, of much more use. Picture how the tangent vector to a path on a two-dimensional surface embedded in three-dimensional space will change its direction as we move it around the curved space, in order for it to still lie in the tangent plane of the surface. This behaviour of the tangent vector will provide a measure of vectors being parallel.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig7_1.tex}
+    \caption{A tangent vector $\bm{t}$ is parallel transported around a surface. Its components are always the same in the local coordinate system, but $\bm{t}$ changes when viewed in the $(X, Z)$ coordinate system set up by observers able to embed the space in higher dimensions.}
+    \label{fig:7.1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig7_2.tex}
+    \caption{Failure of parallelism for a sphere embedded in $\R^3$. The vectors drawn on the surface of the sphere all point in the same absolute direction according to the embedding in $\R^3$, but they only lie in the tangent plane at one point; more often, they are pointing out of the tangent plane.}
+    \label{fig:7.2}
+  \end{minipage}
+\end{figure}
+
+Next, we imagine that the path in the surface is one that doesn't change direction according to the observers (e.g.\ a great circle on a sphere, as shown in Fig.~\ref{fig:7.1}). The tangent vector of this path should, according to the trapped ants, be `the same', or parallel, at all points on the path. A tangent vector to the path at some point may then be transported to a different point on the path and, if it is identical to the tangent vector determined at its new position, then we say that the vector has been \textbf{parallel transported} (Fig.~\ref{fig:7.1}). From the point of view of the observers confined to the surface, two vectors can then be compared at different points in spacetime.
+
+To generalize beyond tangent vectors: our trapped ants set up a coordinate system with which to make measurements. Measurements are always made locally, so they parallel transport their set of axes to the point where they want to measure the orientation of a vector. (The local coordinate system might, for example, use the tangent vector described above, and another axis in the surface orthogonal to this direction.) From this point of view, any vector that has the same components in each of the local coordinate systems is judged to be parallel at the different points. However, these vectors \emph{appear} to change directions when we view the surface as embedded in a higher-dimensional space, just as the coordinate system used by the ants on the surface appears to change with position (Fig.~\ref{fig:7.1}).\footnote{Imagine a tourist using a street map in London. In absolute terms, their North-direction is rather different to the North-direction of an analogous tourist in Tokyo, even though it is analogously defined in both city street maps as a particular vector tangent to the Earth. The North-direction could be thought of as being parallel transported between the two cities.} This concept of parallelism will be included when we describe derivatives in curved spacetime, since the derivative of a field of parallel vectors should come out to be zero.
+
+\begin{example}
+The vectors in Fig.~\ref{fig:7.2} are all parallel in three-dimensional space $\R^3$. However, for observers living on the surface of the sphere, the vectors are \emph{not} parallel: they all make different angles to the tangent plane of the sphere's surface. The result of correctly parallel transporting a vector along several paths on a spherical surface is shown in Fig.~\ref{fig:7.3}. The components of the vector are identical in each of the local coordinate systems that the confined observers set up.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_3.tex}
+  \caption{Parallel transport of a vector on a spherical surface.}
+  \label{fig:7.3}
+\end{figure}
+
+\section{Derivatives and connections}
+
+We now turn to a method to evaluate the change in a vector with position. In order to evaluate, via a derivative, the change in a vector as it is transported around, we need to disentangle two effects. The first is the intrinsic change in the vector with position, which is what we want the derivative to output. The second is the change in the vector reflecting the fact that the coordinates (or, equivalently, the basis vectors) change in different parts of space. To extract the intrinsic change we define a new kind of derivative of the vector. This is the \textbf{covariant derivative} which evaluates the intrinsic change in the vector $\bm{v}$. We can make sense of the covariant derivative conceptually as
+\begin{equation}
+  \begin{pmatrix}\text{Covariant}\\\text{derivative of }\bm{v}\end{pmatrix}_{\bm{u}}
+  =
+  \begin{pmatrix}\text{Change in}\\\text{vector }\bm{v}\end{pmatrix}
+  -
+  \begin{pmatrix}\text{Change due to}\\\text{coordinate system}\end{pmatrix}.
+  \label{eq:7.1}
+\end{equation}
+This derivative is directional: it tells us the change in $\bm{v}$ as we move along the vector $\bm{u}$ (hence the subscript in the previous equation).
+
+\begin{example}
+The covariant derivative in a curved space generalizes the notion of a directional derivative in ordinary calculus. The gradient of a surface of constant $f$ in Euclidean 3-space is given by
+\begin{equation}
+  \vec{\nabla} f(x, y, z) = \frac{\partial f}{\partial x}\vec{e}_x + \frac{\partial f}{\partial y}\vec{e}_y + \frac{\partial f}{\partial z}\vec{e}_z.
+  \label{eq:7.2}
+\end{equation}
+This is interpreted as a vector normal to the tangent plane of the surface of constant $f$. If we want to know the change of $f(x, y, z)$ along a particular vector $\vec{u}$ we use the directional derivative, defined as
+\begin{equation}
+  \vec{u}\cdot\vec{\nabla} f = u^x\frac{\partial f}{\partial x} + u^y\frac{\partial f}{\partial y} + u^z\frac{\partial f}{\partial z}.
+  \label{eq:7.3}
+\end{equation}
+This can be thought of as
+\begin{equation}
+  \vec{u}\cdot\vec{\nabla} f =
+  \begin{pmatrix}\text{Value of }f\\\text{at tip of }\vec{u}\end{pmatrix}
+  -
+  \begin{pmatrix}\text{Value of }f\\\text{at base of }\vec{u}\end{pmatrix}.
+  \label{eq:7.4}
+\end{equation}
+\end{example}
+
+Now to take the derivative. Consider the vector $\bm{v} = v^\mu\bm{e}_\mu$. We take a derivative with respect to the coordinates, allowing both the components $v^\mu$ and the basis vectors $\bm{e}_\mu$ to change in spacetime. The derivative we shall take is $\partial/\partial x^\alpha$, which should be thought of as the directional derivative along the direction $\bm{e}_\alpha$. Employing the Leibniz product rule, we have
+\begin{equation}
+  \frac{\partial\bm{v}}{\partial x^\alpha} = \frac{\partial v^\mu}{\partial x^\alpha}\bm{e}_\mu + v^\mu\frac{\partial\bm{e}_\mu}{\partial x^\alpha}.
+  \label{eq:7.5}
+\end{equation}
+The tricky second term on the right is due to the change in basis vectors with position. The derivative of the basis vector $\bm{e}_\mu$ can have components along any of the basis vectors, so to express this we define \textbf{connection coefficients}, also known as \textbf{Christoffel symbols},\footnote{Elwin Bruno Christoffel (1829--1900). The mathematics described here were invented by Christoffel in 1869 and further explored by Gregorio Ricci-Curbastro (1853--1925) who, in the years leading to 1900, developed the mathematical machinery employed by Einstein in developing general relativity. We shall follow the modern convention of calling the symbols `connection coefficients' in this book.} denoted $\Gamma^\lambda{}_{\alpha\mu}$, and then write the change in basis vectors as
+\begin{equation}
+  \frac{\partial\bm{e}_\mu}{\partial x^\alpha} = \Gamma^\lambda{}_{\alpha\mu}\bm{e}_\lambda.
+  \label{eq:7.6}
+\end{equation}
+The connection coefficients encode all of the information describing how the coordinates change as we move around spacetime. Another way of thinking about this is that, since there are different local coordinate systems at different points in space, the connection coefficients tell us how the coordinate systems are \emph{connected}, that is, how to translate between coordinate systems as we move around.\footnote{Over the next few chapters, we shall see how the connection coefficients, whose values are functions of position in spacetime, can be used to tell us about the curvature of spacetime itself. They can be derived from the metric, which is ultimately the source of curvature.}
+
+\begin{example}
+In the following two chapters, we shall find a simple and efficient means of extracting connection coefficients. Before we get to that, here is a simple, `brute force and ignorance' example, based on eqn~\eqref{eq:7.6}. We saw in Chapter~3 that for a plane-polar coordinate system, the basis vectors have derivatives\footnote{Recall that $\bm{e}_r = \cos\theta\,\bm{e}_x + \sin\theta\,\bm{e}_y$ and $\bm{e}_\theta = -r\sin\theta\,\bm{e}_x + r\cos\theta\,\bm{e}_y$.}
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial\bm{e}_r}{\partial r} &= 0, &
+    \frac{\partial\bm{e}_r}{\partial\theta} &= \frac{\bm{e}_\theta}{r}, \\
+    \frac{\partial\bm{e}_\theta}{\partial r} &= \frac{\bm{e}_\theta}{r}, &
+    \frac{\partial\bm{e}_\theta}{\partial\theta} &= -r\bm{e}_r.
+  \end{aligned}
+  \label{eq:7.7}
+\end{equation}
+This allows us to write down the connection coefficients. Using eqn~\eqref{eq:7.6} we can read off
+\begin{equation}
+  \begin{aligned}
+    \Gamma^r{}_{rr} &= 0, & \Gamma^\theta{}_{rr} &= 0, & \Gamma^r{}_{\theta r} &= 0, & \Gamma^\theta{}_{\theta r} &= \frac{1}{r}, \\
+    \Gamma^r{}_{r\theta} &= 0, & \Gamma^\theta{}_{r\theta} &= \frac{1}{r}, & \Gamma^r{}_{\theta\theta} &= -r, & \Gamma^\theta{}_{\theta\theta} &= 0.
+  \end{aligned}
+  \label{eq:7.8}
+\end{equation}
+Although Euclidean space described by the plane polar coordinates is flat, we still have non-zero connection coefficients. The presence of connection coefficients therefore does not alone tell us whether a space is curved.\footnote{We shall see in Chapter~11 that a combination of the coefficients and their derivatives is needed to tell us whether the space is curved or not.}
+\end{example}
+
+In all of the coordinate frames that we examine in this book, the connection coefficients have the property
+\begin{equation}
+  \Gamma^\mu{}_{\alpha\beta} = \Gamma^\mu{}_{\beta\alpha}.
+  \label{eq:7.9}
+\end{equation}
+A connection with this property is often called \textbf{symmetric} or \textbf{torsion free}.
+
+Finally, we ask why we call the $\Gamma$s `connection coefficients' (or `Christoffel symbols')? The answer is because, unlike most of the objects we deal with in relativity, they are \emph{not} components of a tensor.\footnote{In summary: $\Gamma^\lambda{}_{\alpha\mu}$ is the $\lambda$-component of the rate of change of basis vector $\bm{e}_\mu$ with respect to $x^\alpha$ in eqn~\eqref{eq:7.6}. This convention is not universal, though in all coordinate frames we deal with, $\Gamma^\lambda{}_{\alpha\mu} = \Gamma^\lambda{}_{\mu\alpha}$, so the order of the lower indices does not matter.}
+
+\begin{example}
+Usually, we expect a tensor's components to transform as
+\begin{equation}
+  T^{\alpha'}{}_{\gamma'\beta'} = \frac{\partial x^{\alpha'}}{\partial x^\alpha}\cdot\frac{\partial x^\beta}{\partial x^{\beta'}}\cdot\frac{\partial x^\gamma}{\partial x^{\gamma'}} T^\alpha{}_{\gamma\beta}.
+  \label{eq:7.10}
+\end{equation}
+We'll see in Part~V that the components of the connection actually transform as
+\begin{equation}
+  \Gamma^{\alpha'}{}_{\gamma'\beta'} = \frac{\partial x^{\alpha'}}{\partial x^\alpha}\left(\frac{\partial^2 x^\alpha}{\partial x^{\beta'}\partial x^{\gamma'}} + \frac{\partial x^\beta}{\partial x^{\beta'}}\frac{\partial x^\gamma}{\partial x^{\gamma'}}\Gamma^\alpha{}_{\gamma\beta}\right).
+  \label{eq:7.11}
+\end{equation}
+This shows us that the first term in the parentheses spoils the tensor transformation law. Therefore, the $\Gamma$s are not tensors in general.
+\end{example}
+
+\section{The covariant derivative}
+
+We now have the tools to finally take a covariant derivative. Substituting eqn~\eqref{eq:7.6} into eqn~\eqref{eq:7.5} we have a derivative
+\begin{equation}
+  \frac{\partial\bm{v}}{\partial x^\alpha} = \frac{\partial v^\mu}{\partial x^\alpha}\bm{e}_\mu + v^\mu\Gamma^\lambda{}_{\alpha\mu}\bm{e}_\lambda,
+  \label{eq:7.12}
+\end{equation}
+and by relabelling the dummy indices:
+\begin{equation}
+  \frac{\partial\bm{v}}{\partial x^\alpha} = \left(\frac{\partial v^\mu}{\partial x^\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda}\right)\bm{e}_\mu.
+  \label{eq:7.13}
+\end{equation}
+From here on we shall write\footnote{We take $\nabla_\alpha$ to be short for the more cumbersome
+\begin{equation}
+  \nabla_\alpha \equiv \nabla_{\bm{e}_\alpha}. \label{eq:7.14}
+\end{equation}
+In words, this is the directional derivative along the direction $\bm{e}_\alpha$.} this quantity as $\nabla_\alpha\bm{v}$, which we call the \textbf{covariant derivative} of $\bm{v}$ along the direction $\bm{e}_\alpha$. This new notation allows us to replace the left-hand side of eqn~\eqref{eq:7.13} with $\nabla_\alpha\bm{v}$, rather than $\partial\bm{v}/\partial x^\alpha$, which turns out to be much more convenient.\footnote{Relating the old notation to the new notation, we have
+\begin{equation}
+  \frac{\partial\bm{v}}{\partial x^\alpha} \equiv (\nabla_\alpha\bm{v})^\mu\bm{e}_\mu. \label{eq:7.15}
+\end{equation}
+Important here is that the components of the derivative are not necessarily equal to the derivatives of the components, due to the non-zero connection coefficients. In fact, we can rewrite our definition of the derivative of components and basis vectors in the new notation as
+\begin{equation}
+  \nabla_\alpha(v^\mu) = \frac{\partial v^\mu}{\partial x^\alpha}, \label{eq:7.16}
+\end{equation}
+and
+\begin{equation}
+  \nabla_\alpha(\bm{e}_\mu) = \Gamma^\lambda{}_{\alpha\mu}\bm{e}_\lambda. \label{eq:7.17}
+\end{equation}}
+
+\begin{note}
+\textbf{Commas and semicolons:} Ordinary derivatives of functions can be written in comma notation as
+\[
+  \frac{\partial f}{\partial x^\alpha} \equiv f_{,\alpha}.
+\]
+The covariant derivative is written in semicolon notation so that the $\mu$ component of eqn~\eqref{eq:7.18} becomes
+\[
+  (\nabla_\alpha\bm{v})^\mu \equiv v^\mu{}_{;\alpha} = v^\mu{}_{,\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda},
+\]
+and so $v^\mu{}_{;\alpha}$ are the components of the covariant derivative. This notation has the virtue of allowing some relations to be written more compactly, though this comes at the expense of littering expressions with punctuation marks.
+\end{note}
+
+Putting everything together, we have
+\begin{equation}
+  \nabla_\alpha\bm{v} = \left(\frac{\partial v^\mu}{\partial x^\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda}\right)\bm{e}_\mu.
+  \label{eq:7.18}
+\end{equation}
+In terms of our classification of tensors, notice that $\nabla_\alpha\bm{v}$ is a $(1,0)$ object, just like a vector.
+
+\begin{example}
+We can immediately note that in Minkowski spacetime the Cartesian basis vectors do not change with position and so all of the $\Gamma$ coefficients are zero, giving the result that
+\begin{equation}
+  \nabla_\alpha\bm{v} = \frac{\partial v^\mu}{\partial x^\alpha}\bm{e}_\mu \quad (\text{flat spacetime}).
+  \label{eq:7.19}
+\end{equation}
+\end{example}
+
+We have worked out the covariant derivative along the direction of the basis vector $\bm{e}_\alpha$. What about the covariant derivative along an arbitrary vector? For this purpose we define the connection operator $\nabla$ by writing $\bm{e}_\alpha\cdot\nabla = \nabla_\alpha$. We then define the action of our covariant derivative $\nabla_\alpha$ on a scalar function simply as the derivative with respect to $x^\alpha$, or
+\begin{equation}
+  \bm{e}_\alpha\cdot\nabla f = \nabla_\alpha f = \frac{\partial f}{\partial x^\alpha}.
+  \label{eq:7.20}
+\end{equation}
+Generalizing to different directions by replacing $\bm{e}_\alpha$ with an arbitrary vector $\bm{u}$, we have the directional derivative
+\begin{equation}
+  \nabla_{\bm{u}} f = \bm{u}\cdot\nabla f = u^\alpha\bm{e}_\alpha\cdot\nabla f = u^\alpha\frac{\partial f}{\partial x^\alpha}.
+  \label{eq:7.21}
+\end{equation}
+If we now interpret the action of the connection operator on vectors in the same way, $\nabla_{\bm{u}}\bm{v}$ is the covariant derivative of the vector $\bm{v}$ along the direction $\bm{u}$. We write this as
+\begin{equation}
+  \nabla_{\bm{u}}\bm{v} = \bm{u}\cdot\nabla\bm{v} = u^\alpha\bm{e}_\alpha\cdot\nabla\bm{v} = u^\alpha\nabla_\alpha\bm{v},
+  \label{eq:7.22}
+\end{equation}
+and conclude that the covariant derivative along a vector $\bm{u}$ is given in terms of components by\footnote{In semicolon notation, $\nabla_{\bm{u}}\bm{v} = u^\alpha v^\mu{}_{;\alpha}\bm{e}_\mu$, where as before we have $v^\mu{}_{;\alpha} = v^\mu{}_{,\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda}$.}
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\begin{equation}
+  \nabla_{\bm{u}}\bm{v} = u^\alpha\left(\frac{\partial v^\mu}{\partial x^\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda}\right)\bm{e}_\mu.
+  \label{eq:7.23}
+\end{equation}
+\end{tcolorbox}
+
+The covariant derivative selects out the change in a vector with position owing to its genuine change, eliminating the contribution due to the changing of coordinates with position. If a vector is parallel transported along a path then the only change should be due to the coordinates changing. So parallel transport of a vector $\bm{v}$ along the direction $\bm{u}$ implies
+\begin{equation}
+  \nabla_{\bm{u}}\bm{v} = 0 \quad (\text{parallel transport}).
+  \label{eq:7.24}
+\end{equation}
+
+\begin{example}
+This latter expression means that the components obey
+\begin{equation}
+  u^\alpha\frac{\partial v^\mu}{\partial x^\alpha} + \Gamma^\mu{}_{\alpha\beta} v^\beta u^\alpha = 0,
+  \label{eq:7.25}
+\end{equation}
+or
+\begin{equation}
+  \frac{\partial v^\mu}{\partial x^\alpha} = -\Gamma^\mu{}_{\alpha\beta} v^\beta.
+  \label{eq:7.26}
+\end{equation}
+In words, the change in the components $\partial v^\mu/\partial x^\alpha$ is, in this case, entirely due\footnote{We therefore identify the derivative in $\bm{v}$ as having contributions from the intrinsic change in $\bm{v}$ and the change in coordinates. The result of the covariant derivative subtracts off the change from the coordinates $-\Gamma^\mu{}_{\alpha\beta} v^\beta$.} to the change in coordinates $-\Gamma^\mu{}_{\alpha\beta} v^\beta$. That is to say that when a vector is parallel transported we have
+\begin{equation}
+  \begin{pmatrix}\text{Change in a}\\\text{vector's components}\end{pmatrix}
+  =
+  \begin{pmatrix}\text{Change due to}\\\text{coordinate system}\end{pmatrix}.
+  \label{eq:7.27}
+\end{equation}
+\end{example}
+
+\section{Parametrized paths}
+
+We now have the covariant derivative at our disposal in the form of a directional derivative of some vector $\bm{v}$ taken along a vector $\bm{u}$. We shall also need the derivative in a form more suitable to apply to curves in spacetime such as the world lines of particles.
+
+We saw in Chapter~1 that the most general way to describe a curve is to parametrize it by introducing a quantity that varies monotonically along its length. That is, a curve stretching from point $\lambda = a$ to $\lambda = b$ is written as $x(\lambda)$, where $\lambda$ \textbf{parametrizes} the curve. It marks off regular intervals, so we know how far along the curve we are, as shown in Fig.~\ref{fig:7.4}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig7_4.tex}
+  \caption{The path $x(\lambda)$ is a curve through spacetime as a function of the parameter $\lambda$, stretching from the points associated with $\lambda = a$ to $\lambda = b$. The path marks off regular intervals, so we know how far along the curve we are.}
+  \label{fig:7.4}
+\end{figure}
+
+\begin{example}
+For the two-dimensional space $\R^2$ a curve is given by $(x(\lambda), y(\lambda))$, i.e.\ with $x$ and $y$ both functions of $\lambda$.
+\begin{itemize}
+  \item A straight line $y = mx + c$ can be parametrized with $x(\lambda) = \lambda$ and $y(\lambda) = m\lambda + c$.
+  \item A parabola $y = x^2$ can be parametrized with $x(\lambda) = \lambda$ and $y(\lambda) = \lambda^2$.
+  \item A circle $x^2 + y^2 = a^2$ can be parametrized with $x(\lambda) = a\cos\lambda$ and $y(\lambda) = a\sin\lambda$.
+\end{itemize}
+\end{example}
+
+The precise choice of parametrization isn't crucial. If an allowable parametrization is given by regular intervals of $\lambda$, we could equally well choose a different parametrization $\eta$ such that $\lambda = \alpha\eta + \beta$, where $\alpha$ and $\beta$ are constants. Such a parametrization is called an \textbf{affine parametrization}.
+
+With this in mind, we can return to the covariant derivative itself. In many cases, we are interested in the rate of change of a vector field, $\bm{v}(x)$, an object where we input a position $x = \mathcal{P}$ and output a vector $\bm{v}$ appropriate for that point $\mathcal{P}$. We then ask how rapidly the vector field $\bm{v}(x)$ changes along a curve $x^\mu(\lambda)$. This involves parametrizing the curve, and then we seek
+\begin{equation}
+  \begin{pmatrix}\text{Rate of change of}\\\bm{v}\text{ with respect to }\lambda\end{pmatrix}
+  \equiv \frac{\mathrm{D}\bm{v}}{\dd\lambda}.
+  \label{eq:7.28}
+\end{equation}
+Here we've introduced some new notation: the covariant derivative with respect to an affine parameter is denoted $\mathrm{D}/\dd\lambda$.\footnote{The notation reminds us that owing to the changes in the coordinate system, the components of the covariant derivative $(\mathrm{D}\bm{v}/\dd\lambda)^\mu$ will not generally be equivalent to the derivatives of the components $\dd v^\mu/\dd\lambda$. However, for a scalar field $f$ we do have $\dd f/\dd\lambda = \mathrm{D}f/\dd\lambda$.}
+
+In order to use the covariant derivative as we've defined it so far, we seek a vector telling us the direction along which to take the derivative. This is provided by the \textbf{tangent vector} to the curve $x^\mu(\lambda)$, given by\footnote{We do not write $\dd\bm{x}/\dd\lambda$ as we sometimes do in special relativity. As discussed in Chapter~3, the displacement vector $\bm{x} = x^\mu\bm{e}_\mu$ does not transform appropriately in general, and so we won't use it in this form. Note also that the tangent vector is given by $\bm{u} = (\mathrm{D}x^\mu(\lambda)/\dd\lambda)\bm{e}_\mu = (\dd x^\mu(\lambda)/\dd\lambda)\bm{e}_\mu$, since $x^\mu(\lambda)$ is a set of scalar functions.}
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\begin{equation}
+  \bm{u} = \left(\frac{\dd x^\mu(\lambda)}{\dd\lambda}\right)\bm{e}_\mu.
+  \label{eq:7.29}
+\end{equation}
+\end{tcolorbox}
+That is, at every point $\lambda$ along the curve we have a tangent vector $\bm{u}$ (Fig.~\ref{fig:7.5}). This tangent vector is one of the most useful tools in this book. We then have
+\begin{equation}
+  \begin{pmatrix}\text{Rate of change of}\\\bm{v}\text{ with respect to }\lambda\end{pmatrix}
+  \equiv \frac{\mathrm{D}\bm{v}}{\dd\lambda}
+  \equiv \nabla_{\bm{u}}\bm{v}
+  \equiv \begin{pmatrix}\text{Covariant derivative of}\\\bm{v}\text{ along }\bm{u}\end{pmatrix},
+  \label{eq:7.30}
+\end{equation}
+where $\bm{u}$ is the tangent vector field to the curve. For massive particles, which follow timelike curves, we shall usually choose $\lambda$ to be the proper time $\tau$, which allows us to interpret the tangent as the particle's velocity, and provides the useful constraint $\bm{u}\cdot\bm{u} = -1$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig7_5.tex}
+    \caption{The tangent vectors $\bm{u} = (\dd x^\mu(\lambda)/\dd\lambda)\bm{e}_\mu$ along the curve parametrized by $\lambda$. For $\lambda = \tau$ this provides a velocity vector (which itself varies along the path).}
+    \label{fig:7.5}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig7_6.tex}
+    \caption{Taking the covariant derivative using eqn~\eqref{eq:7.31}.}
+    \label{fig:7.6}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+This way of thinking about the covariant derivative makes it similar to an ordinary derivative defined in terms of evaluating a function at two points, $f(x)$ and $f(x + \delta x)$, and taking the difference in the limit of small $\delta x$. However, key to the definition here is the notion of parallelism, which allows us to remove the change caused by the changing coordinate system. In order to do this, the instructions of how to take the covariant derivative, in these terms, are as follows:
+\begin{enumerate}
+  \item[(i)] Take the vector $\bm{v}$ at $\lambda = \lambda_0 + \epsilon$.
+  \item[(ii)] Parallel transport it back to $\lambda_0$.
+  \item[(iii)] Evaluate $\delta\bm{v}$, which measures how different it is from $\bm{v}$ at $\lambda_0$.
+  \item[(iv)] Divide by $\epsilon$ and take the limit.
+\end{enumerate}
+In equations, we have
+\begin{equation}
+  \frac{\mathrm{D}\bm{v}}{\dd\lambda} = \nabla_{\bm{u}}\bm{v}
+  = \lim_{\epsilon \to 0}\left(\frac{\bm{v}(\lambda_0 + \epsilon)_{\text{(parallel transport to }\lambda_0)} - \bm{v}(\lambda_0)}{\epsilon}\right).
+  \label{eq:7.31}
+\end{equation}
+This is illustrated in Fig.~\ref{fig:7.6}.
+\end{example}
+
+\begin{example}
+We can check our new version of the covariant derivative of a vector $\bm{A}$ in the case of flat spacetime, where the connection coefficients expressed in Cartesian coordinates vanish. Writing out all the components, we have
+\begin{equation}
+  \begin{aligned}
+    \left(\frac{\mathrm{D}\bm{A}}{\dd\lambda}\right)^\alpha
+    = (\nabla_{\bm{u}}\bm{A})^\alpha
+    &= u^\mu\left(\frac{\partial A^\alpha}{\partial x^\mu} + \Gamma^\alpha{}_{\mu\nu} A^\nu\right) \\
+    &= u^\mu\frac{\partial A^\alpha}{\partial x^\mu} \qquad (\text{the connection }\Gamma^\alpha{}_{\mu\nu} = 0) \\
+    &= \frac{\dd x^\mu}{\dd\lambda}\frac{\partial A^\alpha}{\partial x^\mu} = \frac{\dd A^\alpha}{\dd\lambda},
+  \end{aligned}
+  \label{eq:7.32}
+\end{equation}
+where we've used the chain rule in the final step. We conclude that for flat spacetime the components of the derivative are simply the derivatives of the components with respect to the parameter $\lambda$.
+\end{example}
+
+The covariant derivative notation $\mathrm{D}/\dd\lambda$ proves very useful, not least because of its resemblance to the ordinary derivative.
+
+\section{Enter the metric}
+
+After formulating a covariant derivative, we might ask if this is the only way we could have constructed it. It turns out that our freedom to formulate it was restricted by the metric field $\bm{g}$, which is the foundation of our physical description of spacetime, and it is exactly this metric field that forces this version of the covariant derivative upon us. This idea is encapsulated in the notion of what is called the \textbf{compatibility of the connection} which requires that the covariant derivative obeys
+\begin{equation}
+  \nabla_\alpha\bm{g} = 0 \quad\text{or, in components,}\quad g_{\mu\nu;\alpha} = 0,
+  \label{eq:7.33}
+\end{equation}
+for all $\alpha$. This equation inseparably joins the metric and the covariant derivative.\footnote{We do not yet have an explicit expression for how to compute the covariant derivative of a $(0,2)$ tensor like $\bm{g}$. We delay deriving the explicit expression until Part~V. At this stage we state that it is given in components by
+\begin{equation}
+  g_{\mu\nu;\alpha} = g_{\mu\nu,\alpha} - \Gamma^\beta{}_{\alpha\mu} g_{\beta\nu} - \Gamma^\beta{}_{\alpha\nu} g_{\mu\beta}. \label{eq:7.34}
+\end{equation}
+It is also helpful at this stage to note that we can also write the derivative for a $(2,0)$ tensor like $\bm{T}$ in components as
+\begin{equation}
+  T^{\mu\nu}{}_{;\alpha} = T^{\mu\nu}{}_{,\alpha} + \Gamma^\mu{}_{\alpha\beta} T^{\beta\nu} + \Gamma^\nu{}_{\alpha\beta} T^{\mu\beta}. \label{eq:7.35}
+\end{equation}} The importance of this condition is that, if it did not hold, then the lengths of vectors would change as we parallel transport them.\footnote{Another consequence of this equation is that it provides the long-awaited explanation of what affine parametrizations actually are. They are those smooth parametrizations of a curve that have the property that the length of a vector doesn't change as we parallel transport the vector along the curve.} This would be highly undesirable for a description of the physics of the real world.
+
+\begin{example}
+We shall prove the compatibility condition. The length of a vector is given by (the square root of) $\bm{A}\cdot\bm{A} = \bm{g}(\bm{A}, \bm{A})$, or $g_{\mu\nu} A^\mu A^\nu$. Take $\bm{A}$ to be a covariant constant (i.e.\ parallel) such that $\nabla_\alpha\bm{A} = 0$ (or $A^\mu{}_{;\alpha} = 0$). If the length of the vector is constant we expect the covariant derivative of $\bm{g}(\bm{A}, \bm{A})$ to vanish. Assuming the Leibniz product rule\footnote{The Leibniz product rule does indeed hold, as discussed in Part~V.} we have
+\begin{equation}
+  g_{\mu\nu;\alpha} A^\mu A^\nu + g_{\mu\nu} A^\mu{}_{;\alpha} A^\nu + g_{\mu\nu} A^\mu A^\nu{}_{;\alpha} = 0.
+  \label{eq:7.36}
+\end{equation}
+Since $A^\mu{}_{;\alpha} = 0$, then we must have $g_{\mu\nu;\alpha} = 0$, as claimed.
+\end{example}
+
+Finally, we note that the compatibility condition is the basis of another link between the metric and the covariant derivative. The connection coefficients $\Gamma^\rho{}_{\mu\sigma}$ may be derived purely from the components of the metric.\footnote{We shall see in Chapter~9 that the expression we will need is
+\begin{equation}
+  g_{\rho\lambda}\Gamma^\rho{}_{\mu\sigma} = \frac{1}{2}\left(\frac{\partial g_{\lambda\mu}}{\partial x^\sigma} + \frac{\partial g_{\lambda\sigma}}{\partial x^\mu} - \frac{\partial g_{\mu\sigma}}{\partial x^\lambda}\right). \label{eq:7.37}
+\end{equation}} We saw how the connection coefficients arise due to the change in the basis vectors with position in spacetime and could be calculated via derivatives like $\partial\bm{e}_\mu/\partial x^\alpha = \Gamma^\lambda{}_{\alpha\mu}\bm{e}_\lambda$. Recall also that the components of the metric come from the basis vectors via $g_{\mu\nu} = \bm{g}(\bm{e}_\mu, \bm{e}_\nu)$ or, more simply, $g_{\mu\nu} = \bm{e}_\mu\cdot\bm{e}_\nu$. It therefore comes as little surprise that the connection coefficients are formed from a combination of first derivatives of the metric components as enshrined in the conceptual expression
+\begin{equation}
+  \boxed{\partial g} \;\longrightarrow\; \boxed{\Gamma}.
+  \label{eq:7.38}
+\end{equation}
+We shall expand on this point in the coming chapters.
+
+In the next two chapters, we turn to the use of the covariant derivative in understanding how a particle moves under the influence of gravitation.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{itemize}
+  \item Parallel transport provides a method of comparing vectors at different points in curved space. A vector that is moved such that it has the same components in different local coordinate systems has been parallel transported.
+  \item The covariant derivative can be used to measure how vector fields change with position in space. It is a directional derivative given by
+  \begin{equation}
+    \nabla_{\bm{u}}\bm{v} = u^\alpha\left(\frac{\partial v^\mu}{\partial x^\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda}\right)\bm{e}_\mu.
+    \label{eq:7.39}
+  \end{equation}
+  \item The tangent vector to the world line of a massive particle parametrized by the proper time is the velocity vector $\bm{u}$, which satisfies $\bm{u}\cdot\bm{u} = -1$.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+\begin{enumerate}
+  \item[(a)] Translate these expressions from component notation into index-free (i.e.\ tensor) notation:
+  \begin{enumerate}
+    \item[(i)] $v^\alpha{}_{;\beta} u^\beta - u^\alpha{}_{;\beta} v^\beta$;
+    \item[(ii)] $u^\alpha v^\beta w_{\alpha;\beta}$.
+  \end{enumerate}
+  \item[(b)] If $\bm{T}$ is a symmetric $(0,2)$ tensor while $\bm{u}$, $\bm{v}$ and $\bm{w}$ are vectors, translate the following into component notation:
+  \begin{enumerate}
+    \item[(iii)] $\bm{v}\cdot(\nabla_{\bm{u}}\bm{T})\cdot\bm{w}$.
+  \end{enumerate}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a unit circle in the Euclidean plane. Parametrize the curve using an affine parameter $s$ by writing $(x, y) = (\cos s, \sin s)$. Here $s$ simply measures the distance on the curve, implying it must indeed be affine.
+\begin{enumerate}
+  \item[(a)] Compute the components of the tangent vector to the curve $\bm{u}$, and its magnitude.
+  \item[(b)] Compute the components of $\mathrm{D}\bm{u}/\dd s \equiv \nabla_{\bm{u}}\bm{u}$ and verify that $\bm{u}\cdot\mathrm{D}\bm{u}/\dd s$ vanishes.
+\end{enumerate}
+Now consider the reparametrization $t = \sin s$. This is not in the form $t = as + b$, so is not an affine parametrization.
+\begin{enumerate}
+  \item[(c)] Recompute the components of the tangent vector $\bm{u}$, the derivative $\mathrm{D}\bm{u}/\dd t$, and $\bm{u}\cdot\mathrm{D}\bm{u}/\dd t$ using this new parametrization.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider the vector field $\bm{v}$ in two-dimensional flat space with Cartesian components $(v^x, v^y) = (0, Cx)$, with $C$ a constant.
+\begin{enumerate}
+  \item[(a)] Compute the vector $\nabla_\mu\bm{v}$ for $\mu = x$ and $y$.
+  \item[(b)] Convert the components of the vector into cylindrical polar coordinates using the transformations from Chapter~3.
+  \item[(c)] Using the connection coefficients given in the chapter, compute the vectors $\nabla_\mu\bm{v}$ for $\mu = r$ and $\theta$.
+  \item[(d)] Treat the quantity $(\nabla_\mu\bm{v})^\nu$ as components of a $(1,1)$ tensor. Using the tensor transformation law, show that the results from part (c) are consistent with those of part (a).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The covariant derivative of a $(0,2)$ tensor is written as
+\begin{equation}
+  (\nabla_\alpha\bm{\xi})_{\mu\nu} = \frac{\partial\xi_{\mu\nu}}{\partial x^\alpha} - \Gamma^\lambda{}_{\alpha\mu}\xi_{\lambda\nu} - \Gamma^\lambda{}_{\alpha\nu}\xi_{\mu\lambda}.
+  \label{eq:7.40}
+\end{equation}
+Apply this to the components of the metric tensor and show, using eqn~\eqref{eq:7.37}, that $(\nabla_\alpha\bm{g})_{\mu\nu} = 0$.
+\end{exercise}

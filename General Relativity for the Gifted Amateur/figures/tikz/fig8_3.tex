@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Sphere
+  \draw[thick] (0,0) circle (1.35);
+  % North pole
+  \coordinate (N) at (0, 1.35);
+  \fill (N) circle (0.04) node[above, align=center, font=\tiny] {NORTH\\POLE};
+  % Equator (path B)
+  \draw[dashed, gray!60!black, thin] (1.35,0) arc (0:180:1.35 and 0.30);
+  \draw[very thick, blue!70!black] (-1.35,0) arc (180:360:1.35 and 0.30);
+  \node[below, font=\scriptsize, black] at (0.28, -0.32) {B};
+  % Meridian (path A)
+  \draw[very thick, blue!70!black] (N) to[bend right=25] (-0.38, -0.29);
+  \node[left, font=\scriptsize, black] at (-0.36, 0.25) {A};
+  % Right angle at intersection
+  \draw[thin] (-0.38, -0.15) -- (-0.24, -0.15) -- (-0.24, -0.29);
+  % Latitude circle theta = pi/4 (path C, dashed, not geodesic)
+  \draw[dashed, thick, red!70!black] (0, 0.90) ellipse (0.98 and 0.20);
+  \node[right, font=\scriptsize, black] at (0.98, 0.85) {C};
+\end{tikzpicture}

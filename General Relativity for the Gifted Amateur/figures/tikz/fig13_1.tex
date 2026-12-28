@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=0.92, >=stealth, font=\small]
+  % Left column (Geometry)
+  \fill[gray!22] (-1.95,-2.65) rectangle (-0.15,1.25);
+  % Right column (Physics)
+  \fill[gray!22] (0.15,-2.65) rectangle (1.95,1.25);
+
+  \node[font=\bfseries] at (-1.05,1.0) {Geometry};
+  \node[font=\bfseries] at (1.05,1.0) {Physics};
+
+  % Shared Principles box
+  \node[draw=gray!60, fill=white, inner xsep=8pt, inner ysep=3pt, font=\scriptsize] (P) at (0,0.4) {PRINCIPLES};
+
+  % Nodes
+  \node[font=\itshape] (M) at (-1.05,-0.55) {Metric};
+  \node[font=\itshape] (F) at (1.05,-0.55) {Matter fields};
+  \node[font=\itshape] (C) at (-1.05,-1.5) {Curvature};
+  \node[font=\itshape] (E) at (1.05,-1.5) {Energy};
+  \node[font=\large] (G) at (-1.05,-2.35) {$\bm{G}$};
+  \node[font=\large] (T) at (1.05,-2.35) {$8\pi G\bm{T}$};
+  \node[font=\large] at (0,-2.35) {$=$};
+
+  % Arrows
+  \draw[->, thick, white] (P.south) -- (M.north);
+  \draw[->, thick, white] (P.south) -- (F.north);
+  \draw[->, thick, white] (M.south) -- (C.north);
+  \draw[->, thick, white] (F.south) -- (E.north);
+  \draw[->, thick, white] (C.south) -- (G.north);
+  \draw[->, thick, white] (E.south) -- (T.north);
+\end{tikzpicture}

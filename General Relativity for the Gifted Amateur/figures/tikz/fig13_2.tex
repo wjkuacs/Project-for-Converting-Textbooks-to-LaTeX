@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=0.95, >=stealth, font=\small]
+  \node[draw, thick, minimum width=1.8cm, minimum height=0.7cm] (S) at (0,1.2) {source};
+  \node[draw, thick, minimum width=1.8cm, minimum height=0.7cm] (F) at (0,-0.4) {fields};
+
+  % Curved feedback arrows on left and right
+  \draw[->, very thick, blue!70!black] (S.east) to[out=0,in=0,looseness=1.6]
+    node[right=2pt, rotate=-90, anchor=south, font=\scriptsize] {geometry} (F.east);
+  \draw[->, very thick, red!70!black] (F.west) to[out=180,in=180,looseness=1.6]
+    node[left=2pt, rotate=90, anchor=south, font=\scriptsize] {conservation laws} (S.west);
+\end{tikzpicture}

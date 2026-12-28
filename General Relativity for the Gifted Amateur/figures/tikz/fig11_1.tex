@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.85, >=stealth, font=\small]
+  % Curved Gaussian bump grid
+  \foreach \y in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2} {
+    \draw[gray!40, very thin, smooth] plot[domain=-1.8:1.8, samples=41, variable=\t]
+      ({\t + 0.35*\y}, {0.42*\y + 0.95*exp(-0.75*(\t*\t + \y*\y))});
+  }
+  \foreach \x in {-1.6,-1.2,-0.8,-0.4,0,0.4,0.8,1.2,1.6} {
+    \draw[gray!40, very thin, smooth] plot[domain=-1.2:1.2, samples=31, variable=\t]
+      ({\x + 0.35*\t}, {0.42*\t + 0.95*exp(-0.75*(\x*\x + \t*\t))});
+  }
+
+  % Initial separation segment (dashed)
+  \draw[dashed, thick] ({-0.95 + 0.35*(-0.55)}, {0.42*(-0.55) + 0.95*exp(-0.75*(0.95*0.95 + 0.55*0.55))})
+    -- ({0.45 + 0.35*(-0.65)}, {0.42*(-0.65) + 0.95*exp(-0.75*(0.45*0.45 + 0.65*0.65))});
+
+  % Two converging geodesics over the bump
+  \draw[->, very thick, blue!70!black]
+    ({-0.95 + 0.35*(-0.55)}, {0.42*(-0.55) + 0.95*exp(-0.75*(0.95*0.95 + 0.55*0.55))})
+    to[out=62,in=208] (-0.08,1.02);
+  \draw[->, very thick, red!70!black]
+    ({0.45 + 0.35*(-0.65)}, {0.42*(-0.65) + 0.95*exp(-0.75*(0.45*0.45 + 0.65*0.65))})
+    to[out=105,in=-25] (0.08,1.02);
+
+  \fill ({-0.95 + 0.35*(-0.55)}, {0.42*(-0.55) + 0.95*exp(-0.75*(0.95*0.95 + 0.55*0.55))}) circle (1.5pt);
+  \fill ({0.45 + 0.35*(-0.65)}, {0.42*(-0.65) + 0.95*exp(-0.75*(0.45*0.45 + 0.65*0.65))}) circle (1.5pt);
+\end{tikzpicture}

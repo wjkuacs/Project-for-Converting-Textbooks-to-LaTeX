@@ -151,8 +151,16 @@
 - [x] 第 2 章 `ch02` Vectors in flat spacetime（PDF p.39–52，已落盘 `ocr/ch02.md`，完成 `chapters/ch02.tex` 与 8 幅原生 TikZ 图 `fig2_1`–`fig2_8` 重绘及挂载）
 - [x] 第 3 章 `ch03` Coordinates（PDF p.53–59，已落盘 `ocr/ch03.md`，完成 `chapters/ch03.tex` 与 6 幅原生 TikZ 图 `fig3_1`–`fig3_6` 重绘及挂载）
 - [x] 第 4 章 `ch04` Linear slot machines（PDF p.60–72，已落盘 `ocr/ch04.md`，完成 `chapters/ch04.tex` 与 6 幅原生 TikZ 图 `fig4_1`–`fig4_6` 重绘及挂载）
-- [x] 第 5 章 `ch05` The metric（PDF p.73–83，已落盘 `ocr/ch05.md`，完成 `chapters/ch05.tex` 与 3 幅原生 TikZ 图 `fig5_1`–`fig5_3` 重绘及挂载） — **Part I 全部完成！**
-- [ ] Part II: Curvature and general relativity — 第 6–14 章（PDF p.84–173）
+- [x] 第 5 章 `ch05` The metric（PDF p.73–83，已落盘 `ocr/ch05.md`，完成 `chapters/ch05.tex` 与 3 幅原生 TikZ 图 `fig5_1`–`fig5_3` 重绘及挂载） — **Part I 全部完成！（74 页，0 errors，已推送 `dd281f4`）**
+- [x] 第 6 章 `ch06` Finding a theory of gravitation（PDF p.85–97，已落盘 `ocr/ch06.md`，完成 `chapters/ch06.tex` 与 6 幅原生 TikZ 图 `fig6_1`–`fig6_6` 重绘及挂载）
+- [x] 第 7 章 `ch07` Parallel lines and the covariant derivative（PDF p.98–107，已落盘 `ocr/ch07.md`，完成 `chapters/ch07.tex` 与 6 幅原生 TikZ 图 `fig7_1`–`fig7_6` 重绘及挂载）
+- [x] 第 8 章 `ch08` Free fall and geodesics（PDF p.108–117，已落盘 `ocr/ch08.md`，完成 `chapters/ch08.tex` 与 7 幅原生 TikZ 图 `fig8_1`–`fig8_7` 重绘及边栏挂载）
+- [x] 第 9 章 `ch09` Geodesic equations and connection coefficients（PDF p.118–124，已落盘 `ocr/ch09.md`，完成 `chapters/ch09.tex` 与 2 幅原生 TikZ 图 `fig9_1`–`fig9_2` 重绘及边栏挂载）
+- [x] 第 10 章 `ch10` Making measurements in relativity（PDF p.125–136，已落盘 `ocr/ch10.md`，完成 `chapters/ch10.tex` 与 3 幅原生 TikZ 图 `fig10_1`–`fig10_3` 重绘及边栏挂载）
+- [x] 第 11 章 `ch11` Riemann curvature and the Ricci tensor（PDF p.137–147，已落盘 `ocr/ch11.md`，完成 `chapters/ch11.tex` 与 5 幅原生 TikZ 图 `fig11_1`–`fig11_5` 重绘及边栏挂载）
+- [x] 第 12 章 `ch12` The energy-momentum tensor（PDF p.148–157，已落盘 `ocr/ch12.md`，完成 `chapters/ch12.tex` 与 4 幅原生 TikZ 图 `fig12_1`–`fig12_4` 重绘及边栏挂载）
+- [x] 第 13 章 `ch13` The gravitational field equations（PDF p.158–167，已落盘 `ocr/ch13.md`，完成 `chapters/ch13.tex` 与 2 幅原生 TikZ 图 `fig13_1`–`fig13_2` 重绘及边栏挂载）
+- [x] 第 14 章 `ch14` The triumphs of general relativity（PDF p.168–173，已落盘 `ocr/ch14.md`，完成 `chapters/ch14.tex` 与 3 幅原生 TikZ 图 `fig14_1`–`fig14_3` 重绘及边栏挂载） — **Part II 全部完成！（187 页，0 errors, 0 undefined, 0 missing chars，78 个原生 TikZ 源码）**
 - [ ] Part III: Cosmology — 第 15–19 章（PDF p.174–233）
 - [ ] Part IV: Orbits, stars, and black holes — 第 20–29 章（PDF p.234–323）
 - [ ] Part V: Geometry — 第 30–38 章（PDF p.324–427）

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Helper macro for a rocket with base at (#1,#2)
+  \newcommand{\rocket}[2]{%
+    \begin{scope}[shift={(#1,#2)}]
+      \fill[gray!35] (-0.28, 1.55) -- (0, 2.02) -- (0.28, 1.55) -- cycle;
+      \draw[thick] (-0.28, 0) rectangle (0.28, 1.55);
+      \draw[thick] (-0.28, 1.55) -- (0, 2.02) -- (0.28, 1.55);
+      \draw[thick] (-0.22, 0) -- (-0.28, -0.26) -- (-0.06, -0.26) -- (-0.06, 0);
+      \draw[thick] (0.22, 0) -- (0.28, -0.26) -- (0.06, -0.26) -- (0.06, 0);
+    \end{scope}%
+  }
+
+  % (a) 4 snapshots of accelerating rocket
+  \node[anchor=east, font=\small] at (-0.65, 2.35) {(a)};
+  \rocket{0.0}{0.0}
+  \rocket{1.25}{0.10}
+  \rocket{2.50}{0.32}
+  \rocket{3.75}{0.68}
+  % Horizontal photon ray at constant height y = 1.05
+  \foreach \x in {0.0, 1.25, 2.50, 3.75} {
+    \node[font=\tiny] at (\x-0.46, 1.05) {$\star$};
+    \draw[thick, blue!70!black, ->] (\x-0.36, 1.05) -- (\x+0.26, 1.05);
+  }
+
+  % (b) View inside the rocket frame: parabolic curve
+  \node[anchor=east, font=\small] at (5.35, 2.35) {(b)};
+  \rocket{6.0}{0.0}
+  \draw[very thick, red!70!black, domain=-0.28:0.28, samples=30, smooth]
+    plot ({6.0+\x}, {1.05 - 1.8*(\x+0.28)^2});
+\end{tikzpicture}

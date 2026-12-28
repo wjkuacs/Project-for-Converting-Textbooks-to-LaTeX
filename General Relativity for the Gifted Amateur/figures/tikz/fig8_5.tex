@@ -1,0 +1,11 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Null worldline curving smoothly
+  \draw[very thick, red!70!black] plot[smooth] coordinates {(0,0) (0.75,1.05) (1.65,1.35) (2.55,1.75) (3.25,2.75)};
+  % Local light cones tangent along the curve
+  \foreach \cx/\cy/\rot in {0.15/0.22/-35, 0.85/1.12/-52, 1.85/1.42/-65, 2.65/1.92/-48, 3.10/2.55/-28} {
+    \begin{scope}[shift={(\cx,\cy)}, rotate=\rot, scale=0.35]
+      \draw[blue!70!black, thin] (0,0) -- (-0.65, 0.95) (0,0) -- (0.65, 0.95);
+      \draw[blue!70!black, thin] (0, 0.95) ellipse (0.65 and 0.16);
+    \end{scope}
+  }
+\end{tikzpicture}

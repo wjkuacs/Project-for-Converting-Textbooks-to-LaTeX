@@ -1,0 +1,41 @@
+\begin{tikzpicture}[scale=0.92, font=\small]
+  % 4x4 shaded blocks inside big parentheses
+  \def\s{0.92}
+  % Energy density (0,0)
+  \fill[gray!30] (0,3*\s) rectangle (\s,4*\s);
+  % Momentum density (0,1..3)
+  \fill[gray!22] (1.15*\s,3*\s) rectangle (4.2*\s,4*\s);
+  % Energy flux (1..3,0)
+  \fill[gray!22] (0,0) rectangle (\s,2.85*\s);
+  % Stress/momentum flux (1..3,1..3)
+  \fill[gray!18] (1.15*\s,0) rectangle (4.2*\s,2.85*\s);
+
+  % Row labels
+  \node[left] at (-0.25,3.5*\s) {$\hat{\mu}=0$};
+  \node[left] at (-0.25,2.45*\s) {$\hat{\mu}=1$};
+  \node[left] at (-0.25,1.45*\s) {$\hat{\mu}=2$};
+  \node[left] at (-0.25,0.45*\s) {$\hat{\mu}=3$};
+
+  % Column labels
+  \node[above] at (0.5*\s,4.1*\s) {$\hat{\nu}=0$};
+  \node[above] at (1.65*\s,4.1*\s) {$\hat{\nu}=1$};
+  \node[above] at (2.68*\s,4.1*\s) {$\hat{\nu}=2$};
+  \node[above] at (3.7*\s,4.1*\s) {$\hat{\nu}=3$};
+
+  % Text inside blocks
+  \node[align=center, font=\scriptsize] at (0.5*\s,3.5*\s) {energy\\density};
+  \node[align=center, font=\scriptsize] at (2.68*\s,3.5*\s) {momentum density along $\hat{\nu}$};
+  \node[align=center, font=\scriptsize] at (0.5*\s,1.45*\s) {energy\\flux\\in $\hat{\mu}$\\direction};
+  \node[align=center, font=\scriptsize] at (2.68*\s,1.45*\s) {$\hat{\nu}$ component of momentum\\flux along $\hat{\mu}$ direction};
+
+  % Separators
+  \draw[thick] (-0.05,2.92*\s) -- (4.25*\s,2.92*\s);
+  \draw[thick] (1.07*\s,0) -- (1.07*\s,4.0*\s);
+
+  % Big matrix brackets
+  \draw[thick] (-0.08,0) to[out=120,in=240] (-0.08,4.0*\s);
+  \draw[thick] (4.28*\s,0) to[out=60,in=-60] (4.28*\s,4.0*\s);
+
+  % LHS label
+  \node[left, font=\large] at (-1.55,2.0*\s) {$T^{\hat{\mu}\hat{\nu}} =$};
+\end{tikzpicture}

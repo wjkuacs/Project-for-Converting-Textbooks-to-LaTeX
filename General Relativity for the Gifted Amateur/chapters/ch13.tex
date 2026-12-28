@@ -1,0 +1,331 @@
+\chapter{The gravitational field equations}
+\label{ch:field-equations}
+
+The key idea of general relativity is that the curvature of spacetime, which gives rise to gravitation, is determined by the energy density of the matter fields of the Universe, such that we can write the Einstein equation
+\begin{equation}
+\begin{pmatrix} \text{Curvature of} \\ \text{spacetime} \end{pmatrix} = \begin{pmatrix} \text{Energy-density} \\ \text{of matter fields} \end{pmatrix}.
+\label{eq:13.1}
+\end{equation}
+At last, in this chapter, we are able to formulate the details of this equation! Our task is, on the (geometrical) left-hand side, to identify a suitable expression for the curvature of spacetime and, on the (physical) right, a suitable expression for the density of energy in matter fields.
+
+In order to get to Einstein's equation, we take the route shown in Fig.~\ref{fig:13.1}. Starting with the physical principles of fields and of eqn~\eqref{eq:13.1}, we shall review the key elements of geometry that supply the left-hand side of the equation. We then examine the physics of the right-hand side, in particular the energy-momentum tensor field $\bm{T}(x)$ that encodes the energy density of the matter fields that fill the Universe. Finally we link these to form the \textbf{Einstein field equation}, the tensor field version of eqn~\eqref{eq:13.1}.
+
+\mfig{figures/tikz/fig13_1.tex}{A conceptual route to Einstein's equation. The left-hand side leads to the Einstein tensor field $\bm{G}$, related to the Riemann tensor field as described later in this chapter. The right-hand side leads to a constant $8\pi G$ (where $G$ here is the gravitational constant) multiplied by the energy-momentum tensor field $\bm{T}$.}{fig:13.1}
+
+\section{Geometry: a recap of the key ingredients}
+
+The metric tensor field $\bm{g}(x)$ is the foundation of the curvature of spacetime. As we've written it, it is a classical field: a function of position in spacetime $x$ that gives us a tensor valid at the point $x$. We often express the components of the metric field $g_{\mu\nu}(x)$ via a line element
+\begin{equation}
+\mathrm{d}s^2 = g_{\mu\nu}\,\mathrm{d}x^\mu\,\mathrm{d}x^\nu.
+\end{equation}
+There is no way to tell whether a single particle accelerates due to the effects of a homogeneous gravitational field or because of the choice of coordinates. If a gravitational field is present, and all real-life gravitational fields are necessarily inhomogeneous, spacetime is curved and this gives rise to the acceleration of a particle in the absence of forces external to spacetime. However, a particle might accelerate merely due to the perversity of the coordinate system that we've chosen, rather than due to curvature. The method to unambiguously detect curvature involves transforming away the effects due to the coordinate system to leave behind the curvature due to gravitation. This is the motivation behind the Riemann curvature tensor $\bm{R}(x)$, which evaluates the presence of this effect left behind. We expect that the tensor should play a key role in the left-hand side of the equation, built from the first and second derivatives of the metric field. The first derivatives of $\bm{g}(x)$ provide the connection coefficients $\Gamma^{\mu}{}_{\alpha\beta}$ and reflect how the metric causes coordinate basis vectors to change as we move through spacetime. They are explicitly linked to the components of $\bm{g}(x)$ through\footnote{The connection coefficients may be related to the metric tensor field via the component equation
+\[\Gamma^{\mu}{}_{\alpha\beta} = \frac{1}{2}g^{\mu\lambda}\left(\frac{\partial g_{\lambda\alpha}}{\partial x^\beta} + \frac{\partial g_{\lambda\beta}}{\partial x^\alpha} - \frac{\partial g_{\alpha\beta}}{\partial x^\lambda}\right).\]} $\bm{g}(x) \to \Gamma(x)$.
+
+To obtain $\bm{R}(x)$ and thus determine the curvature of spacetime, we evaluate the geodesic deviation of two freely falling particles whose motion was initially parallel and extract $\bm{R}(x)$ from the equation of motion of their separation.\footnote{We use
+\[\frac{\mathrm{D}^2\bm{\xi}}{\mathrm{d}\tau^2} = -\bm{R}(\cdot,\bm{u},\bm{\xi},\bm{u}),\]
+where $\bm{\xi}$ is the particles' separation and $\bm{u}$ is the velocity of the particle following the fiducial geodesic.} The resulting Riemann tensor field has components
+\begin{equation}
+R^{\alpha}{}_{\beta\gamma\delta}(x) = \frac{\partial\Gamma^{\alpha}{}_{\delta\beta}(x)}{\partial x^\gamma} - \frac{\partial\Gamma^{\alpha}{}_{\gamma\beta}(x)}{\partial x^\delta} + \Gamma^{\alpha}{}_{\gamma\mu}(x)\Gamma^{\mu}{}_{\delta\beta}(x) - \Gamma^{\alpha}{}_{\delta\mu}(x)\Gamma^{\mu}{}_{\gamma\beta}(x).
+\end{equation}
+This gives us access to the curvature at each point in spacetime. Two quantities derived from the Riemann tensor field will be important in setting up the Einstein equation. The first is the Ricci tensor field, which at a spacetime point $x$ has components\footnote{Note for later in the chapter that this is symmetric: $R_{\mu\nu}(x) = R_{\nu\mu}(x)$.}
+\begin{equation}
+R_{\mu\nu}(x) = R^{\alpha}{}_{\mu\alpha\nu}(x).
+\end{equation}
+The second is the Ricci scalar field\footnote{Recall that a scalar is the same, independent of the coordinate system in which it is evaluated.}
+\begin{equation}
+R(x) = g_{\mu\nu} R^{\mu\nu}(x).
+\end{equation}
+Using these two quantities, we will be able to gain access to the curvature of spacetime. This will be achieved by taking double derivatives of the metric field $\bm{g}(x)$, which is the basis of the left-hand side of the Einstein equation.\footnote{One point of view is that the $(1,3)$ Riemann curvature tensor field $\bm{R}(x)$ is the gravitational field. So although we have the equivalence principle telling us that a measurement at a point cannot tell us whether it's gravitation or acceleration causing an effect, we can identify the physical field that causes gravitation. We cannot simply slot this `gravitational field' $\bm{R}$ into the Einstein equation (curvature) = (energy), owing to the $(1,3)$ valence of $\bm{R}$ compared to the $(2,0)$ valence of the energy-momentum tensor $\bm{T}$. However, if we are looking for the physical manifestation of gravitation, this is as good a candidate as any.} After having reviewed the geometrical left-hand side of the equation, let's now turn to the right-hand side and the physical content of the theory.
+
+\section{Physics: the key ingredients}
+
+We start with a principle: a physical relativistic/geometrical field theory of gravitation must be compatible with Newton's theory in the non-relativistic limit. It is therefore useful to revisit Newton's law of gravitation from the point of view of fields and see what it teaches us about the shape that our new theory must take.\footnote{See also Section~0.4.} Newton's law says that the force $\vec{F}$ experienced by a mass $m$ from a gravitating object with mass $M$ separated by a displacement vector $\vec{r}$, is given by
+\begin{equation}
+\vec{F}(r) = -\frac{GMm}{r^3}\vec{r},
+\end{equation}
+where $G = 6.672(4) \times 10^{-11}\,\mathrm{m}^3\mathrm{kg}^{-1}\mathrm{s}^{-2}$ is the gravitational constant. We also find it useful to deal with a scalar potential energy function $U(r)$ experienced by mass $m$ due to mass $M$ and given by
+\begin{equation}
+U(r) = -\frac{GMm}{r},
+\end{equation}
+where $\vec{F} = -\vec{\nabla}U$. The function $U(r)$ is proportional to $m$, so it is better to think about the potential $\Phi(r) = U(r)/m$, the potential energy per unit mass. Newton's law of gravitation can therefore be turned into a field equation straightforwardly. The field version of the law describes the force per unit mass $\vec{g}(\vec{x})$ experienced at a position $\vec{x}$ due to the presence of a distribution of mass with density $\rho(\vec{x}')$. The generalization of the force law is
+\begin{equation}
+\vec{g}(\vec{x}) = -G \int \mathrm{d}^3 x'\,\rho(\vec{x}')\frac{(\vec{x} - \vec{x}')}{|\vec{x} - \vec{x}'|^3}.
+\end{equation}
+We also define a gravitational potential
+\begin{equation}
+\Phi(\vec{x}) = -G \int \mathrm{d}^3 x'\,\frac{\rho(\vec{x}')}{|\vec{x} - \vec{x}'|}.
+\end{equation}
+We can then show that (i)~the function $\Phi$ obeys the important rule $\vec{g}(\vec{x}) = -\vec{\nabla}\Phi(\vec{x})$, and, most importantly, (ii)~$\Phi$ can be computed from a given distribution of mass. This is the purpose of the next example.
+
+\begin{example}
+(i)~Using the potential $\Phi(\vec{x})$ we can write\footnote{Proof: Check by a direct computation that
+\[\vec{\nabla}_{\vec{x}}\left(\frac{1}{|\vec{x} - \vec{x}'|}\right) = -\frac{\vec{x} - \vec{x}'}{|\vec{x} - \vec{x}'|^3}.\]}
+\begin{equation}
+\vec{g}(\vec{x}) = \vec{\nabla}_{\vec{x}} \int \mathrm{d}^3 x'\,\frac{G\rho(\vec{x}')}{|\vec{x} - \vec{x}'|} = -\vec{\nabla}\Phi(\vec{x}).
+\end{equation}
+(ii)~Next, we use the result\footnote{See exercises for the proof that
+\[\vec{\nabla}_{\vec{x}}^2\left(\frac{1}{|\vec{x} - \vec{x}'|}\right) = -4\pi\delta^{(3)}(\vec{x} - \vec{x}').\]}
+\begin{equation}
+\vec{\nabla}_{\vec{x}}\cdot\left(\frac{\vec{x} - \vec{x}'}{|\vec{x} - \vec{x}'|^3}\right) = 4\pi\delta^{(3)}(\vec{x} - \vec{x}'),
+\end{equation}
+which allows us to take the divergence of $\vec{g}$ to find
+\begin{align}
+\vec{\nabla}\cdot\vec{g}(\vec{x}) &= -4\pi G \int \mathrm{d}^3 x'\,\rho(\vec{x}')\,\delta^{(3)}(\vec{x} - \vec{x}') \nonumber\\
+  &= -4\pi G\rho(\vec{x}).
+\end{align}
+Since we also have $\vec{\nabla}\cdot\vec{g}(\vec{x}) = -\vec{\nabla}^2\Phi$, we conclude that
+\begin{equation}
+\vec{\nabla}^2\Phi(\vec{x}) = 4\pi G\rho(\vec{x}).
+\end{equation}
+This is the gravitational version of \textbf{Poisson's equation}.\footnote{Recall that Laplace's equation for a field in the absence of sources says $\vec{\nabla}^2\Phi = 0$, but Poisson's equation for the field in the presence of sources says $\vec{\nabla}^2\Phi = 4\pi G\rho$, where $4\pi G\rho$ is the density of the source.}
+\end{example}
+
+To recap the main results of the last example, we have that, expressed as a field equation, Newton's force law is written as\footnote{Note that these are the same equations as presented in Section~0.4.}
+\begin{equation}
+-\vec{\nabla}\cdot\vec{g}(\vec{x}) = 4\pi G\rho(\vec{x}),
+\end{equation}
+where $\vec{g}$ is the gravitational field. The relation can be expressed in terms of the potential (via $\vec{g} = -\vec{\nabla}\Phi$), leading to Poisson's equation
+\begin{equation}
+\vec{\nabla}^2\Phi(\vec{x}) = 4\pi G\rho(\vec{x}).
+\end{equation}
+Note the form of this equation that says that two derivatives of the potential field are proportional to the mass density $\rho$, which is the source of the field. We therefore have a field theory of Newtonian gravitation that deals in a scalar field $\Phi(\vec{x},t)$. We input a position in spacetime and output a function $\Phi$. This can be used to compute the gravitational field and hence the force on any mass.
+
+\begin{example}
+Green's functions are a very useful tool in solving equations like the Poisson equation.\footnote{The idea of the Green's function is that for a differential equation $\hat{L}A(x) = f(x)$, with $\hat{L}$ representing a differential operator, we define the Green's function as $\hat{L}G(x,y) = \delta(x-y)$. This is useful, as the Green's function can then be used to build a solution using the prescription
+\[A(x) = \int \mathrm{d}y\,G(x,y) f(y).\]} For our problem, we seek a solution to the equation
+\begin{equation}
+\vec{\nabla}^2 G(\vec{x},\vec{x}') = 4\pi\delta^{(3)}(\vec{x} - \vec{x}').
+\end{equation}
+We can then use the resulting Green's function $G(\vec{x},\vec{x}')$ to build a solution to Poisson's equation using the prescription
+\begin{equation}
+\Phi(\vec{x}) = G \int \mathrm{d}^3 x'\,G(\vec{x},\vec{x}')\,\rho(\vec{x}').
+\end{equation}
+Comparing to the steps above, we can identify the Green's function we need to solve Poisson's equation: it is simply
+\begin{equation}
+G(\vec{x},\vec{x}') = -\frac{1}{|\vec{x} - \vec{x}'|}.
+\end{equation}
+\end{example}
+
+\mfig{figures/tikz/fig13_2.tex}{The relationship between the source of energy-momentum $\bm{T}$ and the metric field $\bm{g}$ in the Einstein equation. The source is constrained by conservation laws (via $\bm{\nabla}\cdot\bm{T} = 0$) affecting its coupling to the metric field that, in turn, determines the geometry. The metric field also determines the form of $\bm{T}$ itself.}{fig:13.2}
+
+We shall try to fashion our theory of gravitation following the pattern set by Newton's field theory. In place of the Newtonian potential, we shall substitute the metric. In place of the mass density, we substitute the energy density. If we postulate that the Einstein equation has the same form as Poisson's equation for the Newtonian potential field, then Einstein's equation must look like
+\begin{equation}
+\boxed{\partial^2 g} = \boxed{\kappa T},
+\end{equation}
+where $\kappa$ is a constant.\footnote{We know that both the energy density and metric field are tensor fields, so we might expect Newton's law to be equivalent to one component of the Einstein equation.} That is to say that two derivatives of the metric field $\bm{g}$ are proportional to the energy density $\bm{T}$.
+
+Although these steps might make us optimistic, there must also be differences between Einstein and Newton's pictures of gravitation. First, Newton's law is instantaneous, running counter to the rules of special relativity. In addition, Fermat's principle says that light propagates in straight lines in flat spacetime but experiments show the bending of light from stars by gravitation, implying that gravity must warp spacetime. This means that, for Einstein's gravity, the geometry of curved space is caused by the energy density of matter which acts as a source (just like $\rho$ is a source of $\Phi$). However, the arrangement of energy density is itself determined by the geometry encoded in the metric field, leading to the situation shown in Fig.~\ref{fig:13.2}. We conclude that, in contrast to Newton, Einstein's gravitation is necessarily \emph{nonlinear}: gravitational energy is acted on by gravity itself.\footnote{We can be a little more specific here. In electromagnetism (another linear theory), we often specify the currents and charges and then solve Maxwell's equations to find the electromagnetic fields. The same can be done in Newtonian gravity: specify the mass distribution and solve for $\Phi$. The same cannot be done in general relativity since the source of gravitation is the energy-momentum tensor $\bm{T}$, which is described in terms of the metric $\bm{g}$, precisely the field we are trying to find. This forces us to attempt to find consistent values of $\bm{g}$ and $\bm{T}$ simultaneously, which is very difficult.}
+
+We have now reached the point where we must fit the geometrical and physical fields together. The key physical principles of the equation of motion are also well known. (i)~\textbf{Local causality}: A signal can be sent between two points if, and only if, their separation is not spacelike. Colloquially, nothing is faster than light. Our fields must therefore be consistent with special relativity. (ii)~\textbf{Local conservation of energy and momentum}: All matter fields in the Universe have energy-momentum. This energy-momentum is locally conserved. That is to say, it must obey a continuity equation.
+
+We also require energy to obey another condition. (iii)~The \textbf{dominant energy condition} says that to any observer the local energy density appears non-negative and the local energy flow vector is not spacelike (i.e.\ it is timelike or null). We therefore demand that positive energy, which cannot move around a system at a speed faster than that of light, is locally conserved.\footnote{There is a less stringent \emph{weak energy condition}, which says that the energy density measured by any observer must be non-negative.}
+
+All of the physical principles relating to the behaviour of mass-energy can be embodied in an energy-momentum tensor field $\bm{T}(x)$, as described in the previous chapter. This tensor must describe positive energy and encodes local conservation of energy-momentum (at least approximately) via the constraint $\bm{\nabla}\cdot\bm{T} = 0$. The energy-momentum tensor vanishes only if all of the matter fields vanish. This means that all fields cost energy, and this is the source of gravitation.
+
+In the next section, we will finally attempt to marry the geometry of curvature embodied in $\bm{R}$ and the matter theory of the fields of the Universe expressed in a tensor equation.
+
+\section{An incorrect guess}
+
+The apparently obvious field equation turns out to be incorrect.
+
+The energy-momentum tensor has two slots or, equivalently, its components have two indices. We are therefore tempted to guess that the Einstein equation, that fixes the relationship of curvature (on the left) to the energy density of the matter fields (on the right), has a $(2,0)$ object on the left and $T^{\mu\nu}$ on the right. The obvious, but incorrect, natural candidate would be that the curvature-defining object is the Ricci tensor, with components $R^{\mu\nu}$. This would give us the field equation
+\begin{equation}
+R^{\mu\nu} = \kappa T^{\mu\nu} \qquad (\text{incorrect guess}),
+\label{eq:13.25}
+\end{equation}
+with $\kappa$ a constant.\footnote{This seemed a good idea since the Ricci tensor is a scalar-averaged part that retains those parts of curvature that, in a gravitational equation, can cause volumes to shrink; it was in fact Einstein's original suggestion in October 1915.} But why is this wrong? The key is to remember that we must have the conservation equation $\bm{\nabla}\cdot\bm{T} = 0$. We examine the consequence of this on our candidate field equation by taking the divergence:
+\begin{equation}
+R^{\mu\nu}{}_{;\mu} = \kappa T^{\mu\nu}{}_{;\mu} \qquad (\text{incorrect guess}).
+\end{equation}
+Since $\bm{\nabla}\cdot\bm{T} = 0$ (or, equivalently, $T^{\mu\nu}{}_{;\mu} = 0$), the right-hand side must vanish. What happens to the geometrical left-hand side? To answer this, we need a mathematical result to constrain our equations.
+
+\begin{example}
+As we'll discuss in Chapter~43, the components of the Riemann tensor satisfy a geometrical constraint known as the \textbf{Bianchi identity}, whose component form is written as
+\begin{equation}
+R^{\alpha}{}_{\beta\gamma\delta;\lambda} + R^{\alpha}{}_{\beta\lambda\gamma;\delta} + R^{\alpha}{}_{\beta\delta\lambda;\gamma} = 0.
+\end{equation}
+For now, it is enough to say that this identity comes from a general principle that `the boundary of a boundary is zero', an idea that leads to the well-known vector identity that the divergence of the curl of a vector field vanishes. We can contract indices in this identity, setting $\alpha = \lambda$, to find\footnote{We make use of the symmetries of $R_{\alpha\beta\gamma\delta}$, where swaps within the first and second pairs of indices result in a minus sign.}
+\begin{equation}
+R^{\alpha}{}_{\beta\gamma\delta;\alpha} + R_{\beta\gamma;\delta} - R_{\beta\delta;\gamma} = 0.
+\end{equation}
+Now raise the $\beta$ index and contract with the $\delta$ index to get
+\begin{align}
+R^{\alpha}{}_{\gamma;\alpha} + R^{\beta}{}_{\gamma;\beta} - R_{;\gamma} &= 0, \nonumber\\
+2R^{\alpha}{}_{\gamma;\alpha} &= R_{;\gamma}.
+\end{align}
+This equation is known as the \textbf{contracted Bianchi identity} and we will use it below.
+\end{example}
+
+To examine the consequence of the identity discussed in the last example, we now define the trace-reversed Ricci tensor, also known as the \textbf{Einstein tensor field} $\bm{G}(x)$, a $(2,0)$ tensor with components\footnote{Do not confuse the Einstein tensor field $\bm{G}$ with the gravitational constant $G$. It's unfortunate that they have the same symbol, but context should make clear which is which. In later chapters, we'll use units in which $G = 1$.}
+\begin{equation}
+G^{\mu\nu}(x) = R^{\mu\nu}(x) - \frac{1}{2}g^{\mu\nu}(x) R(x).
+\end{equation}
+Taking the divergence of the Einstein tensor $\bm{\nabla}\cdot\bm{G}$, we find that\footnote{We use the compatibility condition $g_{\mu\nu;\alpha} = 0$ here.}
+\begin{equation}
+G^{\mu\nu}{}_{;\mu} = R^{\mu\nu}{}_{;\mu} - \frac{1}{2}g^{\mu\nu} R_{;\mu}.
+\end{equation}
+Using the contracted Bianchi identity ($R_{;\mu} = 2R^{\alpha}{}_{\mu;\alpha}$) on the second term on the right, we find\footnote{If you don't see this immediately, the steps are (i)~raise the $\mu$ index in the second term to find $R^{\mu\nu}{}_{;\mu} - R^{\alpha\nu}{}_{;\alpha}$; (ii)~rename the $\alpha$ index $\mu$ and the expression vanishes.}
+\begin{equation}
+G^{\mu\nu}{}_{;\mu} = R^{\mu\nu}{}_{;\mu} - g^{\mu\nu} R^{\alpha}{}_{\mu;\alpha} = 0.
+\end{equation}
+We conclude that the Einstein tensor has the property
+\begin{equation}
+\bm{\nabla}\cdot\bm{G} = \left(R^{\mu\nu} - \frac{1}{2}g^{\mu\nu} R\right)_{;\mu} = 0.
+\end{equation}
+Although this doesn't prove our particular candidate wrong, it forces a major problem for the divergence of our candidate $R^{\mu\nu}{}_{;\mu} = 0$. We combine this with the above to conclude
+\begin{equation}
+-\frac{1}{2}g^{\mu\nu} R_{;\mu} = -\frac{1}{2}R^{;\nu} = 0.
+\end{equation}
+The upshot of this latter equation\footnote{Remember that the effect of the covariant derivative on a scalar field is simply $\nabla f = f_{;\mu} = f_{,\mu} = \partial f/\partial x^\mu$.} ($R^{;\nu} = 0$) forces the Ricci scalar field $R(x)$ to be a constant throughout the Universe. This on its own is not a problem. However, the trouble comes when we examine the candidate equation~\eqref{eq:13.25} again, since we find that
+\begin{equation}
+R(x) = g^{\mu\nu}(x) R_{\mu\nu}(x) = \kappa g^{\mu\nu}(x) T_{\mu\nu}(x) = \mathrm{const}.
+\end{equation}
+That is, the trace $g^{\mu\nu} T_{\mu\nu}$ of $T_{\mu\nu}$ must be constant throughout the Universe. This is unreasonable! It implies a uniform distribution of matter and energy throughout the Universe which is at odds with our experience, where matter is certainly non-uniform. We are forced to drop the candidate equation.
+
+\section{Einstein's field equation}
+
+The problem encountered in the last section leads to the solution.
+
+On our way to proving that our first attempt at a field equation was inadequate, we identified a new $(2,0)$ [or $(0,2)$] tensor $\bm{G}$, which had components $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}g_{\mu\nu} R$. It is this object that provides the solution to our problem. Therefore, having discarded our first guess, we now consider instead a new candidate field equation\footnote{In case this mathematics is a distraction, here's a physics recap. The Ricci tensor represents an average of the Riemann curvature tensor that will encode those parts of curvature that cause volumes to shrink owing to the gravitational interaction. However, equating the Ricci tensor to the energy-momentum tensor gives a theory that doesn't conserve energy (i.e.\ it is incompatible with $\bm{\nabla}\cdot\bm{T} = 0$). The Bianchi identity (geometrically) encodes the desired energy conservation. Using a trace-reversed Ricci tensor, known as the Einstein tensor, builds energy conservation back into the theory since, via the Bianchi identity, it allows the resulting equations to conserve energy.}
+\begin{equation}
+G_{\mu\nu} = \kappa T_{\mu\nu}.
+\end{equation}
+We know from the last section that the divergence of this equation is zero on both sides. This, it turns out, is exactly the field equation for which we've been searching. However, we have yet to work out the constant of proportionality $\kappa$. This can be evaluated using the condition that this equation is compatible with the results of Newtonian gravitation in the limit of weak fields (i.e.\ with the equation $\vec{\nabla}^2\Phi = 4\pi G\rho$).
+
+\begin{example}
+In this example, we will temporarily reinsert the factors of $c$ so it's a bit more clear how large various factors are.
+
+In the weak-field limit, spacetime is nearly flat, so $g_{00} \approx -1$ and $g_{ii} \approx 1$ (with off-diagonal terms small). We have for any tensor $\bm{A}$ in this geometry, $A^{00} \approx A_{00}$ along with $A^{ii} \approx A_{ii}$. Moreover, the energy-momentum tensor is dominated by the energy density part (because $\rho \gg p/c^2$) so the only significant element of $\bm{T}$ is $T^{00} = \rho c^2$, with other elements being only small. This means that, for all of the spatial ($ij$) components of the Einstein tensor, we have
+\begin{equation}
+G^{ij} = R^{ij} - \frac{1}{2}g^{ij} R = 0,
+\end{equation}
+from which we find $R^{11} = R^{22} = R^{33} = R/2$ and so
+\begin{equation}
+R^{11} + R^{22} + R^{33} = \frac{3R}{2}.
+\end{equation}
+As a result, $R = g_{\mu\nu} R^{\mu\nu} = -R^{00} + \frac{3}{2}R$ and therefore $R = 2R^{00}$. This allows us to calculate $G^{00} = R^{00} - \frac{1}{2}g^{00} R$ which gives
+\begin{equation}
+G^{00} = 2R^{00} \approx 2R_{00}.
+\end{equation}
+Recall that, with the weak-field metric, the only appreciable connection coefficients are (replacing factors of $c$) $\Gamma^{i}{}_{00} = \partial(\Phi/c^2)/\partial x^i$ and so $R^{i}{}_{0j0} = \partial^2(\Phi/c^2)/\partial x^i\partial x^j$. We can then read off\footnote{Explicitly we have $R_{00} = \sum_{i=1}^3 R^{i}{}_{0i0}$.} that $R_{00} = (1/c^2)\vec{\nabla}^2\Phi$ and so
+\begin{equation}
+G^{00} = \frac{2}{c^2}\vec{\nabla}^2\Phi.
+\end{equation}
+Putting this together with $T^{00} = \rho c^2$, the Einstein equation $\bm{G} = \kappa\bm{T}$ predicts a universal field equation of
+\begin{equation}
+\vec{\nabla}^2\Phi = \frac{\kappa c^4}{2}\rho.
+\end{equation}
+This can be compared with Poisson's equation for gravitation (the field equation that corresponds to Newton's universal law of gravitation), which reads $\vec{\nabla}^2\Phi = 4\pi G\rho$. Hence, we deduce that
+\begin{equation}
+\kappa = \frac{8\pi G}{c^4}.
+\end{equation}
+In SI units, the factor is $\kappa = 8\pi G/c^4 \approx 2.08 \times 10^{-43}\,\mathrm{N}^{-1}$.
+\end{example}
+
+The result of the previous example, setting $c = 1$ again, is that $\kappa = 8\pi G$. We are now in a position to write a field equation for gravity, known as the \textbf{Einstein field equation}.\footnote{This is the equation Einstein presented in November 1915, after having rejected his first attempt.}
+
+\begin{theorem}[The Einstein field equation, version 1]
+In coordinates,
+\begin{equation}
+\left(R_{\mu\nu} - \frac{1}{2}g_{\mu\nu} R\right) = 8\pi G T_{\mu\nu}.
+\label{eq:13.43}
+\end{equation}
+In coordinate-free notation, this becomes
+\begin{equation}
+\bm{G}(x) = 8\pi G\bm{T}(x).
+\end{equation}
+\end{theorem}
+
+\begin{example}
+As a further manipulation, let's take the trace of eqn~\eqref{eq:13.43}. This is achieved by multiplying by $g^{\mu\nu}$, so that we get
+\begin{equation}
+g^{\mu\nu} R_{\mu\nu} - \frac{1}{2}g^{\mu\nu} g_{\mu\nu} R = 8\pi G g^{\mu\nu} T_{\mu\nu}.
+\end{equation}
+Let's now consider the trace $T$ of the energy-momentum tensor $T = g^{\mu\nu} T_{\mu\nu}$, and hence the above gives (using $g^{\mu\nu} g_{\mu\nu} = 4$ and $R = g_{\mu\nu} R^{\mu\nu}$) $R - 2R = -R = 8\pi G T$. This implies we can also write
+\begin{equation}
+R_{\mu\nu} + \frac{1}{2}g_{\mu\nu}(8\pi G T) = 8\pi G T_{\mu\nu}.
+\end{equation}
+\end{example}
+
+The previous example therefore leads to a second form for the Einstein field equation:
+
+\begin{theorem}[The Einstein field equation, version 2]
+\begin{equation}
+R_{\mu\nu} = 8\pi G\left(T_{\mu\nu} - \frac{1}{2}g_{\mu\nu} T\right).
+\end{equation}
+\end{theorem}
+
+Our method of arriving at the Einstein equation has been rather haphazard. We might ask if we can add other terms to the right-hand side of the Einstein equation. In fact, it is permissible to add any scalar multiple of the metric field tensor, so we can take our (version~1) equation $\bm{G}(x) = 8\pi G\bm{T}(x)$ and put an extra $-\Lambda\bm{g}(x)$ on the right-hand side and if $\Lambda$ is just a constant then our new equation will still work. In fact, the property that $\nabla_\alpha g = g_{\mu\nu;\alpha} = 0$ means that the divergence arguments we have been using won't be troubled by this extra term. We therefore write our third version of the Einstein equation as follows:
+
+\begin{theorem}[The Einstein field equation, version 3]
+\begin{align}
+\left(R_{\mu\nu} - \frac{1}{2}g_{\mu\nu} R\right) &= 8\pi G T_{\mu\nu} - \Lambda g_{\mu\nu}, \\
+\bm{G}(x) &= 8\pi G\bm{T}(x) - \Lambda\bm{g}(x).
+\end{align}
+\end{theorem}
+
+The constant of proportionality $\Lambda$ is known as the \textbf{cosmological constant}. Physically, the cosmological constant represents an extra source of energy in the Universe, in addition to the matter fields. Owing to the difference in sign compared to positive $T_{\mu\nu}$ (as demanded by the dominant energy condition), a positive value of $\Lambda$ will give a repulsive gravitational interaction.
+
+In order to retain the simplicity of the equation $\bm{G} = 8\pi G\bm{T}$, we can treat the cosmological constant as if it were a source of energy-momentum and write
+\begin{equation}
+\bm{G} = 8\pi G\bigl(\bm{T}^{\mathrm{mat}} + \bm{T}^{\mathrm{vac}}\bigr),
+\end{equation}
+where $\bm{T}^{\mathrm{mat}}$ is the energy-momentum tensor for matter that we have described in this chapter and
+\begin{equation}
+\bm{T}^{\mathrm{vac}} = -\frac{\Lambda}{8\pi G}\bm{g}
+\end{equation}
+is a contribution to the energy-momentum tensor from sources other than the matter fields. The introduction and rejection of $\Lambda$ by Einstein has become a famous story in physics folklore. We shall discuss its consequences in Part~III of the book.\footnote{A brief history of solutions involving $\Lambda$ is given in Chapter~18.}
+
+We have arrived at an equation of motion for the metric field that determines gravitation. Our task is now to explore its consequences on our Universe. In the coming chapters, it is useful to keep in mind a few helpful heuristics we have seen already in dealing with general relativity.
+
+\begin{grtip}[Helpful heuristics]
+\begin{itemize}
+  \item A metric is visualized via its light cones. These are found using $\mathrm{d}s^2 = 0$ along null geodesics.
+  \item We use two types of reference frame: (i)~a coordinate frame, where our geometrical arguments are often performed, and (ii)~an orthonormal frame, where observers make measurements.
+  \item Coordinates have no intrinsic metrical significance. In cases of spherical symmetry, spherical polar coordinates $(t,r,\theta,\phi)$ are usually convenient.
+  \item Indices are raised/lowered in the coordinate frame using the metric. Indices in orthonormal frames are manipulated with the Minkowski tensor. The connection coefficients don't vanish in the orthonormal frame. If we want this we need to shift to a local inertial frame.
+  \item General covariance says that a valid tensor equation in flat space is a valid tensor equation in curved space. To upgrade tensor equations, exchange $\bm{\eta} \to \bm{g}$. To upgrade derivatives, use the comma-goes-to-semicolon rule.
+  \item When manipulating vectors, it's often helpful to use (i)~$g_{\mu\nu} = \bm{e}_\mu \cdot \bm{e}_\nu$; (ii)~$g_{\mu\nu;\alpha} = 0$. For timelike velocities $\bm{u}\cdot\bm{u} = -1$.
+  \item The perfect fluid, in the orthonormal frame for spherical polars, has components
+  \[T_{\hat{t}\hat{t}} = \rho, \quad T_{\hat{r}\hat{r}} = p, \quad T_{\hat{\theta}\hat{\theta}} = p, \quad T_{\hat{\phi}\hat{\phi}} = p.\]
+\end{itemize}
+\end{grtip}
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item The left-hand side of the Einstein field equation describes geometry using the Einstein tensor $\bm{G}$ with components
+  \[G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}g_{\mu\nu} R.\]
+  \item The right-hand side of Einstein's equation encodes the energy-momentum of matter fields using the tensor $\bm{T}$.
+  \item These are tied together in Einstein's equation, subject to the key constraint that energy-momentum is locally conserved. The Einstein equation is $\bm{G}(x) = 8\pi G\bm{T}(x) - \Lambda\bm{g}(x)$ and has components
+  \[\left(R_{\mu\nu} - \frac{1}{2}g_{\mu\nu} R\right) = 8\pi G T_{\mu\nu} - \Lambda g_{\mu\nu}.\]
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Show that Newton's second law and his law of gravitation are invariant with respect to Galilean transformations.
+\end{exercise}
+
+\begin{exercise}
+Consider the equation
+\[
+\vec{\nabla}^2\left(\frac{1}{r}\right) = -4\pi\delta^{(3)}(\vec{x}),
+\]
+where $r = |\vec{x}|$. We shall prove this.
+\begin{enumerate}
+  \item[(a)] Evaluate $\frac{\partial}{\partial x^i} r$ and $\frac{\partial}{\partial x^i} r^{-1}$.
+  \item[(b)] Show that
+  \[\frac{\partial^2}{\partial x^i\partial x^j}\left(\frac{1}{r}\right) = \frac{3 n^i n^j - \delta^{ij}}{r^3},\]
+  where $n^i = x^i / r$.
+  \item[(c)] Use the previous result to show that $\vec{\nabla}^2(r^{-1}) = 0$ for $|\vec{x}| \neq 0$.
+  \item[(d)] Defining $\vec{j} = \vec{\nabla}(r^{-1})$, use Gauss' theorem to show that
+  \[\int_V \mathrm{d}^3 x\,\vec{\nabla}\cdot\vec{j} = -4\pi,\]
+  where $V$ is a volume that encloses $\vec{x} = 0$.
+  \item[(e)] Use the previous result to complete the proof.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Verify that taking the trace $\mathrm{Tr}(G^{\mu\nu})$ of the Einstein tensor with components $G^{\mu\nu}$ gives $\mathrm{Tr}(G^{\mu\nu}) = -R$, where $R$ is the trace of the Ricci tensor.
+\end{exercise}

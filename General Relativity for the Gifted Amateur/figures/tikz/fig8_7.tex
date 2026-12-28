@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Base horizontal line
+  \draw[thick] (0, 0) -- (2.95, 0);
+  % Straight line at angle theta_0 + 90
+  \draw[very thick, blue!70!black] (-0.45, 1.15) -- (2.55, 2.85);
+  % Perpendicular segment a from origin to line
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-0.12, 1.34);
+  \coordinate (P) at (1.82, 2.44);
+  \draw[thick] (O) -- (A) node[midway, left] {$a$};
+  % Right-angle marker at A
+  \draw[thin] ($(A)+(30:0.16)$) -- ($(A)+(30:0.16)+(-60:0.16)$) -- ($(A)+(-60:0.16)$);
+  % Segment r from origin to P
+  \draw[thick] (O) -- (P) node[midway, below right] {$r$};
+  % Angle arcs theta_0 and theta
+  \draw[thin] (0.55, 0) arc (0:95:0.55);
+  \node[font=\scriptsize] at (0.32, 0.35) {$\theta_0$};
+  \draw[thin] (0.92, 0) arc (0:53:0.92);
+  \node[font=\scriptsize] at (0.98, 0.42) {$\theta$};
+\end{tikzpicture}

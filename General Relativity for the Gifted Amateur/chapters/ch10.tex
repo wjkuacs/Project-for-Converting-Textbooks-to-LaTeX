@@ -1,0 +1,524 @@
+\chapter{Making measurements in relativity}
+\label{ch:measurements}
+
+\begin{quote}
+\itshape
+Why were another seven years required for the construction of the general theory of relativity? The main reason lies in the fact that it is not easy to free oneself from the idea that coordinates must have an immediate metrical meaning.
+\begin{flushright}
+--- Einstein, quoted in P.~A.~Schilpp (ed.) \emph{Albert Einstein --- Philosopher Scientist} (1969)
+\end{flushright}
+\end{quote}
+
+The stage on which the drama of general relativity is played out is curved spacetime. However, measurements are made \emph{locally} by observers in laboratories. Over the small distances involved in a typical experiment, an observer will experience spacetime as if it were \textbf{flat spacetime} with the Minkowski metric. We therefore need to know how to relate the observations made by observers in their local spacetime to the objects we manipulate in the curved spacetime of general relativity. The key is that measurements are made in local orthonormal frames: frames of reference set up by observers where the basis vectors are mutually orthogonal and normalized. In this book, component labels in such frames will be given with hats, so that the basis vectors, for example, will be written as $\bm{e}_{\hat{\alpha}}$. By definition, the metric of the flat, local frame is simply the Minkowski metric, with components $\eta_{\hat{\mu}\hat{\nu}} = \bm{e}_{\hat{\mu}} \cdot \bm{e}_{\hat{\nu}} = \mathrm{diag}(-1,1,1,1)$.
+
+A further point to note in these discussions stems from Einstein's observation in the quotation above. When presented with a $t$ coordinate or an $r$ coordinate, it is tempting to assume that $t$ must represent time and $r$ the radius. This is not correct. Coordinates are intrinsically meaningless labels which are only given meaning by relating them to measurements and intervals determined by observers in their local, inertial frames of reference. This can be summed up using the slogan that \emph{coordinates have no immediate metrical significance}.\footnote{Or, perhaps more memorably, in the words of the Time Traveller, `There is no difference between Time and any of the three dimensions of Space except that our consciousness moves along it. But some foolish people have got hold of the wrong side of that idea.' H.~G.~Wells (1866--1946) \emph{The Time Machine}.}
+
+\mfig{figures/tikz/fig10_1.tex}{A measurement of momentum $\bm{p}$. In this figure, we use the familiar $\hat{x}$ and $\hat{y}$ axes of two-dimensional space (with basis vectors $\bm{e}_{\hat{x}}$ and $\bm{e}_{\hat{y}}$), but the idea carries over to the four-dimensional spacetime axes of an orthonormal frame with basis vectors $\bm{e}_{\hat{0}}, \bm{e}_{\hat{1}}, \bm{e}_{\hat{2}}$ and $\bm{e}_{\hat{3}}$.}{fig:10.1}
+
+\section{Observers and their observations}
+
+A particle passes through a laboratory as shown in Fig.~\ref{fig:10.1}. The particle has a momentum $\bm{p}$ which, expressed as a vector, is a quantity independent of any set of coordinates. An observer in the laboratory makes measurements by carrying around their own orthonormal axes $\bm{e}_{\hat{0}}, \bm{e}_{\hat{1}}, \bm{e}_{\hat{2}}$ and $\bm{e}_{\hat{3}}$. Referred to these axes, the vector can be expressed in coordinates as $\bm{p} = p^{\hat{\mu}}\bm{e}_{\hat{\mu}}$. To make a measurement of a particular component of a vector the observer projects out the component using their local axes. For example, measuring the momentum along the $\hat{\alpha}$ direction means that the observer makes the projection via a dot product $\bm{p} \cdot \bm{e}_{\hat{\alpha}}$.
+
+\begin{example}
+The observer makes the projection
+\begin{align}
+\bm{p} \cdot \bm{e}_{\hat{\alpha}} &= p^{\hat{\mu}} \bm{e}_{\hat{\mu}} \cdot \bm{e}_{\hat{\alpha}} \nonumber\\
+  &= p^{\hat{\mu}} \eta_{\hat{\mu}\hat{\alpha}} = p_{\hat{\alpha}},
+\end{align}
+showing that the observer has access to the component $p_{\hat{\alpha}}$. The observer can use $\eta^{\hat{\alpha}\hat{\beta}}$ to raise the index, if they want the up-index form of the component via $p^{\hat{\beta}} = \eta^{\hat{\alpha}\hat{\beta}} p_{\hat{\alpha}}$.
+\end{example}
+
+If we spot an observer, how do we know what their local orthonormal axes will look like? That is, how will they orient their orthonormal coordinates? Start by noting that the observer's world line is characterized by their velocity vector $\bm{u}_{\mathrm{obs}}$, which is tangent to the world line (Fig.~\ref{fig:10.2}). The key is that the timelike vector of the local basis $\bm{e}_{\hat{0}}$ will also be tangent to the observer's world line, since this is the direction that a clock at rest in the observer's frame moves in spacetime. We therefore have
+\begin{equation}
+\bm{e}_{\hat{0}} = \bm{u}_{\mathrm{obs}}.
+\end{equation}
+Therefore, expressed in some coordinate frame, the observer's timelike axis $\bm{e}_{\hat{0}}$ has the components we would ascribe to their tangent vector $\bm{u}_{\mathrm{obs}}$. We write these components of the observer's timelike basis vector
+\begin{equation}
+(\bm{e}_{\hat{0}})^\mu = u_{\mathrm{obs}}^\mu.
+\end{equation}
+The other components of the observer's orthonormal system can then be picked out, subject to being orthogonal to $\bm{e}_{\hat{0}}$ and to each other.
+
+\mfig{figures/tikz/fig10_2.tex}{Local orthonormal frames picked out along a world line by setting $\bm{e}_{\hat{0}} = \bm{u}$.}{fig:10.2}
+
+\begin{example}
+Consider the constantly accelerated observer in Minkowski space from Chapter~2. They have a timelike basis vector with components
+\begin{equation}
+(\bm{e}_{\hat{0}})^\mu = u_{\mathrm{obs}}^\mu(\tau) = \bigl(\cosh(g\tau), \sinh(g\tau), 0, 0\bigr).
+\end{equation}
+Pick $\bm{e}_{\hat{2}}$ and $\bm{e}_{\hat{3}}$ to point along the $y$- and $z$-directions. The remaining 4-vector $\bm{e}_{\hat{1}}$ has the form $(f(\tau), g(\tau), 0, 0)$. We require orthogonality of the observer's basis vectors, which is to say that
+\begin{equation}
+\eta_{\mu\nu}(\bm{e}_{\hat{0}})^\mu(\bm{e}_{\hat{1}})^\nu = -\cosh(g\tau)f(\tau) + \sinh(g\tau)g(\tau) = 0.
+\end{equation}
+We also require that the vectors are normalized in the observer's frame, so that
+\begin{equation}
+-f^2(\tau) + g^2(\tau) = 1.
+\end{equation}
+This allows us to solve for $(\bm{e}_{\hat{1}})^\mu$ and we end up with
+\begin{align}
+(\bm{e}_{\hat{0}})^\mu &= \bigl(\cosh(g\tau), \sinh(g\tau), 0, 0\bigr), \nonumber\\
+(\bm{e}_{\hat{1}})^\mu &= \bigl(\sinh(g\tau), \cosh(g\tau), 0, 0\bigr), \nonumber\\
+(\bm{e}_{\hat{2}})^\mu &= (0, 0, 1, 0), \nonumber\\
+(\bm{e}_{\hat{3}})^\mu &= (0, 0, 0, 1).
+\end{align}
+\end{example}
+
+One particularly helpful tool is that the energy of a particle measured by an observer with velocity $\bm{u}_{\mathrm{obs}}$ is given by $E = -\bm{p} \cdot \bm{u}_{\mathrm{obs}}$. This is easily confirmed by noting that
+\begin{align}
+-\bm{p} \cdot \bm{u}_{\mathrm{obs}} &= -p^{\hat{\mu}}\bm{e}_{\hat{\mu}} \cdot \bm{e}_{\hat{0}} \nonumber\\
+  &= -p^{\hat{\mu}}\eta_{\hat{\mu}\hat{0}} = -p_{\hat{0}} = E,
+\end{align}
+where, in the final step we remember that $E = p^{\hat{0}} = -p_{\hat{0}}$ because $\eta_{\hat{0}\hat{0}} = -1$ in the orthonormal frame.
+
+\begin{example}
+Consider Minkowski space. In a frame where a particle is at rest, the particle has $p^\mu = (m,0,0,0)$. Relative to this frame the observer travels with constant speed $v$ along the $x$-axis, so the 4-velocity of the observer has components $u_{\mathrm{obs}}^\mu = (\gamma, \gamma v, 0, 0)$, which are therefore also the components of the local basis vector $(\bm{e}_{\hat{0}})^\mu$. The energy of the particle measured by the observer, when the world lines of particle and observer intersect, is\footnote{We can evaluate the dot product using the Minkowski tensor in the rest frame of the particle. The result is a scalar, so is true in any frame.}
+\begin{equation}
+E = -\bm{p} \cdot \bm{u}_{\mathrm{obs}} = m\gamma.
+\end{equation}
+So the particle has energy $E = \gamma m c^2$ (restoring factors of $c$) as we expect.
+
+Now consider the accelerated observer from the previous example, measuring light from a star in Minkowski space. The star gives out light at a frequency $\omega$. The wave 4-vector of a photon reaching the observer has components\footnote{In our units, the vector $\bm{k}$ has components $k^\mu = (\omega, k^x, k^y, k^z)$ and $\omega = |\vec{k}|$ for light. We also assume the quantum mechanical relationship $E = \hbar\omega$, but set $\hbar = 1$.} $k^\mu = (\omega, \omega, 0, 0)$ in the star's rest frame. The method for finding the frequency the observer measures is the same as for the energy, to which frequency is proportional. We evaluate $\omega(\tau) = -\bm{k} \cdot \bm{u}_{\mathrm{obs}}$. Computing, we find
+\begin{align}
+\omega(\tau) &= -\bm{k} \cdot \bm{u}_{\mathrm{obs}} \nonumber\\
+  &= k^0 u^0 - k^1 u^1 \nonumber\\
+  &= \omega\bigl[\cosh(g\tau) - \sinh(g\tau)\bigr] \nonumber\\
+  &= \omega \exp(-g\tau),
+\end{align}
+which demonstrates that the shift in observed frequency varies exponentially.\footnote{This result, discussed in the book by Hartle, will be seen again in the discussion of black holes in Chapters~26 and~27.}
+\end{example}
+
+The rest of this chapter goes through further detail on coordinates and their bases, and how to transform between them. A reader impatient to get on to the topic of curvature may skip to the start of the next chapter on a first reading.
+
+The procedure above allows us to understand what an observer will measure. However, this is complicated by the fact that the natural, orthonormal coordinate system that observers employ has an unpleasant mathematical property: it is a \emph{non-coordinate basis}, as we now describe.
+
+\section{Coordinate and non-coordinate bases}
+
+Recall from Chapter~3, that plane polar coordinates had the property that $|\bm{e}_r| = 1$ but that $|\bm{e}_\theta| = r$. That is, the length of the $\bm{e}_\theta$ basis vector is proportional to the distance away from the origin. This coordinate system was derived from the Cartesian one by expressing components as partial derivatives with respect to the Cartesian coordinates. We call such a coordinate system a \textbf{coordinate basis}.
+
+We could choose to normalize $\bm{e}_\theta$ so that we have $\bm{e}_{\hat{\theta}} = \bm{e}_\theta / r$, which yields an orthonormal basis set $\bm{e}_{\hat{r}}$ ($= \bm{e}_r$) and $\bm{e}_{\hat{\theta}}$. Although this is the coordinate set we would most probably want to choose when plotting the position of events in the laboratory, it does not have the property that it is derivable directly from the Cartesian coordinates. That is to say that the basis vectors $\bm{e}_{\hat{r}}$ and $\bm{e}_{\hat{\theta}}$ cannot be written as an expansion in Cartesian basis vectors with prefactors given in terms of derivatives of the Cartesian components with respect to $r$ and $\theta$ (see eqn~3.7). We call such a basis a\footnote{As described in Chapter~3, a non-coordinate basis can be identified because its basis vectors don't commute, in contrast to the basis vectors of a coordinate basis which do commute.} \textbf{non-coordinate basis}.
+
+\begin{grtip}
+See Chapter~20 for a discussion of the Kepler problem.
+\end{grtip}
+
+\begin{example}
+Non-coordinate bases are useful for many problems. Consider, for example, the Kepler problem, which is conventionally discussed using an orthonormal basis and cylindrical coordinates. In such a frame, the velocity $\bm{v} = v^{\hat{r}}\bm{e}_{\hat{r}} + v^{\hat{\theta}}\bm{e}_{\hat{\theta}}$ is given by
+\begin{equation}
+\bm{v} = \frac{\mathrm{d}r}{\mathrm{d}t}\bm{e}_{\hat{r}} + r\frac{\mathrm{d}\bm{e}_{\hat{r}}}{\mathrm{d}t},
+\end{equation}
+that is, we take a time derivative of $\bm{r} = r\bm{e}_{\hat{r}}$. Acceleration is then given by
+\begin{equation}
+\bm{a} = \frac{\mathrm{d}\bm{v}}{\mathrm{d}t} = \frac{\mathrm{d}v^{\hat{r}}}{\mathrm{d}t}\bm{e}_{\hat{r}} + v^{\hat{r}}\frac{\mathrm{d}\bm{e}_{\hat{r}}}{\mathrm{d}t} + \frac{\mathrm{d}v^{\hat{\theta}}}{\mathrm{d}t}\bm{e}_{\hat{\theta}} + v^{\hat{\theta}}\frac{\mathrm{d}\bm{e}_{\hat{\theta}}}{\mathrm{d}t}.
+\end{equation}
+The basis vectors, as shown in Fig.~\ref{fig:10.3}, obey
+\begin{align}
+\frac{\mathrm{d}\bm{e}_{\hat{r}}}{\mathrm{d}t} &= \frac{\mathrm{d}\theta}{\mathrm{d}t}\bm{e}_{\hat{\theta}} = \omega\bm{e}_{\hat{\theta}}, \\
+\frac{\mathrm{d}\bm{e}_{\hat{\theta}}}{\mathrm{d}t} &= -\frac{\mathrm{d}\theta}{\mathrm{d}t}\bm{e}_{\hat{r}} = -\omega\bm{e}_{\hat{r}},
+\end{align}
+where $\omega = \mathrm{d}\theta/\mathrm{d}t$. The components of the acceleration are then written as
+\begin{equation}
+a^{\hat{r}} = \frac{\mathrm{d}v^{\hat{r}}}{\mathrm{d}t} - v^{\hat{\theta}}\frac{\mathrm{d}\theta}{\mathrm{d}t} = \frac{\mathrm{d}^2 r}{\mathrm{d}t^2} - r\left(\frac{\mathrm{d}\theta}{\mathrm{d}t}\right)^2 = \ddot{r} - r\dot{\theta}^2,
+\end{equation}
+and
+\begin{equation}
+a^{\hat{\theta}} = \frac{\mathrm{d}v^{\hat{\theta}}}{\mathrm{d}t} + v^{\hat{r}}\frac{\mathrm{d}\theta}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}\left(r\frac{\mathrm{d}\theta}{\mathrm{d}t}\right) + \frac{\mathrm{d}r}{\mathrm{d}t}\frac{\mathrm{d}\theta}{\mathrm{d}t} = r\ddot{\theta} + 2\dot{r}\dot{\theta}.
+\end{equation}
+\end{example}
+
+\mfig{figures/tikz/fig10_3.tex}{The change of the vector $\bm{e}_{\hat{r}}$ is in the direction $\bm{e}_{\hat{\theta}}$, while the change in $\bm{e}_{\hat{\theta}}$ is in the direction $-\bm{e}_{\hat{r}}$.}{fig:10.3}
+
+We shall usually work in coordinate bases owing to their neat geometrical properties. However, observers work in local frames, which is where their measurements are made. These are chosen to be orthonormal and hence usually have non-coordinate bases. We therefore need to be able to transform between coordinate bases (where we do our calculations) and non-coordinate bases (where measurements are made).
+
+The basis vectors in a coordinate basis are related to the metric via the definition
+\begin{equation}
+\bm{e}_\mu \cdot \bm{e}_\nu = g_{\mu\nu}.
+\end{equation}
+Measurements are made in the local orthonormal frame, with Minkowski metric whose components are related to the dot product of the basis vectors via
+\begin{equation}
+\bm{e}_{\hat{\alpha}} \cdot \bm{e}_{\hat{\beta}} = \eta_{\hat{\alpha}\hat{\beta}}.
+\end{equation}
+Any vector can be decomposed in either system:
+\begin{equation}
+\bm{a} = a^\alpha \bm{e}_\alpha = a^{\hat{\beta}} \bm{e}_{\hat{\beta}}.
+\end{equation}
+In order to transform between these two descriptions, we write the components of the orthonormal basis vectors in the coordinate frame as $(\bm{e}_{\hat{\beta}})^\alpha$, giving us an expression
+\begin{equation}
+a^\alpha = a^{\hat{\beta}}(\bm{e}_{\hat{\beta}})^\alpha.
+\end{equation}
+Objects such as $(\bm{e}_{\hat{\beta}})^\alpha$ are a set of matrices known as the components of a \textbf{vielbein}.\footnote{Which translates from German into English as \emph{many-leg}. Since the vielbein with which we're concerned describes $(3+1)$-dimensional spacetime, it is sometimes called a \emph{vierbein} ($\equiv 4$-leg). The bracket in the notation $(\bm{e}_\mu)^{\hat{\alpha}}$ is really just there for aesthetic reasons to remind us that a vielbein combines information about two different sorts of coordinate systems. We could write the components $e_\mu{}^{\hat{\alpha}}$ if we prefer.} These turn out to be very useful.\footnote{One way to think of the action of a vielbein is that the coordinate frame possesses a set of global coordinates [e.g.\ $(t,r,\theta,\phi)$] and that we make them local using the vielbein.} We can also write the components of the coordinate basis vectors in the orthonormal frame, which leads to the expression
+\begin{equation}
+a^{\hat{\beta}} = a^\alpha(\bm{e}_\alpha)^{\hat{\beta}}.
+\end{equation}
+
+\begin{example}
+Consider cylindrical-polar coordinates. The coordinate basis consists of vectors $\bm{e}_r$ and $\bm{e}_\theta$ and we give components $(r,\theta)$. The metric is given by the line element
+\begin{equation}
+\mathrm{d}s^2 = \mathrm{d}r^2 + r^2\mathrm{d}\theta^2.
+\end{equation}
+The off-diagonal elements of the metric are zero, while the diagonal components are $g_{rr} = 1$ and $g_{\theta\theta} = r^2$. From $g_{\mu\nu} = \bm{e}_\mu \cdot \bm{e}_\nu$, the coordinate basis vectors obey
+\begin{equation}
+|\bm{e}_r| = 1, \qquad |\bm{e}_\theta| = r,
+\end{equation}
+and we argued that a good set of orthonormal basis vectors are given by
+\begin{equation}
+\bm{e}_{\hat{r}} = \bm{e}_r, \qquad \bm{e}_{\hat{\theta}} = \frac{1}{r}\bm{e}_\theta.
+\end{equation}
+Let's first look at how vielbein notation works.\footnote{Our use of this notation here follows Hartle. We will record vielbein components in margin notes throughout the book. The vielbein components in this case are
+\[(\bm{e}_{\hat{r}})^r = 1, \qquad (\bm{e}_{\hat{\theta}})^\theta = \frac{1}{r},\]
+\[(\bm{e}_r)^{\hat{r}} = 1, \qquad (\bm{e}_\theta)^{\hat{\theta}} = r.\]} Quite trivially, we can say that the components of the coordinate basis vectors in the coordinate basis are, by definition
+\begin{equation}
+(\bm{e}_r)^\mu = (1,0), \qquad (\bm{e}_\theta)^\mu = (0,1).
+\end{equation}
+Similarly, in the orthonormal frame we write the trivial equation
+\begin{equation}
+(\bm{e}_{\hat{r}})^{\hat{\mu}} = (1,0), \qquad (\bm{e}_{\hat{\theta}})^{\hat{\mu}} = (0,1).
+\end{equation}
+More interestingly, the components of the orthonormal basis vectors in the coordinate basis can be written down and are
+\begin{equation}
+(\bm{e}_{\hat{r}})^\mu = (1,0), \qquad (\bm{e}_{\hat{\theta}})^\mu = (0,1/r).
+\end{equation}
+How do we know that the orthonormal vectors we have selected are correct? The key is that they must obey the defining relationship $\eta_{\hat{\mu}\hat{\nu}} = \bm{e}_{\hat{\mu}} \cdot \bm{e}_{\hat{\nu}} = g_{\alpha\beta}(\bm{e}_{\hat{\mu}})^\alpha(\bm{e}_{\hat{\nu}})^\beta$ and this is quickly checked using $g_{rr} = 1$ and $g_{\theta\theta} = r^2$. For example,
+\begin{align}
+\bm{e}_{\hat{r}} \cdot \bm{e}_{\hat{r}} &= g_{rr}(\bm{e}_{\hat{r}})^r(\bm{e}_{\hat{r}})^r + g_{\theta\theta}(\bm{e}_{\hat{r}})^\theta(\bm{e}_{\hat{r}})^\theta = 1 + 0 = 1, \nonumber\\
+\bm{e}_{\hat{\theta}} \cdot \bm{e}_{\hat{\theta}} &= g_{rr}(\bm{e}_{\hat{\theta}})^r(\bm{e}_{\hat{\theta}})^r + g_{\theta\theta}(\bm{e}_{\hat{\theta}})^\theta(\bm{e}_{\hat{\theta}})^\theta = 0 + r^2\frac{1}{r}\frac{1}{r} = 1.
+\end{align}
+This shows that our choice is correct, since $\eta_{\hat{r}\hat{r}} = \eta_{\hat{\theta}\hat{\theta}} = 1$. Similarly, it follows that the coordinate basis vectors in the orthonormal basis are
+\begin{equation}
+(\bm{e}_r)^{\hat{\mu}} = (1,0), \qquad (\bm{e}_\theta)^{\hat{\mu}} = (0,r).
+\end{equation}
+These must obey the defining relationship $\bm{e}_\mu(x) \cdot \bm{e}_\nu(x) = g_{\mu\nu}(x)$, which they do.
+\end{example}
+
+A vielbein can be presented as a matrix as we now demonstrate.
+
+\begin{example}
+Consider the metric with line element $\mathrm{d}s^2 = \mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2$. Using the method above, we can compute the matrix representing the components of the coordinate basis vectors in the orthonormal basis\footnote{The vielbein components in this case can be written as
+\[(\bm{e}_\theta)^{\hat{\theta}} = 1, \qquad (\bm{e}_\phi)^{\hat{\phi}} = \sin\theta.\]}
+\begin{equation}
+(\bm{e}_\mu)^{\hat{\alpha}} =
+\begin{pmatrix}
+(\bm{e}_1)^{\hat{1}} & (\bm{e}_1)^{\hat{2}} \\
+(\bm{e}_2)^{\hat{1}} & (\bm{e}_2)^{\hat{2}}
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 & 0 \\
+0 & \sin\theta
+\end{pmatrix}.
+\end{equation}
+As the vielbein is simply a square matrix, the usual rules for inverses apply and so we have
+\begin{equation}
+(\bm{e}_\mu)^{\hat{\alpha}}(\bm{e}_{\hat{\alpha}})^\nu = \delta^{\nu}{}_{\mu}, \qquad (\bm{e}_\mu)^{\hat{\alpha}}(\bm{e}_{\hat{\beta}})^\mu = \delta^{\hat{\alpha}}{}_{\hat{\beta}}.
+\end{equation}
+The inverse matrix follows representing the components of the orthonormal basis vectors in the coordinate basis:
+\begin{equation}
+(\bm{e}_{\hat{\alpha}})^\mu =
+\begin{pmatrix}
+(\bm{e}_{\hat{1}})^1 & (\bm{e}_{\hat{1}})^2 \\
+(\bm{e}_{\hat{2}})^1 & (\bm{e}_{\hat{2}})^2
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 & 0 \\
+0 & \frac{1}{\sin\theta}
+\end{pmatrix}.
+\end{equation}
+\end{example}
+
+Once we have the vielbein we need the general rule\footnote{Life is made easier in understanding the action of a vielbein if we also employ our knowledge of 1-forms. Formally we define the action of the vielbein on basis vectors and basis 1-forms via
+\[\bm{e}_{\hat{\mu}} = (\bm{e}_{\hat{\mu}})^\alpha \bm{e}_\alpha, \quad \bm{\omega}^{\hat{\mu}} = (\bm{e}_\alpha)^{\hat{\mu}} \bm{\omega}^\alpha,\]
+\[\bm{e}_\alpha = (\bm{e}_\alpha)^{\hat{\mu}} \bm{e}_{\hat{\mu}}, \quad \bm{\omega}^\alpha = (\bm{e}_{\hat{\mu}})^\alpha \bm{\omega}^{\hat{\mu}}.\]
+Equivalently, from $\bm{v} = v^\mu\bm{e}_\mu = v^{\hat{\nu}}\bm{e}_{\hat{\nu}}$ and $\langle \bm{\omega}^\alpha, \bm{e}_\mu \rangle = \delta^\alpha_\mu$, we obtain
+\[v^\mu = v^{\hat{\nu}}\langle \bm{\omega}^\mu, \bm{e}_{\hat{\nu}} \rangle = v^{\hat{\nu}}(\bm{e}_{\hat{\nu}})^\mu,\]
+\[v^{\hat{\mu}} = v^\nu\langle \bm{\omega}^{\hat{\mu}}, \bm{e}_\nu \rangle = v^\nu(\bm{e}_\nu)^{\hat{\mu}}.\]
+The other relationships can be confirmed using the idea that a 1-form can be written as $\tilde{\bm{u}} = u_\mu\bm{\omega}^\mu = u_{\hat{\mu}}\bm{\omega}^{\hat{\mu}}$.} that the vielbein components $(\bm{e}_{\hat{\mu}})^\beta$ remove a down coordinate component $\beta$ and replace it with an orthonormal component $\hat{\mu}$. It also replaces the up component $p^{\hat{\mu}}$ with component $p^\beta$. That is to say,
+\begin{equation}
+(\bm{e}_{\hat{\mu}})^\beta p_\beta = p_{\hat{\mu}}, \qquad (\bm{e}_{\hat{\mu}})^\beta p^{\hat{\mu}} = p^\beta.
+\end{equation}
+We also have
+\begin{equation}
+(\bm{e}_\mu)^{\hat{\beta}} p_{\hat{\beta}} = p_\mu, \qquad (\bm{e}_\mu)^{\hat{\beta}} p^\mu = p^{\hat{\beta}}.
+\end{equation}
+These equations also apply to tensor components, so we might have, for example,
+\begin{equation}
+T_{\alpha\beta} = (\bm{e}_\alpha)^{\hat{\mu}}(\bm{e}_\beta)^{\hat{\nu}} T_{\hat{\mu}\hat{\nu}}.
+\end{equation}
+To summarize, a vielbein allows us to set up orthonormal frames across all spacetime according to the defining rules
+\begin{align}
+g_{\mu\nu} &= \eta_{\hat{\alpha}\hat{\beta}}(\bm{e}_\mu)^{\hat{\alpha}}(\bm{e}_\nu)^{\hat{\beta}}, \\
+\eta_{\hat{\alpha}\hat{\beta}} &= g_{\mu\nu}(\bm{e}_{\hat{\alpha}})^\mu(\bm{e}_{\hat{\beta}})^\nu.
+\end{align}
+
+\begin{example}
+The use of vielbein components generalizes the rule that energy measured by an observer with velocity $\bm{u}_{\mathrm{obs}}$ is given by $E = -\bm{p} \cdot \bm{u}_{\mathrm{obs}}$, where $\bm{p}$ is the momentum vector. This is because we always choose $\bm{e}_{\hat{0}} = \bm{u}_{\mathrm{obs}}$. To prove this we write
+\begin{equation}
+E = -g_{\mu\nu} p^\mu (\bm{e}_{\hat{0}})^\nu = -p_\nu (\bm{e}_{\hat{0}})^\nu.
+\end{equation}
+We know from the definitions of how a vielbein works that $-p_\nu(\bm{e}_{\hat{0}})^\nu = -p_{\hat{0}}$. Finally, since in the orthonormal frame, indices are manipulated with the Minkowski tensor $\bm{\eta}$, we have that $E = -p_{\hat{0}} = -\eta_{\hat{0}\hat{0}}p^{\hat{0}} = p^{\hat{0}}$, as we require.
+\end{example}
+
+Vielbein components will be very useful to us. Next, we need to identify some examples of frames in which observers make their measurements.
+
+\section{The orthonormal frame}
+
+In many of the cases we'll consider later in the book, we shall find that our favourite orthonormal frame in which to carry out computations of curvature is that where the observer is at rest relative to the coordinate frame. That is, their 4-velocity expressed in the coordinate frame is $u^\mu = \mathrm{d}x^\mu/\mathrm{d}\tau = (u^0, 0, 0, 0)$ with $u^0$ fixed such that $g_{\mu\nu}u^\mu u^\nu = g_{00}(u^0)^2 = -1$. This observer then chooses $\bm{e}_{\hat{0}} = \bm{u}$. We will call this rather natural choice\footnote{Later in the book, if we don't specify that the orthonormal frame is that of a specific observer, one can assume we're referring to the stationary orthonormal frame of an observer who is stationary in the coordinate frame.} the \textbf{stationary orthonormal frame}. In this frame, we have a metric that looks locally like the Minkowski metric, but there is no reason to believe that the connection coefficients should vanish.\footnote{It is in a local inertial frame (LIF) where the connection coefficients vanish at the point in question. This more restrictive condition is dealt with in the next section.}
+
+To find the orthonormal frame we effectively diagonalize the metric and normalize the components. That is, we are trying to solve
+\begin{equation}
+\bm{g}(\bm{e}_{\hat{\alpha}}, \bm{e}_{\hat{\beta}}) = \eta_{\hat{\alpha}\hat{\beta}},
+\end{equation}
+which is equivalent to the component equation
+\begin{equation}
+g_{\mu\nu}(\bm{e}_{\hat{\alpha}})^\mu(\bm{e}_{\hat{\beta}})^\nu = \eta_{\hat{\alpha}\hat{\beta}}.
+\end{equation}
+
+\begin{example}
+The matrix form for $(1+1)$-dimensional spacetime is
+\begin{equation}
+\begin{pmatrix}
+(\bm{e}_{\hat{0}})^0 & (\bm{e}_{\hat{0}})^1 \\
+(\bm{e}_{\hat{1}})^0 & (\bm{e}_{\hat{1}})^1
+\end{pmatrix}
+\begin{pmatrix}
+g_{00} & g_{01} \\
+g_{10} & g_{11}
+\end{pmatrix}
+\begin{pmatrix}
+(\bm{e}_{\hat{0}})^0 & (\bm{e}_{\hat{1}})^0 \\
+(\bm{e}_{\hat{0}})^1 & (\bm{e}_{\hat{1}})^1
+\end{pmatrix}
+=
+\begin{pmatrix}
+-1 & 0 \\
+0 & 1
+\end{pmatrix}.
+\end{equation}
+\end{example}
+
+In the most commonly encountered case of a metric that is already diagonal, we can simply normalize the components as discussed in the next example.
+
+\begin{example}
+For an observer at rest $\bm{u}$ has a single non-zero component $u^0$. Its value is given via the normalization of the velocity, by
+\begin{equation}
+g_{00}(u^0)^2 = -1,
+\end{equation}
+so we must have $u^0 = (-g_{00})^{-\frac{1}{2}}$. Our rule $\bm{e}_{\hat{0}} = \bm{u}$ then mandates $\bm{e}_{\hat{0}} = \bm{e}_0 / \sqrt{-g_{00}}$. For the diagonal metric we can then pick out an orthonormal basis
+\begin{equation}
+\bm{e}_{\hat{0}} = \frac{1}{\sqrt{-g_{00}}}\bm{e}_0, \qquad \bm{e}_{\hat{i}} = \frac{1}{\sqrt{g_{ii}}}\bm{e}_i,
+\end{equation}
+with components in the coordinate frame of
+\begin{equation}
+(\bm{e}_{\hat{0}})^0 = \frac{1}{\sqrt{-g_{00}}}, \qquad (\bm{e}_{\hat{i}})^i = \frac{1}{\sqrt{g_{ii}}}.
+\end{equation}
+We can check this work by considering the rule $g_{\mu\nu}(\bm{e}_{\hat{\alpha}})^\mu(\bm{e}_{\hat{\beta}})^\nu = \eta_{\hat{\alpha}\hat{\beta}}$. If the metric $\bm{g}$ is diagonal then, by inspection, we have
+\begin{align}
+g_{00}(\bm{e}_{\hat{0}})^0(\bm{e}_{\hat{0}})^0 &= -1, \nonumber\\
+g_{ii}(\bm{e}_{\hat{i}})^i(\bm{e}_{\hat{i}})^i &= 1.
+\end{align}
+Note that for a diagonal metric we also have\footnote{In expressions like these, involving an index $\mu$ both with and without a hat, no summation is implied.} $(\bm{e}_\mu)^{\hat{\mu}} = 1/(\bm{e}_{\hat{\mu}})^\mu$.
+\end{example}
+
+The normalization procedure in the past example makes identifying the vielbein components for a general diagonal metric trivial:
+\begin{equation}
+(\bm{e}_{\hat{\mu}})^\mu = \frac{1}{\sqrt{|g_{\mu\mu}|}}, \qquad (\bm{e}_\mu)^{\hat{\mu}} = \sqrt{|g_{\mu\mu}|}.
+\end{equation}
+In this way, we can think of the vielbein components as the square roots of the metric components.
+
+\begin{grtip}
+The Schwarzschild metric will be introduced in Chapter~21.
+\end{grtip}
+
+\begin{example}
+As we shall see later, spherical gravitating mass $M$ gives rise to the Schwarzschild metric line element given by
+\begin{equation}
+\mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+\end{equation}
+We can identify an orthonormal frame in this so-called Schwarzschild geometry, which has coordinates ordered $(t,r,\theta,\phi)$.\footnote{We are here using units in which $G = 1$. The metric is diagonal and has components
+\[g_{tt} = -\left(1 - \frac{2M}{r}\right), \quad g_{rr} = \left(1 - \frac{2M}{r}\right)^{-1},\]
+\[g_{\theta\theta} = r^2, \quad g_{\phi\phi} = r^2\sin^2\theta.\]} An observer at rest in this geometry has a velocity vector $\bm{u}$ with components
+\begin{equation}
+u^\mu = \left[\left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}}, 0, 0, 0\right],
+\end{equation}
+so that $\bm{u}\cdot\bm{u} = g_{tt}(1 - 2M/r)^{-1} = -1$, as it must. We set $\bm{e}_{\hat{t}} = \bm{u}$. We then choose
+\begin{equation}
+\bm{e}_{\hat{t}} = \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}}\bm{e}_t, \quad
+\bm{e}_{\hat{r}} = \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}\bm{e}_r, \quad
+\bm{e}_{\hat{\theta}} = \frac{1}{r}\bm{e}_\theta, \quad
+\bm{e}_{\hat{\phi}} = \frac{1}{r\sin\theta}\bm{e}_\phi.
+\end{equation}
+It's not hard to see that these must obey the defining rules above. Alternatively, writing non-zero components of the vielbein explicitly:\footnote{Since the metric is diagonal, we have
+\[(\bm{e}_t)^{\hat{t}} = \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}, \quad (\bm{e}_r)^{\hat{r}} = \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}},\]
+\[(\bm{e}_\theta)^{\hat{\theta}} = r, \quad (\bm{e}_\phi)^{\hat{\phi}} = r\sin\theta.\]}
+\begin{equation}
+(\bm{e}_{\hat{t}})^t = \left(1 - \frac{2M}{r}\right)^{-\frac{1}{2}}, \quad
+(\bm{e}_{\hat{r}})^r = \left(1 - \frac{2M}{r}\right)^{\frac{1}{2}}, \quad
+(\bm{e}_{\hat{\theta}})^\theta = \frac{1}{r}, \quad
+(\bm{e}_{\hat{\phi}})^\phi = \frac{1}{r\sin\theta}.
+\end{equation}
+\end{example}
+
+Of course the point of identifying vielbein components is to use them, in ways such as that shown in the next example.
+
+\begin{example}
+Spacetime is described by a metric line element\footnote{This metric implies that the vielbein is diagonal, with components
+\[(\bm{e}_t)^{\hat{t}} = 1, \quad (\bm{e}_\chi)^{\hat{\chi}} = 1, \quad (\bm{e}_\theta)^{\hat{\theta}} = \chi, \quad (\bm{e}_\phi)^{\hat{\phi}} = \chi\sin\theta,\]
+and
+\[(\bm{e}_{\hat{t}})^t = 1, \quad (\bm{e}_{\hat{\chi}})^\chi = 1, \quad (\bm{e}_{\hat{\theta}})^\theta = \frac{1}{\chi}, \quad (\bm{e}_{\hat{\phi}})^\phi = \frac{1}{\chi\sin\theta}.\]}
+\begin{equation}
+\mathrm{d}s^2 = -\mathrm{d}t^2 + \mathrm{d}\chi^2 + \chi^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+\end{equation}
+In the coordinate frame, the energy-momentum tensor for the fluid has components
+\begin{equation}
+T_{tt} = \rho, \qquad T_{\chi\chi} = p, \qquad T_{\theta\theta} = p\chi^2, \qquad T_{\phi\phi} = p\chi^2\sin^2\theta,
+\end{equation}
+where $\rho$ is an energy density and $p$ is a pressure. We can express these in the orthonormal frame. So, for example, $T_{\theta\theta}$ becomes
+\begin{equation}
+T_{\hat{\theta}\hat{\theta}} = (\bm{e}_{\hat{\theta}})^\theta(\bm{e}_{\hat{\theta}})^\theta T_{\theta\theta} = p.
+\end{equation}
+We find that in the orthonormal frame, we have
+\begin{equation}
+T_{\hat{t}\hat{t}} = \rho, \qquad T_{\hat{\chi}\hat{\chi}} = p, \qquad T_{\hat{\theta}\hat{\theta}} = p, \qquad T_{\hat{\phi}\hat{\phi}} = p,
+\end{equation}
+which is a useful simplification.
+\end{example}
+
+\section{Freely falling frames}
+
+There are several possible orthonormal frames that can be identified. In Chapter~6, we discussed the possibility of finding locally inertial frames (LIFs) in which, in addition to the metric being identical to the Minkowski metric, the frame also has the property that the first derivatives of the components $\partial g_{\mu\nu}/\partial x^\alpha$ vanish at the point considered. This implies that the connection coefficients $\Gamma^{\mu}{}_{\alpha\beta}$ also vanish at that point.
+
+There are a few methods for identifying LIFs, but one of the most useful is the \textbf{freely falling frame}. Recall that a body that is freely falling follows a (timelike) geodesic curve in spacetime. The equivalence principle tells us that a sufficiently small laboratory in free fall should not be able to detect any gravitation. As a result of this, we might expect the laboratory's coordinate system has vanishing connection coefficients. This is indeed the case.
+
+Freely falling frames are therefore defined to possess a system of coordinates in which the connection coefficients vanish along the geodesic that describes their free fall. The frame is described via a set of orthonormal basis vectors $\bm{e}_{\hat{\alpha}}(\tau)$ that we should determine in order to be able to understand the results of measurements.
+
+Consider the geodesic of the falling observer with proper time $\tau$, which is the curve $x^\mu(\tau)$. The observer's 4-velocity is $\bm{u}(\tau) = \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\bm{e}_\mu$. This vector is identified with the zeroth basis vector $\bm{e}_{\hat{0}}(\tau) = \bm{u}(\tau)$. We can find the spatial basis vectors at some point along the geodesic by identifying a set of orthonormal vectors that are perpendicular to $\bm{u}$. The basis vectors at other points could be found by parallel transporting the basis vectors along the geodesic. Since the connection coefficients vanish, the freely falling frame is then defined by\footnote{We can also identify orthonormal basis 1-forms $\bm{\omega}^{\hat{\alpha}}$ with the property $\nabla_{\bm{u}}\bm{\omega}^{\hat{\alpha}} = 0$.}
+\begin{equation}
+\nabla_{\bm{u}}\bm{e}_{\hat{\alpha}} = 0,
+\end{equation}
+for all $\alpha$. Notice that this is automatically satisfied for $\bm{e}_{\hat{0}} = \bm{u}$ by definition for a geodesic.
+
+\begin{example}
+We shall see in Chapter~22 that falling radially inwards from rest at infinity in the Schwarzschild geometry, a particle has velocity $\bm{u}$ with components in the coordinate frame of
+\begin{equation}
+u^\alpha = \left[\left(1 - \frac{2M}{r}\right)^{-1}, -\left(\frac{2M}{r}\right)^{\frac{1}{2}}, 0, 0\right].
+\end{equation}
+We write down that $\bm{e}_{\hat{t}} = \bm{u}$. For the angular directions we take $(\bm{e}_{\hat{\theta}})^\theta = 1/r$ and $(\bm{e}_{\hat{\phi}})^\phi = 1/(r\sin\theta)$. For $(\bm{e}_{\hat{r}})^\alpha$ we have $g_{\mu\nu}(\bm{e}_{\hat{r}})^\mu(\bm{e}_{\hat{r}})^\nu = \eta_{\hat{r}\hat{r}}$, or
+\begin{equation}
+-\left(1 - \frac{2M}{r}\right)(\bm{e}_{\hat{r}})^t(\bm{e}_{\hat{r}})^t + \left(1 - \frac{2M}{r}\right)^{-1}(\bm{e}_{\hat{r}})^r(\bm{e}_{\hat{r}})^r = 1.
+\end{equation}
+Choose $(\bm{e}_{\hat{r}})^r = 1$, and conclude that the result is
+\begin{align}
+(\bm{e}_{\hat{t}})^\alpha = (\bm{e}_{\hat{0}})^\alpha &= \left((1 - 2M/r)^{-1}, -(2M/r)^{\frac{1}{2}}, 0, 0\right), \nonumber\\
+(\bm{e}_{\hat{r}})^\alpha = (\bm{e}_{\hat{1}})^\alpha &= \left(-(2M/r)^{\frac{1}{2}}(1 - 2M/r)^{-1}, 1, 0, 0\right), \nonumber\\
+(\bm{e}_{\hat{\theta}})^\alpha = (\bm{e}_{\hat{2}})^\alpha &= \left(0, 0, 1/r, 0\right), \nonumber\\
+(\bm{e}_{\hat{\phi}})^\alpha = (\bm{e}_{\hat{3}})^\alpha &= \left(0, 0, 0, (r\sin\theta)^{-1}\right).
+\end{align}
+\end{example}
+
+We saw in Chapter~7, Example~7.10, that for a system in which the connection coefficients vanish, we should have $\mathrm{D}\bm{\chi}/\mathrm{d}\tau = \mathrm{d}\bm{\chi}/\mathrm{d}\tau$. We should check that $\bm{\chi}$ in a freely falling frame (defined by $\nabla_{\bm{u}}\bm{e}_{\hat{\alpha}} = 0$) has this property.
+
+\begin{example}
+Note that in the freely falling frame we have the defining fact that the basis vectors and basis 1-forms are parallel transported:
+\begin{equation}
+\nabla_{\bm{u}}\bm{e}_{\hat{\alpha}} = 0, \qquad \nabla_{\bm{u}}\bm{\omega}^{\hat{\alpha}} = 0.
+\end{equation}
+Our first task is to express the covariant derivative vector $\nabla_{\bm{u}}\bm{\chi}$ in the freely falling frame. To do this we use a vielbein $(\bm{e}_\alpha)^{\hat{\mu}}$ to bring its components into the orthonormal freely falling system. The components are $(\nabla_{\bm{u}}\bm{\chi})^{\hat{\mu}} = (\bm{e}_\alpha)^{\hat{\mu}}(\nabla_{\bm{u}}\bm{\chi})^\alpha$, which can be rewritten as\footnote{A useful step in seeing this is to write the vielbein components as $(\bm{e}_\alpha)^{\hat{\mu}} = \langle \bm{\omega}^{\hat{\mu}}, \bm{e}_\alpha \rangle$, so we have
+\[\langle \bm{\omega}^{\hat{\mu}}, \bm{e}_\alpha \rangle (\nabla_{\bm{u}}\bm{\chi})^\alpha = \langle \bm{\omega}^{\hat{\mu}}, \nabla_{\bm{u}}\bm{\chi} \rangle.\]
+Next, we note that
+\[\nabla_{\bm{u}}\langle \bm{\omega}^{\hat{\mu}}, \bm{\chi} \rangle = \langle \nabla_{\bm{u}}\bm{\omega}^{\hat{\mu}}, \bm{\chi} \rangle + \langle \bm{\omega}^{\hat{\mu}}, \nabla_{\bm{u}}\bm{\chi} \rangle,\]
+but $\nabla_{\bm{u}}\bm{\omega}^{\hat{\mu}} = 0$ by definition of the freely falling frame. So the right-hand side becomes
+\[\nabla_{\bm{u}}\langle \bm{\omega}^{\hat{\mu}}, \bm{\chi} \rangle = \nabla_{\bm{u}}\chi^{\hat{\mu}}.\]}
+\begin{equation}
+(\bm{e}_\alpha)^{\hat{\mu}}(\nabla_{\bm{u}}\bm{\chi})^\alpha = \nabla_{\bm{u}}\bigl((\bm{e}_\alpha)^{\hat{\mu}}\chi^\alpha\bigr).
+\end{equation}
+But this is just the covariant derivative of the $\hat{\mu}$ component of $\bm{\chi}$, or $\nabla_{\bm{u}}(\chi^{\hat{\mu}})$. The covariant derivative of a component of a vector is the same as the covariant derivative of some scalar function, which is just the directional derivative, which is to say
+\begin{equation}
+\nabla_{\bm{u}}(\chi^{\hat{\mu}}) = u^\beta \frac{\partial}{\partial x^\beta}\chi^{\hat{\mu}} = \frac{\mathrm{d}x^\beta}{\mathrm{d}\tau}\frac{\partial}{\partial x^\beta}\chi^{\hat{\mu}} = \frac{\mathrm{d}\chi^{\hat{\mu}}}{\mathrm{d}\tau},
+\end{equation}
+where $\tau$ is the proper time. Putting things together, we conclude
+\begin{equation}
+\left(\frac{\mathrm{D}\bm{\chi}}{\mathrm{d}\tau}\right)^{\hat{\mu}} \equiv (\nabla_{\bm{u}}\bm{\chi})^{\hat{\mu}} = \frac{\mathrm{d}\chi^{\hat{\mu}}}{\mathrm{d}\tau}.
+\end{equation}
+\end{example}
+
+At various points in the remainder of the book, we will deploy vielbein components in order to efficiently perform certain calculations. In the next chapter, we turn to the long-awaited method of determining the curvature of spacetime.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item Measurements in general relativity are carried out by observers who carry around an orthonormal coordinate system with basis vectors $\bm{e}_{\hat{\alpha}}$. An observer with velocity $\bm{u}$ has $\bm{e}_{\hat{0}} = \bm{u}$.
+  \item A vielbein, with components $(\bm{e}_\mu)^{\hat{\alpha}}$, is a matrix that allows the transformation between orthonormal frames and coordinate frames.
+  \item A particularly convenient frame is an orthonormal one where the observer is at rest relative to the coordinate frame. An alternative is the freely falling frame (defined by $\nabla_{\bm{u}}\bm{e}_{\hat{\alpha}} = 0$ for all $\alpha$) in which the connection coefficients also vanish.
+  \item In the (stationary) orthonormal frame, the observer's 3-velocity vanishes and so, using $\bm{u}\cdot\bm{u} = g_{00}(u^0)^2 = -1$, we have $u^0 = (-g_{00})^{-\frac{1}{2}}$. The observer orients their orthonormal frame with $\bm{e}_{\hat{0}} = \bm{u}$, so $\bm{e}_{\hat{0}} = (-g_{00})^{-\frac{1}{2}}\bm{e}_0$, or $(\bm{e}_{\hat{0}})^0 = (-g_{00})^{-\frac{1}{2}}$.
+  \item In the orthonormal frame for a diagonal metric, we have $(\bm{e}_0)^{\hat{0}} = (-g_{00})^{\frac{1}{2}}$ and $(\bm{e}_i)^{\hat{i}} = g_{ii}^{\frac{1}{2}}$.
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Consider spacetime with a line element
+\[
+\mathrm{d}s^2 = -\mathrm{d}t^2 + a(t)^2\bigl(\mathrm{d}\chi^2 + \sinh^2\chi\,\mathrm{d}\theta^2 + \sinh^2\chi\sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\]
+\begin{enumerate}
+  \item[(a)] Using a coordinate system $(t,\chi,\theta,\phi)$, a vector has components in the coordinate frame $V^\mu = (V^t, V^\chi, V^\theta, V^\phi)$. What are the vector's components in the orthonormal frame?
+  \item[(b)] A $(1,2)$ tensor has a non-zero component $G^{\theta}{}_{\chi\phi}$. What does this become in the orthonormal frame?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+  \item[(a)] Working in the orthonormal frame, find the connection coefficients for flat space represented in cylindrical polar coordinates.
+
+  \emph{Hint: Remember that the connection coefficients do not transform like tensors, so you cannot simply use the vielbein. You can compute the coefficients directly from the definitions of the basis vectors, or transform using eqn~7.11.}
+  \item[(b)] Show that the connection coefficients you have derived obey the rule $\Gamma^{\hat{\mu}}{}_{\hat{\alpha}\hat{\beta}} - \Gamma^{\hat{\mu}}{}_{\hat{\beta}\hat{\alpha}} = \langle \bm{\omega}^{\hat{\mu}}, [\bm{e}_{\hat{\alpha}}, \bm{e}_{\hat{\beta}}] \rangle$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+This problem combines several ideas from the last few chapters and is a useful warm up for some of the physics in Part~IV of the book.
+
+A particle travels radially in a static, spherically symmetric gravitational field described by diagonal metric components $g_{\mu\nu}$ and a velocity vector $\bm{u}$.
+\begin{enumerate}
+  \item[(a)] If the timelike component of the particle's velocity 1-form is given in the static frame of the potential by a constant $u_t = a$, give the other components in terms of $a$ and the components of the metric.
+  \item[(b)] Compute the coordinate velocity $\mathrm{d}r/\mathrm{d}t$.
+  \item[(c)] What is the coordinate velocity, as measured by a local observer?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider flat spacetime expressed in an orthogonal coordinate system $(x^1, x^2, x^3)$ with a diagonal metric.
+\begin{enumerate}
+  \item[(a)] Show that the gradient operator acting on a function $f$ becomes
+  \[\frac{\partial f}{\partial x^{\hat{\mu}}} = \left(\frac{1}{(g_{11})^{\frac{1}{2}}}\frac{\partial f}{\partial x^1},\; \frac{1}{(g_{22})^{\frac{1}{2}}}\frac{\partial f}{\partial x^2},\; \frac{1}{(g_{33})^{\frac{1}{2}}}\frac{\partial f}{\partial x^3}\right).\]
+  \item[(b)] Prove that, in the coordinate frame with this diagonal metric, the divergence can be rewritten as
+  \[(\nabla_\mu \bm{v})^\mu = \frac{\partial v^\mu}{\partial x^\mu} + \frac{1}{\sqrt{g}}\frac{\partial\sqrt{g}}{\partial x^\mu} v^\mu.\]
+  \item[(c)] Use the result from (b) to show that, expressed in terms of the components in the orthonormal frame, the divergence can be written as
+  \[\bm{\nabla}\cdot\bm{v} = \frac{1}{\sqrt{g}}\left[\frac{\partial}{\partial x^1}\bigl(\sqrt{g_{22}g_{33}}\,v^{\hat{1}}\bigr) + \frac{\partial}{\partial x^2}\bigl(\sqrt{g_{33}g_{11}}\,v^{\hat{2}}\bigr) + \frac{\partial}{\partial x^3}\bigl(\sqrt{g_{11}g_{22}}\,v^{\hat{3}}\bigr)\right].\]
+  What does this formula yield for (d) orthonormal cylindrical polar coordinates and (e) orthonormal spherical polar coordinates?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+A light signal is emitted by a source on the rim of a centrifuge and detected by a detector at another point on the rim, separated by an angle $\alpha$. Use the metric for the rotating frame
+\[
+\mathrm{d}s^2 = -(1 - \Omega^2 r^2)\mathrm{d}t^2 + \mathrm{d}r^2 + r^2\mathrm{d}\theta^2 + \mathrm{d}z^2 + 2\Omega r^2\mathrm{d}\theta\,\mathrm{d}t,
+\]
+to show that there is no shift in the frequency of the signal.
+\end{exercise}
+
+\begin{exercise}
+An alternative to orthonormal local basis vectors was suggested by Newman and Penrose. They considered a pair of real null vectors $\bm{l}$ and $\bm{n}$ and a pair of complex-conjugate null vectors $\bm{m}$ and $\bar{\bm{m}}$ obeying
+\[
+\bm{l}\cdot\bm{m} = \bm{l}\cdot\bar{\bm{m}} = \bm{n}\cdot\bm{m} = \bm{n}\cdot\bar{\bm{m}} = 0.
+\]
+The vectors are normalized according to $\bm{l}\cdot\bm{n} = 1$ and $\bm{m}\cdot\bar{\bm{m}} = -1$.
+\begin{enumerate}
+  \item[(a)] If we take the local basis to be
+  \[\bm{e}_{\hat{1}} = \bm{l}, \qquad \bm{e}_{\hat{2}} = \bm{n}, \qquad \bm{e}_{\hat{3}} = \bm{m}, \qquad \bm{e}_{\hat{4}} = \bar{\bm{m}},\]
+  find the components of the local metric $\eta_{\hat{\mu}\hat{\nu}}$.
+  \item[(b)] Find the local basis 1-forms $\bm{\omega}^{\hat{\mu}}$, assuming the usual relationship $\langle \bm{\omega}^{\hat{\mu}}, \bm{e}_{\hat{\nu}} \rangle = \delta^{\hat{\mu}}{}_{\hat{\nu}}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Suggest vielbein components for a $(1+1)$-dimensional metric with line element $\mathrm{d}s^2 = -\mathrm{d}u\,\mathrm{d}v$.
+\end{exercise}

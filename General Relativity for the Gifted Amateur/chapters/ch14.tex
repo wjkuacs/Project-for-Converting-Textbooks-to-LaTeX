@@ -1,0 +1,194 @@
+\chapter{The triumphs of general relativity}
+\label{ch:triumphs}
+
+\begin{quote}
+\itshape
+The ascent to greatness, however steep and dangerous, may entertain an active spirit with the consciousness and exercise of its own power: but the possession of a throne could never yet afford a lasting satisfaction to an ambitious mind.
+\begin{flushright}
+--- Edward Gibbon (1737--1794)
+\end{flushright}
+\end{quote}
+
+In our journey through general relativity's intellectual landscape, we have now finished a long, arduous, uphill trek and reached the mountain summit, on the top of which is engraved the Einstein field equation, which we write here in SI units as
+\begin{equation}
+\bm{G} = \frac{8\pi G}{c^4}\bm{T}.
+\end{equation}
+After all the hard effort expended in the steep climb of the previous chapters, discovering the constituents of the equation, their meaning and how they fit together, it's time to enjoy a well-earned breather to take in the view! Therefore, in this chapter we will review some of the triumphs of the theory, that is, areas where general relativity makes accurate predictions and provides convincing explanations of physical behaviour. All of the ideas outlined here will be discussed in far more detail throughout the remainder of the book.
+
+\section{Weak fields and the Newtonian limit}
+
+In our search for a relativistic theory of gravity, one thing we required in our experiments was that the Einstein equation reproduces the results of Newton's law in the non-relativistic limit.\footnote{The consequences of taking the weak-field limit are discussed in more detail in Chapter~45.} In the non-relativistic view we usually take the limit of velocities $|\vec{u}|$ that are small compared to $c$, and so it makes sense to restore the factors of $c$ in this section. More precisely, we find relativistic corrections are not required when $|\vec{u}|^2/c^2 \ll 1$, which means that $\gamma = (1 - |\vec{u}|^2/c^2)^{-\frac{1}{2}} \approx 1$. Since in a flat frame the relativistic velocity has components $u^\mu = (\gamma c, \gamma \vec{u})$, we also expect that $u^0 \gg u^i$ in this limit.
+
+In a weak gravitational field, the acceleration due to gravity is not expected to lead to particles attaining a high velocity compared to $c$. Another way to say this using dimensional analysis is that small $|\vec{u}|^2/c^2$ is equivalent to small $GM/(rc^2)$, where $G$ is the gravitational constant for a source of mass $M$ at distance $r$ from the particle. The non-relativistic limit, therefore, is the limit that $GM/(rc^2) \ll 1$ and we will use this condition to define what we mean by a \textbf{weak-field limit}.
+
+\begin{example}
+Consider replacing the factors of $c$ in the components of the energy-momentum tensor for a perfect fluid. In a frame in which the elements of the fluid move with a velocity with components $u^\mu$, we have\footnote{Factors of $c$ can be restored here either using straightforward dimensional analysis, or by consulting the table in Chapter~0.} $T^{\mu\nu} = (\rho + p/c^2)u^\mu u^\nu + pg^{\mu\nu}$. Since\footnote{Because pressure is due to particles with kinetic energy $\frac{1}{2}mv^2$ bouncing off the container walls, the energy density $\approx \rho v^2$ and this, apart from a numerical factor, gives the pressure.} the pressure $p \approx \rho v^2$, where $\rho$ is the mass density, then $\rho \gg p/c^2$ in the weak-field limit, and so we have $T^{\mu\nu} \approx \rho u^\mu u^\nu$ and, since $u^0 \gg u^i$, we also have $T^{00} \gg T^{ii}$.
+\end{example}
+
+In the weak-field limit the gravitational metric field can be modified by making a small perturbation to the Minkowski metric for flat space. We then have
+\begin{equation}
+g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu},
+\label{eq:14.2}
+\end{equation}
+with $|h_{\mu\nu}| \ll 1$. Note that, as we shall see later, $h_{\mu\nu}$ here are not actually the components of a tensor, but we raise and lower all components with $\eta_{\mu\nu}$. Equation~\eqref{eq:14.2} can be inserted into the Einstein equation to deduce an equation for $h_{\mu\nu}$ in terms of the energy-momentum tensor $T_{\mu\nu}$. It turns out that the equation we need comes out most cleanly in terms of $\bar{h}_{\mu\nu}$, an object related\footnote{This is the trace reversal of $h_{\mu\nu}$ (see the previous chapter), with the property $\bar{h} = \eta^{\mu\nu}\bar{h}_{\mu\nu} = -h$.} to $h_{\mu\nu}$ defined by
+\begin{equation}
+\bar{h}_{\mu\nu} = h_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu} h,
+\end{equation}
+where $h$ is the trace $h = \eta^{\mu\nu} h_{\mu\nu}$. We then find that
+\begin{equation}
+\partial^2 \bar{h}_{\mu\nu} = -\frac{16\pi G}{c^4} T_{\mu\nu}.
+\label{eq:14.4}
+\end{equation}
+
+\begin{example}
+Let's evaluate eqn~\eqref{eq:14.4} in the weak-field limit. The only appreciable component of $T_{\mu\nu}$ is $T_{00} = T^{00} = \rho c^2$. Setting $c = 1$ (so $\partial^2 = -\partial^2/\partial t^2 + \nabla^2$) and neglecting the time dependence (because velocities are much less than $c$), we obtain\footnote{Restoring factors of $c$:
+\[T^{00} = \rho c^2, \qquad \nabla^2 \bar{h}_{00} = -\frac{16\pi G}{c^2}\rho,\]
+\[\bar{h}_{00} = -4\Phi/c^2, \qquad g_{00} = -(1 + 2\Phi/c^2).\]}
+\begin{equation}
+\nabla^2 \bar{h}_{00} = -16\pi G\rho,
+\end{equation}
+with the other components of $\bar{h}_{\mu\nu}$ obeying a Laplace equation (i.e.\ with no source), so they will be zero (assuming that these terms should fall off to zero at infinity anyway). Comparing with the Newtonian result $\nabla^2\Phi = 4\pi G\rho$ we deduce that $\bar{h}_{00} = -4\Phi$ with all other components of $\bar{h}_{\mu\nu}$ equal to zero. Hence, the trace of $\bar{h}_{\mu\nu}$ is $\bar{h} = \eta^{00}\bar{h}_{00} = 4\Phi$ and we can therefore deduce the perturbation $h_{\mu\nu}$ to the metric using
+\begin{equation}
+h_{\mu\nu} = \bar{h}_{\mu\nu} - \frac{1}{2}\eta_{\mu\nu}\bar{h},
+\end{equation}
+yielding
+\begin{align}
+h_{\mu\nu} &=
+\begin{pmatrix} -4\Phi & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}
+- \frac{1}{2}(4\Phi)
+\begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} \nonumber\\
+&=
+\begin{pmatrix} -2\Phi & 0 & 0 & 0 \\ 0 & -2\Phi & 0 & 0 \\ 0 & 0 & -2\Phi & 0 \\ 0 & 0 & 0 & -2\Phi \end{pmatrix}.
+\end{align}
+\end{example}
+
+\begin{grtip}
+Chapter~45 contains a more detailed derivation of the equations in Section~14.1, and further discussion of the weak-field limit.
+\end{grtip}
+
+The full metric (Minkowski plus the small perturbation) then becomes
+\begin{equation}
+g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu} =
+\begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}
++
+\begin{pmatrix} -2\Phi & 0 & 0 & 0 \\ 0 & -2\Phi & 0 & 0 \\ 0 & 0 & -2\Phi & 0 \\ 0 & 0 & 0 & -2\Phi \end{pmatrix}.
+\end{equation}
+Writing the metric in terms of the line element gives
+\begin{equation}
+\mathrm{d}s^2 = g_{\mu\nu}\,\mathrm{d}x^\mu\,\mathrm{d}x^\nu = -(1 + 2\Phi)\,\mathrm{d}t^2 + (1 - 2\Phi)(\mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2),
+\end{equation}
+finally proving the result given in eqn~5.22.
+
+\section{Gravitational waves}
+
+The metric field, just like the electromagnetic field, can host waves in space and time. These \textbf{gravitational waves} cause periodic distortions in the metric field that can tell masses how to move. Their effects are, however, very small, and escaped detection until 2015 when a burst of waves lasting $150\,\mathrm{ms}$ were detected by the LIGO gravitational wave detectors.\footnote{LIGO stands for Laser Interferometer Gravitational-Wave Observatory.} This burst was deduced to have resulted from the collision of two black holes: an event with such an immense output of power that the gravitational waves could finally pass the threshold for detection.
+
+\begin{example}
+We saw in Chapter~11 that the effect of the tidal forces caused by a massive planet is to distort a spherical distribution of mass into an ellipsoid of the same volume. The distribution is stretched in the direction of the planet and contracted in the other two orthogonal directions. The reason behind this conservation of volume can actually be traced back to the Ricci tensor, whose components are $R_{\mu\nu}$. The Einstein equation given in terms of these tensor components reads
+\begin{equation}
+R_{\mu\nu}(x) - \frac{1}{2}g_{\mu\nu} R(x) = \frac{8\pi G}{c^4} T_{\mu\nu}(x).
+\end{equation}
+This is a local equation (hence the dependence on the position in spacetime $x$), and so if $\bm{T}(x)$ vanishes at a point, then so does the right-hand side of the equation. This will be the case in vacuum, where there are no sources of energy-momentum. This, in turn, implies that $R_{\mu\nu}(x)$ vanishes in the vacuum, and provides an explanation for the volume-preserving property of the tidal forces from the planet: in order for $R_{\mu\nu}(x)$ to vanish,\footnote{Recall that $R_{\mu\nu}(x) = R^{\alpha}{}_{\mu\alpha\nu}(x)$, so it can be thought of as a sort of average of the Riemann curvature at a point, retaining the parts of the curvature that cause volumes to shrink.} the tidal forces must have positive parts (that cause contraction of the ellipse) exactly cancelling the negative parts (that stretch out the ellipse in the orthogonal direction).\footnote{This makes sense if we refer back to Chapter~11, where we saw that the compressive forces were half as large as the stretching ones, but since the compression occurs in two directions, we achieve the cancellation we have claimed. The properties of the Ricci tensor are discussed in more detail in Chapter~35.}
+
+Since, in free space, gravitational waves are also governed by $R_{\mu\nu}(x) = 0$, there is a similar balance between stretching (negative curvature) and contraction (positive curvature) owing to the existence of the wave. In this case, there is a stretching effect and a compressive effect in one orthogonal direction (not two directions, as we had for the planet example above). To achieve the cancellation, these must be equal and opposite.
+\end{example}
+
+\mfig{figures/tikz/fig14_1.tex}{(a)~A circle of test masses in flat space. (b)~The effect of a gravitational wave on the circle of test masses at two different times, corresponding to half a period of the gravitational wave. (c)~The same as (b) but with a different polarization.}{fig:14.1}
+
+From the last example, we can draw a picture of some typical gravitational waves. These are shown in terms of their effect on a circle of masses [Fig.~\ref{fig:14.1}(a)] in Fig.~\ref{fig:14.1}(b) and (c) for two different polarizations. In (b), for example, we see the effect at some point in spacetime of expansion and contraction of the circle into an ellipse. Half a wavelength further along the direction of propagation of the wave, the stretching and compressive forces have swapped over, causing the circle of masses to be distorted in the opposite sense.
+
+In order to understand where the waves come from, we must look at the behaviour of the metric field, and in particular we can look at the perturbation to the Minkowski metric $\bar{h}_{\mu\nu}$ introduced earlier in the chapter. In the absence of any matter, the components of the energy-momentum tensor vanish, and eqn~\eqref{eq:14.4} reduces to
+\begin{equation}
+\partial^2 \bar{h}_{\mu\nu} = 0.
+\end{equation}
+This is a \textbf{wave equation} for the components $\bar{h}_{\mu\nu}$.
+
+\begin{example}
+A wave equation for a scalar field $\phi(t,\vec{x})$ looks like $\partial^2\phi = 0$, or, in component form,
+\begin{equation}
+-\frac{1}{c^2}\frac{\partial^2\phi}{\partial t^2} + \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} + \frac{\partial^2\phi}{\partial z^2} = 0.
+\end{equation}
+The solutions to this equation of motion are plane waves such as $\phi(t,\vec{x}) = C\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}} = C\mathrm{e}^{-\mathrm{i}(\omega t - \vec{k}\cdot\vec{x})}$, with $\omega = c|\vec{k}|$ and $C$ a constant. The waves are \textbf{excitations} of the scalar field, requiring a non-zero, but finite energy, existence. Similarly, a wave equation for a 1-form field with components $A_\mu$ can be written as $\partial^2 A_\mu = 0$ with solutions
+\begin{equation}
+A_\mu = \mathrm{Re}\bigl[C_\mu\,\mathrm{e}^{-\mathrm{i}(\omega t - \vec{k}\cdot\vec{x})}\bigr].
+\end{equation}
+The relationship between the different components gives us the idea of the polarization of the wave.\footnote{The polarization of an electromagnetic wave can be linear or circular, or a superposition expressed in a linear or circular basis.} In the absence of sources, we can write such a wave equation for the electromagnetic field $\tilde{\bm{A}}(x)$, from which the more familiar electric and magnetic fields can be extracted using\footnote{See Chapter~42.}
+\begin{equation}
+\vec{E} = -\vec{\nabla}A^0 - \frac{\partial\vec{A}}{\partial t}, \qquad \vec{B} = \vec{\nabla}\times\vec{A}.
+\end{equation}
+\end{example}
+
+\begin{grtip}
+Chapter~46 goes into more detail on gravitational waves, taking advantage of some of the geometrical ideas presented in Parts~V and~VI.
+\end{grtip}
+
+A wave equation for the components $\bar{h}_{\mu\nu}$, describing the weak gravitational field, means that this field can also support wave-like excitations, just like those in the last example. These gravitational waves have the potential to move masses in periodic motions. The solutions to the wave equation look like
+\begin{equation}
+\bar{h}_{\mu\nu} = \mathrm{Re}\bigl[A_{\mu\nu}\,\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}}\bigr].
+\end{equation}
+A cause of complication here is that the field has two indices, implying sixteen components in $(3+1)$-dimensional spacetime. Although these components are not all independent (so several are identical),\footnote{For example, the fact that $h_{\mu\nu}$ is symmetrical immediately reduces the potential number of independent components from sixteen to ten.} this feature leads to the orthogonal stretching and compressive forces along with the polarizations shown in Fig.~\ref{fig:14.1}.
+
+\section{Stars, trajectories, and orbits}
+
+Not too many solutions of the Einstein equation are known, but one of the most useful exact solutions is the \textbf{Schwarzschild metric}, which describes the geometry of spacetime near a static, spherically symmetric distribution of mass (with total mass $M$). The line element of this metric is written in spherical coordinates as
+\begin{equation}
+\mathrm{d}s^2 = -\left(1 - \frac{2GM}{rc^2}\right)c^2\mathrm{d}t^2 + \left(1 - \frac{2GM}{rc^2}\right)^{-1}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\end{equation}
+In the free space outside of the mass distribution, we have no local sources of energy-momentum, and so $\bm{T} = 0$. The line element then solves the Einstein equation $\bm{G} = 0$. The motion of masses in this geometry allows us to see the effects of general relativity on the planets in our solar system. There are several famous solar-system-based tests of general relativity; the three known as the `classical' ones are listed in the margin. Here we'll concentrate on the first of these.
+
+\begin{grtip}[The three classical solar system tests of relativity]
+\begin{itemize}
+  \item Precession of the perihelion of Mercury;
+  \item Bending of light by the Sun;
+  \item Gravitational redshift.
+\end{itemize}
+\end{grtip}
+
+One triumph of Newton's theory was the prediction of elliptical orbits of planets around the Sun. General relativity provides a richer array of orbits and motions of massive particles in a gravitational field. We can describe the motion as that of a particle in an effective potential $V_{\mathrm{eff}}(r)$. We write
+\begin{equation}
+\mathcal{E} = \frac{1}{2}\left(\frac{\mathrm{d}r}{\mathrm{d}\tau}\right)^2 + V_{\mathrm{eff}}(r),
+\end{equation}
+where the effective potential for a particle is given by
+\begin{equation}
+V_{\mathrm{eff}}(r) = -\frac{GM}{rc^2} + \frac{\tilde{L}^2}{2r^2 c^2} - \frac{GM\tilde{L}^2}{r^3 c^4},
+\end{equation}
+where $\tilde{L}$ refers to the angular momentum per unit mass of the orbiting particle. The first two terms are also found in Newtonian gravitation; the final term is the result of general relativity, providing a correction to the motion.
+
+\mfig{figures/tikz/fig14_2.tex}{Some allowed trajectories in the relativistic potential. (a)~Circular; (b)~an encounter with the star leading to scattering; (c)~a spiral into the star.}{fig:14.2}
+
+\mfig{figures/tikz/fig14_3.tex}{The precessing orbit in the relativistic potential. The motion is bounded at the points shown on the left, represented by the dotted lines on the right.}{fig:14.3}
+
+Some quite general allowed trajectories in this potential are shown in Fig.~\ref{fig:14.2}. They depend on the value of the effective potential, which is dependent on the (conserved) value of angular momentum of the particle. The most striking of these is the precession of the near-elliptical orbits shown in Fig.~\ref{fig:14.3}, by which we mean the apparent rotation of the elliptical orbit of a planet about the Sun. The accurate prediction of the perihelion shift (i.e.\ the rate of this rotation) of the planet Mercury due to this precession effect was historically one of the most significant of the early triumphs of Einstein's theory. The calculated value of precession is approximately $43.0$ arc seconds per century, a small but observable quantity, which agrees very well with experiment.
+
+In contrast to the Newtonian theory, light is also predicted to be bent by gravitational fields in general relativity. A similar approach to that outlined above for massive particles yields an effective potential for light rays. This leads to the prediction of gravitational-lensing effects.
+
+The most extreme gravitational effects occur in this geometry close to a source of the gravitational field which is very dense. For particularly dense mass distributions, we obtain the prediction of a \textbf{black hole}, which is a region of spacetime where the gravitational field is so strong that not even light can escape its clutches.
+
+\begin{grtip}
+Part~IV of the book discusses orbits, stars and black holes, further developing the ideas outlined in Section~14.3.
+\end{grtip}
+
+\section{Cosmology}
+
+In addition to treating the physics of the trajectories of individual bodies, general relativity can describe the spacetime structure of the entire Universe. This is the field of \textbf{cosmology}, which gives us an insight into the origin and fate of our Universe.
+
+\begin{grtip}
+Part~III of the book, coming up next, is concerned with cosmology, giving much more detail on the subject outlined in Section~14.4.
+\end{grtip}
+
+Many model universes have a geometry described by the \textbf{Robertson--Walker metric}, with line element
+\begin{equation}
+\mathrm{d}s^2 = -c^2\mathrm{d}t^2 + a(t)^2\left[\frac{\mathrm{d}r^2}{1 - kr^2} + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr)\right],
+\end{equation}
+where the parameter $k = 1, 0$ or $-1$, depending on the curvature of space. This line element solves the Einstein equation and describes universes with geometries that, when filled with different sorts of matter, have distinct origins and fates. Perhaps the most significant feature of these model universes is that the spatial parts of the metric vary with the time coordinate $t$, giving us a notion of cosmic evolution. In fact, the mechanics of spacetime can be determined via equations of motion for $a(t)$, which is a quantity that functions as a sort of effective radius of the Universe. Notably, many of these model universes start from a \textbf{Big Bang}: an initial state where the whole universe is shrunk to a point. (The universe then undergoes a period of expansion.) The Big Bang represents an example of a \textbf{singularity}, which is a point in spacetime where our classical field theories, such as general relativity, break down.
+
+Clearly, there is a lot to unpack here and it is to cosmology that we turn in the next part of the book.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item The Einstein equation matches the Newtonian theory in the weak-field limit.
+  \item Gravitational waves are excitations of the gravitational field.
+  \item Newtonian theory predicted the existence of elliptical orbits in central potentials, but general relativity leads to precession of elliptical-like orbits.
+  \item Cosmology, the application of the Einstein equation to the entire Universe, results in a description of the origin and fate of the Universe.
+\end{itemize}
+\end{note}

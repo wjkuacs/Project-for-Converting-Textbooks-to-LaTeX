@@ -1,0 +1,336 @@
+\chapter{Geodesic equations and connection coefficients}
+\label{ch:geodesic-connection}
+
+\begin{quote}
+\itshape
+I know now that if I break my neck by falling off a cliff, my death is not to be blamed on the force of gravity (what does not exist is necessarily guiltless), but on the fact that I did not maintain the first curvature of my world-line, exchanging its security for a dangerous geodesic.
+\begin{flushright}
+--- John Lighton Synge (1897--1995)
+\end{flushright}
+\end{quote}
+
+Synge's words, quoted above, remind us that our new geometric perspective on gravity motivates us to think about the curvature of our world line.\footnote{A world line which, we very much hope, will avoid any cliff falls.} In the last two chapters, we saw that how basis vectors change as we move through spacetime is reflected in the connection coefficients $\Gamma^{\mu}{}_{\alpha\beta}$ which feature in the geodesic equation, which is the equation of motion for a particle in free fall. The connection coefficients are important, not only for the role they play in the geodesic equation, but because they tell us about the \textbf{curvature} of spacetime itself. In this chapter, we describe a method to extract the connection coefficients. As shown in Fig.~\ref{fig:9.1}, the idea is to input the metric and output the connection. The most important point of this chapter is the following.
+
+\mfig{figures/tikz/fig9_1.tex}{The metric generates the connection coefficients.}{fig:9.1}
+
+\begin{note}
+The metric field of spacetime, via the line element $\mathrm{d}s^2 = g_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu$, generates the geodesics that freely falling particles follow and, therefore, the connection coefficients.
+\end{note}
+
+\section{Finding connection coefficients}
+
+Let's formulate our method. The interval between spacetime points $a$ and $b$ can be written as the integral\footnote{For spacelike curves we have $\mathrm{d}s^2 > 0$, and we can write the interval as
+\[\Delta l = \int_a^b \mathrm{d}\lambda \left(g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}\frac{\mathrm{d}x^\nu}{\mathrm{d}\lambda}\right)^{\frac{1}{2}}.\]
+This is the proper length along the curve. Massive particles traverse timelike curves which have $\mathrm{d}s^2 < 0$. We can write the timelike interval
+\[\Delta \tau = \int_a^b \mathrm{d}\lambda \left(-g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}\frac{\mathrm{d}x^\nu}{\mathrm{d}\lambda}\right)^{\frac{1}{2}}.\]
+This equation gives us the proper time that elapses for an observer travelling along the world line.}
+\begin{equation}
+s = \int_a^b \mathrm{d}\lambda \left| g_{\mu\nu} \frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda} \frac{\mathrm{d}x^\nu}{\mathrm{d}\lambda} \right|^{\frac{1}{2}}.
+\end{equation}
+We use the Euler--Lagrange equations on the integrand to find the equations of motion. We saw in the last chapter that our expressions can be simplified by choosing length parametrization after the first set of derivatives have been taken and this is necessary to interpret $s$ as the interval between spacetime points.\footnote{We described the need for this in the previous chapter. For massive particles, which follow timelike geodesics, length parametrization, involving setting $\lambda = \tau$, is also needed to ensure that the velocity vector $\bm{u}$, which is the tangent of the particle's world line, is constrained according to $\bm{u}\cdot\bm{u} = -1$.} The equations of motion can be written in the form of the geodesic equation
+\begin{equation}
+\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\lambda^2} + \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda} \frac{\mathrm{d}x^\beta}{\mathrm{d}\lambda} \Gamma^{\mu}{}_{\alpha\beta} = 0.
+\end{equation}
+
+The rest of this chapter goes through in detail how to extract connection coefficients and calculate geodesics. A reader impatient to get on to the heart of general relativity can skip the rest of this chapter on first reading.
+
+\begin{grtip}[Tips for these calculations]
+\begin{itemize}
+  \item To save on writing, in step~I it's sometimes useful to write $\frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}$ as $\dot{x}^\mu$.
+  \item In step~IV, we often then apply the chain rule, noting that $\frac{\mathrm{d}}{\mathrm{d}\lambda} f(x^\mu) = \frac{\partial f(x^\mu)}{\partial x^\mu} \frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}$.
+  \item In step~V, equations of motion of the form $\ddot{x}^\mu + 2F\dot{x}^\alpha\dot{x}^\beta = 0$ for $\alpha \neq \beta$ yield $\Gamma^{\mu}{}_{\alpha\beta} = F$, owing to the symmetric summation in the geodesic equation.
+  \item The length parametrization condition $L = 1$ is often a useful additional constraint when solving the equations of motion.
+\end{itemize}
+\end{grtip}
+
+The method formalizes the approach used in the examples in the previous chapter. It can be summarized as follows:
+\begin{itemize}
+  \item \textbf{Step I:} From the metric line element $\mathrm{d}s^2$, write a parametrized expression for the spacetime interval $s = \int L\,\mathrm{d}\lambda$, where $\lambda$ is the parameter.
+  \item \textbf{Step II:} Calculate $\dfrac{\partial L}{\partial (\mathrm{d}x^\mu/\mathrm{d}\lambda)}$ and $\dfrac{\partial L}{\partial x^\mu}$.
+  \item \textbf{Step III:} Choose length parametrization such that $L = 1$.
+  \item \textbf{Step IV:} Calculate $\dfrac{\mathrm{d}}{\mathrm{d}\lambda}\dfrac{\partial L}{\partial (\mathrm{d}x^\mu/\mathrm{d}\lambda)}$ and insert the values into the Euler--Lagrange equations.
+  \item \textbf{Step V:} Read off the connection coefficients, remembering that $\Gamma^{\mu}{}_{\alpha\beta} = \Gamma^{\mu}{}_{\beta\alpha}$.
+\end{itemize}
+
+We shall work through extra geometric examples demonstrating how to extract connection coefficients; in each case, we start with a metric and end with connection coefficients.\footnote{These geometries reappear in several of the exercises and examples later in the book.}
+
+\begin{example}
+Let's try the two-dimensional surface of a unit sphere. The interval (step~I) is
+\begin{align}
+s &= \int \left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right)^{\frac{1}{2}} \nonumber\\
+  &= \int \mathrm{d}\lambda \left[ \left(\frac{\mathrm{d}\theta}{\mathrm{d}\lambda}\right)^2 + \sin^2\theta \left(\frac{\mathrm{d}\phi}{\mathrm{d}\lambda}\right)^2 \right]^{\frac{1}{2}}.
+\end{align}
+Therefore, the metric has components $g_{\theta\theta} = 1$ and $g_{\phi\phi} = \sin^2\theta$. We saw (in Exercise~8.1 from the last chapter) that, following steps~II--IV, the equations of motion are
+\begin{align}
+\frac{\mathrm{d}^2\theta}{\mathrm{d}\lambda^2} - \sin\theta\cos\theta \left(\frac{\mathrm{d}\phi}{\mathrm{d}\lambda}\right)^2 &= 0, \nonumber\\
+\frac{\mathrm{d}^2\phi}{\mathrm{d}\lambda^2} + 2\cot\theta \frac{\mathrm{d}\phi}{\mathrm{d}\lambda}\frac{\mathrm{d}\theta}{\mathrm{d}\lambda} &= 0,
+\end{align}
+and we read off the connection coefficients (step~V)
+\begin{equation}
+\Gamma^{\theta}{}_{\phi\phi} = -\sin\theta\cos\theta, \qquad \Gamma^{\phi}{}_{\theta\phi} = \cot\theta.
+\end{equation}
+\end{example}
+
+We can examine different curved surfaces, such as the parabolic space of the next example.
+
+\begin{example}
+A parabolic surface with line element $\mathrm{d}s^2 = (1 + a^2 r^2)\mathrm{d}r^2 + r^2\mathrm{d}\theta^2$ has interval (step~I)
+\begin{equation}
+s = \int \mathrm{d}\lambda \left[ (1 + a^2 r^2)\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + r^2\left(\frac{\mathrm{d}\theta}{\mathrm{d}\lambda}\right)^2 \right]^{\frac{1}{2}}.
+\end{equation}
+Step~II of the method gives us
+\begin{align}
+\frac{\partial L}{\partial (\mathrm{d}r/\mathrm{d}\lambda)} &= \frac{1}{L}(1 + a^2 r^2)\frac{\mathrm{d}r}{\mathrm{d}\lambda}, &
+\frac{\partial L}{\partial (\mathrm{d}\theta/\mathrm{d}\lambda)} &= \frac{1}{L} r^2 \frac{\mathrm{d}\theta}{\mathrm{d}\lambda}, \nonumber\\
+\frac{\partial L}{\partial r} &= \frac{1}{L}\left[ a^2 r \left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + r\left(\frac{\mathrm{d}\theta}{\mathrm{d}\lambda}\right)^2 \right], &
+\frac{\partial L}{\partial \theta} &= 0.
+\end{align}
+Now use length parametrization (step~III) and find the equations of motion (step~IV). Here's the first:
+\begin{equation}
+\frac{\mathrm{d}^2 r}{\mathrm{d}\lambda^2} + \frac{a^2 r}{1 + a^2 r^2}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 - \frac{r}{1 + a^2 r^2}\left(\frac{\mathrm{d}\theta}{\mathrm{d}\lambda}\right)^2 = 0.
+\end{equation}
+And the second:
+\begin{equation}
+\frac{\mathrm{d}^2\theta}{\mathrm{d}\lambda^2} + \frac{2}{r}\frac{\mathrm{d}r}{\mathrm{d}\lambda}\frac{\mathrm{d}\theta}{\mathrm{d}\lambda} = 0.
+\end{equation}
+We read off the connection coefficients (step~V):
+\begin{equation}
+\Gamma^{\theta}{}_{r\theta} = \frac{1}{r}, \qquad \Gamma^{r}{}_{rr} = \frac{a^2 r}{1 + a^2 r^2}, \qquad \Gamma^{r}{}_{\theta\theta} = -\frac{r}{1 + a^2 r^2}.
+\end{equation}
+As expected, these reduce down to the flat-plane connection coefficients in the case that $a = 0$.
+\end{example}
+
+We can examine more exotic spaces still, such as the interesting Poincar\'e half plane.\footnote{Henri Poincar\'e (1854--1912). The Poincar\'e half plane provides a model of hyperbolic geometry. See Exercise~9.8 for an introduction to the Poincar\'e half plane and Chapters~16 and~19 for more discussion of hyperbolic spaces.}
+
+\begin{example}
+The Poincar\'e half plane has a metric
+\begin{equation}
+\mathrm{d}s^2 = \frac{1}{r^2}\left(\mathrm{d}r^2 + \mathrm{d}x^2\right),
+\end{equation}
+which is defined for $r > 0$. The interval (step~I) is
+\begin{equation}
+s = \int \mathrm{d}\lambda \left[ \frac{1}{r^2}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + \frac{1}{r^2}\left(\frac{\mathrm{d}x}{\mathrm{d}\lambda}\right)^2 \right]^{\frac{1}{2}}.
+\end{equation}
+Put this through the standard machine (step~II):
+\begin{align}
+\frac{\partial L}{\partial (\mathrm{d}r/\mathrm{d}\lambda)} &= \frac{1}{L}\frac{1}{r^2}\frac{\mathrm{d}r}{\mathrm{d}\lambda}, &
+\frac{\partial L}{\partial (\mathrm{d}x/\mathrm{d}\lambda)} &= \frac{1}{L}\frac{1}{r^2}\frac{\mathrm{d}x}{\mathrm{d}\lambda}, \nonumber\\
+\frac{\partial L}{\partial r} &= -\frac{1}{L}\frac{1}{r^3}\left[\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + \left(\frac{\mathrm{d}x}{\mathrm{d}\lambda}\right)^2\right], &
+\frac{\partial L}{\partial x} &= 0.
+\end{align}
+Now use length parametrization (step~III) so that we make $L = 1$. We then find
+\begin{align}
+\frac{\mathrm{d}}{\mathrm{d}\lambda}\left(\frac{1}{r^2}\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right) &= \frac{1}{r^2}\frac{\mathrm{d}^2 r}{\mathrm{d}\lambda^2} - \frac{2}{r^3}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2, \nonumber\\
+\frac{\mathrm{d}}{\mathrm{d}\lambda}\left(\frac{1}{r^2}\frac{\mathrm{d}x}{\mathrm{d}\lambda}\right) &= \frac{1}{r^2}\frac{\mathrm{d}^2 x}{\mathrm{d}\lambda^2} - \frac{2}{r^3}\frac{\mathrm{d}r}{\mathrm{d}\lambda}\frac{\mathrm{d}x}{\mathrm{d}\lambda}.
+\end{align}
+We obtain the equations of motion (step~IV):
+\begin{align}
+\frac{\mathrm{d}^2 r}{\mathrm{d}\lambda^2} - \frac{2}{r}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 &= -\frac{1}{r}\left[\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + \left(\frac{\mathrm{d}x}{\mathrm{d}\lambda}\right)^2\right], \nonumber\\
+\frac{\mathrm{d}^2 x}{\mathrm{d}\lambda^2} - \frac{2}{r}\frac{\mathrm{d}r}{\mathrm{d}\lambda}\frac{\mathrm{d}x}{\mathrm{d}\lambda} &= 0.
+\end{align}
+From the first of these we obtain
+\begin{equation}
+\frac{\mathrm{d}^2 r}{\mathrm{d}\lambda^2} - \frac{1}{r}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 + \frac{1}{r}\left(\frac{\mathrm{d}x}{\mathrm{d}\lambda}\right)^2 = 0.
+\end{equation}
+We read off the connection coefficients (step~V):
+\begin{equation}
+\Gamma^{x}{}_{xr} = \Gamma^{x}{}_{rx} = -\frac{1}{r}, \qquad \Gamma^{r}{}_{rr} = -\frac{1}{r}, \qquad \Gamma^{r}{}_{xx} = \frac{1}{r}.
+\end{equation}
+The geodesics themselves turn out to be circular arcs and are examined in Exercise~9.8.
+\end{example}
+
+\section{The geodesic equation from the action}
+
+So far we have looked at a selection of special cases, evaluating spacelike intervals for space-only metrics with a $(+++)$ signature.\footnote{Lots more examples can be found in the exercises.} However, using the Euler--Lagrange equations, we should be able to derive the equation of motion for a massive particle in a general spacetime, once and for all, from the action
+\begin{equation}
+S = -m \int \mathrm{d}\tau \left(-g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\right)^{\frac{1}{2}}.
+\end{equation}
+This action is proportional to the proper time interval along a world line parametrized by the proper time $\tau$. We can therefore extremize the action using the same procedure as before. We already know what the answer must be: the geodesic equation from the previous chapter. However, this procedure will also provide a useful and simple formula for extracting the connection coefficients directly from the metric.\footnote{Although the resulting expression is useful, it is often quicker in practice to use the five-point method to extract the coefficients directly from the action.}
+
+\begin{example}
+We identify (step~I)
+\begin{equation}
+L = -m\left(-g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\right)^{\frac{1}{2}}.
+\end{equation}
+Step~II yields
+\begin{equation}
+\frac{\partial L}{\partial \dot{x}^\nu} = m g_{\mu\nu} \frac{\mathrm{d}x^\mu}{\mathrm{d}\tau} \frac{1}{L},
+\end{equation}
+along with a force term
+\begin{equation}
+\frac{\partial L}{\partial x^\nu} = \frac{m}{2}\frac{\partial g_{\mu\sigma}}{\partial x^\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau}\frac{1}{L}.
+\end{equation}
+Choose the parametrization such that $L = -m$ (equivalently $\sqrt{-g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu} = 1$, step~III) and we find, at step~IV, that
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\tau}\frac{\partial L}{\partial \dot{x}^\nu} = m \frac{\mathrm{d}}{\mathrm{d}\tau}\left(g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\right).
+\end{equation}
+The Euler--Lagrange equation then reads
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\tau}\left(g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\right) = \frac{1}{2}\frac{\partial g_{\mu\sigma}}{\partial x^\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau}.
+\end{equation}
+We can evaluate the left-hand side to find
+\begin{equation}
+\frac{\mathrm{d}}{\mathrm{d}\tau}\left(g_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\right) = g_{\mu\nu}\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} + \frac{\partial g_{\mu\nu}}{\partial x^\sigma}\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}.
+\end{equation}
+The Euler--Lagrange equation becomes
+\begin{equation}
+g_{\mu\nu}\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} + \left(\frac{\partial g_{\mu\nu}}{\partial x^\sigma} - \frac{1}{2}\frac{\partial g_{\mu\sigma}}{\partial x^\nu}\right)\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau} = 0.
+\end{equation}
+We now tidy up by noting that, since the metric components are symmetric,
+\begin{equation}
+\dot{x}^\mu\dot{x}^\sigma g_{\mu\nu,\sigma} = \frac{\dot{x}^\mu\dot{x}^\sigma}{2}\left(g_{\mu\nu,\sigma} + g_{\sigma\nu,\mu}\right),
+\end{equation}
+which allows us to conclude (step~V):
+\begin{equation}
+g_{\mu\nu}\frac{\mathrm{d}^2 x^\mu}{\mathrm{d}\tau^2} + \frac{1}{2}\left(\frac{\partial g_{\mu\nu}}{\partial x^\sigma} + \frac{\partial g_{\sigma\nu}}{\partial x^\mu} - \frac{\partial g_{\mu\sigma}}{\partial x^\nu}\right)\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\sigma}{\mathrm{d}\tau} = 0.
+\label{eq:9.28}
+\end{equation}
+\end{example}
+
+We define the all-down-index connection coefficients $\Gamma_{\lambda\mu\sigma} = g_{\rho\lambda}\Gamma^{\rho}{}_{\mu\sigma}$, and then we have the following.\footnote{In comma notation:
+\[\Gamma_{\lambda\mu\sigma} = \frac{1}{2}\left(g_{\lambda\mu,\sigma} + g_{\lambda\sigma,\mu} - g_{\mu\sigma,\lambda}\right).\]}
+\begin{equation}
+\Gamma_{\lambda\mu\sigma} = \frac{1}{2}\left(\frac{\partial g_{\lambda\mu}}{\partial x^\sigma} + \frac{\partial g_{\lambda\sigma}}{\partial x^\mu} - \frac{\partial g_{\mu\sigma}}{\partial x^\lambda}\right).
+\label{eq:9.29}
+\end{equation}
+The conclusion of this lengthy exercise\footnote{There are some other useful expressions that can be employed in calculations. One useful identity is
+\[g_{\alpha\beta,\gamma} = \Gamma_{\alpha\beta\gamma} + \Gamma_{\beta\alpha\gamma}.\]
+Another is
+\[\Gamma^{\alpha}{}_{\beta\alpha} = \frac{\partial}{\partial x^\beta} \ln\sqrt{-g},\]
+where $g$ is the determinant of the metric tensor. For a diagonal metric the following hold:
+\[\Gamma^{\mu}{}_{\nu\lambda} = 0, \qquad \Gamma^{\mu}{}_{\lambda\lambda} = -\frac{1}{2g_{\mu\mu}}\frac{\partial g_{\lambda\lambda}}{\partial x^\mu},\]
+\[\Gamma^{\mu}{}_{\mu\lambda} = \frac{\partial}{\partial x^\lambda}\left(\ln|g_{\mu\mu}|^{\frac{1}{2}}\right), \qquad \Gamma^{\mu}{}_{\mu\mu} = \frac{\partial}{\partial x^\mu}\left(\ln|g_{\mu\mu}|^{\frac{1}{2}}\right).\]
+Here $\mu \neq \nu \neq \lambda$ and we don't sum over repeated indices.} is that, given only the metric, we can work out connection coefficients and have access to the equation of motion of the freely falling particle. Note, however, that since the geodesic equation applies beyond the timelike geodesics followed by massive particles, eqn~\eqref{eq:9.29} is a general, geometrical expression linking the metric with the connection coefficients.
+
+\begin{example}
+Consider the metric line element
+\begin{equation}
+\mathrm{d}s^2 = \frac{1}{t^2}\left(\mathrm{d}x^2 - \mathrm{d}t^2\right).
+\end{equation}
+This corresponds to a metric with components $g_{tt} = -1/t^2$ and $g_{xx} = 1/t^2$. The connection coefficients can be calculated using eqn~\eqref{eq:9.28}, to yield
+\begin{equation}
+\Gamma_{ttt} = \frac{1}{t^3}, \qquad \Gamma_{xxt} = \Gamma_{xtx} = -\Gamma_{txx} = -\frac{1}{t^3}.
+\end{equation}
+Using $g^{tt} = -t^2$ and $g^{xx} = t^2$, we have $\Gamma^{t}{}_{tt} = \Gamma^{t}{}_{xx} = \Gamma^{x}{}_{xt} = -1/t$.
+\end{example}
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item The connection coefficients may be extracted using a simple routine based on extremizing the action.
+  \item The metric leads directly to the connection coefficients.
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Using the methods described in the chapter, extract the connection coefficients for two-dimensional plane polar coordinates.
+\end{exercise}
+
+\begin{exercise}
+The torus has a line element
+\[
+\mathrm{d}s^2 = (c + a\cos v)^2 \mathrm{d}u^2 + a^2 \mathrm{d}v^2.
+\]
+Show that we obtain the connection coefficients
+\[
+\Gamma^{v}{}_{uu} = \frac{\sin v}{a}(c + a\cos v), \qquad \Gamma^{u}{}_{uv} = -\frac{a\sin v}{c + a\cos v}.
+\]
+\end{exercise}
+
+\begin{exercise}
+Consider the non-diagonal metric
+\[
+\mathrm{d}s^2 = \mathrm{d}u^2 + \mathrm{d}v^2 + 2\,\mathrm{d}u\,\mathrm{d}v \cos\theta(u,v).
+\]
+Show that the non-zero connection coefficients are given by
+\[
+\Gamma^{u}{}_{uu} = \frac{\cos\theta}{\sin\theta}\theta_{,u}, \quad \Gamma^{v}{}_{uu} = -\frac{1}{\sin\theta}\theta_{,u}, \quad \Gamma^{v}{}_{vv} = \frac{\cos\theta}{\sin\theta}\theta_{,v}, \quad \Gamma^{u}{}_{vv} = -\frac{1}{\sin\theta}\theta_{,v}.
+\]
+\end{exercise}
+
+\begin{exercise}
+Consider Rindler spacetime with metric line element
+\[
+\mathrm{d}s^2 = -x^2\mathrm{d}t^2 + \mathrm{d}x^2.
+\]
+\begin{enumerate}
+  \item[(a)] Show that the equations of motion are
+  \[2\dot{x}\dot{t} + x\ddot{t} = 0, \qquad \ddot{x} + x\dot{t}^2 = 0,\]
+  and extract the connection coefficients.
+  \item[(b)] We can use the physical interpretation of the length parametrization to allow some insight into this spacetime. Define the velocity in the $x$-direction as $v = \mathrm{d}x/\mathrm{d}t$ and show that
+  \[\ddot{x} = -\frac{x}{x^2 - v^2}.\]
+  \emph{Now suppose that the particle does not have a velocity in the $x$-direction, so that $v = 0$. The equation of motion says that in order to have $v = 0$ in this spacetime we must have an observer undergoing a uniform acceleration $\ddot{x} = -1/x$, which diverges as $x \to 0$. We shall see this property again when we examine the spherically symmetric Schwarzschild geometry.}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider the rotating-frame line element
+\[
+\mathrm{d}s^2 = -\bigl[1 - \Omega^2(x^2 + y^2)\bigr]\mathrm{d}t^2 + \mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2 - 2\Omega y\,\mathrm{d}x\,\mathrm{d}t + 2\Omega x\,\mathrm{d}y\,\mathrm{d}t.
+\]
+\begin{enumerate}
+  \item[(a)] Find the matrix $g^{\mu\nu}$.
+  \item[(b)] Compute the connection coefficients for the space described by this line element.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+  \item[(a)] Express the line element from the previous question in cylindrical polars.
+  \item[(b)] Compute the connection coefficients in cylindrical polars.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The Schwarzschild metric gives an interval
+\[
+s = \int \mathrm{d}\lambda \left[ \mathrm{e}^{2\Phi}\left(\frac{\mathrm{d}t}{\mathrm{d}\lambda}\right)^2 - \mathrm{e}^{2\Lambda}\left(\frac{\mathrm{d}r}{\mathrm{d}\lambda}\right)^2 - r^2\left(\frac{\mathrm{d}\theta}{\mathrm{d}\lambda}\right)^2 - r^2\sin^2\theta\left(\frac{\mathrm{d}\phi}{\mathrm{d}\lambda}\right)^2 \right]^{\frac{1}{2}},
+\]
+where $\Phi$ and $\Lambda$ are functions of $r$. Find the connection coefficients.
+\end{exercise}
+
+\begin{exercise}
+We can start to understand the space represented by the Poincar\'e half plane in Example~9.3 by computing its geodesics. The geometry is defined by its metric in the upper half plane, $r > 0$, only.
+\begin{enumerate}
+  \item[(a)] Consider the equation of motion $\ddot{x} - 2\dot{r}\dot{x}/r = 0$, where the dot indicates a derivative with respect to the affine parameter $\lambda$. Show that this equation is solved by
+  \[\dot{x} = \frac{r^2}{a},\]
+  where $a$ is a constant.
+  \item[(b)] Consider the length parametrization condition $L = 1$ and show that this yields
+  \[\mathrm{d}\lambda = \frac{\mathrm{d}t}{\sin t},\]
+  where $r = a\sin t$.
+  \item[(c)] Use these results to show that $x$ is given by
+  \[x = -a\cos t + x_0,\]
+  where $x_0$ is a constant offset.
+  \item[(d)] Argue that this shows that the geodesics are circular arcs, centred on $(x,r) = (x_0, 0)$ with radius $a$, as shown in Fig.~\ref{fig:9.2}.
+  \item[(e)] Compute the length $\int \mathrm{d}\lambda$ of a geodesic starting at $t = a$ and finishing at $t = b$. Use this to show that the length of a geodesic starting at $t = 0$ and ending at $t = \pi$ is infinite.
+\end{enumerate}
+\emph{You can see why this is the case by considering a ruler of interval length $\Delta s$ parallel to the $x$ axis. Since $r$ is constant we have $\Delta s = \Delta x / r$. As a result, rulers of an equivalent interval length $\Delta s$ must have larger coordinate length $\Delta x$ if they are at a larger height $r$, as shown in Fig.~\ref{fig:9.2}.}
+\mfig{figures/tikz/fig9_2.tex}{The Poincar\'e half plane from Exercise~9.8 and Example~9.3. An example geodesic is shown on the right. On the left several lines of equivalent interval length $\Delta s$ are shown.}{fig:9.2}
+\end{exercise}
+
+\begin{exercise}
+We end up with the same geodesics if we extremize $L = \sqrt{-g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu}$, and if we extremize $L = \frac{1}{2}g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$. Show this by finding the Euler--Lagrange equation for a function
+\[
+L = F\!\left(\sqrt{g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu}\right),
+\]
+where $\dot{x}^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}$, $\lambda$ is the proper length and $F$ is any monotonic function.
+
+\emph{This means we can equally well use a Lagrangian $L = \frac{1}{2}g_{\mu\nu}\dot{x}^\mu\dot{x}^\nu$ which resembles the kinetic energy of a non-relativistic particle.}
+\end{exercise}
+
+\begin{exercise}
+Consider the moving-coordinate metric
+\[
+\mathrm{d}s^2 = -(1 - v^2)\mathrm{d}t^2 + \mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2 - 2v\,\mathrm{d}x\,\mathrm{d}t.
+\]
+By extremizing the world line, show that the geodesics are straight lines.
+\end{exercise}
+
+\begin{exercise}
+Consider a two-dimensional space with metric line element
+\[
+\mathrm{d}s^2 = (1 + r)\mathrm{d}r^2 + r^2\mathrm{d}\phi^2.
+\]
+By computing the acceleration, determine whether the curve $r(\lambda) = (3\lambda/2)^{2/3} - 1$, $\phi(\lambda) = 0$, with $\lambda$ an affine parameter, is a geodesic.
+\end{exercise}

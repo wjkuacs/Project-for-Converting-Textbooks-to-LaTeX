@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Sun S at (-1.1, 0)
+  \filldraw[fill=yellow!35, draw=black, thick] (-1.1, 0) circle (0.22);
+  \node[above=0.22cm] at (-1.1, 0) {S};
+  % Planet p and Earth e
+  \draw[thick] (0, -1.35) circle (0.07) node[below=2pt] {p};
+  \fill (0, 1.55) circle (0.07) node[above=2pt] {e};
+  % Light path p -> closest approach -> e
+  \draw[thick, blue!70!black, <->] (0, -1.27) -- (0, 0) node[midway, left] {$d_{\mathrm{p}}$};
+  \draw[thick, blue!70!black, <->] (0, 0) -- (0, 1.47) node[midway, left] {$d_{\mathrm{e}}$};
+  % Impact parameter b
+  \draw[thick, <->] (-1.1, 0) -- (0, 0) node[midway, above] {$b$};
+  % x direction arrow
+  \draw[thick, ->] (0.95, 0.15) -- (0.95, 1.25) node[midway, left] {$x$};
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Sphere
+  \draw[thick] (0,0) circle (1.55);
+  % Equator (front solid)
+  \draw[thick, gray!60!black] (-1.55, 0) arc (180:360:1.55 and 0.35);
+  % Three great circle arcs meeting at pole P
+  \coordinate (P) at (0, 0.92);
+  \draw[thick] (P) to[bend left=22] (-1.45, -0.52);
+  \draw[thick] (P) to[bend right=18] (-0.52, -1.46);
+  \draw[thick] (P) to[bend left=18] (0.68, -1.39);
+  \draw[thick] (P) to[bend right=20] (1.45, -0.55);
+  % Parallel transported vectors along the equator
+  \foreach \ang in {195, 220, 245, 270, 295, 320, 345} {
+    \draw[thick, blue!70!black, ->] ({1.55*cos(\ang)}, {0.35*sin(\ang)}) -- ++(0, 0.38);
+  }
+  % Vectors along meridian converging to P
+  \foreach \px/\py in {-1.02/0.12, -0.68/0.52, -0.32/0.78} {
+    \draw[thick, blue!70!black, ->] (\px, \py) -- ++(0, -0.28);
+  }
+  \foreach \px/\py in {1.05/0.12, 0.72/0.52, 0.35/0.78} {
+    \draw[thick, red!70!black, ->] (\px, \py) -- ++(-0.18, -0.22);
+  }
+  \fill[black] (P) circle (0.05) node[above] {P};
+\end{tikzpicture}

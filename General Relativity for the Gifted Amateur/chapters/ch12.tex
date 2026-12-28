@@ -1,0 +1,396 @@
+\chapter{The energy-momentum tensor}
+\label{ch:energy-momentum}
+
+The curvature that we discussed in the last chapter provides the left-hand, geometrical side of Einstein's field equation. The right-hand, physical side is supplied by the mass-energy content of the matter fields that fill time and space.\footnote{We expect the Einstein field equation to read (in words)
+\[\text{Curvature of spacetime} = \text{Energy density of matter fields}.\]
+We will (finally!) justify this in the next chapter, using the tools we have developed.} The mass-energy content of spacetime is expressed using the \textbf{energy-momentum tensor field} $\bm{T}(x)$. We met an example of the energy-momentum tensor briefly in Part~I of the book. In this chapter, we meet the tensor again in a little more detail, along with its all-important constraint $\bm{\nabla}\cdot\bm{T} = 0$. These tools will enable us, in the next chapter, to put everything together and write down the Einstein field equation for general relativity.
+
+\section{Another look at the energy-momentum tensor}
+
+The energy-momentum tensor field $\bm{T}(x)$ gives us access to a tensor $\bm{T}(\cdot,\cdot)$ at each point in spacetime that can be used to evaluate the energy and momentum content of matter fields at that point. If in doubt, you can think of $\bm{T}(x)$ as describing the current of momentum for a distribution of mass-energy. We can equally well consider the tensor in $(2,0)$ or $(0,2)$ form. We start by considering the $(0,2)$ version of the tensor
+\begin{equation}
+\bm{T}(x) = T_{\mu\nu}(x)\,\bm{\omega}^\mu \otimes \bm{\omega}^\nu,
+\end{equation}
+where, since the tensor is symmetric, $T_{\mu\nu}(x) = T_{\nu\mu}(x)$.\footnote{We saw in Chapter~4 how the $(0,2)$ tensor $\bm{T}$ could be understood by describing it as an outer product of 1-forms:
+\[\bm{T}(\cdot,\cdot) = \tilde{\bm{p}}(\cdot) \otimes \tilde{\bm{J}}(\cdot),\]
+where $\tilde{\bm{p}}$ is a momentum 1-form and $\tilde{\bm{J}}$ is a number current 1-form for particles. We previously took $\tilde{\bm{J}}$ to describe a swarm of non-interacting particles. Although the tensor $\bm{T}$ describes energy-momentum more generally than for the case of swarms of particles, this description is useful in understanding $\bm{T}$. For example, if an observer has velocity $\bm{u}$, then we can interpret $\bm{T}(\cdot,\bm{u}) = \tilde{\bm{p}}\otimes\tilde{\bm{J}}(\bm{u}) = -n\tilde{\bm{p}}$ as (minus) the momentum density of particles in the observer's frame. We would interpret $\bm{T}(\bm{u},\cdot) = \tilde{\bm{p}}(\bm{u})\otimes\tilde{\bm{J}} = -E\tilde{\bm{J}}$ as (minus) the energy flux. Since the tensor is symmetric, these are the same thing.}
+
+Take the 4-velocity of an observer to be $\bm{u}$. There is a recipe for extracting physical information by filling in slots of the tensor $\bm{T}(\cdot,\cdot)$. Start by inserting the velocity into one slot (it doesn't matter which, since the tensor is symmetric), to obtain a 1-form:
+\begin{equation}
+\bm{T}(\cdot,\bm{u}) = -\begin{pmatrix} \text{4-momentum density in} \\ \text{the observer's rest frame} \end{pmatrix}.
+\end{equation}
+Now insert a unit displacement vector $\bm{a}$ into the second slot. Since the slots are full, the output is a number. In this case, we obtain
+\begin{equation}
+\bm{T}(\bm{a},\bm{u}) = -\begin{pmatrix} \text{4-momentum density component directed} \\ \text{along } \bm{a} \text{ in the observer's rest frame} \end{pmatrix}.
+\end{equation}
+Filling, instead, both slots with $\bm{u}$, we obtain
+\begin{equation}
+\bm{T}(\bm{u},\bm{u}) = \begin{pmatrix} \text{Energy density} \\ \text{in the observer's rest frame} \end{pmatrix}.
+\end{equation}
+
+\mfig{figures/tikz/fig12_1.tex}{Flux of the $\hat{i}$th component of momentum across a surface parallel to $\bm{\omega}^{\hat{j}}$ (that is, a surface with normal $\bm{e}_{\hat{j}}$).}{fig:12.1}
+
+\begin{example}
+We shall also discuss components $T_{\mu\nu} = \bm{T}(\bm{e}_\mu, \bm{e}_\nu)$. Timelike components can be extracted by noting that in the observer's orthonormal frame $\bm{u} = \bm{e}_{\hat{0}}$ and so, and perhaps most importantly,\footnote{Since we use the local basis vectors in the observer's orthonormal frame, denoted with hats on the indices, the interpretations here will always apply to measurements made in this observer's frame. We can turn these into up components using the Minkowski tensor $\eta^{\hat{\mu}\hat{\nu}}$, so we pick up a factor of $-1$ for each of the two timelike components we raise. This gives us
+\[T^{\hat{0}\hat{0}} = T_{\hat{0}\hat{0}}, \qquad T^{\hat{0}\hat{i}} = -T_{\hat{0}\hat{i}}, \qquad T^{\hat{i}\hat{j}} = T_{\hat{i}\hat{j}}.\]}
+\begin{equation}
+\bm{T}(\bm{e}_{\hat{0}}, \bm{e}_{\hat{0}}) = T_{\hat{0}\hat{0}} = T^{\hat{0}\hat{0}} = \bigl(\text{energy density}\bigr).
+\end{equation}
+We also have
+\begin{equation}
+\bm{T}(\bm{e}_{\hat{i}}, \bm{e}_{\hat{0}}) = T_{\hat{i}\hat{0}} = -T^{\hat{i}\hat{0}} = -\begin{pmatrix} i\text{th component of} \\ \text{4-momentum density} \end{pmatrix},
+\end{equation}
+which is also equivalent to an energy flux in the $i$th direction. We can also interpret the purely spatial components:
+\begin{equation}
+\bm{T}(\bm{e}_{\hat{i}}, \bm{e}_{\hat{j}}) = T_{\hat{i}\hat{j}} = T^{\hat{i}\hat{j}} = \begin{pmatrix} i\text{th component of 4-momentum flux} \\ \text{crossing a surface parallel to } \bm{\omega}^{\hat{j}} \end{pmatrix}.
+\end{equation}
+The idea of the latter is shown in Fig.~\ref{fig:12.1}. From the version of the energy-momentum tensor in the sidenote, we have that $T_{\hat{i}\hat{j}} = \tilde{\bm{p}}(\bm{e}_{\hat{i}})\tilde{\bm{J}}(\bm{e}_{\hat{j}}) = p_{\hat{i}} J_{\hat{j}}$, which is consistent with this interpretation. However, another interpretation is possible. Since rate of momentum is equivalent to force, we can also write
+\begin{equation}
+\bm{T}(\bm{e}_{\hat{i}}, \bm{e}_{\hat{j}}) = T_{\hat{i}\hat{j}} = T^{\hat{i}\hat{j}} = \begin{pmatrix} i\text{th component of force} \\ \text{across a surface parallel to } \bm{\omega}^{\hat{j}} \end{pmatrix}.
+\end{equation}
+A cartoon of the components of the energy-momentum tensor is shown in Fig.~\ref{fig:12.2}.
+\end{example}
+
+\begin{center}
+  \input{figures/tikz/fig12_2.tex}
+  \captionof{figure}{The components of the energy-momentum tensor in the orthonormal frame of an observer.}
+  \label{fig:12.2}
+\end{center}
+
+\section{Example energy-momentum tensors}
+
+The general discussion of the energy-momentum tensor is all very well, but of limited use without some idea of what the various components of $\bm{T}$ actually are. We now examine some examples of how to build\footnote{A more systematic version from the viewpoint of fields is discussed in Chapter~40.} $\bm{T}$.
+
+Since gravity works over long length scales where the granularity of matter is often not too important, we will mostly be concerned with continuous fields of matter and so we need the energy-momentum tensor for this purpose. The continuous version of the particle matter we have considered so far is a fluid. We will consider a so-called \textbf{perfect fluid}, which is continuous matter with energy density $\rho$ and an isotropic pressure\footnote{Do not confuse pressure with momentum, which regrettably has the same symbol.} $p$ in its rest frame, but no other interactions.\footnote{The total energy density $\rho$ will generally include a contribution from the mass density $\rho_0$ of the fluid, along with a contribution from the internal energy density. The latter results from internal motion and interactions between the constituents of the fluid. If there is no internal energy then pressure $p = 0$ and we call the matter \textbf{dust}, which has $\rho = \rho_0$. In contrast, a perfect fluid has an isotropic pressure $p$ in its rest frame, but no viscosity or shear stresses (and now $\rho \neq \rho_0$). The relationship between $\rho$ and $p$ for the fluid is known as its \textbf{equation of state}.}
+
+\begin{example}
+First, consider the case of the fluid at rest in a local inertial reference frame, which has metric $\bm{\eta}$. We have an energy density $T^{\hat{0}\hat{0}} = T_{\hat{0}\hat{0}} = \rho$, where $\rho$ is the total energy density of the fluid, as measured in the fluid's rest frame. The force in the $\hat{i}$th direction, perpendicular to the surface whose normal is in the $\hat{i}$ direction, is simply the definition of the pressure $p$. We therefore have $T^{\hat{i}\hat{i}} = T_{\hat{i}\hat{i}} = p$ and can write
+\begin{equation}
+T_{\hat{\mu}\hat{\nu}} =
+\begin{pmatrix}
+\rho & 0 & 0 & 0 \\
+0 & p & 0 & 0 \\
+0 & 0 & p & 0 \\
+0 & 0 & 0 & p
+\end{pmatrix}.
+\end{equation}
+The velocity 4-vector $\bm{u}$ of the fluid fixes the timelike basis vector according to $\bm{e}_{\hat{0}} = \bm{u}$. In the fluid's rest frame, the velocity 1-form $\tilde{\bm{u}} = u_{\hat{\mu}}\bm{\omega}^{\hat{\mu}}$ has components $u_{\hat{\mu}} = (-1,0,0,0)$. The $(0,2)$ tensor product $\tilde{\bm{u}}\otimes\tilde{\bm{u}}$ has components
+\begin{equation}
+(\tilde{\bm{u}}\otimes\tilde{\bm{u}})_{\hat{\mu}\hat{\nu}} = \tilde{\bm{u}}(\bm{e}_{\hat{\mu}})\tilde{\bm{u}}(\bm{e}_{\hat{\nu}}) = u_{\hat{\mu}} u_{\hat{\nu}},
+\end{equation}
+and so we have
+\begin{equation}
+(\tilde{\bm{u}}\otimes\tilde{\bm{u}})_{\hat{\mu}\hat{\nu}} =
+\begin{pmatrix}
+1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}.
+\end{equation}
+We therefore find we can recreate the energy-momentum matrix via the decomposition
+\begin{align}
+T_{\hat{\mu}\hat{\nu}} &=
+\begin{pmatrix}
+\rho & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}
++
+\begin{pmatrix}
+0 & 0 & 0 & 0 \\
+0 & p & 0 & 0 \\
+0 & 0 & p & 0 \\
+0 & 0 & 0 & p
+\end{pmatrix} \nonumber\\
+&= \rho(\tilde{\bm{u}}\otimes\tilde{\bm{u}})_{\hat{\mu}\hat{\nu}} + p\bigl[\eta_{\hat{\mu}\hat{\nu}} + (\tilde{\bm{u}}\otimes\tilde{\bm{u}})_{\hat{\mu}\hat{\nu}}\bigr].
+\end{align}
+The components of this equation balance\footnote{That is, we have $\hat{\mu}\hat{\nu}$ in the down position on both sides. Recall that we say such equations are manifestly covariant and are therefore `valid tensor equations'.} and so it represents a valid tensor equation.
+\end{example}
+
+We conclude that for a perfect fluid in a local inertial frame (or in flat spacetime) we have an equation for the $(0,2)$ tensor $\bm{T}$, which we can write as
+\begin{equation}
+\bm{T}(\cdot,\cdot) = (\rho + p)\tilde{\bm{u}}(\cdot)\otimes\tilde{\bm{u}}(\cdot) + p\bm{\eta}(\cdot,\cdot),
+\label{eq:12.16}
+\end{equation}
+where we take $\tilde{\bm{u}}$ to be the velocity 1-form of the fluid itself. The tensor $\bm{T}$ inputs two vectors to generate a number. It has components
+\begin{equation}
+T_{\hat{\mu}\hat{\nu}} = (\rho + p)u_{\hat{\mu}} u_{\hat{\nu}} + p\eta_{\hat{\mu}\hat{\nu}}.
+\end{equation}
+
+\begin{example}
+Taking the trace $T$ of the tensor gives us a number:
+\begin{equation}
+T = T^{\hat{\nu}}{}_{\hat{\nu}} = T_{\hat{\mu}\hat{\nu}}\eta^{\hat{\mu}\hat{\nu}} = -(\rho + p) + 4p = -\rho + 3p.
+\end{equation}
+Thermodynamics says that a photon gas has the equation of state $\rho = 3p$, so we conclude that the energy-momentum tensor for the photon gas is traceless ($T = 0$).\footnote{A field whose energy-momentum trace vanishes is expected to have massless excitations, just as for the electromagnetic field whose excitations are massless photons. A vanishing trace can be related to scale invariance, as discussed in the book by Zee.}
+\end{example}
+
+The equivalence principle tells us that a valid tensor equation in a flat space is a valid tensor equation in a curved space as long as we replace the Minkowski metric tensor $\bm{\eta}$ with the generalized metric tensor $\bm{g}$. We can then upgrade eqn~\eqref{eq:12.16} to the generalized version in curved space, where it becomes
+\begin{align}
+\bm{T}(\cdot,\cdot) &= (\rho + p)\tilde{\bm{u}}(\cdot)\otimes\tilde{\bm{u}}(\cdot) + p\bm{g}(\cdot,\cdot), \nonumber\\
+T_{\mu\nu} &= (\rho + p)u_\mu u_\nu + p g_{\mu\nu}.
+\label{eq:12.19}
+\end{align}
+Since tensor equations in physics are generally valid with respect to transforming all indices from up to down, and vice versa, we shall also use the $(2,0)$ version of $\bm{T}$ whose components in a general coordinate frame are $T^{\mu\nu} = (\rho + p)u^\mu u^\nu + p g^{\mu\nu}$. In comparing quantities with up and down indices, remember that, as usual, indices are raised and lowered using the components of the metric tensor.
+
+\section{Classical particles}
+
+Einstein's equation is expressed in terms of classical fields. We shall find that the matter field corresponding to a perfect fluid is the most useful for our applications. However, in addition to fluids, we can also treat the motion of point-like particles. The most simple example is introduced below.
+
+\begin{example}
+Consider a swarm of $n$ (non-interacting) dust particles per unit volume in flat space, each of rest mass $m$, moving with the same 4-velocity with components $(\gamma, \gamma v^x, \gamma v^y, 0)$. Temporarily restoring factors of $c$, we have total energy density $T^{00} = nm\gamma c^2$. The momentum density in the $i$-direction is $T^{0i} = T^{i0} = nm\gamma c v^i$. The momentum flux in, say, the $x$-direction, crossing the surface parallel to $\bm{\omega}^y$ is $T^{xy} = nm\gamma v^x v^y$. This is enough for us to construct the tensor, whose components are
+\begin{equation}
+T^{\mu\nu} = nm\gamma
+\begin{pmatrix}
+c^2 & v^x c & v^y c & 0 \\
+v^x c & (v^x)^2 & v^x v^y & 0 \\
+v^y c & v^x v^y & (v^y)^2 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}.
+\end{equation}
+\end{example}
+
+In order to treat particles more generally using the techniques of field theory, we can use the fact that particles appear on a world line $z^\mu(\tau)$, where $\tau$ is the proper time parametrizing the world line.\footnote{Remember that in flat space the particle has velocity $\bm{u} = (\mathrm{d}z^\mu/\mathrm{d}\tau)\bm{e}_\mu$, which is tangent to its world line.} In order to select that part of spacetime that the particle intersects, we use a delta function to pick out the curve $z^\mu(\tau)$. The particles are assumed non-interacting here, so the only contribution to their energy is their mass. To capture the mass density field $\rho_0(x)$ of a particle of mass $m$ in flat spacetime we write
+\begin{equation}
+\rho_0(x) = m \int \mathrm{d}\tau\,\delta^{(4)}[x - z(\tau)],
+\end{equation}
+where, in Cartesian coordinates, we have defined a four-dimensional delta function
+\begin{equation}
+\delta^{(4)}[x - z(\tau)] = \delta[x^0 - z^0(\tau)]\,\delta[x^1 - z^1(\tau)]\,\delta[x^2 - z^2(\tau)]\,\delta[x^3 - z^3(\tau)].
+\end{equation}
+
+\begin{example}
+To see how the delta function works, change the integration variable from $\tau$ to $z^0(\tau)$ using $u^0 = \mathrm{d}z^0/\mathrm{d}\tau$ to write
+\begin{align}
+\rho_0(x) &= m \int \mathrm{d}z^0 \frac{\delta^{(4)}[x - z(z^0(\tau))]}{u^0} \nonumber\\
+  &= m \int \mathrm{d}z^0 \frac{\delta^{(3)}[\vec{x} - \vec{z}(z^0(\tau))]}{u^0}\,\delta[t - z^0(\tau)] \nonumber\\
+  &= \frac{m}{u^0}\,\delta^{(3)}[\vec{x} - \vec{z}(\tau)],
+\end{align}
+where $\tau$ in the final line solves the equation $z^0(\tau) = t$. This is now simply a function that finds the particle in three-dimensional space. Notice how the factor $u^0$, which in flat space is simply $\gamma$, deals with the length contraction of the three-dimensional volume that determines the value of the mass density (see Fig.~2.7).
+\end{example}
+
+We can also write the mass current which is most generally written as $\bm{J}_m(x) = \rho_0(x)\bm{u}(x)$, where $\bm{u}(x)$ is the velocity of the matter at $x$. In terms of components, we have\footnote{By the same token we can also define a charge current with components in flat space of
+\[J_q^\alpha(x) = q \int \mathrm{d}\tau\,u^\alpha\,\delta^{(4)}[x - z(\tau)],\]
+where $q$ is the scalar charge.}
+\begin{equation}
+J_m^\alpha(x) = m \int \mathrm{d}\tau\,u^\alpha\,\delta^{(4)}[x - z(\tau)].
+\end{equation}
+In the same way, we write a flat-space energy-momentum tensor with components
+\begin{equation}
+T^{\alpha\beta}(x) = m \int \mathrm{d}\tau\,u^\alpha u^\beta\,\delta^{(4)}[x - z(\tau)],
+\end{equation}
+which is simply a version of eqn~\eqref{eq:12.19} for particles with $p = 0$.
+
+\begin{example}
+In curved spacetime, we must recall that $\sqrt{-g}\,\mathrm{d}^4 x$ is the invariant volume element, so $\delta^{(4)}(x - y)/\sqrt{-g}$ is a scalar. The expressions above become, in curved spacetime,
+\begin{align}
+\rho_0(x) &= m \int \mathrm{d}\tau\,\frac{\delta^{(4)}[x - z(\tau)]}{\sqrt{-g}}, \nonumber\\
+J_m^\alpha(x) &= m \int \mathrm{d}\tau\,u^\alpha\,\frac{\delta^{(4)}[x - z(\tau)]}{\sqrt{-g}}, \nonumber\\
+T^{\alpha\beta}(x) &= m \int \mathrm{d}\tau\,u^\alpha u^\beta\,\frac{\delta^{(4)}[x - z(\tau)]}{\sqrt{-g}}.
+\end{align}
+\end{example}
+
+\section{Conservation laws}
+
+\begin{example}
+In general, a current vector $\bm{J}$ has components $J^\mu = (\rho, \vec{J})$. The timelike component $\rho$ is called a \textbf{charge density}. In flat space, the integral of this quantity over the 3-volume $V$ is the conserved charge
+\begin{equation}
+Q = \int_V \mathrm{d}^3 x\,\rho.
+\end{equation}
+This charge might be electrical charge, or might be the number density of particles. The spacelike components represent the flux of the charge, that is, the number of charges that cross unit area per unit time.\footnote{Restoring factors of $c$ we have the 4-vector $J^\mu = (\rho c, \vec{J})$. The spacelike part $\vec{J}$ therefore has units of charge density times velocity.} Again working in flat spacetime, local conservation implies that $\bm{J}$ obeys the equation\footnote{Integrating over a flat-space 3-volume and invoking the divergence theorem gives the conservation law in three-dimensional Cartesian space as
+\[-\frac{\partial Q}{\partial t} = \int_S \vec{J}\cdot\mathrm{d}\vec{S},\]
+where $S$ is the boundary of the volume $V$, whose area element is written as $\mathrm{d}\vec{S}$. In words, the rate of change of charge in the volume is equal to the flux of particles through its surface.}
+\begin{equation}
+\frac{\partial\rho}{\partial t} + \vec{\nabla}\cdot\vec{J} = 0,
+\label{eq:12.30}
+\end{equation}
+or,
+\begin{equation}
+\partial_\mu J^\mu = 0, \qquad \text{or equivalently,} \qquad J^\mu{}_{,\mu} = 0.
+\end{equation}
+We shall often write this in vector notation as $\bm{\nabla}\cdot\bm{J} = 0$ (i.e.\ the divergence of $\bm{J}$ is zero). This expression guarantees that the rate of change of charge is equal to the amount of the charge flowing into, or out of, an element of volume. We call this \textbf{local conservation} of charge. We can't therefore have charge disappear at one point and then appear at some other arbitrary point in the Universe, which is what we mean by `local' in our definition. (Conversely, if we wanted to guarantee conservation of charge, but allow charges to arbitrarily teleport across the universe, we would demand only \textbf{global conservation} of a charge.)
+\end{example}
+
+\mfig{figures/tikz/fig12_3.tex}{A volume $\mathcal{V}$ in flat spacetime is bounded by a 3-surface $\partial\mathcal{V}$ which can be described by lots of infinitesimal surface vectors $\mathrm{d}\bm{\Sigma}$. The current density 4-vector $\bm{J}$ flows into and out of the surface, subject to a global conservation law (eqn~\eqref{eq:12.32}).}{fig:12.3}
+
+We can think about this problem another way. Imagine a flat 3-surface which lies in the $xyt$ plane, perpendicular to the $z$-axis. Then $J^z$ represents the total charge that flows across this surface per unit area, per unit time. If this 3-surface had dimensions $\Sigma_z = a \times b \times \tau$ (i.e.\ $a \times b$ in the $xy$ plane and $\tau$ in the time dimension) then $J^z\Sigma_z$ would represent the total charge flowing through this 3-surface (we've multiplied through by $\Sigma_z$ so it is no longer `per unit area, per unit time'). We could generalize this idea (which has privileged a particular slice in spacetime) and think of $J^\alpha\Sigma_\alpha$ as the total charge that flows across any flat 3-surface described by a 4-vector $\bm{\Sigma}$ normal to the 3-surface.\footnote{The 3-surface could be oriented, so that we have a sense of direction defined from one side of the surface to the other, just as one has for the 2-surface in three dimensions.} We could make this even more general by allowing the 3-surface to be curved, and then the total charge that flows across it could be written as $\int J^\mu\,\mathrm{d}\Sigma_\mu$; here, both $\bm{J}$ and $\bm{\Sigma}$ are now functions of spacetime.
+
+Now consider some 4-volume of spacetime $\mathcal{V}$, bounded by a closed 3-surface which we can write as $\partial\mathcal{V}$ (see Fig.~\ref{fig:12.3}). Integrating over the closed surface $\partial\mathcal{V}$, we can then express the global law of charge conservation as\footnote{This can be interpreted as saying that all the charge that enters the volume in the past part of its boundary (where $\bm{J}$ and $\mathrm{d}\bm{\Sigma}$ point in opposite directions) has to exit out of the future part of its boundary (where $\bm{J}$ and $\mathrm{d}\bm{\Sigma}$ point in the same direction).}
+\begin{equation}
+\int_{\partial\mathcal{V}} J^\mu\,\mathrm{d}\Sigma_\mu = 0.
+\label{eq:12.32}
+\end{equation}
+This expresses global charge conservation in flat spacetime, since our 4-volume $\mathcal{V}$ can be of any size.
+
+In setting this problem up, we have been thinking about the conservation of \emph{electric charge}, but this approach would work with any conserved scalar quantity. For example, it could be a number-flux of baryons (which one could write as $\bm{N} = (N^0, \vec{N})$, with $N^0$ the baryon number density and $\vec{N}$ the baryon number 3-flux) or the flux of rest mass $[\rho_0(1,\vec{u})$, with $\rho_0$ the rest mass density and $\vec{u}$ the 3-velocity]. For both these cases, an equation analogous to eqn~\eqref{eq:12.32} would follow.
+
+Energy and momentum are conserved, so we might expect a local conservation law for the energy-momentum tensor (which describes the flow of 4-momentum), just as we found for $\bm{J}$ (which describes the flow of charge). By analogy with the previous example, the local conservation law in flat spacetime can be written in three (equivalent) ways:
+\begin{equation}
+\text{(i)}\;\partial_\mu T^{\mu\nu} = 0, \qquad
+\text{(ii)}\;T^{\mu\nu}{}_{,\mu} = 0, \qquad
+\text{(iii)}\;\bm{\nabla}\cdot\bm{T} = 0,
+\end{equation}
+as justified in the following example.
+
+\begin{example}
+\begin{itemize}
+  \item Putting $\nu = 0$ into $T^{\mu\nu}{}_{,\mu} = 0$ gives $T^{00}{}_{,0} + T^{0i}{}_{,i} = 0$, which expands into $\partial\rho/\partial t + \vec{\nabla}\cdot(\rho\vec{v}) = 0$, which is the conservation law given in eqn~\eqref{eq:12.30}. This part therefore expresses local conservation of \textbf{energy} in flat spacetime.
+  \item Putting $\nu = i$ into $T^{\mu\nu}{}_{,\mu} = 0$ gives $T^{i0}{}_{,0} + T^{ij}{}_{,j} = 0$, which expands into $\partial(\rho v^i)/\partial t + \vec{\nabla}\cdot(\rho v^i\vec{v}) = 0$, which is a very similar conservation law, but now the $i$th component of the momentum density $\rho v^i$ has replaced the energy. This part therefore expresses local conservation of \textbf{momentum} in flat spacetime.
+\end{itemize}
+\end{example}
+
+All this has been for flat spacetime. The next natural step is to check if a version of $T^{\mu\nu}{}_{,\mu} = 0$ is valid for curved spacetime. If an observer makes measurements in a local inertial frame (LIF), they will conclude that
+\begin{equation}
+T^{\hat{\mu}\hat{\nu}}{}_{,\hat{\mu}} = 0.
+\end{equation}
+Recall that, in a LIF, the connection coefficients $\Gamma^{\mu}{}_{\alpha\beta}$ vanish at a point,\footnote{This argument is the same one we rehearsed in Example~8.8.} making ordinary and covariant derivatives identical. As a result, the observer will conclude that
+\begin{equation}
+T^{\hat{\mu}\hat{\nu}}{}_{;\hat{\mu}} = 0.
+\end{equation}
+This is a valid tensor equation in flat space so, by the principle of general covariance, should also work in curved space, if properly upgraded. The upgrade simply involves removing the hats:
+\begin{equation}
+T^{\mu\nu}{}_{;\mu} = 0,
+\label{eq:12.36}
+\end{equation}
+and we now have our curved space version. This argument, based on the principle of general covariance, is often called \emph{comma goes to semicolon} and is equivalent to the swap $\bm{\eta} \to \bm{g}$. Probably the most memorable way to write this important result, eqn~\eqref{eq:12.36}, is\footnote{We have not yet worried about how to take the covariant derivative of anything more complicated than a vector. We return to this in Part~V, but for now note that, written explicitly, the component equation is
+\[T^{\mu\nu}{}_{;\mu} = \frac{\partial T^{\mu\nu}}{\partial x^\mu} + \Gamma^{\mu}{}_{\mu\alpha} T^{\alpha\nu} + \Gamma^{\nu}{}_{\mu\alpha} T^{\mu\alpha}.\]}
+\begin{equation}
+\bm{\nabla}\cdot\bm{T} = 0.
+\end{equation}
+
+\begin{example}
+We can take the divergence of the perfect fluid tensor part by part by noting that the covariant derivative obeys the Leibniz ($\equiv$ chain) rule. Start with components $T^{\mu\nu} = (\rho + p)u^\mu u^\nu + p g^{\mu\nu}$ and using the semicolon notation and the Leibniz rule, we find\footnote{Remember that the tensor $\bm{T}$ is symmetric, so $T^{\mu\nu} = T^{\nu\mu}$ and there is no difference if we take the derivative with respect to $\mu$ or $\nu$. Note also that (i)~for a scalar function $f$ we have $f_{;\mu} = f_{,\mu}$, and (ii)~we have the important equation $g^{\mu\nu}{}_{;\mu} = 0$.}
+\begin{equation}
+T^{\mu\nu}{}_{;\nu} = (\rho + p)_{;\nu} u^\mu u^\nu + (\rho + p) u^{\mu}{}_{;\nu} u^\nu + (\rho + p) u^\mu u^{\nu}{}_{;\nu} + p_{;\nu} g^{\mu\nu} + p g^{\mu\nu}{}_{;\nu}.
+\end{equation}
+This quantity must, of course, vanish since $\bm{\nabla}\cdot\bm{T} = 0$. Noting the comments in the sidenote, we find
+\begin{equation}
+0 = T^{\mu\nu}{}_{;\nu} = \bigl[(\rho + p)_{,\nu} u^\nu + (\rho + p) u^{\nu}{}_{;\nu}\bigr] u^\mu + (\rho + p) u^\nu u^{\mu}{}_{;\nu} + p_{,\nu} g^{\mu\nu}.
+\end{equation}
+We can write this in tensor notation as
+\begin{equation}
+0 = \bm{\nabla}\cdot\bm{T} = \bigl[\bm{\nabla}_{\bm{u}}\rho + \bm{\nabla}_{\bm{u}}p + (\rho + p)(\bm{\nabla}\cdot\bm{u})\bigr]\bm{u} + (\rho + p)\bm{\nabla}_{\bm{u}}\bm{u} + \bm{\nabla}p.
+\end{equation}
+We shall see in Chapter~39 that this complicated expression gives us an equation of motion for the fluid.\footnote{This can be reduced to the geodesic equation in the case of constant pressure and conserved mass density. See the exercises at the end of this chapter and also Chapter~39.}
+\end{example}
+
+\mfig{figures/tikz/fig12_4.tex}{The world lines of three parallel observers in flat spacetime. With respect to the coordinate frame of the figure, they all have identical velocity.}{fig:12.4}
+
+We therefore have that $\bm{\nabla}\cdot\bm{T} = 0$ is a valid constraint on the energy-momentum tensor $\bm{T}$ in curved space. It's tempting to interpret $\bm{\nabla}\cdot\bm{T} = 0$ as an equation of energy conservation for curved spacetime, but we need to be careful. The conservation of energy over anything other than small distances in curved spacetime is a knotty problem.
+
+To see this, let's first discuss what we mean by the energy $E$ in general relativity. We define the energy of an object with momentum 1-form $\tilde{\bm{p}}$ via $E = -\tilde{\bm{p}}(\bm{u})$, where $\bm{u}$ is the velocity\footnote{As always, the geometrical interpretation of velocity is the vector tangent to the world line of an observer.} of an observer who is located at the site of the object whose energy we are measuring. In flat space, we then define the energy measured by an observer who isn't present as being equal to the energy measured by the local observer if their velocity is \emph{parallel} to that of the distant observer. Geometrically, parallel observers have no relative velocity in flat spacetime, so their world lines are parallel straight lines (Fig.~\ref{fig:12.4}). We can define a velocity field $\bm{u}(x)$ for all observers, which when we input a position in spacetime, will output a vector tangent to the world line of whichever observer is at that spacetime point. Mathematically, the condition that these flat-spacetime observers have parallel velocity may be written as
+\begin{equation}
+u^{\nu}{}_{,\mu} = 0,
+\end{equation}
+which tells us that the tangent vectors to the world lines don't vary in space, and so are parallel. The mathematical need for parallel observers defined in this way is justified in the next example.
+
+\begin{example}
+In flat spacetime, the vanishing divergence is written as $T^{\mu\nu}{}_{,\mu} = 0$. Recall that for dust we had $\bm{T} = \tilde{\bm{J}} \otimes \tilde{\bm{p}}$ and so the energy density can be written as
+\begin{equation}
+-\bm{T}(\bm{u},\bm{u}) = -T_{\mu\nu} u^\mu u^\nu = E\tilde{\bm{J}}(\bm{u}).
+\end{equation}
+The quantity $\tilde{\bm{M}}(\cdot) = E\tilde{\bm{J}}(\cdot)$ can be thought of as the current 1-form of energy carried by the particles in the dust cloud. If this is to be locally conserved, we must have $M^{\mu}{}_{,\mu} = 0$, where $M^\mu$ are the components of vector $\bm{M}$ which, from the above, are
+\begin{equation}
+M^\mu = -T^{\mu\nu} u_\nu.
+\end{equation}
+The condition that $M^{\mu}{}_{,\mu} = 0$ therefore requires that the velocity field obeys
+\begin{equation}
+0 = (-T^{\mu\nu} u_\nu)_{,\mu} = -(T^{\mu\nu}{}_{,\mu}) u_\nu - T^{\mu\nu}(u_{\nu,\mu}) = -T^{\mu\nu} u_{\nu,\mu},
+\end{equation}
+where we have used the Leibniz rule and $T^{\mu\nu}{}_{,\mu} = 0$. To guarantee that this vanishes, we require $u^{\nu}{}_{,\mu} = 0$. Physically, this requires us to have access to a family of inertial, parallel observers if we are to have a notion of conservation of energy.
+\end{example}
+
+The argument above is appropriate for flat spacetime. However, in curved spacetime we lose the ability to globally define a family of parallel observers, and this will frustrate our attempts to interpret $\bm{\nabla}\cdot\bm{T} = 0$ as a statement of energy conservation. This is because `being parallel' is a path-dependent property in curved spacetime, as we see in the next example.\footnote{Another way of seeing this point is that, to globally conserve momentum, we need to demonstrate
+\[\int_{\partial\mathcal{V}} T^{\mu\nu}\,\mathrm{d}\Sigma_\nu = 0,\]
+where $\partial\mathcal{V}$ is the boundary of some closed region of spacetime $\mathcal{V}$. But to work this out you have to combine lots of individual 4-vectors $T^{\mu\nu}\,\mathrm{d}\Sigma_\nu$ from different parts of the surface and bring them to a common location to add them all up. No problem in flat spacetime, but in curved spacetime they all live in different tangent spaces and this process cannot be done in a well-defined manner.}
+
+\begin{example}
+Replaying the last example for curved spacetime, we apply the condition $\bm{\nabla}\cdot\bm{T} = 0$ using the covariant derivative, and so we need
+\begin{equation}
+(T^{\mu\nu} u_\nu)_{;\mu} = 0.
+\end{equation}
+Following the same steps as before, we conclude that this is so if $u_{\nu;\mu} = 0$, which, owing to the symmetry of $\bm{T}$, can be rewritten as
+\begin{equation}
+u_{\nu;\mu} + u_{\mu;\nu} = 0.
+\end{equation}
+This condition is known as \textbf{Killing's equation} (Chapter~33) and is not generally true of velocity vector fields in curved spacetime.\footnote{Special cases that do obey Killing's equation are very interesting and we examine them in detail from Part~IV onwards.}
+\end{example}
+
+The previous example implies that in curved spacetime, although $\bm{\nabla}\cdot\bm{T} = 0$ holds, it can't be strictly interpreted in terms of energy conservation. Physically, this is to be expected since general relativity shows that matter and gravity are coupled: the gravitational field (described by the curvature of spacetime) can do work on matter, and matter can do work on the gravitational field. However, over small distances they don't do much work on each other and so, approximately at least, we have energy conservation\footnote{We shall therefore call $\bm{\nabla}\cdot\bm{T} = 0$ a conservation equation in this book, in a slight abuse of language. The law $\bm{\nabla}\cdot\bm{T} = 0$ can be proven geometrically from the invariance of the manifold with respect to a very general type of translation known as a diffeomorphism (see Appendix~C for more details). So although it does not represent conservation of energy in the strict sense, $\bm{\nabla}\cdot\bm{T} = 0$ is still a significant constraint on our equations.} since $u_{\nu;\mu} \approx 0$.
+
+We now have the object $\bm{T}$ that, in some form, lives on the right-hand side of Einstein's equation, along with its key property\footnote{We also remark that $\bm{\nabla}\cdot\bm{T} = 0$ is closely connected with the geodesic principle: that free massive particles move along timelike geodesics, capturing the idea that the mass is free, i.e.\ not exchanging energy-momentum with the fields and matter in its environment. Together with an energy condition (see page~145 for more details), the geodesic principle can be proven (see J.~Ehlers and R.~Geroch, \emph{Ann.\ Phys.}\ \textbf{309}, 232 (2004) for a proof, and J.~O.~Weatherall, \emph{Studies in the History and Philosophy of Modern Physics} \textbf{42}, 276 (2011) on the debate surrounding the status of the principle).} $\bm{\nabla}\cdot\bm{T} = 0$ (which is true, in spite of its rather subtle interpretation). Our next task is to marry the geometric left-hand side of Einstein's equation with the physical right-hand side.
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item The right-hand side of Einstein's equation encodes the energy-momentum of matter fields using the tensor $\bm{T}$.
+  \item In flat spacetime, the local conservation of energy and momentum can be expressed via the local conservation law $\bm{\nabla}\cdot\bm{T} = 0$. The same expression holds in curved spacetime.
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Consider the transformations between Cartesian coordinates $(t,x,y,z)$ and spherical polar coordinates $(t,r,\theta,\phi)$. In the Cartesian system, the $(0,2)$ tensor $\bm{T}$ is diagonal with non-zero components
+\[
+T_{tt} = \rho, \qquad T_{ii} = p,
+\]
+where $i = x,y,z$. Transform the components of this tensor to spherical polars.
+\end{exercise}
+
+\begin{exercise}
+Consider dust with energy density $\bm{T}$ with components $T^{\mu\nu} = \rho_0 u^\mu u^\nu$.
+\begin{enumerate}
+  \item[(a)] Explain why $\bm{\nabla}\cdot(\rho_0\bm{u}) = 0$.
+  \item[(b)] Show that
+  \[0 = \bm{\nabla}\cdot\bm{T} = u^\mu(\rho_0 u^\nu)_{;\nu} + \rho_0 u^\nu u^{\mu}{}_{;\nu}.\]
+  \item[(c)] Using the result of part~(a), show that the conservation of mass-energy guarantees that the dust particles obey the geodesic equation and hence that dust particles follow geodesic world lines.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+We write an energy-momentum tensor for a particle as
+\[
+T^{\mu\nu}(x) = \int \mathrm{d}\tau\,\frac{m}{\sqrt{-g}}\frac{\mathrm{d}z^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}z^\nu}{\mathrm{d}\tau}\,\delta^{(4)}[x - z(\tau)],
+\]
+where $z(\tau)$ is the world line of the particle parametrized by proper time $\tau$. A useful expression when using this tensor is that for functions $f(x)$ and $g(x)$ we have
+\[
+\int \mathrm{d}x\,\delta[f(x)]\,g(x) = \sum_a \frac{g(x_a)}{|f'(x_a)|},
+\]
+where the sum over $a$ is over all values of $x_a$ that have the property that $f(x_a) = 0$.
+
+Using the tools above, justify the following expressions for the components of the energy-momentum tensor for a swarm of particles in flat space.
+\begin{enumerate}
+  \item[(a)] The momentum density
+  \[T^{\alpha 0}(x) = \sum_n p_n^\alpha(\tau_n)\,\delta^{(3)}[\vec{x} - \vec{z}_n(\tau_n)];\]
+  \item[(b)] The momentum current
+  \[T^{\alpha i}(x) = \sum_n p_n^\alpha(\tau_n)\frac{\mathrm{d}z_n^i(\tau_n)}{\mathrm{d}t}\,\delta^{(3)}[\vec{x} - \vec{z}_n(\tau_n)];\]
+  \item[(c)] The energy-momentum tensor
+  \[T^{\alpha\beta}(x) = \sum_n \frac{p_n^\alpha(\tau_n) p_n^\beta(\tau_n)}{E_n(\tau_n)}\,\delta^{(3)}[\vec{x} - \vec{z}_n(\tau_n)];\]
+  where the index $n$ labels a specific particle and $\tau_n$ solves the equation $z^0(\tau_n) = t$ and $t$ is the coordinate time [i.e.\ particle $n$'s proper time at the coordinate time $t$ that is inputted into the tensor $\bm{T}(x)$ as part of the argument $x$ with components $x^\mu = (t,\vec{x})$].
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+By applying $\bm{\nabla}\cdot\bm{T} = 0$ to the energy-momentum tensor for a single particle in the previous question, show that we obtain the geodesic equation.
+\end{exercise}
+
+\begin{exercise}
+In flat space, define a $(1,1)$ energy-momentum tensor for dust particles as
+\[
+\bm{T}(\cdot,\cdot) = \bm{p} \otimes \tilde{\bm{J}}.
+\]
+This $(1,1)$ object has two slots: one for a 1-form and one for a vector. It has components $T^{\mu}{}_{\nu}$.
+\begin{enumerate}
+  \item[(a)] Find the eigenvalue of this tensor when the velocity eigenvector $\bm{v}$ is inserted. That is, determine the constant $\alpha$ for the equation
+  \[\bm{T}(\cdot,\bm{v}) = \alpha\bm{v}.\]
+  Note that the other three eigenvectors are orthogonal to $\bm{v}$ and therefore in the 3-space we can call $\bm{v}^\perp$. By isotropy these three eigenvectors are degenerate and have some eigenvalue $p$, such that
+  \[\bm{T}(\cdot,\bm{e}_i) = p\bm{e}_i.\]
+  \item[(b)] Show that we can write
+  \[\bm{T}(\tilde{\bm{Y}}, \bm{X}) = -X^{\hat{0}} Y_{\hat{0}}(\rho + p) + X^{\hat{\mu}} Y_{\hat{\mu}} p.\]
+  \item[(c)] Use the result of part~(b) to justify the curved space expression
+  \[T_{\mu\nu} = (\rho + p)v_\mu v_\nu + p g_{\mu\nu}.\]
+  \emph{See the book by Ludvigsen for a discussion of this approach.}
+\end{enumerate}
+\end{exercise}

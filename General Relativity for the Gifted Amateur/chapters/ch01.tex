@@ -17,12 +17,7 @@ Einstein revolutionized our thinking about reality. To appreciate why, let's sta
   \item \emph{Spatial intervals:} Moreover, intervals in space are similarly universal. If you measure the length of a moving train carriage as a passenger you should get the same answer as an observer standing on the station platform.\footnote{It is easier to make the measurement as a passenger on the train (just run a very long tape measure from one end to the other). On the platform, you would need to measure where the front of the moving train and the back of the train are at some simultaneous instant. Harder to do in practice, but perfectly possible in principle. You would naively expect to get the same answer in both cases.} Again, completely self-evident.
 \end{enumerate}
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/fig1_1.tex}
-  \caption{Spacetime diagram for our naive conception of the past, present and future. In particular, the present `now' is represented by a horizontal line.}
-  \label{fig:1.1}
-\end{figure}
+\mfig{figures/tikz/fig1_1.tex}{Spacetime diagram for our naive conception of the past, present and future. In particular, the present `now' is represented by a horizontal line.}{fig:1.1}
 
 These concepts are all intuitively obvious. It was Einstein's particular genius to understand that, amazingly, our `common sense' intuition is at fault and that these supposedly self-evident concepts must be abandoned.
 
@@ -35,12 +30,7 @@ By the start of the twentieth century, physicists were faced with a series of ra
 \end{equation}
 But speed is a relative quantity. A car travels at 50 miles per hour \emph{with respect to the road}. What does light travel with respect to? If you are travelling at speed $c/2$ with respect to a laser which emits a beam of light travelling in opposite direction to you, does the light travel with respect to you at a speed $\frac{c}{2} - (-c) = \frac{3c}{2}$? If you then measured the speed of light to be $\frac{3c}{2}$, how could you reconcile that with Maxwell's equations? Einstein concluded that eqn~\eqref{eq:1.1} was a universal concept and that \emph{the speed of light was the same for all observers} in all inertial reference frames.\footnote{Reminder: An inertial reference frame, or \textbf{inertial frame}, is a reference frame that is not accelerating.} The consequences of this bold assumption on spacetime geometry are far-reaching. Before we get to these, let's start with a review of some notions of ordinary geometry.
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/fig1_2.tex}
-  \caption{The $xy$ plane. The distance between a point $(x,y)$ and the origin is $d$ and is (of course) independent of whether the coordinates used are (a) $x$ and $y$ or (b) the rotated $x'$ and $y'$.}
-  \label{fig:1.2}
-\end{figure}
+\mfig{figures/tikz/fig1_2.tex}{The $xy$ plane. The distance between a point $(x,y)$ and the origin is $d$ and is (of course) independent of whether the coordinates used are (a) $x$ and $y$ or (b) the rotated $x'$ and $y'$.}{fig:1.2}
 
 \begin{example}
 The two-dimensional $xy$ plane is shown in Fig.~\ref{fig:1.2}(a). The point $(x,y)$ is a distance $d = \sqrt{x^2 + y^2}$ from the origin. If we rotate the coordinates [Fig.~\ref{fig:1.2}(b)] so that $x \to x'$ and $y \to y'$, we want this distance to be unchanged, so that $x^2 + y^2 = x'^2 + y'^2$. A linear transform that accomplishes this is given by
@@ -60,12 +50,7 @@ Let's now consider not just space but spacetime. As in the previous example, we 
   \label{eq:1.3}
 \end{equation}
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/fig1_3.tex}
-  \caption{A light source flashes at the origin at $t = 0$ and a spherical wave front, with radius $ct$, expands outward.}
-  \label{fig:1.3}
-\end{figure}
+\mfig{figures/tikz/fig1_3.tex}{A light source flashes at the origin at $t = 0$ and a spherical wave front, with radius $ct$, expands outward.}{fig:1.3}
 
 Let's now consider two points in spacetime\footnote{We refer to points in spacetime as \textbf{events}. An event is something which happens at a particular place and particular time: a photon is emitted, a photon is absorbed, a gun is fired, a balloon bursts. Each event is characterized by a single point in spacetime.} which are separated only by infinitesimal distances but connected by a light pulse, so that\footnote{By $\dd x^2$ we really mean $(\dd x)^2$; but we write this so often the convention is to leave out the brackets to save on notational clutter.}
 \begin{equation}
@@ -114,22 +99,8 @@ A sketch of a spacetime diagram near the origin for this flat spacetime is shown
   \label{eq:1.10}
 \end{equation}
 
-\begin{figure}[htbp]
-  \centering
-  \begin{minipage}[t]{0.52\textwidth}
-    \centering
-    \input{figures/tikz/fig1_4.tex}
-    \caption{A spacetime diagram near the origin, showing points which are spacelike ($\Delta s^2 > 0$) and timelike ($\Delta s^2 < 0$) separated from the origin. The set of points with $\Delta s^2 = 0$ are on the light cone.}
-    \label{fig:1.4}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[t]{0.42\textwidth}
-    \centering
-    \input{figures/tikz/fig1_5.tex}
-    \caption{The $xt$ plane.}
-    \label{fig:1.5}
-  \end{minipage}
-\end{figure}
+\mfig{figures/tikz/fig1_4.tex}{A spacetime diagram near the origin, showing points which are spacelike ($\Delta s^2 > 0$) and timelike ($\Delta s^2 < 0$) separated from the origin. The set of points with $\Delta s^2 = 0$ are on the light cone.}{fig:1.4}
+\mfig{figures/tikz/fig1_5.tex}{The $xt$ plane.}{fig:1.5}
 
 \begin{example}
 Let's see how to transform between inertial frames. We shall deal with the $xt$ plane as shown in Fig.~\ref{fig:1.5}. The point $(x,t)$ is now at an interval $\sqrt{-c^2 t^2 + x^2}$ from the origin. The interval is somewhat like distance in Example~1.1, but the minus sign in the definition will change things. The analogue of rotating the coordinates, mapping $x \to x'$ and $t \to t'$, which preserves the squared interval ($-c^2 t^2 + x^2 = -c^2 t'^2 + x'^2$), is the linear transform given by
@@ -161,22 +132,8 @@ The Lorentz transformation preserves the square of the interval\footnote{In gene
   \item For any two points separated by any \textbf{spacelike interval}, one can find a reference frame\footnote{The proof is straightforward. Setting $\Delta t' = 0$ in eqn~\eqref{eq:1.13} gives $\beta = -c\Delta t/\Delta x$ which only has a sensible solution ($|\beta| < 1$) for spacelike intervals.} for which their separation $\Delta t' = 0$, i.e.\ the two events separated by that interval occur simultaneously. Therefore, one can think of the set of points outside the light cone as an \textbf{extended present}, a region of spacetime which is not causally connected to the origin but is potentially simultaneous to it (in some reference frame). We now realize that our notion of `now' is not a horizontal plane in spacetime as in Fig.~\ref{fig:1.1} but forms everything outside the light cone (see Fig.~\ref{fig:1.6}). Strangely we have access to our past and our future, but it is the extended present, the `now', which we have no access to! Our notions of simultaneity have been dramatically altered.\footnote{We are therefore forced to drop our common-sense points 1 and 2 from the start of the chapter.}
 \end{enumerate}
 
-\begin{figure}[htbp]
-  \centering
-  \begin{minipage}[t]{0.46\textwidth}
-    \centering
-    \input{figures/tikz/fig1_6.tex}
-    \caption{A spacetime diagram in special relativity leads to a notion in which the region of spacetime outside the light cone is an \emph{extended present}.}
-    \label{fig:1.6}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[t]{0.48\textwidth}
-    \centering
-    \input{figures/tikz/fig1_7.tex}
-    \caption{The quantity $\gamma = (1 - \beta^2)^{-1/2}$ as a function of $\beta = v/c$.}
-    \label{fig:1.7}
-  \end{minipage}
-\end{figure}
+\mfig{figures/tikz/fig1_6.tex}{A spacetime diagram in special relativity leads to a notion in which the region of spacetime outside the light cone is an \emph{extended present}.}{fig:1.6}
+\mfig{figures/tikz/fig1_7.tex}{The quantity $\gamma = (1 - \beta^2)^{-1/2}$ as a function of $\beta = v/c$.}{fig:1.7}
 
 \begin{example}
 Spacelike intervals can be measured using rulers. A ruler is a device for measuring a spacelike length $\Delta x$. (Length being the difference in two spatial coordinates evaluated at the same value of the time coordinate.) If the ruler is stationary in frame $S'$ and has length $L$ then it doesn't matter when you measure the location of its two ends. If the ruler is moving then it can still be used to measure distances but it is then critical you measure its two ends \emph{at the same time}. Thus eqn~\eqref{eq:1.13} yields
@@ -236,12 +193,7 @@ where\footnote{Common-sense point 3 must now bite the dust too!} $\gamma(t) = [1
 The ideas from the last example can be used to resolve the famous \textbf{twin paradox}.\footnote{The twin paradox, as we shall see, is only an apparent paradox.} Consider two twins A and B whose clocks are synchronized. Twin A remains on Earth, while twin B is briefly accelerated to speed $v$ and travels to Proxima Centauri at a distance $x^*$ from Earth (journey time $x^*/v$ in A's frame). B then is briefly decelerated and made to return home with velocity $-v$ (arriving home after a total journey time of $2x^*/v$ in A's frame). Both twins age at the same rate, according to their own individual clocks. However, when they meet at the end of B's journey they find that twin A has aged more than twin B. From A's perspective, B's clock runs slow (time dilation), so that one hour experienced by B is $\gamma > 1$ hours for A. But, couldn't B argue that from their perspective it was B that remained stationary and A did all the travelling? The resolution is A and B do not have identical experiences; while A has remained at rest in a single inertial frame, B has not, as the accelerometer in B's spacecraft will have recorded. Thus, there is no paradox because the situations are not symmetric. Because the interval is frame-independent, it suffices to work it out in A's frame (see Fig.~\ref{fig:1.8}). The straight-line path of A yields $\Delta s_{\mathrm{A}}^2 = -c^2(2x^*/v)^2$ corresponding to a total time of $2x^*/v$. The more circuitous path taken by B has two segments, each of which has $\Delta s_{\mathrm{B}}^2 = x^{*2} - c^2(x^*/v)^2 = -c^2(x^*/v\gamma)^2$, leading to a total time interval of $2x^*/v\gamma$, which is indeed a factor of $\gamma$ down from A's time interval (as we deduced from appreciating that B's clocks run slow in A's frame). The fact that B's world line (the path through spacetime) \emph{appears} longer than A's world line in Fig.~\ref{fig:1.8}, and yet takes less time to travel, is all due to the minus sign in the expression for the interval.
 \end{example}
 
-\begin{figure}[htbp]
-  \centering
-  \input{figures/tikz/fig1_8.tex}
-  \caption{A spacetime diagram for the twin paradox.}
-  \label{fig:1.8}
-\end{figure}
+\mfig{figures/tikz/fig1_8.tex}{A spacetime diagram for the twin paradox.}{fig:1.8}
 
 \section{Paths through spacetime}
 
@@ -249,22 +201,8 @@ We have seen that events are points in spacetime, and thus are instantaneous in 
 
 We can now ask a simple question about paths through spacetime: what is the shortest distance between two points? This can be worked out using a technique in mathematics known as the \textbf{calculus of variations} and we review this in the following example for the simple case of usual flat (or Euclidean) space.
 
-\begin{figure}[htbp]
-  \centering
-  \begin{minipage}[t]{0.46\textwidth}
-    \centering
-    \input{figures/tikz/fig1_9.tex}
-    \caption{A path through spacetime.}
-    \label{fig:1.9}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[t]{0.46\textwidth}
-    \centering
-    \input{figures/tikz/fig1_10.tex}
-    \caption{The function $y(x)$ minimizes $I$. We consider small deviations from $y(x)$ given by $y(x) + \epsilon\eta(x)$ (dashed line) where $\eta(x)$ vanishes at $x = a$ and $x = b$ and $\epsilon$ is a small parameter.}
-    \label{fig:1.10}
-  \end{minipage}
-\end{figure}
+\mfig{figures/tikz/fig1_9.tex}{A path through spacetime.}{fig:1.9}
+\mfig{figures/tikz/fig1_10.tex}{The function $y(x)$ minimizes $I$. We consider small deviations from $y(x)$ given by $y(x) + \epsilon\eta(x)$ (dashed line) where $\eta(x)$ vanishes at $x = a$ and $x = b$ and $\epsilon$ is a small parameter.}{fig:1.10}
 
 \begin{example}
 In the calculus of variations, one deals with an integral of the form $I = \int_a^b F(y(x), y'(x), x)\,\dd x$, where $y' = \dd y/\dd x$. We want to find the form of $y(x)$ that minimizes $I$, while ensuring that $y(a)$ and $y(b)$ are fixed (see Fig.~\ref{fig:1.10}). The method assumes that you can make small variations to $y(x)$ by adding a tiny bit of another function to it, so that

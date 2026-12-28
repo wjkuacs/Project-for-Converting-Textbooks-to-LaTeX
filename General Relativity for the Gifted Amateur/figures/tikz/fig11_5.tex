@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=0.95, >=stealth, font=\small]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2.4,0);
+  \coordinate (C) at (3.0,1.8);
+  \coordinate (D) at (0.6,1.8);
+
+  % Parallelogram loop
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+
+  % Corner labels
+  \node[below left=1pt] at (A) {A};
+  \node[below right=1pt] at (B) {B};
+  \node[above right=1pt] at (C) {C};
+  \node[above left=1pt] at (D) {D};
+
+  % Basis vectors along sides
+  \draw[->, thick, blue!70!black] (0.12,0.12) -- (0.95,0.12) node[midway, above=0pt] {$\bm{e}_1$};
+  \draw[->, thick, blue!70!black] (2.25,0.15) -- (2.68,1.40) node[midway, left=1pt] {$\bm{e}_2$};
+
+  % Side lengths
+  \draw[<->, thin] (0,-0.32) -- (2.4,-0.32) node[midway, below] {$\delta a$};
+  \draw[<->, thin] (2.78,-0.02) -- (3.32,1.68) node[midway, right=1pt] {$\delta b$};
+
+  % Initial vector V and transported final vector V + delta V at A
+  \draw[->, very thick, red!75!black] (A) -- (0.05,1.25) node[right=1pt] {$\bm{V}$};
+  \draw[->, very thick, dashed, red!75!black] (A) -- (-0.42,1.12);
+  \draw[->, thick, green!45!black] (0.05,1.25) -- (-0.42,1.12) node[midway, above=1pt] {$\delta\bm{V}$};
+\end{tikzpicture}

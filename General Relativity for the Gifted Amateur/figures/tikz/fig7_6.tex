@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Curve parametrized by lambda
+  \draw[very thick] plot[smooth] coordinates {(0,1.05) (0.55,0.92) (1.35,0.52) (2.35,0.18) (3.25,0.05)};
+  % Ticks
+  \coordinate (L0) at (0.35, 0.98);
+  \coordinate (Le) at (0.78, 0.80);
+  \coordinate (L1) at (1.80, 0.35);
+  \coordinate (L2) at (2.85, 0.08);
+  \fill (L0) circle (0.045) node[below left, font=\scriptsize] {$\lambda_0$};
+  \fill (Le) circle (0.045) node[below, font=\scriptsize] {$\lambda_0 + \epsilon$};
+  \draw[thick] (1.77, 0.27) -- (1.83, 0.43);
+  \node[below, font=\scriptsize] at (L1) {$\lambda_0 + 1$};
+  \draw[thick] (2.82, 0.00) -- (2.88, 0.16);
+  \node[below, font=\scriptsize] at (L2) {$\lambda_0 + 2$};
+  % Vector v(lambda_0)
+  \draw[thick, blue!70!black, ->] (L0) -- ++(0.32, 0.78) node[left, black, font=\scriptsize] {$\bm{v}(\lambda_0)$};
+  % Vector v(lambda_0 + eps)
+  \draw[thick, red!70!black, ->] (Le) -- ++(0.75, 0.82) node[right, black, font=\scriptsize] {$\bm{v}(\lambda_0 + \epsilon)$};
+  % Parallel transported v(lambda_0 + eps) at lambda_0
+  \draw[thick, dashed, red!70!black, ->] (L0) -- ++(0.75, 0.82) node[above, black, font=\scriptsize] {$\bm{v}(\lambda_0 + \epsilon)_{\text{parallel transport to }\lambda_0}$};
+  % Difference vector delta v
+  \draw[thick, green!50!black, ->] (0.67, 1.76) -- (1.10, 1.80) node[midway, below, black, font=\scriptsize] {$\delta\bm{v}$};
+\end{tikzpicture}

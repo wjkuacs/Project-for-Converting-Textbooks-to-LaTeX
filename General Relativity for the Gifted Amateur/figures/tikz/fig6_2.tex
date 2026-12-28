@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % (a) Uniform gravitational field
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=east, font=\small] at (-0.85, 1.45) {(a)};
+    \draw[thick, fill=white] (-0.45, 1.25) circle (0.14);
+    \draw[thick, fill=white] (0.45, 1.25) circle (0.14);
+    \draw[very thick, blue!70!black, ->] (-0.45, 1.11) -- (-0.45, 0.52);
+    \draw[very thick, blue!70!black, ->] (0.45, 1.11) -- (0.45, 0.52);
+    \fill[gray!40] (-1.05, -0.35) rectangle (1.05, 0.15);
+    \draw[thick] (-1.05, 0.15) -- (1.05, 0.15);
+  \end{scope}
+
+  % (b) Spherical planet inhomogeneous field (tidal convergence)
+  \begin{scope}[shift={(4.4,0)}]
+    \node[anchor=east, font=\small] at (-0.85, 1.45) {(b)};
+    \draw[thick, fill=white] (-0.45, 1.25) circle (0.14);
+    \draw[thick, fill=white] (0.45, 1.25) circle (0.14);
+    \draw[very thick, red!70!black, ->] (-0.45, 1.11) -- (-0.28, 0.52);
+    \draw[very thick, red!70!black, ->] (0.45, 1.11) -- (0.28, 0.52);
+    \fill[gray!40] (-1.15, -0.35) arc (145:35:1.40) -- cycle;
+    \draw[thick] (-1.15, -0.35) arc (145:35:1.40);
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,382 @@
+\chapter{Riemann curvature and the Ricci tensor}
+\label{ch:riemann-ricci}
+
+From the point of view of general relativity, humans are condemned to be trapped in spacetime. We cannot, for example, lift ourselves out of spacetime and look at its structure from the outside, by embedding it in some higher dimensional space. If gravitation is manifested in terms of the curvature of spacetime then how are we to measure, understand and explain this curvature? Of course humans have experienced a similar problem before: the surface of the Earth is a two-dimensional space and there are several means of working out that the Earth is, to a good approximation, a spherical ball.\footnote{Our problem in finding the curvature of spacetime is more acute, of course, since we can't use any method analogous to noting the change in elevation of distant stars to work out the nature of the curvature.}
+
+Carl Friedrich Gauss made some of the most significant progress in finding that there was a way to convert measurements of distances, made by an observer trapped on a two-dimensional surface, into an objective description of the curvature of that space. However, Bernhard Riemann\footnote{G.~F.~Bernhard Riemann (1826--1866).} was engaged in an even more ambitious programme to evaluate the curvature of higher dimensional spaces. He solved the problem in 1854 and introduced a mathematical description that would be built up by Christoffel, Ricci, Levi-Civita and others. It is this description that was incorporated into physics by Einstein. Riemann's description of curvature is encoded into a tensor $\bm{R}$. We shall see that a non-zero $\bm{R}$ is the sure-fire way of telling mathematically that a spacetime is truly curved.\footnote{The motion of particles in curved spacetime is often described in terms of a rubber sheet model. This involves picturing space (in two dimensions) as being akin to an elastic sheet. Massive objects make indentations in the sheet and so all objects have their motion affected by having to negotiate these indentations as they move around. Although useful as a picture, it should also be kept in mind that this model describes the curvature of \emph{space} and not \emph{spacetime}. In some cases (such as the precession of the orbit of a planet around a star), the metric component describing the timelike variable has a larger effect on the corrections to Newtonian motion than those relating to the spatial coordinates. The combined effect is therefore certainly a spacetime one. This is another manifestation of the feature that space and time are inextricably linked in relativity.}
+
+\section{What is curvature?}
+
+Euclid's fifth postulate, known as the parallel postulate, may be paraphrased as saying that parallel lines always remain parallel. Euclid did not prove this, which is why it remained a postulate. It turns out only to be the case in flat space.
+
+\begin{grtip}[Euclid's postulates]
+\begin{itemize}
+  \item[I:] A straight line segment can be drawn joining any two points.
+  \item[II:] Any straight line segment can be extended indefinitely in a straight line.
+  \item[III:] Given any straight line segment, a circle can be drawn having the segment as radius and one endpoint as centre.
+  \item[IV:] All right angles are congruent.
+  \item[V:] If two lines are drawn which intersect a third in such a way that the sum of the inner angles on one side is less than two right angles, the two lines inevitably must intersect each other on that side if extended far enough. This postulate is equivalent to the parallel postulate.
+\end{itemize}
+\end{grtip}
+
+The surface of a cylinder appears curved, but this curvature is \emph{extrinsic}: we can recreate (or wrap) the curved surface of the cylinder using a flat piece of paper with two of its opposite edges identified. We can therefore unravel the cylinder, turning it into a flat plane. Parallel lines on a cylindrical surface never meet, therefore, as they are equivalent to parallel lines on the flat plane. The sphere is different, its curvature is \emph{intrinsic}: it is impossible to wrap the sphere in a flat piece of paper in the way that we did the cylinder. Parallel lines on the surface of a sphere don't remain parallel; they eventually meet.
+
+Curved surfaces can be classified in terms of the paths of such parallel lines. On a flat surface parallel lines remain parallel. On a surface with positive curvature initially parallel lines converge; on a surface with negative curvature they diverge (Fig.~\ref{fig:11.1}). An example of a surface with positive curvature is the surface of a sphere; surfaces with negative curvature can be thought of as being saddle-like.
+
+\mfig{figures/tikz/fig11_1.tex}{Geodesic deviation. In a curved spacetime, particles fall along geodesics that are parallel at some point in spacetime. Extending the paths into the future and past, the world lines of the particles meet if the space is positively curved.}{fig:11.1}
+
+There are two simple ways of telling whether curvature is intrinsic or extrinsic. The first, motivated by the discussion so far, is to set two free, spatially separated particles moving parallel. If the space is intrinsically curved, the particles' paths will deviate from parallelism. This effect, shown in Fig.~\ref{fig:11.1}, is known as \textbf{geodesic deviation}.
+
+The second method is to parallel transport a vector in a closed loop. If the space has intrinsic curvature, then the vector will rotate. If the space has extrinsic curvature, there will be no change in direction. The rotation is most easily seen by examining parallel transport on the surface of a sphere as shown in Fig.~\ref{fig:11.2}.
+
+\mfig{figures/tikz/fig11_2.tex}{Transporting a vector around a closed loop on the surface of a sphere. The vector rotates as a result of the intrinsic curvature of the spherical surface.}{fig:11.2}
+
+In summary, to measure the amount of curvature present we choose one of the two methods: (i)~identify a fiducial geodesic and compare it to another geodesic whose tangent vector was originally parallel. The extent of the deviation tells us the amount by which the space is curved. (ii)~Take a vector and parallel transport it around a loop in spacetime. The amount by which the vector changes its direction provides a measure of curvature. As we shall show, these two methods both provide the same measure of curvature: the components of the \textbf{Riemann curvature tensor} $\bm{R}$.
+
+The ultimate source of curvature is the metric field. We saw in the previous chapters how the connection coefficients were derived from the first derivatives of the components of the metric (with the rule of thumb expression $\boxed{\partial g} \to \boxed{\Gamma}$). The Riemann curvature tensor is built from the first and second derivatives of the metric and so we have the rule of thumb
+\begin{equation}
+\boxed{\partial g} + \boxed{\partial^2 g} \to \boxed{R}.
+\end{equation}
+This leads us to expect that the components of this tensor can also be written in terms of the connection coefficients and their derivatives (i.e.\ $\boxed{\Gamma} + \boxed{\partial\Gamma} \to \boxed{R}$), which, as we shall see, turns out to be the case.
+
+\section{Tidal forces}
+
+The simplest gravitating system might be expected to have a static metric, completely independent of time. This might represent the geometry around a star. Such a geometry would allow us to identify a static frame of reference (i.e.\ the rest frame of the star). We could then perform experiments in which we placed a single particle at rest in this frame and watched to see if it started accelerating. This would allow us to identify a gravitational field. However, this is not a good description of our Universe, where the principles of relativity teach us that it is not generally possible to identify a static frame against which to identify acceleration. We saw that taking relativity into account leads to the equivalence principle, telling us that from the motion of a single particle we cannot tell the difference between acceleration due to a choice of coordinates and acceleration due to spacetime curvature. The best we can do is to examine the relative motion of two particles.
+
+Let's briefly return to the world of Newtonian gravity and discuss geodesic deviation in this limit. Consider a spherical cluster of test particles falling towards the Earth. Each particle moves on a straight line through the Earth's centre, but those that are closer fall faster than those further away, owing to the greater force for the closer particles. As a result of the motion, the sphere won't remain spherical, but will be distorted into an ellipse of the same volume.\footnote{We prove this statement about the volume staying constant at the end of this section.} In the rest frame of an observer falling with the particles, the forces that cause the change to the shape of bodies in a gravitational field are known as \textbf{tidal forces}. They are illustrated in Fig.~\ref{fig:11.3}.
+
+\mfig{figures/tikz/fig11_3.tex}{Tidal forces. (a)~The forces on a cloud of particles surrounding an observer that are falling towards the Earth, shown in the Earth's rest frame. (b)~The same forces in the rest frame of the observer.}{fig:11.3}
+
+\begin{example}
+Consider a cloud of dust particles that are initially spherical, that are released in the vicinity of a gravitating mass. Newton's second law gives us the equation of motion for each particle in a gravitational potential $\Phi(\vec{x}) = -GM/|\vec{x}|$ (temporarily relaxing our rules on balanced up and down tensor components):
+\begin{equation}
+m\frac{\mathrm{d}^2 x^i}{\mathrm{d}t^2} = -m\frac{\partial \Phi(\vec{x})}{\partial x^i}.
+\end{equation}
+We imagine the trajectories of two particles in the cloud, shown in Fig.~\ref{fig:11.4}, with a vector $\vec{s}(t) = \vec{y}(t) - \vec{x}(t)$ stretching between them. (The connecting vector is assumed small compared to the distance from the gravitating mass in what follows.) We can take the difference in their equations of motion:
+\begin{align}
+\left(\frac{\mathrm{d}^2 y^i}{\mathrm{d}t^2} - \frac{\mathrm{d}^2 x^i}{\mathrm{d}t^2}\right) &= -\frac{\partial\Phi(\vec{y})}{\partial x^i} + \frac{\partial\Phi(\vec{x})}{\partial x^i} \nonumber\\
+  &= -\frac{\partial\Phi(\vec{x} + \vec{s})}{\partial x^i} + \frac{\partial\Phi(\vec{x})}{\partial x^i} \nonumber\\
+  &\approx -\frac{\partial^2\Phi(\vec{x})}{\partial x^i\partial x^j} s^j.
+\end{align}
+Define a tensor with components $R^i{}_j = R_{ij} = \frac{\partial^2\Phi(\vec{x})}{\partial x^i\partial x^j}$, leading to the equation of motion of the components of the deviation vector:
+\begin{equation}
+\frac{\mathrm{d}^2 s^i}{\mathrm{d}t^2} = -R^i{}_j s^j.
+\label{eq:11.4}
+\end{equation}
+Let's examine the case where the particle starts with $\vec{x} = (0,0,z)$, and falls towards a planet whose centre is the origin. The tensor $R^i{}_j$ may be evaluated, giving
+\begin{equation}
+R^i{}_j = \frac{GM}{z^3}
+\begin{pmatrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & -2
+\end{pmatrix}.
+\end{equation}
+The cloud becomes elongated along $z$, because $\frac{\mathrm{d}^2 s^z}{\mathrm{d}t^2} = 2\frac{GM}{z^3} s^z$. The cloud is compressed along $x$ and $y$, because $\frac{\mathrm{d}^2 s^i}{\mathrm{d}t^2} = -\frac{GM}{z^3} s^i$ for $i = x$ and $y$.
+\end{example}
+
+\mfig{figures/tikz/fig11_4.tex}{Particles falling in a Newtonian potential, with separation vector $\vec{s}$.}{fig:11.4}
+
+After this discussion of Newtonian mechanics, we turn to relativistic gravitation. We use the same strategy, but this time using the Riemann tensor $\bm{R}$. The technique is, once again, to assess the geodesic deviation. We identify some freely falling particle on a fiducial geodesic and note its 4-velocity $\bm{u}$. We compare the geodesic of a different freely falling particle on a different geodesic, whose velocity was originally parallel to the fiducial one. The separation of the two geodesics is $\bm{\xi}$. If there's curvature present then $\bm{\xi}$ will accelerate. The equation of motion for the separation vector is\footnote{This equation is discussed in detail in Chapter~35 where it is justified more thoroughly and compared against the parallel transport method discussed in the chapter.}
+\begin{equation}
+\frac{\mathrm{D}^2\bm{\xi}}{\mathrm{d}\tau^2} + \bm{R}(\cdot, \bm{u}, \bm{\xi}, \bm{u}) = 0.
+\end{equation}
+The $(1,3)$ tensor $\bm{R}(\cdot,\cdot,\cdot,\cdot)$ is the key object for assessing curvature. Filling the latter three slots with vectors as shown above gives rise to a $(1,0)$ object (i.e.\ a vector) that measures the relative acceleration of the geodesics. If $\bm{R} = 0$ (that is, its components vanish) then space is flat. If the components aren't zero then we are able to say that the space is curved.\footnote{The components of the Riemann tensor in the orthonormal frame are of order $R \sim 1/L^2$, where $L$ is a characteristic length scale of curvature.}
+
+We shall return to the use of geodesic deviation at the end of the chapter. As a measure of curvature it is conceptually clear, but computations rely on some mathematical tricks we haven't yet encountered. In the next section we make use of the other approach, parallel transport around a loop, in order to obtain an explicit form of the tensor $\bm{R}$.
+
+\begin{example}
+Proof that the volume of the cluster of particles is constant as it deforms. Recall that we can write Coulomb's law for the electrostatic force between charges and justify Gauss' law for the divergence of the $\vec{E}$-field from charge density $\rho_{\mathrm{c}}$, which reads $\vec{\nabla}\cdot\vec{E} = \rho_{\mathrm{c}}/\varepsilon_0$. In the same way, we can write a differential equation relating the gravitational field\footnote{Defined by $\vec{F} = m\vec{g}$, where $\vec{F}$ is the gravitational force on a particle with mass $m$.} $\vec{g}$ to a density of matter $\rho$, which reads $\vec{\nabla}\cdot\vec{g} = -4\pi G\rho$. In integral form, this is written as
+\begin{equation}
+\int \vec{g}\cdot\mathrm{d}\vec{S} = -4\pi G M,
+\end{equation}
+where $M$ is the total mass in a volume bounded by the closed surface with area vector $\vec{S}$. In words, this expression says that the strength of the gravitational field is given by the mass inside the surface $\vec{S}$. If, instead of $\vec{g}$ we use the potential $\Phi$, via $\vec{g} = -\vec{\nabla}\Phi$, then we obtain Poisson's equation\footnote{See Section~0.4.} for gravitational fields,
+\begin{equation}
+\vec{\nabla}^2\Phi = 4\pi G\rho.
+\end{equation}
+We can use this expression to justify the claim that a sphere of test particles falling towards the Earth does not change its volume. Note first that $\nabla^2\Phi$ is the sum of eigenvalues of the matrix $\frac{\partial^2\Phi}{\partial x^i\partial x^j}$ that we considered above. We can then use the intervals $s^i$ from the previous example to build a small sphere of particles. We then have, as a result of our expression $\ddot{s}^i = -\frac{\partial^2\Phi}{\partial x^i\partial x^j} s^j$, that the second time derivative of the volume of the sphere of particles is determined by the density $\rho$ of matter inside the sphere. Therefore, a sphere of free particles falling towards the Earth forms an ellipsoid of the same volume as the original sphere, as there is (always) no gravitating mass inside the sphere. (If, on the other hand, we built a large sphere around the Earth, we would expect the sphere to reduce its volume as the particles fell towards the Earth.)
+\end{example}
+
+\section{Riemann curvature}
+
+Although geodesic deviation provides a physical and intuitive means of working out if space is curved, there is a mathematically simpler\footnote{It is slightly simpler in terms of computational sophistication, but significantly more tedious.} method of determining the form of the Riemann tensor, involving the parallel transport of a vector. Recall that parallel transport is a method to work out how a vector changes due to the change in the underlying coordinate system. This isn't curvature necessarily; we may just be using a hopelessly complicated coordinate system. In order to work out if a spacetime is truly curved, we recall the fate of a vector parallel transported on a spherical surface from Fig.~\ref{fig:11.2}. We can see from this figure the effect of parallel transportation around a closed loop: the vector \emph{rotates}. This is a smoking gun, telling us that the surface is truly curved. If it were not, the vector would point in the same direction after parallel transport. In order to assess the curvature of a spacetime we shall follow the same procedure and move a 4-vector in an infinitesimal loop to see if its direction changes. If it does, we will be able to identify the intrinsic curvature of the spacetime.
+
+\mfig{figures/tikz/fig11_5.tex}{Transporting a vector around an infinitesimal closed loop.}{fig:11.5}
+
+So let's be specific and take a vector $\bm{V}$ and move it round a closed, infinitesimal parallelogram formed by vectors $\delta a\,\bm{e}_1$ and $\delta b\,\bm{e}_2$, where $\delta a$ and $\delta b$ are (small) constants (see Fig.~\ref{fig:11.5}). The idea is that we track the change in a component of $\bm{V}$ as follows:
+\begin{align}
+\delta V^\alpha &=
+\begin{pmatrix}
+\text{Change in } V^\alpha \text{ transported along } \delta a\,\bm{e}_1,\\
+\text{then } \delta b\,\bm{e}_2,\; \text{then } -\delta a\,\bm{e}_1,\; \text{then } -\delta b\,\bm{e}_2
+\end{pmatrix} \nonumber\\
+&=
+\begin{pmatrix}
+\text{Measure of the curvature}\\
+\text{of spacetime}
+\end{pmatrix}_\mu V^\mu \,\delta a\,\delta b.
+\end{align}
+This measure of curvature is, once again, supplied by the components of the Riemann tensor $\bm{R}(\cdot,\cdot,\cdot,\cdot)$. How does this work? In the preceding equation, we have made the deceptively simple, but mathematically significant, claim that the right-hand side of the equation is linear in the sides of the parallelogram $\delta a$ and $\delta b$. It is this that enables us to identify the part in brackets as the components of a tensor (i.e.\ a linear slot-machine object). To show that this is the case, we will dive ahead and use this method to derive an expression for the curvature tensor.
+
+\begin{example}
+We start with the vector at position $A$, with coordinates $(a,b)$ and parallel transport it along $\bm{e}_1$ to position $B$. Parallel transport along $\bm{e}_1$ implies $\nabla_{\bm{e}_1}\bm{V} = 0$, so we must have
+\begin{equation}
+\frac{\partial V^\alpha}{\partial x^1} = -\Gamma^{\alpha}{}_{1\beta} V^\beta.
+\label{eq:11.10}
+\end{equation}
+At position $B$, the vector has components
+\begin{align}
+V^\alpha(B) &= V^\alpha(A) + \int_A^B \mathrm{d}x^1 \frac{\partial V^\alpha}{\partial x^1} \nonumber\\
+  &= V^\alpha(A) - \int_{x^2=b} \mathrm{d}x^1\,\Gamma^{\alpha}{}_{1\beta} V^\beta.
+\end{align}
+We repeat, transporting to points $C$ and $D$ and back to $A$:\footnote{The notation here records the constant coordinate, rather than the limits of the integral.}
+\begin{align}
+V^\alpha(C) &= V^\alpha(B) - \int_{x^1=a+\delta a} \mathrm{d}x^2\,\Gamma^{\alpha}{}_{2\beta} V^\beta, \nonumber\\
+V^\alpha(D) &= V^\alpha(C) + \int_{x^2=b+\delta b} \mathrm{d}x^1\,\Gamma^{\alpha}{}_{1\beta} V^\beta, \nonumber\\
+V^\alpha(A_{\text{final}}) &= V^\alpha(D) + \int_{x^1=a} \mathrm{d}x^2\,\Gamma^{\alpha}{}_{2\beta} V^\beta.
+\end{align}
+The net change $\delta V^\alpha$ going round the loop is, therefore,
+\begin{align}
+\delta V^\alpha &= V^\alpha(A_{\text{final}}) - V^\alpha(A_{\text{initial}}) \nonumber\\
+  &= \int_{x^1=a} \mathrm{d}x^2\,\Gamma^{\alpha}{}_{2\beta} V^\beta - \int_{x^1=a+\delta a} \mathrm{d}x^2\,\Gamma^{\alpha}{}_{2\beta} V^\beta \nonumber\\
+  &\quad + \int_{x^2=b+\delta b} \mathrm{d}x^1\,\Gamma^{\alpha}{}_{1\beta} V^\beta - \int_{x^2=b} \mathrm{d}x^1\,\Gamma^{\alpha}{}_{1\beta} V^\beta.
+\end{align}
+Collecting terms and expanding to lowest order, we obtain
+\begin{align}
+\delta V^\alpha &\approx -\int_b^{b+\delta b} \mathrm{d}x^2\,\delta a \frac{\partial}{\partial x^1}\bigl(\Gamma^{\alpha}{}_{2\beta} V^\beta\bigr) + \int_a^{a+\delta a} \mathrm{d}x^1\,\delta b \frac{\partial}{\partial x^2}\bigl(\Gamma^{\alpha}{}_{1\beta} V^\beta\bigr) \nonumber\\
+  &\approx \delta a\,\delta b \left[ -\frac{\partial}{\partial x^1}\bigl(\Gamma^{\alpha}{}_{2\beta} V^\beta\bigr) + \frac{\partial}{\partial x^2}\bigl(\Gamma^{\alpha}{}_{1\beta} V^\beta\bigr) \right].
+\end{align}
+Finally, replacing the derivatives of $V^\alpha$ using eqn~\eqref{eq:11.10}, we obtain
+\begin{equation}
+\delta V^\alpha \approx \delta a\,\delta b \left[ \frac{\partial\Gamma^{\alpha}{}_{1\beta}}{\partial x^2} - \frac{\partial\Gamma^{\alpha}{}_{2\beta}}{\partial x^1} + \Gamma^{\alpha}{}_{2\sigma}\Gamma^{\sigma}{}_{1\beta} - \Gamma^{\alpha}{}_{1\sigma}\Gamma^{\sigma}{}_{2\beta} \right] V^\beta.
+\end{equation}
+\end{example}
+
+The change in the vector $\bm{V}$ can be summarized as
+\begin{align}
+\delta V^\alpha &=
+\begin{pmatrix}
+\text{Change in } V^\alpha \text{ transported along } \delta a\,\bm{e}_\nu,\\
+\text{then } \delta b\,\bm{e}_\mu,\; \text{then } -\delta a\,\bm{e}_\nu,\; \text{then } -\delta b\,\bm{e}_\mu
+\end{pmatrix} \nonumber\\
+&= \left[ \frac{\partial\Gamma^{\alpha}{}_{\nu\beta}}{\partial x^\mu} - \frac{\partial\Gamma^{\alpha}{}_{\mu\beta}}{\partial x^\nu} + \Gamma^{\alpha}{}_{\mu\sigma}\Gamma^{\sigma}{}_{\nu\beta} - \Gamma^{\alpha}{}_{\nu\sigma}\Gamma^{\sigma}{}_{\mu\beta} \right] V^\beta\,\delta a\,\delta b.
+\end{align}
+As claimed, the part in the brackets depends linearly on the sides of the parallelogram $\delta a$ and $\delta b$. This enables us to define the \textbf{Riemann curvature tensor}, a $(1,3)$ tensor $\bm{R}(\cdot,\cdot,\cdot,\cdot)$ with components\footnote{Equation~\eqref{eq:11.19} has the dubious distinction of being one of the most important equations in this subject that it is useful to remember. A helpful aide-m\'emoire that is often employed is to use the matrix form:
+\[R^\bullet{}_{\bullet\mu\nu} = \partial_\mu \Gamma^\bullet{}_{\nu\bullet} - \partial_\nu \Gamma^\bullet{}_{\mu\bullet} + [\Gamma^\bullet{}_{\mu\bullet}, \Gamma^\bullet{}_{\nu\bullet}],\]
+where square brackets denote a commutator ($[A,B] = AB - BA$). For example, in two dimensions we have
+\[\Gamma^\bullet{}_{\mu\bullet} = \begin{pmatrix} \Gamma^1{}_{\mu 1} & \Gamma^1{}_{\mu 2} \\ \Gamma^2{}_{\mu 1} & \Gamma^2{}_{\mu 2} \end{pmatrix}.\]
+The matrix notation then allows the products of the connection coefficients to be computed using matrix algebra.}
+\begin{equation}
+R^{\alpha}{}_{\beta\mu\nu} = \left[ \frac{\partial\Gamma^{\alpha}{}_{\nu\beta}}{\partial x^\mu} - \frac{\partial\Gamma^{\alpha}{}_{\mu\beta}}{\partial x^\nu} + \Gamma^{\alpha}{}_{\mu\sigma}\Gamma^{\sigma}{}_{\nu\beta} - \Gamma^{\alpha}{}_{\nu\sigma}\Gamma^{\sigma}{}_{\mu\beta} \right].
+\label{eq:11.19}
+\end{equation}
+
+\begin{example}
+Recall for the weak gravitational field metric $\mathrm{d}s^2 = -(1 + 2\Phi)\mathrm{d}t^2 + (\mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2)$ we had non-zero connection coefficients
+\begin{equation}
+\Gamma^i{}_{tt} = \frac{\partial\Phi}{\partial x^i}.
+\end{equation}
+Plugging in, we find that the only non-zero components of $\bm{R}$ are given by\footnote{Strictly we should write the final term on the right as $\frac{\partial^2\Phi}{\partial x^j\partial x^k} g^{ki}$ if we were being fussy about tensor components.}
+\begin{equation}
+R^i{}_{tjt} = \frac{\partial\Gamma^i{}_{tt}}{\partial x^j} = \frac{\partial^2\Phi}{\partial x^j\partial x^i}.
+\end{equation}
+These are identical to the components that we identified earlier in the chapter in eqn~\eqref{eq:11.4}.
+\end{example}
+
+We stress finally that the curvature tensor is built from connection coefficients and the connection coefficients are derived from the metric. The metric is the source of curvature.
+
+\section{Symmetries of the Riemann tensor}
+
+The Riemann tensor is a vitally important object in general relativity. The tensor has a number of important symmetries.\footnote{By `symmetries' here we mean cases where components are, within a sign change, identical to other components. These mean we have to search for fewer distinct components of the tensor to characterize the curvature of spacetime. This is especially important for a $(1,3)$ tensor like $\bm{R}$, since it potentially has $4^4 = 256$ different components in $(3+1)$-dimensional spacetime in the absence of symmetry.} Let's now find these. We'll consider the all-down index version of $\bm{R}$, achieved by saying $R_{\alpha\beta\gamma\delta} = g_{\alpha\mu} R^{\mu}{}_{\beta\gamma\delta}$.
+
+\begin{example}
+The important local flatness theorem tells us it is always possible to find a local inertial frame (LIF) coordinate system such that the metric is identical to the Minkowski metric and the first derivative of the metric field vanishes at a point $\mathcal{P}$. We can therefore work at this point $\mathcal{P}$ where, as a consequence, the connection vanishes such that $\Gamma^{\mu}{}_{\alpha\beta}(x = \mathcal{P}) = 0$. However, the derivatives of the connection do not vanish (since local flatness certainly does not imply the vanishing of the second derivatives of the metric field). Therefore, the Riemann tensor has components given by the derivatives of the connections only. These can, in turn, be expressed as derivatives of the metric components, with the result that, in the LIF,\footnote{In a general coordinate frame, $\bm{R}$ can be computed more directly as follows:
+\[R_{\alpha\beta\mu\nu} = \frac{1}{2}(g_{\alpha\nu,\beta\mu} - g_{\alpha\mu,\beta\nu} + g_{\beta\mu,\alpha\nu} - g_{\beta\nu,\alpha\mu}) + g_{\sigma\rho}(\Gamma^{\sigma}{}_{\beta\mu}\Gamma^{\rho}{}_{\alpha\nu} - \Gamma^{\sigma}{}_{\beta\nu}\Gamma^{\rho}{}_{\alpha\mu}).\]
+We'll have little need to apply this expression in anger, but it's comforting to know that it exists. Note that the symmetries apply to both frames.}
+\begin{equation}
+R_{\hat{\mu}\hat{\nu}\hat{\alpha}\hat{\beta}} = \frac{1}{2}\left(\frac{\partial^2 g_{\hat{\alpha}\hat{\nu}}}{\partial x^{\hat{\beta}}\partial x^{\hat{\mu}}} - \frac{\partial^2 g_{\hat{\alpha}\hat{\mu}}}{\partial x^{\hat{\beta}}\partial x^{\hat{\nu}}} + \frac{\partial^2 g_{\hat{\beta}\hat{\mu}}}{\partial x^{\hat{\alpha}}\partial x^{\hat{\nu}}} - \frac{\partial^2 g_{\hat{\beta}\hat{\nu}}}{\partial x^{\hat{\alpha}}\partial x^{\hat{\mu}}}\right).
+\label{eq:11.23}
+\end{equation}
+This equation, built from the symmetric metric tensor $\bm{g}$, makes the symmetries of the curvature tensor $\bm{R}$ manifest.
+\end{example}
+
+By considering eqn~\eqref{eq:11.23} we can identify the symmetries of $R_{\mu\nu\alpha\beta}$: swapping indices within the first pair $(\mu\nu)$ or second pair $(\alpha\beta)$ results in picking up a minus sign, so we have\footnote{The symmetries mean that $R_{\mu\mu\mu\mu} = R_{\mu\mu\nu\sigma} = R_{\mu\nu\sigma\sigma} = 0$.}
+\begin{align}
+R_{\alpha\beta\gamma\delta} &= -R_{\beta\alpha\gamma\delta}, \nonumber\\
+R_{\alpha\beta\gamma\delta} &= -R_{\alpha\beta\delta\gamma}, \nonumber\\
+R_{\alpha\beta\gamma\delta} &= +R_{\gamma\delta\alpha\beta}.
+\end{align}
+In words, these say that swapping within the first or second pair of indices yields a minus sign; swapping both pairs together does not. We also can check that we have a cyclic identity:
+\begin{equation}
+R_{\alpha\beta\gamma\delta} + R_{\alpha\delta\beta\gamma} + R_{\alpha\gamma\delta\beta} = 0.
+\end{equation}
+
+One consequence of these symmetries is on the makeup of the Riemann tensor. At first glance, it looks like the $\bm{R}$ tensor in $N$ dimensions has $N^4$ components. However, these symmetries of the tensor strongly restrict the number of degrees of freedom, so that (as we will prove in Chapter~35) there are only $N^2(N^2 - 1)/12$ independent components. We have for $R_{\mu\nu\alpha\beta}$ that the number of independent components is as follows:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Dimensions & 1 & 2 & 3 & 4 \\
+\midrule
+Independent components & 0 & 1 & 6 & 20 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Some immediate consequences are considered in the following example.
+
+\begin{example}
+In one dimension, there is always a coordinate transformation that reduces the metric on a line to the Euclidean form. There is never any curvature.\footnote{The one-dimensional example is trivial because it has no intrinsic curvature. You can of course embed a one-dimensional space and curve it by tying it into a knot, but that curvature is extrinsic; the one-dimensional space is always isometric to the straight line. Things are more interesting in two dimensions: an ant confined to the surface of a large ball only knows it is living in a curved space if it goes for a walk around a closed loop, parallel transports a vector around its walk, and compares the result on returning to its initial position. Closed-loop walks are not possible in one dimension.} In two dimensions we have a single non-zero component of $\bm{R}$. According to the symmetries, this must be $R_{1212}$.
+\end{example}
+
+\section{The Ricci tensor and Ricci scalar}
+
+Once we have the Riemann tensor $\bm{R}$ and its symmetries, we can build simpler tensors that turn out to be central to the Einstein equation, linking the curvature and the matter field in the Universe. It is perhaps to be expected in a tensor theory of nature that it is full of $(2,0)$ and $(0,2)$ tensors, but very few $(1,3)$ tensors. To build a $(0,2)$ tensor from a $(1,3)$ tensor, the simplest operation is to contract\footnote{A contraction is an operation on a tensor that involves setting an upstairs index equal to a downstairs one and summing. The result is to reduce the number of indices by two.} over two indices. The symmetries constrain the possible choices, with the result that the \textbf{Ricci tensor}\footnote{Gregorio Ricci-Curbastro (1853--1925). The Ricci tensor is one of the few important tensors to which we do not assign a bold symbol. The reason is that it does not appear in the field theory of gravity alone, but in a so-called trace-reversed form $R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R$, where $R$ is the Ricci scalar (the trace over $R_{\mu\nu}$, see below). These are the components of the Einstein tensor $\bm{G}$, which is the quantity given a bold symbol. Some texts do not follow this convention and assign the Ricci tensor a bold symbol such as $\mathbf{Ri}$.} is the $(0,2)$-valent tensor with components
+\begin{align}
+R_{\nu\beta} &= R^{\mu}{}_{\nu\mu\beta} \nonumber\\
+  &= R^{0}{}_{\nu 0\beta} + R^{1}{}_{\nu 1\beta} + R^{2}{}_{\nu 2\beta} + R^{3}{}_{\nu 3\beta}.
+\end{align}
+The symmetries of $\bm{R}$ imply that the Ricci tensor is symmetric, such that $R_{\mu\nu} = R_{\nu\mu}$. We can now make a further contraction, and turn the Ricci tensor into another tensor which is exceptionally simple: a $(0,0)$ tensor, otherwise known of course as a scalar. We will discuss the resulting object in more detail in the following chapter, but let's define it now. It's called the \textbf{Ricci scalar} $R$ and is obtained by tracing over the indices of the Ricci tensor. Hence,\footnote{A trace is often written as $A^\mu{}_\mu = A^0{}_0 + A^1{}_1 + A^2{}_2 + A^3{}_3$. In general relativity, it is best written $g_{\mu\nu}A^{\mu\nu}$ as an aide-m\'emoire that the metric must be used to construct the trace in curved spacetime.} the Ricci scalar $R$ is given by
+\begin{equation}
+R = g^{\mu\nu} R_{\mu\nu}.
+\end{equation}
+The significance of the Ricci tensor will become clear as we try to relate this measure of curvature to the mass-energy of the fields filling the Universe. For now, you can think of it as a kind of average over components of the Riemann tensor.\footnote{It will turn out that it is this average that captures the ability of gravitational curvature to cause volumes to shrink.}
+
+\section{Example computations}
+
+We shall now carry out two brute force (and ignorance) calculations of the components of the Riemann tensor, using the equation
+\begin{equation}
+R^{\mu}{}_{\nu\alpha\beta} = \frac{\partial\Gamma^{\mu}{}_{\beta\nu}}{\partial x^\alpha} - \frac{\partial\Gamma^{\mu}{}_{\alpha\nu}}{\partial x^\beta} + \Gamma^{\mu}{}_{\alpha\rho}\Gamma^{\rho}{}_{\beta\nu} - \Gamma^{\mu}{}_{\beta\rho}\Gamma^{\rho}{}_{\alpha\nu}.
+\end{equation}
+
+\begin{example}
+First consider flat space with line element $\mathrm{d}s^2 = \mathrm{d}r^2 + r^2\mathrm{d}\theta^2$. We expect that all of the components of the Riemann tensor should vanish. We saw that this metric has connections $\Gamma^r{}_{\theta\theta} = -r$ and $\Gamma^\theta{}_{r\theta} = \frac{1}{r}$. We know from the symmetries that $R^r{}_{rrr} = R^\theta{}_{\theta\theta\theta} = 0$. Let's try some of the mixed-index components:
+\begin{align}
+R^{\theta}{}_{r\theta r} &= \frac{\partial\Gamma^{\theta}{}_{rr}}{\partial x^\theta} - \frac{\partial\Gamma^{\theta}{}_{\theta r}}{\partial x^r} + \Gamma^{\theta}{}_{\theta\rho}\Gamma^{\rho}{}_{rr} - \Gamma^{\theta}{}_{r\rho}\Gamma^{\rho}{}_{\theta r} \nonumber\\
+  &= 0 + \frac{1}{r^2} + 0 - \frac{1}{r}\frac{1}{r} = 0.
+\end{align}
+Another one is
+\begin{align}
+R^{r}{}_{\theta r\theta} &= \frac{\partial\Gamma^{r}{}_{\theta\theta}}{\partial x^r} - \frac{\partial\Gamma^{r}{}_{r\theta}}{\partial x^\theta} + \Gamma^{r}{}_{r\rho}\Gamma^{\rho}{}_{\theta\theta} - \Gamma^{r}{}_{\theta\rho}\Gamma^{\rho}{}_{r\theta} \nonumber\\
+  &= -1 + 0 + 0 + 1 = 0.
+\end{align}
+As expected, the components all vanish in flat space.\footnote{Consequently, the Ricci tensor and Ricci scalar both vanish. This example may not have seemed that exciting, but it's good to check that our formalism works. Flat space is indeed not curved.}
+\end{example}
+
+Now the (considerably less dull) example of a two-dimensional spherical space on the surface of a sphere of radius $a$.
+
+\begin{example}
+The spherical space has a line element
+\begin{equation}
+\mathrm{d}s^2 = a^2\mathrm{d}\theta^2 + a^2\sin^2\theta\,\mathrm{d}\phi^2.
+\end{equation}
+This gives connection coefficients
+\begin{equation}
+\Gamma^{\theta}{}_{\phi\phi} = -\sin\theta\cos\theta, \qquad \Gamma^{\phi}{}_{\theta\phi} = \cot\theta.
+\end{equation}
+The components may be calculated. Here's an example:
+\begin{align}
+R^{\theta}{}_{\phi\theta\phi} &= \frac{\partial\Gamma^{\theta}{}_{\phi\phi}}{\partial x^\theta} - \frac{\partial\Gamma^{\theta}{}_{\theta\phi}}{\partial x^\phi} + \Gamma^{\theta}{}_{\theta\rho}\Gamma^{\rho}{}_{\phi\phi} - \Gamma^{\theta}{}_{\phi\rho}\Gamma^{\rho}{}_{\theta\phi} \nonumber\\
+  &= \sin^2\theta - \cos^2\theta - 0 + 0 + \cos^2\theta = \sin^2\theta.
+\end{align}
+Another one is\footnote{In fact, from the symmetries we know that $R_{1212} = R_{2121}$.}
+\begin{align}
+R^{\phi}{}_{\theta\phi\theta} &= \frac{\partial\Gamma^{\phi}{}_{\theta\theta}}{\partial x^\phi} - \frac{\partial\Gamma^{\phi}{}_{\phi\theta}}{\partial x^\theta} + \Gamma^{\phi}{}_{\phi\rho}\Gamma^{\rho}{}_{\theta\theta} - \Gamma^{\phi}{}_{\theta\rho}\Gamma^{\rho}{}_{\phi\theta} \nonumber\\
+  &= 0 + \frac{1}{\sin^2\theta} + 0 - \frac{\cos^2\theta}{\sin^2\theta} = 1.
+\end{align}
+We have for the components of the Ricci tensor that
+\begin{equation}
+R_{\phi\phi} = \sin^2\theta, \qquad R_{\theta\theta} = 1,
+\end{equation}
+and the Ricci scalar is, therefore,
+\begin{align}
+R &= g^{\theta\theta} R_{\theta\theta} + g^{\phi\phi} R_{\phi\phi} \nonumber\\
+  &= \frac{1}{a^2} + \frac{\sin^2\theta}{a^2\sin^2\theta} = \frac{2}{a^2}.
+\end{align}
+\end{example}
+
+These two examples show how the components of the Riemann tensor $\bm{R}$ can be evaluated via direct (admittedly, rather tedious) computation. Fortunately, there is a more efficient method to achieve this, although it does rely on a little more geometrical technology, as we'll see in Part~V.
+
+\section{Geodesic deviation revisited}
+
+We now have access to the tensor $\bm{R}$ that allows us to evaluate the curvature of spacetime. However, as we saw in Chapter~10, our measurements are made in orthonormal frames. By employing a specially-chosen orthonormal frame we can link the components of the Riemann tensor more directly to the notion of geodesic deviation we discussed earlier. The local frame we will choose is the freely falling local inertial frame.
+
+We imagine setting a swarm of particles free from rest and allowing them to follow their geodesics. We assign one the status of being the fiducial geodesic and note its tangent $\bm{u}$. If the particles accelerate relative to each other then we can compute $\bm{R}$. We therefore need to work out the acceleration of a vector $\bm{\xi}$ linking a neighbouring geodesic to the fiducial one, which is related to the Riemann tensor via\footnote{This expression is sometimes called the \emph{Jacobi equation}. The double derivative can be written as
+\[\frac{\mathrm{D}^2\bm{\xi}}{\mathrm{d}\tau^2} = \nabla_{\bm{u}}\nabla_{\bm{u}}\bm{\xi}.\]
+It is also useful to recall that in an orthonormal frame we take $\bm{u} = \bm{e}_{\hat{t}}$.}
+\begin{equation}
+\frac{\mathrm{D}^2\bm{\xi}}{\mathrm{d}\tau^2} = -\bm{R}(\cdot, \bm{u}, \bm{\xi}, \bm{u}),
+\end{equation}
+or, in components,
+\begin{equation}
+\left(\frac{\mathrm{D}^2\bm{\xi}}{\mathrm{d}\tau^2}\right)^\alpha = -R^{\alpha}{}_{\beta\gamma\delta} u^\beta \xi^\gamma u^\delta.
+\end{equation}
+In the coordinates of a freely falling frame we have\footnote{That is, the observer is at rest and the only non-zero component of the 4-velocity in the local coordinate frame is $u^{\hat{t}}$; since $\bm{u}\cdot\bm{u} = -1$ and $\eta_{\hat{t}\hat{t}} = -1$, we have $u^{\hat{t}} = 1$.} $u^{\hat{\beta}} = (1,0,0,0)$, and the geodesic deviation equation simplifies to\footnote{The use of the freely falling frame allows us to replace $\mathrm{D}^2\xi/\mathrm{d}\tau^2$ with $\mathrm{d}^2\xi/\mathrm{d}\tau^2$ since the connection coefficients vanish. The equation has the form of a simple harmonic oscillator whose natural frequency squared is given by the curvature component.}
+\begin{equation}
+\frac{\mathrm{d}^2\xi^{\hat{\alpha}}}{\mathrm{d}\tau^2} = -R^{\hat{\alpha}}{}_{\hat{t}\hat{\beta}\hat{t}}\,\xi^{\hat{\beta}}.
+\end{equation}
+Using the vielbein, we relate the components of $\bm{R}$ in the local freely falling frame $R^{\hat{\alpha}}{}_{\hat{\beta}\hat{\gamma}\hat{\delta}}$ to those in the coordinate frame via $R^{\hat{\alpha}}{}_{\hat{\beta}\hat{\gamma}\hat{\delta}} = (\bm{e}_\mu)^{\hat{\alpha}}(\bm{e}_{\hat{\beta}})^\nu(\bm{e}_{\hat{\gamma}})^\rho(\bm{e}_{\hat{\delta}})^\sigma R^{\mu}{}_{\nu\rho\sigma}$. We can then apply the geodesic deviation equation in the next example.
+
+\begin{example}
+An important example is the Schwarzschild geometry of a spherically symmetric gravitating object.\footnote{Discussed in Part~IV.} As we shall see, the metric for this spacetime gives rise to a Riemann curvature tensor $\bm{R}$ with components in the freely falling frame of
+\begin{align}
+R_{\hat{t}\hat{r}\hat{t}\hat{r}} &= -\frac{2M}{r^3}, & R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} &= +\frac{2M}{r^3}, \nonumber\\
+R_{\hat{t}\hat{\theta}\hat{t}\hat{\theta}} = R_{\hat{t}\hat{\phi}\hat{t}\hat{\phi}} &= +\frac{M}{r^3}, & R_{\hat{r}\hat{\theta}\hat{r}\hat{\theta}} = R_{\hat{r}\hat{\phi}\hat{r}\hat{\phi}} &= -\frac{M}{r^3}.
+\end{align}
+Since we're in an orthonormal frame, we use the Minkowski tensor to raise indices and the geodesic deviation equations become
+\begin{equation}
+\frac{\mathrm{d}^2\xi^{\hat{r}}}{\mathrm{d}\tau^2} = \frac{2M}{r^3}\xi^{\hat{r}}, \qquad
+\frac{\mathrm{d}^2\xi^{\hat{\theta}}}{\mathrm{d}\tau^2} = -\frac{M}{r^3}\xi^{\hat{\theta}}, \qquad
+\frac{\mathrm{d}^2\xi^{\hat{\phi}}}{\mathrm{d}\tau^2} = -\frac{M}{r^3}\xi^{\hat{\phi}}.
+\end{equation}
+Notice the resemblance of these equations of motion to those of the Newtonian problem discussed in Example~11.1.
+\end{example}
+
+\begin{note}[Chapter summary]
+\begin{itemize}
+  \item Geodesic deviation allows us to identify tidal forces that result from the curvature of spacetime due to gravity.
+  \item The Riemann tensor $\bm{R}$ is non-zero if there is intrinsic curvature in spacetime.
+  \item The tensor $\bm{R}$ can be derived by parallel transporting a vector around a loop. The components of $\bm{R}$ are given by
+  \[R^{\alpha}{}_{\beta\mu\nu} = \left[ \frac{\partial\Gamma^{\alpha}{}_{\nu\beta}}{\partial x^\mu} - \frac{\partial\Gamma^{\alpha}{}_{\mu\beta}}{\partial x^\nu} + \Gamma^{\alpha}{}_{\mu\sigma}\Gamma^{\sigma}{}_{\nu\beta} - \Gamma^{\alpha}{}_{\nu\sigma}\Gamma^{\sigma}{}_{\mu\beta} \right].\]
+\end{itemize}
+\end{note}
+
+\section*{Exercises}
+
+\begin{exercise}
+Using the connection coefficients computed for the Schwarzschild geometry in Exercise~9.7, show the following:
+\begin{align*}
+R^t{}_{rtr} &= -\Phi'' + \Phi'\Lambda' - (\Phi')^2, \\
+R^t{}_{\theta t\theta} &= -r\mathrm{e}^{-2\Lambda}\Phi', \\
+R^t{}_{\phi t\phi} &= -r\mathrm{e}^{-2\Lambda}\sin^2\theta\,\Phi', \\
+R^r{}_{\theta r\theta} &= r\mathrm{e}^{-2\Lambda}\Lambda', \\
+R^r{}_{\phi r\phi} &= r\mathrm{e}^{-2\Lambda}\Lambda'\sin^2\theta, \\
+R^\theta{}_{\phi\theta\phi} &= (1 - \mathrm{e}^{-2\Lambda})\sin^2\theta.
+\end{align*}
+\end{exercise}
+
+\begin{exercise}
+We shall see in Chapter~21 that the Schwarzschild metric line element outside a star of mass $M$ can be written as
+\[
+\mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\bigl(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\bigr).
+\]
+In terms of these variables, the components of $\bm{R}$ from the last problem can be written as
+\begin{align*}
+R^t{}_{rtr} &= -\frac{2M}{r^2(2M - r)}, &
+R^t{}_{\theta t\theta} &= -\frac{M}{r}, &
+R^t{}_{\phi t\phi} &= -\frac{M\sin^2\theta}{r}, \\
+R^r{}_{\theta r\theta} &= -\frac{M}{r}, &
+R^r{}_{\phi r\phi} &= -\frac{M\sin^2\theta}{r}, &
+R^\theta{}_{\phi\theta\phi} &= \frac{2M\sin^2\theta}{r}.
+\end{align*}
+\begin{enumerate}
+  \item[(a)] Write expressions for (i)~$R^t{}_{rrt}$ and (ii)~$R^r{}_{trt}$.
+  \item[(b)] Compute the components of $\bm{R}$ in the orthonormal frame.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Using the components in Exercise~11.2, show that the components of the Ricci tensor vanish for the Schwarzschild metric outside a star. Why must this be the case?
+\end{exercise}
+
+\begin{exercise}
+Demonstrate the spacetime described by the rotating frame metric in Exercise~3.5 is flat.
+\end{exercise}

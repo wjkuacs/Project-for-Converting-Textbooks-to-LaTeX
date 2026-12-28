@@ -1,0 +1,60 @@
+\begin{tikzpicture}[scale=0.68, >=stealth, font=\scriptsize]
+  % (a) Undistorted circle of test masses
+  \begin{scope}[shift={(-1.7,3.0)}]
+    \node[above left] at (-1.0,1.0) {(a)};
+    \draw[thin, gray!70] (0,0) circle (0.95);
+    \foreach \a in {0,30,...,330} {
+      \fill ({\a}:0.95) circle (1.8pt);
+    }
+  \end{scope}
+
+  % (b) + polarization (vertical stretch, then horizontal stretch)
+  \begin{scope}[shift={(-1.7,0.3)}]
+    \node[above left] at (-1.0,1.25) {(b)};
+    \draw[thin, gray!70] (0,0) ellipse (0.68 and 1.2);
+    \foreach \a in {0,30,...,330} {
+      \fill ({0.68*cos(\a)},{1.2*sin(\a)}) circle (1.8pt);
+    }
+    \draw[thin, dashed, gray!50] (0,0) circle (0.95);
+    \foreach \a in {0,30,...,330} {
+      \draw[->, very thin, blue!60!black] ({0.95*cos(\a)},{0.95*sin(\a)}) -- ({0.68*cos(\a)},{1.2*sin(\a)});
+    }
+  \end{scope}
+  \begin{scope}[shift={(-1.7,-2.2)}]
+    \draw[thin, gray!70] (0,0) ellipse (1.2 and 0.68);
+    \foreach \a in {0,30,...,330} {
+      \fill ({1.2*cos(\a)},{0.68*sin(\a)}) circle (1.8pt);
+    }
+    \draw[thin, dashed, gray!50] (0,0) circle (0.95);
+    \foreach \a in {0,30,...,330} {
+      \draw[->, very thin, blue!60!black] ({0.95*cos(\a)},{0.95*sin(\a)}) -- ({1.2*cos(\a)},{0.68*sin(\a)});
+    }
+  \end{scope}
+
+  % (c) x polarization (45 deg rotated)
+  \begin{scope}[shift={(1.7,0.3)}]
+    \node[above left] at (-1.0,1.25) {(c)};
+    \begin{scope}[rotate=45]
+      \draw[thin, gray!70] (0,0) ellipse (0.68 and 1.2);
+      \foreach \a in {0,30,...,330} {
+        \fill ({0.68*cos(\a)},{1.2*sin(\a)}) circle (1.8pt);
+      }
+      \draw[thin, dashed, gray!50] (0,0) circle (0.95);
+      \foreach \a in {0,30,...,330} {
+        \draw[->, very thin, red!65!black] ({0.95*cos(\a)},{0.95*sin(\a)}) -- ({0.68*cos(\a)},{1.2*sin(\a)});
+      }
+    \end{scope}
+  \end{scope}
+  \begin{scope}[shift={(1.7,-2.2)}]
+    \begin{scope}[rotate=-45]
+      \draw[thin, gray!70] (0,0) ellipse (0.68 and 1.2);
+      \foreach \a in {0,30,...,330} {
+        \fill ({0.68*cos(\a)},{1.2*sin(\a)}) circle (1.8pt);
+      }
+      \draw[thin, dashed, gray!50] (0,0) circle (0.95);
+      \foreach \a in {0,30,...,330} {
+        \draw[->, very thin, red!65!black] ({0.95*cos(\a)},{0.95*sin(\a)}) -- ({0.68*cos(\a)},{1.2*sin(\a)});
+      }
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.95, >=stealth, font=\small]
+  % Sphere outline
+  \shade[ball color=gray!10, opacity=0.4] (0,0) circle (1.65);
+  \draw[thick] (0,0) circle (1.65);
+
+  % Equator arc (front)
+  \draw[thick, gray!80!black] (-1.65,0) arc (180:360:1.65 and 0.55);
+  \draw[dashed, gray!55] (1.65,0) arc (0:180:1.65 and 0.55);
+
+  % Meridian arcs to north pole
+  \draw[thick, gray!80!black] (0,1.65) to[out=-135,in=115] (-1.02,-0.43);
+  \draw[thick, gray!80!black] (0,1.65) to[out=-45,in=65] (1.02,-0.43);
+
+  % Closed loop highlighted
+  \coordinate (N) at (0,1.65);
+  \coordinate (A) at (-1.02,-0.43);
+  \coordinate (B) at (1.02,-0.43);
+
+  % Parallel-transported vector along left meridian (A -> N, pointing south-ish)
+  \draw[->, thick, blue!70!black] (-1.02,-0.43) -- ++(-0.18,-0.42);
+  \draw[->, thick, blue!70!black] (-0.98,0.18) -- ++(-0.22,-0.38);
+  \draw[->, thick, blue!70!black] (-0.72,0.82) -- ++(-0.26,-0.32);
+  \draw[->, thick, blue!70!black] (-0.28,1.38) -- ++(-0.32,-0.25);
+
+  % Along right meridian (N -> B)
+  \draw[->, thick, blue!70!black] (0.35,1.32) -- ++(-0.12,-0.36);
+  \draw[->, thick, blue!70!black] (0.78,0.75) -- ++(0.18,-0.34);
+  \draw[->, thick, blue!70!black] (1.01,0.12) -- ++(0.32,-0.22);
+
+  % Along equator (B -> A, rotated!)
+  \draw[->, thick, red!75!black] (0.58,-0.51) -- ++(0.36,-0.08);
+  \draw[->, thick, red!75!black] (0.0,-0.55) -- ++(0.38,0.0);
+  \draw[->, thick, red!75!black] (-0.58,-0.51) -- ++(0.36,0.08);
+  \draw[->, thick, red!75!black] (-1.02,-0.43) -- ++(0.34,0.16);
+\end{tikzpicture}

@@ -22,7 +22,65 @@
 }
 \usepackage{tcolorbox}
 \usepackage{caption}
+\usepackage{adjustbox}
+\usepackage{marginnote}
 \graphicspath{{figures/}}
+
+% Asymmetric two-column book layout (matching Oxford GRGA):
+% A4 width = 210mm = inner(16) + textwidth(112) + outer(82)
+% where outer(82) = marginparsep(7) + marginparwidth(60) + edge(15)
+\geometry{
+  a4paper,
+  twoside,
+  inner=16mm,
+  outer=82mm,
+  marginparsep=7mm,
+  marginparwidth=60mm,
+  top=22mm,
+  bottom=22mm,
+  headheight=15pt,
+  headsep=8mm
+}
+
+% Automatically place footnotes in the outer margin column as sidenotes
+\newcounter{grnote}[chapter]
+\renewcommand{\thegrnote}{\arabic{grnote}}
+\newcommand{\grsidenote}[1]{%
+  \stepcounter{grnote}%
+  \textsuperscript{\thegrnote}%
+  \marginpar{\raggedright\footnotesize\textsuperscript{\thegrnote}\,#1}%
+}
+\let\footnote\grsidenote
+
+% Shaded callout box for the outer margin column
+\newsavebox{\grtipbox}
+\newenvironment{grtip}[1][]{%
+  \begin{lrbox}{\grtipbox}%
+  \begin{minipage}{\marginparwidth}%
+    \tcbset{colback=gray!10, colframe=gray!45, boxrule=0.4pt, arc=1pt,
+            left=4pt, right=4pt, top=3pt, bottom=3pt, fontupper=\footnotesize}%
+    \def\grtiptitle{#1}%
+    \ifx\grtiptitle\empty
+      \begin{tcolorbox}%
+    \else
+      \begin{tcolorbox}[title=\textbf{#1}, coltitle=black, colbacktitle=gray!20]%
+    \fi
+}{%
+    \end{tcolorbox}%
+  \end{minipage}%
+  \end{lrbox}%
+  \marginpar{\usebox{\grtipbox}}%
+}
+
+% Margin figure helper: \mfig{tikzfile}{caption}{label}
+\newcommand{\mfig}[3]{%
+  \marginpar{%
+    \centering
+    \adjustbox{max width=\linewidth}{\input{#1}}%
+    \par\vspace{2pt}%
+    {\raggedright\footnotesize\captionof{figure}{#2}\label{#3}}%
+  }%
+}
 
 \allowdisplaybreaks[2]
 
@@ -66,16 +124,16 @@
 % ============================================================
 % Part II: Curvature and general relativity (PDF p.84-173)
 % ============================================================
-% \part{Curvature and general relativity}
-% \include{chapters/ch06} % Finding a theory of gravitation (PDF p.85-97)
-% \include{chapters/ch07} % Parallel lines and the covariant derivative (PDF p.98-107)
-% \include{chapters/ch08} % Free fall and geodesics (PDF p.108-117)
-% \include{chapters/ch09} % Geodesic equations and connection coefficients (PDF p.118-124)
-% \include{chapters/ch10} % Making measurements in relativity (PDF p.125-136)
-% \include{chapters/ch11} % Riemann curvature and the Ricci tensor (PDF p.137-147)
-% \include{chapters/ch12} % The energy-momentum tensor (PDF p.148-157)
-% \include{chapters/ch13} % The gravitational field equations (PDF p.158-167)
-% \include{chapters/ch14} % The triumphs of general relativity (PDF p.168-173)
+\part{Curvature and general relativity}
+\include{chapters/ch06} % Finding a theory of gravitation (PDF p.85-97)
+\include{chapters/ch07} % Parallel lines and the covariant derivative (PDF p.98-107)
+\include{chapters/ch08} % Free fall and geodesics (PDF p.108-117)
+\include{chapters/ch09} % Geodesic equations and connection coefficients (PDF p.118-124)
+\include{chapters/ch10} % Making measurements in relativity (PDF p.125-136)
+\include{chapters/ch11} % Riemann curvature and the Ricci tensor (PDF p.137-147)
+\include{chapters/ch12} % The energy-momentum tensor (PDF p.148-157)
+\include{chapters/ch13} % The gravitational field equations (PDF p.158-167)
+\include{chapters/ch14} % The triumphs of general relativity (PDF p.168-173)
 
 % ============================================================
 % Part III: Cosmology (PDF p.174-233)

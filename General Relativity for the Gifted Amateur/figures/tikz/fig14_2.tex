@@ -1,0 +1,48 @@
+\begin{tikzpicture}[scale=0.68, >=stealth, font=\scriptsize]
+  % (a) Circular orbit
+  \begin{scope}[shift={(0,3.6)}]
+    \node[left] at (-0.35,1.1) {(a)};
+    \draw[->] (0,-0.9) -- (0,1.1) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+    \draw[->] (-0.1,0) -- (2.3,0) node[right] {$|\vec{r}|$};
+    \node[left] at (-0.05,0) {$0$};
+    \draw[thick, blue!70!black, smooth] plot[domain=0.35:2.1, samples=50]
+      (\x, {-1.2/\x + 0.85/(\x*\x) - 0.14/(\x*\x*\x)});
+    \fill (1.05,-0.50) circle (1.6pt);
+    % Circular orbit inset
+    \draw[thick] (3.6,0.15) circle (0.85);
+    \fill (3.6,0.15) circle (1.5pt);
+  \end{scope}
+
+  % (b) Scattering encounter
+  \begin{scope}[shift={(0,0)}]
+    \node[left] at (-0.35,1.1) {(b)};
+    \draw[->] (0,-0.9) -- (0,1.1) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+    \draw[->] (-0.1,0) -- (2.3,0) node[right] {$|\vec{r}|$};
+    \node[left] at (-0.05,0) {$0$};
+    \draw[thick, blue!70!black, smooth] plot[domain=0.35:2.1, samples=50]
+      (\x, {0.45 - 0.9/\x + 0.72/(\x*\x) - 0.16/(\x*\x*\x)});
+    \draw[thin, red!70!black] (0.55,0.68) -- (2.1,0.68);
+    \fill (0.55,0.68) circle (1.5pt);
+    % Scattering loop inset
+    \draw[thick] (2.9,0.55) to[out=-15,in=110] (4.05,0.1)
+      to[out=-70,in=0] (3.65,-0.32)
+      to[out=180,in=-120] (3.45,0.22)
+      to[out=60,in=200] (4.25,0.85);
+    \fill (3.72,0.02) circle (1.5pt);
+  \end{scope}
+
+  % (c) Spiral plunge
+  \begin{scope}[shift={(0,-3.6)}]
+    \node[left] at (-0.35,1.1) {(c)};
+    \draw[->] (0,-0.9) -- (0,1.1) node[above] {$V_{\mathrm{eff}}(\vec{r})$};
+    \draw[->] (-0.1,0) -- (2.3,0) node[right] {$|\vec{r}|$};
+    \node[left] at (-0.05,0) {$0$};
+    \draw[thick, blue!70!black, smooth] plot[domain=0.34:2.1, samples=50]
+      (\x, {0.45 - 0.9/\x + 0.72/(\x*\x) - 0.16/(\x*\x*\x)});
+    \draw[thin, red!70!black] (0.05,0.88) -- (2.1,0.88);
+    % Spiral inset
+    \draw[thick, domain=0:780, samples=120, variable=\t]
+      plot ({3.65 + (0.0009*(780-\t)+0.12)*cos(\t)}, {0.15 + (0.0009*(780-\t)+0.12)*sin(\t)});
+    \fill (3.65,0.15) circle (1.5pt);
+  \end{scope}
+\end{tikzpicture}

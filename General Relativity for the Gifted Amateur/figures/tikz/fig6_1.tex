@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Outer 3D box (front face + top + side)
+  \draw[thick] (0,0) rectangle (2.2, 2.0);
+  \draw[thick] (0,2.0) -- (0.65, 2.45) -- (2.85, 2.45) -- (2.2, 2.0);
+  \draw[thick] (2.2, 0) -- (2.85, 0.45) -- (2.85, 2.45);
+  \draw[dotted, thin] (0,0) -- (0.65, 0.45) -- (2.85, 0.45);
+  \draw[dotted, thin] (0.65, 0.45) -- (0.65, 2.45);
+  % Central mass
+  \coordinate (M) at (1.42, 1.22);
+  % 4 springs (top, bottom, left, right)
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=3pt}] (M) -- (1.42, 2.22);
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=3pt}] (M) -- (1.42, 0.22);
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=3pt}] (M) -- (0.32, 1.22);
+  \draw[thick, decorate, decoration={coil, aspect=0.45, segment length=4.5pt, amplitude=3pt}] (M) -- (2.52, 1.22);
+  \filldraw[fill=blue!20, draw=black, thick] (M) circle (0.20);
+  \fill (1.42, 2.22) circle (0.04) (1.42, 0.22) circle (0.04) (0.32, 1.22) circle (0.04) (2.52, 1.22) circle (0.04);
+\end{tikzpicture}
