@@ -1,0 +1,63 @@
+\begin{tikzpicture}[scale=0.85]
+    % Row 1: boundary of closed disc = circle
+    \begin{scope}[yshift=0cm]
+        \node[font=\Large] at (-1.5,0) {$\partial$};
+        \filldraw[fill=black!10, draw=black, line width=0.7pt] (0,0) circle (0.65);
+        \node[font=\Large] at (1.5,0) {$=$};
+        \draw[line width=1pt] (3,0) circle (0.65);
+    \end{scope}
+
+    % Row 2: boundary of finite cylinder = two circles
+    \begin{scope}[yshift=-2.0cm]
+        \node[font=\Large] at (-1.5,0) {$\partial$};
+        \draw[fill=black!10, draw=black, line width=0.7pt] (-0.55,-0.5) rectangle (0.55,0.5);
+        \draw[line width=0.7pt, fill=black!5] (0,0.5) ellipse (0.55 and 0.16);
+        \draw[line width=0.7pt] (-0.55,-0.5) arc (180:360:0.55 and 0.16);
+        \draw[dashed, line width=0.5pt] (-0.55,-0.5) arc (180:0:0.55 and 0.16);
+        \node[font=\Large] at (1.5,0) {$=$};
+        \draw[line width=0.9pt] (3,0.5) ellipse (0.55 and 0.16);
+        \draw[line width=0.9pt] (3,-0.5) ellipse (0.55 and 0.16);
+    \end{scope}
+
+    % Row 3: boundary of hemisphere = open circle / equator
+    \begin{scope}[yshift=-4.0cm]
+        \node[font=\Large] at (-1.5,0) {$\partial$};
+        \fill[black!10] (0,-0.65) arc (-90:-270:0.65) -- cycle;
+        \draw[line width=0.7pt] (0,-0.65) arc (-90:-270:0.65);
+        \draw[dashed, line width=0.5pt] (0,-0.65) arc (-90:90:0.25 and 0.65);
+        \draw[line width=0.7pt] (0,-0.65) arc (270:90:0.25 and 0.65);
+        \node[font=\Large] at (1.5,0) {$=$};
+        \draw[line width=0.9pt] (3,0) circle (0.65);
+    \end{scope}
+
+    % Row 4: boundary of line = two end points
+    \begin{scope}[yshift=-5.8cm]
+        \node[font=\Large] at (-1.5,0) {$\partial$};
+        \draw[line width=0.9pt] (-0.55,-0.25) .. controls (-0.15,0.4) and (0.15,-0.4) .. (0.55,0.25);
+        \fill (-0.55,-0.25) circle (0.06);
+        \fill (0.55,0.25) circle (0.06);
+        \node[font=\Large] at (1.5,0) {$=$};
+        \fill (2.45,-0.25) circle (0.065);
+        \fill (3.55,0.25) circle (0.065);
+    \end{scope}
+
+    % Row 5: boundary of circle = empty set
+    \begin{scope}[yshift=-7.6cm]
+        \node[font=\Large] at (-1.5,0) {$\partial$};
+        \draw[line width=0.9pt] (0,0) circle (0.65);
+        \node[font=\Large] at (1.5,0) {$=$};
+        \foreach \a in {0,30,...,330} {
+            \draw[line width=0.5pt] (3,0) ++(\a:0.22) -- ++(\a:0.42);
+        }
+    \end{scope}
+
+    % Row 6: d^2 of disc = empty set
+    \begin{scope}[yshift=-9.5cm]
+        \node[font=\Large] at (-1.5,0) {$\partial^2$};
+        \filldraw[fill=black!10, draw=black, line width=0.7pt] (0,0) circle (0.65);
+        \node[font=\Large] at (1.5,0) {$=$};
+        \foreach \a in {0,30,...,330} {
+            \draw[line width=0.5pt] (3,0) ++(\a:0.22) -- ++(\a:0.42);
+        }
+    \end{scope}
+\end{tikzpicture}

@@ -177,9 +177,18 @@
   - [x] 第 27 章 `ch27` Kruskal--Szekeres coordinates（9 幅原生 TikZ）
   - [x] 第 28 章 `ch28` Hawking radiation（3 幅原生 TikZ）
   - [x] 第 29 章 `ch29` Charged and rotating black holes（6 幅原生 TikZ）
-- [ ] Part V: Geometry — 第 30–38 章（PDF p.324–427；`ch30`–`ch31` 已完成并通过 381 页零错误双遍编译验收）
-- [ ] Part VI: Classical and quantum fields — 第 39–50 章（PDF p.428–570）
-- [ ] 附录 A–E（PDF p.571–630）与索引（PDF p.631–641）
+- [x] Part V: Geometry — 第 30–38 章（PDF p.324–427，已全部完成并通过 **461 页** 零错误双遍编译验收）
+  - [x] 第 30 章 `ch30` Classical curvature（8 幅原生 TikZ）
+  - [x] 第 31 章 `ch31` A reintroduction to geometry（10 幅原生 TikZ）
+  - [x] 第 32 章 `ch32` Differential forms（5 幅原生 TikZ）
+  - [x] 第 33 章 `ch33` Exterior and Lie derivatives（5 幅原生 TikZ）
+  - [x] 第 34 章 `ch34` Geometry of the connection（3 幅原生 TikZ）
+  - [x] 第 35 章 `ch35` Riemann curvature revisited（4 幅原生 TikZ）
+  - [x] 第 36 章 `ch36` Cartan's method（1 幅原生 TikZ）
+  - [x] 第 37 章 `ch37` Duality and the volume form（1 幅原生 TikZ）
+  - [x] 第 38 章 `ch38` Forms, chains, and Stokes' theorem（2 幅原生 TikZ）
+- [ ] Part VI: Classical and quantum fields — 第 39–50 章（PDF p.428–570；全部 OCR 已落盘）
+- [ ] 附录 A–E（PDF p.571–630）与索引（PDF p.631–641；全部 OCR 已落盘，`620/620` 页 `0` 错误）
 
 ### 阶段 3：编译校验与质量验收（待启动）
 - [ ] 双遍 `xelatex` 编译通过（0 errors, 0 undefined references, 0 Missing chars）

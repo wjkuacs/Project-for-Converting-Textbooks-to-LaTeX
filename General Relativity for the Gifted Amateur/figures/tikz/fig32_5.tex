@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=0.68, font=\scriptsize]
+  % Top: b = square bivector
+  \begin{scope}[xshift=-1.1cm, yshift=2.2cm]
+    \node[left] at (-0.1,0.38) {$\bm{b} =$};
+    \draw[->, very thick] (0,0) -- (0.78,0);
+    \draw[->, very thick] (0,0) -- (0,0.78);
+    \draw[thin] (0.78,0) -- (0.78,0.78) -- (0,0.78);
+  \end{scope}
+
+  % Middle: F = 4x4 grid of tubes
+  \begin{scope}[xshift=-0.25cm, yshift=-0.15cm]
+    \node[left] at (-0.15,0.8) {$\tilde{\bm{F}} =$};
+    \foreach \i in {0,...,4} {
+      \draw[thick] (0.45*\i, 0) -- (0.45*\i, 1.8);
+      \draw[thick] (0, 0.45*\i) -- (1.8, 0.45*\i);
+      \draw[thick] (0.45*\i, 1.8) -- (0.45*\i+0.48, 2.28);
+      \draw[thick] (1.8, 0.45*\i) -- (2.28, 0.45*\i+0.48);
+    }
+    \draw[thick] (0.48,2.28) -- (2.28,2.28) -- (2.28,0.48);
+  \end{scope}
+
+  % Bottom: <F, b> = 4 filled tubes
+  \begin{scope}[xshift=-0.25cm, yshift=-3.1cm]
+    \node[left] at (-0.15,0.8) {$\langle\tilde{\bm{F}},\bm{b}\rangle =$};
+    \fill[pattern=north east lines, pattern color=gray!80] (0,0) rectangle (0.90,0.90);
+    \foreach \i in {0,...,4} {
+      \draw[thick] (0.45*\i, 0) -- (0.45*\i, 1.8);
+      \draw[thick] (0, 0.45*\i) -- (1.8, 0.45*\i);
+      \draw[thick] (0.45*\i, 1.8) -- (0.45*\i+0.48, 2.28);
+      \draw[thick] (1.8, 0.45*\i) -- (2.28, 0.45*\i+0.48);
+    }
+    \draw[thick] (0.48,2.28) -- (2.28,2.28) -- (2.28,0.48);
+    \node[right] at (2.35,0.8) {$= 4$};
+  \end{scope}
+\end{tikzpicture}

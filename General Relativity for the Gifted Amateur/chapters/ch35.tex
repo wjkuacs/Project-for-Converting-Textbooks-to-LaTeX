@@ -1,0 +1,450 @@
+\chapter{Riemann curvature revisited}
+\setcounter{grnote}{0}
+
+\noindent\textit{After Riemann had made known his discoveries, mathematicians busied themselves with working out his system of geometrical ideas formally; chief among these were Christoffel, Ricci, and Levi-Civita. Riemann \ldots\ clearly left the real development of his ideas in the hands of some subsequent scientist whose genius as a physicist could rise to equal flights with his own as a mathematician. After a lapse of seventy years this mission has been fulfilled by Einstein.}\\
+\null\hfill --- Hermann Weyl (1885--1955), \textit{Space--Time--Matter}
+
+\begin{grtip}
+This chapter revisits the Riemann curvature tensor using the geometrical tools we have built in this part of the book, allowing us to rederive some key results in a more elegant manner and derive some new ones. This material provides an insight into the role curvature plays in the physics of the Universe.
+\end{grtip}
+
+You wake up in a space station and feel a force keeping you in bed. If you want to know whether this is because there's a gravitational field present or because the station is accelerating, then there's a simple experiment to carry out. Allow two particles to fall freely, start their motion on parallel paths, and later measure their relative acceleration. If this acceleration is non-zero it suggests the presence of a genuine curvature in spacetime. This experiment, a measurement of geodesic deviation, is a true test of spacetime curvature and hence of real gravitational fields, as it allows access to the Riemann tensor. It is this tensor that provides the key to assessing whether spacetime is curved.
+
+In this chapter, we revisit the Riemann tensor and investigate the geometrical method of calculating $\bm{R}$. The tools we need are the Lie and covariant derivatives from the previous two chapters. The discussion here will lead us to an operator equation for the curvature tensor that is very useful in actually computing the curvature for different spacetimes.\footnote{These computations are the subject of the next chapter.}
+
+\section{Geodesic deviation (slight return)}
+
+In $(3 + 1)$ dimensions, the Riemann tensor $\bm{R}(\ ,\ ,\ ,\ )$ is a $(1, 3)$ object that encodes the curvature of spacetime. If we insert three carefully chosen vectors into the latter slots, $\bm{R}$ returns a vector whose physical interpretation is that it encodes the relative acceleration of neighbouring geodesics. The properties of the tensor can be derived by considering the deviation of two freely falling particles following separate geodesics, much as in the thought experiment described above. This is our first task in this chapter.
+
+\mfig{figures/tikz/fig35_1.tex}{Geodesics for different freely falling particles used to compute geodesic deviation.}{fig:35.1}
+
+The separation of the geodesics is described by the vector $\bm{n}$. This important vector can be understood with reference to Fig.~\ref{fig:35.1}. A typical geodesic, labelled $n$, is parametrized with affine parameter $\lambda$ and has velocity given by the value of the tangent vector field $\bm{u}$ evaluated at a point on the geodesic. There will be lots of other geodesics in the vicinity of a particular point $\lambda_0$. The closest is labelled $n + \mathrm{d}n$, the next $n + 2\mathrm{d}n$ and so on. This gives us access to the vector $\bm{n} = \mathrm{d}/\mathrm{d}n$ that we interpret as providing a measure of the relative separation of neighbouring geodesics.
+
+Now that we have the separation vector $\bm{n}$ we need to evaluate it as the particles fall along their geodesic world lines. The tangents to the particles' geodesics are also provided by the velocity field $\bm{u}$ evaluated at the points of interest on the relevant geodesic. (Recall that the geodesics form a congruence of curves for the vector field $\bm{u}$.) The falling of the particles can then be viewed in terms of the vector $\bm{n}$ being carried along the streamlines of the velocity field $\bm{u}$. The change in $\bm{n}$ is therefore described by the Lie derivative $\pounds_{\bm{u}}\bm{n}$.
+
+Now recall the notion of a field being Lie dragged. This occurs if the vector that stretches between two curves of a congruence still stretches between them after being carried along the congruence. This is exactly the situation we require here to describe the defining property of $\bm{n}$. From the definition of $\bm{n}$ being the vector that links the two particles at all points as they fall, we must have the condition that, although $\bm{n}$ can change as the particles fall, its Lie derivative must vanish: $\pounds_{\bm{u}}\bm{n} = 0$. This encodes the condition that the vector $\bm{n}$ still stretches between the particles after being transported along $\bm{u}$. We are now almost ready to derive the most important equation of this chapter. This is the equation that says that the relative acceleration of the geodesics is related to the Riemann tensor by\footnote{This expression is sometimes called the `geodesic deviation equation', and sometimes called the `Jacobi equation', reflecting Jacobi's discovery of it in 1837.}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+\begin{equation}
+  \frac{\mathrm{D}^2\bm{n}}{\mathrm{d}\lambda^2} + \bm{R}(\ ,\bm{u},\bm{n},\bm{u}) = 0.
+  \label{eq:35.1}
+\end{equation}
+\end{tcolorbox}
+
+In components, this reads
+\begin{equation}
+  \frac{\mathrm{D}^2 n^\mu}{\mathrm{d}\lambda^2} + R^\mu{}_{\nu\alpha\beta}u^\nu n^\alpha u^\beta = 0.
+  \label{eq:35.2}
+\end{equation}
+We shall provide the geometric derivation of this equation and this will also give us the Riemann tensor.
+
+\begin{example}
+Before we get there, it's very useful, as a warm up, to first consider the behaviour of two particles falling in a gravitational field according to Newtonian gravitation. Specifically, let's consider the vector $\bm{n}$, with components $n^k$, that connects the trajectories of the two particles. We'll calculate the relative acceleration $\ddot{n}^k$. This is useful as it closely mirrors the full relativistic derivation that we shall discuss afterwards. The vector of interest is $\bm{n} \equiv \mathrm{d}/\mathrm{d}n = (\mathrm{d}x^k/\mathrm{d}n)(\partial/\partial x^k)$. The component $n^k$ is therefore $\mathrm{d}x^k/\mathrm{d}n$. We therefore want to find
+\begin{equation}
+  \frac{\partial^2 n^k}{\partial t^2} = \frac{\partial^2}{\partial t^2}\frac{\mathrm{d}x^k}{\mathrm{d}n} = \frac{\mathrm{d}}{\mathrm{d}n}\frac{\partial^2 x^k}{\partial t^2}.
+  \label{eq:35.3}
+\end{equation}
+The acceleration of a particle at coordinate $x^k$ is given by Newton's force law
+\begin{equation}
+  \frac{\partial^2 x^k}{\partial t^2} + \eta^{ik}\frac{\partial\Phi}{\partial x^i} = 0,
+  \label{eq:35.4}
+\end{equation}
+where $\Phi$ is the Newtonian potential, and so we have
+\begin{align}
+  \frac{\partial^2 n^k}{\partial t^2} &= \frac{\mathrm{d}}{\mathrm{d}n}\frac{\partial^2 x^k}{\partial t^2} & &\text{(from eqn~\eqref{eq:35.3})} \nonumber \\
+  &= -\eta^{ik}\frac{\mathrm{d}}{\mathrm{d}n}\frac{\partial\Phi}{\partial x^i} & &\text{(substituting eqn~\eqref{eq:35.4})} \nonumber \\
+  &= -\eta^{ik}\frac{\mathrm{d}x^j}{\mathrm{d}n}\frac{\partial}{\partial x^j}\frac{\partial\Phi}{\partial x^i} & &\text{(chain rule)} \nonumber \\
+  &= -\eta^{ik}\frac{\partial^2\Phi}{\partial x^j\partial x^i}n^j = -R^k{}_j n^j & &\text{(tidying)}.
+  \label{eq:35.5}
+\end{align}
+This gives us an equation of motion $\ddot{n}^k + R^k{}_j n^j = 0$, and an expression for the components\footnote{This expression reads
+\[
+  R^k{}_j = \eta^{ik}\frac{\partial^2\Phi}{\partial x^j\partial x^i}.
+\]} $R^k{}_j$ of a tensor that can be used to determine the acceleration of the separation of the trajectories.
+\end{example}
+
+Let's now consider the full, geometrical version of the problem considered in the previous example. This follows exactly the same pattern: we simply want to calculate the acceleration of $\bm{n}$. That is to say, we want to find the double derivative of $\bm{n}$ with respect to an affine parameter: $\mathrm{D}^2/\mathrm{d}\lambda^2$, which is equivalent to $\nabla_{\bm{u}}\nabla_{\bm{u}}\bm{n}$. From above, we recall that the relative separation vector $\bm{n}$ is Lie dragged, which is to say that
+\begin{equation}
+  \pounds_{\bm{u}}\bm{n} = [\bm{u}, \bm{n}] = 0.
+  \label{eq:35.6}
+\end{equation}
+We also know that in a torsion-free system $\nabla_{\bm{u}}\bm{n} - \nabla_{\bm{n}}\bm{u} = [\bm{u}, \bm{n}]$, so the Lie dragging is equivalently described by the equation
+\begin{equation}
+  \nabla_{\bm{u}}\bm{n} = \nabla_{\bm{n}}\bm{u},
+  \label{eq:35.7}
+\end{equation}
+which is the symmetry of the covariant derivative, from the last chapter. We now have the tools at our disposal to find $\nabla_{\bm{u}}\nabla_{\bm{u}}\bm{n}$.
+
+\begin{example}
+Consider a geodesic with tangent vector $\bm{u}$. As usual it is described by the geodesic equation $\nabla_{\bm{u}}\bm{u} = 0$. We take the covariant derivative of this expression along the $\bm{n}$ direction:
+\begin{equation}
+  \nabla_{\bm{n}}\nabla_{\bm{u}}\bm{u} = 0.
+  \label{eq:35.8}
+\end{equation}
+Next, we use the commutator $[\nabla_{\bm{n}}, \nabla_{\bm{u}}] = \nabla_{\bm{n}}\nabla_{\bm{u}} - \nabla_{\bm{u}}\nabla_{\bm{n}}$, to write
+\begin{equation}
+  \left(\nabla_{\bm{u}}\nabla_{\bm{n}} + [\nabla_{\bm{n}}, \nabla_{\bm{u}}]\right)\bm{u} = 0.
+  \label{eq:35.9}
+\end{equation}
+Finally, use the symmetry of the covariant derivative $\nabla_{\bm{n}}\bm{u} = \nabla_{\bm{u}}\bm{n}$ to say
+\begin{equation}
+  \nabla_{\bm{u}}\nabla_{\bm{u}}\bm{n} + [\nabla_{\bm{n}}, \nabla_{\bm{u}}]\bm{u} = 0,
+  \label{eq:35.10}
+\end{equation}
+or, parametrizing the geodesic with affine parameter $\lambda$,
+\begin{equation}
+  \frac{\mathrm{D}^2\bm{n}}{\mathrm{d}\lambda^2} + [\nabla_{\bm{n}}, \nabla_{\bm{u}}]\bm{u} = 0.
+  \label{eq:35.11}
+\end{equation}
+\end{example}
+
+Although this looks like it solves the problem via an operator $[\nabla_{\bm{n}}, \nabla_{\bm{u}}]$, it does not quite. The operator $[\nabla_{\bm{a}}, \nabla_{\bm{b}}]$ isn't quite the one we need to compute the Riemann tensor for a general space. We saw above that $[\bm{u}, \bm{n}] = 0$, which implies that a loop formed by vectors $\bm{u}$ and $\bm{n}$ closes. However, a loop constructed by travelling along the vector $\bm{a}$ then $\bm{b}$ won't necessarily meet up with one where we travel along $\bm{b}$ and then along $\bm{a}$. The distance between the end points is measured by the Lie bracket $[\bm{a}, \bm{b}]$. As a result we actually need the slightly upgraded operator $[\nabla_{\bm{a}}, \nabla_{\bm{b}}] - \nabla_{[\bm{a}, \bm{b}]}$ to correctly generalize the operator to give the Riemann tensor. In a coordinate frame, we have $[\bm{e}_\mu, \bm{e}_\nu] = 0$, simplifying the curvature operator. We shall often work in coordinate frames, making this correction a negligible detail.
+
+The result of this argument is that the curvature tensor $\bm{R}$ can be formed into a \textbf{Riemann curvature operator} $\hat{\bm{R}}$ defined by
+\begin{equation}
+  \bm{R}(\ ,\bm{c},\bm{a},\bm{b}) = \hat{\bm{R}}(\bm{a},\bm{b})\bm{c} = \left([\nabla_{\bm{a}}, \nabla_{\bm{b}}] - \nabla_{[\bm{a},\bm{b}]}\right)\bm{c}.
+  \label{eq:35.12}
+\end{equation}
+The operator needs two vectors (here, $\bm{a}$ and $\bm{b}$) in order to build it. It can then act on a vector (here, $\bm{c}$) to output another vector. In fact, as shown in the exercises, in a coordinate frame where the loop formed by the basis vectors closes, we end up with the memorable component equation\footnote{We define the second derivative $\nabla_\mu\nabla_\nu\bm{c}$ to be $\nabla_\mu(\nabla_\nu\bm{c})$ with components $c^\alpha{}_{;\nu\mu} = (c^\alpha{}_{;\nu})_{;\mu}$.}
+\begin{equation}
+  [\nabla_\mu, \nabla_\nu]c^\alpha = c^\alpha{}_{;\nu\mu} - c^\alpha{}_{;\mu\nu} = R^\alpha{}_{\beta\mu\nu}c^\beta,
+  \label{eq:35.13}
+\end{equation}
+where $c^\alpha$ are the components of a vector.
+
+The Riemann curvature operator turns out to be very useful and we shall work with it in the next chapter where we calculate the tensor for a variety of spacetimes. For now, we conclude that the Riemann curvature results from the double derivative of the vector field $\bm{u}$ via
+\begin{equation}
+  \nabla_{\bm{u}}\nabla_{\bm{u}}\bm{n} + \hat{\bm{R}}(\bm{n}, \bm{u})\bm{u} = 0.
+  \label{eq:35.14}
+\end{equation}
+This is simply eqn~\eqref{eq:35.1} rewritten in terms of covariant derivatives and the Riemann operator. One of the most important things to note about the Riemann tensor and operator is that the curvature is represented by a \emph{double} covariant derivative. This point will be important in the next chapter when we come to finding an efficient means of computing $\bm{R}$.
+
+\section{Components of the curvature tensor}
+
+Since the curvature tensor $\bm{R}$ is a $(1, 3)$ tensor, inserting the basis vectors gives us an expression for the components $R^\alpha{}_{\beta\gamma\delta}$, which can be interpreted in terms of the connection coefficients $\Gamma^\alpha{}_{\mu\nu}$. To extract the components we write
+\begin{equation}
+  R^\alpha{}_{\beta\gamma\delta} = \bm{R}(\bm{\omega}^\alpha, \bm{e}_\beta, \bm{e}_\gamma, \bm{e}_\delta) = \langle \bm{\omega}^\alpha, \hat{\bm{R}}(\bm{e}_\gamma, \bm{e}_\delta)\bm{e}_\beta \rangle,
+  \label{eq:35.15}
+\end{equation}
+where we've used the curvature operator in the final expression. We now show that this gives the expression for the components of $\bm{R}$ that we derived in Chapter~11.
+
+\begin{example}
+We work in a coordinate basis, so that $\nabla_{[\bm{e}_\alpha, \bm{e}_\beta]} = 0$. We therefore have a curvature operator
+\begin{align}
+  \hat{\bm{R}}(\bm{e}_\gamma, \bm{e}_\delta)\bm{e}_\beta &= [\nabla_\gamma, \nabla_\delta]\bm{e}_\beta \nonumber \\
+  &= \nabla_\gamma\nabla_\delta\bm{e}_\beta - \nabla_\delta\nabla_\gamma\bm{e}_\beta.
+  \label{eq:35.16}
+\end{align}
+Recall that we defined\footnote{Alternatively, recall the definition from Chapter~34 that $\langle \bm{\omega}^\alpha, \nabla_\mu\bm{e}_\nu \rangle = \Gamma^\alpha{}_{\mu\nu}$.} $\nabla_\mu\bm{e}_\nu = \Gamma^\alpha{}_{\mu\nu}\bm{e}_\alpha$. Acting on $\bm{e}_\nu$ with a term like $\nabla_\alpha\nabla_\beta$ we obtain\footnote{Reminder: Since $\Gamma^\sigma{}_{\nu\beta}$ is a function, we have $\nabla_\alpha\Gamma^\sigma{}_{\nu\beta} = \frac{\partial\Gamma^\sigma{}_{\nu\beta}}{\partial x^\alpha}$.}
+\begin{align}
+  \nabla_\alpha\nabla_\beta\bm{e}_\nu &= \nabla_\alpha\left(\Gamma^\sigma{}_{\beta\nu}\bm{e}_\sigma\right) \nonumber \\
+  &= (\nabla_\alpha\Gamma^\sigma{}_{\beta\nu})\bm{e}_\sigma + \Gamma^\sigma{}_{\beta\nu}(\nabla_\alpha\bm{e}_\sigma) \nonumber \\
+  &= \frac{\partial\Gamma^\sigma{}_{\beta\nu}}{\partial x^\alpha}\bm{e}_\sigma + \Gamma^\sigma{}_{\beta\nu}\Gamma^\lambda{}_{\alpha\sigma}\bm{e}_\lambda.
+  \label{eq:35.19}
+\end{align}
+Putting this together via $R^\alpha{}_{\beta\gamma\delta} = \langle \bm{\omega}^\alpha, \hat{\bm{R}}(\bm{e}_\gamma, \bm{e}_\delta)\bm{e}_\beta \rangle$ we have
+\begin{equation}
+  R^\alpha{}_{\beta\gamma\delta} = \frac{\partial\Gamma^\alpha{}_{\delta\beta}}{\partial x^\gamma} - \frac{\partial\Gamma^\alpha{}_{\gamma\beta}}{\partial x^\delta} + \Gamma^\alpha{}_{\gamma\mu}\Gamma^\mu{}_{\delta\beta} - \Gamma^\alpha{}_{\delta\mu}\Gamma^\mu{}_{\gamma\beta},
+  \label{eq:35.20}
+\end{equation}
+just as we found in Chapter~11. We conclude that the Riemann tensor defined geometrically in terms of geodesic deviation is identical to the one we introduced back in Chapter~11.
+\end{example}
+
+The geodesic deviation equation gives us a tool to expand on the discussion of the local orthonormal frames from Chapter~10. There we introduced the freely falling frame as one example of a local inertial frame (LIF). In the next example, we shall find a useful set of coordinates that describe another sort of LIF, known as \textbf{Riemann normal coordinates}.
+
+\mfig{figures/tikz/fig35_2.tex}{(a) Unit tangents to geodesics in a flat plane. (b) The point $(x, y) = (2, 1)$ reached following a unit tangent by a distance given by the parameter $\lambda$. (c) Geodesics in a curved spacetime.}{fig:35.2}
+
+\begin{example}
+This idea is most straightforwardly described in flat space. Erect a set of orthonormal axes\footnote{We won't give the indices hats in this example to save on clutter.} $\bm{e}_\alpha$ at the origin and then send straight lines out in every direction. To get to any point $\mathcal{P}$ in the neighbourhood of the origin we need only pick a straight line and then travel along it through a distance $\lambda$ until we reach $\mathcal{P}$. The straight lines can be characterized by their (normalized, unit) gradient vectors $\bm{u}$ [Fig.~\ref{fig:35.2}(a)]. Any point can therefore be reached by translating through a vector $\lambda\bm{u}$. The coordinates of this point $\zeta^\alpha$ can be written as
+\begin{equation}
+  \zeta^\alpha\bm{e}_\alpha \equiv \lambda u^\alpha\bm{e}_\alpha,
+  \label{eq:35.21}
+\end{equation}
+or $\zeta^\alpha = \lambda u^\alpha$. As a concrete example, the point $(x, y) = (2, 1)$ [Fig.~\ref{fig:35.2}(b)] lies along the line defined by the tangent $\bm{u} = \frac{1}{\sqrt{5}}(2\bm{e}_x + \bm{e}_y)$, so that we have
+\begin{equation}
+  \zeta^\alpha\bm{e}_\alpha = \frac{\lambda}{\sqrt{5}}(2\bm{e}_x + \bm{e}_y).
+  \label{eq:35.22}
+\end{equation}
+If we simply parametrize the line using the distance, then the point $(2, 1)$ is found at $\lambda = \sqrt{5}$, so the coordinates are $\zeta^x = 2$, $\zeta^y = 1$. If we choose our parametrization differently, these would be scaled accordingly.
+
+The idea of Riemann normal coordinates is to generalize this procedure to curved space. So we start by erecting a set of orthonormal axes $\bm{e}_\alpha$ at the origin. Since the generalization of a straight line is a geodesic, we send out geodesics in every direction from the origin [Fig.~\ref{fig:35.2}(c)]. The geodesics can be timelike or spacelike. They are characterized by their (unit) tangent vectors $\bm{u}$ and are parametrized by affine parameter $\lambda$ that tells us where we are on the curve. Select an event at $\mathcal{P}$ and reach it by travelling a distance $\lambda$ along the geodesic with gradient $\bm{u}$. The coordinates of the point $\mathcal{P}$ are given the Riemann normal coordinates $\zeta^\mu$ such that
+\begin{equation}
+  \zeta^\alpha\bm{e}_\alpha = \lambda u^\alpha\bm{e}_\alpha,
+  \label{eq:35.23}
+\end{equation}
+so that we have $\zeta^\alpha = \lambda u^\alpha$.
+
+In terms of the Riemann normal coordinates, the spacetime near the origin $\mathcal{O}$ can be shown\footnote{See exercises.} to have metric components
+\begin{equation}
+  g_{\mu\nu} = \eta_{\mu\nu} - \frac{1}{3}R_{\mu\alpha\nu\beta}(\mathcal{O})\zeta^\alpha\zeta^\beta + O(\zeta^3).
+  \label{eq:35.24}
+\end{equation}
+At the origin we have $\zeta^\alpha = 0$, and so $g_{\mu\nu} = \eta_{\mu\nu}$. Since there are no linear terms in $\zeta^\mu$ in eqn~\eqref{eq:35.24} we have $g_{\mu\nu,\alpha}(\mathcal{O}) = 0$, implying that the connection coefficients vanish. We have therefore described a LIF: flat with vanishing connection coefficients.
+\end{example}
+
+\section{Parallel transport again}
+
+Using the geometrical concepts of the previous few chapters, we can return to the parallel transport method that we employed back in Chapter~11 to compute the components of the Riemann tensor. There we carried out a rather messy computation that we can simplify enormously with our new machinery. As we saw in Chapter~11, the Riemann tensor measures the curvature via the angle through which a vector changes when it is parallel transported around a closed path. Here we shall use a coordinate-free approach employing the covariant derivative to assess the change $\delta\bm{A}$ in a vector $\bm{A}$, when transported around the loop shown in Fig.~\ref{fig:35.3}.\footnote{Why do we do this? Referring to Fig.~\ref{fig:35.1} and using eqn~\eqref{eq:35.7} we could interpret the first term in eqn~\eqref{eq:35.14}, in the form $\nabla_{\bm{u}}\nabla_{\bm{u}}\bm{n}\Delta a\Delta b$, as equivalent to the change $\delta\bm{u}$ due to parallel transport of $\bm{u}$ around a loop with sides $\bm{n}\Delta a$ and $\bm{u}\Delta b$, and we know from eqn~\eqref{eq:35.14} that $\delta\bm{u} + \hat{\bm{R}}(\bm{n}, \bm{u})\bm{u}\Delta a\Delta b = 0$. Here we extend this idea to describe parallel transport of vector $\bm{A}$ around a loop with sides $\bm{u}\Delta a$ and $\bm{v}\Delta b$ to obtain the expression $\delta\bm{A} + \hat{\bm{R}}(\bm{u}, \bm{v})\bm{A}\Delta a\Delta b = 0$.}
+
+\mfig{figures/tikz/fig35_3.tex}{Parallel transport of a vector around a loop gives access to the Riemann tensor. The vector is $\bm{A}$ originally and changes to $\bm{A}' = \bm{A} + \delta\bm{A}$ after transport.}{fig:35.3}
+
+We carry a vector $\bm{A}$ along a vector $\bm{u}$ using the covariant derivative $\nabla_{\bm{u}}\bm{A}$, which computes the value of $\bm{A}$ at the tip of $\bm{u}$ minus the value at the base. There are two contributions to this directional derivative: the total change in the vector field $\bm{A}$ between the start and end points, and the correction due to the change in the basis vectors. The latter is achieved through subtracting off the vector $\bm{A}$ parallel transported along the path. Since we are going to close the loop, the first of these contributions is zero (since the field $\bm{A}$ is single valued) and we are simply left with the parallel transport correction. As a result, computing the covariant derivative of the vector field $\bm{A}$ around a closed loop outputs (minus) the result of parallel transporting the vector $\bm{A}$ around the loop. Referring to Fig.~\ref{fig:35.3}, we shall show in the next example that the change in the vector field $\delta\bm{A}$ on traversing the loop is given by
+\begin{equation}
+  \delta\bm{A} + \hat{\bm{R}}(\bm{u}, \bm{v})\bm{A}\Delta a\Delta b = 0,
+  \label{eq:35.25}
+\end{equation}
+where $\hat{\bm{R}}$ is the curvature operator.
+
+\begin{example}
+In terms of the covariant derivative, the change $-\delta\bm{A}$ is given by traversing the loop in Fig.~\ref{fig:35.3} in an anticlockwise direction, which we reorder into contributions:
+\begin{equation}
+  \begin{array}{rll}
+    -\delta\bm{A} = & +\nabla_{\bm{v}}\bm{A}\Delta b & \text{(moving along path labelled }\bm{v}\Delta b\text{)} \\
+                    & -\nabla_{\bm{v}}\bm{A}\Delta b & \text{(moving along }-\bm{v}\Delta b\text{)} \\
+                    & -\nabla_{\bm{u}}\bm{A}\Delta a & \text{(moving along }-\bm{u}\Delta a\text{)} \\
+                    & +\nabla_{\bm{u}}\bm{A}\Delta a & \text{(moving along }\bm{u}\Delta a\text{)} \\
+                    & -\nabla_{[\bm{u},\bm{v}]}\bm{A}\Delta a\Delta b & \text{(moving along }-[\bm{u},\bm{v}]\Delta a\Delta b\text{)}.
+  \end{array}
+  \label{eq:35.26}
+\end{equation}
+The key here is to recognize that the movement along $\bm{v}\Delta b$ is displaced from the movement along $-\bm{v}\Delta b$ by a distance $\bm{u}\Delta a$. We can therefore make the replacement
+\begin{equation}
+  \left.\nabla_{\bm{v}}\bm{A}\Delta b\right|_{\bm{u}\Delta a} - \left.\nabla_{\bm{v}}\bm{A}\Delta b\right|_0 = \nabla_{\bm{u}}\nabla_{\bm{v}}\bm{A}\Delta a\Delta b.
+  \label{eq:35.27}
+\end{equation}
+Making an analogous replacement for the displacements along $\bm{u}\Delta a$ we end up with
+\begin{align}
+  -\delta\bm{A} &= \left(\nabla_{\bm{u}}\nabla_{\bm{v}} - \nabla_{\bm{v}}\nabla_{\bm{u}} - \nabla_{[\bm{u},\bm{v}]}\right)\bm{A}\Delta a\Delta b \nonumber \\
+  &= \hat{\bm{R}}(\bm{u}, \bm{v})\bm{A}\Delta a\Delta b.
+  \label{eq:35.28}
+\end{align}
+The Riemann operator is, therefore,
+\begin{align}
+  \hat{\bm{R}}(\bm{u}, \bm{v}) &= \nabla_{\bm{u}}\nabla_{\bm{v}} - \nabla_{\bm{v}}\nabla_{\bm{u}} - \nabla_{[\bm{u},\bm{v}]} \nonumber \\
+  &= [\nabla_{\bm{u}}, \nabla_{\bm{v}}] - \nabla_{[\bm{u},\bm{v}]}.
+  \label{eq:35.29}
+\end{align}
+This is, of course, exactly what we had in the previous section.
+\end{example}
+
+This general discussion of parallel transport gives us yet another insight into what curvature is. If we take two vectors that are orthogonal at a point and parallel transport the pair, then they must remain orthogonal, by definition of parallel transport. This seems like a way to construct an orthogonal Cartesian grid across all spacetime. However, it is just an illusion. Parallel transport is defined along a particular curve, and we have just seen how transporting a vector around a loop of curves leads, in curved space, to the vector rotating. This means that the vector field created through the parallel transport of a vector defined at some point $\mathcal{P}$ is not single valued. (This is because the vector rotates, giving two vectors when we carry out a loop starting at $\mathcal{P}$: the original one and the rotated one.) We can therefore conclude that another description of curvature is the property that prevents us using parallel transport to set up a Cartesian grid across all spacetime.
+
+Finally, in our discussion of the properties of $\bm{R}$, we consider how the symmetries affect the number of independent components that the Riemann tensor carries.\footnote{Recall the discussion of Chapter~11, where we saw that the Riemann tensor obeyed the pair-symmetry equations
+\begin{align*}
+  R_{\alpha\beta\gamma\delta} &= -R_{\beta\alpha\gamma\delta}, \\
+  R_{\alpha\beta\gamma\delta} &= -R_{\alpha\beta\delta\gamma}, \\
+  R_{\alpha\beta\gamma\delta} &= +R_{\gamma\delta\alpha\beta},
+\end{align*}
+along with a cyclic identity
+\[
+  R_{\alpha\beta\gamma\delta} + R_{\alpha\delta\beta\gamma} + R_{\alpha\gamma\delta\beta} = 0.
+\]}
+
+\begin{example}
+How many independent components does $R_{\alpha\beta\gamma\delta}$ have in $n$ dimensions?
+
+\emph{Solution:} The number of components is
+\begin{equation}
+  \left(\begin{array}{c}\text{Number of ways of}\\\text{choosing }\alpha\beta\gamma\delta\text{ subject}\\\text{to pair symmetries}\end{array}\right)
+  - \left(\begin{array}{c}\text{Number of constraints}\\\text{due to cyclic symmetry}\end{array}\right).
+  \label{eq:35.32}
+\end{equation}
+To understand the first term, we note that the antisymmetry of $(\alpha\beta)$ and $(\gamma\delta)$ means there are $M = \frac{n}{2}(n - 1)$ ways of choosing the pairs $(\alpha\beta)$ and $M$ of choosing $(\gamma\delta)$. The symmetry with respect to exchanging the pairs means there are $M(M + 1)/2$ independent choices of pairs of pairs (i.e.\ an $M$-dimensional symmetric matrix $A_{ij}$ has $M$ diagonal components and $M(M - 1)/2$ independent off-diagonal ones). We conclude that there are $\frac{M}{2}(M + 1)$ ways of choosing $\alpha\beta\gamma\delta$, when we take all of the pair symmetries into account, where $M = n(n - 1)/2$.
+
+To understand the second term, we start with the cyclic symmetry which is encoded in the expression
+\begin{equation}
+  R_{\alpha\beta\gamma\delta} + R_{\alpha\delta\beta\gamma} + R_{\alpha\gamma\delta\beta} = 0.
+  \label{eq:35.33}
+\end{equation}
+This means we need all four indices to be distinct. The number of constraints is then the number of combinations of four objects that can be taken from a collection of $n$ objects, which is
+\begin{equation}
+  \frac{n!}{(n - 4)!4!},
+  \label{eq:35.34}
+\end{equation}
+or
+\begin{equation}
+  \frac{M}{2}(M + 1) - \frac{n!}{(n - 4)!4!} = \frac{n^2(n^2 - 1)}{12}.
+  \label{eq:35.35}
+\end{equation}
+In $n = 4$ dimensions, we have twenty independent components.
+\end{example}
+
+After having derived the properties of the Riemann curvature tensor and operator, we shall, in the next chapter, finally calculate its components for a variety of spacetimes. Before we get there we pause to consider the Ricci tensor, which incorporates part of the Riemann tensor into Einstein's equation.
+
+\section{The meaning of the Ricci tensor}
+
+The Ricci tensor is the result of the only contraction of the Riemann tensor that does not vanish. In four spacetime dimensions, it has ten of the twenty independent components of the Riemann tensor. Physically, it can be thought of as that part of the Riemann curvature that causes volumes of matter (i.e.\ sources of curvature) to shrink. As a consequence of the Einstein equation, the Ricci tensor vanishes in free space.\footnote{Spacetimes with constant curvature have Ricci tensors with components $R_{\mu\nu} = C g_{\mu\nu}$, with $C$ constant; spacetimes where $R_{\mu\nu} = 0$ are called \textbf{Ricci flat}. Of course, this latter property does not mean that all the components of the Riemann tensor necessarily vanish; rather that the positive parts of curvature cancel out the negative parts when the Ricci tensor is computed. In this sense, the Ricci tensor is a sort of average of the Riemann tensor.} In contrast, if we remove the Ricci tensor part from the Riemann tensor, we obtain the \textbf{Weyl curvature tensor} $\bm{C}$, defined as having components
+\begin{align}
+  C_{\mu\nu\alpha\beta} &= R_{\mu\nu\alpha\beta} - \frac{1}{2}R_{\mu\alpha}g_{\nu\beta} + \frac{1}{2}R_{\mu\beta}g_{\nu\alpha} + \frac{1}{2}R_{\nu\alpha}g_{\mu\beta} - \frac{1}{2}R_{\nu\beta}g_{\mu\alpha} \nonumber \\
+  &\quad + \frac{1}{6}R(g_{\mu\alpha}g_{\nu\beta} - g_{\mu\beta}g_{\nu\alpha}).
+  \label{eq:35.36}
+\end{align}
+The Weyl tensor contains the other ten independent components of $\bm{R}$ and does not generally vanish in the vacuum, in contrast to the Ricci tensor.\footnote{The Weyl curvature tensor is invariant with respect to conformal transformation. Its components vanish in Minkowski space (as might be expected) and also in the Robertson--Walker spacetimes. These spaces are therefore sometimes called \textbf{conformally flat}. If the early Universe resembles a Robertson--Walker spacetime then we expect the Weyl curvature to be very small, or zero. As matter clumps together and black holes are formed, the Weyl curvature must increase, diverging at the black-hole singularities. However, the idea that at the initial Big-Bang singularity the Weyl curvature is constrained to be small (or zero) is known as the \textbf{Weyl curvature hypothesis}, and is a strong constraint on cosmological models.} An important physical effect of the Weyl curvature tensor $\bm{C}$ is in its role to distort geodesics.
+
+\begin{example}
+Since Ricci curvature can sometimes also distort timelike geodesics, it's best to compare the two sorts of curvature in terms of their action on light rays (or null geodesics). The trace-reversed part of the Ricci tensor has components
+\begin{equation}
+  \hat{R}_{\mu\nu} = R_{\mu\nu} - \frac{1}{4}Rg_{\mu\nu}.
+  \label{eq:35.37}
+\end{equation}
+This part of the curvature causes light rays from a source to focus, just like a positive focusing lens. The part of the curvature captured by the Weyl curvature has the effect of an astigmatic lens, which focuses positively in one plane and defocuses in a perpendicular plane.
+\end{example}
+
+\mfig{figures/tikz/fig35_4.tex}{The magnification and distortion of the images of distant stars due to a transparent Sun. The stars' actual sizes are shown by the dashed circles; their images are shown by solid lines.}{fig:35.4}
+
+Roger Penrose invites us to think about this\footnote{This is discussed further in Penrose (2004), Section~28.8.} by imagining the action of a transparent non-refracting Sun on rays from distant stars that lie behind it, as shown in Fig.~\ref{fig:35.4}. Without any gravitational field the light from each star should form a circular image, as shown by the circles drawn with dashed lines. In the presence of the gravitational field from our hypothetical transparent Sun, those rays that pass through the Sun are mostly affected by the Ricci part of the curvature, causing them to be magnified by the positive focusing effect to form a (larger) circular image (shown by the circles drawn with solid lines). On the other hand, stars whose rays pass beyond the rim of the Sun will only experience the Weyl effect, which causes their images to be distorted into ellipses (as shown in the bottom left-hand corner of Fig.~\ref{fig:35.4}).
+
+We can make these ideas a little more mathematical by considering geodesic deviation.
+
+\begin{example}
+Recall the geodesic deviation equation in component form:
+\begin{equation}
+  \frac{\mathrm{D}^2 n^\mu}{\mathrm{d}\lambda^2} = \left(-R^\mu{}_{\nu\alpha\beta}u^\nu u^\beta\right)n^\alpha.
+  \label{eq:35.38}
+\end{equation}
+Notice how the velocity components are contracted against the indices in the second and fourth positions but that we trace over the other two components to make the Ricci tensor.
+
+Consider the matrix $K^\mu{}_\alpha = -R^\mu{}_{\nu\alpha\beta}u^\nu u^\beta$. If we choose $\bm{n}$ to be an eigenvector of this matrix, then $\bm{K}\bm{n} = \lambda\bm{n}$, outputting a parallel vector that is scaled by some amount. If we take the eigenvectors of $\bm{K}$ to describe a volume in spacetime, then the trace over $\bm{K}$ gives us the rate of change of the volume.\footnote{To see this consider a two-dimensional area $A = \delta x\delta y$ where $\delta x$ and $\delta y$ are the eigenfunctions of a linear operator $\mathrm{D}^2/\mathrm{d}\lambda^2 = \hat{K}$. Operating on $A$ we obtain
+\begin{align*}
+  \mathrm{D}^2 A/\mathrm{d}\lambda^2 &= \hat{K}A \\
+  &= (\lambda_x\delta x)\delta y + \delta x(\lambda_y\delta y) \\
+  &= (\lambda_x + \lambda_y)A = (\mathrm{Tr}\,\hat{K})A.
+\end{align*}} We have then that
+\begin{equation}
+  K^\mu{}_\mu = -R^\mu{}_{\nu\mu\beta}u^\nu u^\beta = -R_{\nu\beta}u^\nu u^\beta,
+  \label{eq:35.40}
+\end{equation}
+where $R_{\nu\beta}$ are the components of the Ricci tensor. The rate of change of the volume element $\delta V$ is then
+\begin{equation}
+  \frac{\mathrm{D}^2\delta V}{\mathrm{d}\lambda^2} = \left(-R_{\nu\beta}u^\nu u^\beta\right)\delta V.
+  \label{eq:35.41}
+\end{equation}
+This demonstrates that the Ricci tensor describes the evolution of volumes. Thus, the contraction that creates it, which involves tracing over the components of the Riemann tensor, amounts to constructing the response of the volume from the individual lengths that make it up.
+\end{example}
+
+Returning to the full geodesic deviation equation $\mathrm{D}^2 n^\mu/\mathrm{d}\lambda^2 = K^\mu{}_\nu n^\nu$, we could also consider the fate of a small sphere as we move along a geodesic. We choose geodesics that follow the edges of the sphere to be initially parallel to the geodesic whose tangent is $\bm{u}$. Then geodesic deviation causes the sphere to deform into an ellipsoid, whose axes are the eigenvalues of $\bm{K}$.
+
+This chapter has considered the geometric origin of the Riemann tensor, and we have already said that this tensor derives from the fundamental field of general relativity, the metric field. In the following chapter, we consider the most efficient method to extract the Riemann tensor from a metric.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item Geodesic deviation can be calculated geometrically by considering the condition that the Lie derivative $\pounds_{\bm{u}}\bm{n}$ vanishes.
+  \item Instead of the Riemann tensor, we can use the Riemann curvature operator $\hat{\bm{R}}$, defined by
+  \begin{equation}
+    \hat{\bm{R}}(\bm{a}, \bm{b})\bm{c} = \left([\nabla_{\bm{a}}, \nabla_{\bm{b}}] - \nabla_{[\bm{a}, \bm{b}]}\right)\bm{c}.
+    \label{eq:35.42}
+  \end{equation}
+  \item The Ricci tensor represents the part of the Riemann tensor that has a focussing effect on volumes. The Weyl tensor represents the parts left over, which have a distorting effect on light rays.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Show that, in terms of coordinates, $\nabla_{[\bm{X},\bm{Y}]}\bm{Z}$ can be represented as
+\begin{equation}
+  \left(X^\gamma Y^\delta{}_{;\gamma} - Y^\gamma X^\delta{}_{;\gamma}\right)Z^\alpha{}_{;\delta}.
+  \label{eq:35.43}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+(a) Show that, in a coordinate frame,
+\begin{equation}
+  R^\mu{}_{\nu\alpha\beta}v^\nu = v^\mu{}_{;\beta\alpha} - v^\mu{}_{;\alpha\beta}.
+  \label{eq:35.44}
+\end{equation}
+(b) Show further that
+\begin{equation}
+  v^{\mu;\alpha}{}_\mu - v^\mu{}_{;\mu}{}^\alpha = R^\alpha{}_\mu v^\mu.
+  \label{eq:35.45}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Consider the flat-space equation
+\begin{equation}
+  -\partial^2 A^\mu + \partial^\mu\partial_\nu A^\nu = J^\mu.
+  \label{eq:35.46}
+\end{equation}
+(a) Write the equation in index comma notation.
+\begin{enumerate}[label=(\alph*), start=2]
+  \item Show that using the comma-goes-to-semicolon rule results in an ambiguity.
+  \item Use the result of Exercise~35.2 to show that the two possible forms of the equation can be related using the components of the Ricci tensor $R_{\mu\nu}$.
+\end{enumerate}
+\emph{There is no definite rule on how to avoid this ambiguity. Misner, Thorne, and Wheeler give a set of rules of thumb to choose the most physically reasonable.}
+\end{exercise}
+
+\begin{exercise}
+We are now used to setting up a local orthonormal frame at some point in curved spacetime. Here, following the approach of Poisson and Will, we shall set up Riemann normal coordinates $\zeta^\mu$, which provide a local inertial frame where, in addition to the property $g_{\hat{\mu}\hat{\nu}}(\mathcal{O}) = \eta_{\hat{\mu}\hat{\nu}}$ at the origin $\mathcal{O}$, the connection coefficients are also guaranteed to vanish. To do this, we shall work with the basis vectors $\bm{e}_\mu$ of an orthonormal frame defined at the origin $\mathcal{O}$ (only). (We won't follow our usual convention of giving these directions hats in this case, to save on clutter.)
+
+Consider the setup for the Riemann normal coordinates $\zeta^\mu = \lambda u^\mu$, where $\bm{u}$ is tangent to a geodesic and $\lambda$ measures the distance from $\mathcal{O}$. The components here are those of an orthonormal frame that we set up at the origin $\mathcal{O}$ (only). If we vary the directions of the tangents we obtain more geodesics that originate from $\mathcal{O}$. These are linked by deviation vectors $\bm{n}_\nu$ (one for each component $\nu$ of the tangent) with components
+\begin{equation}
+  n^\mu_\nu = \frac{\partial\zeta^\mu}{\partial u^\nu} = \lambda\delta^\mu{}_\nu.
+  \label{eq:35.47}
+\end{equation}
+For definiteness, we'll treat the geodesics as spacelike.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that at any point on the geodesic $\Gamma^\mu{}_{\alpha\beta}u^\alpha u^\beta = 0$. Why does this imply that the connection coefficients vanish at the origin?
+  \item Since the connection coefficients vanish at $\mathcal{O}$ we can expand
+  \begin{equation}
+    \Gamma^\mu{}_{\alpha\beta} = \frac{\partial\Gamma^\mu{}_{\alpha\beta}}{\partial\zeta^\sigma}\zeta^\sigma + \cdots
+    \label{eq:35.48}
+  \end{equation}
+  Use this to show that the first derivative of the deviation vectors is
+  \begin{equation}
+    \left(\frac{\mathrm{D}\bm{n}_\nu}{\mathrm{d}\lambda}\right)^\mu = \delta^\mu{}_\nu + \lambda^2\frac{\partial\Gamma^\mu{}_{\alpha\nu}(\mathcal{O})}{\partial\zeta^\sigma}u^\alpha u^\sigma + O(\lambda^3).
+    \label{eq:35.49}
+  \end{equation}
+  \item Show that the second derivative is
+  \begin{equation}
+    \left(\frac{\mathrm{D}^2\bm{n}_\nu}{\mathrm{d}\lambda^2}\right)^\mu = 3\lambda\frac{\partial\Gamma^\mu{}_{\alpha\nu}(\mathcal{O})}{\partial\zeta^\sigma}u^\alpha u^\sigma + O(\lambda^2).
+    \label{eq:35.50}
+  \end{equation}
+  \item Show that the geodesic deviation equation is then
+  \begin{equation}
+    \left[3\frac{\partial\Gamma^\mu{}_{\alpha\nu}(\mathcal{O})}{\partial\zeta^\sigma} + R^\mu{}_{\alpha\nu\sigma}(\mathcal{O})\right]u^\alpha u^\sigma + O(\lambda^2) = 0.
+    \label{eq:35.51}
+\end{equation}
+  \item Show that this implies that, at the origin, we have
+  \begin{equation}
+    \frac{\partial\Gamma^\mu{}_{\alpha\nu}(\mathcal{O})}{\partial\zeta^\sigma} + \frac{\partial\Gamma^\mu{}_{\sigma\nu}(\mathcal{O})}{\partial\zeta^\alpha} = -\frac{1}{3}\left(R^\mu{}_{\alpha\nu\sigma} + R^\mu{}_{\sigma\nu\alpha}\right).
+    \label{eq:35.52}
+  \end{equation}
+  \item By permuting indices, use the previous expression to obtain
+  \begin{equation}
+    \frac{\partial\Gamma^\mu{}_{\nu\sigma}(\mathcal{O})}{\partial\zeta^\alpha} = -\frac{1}{3}\left(R^\mu{}_{\nu\sigma\alpha} + R^\mu{}_{\sigma\nu\alpha}\right).
+    \label{eq:35.53}
+  \end{equation}
+  \item Use the expression from (f) to show
+  \begin{equation}
+    \frac{\partial^2 g_{\mu\nu}(\mathcal{O})}{\partial\zeta^\alpha\partial\zeta^\sigma} = -\frac{1}{3}\left(R_{\mu\sigma\nu\alpha} + R_{\mu\alpha\nu\sigma}\right).
+    \label{eq:35.54}
+  \end{equation}
+  \emph{Hint: We saw in Exercise~34.2 that taking derivatives of $g_{\mu\nu} = \bm{e}_\mu\cdot\bm{e}_\nu$ yields the useful identity
+  \begin{equation}
+    g_{\mu\nu,\sigma} = g_{\mu\beta}\Gamma^\beta{}_{\sigma\nu} + g_{\nu\beta}\Gamma^\beta{}_{\sigma\mu}.
+    \label{eq:35.55}
+  \end{equation}
+  Take the derivative of this to compute the expression.}
+  \item Finally, expand the metric in the Riemann normal coordinates, to recover eqn~\eqref{eq:35.24}.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a two-dimensional surface spanned by basis vectors $\bm{A}$ and $\bm{B}$, where $[\bm{A}, \bm{B}] = 0$. Given that the torsion vanishes and that $\nabla_{\bm{A}}\bm{A} = -\bm{B}$, $\nabla_{\bm{B}}\bm{B} = \bm{B}$ and $\nabla_{\bm{B}}\bm{A} = \bm{A}$, show that the Riemann tensor vanishes.
+\end{exercise}
+
+\begin{exercise}
+Consider the case where we have the basis vectors $\bm{X}$ and $\bm{Y}$, with the properties $[\bm{X}, \bm{Y}] = 0$ and
+\begin{equation}
+  \begin{array}{ll}
+    \nabla_{\bm{X}}\bm{X} = 0, & \nabla_{\bm{X}}\bm{Y} = \bm{X} + \bm{Y}, \\
+    \nabla_{\bm{Y}}\bm{X} = \bm{X} - \bm{Y}, & \nabla_{\bm{Y}}\bm{Y} = 0.
+  \end{array}
+\end{equation}
+(a) Compute the connection coefficients.
+\begin{enumerate}[label=(\alph*), start=2]
+  \item Compute the components of the Riemann tensor.
+\end{enumerate}
+\end{exercise}

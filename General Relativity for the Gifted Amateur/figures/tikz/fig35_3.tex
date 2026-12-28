@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Closed pentagon loop: u*da, v*db, -[u,v]*da*db, -u*da, -v*db
+  \coordinate (O) at (0,0);
+  \coordinate (P1) at (1.95,0.12);
+  \coordinate (P2) at (2.25,1.88);
+  \coordinate (P3) at (1.58,2.52);
+  \coordinate (P4) at (-0.12,1.98);
+
+  \draw[->, very thick] (O) -- (P1) node[midway, below] {$\bm{u}\Delta a$};
+  \draw[->, very thick] (P1) -- (P2) node[midway, right] {$\bm{v}\Delta b$};
+  \draw[->, very thick] (P2) -- (P3) node[above right, font=\scriptsize] {$-[\bm{u},\bm{v}]\Delta a\Delta b$};
+  \draw[->, very thick] (P3) -- (P4) node[above left, font=\scriptsize] {$-\bm{u}\Delta a$};
+  \draw[->, very thick] (P4) -- (O) node[midway, left] {$-\bm{v}\Delta b$};
+
+  % Original vector A and parallel-transported A' = A + delta A
+  \draw[->, very thick] (O) -- (-0.28,-0.78) node[left] {$\bm{A}$};
+  \draw[->, very thick] (O) -- (0.35,-0.72) node[right] {$\bm{A}'$};
+  \draw[->, thick] (0.35,-0.72) -- (-0.28,-0.78) node[midway, below] {$-\delta\bm{A}$};
+\end{tikzpicture}

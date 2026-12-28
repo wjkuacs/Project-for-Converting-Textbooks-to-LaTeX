@@ -1,0 +1,22 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Curved surface patch contrasting affine and non-affine parametrization
+  \draw[thick, rounded corners=8pt, fill=gray!8] (-2.1,-1.25) rectangle (2.1,1.25);
+
+  % Top: affine (equally spaced ticks)
+  \draw[thick, smooth] (-1.5,0.45) .. controls (-0.5,0.62) and (0.5,0.62) .. (1.5,0.45);
+  \foreach \x in {-1.2,-0.8,-0.4,0.0,0.4,0.8,1.2} {
+    \pgfmathsetmacro{\yy}{0.45 + 0.14*(1-(\x/1.5)*(\x/1.5))}
+    \draw[thin] (\x-0.04,\yy-0.08) -- (\x+0.04,\yy+0.08);
+  }
+  \node[above] at (0,0.65) {$\nabla_{\bm{t}}\bm{t} = 0$};
+  \node[below left, font=\scriptsize] at (-0.65,0.45) {affine};
+
+  % Bottom: non-affine (unequally spaced ticks)
+  \draw[thick, smooth] (-1.5,-0.55) .. controls (-0.5,-0.38) and (0.5,-0.38) .. (1.5,-0.55);
+  \foreach \x in {-1.35,-0.85,-0.25,0.12,0.40,0.64,0.85,1.08,1.30} {
+    \pgfmathsetmacro{\yy}{-0.55 + 0.14*(1-(\x/1.5)*(\x/1.5))}
+    \draw[thin] (\x-0.04,\yy-0.08) -- (\x+0.04,\yy+0.08);
+  }
+  \node[above] at (0,-0.34) {$\nabla_{\bm{t}}\bm{t} \propto \bm{t}$};
+  \node[below left, font=\scriptsize] at (-0.42,-0.58) {non-affine};
+\end{tikzpicture}

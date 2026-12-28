@@ -1,0 +1,617 @@
+\chapter{Duality and the volume form}
+\setcounter{grnote}{0}
+\label{ch:37}
+
+\begin{quote}
+\itshape ``The utility of the absolute differential calculus of Ricci and Levi-Civita must be tempered by an avoidance of excessively formal calculations, where the debauch of indices disguises an often very simple geometrical reality.''\\
+\normalfont\hfill --- \'Elie Cartan (1869--1951)
+\end{quote}
+
+The material in this chapter is useful in understanding the geometrical interpretation of electromagnetism (Chapter~42) and the Bianchi identity (Chapter~43).
+
+It turns out to be very useful to be able to map between different tensors that encode the same information. By this we mean that we start with one sort of tensor and uniquely obtain another that expresses related physical content. In this chapter, we shall see how to map between a $p$-form, which is an antisymmetric $(0,p)$ tensor built from 1-forms using the wedge product, and an antisymmetric $q$-vector $(q,0)$, built from vectors, again combined using the wedge product.\footnote{In Chapter~32 we saw that an antisymmetric tensor formed from $N$ vectors wedged together is known as an $N$-vector. It is an antisymmetric $(N,0)$ tensor.} This mapping is known as a \textbf{duality}, and can be carried out using an operation known as the \textbf{Hodge star}.\footnote{Sir William V.~D.~Hodge (1903--1975). The influential mathematician Sir Michael Atiyah was one of his doctoral students. Hodge's three-volume work \emph{Methods of Algebraic Geometry}, cowritten with Daniel Pedoe (1910--1998), freely used the component notation referred to by Cartan in the quotation above.} Our rather formal discussion in this chapter provides a general method of mapping between two different sorts of tensor. The payoff from this formalism will be a new insight into how volumes can be encoded in tensor algebra.
+
+\section{Motivation: 2-forms and flux}
+
+Let's consider a 2-form in three-dimensional Euclidean space with components
+\begin{equation}
+\tilde{\bm{F}}(,) = F^1(\bm{d}y \wedge \bm{d}z) + F^2(\bm{d}z \wedge \bm{d}x) + F^3(\bm{d}x \wedge \bm{d}y).
+\label{eq:37.1}
+\end{equation}
+By virtue of working in three dimensions, this object has three independent components. Now let's take the components and use them to form a vector $\bm{u}$, which we write
+\begin{equation}
+\bm{u}() = F^1\bm{e}_x + F^2\bm{e}_y + F^3\bm{e}_z.
+\label{eq:37.2}
+\end{equation}
+What is the relationship between $\tilde{\bm{F}}$ and $\bm{u}$? We shall see shortly that these objects are dual to each other and can be related via the Hodge star operation, written as $\star\tilde{\bm{F}} = \bm{u}$. Physically, we can see how they are related by using the notion of flux.
+
+We shall consider a fluid flowing throughout a volume with velocity $\bm{u}$. The flux of the fluid is the amount of fluid flowing through an area $A$ in unit time. If the area is a parallelogram with sides given by vectors $\bm{a}$ and $\bm{b}$, then we shall show in Example~37.1 that
+\begin{equation}
+(\text{Flux of }\bm{u}\text{ through }A) = \tilde{\bm{F}}(\bm{a},\bm{b}).
+\label{eq:37.3}
+\end{equation}
+From our discussion in Example~32.6 of Chapter~32, it follows that we can determine the flux by computing $\tilde{\bm{F}}(\bm{a},\bm{b}) = \langle\tilde{\bm{F}}, \bm{a}\wedge\bm{b}\rangle$, that is, the inner product of the 2-form $\tilde{\bm{F}}$ and the bivector $\bm{a}\wedge\bm{b}$. However, in the next example, we show that the same result can be found using two related objects: the vector $\bm{u}$ constructed from $\tilde{\bm{F}}$ and a 1-form $\tilde{\bm{S}}$ constructed from the bivector $\bm{a}\wedge\bm{b}$.
+
+\begin{example}
+Suppose the only non-zero component of $\bm{u}$ is $F^3$. Then, in three dimensions, the amount of fluid per unit time passing through $A$ will be given by the projection of $\bm{u}$ onto the area: $F^3\bm{e}_z\cdot(\bm{a}\times\bm{b})$, where we have used the conventional cross product for three-dimensional space to express the area spanned by $\bm{a}$ and $\bm{b}$. Expanding components we find this is equal to $F^3(a^x b^y - b^x a^y) = F^3(\bm{d}x\wedge\bm{d}y)(\bm{a},\bm{b})$. We now let $F^1$ and $F^2$ take non-zero values and repeat the argument for these components to find that the total flux is given by
+\begin{equation}
+F^1(\bm{d}y\wedge\bm{d}z)(\bm{a},\bm{b}) + F^2(\bm{d}z\wedge\bm{d}x)(\bm{a},\bm{b}) + F^3(\bm{d}x\wedge\bm{d}y)(\bm{a},\bm{b}) = \tilde{\bm{F}}(\bm{a},\bm{b}).
+\label{eq:37.4}
+\end{equation}
+This proves eqn~(\ref{eq:37.3}).
+
+It's useful to note that the bivector $\bm{a}\wedge\bm{b}$ has non-zero components $(\bm{a}\wedge\bm{b})^{yz} = a^y b^z - b^y a^z$, $(\bm{a}\wedge\bm{b})^{zx} = a^z b^x - b^z a^x$, and $(\bm{a}\wedge\bm{b})^{xy} = a^x b^y - b^x a^y$. We notice that if these were to be arranged to make the components of a 1-form, we would have
+\begin{equation}
+\tilde{\bm{S}} = (a^y b^z - b^y a^z)\bm{\omega}^x + (a^z b^x - b^z a^x)\bm{\omega}^y + (a^x b^y - b^x a^y)\bm{\omega}^z.
+\label{eq:37.5}
+\end{equation}
+The flux can then also be expressed as $\langle\tilde{\bm{S}},\bm{u}\rangle$.
+\end{example}
+
+This example demonstrates that, in addition to the 2-form $\tilde{\bm{F}}$, there is a vector that encodes the same physical content of a flux. The vector $\bm{u}$ is the dual of $\tilde{\bm{F}}$. Similarly, the bivector $\bm{a}\wedge\bm{b}$ has a dual 1-form $\tilde{\bm{S}}$. We can obtain the dual of an object using the Hodge star operation. The object outputted by this operation depends on the dimensionality of the space in which we're working.\footnote{In general, the Hodge star takes a $q$-form and outputs an $(n-q)$-vector. It also takes a $p$-vector and outputs an $(n-p)$-form.} We often work in $n=3$-dimensional space, in which the Hodge star takes a $q$-form and outputs a $(3-q)$-vector. As a result, the Hodge star of a 2-form is a vector. Similarly, in three dimensions the Hodge star converts a $p$-vector into a $(3-p)$-form, so that a bivector is dual to a 1-form.\footnote{This property of three-dimensional Euclidean space is what allows our conventional vector calculus to work as neatly as it does. In particular, it explains the existence of cross products $\bm{a}\times\bm{b}$ where the resulting vector is dual to the bivector $\bm{a}\wedge\bm{b}$.}
+
+In the next section, we describe the procedure required to compute a dual and its components. Although fairly straightforward, this is a slightly tedious business when $n\neq 3$, and so this section can be skipped on a first reading. (Some useful rules are collected in the margin at the end of the next section.)
+
+\section{Hodge star operation}
+
+The duality transformation, also known as the \textbf{Hodge star operation}, is carried out using a special tensor called the \textbf{volume form}. This is another example of a $p$-form, this one built from the basis forms of the space in which we're working. Working in the four-dimensional orthonormal basis\footnote{Recall that the orthonormal basis is an example of a local frame in which measurements can be made. For $(3+1)$-dimensional spacetime it has metric tensor
+\begin{equation*}
+\bm{g} = -(\bm{\omega}^{\hat{0}})\otimes(\bm{\omega}^{\hat{0}}) + (\bm{\omega}^{\hat{1}})\otimes(\bm{\omega}^{\hat{1}}) + (\bm{\omega}^{\hat{2}})\otimes(\bm{\omega}^{\hat{2}}) + (\bm{\omega}^{\hat{3}})\otimes(\bm{\omega}^{\hat{3}}),
+\end{equation*}
+which has signature $(-+++)$.} with basis 1-forms $\bm{\omega}^{\hat{0}},\ldots,\bm{\omega}^{\hat{3}}$, we construct a candidate volume 4-form $\tilde{\bm{\omega}}$ via\footnote{It's a candidate at this stage as we don't yet have a means of determining the ordering of the basis 1-forms. This gives rise to a sign ambiguity that we resolve in the next example.}
+\begin{equation}
+\tilde{\bm{\omega}} = \bm{\omega}^{\hat{\mu}} \wedge \bm{\omega}^{\hat{\nu}} \wedge \bm{\omega}^{\hat{\alpha}} \wedge \bm{\omega}^{\hat{\beta}}.
+\label{eq:37.6}
+\end{equation}
+In the orthonormal basis, the volume form has components $\omega_{\hat{\mu}\hat{\nu}\hat{\alpha}\hat{\beta}} = \varepsilon_{\mu\nu\alpha\beta}$, where $\varepsilon_{\mu\nu\alpha\beta}$ is the four-dimensional Levi-Civita symbol.
+
+\begin{example}
+We can treat the Levi-Civita symbol $\varepsilon_{\mu\nu\alpha\beta}$ as being the components of a Levi-Civita tensor $\bm{\varepsilon}(,,,)$. The tensor is antisymmetric in all of its slots, so it changes sign when any two vectors exchange their slots. In Minkowski spacetime, we fix the sign by saying
+\begin{equation}
+\bm{\varepsilon}(\bm{e}_0,\bm{e}_1,\bm{e}_2,\bm{e}_3) = \varepsilon_{0123} = 1.
+\label{eq:37.7}
+\end{equation}
+The components are then\footnote{We also have the rule, if we have $M$ indices, that
+\begin{equation*}
+\varepsilon_{ij\dots k}\varepsilon^{lm\dots r} = M!\,\delta^{lm\dots r}_{ij\dots k}.
+\end{equation*}}
+\begin{equation}
+\varepsilon_{\mu\nu\alpha\beta} =
+\begin{cases}
+0 & \text{unless }\mu,\nu,\alpha,\beta\text{ are all different}, \\
++1 & \text{for even permutations of }0,1,2,3, \\
+-1 & \text{for odd permutations}.
+\end{cases}
+\label{eq:37.9}
+\end{equation}
+It's important to note that, if we're treating $\varepsilon_{\mu\nu\alpha\beta}$ as the components of a tensor, as we do here, then in Minkowski spacetime the all-up version has the property that
+\begin{equation}
+\varepsilon^{0123} = -\varepsilon_{0123} = -1.
+\label{eq:37.10}
+\end{equation}
+In terms of components we can then, using the bar notation of the previous chapter, fix the sign by writing the volume 4-form as
+\begin{align}
+\tilde{\bm{\omega}}
+&= \frac{1}{4!}\varepsilon_{\mu\nu\alpha\beta}\,\bm{\omega}^{\hat{\mu}} \wedge \bm{\omega}^{\hat{\nu}} \wedge \bm{\omega}^{\hat{\alpha}} \wedge \bm{\omega}^{\hat{\beta}}
+= \varepsilon_{|\mu\nu\alpha\beta|}\,\bm{\omega}^{\hat{\mu}} \wedge \bm{\omega}^{\hat{\nu}} \wedge \bm{\omega}^{\hat{\alpha}} \wedge \bm{\omega}^{\hat{\beta}} \nonumber \\
+&= \bm{\omega}^{\hat{0}} \wedge \bm{\omega}^{\hat{1}} \wedge \bm{\omega}^{\hat{2}} \wedge \bm{\omega}^{\hat{3}}.
+\label{eq:37.11}
+\end{align}
+\end{example}
+
+If, instead of an orthonormal basis, we consider a general metric space, we can use an arbitrary coordinate system with basis 1-forms $\bm{d}x^0,\ldots,\bm{d}x^n$. In that case, we must include a factor of the determinant of the metric in our definition of the volume form thus:
+\begin{equation}
+\tilde{\bm{\omega}} = \sqrt{(-1)^s g}\,\bm{d}x^0 \wedge \bm{d}x^1 \wedge \cdots \wedge \bm{d}x^n,
+\label{eq:37.12}
+\end{equation}
+where $g$ is the determinant of the metric and $s$ is the number of minus signs in the signature of the metric. The factor $(-1)^s$ ensures that we do not need to take the square root of a negative number.
+
+\begin{example}
+Consider a flat two-dimensional plane expressed in polar coordinates with line element\footnote{This metric has $s=0$.} $\bm{ds}^2 = \bm{d}r^2 + r^2\,\bm{d}\theta^2$. Expressed in orthonormal coordinates $(x^1,x^2) = (r,\theta)$, we have basis 1-forms
+\begin{equation}
+\bm{\omega}^{\hat{r}} = \bm{d}r, \qquad \bm{\omega}^{\hat{\theta}} = r\,\bm{d}\theta.
+\label{eq:37.13}
+\end{equation}
+The volume form is given by
+\begin{equation}
+\tilde{\bm{\omega}} = \bm{\omega}^{\hat{r}} \wedge \bm{\omega}^{\hat{\theta}} = r\,\bm{d}r \wedge \bm{d}\theta.
+\label{eq:37.14}
+\end{equation}
+This volume form has components given by
+\begin{align}
+\omega_{12} &= \tilde{\bm{\omega}}(\bm{e}_{\hat{r}},\bm{e}_{\hat{\theta}}) = \bigl[\bm{\omega}^{\hat{r}}(\bm{e}_{\hat{r}})\bm{\omega}^{\hat{\theta}}(\bm{e}_{\hat{\theta}}) - \bm{\omega}^{\hat{\theta}}(\bm{e}_{\hat{r}})\bm{\omega}^{\hat{r}}(\bm{e}_{\hat{\theta}})\bigr] = 1, \nonumber \\
+\omega_{21} &= \tilde{\bm{\omega}}(\bm{e}_{\hat{\theta}},\bm{e}_{\hat{r}}) = \bigl[\bm{\omega}^{\hat{r}}(\bm{e}_{\hat{\theta}})\bm{\omega}^{\hat{\theta}}(\bm{e}_{\hat{r}}) - \bm{\omega}^{\hat{\theta}}(\bm{e}_{\hat{\theta}})\bm{\omega}^{\hat{r}}(\bm{e}_{\hat{r}})\bigr] = -1,
+\label{eq:37.15}
+\end{align}
+or
+\begin{equation}
+\omega_{ij} = \varepsilon_{ij}.
+\label{eq:37.16}
+\end{equation}
+If, instead, we choose to work in a coordinate basis with basis 1-forms $\bm{\omega}^r = \bm{d}r$ and $\bm{\omega}^\theta = \bm{d}\theta$, we must multiply $\bm{d}r\wedge\bm{d}\theta$ by a factor of $\sqrt{g} = \sqrt{\det g_{ij}} = r$ and obtain the same result for the volume form $\tilde{\bm{\omega}}$. Note, however, that in the coordinate basis, the volume form has components $\sqrt{g}\,\varepsilon_{ij}$, or
+\begin{equation}
+\omega_{ij} = r\varepsilon_{ij}.
+\label{eq:37.17}
+\end{equation}
+\end{example}
+
+With the volume form $\tilde{\bm{\omega}}$ in hand, we can define the duality transformation on antisymmetric tensors. In an $n$-dimensional space this operation takes a $(q,0)$ tensor $\bm{T}$ and outputs a $p$-form ($p = n-q$) $\tilde{\bm{A}} = \star\bm{T}$:
+\begin{equation}
+\tilde{\bm{A}} = \star\bm{T} = \frac{A_{\mu\dots\omega}}{p!}\,\bm{\omega}^\mu \wedge \cdots \wedge \bm{\omega}^\omega,
+\label{eq:37.18}
+\end{equation}
+where the $\bm{\omega}^\mu$ are the basis 1-forms, $p = n-q$, and the dual tensor's components are given by
+\begin{equation}
+A_{\mu\dots\omega} = \frac{1}{q!}\,\omega_{\alpha\dots\kappa\mu\dots\omega}\,T^{\alpha\dots\kappa}.
+\label{eq:37.19}
+\end{equation}
+Despite the fussy definition, the practice of taking the dual turns out to be rather simple, especially in the usual $(x^0,\ldots,x^n)$ Minkowski space. Here the volume form is given by $\bm{d}x^0\wedge\cdots\wedge\bm{d}x^n$, and has components given by the Levi-Civita symbol $\varepsilon_{0\dots n}$.
+
+\begin{example}
+In three-dimensional Euclidean space in Cartesian coordinates, we have the volume 3-form $\tilde{\bm{\omega}} = \frac{1}{3!}\varepsilon_{\mu\nu\sigma}\,\bm{d}x^\mu\wedge\bm{d}x^\nu\wedge\bm{d}x^\sigma$ with components $\varepsilon_{\mu\nu\sigma}$, where $\varepsilon_{123} = 1$.
+
+Consider a bivector $\bm{T} = \bm{e}_2 \wedge \bm{e}_3$, which has components $T^{\alpha\beta} = \bm{T}(\bm{\omega}^\alpha,\bm{\omega}^\beta)$ given by
+\begin{align}
+T^{\alpha\beta}
+&= \bm{e}_2(\bm{\omega}^\alpha)\bm{e}_3(\bm{\omega}^\beta) - \bm{e}_3(\bm{\omega}^\alpha)\bm{e}_2(\bm{\omega}^\beta) \nonumber \\
+&= \delta^\alpha_2\delta^\beta_3 - \delta^\alpha_3\delta^\beta_2.
+\label{eq:37.20}
+\end{align}
+This $q=2$ vector is dual to an object with valence $(0,p) = (0,3-2) = (0,1)$, that is, a 1-form $\tilde{\bm{A}} = \star\bm{T}$. This 1-form has components
+\begin{align}
+A_\mu
+&= \frac{1}{q!}\varepsilon_{\alpha\beta\mu}T^{\alpha\beta} \nonumber \\
+&= \frac{1}{2}\varepsilon_{\alpha\beta\mu}(\delta^\alpha_2\delta^\beta_3 - \delta^\alpha_3\delta^\beta_2) = \frac{1}{2}(\varepsilon_{23\mu} - \varepsilon_{32\mu}).
+\label{eq:37.21}
+\end{align}
+We conclude
+\begin{equation}
+A_1 = \frac{1}{2}(\varepsilon_{231} - \varepsilon_{321}) = 1,
+\label{eq:37.22}
+\end{equation}
+with other components vanishing. We have, therefore, that $\tilde{\bm{A}} = \bm{\omega}^1 = \bm{d}x^1$. In brief, $\star(\bm{e}_y\wedge\bm{e}_z) = \bm{d}x$ in three dimensions.
+\end{example}
+
+In order to define the inverse map that inputs a $p$-form and outputs a $q$-vector, we need the components $\omega^{\alpha\dots\kappa}$ of the $n$-vector version of the volume $n$-form $\tilde{\bm{\omega}}$. In a general metric space, these components are determined by the equation
+\begin{equation}
+\omega^{\alpha\dots\kappa}\omega_{\alpha\dots\kappa} = (-1)^s n!,
+\label{eq:37.23}
+\end{equation}
+where, once again, $s$ is the number of negative signs in the metric signature.\footnote{This fussy sign convention is the most popular in general relativity texts so we adopt it here. It allows us to raise the components with the metric in an explicit way so that $\omega^{12\dots n} = (-1)^s\omega_{12\dots n}$ in an orthonormal frame.}
+
+\begin{example}
+For an orthonormal basis with $s=1$, the components of the volume tensor are
+\begin{equation}
+\omega^{\alpha\beta\dots\kappa} = \varepsilon^{\alpha\beta\dots\kappa},
+\label{eq:37.24}
+\end{equation}
+and so $\omega^{\alpha\beta\dots\kappa}\omega_{\alpha\beta\dots\kappa} = \varepsilon^{\alpha\beta\dots\kappa}\varepsilon_{\alpha\beta\dots\kappa} = -n!$.
+
+In the usual $(3+1)$-dimensional metric spacetime with $s=1$, this gives us the relations
+\begin{equation}
+\omega_{\mu\nu\alpha\beta} = \sqrt{-g}\,\varepsilon_{\mu\nu\alpha\beta}, \qquad \omega^{\mu\nu\alpha\beta} = \frac{1}{\sqrt{-g}}\,\varepsilon^{\mu\nu\alpha\beta},
+\label{eq:37.25}
+\end{equation}
+where $\varepsilon^{0123} = -\varepsilon_{0123} = -1$.
+\end{example}
+
+In $n$-dimensional space, the dual $(q,0)$ tensor $\bm{S}$ of the $p$-form $\tilde{\bm{B}}$ is given by
+\begin{equation}
+\bm{S} = \star\tilde{\bm{B}} = \frac{S^{\alpha\dots\kappa}}{q!}\,\bm{e}_\alpha \wedge \cdots \wedge \bm{e}_\kappa,
+\label{eq:37.26}
+\end{equation}
+where $q = n-p$ and the components are
+\begin{equation}
+S^{\alpha\dots\kappa} = \frac{1}{p!}\,\omega^{\mu\dots\omega\alpha\dots\kappa}\,B_{\mu\dots\omega}.
+\label{eq:37.27}
+\end{equation}
+
+\begin{example}
+In flat $n=3$-dimensional space, we have the volume 3-form $\tilde{\bm{\omega}} = \bm{d}x^1\wedge\bm{d}x^2\wedge\bm{d}x^3$, with components $\varepsilon_{\mu\nu\sigma}$. The corresponding up version has components $\varepsilon^{\mu\nu\sigma}$, with $\varepsilon^{123} = 1$. Consider the $p=2$-form $\tilde{\bm{A}} = \bm{d}x^2\wedge\bm{d}x^3$, which has components
+\begin{align}
+A_{\mu\nu}
+&= \tilde{\bm{A}}(\bm{e}_\mu,\bm{e}_\nu) = \bm{d}x^2(\bm{e}_\mu)\bm{d}x^3(\bm{e}_\nu) - \bm{d}x^3(\bm{e}_\mu)\bm{d}x^2(\bm{e}_\nu) \nonumber \\
+&= \delta^2_\mu\delta^3_\nu - \delta^3_\mu\delta^2_\nu.
+\label{eq:37.28}
+\end{align}
+This $(p=2)$-form is dual to an object with valence $(q,0) = (3-2,0) = (1,0)$, that is, a vector. The components of the vector $\bm{S} = \star\tilde{\bm{A}}$ are
+\begin{equation}
+S^\alpha = \frac{1}{p!}\omega^{\mu\nu\alpha}A_{\mu\nu} = \frac{1}{2!}\varepsilon^{\mu\nu\alpha}(\delta^2_\mu\delta^3_\nu - \delta^3_\mu\delta^2_\nu).
+\label{eq:37.29}
+\end{equation}
+We conclude
+\begin{equation}
+S^1 = \frac{1}{2}(\varepsilon^{231} - \varepsilon^{321}) = 1,
+\label{eq:37.30}
+\end{equation}
+with other components vanishing. We have, therefore, $\bm{S} = \bm{e}_1$. In brief, $\star(\bm{d}y\wedge\bm{d}z) = \bm{e}_x$ in three dimensions.
+\end{example}
+
+\begin{grtip}
+\textbf{Some useful special cases:}
+
+In $n=3$ Euclidean space, where $\varepsilon_{123} = \varepsilon^{123} = 1$, we have
+\begin{equation}
+\begin{aligned}
+\star\bm{e}_x &= \bm{d}y\wedge\bm{d}z, \\
+\star\bm{e}_y &= \bm{d}z\wedge\bm{d}x, \\
+\star\bm{e}_z &= \bm{d}x\wedge\bm{d}y,
+\end{aligned}
+\label{eq:37.31}
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+\star(\bm{d}y\wedge\bm{d}z) &= \bm{e}_x, \\
+\star(\bm{d}z\wedge\bm{d}x) &= \bm{e}_y, \\
+\star(\bm{d}x\wedge\bm{d}y) &= \bm{e}_z,
+\end{aligned}
+\label{eq:37.32}
+\end{equation}
+and therefore $\star\star = 1$.
+
+In $n=4$ Minkowski space, where $\varepsilon^{0123} = -\varepsilon_{0123} = -1$, we have
+\begin{equation}
+\begin{aligned}
+\star(\bm{d}x\wedge\bm{d}t) &= \bm{e}_y\wedge\bm{e}_z, \\
+\star(\bm{d}y\wedge\bm{d}t) &= \bm{e}_z\wedge\bm{e}_x, \\
+\star(\bm{d}z\wedge\bm{d}t) &= \bm{e}_x\wedge\bm{e}_y, \\
+\star(\bm{d}y\wedge\bm{d}z) &= \bm{e}_x\wedge\bm{e}_t, \\
+\star(\bm{d}z\wedge\bm{d}x) &= \bm{e}_y\wedge\bm{e}_t, \\
+\star(\bm{d}x\wedge\bm{d}y) &= \bm{e}_z\wedge\bm{e}_t,
+\end{aligned}
+\label{eq:37.33}
+\end{equation}
+and
+\begin{equation}
+\begin{aligned}
+\star(\bm{e}_y\wedge\bm{e}_z) &= -\bm{d}x\wedge\bm{d}t, \\
+\star(\bm{e}_z\wedge\bm{e}_x) &= -\bm{d}y\wedge\bm{d}t, \\
+\star(\bm{e}_x\wedge\bm{e}_y) &= -\bm{d}z\wedge\bm{d}t, \\
+\star(\bm{e}_x\wedge\bm{e}_t) &= -\bm{d}y\wedge\bm{d}z, \\
+\star(\bm{e}_y\wedge\bm{e}_t) &= -\bm{d}z\wedge\bm{d}x, \\
+\star(\bm{e}_z\wedge\bm{e}_t) &= -\bm{d}x\wedge\bm{d}y,
+\end{aligned}
+\label{eq:37.34}
+\end{equation}
+and therefore $\star\star = -1$.
+\end{grtip}
+
+Most of our work will be in Minkowski space, similar to the next example.
+
+\begin{example}
+In $n=4$-dimensional Minkowski space, we have the volume form $\tilde{\bm{\omega}} = \bm{d}t\wedge\bm{d}x\wedge\bm{d}y\wedge\bm{d}z$, with components $\varepsilon_{\mu\nu\alpha\beta}$. A $p=2$-form $\tilde{\bm{M}} = B\,\bm{d}y\wedge\bm{d}z$ has components
+\begin{equation}
+M_{\mu\nu} = \tilde{\bm{M}}(\bm{e}_\mu,\bm{e}_\nu) = B(\delta^2_\mu\delta^3_\nu - \delta^3_\mu\delta^2_\nu),
+\label{eq:37.35}
+\end{equation}
+which is to say that $M_{23} = -M_{32} = B$ and all other components vanish. The dual to $\tilde{\bm{M}}$ is a $(2,0)$ tensor $\star\tilde{\bm{M}} = \bm{M}$ whose components are
+\begin{align}
+M^{\alpha\beta}
+&= \frac{1}{p!}\varepsilon^{\mu\nu\alpha\beta}M_{\mu\nu} \nonumber \\
+&= \frac{B}{2}\varepsilon^{\mu\nu\alpha\beta}(\delta^2_\mu\delta^3_\nu - \delta^3_\mu\delta^2_\nu) \nonumber \\
+&= \frac{B}{2}(\varepsilon^{23\alpha\beta} - \varepsilon^{32\alpha\beta}) = B\varepsilon^{23\alpha\beta}.
+\label{eq:37.36}
+\end{align}
+We conclude that the only non-zero components are $M^{01} = -M^{10} = -B$. So we have the bivector
+\begin{equation}
+\bm{M} = B\,\bm{e}_x \wedge \bm{e}_t.
+\label{eq:37.37}
+\end{equation}
+We can also write this as $\star(\bm{d}y\wedge\bm{d}z) = \bm{e}_x\wedge\bm{e}_t$.
+\end{example}
+
+Some useful examples of commonly encountered duals are collected in the margin.
+
+\begin{example}
+Most people are already familiar with a vector that results from taking the dual of a 2-form: the cross product. Consider the 2-form built from two 1-forms in Euclidean 3-dimensional space. It has components $w_{ij} = u_i v_j - v_i u_j$. Its dual is a $q=1$ vector $\bm{t}$, whose first component is
+\begin{align}
+t^1
+&= \frac{1}{p!}\varepsilon^{\mu\nu 1}(u_\mu v_\nu - v_\mu u_\nu) \nonumber \\
+&= \frac{1}{2!}\varepsilon^{231}(u_2 v_3 - v_2 u_3) + \frac{1}{2!}\varepsilon^{321}(u_3 v_2 - v_3 u_2) \nonumber \\
+&= u_2 v_3 - u_3 v_2.
+\label{eq:37.38}
+\end{align}
+We also obtain
+\begin{equation}
+t^2 = u_3 v_1 - u_1 v_3, \qquad t^3 = u_1 v_2 - u_2 v_1.
+\label{eq:37.39}
+\end{equation}
+Since, in ordinary Euclidean 3-space, there is no difference between an up and down index, we have recreated the cross product vector
+\begin{equation}
+\bm{t} = \bm{u} \times \bm{v},
+\label{eq:37.40}
+\end{equation}
+where $\bm{u}$ and $\bm{v}$ are the vector versions of the corresponding 1-forms.
+\end{example}
+
+As discussed in the exercises, we have for the case of $n$ dimensions for a $p$-form $\tilde{\bm{B}}$ and $q$-vector $\bm{T}$ that
+\begin{equation}
+\begin{aligned}
+\star\star\tilde{\bm{B}} &= (-1)^{s+p(n-p)}\tilde{\bm{B}}, \\
+\star\star\bm{T} &= (-1)^{s+q(n-q)}\bm{T}.
+\end{aligned}
+\label{eq:37.41}
+\end{equation}
+That is, a dual of a dual is, up to a sign, the tensor we started with.
+
+\section{Volume forms}
+
+After that interlude into the abstract mathematics of the mappings between forms and vectors, we turn to the business of calculating areas and volumes in four-dimensional space. This can be done quite simply using the volume tensor discussed in the previous section.
+
+\mfig{figures/tikz/fig37_1.tex}{The parallelogram formed by vectors $\bm{u}$ and $\bm{v}$.}{fig:37.1}
+
+In Chapter~32, we considered $n=2$-dimensional Euclidean space and the case shown in Fig.~\ref{fig:37.1}, where the area of the parallelogram is given by
+\begin{equation}
+(\text{Area}) = \begin{vmatrix} u^x & u^y \\ v^x & v^y \end{vmatrix} = u^x v^y - v^x u^y = \varepsilon_{\mu\nu}u^\mu v^\nu.
+\label{eq:37.42}
+\end{equation}
+There are two interesting observations to make about this. The first is that the area results from inserting vectors $\bm{u}$ and $\bm{v}$ into a two-dimensional volume tensor $\tilde{\bm{\omega}}(,) = \bm{d}x\wedge\bm{d}y$, which has components $\omega_{ij} = \varepsilon_{ij}$. That is,
+\begin{equation}
+(\text{Area}) = \tilde{\bm{\omega}}(\bm{u},\bm{v}).
+\label{eq:37.43}
+\end{equation}
+The second is that, since the dual of a bivector is a number for $n=2$, we can link the area (a number) to the $(2,0)$ bivector $\bm{b} = \bm{u}\wedge\bm{v}$:
+\begin{equation}
+(\text{Area}) = \star\bm{b} = \star(\bm{u}\wedge\bm{v}).
+\label{eq:37.44}
+\end{equation}
+We demonstrate this latter feature in the next example.
+
+\begin{example}
+We are working in (Euclidean) $n=2$ space and so the dual of a $(2,0)$ tensor gives us a 0-form (or number). The bivector has components $b^{\mu\nu} = u^\mu v^\nu - v^\mu u^\nu$, and so the dual $A$ has components
+\begin{equation}
+A = \frac{1}{2}\varepsilon_{\mu\nu}(u^\mu v^\nu - v^\mu u^\nu) = \varepsilon_{\mu\nu}u^\mu v^\nu,
+\label{eq:37.45}
+\end{equation}
+which is the expression for the area we had above.
+\end{example}
+
+We conclude that the volume of the parallelogram in $n=2$ space (also known as the area) is the dual of the bivector formed from its sides.
+
+In the same way, a 4-volume $\mathcal{V}$ in $(3+1)$-dimensional spacetime can be determined by filling in slots in a volume 4-form. As might be expected, $\tilde{\bm{\omega}}(\bm{A},\bm{B},\bm{C},\bm{D})$ outputs the 4-volume $\mathcal{V}$ of a four-dimensional parallelepiped with sides formed from the 4-vectors $\bm{A}$, $\bm{B}$, $\bm{C}$, and $\bm{D}$. In terms of components in Minkowski spacetime, this is written as
+\begin{equation}
+\mathcal{V} = \varepsilon_{\mu\nu\alpha\beta}A^\mu B^\nu C^\alpha D^\beta =
+\begin{vmatrix}
+A^0 & A^1 & A^2 & A^3 \\
+B^0 & B^1 & B^2 & B^3 \\
+C^0 & C^1 & C^2 & C^3 \\
+D^0 & D^1 & D^2 & D^3
+\end{vmatrix}.
+\label{eq:37.46}
+\end{equation}
+
+\begin{example}
+Recall that in a coordinate representation, the volume 4-form for a metric space is
+\begin{equation}
+\tilde{\bm{\omega}} = \sqrt{-g}\,\bm{d}x^0 \wedge \bm{d}x^1 \wedge \bm{d}x^2 \wedge \bm{d}x^3.
+\label{eq:37.47}
+\end{equation}
+For an infinitesimal box with sides described by vectors $\mathrm{d}x^0\bm{e}_0$, $\mathrm{d}x^1\bm{e}_1$, $\mathrm{d}x^2\bm{e}_2$, and $\mathrm{d}x^3\bm{e}_3$, we have an infinitesimal 4-volume
+\begin{equation}
+\mathrm{d}\mathcal{V} = \sqrt{-g}\,\mathrm{d}x^0\,\mathrm{d}x^1\,\mathrm{d}x^2\,\mathrm{d}x^3.
+\label{eq:37.48}
+\end{equation}
+This means that an infinitesimal volume element (useful for integration) should be written as $\mathrm{d}\mathcal{V} = \sqrt{-g}\,\mathrm{d}^4x$, where $\mathrm{d}^4x$ is the usual Cartesian flat-space volume element $\mathrm{d}x^0\,\mathrm{d}x^1\,\mathrm{d}x^2\,\mathrm{d}x^3$.
+\end{example}
+
+We also see that we have access to the same volume $\mathcal{V}$ by taking the dual of the tetravector $(\bm{A}\wedge\bm{B}\wedge\bm{C}\wedge\bm{D})$, which is to say
+\begin{equation}
+\mathcal{V} = \star(\bm{A}\wedge\bm{B}\wedge\bm{C}\wedge\bm{D}).
+\label{eq:37.49}
+\end{equation}
+
+Another useful object is the 3-volume.\footnote{The 3-volume of an object in $(3+1)$-dimensional space can be thought of as a spacelike hypersurface: a slice of four-dimensional spacetime at a constant time. The normal to a spacelike hypersurface is timelike. We can also identify 3-volumes that are timelike hypersurfaces, which are slices of spacetime taken at a constant value of one spatial coordinate. These are defined by their normals being spacelike.} Still working in $(3+1)$-dimensional spacetime, this quantity can be represented using the dual of a trivector by defining a \textbf{3-volume 1-form} $\tilde{\bm{\sigma}}$. Noting that the dual of a $(3,0)$ tensor $\bm{A}\wedge\bm{B}\wedge\bm{C}$ is a 1-form in four-dimensional spacetime, we define $\tilde{\bm{\sigma}}$ to be given by
+\begin{equation}
+\tilde{\bm{\sigma}} = -\star(\bm{A}\wedge\bm{B}\wedge\bm{C}).
+\label{eq:37.50}
+\end{equation}
+Why define it like this? This definition fits nicely with our use of the volume 4-form; in fact, filling three slots of the volume 4-form gives us the volume 1-form:
+\begin{equation}
+\tilde{\bm{\sigma}}() = \tilde{\bm{\omega}}(,\bm{A},\bm{B},\bm{C}),
+\label{eq:37.51}
+\end{equation}
+with components in Minkowski space of
+\begin{equation}
+\sigma_\mu = \tilde{\bm{\omega}}(\bm{e}_\mu,\bm{A},\bm{B},\bm{C}) = \varepsilon_{\mu\alpha\beta\gamma}A^\alpha B^\beta C^\gamma.
+\label{eq:37.52}
+\end{equation}
+We see how this can be used in the next example.
+
+\begin{example}
+Consider Minkowski spacetime. A cuboid box has sides parallel to the spacelike basis vectors $\bm{e}_i$, with lengths $\delta x$, $\delta y$, and $\delta z$. The (spacelike) 3-volume of the box in its rest frame is given by
+\begin{equation}
+\sigma_0 = \tilde{\bm{\omega}}(\bm{e}_0,\delta x^1\bm{e}_1,\delta x^2\bm{e}_2,\delta x^3\bm{e}_3) = \varepsilon_{0123}\,\delta x^1\delta x^2\delta x^3 = \delta x\,\delta y\,\delta z,
+\label{eq:37.53}
+\end{equation}
+which is the expected answer for the 3-volume of a box. All of the other components of $\tilde{\bm{\sigma}}$ vanish.
+\end{example}
+
+In the local rest frame of an observer, their velocity vector $\bm{u}$ is taken to be equal to $\bm{e}_{\hat{0}}$. As a result, we can say that the 3-volume $V$ of a parallelepiped with sides $\bm{A}$, $\bm{B}$, and $\bm{C}$ measured by an observer with velocity $\bm{u}$ is\footnote{Recall that an observer with velocity $\bm{u}$ measures an energy $E = -\tilde{\bm{p}}(\bm{u})$ for a particle with momentum $\bm{p}$ and a number density of particles $n = -\tilde{\bm{J}}(\bm{u})$. We can add that they measure a 3-volume $V = \tilde{\bm{\sigma}}(\bm{u})$.}
+\begin{equation}
+V = \tilde{\bm{\omega}}(\bm{u},\bm{A},\bm{B},\bm{C}) = \tilde{\bm{\sigma}}(\bm{u}).
+\label{eq:37.54}
+\end{equation}
+While the 0th component of $\tilde{\bm{\sigma}}$ gives the 3-volume of a spacelike surface, the other components tell us about the 3-volume of timelike surfaces.
+
+\begin{example}
+Again in Minkowski space, consider a spatial surface of our cuboid box with area spanned by $\delta y\,\bm{e}_2$ and $\delta z\,\bm{e}_3$. When it moves at a velocity $\bm{u}$ for a proper time $\delta\tau$, the surface sweeps out a 3-volume whose third edge is $\bm{u}\,\delta\tau$. We then write a 3-volume 1-form
+\begin{equation}
+\tilde{\bm{\sigma}}() = \tilde{\bm{\omega}}(,\delta y\,\bm{e}_2,\delta z\,\bm{e}_3,\bm{u}\,\delta\tau).
+\label{eq:37.55}
+\end{equation}
+In the rest frame of the box, we have $\bm{u} = \bm{e}_0$ and so the components of $\tilde{\bm{\sigma}}()$ in this frame are given by
+\begin{equation}
+\begin{aligned}
+\sigma_0 &= \tilde{\bm{\omega}}(\bm{e}_0,\delta y\,\bm{e}_2,\delta z\,\bm{e}_3,\bm{e}_0\,\delta\tau) = 0, \\
+\sigma_1 &= \tilde{\bm{\omega}}(\bm{e}_1,\delta y\,\bm{e}_2,\delta z\,\bm{e}_3,\bm{e}_0\,\delta\tau) = \varepsilon_{1230}\,\delta y\,\delta z\,\delta\tau, \\
+\sigma_2 &= \tilde{\bm{\omega}}(\bm{e}_2,\delta y\,\bm{e}_2,\delta z\,\bm{e}_3,\bm{e}_0\,\delta\tau) = 0, \\
+\sigma_3 &= \tilde{\bm{\omega}}(\bm{e}_3,\delta y\,\bm{e}_2,\delta z\,\bm{e}_3,\bm{e}_0\,\delta\tau) = 0.
+\end{aligned}
+\label{eq:37.56}
+\end{equation}
+We conclude that $\sigma_1 = -\delta y\,\delta z\,\delta\tau$, and the other components vanish. The minus sign might be slightly unexpected since we have chosen the surface using the usual right-handed conventions, but it follows from the fact that the surface is at rest in the frame in which we've worked out the components.\footnote{One way to think of this sign is that it reflects the fact that if a surface moves in some direction and passes through dust particles, then in the rest frame of the surface, the flux of dust particles is directed towards the surface. Since we define the positive sense of flux through a surface as directed outwards, this gives us a minus sign. Another way to think about this is to characterize the three-dimensional hypersurfaces using the direction of their normal, similar to the way we write $\mathrm{d}\vec{S} = \vec{n}\,\mathrm{d}S$ for a two-dimensional surface. From our definitions, the signs are accounted for if spacelike hypersurfaces have outward-directed (timelike) normals, while timelike hypersurfaces have inward-directed (spacelike) normals. This becomes important when choosing the orientation of a surface over which to integrate in later chapters.}
+\end{example}
+
+The volume form is often used to compute volume elements, as examined in the next example.
+
+\begin{example}
+Working in a coordinate frame we have
+\begin{equation}
+\tilde{\bm{\omega}} = \sqrt{-g}\,\bm{d}x^0 \wedge \bm{d}x^1 \wedge \bm{d}x^2 \wedge \bm{d}x^3.
+\label{eq:37.57}
+\end{equation}
+For an infinitesimal box with sides described in its rest frame by spacelike vectors $\mathrm{d}x^1\bm{e}_1$, $\mathrm{d}x^2\bm{e}_2$, and $\mathrm{d}x^3\bm{e}_3$, we have a 3-volume 1-form integration element
+\begin{equation}
+\mathrm{d}\tilde{\bm{\sigma}}() = \sqrt{-g}\,\varepsilon_{0123}\,\bm{d}x^0()\,\mathrm{d}x^1\mathrm{d}x^2\mathrm{d}x^3.
+\label{eq:37.58}
+\end{equation}
+To turn this into a volume, insert the velocity and we find (noting $\varepsilon_{0123} = 1$)
+\begin{align}
+\mathrm{d}V
+&= \mathrm{d}\tilde{\bm{\sigma}}(\bm{u}) = \sqrt{-g}\,\bm{d}x^0(\bm{u})\,\mathrm{d}x^1\mathrm{d}x^2\mathrm{d}x^3 \nonumber \\
+&= \sqrt{-g}\,u^0\,\mathrm{d}x^1\mathrm{d}x^2\mathrm{d}x^3,
+\label{eq:37.59}
+\end{align}
+leading us to conclude that the invariant proper 3-volume element is\footnote{Recall for an observer at rest in a spacetime with a diagonal metric we have $u^0 = (-g_{tt})^{-1/2}$, showing how the timelike component of the metric is effectively divided out of the determinant.} $\mathrm{d}V = \sqrt{-g}\,u^0\,\mathrm{d}x^1\mathrm{d}x^2\mathrm{d}x^3$.
+\end{example}
+
+The components $\mathrm{d}\sigma_\mu$ of the infinitesimal 3-volume form will often be contracted with the components of a 4-vector current in expressions like $J^\mu\,\mathrm{d}\sigma_\mu = \mathrm{d}\tilde{\bm{\sigma}}(\bm{J})$.
+
+\begin{example}
+If the integration surface is the infinitesimal box in 3-space from above, we have a contribution
+\begin{equation}
+J^0\,\mathrm{d}\sigma_0 = \sqrt{-g}\,J^0\varepsilon_{0123}\,\mathrm{d}x^1\mathrm{d}x^2\mathrm{d}x^3 = \sqrt{-g}\,J^0\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z,
+\label{eq:37.60}
+\end{equation}
+which computes the amount of the timelike (i.e., charge-like) component of vector $\bm{J}$ in the box. A different choice of the three-dimensional integration surface might lead to a non-zero contribution like
+\begin{equation}
+J^1\,\mathrm{d}\sigma_1 = \sqrt{-g}\,J^1\varepsilon_{1230}\,\mathrm{d}x^2\mathrm{d}x^3\mathrm{d}x^0 = -\sqrt{-g}\,J^1\,\mathrm{d}y\,\mathrm{d}z\,\mathrm{d}t,
+\label{eq:37.61}
+\end{equation}
+which computes the flux of the $J^1$ component of the current through the face of a surface with sides parallel to $\bm{e}_2$ and $\bm{e}_3$ in coordinate time $\mathrm{d}t$.
+\end{example}
+
+The material in this chapter will be used most extensively in Chapters~42 and~43. In the next chapter, we continue to examine the mathematics of forms and turn to the question of how they give rise to a new insight into what an integral is.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item The Hodge star operation allows us to map between forms and antisymmetric tensors built from vectors.
+\item Duality allows us to compute volumes using the volume tensor $\tilde{\bm{\omega}}$. This is a 4-form in our usual $(3+1)$-dimensional spacetime.
+\item The 3-volume of a box with sides described by vectors $\bm{A}$, $\bm{B}$, and $\bm{C}$, measured by an observer with velocity $\bm{u}$, is given by $\tilde{\bm{\sigma}}(\bm{u}) = \tilde{\bm{\omega}}(\bm{u},\bm{A},\bm{B},\bm{C})$.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Consider the volume 1-form $\tilde{\bm{\sigma}}$ describing the 3-volume of a box. Insert this into the $(2,0)$ energy-momentum tensor $\bm{T}$ and we have that momentum $\bm{p}$ is given via
+\begin{equation}
+\bm{T}(\cdot,\tilde{\bm{\sigma}}) = \begin{pmatrix}\text{momentum crossing from}\\ \text{negative to positive side of box}\end{pmatrix}.
+\label{eq:37.62}
+\end{equation}
+An observer with velocity $\bm{u}$ carrying the box measures its 3-volume as $V$.
+\begin{enumerate}
+\item[(a)] Show that the volume 1-form $\tilde{\bm{\sigma}}$ is related to the velocity 1-form by $\tilde{\bm{\sigma}} = -V\tilde{\bm{u}}$.
+\end{enumerate}
+Use this result to find expressions for: (b) the momentum and (c) the total energy, in terms of $V$ and the components of $\bm{T}$ and $\tilde{\bm{u}}$.
+\end{exercise}
+
+\begin{exercise}
+The observer with velocity vector $\bm{u}$ carries a box with sides $\bm{A}$, $\bm{B}$, and $\bm{C}$ which has permeable walls, allowing a particle current $\bm{J}$ to enter it.
+\begin{enumerate}
+\item[(a)] Explain why the observer can resolve the current into the form
+\begin{equation}
+\bm{J} = n\bm{u} + a\bm{A} + b\bm{B} + \gamma\bm{C},
+\label{eq:37.63}
+\end{equation}
+where $n$ is the number density of particles measured by the observer.
+\item[(b)] Show that the number of particles $N$ inside the box is
+\begin{equation}
+N = \tilde{\bm{\omega}}(\bm{J},\bm{A},\bm{B},\bm{C}).
+\label{eq:37.64}
+\end{equation}
+\item[(c)] Now consider a second observer with velocity $\bm{v}$ carrying a box with sides $\bm{A}'$, $\bm{B}'$, and $\bm{C}'$. What condition is necessary to ensure the boxes capture the same number of particles?
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\begin{enumerate}
+\item[(a)] In a three-dimensional coordinate system with a metric, show that the first component of the curl of a vector $\bm{v}$ can be written as
+\begin{equation}
+\frac{1}{\sqrt{g}}\left(\frac{\partial v_3}{\partial x^2} - \frac{\partial v_2}{\partial x^3}\right).
+\label{eq:37.65}
+\end{equation}
+\item[(b)] Show further that the curl is given, in an orthonormal frame in three dimensions, by
+\begin{equation}
+(\bm{\nabla}\times\bm{v})^{\hat{1}} = \left(\frac{g_{11}}{g}\right)^{\frac{1}{2}}\left[\frac{\partial}{\partial x^3}\left(g_{22}^{\frac{1}{2}}v^{\hat{2}}\right) - \frac{\partial}{\partial x^2}\left(g_{33}^{\frac{1}{2}}v^{\hat{3}}\right)\right],
+\label{eq:37.66}
+\end{equation}
+and cyclic permutations.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Show that
+\begin{equation}
+\begin{aligned}
+\star\star\tilde{\bm{B}} &= (-1)^{s+p(n-p)}\tilde{\bm{B}}, \\
+\star\star\bm{T} &= (-1)^{s+q(n-q)}\bm{T}.
+\end{aligned}
+\label{eq:37.67}
+\end{equation}
+\emph{Hint:} This proof, given in the 1980 book by Schutz, relies on manipulating the indices of the Levi-Civita symbol. If in doubt, prove the first identity for $n=4$ and $p=2$ or similar, and then generalize. Once the first identity is proven, the second identity follows using very similar arguments.
+\end{exercise}
+
+\begin{exercise}
+The Lie derivative gives access to a general method for computing the divergence $\theta_{\bm{v}}$ of a field $\bm{v}$. The divergence arises when we take the Lie derivative of the volume tensor $\tilde{\bm{\omega}} = \varepsilon_{|\alpha\beta\gamma\delta|}\,\bm{d}x^\alpha\wedge\bm{d}x^\beta\wedge\bm{d}x^\gamma\wedge\bm{d}x^\delta$. We define the divergence via
+\begin{equation}
+\pounds_{\bm{v}}\tilde{\bm{\omega}} = -\theta_{\bm{v}}\tilde{\bm{\omega}}.
+\label{eq:37.68}
+\end{equation}
+\begin{enumerate}
+\item[(a)] Using $\bm{d}\tilde{\bm{\omega}} = 0$ show that
+\begin{equation}
+\nabla_\mu\tilde{\bm{\omega}} = 0.
+\label{eq:37.69}
+\end{equation}
+\item[(b)] Using the previous result, show further that
+\begin{equation}
+-(\pounds_{\bm{v}}\tilde{\bm{\omega}})_{\mu\nu\alpha\beta} = \varepsilon_{\sigma\nu\alpha\beta}v^\sigma{}_{;\mu} + \varepsilon_{\mu\sigma\alpha\beta}v^\sigma{}_{;\nu} + \varepsilon_{\mu\nu\sigma\beta}v^\sigma{}_{;\alpha} + \varepsilon_{\mu\nu\alpha\sigma}v^\sigma{}_{;\beta}.
+\label{eq:37.70}
+\end{equation}
+\item[(c)] As a result, prove that the divergence is calculated using the connection through the familiar rule
+\begin{equation}
+\theta_{\bm{v}} = -\nabla\cdot\bm{v} = -v^\mu{}_{;\mu}.
+\label{eq:37.71}
+\end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a uniform distribution of dust. We have a congruence of curves formed from the world lines of dust particles with a corresponding current (tangent) field $\bm{J}$. Consider again an observer with velocity $\bm{u}$ carrying a permeable box of volume $V$ spanned by vectors $\bm{A}$, $\bm{B}$, and $\bm{C}$.
+\begin{enumerate}
+\item[(a)] Explain why
+\begin{equation}
+\pounds_{\bm{J}}\bm{J} = \pounds_{\bm{J}}\bm{A} = \pounds_{\bm{J}}\bm{B} = \pounds_{\bm{J}}\bm{C} = 0.
+\label{eq:37.72}
+\end{equation}
+\item[(b)] Show that for $\chi = \tilde{\bm{\omega}}(\bm{J},\bm{A},\bm{B},\bm{C})$, where $\tilde{\bm{\omega}}$ is the volume 4-form, we have
+\begin{equation}
+\pounds_{\bm{J}}\chi = -\theta_{\bm{J}}\chi.
+\label{eq:37.73}
+\end{equation}
+\item[(c)] Why is it the case that, if the number of particles in the box is constant (as we would expect for a uniform distribution), then
+\begin{equation}
+\pounds_{\bm{J}}\chi = 0?
+\label{eq:37.74}
+\end{equation}
+\item[(d)] Show finally that
+\begin{equation}
+\nabla\cdot\bm{J} = 0.
+\label{eq:37.75}
+\end{equation}
+\end{enumerate}
+See the book by Ludvigsen for a discussion of the material in this problem.
+\end{exercise}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Quadrilateral failing to close by [u, v] = nabla_u v - nabla_v u
+  \draw[->, very thick] (0,0) -- (2.1,0) node[midway, below] {$\bm{u}(\sigma_0)$};
+  \draw[->, very thick] (0,0) -- (0,1.95) node[midway, left] {$\bm{v}(\lambda_0)$};
+  \draw[->, very thick] (2.1,0) -- (2.68,2.28) node[midway, right, rotate=75] {$\bm{v}(\lambda_0 + 1)$};
+  \draw[->, very thick] (0,1.95) -- (2.02,2.62) node[midway, above left, rotate=18] {$\bm{u}(\sigma_0 + 1)$};
+  % Dotted reference parallelogram lines
+  \draw[dotted, thick] (0,1.95) -- (2.1,1.95) -- (2.1,0);
+  % Difference vectors
+  \draw[->, thick] (2.1,1.95) -- (2.68,2.28) node[midway, below right, font=\scriptsize] {$\nabla_{\bm{u}}\bm{v}$};
+  \draw[->, thick] (2.1,1.95) -- (2.02,2.62) node[midway, left, font=\scriptsize] {$\nabla_{\bm{v}}\bm{u}$};
+  % Closing commutator vector
+  \draw[->, very thick] (2.02,2.62) -- (2.68,2.28) node[midway, above right] {$[\bm{u},\bm{v}]$};
+\end{tikzpicture}

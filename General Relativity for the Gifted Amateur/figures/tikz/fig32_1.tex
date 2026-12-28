@@ -1,0 +1,26 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % 3D orthogonal coordinate axes
+  \draw[->, thick] (0,0) -- (1.85,-0.55) node[right] {$\bm{e}_x$};
+  \draw[->, thick] (0,0) -- (-1.35,-0.75) node[left] {$\bm{e}_z$};
+  \draw[->, thick] (0,0) -- (0,2.25) node[above] {$\bm{e}_y$};
+
+  % Vertical planes omega^x (parallel to y-z plane)
+  \foreach \dx in {0.42, 0.84, 1.26} {
+    \draw[thick, fill=white, fill opacity=0.45]
+      (\dx, -0.12*\dx) -- (\dx-0.82, -0.12*\dx-0.46) -- (\dx-0.82, -0.12*\dx+1.15) -- (\dx, -0.12*\dx+1.61) -- cycle;
+  }
+
+  % Horizontal planes omega^y (parallel to x-z plane)
+  \foreach \dy in {0.42, 0.92, 1.42} {
+    \draw[thick, fill=gray!12, fill opacity=0.45]
+      (0,\dy) -- (1.26,\dy-0.38) -- (0.44,\dy-0.84) -- (-0.82,\dy-0.46) -- cycle;
+  }
+
+  % Labels
+  \node[below] at (0.35,-0.95) {$\bm{\omega}^x$};
+  \node[right] at (1.50,0.88) {$\bm{\omega}^y$};
+  \draw[->, thin] (1.48,0.92) -- (1.05,1.08);
+  \draw[->, thin] (1.48,0.82) -- (1.05,0.60);
+  \draw[->, thin] (0.32,-0.88) -- (0.05,-0.52);
+  \draw[->, thin] (0.40,-0.88) -- (0.46,-0.56);
+\end{tikzpicture}

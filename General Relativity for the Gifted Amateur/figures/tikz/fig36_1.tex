@@ -1,0 +1,31 @@
+\begin{tikzpicture}[
+    box/.style={
+        draw=black!80,
+        line width=0.6pt,
+        minimum width=1.4cm,
+        minimum height=1.05cm,
+        inner sep=4pt,
+        align=center,
+        fill=white
+    },
+    darr/.style={
+        -{Straight Barb[length=5pt,width=5pt]},
+        double,
+        double distance=2pt,
+        line width=0.45pt,
+        draw=black!75
+    }
+]
+    \node[box] (g) at (0,0) {$\bm{g}$};
+    \node[box] (dw) at (0,-1.85) {$\bm{d}\bm{\omega}^{\hat{\mu}}$};
+    \node[box] (w) at (0,-3.7) {$\bm{\omega}^{\hat{\mu}}{}_{\hat{\nu}}$};
+    \node[box] (dww) at (0,-5.55) {$\bm{d}\bm{\omega}^{\hat{\mu}}{}_{\hat{\nu}}$};
+    \node[box] (Rform) at (0,-7.4) {$\mathcal{R}^{\hat{\mu}}{}_{\hat{\nu}}$};
+    \node[box] (Rcomp) at (0,-9.25) {$R^{\hat{\mu}}{}_{\hat{\nu}\hat{\alpha}\hat{\beta}}$};
+
+    \draw[darr] (g) -- (dw);
+    \draw[darr] (dw) -- (w);
+    \draw[darr] (w) -- (dww);
+    \draw[darr] (dww) -- (Rform);
+    \draw[darr] (Rform) -- (Rcomp);
+\end{tikzpicture}

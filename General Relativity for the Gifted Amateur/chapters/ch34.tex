@@ -1,0 +1,558 @@
+\chapter{Geometry of the connection}
+\setcounter{grnote}{0}
+
+\noindent\textit{Difficult you call it, Sir? I wish it were impossible.}\\
+\null\hfill --- Samuel Johnson (1709--1784) on hearing a famous violinist
+
+\begin{grtip}
+This chapter introduces the connection $\bm{\nabla}$ and its properties, proving a number of useful results on the way (many of which have been used previously in the book). However, it can be skipped on a first reading.
+\end{grtip}
+
+To understand the physics of relativity we need the notion of a derivative to encode rates of change. So far in this part of the book, we have encountered two derivatives: the exterior derivative and the Lie derivative. The exterior derivative is designed to work on forms only. The Lie derivative, which works on all tensors, depends on the behaviour of a field at two points, which is unlike the partial derivative in ordinary calculus. Neither of these derivatives is particularly satisfactory to describe the physics of gravitation. In order to have a satisfactory derivative, we need to add a little more structure to our primitive spaces (or manifolds). The solution is found by adding the notion of parallelism to our toolkit.\footnote{We shall see in more detail in this chapter how parallelism relies on having a metric. This fundamentally links the covariant derivative and the metric. Since general relativity is the physics of the metric field, this explains why the covariant derivative features so heavily in the description of the mathematics of relativity.} In order to compare two vectors at different points in space, we must have the ability to parallel transport one to the other's location. Being able to keep a vector parallel requires that we must be able to set up basis vectors and 1-forms at each point and, somehow, to connect them. This then allows us to form the covariant derivative that compares a vector at a point to its parallel transported counterpart from another point. It is this derivative that is the most useful for formulating general relativity.
+
+We therefore define\footnote{The abstract treatment of the covariant derivative $\nabla_{\bm{u}}$ was developed by Jean-Louis Koszul (1921--2018); the operator as we employ it here appeared in 1954 in a paper by Katsumi Nomizu (1924--2008) who called it a connection $\bm{\nabla}$.} a \textbf{connection}, with symbol $\bm{\nabla}$. This is not a tensor itself, but can be applied to any tensor field and, like the conventional derivative, only takes in the properties of space at a single point. Like the exterior derivative $\bm{d}$, the connection can be thought of as a $(0, 1)$ object. In fact, the exterior derivative $\bm{d}$ and the connection $\bm{\nabla}$ are identical in their action on scalars.\footnote{When a connection is present, the action of $\bm{d}$ and $\bm{\nabla}$ on vectors, or indeed on any $(n, 0)$ tensor, will be identical. However, $\bm{d}$ and $\bm{\nabla}$ are not identical in their action on forms.} As we shall see, the introduction of $\bm{\nabla}$, which could be viewed as an upgrade of the exterior derivative $\bm{d}$, allows access to an efficient means of extracting the all-important curvature of a spacetime.
+
+The connection can be used to measure the change in a quantity on being transported along a vector $\bm{u}$. The connection directed along $\bm{u}$ is $\bm{u}\cdot\bm{\nabla}$, which is the covariant derivative and given the symbol $\nabla_{\bm{u}}$. The covariant derivative tells us to move along the integral curves of the field $\bm{u}$, comparing tensors as we go, using parallel transport to account for any changes in coordinate system at different points in space. Rules for the workings of the connection are given in the margin.
+
+\begin{grtip}
+In order for the connection to only use the information at a single point, we require linearity in the direction along which we point it:
+\[
+  \nabla_{a\bm{u}+b\bm{v}}\bm{w} = a\nabla_{\bm{u}}\bm{w} + b\nabla_{\bm{v}}\bm{w}. \quad (34.1)
+\]
+We also want it to be linear in the argument on which it operates:
+\[
+  \nabla_{\bm{u}}(\alpha\bm{c} + \beta\bm{d}) = \alpha\nabla_{\bm{u}}\bm{c} + \beta\nabla_{\bm{u}}\bm{d}. \quad (34.2)
+\]
+Finally, we want the connection to obey a Leibniz product rule:
+\[
+  \bm{\nabla}(\bm{S}\otimes\bm{T}) = (\bm{\nabla}\bm{S}\otimes\bm{T}) + (\bm{S}\otimes\bm{\nabla}\bm{T}). \quad (34.3)
+\]
+\end{grtip}
+
+\section{Covariant derivative in pictures}
+
+In the sorts of manifolds with which we work in general relativity, there is a neat way of visualizing the properties of the covariant derivative.
+
+Although general relativity embraces a geometrical description of gravity, it does so by singling out curvature as the fundamental geometrical object associated with a connection, to the detriment of a quantity called \textbf{torsion}. The torsion of two vector fields $\bm{u}$ and $\bm{v}$ is a $(1, 2)$ tensor $\bm{\tau}$ defined by
+\begin{equation}
+  \bm{\tau}(\bm{u}, \bm{v}) = \nabla_{\bm{u}}\bm{v} - \nabla_{\bm{v}}\bm{u} - [\bm{u}, \bm{v}].
+  \label{eq:34.4}
+\end{equation}
+It's certainly worth noting that alternative theories of gravity can be formulated in terms of torsion, which potentially provide a richer phenomenology than the conventional curvature-based theory. However, in the spaces that we conventionally consider in general relativity, the torsion vanishes,\footnote{The $(1, 2)$ torsion tensor $\bm{\tau}$ along with the $(1, 3)$ Riemann curvature tensor $\bm{R}$ are two independent characteristic features of a connection. The torsion-free ($\bm{\tau} = 0$) spaces we consider in general relativity all share the property of symmetry of the connection
+\[
+  \Gamma^\mu{}_{\alpha\beta} = \Gamma^\mu{}_{\beta\alpha},
+\]
+when expressed in a coordinate basis.} so we always have the property that
+\begin{equation}
+  \nabla_{\bm{u}}\bm{v} - \nabla_{\bm{v}}\bm{u} = [\bm{u}, \bm{v}].
+  \label{eq:34.5}
+\end{equation}
+As we see in the next example, this condition allows us to relate the covariant and Lie derivatives.
+
+\begin{example}
+When the torsion vanishes, the covariant derivatives of vectors are related to Lie derivatives via
+\begin{align}
+  \pounds_{\bm{u}}\bm{v} &= [\bm{u}, \bm{v}] = \nabla_{\bm{u}}\bm{v} - \nabla_{\bm{v}}\bm{u}, \nonumber \\
+  (\pounds_{\bm{u}}\bm{v})^\alpha &= v^\alpha{}_{;\beta}u^\beta - u^\alpha{}_{;\beta}v^\beta,
+  \label{eq:34.6}
+\end{align}
+where the second expression is given in terms of components and semicolon notation.
+\end{example}
+
+\mfig{figures/tikz/fig34_1.tex}{After the vectors $\bm{u}$ and $\bm{v}$ have been transported, the quadrilateral fails to close.}{fig:34.1}
+
+Since the vanishing of torsion allows us to link the connection and the Lie derivative, we can also interpret the connection visually, in terms of whether a figure fails to close, in the same way that we interpreted the Lie derivative in the last chapter.
+
+\begin{example}
+As in the last chapter, we evaluate the vector that closes the figure $\bm{v}$--$\bm{u}$--$\bm{v}$--$\bm{u}$. As we've seen, this is given by the commutator $[\bm{v}, \bm{u}] = \bm{v}\bm{u} - \bm{u}\bm{v}$. Consider Fig.~\ref{fig:34.1}, where we use the parameters $\lambda$ and $\sigma$ to parametrize the vector fields $\bm{v}$ and $\bm{u}$ respectively. The figure is formed from the vector field $\bm{v}$ evaluated at parameter point $\lambda_0$ and $\lambda_0 + 1$, which gives us two different vectors. (They are different vectors, because we've evaluated the vector field at two different points.) We also evaluate the field $\bm{u}$ at points $\sigma_0$ and $\sigma_0 + 1$ and use these four vectors to form the figure. We see that the figure does not close. Using the fact that\footnote{The symbol $\nabla_{\bm{u}}\bm{v}$ tells us to transport the vector $\bm{v}$ along the vector field $\bm{u}$ and measure the difference in $\bm{v}$. We could, of course, transport the vector field $\bm{u}$ along the vector $\bm{v}$ by considering $\nabla_{\bm{v}}\bm{u}$.}
+\begin{align}
+  \bm{v}(\lambda_0 + 1) - \bm{v}(\lambda_0) &\approx \nabla_{\bm{u}}\bm{v}, \nonumber \\
+  \bm{u}(\sigma_0 + 1) - \bm{u}(\sigma_0) &\approx \nabla_{\bm{v}}\bm{u},
+  \label{eq:34.7}
+\end{align}
+we see that the amount by which it fails to close is given by $\nabla_{\bm{u}}\bm{v} - \nabla_{\bm{v}}\bm{u}$. It follows that $\nabla_{\bm{u}}\bm{v} - \nabla_{\bm{v}}\bm{u} = [\bm{u}, \bm{v}]$.
+\end{example}
+
+For cases where the commutator $[\bm{u}, \bm{v}] = 0$ (i.e.\ the quadrilateral closes), we have the useful property of the symmetry of the covariant derivative which says
+\begin{equation}
+  \nabla_{\bm{u}}\bm{v} = \nabla_{\bm{v}}\bm{u}.
+  \label{eq:34.8}
+\end{equation}
+
+\section{Connection and exterior derivative}
+
+\begin{grtip}
+This section introduces some formal ideas that will be taken up in Chapter~36 to formulate a highly efficient method for extracting curvature from a metric.
+\end{grtip}
+
+How do we understand the connection symbol $\bm{\nabla}$? That is to say, what is the meaning of a covariant derivative without the specification of a direction along which to take the derivative? The connection $\bm{\nabla}$ is much like the exterior derivative $\bm{d}$, and is defined on a scalar function via
+\begin{equation}
+  \bm{\nabla}f = \bm{d}f.
+  \label{eq:34.9}
+\end{equation}
+The resulting quantity is a 1-form. We can give it a direction using $\langle \bm{d}f, \bm{u} \rangle = \partial_{\bm{u}}f$, or equivalently
+\begin{equation}
+  \bm{u}\cdot\bm{\nabla}f = \nabla_{\bm{u}}f = u^\mu\frac{\partial f}{\partial x^\mu} \equiv \partial_{\bm{u}}f,
+  \label{eq:34.10}
+\end{equation}
+where we've written the results in several forms of notation.\footnote{This doesn't exhaust the additional possibilities. For example, an equivalent description in a more geometrical notation is
+\[
+  \nabla_{\bm{u}}f \equiv \langle \bm{d}f, \bm{u} \rangle \equiv \bm{u}[f].
+\]}
+
+Previously, we confined the use of the differential operator $\bm{d}$ to forms [i.e.\ antisymmetric $(0, n)$ objects] and, in this spirit, we used it above on a function, which is a 0-form. We now extend the use of this tool to vectors, which are $(1, 0)$ objects. When acting on vectors, the action of $\bm{d}$ and $\bm{\nabla}$ are identical. We interpret the action of $\bm{d}$ and $\bm{\nabla}$ on a vector as saying that the object is vector-valued [that is, there's a $1$ in the first slot of the valency $(1, 0)$], but that it is also a 0-form [that is, the $0$ part of $(1, 0)$]. Crucial here is having a connection available. In its absence, the action of $\bm{d}$ on a vector is undefined.
+
+In component notation, the vector $\bm{v}$ is written as $v^\mu\bm{e}_\mu$. Acting on this with $\bm{d}$ gives rise to (i) a contribution from $\bm{d}v^\mu$, which is simply the action of $\bm{d}$ on a scalar function, and (ii) a contribution from the action on the vector-valued 0-form $\bm{e}_\mu$. The covariant derivative of a vector $\bm{v} = v^\mu\bm{e}_\mu$ can then be written as
+\begin{equation}
+  \bm{\nabla}\bm{v} \equiv \bm{d}\bm{v} = \bm{d}v^\mu \otimes \bm{e}_\mu + v^\mu\bm{d}\bm{e}_\mu.
+  \label{eq:34.12}
+\end{equation}
+The quantity $\bm{d}\bm{v}$ is known as a \textbf{vector-valued 1-form}.\footnote{Why not simply call this a $(1, 1)$ tensor? It's more subtle than that. A general $(1, 1)$ tensor may be written as
+\[
+  \bm{S} = S^\mu{}_\nu\bm{\omega}^\nu \otimes \bm{e}_\mu.
+\]
+However, the vector-valued 1-form features the term $\bm{d}\bm{e}_\mu$, which contains information about how the basis vectors themselves vary in space. This defines the connection, and the vector-valued 1-form therefore requires more structure than is needed to define a standard tensor like $\bm{S}$.} Note that it depends on $\bm{d}\bm{e}_\mu$, which tells us how the basis vectors change in space. This quantity gives the nature of the connection. We therefore define\footnote{Previously (Chapter~9), we found the connection coefficients by considering derivatives of the metric, which has been notable by its absence in this part of the book. We shall see at the end of the chapter how parallelism, that gives us the covariant derivative (and therefore these coefficients), relies on having a metric.} connection coefficients in terms of the action of $\bm{d}$ (or $\bm{\nabla}$) on the basis vectors $\bm{e}_\mu$ as follows:
+\begin{equation}
+  \bm{\nabla}\bm{e}_\mu \equiv \bm{d}\bm{e}_\mu = \Gamma^\alpha{}_{\nu\mu}\left(\bm{\omega}^\nu \otimes \bm{e}_\alpha\right).
+  \label{eq:34.14}
+\end{equation}
+We can relate this to our previous notion of the connection coefficients (see Chapter~7) in the following example.
+
+\begin{example}
+Noting that $\langle \bm{\nabla}\bm{A}, \bm{e}_\beta \rangle = \nabla_\beta\bm{A}$, we have
+\begin{align}
+  \nabla_\beta\bm{e}_\mu &= \Gamma^\alpha{}_{\nu\mu}\langle (\bm{\omega}^\nu \otimes \bm{e}_\alpha), \bm{e}_\beta \rangle \nonumber \\
+  &= \Gamma^\alpha{}_{\nu\mu}\bm{\omega}^\nu(\bm{e}_\beta)\otimes\bm{e}_\alpha \qquad (\text{inserting }\bm{e}_\beta\text{ in the first slot}) \nonumber \\
+  &= \Gamma^\alpha{}_{\nu\mu}\delta^\nu{}_\beta\bm{e}_\alpha = \Gamma^\alpha{}_{\beta\mu}\bm{e}_\alpha \qquad (\text{using }\bm{\omega}^\nu(\bm{e}_\beta) = \delta^\nu{}_\beta),
+  \label{eq:34.15}
+\end{align}
+or, picking out components by taking an inner product with $\bm{\omega}^\sigma$,
+\[
+  \langle \bm{\omega}^\sigma, \nabla_\beta\bm{e}_\mu \rangle = \Gamma^\sigma{}_{\beta\mu}.
+\]
+\end{example}
+
+Without worrying about the direction of the derivative, we're now able to write down the connection's action on the vector field $\bm{v}$.
+
+\begin{example}
+We can write
+\begin{align}
+  \bm{\nabla}\bm{v} &= \bm{\nabla}v^\mu \otimes \bm{e}_\mu + v^\mu\bm{\nabla}\bm{e}_\mu & &\text{(chain rule)} \nonumber \\
+  &= \bm{d}v^\mu \otimes \bm{e}_\mu + v^\alpha\Gamma^\mu{}_{\beta\alpha}(\bm{\omega}^\beta \otimes \bm{e}_\mu) & &\text{(eqn~\eqref{eq:34.14})} \nonumber \\
+  &= \frac{\partial v^\mu}{\partial x^\beta}(\bm{d}x^\beta \otimes \bm{e}_\mu) + v^\alpha\Gamma^\mu{}_{\beta\alpha}(\bm{\omega}^\beta \otimes \bm{e}_\mu) & &\text{(action of }\bm{d}\text{ on }v^\mu\text{)}.
+  \label{eq:34.16}
+\end{align}
+\end{example}
+
+Using the last example and noting that $\bm{d}x^\beta \equiv \bm{\omega}^\beta$, we have the final expression,
+\begin{equation}
+  \bm{\nabla}\bm{v} = \left(\frac{\partial v^\mu}{\partial x^\beta} + v^\alpha\Gamma^\mu{}_{\beta\alpha}\right)(\bm{\omega}^\beta \otimes \bm{e}_\mu).
+  \label{eq:34.17}
+\end{equation}
+Note that this can also be written in semicolon notation as $\bm{\nabla}\bm{v} = v^\mu{}_{;\beta}(\bm{\omega}^\beta \otimes \bm{e}_\mu)$. That is to say that the components of $\bm{\nabla}\bm{v}$ are the covariant derivative components $v^\mu{}_{;\beta}$. We conclude that from the linear slot machine point of view, the connection symbol $\bm{\nabla}$ acting on a vector $\bm{v}$ results in the 2-slotted object
+\begin{equation}
+  \bm{\nabla}\bm{v}(\ ,\ ) = v^\mu{}_{;\nu}\bm{\omega}^\nu(\ )\otimes\bm{e}_\mu(\ ).
+  \label{eq:34.18}
+\end{equation}
+This is the \textbf{gradient} of $\bm{v}$. We summarize the properties of the gradient in the next example.
+
+\begin{example}
+The gradient of $\bm{v}$ is neither a vector nor a 1-form, but a vector-valued 1-form, sometimes written as $\bm{d}\bm{v}$. You must insert both a vector and a 1-form to get a number. It has components
+\begin{equation}
+  \bm{\nabla}\bm{v}(\bm{e}_\alpha, \bm{\omega}^\mu) = (\bm{\nabla}\bm{v})^\mu{}_\alpha = \frac{\partial v^\mu}{\partial x^\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda}.
+  \label{eq:34.19}
+\end{equation}
+If we insert $\bm{v} = \bm{e}_\gamma$ into this last equation we effectively extract the components of $\bm{\nabla}$:
+\begin{equation}
+  (\bm{\nabla}\bm{e}_\gamma)^\mu{}_\alpha = \delta^\lambda{}_\gamma\Gamma^\mu{}_{\alpha\lambda} = \Gamma^\mu{}_{\alpha\gamma}.
+  \label{eq:34.20}
+\end{equation}
+That is, the components of the connection $\bm{\nabla}$ can be thought of as the connection coefficients.
+
+The quantity $\bm{\nabla}\bm{v}(\bm{u}, \ ) = \nabla_{\bm{u}}\bm{v}$ is a vector. It is the covariant derivative of $\bm{v}$ along $\bm{u}$ with components
+\begin{equation}
+  \langle \bm{\omega}^\mu, \nabla_{\bm{u}}\bm{v} \rangle = (\nabla_{\bm{u}}\bm{v})^\mu = u^\alpha\left(\frac{\partial v^\mu}{\partial x^\alpha} + v^\lambda\Gamma^\mu{}_{\alpha\lambda}\right).
+  \label{eq:34.21}
+\end{equation}
+To get a number from $\bm{\nabla}\bm{v}$, insert a 1-form $\tilde{\bm{\sigma}}$ and a vector $\bm{u}$:
+\begin{equation}
+  \bm{\nabla}\bm{v}(\bm{u}, \tilde{\bm{\sigma}}) = \langle \tilde{\bm{\sigma}}, \nabla_{\bm{u}}\bm{v} \rangle = (\text{number}).
+  \label{eq:34.22}
+\end{equation}
+The number that is outputted evaluates the number of times the vector $\nabla_{\bm{u}}\bm{v}$ pierces the surfaces of the 1-form $\tilde{\bm{\sigma}}$.
+\end{example}
+
+Finally, we shall derive the transformation properties of the connection coefficients.
+
+\begin{example}
+Relating primed and unprimed frames, we write
+\begin{align}
+  \Gamma^{\alpha'}{}_{\beta'\gamma'} &= \langle \bm{\omega}^{\alpha'}, \nabla_{\bm{e}_{\beta'}}\bm{e}_{\gamma'} \rangle \nonumber \\
+  &= \left\langle \Lambda^{\alpha'}{}_\alpha\bm{\omega}^\alpha, \nabla_{\Lambda^\beta{}_{\beta'}\bm{e}_\beta}\left(\Lambda^\gamma{}_{\gamma'}\bm{e}_\gamma\right) \right\rangle.
+  \label{eq:34.23}
+\end{align}
+Using linearity and the rule that $\nabla_{a\bm{u}} = a\nabla_{\bm{u}}$ we have
+\begin{equation}
+  \Gamma^{\alpha'}{}_{\beta'\gamma'} = \Lambda^{\alpha'}{}_\alpha\Lambda^\beta{}_{\beta'}\left\langle \bm{\omega}^\alpha, \nabla_{\bm{e}_\beta}\left(\Lambda^\gamma{}_{\gamma'}\bm{e}_\gamma\right) \right\rangle.
+  \label{eq:34.24}
+\end{equation}
+Now using the Leibniz rule and the rule that\footnote{Recall that the square brackets here mean $\partial_{\bm{e}_\beta}f$ or, in a coordinate basis, $\partial f/\partial x^\beta$, and that this quantity is a number.} $\nabla_{\bm{e}_\beta}f = \bm{e}_\beta[f]$ we find
+\begin{align}
+  \Gamma^{\alpha'}{}_{\beta'\gamma'} &= \Lambda^{\alpha'}{}_\alpha\Lambda^\beta{}_{\beta'}\left(\left\langle \bm{\omega}^\alpha, \bm{e}_\beta\left[\Lambda^\gamma{}_{\gamma'}\right]\bm{e}_\gamma \right\rangle + \Lambda^\gamma{}_{\gamma'}\Gamma^\alpha{}_{\beta\gamma}\right) \nonumber \\
+  &= \Lambda^{\alpha'}{}_\alpha\Lambda^\beta{}_{\beta'}\bm{e}_\beta\left[\Lambda^\gamma{}_{\gamma'}\right]\delta^\alpha{}_\gamma + \Lambda^{\alpha'}{}_\alpha\Lambda^\beta{}_{\beta'}\Lambda^\gamma{}_{\gamma'}\Gamma^\alpha{}_{\beta\gamma} \nonumber \\
+  &= \Lambda^{\alpha'}{}_\alpha\bm{e}_{\beta'}\left[\Lambda^\alpha{}_{\gamma'}\right] + \Lambda^{\alpha'}{}_\alpha\Lambda^\beta{}_{\beta'}\Lambda^\gamma{}_{\gamma'}\Gamma^\alpha{}_{\beta\gamma}.
+  \label{eq:34.25}
+\end{align}
+The second term is the usual tensor transformation law for the components of a tensor. However, it's the first term that ruins the tensor transformation properties. We can see how if we use a coordinate frame (and recall that $\Lambda^\alpha{}_\beta = \partial x^\alpha/\partial x^\beta$ and $\bm{e}_\beta[f] = \partial f/\partial x^\beta$), where we find
+\begin{equation}
+  \Gamma^{\alpha'}{}_{\beta'\gamma'} = \frac{\partial x^{\alpha'}}{\partial x^\alpha}\frac{\partial^2 x^\alpha}{\partial x^{\beta'}\partial x^{\gamma'}} + \frac{\partial x^{\alpha'}}{\partial x^\alpha}\frac{\partial x^\beta}{\partial x^{\beta'}}\frac{\partial x^\gamma}{\partial x^{\gamma'}}\Gamma^\alpha{}_{\beta\gamma}.
+  \label{eq:34.26}
+\end{equation}
+This provides the proof of the expression in eqn~(7.11) from Chapter~7.
+\end{example}
+
+\section{Covariant derivative of tensors}
+
+\begin{grtip}
+This section gives the technical arguments leading to the recipe for taking covariant derivatives of tensors. These are results we have used previously in the book without derivation. You can skip to the grey box at the end of the section if you're willing to take them on trust.
+\end{grtip}
+
+The rule for $(1, 0)$ objects that $\bm{d}\bm{v} \equiv \bm{\nabla}\bm{v}$ carries over to all $(n, 0)$ tensors, that is, all tensor-valued 0-forms, where we have
+\begin{equation}
+  \bm{d}\bm{S} = \bm{\nabla}\bm{S},
+  \label{eq:34.27}
+\end{equation}
+where $\bm{S}$ is an $(n, 0)$ tensor. It might seem that we can simply make $\bm{d}$ equivalent to $\bm{\nabla}$ in its action on all objects. We cannot. This is because the action of $\bm{d}$ on a $p$-form produces a $(p + 1)$-form and not the object whose components are the covariant derivatives. This can be traced back to the fact that the action of $\bm{d}$ on $p$-forms with $p \ge 1$ involves the antisymmetric wedge product $\wedge$ and not the tensor product $\otimes$. This presents a problem since the action of the connection operator on a tensor does not yield an antisymmetric object, but simply a tensor built from ordinary tensor products. In fact, for a general $(n, m)$ tensor $\bm{S}$, we define
+\begin{equation}
+  \bm{\nabla}\bm{S} = S^{i_1\ldots i_n}{}_{j_1\ldots j_m;k}\left(\bm{e}_{i_1}\otimes\cdots\otimes\bm{e}_{i_n}\otimes\bm{\omega}^{j_1}\otimes\cdots\otimes\bm{\omega}^{j_m}\otimes\bm{\omega}^k\right),
+  \label{eq:34.28}
+\end{equation}
+which does not involve the wedge product.\footnote{We explain how to access the components $S^{i_1\ldots i_n}{}_{j_1\ldots j_m;k}$ in the next sections.} The point here is that we need a different approach to evaluate the covariant derivative of a $p$-form.
+
+\begin{example}
+Let's derive the action of the covariant derivative $\nabla_\mu$ on 1-forms. We use the same method we used in the last chapter. The derivative involves combining the 1-form with a vector via the inner product to make a scalar. The derivative of the combined vector and 1-form may be found using the Leibniz product rule for tensors.
+
+This product rule for the connection is $\bm{\nabla}(\bm{S}\otimes\bm{T}) = (\bm{\nabla}\bm{S}\otimes\bm{T}) + (\bm{S}\otimes\bm{\nabla}\bm{T})$. Take $\bm{S} = \bm{\omega}^\nu$ and $\bm{T} = \bm{e}_\mu$ and replace the $\otimes$ operation with $\langle\ ,\ \rangle$. This is permissible as the inner product preserves the linear structure enforced by tensor product $\otimes$. The derivative of $\langle \bm{\omega}^\nu, \bm{e}_\mu \rangle = \delta^\nu{}_\mu$ is zero, so we obtain
+\begin{align}
+  0 = \bm{\nabla}\langle \bm{\omega}^\nu, \bm{e}_\mu \rangle &= \langle \bm{\nabla}\bm{\omega}^\nu, \bm{e}_\mu \rangle + \langle \bm{\omega}^\nu, \bm{\nabla}\bm{e}_\mu \rangle \nonumber \\
+  &= \bm{\nabla}\bm{\omega}^\nu(\bm{e}_\mu, \ ) + \Gamma^\alpha{}_{\beta\mu}\bm{\omega}^\beta(\ )\otimes\bm{e}_\alpha(\bm{\omega}^\nu) \nonumber \\
+  &= \bm{\nabla}\bm{\omega}^\nu(\bm{e}_\mu, \ ) + \Gamma^\alpha{}_{\beta\mu}\bm{\omega}^\beta(\ )\delta^\nu{}_\alpha,
+  \label{eq:34.29}
+\end{align}
+where, in the second line, we used $\bm{\nabla}\bm{e}_\mu = \Gamma^\alpha{}_{\beta\mu}\bm{\omega}^\beta\otimes\bm{e}_\alpha$.
+\end{example}
+
+From the last example we conclude that\footnote{By extension, we have
+\[
+  \bm{\nabla}\bm{\omega}^\nu = -\Gamma^\nu{}_{\beta\mu}\bm{\omega}^\mu \otimes \bm{\omega}^\beta.
+\]
+This should be contrasted with a result we shall establish in Chapter~36 that
+\[
+  \bm{d}\bm{\omega}^\nu = -\Gamma^\nu{}_{\beta\mu}\bm{\omega}^\mu \wedge \bm{\omega}^\beta.
+\]}
+\begin{equation}
+  \bm{\nabla}\bm{\omega}^\nu(\bm{e}_\mu, \ ) = -\Gamma^\nu{}_{\beta\mu}\bm{\omega}^\beta.
+  \label{eq:34.32}
+\end{equation}
+We can use this to calculate the covariant derivative of the 1-form
+\begin{align}
+  \nabla_\beta\tilde{\bm{\sigma}} &= (\nabla_\beta\sigma_\nu)\bm{\omega}^\nu + \sigma_\nu\nabla_\beta\bm{\omega}^\nu \nonumber \\
+  &= \frac{\partial\sigma_\nu}{\partial x^\beta}\bm{\omega}^\nu - \sigma_\nu\Gamma^\nu{}_{\beta\mu}\bm{\omega}^\mu.
+  \label{eq:34.33}
+\end{align}
+The result, on relabelling indices, is an equation for the action of the covariant derivative operator on a 1-form\footnote{Notice how this expression has a minus sign in front of the connection coefficients, in contrast to the vector version.}
+\begin{equation}
+  \nabla_\mu\tilde{\bm{\sigma}} = \left(\frac{\partial\sigma_\nu}{\partial x^\mu} - \sigma_\lambda\Gamma^\lambda{}_{\mu\nu}\right)\bm{\omega}^\nu.
+  \label{eq:34.34}
+\end{equation}
+We can also write an equation for the components in semicolon notation
+\begin{equation}
+  \sigma_{\nu;\mu} = \sigma_{\nu,\mu} - \sigma_\lambda\Gamma^\lambda{}_{\mu\nu},
+  \label{eq:34.35}
+\end{equation}
+or an equation for the 1-form that results if the direction of the derivative is given by a vector $\bm{u}$,
+\begin{equation}
+  (\nabla_{\bm{u}}\tilde{\bm{\sigma}})_\alpha = u^\mu\left(\frac{\partial\sigma_\alpha}{\partial x^\mu} - \sigma_\lambda\Gamma^\lambda{}_{\mu\alpha}\right).
+  \label{eq:34.36}
+\end{equation}
+
+As shown in the next example, we can also express the result of applying the exterior derivative to forms in a coordinate frame in terms of the covariant derivative.
+
+\begin{example}
+A 2-form is obtained by acting on the 1-form $\tilde{\bm{A}} = A_\mu\bm{d}x^\mu$ with the exterior derivative operator $\bm{d}$. This is written
+\begin{equation}
+  \bm{d}\tilde{\bm{A}} = \frac{\partial A_\mu}{\partial x^\alpha}\bm{d}x^\alpha \wedge \bm{d}x^\mu.
+  \label{eq:34.37}
+\end{equation}
+To point the derivative along the $\bm{e}_\beta$ direction, we contract, which is equivalent to filling the first slot of the 2-form:
+\begin{align}
+  \langle \bm{d}\tilde{\bm{A}}, \bm{e}_\beta \rangle = \bm{d}\tilde{\bm{A}}(\bm{e}_\beta, \ ) &= \frac{\partial A_\mu}{\partial x^\alpha}\left[\bm{d}x^\alpha \wedge \bm{d}x^\mu\right](\bm{e}_\beta, \ ) \nonumber \\
+  &= \frac{\partial A_\mu}{\partial x^\alpha}\left[\bm{d}x^\alpha \otimes \bm{d}x^\mu(\bm{e}_\beta, \ ) - \bm{d}x^\mu \otimes \bm{d}x^\alpha(\bm{e}_\beta, \ )\right] \nonumber \\
+  &= \frac{\partial A_\mu}{\partial x^\alpha}\left(\delta^\alpha{}_\beta\bm{d}x^\mu - \delta^\mu{}_\beta\bm{d}x^\alpha\right) \nonumber \\
+  &= \frac{\partial A_\mu}{\partial x^\beta}\bm{d}x^\mu - \frac{\partial A_\beta}{\partial x^\alpha}\bm{d}x^\alpha \nonumber \\
+  &= \left(\frac{\partial A_\mu}{\partial x^\beta} - \frac{\partial A_\beta}{\partial x^\mu}\right)\bm{d}x^\mu.
+  \label{eq:34.38}
+\end{align}
+This is a 1-form. Extract the $\gamma$ component by contracting with $\bm{e}_\gamma$ to find
+\begin{equation}
+  \bm{d}\tilde{\bm{A}}(\bm{e}_\beta, \bm{e}_\gamma) = \left(\frac{\partial A_\gamma}{\partial x^\beta} - \frac{\partial A_\beta}{\partial x^\gamma}\right).
+  \label{eq:34.39}
+\end{equation}
+Compare this to the coordinate-frame equation
+\begin{align}
+  A_{\gamma;\beta} - A_{\beta;\gamma} &= \left(\frac{\partial A_\gamma}{\partial x^\beta} - \Gamma^\sigma{}_{\beta\gamma}A_\sigma\right) - \left(\frac{\partial A_\beta}{\partial x^\gamma} - \Gamma^\sigma{}_{\gamma\beta}A_\sigma\right) \nonumber \\
+  &= \frac{\partial A_\gamma}{\partial x^\beta} - \frac{\partial A_\beta}{\partial x^\gamma}.
+  \label{eq:34.40}
+\end{align}
+We see that we can write the components of the 2-form $\bm{d}\tilde{\bm{A}} = \frac{1}{2}(\bm{d}\tilde{\bm{A}})_{\beta\gamma}\bm{d}x^\beta \wedge \bm{d}x^\gamma$ as
+\begin{equation}
+  (\bm{d}\tilde{\bm{A}})_{\beta\gamma} = (A_{\gamma;\beta} - A_{\beta;\gamma}) = -2A_{[\beta;\gamma]},
+  \label{eq:34.41}
+\end{equation}
+where the square bracket notation for antisymmetrization has been used in the last line.\footnote{This expression is the basis of the useful equation for the 1-form $\tilde{\bm{\alpha}}$ that says
+\[
+  \langle \bm{d}\tilde{\bm{\alpha}}, \bm{u}\wedge\bm{v} \rangle = \langle \nabla_{\bm{u}}\tilde{\bm{\alpha}}, \bm{v} \rangle - \langle \nabla_{\bm{v}}\tilde{\bm{\alpha}}, \bm{u} \rangle.
+\]
+This can be shown by writing the inner product in components. The details are left as an exercise, and the expression is used in Chapter~43.}
+\end{example}
+
+We now extend the action of the covariant derivative from vectors and 1-forms to tensors in general. Compare the vector $\bm{v} = v^\mu\bm{e}_\mu$ to the $(2, 0)$ tensor
+\begin{equation}
+  \bm{T} = T^{\mu\nu}\bm{e}_\mu \otimes \bm{e}_\nu.
+  \label{eq:34.44}
+\end{equation}
+The vector $\bm{v}$ is made up of components $v^\mu$ and the basis vectors $\bm{e}_\mu$ and we saw that, when acted on by the derivative operator $\nabla_\alpha$ (i.e.\ the covariant derivative in the direction $\bm{e}_\alpha$), we obtain a contribution from the components $\partial v^\mu/\partial x^\alpha$, added to a contribution from the basis vectors of $\Gamma^\mu{}_{\alpha\beta}v^\beta$. The tensor $\bm{T}$ is very similar, only with an additional contribution from a second basis vector. We therefore obtain an additional connection $\Gamma$ for this basis vector. The rule for the derivatives of a $(2, 0)$ tensor is therefore, in component form,
+\begin{equation}
+  (\nabla_\alpha\bm{T})^{\mu\nu} = \frac{\partial T^{\mu\nu}}{\partial x^\alpha} + \Gamma^\mu{}_{\alpha\beta}T^{\beta\nu} + \Gamma^\nu{}_{\alpha\beta}T^{\mu\beta}.
+  \label{eq:34.45}
+\end{equation}
+Notice how the connection coefficients are contracted against each tensor index in turn. Since basis 1-forms contribute a $-\Gamma$ term, we similarly expect a contribution of one of these for each basis 1-form. So, for the $(0, 2)$ tensor $\bm{\xi}$ we have
+\begin{equation}
+  (\nabla_\alpha\bm{\xi})_{\mu\nu} = \frac{\partial \xi_{\mu\nu}}{\partial x^\alpha} - \Gamma^\lambda{}_{\alpha\mu}\xi_{\lambda\nu} - \Gamma^\lambda{}_{\alpha\nu}\xi_{\mu\lambda}.
+  \label{eq:34.46}
+\end{equation}
+Again, we must contract the connection coefficients against each down index.
+
+Generalizing, the routine for a general $(m, n)$ tensor $\bm{A}$ is simply to add additional $\Gamma$'s for each up index and subtract them for each down index:
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+\begin{align}
+  (\nabla_\alpha\bm{A})^{\mu\nu\xi\ldots\omega}{}_{\beta\gamma\delta\ldots\kappa} &= \frac{\partial A^{\mu\nu\xi\ldots\omega}{}_{\beta\gamma\delta\ldots\kappa}}{\partial x^\alpha} + \Gamma^\mu{}_{\alpha\lambda}A^{\lambda\nu\xi\ldots\omega}{}_{\beta\gamma\delta\ldots\kappa} + \Gamma^\nu{}_{\alpha\lambda}A^{\mu\lambda\xi\ldots\omega}{}_{\beta\gamma\delta\ldots\kappa} \nonumber \\
+  &\quad + \Gamma\text{ (terms for all up indices)} \nonumber \\
+  &\quad - \Gamma^\lambda{}_{\alpha\beta}A^{\mu\nu\xi\ldots\omega}{}_{\lambda\gamma\delta\ldots\kappa} - \Gamma^\lambda{}_{\alpha\gamma}A^{\mu\nu\xi\ldots\omega}{}_{\beta\lambda\delta\ldots\kappa} \nonumber \\
+  &\quad - \Gamma\text{ (terms for all down indices)}.
+  \label{eq:34.47}
+\end{align}
+\end{tcolorbox}
+
+This completes the description of the connection and covariant derivative. Of course, the reason we need all of this formalism is that $\nabla_{\bm{v}}$ is the derivative that is most useful in describing the curvature of spacetime encoded into the metric field. We make this link between the covariant derivative and the metric in the next and final section of this chapter.
+
+\section{The metric revisited}
+
+\mfig{figures/tikz/fig34_2.tex}{A manifold with a metric provides enough structure to define an affine connection, and then curvature, and then the Einstein tensor. These are all required for general relativity.}{fig:34.2}
+
+The central pillar of our geometric theory of Nature is the metric, the fundamental field of the theory of general relativity. Both the connection $\bm{\nabla}$ and the Riemann tensor\footnote{The Riemann tensor will be revisited in Chapter~35.} $\bm{R}$ can be thought of as structures that derive from the metric $\bm{g}$ defined on the manifold $\mathcal{M}$, and these structures underpin general relativity (this idea is described schematically in Fig.~\ref{fig:34.2}). To specify these essential ingredients we write $(\mathcal{M}, \bm{g})$. A mathematical statement of general relativity is then as follows:\footnote{This statement is the final word on what the spacetime of general relativity is, from the mathematician's point of view. For those interested in the history, Jean le Rond d'Alembert (1717--1783) was probably the first person to express time as the fourth dimension and thereby invent the notion of spacetime. This advance was attributed to Lagrange by E.\ T.\ Bell, but there is little evidence for this.}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+Spacetime is the manifold $\mathcal{M}$ on which there is a Lorentz metric $\bm{g}$. The curvature of spacetime, described by $\bm{g}$, is related to the distribution of matter in spacetime by the Einstein equation.
+\end{tcolorbox}
+
+As we've seen previously in this book, the metric tensor is defined mathematically to be a non-singular $(0, 2)$ tensor with the property $\bm{g}(\bm{e}_\mu, \bm{e}_\nu) = g_{\mu\nu}$. The definition implies that the metric tensor can be built from the tensor product of basis 1-forms: $\bm{g} = g_{\mu\nu}\bm{\omega}^\mu \otimes \bm{\omega}^\nu$, or, introducing some alternative notation, we can write things in terms of a line element tensor, $\bm{ds}^2 = g_{\mu\nu}\bm{d}x^\mu \otimes \bm{d}x^\nu$. Written in slot machine form, we have
+\begin{equation}
+  \bm{ds}^2(\ ,\ ) \equiv \bm{g}(\ ,\ ) = g_{\mu\nu}\bm{d}x^\mu(\ )\otimes\bm{d}x^\nu(\ ).
+  \label{eq:34.48}
+\end{equation}
+
+\mfig{figures/tikz/fig34_3.tex}{Affine and non-affine connections.}{fig:34.3}
+
+With the metric in our toolkit, we can show how possessing a connection $\bm{\nabla}$ allows us access to the notion of parallelism and parallel transport. One possible version of parallel transport might be that the tangent vector $\bm{u}$ to a geodesic, parametrized by $\lambda$, is moved along the curve and simply returns a vector proportional to that tangent vector\footnote{As in Part~II, we again use the $\mathrm{D}/\mathrm{d}\lambda$ notation here to denote a covariant derivative taken along the curve parametrized by $\lambda$ in a spacetime with a connection.}
+\begin{equation}
+  \nabla_{\bm{u}}\bm{u} \equiv \frac{\mathrm{D}\bm{u}}{\mathrm{d}\lambda} \propto \bm{u}.
+  \label{eq:34.49}
+\end{equation}
+A connection that obeys this, very general, statement of parallelism is called a \textbf{non-affine connection}. Such connections are characterized by parametrizations where $\lambda$ does \emph{not} mark off regular intervals along the curve, as in Fig.~\ref{fig:34.3} (bottom). When a connection is non-affine the vector $\bm{u}$ can get longer or shorter as it moves around, but always remains parallel to itself.
+
+In contrast, an \textbf{affine connection}, where $\lambda$ marks off regular intervals along the path, is characterized by the much more restrictive statement of parallelism that, for a geodesic parametrized by $\lambda$, we have\footnote{In Exercise~34.7, we show that if a parametrization $\lambda$ obeys this equation, then an alternative parametrization $s = a\lambda + b$, with $a$ and $b$ constants, also obeys the equation.}
+\begin{equation}
+  \nabla_{\bm{u}}\bm{u} = \frac{\mathrm{D}\bm{u}}{\mathrm{d}\lambda} = 0,
+  \label{eq:34.50}
+\end{equation}
+which we recognize as the geodesic equation. When this condition holds we have the state of affairs we have previously described as parallel transport. The tangent vector is transported along the geodesic remaining parallel to itself and, crucially, its length remains constant (Fig.~\ref{fig:34.3}, top). Tangent vectors of constant length are something we certainly want from our physical theory, since we require, for example, that the velocity vector $\bm{u}$, which is tangent to the world line of a massive particle, has a constant magnitude such that $\bm{u}\cdot\bm{u} = -1$.
+
+It is the metric that guarantees that the connection is affine. As a consequence, we must now permanently fix the connection and the metric together. This link between connection and metric is made with the compatibility condition\footnote{We note that there is an approach to gravity where the connection and the metric are treated as independent variables, with respect to which the Einstein--Hilbert action is varied (see Chapter~40). This is known as Palatini gravity. However, if the action is given by eqn~(40.36), formed from the (not necessarily metric-compatible) connection, then the two versions of gravity are equivalent.}
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+\begin{equation}
+  \bm{\nabla}\bm{g} = 0.
+  \label{eq:34.51}
+\end{equation}
+\end{tcolorbox}
+This equation implies that the covariant derivative $\nabla_{\bm{u}}\bm{g} = 0$ when taken along a curve with tangent vector $\bm{u}$. As we show in the example below, this condition is enough to ensure that the length of any vector is a constant when it is parallel transported.
+
+\begin{example}
+The vectors $\bm{v}$ and $\bm{w}$ are parallel transported along the curve whose tangent is $\bm{u}$. That is
+\begin{equation}
+  \begin{array}{ll}
+    \nabla_{\bm{u}}\bm{v} = 0, & \nabla_{\bm{u}}\bm{w} = 0, \\
+    u^\alpha v^\beta{}_{;\alpha} = 0, & u^\alpha w^\gamma{}_{;\alpha} = 0.
+  \end{array}
+  \label{eq:34.52}
+\end{equation}
+If the lengths of the vectors are unchanged by this operation then the inner product $\bm{g}(\bm{v}, \bm{w})$ cannot change on parallel transportation. As a result we have
+\begin{equation}
+  \nabla_{\bm{u}}\bm{g}(\bm{v}, \bm{w}) = 0,
+  \label{eq:34.53}
+\end{equation}
+or, written in components,
+\begin{equation}
+  u^\alpha(g_{\beta\gamma}v^\beta w^\gamma)_{;\alpha} = 0.
+  \label{eq:34.54}
+\end{equation}
+Using the Leibniz rule:
+\begin{equation}
+  u^\alpha g_{\beta\gamma;\alpha}v^\beta w^\gamma + u^\alpha g_{\beta\gamma}v^\beta{}_{;\alpha}w^\gamma + u^\alpha g_{\beta\gamma}v^\beta w^\gamma{}_{;\alpha} = 0.
+  \label{eq:34.55}
+\end{equation}
+The parallel transport condition in eqn~\eqref{eq:34.52} kills the latter two terms on the left, and we obtain
+\begin{equation}
+  u^\alpha v^\beta w^\gamma g_{\beta\gamma;\alpha} = 0.
+  \label{eq:34.56}
+\end{equation}
+This holds if, and only if,
+\begin{equation}
+  g_{\beta\gamma;\alpha} = 0.
+  \label{eq:34.57}
+\end{equation}
+The components of $\bm{\nabla}\bm{g}$ are all zero therefore, and so this object vanishes.
+\end{example}
+
+As a special case, we also see that for a geodesic with tangent $\bm{u}$, fixing $g_{\beta\gamma;\alpha} = 0$ and $\bm{g}(\bm{u}, \bm{u}) = -1$ ensures the geodesic equation $\nabla_{\bm{u}}\bm{u} \equiv u^\nu u^\mu{}_{;\nu} = 0$ is obeyed, as required.\footnote{In Exercise~34.8, we show that fixing $g_{\beta\gamma;\alpha} = 0$ and $\bm{g}(\bm{u}, \bm{u}) = -1$ along a curve that is not a geodesic means that the velocity $\bm{u}$ is always perpendicular to the non-zero acceleration $\bm{a} = \nabla_{\bm{u}}\bm{u}$.}
+
+This makes the crucial link between the connection and the metric. The condition $\bm{\nabla}\bm{g} = 0$ (along with the vanishing of torsion) is enough to fix the action of $\bm{\nabla}$ as the operator giving an affine connection. The reason that the covariant derivative is the suitable derivative for relativity is because it is the derivative that is built on the foundation of parallelism, which involves having access to a metric, and general relativity is the field theory of the metric field.
+
+On a more practical note, metric components are useful in raising and lowering indices. The semicolon notation provides the means for doing this in expressions involving the covariant derivative, as we examine below.
+
+\begin{example}
+We act on the components of the covariant derivative with the metric components. We have
+\begin{align}
+  g_{\mu\nu}v^\mu{}_{;\alpha} &= g_{\mu\nu}\left(v^\mu{}_{,\alpha} + \Gamma^\mu{}_{\alpha\lambda}v^\lambda\right) \nonumber \\
+  &= v_{\nu,\alpha} + \Gamma_{\nu\alpha\lambda}v^\lambda \nonumber \\
+  &= v_{\nu,\alpha} + g^{\lambda\gamma}\Gamma_{\nu\alpha\lambda}v_\gamma.
+  \label{eq:34.58}
+\end{align}
+This last equation causes us to pause since $\Gamma$ is not a tensor in its latter two down components, and so we cannot simply raise an index as we might be tempted to. This isn't a problem if we simply follow eqn~\eqref{eq:34.35} and write
+\begin{equation}
+  g_{\mu\nu}v^\mu{}_{;\alpha} = v_{\nu;\alpha} = v_{\nu,\alpha} - \Gamma^\gamma{}_{\alpha\nu}v_\gamma,
+  \label{eq:34.59}
+\end{equation}
+which gives us a way to interpret the final line in eqn~\eqref{eq:34.58}.
+\end{example}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item The connection $\bm{\nabla}$ allows a derivative to be defined that is satisfactory to describe tensor fields in the general spacetime of general relativity.
+  \item The components of $\bm{\nabla}$ are the connection coefficients $\Gamma^\mu{}_{\alpha\beta}$.
+  \item An affine connection is guaranteed by the condition $\bm{\nabla}\bm{g} = 0$.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Use the symmetry of the covariant derivative to show
+\begin{equation}
+  \nabla_{\bm{u}+\bm{n}}\bm{v} = \nabla_{\bm{u}}\bm{v} + \nabla_{\bm{n}}\bm{v}.
+  \label{eq:34.60}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+(a) Using the definition $\bm{e}_\alpha\cdot\bm{e}_\beta = g_{\alpha\beta}$, along with the action of $\bm{\nabla}$ on basis vectors, compute the derivative $\bm{\nabla}(\bm{e}_\alpha\cdot\bm{e}_\beta)$, and use this to show
+\begin{equation}
+  g_{\alpha\beta,\sigma} = \Gamma^\mu{}_{\sigma\alpha}g_{\mu\beta} + \Gamma^\mu{}_{\sigma\beta}g_{\mu\alpha}.
+  \label{eq:34.61}
+\end{equation}
+(b) Use the result of (a) to prove the expression
+\begin{equation}
+  \Gamma_{\alpha\beta\sigma} = \frac{1}{2}\left(g_{\alpha\beta,\sigma} + g_{\alpha\sigma,\beta} - g_{\beta\sigma,\alpha}\right),
+  \label{eq:34.62}
+\end{equation}
+that links the connection coefficients to the derivatives of the components of $\bm{g}$.
+\end{exercise}
+
+\begin{exercise}
+(a) For an arbitrary matrix $\underline{\bm{M}}$ there is an identity
+\begin{equation}
+  \frac{\partial}{\partial x^\lambda}\ln\det\underline{\bm{M}}(x) = \mathrm{Tr}\left\{\underline{\bm{M}}^{-1}(x)\frac{\partial}{\partial x^\lambda}\underline{\bm{M}}(x)\right\}.
+  \label{eq:34.63}
+\end{equation}
+Prove this by considering a variation in $\ln(\det\underline{\bm{M}})$ owing to a variation $\delta x^\lambda$ that gives
+\begin{equation}
+  \delta\ln\det\underline{\bm{M}} = \ln\det(\underline{\bm{M}} + \delta\underline{\bm{M}}) - \ln\det\underline{\bm{M}}.
+  \label{eq:34.64}
+\end{equation}
+(b) Use the identity
+\begin{equation}
+  \Gamma^\mu{}_{\lambda\mu} = \frac{1}{2}g^{\mu\rho}\frac{\partial g_{\rho\mu}}{\partial x^\lambda},
+  \label{eq:34.65}
+\end{equation}
+along with the expression in part (a) to show
+\begin{equation}
+  \Gamma^\mu{}_{\lambda\mu} = \frac{1}{\sqrt{|g|}}\frac{\partial}{\partial x^\lambda}\sqrt{|g|}.
+  \label{eq:34.66}
+\end{equation}
+(c) Use this to show further that the divergence is given by
+\begin{equation}
+  v^\mu{}_{;\mu} = \frac{1}{\sqrt{|g|}}\frac{\partial}{\partial x^\mu}\left(\sqrt{|g|}v^\mu\right).
+  \label{eq:34.67}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Using components, take the covariant derivative $\nabla_{\bm{u}}$ of an inner product of a vector and 1-form $\langle \tilde{\bm{\sigma}}, \bm{v} \rangle = f$, where $f$ is a function, and use this to prove the rule for the components of the covariant derivative of a 1-form.
+\end{exercise}
+
+\begin{exercise}
+(a) If $\lambda$ is an affine parameter such that $u^\alpha = \frac{\mathrm{d}x^\alpha}{\mathrm{d}\lambda}$, show that
+\begin{equation}
+  (\nabla_{\bm{u}}\bm{u})\cdot\bm{e}_1 = \frac{\mathrm{d}u_1}{\mathrm{d}\lambda} - u^\alpha u_\sigma\Gamma^\sigma{}_{\alpha 1}.
+  \label{eq:34.68}
+\end{equation}
+(b) Using this, show that if the functions $g_{\mu\nu}$ are independent of $x^1$, then $u_1$ is a constant along a geodesic line. This links to the discussion of Killing vectors that was used in the last chapter.
+\end{exercise}
+
+\begin{exercise}
+\textbf{The exterior derivative of a 1-form.} Consider the number formed by filling the slots of a 2-form as follows: $\bm{d}\tilde{\bm{A}}(\bm{u}, \bm{v})$, where $\tilde{\bm{A}}$ is a 1-form and $\bm{u}$ and $\bm{v}$ are vectors.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that when there is a connection, we can express this quantity as
+  \begin{equation}
+    \bm{d}\tilde{\bm{A}}(\bm{u}, \bm{v}) = \nabla_{\bm{u}}\tilde{\bm{A}}(\bm{v}) - \nabla_{\bm{v}}\tilde{\bm{A}}(\bm{u}).
+    \label{eq:34.69}
+  \end{equation}
+  \item Show that this can also be expressed as
+  \begin{equation}
+    \bm{d}\tilde{\bm{A}}(\bm{u}, \bm{v}) = \nabla_{\bm{u}}\langle \tilde{\bm{A}}, \bm{v} \rangle - \nabla_{\bm{v}}\langle \tilde{\bm{A}}, \bm{u} \rangle - \tilde{\bm{A}}([\bm{u}, \bm{v}]).
+    \label{eq:34.70}
+  \end{equation}
+  This suggests another route to eqn~\eqref{eq:34.69}. Since we know that the action of the exterior and the covariant derivative on a scalar are identical, we could have started by considering the candidate quantity $\nabla_{\bm{u}}\langle \tilde{\bm{A}}, \bm{v} \rangle$ and then antisymmetrized it. We then expand the resulting candidate equation for $\bm{d}\tilde{\bm{A}}(\bm{u}, \bm{v})$ of $\nabla_{\bm{u}}\langle \tilde{\bm{A}}, \bm{v} \rangle - \nabla_{\bm{v}}\langle \tilde{\bm{A}}, \bm{u} \rangle$ and obtain
+  \begin{equation}
+    \nabla_{\bm{u}}\tilde{\bm{A}}(\bm{v}) - \nabla_{\bm{v}}\tilde{\bm{A}}(\bm{u}) + \tilde{\bm{A}}([\bm{u}, \bm{v}]).
+    \label{eq:34.71}
+  \end{equation}
+  Since there should be no evidence of the choice of vectors $\bm{u}$ and $\bm{v}$, we need to subtract off the part that depends on $[\bm{u}, \bm{v}]$ to derive this equation.
+  \item Starting from the expression from part (b) that we have now `derived', show that
+  \begin{equation}
+    \bm{d}\tilde{\bm{A}} = \partial_\mu A_\nu(\bm{d}x^\mu \wedge \bm{d}x^\nu).
+    \label{eq:34.72}
+  \end{equation}
+  \emph{Hint: Assume the arbitrary vectors $\bm{u}$ and $\bm{v}$ in (b) are constant in space.}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a path parametrized by an affine parameter $\lambda$. Define a new parametrization $s = f(\lambda)$. Show that this makes no difference to the geodesic equation if $s$ and $\lambda$ are linearly related.
+\end{exercise}
+
+\begin{exercise}
+Consider a non-geodesic curve in a spacetime with an affine connection. Show that the compatibility condition implies that if the magnitude of the tangent vector $\bm{u}$ is a constant along the curve, then $\bm{u}\cdot(\nabla_{\bm{u}}\bm{u}) = 0$.
+
+\emph{Physically, this means that an affine parametrization that keeps the magnitude of the velocity vector constant for any curve has a $\bm{u}$ that is perpendicular to the acceleration $\bm{a} = (\nabla_{\bm{u}}\bm{u})$, just as we have in the flat spacetime of special relativity. See Needham (2021) for a discussion of the material in this problem.}
+\end{exercise}

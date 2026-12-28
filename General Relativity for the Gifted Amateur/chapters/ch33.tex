@@ -1,0 +1,493 @@
+\chapter{Exterior and Lie derivatives}
+\setcounter{grnote}{0}
+
+\noindent\textit{More ways of killing a cat than choking her with cream}\\
+\null\hfill --- Charles Kingsley (1819--1875)
+
+Derivatives are undeniably important in physics. We would like a way of taking derivatives of tensor fields that does not rely on coordinates. We naturally reach the idea of a derivative if we think in terms of tensors changing as we move around a space. More precisely, we work with the notion of a tensor field which, at each point in space, provides us with a tensor. In working out derivatives, we are faced with the problem that there is no obvious way to compare tensor fields evaluated at two different points in a space. One way around this is to use the metric to define a notion of parallelism. This requires a connection: a method of connecting different points, so that tensors can be moved in a parallel manner around the space. We examine this connection in more detail in Chapter~34. If we don't have this parallelism (or we don't have a metric) then how can we proceed? In this chapter, we examine two ways of dealing with more primitive notions of rates of change of tensors. The first type of derivative applies only to fields of forms and is called the \textbf{exterior derivative}. We shall later use this derivative to describe the curvature of spacetime. The second type of derivative applies to all tensors and relies on being able to carry the tensor field of interest across the space using a separate vector field. This is called a \textbf{Lie derivative} and is the subject of the second part of this chapter. The Lie derivative is especially useful in cosmology for describing changes as we travel along with the cosmological fluid. However, perhaps its most useful feature is in identifying conserved quantities via \textbf{Killing vectors}, which we describe at the end of the chapter.
+
+\section{Exterior calculus}
+
+\mfig{figures/tikz/fig33_1.tex}{The action of exterior derivative $\bm{d}$, on the 1-form $f(x)\bm{d}y$ is to convert it into $\frac{\partial f(x)}{\partial x}(\bm{d}x \wedge \bm{d}y)$.}{fig:33.1}
+
+The \textbf{exterior derivative} is a differential operation that can be applied to forms. In measuring a rate of change of a $p$-form, exterior differentiation converts the $p$-form into a $(p + 1)$-form. This has a pictorial interpretation which is clearest for the action of the exterior derivative on a 1-form and is shown in Fig.~\ref{fig:33.1}. Recall that a 1-form can be thought of as a set of parallel surfaces in space, while a 2-form is a tubular structure. By measuring how fast a component of the 1-form changes along some direction, the exterior derivative builds us a 2-form by adding surfaces normal to this direction.
+
+\begin{grtip}
+The exterior derivative operator $\bm{d}$ has the following properties when acting on the $p$-form $\tilde{\bm{\alpha}}$ and $q$-form $\tilde{\bm{\beta}}$:
+\begin{description}
+  \item[I:] $\bm{d}(\tilde{\bm{\alpha}} + \tilde{\bm{\beta}}) = \bm{d}\tilde{\bm{\alpha}} + \bm{d}\tilde{\bm{\beta}}$. \hfill (33.1)
+  \item[II:] For the 0-form $f$ (i.e.\ a scalar function), the 1-form $\bm{d}f$ is defined by the usual relationship
+  \[
+    \langle \bm{d}f, \bm{v} \rangle = \bm{v}[f] = \partial_{\bm{v}} f, \quad (33.2)
+  \]
+  where $\bm{v}$ is a vector. In coordinates, the 1-form is given by
+  \[
+    \bm{d}f = \frac{\partial f}{\partial x^k}\bm{d}x^k. \quad (33.3)
+  \]
+  \item[III:] The action of $\bm{d}$ on a wedge product is given by
+  \[
+    \bm{d}(\tilde{\bm{\alpha}} \wedge \tilde{\bm{\beta}}) = \bm{d}\tilde{\bm{\alpha}} \wedge \tilde{\bm{\beta}} + (-1)^p \tilde{\bm{\alpha}} \wedge \bm{d}\tilde{\bm{\beta}}. \quad (33.4)
+  \]
+  \item[IV:] The exterior derivative of an exterior derivative is zero:
+  \[
+    \bm{d}^2 = \bm{d}\bm{d} = 0. \quad (33.5)
+  \]
+\end{description}
+\end{grtip}
+
+To use the exterior derivative we define an operator $\bm{d}$ that acts on forms. The simplest 1-form is the differential $\bm{d}f$. This 1-form can be thought of as originating from the action of the exterior derivative operator $\bm{d}$ on the 0-form $f(x)$. In general, the operator $\bm{d}$ can be thought of as a $(0, 1)$ object that creates the $(p + 1)$-form $\bm{d}\tilde{\bm{A}}$ from a $p$-form $\tilde{\bm{A}}$. It obeys the rules listed in the margin.
+
+The rules feel rather austere. We get a clearer idea of what the operator does in practice if we consider its action on an arbitrary $p$-form
+\begin{equation}
+  \tilde{\bm{A}} = \frac{1}{p!}A_{\alpha\beta\ldots\sigma}\bm{d}x^\alpha \wedge \bm{d}x^\beta \wedge \cdots \wedge \bm{d}x^\sigma.
+  \label{eq:33.6}
+\end{equation}
+To be consistent with the rules, we must have
+\begin{equation}
+  \bm{d}\tilde{\bm{A}} = \frac{1}{p!}\bm{d}A_{\alpha\beta\ldots\sigma} \wedge \bm{d}x^\alpha \wedge \bm{d}x^\beta \wedge \cdots \wedge \bm{d}x^\sigma,
+  \label{eq:33.7}
+\end{equation}
+where
+\begin{equation}
+  \bm{d}A_{\alpha\beta\ldots\sigma} \equiv \frac{\partial A_{\alpha\beta\ldots\sigma}}{\partial x^\mu}\bm{d}x^\mu.
+  \label{eq:33.8}
+\end{equation}
+As a result, we have the following:\footnote{Alternatively, we could write
+\[
+  \bm{d}\tilde{\bm{A}} = \frac{\partial A_{|\alpha\beta\ldots\sigma|}}{\partial x^\mu}\bm{d}x^\mu \wedge \bm{d}x^\alpha \wedge \bm{d}x^\beta \wedge \cdots \wedge \bm{d}x^\sigma,
+\]
+where we don't require the factor $1/p!$.}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+The exterior derivative of a $p$-form $\tilde{\bm{A}}$ is given by
+\begin{equation}
+  \bm{d}\tilde{\bm{A}} = \frac{1}{p!}\frac{\partial A_{\alpha\beta\ldots\sigma}}{\partial x^\mu}\bm{d}x^\mu \wedge \bm{d}x^\alpha \wedge \bm{d}x^\beta \wedge \cdots \wedge \bm{d}x^\sigma.
+  \label{eq:33.10}
+\end{equation}
+\end{tcolorbox}
+
+As with all calculus, the only way to really see what's going on is to examine some examples.
+
+\begin{example}
+We work in $(3 + 1)$-dimensional spacetime with spherical coordinates $x^\mu = (t, \chi, \theta, \phi)$. We act with $\bm{d}$ on a 1-form $\tilde{\bm{A}} = A_\alpha(t, \chi, \theta, \phi)\bm{d}x^\alpha$, where $A_\alpha$ are functions of the coordinates. We will obtain
+\begin{equation}
+  \bm{d}\tilde{\bm{A}} = \frac{\partial A_\alpha}{\partial x^\mu}\bm{d}x^\mu \wedge \bm{d}x^\alpha.
+  \label{eq:33.11}
+\end{equation}
+\emph{Example 0:} Consider a 1-form $\tilde{\bm{A}} = \bm{d}t$. Acting with $\bm{d}$ we obtain
+\begin{equation}
+  \bm{d}\tilde{\bm{A}} = \bm{d}\bm{d}t = 0,
+  \label{eq:33.12}
+\end{equation}
+where we've used $\bm{d}\bm{d} = 0$ (rule~IV in the margin).
+
+\emph{Example 1:} Consider a 1-form $\tilde{\bm{A}} = a(t)\bm{d}\chi$, where $a(t)$ is a scalar function of $t$ only. Acting with $\bm{d}$ we obtain
+\begin{equation}
+  \bm{d}\tilde{\bm{A}} = \frac{\partial a(t)}{\partial t}\bm{d}t \wedge \bm{d}\chi,
+  \label{eq:33.13}
+\end{equation}
+where we've used the fact that $\partial a(t)/\partial x^i = 0$, for $i \neq t$.
+
+\emph{Example 2:} Consider a 1-form $\tilde{\bm{A}} = a(t)\sin\theta\,\bm{d}\theta$. Taking the exterior derivative we obtain
+\begin{align}
+  \bm{d}\tilde{\bm{A}} &= \frac{\partial a(t)}{\partial t}\sin\theta\,\bm{d}t \wedge \bm{d}\theta + a(t)\cos\theta\,\bm{d}\theta \wedge \bm{d}\theta \nonumber \\
+  &= \frac{\partial a(t)}{\partial t}\sin\theta\,\bm{d}t \wedge \bm{d}\theta,
+  \label{eq:33.14}
+\end{align}
+where we've used the fact that $\bm{d}x^\mu \wedge \bm{d}x^\mu = 0$.
+
+\emph{Example 3:} Consider a 1-form $\tilde{\bm{A}} = a(t)\sin\chi\sin\theta\,\bm{d}\phi$. This time we have the exterior derivative
+\begin{equation}
+  \bm{d}\tilde{\bm{A}} = \frac{\partial a(t)}{\partial t}\sin\chi\sin\theta\,\bm{d}t\wedge\bm{d}\phi + a(t)\cos\chi\sin\theta\,\bm{d}\chi\wedge\bm{d}\phi + a(t)\sin\chi\cos\theta\,\bm{d}\theta\wedge\bm{d}\phi.
+  \label{eq:33.15}
+\end{equation}
+The 1-forms chosen in this example will be met again when we examine Cartan's method of computing the curvature.
+\end{example}
+
+The rule $\bm{d}\bm{d} = 0$ puts constraints on the sorts of forms that can be accommodated in $(3 + 1)$-dimensional space, as we shall see in the next example.
+
+\begin{example}
+We work in $(3 + 1)$-dimensional spacetime. Starting with a function $f$, we can construct a 1-form $\tilde{\bm{\alpha}}$ using the exterior derivative
+\begin{equation}
+  \tilde{\bm{\alpha}} = \bm{d}f.
+  \label{eq:33.16}
+\end{equation}
+The 1-form looks like a set of equally spaced planes in space. If we try to obtain a 2-form by acting on $\tilde{\bm{\alpha}}$ with the exterior derivative we obtain
+\begin{equation}
+  \bm{d}\tilde{\bm{\alpha}} = \bm{d}\bm{d}f = 0.
+  \label{eq:33.17}
+\end{equation}
+If we start with a 1-form $\tilde{\bm{A}}$, we can construct a 2-form by acting on the 1-form with $\bm{d}$, which gives
+\begin{equation}
+  \tilde{\bm{F}} = \bm{d}\tilde{\bm{A}}.
+  \label{eq:33.18}
+\end{equation}
+The 2-form looks like a set of tubes in space, with the 2-form field circulating in each of the tubes. If we try to obtain a 3-form from the 2-form using the exterior derivative we obtain
+\begin{equation}
+  \bm{d}\tilde{\bm{F}} = \bm{d}\bm{d}\tilde{\bm{A}} = 0.
+  \label{eq:33.19}
+\end{equation}
+Now start with a 2-form $\tilde{\bm{\nu}}$ and construct a 3-form by acting on $\tilde{\bm{\nu}}$ with $\bm{d}$, so that we have
+\begin{equation}
+  \tilde{\bm{\mu}} = \bm{d}\tilde{\bm{\nu}}.
+  \label{eq:33.20}
+\end{equation}
+The 3-form $\tilde{\bm{\mu}}$ looks like a set of cells, with the 3-form field circulating inside. If we try to obtain a 4-form from the 3-form using the exterior derivative we obtain
+\begin{equation}
+  \bm{d}\tilde{\bm{\mu}} = \bm{d}\bm{d}\tilde{\bm{\nu}} = 0.
+  \label{eq:33.21}
+\end{equation}
+Continuing, we can start with a 3-form and make a 4-form using $\bm{d}$. A 5-form, however, cannot be accommodated in our four-dimensional space.
+\end{example}
+
+We now turn to the second sort of derivative for coordinate-free geometry: the \textbf{Lie derivative}.\footnote{Marius Sophus Lie (1842--1899). His name is pronounced `Lee' (as in Bruce Lee, to rhyme with ski). Continuous transformation groups are now called \textbf{Lie groups} in honour of his greatest work in mathematics, and are very widely used in quantum mechanics. \'Elie Cartan was a doctoral student of Lie.} This derivative is most simply applied using the notion of a commutator, so we first pause to explore this in the next section.
+
+\section{Commutators}
+
+Adopting the idea of a vector as an operator, we define the \textbf{commutator} $[\bm{u}, \bm{v}]$ of two vector fields $\bm{u} = \mathrm{d}/\mathrm{d}\lambda$ and $\bm{v} = \mathrm{d}/\mathrm{d}\mu$ as
+\begin{align}
+  [\bm{u}, \bm{v}] &= \bm{u}\bm{v} - \bm{v}\bm{u} \nonumber \\
+  &= \frac{\mathrm{d}}{\mathrm{d}\lambda}\frac{\mathrm{d}}{\mathrm{d}\mu} - \frac{\mathrm{d}}{\mathrm{d}\mu}\frac{\mathrm{d}}{\mathrm{d}\lambda}.
+  \label{eq:33.22}
+\end{align}
+The brackets in the notation for commutators are also known as \textbf{Lie brackets}. Since vector fields act on functions, we can also write
+\begin{align}
+  [\bm{u}, \bm{v}][f] &= \bm{u}\bm{v}[f] - \bm{v}\bm{u}[f] \nonumber \\
+  &= \frac{\mathrm{d}}{\mathrm{d}\lambda}\frac{\mathrm{d}f}{\mathrm{d}\mu} - \frac{\mathrm{d}}{\mathrm{d}\mu}\frac{\mathrm{d}f}{\mathrm{d}\lambda}.
+  \label{eq:33.23}
+\end{align}
+
+\begin{example}
+Worked through in coordinates on a function $f$, the commutator becomes
+\begin{align}
+  [\bm{u}, \bm{v}][f] &= u^\alpha\frac{\partial}{\partial x^\alpha}\left(v^\beta\frac{\partial f}{\partial x^\beta}\right) - v^\alpha\frac{\partial}{\partial x^\alpha}\left(u^\beta\frac{\partial f}{\partial x^\beta}\right) \nonumber \\
+  &= \left(u^\alpha\frac{\partial v^\beta}{\partial x^\alpha} - v^\alpha\frac{\partial u^\beta}{\partial x^\alpha}\right)\frac{\partial f}{\partial x^\beta}.
+  \label{eq:33.24}
+\end{align}
+We could write the right-hand side of this equation as another vector field $w^\beta\partial/\partial x^\beta$, acting on the function $f$. The components $w^\beta$ are given by $w^\beta = \left(u^\alpha\frac{\partial v^\beta}{\partial x^\alpha} - v^\alpha\frac{\partial u^\beta}{\partial x^\alpha}\right)$, which will, in general, give a set of non-zero numbers. We conclude that the commutator generates another vector field, whose components do not, in general, vanish.
+\end{example}
+
+Another conclusion that can be drawn from the previous example, through the removal of the function, is that the commutator, written in terms of coordinates, is
+\begin{equation}
+  [\bm{u}, \bm{v}] = \left(u^\alpha\frac{\partial v^\beta}{\partial x^\alpha} - v^\alpha\frac{\partial u^\beta}{\partial x^\alpha}\right)\frac{\partial}{\partial x^\beta}.
+  \label{eq:33.25}
+\end{equation}
+
+\mfig{figures/tikz/fig33_2.tex}{(a) The sequence $\bm{v}\bm{u}$ involves following $\bm{v}$ then $\bm{u}$. This vector $\bm{u}$ at the tip of $\bm{v}$ will generally be different to the one at the base of $\bm{v}$. (b) The sequence $\bm{u}\bm{v}$ involves following $\bm{u}$ and then $\bm{v}$. (c) The commutator $[\bm{u}, \bm{v}]$.}{fig:33.2}
+
+This expression, built from directional derivatives, gives rise to a simple pictorial view of the commutator. The first term is an instruction to evaluate the difference $\bm{\Delta}_2$ in the vector field $\bm{v}$ evaluated at the tip and base of the vector $\bm{u}$, as shown in Fig.~\ref{fig:33.2}(b). The second term tells us to evaluate the difference $\bm{\Delta}_1$ in $\bm{u}$ evaluated at the tip and base of the vector $\bm{v}$, as shown in Fig.~\ref{fig:33.2}(a). The commutator $(\bm{\Delta}_2 - \bm{\Delta}_1)$ therefore tells us to move along the vector $\bm{v}$ and then along the vector $\bm{u}$ and compare this to the final position if we move along $\bm{u}$ and then $\bm{v}$. In pictures, this is a measurement of the vector that closes the figure in Fig.~\ref{fig:33.2}(c). If this were Euclidean space with constant vector fields, then the parallelogram that is made is a closed figure and the commutator is zero. However, in general, we cannot guarantee that vector fields make closed figures when transported along each other's lengths. The amount by which the figure fails to close is measured by the vector that is outputted by the commutator, as shown in Fig.~\ref{fig:33.2}(c). So, in short, the commutator measures the amount by which our attempt to make a parallelogram from vectors $\bm{u}$ and $\bm{v}$ fails to close.
+
+In Chapter~10, we discussed the case that the vectors in the Lie brackets are the basis vectors $\bm{e}_\mu$ of a space. Since basis vectors should, in coordinates, be expressible simply as partial derivatives $\partial/\partial x^\beta$, then we expect the part in the brackets to vanish. If it does not, it implies that it is \emph{impossible} to express the basis in terms of derivatives of coordinates. Such bases are \textbf{non-coordinate bases}. In contrast, the set of basis vectors $\{\bm{e}_\mu\}$ is a \textbf{coordinate basis} if and only if $[\bm{e}_\alpha, \bm{e}_\beta] = 0$.\footnote{This is just what we discussed in Chapters~3 and~10.} In the formulation of general relativity, many expressions are simplest when referred to a coordinate basis. However, we make and interpret measurements locally in orthonormal frames, which are generally non-coordinate frames.
+
+\section{Lie derivatives of vectors}
+
+Previously, we saw that the exterior derivative measures the rate of change of a 1-form in the direction of the normal to the 1-form's surface. When generalized, this derivative applied only to $p$-forms. We now turn to an alternative, primitive, method of taking derivatives. Recall that a problem we face is that it's difficult to know how to compare tensor fields at two different points in space. Lie differentiation presents a solution to this problem by using a second vector field to provide a means of moving the original vectors around.
+
+\mfig{figures/tikz/fig33_3.tex}{Moving along a congruence of curves by an amount $\Delta\lambda$ and comparing vectors from the field $\bm{v}$. The congruence is formed from the streamlines of a vector field $\bm{u}$. We take Lie derivatives with respect to this second field.}{fig:33.3}
+
+Imagine being carried along by the current in a river.\footnote{Although this might all seem somewhat contrived, the process of being carried along by a vector field is an example of a \textbf{diffeomorphism}, which is the generalization of an active coordinate transformation to the manifold. Diffeomorphisms allow us to describe the smoothness of a spacetime and are important in the mathematical description of relativity. See Appendix~C for more details. In terms of physics, the Lie derivative is so important to us because, in cosmology, we consider that we are all being carried along the current of the cosmological fluid of matter that fills the Universe. Fluids themselves are examined in detail in Chapter~39.} In order to evaluate the change of some vector field $\bm{v}$, we can extract a vector at some position, allow ourselves to be carried along by the river current, and then compare the vector we originally extracted to another one at the new position at which we find ourselves. This is the essence of the \textbf{Lie derivative}. The current of the river can itself be represented by a second vector field $\bm{u}$ representing the velocity field of the river fluid. The vectors from the field $\bm{u}$ are tangent to a congruence of curves that we call the \textbf{streamlines} of the vector field $\bm{u}$. These are shown in Fig.~\ref{fig:33.3}. We need to know both $\bm{v}$ and $\bm{u}$ to take the Lie derivative, which will turn out simply to be given by the commutator of the two fields $[\bm{u}, \bm{v}]$.
+
+Lie differentiation doesn't just apply to vectors like $\bm{v}$; it can be applied to any tensor $\bm{Z}$. We write the Lie derivative of $\bm{Z}$ as\footnote{The pound sign $\pounds$ means `L' for Lie here. Its use in denoting the currency stems from the origin of the English word \emph{pound}, which comes from the Latin \emph{libra pondo} meaning a `pound by weight'.}
+\begin{equation}
+  \pounds_{\bm{u}}\bm{Z} = \left(\begin{array}{c}\text{Lie derivative of tensor }\bm{Z}\\ \text{carried along vector field }\bm{u}\end{array}\right).
+  \label{eq:33.26}
+\end{equation}
+We can think of the Lie derivative as being a derivative of $\bm{Z}$ with respect to $\bm{u}$, where the field $\bm{u}$ is used to provide a yardstick against which to measure changes in $\bm{Z}$. Importantly, if there is no difference in a tensor after being carried along by the current, we have $\pounds_{\bm{u}}\bm{Z} = 0$ and we say that the tensor field has been \textbf{Lie dragged}. Geometrically, a Lie-dragged vector that joins two streamlines at some point will continue to join them after being carried along by the current, as shown in Fig.~\ref{fig:33.4}.
+
+\mfig{figures/tikz/fig33_4.tex}{A Lie dragged vector continues to link two streamlines after being carried along the congruence.}{fig:33.4}
+
+Next, we show that the Lie derivative of a vector field $\bm{v}$ obeys $\pounds_{\bm{u}}\bm{v} = [\bm{u}, \bm{v}]$. First, we need a suitable set of streamlines along which to carry the field. In a fluid, a streamline is a curve whose tangent at some point $\mathcal{P}$ gives the velocity $\bm{u}$ of the element of fluid at $\mathcal{P}$. So we can think of the vector field $\bm{u}(x)$ as supplying the streamlines.\footnote{In Chapter~31, we used given curves to provide tangent vector fields. Now we turn the tables and take a vector field to generate a series of curves to which the field is tangent.}
+
+\begin{example}
+More formally, we have a congruence when there is a unique curve $c(\lambda)$ through each point $\mathcal{P}$ of space such that: (i) $c(\lambda = 0) = \mathcal{P}$, and (ii) the tangent vector at a point $c(\lambda)$ is $\bm{u}|_{c(\lambda)}$. This curve therefore has a tangent vector that is always given by the vector field $\bm{u}$. The curve is called an \textbf{integral curve} of the vector field $\bm{u}$. It is not obvious that such a curve will exist for some given field $\bm{u}$, so we pause to consider it. The components of the vector field $\bm{u}$ at $\mathcal{P}$ are $u^\mu(\mathcal{P})$ and change as a function of this position. If we work in a coordinate system the curve has coordinates $x^\mu(\lambda)$. Saying that the components $u^\mu(x^1(\lambda), x^2(\lambda), \ldots, x^n(\lambda))$ are tangent to the curve with parameter $\lambda$ amounts to the set of differential equations
+\begin{equation}
+  \frac{\mathrm{d}x^\mu(\lambda)}{\mathrm{d}\lambda} = u^\mu\left(x^1(\lambda), x^2(\lambda), \ldots, x^n(\lambda)\right).
+  \label{eq:33.27}
+\end{equation}
+This set of first-order differential equations is guaranteed\footnote{This is a result which is proved in many standard references. An example is Choquet-Bruhat, DeWitt-Morette and Dillard-Bleick \emph{Analysis, Manifolds and Physics}.} to have unique solutions in the region near $\mathcal{P}$. This result guarantees the existence of the required congruence of integral curves.
+\end{example}
+
+With all of the ingredients in place, we're now ready to compute the derivative. We take the vector field at $\mathcal{P}$, called $\bm{v}(\mathcal{P})$, we carry this vector a distance $\Delta\lambda$ along an integral curve of the vector field $\bm{u}$ to a point $\mathcal{Q}$. This turns $\bm{v}(\mathcal{P})$ into the vector $\bm{v}'(\mathcal{Q})$. We compare this transported vector to the vector $\bm{v}(\mathcal{Q})$ found at $\mathcal{Q}$. The definition of the Lie derivative is then
+\begin{equation}
+  \pounds_{\bm{u}}\bm{v}(\mathcal{P}) = \lim_{\Delta\lambda \to 0}\frac{1}{\Delta\lambda}\left\{\bm{v}(\mathcal{Q}) - \bm{v}'(\mathcal{Q})\right\}.
+  \label{eq:33.28}
+\end{equation}
+In the next example, we carry out this computation in a coordinate system.
+
+\mfig{figures/tikz/fig33_5.tex}{(a) The effect of transporting the vector $\bm{v}$ from $\mathcal{P}$ to $\mathcal{Q}$ is measured in terms of the change in $\bm{u}$. (b) The vector $\bm{v}$ evaluated at $\mathcal{P}$ and $\mathcal{Q}$. (c) The difference between (a) and (b) gives the Lie derivative: a vector that closes the circuit.}{fig:33.5}
+
+\begin{example}
+In terms of a coordinate system, we have a curve parametrized by $\lambda$ with a tangent vector with components $u^\mu = \frac{\mathrm{d}x^\mu}{\mathrm{d}\lambda}$. The point $\mathcal{P}$ has coordinate $x^\mu$. The coordinates of the nearby point $\mathcal{Q}$ are $x^{\mu'}$ and these can be found using a coordinate transformation that translates us from $\mathcal{P}$ to $\mathcal{Q}$, along the vector $\bm{u}$:
+\begin{equation}
+  x^{\mu'} = x^\mu + \mathrm{d}x^\mu = x^\mu + u^\mu\mathrm{d}\lambda.
+  \label{eq:33.29}
+\end{equation}
+To find the Lie derivative at $\mathcal{Q}$, we need to compare the field at point $\mathcal{Q}$ (with components $v^\beta$) to the field carried from $\mathcal{P}$ to $\mathcal{Q}$ (with components $v^{\beta'}$)
+\begin{equation}
+  \left(\pounds_{\bm{u}}\bm{v}(\mathcal{P})\right)^\beta = \frac{v^\beta(\mathcal{Q}) - v^{\beta'}(\mathcal{Q})}{\mathrm{d}\lambda}.
+  \label{eq:33.30}
+\end{equation}
+
+\emph{Step I:} We first work out the components of the transported vector. We do this by transforming the vector into the coordinate frame at $\mathcal{Q}$ using the tensor transformation law\footnote{Remember that components must transform as $A^{\mu'} = \frac{\partial x^{\mu'}}{\partial x^\nu}A^\nu$.} and then substituting eqn~\eqref{eq:33.29}, thus
+\begin{align}
+  v^{\beta'}(\mathcal{Q}) &= \frac{\partial x^{\beta'}}{\partial x^\alpha}v^\alpha(\mathcal{P}) \nonumber \\
+  &= \left(\delta^\beta{}_\alpha + \frac{\partial u^\beta}{\partial x^\alpha}\mathrm{d}\lambda\right)v^\alpha(\mathcal{P}) \nonumber \\
+  &= v^\beta(\mathcal{P}) + \frac{\partial u^\beta}{\partial x^\alpha}v^\alpha(\mathcal{P})\mathrm{d}\lambda.
+  \label{eq:33.31}
+\end{align}
+We see that the effect of carrying the vector $\bm{v}$ is measured by $\frac{\partial u^\beta}{\partial x^\alpha}v^\alpha(\mathcal{P})$, which is the difference in the velocity field $\bm{u}$ measured at the base and tip of $\bm{v}$, as shown in Fig.~\ref{fig:33.5}(a).
+
+\emph{Step II:} Second, we compute the vector $\bm{v}$ at $\mathcal{Q}$ with components $v^\beta(\mathcal{Q})$. This is done by seeing how the field $\bm{v}$ itself changes between $\mathcal{P}$ and $\mathcal{Q}$ as we move along $\bm{u}$:
+\begin{equation}
+  v^\beta(\mathcal{Q}) = v^\beta(\mathcal{P}) + \frac{\partial v^\beta}{\partial x^\alpha}u^\alpha(\mathcal{P})\mathrm{d}\lambda.
+  \label{eq:33.32}
+\end{equation}
+This is shown geometrically in Fig.~\ref{fig:33.5}(b).
+
+\emph{Step III:} The previous two expressions involve the field evaluated at the same point, so can be combined. The Lie derivative is, therefore,\footnote{Note that if we have a connection, $\Gamma^\beta_{\alpha\gamma}$, this expression can be rewritten in terms of covariant derivatives in an equivalent form
+\begin{align*}
+  \left(\pounds_{\bm{u}}\bm{v}(\mathcal{P})\right)^\beta &= u^\alpha\left(\frac{\partial v^\beta}{\partial x^\alpha} + \Gamma^\beta_{\alpha\gamma}v^\gamma\right) - v^\alpha\left(\frac{\partial u^\beta}{\partial x^\alpha} + \Gamma^\beta_{\alpha\gamma}u^\gamma\right) \\
+  &= u^\alpha v^\beta{}_{;\alpha} - v^\alpha u^\beta{}_{;\alpha}.
+\end{align*}
+This is strictly optional: the connection is not needed to define the Lie derivative.}
+\begin{align}
+  \left(\pounds_{\bm{u}}\bm{v}(\mathcal{P})\right)^\beta &= \frac{v^\beta(\mathcal{Q}) - v^{\beta'}(\mathcal{Q})}{\mathrm{d}\lambda} \nonumber \\
+  &= u^\alpha(\mathcal{P})\frac{\partial v^\beta}{\partial x^\alpha} - v^\alpha(\mathcal{P})\frac{\partial u^\beta}{\partial x^\alpha}.
+  \label{eq:33.34}
+\end{align}
+Comparing with eqn~\eqref{eq:33.25}, we see that this is given simply by the Lie bracket of the fields $\bm{u}$ and $\bm{v}$.
+\end{example}
+
+The result from the last example implies that, for a vector field, we have
+\begin{equation}
+  \pounds_{\bm{u}}\bm{v} = [\bm{u}, \bm{v}].
+  \label{eq:33.35}
+\end{equation}
+We use this to formalize our set of rules for finding the Lie derivative of a field.
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+The Lie derivative of a scalar function with respect to the field $\bm{u}$ is defined to be the directional derivative along $\bm{u}$:
+\begin{equation}
+  \pounds_{\bm{u}}f = \bm{u}[f] = \partial_{\bm{u}}f.
+  \label{eq:33.36}
+\end{equation}
+The Lie derivative of a vector field $\bm{v} = \mathrm{d}/\mathrm{d}\mu$ with respect to $\bm{u} = \mathrm{d}/\mathrm{d}\lambda$ is
+\begin{equation}
+  \pounds_{\bm{u}}\bm{v} = \frac{\mathrm{d}}{\mathrm{d}\lambda}\bm{v} - \frac{\mathrm{d}}{\mathrm{d}\mu}\bm{u} = [\bm{u}, \bm{v}] = \left(u^\alpha v^\beta{}_{,\alpha} - v^\alpha u^\beta{}_{,\alpha}\right)\frac{\partial}{\partial x^\beta}.
+  \label{eq:33.37}
+\end{equation}
+\end{tcolorbox}
+
+Notice from the geometrical interpretation of the Lie derivative that $\pounds_{\bm{u}}\bm{v}$ evaluated at point $\mathcal{P}$ does not just depend on the value of $\bm{v}$ at $\mathcal{P}$. It also depends on the value of $\bm{v}$ at surrounding points. This is unlike the ordinary partial derivative, which only depends on the point $\mathcal{P}$ in question. As a result, the Lie derivative is not powerful enough to become the derivative for use describing the curvature in manifolds. This is the reason why, ultimately, we must introduce a connection and a covariant derivative.
+
+\begin{example}
+Choose a coordinate system where $\bm{u}$ is a coordinate basis vector $\bm{e}_1 = \partial/\partial x^1$, then we have
+\begin{equation}
+  (\pounds_{\bm{e}_1}\bm{W})^\mu = \delta^\nu{}_1\frac{\partial}{\partial x^\nu}W^\mu - W^\nu\frac{\partial}{\partial x^\nu}\delta^\mu{}_1 = \frac{\partial W^\mu}{\partial x^1}.
+  \label{eq:33.38}
+\end{equation}
+This suggests a sense in which we can interpret the Lie derivative as a coordinate-free version of the partial derivative.
+\end{example}
+
+\section{Lie derivatives of tensors}
+
+\begin{grtip}
+Section~33.4 gives the technical recipe for applying the Lie derivative to tensors. It can be skipped if you're happy to take the useful expression in eqn~\eqref{eq:33.46} on trust.
+\end{grtip}
+
+We advertised the Lie derivative as working for all tensors. Another object we need to know how to differentiate in this way is therefore a 1-form. To find this, consider the contraction $\langle \tilde{\bm{\sigma}}, \bm{w} \rangle$ and take the Lie derivative with respect to the vector field $\bm{v}$. To do this, we simply use the Leibniz rule\footnote{Using the linearity of the derivative operation, we have for arbitrary tensors that
+\[
+  \pounds_{\bm{v}}(\bm{S}\otimes\bm{T}) = \pounds_{\bm{v}}\bm{S}\otimes\bm{T} + \bm{S}\otimes\pounds_{\bm{v}}\bm{T}.
+\]
+If we contract this, we obtain a Leibniz rule
+\[
+  \pounds_{\bm{v}}\langle \bm{S}, \bm{T} \rangle = \langle \pounds_{\bm{v}}\bm{S}, \bm{T} \rangle + \langle \bm{S}, \pounds_{\bm{v}}\bm{T} \rangle.
+\]} $\pounds_{\bm{v}}\langle \tilde{\bm{\sigma}}, \bm{w} \rangle = \langle \pounds_{\bm{v}}\tilde{\bm{\sigma}}, \bm{w} \rangle + \langle \tilde{\bm{\sigma}}, \pounds_{\bm{v}}\bm{w} \rangle$. Since, for fields, $\langle \tilde{\bm{\sigma}}, \bm{w} \rangle = f$, where $f$ is some scalar field, we have $\pounds_{\bm{v}}\langle \tilde{\bm{\sigma}}, \bm{w} \rangle = \partial_{\bm{v}}f$ and a result
+\begin{equation}
+  \langle \pounds_{\bm{v}}\tilde{\bm{\sigma}}, \bm{w} \rangle = \partial_{\bm{v}}f - \langle \tilde{\bm{\sigma}}, \pounds_{\bm{v}}\bm{w} \rangle.
+  \label{eq:33.41}
+\end{equation}
+
+\begin{example}
+From the previous expression we can, with some relabelling of indices, deduce the components of the Lie derivative of a 1-form
+\begin{align}
+  (\pounds_{\bm{v}}\tilde{\bm{\sigma}})_\mu w^\mu &= v^\nu\frac{\partial}{\partial x^\nu}(\sigma_\mu w^\mu) - \sigma_\mu\left(v^\nu\frac{\partial}{\partial x^\nu}w^\mu - w^\nu\frac{\partial}{\partial x^\nu}v^\mu\right) \nonumber \\
+  &= \left(v^\nu\frac{\partial}{\partial x^\nu}\sigma_\mu + \sigma_\nu\frac{\partial}{\partial x^\mu}v^\nu\right)w^\mu.
+  \label{eq:33.42}
+\end{align}
+Since the $w^\mu$ are arbitrary, we conclude
+\begin{equation}
+  (\pounds_{\bm{v}}\tilde{\bm{\sigma}})_\mu = v^\nu\frac{\partial}{\partial x^\nu}\sigma_\mu + \sigma_\nu\frac{\partial}{\partial x^\mu}v^\nu.
+  \label{eq:33.43}
+\end{equation}
+\end{example}
+
+If we want to work out Lie derivatives of larger tensor objects, we again use the Leibniz rule and find a more general expression
+\begin{align}
+  \pounds_{\bm{v}}\bm{T}(\tilde{\bm{\sigma}}, \ldots; \bm{U}, \ldots) &= (\pounds_{\bm{v}}\bm{T})(\tilde{\bm{\sigma}}, \ldots; \bm{U}, \ldots) + \bm{T}(\pounds_{\bm{v}}\tilde{\bm{\sigma}}, \ldots; \bm{U}, \ldots) + \cdots \nonumber \\
+  &\quad + \bm{T}(\tilde{\bm{\sigma}}, \ldots; \pounds_{\bm{v}}\bm{U}, \ldots) + \cdots
+  \label{eq:33.44}
+\end{align}
+Perhaps most useful here is the general expression in component form
+\begin{align}
+  (\pounds_{\bm{v}}\bm{T})^{\alpha\beta\ldots\kappa}{}_{\nu\xi\ldots\omega} &= v^\mu\left(\frac{\partial T^{\alpha\beta\ldots\kappa}{}_{\nu\xi\ldots\omega}}{\partial x^\mu}\right) - T^{\mu\beta\ldots\kappa}{}_{\nu\xi\ldots\omega}\frac{\partial v^\alpha}{\partial x^\mu} - T^{\alpha\mu\ldots\kappa}{}_{\nu\xi\ldots\omega}\frac{\partial v^\beta}{\partial x^\mu} - \cdots - T^{\alpha\beta\ldots\mu}{}_{\nu\xi\ldots\omega}\frac{\partial v^\kappa}{\partial x^\mu} \nonumber \\
+  &\quad + T^{\alpha\beta\ldots\kappa}{}_{\mu\xi\ldots\omega}\frac{\partial v^\mu}{\partial x^\nu} + T^{\alpha\beta\ldots\kappa}{}_{\nu\mu\ldots\omega}\frac{\partial v^\mu}{\partial x^\xi} + \cdots + T^{\alpha\beta\ldots\kappa}{}_{\nu\xi\ldots\mu}\frac{\partial v^\mu}{\partial x^\omega}.
+  \label{eq:33.45}
+\end{align}
+Notice the pleasing way in which the indices behave, generalizing the rules for the up and down components.
+
+\begin{example}
+A very useful result, which follows from eqn~\eqref{eq:33.45}, is that the components of the Lie derivative of the metric 2-form are given by
+\begin{equation}
+  (\pounds_{\bm{v}}\bm{g})_{\alpha\beta} = v^\gamma\frac{\partial}{\partial x^\gamma}g_{\alpha\beta} + g_{\gamma\beta}\frac{\partial}{\partial x^\alpha}v^\gamma + g_{\alpha\gamma}\frac{\partial}{\partial x^\beta}v^\gamma.
+  \label{eq:33.46}
+\end{equation}
+\end{example}
+
+After all of this setting up, we should mention some uses of the Lie derivative. The Lie derivative is the natural derivative for expressing the invariance of a tensor under a change in position along a curve. The Lie derivative arises most often in relativity in cases where we imagine ourselves carried along a particular world line while making measurements. We often use comoving coordinates in which we float along with an element of fluid, as in cosmology, for example. Another use arises when examining geodesic deviation. The vector linking the two geodesics has zero Lie derivative along the velocity field of the geodesics.
+
+\section{Killing vectors}
+
+\begin{grtip}
+See Chapter~22 for a first example of the use of Killing vectors. Noether's theorem is discussed in Chapter~40.
+\end{grtip}
+
+A particularly important class of vectors are those that represent conserved quantities. In mechanics and field theory, Noether's theorem tells us that wherever there's a symmetry then we have a conserved quantity. There is also a geometric method of extracting the conserved quantities from the metric that relies on the use of the Lie derivative and which is particularly useful in relativity.
+
+Geometrically, conserved quantities can be found by identifying \textbf{Killing vectors}.\footnote{Wilhelm Killing (1847--1923). He invented Lie algebras independently of Sophus Lie, and was dissatisfied with his own work because he proved all his results while thinking he was only making a preliminary study. In it, Killing made a number of bold conjectures, which turned out to be true.} We say that a geometry has an \textbf{isometry} if we can identify a vector field $\bm{\xi}$ with the property that if a set of points is displaced along the streamlines of $\bm{\xi}$, then all distance relationships are unchanged. This vector field $\bm{\xi}$ is then a Killing vector field for the geometry. Distance relationships are encoded by the metric tensor, and so we want the metric tensor to remain unchanged as we carry it along the streamlines of $\bm{\xi}$. This implies we have
+\begin{equation}
+  \pounds_{\bm{\xi}}\bm{g} = 0,
+  \label{eq:33.47}
+\end{equation}
+and so, if the metric tensor is Lie dragged along the congruence formed by the field $\bm{\xi}$, then $\bm{\xi}$ is a Killing field.
+
+When we have access to a connection, the condition $\pounds_{\bm{\xi}}\bm{g} = 0$ implies that $\bm{\xi}$ satisfies \textbf{Killing's equation}\footnote{Note that Killing's equation can also be written in the memorable shorthand form $\xi_{(\alpha;\beta)} = 0$.}
+\begin{equation}
+  \xi_{\alpha;\beta} + \xi_{\beta;\alpha} = 0.
+  \label{eq:33.48}
+\end{equation}
+
+\begin{example}
+We pause to prove $\xi_{(\alpha;\beta)} = 0$ using the result in Example~33.8. Write the defining equation in coordinates
+\begin{equation}
+  (\pounds_{\bm{\xi}}\bm{g})_{\alpha\beta} = \xi^\gamma\frac{\partial}{\partial x^\gamma}g_{\alpha\beta} + g_{\gamma\beta}\frac{\partial}{\partial x^\alpha}\xi^\gamma + g_{\alpha\gamma}\frac{\partial}{\partial x^\beta}\xi^\gamma = 0.
+  \label{eq:33.49}
+\end{equation}
+Use the commas go to semicolons rule, to obtain
+\begin{equation}
+  \xi^\gamma g_{\alpha\beta;\gamma} + g_{\gamma\beta}\xi^\gamma{}_{;\alpha} + g_{\alpha\gamma}\xi^\gamma{}_{;\beta} = 0.
+  \label{eq:33.50}
+\end{equation}
+Finally, note that for any affine connection\footnote{This is the compatibility property of the metric from Chapter~7. It is examined in more detail in the next chapter.} $g_{\alpha\beta;\gamma} = 0$, to obtain
+\begin{equation}
+  \xi_{\alpha;\beta} + \xi_{\beta;\alpha} = 0.
+  \label{eq:33.51}
+\end{equation}
+\end{example}
+
+Often Killing vectors can be written down by inspection of the form of the metric. For example, if we take $\bm{\xi}$ to be, say, the basis vector $\bm{e}_1$, then we have
+\begin{equation}
+  (\pounds_{\bm{e}_1}\bm{g})_{\alpha\beta} = \frac{\partial}{\partial x^1}g_{\alpha\beta} = 0,
+  \label{eq:33.52}
+\end{equation}
+and so the metric components can't depend on coordinate $x^1$. Therefore, a metric that is independent of $x^1$ has a Killing vector $\bm{e}_1$. This is the most straightforward way to find Killing vectors: simply see which coordinates do not feature in any of the components of the metric and identify the corresponding basis vectors. Finally, we need to know how to find conserved quantities. Here's the rule:
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt]
+The dot product $\bm{u}\cdot\bm{\xi}$ of a Killing field $\bm{\xi}$ and tangent $\bm{u}$ to a geodesic is a constant of the motion along that geodesic.
+\end{tcolorbox}
+
+\begin{example}
+This latter claim is easily proved by using the covariant derivative $\nabla_{\bm{u}}$ to find the change along the geodesic of the dot product $\nabla_{\bm{u}}(\bm{u}\cdot\bm{\xi})$. Using the Leibniz rule, we have
+\begin{equation}
+  \nabla_{\bm{u}}(\bm{u}\cdot\bm{\xi}) = (\nabla_{\bm{u}}\bm{u})\cdot\bm{\xi} + \bm{u}\cdot\nabla_{\bm{u}}\bm{\xi}.
+  \label{eq:33.53}
+\end{equation}
+By definition, a geodesic parallel transports its own tangent vector, meaning $\nabla_{\bm{u}}\bm{u} = 0$, and so the first term is zero. The second term is
+\begin{equation}
+  \bm{u}\cdot\nabla_{\bm{u}}\bm{\xi} = u^\alpha u^\beta \xi_{\alpha;\beta}.
+  \label{eq:33.54}
+\end{equation}
+Since we're contracting both indices against the components of $\bm{u}$ then this last term is symmetric in $\alpha$ and $\beta$, allowing us to write
+\begin{equation}
+  \nabla_{\bm{u}}(\bm{u}\cdot\bm{\xi}) = u^\alpha u^\beta \xi_{(\alpha;\beta)} = 0,
+  \label{eq:33.55}
+\end{equation}
+where the final equality follows from Killing's equation $\xi_{(\alpha;\beta)} = 0$. We conclude that the quantity $\bm{u}\cdot\bm{\xi}$ is unchanged along the geodesic.
+\end{example}
+
+Let's now use this toolkit to extract some Killing vectors.
+
+\begin{example}
+The Schwarzschild metric has a line element
+\begin{equation}
+  \mathrm{d}s^2 = -\left(1 - \frac{2M}{r}\right)\mathrm{d}t^2 + \left(1 - \frac{2M}{r}\right)^{-1}\mathrm{d}r^2 + r^2\left(\mathrm{d}\theta^2 + \sin^2\theta\,\mathrm{d}\phi^2\right).
+  \label{eq:33.56}
+\end{equation}
+The components have no dependence on $t$ and $\phi$ and so we have Killing vectors
+\begin{equation}
+  \bm{e}_t = \frac{\partial}{\partial t}, \qquad \bm{e}_\phi = \frac{\partial}{\partial\phi}.
+  \label{eq:33.57}
+\end{equation}
+As we saw in Chapter~22, this leads to conserved quantities along geodesics of
+\begin{equation}
+  \bm{e}_t\cdot\bm{u} = u_t, \qquad \bm{e}_\phi\cdot\bm{u} = u_\phi,
+  \label{eq:33.58}
+\end{equation}
+where $\bm{u}$ is tangent to the geodesics.
+\end{example}
+
+\begin{example}
+Consider Rindler spacetime with metric line element $\mathrm{d}s^2 = -x^2\mathrm{d}t^2 + \mathrm{d}x^2$. Labelling coordinates $(t, x)$, we see that the coordinate $t$ does not feature in any of the components of the metric. The vector $\bm{\xi} = \bm{e}_t$ is therefore the Killing vector. This implies that we have a conserved quantity along the geodesic of $\bm{u}\cdot\bm{\xi} = u_t$ or
+\begin{equation}
+  \bm{u}\cdot\bm{\xi} = g_{\mu\nu}u^\mu\delta^\nu{}_t = g_{tt}u^t = -x^2 u^t.
+  \label{eq:33.59}
+\end{equation}
+\end{example}
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!45, arc=2pt, title=\textbf{Chapter summary}]
+\begin{itemize}
+  \item The exterior derivative operator $\bm{d}$ inputs a $p$-form and outputs a $(p + 1)$-form.
+  \item The action of $\bm{d}$ on a $p$-form $\tilde{\bm{A}}$ is given by
+  \begin{equation}
+    \bm{d}\tilde{\bm{A}} = \frac{1}{p!}\frac{\partial A_{\alpha\beta\ldots\sigma}}{\partial x^\mu}\bm{d}x^\mu \wedge \bm{d}x^\alpha \wedge \bm{d}x^\beta \wedge \cdots \wedge \bm{d}x^\sigma.
+    \label{eq:33.60}
+  \end{equation}
+  \item The Lie derivative is a method of taking derivatives of a tensor field. It requires an additional vector field $\bm{u}$.
+  \item The Lie derivative of a vector $\bm{v}$ with respect to $\bm{u}$ is $\pounds_{\bm{u}}\bm{v} = [\bm{u}, \bm{v}]$.
+  \item Killing vectors allow us access to conserved quantities in geometrical theories.
+  \item Along a geodesic with a tangent vector field $\bm{u}$, the quantity $\bm{u}\cdot\bm{\xi}$ is conserved, where $\bm{\xi}$ is a Killing vector.
+\end{itemize}
+\end{tcolorbox}
+
+\section*{Exercises}
+
+\begin{exercise}
+Consider the amount by which the figure fails to close in Example~33.3. We shall write the distance between initial and final points as
+\begin{equation}
+  \mathcal{P}_4 - \mathcal{P}_3 = [\bm{u}(\mathcal{P}_0) + \bm{v}(\mathcal{P}_1)] - [\bm{u}(\mathcal{P}_2) + \bm{v}(\mathcal{P}_0)],
+  \label{eq:33.61}
+\end{equation}
+where $\bm{u}(\mathcal{P}_i)$ is the vector field evaluated at point $\mathcal{P}_i$. Show that this leads to the expression for the commutator of the vector fields $\bm{u}$ and $\bm{v}$, evaluated at $\mathcal{P}_0$.
+\end{exercise}
+
+\begin{exercise}
+(a) Determine the components of the Lie derivative of the $(1, 1)$ tensor $\bm{A}$, written $(\pounds_{\bm{u}}\bm{A})^\mu{}_\nu$.
+\begin{enumerate}[label=(\alph*), start=2]
+  \item Contraction can be thought of as multiplication by the Kronecker delta $\delta^\mu{}_\nu = \langle \bm{\omega}^\mu, \bm{e}_\nu \rangle$. By taking a Lie derivative of $\delta^\mu{}_\nu$, show that Lie differentiation commutes with contraction.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Show that
+\begin{equation}
+  \pounds_{\bm{u}}\pounds_{\bm{v}} - \pounds_{\bm{v}}\pounds_{\bm{u}} = \pounds_{[\bm{u}, \bm{v}]},
+  \label{eq:33.62}
+\end{equation}
+by acting with this combination on (i) a scalar function and (ii) a vector field.
+
+\emph{Hint: For (ii), use the Jacobi identity $[\bm{x}, [\bm{y}, \bm{z}]] + [\bm{z}, [\bm{x}, \bm{y}]] + [\bm{y}, [\bm{z}, \bm{x}]] = 0$.}
+\end{exercise}
+
+\begin{exercise}
+Using the results of the last exercise, show that the commutator of two Killing fields is a Killing field.
+\end{exercise}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=0.80, font=\footnotesize]
+  % Transparent non-refracting Sun (Penrose diagram of Ricci vs Weyl lensing)
+  \draw[thick] (0,0) circle (1.55);
+  % Sun limb rays/hairs
+  \foreach \ang in {0, 12, ..., 348} {
+    \draw[gray!65, very thin] (\ang:1.55) -- ({\ang+3}:1.68);
+  }
+  \node[above] at (0,1.02) {The Sun};
+
+  % Central star: magnified circle (solid) from dashed actual size
+  \draw[dashed, thin] (0,0.05) circle (0.18);
+  \draw[thick] (0,0.05) circle (0.26);
+
+  % Off-center star inside Sun: magnified circle
+  \draw[dashed, thin] (0.72,-0.52) circle (0.16);
+  \draw[thick] (0.72,-0.52) circle (0.23);
+
+  % Star just outside rim: distorted into an ellipse by Weyl curvature
+  \draw[dashed, thin] (-1.38,-1.18) circle (0.16);
+  \begin{scope}[xshift=-1.38cm, yshift=-1.18cm, rotate=40]
+    \draw[thick] (0,0) ellipse (0.12 and 0.25);
+  \end{scope}
+\end{tikzpicture}

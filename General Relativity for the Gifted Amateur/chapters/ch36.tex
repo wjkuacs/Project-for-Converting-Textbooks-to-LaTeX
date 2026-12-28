@@ -1,0 +1,788 @@
+\chapter{Cartan's method}
+\setcounter{grnote}{0}
+\label{ch:36}
+
+\begin{quote}
+\itshape ``The finest collection of frames I ever saw.''\\
+\normalfont\hfill --- Sir Humphry Davy (1778--1829), when asked what he thought of the Paris art galleries
+\end{quote}
+
+The first two sections of this chapter build up the logic behind Cartan's method and provide derivations of the key results. Once this ground is covered, we are left with a turn-the-handle method for computing curvature, so we will not need to repeat many of the derivations. If you find these sections a little hard-going, consider turning to the start of Section~36.3 (and the rules given just before it) to see the method itself. We follow Misner, Thorne, and Wheeler closely in our discussion, which should be consulted for further detail.
+
+The calculation of curvature tensors is, generally speaking, a tedious business. However, using the geometrical techniques we have built up in the last few chapters, we can come up with a more efficient means of extracting the tensor $\bm{R}$ from the metric field tensor $\bm{g}$. The key, discovered by \'Elie Cartan, is to make use of forms. Cartan's method is especially effective because we often choose to work in the orthonormal frame\footnote{Recall that we put hats on indices (e.g., $A_{\hat{\mu}}$) to remind ourselves of the use of the orthonormal frame.} with metric\footnote{We can expand this using vielbeins by writing $\bm{g} = g_{\alpha\beta}\,\bm{d}x^\alpha \otimes \bm{d}x^\beta$ with components
+\begin{equation*}
+g_{\alpha\beta} = \eta_{\hat{\mu}\hat{\nu}}(\bm{e}_\alpha)^{\hat{\mu}}(\bm{e}_\beta)^{\hat{\nu}},
+\end{equation*}
+and then write orthonormal basis 1-forms $\bm{\omega}^{\hat{\mu}} = (\bm{e}_\alpha)^{\hat{\mu}}\,\bm{d}x^\alpha$. Putting these expressions together yields eqn~(\ref{eq:36.2}).}
+\begin{equation}
+\bm{ds}^2 = \bm{g} = \eta_{\hat{\mu}\hat{\nu}}\,\bm{\omega}^{\hat{\mu}} \otimes \bm{\omega}^{\hat{\nu}},
+\label{eq:36.2}
+\end{equation}
+where $\eta_{\hat{\mu}\hat{\nu}}$ are the components of the Minkowski metric tensor. That is to say, in a typical coordinate frame $(t,\chi,\theta,\phi)$ with diagonal metric, we cast the metric field into the form
+\begin{equation}
+\bm{ds}^2 = \bm{g} = -(\bm{\omega}^{\hat{t}})^2 + (\bm{\omega}^{\hat{\chi}})^2 + (\bm{\omega}^{\hat{\theta}})^2 + (\bm{\omega}^{\hat{\phi}})^2.
+\label{eq:36.3}
+\end{equation}
+In this chapter, we show how a routine based on taking exterior derivatives of the basis 1-forms $\bm{\omega}^{\hat{\mu}}$ does the job of extracting the curvature.
+
+\section{Connection 1-forms}
+
+In the last chapter, we identified a curvature operator $\hat{\bm{R}}(\bm{a},\bm{b}) = [\nabla_{\bm{a}},\nabla_{\bm{b}}] - \nabla_{[\bm{a},\bm{b}]}$. This is a complicated way of saying that the curvature tensor relies on the behaviour of second covariant derivatives of a vector field. We might wonder if there is another way of framing this second derivative, using the simple connection symbol $\nabla$. The key is to exploit the similarity between $\nabla$ and the exterior derivative $\bm{d}$ in their action on vectors.
+
+Originally, we didn't know how to use $\bm{d}$ on anything other than forms. In Chapter~34, we defined the connection $\nabla$ and the covariant derivative $\nabla_{\bm{v}} = \bm{v}\cdot\nabla$. Strip the vector field $\bm{v}$ from $\nabla$ and its action on a scalar function $\nabla f$ is defined to be equivalent to that of the exterior derivative $\bm{d}f$. We then asked how to use $\bm{d}$ on vector fields and came up with the answer that, for vectors, $\bm{d} \equiv \nabla$. We defined the resulting object $\bm{dv}$ to be a vector-valued 1-form. The exterior derivative $\bm{d}$ acts on the vector field $\bm{v} = v^\mu\bm{e}_\mu$ one part at a time:
+\begin{equation}
+\bm{dv} = (\bm{d}v^\mu)\otimes \bm{e}_\mu + v^\mu\,\bm{de}_\mu.
+\label{eq:36.4}
+\end{equation}
+
+Let's now slightly diverge from our path in Chapter~34, which next involved writing connection coefficients. Instead, knowing that we are working on a manifold with a connection, we expand the vector-valued 1-form $\bm{de}_\mu$, which tells us how the basis vectors change in space. We write this in the (slightly complicated-looking) manner
+\begin{equation}
+\bm{de}_\mu = \bm{\omega}^\nu{}_\mu \otimes \bm{e}_\nu.
+\label{eq:36.5}
+\end{equation}
+The objects $\bm{\omega}^\nu{}_\mu$ are 1-forms that express the change of the basis vectors in space: they therefore express the connection itself, and we call them \textbf{connection 1-forms}. The right-hand side of eqn~(\ref{eq:36.5}) tells us that, at a particular point in space, the way in which the basis vectors change can be given by an expansion of tensor products of the basis vectors and connection 1-forms $\bm{\omega}^\nu{}_\mu$.
+
+We can relate the connection 1-forms to connection coefficients, as they describe the same property of the space. We write
+\begin{equation}
+\Gamma^\nu{}_{\alpha\mu}\bm{e}_\nu = \nabla_\alpha \bm{e}_\mu = \langle \nabla \bm{e}_\mu, \bm{e}_\alpha \rangle \equiv \langle \bm{de}_\mu, \bm{e}_\alpha \rangle = \langle (\bm{\omega}^\nu{}_\mu \otimes \bm{e}_\nu), \bm{e}_\alpha \rangle.
+\label{eq:36.6}
+\end{equation}
+We spot that, in order for this to be consistent, the connection 1-forms can be written in terms of connection coefficients as follows:
+\begin{equation}
+\bm{\omega}^\nu{}_\mu = \Gamma^\nu{}_{\lambda\mu}\,\bm{\omega}^\lambda.
+\label{eq:36.7}
+\end{equation}
+We check this in the next example.
+
+\begin{example}
+Checking that eqn~(\ref{eq:36.7}) makes sense, we have
+\begin{align*}
+\langle (\bm{\omega}^\nu{}_\mu \otimes \bm{e}_\nu), \bm{e}_\alpha \rangle
+&= \Gamma^\nu{}_{\lambda\mu}\langle (\bm{\omega}^\lambda \otimes \bm{e}_\nu), \bm{e}_\alpha \rangle && \text{(from eqn~\ref{eq:36.7})} \\
+&= \Gamma^\nu{}_{\lambda\mu}\,\bm{\omega}^\lambda(\bm{e}_\alpha)\otimes \bm{e}_\nu && \text{(inserting $\bm{e}_\alpha$ in the first slot)} \\
+&= \Gamma^\nu{}_{\alpha\mu}\bm{e}_\nu && \text{(using $\bm{\omega}^\lambda(\bm{e}_\alpha) = \delta^\lambda_\alpha$).}
+\end{align*}
+This is exactly what we started with, validating the definitions above.
+\end{example}
+
+We now have a 1-form $\bm{\omega}^\mu{}_\nu$ that expresses the connection.\footnote{In fact, eqn~(\ref{eq:36.6}) provides us with an interpretation of $\bm{\omega}^\mu{}_\nu$. The object $\nabla_\alpha\bm{e}_\mu$ tells us the rate of change of the basis vector $\bm{e}_\mu$ along the $\alpha$ direction, and, by the last step in eqn~(\ref{eq:36.6}), this is equal to $\bm{\omega}^\nu{}_\mu(\bm{e}_\alpha)\bm{e}_\nu$. We can therefore interpret $\bm{\omega}^\nu{}_\mu(\bm{e}_\alpha)$ as encoding the rate at which $\bm{e}_\mu$ rotates towards $\bm{e}_\nu$ as we move along a curve whose tangent vector is given by $\bm{e}_\alpha$.} Next, we need to determine the curvature.
+
+Roughly speaking we defined curvature in the last chapter in terms of a double derivative of a field $\bm{v}$ by using the operator $\nabla$. Here we shall take the double exterior derivative of $\bm{v}$ using $\bm{d}$. The first derivative results in a vector-valued 1-form, and is given by
+\begin{equation}
+\bm{dv} = \bm{e}_\mu \otimes (\bm{d}v^\mu + \bm{\omega}^\mu{}_\nu v^\nu).
+\label{eq:36.8}
+\end{equation}
+Differentiate again\footnote{It's important to note that, because the derivative of a vector results in a $(1,1)$ object built from the tensor product of a vector and a 1-form (and not the antisymmetric wedge product between two 1-forms), they generally have non-zero exterior derivatives. In short, vectors allow the existence of the peculiar-looking double exterior derivative and it is this that gives us access to the curvature.} and we obtain a vector-valued 2-form, given by
+\begin{align}
+\bm{d}^2\bm{v}
+&= \bm{de}_\mu \wedge (\bm{d}v^\mu + \bm{\omega}^\mu{}_\nu v^\nu) + \bm{e}_\mu \otimes (\bm{d}^2 v^\mu + \bm{d}\bm{\omega}^\mu{}_\nu v^\nu - \bm{\omega}^\mu{}_\nu \wedge \bm{d}v^\nu) \nonumber \\
+&= \bm{e}_\mu \otimes (\bm{\omega}^\mu{}_\nu \wedge \bm{d}v^\nu + \bm{\omega}^\mu{}_\alpha \wedge \bm{\omega}^\alpha{}_\nu v^\nu + \bm{d}^2 v^\mu + \bm{d}\bm{\omega}^\mu{}_\nu v^\nu - \bm{\omega}^\mu{}_\nu \wedge \bm{d}v^\nu).
+\label{eq:36.9}
+\end{align}
+Noting that since the component $v^\mu$ is itself merely a scalar function and so $\bm{d}^2 v^\mu = 0$ (for the usual reason that $\bm{d}^2 = 0$ when acting on any function), we conclude that
+\begin{equation}
+\bm{d}^2\bm{v} = \bm{e}_\mu \otimes (\bm{d}\bm{\omega}^\mu{}_\nu + \bm{\omega}^\mu{}_\alpha \wedge \bm{\omega}^\alpha{}_\nu)v^\nu,
+\label{eq:36.10}
+\end{equation}
+or
+\begin{equation}
+\bm{d}^2\bm{v} = (\bm{e}_\mu \otimes \mathcal{R}^\mu{}_\nu)v^\nu,
+\label{eq:36.11}
+\end{equation}
+where we define the \textbf{curvature 2-form} $\mathcal{R}^\mu{}_\nu$ by
+\begin{equation}
+\mathcal{R}^\mu{}_\nu = \bm{d}\bm{\omega}^\mu{}_\nu + \bm{\omega}^\mu{}_\alpha \wedge \bm{\omega}^\alpha{}_\nu.
+\label{eq:36.12}
+\end{equation}
+Equation~(\ref{eq:36.12}) is the most important one of this chapter. It is built from two terms: the first is the exterior derivative of the connection 1-forms, expressing their rate of change in space; the second is a wedge product of the connection 1-forms, expressing their tube-like structure in space. Both of these aspects are needed to describe curvature. We also write, for economy, a curvature 2-form operator $\mathcal{R}()$, which is a $(2,2)$ object designed for the input of a vector\footnote{We interpret this as
+\begin{align*}
+\mathcal{R}(\bm{v}) &= \bm{\omega}^\nu(\bm{v})\otimes \bm{e}_\mu \otimes \mathcal{R}^\mu{}_\nu = \bm{\omega}^\nu(\bm{e}_\alpha)\bm{e}_\mu \otimes \mathcal{R}^\mu{}_\nu v^\alpha = (\bm{e}_\mu \otimes \mathcal{R}^\mu{}_\alpha)v^\alpha,
+\end{align*}
+which is what we had in eqn~(\ref{eq:36.11}).}
+\begin{equation}
+\mathcal{R}() = \bm{\omega}^\nu() \otimes \bm{e}_\mu \otimes \mathcal{R}^\mu{}_\nu.
+\label{eq:36.13}
+\end{equation}
+This allows us to write the memorable equation for the second exterior derivative of a vector in terms of the curvature 2-form operator as
+\begin{equation}
+\bm{d}^2\bm{v} = \mathcal{R}(\bm{v}).
+\label{eq:36.14}
+\end{equation}
+
+\begin{example}
+Let's prove this is equivalent to the previously defined curvature tensor by contracting the 2-form $\mathcal{R}^\mu{}_\nu = \bm{d}\bm{\omega}^\mu{}_\nu + \bm{\omega}^\mu{}_\alpha \wedge \bm{\omega}^\alpha{}_\nu$ with two vectors. First, consider the 1-form
+\begin{equation}
+\bm{\omega}^\mu{}_\nu = \Gamma^\mu{}_{\sigma\nu}\,\bm{\omega}^\sigma.
+\label{eq:36.15}
+\end{equation}
+Take its exterior derivative:
+\begin{equation}
+\bm{d}\bm{\omega}^\mu{}_\nu = \frac{\partial \Gamma^\mu{}_{\sigma\nu}}{\partial x^\lambda}\,\bm{\omega}^\lambda \wedge \bm{\omega}^\sigma.
+\label{eq:36.16}
+\end{equation}
+Contract this with vectors $\bm{e}_\alpha$ and $\bm{e}_\beta$ as follows:
+\begin{align}
+\bm{d}\bm{\omega}^\mu{}_\nu(\bm{e}_\alpha,\bm{e}_\beta)
+&= \frac{\partial \Gamma^\mu{}_{\sigma\nu}}{\partial x^\lambda}\,\bm{\omega}^\lambda \wedge \bm{\omega}^\sigma(\bm{e}_\alpha,\bm{e}_\beta) \nonumber \\
+&= \frac{1}{2}\frac{\partial \Gamma^\mu{}_{\sigma\nu}}{\partial x^\lambda}\bigl[\bm{\omega}^\lambda\otimes\bm{\omega}^\sigma(\bm{e}_\alpha,\bm{e}_\beta) - \bm{\omega}^\sigma\otimes\bm{\omega}^\lambda(\bm{e}_\alpha,\bm{e}_\beta)\bigr] \nonumber \\
+&= \frac{1}{2}\frac{\partial \Gamma^\mu{}_{\sigma\nu}}{\partial x^\lambda}(\delta^\lambda_\alpha\delta^\sigma_\beta - \delta^\sigma_\alpha\delta^\lambda_\beta) \nonumber \\
+&= \frac{1}{2}\left(\frac{\partial \Gamma^\mu{}_{\beta\nu}}{\partial x^\alpha} - \frac{\partial \Gamma^\mu{}_{\alpha\nu}}{\partial x^\beta}\right).
+\label{eq:36.17}
+\end{align}
+Now contract the second term $\bm{\omega}^\mu{}_\sigma \wedge \bm{\omega}^\sigma{}_\nu$ in the same way:
+\begin{align}
+\bm{\omega}^\mu{}_\sigma \wedge \bm{\omega}^\sigma{}_\nu(\bm{e}_\alpha,\bm{e}_\beta)
+&= \frac{1}{2}\bigl[(\bm{\omega}^\mu{}_\sigma\otimes\bm{\omega}^\sigma{}_\nu - \bm{\omega}^\sigma{}_\nu\otimes\bm{\omega}^\mu{}_\sigma)(\bm{e}_\alpha,\bm{e}_\beta)\bigr] \nonumber \\
+&= \frac{1}{2}\bigl[\Gamma^\mu{}_{\lambda\sigma}\Gamma^\sigma{}_{\rho\nu}\,\bm{\omega}^\lambda(\bm{e}_\alpha)\bm{\omega}^\rho(\bm{e}_\beta) - \Gamma^\sigma{}_{\rho\nu}\Gamma^\mu{}_{\lambda\sigma}\,\bm{\omega}^\rho(\bm{e}_\alpha)\bm{\omega}^\lambda(\bm{e}_\beta)\bigr] \nonumber \\
+&= \frac{1}{2}\bigl(\Gamma^\mu{}_{\alpha\sigma}\Gamma^\sigma{}_{\beta\nu} - \Gamma^\sigma{}_{\alpha\nu}\Gamma^\mu{}_{\beta\sigma}\bigr).
+\label{eq:36.18}
+\end{align}
+We conclude that
+\begin{align}
+\mathcal{R}^\mu{}_\nu(\bm{e}_\alpha,\bm{e}_\beta)
+&= \frac{1}{2}\left(\frac{\partial \Gamma^\mu{}_{\beta\nu}}{\partial x^\alpha} - \frac{\partial \Gamma^\mu{}_{\alpha\nu}}{\partial x^\beta} + \Gamma^\mu{}_{\alpha\sigma}\Gamma^\sigma{}_{\beta\nu} - \Gamma^\mu{}_{\beta\sigma}\Gamma^\sigma{}_{\alpha\nu}\right) \nonumber \\
+&= \frac{1}{2}R^\mu{}_{\nu\alpha\beta}.
+\label{eq:36.19}
+\end{align}
+\end{example}
+
+From the last example we see that we can write the curvature 2-form $\mathcal{R}^\mu{}_\nu$ in terms of the components of the Riemann tensor $\bm{R}$:
+\begin{equation}
+\mathcal{R}^\mu{}_\nu = R^\mu{}_{\nu|\alpha\beta|}\,\bm{\omega}^\alpha \wedge \bm{\omega}^\beta,
+\label{eq:36.20}
+\end{equation}
+where the restriction on the sum removes the factor of $1/2$ that we had above.\footnote{The $|\alpha\beta|$ notation here should be interpreted as only allowing components in the order $\alpha\beta$ and not $\beta\alpha$. In the interests of writing memorable equations, we can also define the $(2,0)$ form $\mathcal{R}^{\mu\nu}$ such that $\mathcal{R}() = \frac{1}{2}(\bm{e}_\mu\wedge\bm{e}_\nu)\mathcal{R}^{\mu\nu}$. Then the curvature operator is given by
+\begin{equation*}
+\mathcal{R}() = \frac{1}{4}(\bm{e}_\mu\wedge\bm{e}_\nu)R^{\mu\nu}{}_{\alpha\beta}(\bm{\omega}^\alpha\wedge\bm{\omega}^\beta).
+\end{equation*}} We now have an expression for the curvature 2-form, but lack a simple method for finding the connection 1-forms $\bm{\omega}^\mu{}_\alpha$ from the metric field $\bm{g}$. We now turn to this matter, since it is our reason for pursuing this formalism.
+
+\section{Two rules}
+
+The previous section resulted in a number of equivalent expressions designed to compute the curvature of a spacetime. They rely on using the connection 1-forms of the spacetime. So how do we find the connection 1-forms $\bm{\omega}^\mu{}_\nu$? The good news is that, given the metric, they can usually be found by guesswork! More specifically, we express our $(0,2)$ metric field $\bm{g}$ in terms of basis 1-forms $\bm{g} = g_{\mu\nu}\,\bm{\omega}^\mu \otimes \bm{\omega}^\nu$ and use the exterior derivatives of the basis 1-forms to guess the connection 1-forms.
+
+What enables this strategy are two very restrictive rules that we can derive by simply considering the action of a Leibniz product rule on a dot product:
+\begin{equation}
+\bm{d}(\bm{u}\cdot\bm{v}) = (\bm{du})\cdot\bm{v} + \bm{u}\cdot(\bm{dv}).
+\label{eq:36.22}
+\end{equation}
+We are familiar with the important rule $\langle\bm{\omega}^\mu,\bm{e}_\nu\rangle = \delta^\mu_\nu$. The conceptual trick here, due to Cartan, is to take a field of vectors and a field of 1-forms and consider the contraction of a basis vector $\bm{e}_\mu$ and a basis 1-form $\bm{\omega}^\mu$, at a specific point $\mathcal{P}$. In this spirit, we write that the derivative of a point $\bm{d}\mathcal{P}$ corresponds to
+\begin{equation}
+\bm{d}\mathcal{P} = \bm{e}_\mu \otimes \bm{\omega}^\mu.
+\label{eq:36.23}
+\end{equation}
+What does this mean and how does this work? Cartan's view was that a vector could be seen as the movement of a point and so the most primitive version of a vector would be the movement of a point $\bm{d}\mathcal{P}$. This is not yet quite a vector. The object $\bm{d}\mathcal{P}(,)$ should be interpreted as a $(1,1)$ quantity: a vector that hasn't yet been given a direction, a sort of proto-vector that doesn't point anywhere. In fact, to point it along a direction we insert a vector $\bm{v}$ into one of its slots, to find $\langle\bm{d}\mathcal{P},\bm{v}\rangle = \bm{v}$. For this to work, we must therefore have\footnote{That is to say, $\bm{e}_\mu\otimes\bm{\omega}^\mu(\bm{v}) = \bm{e}_\mu v^\mu = \bm{v}$.}
+\begin{equation}
+\bm{d}\mathcal{P} = \bm{e}_\mu \otimes \bm{\omega}^\mu.
+\label{eq:36.24}
+\end{equation}
+
+Next, we apply the product rule to the exterior derivative of $\bm{d}\mathcal{P} = \bm{e}_\mu\otimes\bm{\omega}^\mu$. Since $\mathcal{P}$ acts like a function, we must have $\bm{d}^2\mathcal{P} = 0$, and so
+\begin{align}
+0 = \bm{d}^2\mathcal{P}
+&= \bm{de}_\mu \wedge \bm{\omega}^\mu + \bm{e}_\mu \otimes \bm{d}\bm{\omega}^\mu \nonumber \\
+&= \bm{e}_\mu \otimes (\bm{\omega}^\mu{}_\nu \wedge \bm{\omega}^\nu + \bm{d}\bm{\omega}^\mu).
+\label{eq:36.26}
+\end{align}
+This gives us the first of our two rules: a restrictive equation known as\footnote{This is also sometimes known as \textbf{Cartan's first structural equation}. Note that combining it with $\bm{\omega}^\nu{}_\mu = \Gamma^\nu{}_{\lambda\mu}\,\bm{\omega}^\lambda$ we obtain
+\begin{equation*}
+\bm{d}\bm{\omega}^\mu = \Gamma^\mu{}_{\beta\nu}\,\bm{\omega}^\nu \wedge \bm{\omega}^\beta,
+\end{equation*}
+as we claimed in Chapter~34. We can compare this with
+\begin{equation*}
+\bm{de}_\mu = \Gamma^\nu{}_{\beta\mu}\,\bm{\omega}^\beta\otimes\bm{e}_\nu, \qquad \nabla\bm{\omega}^\mu = -\Gamma^\mu{}_{\beta\nu}\,\bm{\omega}^\nu\otimes\bm{\omega}^\beta.
+\end{equation*}} the \textbf{symmetry condition} (rule 1):
+\begin{equation}
+\bm{d}\bm{\omega}^\mu + \bm{\omega}^\mu{}_\nu \wedge \bm{\omega}^\nu = 0.
+\label{eq:36.29}
+\end{equation}
+
+There is a second simplification we can make to restrict the connection 1-forms. This one is based on the dot product of basis vectors. Inserting $\bm{u} = \bm{e}_\mu$ and $\bm{v} = \bm{e}_\nu$ into the product rule (eqn~\ref{eq:36.22}), we find
+\begin{align}
+\bm{d}g_{\mu\nu} = \bm{d}(\bm{e}_\mu\cdot\bm{e}_\nu)
+&= \bm{de}_\mu\cdot\bm{e}_\nu + \bm{e}_\mu\cdot\bm{de}_\nu \nonumber \\
+&= (\bm{\omega}^\sigma{}_\mu\otimes\bm{e}_\sigma)\cdot\bm{e}_\nu + \bm{e}_\mu\cdot(\bm{\omega}^\sigma{}_\nu\otimes\bm{e}_\sigma).
+\label{eq:36.30}
+\end{align}
+Again using the fact that a dot is an instruction to combine vectors according to the rule $\bm{e}_\mu\cdot\bm{e}_\nu = g_{\mu\nu}$, we obtain
+\begin{equation}
+\bm{d}g_{\mu\nu} = \bm{\omega}^\sigma{}_\mu g_{\sigma\nu} + g_{\mu\sigma}\bm{\omega}^\sigma{}_\nu.
+\label{eq:36.31}
+\end{equation}
+Finally, we lower indices with the metric components and tidy up to obtain our second rule, the \textbf{compatibility condition} (rule 2):
+\begin{equation}
+\bm{d}g_{\mu\nu} = \bm{\omega}_{\mu\nu} + \bm{\omega}_{\nu\mu}.
+\label{eq:36.32}
+\end{equation}
+The compatibility condition is actually equivalent to the condition $\nabla\bm{g} = 0$ seen in Chapter~34.
+
+With these two key equations available to help us turn the metric into the connection 1-forms, we make a final simplifying move. We agree to work in an orthonormal basis, which means $g_{\mu\nu} = \eta_{\hat{\mu}\hat{\nu}}$ and $\bm{d}\eta_{\hat{\mu}\hat{\nu}} = 0$, so, by the compatibility condition, we have connection 1-forms satisfying $\bm{\omega}_{\hat{\mu}\hat{\nu}} = -\bm{\omega}_{\hat{\nu}\hat{\mu}}$.
+
+Having covered a lot of technical ground, let's collect together the key ideas, in the order they will be used:
+
+\begin{tcolorbox}[colback=black!5,colframe=black!35,boxrule=0.4pt,arc=1pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+\textbf{Idea 1: Cartan's two rules for finding connection 1-forms}
+\begin{equation}
+\begin{aligned}
+0 &= \bm{d}\bm{\omega}^\mu + \bm{\omega}^\mu{}_\nu \wedge \bm{\omega}^\nu, \\
+\bm{d}\eta_{\hat{\mu}\hat{\nu}} = 0 &= \bm{\omega}_{\hat{\mu}\hat{\nu}} + \bm{\omega}_{\hat{\nu}\hat{\mu}}.
+\end{aligned}
+\label{eq:36.33}
+\end{equation}
+
+\textbf{Idea 2: The curvature 2-form in terms of connection 1-forms}
+\begin{equation}
+\mathcal{R}^\mu{}_\nu = \bm{d}\bm{\omega}^\mu{}_\nu + \bm{\omega}^\mu{}_\alpha \wedge \bm{\omega}^\alpha{}_\nu.
+\label{eq:36.34}
+\end{equation}
+
+\textbf{Idea 3: The components of the Riemann tensor}
+\begin{equation}
+\mathcal{R}^\mu{}_\nu = R^\mu{}_{\nu|\alpha\beta|}\,\bm{\omega}^\alpha \wedge \bm{\omega}^\beta.
+\label{eq:36.35}
+\end{equation}
+\end{tcolorbox}
+
+As advertised, we shall find in the examples below that Idea~1 and some (rather uninspired) guesswork solves the problem of finding the connection 1-forms $\bm{\omega}^{\hat{\mu}}{}_{\hat{\rho}}$. We then immediately have access to the curvature 2-form and can extract the components of the Riemann tensor. Although, at this stage, this no doubt looks rather involved, in practice it makes working out Riemann tensor components a fairly simple job.
+
+\section{Le rep\`ere mobile}
+
+Cartan intended his method to be used in an orthonormal frame of reference. Although we have been referring regularly to the orthonormal frame, we should perhaps have spoken of orthonormal \emph{frames}. The idea, after all, is that at a particular point in spacetime we erect a local frame of reference and normalize its orthogonal axes. This gives us an orthonormal frame at each point in spacetime, which we might helpfully think of as a field of frames. The relationship between the orthonormal frames found at each point is encoded in the connection, expressed in Cartan's method as the 1-form field $\bm{\omega}^\mu{}_\nu(x)$. Cartan himself imagined moving through space watching the orthonormal frame picked out at each point seemingly change as a function of position. He called this changing frame of reference \emph{Le rep\`ere mobile} ($\approx$ the moving frame).\footnote{It is somehow appropriate that the French reflexive verb \emph{se rep\'erer} means to find one's way around, something we are needing to do all the time in curved spaces!} Whichever way we think of it, the field of orthonormal frames is the starting point for using Cartan's method.\footnote{In reviewing this procedure here, we are just upgrading the procedure of normalizing the components of a diagonal metric, discussed in Chapter~10.} Once we have the orthonormal frame(s), we can find the connection 1-forms.
+
+In what follows, we shall be working in local orthonormal frames for our computations. These are frames in which the Minkowski metric raises and lowers indices, but where the connection coefficients do not vanish. As we've stressed previously, there is a simple prescription for obtaining the orthonormal frame: we choose the one appropriate for an observer at rest in the coordinate frame at a particular point.
+
+In general, the metric can be written as
+\begin{equation}
+\bm{g} = g_{\mu\nu}\,\bm{\omega}^\mu \otimes \bm{\omega}^\nu.
+\label{eq:36.36}
+\end{equation}
+\mfig{figures/tikz/fig36_1.tex}{The stages in Cartan's recipe for computing the Riemann tensor.}{fig:36.1}
+Should you want them, you can also extract connection coefficients using $\bm{\omega}^{\hat{\nu}}{}_{\hat{\mu}} = \Gamma^{\hat{\nu}}{}_{\hat{\lambda}\hat{\mu}}\,\bm{\omega}^{\hat{\lambda}}$. However, you should remember that, not only are these not required to access the curvature, they cannot simply be transformed between frames as tensors and, importantly here, in non-coordinate frames we lose the symmetry in the lower indices.
+
+From here we write $\bm{\omega}^\mu\otimes\bm{\omega}^\mu = (\bm{\omega}^\mu)^2$, so we have, for the usual case of a diagonal metric in $(3+1)$-dimensional spacetime,
+\begin{equation}
+\bm{g} = g_{tt}(\bm{d}t)^2 + g_{rr}(\bm{d}r)^2 + g_{\theta\theta}(\bm{d}\theta)^2 + g_{\phi\phi}(\bm{d}\phi)^2,
+\label{eq:36.37}
+\end{equation}
+where we've arbitrarily chosen to use spherical polars. The orthonormal frame has a metric
+\begin{equation}
+\bm{g} = -(\bm{\omega}^{\hat{t}})^2 + (\bm{\omega}^{\hat{r}})^2 + (\bm{\omega}^{\hat{\theta}})^2 + (\bm{\omega}^{\hat{\phi}})^2.
+\label{eq:36.38}
+\end{equation}
+Immediately, therefore, we must have
+\begin{equation}
+\bm{\omega}^{\hat{t}} = \sqrt{-g_{tt}}\,\bm{d}t, \quad
+\bm{\omega}^{\hat{r}} = \sqrt{g_{rr}}\,\bm{d}r, \quad
+\bm{\omega}^{\hat{\theta}} = \sqrt{g_{\theta\theta}}\,\bm{d}\theta, \quad
+\bm{\omega}^{\hat{\phi}} = \sqrt{g_{\phi\phi}}\,\bm{d}\phi.
+\label{eq:36.39}
+\end{equation}
+This corresponds to the orthonormal frame with basis vectors
+\begin{equation}
+\bm{e}_{\hat{t}} = \frac{1}{\sqrt{-g_{tt}}}\frac{\partial}{\partial t}, \quad
+\bm{e}_{\hat{r}} = \frac{1}{\sqrt{g_{rr}}}\frac{\partial}{\partial r}, \quad
+\bm{e}_{\hat{\theta}} = \frac{1}{\sqrt{g_{\theta\theta}}}\frac{\partial}{\partial \theta}, \quad
+\bm{e}_{\hat{\phi}} = \frac{1}{\sqrt{g_{\phi\phi}}}\frac{\partial}{\partial \phi}.
+\label{eq:36.40}
+\end{equation}
+These latter two equations allow us to read off the non-zero vielbein components:
+\begin{equation}
+\begin{aligned}
+(\bm{e}_t)^{\hat{t}} &= \sqrt{-g_{tt}}, & (\bm{e}_r)^{\hat{r}} &= \sqrt{g_{rr}}, & (\bm{e}_\theta)^{\hat{\theta}} &= \sqrt{g_{\theta\theta}}, & (\bm{e}_\phi)^{\hat{\phi}} &= \sqrt{g_{\phi\phi}}, \\
+(\bm{e}_{\hat{t}})^t &= \frac{1}{\sqrt{-g_{tt}}}, & (\bm{e}_{\hat{r}})^r &= \frac{1}{\sqrt{g_{rr}}}, & (\bm{e}_{\hat{\theta}})^\theta &= \frac{1}{\sqrt{g_{\theta\theta}}}, & (\bm{e}_{\hat{\phi}})^\phi &= \frac{1}{\sqrt{g_{\phi\phi}}}.
+\end{aligned}
+\label{eq:36.41}
+\end{equation}
+With this, we are finally ready to try some example computations.
+
+\section{Example computations}
+
+Here's the recipe for how to calculate the Riemann tensor components using these ideas (see also Fig.~\ref{fig:36.1}):
+
+\begin{tcolorbox}[colback=black!5,colframe=black!35,boxrule=0.4pt,arc=1pt,left=8pt,right=8pt,top=6pt,bottom=6pt]
+\textbf{Step I:} Identify the orthonormal basis from the metric, by comparing the given metric to
+\begin{equation}
+\bm{ds}^2 = \bm{g} = -(\bm{\omega}^{\hat{t}})^2 + (\bm{\omega}^{\hat{\chi}})^2 + (\bm{\omega}^{\hat{\theta}})^2 + (\bm{\omega}^{\hat{\phi}})^2.
+\label{eq:36.42}
+\end{equation}
+In this basis, we have $\bm{d}g_{\mu\nu} = \bm{d}\eta_{\hat{\mu}\hat{\nu}} = 0$, so, by the compatibility condition, $\bm{\omega}_{\hat{\mu}\hat{\nu}} = -\bm{\omega}_{\hat{\nu}\hat{\mu}}$.
+
+\textbf{Step II:} Take the exterior derivatives of the basis 1-forms. We have Idea~1 (the symmetry condition $\bm{d}\bm{\omega}^{\hat{\mu}} = -\bm{\omega}^{\hat{\mu}}{}_{\hat{\nu}} \wedge \bm{\omega}^{\hat{\nu}}$), and so it is an easy job to simply guess the values of $\bm{\omega}^{\hat{\mu}}{}_{\hat{\nu}}$ from the results of the derivatives.
+
+\textbf{Step III:} Take the exterior derivatives of the connection 1-forms $\bm{\omega}^{\hat{\mu}}{}_{\hat{\nu}}$.
+
+\textbf{Step IV:} Assemble the curvature 2-form $\mathcal{R}^{\hat{\mu}}{}_{\hat{\nu}}$ using Idea~2.
+
+\textbf{Step V:} Extract components $R^{\hat{\mu}}{}_{\hat{\rho}\hat{\alpha}\hat{\beta}}$ as needed using Idea~3. Remember that you're currently working in the orthonormal frame, so it might be necessary to transform out of it using the vielbein components.
+\end{tcolorbox}
+
+Let's discuss some examples. First we warm up with the (fairly trivial) case of flat two-dimensional space. Of course we expect the curvature tensor to vanish if the space is truly flat. We won't include time in these first few computations, meaning that indices are raised and lowered in the orthonormal frame using the metric components $\eta^{\hat{\mu}\hat{\nu}} = \mathrm{diag}(1,1)$, so that up and down become equivalent since this is Euclidean space.
+
+\begin{example}
+Flat space in polar coordinates has a metric line element $\bm{ds}^2 = \bm{d}r^2 + r^2\,\bm{d}\theta^2$.
+\begin{grtip}
+We have basis vectors
+\begin{equation}
+\bm{e}_{\hat{r}} = \frac{\partial}{\partial r}, \quad \bm{e}_{\hat{\theta}} = \frac{1}{r}\frac{\partial}{\partial \theta},
+\label{eq:36.43}
+\end{equation}
+and vielbein components
+\begin{equation}
+\begin{aligned}
+(\bm{e}_r)^{\hat{r}} &= 1, & (\bm{e}_\theta)^{\hat{\theta}} &= r, \\
+(\bm{e}_{\hat{r}})^r &= 1, & (\bm{e}_{\hat{\theta}})^\theta &= 1/r.
+\end{aligned}
+\label{eq:36.44}
+\end{equation}
+\end{grtip}
+We can identify an orthonormal basis with basis 1-forms
+\begin{equation}
+\bm{\omega}^{\hat{r}} = \bm{d}r, \qquad \bm{\omega}^{\hat{\theta}} = r\,\bm{d}\theta.
+\label{eq:36.45}
+\end{equation}
+The exterior derivatives of each of these are
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{r}} = 0, \qquad \bm{d}\bm{\omega}^{\hat{\theta}} = \bm{d}r \wedge \bm{d}\theta = -\frac{\bm{\omega}^{\hat{\theta}}}{r} \wedge \bm{\omega}^{\hat{r}}.
+\label{eq:36.46}
+\end{equation}
+Using $\bm{d}\bm{\omega}^{\hat{\theta}} = -\bm{\omega}^{\hat{\theta}}{}_{\hat{r}} \wedge \bm{\omega}^{\hat{r}}$, we extract a non-zero connection 1-form
+\begin{equation}
+\bm{\omega}^{\hat{\theta}}{}_{\hat{r}} = \frac{\bm{\omega}^{\hat{\theta}}}{r} = \bm{d}\theta.
+\label{eq:36.47}
+\end{equation}
+Taking the exterior derivative of this connection 1-form,\footnote{Warning: To avoid making a mistake we must be careful with the factor of $1/r$ when differentiating $\bm{\omega}^{\hat{\theta}}{}_{\hat{r}} = \bm{\omega}^{\hat{\theta}}/r = \bm{d}\theta$; differentiating $\bm{d}\theta$ directly gives $\bm{d}^2\theta = 0$ immediately.} we find
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{\theta}}{}_{\hat{r}} = \bm{d}\bm{d}\theta = 0.
+\label{eq:36.48}
+\end{equation}
+As a result $\mathcal{R}^{\hat{\mu}}{}_{\hat{\nu}} = 0$ for all components. This means that the Riemann tensor vanishes, confirming (as we certainly knew) that this space is flat.
+\end{example}
+
+Next, we look at the space on the surface of the 2-sphere. Here we expect to see the effect of curvature.
+
+\begin{example}
+Spherical space has a metric line element $\bm{ds}^2 = a^2\,\bm{d}\theta^2 + a^2\sin^2\theta\,\bm{d}\phi^2$, with $a$ constant.
+\begin{grtip}
+Basis vectors:
+\begin{equation}
+\bm{e}_{\hat{\theta}} = \frac{1}{a}\frac{\partial}{\partial \theta}, \quad \bm{e}_{\hat{\phi}} = \frac{1}{a\sin\theta}\frac{\partial}{\partial \phi},
+\label{eq:36.49}
+\end{equation}
+and vielbein components:
+\begin{equation}
+\begin{aligned}
+(\bm{e}_\theta)^{\hat{\theta}} &= a, & (\bm{e}_\phi)^{\hat{\phi}} &= a\sin\theta, \\
+(\bm{e}_{\hat{\theta}})^\theta &= \frac{1}{a}, & (\bm{e}_{\hat{\phi}})^\phi &= \frac{1}{a\sin\theta}.
+\end{aligned}
+\label{eq:36.50}
+\end{equation}
+\end{grtip}
+We identify orthonormal basis 1-forms
+\begin{equation}
+\bm{\omega}^{\hat{\theta}} = a\,\bm{d}\theta, \qquad \bm{\omega}^{\hat{\phi}} = a\sin\theta\,\bm{d}\phi.
+\label{eq:36.51}
+\end{equation}
+We find exterior derivatives
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{\theta}} = 0,
+\label{eq:36.52}
+\end{equation}
+and
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{\phi}} = a\cos\theta\,\bm{d}\theta \wedge \bm{d}\phi = -\frac{\cos\theta}{a\sin\theta}\,\bm{\omega}^{\hat{\phi}} \wedge \bm{\omega}^{\hat{\theta}}.
+\label{eq:36.53}
+\end{equation}
+We read off that a non-zero connection 1-form is given by
+\begin{equation}
+\bm{\omega}^{\hat{\phi}}{}_{\hat{\theta}} = \frac{\cos\theta}{a\sin\theta}\,\bm{\omega}^{\hat{\phi}} = \cos\theta\,\bm{d}\phi,
+\label{eq:36.54}
+\end{equation}
+and, using $\bm{\omega}_{\hat{i}\hat{j}} = -\bm{\omega}_{\hat{j}\hat{i}}$, get for free that\footnote{We could at this point extract connection coefficients
+\begin{equation*}
+\Gamma^{\hat{\theta}}{}_{\hat{\phi}\hat{\phi}} = -\frac{1}{a}\cot\theta, \qquad \Gamma^{\hat{\phi}}{}_{\hat{\phi}\hat{\theta}} = \frac{1}{a}\cot\theta.
+\end{equation*}}
+\begin{equation}
+\bm{\omega}^{\hat{\theta}}{}_{\hat{\phi}} = -\frac{\cos\theta}{a\sin\theta}\,\bm{\omega}^{\hat{\phi}} = -\cos\theta\,\bm{d}\phi.
+\label{eq:36.56}
+\end{equation}
+Taking the exterior derivative of the non-zero connection 1-form yields
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{\theta}}{}_{\hat{\phi}} = \sin\theta\,\bm{d}\theta \wedge \bm{d}\phi = \frac{1}{a^2}\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{\phi}}.
+\label{eq:36.57}
+\end{equation}
+From this we can construct the non-zero components of the curvature 2-form. We find
+\begin{equation}
+\mathcal{R}^{\hat{\theta}}{}_{\hat{\phi}} = \frac{1}{a^2}\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{\phi}}.
+\label{eq:36.58}
+\end{equation}
+Using\footnote{Here the symbol $|\alpha\beta|$ orders components in the order they appear in the wedge product. That is, $|\hat{\alpha}\hat{\beta}| = \hat{\theta}\hat{\phi}$.}
+\begin{equation}
+\mathcal{R}^{\hat{\theta}}{}_{\hat{\phi}} = R^{\hat{\theta}}{}_{\hat{\phi}|\hat{\theta}\hat{\phi}|}\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{\phi}},
+\label{eq:36.59}
+\end{equation}
+we read off
+\begin{equation}
+R^{\hat{\theta}}{}_{\hat{\phi}\hat{\theta}\hat{\phi}} = \frac{1}{a^2}.
+\label{eq:36.60}
+\end{equation}
+Note that in the coordinate frame
+\begin{align}
+R^\theta{}_{\phi\theta\phi}
+&= R^{\hat{\theta}}{}_{\hat{\phi}\hat{\theta}\hat{\phi}}(\bm{e}_{\hat{\theta}})^\theta(\bm{e}_\phi)^{\hat{\phi}}(\bm{e}_\theta)^{\hat{\theta}}(\bm{e}_\phi)^{\hat{\phi}} \nonumber \\
+&= \frac{1}{a^2}\,a^2\sin^2\theta = \sin^2\theta.
+\label{eq:36.61}
+\end{align}
+We also find\footnote{The easiest way to proceed here is to manipulate indices using the symmetries of $\bm{R}$. In this case,
+\begin{equation*}
+\frac{1}{a^2} = R^{\hat{\theta}}{}_{\hat{\phi}\hat{\theta}\hat{\phi}} = R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}}.
+\end{equation*}
+Recall that a swap within the two pairs of indices picks up a minus sign, so
+\begin{equation*}
+R_{\hat{\theta}\hat{\phi}\hat{\theta}\hat{\phi}} = R_{\hat{\phi}\hat{\theta}\hat{\phi}\hat{\theta}},
+\end{equation*}
+and finally, since up and down are equivalent for spatial indices,
+\begin{equation*}
+R^{\hat{\phi}}{}_{\hat{\theta}\hat{\phi}\hat{\theta}} = \frac{1}{a^2}.
+\end{equation*}}
+\begin{equation}
+R^{\hat{\phi}}{}_{\hat{\theta}\hat{\phi}\hat{\theta}} = \frac{1}{a^2},
+\label{eq:36.65}
+\end{equation}
+which, in the coordinate frame, becomes
+\begin{equation}
+R^\phi{}_{\theta\phi\theta} = \frac{1}{a^2}(\bm{e}_\theta)^{\hat{\theta}}(\bm{e}_\theta)^{\hat{\theta}} = 1.
+\label{eq:36.66}
+\end{equation}
+The components of the Ricci tensor calculated in the orthonormal frame are
+\begin{equation}
+R_{\hat{\phi}\hat{\phi}} = R_{\hat{\theta}\hat{\theta}} = \frac{1}{a^2},
+\label{eq:36.67}
+\end{equation}
+and so, finally, the Ricci scalar is
+\begin{equation}
+R = \frac{2}{a^2}.
+\label{eq:36.68}
+\end{equation}
+Note that, being a scalar, $R$ is the same if we choose to evaluate it in the coordinate frame using the Ricci tensor components $R_{\mu\nu}$.
+\end{example}
+
+What can be done on the surface of a sphere can be done on other surfaces, and there are several examples in the exercises at the end of the chapter. Let's now include time and find the curvature of some non-trivial spacetimes. First is an expanding Universe model from Chapter~18 where space is flat, but spacetime is not.
+
+\begin{example}
+The de Sitter model of the Universe\footnote{We called this Universe~1 in Chapter~18.} has a metric with line element
+\begin{equation}
+\bm{ds}^2 = -\bm{d}t^2 + a(t)^2(\bm{d}x^2 + \bm{d}y^2 + \bm{d}z^2).
+\label{eq:36.69}
+\end{equation}
+\begin{grtip}
+Basis vectors:
+\begin{equation*}
+\bm{e}_{\hat{t}} = \frac{\partial}{\partial t}, \qquad \bm{e}_{\hat{k}} = \frac{1}{a(t)}\frac{\partial}{\partial x^k}.
+\end{equation*}
+Vielbein components:
+\begin{align*}
+(\bm{e}_t)^{\hat{t}} &= 1, & (\bm{e}_k)^{\hat{k}} &= a(t), \\
+(\bm{e}_{\hat{t}})^t &= 1, & (\bm{e}_{\hat{k}})^k &= \frac{1}{a(t)}.
+\end{align*}
+\end{grtip}
+We have orthonormal basis 1-forms
+\begin{equation}
+\bm{\omega}^{\hat{t}} = \bm{d}t, \qquad \bm{\omega}^{\hat{k}} = a(t)\,\bm{d}x^k.
+\label{eq:36.70}
+\end{equation}
+First we note
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{t}} = 0,
+\label{eq:36.71}
+\end{equation}
+and we use $\bm{d}\bm{\omega}^{\hat{t}} = -\bm{\omega}^{\hat{t}}{}_{\hat{k}} \wedge \bm{\omega}^{\hat{k}}$, from which we guess that $\bm{\omega}^{\hat{t}}{}_{\hat{k}} \propto \bm{\omega}^{\hat{k}}$. Then
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{k}} = \frac{\dot{a}}{a}\,\bm{\omega}^{\hat{t}} \wedge \bm{\omega}^{\hat{k}}.
+\label{eq:36.72}
+\end{equation}
+Writing
+\begin{equation}
+\bm{d}\bm{\omega}^{\hat{k}} = -\bm{\omega}^{\hat{k}}{}_{\hat{t}} \wedge \bm{\omega}^{\hat{t}} - \bm{\omega}^{\hat{k}}{}_{\hat{l}} \wedge \bm{\omega}^{\hat{l}},
+\label{eq:36.73}
+\end{equation}
+we guess $\bm{\omega}^{\hat{k}}{}_{\hat{t}} = \frac{\dot{a}}{a}\bm{\omega}^{\hat{k}}$ and $\bm{\omega}^{\hat{k}}{}_{\hat{l}} = 0$. Now we compute the curvature 2-form:
+\begin{equation}
+\mathcal{R}^{\hat{t}}{}_{\hat{k}} = \bm{d}\bm{\omega}^{\hat{t}}{}_{\hat{k}} = \bm{d}(\dot{a}\,\bm{d}x^k) = \frac{\ddot{a}}{a}\,\bm{\omega}^{\hat{t}} \wedge \bm{\omega}^{\hat{k}}.
+\label{eq:36.74}
+\end{equation}
+We must also not forget that there are other components in this case. We have\footnote{Useful here is to recall that raising and lowering time indices in the orthonormal frame picks up a minus sign, so we have
+\begin{equation*}
+\bm{\omega}^{\hat{k}}{}_{\hat{t}} = \bm{\omega}_{\hat{k}\hat{t}} = -\bm{\omega}_{\hat{t}\hat{k}} = \bm{\omega}^{\hat{t}}{}_{\hat{k}}.
+\end{equation*}}
+\begin{align}
+\mathcal{R}^{\hat{k}}{}_{\hat{l}}
+&= \bm{d}\bm{\omega}^{\hat{k}}{}_{\hat{l}} + \bm{\omega}^{\hat{k}}{}_{\hat{t}} \wedge \bm{\omega}^{\hat{t}}{}_{\hat{l}} \nonumber \\
+&= 0 + \left(\frac{\dot{a}}{a}\right)^2 \bm{\omega}^{\hat{k}} \wedge \bm{\omega}^{\hat{l}}.
+\label{eq:36.76}
+\end{align}
+We obtain the resulting Riemann tensor components\footnote{We can therefore say $R^{\hat{k}}{}_{\hat{t}\hat{k}\hat{t}} = R_{\hat{k}\hat{t}\hat{k}\hat{t}} = R_{\hat{t}\hat{k}\hat{t}\hat{k}} = -R^{\hat{t}}{}_{\hat{k}\hat{t}\hat{k}}$.}
+\begin{equation}
+R^{\hat{t}}{}_{\hat{k}\hat{t}\hat{k}} = \frac{\ddot{a}}{a}, \qquad R^{\hat{k}}{}_{\hat{l}\hat{k}\hat{l}} = \left(\frac{\dot{a}}{a}\right)^2,
+\label{eq:36.77}
+\end{equation}
+where we have temporarily suspended the Einstein summation convention. The Ricci tensor has $\hat{0}\hat{0}$th component
+\begin{equation}
+R_{\hat{t}\hat{t}} = \sum_{k=1}^{3} R^{\hat{k}}{}_{\hat{t}\hat{k}\hat{t}} = -3\frac{\ddot{a}}{a}.
+\label{eq:36.78}
+\end{equation}
+To find the $\hat{i}\hat{i}$th components we have $R_{\hat{i}\hat{i}} = R^{\hat{t}}{}_{\hat{i}\hat{t}\hat{i}} + \sum_{j=1}^{3} R^{\hat{j}}{}_{\hat{i}\hat{j}\hat{i}}$; however, the component with $\hat{j}=\hat{i}$ is $R^{\hat{i}}{}_{\hat{i}\hat{i}\hat{i}} = 0$ because of the symmetries of the Riemann tensor. As a result we have
+\begin{equation}
+R_{\hat{i}\hat{i}} = \frac{\ddot{a}}{a} + 2\left(\frac{\dot{a}}{a}\right)^2.
+\label{eq:36.79}
+\end{equation}
+The Ricci scalar is therefore
+\begin{equation}
+R = 3\frac{\ddot{a}}{a} + 3\left[\frac{\ddot{a}}{a} + 2\left(\frac{\dot{a}}{a}\right)^2\right] = 6\left(\frac{\ddot{a}}{a} + \frac{\dot{a}^2}{a^2}\right).
+\label{eq:36.80}
+\end{equation}
+In this case, it is meaningful to extract the components of the Einstein tensor $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}g_{\mu\nu}R$. These are
+\begin{equation}
+G_{\hat{t}\hat{t}} = 3\left(\frac{\dot{a}}{a}\right)^2, \qquad G_{\hat{i}\hat{i}} = -2\frac{\ddot{a}}{a} - \left(\frac{\dot{a}}{a}\right)^2.
+\label{eq:36.81}
+\end{equation}
+\end{example}
+
+Finally, we can compute the curvature properties of the Schwarzschild metric from Chapter~21.
+
+\begin{example}
+Written in its general form, the spherically symmetric metric line element looks like
+\begin{equation}
+\bm{ds}^2 = -\mathrm{e}^{2\Phi}\,\bm{d}t^2 + \mathrm{e}^{2\Lambda}\,\bm{d}r^2 + r^2(\bm{d}\theta^2 + \sin^2\theta\,\bm{d}\phi^2),
+\label{eq:36.82}
+\end{equation}
+where $\Phi$ and $\Lambda$ are functions of $r$ only.
+\begin{grtip}
+Basis vectors:
+\begin{align*}
+\bm{e}_{\hat{t}} &= \mathrm{e}^{-\Phi}\frac{\partial}{\partial t}, &
+\bm{e}_{\hat{r}} &= \mathrm{e}^{-\Lambda}\frac{\partial}{\partial r}, \\
+\bm{e}_{\hat{\theta}} &= \frac{1}{r}\frac{\partial}{\partial \theta}, &
+\bm{e}_{\hat{\phi}} &= \frac{1}{r\sin\theta}\frac{\partial}{\partial \phi}.
+\end{align*}
+Vielbein components:
+\begin{align*}
+(\bm{e}_t)^{\hat{t}} &= \mathrm{e}^{\Phi}, & (\bm{e}_r)^{\hat{r}} &= \mathrm{e}^{\Lambda}, \\
+(\bm{e}_\theta)^{\hat{\theta}} &= r, & (\bm{e}_\phi)^{\hat{\phi}} &= r\sin\theta, \\
+(\bm{e}_{\hat{t}})^t &= \mathrm{e}^{-\Phi}, & (\bm{e}_{\hat{r}})^r &= \mathrm{e}^{-\Lambda}, \\
+(\bm{e}_{\hat{\theta}})^\theta &= \frac{1}{r}, & (\bm{e}_{\hat{\phi}})^\phi &= \frac{1}{r\sin\theta}.
+\end{align*}
+\end{grtip}
+We identify orthonormal basis 1-forms
+\begin{equation}
+\bm{\omega}^{\hat{t}} = \mathrm{e}^{\Phi}\,\bm{d}t, \qquad \bm{\omega}^{\hat{r}} = \mathrm{e}^{\Lambda}\,\bm{d}r, \qquad \bm{\omega}^{\hat{\theta}} = r\,\bm{d}\theta, \qquad \bm{\omega}^{\hat{\phi}} = r\sin\theta\,\bm{d}\phi.
+\label{eq:36.83}
+\end{equation}
+The connection 1-forms are
+\begin{equation}
+\begin{aligned}
+\bm{\omega}^{\hat{t}}{}_{\hat{r}} &= \Phi'\,\mathrm{e}^{\Phi}\mathrm{e}^{-\Lambda}\,\bm{d}t, & \bm{\omega}^{\hat{\theta}}{}_{\hat{r}} &= \mathrm{e}^{-\Lambda}\,\bm{d}\theta, \\
+\bm{\omega}^{\hat{\phi}}{}_{\hat{r}} &= \sin\theta\,\mathrm{e}^{-\Lambda}\,\bm{d}\phi, & \bm{\omega}^{\hat{\phi}}{}_{\hat{\theta}} &= \cos\theta\,\bm{d}\phi,
+\end{aligned}
+\label{eq:36.84}
+\end{equation}
+where dashes denote derivatives with respect to $r$. The exterior derivatives of the connections can be computed and give
+\begin{equation}
+\begin{aligned}
+\bm{d}\bm{\omega}^{\hat{t}}{}_{\hat{r}} &= -\bigl[\Phi'' + (\Phi')^2 - \Phi'\Lambda'\bigr]\mathrm{e}^{-2\Lambda}\,\bm{\omega}^{\hat{t}} \wedge \bm{\omega}^{\hat{r}}, \\
+\bm{d}\bm{\omega}^{\hat{\theta}}{}_{\hat{r}} &= \frac{\Lambda'\mathrm{e}^{-2\Lambda}}{r}\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{r}}, \\
+\bm{d}\bm{\omega}^{\hat{\phi}}{}_{\hat{r}} &= \frac{\mathrm{e}^{-\Lambda}\cot\theta}{r^2}\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{\phi}} + \frac{\Lambda'\mathrm{e}^{-2\Lambda}}{r}\,\bm{\omega}^{\hat{\phi}} \wedge \bm{\omega}^{\hat{r}}, \\
+\bm{d}\bm{\omega}^{\hat{\phi}}{}_{\hat{\theta}} &= -\frac{1}{r^2}\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{\phi}}.
+\end{aligned}
+\label{eq:36.85}
+\end{equation}
+Next, we extract the non-zero components of the curvature 2-form:
+\begin{equation}
+\begin{aligned}
+\mathcal{R}^{\hat{t}}{}_{\hat{r}} &= \bm{d}\bm{\omega}^{\hat{t}}{}_{\hat{r}}, \\
+\mathcal{R}^{\hat{t}}{}_{\hat{\theta}} &= \bm{\omega}^{\hat{t}}{}_{\hat{r}} \wedge \bm{\omega}^{\hat{r}}{}_{\hat{\theta}}, \\
+\mathcal{R}^{\hat{t}}{}_{\hat{\phi}} &= \bm{\omega}^{\hat{t}}{}_{\hat{r}} \wedge \bm{\omega}^{\hat{r}}{}_{\hat{\phi}}, \\
+\mathcal{R}^{\hat{\theta}}{}_{\hat{\phi}} &= \bm{d}\bm{\omega}^{\hat{\theta}}{}_{\hat{\phi}} + \bm{\omega}^{\hat{\theta}}{}_{\hat{r}} \wedge \bm{\omega}^{\hat{r}}{}_{\hat{\phi}}, \\
+\mathcal{R}^{\hat{\phi}}{}_{\hat{r}} &= \bm{d}\bm{\omega}^{\hat{\phi}}{}_{\hat{r}} + \bm{\omega}^{\hat{\phi}}{}_{\hat{\theta}} \wedge \bm{\omega}^{\hat{\theta}}{}_{\hat{r}}, \\
+\mathcal{R}^{\hat{r}}{}_{\hat{\theta}} &= \bm{d}\bm{\omega}^{\hat{r}}{}_{\hat{\theta}} + \bm{\omega}^{\hat{r}}{}_{\hat{\phi}} \wedge \bm{\omega}^{\hat{\phi}}{}_{\hat{\theta}}.
+\end{aligned}
+\label{eq:36.86}
+\end{equation}
+We find\footnote{We write the expressions in this form for simplicity, where the index is raised by the appropriate components of the Minkowski tensor, since we're working in the orthonormal frame.}
+\begin{equation}
+\begin{aligned}
+\mathcal{R}^{\hat{t}\hat{r}} &= E\,\bm{\omega}^{\hat{t}} \wedge \bm{\omega}^{\hat{r}}, &
+\mathcal{R}^{\hat{t}\hat{\theta}} &= \bar{E}\,\bm{\omega}^{\hat{t}} \wedge \bm{\omega}^{\hat{\theta}}, &
+\mathcal{R}^{\hat{t}\hat{\phi}} &= \bar{E}\,\bm{\omega}^{\hat{t}} \wedge \bm{\omega}^{\hat{\phi}}, \\
+\mathcal{R}^{\hat{\theta}\hat{\phi}} &= F\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{\phi}}, &
+\mathcal{R}^{\hat{\phi}\hat{r}} &= \bar{F}\,\bm{\omega}^{\hat{\phi}} \wedge \bm{\omega}^{\hat{r}}, &
+\mathcal{R}^{\hat{r}\hat{\theta}} &= \bar{F}\,\bm{\omega}^{\hat{r}} \wedge \bm{\omega}^{\hat{\theta}},
+\end{aligned}
+\label{eq:36.87}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+E &= -\mathrm{e}^{-2\Lambda}\bigl(\Phi'' + \Phi'^2 - \Phi'\Lambda'\bigr), \\
+\bar{E} &= -\frac{1}{r}\mathrm{e}^{-2\Lambda}\Phi', \\
+F &= \frac{1}{r^2}\bigl(1 - \mathrm{e}^{-2\Lambda}\bigr), \\
+\bar{F} &= \frac{1}{r}\mathrm{e}^{-2\Lambda}\Lambda'.
+\end{aligned}
+\label{eq:36.88}
+\end{equation}
+We can extract the components of the Riemann tensor:\footnote{Apply the rule
+\begin{equation*}
+\mathcal{R}^{\hat{\mu}\hat{\nu}} \stackrel{!}{=} R^{\hat{\mu}\hat{\nu}}{}_{|\hat{\alpha}\hat{\beta}|}\,\bm{\omega}^{\hat{\alpha}} \wedge \bm{\omega}^{\hat{\beta}}.
+\end{equation*}
+The only non-trivial component is
+\begin{equation*}
+\mathcal{R}^{\hat{\phi}\hat{r}} = -\bar{F}\,\bm{\omega}^{\hat{r}} \wedge \bm{\omega}^{\hat{\phi}} = R^{\hat{\phi}\hat{r}}{}_{\hat{r}\hat{\phi}}\,\bm{\omega}^{\hat{r}} \wedge \bm{\omega}^{\hat{\phi}},
+\end{equation*}
+where we are forced to rearrange the components in order to obey the instruction $|\hat{\alpha}\hat{\beta}|$.}
+\begin{equation}
+\begin{aligned}
+R^{\hat{t}\hat{r}}{}_{\hat{t}\hat{r}} &= E, & R^{\hat{t}\hat{\theta}}{}_{\hat{t}\hat{\theta}} &= \bar{E}, & R^{\hat{t}\hat{\phi}}{}_{\hat{t}\hat{\phi}} &= \bar{E}, \\
+R^{\hat{\theta}\hat{\phi}}{}_{\hat{\theta}\hat{\phi}} &= F, & R^{\hat{\phi}\hat{r}}{}_{\hat{r}\hat{\phi}} &= -\bar{F}, & R^{\hat{r}\hat{\theta}}{}_{\hat{r}\hat{\theta}} &= \bar{F}.
+\end{aligned}
+\label{eq:36.89}
+\end{equation}
+This gives us the non-zero components of the Einstein tensor:\footnote{The simplest way to do this is to use the rule from Chapter~21 that
+\begin{align*}
+G^0{}_0 &= -(R^{12}{}_{12} + R^{23}{}_{23} + R^{31}{}_{31}), \\
+G^1{}_1 &= -(R^{02}{}_{02} + R^{03}{}_{03} + R^{23}{}_{23}), \\
+G^0{}_1 &= R^{02}{}_{12} + R^{03}{}_{13}, \\
+G^1{}_2 &= R^{10}{}_{20} + R^{13}{}_{23},
+\end{align*}
+where other components can be found using cyclic permutations.}
+\begin{equation}
+\begin{aligned}
+G^{\hat{t}}{}_{\hat{t}} &= -G_{\hat{t}\hat{t}} = -(F + 2\bar{F}), \\
+G^{\hat{r}}{}_{\hat{r}} &= G_{\hat{r}\hat{r}} = -(F + 2\bar{E}), \\
+G^{\hat{\theta}}{}_{\hat{\theta}} &= G^{\hat{\phi}}{}_{\hat{\phi}} = -(E + \bar{E} + \bar{F}).
+\end{aligned}
+\label{eq:36.90}
+\end{equation}
+There are several more examples to try in the exercises.
+\end{example}
+
+We now have an efficient method to extract the curvature of a spacetime from its metric. In the final two chapters of this part of the book, we discuss some further aspects of geometrical techniques.
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+\begin{itemize}
+\item To compute the Riemann tensor, work in the orthonormal frame and compute the connection 1-forms, which have the properties
+\begin{equation}
+\bm{d}\bm{\omega}^\mu + \bm{\omega}^\mu{}_\nu \wedge \bm{\omega}^\nu = 0,
+\label{eq:36.91}
+\end{equation}
+and $\bm{\omega}_{\hat{\mu}\hat{\nu}} = -\bm{\omega}_{\hat{\nu}\hat{\mu}}$.
+\item The curvature 2-form is given by
+\begin{equation}
+\mathcal{R}^\mu{}_\nu = \bm{d}\bm{\omega}^\mu{}_\nu + \bm{\omega}^\mu{}_\alpha \wedge \bm{\omega}^\alpha{}_\nu.
+\label{eq:36.92}
+\end{equation}
+\item The components of the Riemann tensor are related to the curvature 2-form via
+\begin{equation}
+\mathcal{R}^\mu{}_\nu = R^\mu{}_{\nu|\alpha\beta|}\,\bm{\omega}^\alpha \wedge \bm{\omega}^\beta.
+\label{eq:36.93}
+\end{equation}
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Show that, when working in the orthonormal frame,
+\begin{enumerate}
+\item[(a)] $\bm{\omega}^{\hat{t}}{}_{\hat{i}} = \bm{\omega}^{\hat{i}}{}_{\hat{t}}$.
+\item[(b)] $\bm{\omega}^{\hat{i}}{}_{\hat{j}} = -\bm{\omega}^{\hat{j}}{}_{\hat{i}}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Read off the connection coefficients in an orthonormal frame for flat space described using cylindrical polar coordinates.
+\end{exercise}
+
+\begin{exercise}
+A surface has a metric with line element
+\begin{equation}
+\bm{ds}^2 = \bm{d}\sigma^2 + r(\sigma)^2\,\bm{d}\phi^2.
+\label{eq:36.94}
+\end{equation}
+Compute $\mathcal{R}^{\hat{\sigma}}{}_{\hat{\phi}}$.
+\end{exercise}
+
+\begin{exercise}
+The parabolic surface has a metric with line element
+\begin{equation}
+\bm{ds}^2 = (1 + a^2 r^2)\,\bm{d}r^2 + r^2\,\bm{d}\theta^2.
+\label{eq:36.95}
+\end{equation}
+Compute (i) the components of $\bm{R}$, (ii) the components of the Ricci tensor, and (iii) the Ricci scalar.
+\end{exercise}
+
+\begin{exercise}
+The torus metric has a line element
+\begin{equation}
+\bm{ds}^2 = (c + a\cos v)^2\,\bm{d}u^2 + a^2\,\bm{d}v^2.
+\label{eq:36.96}
+\end{equation}
+Compute: (a) the components of $\bm{R}$, (b) the components of the Ricci tensor, and (c) the Ricci scalar.
+\end{exercise}
+
+\begin{exercise}
+The Poincar\'e half-plane has line element
+\begin{equation}
+\bm{ds}^2 = \frac{\bm{d}x^2}{r^2} + \frac{\bm{d}r^2}{r^2}.
+\label{eq:36.97}
+\end{equation}
+Compute (a) the components of $\bm{R}$, (b) the components of the Ricci tensor, and (c) the Ricci scalar.
+\end{exercise}
+
+\begin{exercise}
+Consider the expanding universe of the Friedman model, with metric line element
+\begin{equation}
+\bm{ds}^2 = -\bm{d}t^2 + a(t)^2\bigl[\bm{d}\chi^2 + \sin^2\chi(\bm{d}\theta^2 + \sin^2\theta\,\bm{d}\phi^2)\bigr].
+\label{eq:36.98}
+\end{equation}
+Compute (a) $\mathcal{R}^{\hat{\mu}}{}_{\hat{\nu}}$, (b) the Ricci scalar, and (c) the components of the Einstein tensor $\bm{G}$ in the orthonormal frame.
+\end{exercise}
+
+\begin{exercise}
+Consider a time-evolving star with a spherically symmetric, time-dependent metric line element
+\begin{equation}
+\bm{ds}^2 = -\mathrm{e}^{2\Phi}\,\bm{d}T^2 + \mathrm{e}^{2\Lambda}\,\bm{d}R^2 + r^2(\bm{d}\theta^2 + \sin^2\theta\,\bm{d}\phi^2),
+\label{eq:36.99}
+\end{equation}
+where $\Phi(R,T)$, $\Lambda(R,T)$, and $r(R,T)$ are all functions of the coordinates $R$ and $T$.
+\begin{enumerate}
+\item[(a)] Show that
+\begin{equation}
+\bm{\omega}^{\hat{R}}{}_{\hat{T}} = \Phi'\mathrm{e}^{\Phi}\mathrm{e}^{-\Lambda}\,\bm{d}T + \dot{\Lambda}\mathrm{e}^{\Lambda}\mathrm{e}^{-\Phi}\,\bm{d}R,
+\label{eq:36.100}
+\end{equation}
+where dashes denote derivatives with respect to $R$ and dots denote derivatives with respect to $T$.
+\item[(b)] Show that the curvature 2-forms are given by
+\begin{equation}
+\begin{aligned}
+\mathcal{R}^{\hat{T}}{}_{\hat{R}} &= E\,\bm{\omega}^{\hat{T}} \wedge \bm{\omega}^{\hat{R}}, \\
+\mathcal{R}^{\hat{T}}{}_{\hat{\theta}} &= \bar{E}\,\bm{\omega}^{\hat{T}} \wedge \bm{\omega}^{\hat{\theta}} + H\,\bm{\omega}^{\hat{R}} \wedge \bm{\omega}^{\hat{\theta}}, \\
+\mathcal{R}^{\hat{T}}{}_{\hat{\phi}} &= \bar{E}\,\bm{\omega}^{\hat{T}} \wedge \bm{\omega}^{\hat{\phi}} + H\,\bm{\omega}^{\hat{R}} \wedge \bm{\omega}^{\hat{\phi}}, \\
+\mathcal{R}^{\hat{\theta}}{}_{\hat{\phi}} &= F\,\bm{\omega}^{\hat{\theta}} \wedge \bm{\omega}^{\hat{\phi}}, \\
+\mathcal{R}^{\hat{R}}{}_{\hat{\theta}} &= \bar{F}\,\bm{\omega}^{\hat{R}} \wedge \bm{\omega}^{\hat{\theta}} - H\,\bm{\omega}^{\hat{T}} \wedge \bm{\omega}^{\hat{\theta}}, \\
+\mathcal{R}^{\hat{R}}{}_{\hat{\phi}} &= \bar{F}\,\bm{\omega}^{\hat{R}} \wedge \bm{\omega}^{\hat{\phi}} - H\,\bm{\omega}^{\hat{T}} \wedge \bm{\omega}^{\hat{\phi}},
+\end{aligned}
+\label{eq:36.101}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+E &= \mathrm{e}^{-2\Phi}(\ddot{\Lambda} + \dot{\Lambda}^2 - \dot{\Lambda}\dot{\Phi}) - \mathrm{e}^{-2\Lambda}(\Phi'' + \Phi'^2 - \Phi'\Lambda'), \\
+\bar{E} &= \frac{1}{r}\mathrm{e}^{-2\Phi}(\ddot{r} - \dot{r}\dot{\Phi}) - \frac{1}{r}\mathrm{e}^{-2\Lambda}r'\Phi', \\
+H &= \frac{1}{r}\mathrm{e}^{-\Phi}\mathrm{e}^{-\Lambda}(\dot{r}' - \dot{r}\Phi' - r'\dot{\Lambda}), \\
+F &= \frac{1}{r^2}\bigl(1 - (r')^2\mathrm{e}^{-2\Lambda} + \dot{r}^2\mathrm{e}^{-2\Phi}\bigr), \\
+\bar{F} &= \frac{1}{r}\mathrm{e}^{-2\Phi}\dot{r}\dot{\Lambda} + \frac{1}{r}\mathrm{e}^{-2\Lambda}(r'\Lambda' - r'').
+\end{aligned}
+\label{eq:36.102}
+\end{equation}
+\end{enumerate}
+\noindent See Misner, Thorne, and Wheeler Chapters~14, 26, and 32 for more details including the study of collapsing stars, stellar models, and gravitational collapse.
+\end{exercise}

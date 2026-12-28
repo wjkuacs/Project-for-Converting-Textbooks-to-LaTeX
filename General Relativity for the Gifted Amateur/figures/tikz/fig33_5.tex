@@ -1,0 +1,36 @@
+\begin{tikzpicture}[scale=0.72, font=\scriptsize]
+  % (a) Transporting v from P to Q
+  \begin{scope}[yshift=3.2cm]
+    \node[anchor=east] at (-0.3, 1.3) {(a)};
+    \draw[->, very thick] (0,0) -- (1.45,0) node[midway, below] {$\bm{u}$};
+    \draw[->, very thick] (0,0) -- (0,1.45) node[midway, left] {$\bm{v}$};
+    \draw[->, very thick] (0,1.45) -- (1.85,1.88) node[midway, above] {$\bm{u}$};
+    \draw[dotted, thin] (0,1.45) -- (1.45,1.45) -- (1.45,0);
+    \node[below left] at (0,0) {$\mathcal{P}$};
+    \node[below right] at (1.45,0) {$\mathcal{Q}$};
+  \end{scope}
+
+  % (b) Vector v evaluated at P and Q
+  \begin{scope}[yshift=0.0cm]
+    \node[anchor=east] at (-0.3, 1.3) {(b)};
+    \draw[->, very thick] (0,0) -- (1.45,0) node[midway, below] {$\bm{u}$};
+    \draw[->, very thick] (0,0) -- (0,1.45) node[midway, left] {$\bm{v}$};
+    \draw[->, very thick] (1.45,0) -- (1.92,1.98) node[midway, right] {$\bm{v}$};
+    \draw[dotted, thin] (1.45,0) -- (1.45,1.45);
+    \node[below left] at (0,0) {$\mathcal{P}$};
+    \node[below right] at (1.45,0) {$\mathcal{Q}$};
+  \end{scope}
+
+  % (c) Lie derivative L_u v closing the circuit
+  \begin{scope}[yshift=-3.2cm]
+    \node[anchor=east] at (-0.3, 1.3) {(c)};
+    \draw[->, very thick] (0,0) -- (1.45,0) node[midway, below] {$\bm{u}$};
+    \draw[->, very thick] (0,0) -- (0,1.45) node[midway, left] {$\bm{v}$};
+    \draw[->, thick] (0,1.45) -- (1.75,1.92) node[midway, above left] {$\bm{u}$};
+    \draw[->, thick] (1.45,0) -- (2.15,1.55) node[midway, right] {$\bm{v}$};
+    \draw[dotted, thin] (0,1.45) -- (1.45,1.45) -- (1.45,0);
+    \draw[->, very thick] (1.75,1.92) -- (2.15,1.55) node[above right] {$\pounds_{\bm{u}}\bm{v}$};
+    \node[below left] at (0,0) {$\mathcal{P}$};
+    \node[below right] at (1.45,0) {$\mathcal{Q}$};
+  \end{scope}
+\end{tikzpicture}
