@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Non-orthogonal basis e_1, e_2
+  \draw[thick, ->] (0,0) -- (3.05, 0) node[right] {$\bm{e}_1$};
+  \draw[thick, ->] (0,0) -- (1.05, 2.75) node[above] {$\bm{e}_2$};
+  % Vector X
+  \coordinate (X) at (2.15, 1.65);
+  \draw[very thick, blue!70!black, ->] (0,0) -- (X) node[above, black] {$\bm{X}$};
+  % Contravariant (up) components X^1, X^2 via parallelogram
+  \draw[dashed, thick] (X) -- (1.52, 0) node[below] {$X^1$};
+  \draw[dashed, thick] (X) -- (0.63, 1.65) node[left] {$X^2$};
+  % Covariant (down) components X_1, X_2 via perpendicular projections
+  \draw[dotted, thick, red!70!black] (X) -- (2.15, 0) node[below, black] {$X_1$};
+  \draw[dotted, thick, red!70!black] (X) -- (0.86, 2.24) node[left, black] {$X_2$};
+  % Right-angle markers
+  \draw[thin, red!70!black] (2.05, 0) -- (2.05, 0.10) -- (2.15, 0.10);
+\end{tikzpicture}

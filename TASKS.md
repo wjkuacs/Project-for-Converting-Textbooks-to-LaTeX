@@ -128,3 +128,38 @@
 - [x] 抽检封面、目录、正文、附录、参考文献、译后记与汉—英名词对照渲染效果
 - [x] 清理临时 `build/test_*` 编译产物，仅保留最终成稿 `build/main.pdf`
 - [x] 同步更新 `README.md` 与 `TASKS.md`
+
+---
+
+## 第八本书：《General Relativity for the Gifted Amateur》（Tom Lancaster, Stephen J. Blundell）
+
+> 对应原文件：`原书/General Relativity for the Gifted Amateur (Tom Lancaster, Stephen Blundell) (z-library.sk, 1lib.sk, z-lib.sk).pdf`（只读源，未修改）
+
+### 阶段 1：建档复制与环境勘察
+- [x] 确认 `原书/` 中原始 PDF 存在（只读源，未修改）
+- [x] 创建 `General Relativity for the Gifted Amateur/` 及子目录（`ocr/`、`chapters/`、`figures/tikz/`、`build/chapters/`）
+- [x] 将原 PDF 复制至工作目录 `General Relativity for the Gifted Amateur/General Relativity for the Gifted Amateur.pdf`（规范化书名，去除杂乱后缀）
+- [x] 提取封面图至 `figures/cover.jpg`（1134×1489，重构时可按需用原生 TikZ 封面替换）
+- [x] 记录该书基本信息（641 页，英文原生电子版 PDF，Oxford University Press 2025 年版，ISBN 978-0-19-286740-7，DOI `10.1093/oso/9780192867407.001.0001`；偏移量 `PDF页码 = 书页码 + 17`；含前言、第 0 章 Overture、第 I–VI 部分共 50 章、附录 A–E、索引）
+- [x] 初始化基于 `ElegantBook`（`lang=en,11pt,normal,color=blue`）的 `main.tex` 并预置全部章节与附录 `\include` 占位注释
+- [x] 验证本地 `xiaomi-ocr` / Ollama 推理服务已就绪（`http://127.0.0.1:11434`，`longwayxu/xiaomi-ocr-0:bf16` 已常驻 `100% GPU`，`CONTEXT 8192`，`UNTIL Forever`）
+
+### 阶段 2：OCR 转录与流式重构（进行中）
+- [x] 前言 `preface`（PDF p.6–7，已落盘 `ocr/preface.md` 并完成 `chapters/preface.tex` 核对重构与挂载编译）
+- [x] 第 0 章 `ch00` Overture（PDF p.18–27，已落盘 `ocr/ch00.md`，完成 `chapters/ch00.tex` 与 6 幅原生 TikZ 图 `fig0_1`–`fig0_6` 重绘及挂载编译，并完成视觉 QA 修正）
+- [x] 第 1 章 `ch01` Special relativity（PDF p.29–38，已落盘 `ocr/ch01.md`，完成 `chapters/ch01.tex` 与 10 幅原生 TikZ/PGFPlots 图 `fig1_1`–`fig1_10` 重绘及挂载）
+- [x] 第 2 章 `ch02` Vectors in flat spacetime（PDF p.39–52，已落盘 `ocr/ch02.md`，完成 `chapters/ch02.tex` 与 8 幅原生 TikZ 图 `fig2_1`–`fig2_8` 重绘及挂载）
+- [x] 第 3 章 `ch03` Coordinates（PDF p.53–59，已落盘 `ocr/ch03.md`，完成 `chapters/ch03.tex` 与 6 幅原生 TikZ 图 `fig3_1`–`fig3_6` 重绘及挂载）
+- [x] 第 4 章 `ch04` Linear slot machines（PDF p.60–72，已落盘 `ocr/ch04.md`，完成 `chapters/ch04.tex` 与 6 幅原生 TikZ 图 `fig4_1`–`fig4_6` 重绘及挂载）
+- [x] 第 5 章 `ch05` The metric（PDF p.73–83，已落盘 `ocr/ch05.md`，完成 `chapters/ch05.tex` 与 3 幅原生 TikZ 图 `fig5_1`–`fig5_3` 重绘及挂载） — **Part I 全部完成！**
+- [ ] Part II: Curvature and general relativity — 第 6–14 章（PDF p.84–173）
+- [ ] Part III: Cosmology — 第 15–19 章（PDF p.174–233）
+- [ ] Part IV: Orbits, stars, and black holes — 第 20–29 章（PDF p.234–323）
+- [ ] Part V: Geometry — 第 30–38 章（PDF p.324–427）
+- [ ] Part VI: Classical and quantum fields — 第 39–50 章（PDF p.428–570）
+- [ ] 附录 A–E（PDF p.571–630）与索引（PDF p.631–641）
+
+### 阶段 3：编译校验与质量验收（待启动）
+- [ ] 双遍 `xelatex` 编译通过（0 errors, 0 undefined references, 0 Missing chars）
+- [ ] 全部插图原生 TikZ / PGFPlots 重绘与视觉 QA 验收
+- [ ] 更新 `README.md` 与 `TASKS.md`，提交并推送至 `origin/main`

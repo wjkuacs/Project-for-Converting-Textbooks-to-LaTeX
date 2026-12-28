@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % (a) Unrotated xy plane
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=east, font=\small] at (-0.95, 1.45) {(a)};
+    \draw[thick, ->] (-1.25, 0) -- (1.45, 0) node[right] {$x$};
+    \draw[thick, ->] (0, -1.15) -- (0, 1.50) node[above] {$y$};
+    \draw[thick, blue!70!black] (0,0) -- (0.85, 1.12) node[midway, below right, black] {$d$};
+    \fill[black] (0.85, 1.12) circle (0.055) node[right] {$(x,y)$};
+  \end{scope}
+
+  % (b) Rotated x'y' plane
+  \begin{scope}[shift={(4.6,0)}]
+    \node[anchor=east, font=\small] at (-0.95, 1.45) {(b)};
+    \draw[dotted, thick] (-1.25, 0) -- (1.45, 0) node[right] {$x$};
+    \draw[dotted, thick] (0, -1.15) -- (0, 1.50) node[above] {$y$};
+    \draw[thick, blue!70!black, ->] (-0.95, -0.66) -- (1.25, 0.87) node[above right, black] {$x'$};
+    \draw[thick, blue!70!black, ->] (0.62, -0.88) -- (-0.84, 1.20) node[above left, black] {$y'$};
+    \draw[thick, red!70!black] (0,0) -- (0.85, 1.12) node[midway, left, black] {$d$};
+    \fill[black] (0.85, 1.12) circle (0.055) node[above right, rotate=35] {$(x',y')$};
+    \draw[thin, ->] (0.55, 0) arc (0:35:0.55);
+    \node[right, font=\scriptsize] at (0.56, 0.22) {$\theta$};
+  \end{scope}
+\end{tikzpicture}

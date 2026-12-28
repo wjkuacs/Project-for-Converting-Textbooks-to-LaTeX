@@ -1,0 +1,26 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % (a) Cartesian grid
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=east, font=\small] at (-1.55, 1.65) {(a)};
+    \draw[gray!35, very thin, step=0.25] (-1.5, -1.5) grid (1.5, 1.5);
+    \draw[thick, ->] (-1.65, 0) -- (1.75, 0) node[right] {$x$};
+    \draw[thick, ->] (0, -1.65) -- (0, 1.75) node[above] {$y$};
+    \draw[dashed, thick] (0.5, 0) node[below] {$x_0$} -- (0.5, 0.75) -- (0, 0.75) node[left] {$y_0$};
+    \fill[black] (0.5, 0.75) circle (0.06);
+  \end{scope}
+
+  % (b) Polar grid
+  \begin{scope}[shift={(4.8,0)}]
+    \node[anchor=east, font=\small] at (-1.55, 1.65) {(b)};
+    \foreach \rr in {0.3, 0.6, 0.9, 1.2, 1.5} {
+      \draw[gray!45, very thin] (0,0) circle (\rr);
+    }
+    \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+      \draw[gray!45, very thin] (0,0) -- (\ang:1.5);
+    }
+    \draw[thick, blue!70!black] (0,0) -- (62:1.15) node[midway, left, black] {$r$};
+    \fill[black] (62:1.15) circle (0.06);
+    \draw[thin, ->] (0.42, 0) arc (0:62:0.42);
+    \node[right, font=\scriptsize] at (0.38, 0.25) {$\theta$};
+  \end{scope}
+\end{tikzpicture}

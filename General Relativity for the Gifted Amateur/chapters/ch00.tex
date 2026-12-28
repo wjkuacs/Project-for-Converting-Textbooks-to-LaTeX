@@ -1,0 +1,266 @@
+\chapter{Overture}
+
+\begin{quote}
+\itshape
+Our Theory of Gravitation is as good as perfect: Lagrange, it is well known, has proved that the Planetary System, on this scheme, will endure forever; Laplace, still more cunningly, even guesses that it could not have been made on any other scheme.\\
+\normalfont\hfill --- Thomas Carlyle (1795--1881), \emph{Sartor Resartus}
+\end{quote}
+
+General relativity is one of the most profound statements in science. It is a theory of gravity that allows us to model the large-scale structure of the Universe; to understand and explain the workings of black holes; to reveal how gravity interacts with light waves and even how the Universe hosts its own, gravitational, waves. It is central to our notions of where the Universe comes from and what its eventual fate might be. The theory's conception was largely the work of one remarkable scientist.\footnote{Albert Einstein (1879--1955).} General relativity is often viewed as a fearsomely difficult theory whose mastery is a rite of passage into the world of advanced physics. However, as we will show, the theory is based on simple principles which are straightforward to grasp. This initial chapter will outline the path we will take through the book and will introduce some important bits of jargon. We start with the word \emph{relativity}.
+
+\section{What is relativity?}
+
+Newton's\footnote{Sir Isaac Newton (1642--1726).} first law states that a body with no force acting on it will move in a straight line with a uniform velocity. This statement would be true if viewed in any \textbf{inertial reference frame} (`inertial' here means that the reference frame, which defines the coordinates used, is not accelerating). There are lots of inertial reference frames to choose from (all moving at different speeds and in different directions with respect to each other), but in all of them, Newton's first law holds. Even before Einstein came on the scene it was possible to formulate a principle of relativity:
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\centering
+\textbf{The principle of relativity:}\\
+Physical laws are the same in all inertial reference frames.
+\end{tcolorbox}
+
+This implies that there is no absolute rest frame in Newtonian physics.\footnote{A rest frame of a particle is that frame of reference in which a particle is measured to be at rest.} Any inertial reference frame will do, depending on the convenience of the problem we are trying to solve.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig0_1.tex}
+  \caption{Juggling is best performed in (a) an inertial reference frame, or one which is accelerating constantly, rather than (b) one which has a time-varying acceleration $a(t)$.}
+  \label{fig:0.1}
+\end{figure}
+
+\begin{example}
+Physical processes follow simple laws in inertial frames, because we can then apply Newton's laws in their simplest form.
+\begin{itemize}
+  \item A juggler will prefer to carry out their juggling when they are standing on a fixed floor [Fig.~\ref{fig:0.1}(a)]. They are then in an inertial rest frame and the juggler can effectively calculate the parabolic Newtonian trajectories of all the balls in his or her head, just assuming the effect of gravity.
+  \item However, you can juggle a set of balls equally well on a moving train or in a moving plane, as long as you are travelling at a \emph{constant velocity} (i.e.\ that you are in an inertial frame). The same Newtonian laws apply as before. Einstein's special theory of relativity is concerned with these inertial frames of reference.
+  \item In fact, juggling will also be possible if the train or plane is in a state of \emph{constant acceleration}. In that case, the juggler would not be in an inertial frame but the uniform acceleration would be indistinguishable from an additional gravitational field, and the juggler would be able to correct for this effect without difficulty, again using Newtonian laws. This idea is at the root of the equivalence principle that underlies Einstein's general theory of relativity.
+  \item Juggling is very difficult though if the acceleration is rapidly time-varying (i.e.\ if the train suddenly jolts forward or shakes backwards and forwards) because additional time-varying forces would then act on the balls [Fig.~\ref{fig:0.1}(b)].
+\end{itemize}
+\end{example}
+
+The principle of relativity is, in effect, a symmetry principle. It tells us that physics works in the same way, however we choose our coordinates, as long as our coordinates are described relative to an inertial reference frame. We can transform from one inertial set of coordinates to another by rotating, translating, or even what we will call `boosting'. A \textbf{boost} is a transformation to another coordinate system moving with uniform velocity with respect to the initial one.
+
+\begin{example}
+An example of the independence of physics to boosts that is familiar to many is the sensation one experiences when seated on a train in a station and observing a neighbouring train moving forward. For a moment, you might think that your train is moving backward, and you need to check some fixed object on the station platform before you are sure which situation has occurred, and in effect whether your train is still in the station reference frame or in a new boosted reference frame.
+\end{example}
+
+The principle of relativity has been understood for a long time; Newton and Galileo accepted it. As we will explore in more detail in Chapter~1, Einstein's first revolutionary step, made in 1905, was to add an additional postulate:
+
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\centering
+\textbf{The principle of invariant light speed:}\\
+As measured in any inertial reference frame, light propagates in empty space with a definite speed $c$, that is independent of the state of motion of the emitting body.
+\end{tcolorbox}
+
+This principle has all manner of strange consequences that form the basis of Einstein's \textbf{special theory of relativity}. Why is it \emph{special}? Because it is a theory that focuses on inertial reference frames and ignores gravity. Thus, it is restricted to some special (but important) cases. A good physical theory is said to be \textbf{covariant} if it transforms sensibly\footnote{Clearly the notion of a `sensible' transformation requires some explanation. For now, it can be thought of as the requirement that equations take the same form after transformation. This implies that no new terms should appear in an equation upon transformation to a different system of coordinates.} under coordinate transformations. Special relativity is a theory which is covariant with respect to translations, rotations, reflections, and boosts. The boosts have to be carried out consistently with respect to the principle of invariant light speed and we will see in Chapter~1 that this must be carried out using a \textbf{Lorentz transformation}. Thus special relativity is said to be a theory which possesses \textbf{Lorentz covariance}.
+
+Special relativity tells us that nothing can go faster than light. Thus, on a \textbf{spacetime diagram}, that is, a graph with time running up the page with spatial coordinates perpendicular, an observer's future and past can be represented as being inside a forward and backward light cone (see Fig.~\ref{fig:0.2}). Anything the observer can do now (throw a stone, shine a torch) can only influence the region of spacetime inside, or on, the forward light cone; anything that influences the observer now (the appearance of the night sky, an assassin's bullet) can only originate from inside, or on, the backward light cone. Moreover, if we populate spacetime with lots and lots of observers at different points, each will have their own light cone and all these light cones will be oriented in the same way [see Fig.~\ref{fig:0.3}(a)]. We shall see that this is a description of what is known as \textbf{flat spacetime} and is the situation that we assume to hold in special relativity.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig0_2.tex}
+  \caption{The light cone in a spacetime diagram. Time is plotted vertically and the horizontal plane represents two of the three orthogonal spatial directions. An observer at the origin has the potential to influence any event inside her forward light cone and be influenced by any event inside her backward light cone.}
+  \label{fig:0.2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig0_3.tex}
+  \caption{(a) The light cones in flat spacetime all line up at different points, like soldiers on parade. (b) The light cones in curved spacetime look much more disorderly, as if some of the soldiers on parade now have too much alcohol in their bloodstream.}
+  \label{fig:0.3}
+\end{figure}
+
+\section{What is general relativity?}
+
+This book is about Einstein's \emph{general} theory of relativity in which gravity is described. To understand the significance of what Einstein did, it is helpful to first take a step back. Newton constructed a theory of gravity, published in his \emph{Principia} in 1686, which meant that for the first time it was possible to appreciate that the same force that caused the Moon to orbit the Earth also caused the famous (and probably apocryphal) apple to fall from the tree. Newtonian gravity could be described by an equation, $F = GMm/r^2$, relating\footnote{$G$ is the gravitational constant, $6.6741 \times 10^{-11}\,\mathrm{N\,kg^{-2}\,m^2}$, measured first by Henry Cavendish (1731--1810) in 1798.} the magnitude of the force $F$ between masses $M$ and $m$ separated by distance $r$. This inverse-square relationship beautifully explains the elliptical motions of the planets and led to many people thinking that gravity was a done deal.\footnote{Hence, the attitude of Thomas Carlyle in the quotation (written in 1836) that opened this chapter.} However, there was a fly in the ointment. Newton had shown how gravity behaves, but he had not explained what it was.\footnote{Newton knew this, as can be seen from the quotation heading the preface. Newton had described the force produced by a distant mass, but felt it required a cause, and Newton couldn't come up with one. In the 1717 preface to his work \emph{Opticks}, he stated that he would not take gravity as an essential property of matter because he didn't know its cause.} Mechanical explanations were popular in the seventeenth century (it was, after all, the golden age of clockwork mechanism) and in Newton's theory of gravity it was not possible to see where the gears were located; there was no mechanical machinery; an influence seemed to act instantaneously through empty space; it made no sense. What was transmitting the gravity through space? And whatever was gravity anyway? It took Einstein's genius to realize that gravity isn't something that gets transmitted through space; rather, it is a structural property of spacetime itself, with the curvature in the very fabric of spacetime [see Fig.~\ref{fig:0.3}(b)] being directly determined by the matter within it. In the famous phrase coined by Wheeler:\footnote{John Archibald Wheeler (1911--2008).}
+\begin{quote}
+\centering
+Spacetime tells matter how to move;\\
+matter tells spacetime how to curve.
+\end{quote}
+
+General relativity is a \textbf{field theory} that describes gravity. A field is a machine that takes a position in spacetime and outputs an object representing the amplitude of something at that point in spacetime. The amplitude could be a scalar, a vector, a tensor, etc.\footnote{General relativity is a classical field theory. By classical we mean that the theory is not compatible with quantum mechanics. The search for a quantum theory of gravitation is still ongoing, a matter we will return to in Chapter~49.} Field theories describe matter, such that we speak of the electromagnetic field as describing light and charges, of particle fields as describing elementary particles and of the fluid field as describing the dynamics of continuous fluids. General relativity tells us that the effects we call gravitational reflect the energy content of all of the matter fields\footnote{By matter fields we mean those fields describing massive particles or massive fluids, and also those describing phenomena such as electromagnetism, which is represented by a field with energetic, but massless, excitations.} in the Universe. What makes general relativity unique as a field theory is that the energy of these matter fields, and hence gravitation itself, is inextricably linked to another, very special, field: the \textbf{metric field} that describes the geometry of space and time.
+
+The clearest expression of how general relativity describes gravitation is the \textbf{Einstein equation}. This may be written conceptually as
+\begin{equation}
+  \begin{pmatrix}\text{Curvature of}\\\text{spacetime}\end{pmatrix}
+  =
+  \begin{pmatrix}\text{Energy density}\\\text{of matter fields}\end{pmatrix}.
+\end{equation}
+The left-hand side of the Einstein equation is geometrical. The curvature is a geometrical property of space and time that follows from the metric field. The right-hand side of the Einstein equation is physical and reflects fields that describe the content of the Universe.
+
+In formulating general relativity, Einstein began from this intuition, but initially struggled with the details of how curvature can be described mathematically using geometrical techniques that were unfamiliar to him. In the century since Einstein's monumental work, there has been a great deal of progress in both the techniques and presentation of geometry, not least following the work of \'Elie Cartan,\footnote{\'Elie Joseph Cartan (1869--1951).} but the reputation for difficulty that general relativity enjoys can still be traced back to the mathematical barrier this material presents to new students of gravitation. In fact, Einstein was helped by a friend, the mathematician Marcel Grossmann,\footnote{Marcel Grossmann (1878--1936).} to master geometry, but despite this, Einstein worked tirelessly for a further decade before the theory was complete. In this spirit of friendly help, the opening sections of this book are designed to help the gifted amateur understand the mathematical language of the left-hand (geometrical) side of the Einstein equation, but in due course we will fill in the details of both sides.
+
+\section{What is a metric?}
+
+General relativity concerns the metric field, but what is that? The metric field can be thought of as a set of rules that allow us to work out the distances and angles between points in space and time. The geometrical description links space and time so inseparably that we refer to them as a single entity:\footnote{This notion of a single entity requires another conceptual leap: the coordinates in the metric are of no intrinsic significance. The symbol $t$, to which we have grown accustomed for representing time, becomes less important.} \textbf{spacetime}. The metric field then describes geometry by providing the distances and angles between points in spacetime, known as \textbf{events}. The metric itself can be expressed by writing down the \textbf{metric line element} which is an equation for the interval between two closely spaced events. This allows us to carry out thought experiments where we imagine that spacetime has various particular curvatures and then investigate the consequences.
+
+Ancient Alexandria's great mathematician Euclid\footnote{Euclid (who lived around 300 BC).} was never able to prove his parallel postulate: the intuition that two lines that start parallel will continue to be parallel out to infinity. It was realized by geometers in the eighteenth and nineteenth centuries that this is only true for a flat plane and that consistent geometries where parallel lines converge or diverge are possible in curved spaces. The deviation of parallel lines from parallelism gives us a test for, and measure of, curvature. In other words, any relative motion of two small, uncharged test particles, set off at the same speeds on parallel paths, must be the consequence of a gravitational field. The information about curvature is encoded in the metric. Einstein's equation is a differential equation that, when solved for a distribution of matter, gives us access to a metric field.
+
+The metric is a field because, in general, it varies throughout spacetime. That is to say we insert a position in spacetime into the metric field and we are returned with a metric that allows us to compute the distance between events in that part of spacetime. The left-hand side of the Einstein equation can be thought of as a differential equation describing the variation of the metric field in spacetime and hence we obtain our notion of the curvature of spacetime [see Fig.~\ref{fig:0.3}(b)].
+
+\section{What are we building on?}
+
+General relativity supersedes Newton's theory of gravity, but the two theories should agree if the gravitational fields are weak.\footnote{Why? The Newtonian theory is known to provide a good description of gravitation in many of the circumstances in which we encounter it, i.e.\ the limit of small gravitational interactions and of particles travelling slowly compared to the speed of light.} Therefore, it is worth restating the older Newtonian theory: Newton asserted that the force $\vec{F}$ on a point mass $m$ at position $\vec{r}$ due to a point mass $M$ at the origin is given by the vector equation
+\begin{equation}
+  \vec{F} = -\frac{GMm}{r^2}\hat{\vec{r}},
+\end{equation}
+in which arrows denote three-dimensional vectors, and the minus sign expresses the fact that gravity is an \emph{attractive} force. Since the force scales with the mass $m$, we can define a gravitational field vector $\vec{g}$ as the force per unit mass, i.e.
+\begin{equation}
+  \vec{F} = m\vec{g},
+\end{equation}
+and this is in fact a vector field $\vec{g}(\vec{r})$ that depends on position $\vec{r}$. For a point mass, we then have (see Fig.~\ref{fig:0.4})
+\begin{equation}
+  \vec{g}(\vec{r}) = -\frac{GM\hat{\vec{r}}}{r^2}.
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig0_4.tex}
+    \caption{The gravitational field $\vec{g}(\vec{r})$ around a particle of mass $M$.}
+    \label{fig:0.4}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig0_5.tex}
+    \caption{The gravitational potential $\Phi(r)$ (a scalar field) at a distance $r$ from a particle of mass $M$ at the origin.}
+    \label{fig:0.5}
+  \end{minipage}
+\end{figure}
+
+The gravitational field is a conservative field of force (meaning the net work done in moving a point mass around a closed loop is zero, basically that the work done in rolling a ball up a hill is equivalent to the energy liberated when it rolls back down again), and hence we can write it as the gradient of a scalar potential. Conventionally, we include a minus sign and so write
+\begin{equation}
+  \vec{g} = -\vec{\nabla}\Phi,
+\end{equation}
+where $\Phi(\vec{r})$ is a scalar field known as the \textbf{gravitational potential}. For the case of a point mass $M$ at the origin, $\Phi(\vec{r}) = -GM/r$ (see Fig.~\ref{fig:0.5}). Gauss' theorem (to be discussed below) shows that if the mass at the origin is not point-like, but is spherically symmetric, then outside the radius of the mass distribution the same results still hold.
+
+\begin{example}
+For a test mass on the surface of Earth, the gravitational force $F = mg$, where $g = 9.81\,\mathrm{m\,s^{-2}}$. Following the Cavendish experiment\footnote{Henry Cavendish used a torsion balance to measure the tiny gravitational attraction between lead spheres.} of 1798 (and later improvements on it), the gravitational constant $G$ was measured to be $6.6741 \times 10^{-11}\,\mathrm{N\,kg^{-2}\,m^2}$. Cavendish described this experiment as `weighing the world' because we can then use eqn~(4) to deduce that
+\begin{equation}
+  M_{\oplus} = \frac{g R_{\oplus}^2}{G},
+\end{equation}
+where $R_{\oplus} = 6.378 \times 10^6\,\mathrm{m}$ is the radius of the Earth. This then gives the mass of the Earth as $M_{\oplus} = 5.97 \times 10^{24}\,\mathrm{kg}$. Here we are using the commonly used symbol $\oplus$ to denote the Earth. With these two numbers, we can also work out the mean density of the Earth by dividing mass $M_{\oplus}$ by volume $\frac{4}{3}\pi R_{\oplus}^3$, which yields a value of $5.5 \times 10^3\,\mathrm{kg\,m^{-3}}$, just over a factor of 5 greater than water.
+
+We can play a similar game with our nearest star, the Sun. The Earth's orbit around the Sun is elliptical, but it's not far from circular, so for an estimate we can equate the gravitational force on the Earth due to the Sun $GM_{\odot}M_{\oplus}/R_{\mathrm{ES}}^2$ to the centripetal force $M_{\oplus}v^2/R_{\mathrm{ES}}$, where $v$ is the speed of the Earth, $M_{\odot}$ is the mass of the Sun ($\odot$ being the symbol we use for denoting the Sun) and $R_{\mathrm{ES}}$, the separation of the Sun and Earth, is called the \textbf{astronomical unit} (abbreviated A.U.). The value of $R_{\mathrm{ES}}$ was first estimated by the Greeks by measuring the angle between a half-moon and the Sun (see Fig.~\ref{fig:0.6}), although subsequently improved in the seventeenth century and later by measuring the solar parallax using the transit of Venus. A modern value is $1.496 \times 10^{11}\,\mathrm{m}$. The period $\tau$ of the circular orbit is related to $v$ and $R_{\mathrm{ES}}$ by $\tau = 2\pi R_{\mathrm{ES}}/v$, where our equating of centripetal and gravitational forces yields $v^2 = GM_{\odot}/R_{\mathrm{ES}}$. We can hence deduce from $\tau = 1\text{ year}$ that $M_{\odot} = 1.99 \times 10^{30}\,\mathrm{kg}$. The density of the Sun, using $R_{\odot} = 6.96 \times 10^8\,\mathrm{m}$, then works out to be around $1.4 \times 10^3\,\mathrm{kg\,m^{-3}}$, just a bit larger than that of water.
+
+One conclusion from all of this is that, from a nineteenth-century perspective, the idea of a black hole (an object with such intense surface gravity that even light could not escape) seems highly unlikely. The escape velocity $v_{\mathrm{esc}}$ from a spherical object of radius $R$, mass $M = \frac{4}{3}\pi \rho R^3$ and density $\rho$ is simply worked out by equating the kinetic energy $\frac{1}{2}mv_{\mathrm{esc}}^2$ of a launching test mass to the depth $m|\Phi| = GMm/R$, of the potential energy well in which it starts its journey. This yields $v_{\mathrm{esc}} = \sqrt{2GM/R} = R\sqrt{8\pi G\rho}$ % NOTE: original prints sqrt(8 pi G rho) (missing /3)
+. This result scales linearly with $R$ and would reach $v_{\mathrm{esc}} = c$ only when
+\begin{equation}
+  R = \frac{c}{\sqrt{8\pi G\rho}}.
+\end{equation}
+Since the best-studied objects in the Universe were those in our own Solar System, and these have mean densities that don't exceed that of water by more than a factor of about five, and since the rest of the Universe seems to be filled with stars that look somewhat similar to the Sun, then eqn~(7) would only be likely to be satisfied by an object with radius of more than an astronomical unit, the distance from the Earth to the Sun. No normal stars were thought to be this big. Thus, it didn't seem as if eqn~(7) would hold.\footnote{As we shall see later, it is possible to have compact objects such as neutron stars which have enormous densities. This only became possible to understand after the development of quantum mechanics.}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig0_6.tex}
+  \caption{Diagram (not to scale) showing how the distance to the Sun can be estimated by measuring the angle between the Sun and the half-Moon. The distances are given in A.U. The calculation relies on an estimate of the distance to the Moon which can be estimated from measurements of lunar parallax.}
+  \label{fig:0.6}
+\end{figure}
+
+\begin{tcolorbox}[colback=gray!10, colframe=gray!40, boxrule=0.5pt, title=\textbf{Earth and Sun Reference Data}, coltitle=black, colbacktitle=gray!20]
+\textbf{The Earth} $\oplus$: \quad Mass: $M_{\oplus} = 5.97 \times 10^{24}\,\mathrm{kg}$, \quad Radius: $R_{\oplus} = 6.378 \times 10^{6}\,\mathrm{m}$.\\[4pt]
+\textbf{The Sun} $\odot$: \quad Mass: $M_{\odot} = 1.99 \times 10^{30}\,\mathrm{kg}$, \quad Radius: $R_{\odot} = 6.96 \times 10^{8}\,\mathrm{m}$.\\[6pt]
+\hspace*{1em}$\dfrac{M_{\odot}}{M_{\oplus}} = 3.33 \times 10^5, \qquad \dfrac{R_{\odot}}{R_{\oplus}} = 1.09 \times 10^2.$
+\end{tcolorbox}
+
+Because $\vec{g}$ points inwards to any point mass $M$ at the origin, we deduce that the integral of $\vec{g}$ over any spherical surface $S$ of radius $R$ surrounding the origin is
+\begin{equation}
+  \int_S \vec{g}\cdot\dd\vec{S} = -\frac{GM}{R^2}\cdot 4\pi R^2 = -4\pi GM.
+\end{equation}
+The divergence theorem is a result from vector calculus and says that the left-hand side of this equation, a surface integral of the flux of the vector $\vec{g}$ out of the surface, can be rewritten as an integral over the volume of the divergence of $\vec{g}$, written as $\vec{\nabla}\cdot\vec{g}$. Hence, we have
+\begin{equation}
+  \int_S \vec{g}\cdot\dd\vec{S} = \int_V \vec{\nabla}\cdot\vec{g}\,\dd V,
+\end{equation}
+where here the volume element $\dd V = \dd^3 r$, i.e.\ the gravitational flux out of a surface is equal to the integral of the divergence of the gravitational field inside the volume enclosed by the surface. From this, we can deduce that\footnote{The Dirac delta function $\delta(x)$ is a function localized at the origin and which has integral unity. It is the perfect model of a localized particle, and is used here to fix the point mass $M$ at the origin. We have written a three-dimensional delta function $\delta(\vec{r}) \equiv \delta(x)\delta(y)\delta(z)$, often denoted $\delta^{(3)}(\vec{x})$. The integral of a $d$-dimensional Dirac delta function $\delta^{(d)}(\vec{x})$ is given by $\int \dd^d x\,\delta^{(d)}(\vec{x}) = 1$ and it is defined by $\int \dd^d x\,f(\vec{x})\delta^{(d)}(\vec{x}) = f(0)$.}
+\begin{equation}
+  \vec{\nabla}\cdot\vec{g} = -4\pi GM\,\delta(\vec{r}).
+\end{equation}
+The Newtonian results for a point mass can be generalized for the field due to a distribution of mass since Newtonian theory is linear.\footnote{An arbitrary distribution of mass can be written as an integral of point masses using $\rho(\vec{r}) \equiv \int \rho(\vec{r}')\delta(\vec{r}-\vec{r}')\,\dd^3 r'$. The integral form is $\int_S \vec{g}\cdot\dd\vec{S} = -4\pi GM$, where $M = \int \rho(\vec{r}')\,\dd^3 r'$ is the total mass enclosed inside the surface $S$ (Gauss' theorem for gravitational fields).} Thus, for example,
+\begin{equation}
+  \Phi(\vec{r}) = \int -\frac{G\rho(\vec{r}')}{|\vec{r}-\vec{r}'|}\,\dd^3 r'
+\end{equation}
+is the gravitational potential at position $\vec{r}$ from a distribution of mass with density $\rho(\vec{r}')$. The divergence of the gravitational field can be written (generally) as
+\begin{equation}
+  \vec{\nabla}\cdot\vec{g}(\vec{r}) = -4\pi G\rho(\vec{r}).
+\end{equation}
+Equivalently, this can be written using the gravitational potential $\Phi$, via $\vec{g} = -\vec{\nabla}\Phi$, to yield
+\begin{equation}
+  \nabla^2 \Phi = 4\pi G\rho,
+\end{equation}
+which is analogous to Poisson's equation in electrostatics.\footnote{In electrostatics, the force on charge $q$ is $\vec{F} = q\vec{E}$ where $\vec{E} = -\vec{\nabla}\phi$ is the electric field and $\phi$ is the electrostatic potential. Gauss' theorem for electrostatics is (in SI units) $\int_S \vec{E}\cdot\dd\vec{S} = Q/\epsilon_0$, where $Q$ is the charge enclosed by the surface $S$, $\vec{\nabla}\cdot\vec{E} = \rho/\epsilon_0$, and $\nabla^2 \phi = -\rho/\epsilon_0$ is Poisson's equation.}
+
+The dimensions of the gravitational potential $\Phi$ are $(\text{velocity})^2$ so one might wonder what happens when $|\Phi|$ becomes of the same order as $c^2$, where $c$ is the speed of light. This would be equivalent to the size of the gravitational potential energy $m|\Phi|$ of a mass $m$ becoming of the same order as the rest mass energy $mc^2$. This gives a rough criterion for when Newton's law of gravitation is likely to break down and the effects of general relativity to become extremely important. However, as we shall see in this book, the effects of general relativity can become significantly important, even before this point is reached.
+
+\begin{example}
+\begin{itemize}
+  \item Effects such as gravitational time dilation are certainly measurable, if not dramatic, on the surface of planet Earth (where $|\Phi| \ll c^2$) and are important in accurate operation of the global positioning system (GPS).
+  \item The orbit around the Sun of Mercury, the innermost planet in the Solar System, gives Mercury an orbital speed larger than that of any other planet (though at $47\,\mathrm{km\,s^{-1}}$ it's less than $0.0002c$ and so you wouldn't have thought relativistic effects would be that important). Its orbit axes slightly precess around, by about $575$ arcseconds per century, and most of this (about $532$ arcseconds per century) is due to the gravitational effects of other bodies in the Solar System, perfectly calculable by Newtonian gravity. However, despite careful calculations, a discrepancy\footnote{Carlyle may have said that `Our Theory of Gravitation is as good as perfect\dots' in the quote that opened the chapter, but this discrepancy turned out to be rather significant!} of about $43$ arcseconds per century stubbornly resisted explanation until Einstein's general relativity came to the rescue.
+\end{itemize}
+\end{example}
+
+\section{Who is this book for?}
+
+As with our earlier book on quantum field theory, our imagined reader is an amateur. We have written this book for someone wanting to learn general relativity without (at least initially) joining the ranks of professional relativists; but (s)he is gifted, possessing a curious and adaptable mind and willing to embark on a significant intellectual challenge; (s)he has abundant curiosity about the physical world, a basic grounding in undergraduate physics, and a desire to be told an entertaining and intellectually stimulating story, but will not feel patronized if a few mathematical niceties are spelled out in detail. We appreciate that some readers want to get to the physical predictions of the theory as quickly as possible as their primary aim is understanding what the Universe is actually like. Others will have more interest in the mathematical structure of the theory; such readers will want to know more about how some more advanced geometrical formalism can yield additional insights. We have tried to cater for both types of readers and have designed the book so that it is possible to dip in and out of sections that may be more or less to a reader's taste, though we recommend all beginners to persevere with at least the first three chapters.
+
+The book is structured as follows. We begin in Part~I with an introduction to the geometry of flat spacetime, reviewing special relativity and setting up the mathematics of the metric. Part~II introduces the mathematics of curvature and sets up the physics of general relativity and finishes with the Einstein field equation. Part~III applies these ideas to the Universe and studies various models used in cosmology. Part~IV turns to smaller structures inside the Universe: stars, black holes and their orbits. Part~V contains a more formal treatment of geometry which may be of more interest to those with more mathematical inclinations. Part~VI considers general relativity as a type of field theory and examines how one might link the ideas in our best theory of gravitation to our most successful theories of quantum fields. Before we get going, we will say a few words about units.
+
+\section{Units in this book}
+
+\begin{note}
+It is certainly not necessary to read the book in order. In fact, we would recommend skipping several sections on a first reading. Boxes like this one are intended to allow you to navigate a path through the text.
+\end{note}
+
+Most readers will be familiar with SI units and we will begin the book using them. However, once we get going, we will switch over to what are known as \textbf{geometrized units} in which we set $G = c = 1$.\footnote{The reader will be let in gently to geometrized units. We will not begin to set $c = 1$ until Chapter~2, and will not set $G = 1$ as well until Part~III. In addition, Appendix~B contains a summary of the units we use to discuss electromagnetism, along with a summary of useful notation.} This has the great advantage of simplifying equations into more memorable forms since they will no longer be encumbered with unnecessary factors of $c$ and $G$ whose presence, to the experts, is `obvious'. It of course has the great disadvantage of creating some confusion whenever a numerical result is needed, but after a bit of practice this does become second nature. Because of the potential confusion for newcomers to the field, we will frequently translate back to SI units (which we will tend to call `real-world' units) when we need to. Here is an explanation of how to translate between the two systems.
+
+\begin{example}
+Conversion factors to convert from quantities expressed in real-world units into geometrized units can be computed by noting that the dimension\footnote{We denote dimension of length by $\mathsf{L}$, time by $\mathsf{T}$ and mass by $\mathsf{M}$.} of $c$ is $\mathsf{L}/\mathsf{T}$ in the real world, while the dimension of $G/c^2$ is $\mathsf{L}/\mathsf{M}$. To convert a quantity with real-world dimension time into geometrized units, multiply by $c$. To convert a quantity with real-world dimension mass multiply by $G/c^2$. Both of these quantities then have units of length in the geometrized system.
+\end{example}
+
+The generalized version of the above argument says that if a quantity has units $\mathsf{L}^n\mathsf{T}^m\mathsf{M}^p$ in the real world, then it has units $\mathsf{L}^{n+m+p}$ in the geometrized system and the conversion factor is $c^m(G/c^2)^p$. Table~\ref{tab:0.1} gives some examples.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Conversion factors between real-world (SI) and geometrized units.}
+  \label{tab:0.1}
+  \begin{tabular}{llll}
+    \toprule
+    Quantity & real world & geometrized & conversion \\
+    \midrule
+    Length & $\mathsf{L}$ & $\mathsf{L}$ & $1$ \\
+    Time & $\mathsf{T}$ & $\mathsf{L}$ & $c$ \\
+    Mass & $\mathsf{M}$ & $\mathsf{L}$ & $G/c^2$ \\
+    Velocity & $\mathsf{L}\mathsf{T}^{-1}$ & $1$ & $c^{-1}$ \\
+    Energy & $\mathsf{L}^2\mathsf{T}^{-2}\mathsf{M}$ & $\mathsf{L}$ & $G/c^4$ \\
+    Energy density & $\mathsf{L}^{-1}\mathsf{T}^{-2}\mathsf{M}$ & $\mathsf{L}^{-2}$ & $G/c^4$ \\
+    Mass density & $\mathsf{L}^{-3}\mathsf{M}$ & $\mathsf{L}^{-2}$ & $G/c^2$ \\
+    Pressure & $\mathsf{L}^{-1}\mathsf{T}^{-2}\mathsf{M}$ & $\mathsf{L}^{-2}$ & $G/c^4$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+If you want to convert equations from geometrized units into real-world units, simply multiply each quantity in the table by its respective conversion factor.
+
+\begin{example}
+In geometrized units, the Einstein equation is $\bm{G} = 8\pi\bm{T}$, where $\bm{G}$ and $\bm{T}$ are tensors that we will define later in the book (and should not be confused with the gravitational constant $G$ and temperature $T$). The left-hand side of the Einstein equation has units $\mathsf{L}^{-2}$, and the right-hand side has units of energy density ($\mathsf{L}^{-1}\mathsf{T}^{-2}\mathsf{M}$). The left-hand side is multiplied by unity; the right by $G/c^4$ and we obtain
+\begin{equation}
+  \bm{G} = \frac{8\pi G}{c^4}\bm{T} \quad (\text{real world}).
+\end{equation}
+\end{example}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Show using Newtonian theory that the escape velocity from the surface of a star of mass $M$ and radius $r$ is $v_{\mathrm{esc}} = \sqrt{2GM/r} = \sqrt{2|\Phi|}$. Show that the condition $v_{\mathrm{esc}} = c$ will occur if $r = 2GM/c^2$, which is known as the Schwarzschild radius.
+\end{exercise}
+
+\begin{exercise}
+Estimate the surface gravity $g$ and the escape velocity $v_{\mathrm{esc}}$ for (i) the surface of the Earth ($R_{\oplus} = 6.378 \times 10^6\,\mathrm{m}$, $M_{\oplus} = 5.97 \times 10^{24}\,\mathrm{kg}$), (ii) the surface of the Sun ($R_{\odot} = 6.96 \times 10^8\,\mathrm{m}$, $M_{\odot} = 1.99 \times 10^{30}\,\mathrm{kg}$), and (iii) the surface of a $1.4M_{\odot}$ neutron star with radius $10\,\mathrm{km}$.
+\end{exercise}
+
+\begin{exercise}
+Evaluate the tidal force (the difference in gravitational forces from one end [head] to the other [feet]) on a $1.8\,\mathrm{m}$ tall human being (i) standing on the Earth, (ii) at the Schwarzschild radius of a $3M_{\odot}$ black hole with her body aligned in a radial direction, and (iii) the same as (ii) but for a $10^6 M_{\odot}$ black hole.
+\end{exercise}

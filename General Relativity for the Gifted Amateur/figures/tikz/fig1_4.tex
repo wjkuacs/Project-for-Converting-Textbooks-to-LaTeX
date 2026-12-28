@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Future & past cones
+  \fill[blue!10, opacity=0.75] (0,0) -- (-1.35, 1.65) arc (180:360:1.35 and 0.32) -- cycle;
+  \fill[blue!6, opacity=0.75] (0,0) -- (-1.35, -1.65) arc (180:360:1.35 and 0.32) -- cycle;
+  \draw[thick, blue!60!black] (-1.35, 1.65) -- (1.35, -1.65) (1.35, 1.65) -- (-1.35, -1.65);
+  \draw[thick, blue!60!black] (0, 1.65) ellipse (1.35 and 0.32);
+  \draw[dashed, blue!60!black, thin] (1.35, -1.65) arc (0:180:1.35 and 0.32);
+  \draw[thick, blue!60!black] (-1.35, -1.65) arc (180:360:1.35 and 0.32);
+  % Time axis on left
+  \draw[thick, ->] (-1.85, -1.65) -- (-1.85, 1.65) node[midway, left, rotate=90, anchor=south] {time};
+  % Labels
+  \node[font=\scriptsize] at (0, 1.15) {$\Delta s^2 < 0$};
+  \node[font=\scriptsize] at (0, -1.15) {$\Delta s^2 < 0$};
+  \node[left, font=\scriptsize] at (-0.62, 0) {$\Delta s^2 > 0$};
+  \node[right, font=\scriptsize] at (0.62, 0) {$\Delta s^2 > 0$};
+  \draw[thin, ->] (1.58, 0.72) -- (0.72, 0.78);
+  \node[right, font=\scriptsize] at (1.58, 0.72) {$\Delta s^2 = 0$};
+\end{tikzpicture}

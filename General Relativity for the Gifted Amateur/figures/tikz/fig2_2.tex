@@ -1,0 +1,27 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Top: coordinate-free vector X from A to B
+  \begin{scope}[shift={(0, 2.25)}]
+    \coordinate (A) at (0, 0);
+    \coordinate (B) at (1.15, 1.45);
+    \fill[black] (A) circle (0.055) node[left] {$\mathcal{A}$};
+    \fill[black] (B) circle (0.055) node[right] {$\mathcal{B}$};
+    \draw[thick, blue!70!black,
+      postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=5pt]}}}]
+      (A) -- (B) node[midway, above left, black] {$\bm{X}$};
+  \end{scope}
+
+  % Bottom: decomposed into basis vectors
+  \begin{scope}[shift={(0, 0)}]
+    \coordinate (O) at (0, 0);
+    \coordinate (P) at (1.15, 1.45);
+    \coordinate (Px) at (1.15, 0);
+    \draw[thick, ->] (O) -- (Px) node[midway, below] {$X^x \bm{e}_x$};
+    \draw[thick, ->] (Px) -- (P) node[midway, right] {$X^y \bm{e}_y$};
+    \draw[thick, blue!70!black,
+      postaction={decorate},
+      decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=5pt]}}}]
+      (O) -- (P) node[midway, above left, black] {$\bm{X}$};
+    \fill[black] (O) circle (0.055) (P) circle (0.055);
+  \end{scope}
+\end{tikzpicture}

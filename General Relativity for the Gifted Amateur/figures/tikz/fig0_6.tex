@@ -1,0 +1,35 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Right triangle vertices: Moon (M) at (0,1.5), Earth (E) at (0,0), Sun (S) at (3.6,1.5)
+  \coordinate (M) at (0, 1.55);
+  \coordinate (E) at (0, 0);
+  \coordinate (S) at (3.6, 1.55);
+
+  % Triangle lines
+  \draw[thick] (E) -- (M) node[midway, left, font=\scriptsize, rotate=90, anchor=south] {$0.00257$};
+  \draw[thick] (M) -- (S) node[midway, above, font=\scriptsize] {$1$};
+  \draw[thick] (E) -- (S);
+
+  % Half-Moon at M (left half shaded, right half white lit by Sun)
+  \fill[white] (M) circle (0.30);
+  \begin{scope}
+    \clip (M) circle (0.30);
+    \fill[black] ($(M)+(-0.30,-0.30)$) rectangle ($(M)+(0,0.30)$);
+  \end{scope}
+  \draw[thick] (M) circle (0.30);
+  \node[above=0.34cm, font=\scriptsize] at (M) {MOON};
+
+  % Earth at E
+  \filldraw[fill=blue!15, draw=black, thick] (E) circle (0.30);
+  \node[font=\small] at (E) {E};
+
+  % Sun at S with rays
+  \filldraw[fill=yellow!35, draw=black, thick] (S) circle (0.32);
+  \node[font=\small] at (S) {S};
+  \foreach \ang in {0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340} {
+    \draw[thin] ($(S)+(\ang:0.38)$) -- ($(S)+(\ang:0.56)$);
+  }
+
+  % Angle label at Earth
+  \draw[thin] ($(E)+(90:0.48)$) arc (90:23.3:0.48);
+  \node[font=\tiny, anchor=south west] at ($(E)+(0.12, 0.42)$) {$89.853^\circ$};
+\end{tikzpicture}

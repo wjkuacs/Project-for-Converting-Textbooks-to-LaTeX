@@ -1,0 +1,149 @@
+\documentclass[lang=en,11pt,normal,color=blue]{elegantbook}
+
+\title{General Relativity for the Gifted Amateur}
+\author{Tom Lancaster \and Stephen J. Blundell}
+\date{2025}
+\version{1.0}
+\extrainfo{Oxford University Press · ISBN 978-0-19-286740-7 · DOI: 10.1093/oso/9780192867407.001.0001}
+\cover{figures/cover.jpg}
+
+% Standard mathematics, physics, and graphics packages
+\usepackage{amsmath,amssymb,amsfonts,bm,mathrsfs,extarrows,mathtools}
+\usepackage{booktabs}
+\usepackage{array,multirow,longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{
+  arrows.meta,positioning,shapes.arrows,shapes.geometric,calc,
+  decorations.markings,decorations.pathmorphing,bending,patterns,
+  angles,quotes,backgrounds,fit,intersections
+}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\graphicspath{{figures/}}
+
+\allowdisplaybreaks[2]
+
+% Common relativity & differential geometry macros
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\const}{\mathrm{const}}
+
+\begin{document}
+
+\maketitle
+\frontmatter
+
+\tableofcontents
+
+\include{chapters/preface}
+
+\mainmatter
+
+% ============================================================
+% Chapter 0: Overture (PDF p.18-27)
+% ============================================================
+\setcounter{chapter}{-1}
+\include{chapters/ch00}
+
+% ============================================================
+% Part I: Geometry and mechanics in flat spacetime (PDF p.28-83)
+% ============================================================
+\part{Geometry and mechanics in flat spacetime}
+\include{chapters/ch01} % Special relativity (PDF p.29-38)
+\include{chapters/ch02} % Vectors in flat spacetime (PDF p.39-52)
+\include{chapters/ch03} % Coordinates (PDF p.53-59)
+\include{chapters/ch04} % Linear slot machines (PDF p.60-72)
+\include{chapters/ch05} % The metric (PDF p.73-83)
+
+% ============================================================
+% Part II: Curvature and general relativity (PDF p.84-173)
+% ============================================================
+% \part{Curvature and general relativity}
+% \include{chapters/ch06} % Finding a theory of gravitation (PDF p.85-97)
+% \include{chapters/ch07} % Parallel lines and the covariant derivative (PDF p.98-107)
+% \include{chapters/ch08} % Free fall and geodesics (PDF p.108-117)
+% \include{chapters/ch09} % Geodesic equations and connection coefficients (PDF p.118-124)
+% \include{chapters/ch10} % Making measurements in relativity (PDF p.125-136)
+% \include{chapters/ch11} % Riemann curvature and the Ricci tensor (PDF p.137-147)
+% \include{chapters/ch12} % The energy-momentum tensor (PDF p.148-157)
+% \include{chapters/ch13} % The gravitational field equations (PDF p.158-167)
+% \include{chapters/ch14} % The triumphs of general relativity (PDF p.168-173)
+
+% ============================================================
+% Part III: Cosmology (PDF p.174-233)
+% ============================================================
+% \part{Cosmology}
+% \include{chapters/ch15} % An introduction to cosmology (PDF p.175-185)
+% \include{chapters/ch16} % Robertson-Walker spaces (PDF p.186-197)
+% \include{chapters/ch17} % The Friedmann equations (PDF p.198-204)
+% \include{chapters/ch18} % Universes of the past and future (PDF p.205-217)
+% \include{chapters/ch19} % Causality, infinity, and horizons (PDF p.218-233)
+
+% ============================================================
+% Part IV: Orbits, stars, and black holes (PDF p.234-323)
+% ============================================================
+% \part{Orbits, stars, and black holes}
+% \include{chapters/ch20} % Newtonian orbits (PDF p.235-245)
+% \include{chapters/ch21} % The Schwarzschild geometry (PDF p.246-253)
+% \include{chapters/ch22} % Motion in the Schwarzschild geometry (PDF p.254-262)
+% \include{chapters/ch23} % Orbits in the Schwarzschild geometry (PDF p.263-270)
+% \include{chapters/ch24} % Photons in the Schwarzschild geometry (PDF p.271-278)
+% \include{chapters/ch25} % Black holes (PDF p.279-288)
+% \include{chapters/ch26} % Black-hole singularities (PDF p.289-296)
+% \include{chapters/ch27} % Kruskal-Szekeres coordinates (PDF p.297-305)
+% \include{chapters/ch28} % Hawking radiation (PDF p.306-313)
+% \include{chapters/ch29} % Charged and rotating black holes (PDF p.314-323)
+
+% ============================================================
+% Part V: Geometry (PDF p.324-427)
+% ============================================================
+% \part{Geometry}
+% \include{chapters/ch30} % Classical curvature (PDF p.325-338)
+% \include{chapters/ch31} % A reintroduction to geometry (PDF p.339-350)
+% \include{chapters/ch32} % Differential forms (PDF p.351-356)
+% \include{chapters/ch33} % Exterior and Lie derivatives (PDF p.357-367)
+% \include{chapters/ch34} % Geometry of the connection (PDF p.368-379)
+% \include{chapters/ch35} % Riemann curvature revisited (PDF p.380-390)
+% \include{chapters/ch36} % Cartan's method (PDF p.391-402)
+% \include{chapters/ch37} % Duality and the volume form (PDF p.403-413)
+% \include{chapters/ch38} % Forms, chains, and Stokes' theorem (PDF p.414-427)
+
+% ============================================================
+% Part VI: Classical and quantum fields (PDF p.428-570)
+% ============================================================
+% \part{Classical and quantum fields}
+% \include{chapters/ch39} % Fluids as dry water (PDF p.429-444)
+% \include{chapters/ch40} % Lagrangian field theory (PDF p.445-461)
+% \include{chapters/ch41} % Inflation (PDF p.462-469)
+% \include{chapters/ch42} % The electromagnetic field (PDF p.470-483)
+% \include{chapters/ch43} % Charge conservation and the Bianchi identity (PDF p.484-492)
+% \include{chapters/ch44} % Gauge fields (PDF p.493-501)
+% \include{chapters/ch45} % Weak gravitational fields (PDF p.502-510)
+% \include{chapters/ch46} % Gravitational waves (PDF p.511-528)
+% \include{chapters/ch47} % The properties of gravitons (PDF p.529-536)
+% \include{chapters/ch48} % Higher dimensional spacetime (PDF p.537-543)
+% \include{chapters/ch49} % From classical to quantum gravity (PDF p.544-563)
+% \include{chapters/ch50} % The Big-Bang singularity (PDF p.564-570)
+
+% ============================================================
+% Appendices & Backmatter (PDF p.571-641)
+% ============================================================
+\appendix
+% \include{chapters/appA} % Further reading (PDF p.571-578)
+% \include{chapters/appB} % Conventions and notation (PDF p.579-581)
+% \include{chapters/appC} % Manifolds and bundles (PDF p.582-597)
+% \include{chapters/appD} % Embedding (PDF p.598-603)
+% \include{chapters/appE} % Answers to selected problems (PDF p.604-630)
+
+\backmatter
+% \include{chapters/index} % Index (PDF p.631-641)
+
+\end{document}

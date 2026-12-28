@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Cones
+  \fill[blue!8, opacity=0.7] (0,0) -- (-1.35, 1.65) arc (180:360:1.35 and 0.30) -- cycle;
+  \fill[blue!5, opacity=0.7] (0,0) -- (-1.35, -1.65) arc (180:360:1.35 and 0.30) -- cycle;
+  \draw[thick, blue!60!black] (-1.35, 1.65) -- (1.35, -1.65) (1.35, 1.65) -- (-1.35, -1.65);
+  \draw[thick, blue!60!black] (0, 1.65) ellipse (1.35 and 0.30);
+  \draw[dashed, blue!60!black, thin] (1.35, -1.65) arc (0:180:1.35 and 0.30);
+  \draw[thick, blue!60!black] (-1.35, -1.65) arc (180:360:1.35 and 0.30);
+  % Axes
+  \draw[thick, ->] (0, -1.85) -- (0, 2.35) node[above] {$t$};
+  \draw[thick, ->] (-1.55, 0.12) -- (1.85, -0.14) node[right] {$x$};
+  \draw[thick, ->] (-0.95, -0.68) -- (1.15, 0.82) node[right] {$y$};
+  % Timelike worldline through the origin
+  \draw[very thick, red!70!black] plot[smooth, tension=0.6]
+    coordinates {(-0.75, -2.05) (-0.52, -1.25) (-0.18, -0.52) (0, 0) (0.28, 0.85) (0.52, 1.55) (0.78, 2.15)};
+  \fill[black] (0,0) circle (0.055);
+\end{tikzpicture}

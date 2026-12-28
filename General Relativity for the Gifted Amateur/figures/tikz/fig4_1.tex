@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Curved Earth arc
+  \draw[very thick] (-0.35, -0.35) arc (145:100:4.6);
+  \fill[gray!18] (-0.35, -0.35) arc (145:100:4.6) -- ++(0,-0.28) arc (100:145:4.32) -- cycle;
+  % Points: Oxford and Durham
+  \coordinate (Oxf) at (128:4.6);
+  \coordinate (Dur) at (110:4.6);
+  % Shift origin so it sits nicely
+  \begin{scope}[shift={(3.0, -3.5)}]
+    \fill[black] (128:4.6) circle (0.06) node[left, font=\tiny] {OXFORD};
+    \fill[black] (110:4.6) circle (0.06) node[below right, font=\tiny] {DURHAM};
+    % Tangent arrow due North from Oxford
+    \draw[very thick, blue!70!black, ->] (128:4.6) -- ++(38:1.55);
+    \node[rotate=28, font=\small, gray!50!black] at (119:4.1) {Planet EARTH};
+  \end{scope}
+\end{tikzpicture}

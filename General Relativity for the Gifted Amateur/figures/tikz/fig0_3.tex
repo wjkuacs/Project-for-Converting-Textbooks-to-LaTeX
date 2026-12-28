@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\footnotesize]
+  % Helper macro for a small light cone at (#1,#2) tilted by #3 degrees
+  \newcommand{\smallcone}[3]{%
+    \begin{scope}[shift={(#1,#2)}, rotate=#3, scale=0.42]
+      \fill[blue!8] (0,0) -- (-1,1.15) arc (180:360:1 and 0.24) -- cycle;
+      \fill[blue!5] (0,0) -- (-1,-1.15) arc (180:360:1 and 0.24) -- cycle;
+      \draw[blue!65!black, thin] (-1,1.15) -- (1,-1.15) (1,1.15) -- (-1,-1.15);
+      \draw[blue!65!black, thin] (0,1.15) ellipse (1 and 0.24);
+      \draw[blue!65!black, dashed, very thin] (1,-1.15) arc (0:180:1 and 0.24);
+      \draw[blue!65!black, thin] (-1,-1.15) arc (180:360:1 and 0.24);
+    \end{scope}%
+  }
+
+  % (a) Flat spacetime
+  \node[anchor=north west, font=\small] at (-0.85, 3.98) {(a)};
+  \foreach \ix in {0, 1.35, 2.70} {
+    \foreach \iy in {0, 1.45, 2.90} {
+      \smallcone{\ix}{\iy}{0}
+    }
+  }
+
+  % (b) Curved spacetime
+  \node[anchor=north west, font=\small] at (4.25, 3.98) {(b)};
+  \smallcone{5.10}{2.90}{22}
+  \smallcone{6.45}{2.90}{-14}
+  \smallcone{7.80}{2.90}{12}
+  \smallcone{5.10}{1.45}{-18}
+  \smallcone{6.45}{1.45}{16}
+  \smallcone{7.80}{1.45}{-24}
+  \smallcone{5.10}{0.00}{15}
+  \smallcone{6.45}{0.00}{-20}
+  \smallcone{7.80}{0.00}{10}
+\end{tikzpicture}

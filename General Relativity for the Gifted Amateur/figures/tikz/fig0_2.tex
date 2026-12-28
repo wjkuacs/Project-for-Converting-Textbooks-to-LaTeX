@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Future cone fill
+  \fill[blue!10, opacity=0.7] (0,0) -- (-1.65, 2.05) arc (180:360:1.65 and 0.38) -- cycle;
+  % Past cone fill
+  \fill[blue!6, opacity=0.7] (0,0) -- (-1.65, -2.05) arc (180:360:1.65 and 0.38) -- cycle;
+  % Cone walls
+  \draw[thick, blue!60!black] (0,0) -- (1.65, 2.05) (0,0) -- (-1.65, 2.05);
+  \draw[thick, blue!60!black] (0,0) -- (1.65, -2.05) (0,0) -- (-1.65, -2.05);
+  % Top ellipse
+  \draw[thick, blue!60!black] (0, 2.05) ellipse (1.65 and 0.38);
+  % Bottom ellipse (back dashed)
+  \draw[dashed, blue!60!black, thin] (1.65, -2.05) arc (0:180:1.65 and 0.38);
+  \draw[thick, blue!60!black] (-1.65, -2.05) arc (180:360:1.65 and 0.38);
+  % Time axis on left
+  \draw[thick, ->] (-2.25, -2.2) -- (-2.25, 2.2) node[midway, left, rotate=90, anchor=south] {time};
+  % Spatial axes x, y on right
+  \draw[thick, ->] (1.95, 0.25) -- (2.90, 0.0) node[right] {$x$};
+  \draw[thick, ->] (1.95, 0.25) -- (2.55, 0.78) node[right] {$y$};
+  % Equation label
+  \node[anchor=south west, font=\scriptsize] at (1.15, 2.18) {$\sqrt{x^2 + y^2 + z^2} = c|t|$};
+  % Origin
+  \fill[red!70!black] (0,0) circle (0.055);
+\end{tikzpicture}

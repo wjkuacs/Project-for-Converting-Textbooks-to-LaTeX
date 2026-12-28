@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Sphere
+  \draw[thick] (0,0) circle (1.65);
+  % Two shaded lunes / strips of angle alpha_1
+  \fill[gray!28, opacity=0.75] (0, 1.65) to[bend left=22] (0, -1.65) to[bend right=55] (0, 1.65);
+  \fill[gray!28, opacity=0.75] (0, 1.65) to[bend right=22] (0, -1.65) to[bend left=55] (0, 1.65);
+  % Great circles
+  \draw[thick] (0, 1.65) to[bend left=22] (0, -1.65);
+  \draw[thick] (0, 1.65) to[bend right=22] (0, -1.65);
+  \draw[thick] (0, 1.65) to[bend left=55] (0, -1.65);
+  \draw[thick] (0, 1.65) to[bend right=55] (0, -1.65);
+  \draw[dashed, gray!60!black, thin] (1.65,0) arc (0:180:1.65 and 0.35);
+  \draw[gray!60!black, thin] (-1.65,0) arc (180:360:1.65 and 0.35);
+  % Spherical triangle A highlight
+  \fill[blue!18] (-0.42, 0.92) to[bend right=12] (0.42, 0.92) to[bend left=10] (0, 1.65) -- cycle;
+  \node[font=\scriptsize] at (0, 1.15) {$A$};
+  \node[font=\scriptsize, anchor=north] at (0, 0.85) {$\alpha_1$};
+\end{tikzpicture}

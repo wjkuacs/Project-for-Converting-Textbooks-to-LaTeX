@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Spacelike 3-space plane of U
+  \draw[thick, fill=gray!10] (-0.95, -0.35) -- (1.85, -0.35) -- (2.35, 0.55) -- (-0.45, 0.55) -- cycle;
+  \node[font=\scriptsize, anchor=south west] at (-0.82, -0.30) {Spacelike three-space of U};
+  % Origin
+  \coordinate (O) at (0.30, 0.12);
+  \fill[black] (O) circle (0.055);
+  % u vector
+  \draw[very thick, ->] (O) -- (0.30, 1.95) node[above] {$\bm{u}$};
+  % v_rel vector
+  \draw[very thick, blue!70!black, ->] (O) -- (1.55, 0.12) node[right, black] {$\bm{v}_{\mathrm{rel}}$};
+  % v/gamma vector
+  \draw[very thick, red!70!black, ->] (O) -- (1.55, 1.95) node[above, black] {$\bm{v}/\gamma$};
+  % Dotted completion lines
+  \draw[dotted, thick] (0.30, 1.95) -- (1.55, 1.95) -- (1.55, 0.12);
+\end{tikzpicture}

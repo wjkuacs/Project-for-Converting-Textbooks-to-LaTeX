@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Flattened 3D space plane
+  \coordinate (X) at (-1.85, -0.05);
+  \coordinate (Y) at (0.85, -1.55);
+  \coordinate (Z) at (1.35, 0.72);
+  \fill[gray!14] (X) -- (Y) -- (Z) -- cycle;
+  \draw[dotted, thin] (X) -- (Y) -- (Z) -- cycle;
+  % Spatial axes
+  \draw[thick, ->] (0,0) -- (X) node[left] {$x$};
+  \draw[thick, ->] (0,0) -- (Y) node[below right] {$y$};
+  \draw[thick, ->] (0,0) -- (Z) node[right] {$z$};
+  % Time axis
+  \draw[thick, ->] (0, -1.25) -- (0, 1.85) node[above] {$t$};
+  % Photon worldline (dashed)
+  \draw[thick, dashed, blue!70!black, ->] (-1.45, -1.45) -- (1.45, 1.45) node[above right, black] {$\gamma$};
+\end{tikzpicture}

@@ -1,0 +1,716 @@
+\chapter{Vectors in flat spacetime}
+
+\begin{quote}
+\itshape
+Whether 'tis nobler in the mind to suffer\\
+The slings and arrows of outrageous fortune,\\
+Or to take Arms against a Sea of troubles \dots\\
+\normalfont\hfill --- William Shakespeare (1564--1616), \emph{Hamlet} (Act III, Scene I)
+\end{quote}
+
+In special relativity, we are dealing with \textbf{flat spacetime} because gravity is ignored. Let's consider what kind of physical quantities might exist in such a spacetime (see Fig.~\ref{fig:2.1}). The first type we might think of is a \textbf{scalar}. A scalar is simply a number, and takes the same value in every inertial frame. It is thus said to be \textbf{Lorentz invariant}. Examples of scalars include the electric charge and rest mass of a particle.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_1.tex}
+  \caption{We can't draw spacetime very accurately since it has $3+1$ dimensions, but here is an attempt. In this diagram, the three spatial dimensions have been flattened, unceremoniously, into a plane (shaded). The path of a photon ($\gamma$) is also shown.}
+  \label{fig:2.1}
+\end{figure}
+
+The second type of quantity is the subject of this chapter: a \textbf{vector}. This quantity can be thought of \emph{geometrically} as an arrow in spacetime. However, we might also wish to choose a particular reference frame and describe the \emph{components} of this vector with respect to a particular basis. To do this we will need to specify a \emph{coordinate system} in which to work. Because we are dealing (for now) with flat spacetime, a choice of coordinates made in one part of spacetime will work throughout the whole of spacetime. As we shall see later, this rather convenient property will not work in a curved spacetime, and there our coordinates will generally only apply \emph{locally}. (In the same way, a local map of New York, printed on a two-dimensional sheet of paper, cannot be extended to the whole Earth because the planet is spherical.)
+
+\begin{example}
+We have seen that the basic currency of relativity is the \textbf{event}. Examples of events include the emission of a photon, receiving a photon, hearing a loud noise or being shot by an arrow. Events are witnessed and recorded by \textbf{observers}. The simplest class of events occurs directly at the point in space occupied by the observer carrying a clock. The observer assigns a time, as measured on their clock, to the event. Once we have coordinate frames at our disposal, we can record events that occur at different points in spacetime as well as the intervals that separate them. We record the events in terms of the position on the coordinate grid and the time on the clock at that position. Events can therefore be expressed in the coordinates\footnote{The convention used is to write the index as a superscript, i.e.\ it goes in the upstairs position. Keep an eye out for whether an index goes upstairs or downstairs because this will have a significance that we will explain later in this chapter.} of some frame
+\begin{equation}
+  x^\mu = (x^0, x^1, x^2, x^3) = (ct, x, y, z),
+  \label{eq:2.1}
+\end{equation}
+which will sometimes be written as $x^\mu = (ct, \vec{x})$, using the notion of the 3-vector $\vec{x}$ with spatial coordinates $x^i = (x, y, z)$, taken from the end of the alphabet. The location of an event in spacetime can be described by a 4-vector $\bm{x}$ considered as an arrow in spacetime (stretching, say, from the origin to the event). The particular coordinates $x^\mu$ relating to $\bm{x}$ depend on the basis chosen.\footnote{In other words, they depend on the reference frame used.}
+\end{example}
+
+\begin{note}
+\textbf{Note that in this chapter, and from now on unless otherwise indicated, we choose units such that $c = 1$.}
+\end{note}
+
+A vector isn't just any old collection of components. It is an object that has to transform appropriately under coordinate transformations.\footnote{A good counterexample is the two-component `shopping vector' that contains the price of fish and the price of bread in each component. If you approach the supermarket checkout with the trolley at $45^\circ$ to the vertical, you will soon discover that the prices of your shopping will not transform appropriately. To use the jargon introduced earlier, vectors have to transform \emph{covariantly} (see the discussion on page~3), and our `shopping vector' fails. It isn't a vector at all, just a couple of numbers surrounded by brackets.} In flat spacetime, 4-vectors are made from a timelike part and a spacelike part and are displayed in bold italics, so a position in spacetime is written as $\bm{x}$ where $\bm{x}$ has components $x^\mu = (t, \vec{x})$. Components for 4-vectors are given a Greek index, so for example $x^\mu$ where $\mu = 0, 1, 2, 3$. In the jargon, $x^0$ is the timelike component, $x^1, x^2$ and $x^3$ are the spacelike components. The spacelike components themselves form a 3-vector, whose components are given a Roman index such as $x^i$, where $i = 1, 2, 3$.
+
+\section{Vectors}
+
+In this chapter, we are going to consider the role of vectors in special relativity. We can think of a \textbf{vector} in special relativity as an arrow in spacetime. If we have two events at points $\mathcal{A}$ and $\mathcal{B}$ in flat spacetime, then we can define a vector\footnote{This makes it look like vectors and intervals are very similar, and so they are, at this stage. We'll see, however, that they lose this similarity when we start to look at curved spacetimes.} that points from $\mathcal{A}$ to $\mathcal{B}$ by
+\begin{equation}
+  \bm{X} = \mathcal{B} - \mathcal{A}.
+  \label{eq:2.2}
+\end{equation}
+Defined in this way, a vector lives independently of any coordinate system. The vector points from the event at point $\mathcal{A}$ to an event at $\mathcal{B}$, no matter what time and space coordinates we assign to the events (see Fig.~\ref{fig:2.2}). In order to express the vector in terms of coordinates, we need to define a set of \textbf{basis vectors} which we shall denote\footnote{The $\mu$ in $\bm{e}_\mu$ tells us which basis vector we're dealing with, rather than telling us which component of a vector we're talking about.} by $\bm{e}_\mu$.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_2.tex}
+  \caption{A vector $\bm{X}$ lives free of any coordinate system. We can, however, impose a coordinate system and express a vector in terms of basis vectors $\bm{e}_\mu$ and its components $X^\mu$.}
+  \label{fig:2.2}
+\end{figure}
+
+\begin{example}
+Old-fashioned 3-vectors in Euclidean three-dimensional space are written as
+\begin{equation}
+  \vec{a} = a^x \vec{e}_x + a^y \vec{e}_y + a^z \vec{e}_z.
+  \label{eq:2.3}
+\end{equation}
+Note that components are given upstairs indices, while basis vectors are given downstairs indices. As a result, the \textbf{scalar product} (or \textbf{dot product}) is written as
+\begin{equation}
+  \vec{a}\cdot\vec{b} = a^x b^x + a^y b^y + a^z b^z.
+  \label{eq:2.4}
+\end{equation}
+In a Cartesian coordinate system, the basis vectors are orthonormal, expressed as\footnote{We define the symbol $\delta_{ij}$ such that $\delta_{ij} = 1$ when $i = j$ and $\delta_{ij} = 0$ otherwise. It is known as the \textbf{Kronecker delta}.}
+\begin{equation}
+  \vec{e}_i \cdot \vec{e}_j = \delta_{ij}.
+  \label{eq:2.5}
+\end{equation}
+A useful trick to note is that components of a vector can be projected out, that is, they can be extracted using
+\begin{equation}
+  \vec{a}\cdot\vec{e}_x = a^x.
+  \label{eq:2.6}
+\end{equation}
+\end{example}
+
+By analogy with Example~2.2, a 4-vector in spacetime is written as
+\begin{equation}
+  \bm{X} = X^0 \bm{e}_0 + X^1 \bm{e}_1 + X^2 \bm{e}_2 + X^3 \bm{e}_3 = X^\mu \bm{e}_\mu,
+  \label{eq:2.7}
+\end{equation}
+where in the last equality we have used the \textbf{Einstein summation convention}, by which index variables (like $\mu$) repeated in both the upstairs and downstairs positions are assumed to be summed.
+
+\section{Coordinate transformations}
+
+Since vectors $\bm{X}$ exist independently of bases and coordinates, they can be expressed in different coordinate systems (see Fig.~\ref{fig:2.3}) via a different set of basis vectors\footnote{Although the prime is written on the subscript, the components $X^{\sigma'}$ and basis vectors $\bm{e}_{\sigma'}$ refer to a different coordinate system (the primed coordinate system) from that of $X^\mu$ and $\bm{e}_\mu$. Putting the prime on the indices, rather than on the variables themselves, might seem like an odd choice, but it will turn out to be very useful when we start dealing with more complicated equations.}
+\begin{equation}
+  \bm{X} = X^\mu \bm{e}_\mu = X^{\sigma'} \bm{e}_{\sigma'}.
+  \label{eq:2.8}
+\end{equation}
+Special relativity is based on the observation that the components of 4-vectors transform between inertial frames according to the Lorentz transformations
+\begin{equation}
+  X^{\mu'} = \Lambda^{\mu'}{}_\nu X^\nu,
+  \label{eq:2.9}
+\end{equation}
+where we represent the Lorentz transformations in component form using $\Lambda^{\mu'}{}_\nu$, which are functions of the relative velocity $v (= \beta)$ of the frames.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_3.tex}
+  \caption{The unprimed and primed coordinate system, showing just one spatial direction.}
+  \label{fig:2.3}
+\end{figure}
+
+\begin{example}
+The Lorentz transformation for the coordinates of an event in a frame $S$ and a frame $S'$ (moving relative to frame $S$ at speed $\beta$ along the $x$-axis) can be rewritten in matrix form as
+\begin{equation}
+  \begin{pmatrix} X^{0'} \\ X^{1'} \\ X^{2'} \\ X^{3'} \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \gamma & -\beta\gamma & 0 & 0 \\
+    -\beta\gamma & \gamma & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    0 & 0 & 0 & 1
+  \end{pmatrix}
+  \begin{pmatrix} X^0 \\ X^1 \\ X^2 \\ X^3 \end{pmatrix},
+  \label{eq:2.10}
+\end{equation}
+or for short as
+\begin{equation}
+  X^{\mu'} = \Lambda^{\mu'}{}_\nu X^\nu,
+  \label{eq:2.11}
+\end{equation}
+where $\Lambda^{\mu'}{}_\nu$ is the \textbf{Lorentz transformation matrix}. Here we have again used the Einstein summation convention, and the twice-repeated index which is assumed to be summed is $\nu$.\footnote{This equation can be written as $X^{\mu'} = \sum_\nu \Lambda^{\mu'}{}_\nu X^\nu$. Note that all the coordinate transformations we are considering are ones that preserve the origin, so that an event at $\vec{x} = 0$ and $t = 0$ in frame $S$ is mapped into $\vec{x}' = 0$ and $t' = 0$ in frame $S'$.}
+\end{example}
+
+An example of a vector is the infinitesimal translation $\dd\bm{x}$ which has components $\dd x^\nu$ in frame $S$. In frame $S'$, the components then change to $\dd x^{\mu'} = \Lambda^{\mu'}{}_\nu \dd x^\nu$. Noting how each component resembles a \textbf{differential} of a function $x^{\mu'}$, we recall that the ordinary rules of calculus also give us a rule for manipulating differentials that reads\footnote{This is an example of the famous relation for differentials $\dd f = \frac{\partial f}{\partial x}\dd x + \frac{\partial f}{\partial y}\dd y + \frac{\partial f}{\partial z}\dd z$, for a function $f(x,y,z)$.}
+\begin{equation}
+  \dd x^{\mu'} = \frac{\partial x^{\mu'}}{\partial x^\nu}\dd x^\nu.
+  \label{eq:2.12}
+\end{equation}
+Thus, we conclude that
+\begin{equation}
+  \Lambda^{\mu'}{}_\nu = \frac{\partial x^{\mu'}}{\partial x^\nu}.
+  \label{eq:2.13}
+\end{equation}
+Thus, transforming components from an unprimed to a primed frame uses this partial derivative which varies a coordinate in the primed frame with respect to a coordinate in the unprimed frame, keeping other coordinates in the unprimed frame fixed. We say that the components of vectors transform like differentials.\footnote{In this chapter, the only transformation we shall consider is the Lorentz transformation. It will turn out that this rule applies more generally to components of vectors although, as discussed in the next chapter, only to the position vector in special cases.}
+
+A key property of the Lorentz transformation is that it preserves the length of a vector, which is a quantity obtained by taking the scalar product of a vector with itself. The scalar product is a rule for combining vectors that we write
+\begin{equation}
+  \begin{aligned}
+    \bm{X}\cdot\bm{Y}
+    &= (X^\mu \bm{e}_\mu)\cdot(Y^\nu \bm{e}_\nu) \\
+    &= (\bm{e}_\mu\cdot\bm{e}_\nu) X^\mu Y^\nu.
+  \end{aligned}
+  \label{eq:2.14}
+\end{equation}
+The object $(\bm{e}_\mu\cdot\bm{e}_\nu)$ is a matrix giving a rule for combining vectors. In flat space, this matrix is defined to be $\eta_{\mu\nu} \equiv \bm{e}_\mu\cdot\bm{e}_\nu$ and written out in full as
+\begin{equation}
+  \eta_{\mu\nu} =
+  \begin{pmatrix}
+    -1 & 0 & 0 & 0 \\
+     0 & 1 & 0 & 0 \\
+     0 & 0 & 1 & 0 \\
+     0 & 0 & 0 & 1
+  \end{pmatrix}.
+  \label{eq:2.15}
+\end{equation}
+This matrix is called the \textbf{Minkowski metric tensor} or Minkowski metric, for short.\footnote{Some jargon: The \textbf{signature} of the metric tensor is the number of positive, negative or zero eigenvalues. Here, our metric is diagonal and so the eigenvalues can be read off very simply. The Minkowski metric tensor in eqn~\eqref{eq:2.15} has eigenvalues $-1, 1, 1$ and $1$ and so its signature can be written as $(3,1,0)$ (3 plusses, 1 minus, no zeros) or, more commonly, as $(-,+,+,+)$ (enumerating the signs of the eigenvalues). Positive definite metrics $(+,+,+,+)$ are called \textbf{Riemannian}. A \textbf{Lorentzian metric} has a signature of one minus and the rest plusses, such as $(-,+,+,+)$ as in eqn~\eqref{eq:2.15}, or one plus and the rest minuses, as in $(+,-,-,-)$. These latter metrics are known as \textbf{pseudo-Riemannian}.} The rule for combining two 4-vectors is, therefore,
+\begin{equation}
+  \begin{aligned}
+    \bm{X}\cdot\bm{Y}
+    &= \eta_{\mu\nu} X^\mu Y^\nu \\
+    &= -X^0 Y^0 + X^1 Y^1 + X^2 Y^2 + X^3 Y^3.
+  \end{aligned}
+  \label{eq:2.16}
+\end{equation}
+The minus sign in $\eta_{00}$ is chosen to fit with our definition of $\dd s^2$, so that we have $\dd s^2 = \dd\bm{x}\cdot\dd\bm{x}$ which, when written in terms of components, becomes $\dd s^2 = \eta_{\mu\nu}\dd x^\mu\dd x^\nu$.
+
+We can summarize the key expressions involving the Minkowski tensor as follows:
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\begin{align}
+  \eta_{\mu\nu} &= \bm{e}_\mu\cdot\bm{e}_\nu, \label{eq:2.17} \\
+  \bm{X}\cdot\bm{Y} &= \eta_{\mu\nu} X^\mu Y^\nu, \label{eq:2.18} \\
+  \dd s^2 &= \eta_{\mu\nu}\dd x^\mu\dd x^\nu. \label{eq:2.19}
+\end{align}
+\end{tcolorbox}
+
+Just as an interval $\dd s$ can be timelike, spacelike or null, we can classify a vector $\bm{X}$ in terms of its square $\bm{X}^2 = \bm{X}\cdot\bm{X}$ by saying
+\begin{equation}
+  \begin{aligned}
+    \text{Spacelike vector} &\qquad \bm{X}^2 > 0, \\
+    \text{Null vector}      &\qquad \bm{X}^2 = 0, \\
+    \text{Timelike vector}  &\qquad \bm{X}^2 < 0.
+  \end{aligned}
+  \label{eq:2.20}
+\end{equation}
+Consider a light cone (see Fig.~\ref{fig:2.4}) based at a point $\mathcal{P}$. Timelike vectors starting from $\mathcal{P}$ can only exist within the forward or backward light cones. Spacelike vectors exist outside of the light cones while null vectors lie on the light cones. Light cones are sometimes called \textbf{absolute surfaces} as they always allow us to separate intervals and vectors in this way.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_4.tex}
+  \caption{The anatomy of a light cone, showing timelike, spacelike and null vectors.}
+  \label{fig:2.4}
+\end{figure}
+
+\begin{example}
+The Lorentz transformation preserves the length of a vector, which is therefore a Lorentz invariant. This means that we can write
+\begin{equation}
+  \bm{X}\cdot\bm{X} = \eta_{\mu\nu} X^\mu X^\nu = \eta_{\mu'\nu'} X^{\mu'} X^{\nu'}.
+  \label{eq:2.21}
+\end{equation}
+However, this equation implies that
+\begin{equation}
+  \eta_{\mu'\nu'} X^{\mu'} X^{\nu'}
+  = \eta_{\mu'\nu'} (\Lambda^{\mu'}{}_\mu X^\mu)(\Lambda^{\nu'}{}_\nu X^\nu)
+  = \eta_{\mu\nu} X^\mu X^\nu,
+  \label{eq:2.22}
+\end{equation}
+which is true for any choice of $\bm{X}$ and hence
+\begin{equation}
+  \eta_{\mu'\nu'} \Lambda^{\mu'}{}_\mu \Lambda^{\nu'}{}_\nu = \eta_{\mu\nu}.
+  \label{eq:2.23}
+\end{equation}
+This identity can be used to then show for two different vectors that
+\begin{equation}
+  \bm{X}\cdot\bm{Y} = \eta_{\mu\nu} X^\mu Y^\nu = \eta_{\mu'\nu'} X^{\mu'} Y^{\nu'},
+  \label{eq:2.24}
+\end{equation}
+and hence the scalar product $\bm{X}\cdot\bm{Y}$ is Lorentz invariant. This will be very useful.
+\end{example}
+
+\begin{example}
+Vectors exist independently of any coordinate system. Therefore, the object $\bm{X} = X^\mu \bm{e}_\mu$ doesn't change as it is transformed. This allows us to work out how the basis vectors $\bm{e}_\mu$ themselves transform. We write the transformation
+\begin{equation}
+  \bm{e}_{\alpha'} = \Lambda^\mu{}_{\alpha'} \bm{e}_\mu,
+  \label{eq:2.25}
+\end{equation}
+by analogy with eqn~\eqref{eq:2.9}. In order for the vector $\bm{X}$ itself to be coordinate independent, the product of the transformations of the components $X^\mu$ and basis vectors $\bm{e}_\mu$ must yield the identity. That is to say that $\bm{X}$ can be written equivalently as
+\begin{equation}
+  \bm{X} = X^\mu \bm{e}_\mu = X^{\alpha'} \bm{e}_{\alpha'},
+  \label{eq:2.26}
+\end{equation}
+and application of eqns~\eqref{eq:2.9} and \eqref{eq:2.25} implies that\footnote{Note that, in these expressions full of components, we are free to reorder the terms for convenience.}
+\begin{equation}
+  \bm{X} = X^{\alpha'} \bm{e}_{\alpha'}
+  = (\Lambda^{\alpha'}{}_\mu X^\mu)(\Lambda^\nu{}_{\alpha'} \bm{e}_\nu)
+  = (\Lambda^{\alpha'}{}_\mu \Lambda^\nu{}_{\alpha'}) X^\mu \bm{e}_\nu
+  = X^\mu \bm{e}_\mu,
+  \label{eq:2.27}
+\end{equation}
+where the last equality relies on $\Lambda^{\alpha'}{}_\mu \Lambda^\nu{}_{\alpha'} = \delta^\nu{}_\mu$, the identity operation.\footnote{The symbol $\delta^\nu{}_\mu$ is another version of the Kronecker delta which is defined by $\delta^\nu{}_\mu = 1$ for $\mu = \nu$ and $0$ for $\mu \neq \nu$. This particular form of the Kronecker delta, with one index up and the other down, is needed for reasons that will be explored after we have considered tensors in Chapter~4 (see in particular Exercise~4.2).} Thus, we identify the inverse of the Lorentz transformation $\Lambda^{\alpha'}{}_\mu$ which we write
+\begin{equation}
+  (\Lambda^{\alpha'}{}_\mu)^{-1} = \Lambda^\mu{}_{\alpha'}.
+  \label{eq:2.28}
+\end{equation}
+To summarize: the inverse of the matrix $\Lambda^{\alpha'}{}_\mu$ is the matrix\footnote{You can check this is true using the matrix in eqn~\eqref{eq:2.10}, noting that the sign of the velocity $\beta = v$ is flipped in the inverse operation which transforms back from the primed frame to the unprimed frame.} $\Lambda^\mu{}_{\alpha'}$. We deduce that the basis vectors transform using the inverse of the Lorentz transformation used for the vector components. The key equations for identifying inverses are
+\begin{equation}
+  \Lambda^{\alpha'}{}_\beta \Lambda^\beta{}_{\gamma'} = \delta^{\alpha'}{}_{\gamma'}
+  \quad\text{and}\quad
+  \Lambda^\beta{}_{\alpha'} \Lambda^{\alpha'}{}_\gamma = \delta^\beta{}_\gamma.
+  \label{eq:2.29}
+\end{equation}
+\end{example}
+
+\begin{example}
+We saw earlier that the components of vectors, carrying an up index, transform like differentials. The rule for transforming objects with down indices, such as the basis vectors, is that they transform like derivatives
+\begin{equation}
+  \frac{\partial}{\partial y^{\alpha'}} = \left(\frac{\partial x^\mu}{\partial y^{\alpha'}}\right)\frac{\partial}{\partial x^\mu},
+  \label{eq:2.30}
+\end{equation}
+where the derivative involves varying a coordinate in the unprimed frame with respect to a coordinate in the primed frame, keeping other coordinates in the primed frame fixed. Thus, another down-indexed object, the gradient vector $\partial_\mu \phi \equiv \partial\phi/\partial x^\mu$ transforms as
+\begin{equation}
+  \frac{\partial\phi}{\partial x^{\mu'}} = \left(\frac{\partial x^\nu}{\partial x^{\mu'}}\right)\frac{\partial\phi}{\partial x^\nu}.
+  \label{eq:2.31}
+\end{equation}
+\end{example}
+
+The jargon is that $a^\mu$ transforms like a contravariant vector and $\partial\phi/\partial x^\mu \equiv \partial_\mu\phi$ transforms like a covariant vector,\footnote{These unfortunate terms are due to the mathematician James Joseph Sylvester (1814--1897). Both types of vectors transform in a `sensible', i.e.\ covariant, way, and we will retain this sense of the word `covariant' rather than using it to simply label one type of object and its transformation properties. Thus, we shall specify whether indices on a particular object are `upstairs' (like $a^\mu$) or `downstairs' (like $\partial_\mu$) and their transformation properties can then be deduced accordingly.} though we avoid these terms and just note that the component $a^\mu$ has its indices `upstairs' and $\partial_\mu\phi$ has them `downstairs' and they then transform accordingly. We can also construct the 4-vector analogue of $\vec{\nabla}^2$ using\footnote{We define $\partial^2$ as the scalar product $\eta^{\mu\nu}\partial_\mu\partial_\nu$ so that $\partial^2 = -\frac{\partial^2}{\partial t^2} + \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2} = -\frac{\partial^2}{\partial t^2} + \vec{\nabla}^2$. We will show in Chapter~4 (page~45) that $\eta^{\mu\nu}$ happens to be the same matrix as $\eta_{\mu\nu}$.} $\partial^2 = \eta^{\mu\nu}\partial_\mu\partial_\nu$, and this will turn out to be very useful in the theory of gravitational waves.
+
+In summary, we will insist that an object with indices in a downstairs position like $a_\mu$ transforms as
+\begin{equation}
+  a_{\mu'} = \Lambda^\nu{}_{\mu'} a_\nu,
+  \label{eq:2.32}
+\end{equation}
+where $\Lambda^\nu{}_{\mu'} \equiv (\partial x^\nu/\partial x^{\mu'})$ is the inverse of the Lorentz transformation matrix $\Lambda^{\mu'}{}_\nu$.
+
+It is a good moment to summarize some of our key results so far:
+\begin{itemize}
+  \item A vector $\bm{X}$ is an arrow in space. It can be written in components as $\bm{X} = X^\mu\bm{e}_\mu$. The components transform according to $X^{\mu'} = \Lambda^{\mu'}{}_\nu X^\nu$, in the same way as a differential $\dd x^\mu$.
+  \item The basis vectors have downstairs components and transform according to $\bm{e}_{\mu'} = \Lambda^\nu{}_{\mu'}\bm{e}_\nu$ (i.e.\ the inverse transformation), in the same way as a gradient $\partial_\mu = \partial/\partial x^\mu$.
+  \item The scalar product $\bm{X}\cdot\bm{Y} = \eta_{\mu\nu} X^\mu Y^\nu$ is Lorentz invariant.
+\end{itemize}
+
+\section{Examples of vectors}
+
+In ordinary Euclidean space we have vectors such as $\vec{r}$, the position vector, which is obviously an arrow in space, but also current density $\vec{J}$ and acceleration $\vec{a}$ which are also vectors but somehow live in different spaces. For spacetime vectors we have an analogous situation and some commonly used vectors are listed in Table~\ref{tab:2.1}, all of which transform appropriately under Lorentz transformations.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Commonly used 4-vectors. $^*$The position vector transforms correctly under Lorentz transformations, but does not transform correctly under general coordinate transformations (see Chapter~3).}
+  \label{tab:2.1}
+  \begin{tabular}{lll}
+    \toprule
+    Physical quantity & 4-vector $\bm{v}$ & Invariant $\bm{v}\cdot\bm{v}$ \\
+    \midrule
+    Interval & $\dd\bm{s}$ & $-\dd\tau^2$ \\
+    Position$^*$ & $\bm{x}$ & $-\tau^2$ \\
+    Velocity & $\bm{u} = \dd\bm{x}/\dd\tau$ & $-1$ \\
+    Momentum & $\bm{p} = m\bm{u}$ & $-m^2$ \\
+    Force & $\bm{f} = \dd\bm{p}/\dd\tau$ & $m^2|\vec{a}|^2$ \\
+    Acceleration & $\bm{a} = \dd\bm{u}/\dd\tau$ & $|\vec{a}|^2$ \\
+    Current & $\bm{J} = n_0\bm{u}$ & $-n_0^2$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{note}
+The position vector $x^\mu$ works fine in special relativity, but is the one vector in our list in Table~\ref{tab:2.1} which will not upgrade nicely to general relativity. We will still be able to work with infinitesimal displacements, such as $\dd x^\mu$. The other vectors in our list will still be extremely useful in general relativity.
+\end{note}
+
+\textbf{(a) Interval and position:} The first one in our list is our old friend the interval $\dd\bm{s}$. We can also define a spacetime position 4-vector $\bm{x}$ which is the non-infinitesimal version of the same thing. In coordinates, we could write $x^\mu = (t, \vec{x})$. As we have seen before, its invariant (the scalar product of itself with itself) is $\bm{x}\cdot\bm{x} = -t^2 + x^2 + y^2 + z^2 = -\tau^2$, where $\tau$ is the proper time.
+
+\textbf{(b) Velocity:} Next, let's try and find the velocity. It's tempting to write this as $\dd\bm{x}/\dd t$ with components $\dd x^\mu/\dd t = (1, \dd\vec{x}/\dd t)$ but this is not a 4-vector because it does not transform properly. You can see this easily by taking the scalar product of it with itself:
+\begin{equation}
+  \frac{\dd\bm{x}}{\dd t}\cdot\frac{\dd\bm{x}}{\dd t} = -1 + v^2 = -\frac{1}{\gamma^2},
+  \label{eq:2.33}
+\end{equation}
+where $v = |\dd\vec{x}/\dd t|$ is the magnitude of the 3-velocity. This clearly depends on which frame you are in and is not an invariant. The solution is to differentiate $\bm{x}$ not with respect to time $t$ but with respect to \emph{proper time} $\tau$. This gives us a velocity that is Lorentz covariant\footnote{That is, it does transform properly under Lorentz transformations.} defined by
+\begin{equation}
+  \bm{u} = \frac{\dd\bm{x}}{\dd\tau}.
+  \label{eq:2.34}
+\end{equation}
+
+\begin{note}
+\textbf{Velocity component trick:} from the velocity vector $\bm{u}$ with components $(u^0, u^i) = (\dd t/\dd\tau, \dd x^i/\dd\tau)$ we can extract a spatial part by saying
+\[
+  u^i = \frac{\dd x^i}{\dd\tau} = \frac{\dd x^i}{\dd t}\frac{\dd t}{\dd\tau} = v^i u^0.
+\]
+\end{note}
+
+The velocity vector can be thought of as being the \textbf{tangent} to the world line of a particle. Using the equation $\dd t/\dd\tau = \gamma$ from the last chapter, we can deduce that the velocity $\bm{u}$ has components\footnote{For a slow-moving object (i.e.\ slow compared to light speed) we have $\gamma \approx 1$ and this reduces to
+\begin{equation}
+  u^\mu \approx (1, \vec{v}). \label{eq:2.35}
+\end{equation}}
+\begin{equation}
+  u^\mu = \left(\frac{\dd t}{\dd\tau}, \frac{\dd x^i}{\dd\tau}\right) = \left(\gamma, \gamma\frac{\dd\vec{x}}{\dd t}\right) = (\gamma, \gamma\vec{v}).
+  \label{eq:2.36}
+\end{equation}
+The useful invariant is\footnote{Remember that massive particles, which we assume we're describing here, have timelike velocity vectors with negative $|\bm{u}|^2$, as we find.}
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\begin{equation}
+  \bm{u}\cdot\bm{u} = (\gamma, \gamma\vec{v})\cdot(\gamma, \gamma\vec{v}) = \gamma^2(-1 + v^2) = -1.
+  \label{eq:2.37}
+\end{equation}
+\end{tcolorbox}
+This latter expression, confirmed in the next example, is used in computations throughout the book.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_5.tex}
+  \caption{The velocities $\bm{u}$, $\bm{v}/\gamma$ and $\bm{v}_{\mathrm{rel}}$ in the reference frame of observer U.}
+  \label{fig:2.5}
+\end{figure}
+
+\begin{example}
+\textbf{Three examples to illustrate 4-vector velocity:}
+\begin{enumerate}
+  \item[(i)] Define the 4-vector velocity of an observer by $\bm{u}$. In the observer's rest frame, by definition, the 3-velocity is zero. The observer's time is then the proper time $x^0 = \tau$. As a result, the components of the 4-velocity in the observer's rest frame are $u^\mu = (1, 0, 0, 0)$. Since $\eta_{00} = -1$, we also have $\bm{u}^2 = \eta_{00} u^0 u^0 = -1$, as required.
+  \item[(ii)] Take any 4-vector $\bm{X}$. A useful result is that the timelike component of $\bm{X}$ in the observer's frame is then given by
+  \begin{equation}
+    X^0_{\mathrm{obs}} = -\bm{X}\cdot\bm{u},
+    \label{eq:2.38}
+  \end{equation}
+  where $\bm{u}$ describes the observer's 4-velocity. Why is this? The great thing about 4-vector dot products is if you work them out in one, easy frame, the result holds for all frames. So let's choose the observer's frame in which $u^\mu = (1, 0, 0, 0)$ and $X^\mu = (X^0_{\mathrm{obs}}, X^1_{\mathrm{obs}}, X^2_{\mathrm{obs}}, X^3_{\mathrm{obs}})$ and $\bm{X}\cdot\bm{u} = -X^0_{\mathrm{obs}}$ as required.
+  \item[(iii)] Two observers U and V have velocity 4-vectors $\bm{u}$ and $\bm{v}$. Let's move into U's frame of reference in which the velocities have components $u^\mu = (1, 0)$ and $v^\mu = (\gamma, \gamma\vec{v}_{\mathrm{rel}})$, where $\gamma = (1 - v_{\mathrm{rel}}^2)^{-1/2}$ is appropriate for the relative 3-velocity $\vec{v}_{\mathrm{rel}}$ between the two observers. There is an elegant geometrical construction we can make by looking at $v^\mu/\gamma = (1, \vec{v}_{\mathrm{rel}})$ which can be written as
+  \begin{equation}
+    \frac{\bm{v}}{\gamma} = \bm{u} + \bm{v}_{\mathrm{rel}},
+    \label{eq:2.39}
+  \end{equation}
+  where $\bm{v}_{\mathrm{rel}}$, which has components $(0, \vec{v}_{\mathrm{rel}})$, lies in the spacelike 3-space\footnote{Here spacelike 3-space simply means the parts of the space where vectors are written in terms of spacelike components $v^i$ with $i = 1, 2, 3$. Equation~\eqref{eq:2.39} can be checked by substituting in the components given in the example.} of observer U (see Fig.~\ref{fig:2.5}). This means that $\bm{u}\cdot\bm{v}_{\mathrm{rel}} = 0$ [since $u^\mu = (1, 0)$ and $v_{\mathrm{rel}}^\mu = (0, \vec{v}_{\mathrm{rel}})$]. Taking the scalar product of each side of eqn~\eqref{eq:2.39} with itself we have $-1/\gamma^2 = -1 + v_{\mathrm{rel}}^2$, or
+  \begin{equation}
+    \gamma = (1 - v_{\mathrm{rel}}^2)^{-\frac{1}{2}},
+    \label{eq:2.40}
+  \end{equation}
+  as might be expected. The point is that we can take the scalar product of eqn~\eqref{eq:2.39} with $\bm{u}$ to obtain
+  \begin{equation}
+    \bm{u}\cdot\bm{v} = -\gamma,
+    \label{eq:2.41}
+  \end{equation}
+  which is a useful result.
+\end{enumerate}
+\end{example}
+
+\textbf{(c) Momentum:} From the definition of velocity $\bm{u}$ it is a short step to the momentum $\bm{p} = m\bm{u}$ which has invariant $\bm{p}\cdot\bm{p} = -m^2$ and components $p^\mu = (\gamma m, \gamma m\vec{v}) = (E, \vec{p})$ using $E = \gamma m$ and $\vec{p} = \gamma m\vec{v}$.
+
+\begin{example}
+It's useful to remember that the 3-momentum $\vec{p} = \gamma m\vec{v}$ and energy $E = \gamma m$ are related via
+\begin{equation}
+  \vec{p} = E\vec{v}.
+  \label{eq:2.42}
+\end{equation}
+Hence, the 4-momentum $\bm{p} = m\bm{u}$ can also be written as
+\begin{equation}
+  p^\mu = (E, E v^x, E v^y, E v^z).
+  \label{eq:2.43}
+\end{equation}
+This is helpful as this expression also applies to massless particles such as the photon (whose velocity is a null vector). We therefore take this latter equation to be true for light, giving us an expression for the photon momentum.
+\end{example}
+
+\textbf{(d) Force:} Newton's second law may be written in terms of our new language as $\bm{f} = m\frac{\dd\bm{u}}{\dd\tau}$, or
+\begin{equation}
+  \bm{f} = \frac{\dd\bm{p}}{\dd\tau}.
+  \label{eq:2.44}
+\end{equation}
+Note that since $\bm{u}\cdot\bm{u} = -1$, the result of differentiation with respect to $\tau$ is
+\begin{equation}
+  \frac{\dd\bm{u}}{\dd\tau}\cdot\bm{u} + \bm{u}\cdot\frac{\dd\bm{u}}{\dd\tau} = 2\bm{u}\cdot\frac{\dd\bm{u}}{\dd\tau} = 0,
+  \label{eq:2.45}
+\end{equation}
+or equivalently $\bm{f}\cdot\bm{u} = 0$. That is, the 4-force is perpendicular to the 4-velocity.
+
+\begin{example}
+The condition $\bm{f}\cdot\bm{u} = 0$ provides a useful relation if we recall that $u^\mu = (\gamma, \gamma\vec{v})$. Writing $f^\mu = (f^0, \vec{f})$, the dot product $\bm{f}\cdot\bm{u}$ yields
+\[
+  (f^0, \vec{f})\cdot(\gamma, \gamma\vec{v}) = -\gamma f^0 + \gamma\vec{f}\cdot\vec{v} = 0,
+\]
+which implies
+\begin{equation}
+  f^0 = \vec{f}\cdot\vec{v}.
+  \label{eq:2.46}
+\end{equation}
+Writing out $\bm{f} = \frac{\dd\bm{p}}{\dd\tau}$ in components,
+\begin{equation}
+  f^\mu = \left(\frac{\dd t}{\dd\tau}\frac{\dd p^0}{\dd t}, \frac{\dd t}{\dd\tau}\frac{\dd p^i}{\dd t}\right),
+  \label{eq:2.47}
+\end{equation}
+and since $\dd t/\dd\tau = \gamma$, this simplifies to
+\begin{equation}
+  f^\mu = \gamma\left(\frac{\dd p^0}{\dd t}, \frac{\dd p^i}{\dd t}\right).
+  \label{eq:2.48}
+\end{equation}
+The 3-force $\vec{F}$ is $\vec{F} = \frac{\dd\vec{p}}{\dd t}$, and hence we deduce that
+\begin{equation}
+  f^\mu = (f^0, \gamma\vec{F}),
+  \label{eq:2.49}
+\end{equation}
+implying that $\vec{f} = \gamma\vec{F}$. Using eqn~\eqref{eq:2.46} we can write this as
+\begin{equation}
+  f^\mu = (\gamma\vec{F}\cdot\vec{v}, \gamma\vec{F}).
+  \label{eq:2.50}
+\end{equation}
+This result is consistent with the power dissipated being given by $\dd E/\dd t = \dd p^0/\dd t = \vec{F}\cdot\vec{v}$, familiar from classical mechanics.
+\end{example}
+
+Using $\bm{f} = m\frac{\dd\bm{u}}{\dd\tau}$, we can express Newton's first law in terms of the velocity 4-vector and the proper time as
+\begin{equation}
+  \frac{\dd\bm{u}}{\dd\tau} = 0, \quad\text{or in component form}\quad \frac{\dd u^\mu}{\dd\tau} = 0.
+  \label{eq:2.51}
+\end{equation}
+
+\textbf{(e) The acceleration}\footnote{It is often thought that special relativity cannot treat acceleration because it only deals with inertial frames. That is not the case. At each moment of time, an accelerating object can be thought of as in an instantaneous rest frame moving at speed $v$, but that speed varies along the trajectory.} is given by $\bm{a} = \frac{\dd\bm{u}}{\dd\tau}$, and has components $a^\mu = (a^0, \vec{a})$. From eqn~\eqref{eq:2.45}, we have
+\begin{equation}
+  \bm{a}\cdot\bm{u} = 0,
+  \label{eq:2.52}
+\end{equation}
+which implies $a^0 = 0$ in the rest frame of the observer [where $u^\mu = (1, 0, 0, 0)$]. This means that, in the observer's instantaneous rest frame,\footnote{In words: the acceleration as measured in the rest frame, $\dd\vec{v}/\dd t$, sometimes known as the \textbf{proper acceleration}, is found by evaluating the invariant $\bm{a}^2$, which gives precisely the square of this proper acceleration.}
+\begin{equation}
+  \bm{a}\cdot\bm{a} = \left(\frac{\dd\vec{v}}{\dd t}\right)^2 = |\vec{a}|^2.
+  \label{eq:2.53}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_6.tex}
+  \caption{The accelerated world line is a hyperbola.}
+  \label{fig:2.6}
+\end{figure}
+
+\begin{example}
+A body is subjected to uniform acceleration $g$ in its instantaneous rest frame and $g$ is applied along $x^1$. In the instantaneous rest frame we have equations of motion
+\begin{equation}
+  \frac{\dd t}{\dd\tau} = u^0, \quad \frac{\dd x^1}{\dd\tau} = u^1, \quad \frac{\dd u^0}{\dd\tau} = a^0, \quad \frac{\dd u^1}{\dd\tau} = a^1,
+  \label{eq:2.54}
+\end{equation}
+where $t = x^0$. Taking scalar products tells us three things:
+\begin{equation}
+  \bm{u}\cdot\bm{u} = -1, \quad \bm{u}\cdot\bm{a} = 0, \quad \bm{a}\cdot\bm{a} = g^2.
+  \label{eq:2.55}
+\end{equation}
+Solving,\footnote{The third scalar product in eqn~\eqref{eq:2.55} gives us $-a^0 a^0 + a^1 a^1 = g^2$ while the second one gives us $a^1 = (u^0/u^1)a^0$. Putting these together gives $(a^0)^2[-1 + (u^0/u^1)^2] = g^2$. Rearranging gives $a^0 = \frac{gu^1}{\sqrt{-u^1 u^1 + u^0 u^0}} = gu^1$ (using $-u^0 u^0 + u^1 u^1 = -1$ in the final step). The equation $a^1 = gu^0$ is produced similarly. The final hyperbolic solution comes from differentiating eqn~\eqref{eq:2.56} with respect to $\tau$ giving $\dd^2 u^0/\dd\tau^2 = g^2 u^0$ and $\dd^2 u^1/\dd\tau^2 = g^2 u^1$, and then choosing solutions so that at proper time $\tau = 0$ we have $t = 0$ and $x$ is non-zero.} we obtain
+\begin{equation}
+  a^0 = \frac{\dd u^0}{\dd\tau} = g u^1, \quad a^1 = \frac{\dd u^1}{\dd\tau} = g u^0.
+  \label{eq:2.56}
+\end{equation}
+The solutions to these equations are hyperbolic sines and cosines:
+\begin{equation}
+  t = \frac{1}{g}\sinh g\tau, \quad x = \frac{1}{g}\cosh g\tau.
+  \label{eq:2.57}
+\end{equation}
+We conclude that the accelerated world line is the \textbf{hyperbola} $x^2 - t^2 = g^{-2}$ (see Fig.~\ref{fig:2.6}). The velocity along the world line is
+\begin{equation}
+  u^0 = \frac{\dd t}{\dd\tau} = \cosh g\tau, \quad u^1 = \frac{\dd x^1}{\dd\tau} = \sinh g\tau,
+  \label{eq:2.58}
+\end{equation}
+which satisfies $\bm{u}\cdot\bm{u} = -u^0 u^0 + u^1 u^1 = -1$. The particle's 3-velocity is
+\begin{equation}
+  v = \frac{\dd x^1}{\dd t} = \frac{\dd x^1/\dd\tau}{\dd t/\dd\tau} = \tanh g\tau.
+  \label{eq:2.59}
+\end{equation}
+This never exceeds $v = 1$, but approaches it for $\tau = \pm\infty$. The 4-acceleration is
+\begin{equation}
+  a^0 = g\sinh g\tau, \quad a^1 = g\cosh g\tau,
+  \label{eq:2.60}
+\end{equation}
+and the magnitude is $|\bm{a}| = \sqrt{-(a^0)^2 + (a^1)^2} = g$. The 4-force required for this acceleration is given by $f^\mu = m a^\mu$.
+\end{example}
+
+\textbf{(f) Particle current:} This example refers to a cloud of particles. The \textbf{particle current} $\bm{J} = n_0\bm{u}$, where $n_0$ is the number density of particles in their rest frame and $\bm{u}$ is their velocity. In the rest frame of the particles, we can write $J^\mu = n_0(1, 0, 0, 0)$; in a general frame $J^\mu = \gamma n_0(1, \vec{u})$. The timelike component gives the number density $n$ [and in a general frame the density increases according to $n = \gamma n_0$ because of Lorentz contraction (Fig.~\ref{fig:2.7})]. The spacelike components give the flux of particles along that direction: e.g.\ $J^x = \gamma n_0 u^x = n u^x$ is the number of particles crossing the $yz$ plane in unit time.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_7.tex}
+  \caption{Length contraction increases the density of particles in a box owing to the shortening of the box length along the direction of travel.}
+  \label{fig:2.7}
+\end{figure}
+
+\section{Principle of least action}
+
+In the last section of this chapter, we shall show how some deep ideas in classical mechanics can be adapted for use in relativity. In contrast to using Newton's laws to work out how a system behaves, an alternative procedure was developed by the mathematician Joseph-Louis Lagrange (1736--1813) to derive equations of motion from a variational principle. Thus, rather than starting with Newton's laws, we start with Hamilton's (William Rowan Hamilton, 1805--1865) principle of least action, which we state below. The idea is to suppose that every mechanical system is characterized by a function called the \textbf{Lagrangian}, written\footnote{We have assumed one-dimensional motion for each of the particles in this expression. In three dimensions, we write $L(\vec{q}_1, \vec{q}_2, \ldots, \vec{q}_n, \dot{\vec{q}}_1, \dot{\vec{q}}_2, \ldots, \dot{\vec{q}}_n, t)$.} $L(q_1, q_2, \ldots, q_n, \dot{q}_1, \dot{q}_2, \ldots, \dot{q}_n, t)$, which is a function of the positions $q_i$ of each of the $n$ particles in the system, their velocities $v = \dd q_i/\dd t = \dot{q}_i$ and the time $t$. For simplicity we'll consider a single particle moving in one dimension, whose Lagrangian is then written $L(q, \dot{q}, t)$. Consider the trajectory of this particle as it travels from point $\mathcal{A}$ with coordinate $q(t_1)$ at time $t_1$ to a point $\mathcal{B}$ with coordinate $q(t_2)$ at time $t_2$. The \textbf{action} for this trajectory is defined to be
+\begin{equation}
+  S = \int_{t_1}^{t_2} \dd t\, L(q, \dot{q}, t).
+  \label{eq:2.61}
+\end{equation}
+That is, we evaluate the Lagrangian at each point along the trajectory and add these up in the integral. What \emph{is} the Lagrangian? In classical mechanics, Lagrange showed that it takes the form
+\begin{equation}
+  L = (\text{Kinetic energy}) - (\text{Potential energy}),
+  \label{eq:2.62}
+\end{equation}
+and we shall work this out in some particular cases in Example~2.11.
+
+\textbf{Hamilton's principle of least action} says that the action, when describing the motion that actually takes place subject to the laws of physics, takes an extremal value (i.e.\ a maximum, stationary or minimum value). That is, if we find the path $q(t)$ that extremizes the action, we have found the path the particle takes in travelling from $\mathcal{A}$ to $\mathcal{B}$. There are many possible paths, and some of these are drawn in Fig.~\ref{fig:2.8}. Finding the path that extremizes the action is a simple problem in the calculus of variations (see Section~1.4) and from that we can immediately conclude that the \textbf{equations of motion} governing the motion of any particle in the Universe, is given by plugging the Lagrangian into the \textbf{Euler--Lagrange equation}:
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\begin{equation}
+  \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{q}} = \frac{\partial L}{\partial q}.
+  \label{eq:2.63}
+\end{equation}
+\end{tcolorbox}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig2_8.tex}
+  \caption{Different trajectories with $\delta q(t_1) = \delta q(t_2) = 0$.}
+  \label{fig:2.8}
+\end{figure}
+
+If the motion is in several dimensions, and consequently described by several coordinates $x^i = (x^1, x^2, x^3, \ldots)$, we have an Euler--Lagrange equation for each coordinate, giving a set of equations of motion which are known as the \textbf{Euler--Lagrange equations}:
+\begin{equation}
+  \frac{\dd}{\dd t}\frac{\partial L}{\partial \dot{x}^i} = \frac{\partial L}{\partial x^i}.
+  \label{eq:2.64}
+\end{equation}
+A solution can then be found by solving the entire set of equations. For our purposes, the fact that the Euler--Lagrange equations pick out the extremal values of the action $S$ also makes them useful in a geometrical context. We now turn to some very simple examples and applications of this concept.
+
+\begin{example}
+\begin{itemize}
+  \item A free, non-relativistic particle has kinetic energy $\frac{1}{2}m\dot{x}^2$ and so has Lagrangian $L = \frac{1}{2}m\dot{x}^2$. The particle obeys the Euler--Lagrange equations and here this reduces to
+  \begin{equation}
+    0 = \frac{\partial L}{\partial x} - \frac{\dd}{\dd t}\frac{\partial L}{\partial\dot{x}} = 0 - \frac{\dd}{\dd t}(m\dot{x}),
+    \label{eq:2.65}
+  \end{equation}
+  and we obtain $\ddot{x} = 0$, implying that $\dot{x}$ is a constant of the motion.
+  \item Repeating this in three dimensions means the Lagrangian is $L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2)$ and we find that $\ddot{x} = \ddot{y} = \ddot{z} = 0$, implying that $\dot{x}, \dot{y}$ and $\dot{z}$ are each individually constant, and that $\vec{v} = (\dot{x}, \dot{y}, \dot{z})$ is a constant vector. We conclude that, in an inertial frame, free motion takes place with a velocity that is constant in magnitude and direction. This is known as the \textbf{law of inertia}.
+  \item For a particle in a potential $V(x)$ we have $L = \frac{1}{2}m\dot{x}^2 - V(x)$, and we obtain an equation of motion
+  \begin{equation}
+    m\ddot{x} = -\frac{\partial V}{\partial x},
+    \label{eq:2.66}
+  \end{equation}
+  which expresses Newton's second law.
+  \item For a simple harmonic oscillator, $V(x) = \frac{1}{2}kx^2$, and so $L = \frac{1}{2}mv^2 - \frac{1}{2}kx^2$, giving an equation of motion $m\ddot{x} = -kx$.
+  \item For Newtonian gravitation
+  \begin{equation}
+    L = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2 + \dot{z}^2) + \frac{GMm}{|\vec{r}|},
+    \label{eq:2.67}
+  \end{equation}
+  where $r^2 = x^2 + y^2 + z^2$. We derive equations of motion
+  \begin{equation}
+    \ddot{x} = -GM\frac{x}{r^3}, \quad \ddot{y} = -GM\frac{y}{r^3}, \quad \ddot{z} = -GM\frac{z}{r^3}.
+    \label{eq:2.68}
+  \end{equation}
+\end{itemize}
+\end{example}
+
+Hamilton's principle of least action is closely related to \textbf{Fermat's principle of least time}, the idea that light chooses a route that minimizes the travel time. This gives us a way of thinking about the Lagrangian for a relativistic particle in flat spacetime. We write the action as
+\begin{equation}
+  S = -m\int \dd\tau.
+  \label{eq:2.69}
+\end{equation}
+This is mass $m$ (which is an energy $mc^2$ if you put the factors of $c$ back in) multiplied by the path length in time. There is also a minus sign which expresses that when we minimize $S$ we maximize $\int\dd\tau$ (and we have already argued from the twin paradox that the straight-line path is the longest, not shortest path). As we shall see, these choices give us the correct dynamics. First note that since $\dd\tau = \dd t/\gamma$, eqn~\eqref{eq:2.69} gives us a very simple Lagrangian\footnote{Hence, $S = \int L\,\dd t = -m\int\dd\tau$ as required.}
+\begin{equation}
+  L = -\frac{m}{\gamma}.
+  \label{eq:2.70}
+\end{equation}
+More usefully for later discussion, we can rewrite the action in eqn~\eqref{eq:2.69} in terms of the components of the metric, so that
+\begin{equation}
+  S = -m\int\sqrt{-\dd s^2} = -m\int(-\eta_{\mu\nu}\dd x^\mu\dd x^\nu)^{\frac{1}{2}}.
+  \label{eq:2.71}
+\end{equation}
+
+\begin{example}
+We can show that the Lagrangian we have identified in eqn~\eqref{eq:2.70} makes sense by taking a non-relativistic limit for small velocities:
+\begin{equation}
+  L = -\frac{m}{\gamma} = -m\left[1 - \frac{1}{2}v^2 + \cdots\right] = -m + \frac{1}{2}mv^2 - \cdots.
+  \label{eq:2.72}
+\end{equation}
+Ignoring the constant $-m$, which vanishes as soon as we differentiate the Lagrangian, we have the Lagrangian $L = \frac{1}{2}mv^2$ for a free particle in Newtonian mechanics. Having passed this test, we realize that eqn~\eqref{eq:2.70} is a fully working Lagrangian for free particles in special relativity: $L = -m/\gamma = -m(1 - v^2)^{1/2}$. To analyse the mechanics of a system we need to deal with the forces that act on particles owing to the potential $V$ that they feel. In Newtonian physics, we would simply write $L = \frac{1}{2}mv^2 - V$. However, the role of the potential energy in relativity turns out to be more subtle and depends on which potential we are considering.
+\end{example}
+
+\begin{example}
+Inserting a potential $\Phi$ into the Lagrangian in eqn~\eqref{eq:2.72} would give $L = -m + \frac{1}{2}mv^2 - m\Phi + \cdots$, so that the action $S = \int L\,\dd t = -m\int\sqrt{-\dd s^2}$, and this would imply
+\begin{equation}
+  \sqrt{-\dd s^2} = \left(1 - \frac{1}{2}v^2 + \Phi\right)\dd t.
+  \label{eq:2.73}
+\end{equation}
+Hence, using $v^2 = (\dd x/\dd t)^2 + (\dd y/\dd t)^2 + (\dd z/\dd t)^2$ we have (to leading order)\footnote{That is, we write
+\begin{equation}
+  \begin{aligned}
+    \dd s^2 &= -\left[(1 + \Phi) - \frac{v^2}{2}\right]^2 \dd t^2 \\
+            &= -\left[(1 + \Phi)^2 - (1 + \Phi)v^2 + \frac{v^4}{4}\right]\dd t^2 \\
+            &= -\left[(1 + 2\Phi + \Phi^2) - v^2 - v^2\Phi + \frac{v^4}{4}\right]\dd t^2,
+  \end{aligned}
+  \label{eq:2.74}
+\end{equation}
+and drop higher order terms proportional to $\Phi^2$, $v^2\Phi$ and $v^4$.}
+\begin{equation}
+  \dd s^2 = -(1 + 2\Phi)\dd t^2 + \dd x^2 + \dd y^2 + \dd z^2.
+  \label{eq:2.75}
+\end{equation}
+This is our first hint that a gravitational potential can change the metric of spacetime. However, this expression has been obtained in a non-relativistic limit so one should exercise some caution.\footnote{The $v \ll c$ limit used in eqn~\eqref{eq:2.72} to derive eqn~\eqref{eq:2.75} means that this expression is only expected to work for timelike intervals close to the time axis, and so one might suspect that the spatial coordinates in eqn~\eqref{eq:2.75} might need tweaking due to the effects of the potential. That turns out to be the case (see eqn~5.22).}
+\end{example}
+
+This brings us on to a very important idea. In order to describe gravitation, Einstein did not simply put together a potential to contribute to a Lagrangian, but instead showed how gravitation changes the very properties of spacetime itself. This is done by having matter directly affect the metric and, by extension, the basic rules governing the intervals in spacetime. In general relativity, the action $S = -m\int(-\eta_{\mu\nu}\dd x^\mu\dd x^\nu)^{1/2}$ becomes
+\begin{equation}
+  S = -m\int(-g_{\mu\nu}\dd x^\mu\dd x^\nu)^{\frac{1}{2}},
+  \label{eq:2.76}
+\end{equation}
+where the gravitating sources determine the form of the metric $g_{\mu\nu}$ (which, as we shall see, can then be different from the flat spacetime metric $\eta_{\mu\nu}$).
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{itemize}
+  \item Vectors in special relativity are four-dimensional. Their components can be transformed by the Lorentz transformations, but scalar products are invariant.
+  \item The Minkowski metric tensor, with components $\eta_{\mu\nu}$, allows us to make scalar products in flat spacetime.
+  \item The relativistic action is given in terms of the interval $\dd s$.
+  \item The velocity vector is tangent to the world line of a particle.
+  \item An observer with 4-velocity $\bm{u}$ measures the timelike component of 4-vector $\bm{X}$ to be $-\bm{X}\cdot\bm{u}$.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Show that an observer travelling with velocity 4-vector $\bm{u}$ will deduce that, in their frame, the energy of a particle with 4-vector $\bm{p}$ is $E = -\bm{p}\cdot\bm{u}$.
+\end{exercise}
+
+\begin{exercise}
+Show that eqn~\eqref{eq:2.41} ($\bm{u}\cdot\bm{v} = -\gamma$) implies that
+\begin{equation}
+  \gamma = \gamma(\vec{u})\gamma(\vec{v})(1 - \vec{u}\cdot\vec{v}),
+  \label{eq:2.77}
+\end{equation}
+and that in the non-relativistic limit this reduces to $\vec{v}_{\mathrm{rel}} = \vec{u} - \vec{v}$ or $\vec{v}_{\mathrm{rel}} = \vec{v} - \vec{u}$. Interpret these results physically.
+\end{exercise}
+
+\begin{exercise}
+The momentum vector can be written in components as
+\begin{equation}
+  p^\mu = (E, \vec{p}).
+  \label{eq:2.78}
+\end{equation}
+We can define the same object with a downstairs index by $p_\mu = \eta_{\mu\nu} p^\nu$. Show that
+\begin{equation}
+  p_\mu = (-E, \vec{p}).
+  \label{eq:2.79}
+\end{equation}
+Show also that
+\begin{equation}
+  \bm{p}\cdot\bm{p} = \eta_{\mu\nu} p^\mu p^\nu = p_\nu p^\nu = -E^2 + p^2 = -m^2.
+  \label{eq:2.80}
+\end{equation}
+The gradient operator has components
+\begin{equation}
+  \partial_\mu = \left(\frac{\partial}{\partial t}, \vec{\nabla}\right).
+  \label{eq:2.81}
+\end{equation}
+Prove the following relations:
+\begin{enumerate}
+  \item[(i)] $\partial^\mu = (-\partial/\partial t, \vec{\nabla})$;
+  \item[(ii)] $\partial^2 = \partial_\mu\partial^\mu = -\partial^2/\partial t^2 + \vec{\nabla}^2$;
+  \item[(iii)] $\partial_\mu J^\mu = -\partial\rho/\partial t + \vec{\nabla}\cdot\vec{J}$;
+  \item[(iv)] $a_\mu u^\mu = 0$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+The Galaxy is about $10^5$ light years across and the most energetic cosmic rays known have energies of the order of $10^{19}\,\mathrm{eV}$. How long would it take a proton (rest mass $\approx 1\,\mathrm{GeV}$) with this energy to cross the Galaxy as measured in the rest frame of (i) the Galaxy and (ii) the proton?
+\end{exercise}
+
+\begin{exercise}
+In its rest frame, a particle of mass $m$ will have 4-vector $p^\mu = (m, 0, 0, 0)$. Using the Lorentz transformation on this 4-vector, find the energy and momentum of a particle in a frame moving so that the particle has speed $v$. Check that the original and transformed 4-vector components give the same invariant.
+\end{exercise}
+
+\begin{exercise}
+Use 4-vectors to show that an electron in free space cannot absorb a single photon.
+\end{exercise}
+
+\begin{exercise}
+Using the principle of least action, calculate the shape traced out by a hanging string.
+\end{exercise}
+
+\begin{exercise}
+The generalized momentum in Lagrangian mechanics is $\vec{p} = \partial L/\partial\vec{v}$. Show that with $L = -m/\gamma$, this yields $\vec{p} = m\gamma\vec{v}$.
+\end{exercise}
+
+\begin{exercise}
+The Hamiltonian $H$ in Lagrangian mechanics is given by $H = \vec{p}\cdot\vec{v} - L$ where $\vec{p}$ is the momentum and $\vec{v}$ is the velocity. Show that this agrees with $E = \gamma mc^2$.
+\end{exercise}

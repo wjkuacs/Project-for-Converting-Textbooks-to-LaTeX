@@ -1,0 +1,12 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Sphere outline
+  \shade[ball color=gray!12, opacity=0.85] (0,0) circle (1.55);
+  \draw[thick] (0,0) circle (1.55);
+  % Equator (subtle)
+  \draw[dashed, gray!60!black, thin] (1.55,0) arc (0:180:1.55 and 0.34);
+  \draw[gray!60!black, thin] (-1.55,0) arc (180:360:1.55 and 0.34);
+  % Circle of radius r on surface near upper right
+  \draw[thick, blue!70!black, fill=blue!12, fill opacity=0.55] (0.55, 0.85) ellipse (0.52 and 0.32);
+  \fill[black] (0.55, 0.85) circle (0.045);
+  \draw[thick, ->] (0.55, 0.85) -- (0.98, 1.02) node[midway, above left, font=\scriptsize, inner sep=1pt] {$r$};
+\end{tikzpicture}

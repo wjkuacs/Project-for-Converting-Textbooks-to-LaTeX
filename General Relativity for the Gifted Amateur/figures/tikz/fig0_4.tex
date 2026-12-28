@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Outer dashed circle
+  \draw[dotted, thick, gray!70!black] (0,0) circle (1.65);
+  % Central mass M
+  \fill[black] (0,0) circle (0.09);
+  \node[above] at (0, 0.14) {$M$};
+  % Field label
+  \node[above right, fill=white, inner sep=1pt] at (0.20, 0.25) {$\vec{g}(\vec{r})$};
+  % Inward radial arrows
+  \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+    \draw[thick, blue!65!black, ->] (\ang:1.58) -- (\ang:1.12);
+  }
+\end{tikzpicture}

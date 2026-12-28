@@ -1,0 +1,315 @@
+\chapter{Coordinates}
+
+\begin{quote}
+\itshape
+I'll put a girdle round about the earth in forty minutes\\
+\normalfont\hfill --- William Shakespeare, \emph{A Midsummer Night's Dream} (Act II, Scene I)
+\end{quote}
+
+Do we actually need coordinates? In many cases, we are better off not using them. Take a relation like the one that expresses Newton's second law:
+\begin{equation}
+  \bm{f} = \frac{\dd\bm{p}}{\dd\tau}.
+  \label{eq:3.1}
+\end{equation}
+This is a relationship between two vectors (arrows in spacetime) and holds irrespective of the coordinates chosen. Yes, you could choose a frame in which you can write $f^\mu = \dd p^\mu/\dd\tau$, but if you transform into a second frame which is rotating with respect to the first, then eqn~\eqref{eq:3.1} will emerge with extra terms (centrifugal and Coriolis forces) and will look a lot more complicated, even though the same physics is being described. It's much better, whenever possible, to stay above the fray and focus on a \textbf{coordinate-free approach} in which you only deal with statements expressed in purely geometrical terms.
+
+However, particular physical problems have a very nasty habit of requiring us to dive back into the murky world of coordinate systems. Sometimes, like Puck, we need to put a coordinate grid around the Earth. There are often occasions when we need coordinates to express the value quantities take in particular frames, or to allow us to explore a particular symmetry. Therefore, in this chapter, we develop a few ideas about coordinates and, for a start, we will need to define some terms: Euclidean space, Cartesian coordinates, coordinate and non-coordinate bases, and non-Euclidean space.
+
+\section{Coordinates in Euclidean space}
+
+\textbf{Euclidean space} is a set of points in $n$-dimensions in which the scalar product between two vectors $\bm{X}$ and $\bm{Y}$ is\footnote{That is to say that, employing the Einstein summation convention, the metric tensor $\delta_{\mu\nu}$ in the expression $\bm{X}\cdot\bm{Y} = \delta_{\mu\nu} X^\mu Y^\nu$ is the identity matrix. In three dimensions, we have therefore that
+\[
+  \delta_{\mu\nu} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\]} $\bm{X}\cdot\bm{Y} = \sum_\mu X^\mu Y^\mu$, so that the length of a vector $\bm{X}$ is $|\bm{X}| = \sqrt{\bm{X}\cdot\bm{X}} = \left(\sum_\mu X^\mu X^\mu\right)^{1/2}$ and the angle between $\bm{X}$ and $\bm{Y}$ is $\cos^{-1}(\bm{X}\cdot\bm{Y}/|\bm{X}||\bm{Y}|)$. In other words, it is the flat space you have been using all your life, equipped with geometric axioms that date back to Euclid's \emph{Elements} around 300~BC. Euclid focussed on the geometry of the plane ($n = 2$), showing that the sum of the internal angles in a triangle adds up to $180^\circ$ and so forth, and so we will also choose $n = 2$ for now.
+
+Euclidean space is most often described using \textbf{Cartesian coordinates}, an innovation of Ren\'e Descartes in 1637 and so, following his example, we describe any point in the plane using two numbers $x$ and $y$ that encode where on the Cartesian plane in Fig.~\ref{fig:3.1}(a) a particular point happens to lie. Of course, that's not the only way of describing the Euclidean plane. Polar coordinates\footnote{Polar coordinates are our first example of \textbf{curvilinear coordinates}, which are sets of coordinates where Pythagoras' theorem doesn't hold simply. That is, $s^2 \neq r^2 + \theta^2$.} are another option where the same point can be described by a distance $r$ from the origin and an angle $\theta$, as shown in Fig.~\ref{fig:3.1}(b).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_1.tex}
+  \caption{(a) The point $(x_0, y_0)$ in the Euclidean plane. (b) In polar coordinates, the same point is at $(r, \theta)$.}
+  \label{fig:3.1}
+\end{figure}
+
+These two sets of coordinates are related by the familiar equations
+\begin{equation}
+  x = r\cos\theta, \quad y = r\sin\theta, \quad r = (x^2 + y^2)^{\frac{1}{2}}, \quad \tan\theta = y/x.
+  \label{eq:3.2}
+\end{equation}
+To express the components of a vector $\bm{X} = X^\mu\bm{e}_\mu$ in terms of the new coordinates we can use the formula for coordinate transformations (eqn~2.11, reserved until now for Lorentz transformations)
+\begin{equation}
+  X^{\mu'} = \Lambda^{\mu'}{}_\nu X^\nu = \left(\frac{\partial x^{\mu'}}{\partial x^\nu}\right) X^\nu,
+  \label{eq:3.3}
+\end{equation}
+as demonstrated in the following example.
+
+\begin{example}
+We will consider the transformation between two-dimensional Cartesian coordinates and polar coordinates on the components of the infinitesimal-displacement vector $\dd\bm{x} = \dd x^\mu\bm{e}_\mu$ with components $\dd x^\mu$. For the unprimed coordinates we write $x^\mu = (x, y)$. For the primed coordinates we write $x^{\alpha'} = (r, \theta)$. The transformations are given by a matrix formed from the partial derivatives computed below:
+\begin{equation}
+  \begin{aligned}
+    \left(\frac{\partial x}{\partial r}\right)_\theta &= \cos\theta, &
+    \left(\frac{\partial y}{\partial r}\right)_\theta &= \sin\theta, \\
+    \left(\frac{\partial x}{\partial \theta}\right)_r &= -r\sin\theta, &
+    \left(\frac{\partial y}{\partial \theta}\right)_r &= r\cos\theta,
+  \end{aligned}
+  \label{eq:3.4}
+\end{equation}
+and
+\begin{equation}
+  \begin{aligned}
+    \left(\frac{\partial r}{\partial x}\right)_y &= \frac{x}{\sqrt{x^2 + y^2}}, &
+    \left(\frac{\partial r}{\partial y}\right)_x &= \frac{y}{\sqrt{x^2 + y^2}}, \\
+    \left(\frac{\partial \theta}{\partial x}\right)_y &= -\frac{y}{x^2 + y^2}, &
+    \left(\frac{\partial \theta}{\partial y}\right)_x &= \frac{x}{x^2 + y^2}.
+  \end{aligned}
+  \label{eq:3.5}
+\end{equation}
+We can write the derivatives in matrix form $\dd x^{\alpha'} = (\partial x^{\alpha'}/\partial x^\mu)\dd x^\mu$, which gives a transformation matrix
+\begin{equation}
+  \begin{aligned}
+    \begin{pmatrix} \dd r \\ \dd\theta \end{pmatrix}
+    &=
+    \begin{pmatrix}
+      \left(\dfrac{\partial r}{\partial x}\right)_y & \left(\dfrac{\partial r}{\partial y}\right)_x \\[8pt]
+      \left(\dfrac{\partial \theta}{\partial x}\right)_y & \left(\dfrac{\partial \theta}{\partial y}\right)_x
+    \end{pmatrix}
+    \begin{pmatrix} \dd x \\ \dd y \end{pmatrix} \\
+    &=
+    \begin{pmatrix}
+      \cos\theta & \sin\theta \\
+      -\dfrac{1}{r}\sin\theta & \dfrac{1}{r}\cos\theta
+    \end{pmatrix}
+    \begin{pmatrix} \dd x \\ \dd y \end{pmatrix},
+  \end{aligned}
+  \label{eq:3.6}
+\end{equation}
+where we have re-expressed the terms in the matrix using the plane polar coordinates.
+\end{example}
+
+Basis vectors transform the opposite way, as we found in eqn~2.25 which stated that
+\begin{equation}
+  \bm{e}_{\mu'} = \Lambda^\nu{}_{\mu'} \bm{e}_\nu = \left(\frac{\partial x^\nu}{\partial x^{\mu'}}\right)\bm{e}_\nu,
+  \label{eq:3.7}
+\end{equation}
+and we illustrate the use of this in the following example.
+
+\begin{example}
+Plugging our expressions for polar coordinates into eqn~\eqref{eq:3.7} gives
+\begin{equation}
+  \begin{aligned}
+    \bm{e}_r &= \Lambda^x{}_r\bm{e}_x + \Lambda^y{}_r\bm{e}_y = \left(\frac{\partial x}{\partial r}\right)_\theta \bm{e}_x + \left(\frac{\partial y}{\partial r}\right)_\theta \bm{e}_y = \cos\theta\,\bm{e}_x + \sin\theta\,\bm{e}_y, \\
+    \bm{e}_\theta &= \Lambda^x{}_\theta\bm{e}_x + \Lambda^y{}_\theta\bm{e}_y = \left(\frac{\partial x}{\partial \theta}\right)_r \bm{e}_x + \left(\frac{\partial y}{\partial \theta}\right)_r \bm{e}_y = -r\sin\theta\,\bm{e}_x + r\cos\theta\,\bm{e}_y.
+  \end{aligned}
+  \label{eq:3.8}
+\end{equation}
+We can also express these results as a matrix equation
+\begin{equation}
+  \begin{pmatrix} \bm{e}_r & \bm{e}_\theta \end{pmatrix}
+  =
+  \begin{pmatrix} \bm{e}_x & \bm{e}_y \end{pmatrix}
+  \begin{pmatrix}
+    \left(\dfrac{\partial x}{\partial r}\right)_\theta & \left(\dfrac{\partial x}{\partial \theta}\right)_r \\[8pt]
+    \left(\dfrac{\partial y}{\partial r}\right)_\theta & \left(\dfrac{\partial y}{\partial \theta}\right)_r
+  \end{pmatrix}.
+  \label{eq:3.9}
+\end{equation}
+\end{example}
+
+The method we have used hasn't produced the usual basis vectors that we might have expected. Elementary treatments of polar coordinates usually give \emph{normalized} basis vectors $\hat{\bm{e}}_r$ and $\hat{\bm{e}}_\theta$ given by
+\begin{equation}
+  \begin{aligned}
+    \hat{\bm{e}}_r &= \cos\theta\,\bm{e}_x + \sin\theta\,\bm{e}_y, \\
+    \hat{\bm{e}}_\theta &= -\sin\theta\,\bm{e}_x + \cos\theta\,\bm{e}_y.
+  \end{aligned}
+  \label{eq:3.10}
+\end{equation}
+The ones we have found (without the hats) have the disquieting feature that they are not all normalized. In fact
+\begin{equation}
+  \bm{e}_r\cdot\bm{e}_r = 1 \quad\text{and}\quad \bm{e}_\theta\cdot\bm{e}_\theta = r^2.
+  \label{eq:3.11}
+\end{equation}
+So $\bm{e}_r$ looks fine, but $\bm{e}_\theta$ grows the further out you go (see Fig.~\ref{fig:3.2}). We will show that this seemingly odd property is not a bug but a feature! It's actually exactly what you need. It's helpful for two reasons:
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_2.tex}
+  \caption{(a) The coordinate basis $\bm{e}_r$ and $\bm{e}_\theta$ has the feature that the basis vectors do not stay a uniform size. In particular, the length of $\bm{e}_\theta$ increases with the distance from the origin. (b) The non-coordinate basis $\hat{\bm{e}}_r$ and $\hat{\bm{e}}_\theta$ remain normalized.}
+  \label{fig:3.2}
+\end{figure}
+
+\begin{enumerate}
+  \item $\bm{e}_r$ and $\bm{e}_\theta$ were easy to derive. We just had to plug straight into eqn~2.25 ($\Lambda^\mu{}_{\alpha'}\bm{e}_\mu$) and out they popped.
+  \item More importantly, $\bm{e}_r$ and $\bm{e}_\theta$ form a \textbf{coordinate basis} (also known as a \textbf{holonomic basis}\footnote{The word holonomy comes from \emph{holo} (entire) + \emph{nomy} (law).}) whereas $\hat{\bm{e}}_r$ and $\hat{\bm{e}}_\theta$ form a \textbf{non-coordinate basis} (also known as an \textbf{anholonomic basis}). What does that mean? We will return to the notion of coordinate and non-coordinate bases later, but (loosely) the idea is to take a walk around a closed loop in your space and to see if you return to the starting point in the same geometric state as you started. In a coordinate basis, your basis vectors are truly independent and don't depend on each other. This means that they commute (in technical language, the Lie bracket $[\bm{e}_r, \bm{e}_\theta] = \bm{e}_r\bm{e}_\theta - \bm{e}_\theta\bm{e}_r = 0$) which means that you can make a closed path by travelling one unit along $\bm{e}_r$, one unit along $\bm{e}_\theta$, then \emph{minus} one unit along $\bm{e}_r$ and \emph{minus} one unit along $\bm{e}_\theta$ and you will get back to your starting point [see Fig.~\ref{fig:3.3}(a)]. This doesn't work if you use the normalized vectors (where $[\hat{\bm{e}}_r, \hat{\bm{e}}_\theta] \neq 0$) and you don't get back to your starting point [see Fig.~\ref{fig:3.3}(b)].
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig3_3.tex}
+  \caption{(a) With the coordinate basis, a closed loop ABCDE comes back to its starting point A=E. We now see the reason why $\bm{e}_\theta$ has to grow in length as $r$ increases (so that the path BC is longer than DA). (b) For the non-coordinate basis, you pay the price for having your basis vectors normalized and the closed path starting at A terminates at a different point E.}
+  \label{fig:3.3}
+\end{figure}
+
+\begin{note}
+This relationship between vectors and derivatives is explored in detail in Chapter~31. We return to non-coordinate bases in Chapter~10.
+\end{note}
+
+\begin{example}
+Consider a function $f(x^\mu)$ which assigns a number to any spacetime point $x^\mu$. Now consider a path through spacetime $x^\mu(\lambda)$ where $\lambda$ is a number between $0$ and $1$. Then $f(x^\mu(\lambda))$ represents a function of that path parameter, giving the value that $f$ takes for every spacetime point along the path. How does $f$ change with $\lambda$? That is given by the derivative of $f$ along the path, written as
+\begin{equation}
+  \frac{\dd f}{\dd\lambda} = \frac{\dd x^\mu}{\dd\lambda}\frac{\partial f}{\partial x^\mu}.
+  \label{eq:3.12}
+\end{equation}
+This is true for any function $f$, and so we could write in general that
+\begin{equation}
+  \frac{\dd}{\dd\lambda} = \frac{\dd x^\mu}{\dd\lambda}\frac{\partial}{\partial x^\mu}.
+  \label{eq:3.13}
+\end{equation}
+This expression looks a little like that of a vector $\bm{X} = X^\mu\bm{e}_\mu$, with $\dd x^\mu/\dd\lambda$ playing the role of the components of the vector and $\partial/\partial x^\mu$ playing the role of the basis vectors. Consequently, we shall identify $\partial/\partial x^\mu$ with $\bm{e}_\mu$, and so in our example of polar coordinates we would write
+\begin{equation}
+  \bm{e}_r = \frac{\partial}{\partial r} \quad\text{and}\quad \bm{e}_\theta = \frac{\partial}{\partial \theta}.
+  \label{eq:3.14}
+\end{equation}
+Using this trick, it is clear that these basis vectors commute ($[\bm{e}_r, \bm{e}_\theta] = 0$) and serve as a coordinate basis. If we had used the non-coordinate basis
+\begin{equation}
+  \hat{\bm{e}}_r = \frac{\partial}{\partial r} \quad\text{and}\quad \hat{\bm{e}}_\theta = \frac{1}{r}\frac{\partial}{\partial \theta},
+  \label{eq:3.15}
+\end{equation}
+then we would have found that they do not commute, since
+\begin{equation}
+  [\hat{\bm{e}}_r, \hat{\bm{e}}_\theta]f
+  = \frac{\partial}{\partial r}\left(\frac{1}{r}\frac{\partial f}{\partial\theta}\right) - \frac{1}{r}\frac{\partial}{\partial\theta}\frac{\partial f}{\partial r}
+  = -\frac{1}{r^2}\frac{\partial f}{\partial\theta}
+  = -\frac{\hat{\bm{e}}_\theta}{r}f,
+  \label{eq:3.16}
+\end{equation}
+and so $[\hat{\bm{e}}_r, \hat{\bm{e}}_\theta] = -\frac{1}{r^2}\frac{\partial}{\partial\theta} = -\frac{\hat{\bm{e}}_\theta}{r} \neq 0$.
+\end{example}
+
+\section{Farewell to the position vector}
+
+When we first encounter vectors as students, the simplest vector that we usually start with is the position (or displacement) vector $\bm{x} = x^\mu\bm{e}_\mu$. In Chapter~2, we found that the position vector does transform appropriately under Lorentz transformations, making it possible to use it in special relativity. However, from this point onwards we will not be using it in general relativity. The reason is that it does not, in general, transform according to our rule for coordinate transformations\footnote{We can see this in Example~3.1, where the matrix in eqn~\eqref{eq:3.6} does not allow us to transform between components $x^{\mu'} = (r, \theta)$ and $x^\alpha = (x, y)$.}
+\begin{equation}
+  X^{\mu'} = \frac{\partial x^{\mu'}}{\partial x^\nu} X^\nu.
+  \label{eq:3.17}
+\end{equation}
+The problem is that coordinates are related by a transformation of the form
+\begin{equation}
+  x^{\mu'} = A^{\mu'}{}_\nu x^\nu,
+  \label{eq:3.18}
+\end{equation}
+and in curved spacetime the coefficients $A^{\mu'}{}_\nu$ will depend on the coordinates $x^\nu$. It is only in the special case\footnote{In flat spacetime, as in special relativity, this condition holds and the displacement vector then presents no problem.} that $A^{\mu'}{}_\nu$ is independent of $x^\nu$ that we can write $\partial x^{\mu'}/\partial x^\nu = A^{\mu'}{}_\nu$ and eqn~\eqref{eq:3.17} will then hold for $X^\mu = x^\mu$. This will also work in the case of linear, homogeneous transformations, such as the Lorentz transformations or spatial rotations. Another way of seeing the same thing is to notice that in a curved spacetime a displacement vector is not very well defined; it may not even live in that space. For example, if we consider only the space describing the Earth's surface, then a displacement vector from New York to Tokyo will be an arrow that ploughs through the interior of the Earth. What is well defined though is a path from New York to Tokyo made up of lots of infinitesimal displacements which all can lie on the Earth's surface.
+
+As a result, we shall now drop the position vector $\bm{x}$ from our list of well-behaved vectors that transform appropriately, since the transformation we want to use is the one described by eqn~\eqref{eq:3.17}. However, we will still make use of the coordinates $x^\mu$ describing particular events in spacetime.\footnote{A good slogan to bear in mind is that `coordinates are not vectors'.} We might now be concerned that not having a displacement vector prevents us from defining a velocity vector, which was previously the derivative of $\bm{x}$ with respect to the proper time $\tau$. As we'll see in Chapter~7, this concern is unfounded as the velocity vector can be constructed geometrically from the tangent to the world line of a particle. In any case, as we have been explaining, the vector corresponding to an \emph{infinitesimal} displacement in spacetime does transform correctly.
+
+\section{Non-Euclidean space}
+
+\textbf{Non-Euclidean space} is any space which is not Euclidean, i.e.\ not equipped with the Euclidean metric with components $\delta_{\mu\nu}$ (so that $\dd s^2 = \delta_{\mu\nu}\dd x^\mu\dd x^\nu$). An example of a non-Euclidean space is the Minkowski spacetime of special relativity in which
+\begin{equation}
+  \dd s^2 = \eta_{\mu\nu}\dd x^\mu\dd x^\nu = -\dd t^2 + \dd x^2 + \dd y^2 + \dd z^2.
+  \label{eq:3.19}
+\end{equation}
+Minkowski space is known as a $(3+1)$-dimensional space (meaning events are described by three spatial coordinates and one time coordinate).
+
+One of the consequences of a non-Euclidean space is that some of Euclid's famous results don't always hold.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig3_4.tex}
+    \caption{A circle of radius $r$ on the surface of a sphere of radius $R$ (in a galaxy far, far away).}
+    \label{fig:3.4}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig3_5.tex}
+    \caption{A spherical triangle is constructed by three great circles. The sum of the internal angles, $\alpha_1 + \alpha_2 + \alpha_3$, is \emph{greater} than $\pi$.}
+    \label{fig:3.5}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+In two-dimensional Euclidean space, the circumference $C$ of a circle of radius $r$ is given by $C = 2\pi r$ and the internal angles in a triangle add up to $180^\circ$ (or $\pi$ radians). However, these results don't work on the surface of a sphere. The circumference of a circle of radius $r$ on the surface of a sphere of radius $R$ (see Fig.~\ref{fig:3.4}) is given by
+\begin{equation}
+  C = 2\pi r \operatorname{sinc}\frac{r}{R},
+  \label{eq:3.20}
+\end{equation}
+where $\operatorname{sinc} x = (\sin x)/x$, so $C \to 2\pi r$ when $r \ll R$. Moreover, from Girard's theorem,\footnote{Girard's theorem was originally written down by Thomas Harriot (1560--1621), who was also the first person to make a drawing of the Moon through a telescope, several months before Galileo, and worked out Snell's law of refraction nearly two decades before Snell, though six centuries after Ibn Sahl. Credit for first discovery is not always apportioned fairly!} the sum of the internal angles $\sum \alpha_i$ of a spherical triangle on the surface of a sphere (see Fig.~\ref{fig:3.5}) is given by
+\begin{equation}
+  \sum \alpha_i = \pi + \frac{A}{R^2},
+  \label{eq:3.21}
+\end{equation}
+where $A$ is the area of the triangle. Thus, the sum of the angles is greater than $\pi$, although if $A \ll R^2$ Euclid's result is good enough. These two results are proved in Exercises~3.3 and 3.4.
+\end{example}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{itemize}
+  \item Euclidean space uses a metric $\delta_{\mu\nu}$ and gives us the familiar results from Euclidean geometry. It can be described using a Cartesian coordinate system ($x, y, z$, etc.), but also by other coordinate systems (e.g.\ plane polar coordinates in two dimensions).
+  \item The basis vectors for another coordinate basis can be derived using a transformation from those from another coordinate basis (such as from Cartesian coordinates). These basis vectors are independent from one another so that they commute (their Lie bracket is zero). A non-coordinate basis does not have this property.
+  \item A non-Euclidean space has a non-Euclidean metric, but it can still be flat (i.e.\ not curved), and an example is the Minkowski space with metric $\eta_{\mu\nu}$.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Show that for polar coordinates in two dimensions
+\begin{equation}
+  \bm{e}_x = \frac{x}{r}\bm{e}_r - \frac{y}{r^2}\bm{e}_\theta,
+  \label{eq:3.22}
+\end{equation}
+and
+\begin{equation}
+  \bm{e}_y = \frac{y}{r}\bm{e}_r + \frac{x}{r^2}\bm{e}_\theta.
+  \label{eq:3.23}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+For plane polar coordinates, show that
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial \bm{e}_r}{\partial\theta} &= \frac{\bm{e}_\theta}{r}, &
+    \frac{\partial \bm{e}_\theta}{\partial\theta} &= -r\bm{e}_r, \\
+    \frac{\partial \bm{e}_r}{\partial r} &= 0, &
+    \frac{\partial \bm{e}_\theta}{\partial r} &= \frac{\bm{e}_\theta}{r}.
+  \end{aligned}
+  \label{eq:3.24}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Using simple geometry, prove eqn~\eqref{eq:3.20}. By defining the curvature $K = 1/R^2$ for the sphere, eqn~\eqref{eq:3.20} becomes $C = 2\pi r\operatorname{sinc}(r\sqrt{K})$. Hence, show that
+\begin{equation}
+  K = \lim_{r \to 0} \frac{3}{\pi r^3}(2\pi r - C),
+  \label{eq:3.25}
+\end{equation}
+and hence the curvature of a sphere can be calculated by comparing the circumference to $2\pi$ times the radius for circles of ever-decreasing size.
+\end{exercise}
+
+\begin{exercise}
+To prove Girard's theorem (i.e.\ to prove eqn~\eqref{eq:3.21}), Fig.~\ref{fig:3.6} may be helpful. Three great circles produce a spherical triangle of area $A$ but they also produce another spherical triangle on the other side of the sphere. Without loss of generality, you can take the radius of the sphere to be unity, so the total surface area is then $4\pi$. With two spherical triangles, the remaining area is then $4\pi - 2A$. That remaining area is made up of strips like the two shown shaded in Fig.~\ref{fig:3.6}. You should be able to argue that each of those strips has area $2\alpha_1 - A$. Putting that together, you should then be able to deduce that $\alpha_1 + \alpha_2 + \alpha_3 = \pi + A$ and hence prove the theorem.
+\end{exercise}
+
+\begin{center}
+  \input{figures/tikz/fig3_6.tex}
+  \captionof{figure}{Construction for the proof of Girard's theorem.}
+  \label{fig:3.6}
+\end{center}
+
+\begin{exercise}
+A transformation to a flat, uniformly rotating frame can be achieved via the transformation
+\begin{equation}
+  \begin{aligned}
+    t &= t', \\
+    x &= x'\cos\Omega t' - y'\sin\Omega t', \\
+    y &= x'\sin\Omega t' + y'\cos\Omega t', \\
+    z &= z',
+  \end{aligned}
+  \label{eq:3.26}
+\end{equation}
+where $\Omega$ is the angular speed of the rotation. What form does the Minkowski metric line element $\dd s^2 = \dd\bm{x}\cdot\dd\bm{x}$ take in this rotating frame?
+\end{exercise}

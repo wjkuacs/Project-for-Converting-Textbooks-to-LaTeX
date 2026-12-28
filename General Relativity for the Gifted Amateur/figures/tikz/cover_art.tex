@@ -1,0 +1,106 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings,shadings,calc}
+
+\definecolor{grDeep}{RGB}{10, 20, 46}
+\definecolor{grMid}{RGB}{18, 46, 92}
+\definecolor{grBlue}{RGB}{44, 108, 182}
+\definecolor{grCyan}{RGB}{102, 204, 238}
+\definecolor{grGold}{RGB}{242, 198, 98}
+\definecolor{grSoft}{RGB}{204, 224, 246}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % 16:9 cover canvas (16cm x 9cm)
+  \clip (0,0) rectangle (16,9);
+
+  % Deep spacetime gradient background
+  \shade[left color=grDeep, right color=grMid, shading angle=135] (0,0) rectangle (16,9);
+
+  % Ambient glows (soft layered radial opacity)
+  \foreach \rr/\op in {6.5/0.04, 5.2/0.05, 4.0/0.06, 2.8/0.06} {
+    \fill[grBlue!60!grCyan, opacity=\op] (5.2, 4.4) circle (\rr cm);
+  }
+  \foreach \rr/\op in {4.8/0.04, 3.6/0.05, 2.4/0.06} {
+    \fill[grCyan!60!grBlue, opacity=\op] (12.1, 4.6) circle (\rr cm);
+  }
+
+  % Subtle background coordinate grid
+  \draw[grSoft, opacity=0.07, thin, step=0.8] (0,0) grid (16,9);
+
+  % Subtle decorative stars
+  \foreach \x/\y/\r/\o in {
+    0.8/8.1/0.028/0.6, 2.3/7.5/0.020/0.4, 3.8/8.4/0.032/0.7, 6.2/7.9/0.022/0.5,
+    8.6/8.2/0.026/0.6, 10.4/7.6/0.018/0.4, 13.7/8.3/0.030/0.7, 15.1/7.2/0.022/0.5,
+    1.1/1.2/0.024/0.5, 9.2/1.4/0.020/0.4, 14.4/1.6/0.028/0.6, 15.3/3.4/0.018/0.4,
+    7.8/0.9/0.022/0.4, 11.8/0.7/0.025/0.5, 0.5/4.8/0.020/0.4, 15.5/5.8/0.024/0.5
+  } {
+    \fill[grSoft, opacity=\o] (\x, \y) circle (\r);
+  }
+
+  % Left: Schwarzschild gravity well / curved spacetime grid
+  \begin{scope}[shift={(5.4, 4.85)}, scale=0.95]
+    % Back radial lines
+    \foreach \ang in {20, 40, 60, 80, 100, 120, 140, 160} {
+      \draw[grCyan, opacity=0.38, line width=0.55pt, domain=0.55:4.4, samples=45, smooth]
+        plot ({(\x)*cos(\ang)}, {0.34*(\x)*sin(\ang) - 2.35/(\x + 0.15) + 0.45});
+    }
+    % Front radial lines
+    \foreach \ang in {-160, -140, -120, -100, -80, -60, -40, -20, 0, 180} {
+      \draw[grCyan, opacity=0.52, line width=0.60pt, domain=0.55:4.4, samples=45, smooth]
+        plot ({(\x)*cos(\ang)}, {0.34*(\x)*sin(\ang) - 2.35/(\x + 0.15) + 0.45});
+    }
+    % Concentric rings of the well
+    \foreach \rr/\op in {0.65/0.75, 0.95/0.70, 1.35/0.62, 1.85/0.54, 2.45/0.46, 3.10/0.38, 3.80/0.30, 4.40/0.24} {
+      \draw[grSoft!90!grCyan, opacity=\op, line width=0.62pt, domain=0:360, samples=72, smooth]
+        plot ({\rr*cos(\x)}, {0.34*\rr*sin(\x) - 2.35/(\rr + 0.15) + 0.45});
+    }
+    % Curved photon geodesic deflected around the mass
+    \draw[grGold, line width=1.45pt,
+      postaction={decorate},
+      decoration={markings, mark=at position 0.54 with {\arrow[grGold]{Stealth[length=6.5pt]}}}]
+      plot[smooth, tension=0.65] coordinates {(-4.2, 0.72) (-2.2, 0.35) (-0.65, -0.35) (0.75, -0.32) (2.3, 0.40) (4.2, 0.92)};
+    % Glowing central mass / black hole shadow with soft gold photon ring
+    \foreach \rr/\op in {0.98/0.05, 0.84/0.08, 0.72/0.12, 0.62/0.18} {
+      \fill[grGold, opacity=\op] (0, 0.42) circle (\rr cm);
+    }
+    \fill[grDeep] (0, 0.42) circle (0.50cm);
+    \draw[grGold, line width=1.25pt, opacity=0.92] (0, 0.42) circle (0.52cm);
+    \draw[grGold!70, line width=0.55pt, opacity=0.68] (0, 0.42) circle (0.63cm);
+  \end{scope}
+
+  % Right: Spacetime light cone & worldline
+  \begin{scope}[shift={(12.15, 4.55)}, scale=0.88]
+    % Past cone fill
+    \fill[grCyan!22!grDeep, opacity=0.45] (0,0) -- (-1.65,-2.35) arc (180:360:1.65 and 0.42) -- cycle;
+    % Future cone fill
+    \fill[grBlue!30!grDeep, opacity=0.50] (0,0) -- (-1.65,2.35) arc (180:360:1.65 and 0.42) -- cycle;
+    % Cone outlines
+    \draw[grCyan, line width=1.05pt, opacity=0.85] (0,0) -- (1.65,2.35) (0,0) -- (-1.65,2.35);
+    \draw[grCyan, line width=0.95pt, opacity=0.70] (0,0) -- (1.65,-2.35) (0,0) -- (-1.65,-2.35);
+    % Top ellipse
+    \draw[grCyan, line width=0.95pt, opacity=0.90] (0,2.35) ellipse (1.65 and 0.42);
+    % Bottom ellipse (back dashed, front solid)
+    \draw[grCyan, dashed, line width=0.7pt, opacity=0.55] (1.65,-2.35) arc (0:180:1.65 and 0.42);
+    \draw[grCyan, line width=0.9pt, opacity=0.80] (-1.65,-2.35) arc (180:360:1.65 and 0.42);
+    % Axes
+    \draw[grSoft!70, -{Stealth[length=5pt]}, line width=0.65pt] (0,-3.05) -- (0,3.25) node[above, grSoft!90, font=\footnotesize] {$ct$};
+    \draw[grSoft!55, -{Stealth[length=4.5pt]}, line width=0.55pt] (-2.35,0) -- (2.35,0) node[right, grSoft!80, font=\footnotesize] {$x$};
+    % Timelike worldline
+    \draw[grGold, line width=1.35pt,
+      postaction={decorate},
+      decoration={markings, mark=at position 0.78 with {\arrow[grGold]{Stealth[length=5.5pt]}}}]
+      plot[smooth] coordinates {(-0.55,-2.75) (-0.30,-1.40) (0,0) (0.38,1.35) (0.68,2.78)};
+    % Event origin dot
+    \fill[grGold] (0,0) circle (0.095cm);
+  \end{scope}
+
+  % Decorative Einstein field equation watermark (bottom-right)
+  \node[anchor=south east, grSoft, opacity=0.22, font=\normalsize] at (15.45, 0.50)
+    {$R_{\mu\nu} - \tfrac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \dfrac{8\pi G}{c^4} T_{\mu\nu}$};
+
+  % Subtle bottom-left Schwarzschild metric watermark
+  \node[anchor=south west, grSoft, opacity=0.18, font=\footnotesize] at (0.55, 0.50)
+    {$\mathrm{d}s^2 = -\!\left(1 - \dfrac{2GM}{c^2 r}\right)c^2\mathrm{d}t^2 + \left(1 - \dfrac{2GM}{c^2 r}\right)^{-1}\!\mathrm{d}r^2 + r^2\mathrm{d}\Omega^2$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Future & past triangles
+  \fill[gray!18] (0,0) -- (-1.65, 1.65) -- (1.65, 1.65) -- cycle;
+  \fill[gray!42] (0,0) -- (-1.65, -1.65) -- (1.65, -1.65) -- cycle;
+  % Light cone lines
+  \draw[very thick] (-1.65, -1.65) -- (1.65, 1.65);
+  \draw[very thick] (-1.65, 1.65) -- (1.65, -1.65);
+  % Axes
+  \draw[thick, ->] (-2.05, 0) -- (2.15, 0) node[right] {$x$};
+  \draw[thick, ->] (0, -1.85) -- (0, 2.05) node[above] {$t$};
+  % Region labels
+  \node[font=\bfseries\small] at (0, 1.05) {FUTURE};
+  \node[font=\bfseries\small] at (0, -1.05) {PAST};
+  \node[font=\bfseries\small, xscale=1.15] at (-1.05, 0.25) {NOW};
+  \node[font=\bfseries\small, xscale=1.15] at (1.05, 0.25) {NOW};
+\end{tikzpicture}

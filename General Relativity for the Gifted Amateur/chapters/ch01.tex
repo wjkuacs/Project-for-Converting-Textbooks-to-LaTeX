@@ -1,0 +1,369 @@
+\chapter{Special relativity}
+
+\begin{quote}
+\itshape
+Nowadays most people die of a sort of creeping common sense, and discover when it is too late that the only things one never regrets are one's mistakes.\\
+\normalfont\hfill --- Oscar Wilde (1854--1900), \emph{The Picture of Dorian Gray}
+\end{quote}
+
+\section{A common sense start}
+
+Einstein revolutionized our thinking about reality. To appreciate why, let's start with confirming some basic, obvious notions that would be self-evident to anyone who hadn't been exposed to Einstein's ideas. These are so straightforward that they might seem unnecessary to state, but we will do so because they turn out, in fact, to be wrong.
+
+\begin{enumerate}
+  \item \emph{The notion of now:} For a start, we all understand how time rolls on inexorably for all of us. We all live in `now', we leave the `past' behind, and march into the `future'. This is something we all experience, and as we look out of the window we see what others in the world are doing \emph{right now}. Of course, if we train our telescopes on a distant galaxy, we might be observing it as it was, several billion years ago. But that's just a light-travel-time-effect. We can sensibly talk about what the inhabitants of the Andromeda galaxy might be doing \emph{right now}, even if we can't see them. We could draw a spacetime diagram of this picture of reality and it would look like the one in Fig.~\ref{fig:1.1}.
+  \item \emph{The notion of simultaneity:} Because time is a quantity that we all experience identically (we all march to the same beat of the drum) you can make statements about \emph{simultaneity}, such as `at the exact same moment that I took my first bite of the sandwich in London, my aunt in Melbourne took the first bite of her sandwich'. We expect this statement to be universally true, agreed upon by all observers, so that if it is true for you and your aunt, it will be true for an observer of whatever standpoint (even if they are on the international space station).\footnote{There might need to be a few calculations made to correct for light-travel-time-effects (estimating the time delay in getting signals from you and your aunt to the space station), but after doing this it will make perfect sense for everyone to talk about those two sandwich-biting events occurring at precisely the same instant.}
+  \item \emph{Time intervals:} Next, if we measure the time that something lasts, like a particular journey from Paris to Strasbourg, then we will get the same answer whether we are on the train or standing at Strasbourg station.\footnote{Although for the latter case we will need to be sent a signal of when the train left Paris, and will have to make a correction for the time taken for the signal to get to us.} Moreover, the rate at which time elapses surely doesn't depend on your altitude above sea level. It would be ridiculous for time to go at a different rate on the top floor of a building than at the basement. Time intervals are therefore something that everyone can agree on, irrespective of their frame of reference.
+  \item \emph{Spatial intervals:} Moreover, intervals in space are similarly universal. If you measure the length of a moving train carriage as a passenger you should get the same answer as an observer standing on the station platform.\footnote{It is easier to make the measurement as a passenger on the train (just run a very long tape measure from one end to the other). On the platform, you would need to measure where the front of the moving train and the back of the train are at some simultaneous instant. Harder to do in practice, but perfectly possible in principle. You would naively expect to get the same answer in both cases.} Again, completely self-evident.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_1.tex}
+  \caption{Spacetime diagram for our naive conception of the past, present and future. In particular, the present `now' is represented by a horizontal line.}
+  \label{fig:1.1}
+\end{figure}
+
+These concepts are all intuitively obvious. It was Einstein's particular genius to understand that, amazingly, our `common sense' intuition is at fault and that these supposedly self-evident concepts must be abandoned.
+
+\section{The speed of light}
+
+By the start of the twentieth century, physicists were faced with a series of rather profound questions about how light propagates that put many accepted notions of physics at risk.\footnote{Specifically, the assumption that light was a mechanical wave propagating in an ether raised several troubling issues. See the book by Cheng (Appendix~A) for the history.} Einstein was motivated by wanting to save Maxwell's equations of electromagnetism which showed that the speed of light, $c$, could be related to electric and magnetic constants via the famous equation linking $c$ to free space's permittivity $\epsilon_0$ and permeability $\mu_0$:
+\begin{equation}
+  c = \frac{1}{\sqrt{\epsilon_0 \mu_0}}.
+  \label{eq:1.1}
+\end{equation}
+But speed is a relative quantity. A car travels at 50 miles per hour \emph{with respect to the road}. What does light travel with respect to? If you are travelling at speed $c/2$ with respect to a laser which emits a beam of light travelling in opposite direction to you, does the light travel with respect to you at a speed $\frac{c}{2} - (-c) = \frac{3c}{2}$? If you then measured the speed of light to be $\frac{3c}{2}$, how could you reconcile that with Maxwell's equations? Einstein concluded that eqn~\eqref{eq:1.1} was a universal concept and that \emph{the speed of light was the same for all observers} in all inertial reference frames.\footnote{Reminder: An inertial reference frame, or \textbf{inertial frame}, is a reference frame that is not accelerating.} The consequences of this bold assumption on spacetime geometry are far-reaching. Before we get to these, let's start with a review of some notions of ordinary geometry.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_2.tex}
+  \caption{The $xy$ plane. The distance between a point $(x,y)$ and the origin is $d$ and is (of course) independent of whether the coordinates used are (a) $x$ and $y$ or (b) the rotated $x'$ and $y'$.}
+  \label{fig:1.2}
+\end{figure}
+
+\begin{example}
+The two-dimensional $xy$ plane is shown in Fig.~\ref{fig:1.2}(a). The point $(x,y)$ is a distance $d = \sqrt{x^2 + y^2}$ from the origin. If we rotate the coordinates [Fig.~\ref{fig:1.2}(b)] so that $x \to x'$ and $y \to y'$, we want this distance to be unchanged, so that $x^2 + y^2 = x'^2 + y'^2$. A linear transform that accomplishes this is given by
+\begin{equation}
+  \begin{pmatrix} x' \\ y' \end{pmatrix}
+  =
+  \begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix}
+  \begin{pmatrix} x \\ y \end{pmatrix},
+  \label{eq:1.2}
+\end{equation}
+which works because $\cos^2\theta + \sin^2\theta = 1$. The matrix in this equation is known as a \textbf{rotation matrix}. If you ask what are the set of points which are equidistant from the origin then, obviously, you will end up with concentric circles centred on the origin. The shortest distance between the origin and a point $(x,y)$ is, of course, a straight line and that straight line will intersect with all of those circles at right angles.
+\end{example}
+
+Let's now consider not just space but spacetime. As in the previous example, we want to have some notion of length which is unchanged under a rotation in spacetime (whatever that might mean). How do we define a length? Einstein's postulate gives us a clue, because if a light source flashes at $x = y = z = 0$ and $t = 0$ it will send out a beam of light travelling at speed $c$ in all directions. There will therefore be a spherical wave front (Fig.~\ref{fig:1.3}) defined by
+\begin{equation}
+  x^2 + y^2 + z^2 = c^2 t^2.
+  \label{eq:1.3}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_3.tex}
+  \caption{A light source flashes at the origin at $t = 0$ and a spherical wave front, with radius $ct$, expands outward.}
+  \label{fig:1.3}
+\end{figure}
+
+Let's now consider two points in spacetime\footnote{We refer to points in spacetime as \textbf{events}. An event is something which happens at a particular place and particular time: a photon is emitted, a photon is absorbed, a gun is fired, a balloon bursts. Each event is characterized by a single point in spacetime.} which are separated only by infinitesimal distances but connected by a light pulse, so that\footnote{By $\dd x^2$ we really mean $(\dd x)^2$; but we write this so often the convention is to leave out the brackets to save on notational clutter.}
+\begin{equation}
+  \dd x^2 + \dd y^2 + \dd z^2 = c^2 \dd t^2.
+  \label{eq:1.4}
+\end{equation}
+Another way of writing this equation is to put the $c^2\dd t^2$ on the left-hand side so that the quantity that we will call $\dd s^2$, the square of the \textbf{spacetime interval} or \textbf{invariant line element},\footnote{We will work with $\dd s^2$, rather than taking the square root, in order to avoid dealing with square roots of negative numbers. For brevity, people sometimes refer to the square of the interval $\dd s^2$ as simply `the interval' (even though strictly the term refers only to $\dd s$). Note also that in quantum field theory it is conventional to define $\dd s^2$ with the opposite sign to what we have done here, i.e.\ $\dd s^2 \equiv c^2\dd t^2 - \dd x^2 - \dd y^2 - \dd z^2$, and indeed we have done so in \emph{Quantum Field Theory for the Gifted Amateur}. In this book, we adopt the convention used by most textbooks on general relativity. One might wish there was a common convention between the two fields, but this is the price you pay for exploring a number of topics in physics. It's the same with international motoring: you have to get used to driving on both the left and the right.} is
+\begin{equation}
+  \dd s^2 \equiv -c^2\dd t^2 + \dd x^2 + \dd y^2 + \dd z^2 = 0.
+  \label{eq:1.5}
+\end{equation}
+This has been written using the coordinates of some inertial frame we can call $S$. In another inertial frame $S'$ our coordinates will change, but Einstein insists that light travels at the same speed in all inertial frames and so the interval between the same two events is given by
+\begin{equation}
+  \dd s'^2 \equiv -c^2\dd t'^2 + \dd x'^2 + \dd y'^2 + \dd z'^2 = 0,
+  \label{eq:1.6}
+\end{equation}
+or $\dd s^2 = \dd s'^2$. Remarkably, we can now show in the following example that the spacetime interval is the same in all inertial frames, even if the two points are not connected by a light pulse.
+
+\begin{example}
+For intervals separated by infinitesimal distances in space and time, $\dd s^2$ and $\dd s'^2$ can be related using some function\footnote{This follows from the fact, discussed above, that if $\dd s = 0$ in one inertial frame, then $\dd s' = 0$ in any other system.} $a(v)$ by $\dd s^2 = a(v)\dd s'^2$. Note that $a$ can't be a function of position or time without violating the principle of the homogeneity of spacetime (every point in spacetime is like any other point). The function $a$ can depend on the velocity $\vec{v}$ between frames $S$ and $S'$, but can't depend on the direction of $\vec{v}$, only on its magnitude $v = |\vec{v}|$, otherwise it would violate the principle of the isotropy of space (no special directions). Now consider three frames: $S$, $S_1$, which moves at a speed $v_1$ relative to $S$, and $S_2$, which moves at a speed $v_2$ relative to $S$. We have $\dd s^2 = a(v_1)\dd s_1^2$ and $\dd s^2 = a(v_2)\dd s_2^2$, but we must also have $\dd s_1^2 = a(v_{12})\dd s_2^2$, where $v_{12}$ is the relative speed\footnote{That is, $v_{12} = |\vec{v}_1 - \vec{v}_2|$.} of $S_1$ and $S_2$. Comparing, we must have
+\begin{equation}
+  a(v_{12}) = \frac{a(v_2)}{a(v_1)}.
+  \label{eq:1.7}
+\end{equation}
+However, $v_{12} = \sqrt{v_1^2 + v_2^2 - 2v_1 v_2 \cos\theta}$ where $\theta$ is the angle between $\vec{v}_1$ and $\vec{v}_2$. Since $\theta$ appears on the left-hand side of eqn~\eqref{eq:1.7}, but not on the right-hand side, $a(v)$ cannot depend on $v$ and must be a constant (call it $a$). However, eqn~\eqref{eq:1.7} now becomes $a = a/a$ which is only true if $a = 1$. Thus we conclude that, in general,
+\begin{equation}
+  \dd s^2 = \dd s'^2.
+  \label{eq:1.8}
+\end{equation}
+\end{example}
+
+\section{Light cones and the Lorentz transformation}
+
+This book is about general relativity in which spacetime can be curved, but for this chapter and the next three we will be considering the simplest case\footnote{This is all that was envisaged in Einstein's 1905 paper on special relativity.} of \textbf{flat spacetime}, in which the geometry considered above extends over all space. Thus, we can consider not just infinitesimal intervals $\dd s$ but also the interval $\Delta s$ between more distant points in spacetime, i.e.\ we can write
+\begin{equation}
+  \Delta s^2 \equiv -c^2\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2.
+  \label{eq:1.9}
+\end{equation}
+A sketch of a spacetime diagram near the origin for this flat spacetime is shown in Fig.~\ref{fig:1.4}. The set of points that satisfy $\Delta s^2 = 0$ are said to be on the \textbf{light cone} defined by eqn~\eqref{eq:1.5} since they can be connected to the origin by light rays. Points inside the light cone have $\Delta s^2 < 0$ and can be connected to the origin by particles travelling less than the speed of light. The light cone actually contains two sections, a past light cone and a future light cone. Physical processes at the origin can be affected by anything on or within the past light cone and processes at the origin can affect anything on or within the future light cone. On the other hand, the set of points outside the light cone (which have $\Delta s^2 > 0$) cannot be causally connected to the origin. We introduce some jargon for these three classes of interval:
+\begin{equation}
+  \begin{aligned}
+    \text{Spacelike separation} &\qquad \Delta s^2 > 0,\\
+    \text{Null separation}      &\qquad \Delta s^2 = 0,\\
+    \text{Timelike separation}  &\qquad \Delta s^2 < 0.
+  \end{aligned}
+  \label{eq:1.10}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.52\textwidth}
+    \centering
+    \input{figures/tikz/fig1_4.tex}
+    \caption{A spacetime diagram near the origin, showing points which are spacelike ($\Delta s^2 > 0$) and timelike ($\Delta s^2 < 0$) separated from the origin. The set of points with $\Delta s^2 = 0$ are on the light cone.}
+    \label{fig:1.4}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.42\textwidth}
+    \centering
+    \input{figures/tikz/fig1_5.tex}
+    \caption{The $xt$ plane.}
+    \label{fig:1.5}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+Let's see how to transform between inertial frames. We shall deal with the $xt$ plane as shown in Fig.~\ref{fig:1.5}. The point $(x,t)$ is now at an interval $\sqrt{-c^2 t^2 + x^2}$ from the origin. The interval is somewhat like distance in Example~1.1, but the minus sign in the definition will change things. The analogue of rotating the coordinates, mapping $x \to x'$ and $t \to t'$, which preserves the squared interval ($-c^2 t^2 + x^2 = -c^2 t'^2 + x'^2$), is the linear transform given by
+\begin{equation}
+  \begin{pmatrix} x' \\ ct' \end{pmatrix}
+  =
+  \begin{pmatrix} \cosh\theta & \sinh\theta \\ \sinh\theta & \cosh\theta \end{pmatrix}
+  \begin{pmatrix} x \\ ct \end{pmatrix},
+  \label{eq:1.11}
+\end{equation}
+which works because $\cosh^2\theta - \sinh^2\theta = 1$. This is known as a \textbf{Lorentz transformation}. If frame $S'$ moves\footnote{We define the quantity $\beta$ using $\beta = v/c$.} at speed $v \equiv \beta c$ with respect to frame $S$, a particle located at a point in space which is stationary in $S$, is moving in $S'$ at speed $-v$. If we then set $x = 0$ we have that $x' = ct\sinh\theta$ and $t' = t\cosh\theta$, but $x'/t' = -v$, so we deduce that $v = -c\tanh\theta$, or equivalently $\beta = -\tanh\theta$. This means that with the definition
+\begin{equation}
+  \gamma = (1 - \beta^2)^{-1/2}
+  \label{eq:1.12}
+\end{equation}
+we have that $\gamma = (1 - \beta^2)^{-1/2} = (1 - \tanh^2\theta)^{-1/2} = \cosh\theta$ and $\beta\gamma = -\tanh\theta\cosh\theta = -\sinh\theta$. This puts the Lorentz transformation into the more familiar form\footnote{Writing this out in components as $x' = \gamma(x - vt)$, $t' = \gamma(t - vx/c^2)$, might be even more familiar.}
+\begin{equation}
+  \begin{pmatrix} x' \\ ct' \end{pmatrix}
+  =
+  \begin{pmatrix} \gamma & -\beta\gamma \\ -\beta\gamma & \gamma \end{pmatrix}
+  \begin{pmatrix} x \\ ct \end{pmatrix}.
+  \label{eq:1.13}
+\end{equation}
+\end{example}
+
+The Lorentz transformation preserves the square of the interval\footnote{In general it preserves the square of the interval $-c^2 t^2 + x^2 + y^2 + z^2$ in all frames, but here we are just considering one spatial dimension.} $-c^2 t^2 + x^2$ in all frames. Let's now state a couple of important consequences of this transformation for different types of intervals.
+
+\begin{enumerate}
+  \item For any two points separated by any \textbf{spacelike interval}, one can find a reference frame\footnote{The proof is straightforward. Setting $\Delta t' = 0$ in eqn~\eqref{eq:1.13} gives $\beta = -c\Delta t/\Delta x$ which only has a sensible solution ($|\beta| < 1$) for spacelike intervals.} for which their separation $\Delta t' = 0$, i.e.\ the two events separated by that interval occur simultaneously. Therefore, one can think of the set of points outside the light cone as an \textbf{extended present}, a region of spacetime which is not causally connected to the origin but is potentially simultaneous to it (in some reference frame). We now realize that our notion of `now' is not a horizontal plane in spacetime as in Fig.~\ref{fig:1.1} but forms everything outside the light cone (see Fig.~\ref{fig:1.6}). Strangely we have access to our past and our future, but it is the extended present, the `now', which we have no access to! Our notions of simultaneity have been dramatically altered.\footnote{We are therefore forced to drop our common-sense points 1 and 2 from the start of the chapter.}
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig1_6.tex}
+    \caption{A spacetime diagram in special relativity leads to a notion in which the region of spacetime outside the light cone is an \emph{extended present}.}
+    \label{fig:1.6}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig1_7.tex}
+    \caption{The quantity $\gamma = (1 - \beta^2)^{-1/2}$ as a function of $\beta = v/c$.}
+    \label{fig:1.7}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+Spacelike intervals can be measured using rulers. A ruler is a device for measuring a spacelike length $\Delta x$. (Length being the difference in two spatial coordinates evaluated at the same value of the time coordinate.) If the ruler is stationary in frame $S'$ and has length $L$ then it doesn't matter when you measure the location of its two ends. If the ruler is moving then it can still be used to measure distances but it is then critical you measure its two ends \emph{at the same time}. Thus eqn~\eqref{eq:1.13} yields
+\begin{equation}
+  \begin{pmatrix} L \\ c\Delta t' \end{pmatrix}
+  =
+  \begin{pmatrix} \gamma & -\beta\gamma \\ -\beta\gamma & \gamma \end{pmatrix}
+  \begin{pmatrix} \Delta x \\ 0 \end{pmatrix},
+  \label{eq:1.14}
+\end{equation}
+and hence $\Delta x = L/\gamma$ and the moving ruler is shorter than it is in its rest frame (remember, $\gamma \ge 1$; see Fig.~\ref{fig:1.7}). This effect is known as \textbf{Lorentz contraction}. The ruler's length when it is stationary, $L$, is called the \textbf{rest length} or \textbf{proper length}.\footnote{This also kills off common-sense point 4.}
+\end{example}
+
+\begin{enumerate}
+  \setcounter{enumi}{1}
+  \item For two points separated by any \textbf{timelike interval} (which has negative $\Delta s^2$), the straight-line path between those two points represents the longest `distance' (i.e.\ interval) between them, so that small deviations from this path result in a shorter interval. This surprising result is related to the famous \textbf{twin paradox} and we will explore this in Example~1.6. Before that, we will explain how time is measured in special relativity.
+\end{enumerate}
+
+\begin{example}
+For a timelike interval $\Delta s^2 < 0$ it is helpful to define a real quantity $\Delta\tau$ (with units of time) by
+\begin{equation}
+  \Delta\tau^2 = -\frac{\Delta s^2}{c^2}.
+  \label{eq:1.15}
+\end{equation}
+We call $\tau$ the \textbf{proper time} because it yields the time in the rest frame of a particular particle; it is measured using a \textbf{clock} in that reference frame. In a general frame, we define the interval by eqn~\eqref{eq:1.9} ($\Delta s^2 \equiv -c^2\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2$), but by the invariance of the interval then
+\begin{equation}
+  \Delta s^2 \equiv -c^2\Delta t^2 + \Delta x^2 + \Delta y^2 + \Delta z^2 = -c^2\Delta\tau^2,
+  \label{eq:1.16}
+\end{equation}
+where $\tau$ measures the time elapsed in the rest frame. Moving back to infinitesimal changes we can use eqn~\eqref{eq:1.16} to show that
+\begin{equation}
+  \begin{aligned}
+    \dd\tau
+    &= \left[(\dd t)^2 - \frac{(\dd x)^2 + (\dd y)^2 + (\dd z)^2}{c^2}\right]^{1/2} \\
+    &= \dd t \left\{1 - \frac{1}{c^2}\left[\left(\frac{\dd x}{\dd t}\right)^2 + \left(\frac{\dd y}{\dd t}\right)^2 + \left(\frac{\dd z}{\dd t}\right)^2\right]\right\}^{\frac{1}{2}} \\
+    &= \frac{\dd t}{\gamma}.
+  \end{aligned}
+  \label{eq:1.17}
+\end{equation}
+This demonstrates an effect known as \textbf{time dilation},\footnote{The same result as in the previous example can also be obtained directly from the Lorentz transformation. Any timelike interval (involving $\Delta x, \Delta t$) can be turned into one involving zero spatial distance using an appropriate Lorentz transformation into a frame with $\beta = -\Delta x/(c\Delta t)$ (so that $\Delta x' = 0$, using eqn~\eqref{eq:1.13}) leading to $\Delta\tau \equiv \Delta t' = (\Delta t)/\gamma$ (in agreement with eqn~\eqref{eq:1.17}). The squared interval for this is then $\Delta s^2 = \Delta x^2 - c^2\Delta t^2 = -c^2\Delta\tau^2 = -c^2\Delta t^2/\gamma^2$.} showing that the time elapsed between two events is longest in the rest frame of a clock. This effect is sometimes remembered using the slogan `moving clocks run slow'. This phrase sometimes causes confusion. Clocks run in their rest frames at a particular rate; it's just when viewed from reference frames in which the clocks are moving is it deduced that the clocks are slowed down.\footnote{A famous example is the cosmic ray muon which is generated in the upper atmosphere and makes it down to ground level. Muons have a lifetime of $2.2\,\mu\mathrm{s}$ in their rest frames which serves as their clock. Even if they travelled at the speed of light, they should only make it down about $2.2\,\mu\mathrm{s} \times c \approx 0.7\,\mathrm{km}$ down from the atmosphere. The fact that many arrive on the ground is due to the time dilation effect; their clocks seem to be running slowly due to their high speed (large $\gamma$). In the muon's reference frame, the effect is due to the Lorentz contraction of the atmosphere which is rushing towards it!}
+
+For any deviation from the straight-line path the elapsed time will be shorter because additional segments of spatial-like motion will reduce the value of the elapsed time. We can treat this in general using eqn~\eqref{eq:1.17} by writing the time elapsed $\tau$ along a path in spacetime (between two points $\alpha$ and $\beta$) as
+\begin{equation}
+  \begin{aligned}
+    \tau
+    &= \int_{\tau_\alpha}^{\tau_\beta} \dd\tau
+     = \int_{\tau_\alpha}^{\tau_\beta} \left[(\dd t)^2 - \frac{(\dd x)^2 + (\dd y)^2 + (\dd z)^2}{c^2}\right]^{1/2} \\
+    &= \int_{t_\alpha}^{t_\beta} \dd t \left\{1 - \frac{1}{c^2}\left[\left(\frac{\dd x}{\dd t}\right)^2 + \left(\frac{\dd y}{\dd t}\right)^2 + \left(\frac{\dd z}{\dd t}\right)^2\right]\right\}^{1/2} \\
+    &= \int_{t_\alpha}^{t_\beta} \frac{\dd t}{\gamma(t)},
+  \end{aligned}
+  \label{eq:1.18}
+\end{equation}
+where\footnote{Common-sense point 3 must now bite the dust too!} $\gamma(t) = [1 - v^2(t)/c^2]^{-1/2}$.
+\end{example}
+
+\begin{example}
+The ideas from the last example can be used to resolve the famous \textbf{twin paradox}.\footnote{The twin paradox, as we shall see, is only an apparent paradox.} Consider two twins A and B whose clocks are synchronized. Twin A remains on Earth, while twin B is briefly accelerated to speed $v$ and travels to Proxima Centauri at a distance $x^*$ from Earth (journey time $x^*/v$ in A's frame). B then is briefly decelerated and made to return home with velocity $-v$ (arriving home after a total journey time of $2x^*/v$ in A's frame). Both twins age at the same rate, according to their own individual clocks. However, when they meet at the end of B's journey they find that twin A has aged more than twin B. From A's perspective, B's clock runs slow (time dilation), so that one hour experienced by B is $\gamma > 1$ hours for A. But, couldn't B argue that from their perspective it was B that remained stationary and A did all the travelling? The resolution is A and B do not have identical experiences; while A has remained at rest in a single inertial frame, B has not, as the accelerometer in B's spacecraft will have recorded. Thus, there is no paradox because the situations are not symmetric. Because the interval is frame-independent, it suffices to work it out in A's frame (see Fig.~\ref{fig:1.8}). The straight-line path of A yields $\Delta s_{\mathrm{A}}^2 = -c^2(2x^*/v)^2$ corresponding to a total time of $2x^*/v$. The more circuitous path taken by B has two segments, each of which has $\Delta s_{\mathrm{B}}^2 = x^{*2} - c^2(x^*/v)^2 = -c^2(x^*/v\gamma)^2$, leading to a total time interval of $2x^*/v\gamma$, which is indeed a factor of $\gamma$ down from A's time interval (as we deduced from appreciating that B's clocks run slow in A's frame). The fact that B's world line (the path through spacetime) \emph{appears} longer than A's world line in Fig.~\ref{fig:1.8}, and yet takes less time to travel, is all due to the minus sign in the expression for the interval.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig1_8.tex}
+  \caption{A spacetime diagram for the twin paradox.}
+  \label{fig:1.8}
+\end{figure}
+
+\section{Paths through spacetime}
+
+We have seen that events are points in spacetime, and thus are instantaneous in time and localized in space. Events are witnessed and recorded by observers, who are each equipped with some kind of clock\footnote{This clock may be a wristwatch, a radioactive source that measurably decays in activity as time increases, or may simply be the fact that the observer is slowly ageing.} which tracks the time in the observer's reference frame (i.e.\ measures the observer's \emph{proper time}). The path the observer takes through spacetime (Fig.~\ref{fig:1.9}) is a chain of events connected by infinitesimal timelike intervals (the observer's speed through spacetime has to be less than $c$) and this path is known as the observer's \textbf{world line}.
+
+We can now ask a simple question about paths through spacetime: what is the shortest distance between two points? This can be worked out using a technique in mathematics known as the \textbf{calculus of variations} and we review this in the following example for the simple case of usual flat (or Euclidean) space.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig1_9.tex}
+    \caption{A path through spacetime.}
+    \label{fig:1.9}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig1_10.tex}
+    \caption{The function $y(x)$ minimizes $I$. We consider small deviations from $y(x)$ given by $y(x) + \epsilon\eta(x)$ (dashed line) where $\eta(x)$ vanishes at $x = a$ and $x = b$ and $\epsilon$ is a small parameter.}
+    \label{fig:1.10}
+  \end{minipage}
+\end{figure}
+
+\begin{example}
+In the calculus of variations, one deals with an integral of the form $I = \int_a^b F(y(x), y'(x), x)\,\dd x$, where $y' = \dd y/\dd x$. We want to find the form of $y(x)$ that minimizes $I$, while ensuring that $y(a)$ and $y(b)$ are fixed (see Fig.~\ref{fig:1.10}). The method assumes that you can make small variations to $y(x)$ by adding a tiny bit of another function to it, so that
+\begin{equation}
+  y(x) \to y(x) + \epsilon\eta(x),
+  \label{eq:1.19}
+\end{equation}
+where $\epsilon$ is a small number and $\eta(x)$ must vanish at $x = a$ and $x = b$. Then we look for the condition\footnote{Though note that this condition will give us the extremal value of the integral, which could be a minimum or a maximum (or, and this becomes important in higher dimensions, a saddle point).}
+\begin{equation}
+  \left.\frac{\dd I}{\dd\epsilon}\right|_{\epsilon=0} = 0 \quad \text{for all }\eta(x).
+  \label{eq:1.20}
+\end{equation}
+We can then write
+\begin{equation}
+  \begin{aligned}
+    I &= \int_a^b F(y + \epsilon\eta, y' + \epsilon\eta', x)\,\dd x \\
+      &= \int_a^b F(y, y', x)\,\dd x + \epsilon\int_a^b \left(\frac{\partial F}{\partial y}\eta + \frac{\partial F}{\partial y'}\eta'\right)\dd x + O(\epsilon^2) \\
+      &= \int_a^b F(y, y', x)\,\dd x + \epsilon\,\delta I + O(\epsilon^2),
+  \end{aligned}
+  \label{eq:1.21}
+\end{equation}
+and our condition will be satisfied if $\epsilon\,\delta I = 0$ for all $\eta(x)$. One of the integrals can be done by parts:
+\begin{equation}
+  \int_a^b \frac{\partial F}{\partial y'}\eta'\,\dd x
+  = \left[\frac{\partial F}{\partial y'}\eta\right]_a^b - \int_a^b \frac{\dd}{\dd x}\left(\frac{\partial F}{\partial y'}\right)\eta\,\dd x,
+  \label{eq:1.22}
+\end{equation}
+and the term in square brackets vanishes because $\eta(a) = \eta(b) = 0$. Thus,
+\begin{equation}
+  \delta I = \int_a^b \left[\frac{\partial F}{\partial y} - \frac{\dd}{\dd x}\left(\frac{\partial F}{\partial y'}\right)\right]\eta(x)\,\dd x,
+  \label{eq:1.23}
+\end{equation}
+and this will be zero for all $\eta(x)$ if we satisfy
+\begin{equation}
+  \frac{\partial F}{\partial y} - \frac{\dd}{\dd x}\left(\frac{\partial F}{\partial y'}\right) = 0,
+  \label{eq:1.24}
+\end{equation}
+which is known as the \textbf{Euler--Lagrange equation}.
+
+We can now apply this to the case of the shortest distance between two points in Euclidean space. The length $\ell$ of a path between two points is given by
+\begin{equation}
+  \ell = \int \dd s = \int \sqrt{(\dd x)^2 + (\dd y)^2} = \int \sqrt{1 + y'^2}\,\dd x = \int F(y', x)\,\dd x.
+  \label{eq:1.25}
+\end{equation}
+The integrand $F$ is a function of $y'$, not $y$, and so $\partial F/\partial y = 0$ and we can work out that $\partial F/\partial y' = y'/\sqrt{1 + y'^2}$. The Euler--Lagrange equation then gives $\frac{\dd}{\dd x}(y'/\sqrt{1 + y'^2}) = 0$ which is solved by $y' = \text{constant}$ (let's call it $m$). The solution is then $y = mx + c$, where $c$ is another constant, and so is evidently a straight line.
+\end{example}
+
+We can now use this technique for working out the shortest interval between two points in spacetime (in the special case of a single spatial dimension). The proper time elapsed along a path between two points is
+\begin{equation}
+  \tau = \int \dd\tau = \int \sqrt{(\dd t)^2 - \frac{1}{c^2}(\dd x)^2} = \int \dd t \sqrt{1 - \frac{1}{c^2}\left(\frac{\dd x}{\dd t}\right)^2},
+  \label{eq:1.26}
+\end{equation}
+and so is a bit different from the Euclidean case. However, application of the Euler--Lagrange equation also gives a straight line solution. Here we have to remember that the Euler--Lagrange equation identifies a stationary solution and in this case the solution is a maximum, not a minimum. We can prove that very simply: consider a timelike interval between the origin $(0,0)$ and the point $(x,t)$. One can move to a frame\footnote{A frame moving with velocity $-x/t$, so that $\gamma$ is given by $[1 - (x/ct)^2]^{-1/2}$.} in which this interval is purely along the time axis, whereupon it becomes $(0, t/\gamma)$. The straight-line path thus corresponds to an elapsed time of $t/\gamma$. Any deviation from this straight line path will result in a shorter elapsed time because excursions along the $x$-axis carry a reduced elapsed proper time because $\dd\tau = \sqrt{(\dd t)^2 - \frac{1}{c^2}(\dd x)^2}$. This is, of course, the twin paradox all over again.
+
+We will often parametrize paths using the proper time $\tau$ as a way of recording how far along a path an observer has travelled. Of course, you can set the zero of proper time any way you wish, and you can measure time in units of seconds, hours, or months as you please. For this reason, any affine\footnote{The word affine comes from the Latin \emph{affinis} meaning `related to' or `connected with'.} scaling of $\tau$ will do. An affine transformation of $\tau$ can be written as
+\begin{equation}
+  \lambda = a\tau + b,
+  \label{eq:1.27}
+\end{equation}
+where $a$ and $b$ are real numbers and our new \textbf{affine parameter} $\lambda$ is just the proper time in different units with a different zero of time. We will have cause to use affine parameters later on when we tackle general relativity.
+
+\section{Experiments}
+
+In this chapter, we have outlined the consequences of Einstein's bold vision of 1905 that led to the formulation of special relativity. Why should we believe any of this? The answer is that this theory agrees spectacularly well with experiment, although the experiments were mostly all done after 1905. In this section, we briefly summarize some of these.
+
+\begin{itemize}
+  \item \emph{The speed of light is absolute and constant:} The \textbf{Michelson--Morley experiment} (1887) demonstrated that the total time for light to traverse, in free space, a distance $\ell$ and to return back again is independent of its direction. This was accomplished by allowing light to travel back and forth along two perpendicular arms of equal length in a Michelson interferometer.\footnote{Although justly lauded as a landmark experiment and known by Einstein, it is not clear that the Michelson--Morley experiment was a major influence on his thinking. The book by Cheng discusses the Einstein motivation.} The \textbf{Kennedy--Thorndike experiment} (1932) was a modification in which the arms of the interferometer are of unequal length. This experiment shows the time for light to traverse a closed path is independent of not only the orientation of the apparatus but also its velocity. Modern versions\footnote{A good example can be found in C.~Braxmaier \emph{et al.}, \emph{Phys.\ Rev.\ Lett.}\ \textbf{88}, 010401 (2002).} of this experiment frequently use two lasers, one locked to a well-known transition (such as a molecular absorption line, with frequency $\nu_{\mathrm{ref}}$) and the other locked to a very stable Fabry--P\'erot reference cavity (with frequency $\nu_{\mathrm{cav}} = nc(v)/(2\ell)$, where $n$ is the mode number and $\ell$ is the length of the cavity, the speed of light $c(v)$ being allowed the possibility of depending on $v$). The difference between these two frequencies is measured precisely and monitored over time (as the laboratory velocity changes as the Earth rotates around the Sun).
+  \item \emph{Time dilation does occur:} The \textbf{Ives--Stillwell experiment} (1938) used the Doppler shift in light from a moving source (accelerated ions) to infer time dilation. Time dilation is also used to interpret the flux of cosmic muons, as discussed earlier, though modern experiments use muon beams in accelerators (and from the muons' perspective, where the accelerator beamline is Lorentz contracted, this demonstrates Lorentz contraction). Modern Ives--Stillwell-type experiments have used heavy ion storage rings and laser spectroscopy to improve precision. A particularly elegant version\footnote{C.~W.~Chou, D.~B.~Hume, T.~Rosenband and D.~J.~Wineland, \emph{Science} \textbf{329}, 1630 (2010).} uses very slowly moving ions together with extremely accurate spectroscopy. Two optical clocks based on laser-cooled $\mathrm{Al}^+$ ions are operated but in one of them the $\mathrm{Al}^+$ ion is given a velocity by an applied static electric field. The frequency emitted by the two clocks can be measured (to an accuracy of $10^{-17}$) and accurately compared, providing agreement with Einstein's theory even though the velocity of one of the ions is only a rather sluggish $\approx 10\,\mathrm{m\,s^{-1}}$.
+  \item \emph{Lorentz invariance holds:} Numerous experiments have been performed to test Lorentz invariance to a high level of precision. No significant departure from Lorentz invariance has yet been found.\footnote{A review of recent results can be found in S.~Liberati, \emph{Class.\ Quantum Grav.}\ \textbf{30}, 133001 (2013).}
+  \item \emph{Relativity has been used for more than a century.} This is not a watertight argument, as Newton's physics had survived unscathed for more than two centuries before eventually being superseded. However, we still find that Newtonian physics has a very wide domain of applicability (and we want to understand the limits of that domain). Relativity may one day meet its match (and we expect an as-yet unformulated theory of quantum gravity will take its place), but it has so far been reliable in the design and operation of particle accelerators, the understanding of phenomena in astrophysics, communication and space programmes, and condensed matter physics. The experiments we've described above have stringently tested many aspects of relativity, and we have now accumulated ample evidence that it works across many branches of physics.
+\end{itemize}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{itemize}
+  \item The speed of light is the same in all inertial frames. This has profound consequences for the nature of reality, including time dilation, length contraction, and a revolution in our notion of simultaneity and the meaning of the present.
+  \item In relativity we deal with events. The history of a particle, given in terms of events, forms its world line.
+  \item The square of the invariant interval between events will be identical, no matter which coordinate system is used to evaluate it.
+  \item The straight-line world line between two timelike-separated points maximizes the interval. Deviations from this path lead to a shorter elapsed time interval (which helps explain the twin paradox).
+  \item A light cone is defined by $\dd s^2 = 0$.
+  \item The predictions of special relativity have been tested in detail and the theory is strongly supported by all experimental evidence.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+Review the theory of special relativity and the derivations for the breakdown of simultaneity, the extended present, time dilation, the Lorentz contraction and the twin paradox. Give a critique of the `common sense' statements in Section~1.1.
+\end{exercise}
+
+\begin{exercise}
+The proper mean lifetime of a muon is $2.2\,\mu\mathrm{s}$. Muons are formed in the upper atmosphere due to the collision of cosmic rays with molecules in the atmosphere. If such muons travel down to the Earth's surface with a speed of $0.995c$, calculate their mean distance travelled before decaying (a) ignoring the effect of time dilation and (b) including the effect of time dilation.
+\end{exercise}
+
+\begin{exercise}
+We would like to measure the interval $\Delta s$ between events $p$ (on our world line) and $q$ (not on our world line), using only a clock and a light pulse. To do this we emit a light pulse at event $r$ which strikes event $q$ and is reflected back, meeting our world line at event $u$. We measure the proper time interval between $r$ and $p$, which we call $\tau_2$, and the proper time interval between $p$ and $u$, which we call $\tau_1$. Show that $\Delta s^2 = c^2\tau_1\tau_2$.
+\end{exercise}
+
+\begin{exercise}
+The quantity $(\gamma - 1)$ provides a measure of the difference between special-relativistic and Newtonian mechanics. What values of $\beta$ are needed to obtain a value of $(\gamma - 1)$ equal to (a) $0.01$, (b) $0.1$, (c) $1$, (d) $10$, (e) $100$?
+\end{exercise}

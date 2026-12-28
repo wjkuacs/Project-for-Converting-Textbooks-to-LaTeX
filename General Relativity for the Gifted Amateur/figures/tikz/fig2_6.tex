@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Axes
+  \draw[thick, ->] (-1.25, 0) -- (2.25, 0) node[right] {$x$};
+  \draw[thick, ->] (0, -1.65) -- (0, 1.95) node[above] {$t$};
+  % Hyperbola x^2 - t^2 = g^{-2} (g=1.2)
+  \draw[very thick, blue!70!black, domain=-1.35:1.35, samples=80, smooth]
+    plot ({0.82*cosh(\x)}, {0.82*sinh(\x)});
+  % Tangent 4-velocity arrows u
+  \draw[thick, ->, red!70!black] ({0.82*cosh(0.65)}, {0.82*sinh(0.65)}) -- ++({0.35*sinh(0.65)}, {0.35*cosh(0.65)});
+  \draw[thick, ->, red!70!black] ({0.82*cosh(0.0)}, {0.82*sinh(0.0)}) -- ++(0, 0.35);
+  \draw[thick, ->, red!70!black] ({0.82*cosh(-0.65)}, {0.82*sinh(-0.65)}) -- ++({0.35*sinh(-0.65)}, {0.35*cosh(-0.65)});
+  \node[left, black] at (0.85, 0.92) {$\bm{u}$};
+\end{tikzpicture}

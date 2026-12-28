@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Axes
+  \draw[thick, ->] (-0.25, 0) -- (3.65, 0) node[right] {$x$};
+  \draw[thick, ->] (0, -0.25) -- (0, 2.55) node[above] {$y(x)$};
+  % Endpoints
+  \coordinate (A) at (0.55, 0.65);
+  \coordinate (B) at (3.05, 1.48);
+  % Ticks
+  \draw[thin] (0.55, 0.08) -- (0.55, -0.08) node[below] {$a$};
+  \draw[thin] (3.05, 0.08) -- (3.05, -0.08) node[below] {$b$};
+  \draw[thin] (0.08, 0.65) -- (-0.08, 0.65) node[left] {$y(a)$};
+  \draw[thin] (0.08, 1.48) -- (-0.08, 1.48) node[left] {$y(b)$};
+  % Optimal curve y(x)
+  \draw[very thick, blue!70!black] plot[smooth, tension=0.7]
+    coordinates {(0.55, 0.65) (1.25, 1.45) (1.95, 1.85) (2.60, 1.62) (3.05, 1.48)};
+  % Varied curve y(x) + epsilon eta(x)
+  \draw[thick, dotted, red!70!black] plot[smooth, tension=0.7]
+    coordinates {(0.55, 0.65) (1.15, 1.25) (1.85, 2.08) (2.55, 1.75) (3.05, 1.48)};
+  % Dots
+  \fill[black] (A) circle (0.06) (B) circle (0.06);
+\end{tikzpicture}

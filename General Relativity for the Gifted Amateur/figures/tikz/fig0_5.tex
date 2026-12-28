@@ -1,0 +1,10 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Axes
+  \draw[thick, ->] (-0.25, 0) -- (3.85, 0) node[right] {$r$};
+  \draw[thick, ->] (0, -3.10) -- (0, 0.72) node[above] {$\Phi(r)$};
+  % Potential curve -GM/r
+  \draw[very thick, blue!70!black, domain=0.22:3.55, samples=80, smooth]
+    plot (\x, {-0.62/\x});
+  % Label
+  \node[anchor=west] at (1.05, -1.25) {$-\dfrac{GM}{r}$};
+\end{tikzpicture}

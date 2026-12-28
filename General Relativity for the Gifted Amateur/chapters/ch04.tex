@@ -1,0 +1,644 @@
+\chapter{Linear slot machines}
+
+\begin{quote}
+\itshape
+Thou, silent form, dost tease us out of thought\\
+As doth eternity: Cold Pastoral!\\
+\normalfont\hfill --- John Keats (1795--1821), \emph{Ode on a Grecian Urn} (1820)
+\end{quote}
+
+A vector can be thought of as an arrow in spacetime, but when spacetime is curved some odd things start to happen. If you travel due North from one city to another over a curved surface (see Fig.~\ref{fig:4.1}) then you might think you are following a vector in the space of that curved surface. However, following the vector takes you out of the curved surface and leaves you hovering in mid-air, suspended over your final destination! This simple example demonstrates the fact that the vectors defined at a point in a curved space don't necessarily live in that space. In fact, the vectors defined at a point in a particular space live in what is called the \textbf{tangent space}. For the example of the Earth's surface, the space is the sphere ($S^2$, in the language used by mathematicians) and the tangent space is the two-dimensional (flat) plane ($\R^2$, in the language used by mathematicians). Thus, when travelling between two cities on a curved space, the journey is best thought of as a \emph{path} through the space, not a \emph{vector} between the end points. Vectors are really things that tell you about the local behaviour at a point (because they exist only in the tangent space [see Fig.~\ref{fig:4.2}]). For now, it is enough to remember that vectors like $\bm{X}$ are independent of coordinates, but can be described in a particular coordinate system using basis vectors $\bm{e}_\mu$ and components $X^\mu$ in an expression $\bm{X} = X^\mu\bm{e}_\mu$. A vector has a direction and a magnitude, or length.\footnote{The length of a vector is something about which all observers agree and gives rise to the notion of an invariant equal to $\bm{X}^2$.}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_1.tex}
+  \caption{Oxford and Durham are two cities in the UK, with Durham $337\,\mathrm{km}$ (only about $200$ miles) due North of Oxford. Travelling due North from Oxford on a straight line leaves you in mid-air, suspended about $9\,\mathrm{km}$ above Durham, due to the curvature of the Earth. (Travelling due South from Durham would have the same effect when arriving at Oxford, so the sense of superiority felt by the inhabitants of each city would be the same!) The diagram exaggerates the curvature of the Earth for clarity.}
+  \label{fig:4.1}
+\end{figure}
+
+Vectors are only one of the sorts of objects that we require to produce a geometrical description of Nature. In this chapter, we introduce another object that, in many ways, complements the notion of a vector. It has a rather odd name which comes about because the subject of differential geometry [pioneered by the French mathematician \'Elie Cartan (1869--1951)] contains the notion of what are called `differential forms'. These can be of increasing `degree' $p$ and are then called $p$-forms. Here we only want to consider the simplest such object ($p = 1$) which is called a \textbf{1-form}. Like a vector, a 1-form $\tilde{\bm{\sigma}}$ exists independently of coordinates. It can be expressed in a particular coordinate system via its components and a set of \textbf{basis 1-forms} $\bm{\omega}^\mu$, in an expression $\tilde{\bm{\sigma}} = \sigma_\mu\bm{\omega}^\mu$. Notice how the positions of the indices in the components and basis are reversed compared to vectors. Notice also our notation: $\bm{X}$ is a vector, $\tilde{\bm{\sigma}}$ is a 1-form. The tilde (the wiggly line above the symbol) signifies the 1-form.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}
+    \centering
+    \input{figures/tikz/fig4_2.tex}
+    \caption{A vector $\bm{X}$ lives in a special space called the tangent space. Points in spacetime can be described by what is called a \textbf{manifold} $M$. In general, this will be curved and therefore a vector cannot live in it, but only in a space which is tangent to it. For some point $p$ in the manifold, there will be a tangent space which (in the notation of differential geometry which we generally avoid in this book) is denoted by $T_p M$ (which you can read as `the tangent space at point $p$ of the manifold $M$').}
+    \label{fig:4.2}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \centering
+    \input{figures/tikz/fig4_3.tex}
+    \caption{A 1-form can be described as a set of planes. The inner product between a vector $\bm{X}$ and the 1-form can then be thought of as the number of planes skewered by the vector.}
+    \label{fig:4.3}
+  \end{minipage}
+\end{figure}
+
+Why do we need this additional object? The reason is that when we combine vectors and 1-forms which, as we discuss in this chapter, involves forming an \textbf{inner product}, we have to produce a number (i.e.\ a scalar), and numbers are invariant with respect to coordinate transformations. Thus, if the components of vectors transform in one particular way due to a change of coordinates then we need the components of the object that they combine with to transform in the opposite way so that the result of their combination is independent of the coordinate transformation. This idea might be already familiar as it appears in quantum mechanics; a vector can be represented by a ket $|\psi\rangle$ and it combines with a bra $\langle\phi|$ to make a number $\langle\phi|\psi\rangle$. The kets and the bras live in different spaces. Mathematicians think of vectors living in a vector space and the 1-forms live in the \textbf{dual space} to that vector space. Thus, the 1-forms can be thought of as objects that map vectors onto real numbers. (In quantum mechanics, bras live in a dual space to the ket space and can be thought of as objects that map kets onto complex numbers.)
+
+If a vector can be thought of as an arrow, what geometric object does a 1-form resemble? One answer is a set of equally spaced plane surfaces, as shown in Fig.~\ref{fig:4.3}. The magnitude of a 1-form corresponds to the spatial frequency of the planes (that is, the reciprocal of the distance between planes). The direction of the 1-form tells us how the planes are arranged. This is most easily seen via the basis 1-forms, which are planes arranged perpendicular to the axes of the coordinate system.
+
+In order to understand objects like vectors and 1-forms, we shall examine the various ways that they can be combined to make numbers. What unites the methods of combining these objects is that they can be represented as machines that generate scalars. We call the machines \textbf{tensors} or, more colourfully, \textbf{linear slot machines}, since the notation we employ features slots in which to insert vectors and 1-forms (and, as we shall see, the operations are linear ones, see Section~4.3). We start by returning to a familiar way of combining two vectors to make a number: the \textbf{dot product}.
+
+\section{Dot products and down vectors}
+
+In Chapter~2, we wrote the dot product as the component equation
+\begin{equation}
+  \bm{X}\cdot\bm{Y} = \eta_{\mu\nu} X^\mu Y^\nu,
+  \label{eq:4.1}
+\end{equation}
+where $\eta_{\mu\nu}$ are the components of the Minkowski metric and we sum over repeated indices. The result of evaluating a dot product using eqn~\eqref{eq:4.1} is a scalar, which is to say that the result is the same, no matter which coordinate system we consider. Let's consider some new ways of writing the dot product. We can simplify eqn~\eqref{eq:4.1} by absorbing the $\eta_{\mu\nu} Y^\nu$ part into a new object which has components with indices in the down position,\footnote{We saw these in the definition of the 1-form $\tilde{\bm{Y}} = Y_\mu\bm{\omega}^\mu$ in the last section. The link to 1-forms will be made shortly.} and we shall call these components $Y_\mu$, so that
+\begin{equation}
+  Y_\mu = \eta_{\mu\nu} Y^\nu.
+  \label{eq:4.2}
+\end{equation}
+The dot product is now an expression in which we have to sum over one up-index and one down-index. That is to say
+\begin{equation}
+  \bm{X}\cdot\bm{Y} = X^\mu Y_\mu.
+  \label{eq:4.3}
+\end{equation}
+Another way of looking at eqn~\eqref{eq:4.2} is that the components of the metric take the index in the up position and replace it with the index in the down position. We say that the metric $\eta_{\mu\nu}$ \textbf{lowers the index}.
+
+\begin{example}
+Let's take a dot product of a basis vector $\bm{e}_\lambda$ with a vector $\bm{X} = X^\mu\bm{e}_\mu$. We have
+\begin{equation}
+  \begin{aligned}
+    \bm{X}\cdot\bm{e}_\lambda
+    &= X^\mu\bm{e}_\mu\cdot\bm{e}_\lambda \\
+    &= X^\mu\eta_{\mu\lambda} && (\text{using eqn 2.15: }\bm{e}_\mu\cdot\bm{e}_\lambda = \eta_{\mu\lambda}) \\
+    &= X_\lambda && (\text{lowering an index}).
+  \end{aligned}
+  \label{eq:4.4}
+\end{equation}
+If we assume that we're working in space with $(3+1)$ dimensions and consider the $\lambda = 2$ component, we see that
+\begin{equation}
+  X_2 = X^\mu\eta_{\mu 2} = X^0\eta_{02} + X^1\eta_{12} + X^2\eta_{22} + X^3\eta_{32}.
+  \label{eq:4.5}
+\end{equation}
+In the usual Minkowski space, where $\eta_{\mu\nu}$ is diagonal,\footnote{Recall eqn~2.15 for the components of the Minkowski metric
+\[
+  \eta_{\mu\nu} = \begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix},
+\]
+which means that $\eta_{00} = -1$, $\eta_{11} = 1$, $\eta_{22} = 1$, $\eta_{33} = 1$, and all other elements are zero.} we have
+\begin{equation}
+  X_2 = X^2\eta_{22} = X^2.
+  \label{eq:4.6}
+\end{equation}
+This is true for all of the spatial components (i.e.\ we have $X_1 = X^1$ and $X_3 = X^3$), but we also have that $X_0 = -X^0$, since $\eta_{00} = -1$.
+\end{example}
+
+We define the inverse of $\eta_{\mu\nu}$ as $\eta^{\mu\nu}$, which is to say\footnote{This means that
+\[
+  \eta^{\mu\nu} = \begin{pmatrix} -1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix},
+\]
+and hence $\eta^{00} = -1$, $\eta^{11} = \eta^{22} = \eta^{33} = 1$, and all other elements are zero. Thus, $\eta^{\mu\nu}$ and $\eta_{\mu\nu}$ act like the same matrix. This property will \emph{not} hold for most second-rank tensors (i.e.\ for objects with two indices, to be defined later in this chapter).}
+\begin{equation}
+  \eta_{\mu\nu}\eta^{\nu\lambda} = \delta_\mu{}^\lambda.
+  \label{eq:4.7}
+\end{equation}
+By the same logic that led to eqn~\eqref{eq:4.2}, we then also have the action of \textbf{raising an index}:
+\begin{equation}
+  X^\nu = \eta^{\mu\nu} X_\mu.
+  \label{eq:4.8}
+\end{equation}
+This allows us to write the dot product in terms of down-vector components as
+\begin{equation}
+  \bm{X}\cdot\bm{Y} = \eta^{\mu\nu} X_\mu Y_\nu.
+  \label{eq:4.9}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_4.tex}
+  \caption{The geometry of the up and down components.}
+  \label{fig:4.4}
+\end{figure}
+
+\begin{example}
+A simple way to understand the geometry of up and down components is to consider Fig.~\ref{fig:4.4}, showing a vector $\bm{X}$ expressed in a coordinate system in which the basis vectors are not orthogonal. As usual, the vector is written as
+\begin{equation}
+  \bm{X} = X^1\bm{e}_1 + X^2\bm{e}_2.
+  \label{eq:4.10}
+\end{equation}
+From the figure, we see that vectors $X^1\bm{e}_1$ and $X^2\bm{e}_2$ form the usual parallelogram describing the addition of two vectors, with sides of length $X^1$ and $X^2$. We saw from the previous example that $X_1$ is simply the projection of $\bm{X}$ along $\bm{e}_1$, achieved using the dot product $\bm{X}\cdot\bm{e}_1$. So we have
+\begin{equation}
+  X_j = \bm{X}\cdot\bm{e}_j,
+  \label{eq:4.11}
+\end{equation}
+with $j = 1, 2$ (in the lowered position), as shown in the figure.
+
+The metric has components $\eta_{\mu\nu} = \bm{e}_\mu\cdot\bm{e}_\nu$, which in this coordinate system is not diagonal. We now use the metric to raise an index, and we obtain
+\begin{equation}
+  X^i = \eta^{ij}(\bm{X}\cdot\bm{e}_j).
+  \label{eq:4.12}
+\end{equation}
+So for $X^1$ we have
+\begin{equation}
+  X^1 = \eta^{11} X_1 + \eta^{12} X_2.
+  \label{eq:4.13}
+\end{equation}
+\end{example}
+
+The existence of down components implies that, just as we have vectors built from up components and basis vectors, there exist objects whose components are the down components. These objects are the 1-forms and are written as
+\begin{equation}
+  \tilde{\bm{X}} = X_\mu\bm{\omega}^\mu,
+  \label{eq:4.14}
+\end{equation}
+where the basis is made up\footnote{Despite the route we have taken, it is not the case that 1-forms owe their existence to the metric or to vectors. In fact, they can exist more generally in a system where a metric is not defined. Although we shall not abandon the metric until later in the book, we turn to the more general properties of 1-forms in the next section.} from basis 1-forms $\bm{\omega}^\mu$.
+
+\section{Vectors and 1-forms}
+
+Previously, the dot product of two vectors was built using the metric components via
+\begin{equation}
+  \bm{X}\cdot\bm{Y} = \eta_{\mu\nu} X^\mu Y^\nu = X^\mu Y_\mu.
+  \label{eq:4.15}
+\end{equation}
+We can think of the metric in a different way. We take the metric to be the slot machine $\bm{\eta}(\;,\;)$. This machine has two slots into which we can input vectors (see Fig.~\ref{fig:4.5}). The machine outputs a scalar, which is the dot product of the two vectors we have inserted. So take the metric $\bm{\eta}(\;,\;)$ and fill in the slots with vectors $\bm{X}$ and $\bm{Y}$ to obtain $\bm{\eta}(\bm{X}, \bm{Y})$. This can be written in components as
+\begin{equation}
+  \begin{aligned}
+    \bm{\eta}(\bm{X}, \bm{Y})
+    &= \eta_{\mu\nu} X^\mu Y^\nu \\
+    &= \eta_{00} X^0 Y^0 + \eta_{11} X^1 Y^1 + \eta_{22} X^2 Y^2 + \eta_{33} X^3 Y^3,
+  \end{aligned}
+  \label{eq:4.16}
+\end{equation}
+just as we had before. The slot machine is \textbf{linear}, which is to say that, if $a$ and $b$ are scalars, then the following rules hold:
+\begin{equation}
+  \begin{aligned}
+    \bm{\eta}(a\bm{X}, b\bm{Y}) &= ab\,\bm{\eta}(\bm{X}, \bm{Y}), \\
+    \bm{\eta}(\bm{X} + \bm{Y}, \bm{Z}) &= \bm{\eta}(\bm{X}, \bm{Z}) + \bm{\eta}(\bm{Y}, \bm{Z}).
+  \end{aligned}
+  \label{eq:4.17}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_5.tex}
+  \caption{The metric tensor can be thought of as a kind of `slot machine', written as $\bm{\eta}(\;,\;)$ in mathematical symbols, but here is a mental picture of this object. The machine has two slots into which you have to insert vectors. Once you have inserted them, then turn the handle (meaning evaluate eqn~\eqref{eq:4.17}), and out pops a number which is the output of the machine.}
+  \label{fig:4.5}
+\end{figure}
+
+We call the metric slot machine $\bm{\eta}(\;,\;)$ a \textbf{$(0,2)$ tensor}. The notation $(m,n)$ gives the \textbf{valence} of a tensor: how many indices the components have in the up ($m$) and down ($n$) positions. Since the components of the metric tensor $\bm{\eta}(\;,\;)$ are $\eta_{\mu\nu}$, we have two down indices and so $m = 0, n = 2$.
+
+Next we identify vectors as valence $(1,0)$ tensors and 1-forms, such as $\tilde{\bm{\sigma}} = \sigma_\mu\bm{\omega}^\mu$, as $(0,1)$ tensors. In filling the slots to make a scalar, the sum of valences of all objects involved must make $m$ and $n$ equal.\footnote{This corresponds to the procedure of summing over all up and down components in expressions like $\eta_{\mu\nu} X^\mu u^\nu$.} So inputting two $(1,0)$ vectors into a $(0,2)$ tensor gives $(1,0) + (1,0) + (0,2) = (2,2)$, so that $m = n$, and this then yields a scalar.
+
+\begin{note}
+The inner product is a linear object, which is to say that, if $a$ and $b$ are constants, we have
+\[
+  \langle a\tilde{\bm{\sigma}}, b\bm{X}\rangle = ab\,\langle\tilde{\bm{\sigma}}, \bm{X}\rangle,
+\]
+and also, if $\bm{Y}$ is another vector and $\tilde{\bm{\zeta}}$ another 1-form, that
+\[
+  \langle\tilde{\bm{\sigma}}, (\bm{X} + \bm{Y})\rangle = \langle\tilde{\bm{\sigma}}, \bm{X}\rangle + \langle\tilde{\bm{\sigma}}, \bm{Y}\rangle,
+  \qquad
+  \langle(\tilde{\bm{\sigma}} + \tilde{\bm{\zeta}}), \bm{X}\rangle = \langle\tilde{\bm{\sigma}}, \bm{X}\rangle + \langle\tilde{\bm{\zeta}}, \bm{X}\rangle.
+\]
+\end{note}
+
+What does the slot machine interpretation imply for vectors and 1-forms? A vector, taken as a $(1,0)$ tensor, has a slot that can be filled with a $(0,1)$ tensor to make a number. We rewrite the vector to show its slot as $\bm{X}(\;)$. Insert a 1-form into the slot of a vector $\bm{X}(\tilde{\bm{\sigma}})$. This is equivalent to inserting a vector into the slot of a 1-form $\tilde{\bm{\sigma}}(\bm{X})$. To put things on an equal footing we write this as a linear operation known as an \textbf{inner product} (known sometimes as a \textbf{contraction}) using angle brackets as follows:\footnote{Note that we are writing that $\bm{X}(\tilde{\bm{\sigma}}) = \tilde{\bm{\sigma}}(\bm{X})$, namely that a vector operating on a 1-form gives the same result as a 1-form operating on a vector. We needn't do that (the mathematics doesn't insist upon it), and for example in quantum mechanics the analogue doesn't hold: $\langle\sigma|X\rangle$ is the \emph{complex conjugate} of $\langle X|\sigma\rangle$, and the two are only equal if $\langle\sigma|X\rangle$ is real. In general relativity, the quantities we use are real and we will always be able to assume that these give the same result.}
+\begin{equation}
+  \langle\tilde{\bm{\sigma}}, \bm{X}\rangle = \bm{X}(\tilde{\bm{\sigma}}) = \tilde{\bm{\sigma}}(\bm{X}).
+  \label{eq:4.18}
+\end{equation}
+To calculate the inner product, we expand the components and use linearity to find
+\begin{equation}
+  \langle\tilde{\bm{\sigma}}, \bm{X}\rangle = \langle\sigma_\nu\bm{\omega}^\nu, X^\mu\bm{e}_\mu\rangle = \sigma_\nu X^\mu\langle\bm{\omega}^\nu, \bm{e}_\mu\rangle.
+  \label{eq:4.19}
+\end{equation}
+To compute this, we need a rule for the inner product of the basis 1-forms and basis vectors $\langle\bm{\omega}^\nu, \bm{e}_\mu\rangle$. This is important because the most important rule for multiplication is given by
+\begin{equation}
+  \langle\bm{\omega}^\nu, \bm{e}_\mu\rangle = \delta^\nu{}_\mu.
+  \label{eq:4.20}
+\end{equation}
+Using this rule, we have
+\begin{equation}
+  \langle\tilde{\bm{\sigma}}, \bm{X}\rangle = \sigma_\nu X^\mu\langle\bm{\omega}^\nu, \bm{e}_\mu\rangle = \sigma_\nu X^\mu\delta^\nu{}_\mu = \sigma_\mu X^\mu.
+  \label{eq:4.21}
+\end{equation}
+As promised at the start of this chapter, we see that the components of vectors and 1-forms are combined to make a scalar.
+
+\begin{example}
+Having basis vectors and 1-forms available allows us a simple method to extract components. An up component of a vector can be extracted by feeding a basis 1-form $\bm{\omega}^\mu$ into the vector's slot:
+\begin{equation}
+  \bm{X}(\bm{\omega}^\mu) = \langle\bm{\omega}^\mu, \bm{X}\rangle = X^\nu\langle\bm{\omega}^\mu, \bm{e}_\nu\rangle = X^\nu\delta^\mu{}_\nu = X^\mu.
+  \label{eq:4.22}
+\end{equation}
+Similarly for the 1-form, we extract its components by inserting a basis vector into its slot:
+\begin{equation}
+  \tilde{\bm{\sigma}}(\bm{e}_\mu) = \langle\tilde{\bm{\sigma}}, \bm{e}_\mu\rangle = \sigma_\nu\langle\bm{\omega}^\nu, \bm{e}_\mu\rangle = \sigma_\nu\delta^\nu{}_\mu = \sigma_\mu.
+  \label{eq:4.23}
+\end{equation}
+\end{example}
+
+We introduced the 1-form geometrically as a set of planes and the vector as an arrow. The inner product also has a geometrical interpretation: we think of the vector arrow piercing the 1-form planes, as described in the next example.
+
+\begin{example}
+In 1924, Louis Victor Pierre Raymond, 7th duc de Broglie (1892--1987), proposed that all particles have wave-like properties. A particle's momentum $\bm{p}$ is related to its wavevector $\bm{k}$ via $\bm{p} = \hbar\bm{k}$. Here, the magnitude of the wavevector is related to the particle's wavelength $\lambda$ via $|\bm{k}| = 2\pi/\lambda$. The amplitude $\psi$ of a wave is written as a complex exponential with a phase $\phi$:
+\begin{equation}
+  \psi(x) = A\mathrm{e}^{\mathrm{i}\phi} = A\mathrm{e}^{\mathrm{i}\bm{k}\cdot\bm{x}} = A\mathrm{e}^{\mathrm{i}\bm{p}\cdot\bm{x}/\hbar}.
+  \label{eq:4.24}
+\end{equation}
+We can describe the quantum wave/particle by its momentum vector. If we want to know the phase difference $\Delta\phi$ between the wave at two positions $\bm{x}_1$ and $\bm{x}_2$, separated by a vector $\bm{x} = \bm{x}_2 - \bm{x}_1$, we can evaluate $\Delta\phi = \bm{k}\cdot\bm{x}$, that is, the dot product of $\bm{k}$ and the vector linking the two points $\bm{x}$. This works elegantly in Minkowski space. The 4-vector $\bm{k}$ is related to $\bm{p}$ by $\bm{p} = \hbar\bm{k}$, where $\bm{p} = (E, \vec{p})$ and $\bm{k} = (\omega, \vec{k})$, and now the phase $\Delta\phi = \bm{k}\cdot\bm{x} = \vec{k}\cdot\vec{x} - \omega t$.
+\end{example}
+
+There is another way. Instead of a momentum vector, we can imagine equally spaced, parallel surfaces separated by a distance proportional to the wavelength $\lambda$ of the wave. We'll call this set of surfaces the wave's 1-form $\tilde{\bm{k}}$. They are in fact the surfaces of constant phase in the wave. Now if we want to know the phase difference between two points we simply evaluate the inner product $\langle\tilde{\bm{k}}, \bm{x}\rangle$ which we can think of as a machine that counts the number of the surfaces of $\tilde{\bm{k}}$ that the vector $\bm{x}$ pierces (see Fig.~\ref{fig:4.3}). We have
+\begin{equation}
+  \Delta\phi = \langle\tilde{\bm{k}}, \bm{x}\rangle = (\text{number of surfaces pierced}).
+  \label{eq:4.25}
+\end{equation}
+See from Fig.~\ref{fig:4.3} how a vector appears to pierce some number of the 1-form's planes: this number is equal to the inner product. We input a 1-form into the inner product's first slot, and a vector into the second. The inner product slot machine outputs a number telling us how many 1-form planes are pierced by the vector, or
+\begin{equation}
+  \langle\tilde{\bm{\sigma}}, \bm{X}\rangle = \begin{pmatrix}\text{Number of planes of the 1-form }\tilde{\bm{\sigma}}\\ \text{pierced by the vector }\bm{X}\end{pmatrix}.
+  \label{eq:4.26}
+\end{equation}
+
+With 1-forms as part of our machinery, a natural question is what physical quantities they represent. We examine this in the next example.
+
+\begin{example}
+The momentum of a particle\footnote{Recap: We previously defined a momentum vector $\bm{p}$ with components $p^\mu = (E, p^x, p^y, p^z)$ and a velocity vector $\bm{u}$ with components $u^\mu = \gamma(1, v^1, v^2, v^3)$. The Minkowski tensor can be used to produce down versions $p_\mu = (-E, p^x, p^y, p^z)$ and $u_\mu = \gamma(-1, v^1, v^2, v^3)$.} can be represented by a 1-form, whose components are given from the Lagrangian by $p_\mu = \partial L/\partial\dot{x}^\mu$. So a particle has momentum 1-form $\tilde{\bm{p}}(\;)$. Insert the velocity 4-vector $\bm{u}$ into its slot and we output a number. This quantity is\footnote{See eqn~2.38 [$X^0_{\mathrm{obs}} = -\bm{X}\cdot\bm{u}$] or, using this chapter's ideas, $X^0_{\mathrm{obs}} = -\langle\tilde{\bm{X}}, \bm{u}\rangle \equiv -\tilde{\bm{X}}(\bm{u})$.} minus the energy $-E$ of the particle, as measured by an observer $O_{\bm{u}}$ with velocity vector $\bm{u}$ tangent to their world line. That is,
+\begin{equation}
+  \tilde{\bm{p}}(\bm{u}) = -E = -\begin{pmatrix}\text{Energy of particle}\\ \text{measured by } O_{\bm{u}}\end{pmatrix}.
+  \label{eq:4.27}
+\end{equation}
+We can test this equation in the particle's rest frame,\footnote{Recall that in the rest frame, we have components $u^\mu = (1, 0, 0, 0)$, so we can write $\bm{u} = u^\mu\bm{e}_\mu = \bm{e}_0$.} in which $O_{\bm{u}}$ has $\bm{u} = \bm{e}_0$, which means $E = -p_\mu\langle\bm{\omega}^\mu, \bm{e}_0\rangle = -p_0$. Using the Minkowski metric, we have $-p_0 = p^0$, which is indeed the particle's energy.
+
+An observer with velocity $\bm{u}$ passes through a cloud of dust carrying a small, permeable box of a known spatial volume (known as a \textbf{3-volume}). The observer makes measurements by counting the number of particles in the box. We define the particle current 1-form $\tilde{\bm{J}}(\;)$. Insert\footnote{Once again, we can use eqn~2.38 but this time with $\bm{J}$ as a 4-vector.} the velocity vector of the observer $\bm{u}$ and output (minus) the number density of particles $-n$ measured by the observer with velocity $\bm{u}$. That is,
+\begin{equation}
+  \tilde{\bm{J}}(\bm{u}) = -n = -\begin{pmatrix}\text{number density of particles}\\ \text{measured by } O_{\bm{u}}\end{pmatrix}.
+  \label{eq:4.28}
+\end{equation}
+\end{example}
+
+At the start of the chapter, we described vectors as living in a tangent space. 1-forms live in a different space, known as a \textbf{dual space}. Equation~\eqref{eq:4.20} ($\langle\bm{\omega}^\nu, \bm{e}_\mu\rangle = \delta^\nu{}_\mu$) gives the relationship between these spaces. An interesting question is whether it is possible to map objects between these two spaces, such that one could take a vector and then find an equivalent 1-form. Such a mapping is carried out using the metric tensor.\footnote{This should be unsurprising since we have already done this using components in eqn~\eqref{eq:4.2}, using the metric tensor to convert an object with up-indices into one with down-indices. Here though, we are doing it entirely geometrically, without worrying about the components.} Notice that the inner product $\langle\tilde{\bm{\sigma}}, \bm{X}\rangle = \sigma_\mu X^\mu$ is just as if we had taken the dot product of two vectors $\bm{X} = X^\mu\bm{e}_\mu$ and $\bm{\sigma} = \sigma^\nu\bm{e}_\nu$ (i.e.\ the components of the 1-form with the index raised). In fact, we have
+\begin{equation}
+  \bm{\sigma}\cdot\bm{X} = \bm{\eta}(\bm{\sigma}, \bm{X}) \equiv \langle\tilde{\bm{\sigma}}, \bm{X}\rangle.
+  \label{eq:4.29}
+\end{equation}
+This allows us to read off what happens if we fill in just one slot in the metric $\bm{\eta}(\bm{\sigma}, \;)$. Since, upon doing this, we still have one slot left to input a vector, the output must be a $(0,1)$ tensor, also known as a 1-form. We conclude that
+\begin{equation}
+  \bm{\eta}(\bm{\sigma}, \cdot) = \tilde{\bm{\sigma}}.
+  \label{eq:4.30}
+\end{equation}
+That is, the metric slot machine maps vectors onto 1-forms. Written out in components, eqn~\eqref{eq:4.30} is $\eta_{\mu\nu} X^\mu = X_\nu$, where $X_\nu$ are the components of the 1-form $\tilde{\bm{X}} = X_\alpha\bm{\omega}^\alpha$. This means that in Example~4.4, the 1-form $\tilde{\bm{k}}$ has components $k_\mu = \eta_{\mu\nu} k^\nu = (-\omega, \vec{k})$ and so $\langle\tilde{\bm{k}}, \bm{x}\rangle$ yields the required phase.
+
+\section{Transformations}
+
+We have stressed the role of transformations between sets of coordinates. The inner product $X_{\alpha'} Y^{\alpha'}$ is a scalar and should, therefore, be coordinate invariant. Recall that the up components of a vector transform as
+\begin{equation}
+  X^{\alpha'} = \Lambda^{\alpha'}{}_\mu X^\mu = \frac{\partial x^{\alpha'}}{\partial x^\mu} X^\mu,
+  \label{eq:4.31}
+\end{equation}
+where $x^{\alpha'}$ and $x^\mu$ are two sets of coordinates.\footnote{As usual we denote one coordinate system with primed indices and one without primes.} Since we must have $\Lambda^\mu{}_{\alpha'}\Lambda^{\alpha'}{}_\nu = \delta^\mu{}_\nu$, it must be the case that the down components should transform as
+\begin{equation}
+  X_{\beta'} = \Lambda^\nu{}_{\beta'} X_\nu = \frac{\partial x^\nu}{\partial x^{\beta'}} X_\nu,
+  \label{eq:4.32}
+\end{equation}
+with the result that
+\begin{equation}
+  X_{\alpha'} Y^{\alpha'} = X_\mu \Lambda^\mu{}_{\alpha'}\Lambda^{\alpha'}{}_\nu Y^\nu = X_\mu \delta^\mu{}_\nu Y^\nu = X_\mu Y^\mu.
+  \label{eq:4.33}
+\end{equation}
+Compared with the results from the previous chapter, we see that the down components transform in the same way as the basis vectors $\bm{e}_\mu$.\footnote{The reason is the same: we want both (i) the vector $X^\mu\bm{e}_\mu$ and (ii) the scalar $X_\mu Y^\mu$ to be independent of coordinates. This also explains our notation, with 1-form components and basis vectors both carrying an index in the down position: this tells us that they transform the same way.} It should then come as no surprise that the basis 1-forms transform in the same way as the vector components, as demonstrated in the next example.
+
+\begin{example}
+We can see how to transform basis 1-forms by considering the contraction $\langle\bm{\omega}^\beta, \bm{e}_\alpha\rangle = \delta^\beta{}_\alpha$. First, multiply through by a coordinate transformation $\Lambda^\alpha{}_{\gamma'}$ to find
+\begin{equation}
+  \langle\bm{\omega}^\beta, \Lambda^\alpha{}_{\gamma'}\bm{e}_\alpha\rangle = \Lambda^\alpha{}_{\gamma'}\delta^\beta{}_\alpha = \Lambda^\beta{}_{\gamma'}.
+  \label{eq:4.34}
+\end{equation}
+Now multiply through by $\Lambda^{\sigma'}{}_\beta$ and write
+\begin{equation}
+  \langle\Lambda^{\sigma'}{}_\beta\bm{\omega}^\beta, \Lambda^\alpha{}_{\gamma'}\bm{e}_\alpha\rangle = \Lambda^{\sigma'}{}_\beta\Lambda^\beta{}_{\gamma'} = \delta^{\sigma'}{}_{\gamma'}.
+  \label{eq:4.35}
+\end{equation}
+Comparing against $\langle\bm{\omega}^{\sigma'}, \bm{e}_{\gamma'}\rangle = \delta^{\sigma'}{}_{\gamma'}$ we conclude
+\begin{equation}
+  \bm{\omega}^{\sigma'} = \Lambda^{\sigma'}{}_\beta\bm{\omega}^\beta.
+  \label{eq:4.36}
+\end{equation}
+Once more, with feeling: the basis 1-forms transform in the same way as the vector components.
+\end{example}
+
+We can now summarize how to transform components and basis vectors:
+\begin{tcolorbox}[colback=gray!12, colframe=gray!40, boxrule=0.5pt, arc=1pt]
+\begin{equation}
+  \begin{aligned}
+    X^{\beta'} &= \Lambda^{\beta'}{}_\alpha X^\alpha, &
+    \sigma_{\beta'} &= \Lambda^\alpha{}_{\beta'} \sigma_\alpha, \\
+    \bm{e}_{\beta'} &= \Lambda^\alpha{}_{\beta'}\bm{e}_\alpha, &
+    \bm{\omega}^{\beta'} &= \Lambda^{\beta'}{}_\alpha\bm{\omega}^\alpha.
+  \end{aligned}
+  \label{eq:4.37}
+\end{equation}
+\end{tcolorbox}
+
+\section{Tensors}
+
+Let's now look at the general concept of a \textbf{tensor}. Generally speaking, the tensor $\bm{T}$ is a linear slot machine with $m$ slots for inputting 1-forms and $n$ slots to input vectors (see Fig.~\ref{fig:4.6}). We have to specify how many of each by specifying the \textbf{valence} $(m,n)$ of the tensor.\footnote{One thing that the bold-symbol notation for a tensor $\bm{T}(\;,\;,\;)$ lacks is clear guidance on the valence of the tensor, which must be given separately in the form $(m,n)$. One solution to this is to use \textbf{abstract index notation}, invented by Roger Penrose (1931--). The idea here is to specify the slots using indices, so a $(2,1)$ tensor would be written as $T^{ab}{}_c$. The indices here are not the components; to express those we need to ensure that we specify components and slots with different letters. One common convention is to use Roman letters for slots and Greek letters for components, so that the components of $\bm{T}$ would be $T^{\mu\nu}{}_\rho$. Clearly, there is potential for confusion here, so it's necessary to know the convention being adopted. To extract a number from a tensor, we insert 1-forms $\tilde{Z}_a$ and $\tilde{Z}_b$ and a vector $A^c$, balancing Roman indices to obtain
+\begin{equation}
+  T^{ab}{}_c \tilde{Z}_a \tilde{Z}_b A^c, \label{eq:4.38}
+\end{equation}
+where we note that the letters denote the relevant slot, rather than an instruction to sum on an index. We don't use abstract index notation here, although some of the more advanced textbooks in the subject (e.g.\ Wald) do use it.}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig4_6.tex}
+  \caption{The tensor as a slot machine. It has $m$ slots for 1-forms and $n$ slots for vectors. If you insert those and turn the handle (metaphorically) then it spits out a number.}
+  \label{fig:4.6}
+\end{figure}
+
+For vectors we can write an expression relating the vector to its components and basis vectors $\bm{X} = X^\mu\bm{e}_\mu$, and an analogous expression for 1-forms $\tilde{\bm{\sigma}} = \sigma_\mu\bm{\omega}^\mu$. To write a similar expression for tensors we need to use the \textbf{outer product} between basis vectors, denoted by $\otimes$. This symbol is simply a means of denoting the slot machine character of the tensor. Its key property is that it maintains the ordering of the slots. This idea is best understood by considering an example.
+
+\begin{example}
+Consider a tensor $\bm{e}_1 \otimes \bm{e}_2$: in words, the outer product of the basis vector in the $1$ direction and the basis vector in the $2$ direction. This is an object with two slots that takes two 1-forms. The outer product symbol $\otimes$ simply tells us that the first slot refers to $\bm{e}_1$ and the second to $\bm{e}_2$. Inserting 1-forms $\tilde{\bm{\alpha}} = \alpha_\mu\bm{\omega}^\mu$ and $\tilde{\bm{\beta}} = \beta_\nu\bm{\omega}^\nu$, we have
+\begin{equation}
+  \begin{aligned}
+    \bm{e}_1\otimes\bm{e}_2(\tilde{\bm{\alpha}}, \tilde{\bm{\beta}})
+    &= \bm{e}_1(\tilde{\bm{\alpha}})\bm{e}_2(\tilde{\bm{\beta}}) \\
+    &= \alpha_\lambda\langle\bm{\omega}^\lambda, \bm{e}_1\rangle \beta_\rho\langle\bm{\omega}^\rho, \bm{e}_2\rangle \\
+    &= \alpha_\lambda\delta^\lambda{}_1 \beta_\rho\delta^\rho{}_2 \\
+    &= \alpha_1\beta_2.
+  \end{aligned}
+  \label{eq:4.39}
+\end{equation}
+For a mixed object\footnote{A mixed object is a tensor with a valence $(m,n)$ where $m, n \neq 0$, that is, a tensor whose components carry both up and down indices.} like $\bm{\omega}^2 \otimes \bm{e}_3$, that is, a tensor formed from the outer product of the basis 1-form for the $2$ direction and the basis vector for the $3$ direction, let's enter a vector $\bm{v} = v^\mu\bm{e}_\mu$ in the first slot and a 1-form $\tilde{\bm{\alpha}}$ in the second to find
+\begin{equation}
+  \begin{aligned}
+    \bm{\omega}^2\otimes\bm{e}_3(\bm{v}, \tilde{\bm{\alpha}})
+    &= \bm{\omega}^2(\bm{v})\bm{e}_3(\tilde{\bm{\alpha}}) \\
+    &= v^\mu\langle\bm{\omega}^2, \bm{e}_\mu\rangle \alpha_\lambda\langle\bm{\omega}^\lambda, \bm{e}_3\rangle \\
+    &= v^2\alpha_3.
+  \end{aligned}
+  \label{eq:4.40}
+\end{equation}
+\end{example}
+
+\begin{example}
+We could write a $(3,1)$ tensor
+\begin{equation}
+  \bm{S}(\;,\;,\;,\;).
+  \label{eq:4.41}
+\end{equation}
+To find the components of the $(3,1)$ tensor, we simply fill its slots with three basis 1-forms and one basis vector:
+\begin{equation}
+  S^{\mu\nu\lambda}{}_\sigma = \bm{S}(\bm{\omega}^\mu, \bm{\omega}^\nu, \bm{\omega}^\lambda, \bm{e}_\sigma).
+  \label{eq:4.42}
+\end{equation}
+An expression for $\bm{S}$ in terms of its components can be written as
+\begin{equation}
+  \bm{S}(\;,\;,\;,\;) = S^{\mu\nu\lambda}{}_\sigma\,\bm{e}_\mu(\;)\otimes\bm{e}_\nu(\;)\otimes\bm{e}_\lambda(\;)\otimes\bm{\omega}^\sigma(\;).
+  \label{eq:4.43}
+\end{equation}
+This is an object into which we can insert three 1-forms and a vector. Inserting 1-forms $\tilde{\bm{\zeta}}, \tilde{\bm{\eta}}$ and $\tilde{\bm{\chi}}$ and the vector $\bm{u}$, into our example tensor $\bm{S}$, we find
+\begin{equation}
+  \begin{aligned}
+    \bm{S}(\tilde{\bm{\zeta}}, \tilde{\bm{\eta}}, \tilde{\bm{\chi}}, \bm{u})
+    &= S^{\mu\nu\lambda}{}_\sigma \zeta_\alpha\underbrace{\langle\bm{\omega}^\alpha, \bm{e}_\mu\rangle}_{\delta^\alpha{}_\mu}
+       \eta_\beta\underbrace{\langle\bm{\omega}^\beta, \bm{e}_\nu\rangle}_{\delta^\beta{}_\nu}
+       \chi_\gamma\underbrace{\langle\bm{\omega}^\gamma, \bm{e}_\lambda\rangle}_{\delta^\gamma{}_\lambda}
+       u^\delta\underbrace{\langle\bm{\omega}^\sigma, \bm{e}_\delta\rangle}_{\delta^\sigma{}_\delta} \\
+    &= S^{\mu\nu\lambda}{}_\sigma \zeta_\mu \eta_\nu \chi_\lambda u^\sigma.
+  \end{aligned}
+  \label{eq:4.44}
+\end{equation}
+\end{example}
+
+Tensors are independent of coordinate system, but their components depend on the details of the coordinates. How do tensor components transform? We use the \textbf{tensor transformation law} that says that the transformation is carried out by a multiplication of transformation matrices, one for each index. Specifically, every up index $\mu$ is transformed by a matrix $\Lambda^{\alpha'}{}_\mu = \partial x^{\alpha'}/\partial x^\mu$ and every down index $\sigma$ is transformed by a matrix $\partial x^\sigma/\partial x^{\beta'}$. Our example tensor therefore transforms as
+\begin{equation}
+  S^{\mu'\nu'\lambda'}{}_{\sigma'} = \frac{\partial x^{\mu'}}{\partial x^\mu}\frac{\partial x^{\nu'}}{\partial x^\nu}\frac{\partial x^{\lambda'}}{\partial x^\lambda}\frac{\partial x^\sigma}{\partial x^{\sigma'}} S^{\mu\nu\lambda}{}_\sigma.
+  \label{eq:4.45}
+\end{equation}
+In coordinate-based treatments, the tensor transformation law is used to define tensors, but we prefer the slot-machine definition which is much cleaner.\footnote{There is an unfortunate tendency for general relativity to become `death by indices'. Our use of coordinate-free objects, such as $\bm{S}(\;,\;,\;)$, is intended to avoid this and this way of writing equations is sometimes called \textbf{index-free notation}. Imagine if you had learnt electromagnetism just in terms of coordinates, without ever having seen vector notation. Efficient notation can declutter equations and (hopefully) make the physics more transparent.}
+
+\begin{example}
+The $(0,2)$ metric tensor is written as
+\begin{equation}
+  \bm{\eta}(\;,\;) = \eta_{\mu\nu}\,\bm{\omega}^\mu(\;)\otimes\bm{\omega}^\nu(\;).
+  \label{eq:4.46}
+\end{equation}
+This tensor has components that can be extracted: $\bm{\eta}(\bm{e}_\alpha, \bm{e}_\beta) = \eta_{\alpha\beta}$. We can now see explicitly what happens if we insert a vector $\bm{v}$ into one of the slots:
+\begin{equation}
+  \begin{aligned}
+    \bm{\eta}(\bm{v}, \cdot)
+    &= \eta_{\mu\nu}\bm{\omega}^\mu(\bm{v})\bm{\omega}^\nu(\cdot) \\
+    &= \eta_{\mu\nu} v^\sigma\langle\bm{e}_\sigma, \bm{\omega}^\mu\rangle\bm{\omega}^\nu(\cdot) \\
+    &= \eta_{\mu\nu} v^\mu\bm{\omega}^\nu(\cdot) \\
+    &= v_\nu\bm{\omega}^\nu(\cdot),
+  \end{aligned}
+  \label{eq:4.47}
+\end{equation}
+where in the penultimate line, we've used the components of the metric tensor to lower an index. We see that the output is, as we predicted, a 1-form with components $v_\nu$.
+\end{example}
+
+The tensor above has valence $(0,2)$, but we can also define a $(2,0)$ version
+\begin{equation}
+  \bm{\eta}(\;,\;) = \eta^{\mu\nu}\,\bm{e}_\mu\otimes\bm{e}_\nu,
+  \label{eq:4.48}
+\end{equation}
+where $\eta_{\mu\nu}\eta^{\nu\sigma} = \delta^\sigma{}_\mu$ (implying $\eta_{\mu\nu} = \eta^{\mu\nu}$). The $(2,0)$ version of the tensor inputs two 1-forms and can map a 1-form to a vector.
+
+Finally, note that we can use the metric tensor on the components of a tensor to raise or lower them, one at a time. So we have, for example, that
+\begin{equation}
+  S^{\mu\nu}\eta_{\nu\beta} = S^\mu{}_\beta, \qquad T_{\mu\nu}\eta^{\mu\alpha} = T^\alpha{}_\nu,
+  \label{eq:4.49}
+\end{equation}
+and so on.
+
+This section has contained a lot of formalism, but let's finish it with a couple of very simple corollaries that shouldn't be forgotten amidst all the mathematical implications.
+\begin{itemize}
+  \item If two tensors $\bm{A}$ and $\bm{B}$ are equal to each other in one frame, they will be equal to each other in all frames. This is obvious if you think of the tensors in a coordinate-free way. Alternatively, construct the tensor $\bm{C} = \bm{A} - \bm{B}$, which is identically zero, and so all its components are zero. Its components will clearly all be zero if multiplied by any transformation matrix.
+  \item A scalar [which is a $(0,0)$ tensor] takes the same numerical value in all frames. (An example is the Ricci scalar we introduce in Chapter~11.) Therefore, if you calculate a scalar in the most convenient frame, you have got it in all frames.
+\end{itemize}
+
+\section{Energy-momentum tensor}
+
+As a payoff for all of this formalism, we introduce one of the most important tensors in all of physics: the \textbf{energy-momentum tensor}. This tensor gives the (physical) right-hand side of the Einstein equation of general relativity.\footnote{Spoiler alert: the Einstein equation (which we will get to properly at the end of Part~II) has the form
+\begin{equation}
+  \begin{pmatrix}\text{Curvature}\\\text{of}\\\text{spacetime}\end{pmatrix}
+  =
+  \begin{pmatrix}\text{Mass--energy}\\\text{density at}\\\text{this point}\end{pmatrix}.
+  \label{eq:4.50}
+\end{equation}
+The right-hand side of this equation will be related to the energy-momentum tensor.}
+
+Let's start off by considering a set of dust particles in spacetime,\footnote{Astrophysicists like talking about dust, as there's a lot of it about in the Universe. The term refers to solid particles that can be anything from a few molecules up to macroscopic size, and for our purposes we are going to assume that they are just bits of mass, distributed in space, at a low enough density that they don't interact with each other.} each of mass $m$, and imagine that in some frame $S$ these particles are all distributed in space but are at rest. Their energy will just be $m$ per particle (remember that, if we reinstate the factors of $c$, this would be $mc^2$ per particle), and if there are $n_0$ particles per unit volume the energy density will be $n_0 m$. In another inertial frame $S'$, the energy becomes $\gamma m$ per particle [acquiring a factor of $\gamma$ because the particles are now moving with speed $v$, and $\gamma = (1 - v^2)^{-1/2}$] and the energy density becomes $\gamma^2 n_0 m$ (acquiring a second factor of $\gamma$ because the region containing the particles in $S$ will have become Lorentz contracted in $S'$ by a factor of $\gamma$, increasing the density). Energy density therefore transforms with two factors of $\gamma$ and this indicates that it is part of a second-rank tensor.
+
+To understand what this second-rank tensor could be, let's take a step back and think about particle current. Recall that the particle current can be expressed as a 4-vector $\bm{J} = n_0\bm{u}$; where here $n_0$ is the density of dust particles in their rest frame and $\bm{u}$ is the 4-velocity of the assembly of dust particles. The time-component of this current tells us about the number density $n = \gamma n_0$ of the particles [remember from Chapter~2 that $\bm{u} = \gamma(1, \vec{v})$ so $\bm{J} = \gamma n_0(1, \vec{v})$] and each spatial component of this current tells us the flux of particles along that direction (e.g.\ in Cartesian coordinates, $J^x$ tells us about the number of particles crossing the $yz$ plane, per unit area, per unit time).
+
+This is all useful for thinking about the flux of particles, but what if we want to understand the flux of 4-momentum? That's a really interesting question because we would like to know how energy and momentum are transported across spacetime. The problem is that, unlike the number of particles, which is a scalar, the 4-momentum is a 4-vector, and so its flux has to be a more complicated object than a 4-vector. This confirms that the object needed to describe the flux of momentum will need to be a\footnote{In general, a second-rank tensor has $(m,n) = (2,0)$ or $(m,n) = (0,2)$ (or $(1,1)$).} second-rank tensor since it depends on the 4-momentum and the 4-current. We call this object the \textbf{energy-momentum tensor}\footnote{This is also known as the \textbf{stress-energy tensor}.} $\bm{T}(\cdot,\cdot)$, and it has two slots (or in components, it will be a second-rank tensor). We will define it (for now) as the symmetric tensor
+\begin{equation}
+  \bm{T}(\;,\;) = \tilde{\bm{J}}(\;)\otimes\tilde{\bm{p}}(\;),
+  \label{eq:4.51}
+\end{equation}
+and from this it's readily apparent that $\bm{T}(\;,\;)$ is a $(0,2)$ object that inputs two vectors and has components $T_{\mu\nu} = \bm{T}(\bm{e}_\mu, \bm{e}_\nu) = J_\mu p_\nu$. We can, of course, rewrite this tensor in other ways and we could define it as a symmetric $(2,0)$ object, with upstairs indices on its components $T^{\mu\nu}$.\footnote{That is, we transform
+\begin{equation}
+  T^{\mu\nu} = \eta^{\alpha\mu}\eta^{\beta\nu} T_{\alpha\beta}. \label{eq:4.52}
+\end{equation}
+Since $\eta_{\mu\nu} = \eta^{\mu\nu}$ is a diagonal tensor with components $\diag(-1, 1, 1, 1)$, we see that raising or lowering a timelike component earns us a minus sign. This allows us to see immediately that $T^{00} = T_{00}$, $T^{ii} = T_{ii}$, $T^{0i} = -T_{0i}$ and $T^{i0} = -T_{i0}$. This is a good example of a tensor for which the components can change when you move the indices from upstairs to downstairs (in contrast to $\eta_{\mu\nu}$, for which they do not, as explained on page~45).}
+
+\begin{example}
+To see what $\bm{T}$ looks like in practice, let's stick with components to begin with and evaluate everything in a frame in which the number density $J^0 \equiv n = \gamma n_0$. The $(2,0)$ version of the energy-momentum tensor for the cloud of particles can then be written as\footnote{Reminder: We use $u^\mu = (\gamma, \gamma v^i)$, $J^\mu = n_0 u^\mu = (n, n v^i)$ and $p^\mu = m u^\mu = (\gamma m, \gamma m v^i)$.} $T^{\mu\nu} = J^\mu p^\nu = (n_0 u^\mu)(m u^\nu)$, where $\bm{u}$ is the velocity of the cloud with components $u^\mu$.
+\begin{itemize}
+  \item The time--time element $T^{00}$ is then just the energy $p^0 = \gamma m$ multiplied by $J^0 = \gamma n_0 = n$, and hence $T^{00} = \gamma n m$ is equal to the energy density.
+  \item The space--time elements $T^{0i}$ and $T^{i0}$ are $n\gamma m v^i$ and hence correspond to the density of the $i$th component of the momentum.
+  \item The space--space elements $T^{ij}$ are $n\gamma m v^i v^j$ and are momentum fluxes which, as discussed below, correspond to stresses.
+\end{itemize}
+Another way of looking at the components is to say that the energy-momentum tensor $T^{\mu\nu}$ tells us the flux of the 4-momentum $p^\mu$ that crosses a surface of constant $x^\nu$. In particular, this means that
+\begin{itemize}
+  \item $T^{00}$ is the energy density, since it is the flux of $p^0$ (energy) crossing a surface of constant time (i.e.\ filling space).
+  \item $T^{0i} = T^{i0}$ is the energy flux across a surface of constant $x^i$, which is equivalent to the density of the $i$th component of linear momentum.
+  \item $T^{ij}$ is the $ij$ component of the stress tensor, meaning that the off-diagonal terms are shear stresses and the diagonal terms ($T^{ii}$) correspond to pressures.
+\end{itemize}
+Two very simple examples of this tensor are as follows:
+\begin{enumerate}
+  \item A set of dust particles at rest. These only have energy density, and are not moving and so have no linear momentum. Hence, in their rest frame, we have
+  \begin{equation}
+    T^{\mu\nu} = T_{\mu\nu} =
+    \begin{pmatrix}
+      \rho & 0 & 0 & 0 \\
+      0 & 0 & 0 & 0 \\
+      0 & 0 & 0 & 0 \\
+      0 & 0 & 0 & 0
+    \end{pmatrix}.
+    \label{eq:4.53}
+  \end{equation}
+  \item An isotropic fluid in equilibrium. The particles in the fluid exert\footnote{Do not confuse pressure $p$ with momentum. The context should always make it clear, but it's a shame the two quantities have the same symbol.} a pressure $p$, but have no preferred direction (meaning that $T^{i0} = 0$ and $T^{ij}$ has no off-diagonal components). Hence, in the rest frame of the fluid, we have
+  \begin{equation}
+    T^{\mu\nu} = T_{\mu\nu} =
+    \begin{pmatrix}
+      \rho & 0 & 0 & 0 \\
+      0 & p & 0 & 0 \\
+      0 & 0 & p & 0 \\
+      0 & 0 & 0 & p
+    \end{pmatrix}.
+    \label{eq:4.54}
+  \end{equation}
+\end{enumerate}
+We will return to this problem in much more detail in Chapter~12.
+\end{example}
+
+Finally, let's use the elegant formalism of our slot machines to consider the energy-momentum tensor as a machine with two slots in it. This will allow us to read off the properties of our set of dust particles in the frame of an observer travelling with velocity vector $\bm{u}$. Our dust particles are described with a momentum 1-form $\tilde{\bm{p}}(\;)$ and so, following the results proved in Example~4.5, if we insert a velocity vector $\bm{u}$ into $\tilde{\bm{p}}(\;)$ then we will output (with a minus sign) the energy of the particle $E$, as measured by an observer (with velocity vector $\bm{u}$):
+\begin{equation}
+  E = -\tilde{\bm{p}}(\bm{u}).
+  \label{eq:4.55}
+\end{equation}
+The particle current 1-form $\tilde{\bm{J}}(\;)$ also accepts a velocity vector, and, with the minus sign, gives the number density of particles measured by the observer with velocity $\bm{u}$:
+\begin{equation}
+  n = -\tilde{\bm{J}}(\bm{u}).
+  \label{eq:4.56}
+\end{equation}
+
+\begin{example}
+A swarm of massive particles has a particle current $\bm{J} = n_0\bm{v}$, where $n_0$ is the number density of particles in the rest frame of the swarm, each particle has rest mass $m$, velocity $\bm{v}$ and momentum $\bm{p} = m\bm{v}$. The density of particles in the swarm's rest frame is $\rho_0 = mn_0$. The $(0,2)$ energy-momentum tensor in this case is given by
+\begin{equation}
+  \bm{T}(\;,\;) = \tilde{\bm{J}}(\;)\otimes\tilde{\bm{p}}(\;) = \rho_0\tilde{\bm{v}}(\;)\otimes\tilde{\bm{v}}(\;).
+  \label{eq:4.57}
+\end{equation}
+Here $\tilde{\bm{v}} = v_\mu\bm{\omega}^\mu$ are velocity 1-forms for the fluid. This energy-momentum tensor has components $T_{\mu\nu} = \rho_0 v_\mu v_\nu$. We can insert some vectors into the slots in order to understand the physical meaning of the components of $\bm{T}$.\footnote{We need our previous results that for an observer with velocity $\bm{u}$, $\tilde{\bm{p}}(\bm{u}) = -E$ and $\tilde{\bm{J}}(\bm{u}) = -n$.}
+\begin{enumerate}
+  \item[(i)] We start by inserting the observer's velocity vector $\bm{u}$ in both slots:
+  \begin{equation}
+    \bm{T}(\bm{u}, \bm{u}) = \tilde{\bm{J}}(\bm{u})\otimes\tilde{\bm{p}}(\bm{u}) = nE,
+    \label{eq:4.58}
+  \end{equation}
+  the output\footnote{In components, eqn~\eqref{eq:4.58} is $T_{\mu\nu} u^\mu u^\nu = nE$.} is the energy density in the observer's rest frame.
+  \item[(ii)] Now enter a dimensionless vector $\bm{a}$ and the velocity to find
+  \begin{equation}
+    \bm{T}(\bm{u}, \bm{a}) = \tilde{\bm{J}}(\bm{u})\otimes\tilde{\bm{p}}(\bm{a}) = -n\tilde{\bm{p}}(\bm{a}),
+    \label{eq:4.59}
+  \end{equation}
+  which is (minus) the momentum density pointing along vector $\bm{a}$, as measured by the observer.
+  \item[(iii)] Putting the vectors in the other way round, we find
+  \begin{equation}
+    \bm{T}(\bm{a}, \bm{u}) = \tilde{\bm{J}}(\bm{a})\otimes\tilde{\bm{p}}(\bm{u}) = -E\tilde{\bm{J}}(\bm{a}),
+    \label{eq:4.60}
+  \end{equation}
+  which is (minus) the energy transported along the direction $\bm{a}$, according to the observer. This expression is equal to the particle momentum density transported along $\bm{a}$ (in eqn~\eqref{eq:4.59}).\footnote{This is guaranteed because the tensor is symmetric, i.e.\ $\bm{T}(\bm{u}, \bm{a}) = \bm{T}(\bm{a}, \bm{u})$. In components, one could write eqns~\eqref{eq:4.59} and \eqref{eq:4.60} as $T_{\mu\nu} u^\mu a^\nu = -np_\mu a^\mu$ and $T_{\mu\nu} a^\mu u^\nu = -EJ_\mu a^\mu$. These quantities are equal because, recalling that the observer is travelling with velocity $\bm{u}$, we have $\bm{J} = n_0\bm{v} = n\bm{p}/(\gamma(u)m)$ and $E = \gamma(u)m$, where $u$ is the speed of the observer relative to the measurement frame.}
+  \item[(iv)] Now try entering a single velocity vector into one slot:
+  \begin{equation}
+    \bm{T}(\bm{u}, \cdot) = -n\tilde{\bm{p}}(\cdot),
+    \label{eq:4.61}
+  \end{equation}
+  which\footnote{In components, $T_{\mu\nu} u^\mu = -np_\nu$.} gives the 4-momentum density 1-form in the rest frame of the observer.
+\end{enumerate}
+\end{example}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{itemize}
+  \item 1-forms can be viewed as a set of equally spaced planes. They combine with vectors to form numbers.
+  \item Tensors are linear slot machines that input vectors and 1-forms and output numbers.
+  \item The energy-momentum tensor $\bm{T}$ is a $(0,2)$ [or $(2,0)$] symmetric tensor with components $T_{\mu\nu}$ [or $T^{\mu\nu}$]. It tells us about the flux of the 4-momentum, and the time--time component $T^{00}$ gives us access to the energy density.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+A tensor $\bm{W}$ has components $W^{\alpha\beta} = u^\alpha v^\beta$ where $\bm{u}$ and $\bm{v}$ are 4-vectors. Show that $\bm{W}$ transforms properly as a tensor.
+\end{exercise}
+
+\begin{exercise}
+Show that $\delta^\alpha{}_\beta$ transforms properly as a tensor. What about $\delta_{\alpha\beta}$ and $\delta^{\alpha\beta}$?
+\end{exercise}
+
+\begin{exercise}
+Show that if you take a tensor $\bm{S}(\;,\;)$ with components $S^\mu{}_\nu$ you can construct a Lorentz invariant scalar by evaluating $S^\mu{}_\mu$. (Remember that using the summation convention, this involves evaluating $\sum_{\mu=0}^3 S^\mu{}_\mu$.)
+\end{exercise}
+
+\begin{exercise}
+Consider flat space in spherical polar coordinates.
+\begin{enumerate}
+  \item[(a)] Compute the basis 1-forms $\bm{\omega}^r$, $\bm{\omega}^\theta$ and $\bm{\omega}^\phi$ in terms of the Cartesian basis 1-forms $\bm{\omega}^x$, $\bm{\omega}^y$ and $\bm{\omega}^z$.
+  \item[(b)] Write basis vectors $\bm{e}_r$, $\bm{e}_\theta$ and $\bm{e}_\phi$ in terms of the usual Cartesian basis $\bm{e}_x$, $\bm{e}_y$ and $\bm{e}_z$.
+  \item[(c)] Using these results, show that $\langle\bm{\omega}^\mu, \bm{e}_\nu\rangle = 0$ for $\mu \neq \nu$, where the indices are $r, \theta$ and $\phi$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a coordinate system $(u, v, w)$ related to Cartesian coordinates via
+\begin{equation}
+  \begin{aligned}
+    x &= u - v, \\
+    y &= u + v, \\
+    z &= -2uv + w.
+  \end{aligned}
+  \label{eq:4.62}
+\end{equation}
+Compute (a) basis vectors and (b) basis 1-forms, in terms of the Cartesian $\bm{e}_\mu$ and $\bm{\omega}^\mu$.
+\end{exercise}
+
+\begin{exercise}
+Consider the invariant
+\begin{equation}
+  M = \bm{a}\cdot\bm{a} = \eta_{\mu\nu} a^\mu a^\nu,
+  \label{eq:4.63}
+\end{equation}
+where $\eta_{\mu\nu}$ are the components of the metric and $a^\mu$ are the components of the vector $\bm{a}$.
+\begin{enumerate}
+  \item[(a)] Explain why
+  \begin{equation}
+    \frac{\partial M}{\partial a^\mu} = 2\eta_{\mu\nu} a^\nu.
+    \label{eq:4.64}
+  \end{equation}
+  \item[(b)] Show that
+  \begin{equation}
+    a^\mu\frac{\partial M}{\partial a^\mu} = 2M.
+    \label{eq:4.65}
+  \end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Prove the useful relation that, for a vector $\bm{A}$,
+\begin{equation}
+  \frac{\dd}{\dd\tau}\bm{A}\cdot\bm{A} = 2\eta_{\mu\nu} A^\mu\frac{\dd A^\nu}{\dd\tau}.
+  \label{eq:4.66}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+The Doppler effect in special relativity. By considering the Lorentz-transformation properties of the wavevector 4-vector $\bm{k}$ with components $k^\mu = (\omega, \vec{k})$ derive the expression for the Doppler effect on the frequency of the wave, as predicted by special relativity.
+\end{exercise}

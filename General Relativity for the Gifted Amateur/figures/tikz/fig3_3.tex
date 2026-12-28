@@ -1,0 +1,49 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % (a) Coordinate basis closed loop ABCDE (A = E)
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=east, font=\small] at (-0.15, 1.95) {(a)};
+    \foreach \rr in {0.5, 1.0, 1.5, 2.0} {
+      \draw[gray!40, very thin] (15:\rr) arc (15:105:\rr);
+    }
+    \foreach \ang in {15, 30, 45, 60, 75, 90, 105} {
+      \draw[gray!40, very thin] (\ang:0.5) -- (\ang:2.0);
+    }
+    \coordinate (A) at (45:1.0);
+    \coordinate (B) at (45:1.8);
+    \coordinate (C) at (85:1.8);
+    \coordinate (D) at (85:1.0);
+    \draw[thick, blue!70!black, ->] (A) -- (B);
+    \draw[thick, blue!70!black, ->] (B) arc (45:85:1.8);
+    \draw[thick, blue!70!black, ->] (C) -- (D);
+    \draw[thick, blue!70!black, ->] (D) arc (85:45:1.0);
+    \fill[black] (A) circle (0.045) node[below, font=\scriptsize] {A=E};
+    \fill[black] (B) circle (0.045) node[right, font=\scriptsize] {B};
+    \fill[black] (C) circle (0.045) node[above, font=\scriptsize] {C};
+    \fill[black] (D) circle (0.045) node[left, font=\scriptsize] {D};
+  \end{scope}
+
+  % (b) Non-coordinate basis loop does not close (A != E)
+  \begin{scope}[shift={(3.8,0)}]
+    \node[anchor=east, font=\small] at (-0.15, 1.95) {(b)};
+    \foreach \rr in {0.5, 1.0, 1.5, 2.0} {
+      \draw[gray!40, very thin] (15:\rr) arc (15:105:\rr);
+    }
+    \foreach \ang in {15, 30, 45, 60, 75, 90, 105} {
+      \draw[gray!40, very thin] (\ang:0.5) -- (\ang:2.0);
+    }
+    \coordinate (A) at (45:1.0);
+    \coordinate (B) at (45:1.8);
+    \coordinate (C) at (78:1.8);
+    \coordinate (D) at (78:1.0);
+    \coordinate (E) at (18:1.0);
+    \draw[thick, red!70!black, ->] (A) -- (B);
+    \draw[thick, red!70!black, ->] (B) arc (45:78:1.8);
+    \draw[thick, red!70!black, ->] (C) -- (D);
+    \draw[thick, red!70!black, ->] (D) arc (78:18:1.0);
+    \fill[black] (A) circle (0.045) node[above left, font=\scriptsize] {A};
+    \fill[black] (B) circle (0.045) node[right, font=\scriptsize] {B};
+    \fill[black] (C) circle (0.045) node[above, font=\scriptsize] {C};
+    \fill[black] (D) circle (0.045) node[left, font=\scriptsize] {D};
+    \fill[red!70!black] (E) circle (0.05) node[below, font=\scriptsize] {E};
+  \end{scope}
+\end{tikzpicture}

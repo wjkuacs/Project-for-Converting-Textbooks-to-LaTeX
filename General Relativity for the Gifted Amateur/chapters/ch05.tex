@@ -1,0 +1,545 @@
+\chapter{The metric}
+
+\begin{quote}
+\itshape
+\dots with the measure you use, it will be measured to you\\
+\normalfont\hfill --- Matthew $7^2$
+\end{quote}
+
+In the previous chapter, we learned that a tensor is a machine for turning vectors and 1-forms into scalars. We have also seen that the metric tensor $\bm{\eta}(\cdot,\cdot)$ is a $(0,2)$ tensor (meaning that you feed it two vectors and it spits out a number) that tells you how to obtain the scalar product of two vectors ($\bm{X}\cdot\bm{Y} = \eta_{\mu\nu} X^\mu Y^\nu$, from eqn~4.1). However, everything so far has been for flat Minkowski spacetime (i.e.\ for special, not general, relativity). It's time now to tackle gravity and when we include that, spacetime becomes curved. We are working up to Einstein's theory of gravitation that can be succinctly stated as
+\begin{equation}
+  \begin{pmatrix}\text{Curvature of}\\\text{spacetime}\end{pmatrix}
+  =
+  \begin{pmatrix}\text{Energy density of}\\\text{matter in spacetime}\end{pmatrix}.
+  \label{eq:5.1}
+\end{equation}
+With curvature included, we need a more general metric and we shall use the symbol $\bm{g}(\;,\;)$ for our general $(0,2)$ metric tensor [retaining $\bm{\eta}(\;,\;)$ for the special case of flat Minkowski spacetime]. The metric tensor $\bm{g}(\;,\;)$ will feed into the left-hand side of eqn~\eqref{eq:5.1}. This chapter will focus on the form of $\bm{g}(\;,\;)$ for several different types of spacetime.
+
+In flat spacetime, $\bm{g}(\;,\;) = \bm{\eta}(\;,\;)$ everywhere throughout spacetime. In curved spacetime, $\bm{g}(\;,\;)$ varies from point to point. This means that the metric is a \textbf{field}. A field is a quantity where we input a position in spacetime and output a tensor valid for that position in spacetime. For the metric field, we input a position in spacetime and output the appropriate metric tensor that allows us to take dot products at that point in space.\footnote{There's scope for confusion here as a metric is an object into which we input two vectors. The order here is that we input a position in spacetime into the metric field and output a metric for that point in spacetime. We can then insert two vectors into that metric tensor and find their scalar product at that point in spacetime.} Of course the tensors at closely spaced points in spacetime will be related and this relationship gives rise to a \textbf{field theory}: a theory that allows us to describe and predict changes in the fields as a function of space and time and also to examine the consequences the field has on the physics. General relativity is the field theory of gravity. The left-hand side of its governing equation is based on the metric field: the field describing the geometry of spacetime.\footnote{It will turn out that the metric also features on the right-hand side of this equation too, with the result that the equation is difficult to solve.} We begin by restating some simple general facts about metric tensors and their components.
+
+\section{Metrics in general}
+
+For a general space, the metric at a point in spacetime $\bm{g}(\;,\;)$ is a $(0,2)$ slot machine that takes two vectors as input and outputs their scalar product.\footnote{We have also seen that it is possible to define the metric as a $(2,0)$ tensor, which is a slot machine that takes two 1-forms as input and outputs a scalar. In components, this gives the `up' form of the metric $g^{\mu\nu}$. As explained in the previous chapter, the `up' form of the metric is the inverse of the `down' form, or $g^{\mu\nu} g_{\nu\lambda} = \delta^\mu{}_\lambda$.} Inserting vectors $\bm{X}$ and $\bm{Y}$ into the metric, we obtain
+\begin{equation}
+  \bm{g}(\bm{X}, \bm{Y}) = \bm{X}\cdot\bm{Y}.
+  \label{eq:5.2}
+\end{equation}
+If we prefer to work in components, then these can be extracted by inputting the basis vectors into the metric:
+\begin{equation}
+  \bm{g}(\bm{e}_\mu, \bm{e}_\nu) = \bm{e}_\mu\cdot\bm{e}_\nu \equiv g_{\mu\nu}.
+  \label{eq:5.3}
+\end{equation}
+The metric encodes distances in spacetime via an expression in terms of infinitesimal intervals between coordinates. Previously, we wrote the invariant line element in terms of the Minkowski metric as $\dd s^2 = \eta_{\mu\nu}\dd x^\mu\dd x^\nu$. This hints at a simple way to write down the invariant infinitesimal length of a line element in any space, so we adopt it and write\footnote{This is a useful example of the metric tensor acting as a slot machine. If we want to find the squared infinitesimal interval between positions we insert $\dd\bm{x}$ into both slots of the metric tensor and the output is exactly the invariant interval $\dd s^2$ that we seek.}
+\begin{equation}
+  \begin{aligned}
+    \dd s^2
+    &= \dd\bm{x}\cdot\dd\bm{x} = \bm{g}(\dd\bm{x}, \dd\bm{x}) = \dd x^\mu\dd x^\nu\bm{g}(\bm{e}_\mu, \bm{e}_\nu) \\
+    &= g_{\mu\nu}\dd x^\mu\dd x^\nu.
+  \end{aligned}
+  \label{eq:5.4}
+\end{equation}
+This equation is a simple statement of how long an infinitesimal interval is in a particular spacetime geometry, specified by the components of the metric. It's often useful to write down this line-element equation and, since it contains all of the components of the metric $g_{\mu\nu}$, we often say that the line element \emph{is} the metric. We can integrate $\dd s$ to work out the total interval $s$ between two events. For example, the magnitude of the interval along a curve between events at points $\mathcal{A}$ and $\mathcal{B}$ can be worked out using the metric via the prescription
+\begin{equation}
+  s = \int_{\mathcal{A}}^{\mathcal{B}} |g_{\mu\nu}\dd x^\mu\dd x^\nu|^{\frac{1}{2}}.
+  \label{eq:5.5}
+\end{equation}
+
+\begin{example}
+Suppose we have two different coordinate systems. We can use the invariance of the line element to relate the components of the metric together. The line element is written as
+\begin{equation}
+  \dd s^2 = g_{\mu\nu}\dd x^\mu\dd x^\nu = g'_{\alpha\beta}\dd x^{\alpha'}\dd x^{\beta'}.
+  \label{eq:5.6}
+\end{equation}
+Using the standard transformation law for differentials,\footnote{Note that the product $\dd x^\mu\dd x^\nu$ in the line element is not an infinitesimal area, but rather the square of an interval; its transformation simply requires a multiplication of the individual transformations. Later in the chapter we shall see how transforming an area or volume requires a Jacobian (discussed in more detail in Part~V, in particular Chapter~38).}
+\begin{equation}
+  g'_{\alpha\beta}\dd x^{\alpha'}\dd x^{\beta'} = g_{\mu\nu}\frac{\partial x^\mu}{\partial x^{\alpha'}}\frac{\partial x^\nu}{\partial x^{\beta'}}\dd x^{\alpha'}\dd x^{\beta'}.
+  \label{eq:5.7}
+\end{equation}
+We conclude that we have the transformation law
+\begin{equation}
+  g'_{\alpha\beta} = g_{\mu\nu}\frac{\partial x^\mu}{\partial x^{\alpha'}}\frac{\partial x^\nu}{\partial x^{\beta'}}.
+  \label{eq:5.8}
+\end{equation}
+That is, the components of the metric transform as we expect the components of a $(0,2)$ tensor to transform.
+\end{example}
+
+\section{Meet some metrics}
+
+With some general rules recapped, let's now meet some metric line elements.\footnote{Although we're used to the very useful practice that $r$ always represents a radius, $t$ a time and $\theta$ an angle, in the world of metrics, general relativity and curved spacetime, we shall need to abandon this unsafe assumption, which turns out not to be true. The slogan that embodies this is that \textbf{coordinates don't have any intrinsic metric significance}, which just means $t$ isn't necessarily time etc. Einstein's opinion was that this was one of the most difficult things to give up in getting to grips with the consequences of his theory. We shall return to this idea.}
+
+\begin{itemize}
+  \item We begin with the simplest and most familiar element. This is the metric of \textbf{Euclidean space} in three dimensions, whose line element is simply
+  \begin{equation}
+    \dd s^2 = \dd x^2 + \dd y^2 + \dd z^2.
+    \label{eq:5.9}
+  \end{equation}
+  \item Special relativity is founded on the \textbf{Minkowski metric} in $(3+1)$ dimensions (i.e.\ a combination of three spatial dimensions and one time dimension). In Cartesian coordinates, the line element for this metric is written as
+  \begin{equation}
+    \dd s^2 = -\dd t^2 + \dd x^2 + \dd y^2 + \dd z^2.
+    \label{eq:5.10}
+  \end{equation}
+  We can also take the coordinate components to form a vector with components $\dd x^\mu = (\dd t, \dd x, \dd y, \dd z)$ and write the line element as $\dd s^2 = g_{\mu\nu}\dd x^\mu\dd x^\nu$ where
+  \begin{equation}
+    g_{\mu\nu} =
+    \begin{pmatrix}
+      -1 & 0 & 0 & 0 \\
+       0 & 1 & 0 & 0 \\
+       0 & 0 & 1 & 0 \\
+       0 & 0 & 0 & 1
+    \end{pmatrix}.
+    \label{eq:5.11}
+  \end{equation}
+  \item There's nothing stopping us working in \textbf{cylindrical polar coordinates} and describing the same flat Minkowski space using these.\footnote{Recall that cylindrical coordinates are related to Cartesian ones via $x = r\cos\theta$, $y = r\sin\theta$, $r = (x^2 + y^2)^{1/2}$, $\tan\theta = y/x$, with $z$ the same in both systems. Using the rule for differentials:
+  \begin{align}
+    \dd x &= \left(\frac{\partial x}{\partial r}\right)_\theta \dd r + \left(\frac{\partial x}{\partial\theta}\right)_r \dd\theta = \cos\theta\,\dd r - r\sin\theta\,\dd\theta, \label{eq:5.12} \\
+    \dd y &= \sin\theta\,\dd r + r\cos\theta\,\dd\theta. \label{eq:5.13}
+  \end{align}
+  We conclude that
+  \begin{equation}
+    \dd x^2 + \dd y^2 = \dd r^2 + r^2\dd\theta^2. \label{eq:5.14}
+  \end{equation}} This Minkowski line element in cylindrical polars is therefore
+  \begin{equation}
+    \dd s^2 = -\dd t^2 + \dd r^2 + r^2\dd\theta^2 + \dd z^2.
+    \label{eq:5.15}
+  \end{equation}
+  We can also take the coordinate components to form a column vector with components $\dd x^\mu = (\dd t, \dd r, \dd\theta, \dd z)$ and then the line element is $\dd s^2 = g_{\mu\nu}\dd x^\mu\dd x^\nu$, where
+  \begin{equation}
+    g_{\mu\nu} =
+    \begin{pmatrix}
+      -1 & 0 & 0 & 0 \\
+       0 & 1 & 0 & 0 \\
+       0 & 0 & r^2 & 0 \\
+       0 & 0 & 0 & 1
+    \end{pmatrix}.
+    \label{eq:5.16}
+  \end{equation}
+  \item In the same way, we can write the matrix representing the metric components for flat space in \textbf{spherical polar coordinates}.\footnote{The transformation in this case is $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$ (which reduces to cylindrical coordinates if we set $\theta = \pi/2$). In dealing with spherical stars, we shall often write
+  \begin{equation}
+    r^2(\dd\theta^2 + \sin^2\theta\,\dd\phi^2) = r^2\dd\Omega^2, \label{eq:5.17}
+  \end{equation}
+  so that the flat-space line element is
+  \begin{equation}
+    \dd s^2 = -\dd t^2 + \dd r^2 + r^2\dd\Omega^2. \label{eq:5.18}
+  \end{equation}}
+  \begin{equation}
+    g_{\mu\nu} =
+    \begin{pmatrix}
+      -1 & 0 & 0 & 0 \\
+       0 & 1 & 0 & 0 \\
+       0 & 0 & r^2 & 0 \\
+       0 & 0 & 0 & r^2\sin^2\theta
+    \end{pmatrix},
+    \label{eq:5.19}
+  \end{equation}
+  or
+  \begin{equation}
+    \dd s^2 = -\dd t^2 + \dd r^2 + r^2\dd\theta^2 + r^2\sin^2\theta\,\dd\phi^2.
+    \label{eq:5.20}
+  \end{equation}
+\end{itemize}
+
+\begin{example}
+Although the space that's described here is still flat, if we fix $r$ we have our first curved space: the two-dimensional surface of a sphere. Consider the surface of a sphere of circumference $2\pi a$. From the spherical polar example, we need only fix $r = a$ and the metric line element for this two-dimensional surface becomes
+\begin{equation}
+  \dd s^2 = -\dd t^2 + a^2(\dd\theta^2 + \sin^2\theta\,\dd\phi^2).
+  \label{eq:5.21}
+\end{equation}
+\end{example}
+
+\begin{itemize}
+  \item A final example of a metric is the \textbf{Newtonian limit} of the metric that emerges from general relativity as a limiting case of the Einstein equation. This Newtonian-metric line element is written as
+  \begin{equation}
+    \dd s^2 = -(1 + 2\Phi)\dd t^2 + (1 - 2\Phi)(\dd x^2 + \dd y^2 + \dd z^2),
+    \label{eq:5.22}
+  \end{equation}
+  where $\Phi$ is the gravitational potential. We have already motivated the $(1 + 2\Phi)$ term multiplying $\dd t^2$ in eqn~2.75 (Example~2.13) where by working in the limit $v \ll c$ we were only able to obtain the correction to the time-dependent part of the metric. Equation~\eqref{eq:5.22} has included a very similar correction to the spatial coordinates as well. Note that if the potential $\Phi$ is set to zero, this metric reverts to the Minkowski metric of flat space (eqn~\eqref{eq:5.10}), as expected.
+
+  Equation~\eqref{eq:5.22} can also be expressed by writing down the non-zero components of the metric tensor $g_{00} = -(1 + 2\Phi)$, $g_{11} = g_{22} = g_{33} = 1 - 2\Phi$, or by writing down the components of the tensor as
+  \begin{equation}
+    g_{\mu\nu} =
+    \begin{pmatrix}
+      -(1 + 2\Phi) & 0 & 0 & 0 \\
+      0 & 1 - 2\Phi & 0 & 0 \\
+      0 & 0 & 1 - 2\Phi & 0 \\
+      0 & 0 & 0 & 1 - 2\Phi
+    \end{pmatrix}.
+    \label{eq:5.23}
+  \end{equation}
+  Note that the potential $\Phi$ is assumed to be a function of position, but this limit works for static solutions in which the potential is not time-varying.
+  \item The Newtonian-limit line element can also be written in spherical polars:
+  \begin{equation}
+    \dd s^2 = -(1 + 2\Phi)\dd t^2 + (1 - 2\Phi)(\dd r^2 + r^2\dd\theta^2 + r^2\sin^2\theta\,\dd\phi^2).
+    \label{eq:5.24}
+  \end{equation}
+\end{itemize}
+
+\begin{note}
+See Chapter~14 for a derivation of eqn~\eqref{eq:5.22}.
+\end{note}
+
+Notice how in the previous examples of metrics (other than the simple Minkowski metric line element in Cartesian coordinates) the components of the metric vary in space. That is, the metric is a function of the underlying coordinates. We should therefore write the metric components as a function $g_{\mu\nu}(x)$. The metric is now manifestly an example of a \textbf{field}. The metric field takes a spacetime coordinate $x^\mu$ as an input and outputs the metric tensor at that point.\footnote{Here's a simple example of the use of a metric using the slot-machine structure. Working in flat space with cylindrical coordinates $X^\mu = (t, r, \theta, z)$, the distance between points separated by an interval $\dd\bm{X}$ with coordinates $\dd X^\mu = (0, 0, \dd\theta, 0)$ is found by evaluating
+\begin{equation}
+  \dd s^2 = \bm{g}(\dd\bm{X}, \dd\bm{X}) = g_{\mu\nu}\dd X^\mu\dd X^\nu = g_{\theta\theta}\dd\theta^2 = r^2\dd\theta^2. \label{eq:5.25}
+\end{equation}
+Notice how the interval $\dd s^2$ changes its size depending on the value of $r$ at which we evaluate the interval. This follows from $\bm{g}$ being a field: we input a position in spacetime and output the interval appropriate for that position. To compute an interval between points $\theta_1$ and $\theta_2$, separated by a larger interval (i.e.\ the separation is not infinitesimal), we then evaluate
+\begin{equation}
+  \Delta s = \int \dd s = \int_{\theta_1}^{\theta_2} \sqrt{g_{\theta\theta}}\,\dd\theta = \int_{\theta_1}^{\theta_2} r\,\dd\theta. \label{eq:5.26}
+\end{equation}
+We'll use these ideas in the following sections.}
+
+\section{Light and light cones}
+
+One way of visualizing a metric is to draw the light cones in the spacetime that it describes. Light cones are absolute surfaces that separate timelike and spacelike intervals. We use \emph{local} light cones to visualize spaces because, in curved spacetime, the light cones change their orientation as a function of position in spacetime. The pattern of local light cones represents almost all of the structure of spacetime.\footnote{In fact, there are two different ways of visualizing a metric: you can draw its light cones, or embed a slice of it in a higher-dimensional space. The latter approach is discussed in Appendix~D.} Recall that the infinitesimal interval between two events on the photon's world line satisfies
+\begin{equation}
+  \dd s^2 = 0.
+  \label{eq:5.27}
+\end{equation}
+Using this condition, we can work out the orientation of the light cones in whichever coordinates we've chosen to use. The orientation is important as it reveals the signals that observers can send and receive at each point. We investigate some examples below.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_1.tex}
+  \caption{Light cones in (a) flat spacetime, (b) Rindler spacetime and (c) baby-Eddington--Finkelstein coordinates.}
+  \label{fig:5.1}
+\end{figure}
+
+\begin{example}
+\textbf{(a)} Light in flat \textbf{Minkowski spacetime} obeys
+\begin{equation}
+  \dd s^2 = -\dd t^2 + \dd x^2 + \dd y^2 + \dd z^2 = 0,
+  \label{eq:5.28}
+\end{equation}
+from which we find
+\begin{equation}
+  \frac{\dd t}{\dd|\vec{r}|} = \pm 1,
+  \label{eq:5.29}
+\end{equation}
+and so $\dd t = \pm\dd|\vec{r}|$, which is integrated to give an equation for the light cones emerging from a point $(t_0, \vec{r}_0)$, with the result that light cones obey the coordinate equation
+\begin{equation}
+  t - t_0 = \pm(|\vec{r}| - |\vec{r}_0|).
+  \label{eq:5.30}
+\end{equation}
+The light cones look the same everywhere [see Fig.~\ref{fig:5.1}(a), where we just draw the \emph{forward} light cones for simplicity]. This uniformity of the light cones throughout spacetime is exactly as we stated earlier [see Fig.~0.3(a)]. A useful innovation at this point are the so-called \textbf{light-cone coordinates}
+\begin{equation}
+  u = t - |\vec{r}|, \qquad v = t + |\vec{r}|,
+  \label{eq:5.31}
+\end{equation}
+giving
+\begin{equation}
+  \dd s^2 = -\dd u\,\dd v,
+  \label{eq:5.32}
+\end{equation}
+from which we can immediately read off that the light cones are coincident with the lines of constant $u$ and $v$ [see Fig.~\ref{fig:5.1}(a)].
+
+Let's try other spacetimes. (For this particular exercise, we simply pluck these from thin air, without derivation.)
+
+\textbf{(b)} The first one is known as \textbf{Rindler spacetime} (it comes from a coordinate choice appropriate for accelerated observers) and has a metric line element
+\begin{equation}
+  \dd s^2 = -x^2\dd t^2 + \dd x^2.
+  \label{eq:5.33}
+\end{equation}
+Setting $\dd s^2 = 0$ for light, we have the equation of the light cone
+\begin{equation}
+  \frac{\dd t}{\dd x} = \pm\frac{1}{x}.
+  \label{eq:5.34}
+\end{equation}
+Integrating, we find
+\begin{equation}
+  t - t_0 = \pm\ln|x|.
+  \label{eq:5.35}
+\end{equation}
+We see that the cones change their shape as a function of position as shown in Fig.~\ref{fig:5.1}(b).
+
+\textbf{(c)} Let's try another spacetime. This one has a metric line element we'll call the \textbf{baby-Eddington--Finkelstein metric}:
+\begin{equation}
+  \dd s^2 = -x\,\dd v^2 + 2\dd v\,\dd x.
+  \label{eq:5.36}
+\end{equation}
+Light cones must cause $\dd s^2$ to vanish and so we spot that they have $v = \text{constant}$ and also $\dd v/\dd x = 2/x$, so we find
+\begin{equation}
+  v - v_0 = 2\ln|x|.
+  \label{eq:5.37}
+\end{equation}
+The light cones are shown in Fig.~\ref{fig:5.1}(c).
+
+\textbf{(d)} Finally, we consider the slightly more complicated \textbf{Eddington--Finkelstein metric}\footnote{We shall see this again when we examine the geometry of stars. It arises in the theory of spherically symmetric black holes.}
+\begin{equation}
+  \dd s^2 = -\left(1 - \frac{2GM}{r}\right)\dd v^2 + 2\dd v\,\dd r.
+  \label{eq:5.38}
+\end{equation}
+Light cones have $v = \const$ again and also
+\begin{equation}
+  \frac{\dd v}{\dd r} = 2\left(1 - \frac{2GM}{r}\right)^{-1}.
+  \label{eq:5.39}
+\end{equation}
+\end{example}
+
+Being able to visualize spacetimes in this way allows us to understand some exotic spacetimes, such as that of the next example.
+
+\begin{example}
+The Alcubierre metric\footnote{Miguel Alcubierre (1964--). The warp drive proposal originated in M.~Alcubierre, \emph{Class.\ Quantum Grav.}\ \textbf{11}, L73 (1994).} is an attempt to build the spacetime that would result from the action of a \textbf{warp drive}. A warp drive, much discussed in science fiction, is a device that appears to allow faster-than-light travel (judged from the point of view of an observer in flat spacetime). Of course, the propagation of signals (and travellers) faster than $c$ is not allowed. Instead, the warp drive works by making a bubble of curved spacetime where the light cones are oriented differently to those in flat space.
+
+The mathematical construction of the bubble starts with a curve $x = x_{\mathrm{s}}(t), y = z = 0$, which has a tangent $v_{\mathrm{s}} = \dd x_{\mathrm{s}}/\dd t$. Now we construct a smooth bubble function $f(r_{\mathrm{s}})$, where $r_{\mathrm{s}} = \sqrt{(x - x_{\mathrm{s}})^2 + y^2 + z^2}$. By construction, this function has the property $f(0) = 1$ and decreases as we move from the origin, vanishing for $r_{\mathrm{s}} > R$, where $R$ is some distance that sets the edge of the bubble. The Alcubierre metric is then written as
+\begin{equation}
+  \dd s^2 = -\left[1 + v_{\mathrm{s}}(t)^2 f(r_{\mathrm{s}})^2\right]\dd t^2 + 2v_{\mathrm{s}}(t) f(r_{\mathrm{s}})\,\dd x\,\dd t + \dd x^2 + \dd y^2 + \dd z^2,
+  \label{eq:5.40}
+\end{equation}
+where $v_{\mathrm{s}} = \frac{\dd x_{\mathrm{s}}}{\dd t}$. This can be simplified to read
+\begin{equation}
+  \dd s^2 = -\dd t^2 + [\dd x - v_{\mathrm{s}}(t) f(r_{\mathrm{s}})\dd t]^2 + \dd y^2 + \dd z^2.
+  \label{eq:5.41}
+\end{equation}
+This all looks rather complicated, but is best understood using Fig.~\ref{fig:5.2}. Figure~\ref{fig:5.2}(a) shows the world line of the traveller between two distant points in spacetime with different values of the coordinate $x$. The warp drive creates a bubble in spacetime shown by the dotted region. We can examine the light-cone structure inside the bubble by setting $\dd s^2 = 0$. We find that the light cones are given by
+\begin{equation}
+  \frac{\dd x}{\dd t} = \pm 1 + v_{\mathrm{s}}(t) f(r_{\mathrm{s}}).
+  \label{eq:5.42}
+\end{equation}
+In regions outside the bubble, where $f = 0$, the light cones are the normal ones of flat spacetime. Inside the bubble, the function $f$ causes the light cones to tip over, as shown in Fig.~\ref{fig:5.2}(b). The traveller must always move inside her forward light cone, but we see that inside the bubble, the tipping of the light cones means that the tangent of the world line appears to give rise to a velocity greater than $c$, judged by the light cones outside of the warp bubble. As a result of the warp in spacetime, the traveller is able to travel vast distances that would require superluminal velocities in flat spacetime.\footnote{It's worth noting that warping spacetime in this way would require a source of negative energy, so is not something that is readily achievable!}
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_2.tex}
+  \caption{(a) The world line of a trip in spacetime from $(t_1, \vec{x}_1)$ to $(t_2, \vec{x}_2)$, surrounded by a warped bubble of spacetime. (b) The light-cone structure in the warped region of spacetime. The light cones tip over in the warped region.}
+  \label{fig:5.2}
+\end{figure}
+
+\section{Lengths, areas, volumes}
+
+Once we have a metric in the form of a line element, we can use it to calculate not only lengths (or intervals), but also areas and volumes.
+
+\begin{example}
+Consider the metric for flat space, given in terms of spherical polars, with line element $\dd s^2 = -\dd t^2 + \dd r^2 + r^2\dd\theta^2 + r^2\sin^2\theta\,\dd\phi^2$.\footnote{Recall that we can write this $\dd s^2 = g_{tt}\dd t^2 + g_{rr}\dd r^2 + g_{\theta\theta}\dd\theta^2 + g_{\phi\phi}\dd\phi^2$. In this example, we use the fact that if $\dd t = \dd\theta = \dd\phi = 0$, then $\dd s = \sqrt{g_{rr}}\,\dd r$, and so on.} We can use this to find the radius of a sphere. We fix $t = \theta = \phi = \text{constant}$ so that $\dd t = \dd\theta = \dd\phi = 0$, with the result that $\dd s^2 = \dd r^2$. We then integrate the line element $\dd s$ from $r = 0$ to $r = R$:
+\begin{equation}
+  \int_0^R \dd s = \int_0^R \dd r = R.
+  \label{eq:5.43}
+\end{equation}
+This is no surprise, but shows the general principle of how to manipulate the metric to extract a length. In the same way, we can find the radius and circumference of a circle (Fig.~\ref{fig:5.3}) which has a fixed value of $\theta = \theta_0$ on the sphere. First, let's work out $r_0$ which is the distance from the North pole to the circle. We start by fixing $t$, $r$ and $\phi$ (so that $\dd s^2 = R^2\dd\theta^2$) and then integrating $\dd s$ to find
+\begin{equation}
+  \int_{\theta=0}^{\theta_0} \dd s = \int_{\theta=0}^{\theta_0} \sqrt{g_{\theta\theta}(r=R)}\,\dd\theta = \int_{\theta=0}^{\theta_0} R\,\dd\theta = \theta_0 R.
+  \label{eq:5.44}
+\end{equation}
+Again, an unsurprising result (elementary geometry tells us that $\theta_0 R = r_0$). The circumference of this circle is calculated using $\dd s^2 = g_{\phi\phi}(r=R, \theta=\theta_0)\dd\phi^2 = R^2\sin^2\theta_0\,\dd\phi^2$ and so
+\begin{equation}
+  \int_{\phi=0}^{2\pi} \dd s = \int_{\phi=0}^{2\pi} \sqrt{g_{\phi\phi}(R, \theta_0)}\,\dd\phi = 2\pi R\sin\theta_0 = 2\pi r_0 \operatorname{sinc}\frac{r_0}{R},
+  \label{eq:5.45}
+\end{equation}
+agreeing with eqn~3.20.
+\end{example}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/tikz/fig5_3.tex}
+  \caption{A sphere of radius $R$. A circle on the surface of the sphere has a radius $r_0$ and is a line of fixed $\theta = \theta_0$.}
+  \label{fig:5.3}
+\end{figure}
+
+We notice from these examples that the (proper) length of infinitesimal segments of coordinate $x^1$ are given by $\dd l^1 = \sqrt{g_{11}}\,\dd x^1$. We can use this fact to work out how to calculate areas and volumes.
+
+\begin{example}
+Consider the special case of a \textbf{diagonal}\footnote{In this context, diagonal refers to the matrix of metric components $g_{\mu\nu}$. A diagonal metric has a line element that features the squares of intervals such as $(\dd x^\mu)^2$, but not mixed components such as $\dd x^\mu\dd x^\nu$ with $\mu \neq \nu$.} metric, with line element
+\begin{equation}
+  \dd s^2 = g_{00}(\dd x^0)^2 + g_{11}(\dd x^1)^2 + g_{22}(\dd x^2)^2 + g_{33}(\dd x^3)^2.
+  \label{eq:5.46}
+\end{equation}
+An element of area (sometimes called a 2-volume) can be written as\footnote{This is one example of an area. We can also form areas from other pairs of coordinates too. For our example of a sphere, this choice turns out to be a sensible one since it yields an element of surface area.}
+\begin{equation}
+  \dd A = \dd l^2\dd l^3 = \sqrt{g_{22} g_{33}}\,\dd x^2\dd x^3.
+  \label{eq:5.47}
+\end{equation}
+Similarly, an element of 3-volume is written as
+\begin{equation}
+  \dd V = \dd l^1\dd l^2\dd l^3 = \sqrt{g_{11} g_{22} g_{33}}\,\dd x^1\dd x^2\dd x^3.
+  \label{eq:5.48}
+\end{equation}
+As an example, let's consider the metric in spherical polar coordinates. The area element is, using eqn~\eqref{eq:5.47}, given by
+\begin{equation}
+  \dd A = r^2\sin\theta\,\dd\theta\,\dd\phi,
+  \label{eq:5.49}
+\end{equation}
+and the volume, using eqn~\eqref{eq:5.48}, is
+\begin{equation}
+  \dd V = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi.
+  \label{eq:5.50}
+\end{equation}
+\end{example}
+
+For an element of \textbf{4-volume} [i.e.\ a volume of $(3+1)$-dimensional spacetime], we need to take account of the fact that the timelike component of all Lorentz metrics comes with a minus sign. We therefore write
+\begin{equation}
+  \dd\mathcal{V} = \dd l^0\dd l^1\dd l^2\dd l^3 = \sqrt{-g_{00} g_{11} g_{22} g_{33}}\,\dd x^0\dd x^1\dd x^2\dd x^3,
+  \label{eq:5.51}
+\end{equation}
+and since $g_{00}$ is negative, we take the square root of a positive quantity. Note that the product $g_{00} g_{11} g_{22} g_{33}$ is the determinant of the diagonal metric matrix.\footnote{The determinant of an $n\times n$ matrix $\underline{A}$ is computed using the rule
+\begin{equation}
+  \det\underline{A} = \sum_{i_1, i_2, \dots, i_n = 1}^n \varepsilon_{i_1\dots i_n} A_{1, i_1}\cdots A_{n, i_n}, \label{eq:5.52}
+\end{equation}
+where $\varepsilon_{i_1\dots i_n}$ is the Levi-Civita symbol which is $+1$ for an even permutation of the indices, $-1$ for an odd permutation, and $0$ otherwise.}
+
+We now generalize this result to cases when we don't have a diagonal metric, showing that the $(3+1)$-dimensional volume, known as a 4-volume, is given by
+\begin{equation}
+  \dd\mathcal{V} = \sqrt{-\det\bm{g}}\,\dd^4 x,
+  \label{eq:5.53}
+\end{equation}
+where we note that the determinant is often written $g$, so that we write $\dd\mathcal{V} = \sqrt{-g}\,\dd^4 x$, with $\dd^4 x = \dd x^0\dd x^1\dd x^2\dd x^3$. As we shall see below, the 4-volume $\dd\mathcal{V}$ is an invariant.
+
+To prove that the 4-volume is an invariant, let's note that volumes transform using an object that is called the \textbf{Jacobian}.\footnote{The Jacobian is named after the mathematician C.~G.~J.~Jacobi (1804--1851). A general transformation may be written $x^{\mu'} = x^{\mu'}(x^1, x^2, \ldots, x^n)$ where $\mu = 1, 2, \ldots, n$. If we arrange the $n^2$ partial derivatives $\partial x^{\mu'}/\partial x^\nu$ into a matrix
+\begin{equation}
+  \Lambda^{\mu'}{}_\nu = \frac{\partial x^{\mu'}}{\partial x^\nu} =
+  \begin{pmatrix}
+    \dfrac{\partial x^{1'}}{\partial x^1} & \cdots & \dfrac{\partial x^{1'}}{\partial x^n} \\
+    \vdots & \ddots & \vdots \\
+    \dfrac{\partial x^{n'}}{\partial x^1} & \cdots & \dfrac{\partial x^{n'}}{\partial x^n}
+  \end{pmatrix}, \label{eq:5.54}
+\end{equation}
+then the Jacobian $J$ is defined as the determinant of this matrix:
+\[
+  J = \frac{\partial(x^{1'}\cdots x^{n'})}{\partial(x^1\cdots x^n)} = \det\left(\frac{\partial x^{\mu'}}{\partial x^\nu}\right).
+\]
+The Jacobian tells us how volume elements transform (and is discussed in more detail in Chapter~38).} For our case of $(3+1)$-dimensional spacetime, the Jacobian is given by the determinant of the transformation matrix and so
+\begin{equation}
+  J = \frac{\partial(x^{0'}, x^{1'}, x^{2'}, x^{3'})}{\partial(x^0, x^1, x^2, x^3)} = \det(\Lambda^{\alpha'}{}_\beta).
+  \label{eq:5.55}
+\end{equation}
+Volume elements in different coordinate systems are then transformed using the Jacobian by writing
+\begin{equation}
+  \dd x^{0'}\dd x^{1'}\dd x^{2'}\dd x^{3'} = \frac{\partial(x^{0'}, x^{1'}, x^{2'}, x^{3'})}{\partial(x^0, x^1, x^2, x^3)}\dd x^0\dd x^1\dd x^2\dd x^3.
+  \label{eq:5.56}
+\end{equation}
+We can now prove the general rule for finding the volume of an element of spacetime. We assume that the volume in question is the volume of an infinitesimal element in a curved space. We need to show that the Jacobian (i.e.\ the determinant) of the transformation is equal to $\sqrt{-g}$. The argument proceeds from a principle called \textbf{local flatness}. An observer will perceive spacetime to be flat at the point on which they reside, in much the same way that (unless you are living on a hillside) you tend to perceive the Earth as looking flat and can abandon the curved-space maps when you look further ahead to the hills and valleys.
+
+\begin{note}
+The concept of local flatness is explained in more detail in Chapter~6 and will be used regularly from here onwards.
+\end{note}
+
+\begin{example}
+\textbf{Proof:} Arguing from local flatness, we transform the Minkowski metric tensor $\bm{\eta}$ (for an observer's locally flat spacetime) into a general tensor $\bm{g}$ (for curved spacetime) at the particular point in spacetime of the observer's location. This can be done using\footnote{We write a matrix equation here where $\underline{\bm{\eta}}$ is the Minkowski matrix (i.e.\ the matrix with components $\eta_{\mu\nu}$) and $\underline{\bm{\Lambda}}$ is a matrix with components $\Lambda^\mu{}_\alpha$. The equation therefore is simply a rewriting of eqn~\eqref{eq:5.8}:
+\begin{equation}
+  g_{\alpha\beta} = \Lambda^\mu{}_\alpha \Lambda^\nu{}_\beta \eta_{\mu\nu}. \label{eq:5.57}
+\end{equation}}
+\begin{equation}
+  \underline{\bm{g}} = \underline{\bm{\Lambda}}\,\underline{\bm{\eta}}\,\underline{\bm{\Lambda}}^{\mathrm{T}}.
+  \label{eq:5.58}
+\end{equation}
+Taking determinants we find
+\begin{equation}
+  \det\underline{\bm{g}} = \det\underline{\bm{\Lambda}}\,\det\underline{\bm{\eta}}\,\det\underline{\bm{\Lambda}}^{\mathrm{T}}.
+  \label{eq:5.59}
+\end{equation}
+However, $\det\underline{\bm{A}} = \det\underline{\bm{A}}^{\mathrm{T}}$ and also $\det\underline{\bm{\eta}} = -1$. We conclude therefore that
+\begin{equation}
+  \det\underline{\bm{g}} = -(\det\underline{\bm{\Lambda}})^2,
+  \label{eq:5.60}
+\end{equation}
+or, writing $\det\underline{\bm{g}} = g$,
+\begin{equation}
+  \det\underline{\bm{\Lambda}} = (-g)^{\frac{1}{2}}.
+  \label{eq:5.61}
+\end{equation}
+The result is that the elementary volume in flat Cartesian spacetime (the primed coordinates) is given by
+\begin{equation}
+  \begin{aligned}
+    \dd x^{0'}\dd x^{1'}\dd x^{2'}\dd x^{3'}
+    &= \frac{\partial(x^{0'}, x^{1'}, x^{2'}, x^{3'})}{\partial(x^0, x^1, x^2, x^3)}\dd x^0\dd x^1\dd x^2\dd x^3 \\
+    &= (-g)^{\frac{1}{2}}\dd x^0\dd x^1\dd x^2\dd x^3.
+  \end{aligned}
+  \label{eq:5.62}
+\end{equation}
+The right-hand side of this equation is just the invariant 4-volume $\dd\mathcal{V}$ that we met in eqn~\eqref{eq:5.53}. Thus, the volume of an infinitesimal element in locally flat Cartesian space is equal to the invariant 4-volume, nicely illustrating the principle of local flatness.
+\end{example}
+
+\section*{Chapter summary}
+\addcontentsline{toc}{section}{Chapter summary}
+
+\begin{itemize}
+  \item The metric is a field that encodes the geometry of spacetime and allows us to compute intervals between events. The $(0,2)$ metric tensor takes two vectors and outputs a number:
+  \begin{equation}
+    \bm{g}(\bm{X}, \bm{Y}) = g_{\mu\nu} X^\mu Y^\nu.
+    \label{eq:5.63}
+  \end{equation}
+  \item The components of a metric are often given via a line element:
+  \begin{equation}
+    \dd s^2 = g_{\mu\nu}\dd x^\mu\dd x^\nu.
+    \label{eq:5.64}
+  \end{equation}
+  \item A metric can be visualized by working out its light cone structure. Light cones are defined by $\dd s^2 = 0$.
+  \item The invariant volume element is given by
+  \begin{equation}
+    \dd\mathcal{V} = \sqrt{-g}\,\dd^4 x,
+    \label{eq:5.65}
+  \end{equation}
+  where $g$ is the determinant of the metric tensor $\bm{g}$.
+  \item The principle of local flatness says that an observer will perceive spacetime to be flat Minkowski space at the point at which they reside.
+\end{itemize}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{exercise}
+By finding the determinant $g = \det\bm{g}$ of the relevant metric, compute the invariant volume element for the following systems:
+\begin{enumerate}
+  \item[(a)] A flat two-dimensional surface in cylindrical coordinates.
+  \item[(b)] A two-dimensional spherical surface in spherical coordinates.
+  \item[(c)] The two-dimensional surface of a torus.
+\end{enumerate}
+\emph{Hint:} A torus has a line element
+\begin{equation}
+  \dd s^2 = (c + a\cos v)^2\dd u^2 + a^2\dd v^2.
+  \label{eq:5.66}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Show that the Rindler metric
+\begin{equation}
+  \dd s^2 = -x^2\dd t^2 + \dd x^2,
+  \label{eq:5.67}
+\end{equation}
+represents flat space in coordinates $(T, X)$ by investigating the coordinate transformation
+\begin{equation}
+  X = x\cosh t, \qquad T = x\sinh t.
+  \label{eq:5.68}
+\end{equation}
+\end{exercise}
+
+\begin{exercise}
+Consider transforming into a reference frame moving at a constant speed $v$ along the $x$-axis.
+\begin{enumerate}
+  \item[(a)] Using the transformation $x = x' - vt$, $y = y'$, $z = z'$, $t = t'$, show that the Minkowski metric line element becomes, in a moving-coordinate reference frame,
+  \begin{equation}
+    \dd s^2 = -\dd t'^2(1 - v^2) + \dd x'^2 + \dd y'^2 + \dd z'^2 - 2v\,\dd x'\,\dd t'.
+    \label{eq:5.69}
+  \end{equation}
+  \item[(b)] What is the light cone structure of this metric?
+  \item[(c)] What is the proper time interval measured along an observer's world line?
+  \item[(d)] Writing the line element as a matrix with components $g_{\mu\nu}$, compute the inverse matrix with components $g^{\mu\nu}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider a metric line element
+\begin{equation}
+  \dd s^2 = -\dd t^2 + a(t)^2\left[\frac{\dd r^2}{1 - kr^2} + r^2(\dd\theta^2 + \sin^2\theta\,\dd\phi^2)\right],
+  \label{eq:5.70}
+\end{equation}
+where $k$ is a constant.
+\begin{enumerate}
+  \item[(a)] What is the proper length between events that occur at $(r, \theta, \phi)$ and $(r + \dd r, \theta, \phi)$?
+  \item[(b)] A light pulse is sent from $(t_{\mathrm{em}}, \chi, 0, 0)$ to $(t_{\mathrm{ob}}, 0, 0, 0)$. Show that the photon's path can be described by
+  \begin{equation}
+    \int_{t_{\mathrm{em}}}^{t_{\mathrm{ob}}} \frac{\dd t}{a(t)} = \int_\chi^0 \frac{\dd r}{(1 - kr^2)^{\frac{1}{2}}}.
+    \label{eq:5.71}
+  \end{equation}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+Consider again the metric line element for Rindler space:
+\begin{equation}
+  \dd s^2 = -x^2\dd t^2 + \dd x^2.
+  \label{eq:5.72}
+\end{equation}
+\begin{enumerate}
+  \item[(a)] What is the proper length interval between events at $x = x_a$ and $x_a + \dd x$?
+  \item[(b)] What is the proper time interval between events at $t_b$ and $t_b + \dd t_b$?
+\end{enumerate}
+\end{exercise}

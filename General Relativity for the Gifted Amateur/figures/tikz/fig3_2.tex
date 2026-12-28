@@ -1,0 +1,39 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % (a) Coordinate basis e_r, e_theta
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=east, font=\small] at (-1.55, 1.65) {(a)};
+    \foreach \rr in {0.3, 0.6, 0.9, 1.2, 1.5} {
+      \draw[gray!40, very thin] (0,0) circle (\rr);
+    }
+    \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+      \draw[gray!40, very thin] (0,0) -- (\ang:1.5);
+    }
+    % Small r point
+    \draw[thick, blue!70!black, ->] (25:0.45) -- ++(25:0.42);
+    \draw[thick, red!70!black, ->] (25:0.45) -- ++(115:0.32);
+    % Medium r point
+    \draw[thick, blue!70!black, ->] (70:0.95) -- ++(70:0.42) node[above, black, font=\scriptsize] {$\bm{e}_r$};
+    \draw[thick, red!70!black, ->] (70:0.95) -- ++(160:0.55) node[left, black, font=\scriptsize] {$\bm{e}_\theta$};
+    % Large r point
+    \draw[thick, blue!70!black, ->] (35:1.35) -- ++(35:0.42) node[right, black, font=\scriptsize] {$\bm{e}_r$};
+    \draw[thick, red!70!black, ->] (35:1.35) -- ++(125:0.78) node[above, black, font=\scriptsize] {$\bm{e}_\theta$};
+  \end{scope}
+
+  % (b) Non-coordinate basis \hat{e}_r, \hat{e}_theta
+  \begin{scope}[shift={(4.8,0)}]
+    \node[anchor=east, font=\small] at (-1.55, 1.65) {(b)};
+    \foreach \rr in {0.3, 0.6, 0.9, 1.2, 1.5} {
+      \draw[gray!40, very thin] (0,0) circle (\rr);
+    }
+    \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+      \draw[gray!40, very thin] (0,0) -- (\ang:1.5);
+    }
+    % All vectors have uniform length 0.45
+    \draw[thick, blue!70!black, ->] (25:0.45) -- ++(25:0.45);
+    \draw[thick, red!70!black, ->] (25:0.45) -- ++(115:0.45);
+    \draw[thick, blue!70!black, ->] (70:0.95) -- ++(70:0.45) node[above, black, font=\scriptsize] {$\hat{\bm{e}}_r$};
+    \draw[thick, red!70!black, ->] (70:0.95) -- ++(160:0.45) node[left, black, font=\scriptsize] {$\hat{\bm{e}}_\theta$};
+    \draw[thick, blue!70!black, ->] (35:1.35) -- ++(35:0.45) node[right, black, font=\scriptsize] {$\hat{\bm{e}}_r$};
+    \draw[thick, red!70!black, ->] (35:1.35) -- ++(125:0.45) node[above, black, font=\scriptsize] {$\hat{\bm{e}}_\theta$};
+  \end{scope}
+\end{tikzpicture}

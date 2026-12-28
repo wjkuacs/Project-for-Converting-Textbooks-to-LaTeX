@@ -1,0 +1,19 @@
+\begin{tikzpicture}[>=Stealth, font=\footnotesize]
+  % Time arrow
+  \draw[thick, ->] (0, -0.95) -- (6.2, -0.95) node[midway, above, font=\scriptsize] {time};
+  % t = 0
+  \fill[black] (0.45, 0) circle (0.06);
+  \node[above, font=\scriptsize] at (0.45, 0.14) {$\mathrm{time}=0$};
+  % Expanding small sphere
+  \draw[thick, blue!65!black] (2.45, 0) circle (0.42);
+  \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {
+    \draw[thin, ->] (2.45,0) ++(\ang:0.18) -- ++(\ang:0.21);
+  }
+  % Expanded sphere at time = t
+  \draw[thick, blue!65!black] (4.95, 0) circle (0.95);
+  \foreach \ang in {0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330} {
+    \draw[thin, ->] (4.95,0) ++(\ang:0.70) -- ++(\ang:0.22);
+  }
+  \draw[dotted, thick] (4.95, 0) -- ({4.95 + 0.95*cos(-35)}, {0.95*sin(-35)}) node[midway, above right, font=\scriptsize, inner sep=1pt] {$ct$};
+  \node[above, font=\scriptsize] at (4.95, 1.02) {$\mathrm{time}=t$};
+\end{tikzpicture}
